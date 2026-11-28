@@ -2,8 +2,7 @@
 #define NITRO_FX_FX_CP_H
 
 /* NitroSDK's coprocessor divide and square-root API (nitro/fx/fx_cp.h),
- * defined in src/cstd.cpp, the ROM's FX_cp.c run (pret pokediamond
- * arm9/lib/NitroSDK/src/FX_cp.c). FX_DivFx64c, FX_InvSqrt and FX_SqrtAsync
+ * defined in src/engine/fx/FX_cp.c, the ROM's libraries/fx/src/fx_cp.c run. FX_DivFx64c, FX_InvSqrt and FX_SqrtAsync
  * are the later SDK's additions to the same file.
  *
  * Parameters stay unnamed: a named parameter in a declaration takes a

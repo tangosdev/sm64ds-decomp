@@ -1,8 +1,8 @@
 {
-  "id": "arm9/cstd",
+  "id": "arm9/FX_cp",
   "module": "arm9",
-  "source": "src/cstd.cpp",
-  "promoted_source": "src/cstd.cpp",
+  "source": "src/engine/fx/FX_cp.c",
+  "promoted_source": "src/engine/fx/FX_cp.c",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -115,7 +115,7 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
-    "cstd is the tree's C++ namespace of math wrappers; the file takes the class name already used in the tree, per Juan 2026-10-11. No vtable, RTTI, or emitted data.",
+    "The file is NitroSDK libraries/fx/src/fx_cp.c. The historical cstd name predates the NitroSDK identification; no vtable, RTTI, static initialiser or emitted data is involved.",
     "mwccarm emits .text in reverse source order here, so the file runs from the highest address (FX_Div) down to the lowest (mod); each earlier definition is the declaration its callers need, with the remaining callees forward-declared at the top.",
     "The two Fix12-taking routines (fdiv_async, reciprocal_async) keep the shards' extern \"C\" spelling under their identical identifiers: in C they define the mangled identifier verbatim, and the mangled symbol comes out identical in the C++ TU.",
     "VEC_Distance was later repartitioned into src/engine/fx/FX_vec.c: it is the last live function of NitroSDK fx_vec.c, not part of FX_cp.c."
@@ -124,7 +124,7 @@
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/arm9-cstd/cstd.o (gitignored)",
+    "object": "build/tu/arm9-FX_cp/FX_cp.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 14,
     "functions_declared": 14,
@@ -144,7 +144,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "link-verified",
-      "scratch": "build/tu/arm9-cstd/link (gitignored)",
+      "scratch": "build/tu/arm9-FX_cp/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

@@ -1057,7 +1057,7 @@ src/MTX_Identity44_.c:
     complete
     .text start:0x02052ec8 end:0x02052ef4
 
-src/cstd.cpp:
+src/engine/fx/FX_cp.c:
     complete
     .text start:0x02052ef4 end:0x02053274
 
