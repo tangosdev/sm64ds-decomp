@@ -1,0 +1,82 @@
+{
+  "id": "arm9/spl_emitter",
+  "module": "arm9",
+  "source": "src/engine/particle/spl_emitter.c",
+  "promoted_source": "src/engine/particle/spl_emitter.c",
+  "status": "promoted",
+  "boundary_confidence": "high",
+  "boundary_evidence": [
+    "libspl spl_emitter.c: emitter init/update, draw traversal and texture binding, matching pret/pokeplatinum lib/spl/src/spl_emitter.c.",
+    "ROM adjacency and reverse-emission order match the corresponding pret/pokeplatinum libspl file exactly for the functions present in SM64DS; pokeplatinum lib/spl/meson.build orders the objects manager, emitter, draw, emit, anim, behavior, list, random.",
+    "mwccarm emits deferred bodies in reverse source order; definitions retain the monolithic relative order, so the object occupies the same byte range it did before the split."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0204a5bc",
+      "end": "0x0204b028"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "SPLEmitter_Emit",
+      "address": "0x0204a5bc",
+      "size": "0xc",
+      "legacy_source": "src/SPLEmitter_Emit.c",
+      "ordinal": 0
+    },
+    {
+      "symbol": "SPLManager_DoDraw",
+      "address": "0x0204a5c8",
+      "size": "0x168",
+      "legacy_source": "src/SPLManager_DoDraw.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "SPLEmitter_Update",
+      "address": "0x0204a730",
+      "size": "0x6fc",
+      "legacy_source": "src/SPLEmitter_Update.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "SPLEmitter_Init",
+      "address": "0x0204ae2c",
+      "size": "0x10c",
+      "legacy_source": "src/SPLEmitter_Init.c",
+      "ordinal": 3
+    },
+    {
+      "symbol": "SPLUtil_SetTexture_Stub",
+      "address": "0x0204af38",
+      "size": "0x4",
+      "legacy_source": "src/SPLUtil_SetTexture_Stub.c",
+      "ordinal": 4
+    },
+    {
+      "symbol": "SPLUtil_SetTexture",
+      "address": "0x0204af3c",
+      "size": "0xec",
+      "legacy_source": "src/SPLUtil_SetTexture.c",
+      "ordinal": 5
+    }
+  ],
+  "notes": [
+    "Split from the former over-merged arm9/SPL translation unit; no function body was reordered within its group.",
+    "SPLUtil_SetTexture and SPLUtil_SetTexture_Stub are in spl_emitter.c because current pret/pokeplatinum places them there and the ROM adjacency agrees; the task brief's alternate spl_draw placement was not used.",
+    "Verification: production rombuild after the split reported 11,405/11,405 reproducing functions, 0 mismatching, and 106/106 exact modules."
+  ],
+  "verification": {
+    "round": "tools/rombuild.py -j8 --no-rom --cache-max-mb 0 after production split",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "comparison": "whole production relocated-byte comparison by rombuild",
+    "functions_matched": 6,
+    "functions_declared": 6,
+    "criteria": {
+      "every_declared_function_bytes_match": "PASS",
+      "functions_occur_in_expected_order": "PASS",
+      "module_fidelity": "PASS (106/106 exact)"
+    }
+  }
+}
