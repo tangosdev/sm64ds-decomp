@@ -1013,9 +1013,17 @@ src/engine/particle/Particle_Behavior.cpp:
     complete
     .text start:0x0204d4d0 end:0x0204d8e8
 
-src/engine/particle/SPLUtil.c:
+src/engine/particle/spl_list.c:
     complete
-    .text start:0x0204d8e8 end:0x0204dcfc
+    .text start:0x0204d8e8 end:0x0204d9f0
+
+src/engine/particle/spl_random.c:
+    complete
+    .text start:0x0204d9f0 end:0x0204dab4
+
+src/engine/particle/Particle_Tracker.c:
+    complete
+    .text start:0x0204dab4 end:0x0204dcfc
 
 src/engine/heap/NestedHeapIterator.cpp:
     complete
