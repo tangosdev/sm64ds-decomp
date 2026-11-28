@@ -5,8 +5,8 @@
    coordinates from the texcoord command, texGen 1), then load a texture
    matrix that scales by its width and height. SPLManager_DoDraw binds the system's
    texture with it, and each particle's own when the texture animates. */
-void SPLUtil_SetTexture(struct Tex *self) {
-    struct TexParam p = self->param;
+void SPLUtil_SetTexture(struct SPLTexture *self) {
+    struct SPLTextureParam p = self->param;
     G3_TexImageParam(p.fmt, GX_TEXGEN_TEXCOORD, p.sizeS, p.sizeT, p.repeat, p.flip, p.color0,
                      self->texAddr);
     G3_TexPlttBase(self->pltAddr, p.fmt);
@@ -263,7 +263,7 @@ void SPLEmitter_Update(void *manager, void *self) {
     if (emitterLifeTime == 0 || sys->age < emitterLifeTime) {
         if (sys->age % sys->emitInterval == 0) {
             if (!sys->terminate && !sys->stopGenerate) {
-                SPLEmitter_EmitParticles(self, (List *)&mgr->freeParticles);
+                SPLEmitter_EmitParticles(self, (SPLList *)&mgr->freeParticles);
             }
         }
     }
@@ -350,14 +350,15 @@ void SPLEmitter_Update(void *manager, void *self) {
                 s32 r0 = (life << 12) - (r1 >> 8);
                 if (life != 0 && r0 >= 0 && ((r0 >> 12) % cfg->emissionInterval) == 0) {
                     SPLEmitter_EmitChildren((ParticleElement *)node, self,
-                                            (List *)&mgr->freeParticles);
+                                            (SPLList *)&mgr->freeParticles);
                 }
             }
 
             node->age++;
             if (node->age > node->lifetime) {
-                SPLList_PushFront((List *)&mgr->freeParticles,
-                                  (Node *)SPLList_Erase((List *)&sys->particles, (Node *)node));
+                SPLList_PushFront(
+                    (SPLList *)&mgr->freeParticles,
+                    (SPLNode *)SPLList_Erase((SPLList *)&sys->particles, (SPLNode *)node));
             }
 
             node = next;
@@ -434,8 +435,8 @@ void SPLEmitter_Update(void *manager, void *self) {
 
                 if (child->age > child->lifetime) {
                     SPLList_PushFront(
-                        (List *)&mgr->freeParticles,
-                        (Node *)SPLList_Erase((List *)&sys->particles2, (Node *)child));
+                        (SPLList *)&mgr->freeParticles,
+                        (SPLNode *)SPLList_Erase((SPLList *)&sys->particles2, (SPLNode *)child));
                 }
 
                 child = childNext;
@@ -469,7 +470,7 @@ void SPLManager_DoDraw(char *self) {
     void (*draw)(void *, void *) = 0;
     void (*setTexture)(void *);
 
-    SPLUtil_SetTexture((struct Tex *)&mgr->mTextures[data->texture]);
+    SPLUtil_SetTexture((struct SPLTexture *)&mgr->mTextures[data->texture]);
 
     switch (data->drawType) {
     case 0:
@@ -497,7 +498,7 @@ void SPLManager_DoDraw(char *self) {
     if (!data->hasChildResource)
         return;
 
-    SPLUtil_SetTexture((struct Tex *)&mgr->mTextures[def->child->texture]);
+    SPLUtil_SetTexture((struct SPLTexture *)&mgr->mTextures[def->child->texture]);
 
     switch (def->child->flags.drawType) {
     case 0:

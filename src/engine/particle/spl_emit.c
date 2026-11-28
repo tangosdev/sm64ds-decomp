@@ -64,7 +64,7 @@ void SPLUtil_TiltCoordinates(VecFx32 *out, VecFx32 *in, int sel, ParticleSystem 
     }
 }
 
-void SPLEmitter_EmitParticles(ParticleSystem *sys, List *list) {
+void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
     int i;
     int count;
     int mag1;
@@ -98,7 +98,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, List *list) {
         p = (ParticleElement *)SPLList_PopFront(list);
         if (p == 0)
             return;
-        SPLList_PushFront((List *)&sys->particles, (Node *)p);
+        SPLList_PushFront((SPLList *)&sys->particles, (SPLNode *)p);
         switch (def->emissionType) {
         case 0:
             p->offset.x = p->offset.y = p->offset.z = 0;
@@ -241,7 +241,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, List *list) {
    and offset, the parent velocity scaled by velocityRatio plus a random
    spread, and the parent's animated scale times scaleRatio. The other fields
    come from the child record or the parent. */
-void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, List *freelist) {
+void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList *freelist) {
     ParticleElement *p;
     PtclChild *def;
     int i;
@@ -267,7 +267,7 @@ void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, List *f
         if (p == 0)
             return;
 
-        SPLList_PushFront(&sys->children, (Node *)p);
+        SPLList_PushFront(&sys->children, (SPLNode *)p);
 
         p->offset = self->offset;
 

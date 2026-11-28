@@ -38,10 +38,14 @@ The range now left in `Particle_Manager.cpp` (`0x02049d60..0x0204a5bc`) has exac
 
 ## DGT `hmac.c`
 
-`DGT_Hash2CalcHmac` is split into `src/engine/dgt/hmac.c`, leaving the RFC 3174
-SHA-1 core and `DGT_SetOverlayTableMode` in `DGT_Hash2.c`. This follows the
-three-file DGT layout (`hash1.c`, `hash2.c`, `hmac.c`) and the fact that the
-HMAC helper is a self-contained consumer of the SHA-1 public functions.
+`DGT_Hash2CalcHmac` is split out of `DGT_Hash2.c`, leaving the RFC 3174 SHA-1
+core and `DGT_SetOverlayTableMode` behind. This follows the three-file DGT
+layout (`hash1.c`, `hash2.c`, `hmac.c`) and the fact that the HMAC helper is a
+self-contained consumer of the SHA-1 public functions. The file is
+`src/engine/dgt/DGT_Hash2CalcHmac.c`, not `hmac.c`: it enrols exactly one
+symbol, and this tree names a one-symbol source after its symbol (the srcpath
+filename fallback), so the SDK spelling survives as the provenance hypothesis
+in the file's header comment.
 
 The evidence is version-dependent rather than decisive. Current ntrtwl/NitroSDK
 `libraries/dgt/src/hmac.c` contains the later generic `HmacCalc`, while current

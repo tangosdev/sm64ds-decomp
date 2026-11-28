@@ -1,6 +1,7 @@
 /* NitroSDK dgt hash2.c as linked by this older SDK: the RFC 3174 SHA-1
  * implementation and the overlay-table digest mode. The keyed-hash helper is
- * hmac.c. mwccarm emits the bodies in reverse source order. */
+ * the SDK's hmac.c, filed here as DGT_Hash2CalcHmac.c. mwccarm emits the bodies
+ * in reverse source order. */
 #include "types.h"
 #include "SHA1Context.h"
 

@@ -422,6 +422,14 @@
    "ref": "src/_ZN7dBgW_Kc10DetectClsnER12dBgCh_SphCrr.cpp"
   },
   {
+   "file": "notes/libspl-tu-structure.md",
+   "ref": "lib/spl/meson.build"
+  },
+  {
+   "file": "notes/libspl-tu-structure.md",
+   "ref": "src/cstd.cpp"
+  },
+  {
    "file": "notes/matching-style.md",
    "ref": "src/func_ov006_020e0068.c"
   },

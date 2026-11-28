@@ -1,26 +1,9 @@
 /* libspl spl_list.c: the intrusive two-word list. mwccarm emits reverse source order. */
-#include "nitro/fx/fx.h"
-#include "nitro/fx/fx_cp.h"
-#include "nitro/fx/fx_vec.h"
-#include "private/spl_particle_views.h"
-#include "types.h"
-
-extern u32 gSPLRandomState;
-
-/* The particle engine's intrusive list; see SPLList_Erase. */
-typedef struct Node {
-    struct Node *next; /* 0x0 */
-    struct Node *prev; /* 0x4 */
-} Node;
-
-typedef struct List {
-    Node *head; /* 0x0 */
-    int count;  /* 0x4 */
-} List;
+#include "private/spl_internal.h"
 
 /* Push node onto the front of list. */
-void SPLList_PushFront(List *list, Node *node) {
-    Node *old = list->head;
+void SPLList_PushFront(SPLList *list, SPLNode *node) {
+    SPLNode *old = list->head;
     if (old == 0) {
         list->head = node;
         node->prev = node->next = 0;
@@ -36,9 +19,9 @@ void SPLList_PushFront(List *list, Node *node) {
 /* The particle engine's intrusive list; see SPLList_Erase. */
 
 /* Pop the head of list, or 0 when it is empty. */
-Node *SPLList_PopFront(List *list) {
-    Node *popped = 0;
-    Node *head = list->head;
+SPLNode *SPLList_PopFront(SPLList *list) {
+    SPLNode *popped = 0;
+    SPLNode *head = list->head;
     if (head != 0) {
         popped = head;
         list->head = head->next;
@@ -55,7 +38,7 @@ Node *SPLList_PopFront(List *list) {
    its type (Particle::System, ParticleNode, a free-pool node). */
 
 /* Unlink n from l and return it. */
-Node *SPLList_Erase(List *l, Node *n) {
+SPLNode *SPLList_Erase(SPLList *l, SPLNode *n) {
     if (n->next == 0) {
         if (l->head == n)
             l->head = 0;

@@ -23,25 +23,29 @@ struct ParticleAlphaView {
 };
 
 /* ---- shared types, hoisted from the merged sources ---- */
-typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
-} Node;
+/* SPLNode/SPLList and SPLTexture/SPLTextureParam are the library's own names
+   (pokeplatinum's spl_list.h and spl_texture.h). This older SDK's list is two
+   words -- head and count -- where the newer one adds a last pointer, and the
+   texture parameter bits are the older, smaller layout. */
+typedef struct SPLNode {
+    struct SPLNode *next;
+    struct SPLNode *prev;
+} SPLNode;
 
-typedef struct List {
-    Node *head;
+typedef struct SPLList {
+    SPLNode *head;
     int count;
-} List;
+} SPLList;
 
 /* Particle::System (include/Particle__System.h) as the child spawn reads it:
    the second particle list holds the children. */
 typedef struct SystemListView {
     u8 pad_00[0x10];
-    List children;        /* 0x10 */
+    SPLList children;     /* 0x10 */
     PtclDef *mDefinition; /* 0x18 */
 } SystemListView;
 
-struct TexParam {
+struct SPLTextureParam {
     u32 fmt : 4;
     u32 sizeS : 4;
     u32 sizeT : 4;
@@ -50,11 +54,11 @@ struct TexParam {
     u32 color0 : 1;
 };
 
-struct Tex {
+struct SPLTexture {
     int f0;
     u32 texAddr;
     u32 pltAddr;
-    struct TexParam param;
+    struct SPLTextureParam param;
     u16 width;
     u16 height;
 };
@@ -89,9 +93,9 @@ struct TexAnim {
 extern VecFx16 sUpVector;
 extern void (*sRotationFunctions[])(int, int, void *);
 extern void (*sPlaneDrawingFunctions[])(u8, u8);
-extern Node *SPLList_PopFront(List *list);
-extern void SPLList_PushFront(List *list, Node *node);
-extern Node *SPLList_Erase(List *listHead, Node *node);
+extern SPLNode *SPLList_PopFront(SPLList *list);
+extern void SPLList_PushFront(SPLList *list, SPLNode *node);
+extern SPLNode *SPLList_Erase(SPLList *listHead, SPLNode *node);
 extern void SPLRandom_VecFx32(VecFx32 *out);
 extern void SPLRandom_VecFx32_XY(VecFx32 *out);
 extern void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz);
@@ -104,8 +108,8 @@ void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate);
 void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate);
 void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate);
 void SPLAnim_ChildAlpha(struct ParticleAlphaView *ptcl, void *def, int lifeRate);
-void SPLEmitter_EmitParticles(ParticleSystem *sys, List *list);
-void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, List *freelist);
+void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list);
+void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList *freelist);
 void SPLUtil_DrawXYPlane(int tileS, int tileT);
 void SPLUtil_DrawXZPlane(int tileS, int tileT);
 void SPLUtil_RotateXYZ(int sin, int cos, MtxFx43 *mat);
@@ -116,7 +120,7 @@ void SPLDraw_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl);
 void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl);
 void SPLDraw_Polygon(ManagerView *mgr, ParticleElement *ptcl);
 void SPLDraw_Child_Polygon(ManagerView *mgr, ParticleElement *ptcl);
-void SPLUtil_SetTexture(struct Tex *self);
+void SPLUtil_SetTexture(struct SPLTexture *self);
 void SPLUtil_SetTexture_Stub(void *texture);
 void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3);
 void SPLEmitter_Update(void *manager, void *self);
