@@ -91,32 +91,32 @@
 0x0238245C 0x10 fn_0238245C src/OS_alarm.c wram tu=os_alarm
 0x0238246C 0x50 fn_0238246C src/OS_alarm.c wram tu=os_alarm
 0x023824BC 0x9C fn_023824BC src/OS_alarm.c wram tu=os_alarm
-0x02382558 0x10 fn_02382558 src/02382558.c wram
-0x02382568 0x74 fn_02382568 src/02382568.c wram
-0x023825DC 0x8 fn_023825DC src/023825DC.c wram
-0x023825E4 0x140 fn_023825E4 src/023825E4.c wram
-0x02382724 0x88 fn_02382724 src/02382724.c wram
-0x023827AC 0x64 fn_023827AC src/023827AC.c wram
-0x02382810 0x64 fn_02382810 src/02382810.c wram
-0x02382874 0x48 fn_02382874 src/02382874.c wram
-0x023828BC 0xE0 fn_023828BC src/023828BC.c wram
-0x0238299C 0x14 fn_0238299C src/0238299C.c wram
-0x023829B0 0x10 fn_023829B0 src/023829B0.c wram
-0x023829C0 0x4C fn_023829C0 src/023829C0.c wram
-0x02382A0C 0x74 fn_02382A0C src/02382A0C.c wram
-0x02382A80 0x30 fn_02382A80 src/02382A80.c wram
-0x02382AB0 0x14 fn_02382AB0 src/02382AB0.c wram
-0x02382AC4 0x14 fn_02382AC4 src/02382AC4.c wram
-0x02382AD8 0x18 fn_02382AD8 src/02382AD8.c wram
-0x02382AF0 0x14 fn_02382AF0 src/02382AF0.c wram
-0x02382B04 0x18 fn_02382B04 src/02382B04.c wram
-0x02382B1C 0xC fn_02382B1C src/02382B1C.c wram
-0x02382B28 0x10 fn_02382B28 src/02382B28.c wram
+0x02382558 0x10 fn_02382558 src/OS_valarm.c wram tu=os_valarm
+0x02382568 0x74 fn_02382568 src/OS_valarm.c wram tu=os_valarm
+0x023825DC 0x8 fn_023825DC src/OS_valarm.c wram tu=os_valarm
+0x023825E4 0x140 fn_023825E4 src/OS_valarm.c wram tu=os_valarm
+0x02382724 0x88 fn_02382724 src/OS_valarm.c wram tu=os_valarm
+0x023827AC 0x64 fn_023827AC src/OS_valarm.c wram tu=os_valarm
+0x02382810 0x64 fn_02382810 src/OS_valarm.c wram tu=os_valarm
+0x02382874 0x48 fn_02382874 src/OS_valarm.c wram tu=os_valarm
+0x023828BC 0xE0 fn_023828BC src/OS_valarm.c wram tu=os_valarm
+0x0238299C 0x14 fn_0238299C src/OS_valarm.c wram tu=os_valarm
+0x023829B0 0x10 fn_023829B0 src/OS_valarm.c wram tu=os_valarm
+0x023829C0 0x4C fn_023829C0 src/OS_valarm.c wram tu=os_valarm
+0x02382A0C 0x74 fn_02382A0C src/OS_valarm.c wram tu=os_valarm
+0x02382A80 0x30 fn_02382A80 src/OS_valarm.c wram tu=os_valarm
+0x02382AB0 0x14 fn_02382AB0 src/OS_system.c wram tu=os_system
+0x02382AC4 0x14 fn_02382AC4 src/OS_system.c wram tu=os_system
+0x02382AD8 0x18 fn_02382AD8 src/OS_system.c wram tu=os_system
+0x02382AF0 0x14 fn_02382AF0 src/OS_system.c wram tu=os_system
+0x02382B04 0x18 fn_02382B04 src/OS_system.c wram tu=os_system
+0x02382B1C 0xC fn_02382B1C src/OS_system.c wram tu=os_system
+0x02382B28 0x10 fn_02382B28 src/OS_system.c wram tu=os_system
 0x02382B38 0x14 fn_02382B38 src/02382B38.c wram
-0x02382B4C 0x30 fn_02382B4C src/02382B4C.c wram
-0x02382B7C 0x3C fn_02382B7C src/02382B7C.c wram
-0x02382BB8 0x10 fn_02382BB8 src/02382BB8.c wram
-0x02382BC8 0x40 fn_02382BC8 src/02382BC8.c wram
+0x02382B4C 0x30 fn_02382B4C src/OS_reset.c wram tu=os_reset
+0x02382B7C 0x3C fn_02382B7C src/OS_reset.c wram tu=os_reset
+0x02382BB8 0x10 fn_02382BB8 src/OS_reset.c wram tu=os_reset
+0x02382BC8 0x40 fn_02382BC8 src/OS_reset.c wram tu=os_reset
 0x02382C08 0x50 fn_02382C08 src/02382C08.c wram
 0x02382CB4 0x14 fn_02382CB4 src/02382CB4.c wram
 0x02382CC8 0x18 fn_02382CC8 src/02382CC8.c wram
@@ -131,8 +131,8 @@
 0x0238313C 0xD4 fn_0238313C src/PXI_fifo.c wram tu=pxi_fifo
 0x02383210 0x1C fn_02383210 src/02383210.c wram
 0x0238322C 0x20 fn_0238322C src/0238322C.c wram
-0x0238324C 0x40 fn_0238324C src/0238324C.c wram
-0x0238328C 0xA0 fn_0238328C src/0238328C.c wram
+0x0238324C 0x40 fn_0238324C src/PAD_xyButton.c wram tu=pad_xybutton
+0x0238328C 0xA0 fn_0238328C src/PAD_xyButton.c wram tu=pad_xybutton
 0x0238332C 0x38 fn_0238332C src/0238332C.c wram
 0x02383364 0x10 fn_02383364 src/02383364.c wram
 0x02383374 0x48 fn_02383374 src/02383374.c wram
@@ -367,23 +367,23 @@
 0x0238BCA4 0x4C fn_0238BCA4 src/0238BCA4.c wram
 0x0238BCF0 0x6C fn_0238BCF0 src/0238BCF0.c wram
 0x0238BD5C 0x28 fn_0238BD5C src/0238BD5C.c wram
-0x0238BD84 0x48 fn_0238BD84 src/0238BD84.c wram
-0x0238BDCC 0x28 fn_0238BDCC src/0238BDCC.c wram
-0x0238BDF4 0x70 fn_0238BDF4 src/0238BDF4.c wram
-0x0238BE64 0x34 fn_0238BE64 src/0238BE64.c wram
-0x0238BE98 0x48 fn_0238BE98 src/0238BE98.c wram
-0x0238BEE0 0x110 fn_0238BEE0 src/0238BEE0.c wram
-0x0238BFF0 0x58 fn_0238BFF0 src/0238BFF0.c wram
-0x0238C048 0x40 fn_0238C048 src/0238C048.c wram
+0x0238BD84 0x48 fn_0238BD84 src/CTRDG.c wram tu=ctrdg
+0x0238BDCC 0x28 fn_0238BDCC src/CTRDG.c wram tu=ctrdg
+0x0238BDF4 0x70 fn_0238BDF4 src/CTRDG.c wram tu=ctrdg
+0x0238BE64 0x34 fn_0238BE64 src/CTRDG.c wram tu=ctrdg
+0x0238BE98 0x48 fn_0238BE98 src/CTRDG.c wram tu=ctrdg
+0x0238BEE0 0x110 fn_0238BEE0 src/CTRDG.c wram tu=ctrdg
+0x0238BFF0 0x58 fn_0238BFF0 src/CTRDG.c wram tu=ctrdg
+0x0238C048 0x40 fn_0238C048 src/CTRDG.c wram tu=ctrdg
 0x0238C088 0x10 fn_0238C088 src/0238C088.c wram
 0x0238C098 0x10 fn_0238C098 src/0238C098.c wram
 0x0238C0A8 0xC fn_0238C0A8 src/0238C0A8.c wram
-0x0238C0B4 0x114 fn_0238C0B4 src/0238C0B4.c wram
-0x0238C1C8 0xAC fn_0238C1C8 src/0238C1C8.c wram
-0x0238C274 0x2C fn_0238C274 src/0238C274.c wram
-0x0238C2A0 0x38 fn_0238C2A0 src/0238C2A0.c wram
-0x0238C2D8 0xEC fn_0238C2D8 src/0238C2D8.c wram
-0x0238C3C4 0x5C fn_0238C3C4 src/0238C3C4.c wram
+0x0238C0B4 0x114 fn_0238C0B4 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C1C8 0xAC fn_0238C1C8 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C274 0x2C fn_0238C274 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C2A0 0x38 fn_0238C2A0 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C2D8 0xEC fn_0238C2D8 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C3C4 0x5C fn_0238C3C4 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C420 0x38 fn_0238C420 src/NVRAM.c wram tu=nvram
 0x0238C458 0x2C fn_0238C458 src/NVRAM.c wram tu=nvram
 0x0238C484 0x288 fn_0238C484 src/NVRAM.c wram tu=nvram

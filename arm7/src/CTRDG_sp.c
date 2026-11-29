@@ -1,0 +1,154 @@
+/* CTRDG save/flash polling and verification helpers.
+ * mwccarm emits the functions in reverse source order. */
+
+extern int fn_0238BFF0(void);
+extern int fn_0238BEE0(void);
+extern void fn_02380DB0(int);
+extern int fn_02383024(int, int, int);
+extern int dword_3805F1C;
+extern int dword_3805F18;
+extern int dword_38098BC;
+extern int dword_38098C0;
+extern int fn_0238104C(void);
+extern void fn_02381174(int);
+extern void fn_02381040(int);
+extern void fn_023810E4(int);
+extern void fn_0238C098(void);
+extern void fn_02382B38(void);
+extern int dword_38098CC[];
+extern int dword_38098C4;
+extern int fn_023808F8(int);
+extern int fn_02388CD8(int);
+extern void fn_0238BD84(int);
+extern int dword_38098C8;
+extern int fn_0238C048(void);
+extern void fn_02382EF8(void);
+extern int fn_023830C8(int, int);
+
+void fn_0238C0B4(void);
+int fn_0238C1C8(int);
+void fn_0238C274(int, int);
+void fn_0238C2A0(int, int);
+int fn_0238C2D8(void);
+int fn_0238C3C4(void);
+
+/* 0x0238C3C4 */
+int fn_0238C3C4(void) {
+    int *flag = &dword_38098C8;
+    if (*flag != 0)
+        return (int)flag;
+    *flag = 1;
+    fn_0238C048();
+    fn_02382EF8();
+    fn_023830C8(0xD, (int)fn_0238C2A0);
+    fn_0238C2D8();
+    return fn_023830C8(0xD, (int)fn_0238C274);
+}
+
+/* 0x0238C2D8 */
+int fn_0238C2D8(void) {
+    if (dword_38098C4 != 0)
+        return (int)&dword_38098C4;
+    dword_38098C4 = 1;
+    int bit = *(volatile unsigned short *)0x04000300 & 1;
+    if (bit == 0)
+        return bit;
+    int saved = fn_023808F8(0x40000);
+    volatile unsigned short *reg = (volatile unsigned short *)0x04000208;
+    unsigned short old = *reg;
+    *reg = 1;
+    while (dword_38098CC[4] != 1)
+        fn_02388CD8(0x100);
+    unsigned int bits = dword_38098CC[0];
+    unsigned int addr = (bits & 0x01FFFFC0) >> 6;
+    addr <<= 5;
+    addr = (unsigned int)((long long)(addr + 0x2000000) & 0xFFFFFFFFFFFFFFFFLL);
+    addr = (unsigned int)((long long)(addr + 4) & 0xFFFFFFFFFFFFFFFFLL);
+    int got = fn_0238C1C8(addr);
+    unsigned char *byte = (unsigned char *)0x027FFC30;
+    byte = (unsigned char *)(unsigned)((long long)(byte + 5) & 0xFFFFFFFFFFFFFFFFLL);
+    *byte = (*byte & ~1) | ((unsigned char)got & 1);
+    fn_0238BD84(1);
+    (void)*reg;
+    *reg = old;
+    return fn_023808F8(saved);
+}
+
+/* 0x0238C2A0 */
+void fn_0238C2A0(int a1, int a2) {
+    if ((a2 & 0x3F) == 1) {
+        dword_38098CC[0] = a2;
+        dword_38098CC[4] = 1;
+    } else {
+        fn_02382B38();
+    }
+}
+
+/* 0x0238C274 */
+void fn_0238C274(int unused, int flags) {
+    if ((flags & 0x3F) == 2)
+        fn_0238C098();
+    else
+        fn_02382B38();
+}
+
+/* 0x0238C1C8 */
+#pragma opt_propagation off
+int fn_0238C1C8(int a1) {
+    unsigned char *rom = (unsigned char *)0x8000000;
+    unsigned short *b = (unsigned short *)(rom + 4);
+    int v;
+    int ok;
+    ok = 1;
+    v = (unsigned short)fn_0238104C();
+    fn_02381174(v);
+    int i;
+    for (i = 0; i < 0x4E; ++i) {
+        unsigned short m = 0xFFFF;
+        if (i == 0x4C)
+            m ^= 0x84;
+        else if (i == 0x4D)
+            m ^= 3;
+        if ((m & *(unsigned short *)(a1 + 2 * i)) != b[i]) {
+            ok = 0;
+            break;
+        }
+    }
+    fn_02381040(v);
+    fn_023810E4(v);
+    return ok;
+}
+#pragma opt_propagation reset
+
+/* 0x0238C0B4 */
+void fn_0238C0B4(void) {
+    int saved;
+    unsigned int counter;
+
+    saved = dword_3805F1C;
+    if (saved == -1) {
+        dword_3805F1C = *(int *)0x027FFC3C + 10;
+        return;
+    }
+    if (dword_38098BC != 0)
+        return;
+    if (dword_38098C0 != 0)
+        return;
+    counter = *(unsigned int *)0x027FFC3C;
+    if (counter < (unsigned int)saved)
+        return;
+    dword_3805F1C = *(int *)0x027FFC3C + 10;
+    dword_38098C0 = fn_0238BFF0();
+    if (fn_0238BEE0() == 0) {
+        if (dword_3805F18 != 0) {
+            dword_38098BC = 1;
+            return;
+        }
+        dword_38098C0 = 1;
+    }
+    dword_3805F18 = 0;
+    if (dword_38098C0 != 0) {
+        while (fn_02383024(13, 17, 0) != 0)
+            fn_02380DB0(100);
+    }
+}
