@@ -53,13 +53,13 @@
 0x0238155C 0xA4 fn_0238155C src/OS_message.c wram tu=os_message
 0x02381600 0x98 fn_02381600 src/OS_message.c wram tu=os_message
 0x02381698 0x20 fn_02381698 src/OS_message.c wram tu=os_message
-0x023816B8 0x28 fn_023816B8 src/023816B8.c wram
-0x023816E0 0x24 fn_023816E0 src/023816E0.c wram
-0x02381704 0x28 fn_02381704 src/02381704.c wram
-0x0238172C 0x40 fn_0238172C src/0238172C.c wram
-0x0238176C 0x74 fn_0238176C src/0238176C.c wram
-0x023817E0 0x94 fn_023817E0 src/023817E0.c wram
-0x02381874 0x14 fn_02381874 src/02381874.c wram
+0x023816B8 0x28 fn_023816B8 src/OS_mutex.c wram tu=os_mutex
+0x023816E0 0x24 fn_023816E0 src/OS_mutex.c wram tu=os_mutex
+0x02381704 0x28 fn_02381704 src/OS_mutex.c wram tu=os_mutex
+0x0238172C 0x40 fn_0238172C src/OS_mutex.c wram tu=os_mutex
+0x0238176C 0x74 fn_0238176C src/OS_mutex.c wram tu=os_mutex
+0x023817E0 0x94 fn_023817E0 src/OS_mutex.c wram tu=os_mutex
+0x02381874 0x14 fn_02381874 src/OS_mutex.c wram tu=os_mutex
 0x02381888 0x38 fn_02381888 src/02381888.c wram
 0x023818C0 0x14 fn_023818C0 src/023818C0.c wram
 0x023818D4 0x14 fn_023818D4 src/023818D4.c wram
