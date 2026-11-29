@@ -73,6 +73,37 @@ def main():
         hexkeys = {format(storage, "x"), "0x" + format(storage, "x"), format(storage, "08x"), "0x" + format(storage, "08x")}
         if key in hexkeys or key in {symbol.lower(), Path(source).name.lower(), source.lower()}:
             matches.append(row)
+    if len(matches) == 0:
+        # Unenrolled near-miss drafts still carry their exact target in nearmiss/db.jsonl.
+        try:
+            storage = int(args.key, 16)
+        except ValueError:
+            storage = 0
+            for candidate in (HERE / "src").glob("*.c"):
+                if args.key.lower() in {candidate.name.lower(), candidate.stem.lower()}:
+                    storage = int(candidate.stem, 16)
+                    break
+        if storage:
+            symbol = "fn_%08X" % storage
+            source = "src/%08X.c" % storage
+            want = None
+            db = REPO / "nearmiss" / "db.jsonl"
+            if db.is_file():
+                import json
+                for line in db.read_text(errors="ignore").splitlines():
+                    try:
+                        rec = json.loads(line)
+                    except ValueError:
+                        continue
+                    if rec.get("module") == "arm7" and rec.get("name") == symbol:
+                        want = int(rec["size"])
+                        break
+            if want is None:
+                raise SystemExit("no enrolled row or nearmiss size for %r" % args.key)
+            for region, (_off, length, base, _origin) in REGIONS.items():
+                if base <= storage < base + length:
+                    matches.append((storage, want, symbol, source, region))
+                    break
     if len(matches) != 1:
         raise SystemExit("expected one row for %r, got %d" % (args.key, len(matches)))
     storage, size, symbol, source, region = matches[0]
@@ -97,6 +128,11 @@ def main():
         else:
             run([cc, *CFLAGS, "-c", "-o", obj, src], HERE)
         syms = load_syms({symbol})
+        # In the full link these symbols come from the other enrolled objects.
+        # Reconstruct the same absolute destinations for a one-object link.
+        for row_storage, _row_size, row_symbol, _row_source, row_region in rows():
+            if row_symbol != symbol and row_symbol not in syms:
+                syms[row_symbol] = runtime(row_storage, row_region)
         origin = runtime(storage, region)
         lcf = tmp / "one.lcf"
         lcf.write_text("MEMORY {\n    one : ORIGIN = 0x%08X, LENGTH = 0x10000 > one.bin\n}\n\nSECTIONS {\n%s\n\n    .one : {\n        %s(.text)\n    } > one\n}\n" % (
