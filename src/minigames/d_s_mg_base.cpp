@@ -2046,7 +2046,7 @@ void dScMgBase_c::SaveScreenForMenu() {
         MI_CpuFill16((char *)0x5000400, fill, 2);
     }
 
-    Message::func_0201f32c(mSceneKind);
+    Message::OpenMessage(mSceneKind);
 
     gMainScreenLayers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
     gSubScreenLayers = 0x10;

@@ -4015,7 +4015,7 @@ int dScStage_c::Render() {
 
 void func_02032f54();
 void func_02011c24();
-void func_020345b0(int a);
+void OpenMessageVS(int a);
 extern "C" {
 void func_020199a4();
 void func_02019a58();
@@ -4062,7 +4062,7 @@ int dScStage_c::Behavior() {
                         func_02012790(0x123);
                         func_02011c24();
                         func_02030a78();
-                        Message::func_020345b0(0x13);
+                        Message::OpenMessageVS(0x13);
                     }
                     return 1;
                 }

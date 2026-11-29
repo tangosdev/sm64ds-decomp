@@ -348,7 +348,7 @@ int daC_Jugem_c::StateGuideMain()
     mTimer += 1;
     switch (mTimer) {
     case 1:
-        Message::func_0201f32c(2);
+        Message::OpenMessage(2);
         break;
     case 20:
         (p)->func_ov002_020c3f2c();
@@ -357,7 +357,7 @@ int daC_Jugem_c::StateGuideMain()
         data_0209d66c = 1;
         break;
     case 140:
-        Message::func_0201f32c(3);
+        Message::OpenMessage(3);
         break;
     case 238:
         data_0209d66c = 1;
@@ -457,7 +457,7 @@ int daC_Jugem_c::StateArriveMain()
         p->mMuteSleepVoice = 1;
         break;
     case 120:
-        Message::func_0201f32c(1);
+        Message::OpenMessage(1);
         break;
     case 130:
         p->mMuteSleepVoice = 0;

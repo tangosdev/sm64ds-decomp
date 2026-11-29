@@ -4662,7 +4662,7 @@ void KuppaScript::Process() {
                     if (first == 0xd && SaveData::IsCharacterUnlocked(1) == 0 &&
                         SaveData::IsCharacterUnlocked(2) == 0)
                         first = 0x16;
-                    Message::func_0201f32c(first);
+                    Message::OpenMessage(first);
                 } else if (last == frame) {
                     data_0209d66c = 1;
                 }
