@@ -497,30 +497,31 @@
 0x0239045C 0x64 fn_0239045C src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x023904C0 0x58 fn_023904C0 src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x02390518 0xB4 fn_02390518 src/wmsp_wl_command.c main tu=wmsp_wl_command
-0x023905CC 0x38 fn_023905CC src/023905CC.c main
-0x02390604 0x1DC fn_02390604 src/02390604.c main
-0x023907E0 0x3C fn_023907E0 src/023907E0.c main
-0x0239081C 0xA4 fn_0239081C src/0239081C.c main
-0x023908C0 0x3C fn_023908C0 src/023908C0.c main
-0x023908FC 0xB8 fn_023908FC src/023908FC.c main
-0x023909B4 0x44 fn_023909B4 src/023909B4.c main
-0x023909F8 0x230 fn_023909F8 src/023909F8.c main
-0x02390C28 0x3C fn_02390C28 src/02390C28.c main
-0x02390C64 0x138 fn_02390C64 src/02390C64.c main
-0x02390D9C 0x3C fn_02390D9C src/02390D9C.c main
-0x02390DD8 0x318 fn_02390DD8 src/02390DD8.c main
-0x023910F0 0x3C fn_023910F0 src/023910F0.c main
-0x0239112C 0x98 fn_0239112C src/0239112C.c main
-0x023911C4 0x3C fn_023911C4 src/023911C4.c main
-0x02391200 0x45C fn_02391200 src/02391200.c main
-0x0239165C 0x3C fn_0239165C src/0239165C.c main
-0x02391698 0x310 fn_02391698 src/02391698.c main
-0x023919A8 0x58 fn_023919A8 src/023919A8.c main
-0x02391A00 0x1B8 fn_02391A00 src/02391A00.c main
-0x02391BB8 0xE0 fn_02391BB8 src/02391BB8.c main
-0x02391C98 0x74 fn_02391C98 src/02391C98.c main
-0x02391D0C 0x84 fn_02391D0C src/02391D0C.c main
-0x02391D90 0x104 fn_02391D90 src/02391D90.c main
+0x023905CC 0x38 fn_023905CC src/req_Reset.c main tu=req_reset
+0x02390604 0x1DC fn_02390604 src/req_Reset.c main tu=req_reset
+0x023907E0 0x3C fn_023907E0 src/req_End.c main tu=req_end
+0x0239081C 0xA4 fn_0239081C src/req_End.c main tu=req_end
+0x023908C0 0x3C fn_023908C0 src/req_SetParentParam.c main tu=req_set_parent_param
+0x023908FC 0xB8 fn_023908FC src/req_SetParentParam.c main tu=req_set_parent_param
+0x023909B4 0x44 fn_023909B4 src/req_StartParent.c main tu=req_start_parent
+0x023909F8 0x230 fn_023909F8 src/req_StartParent.c main tu=req_start_parent
+0x02390C28 0x3C fn_02390C28 src/req_EndParent.c main tu=req_end_parent
+0x02390C64 0x138 fn_02390C64 src/req_EndParent.c main tu=req_end_parent
+0x02390D9C 0x3C fn_02390D9C src/req_StartScan.c main tu=req_start_scan
+0x02390DD8 0x318 fn_02390DD8 src/req_StartScan.c main tu=req_start_scan
+0x023910F0 0x3C fn_023910F0 src/req_EndScan.c main tu=req_end_scan
+0x0239112C 0x98 fn_0239112C src/req_EndScan.c main tu=req_end_scan
+0x023911C4 0x3C fn_023911C4 src/req_StartConnect.c main tu=req_start_connect
+0x02391200 0x45C fn_02391200 src/req_StartConnect.c main tu=req_start_connect
+0x0239165C 0x3C fn_0239165C src/req_Disconnect.c main tu=req_disconnect
+0x02391698 0x310 fn_02391698 src/req_Disconnect.c main tu=req_disconnect
+0x023919A8 0x58 fn_023919A8 src/req_Disconnect.c main tu=req_disconnect
+0x02391A00 0x1B8 fn_02391A00 src/req_StartMP.c main tu=req_start_mp
+0x02391BB8 0xE0 fn_02391BB8 src/req_SetMPData.c main tu=req_set_mp_data
+0x02391C98 0x74 fn_02391C98 src/req_EndMP.c main tu=req_end_mp
+0x02391D0C 0x84 fn_02391D0C src/req_StartDCF.c main tu=req_start_dcf
+0x02391D90 0x104 fn_02391D90 src/req_SetDCFData.c main tu=req_set_dcf_data
+0x02391E94 0x2C fn_02391E94 src/req_EndDCF.c main tu=req_end_dcf
 0x02391EC0 0x94 fn_02391EC0 src/02391EC0.c main
 0x02391F54 0x104 fn_02391F54 src/02391F54.c main
 0x02392058 0x3C fn_02392058 src/02392058.c main
