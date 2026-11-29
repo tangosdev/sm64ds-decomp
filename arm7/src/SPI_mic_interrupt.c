@@ -1,5 +1,11 @@
-/* Microphone interrupt handler. Original hand-written assembly: it uses CPSR/SPSR and banked IRQ stack registers, which C cannot express.
- * storage 0x0238BB20 runtime 0x038039B8 size 0x184 wram ARM. */
+/* ARM7 microphone multiple-interrupt support. */
+
+extern int fn_02382AC4(void);
+extern void *fn_02382AD8(int a1);
+extern int dword_38098A8[];
+extern int unk_3805DF4[];
+
+void fn_0238BB20(void);
 
 asm void fn_0238BB20(void) {
     mov ip, #0x4000000
@@ -95,4 +101,39 @@ L_03803A94:
     addeq lr, pc, #0
     bxeq r0
     ldmia sp!, {pc}
+}
+
+unsigned fn_0238BD5C(unsigned result, int a2) {
+    int v2 = 0;
+    do {
+        if ((result & 1) != 0)
+            unk_3805DF4[v2] = a2;
+        result >>= 1;
+        ++v2;
+    } while (v2 < 25);
+    return result;
+}
+
+void *fn_0238BCF0(void) {
+    int v0 = *(int *)0x0380FFFC;
+    if (v0 != 0x038039B8) {
+        int *v2 = dword_38098A8;
+        *v2 = 0;
+        v2[1] = 0x0380FE80;
+        v2[2] = 64;
+        v2[3] = v0;
+        int v3 = fn_02382AC4();
+        *(int *)0x0380FFFC = 0x038039B8;
+        return fn_02382AD8(v3);
+    }
+    return (void *)0x038039B8;
+}
+
+void *fn_0238BCA4(void) {
+    if (*(void **)0x0380FFFC == (void *)0x038039B8) {
+        int v1 = fn_02382AC4();
+        *(int *)0x0380FFFC = dword_38098A8[3];
+        return fn_02382AD8(v1);
+    }
+    return (void *)0x038039B8;
 }

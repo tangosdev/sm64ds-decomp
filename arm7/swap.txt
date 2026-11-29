@@ -375,10 +375,10 @@
 0x0238B8C0 0x40 fn_0238B8C0 src/SPI_mic.c wram tu=spi_mic
 0x0238B900 0x110 fn_0238B900 src/SPI_mic.c wram tu=spi_mic
 0x0238BA10 0x110 fn_0238BA10 src/SPI_mic.c wram tu=spi_mic
-0x0238BB20 0x184 fn_0238BB20 src/0238BB20.c wram
-0x0238BCA4 0x4C fn_0238BCA4 src/0238BCA4.c wram
-0x0238BCF0 0x6C fn_0238BCF0 src/0238BCF0.c wram
-0x0238BD5C 0x28 fn_0238BD5C src/0238BD5C.c wram
+0x0238BB20 0x184 fn_0238BB20 src/SPI_mic_interrupt.c wram tu=spi_mic_interrupt
+0x0238BCA4 0x4C fn_0238BCA4 src/SPI_mic_interrupt.c wram tu=spi_mic_interrupt
+0x0238BCF0 0x6C fn_0238BCF0 src/SPI_mic_interrupt.c wram tu=spi_mic_interrupt
+0x0238BD5C 0x28 fn_0238BD5C src/SPI_mic_interrupt.c wram tu=spi_mic_interrupt
 0x0238BD84 0x48 fn_0238BD84 src/CTRDG.c wram tu=ctrdg
 0x0238BDCC 0x28 fn_0238BDCC src/CTRDG.c wram tu=ctrdg
 0x0238BDF4 0x70 fn_0238BDF4 src/CTRDG.c wram tu=ctrdg
