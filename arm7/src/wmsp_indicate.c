@@ -11,11 +11,11 @@ extern int fn_0238E500(void *);
 extern void *fn_0238DE4C(void);
 extern int fn_0238DEF4(void *);
 extern void fn_0238DEA8(void);
-extern void fn_0238E810(int);
+extern int fn_0238E810(unsigned char *);
 
 extern int fn_02381600(void *, void *, int);
 extern void *fn_02381C7C(int, int, int);
-extern void fn_02381C08(int, int, int);
+extern void fn_02381C08(int, int, void *);
 extern void fn_02381C5C(void *, void *, int);
 extern int fn_02381D00(void *, void *, int);
 extern void fn_0238219C(void *);
@@ -42,25 +42,25 @@ extern int unk_27D80C8[];
 extern volatile unsigned short half_48080F8;
 extern volatile unsigned short half_48080FA;
 
-int fn_0238E844();
-void fn_0238E9C8();
-int fn_0238EB0C();
-int fn_0238EB40();
-void fn_0238EB74();
-void fn_0238EC40();
-void fn_0238ED04();
-void fn_0238EFCC();
-void fn_0238F050();
-int fn_0238F2F8();
-void fn_0238F388();
-int fn_0238F5F8();
-void fn_0238F62C();
-int fn_0238F740();
-void fn_0238F774();
-int fn_0238F778();
-void fn_0238F7B4();
-void fn_0238F93C();
-void fn_0238F9B8();
+int fn_0238E844(unsigned char *);
+void fn_0238E9C8(unsigned char *);
+int fn_0238EB0C(unsigned char *);
+int fn_0238EB40(unsigned char *);
+void fn_0238EB74(unsigned char *);
+void fn_0238EC40(unsigned char *);
+void fn_0238ED04(unsigned char *);
+void fn_0238EFCC(void);
+void fn_0238F050(unsigned char *);
+int fn_0238F2F8(unsigned char *, int, int);
+void fn_0238F388(unsigned char *);
+int fn_0238F5F8(unsigned char *);
+void fn_0238F62C(unsigned char *);
+int fn_0238F740(unsigned char *);
+void fn_0238F774(unsigned char *);
+int fn_0238F778(unsigned char *);
+void fn_0238F7B4(unsigned char *);
+void fn_0238F93C(void);
+void fn_0238F9B8(void);
 
 void fn_0238F9B8(void) {
 }
@@ -82,13 +82,13 @@ void fn_0238F93C(void) {
         lo = (unsigned short)(v0 & 0xFF);
         hi = (unsigned short)(v0 & 0xFF00);
         if ((hi == 0 || hi == 0x100) && (lo & 0x80) != 0)
-            fn_0238F7B4((int)v1);
+            fn_0238F7B4((unsigned char *)v1);
         else
             fn_02381D00(r7, v1, 1);
     }
 }
 
-void fn_0238F7B4(int a1) {
+void fn_0238F7B4(unsigned char *a1) {
     int *base;
     int *pb;
     int v2;
@@ -147,17 +147,17 @@ void fn_0238F7B4(int a1) {
     fn_0238F778(a1);
 }
 
-int fn_0238F778(int a1) {
+int fn_0238F778(unsigned char *a1) {
     int *base = fn_0238E688();
     int saved = fn_02382AC4();
     fn_02381C08(*(int *)((char *)base + 0x1608), *(int *)((char *)base + 0x160C), a1);
     return fn_02382AD8(saved);
 }
 
-void fn_0238F774(void) {
+void fn_0238F774(unsigned char *a1) {
 }
 
-int fn_0238F740(void) {
+int fn_0238F740(unsigned char *a1) {
     short *msg = fn_0238DE4C();
     msg[0] = 8;
     msg[1] = 0;
@@ -165,7 +165,7 @@ int fn_0238F740(void) {
     return fn_0238DEF4(msg);
 }
 
-void fn_0238F62C(int a1) {
+void fn_0238F62C(unsigned char *a1) {
     int *v2;
     char *a60;
     int v3;
@@ -205,7 +205,7 @@ void fn_0238F62C(int a1) {
     }
 }
 
-int fn_0238F5F8(void) {
+int fn_0238F5F8(unsigned char *a1) {
     short *msg = fn_0238DE4C();
     msg[0] = 12;
     msg[1] = 0;
@@ -213,7 +213,7 @@ int fn_0238F5F8(void) {
     return fn_0238DEF4(msg);
 }
 
-void fn_0238F388(int a1) {
+void fn_0238F388(unsigned char *a1) {
     unsigned int v6;
     int v2;
     unsigned short *v4;
@@ -298,7 +298,7 @@ void fn_0238F388(int a1) {
     }
 }
 
-int fn_0238F2F8(int a1, int a2, int a3) {
+int fn_0238F2F8(unsigned char *a1, int a2, int a3) {
     int i;
     unsigned int v5;
     unsigned int result;
@@ -439,8 +439,8 @@ void fn_0238EFCC(void) {
     fn_0238DEF4(msg);
 }
 
-void fn_0238ED04(char *a1) {
-    char *sb;
+void fn_0238ED04(unsigned char *a1) {
+    unsigned char *sb;
     unsigned char *s;
     int flag;
     int t;
@@ -493,7 +493,7 @@ void fn_0238ED04(char *a1) {
         *(unsigned short *)(s + 0x8E) = 0;
         t = fn_02393128(flag, (unsigned short)(ok != 0));
     }
-    a1 = (char *)fn_0238DE4C();
+    a1 = (unsigned char *)fn_0238DE4C();
     ((short *)a1)[0] = 0xE;
     if (r5 == 0)
         ((short *)a1)[1] = 0xD;
@@ -518,7 +518,7 @@ void fn_0238ED04(char *a1) {
     if (r5 == 0)
         return;
     if (t == 1 || *(unsigned short *)(s + 0x38) == 0) {
-        a1 = (char *)fn_0238E688();
+        a1 = (unsigned char *)fn_0238E688();
         unk_27D80AC[0] = 0x26;
         *(unsigned short *)(s + 0x38) = 0;
         *(unsigned short *)(s + 0x3A) = 0;
@@ -527,7 +527,7 @@ void fn_0238ED04(char *a1) {
             return;
         if (*(int *)(a1 + 0x1610) == 0)
             return;
-        a1 = (char *)fn_0238DE4C();
+        a1 = (unsigned char *)fn_0238DE4C();
         ((short *)a1)[0] = 0x80;
         ((short *)a1)[1] = 8;
         ((short *)a1)[2] = 0x16;
@@ -565,7 +565,7 @@ void fn_0238EC40(unsigned char *a1) {
     }
 }
 
-void fn_0238EB74(void) {
+void fn_0238EB74(unsigned char *a1) {
     int *o = fn_0238E688();
     unsigned short **pp = *(unsigned short ***)((char *)o + 0x1610);
     int v;
@@ -590,7 +590,7 @@ void fn_0238EB74(void) {
     }
 }
 
-int fn_0238EB40(void) {
+int fn_0238EB40(unsigned char *a1) {
     short *msg = fn_0238DE4C();
     msg[0] = 128;
     msg[1] = 0;
@@ -598,7 +598,7 @@ int fn_0238EB40(void) {
     return fn_0238DEF4(msg);
 }
 
-int fn_0238EB0C(void) {
+int fn_0238EB0C(unsigned char *a1) {
     short *msg = fn_0238DE4C();
     msg[0] = 128;
     msg[1] = 0;
@@ -642,7 +642,7 @@ void fn_0238E9C8(unsigned char *a1) {
     }
 }
 
-int fn_0238E844(int a1) {
+int fn_0238E844(unsigned char *a1) {
     unsigned short *v2;
     unsigned short buf[6];
     int v4;
