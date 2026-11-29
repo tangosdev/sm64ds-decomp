@@ -726,32 +726,37 @@
 0x0239AE84 0x90 SendMessageToWmDirect src/wl_cmd_if.c main tu=wl_cmd_if
 0x0239AF14 0x8 CMD_ReservedReqCmd src/wl_cmd_if.c main tu=wl_cmd_if
 0x0239AF1C 0x308 RequestCmdTask src/wl_cmd_if.c main tu=wl_cmd_if
-0x0239B224 0x38 fn_0239B224 src/0239B224.c main
-0x0239B25C 0x148 fn_0239B25C src/0239B25C.c main
-0x0239B3A4 0x68 fn_0239B3A4 src/0239B3A4.c main
-0x0239B40C 0x7C fn_0239B40C src/0239B40C.c main
-0x0239B488 0x7C fn_0239B488 src/0239B488.c main
-0x0239B504 0xF0 fn_0239B504 src/0239B504.c main
-0x0239B5F4 0xFC fn_0239B5F4 src/0239B5F4.c main
-0x0239B6F0 0x7C fn_0239B6F0 src/0239B6F0.c main
-0x0239B76C 0x7C fn_0239B76C src/0239B76C.c main
-0x0239B7E8 0x64 fn_0239B7E8 src/0239B7E8.c main
-0x0239B89C 0x2C8 fn_0239B89C src/0239B89C.c main
-0x0239BB64 0x4 fn_0239BB64 src/0239BB64.c main
-0x0239BB68 0x3C fn_0239BB68 src/0239BB68.c main
-0x0239BBA4 0xC0 fn_0239BBA4 src/0239BBA4.c main
-0x0239BCA0 0xE0 fn_0239BCA0 src/0239BCA0.c main
-0x0239BDBC 0xA0 fn_0239BDBC src/0239BDBC.c main
-0x0239BEC0 0x20C fn_0239BEC0 src/0239BEC0.c main
-0x0239C0CC 0x110 fn_0239C0CC src/0239C0CC.c main
-0x0239C1DC 0x1C8 fn_0239C1DC src/0239C1DC.c main
-0x0239C3A4 0x100 fn_0239C3A4 src/0239C3A4.c main
-0x0239C4A4 0xE8 fn_0239C4A4 src/0239C4A4.c main
-0x0239C58C 0xF4 fn_0239C58C src/0239C58C.c main
-0x0239C680 0x1D8 fn_0239C680 src/0239C680.c main
-0x0239C858 0x17C fn_0239C858 src/0239C858.c main
-0x0239C9D4 0xC4 fn_0239C9D4 src/0239C9D4.c main
-0x0239CA98 0x40 fn_0239CA98 src/0239CA98.c main
+0x0239B224 0x38 InitializeMLME src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B25C 0x148 MLME_IssueBeaconRecvIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B3A4 0x68 MLME_IssueBeaconSendIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B40C 0x7C MLME_IssueBeaconLostIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B488 0x7C MLME_IssueDisAssIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B504 0xF0 MLME_IssueReAssIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B5F4 0xFC MLME_IssueAssIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B6F0 0x7C MLME_IssueDeAuthIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B76C 0x7C MLME_IssueAuthIndication src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B7E8 0x64 IssueMlmeConfirm src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B84C 0x24 MLME_BeaconLostTask src/wl_mlme_ind.c main tu=wl_mlme_ind
+0x0239B870 0x2C MLME_MeasChanTimeOut src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239B89C 0x2C8 MLME_MeasChannelTask src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BB64 0x4 MLME_ReAssTask src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BB68 0x3C MLME_AssTimeOut src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BBA4 0xC0 MLME_AssTask src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BC64 0x3C MLME_AuthTimeOut src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BCA0 0xE0 MLME_AuthTask src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BD80 0x3C MLME_JoinTimeOut src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BDBC 0xA0 MLME_JoinTask src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BE5C 0x64 MLME_ScanTimeOut src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239BEC0 0x20C MLME_ScanTask src/wl_mlme_task.c main tu=wl_mlme_task
+0x0239C0CC 0x110 MLME_MeasChanReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C1DC 0x1C8 MLME_StartReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C3A4 0x100 MLME_AssReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C4A4 0xE8 MLME_DeAuthReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C58C 0xF4 MLME_AuthReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C680 0x1D8 MLME_JoinReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C858 0x17C MLME_ScanReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239C9D4 0xC4 MLME_PwrMgtReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
+0x0239CA98 0x40 MLME_ResetReqCmd src/wl_mlme_cmd.c main tu=wl_mlme_cmd
 0x0239CAD8 0x28 PARAMGET_WepModeReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
 0x0239CB00 0x28 PARAMGET_ModeReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
 0x0239CB28 0x38 PARAMGET_EnableChannelReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
