@@ -27,7 +27,7 @@ extern void fn_02394FC4(int);
 extern void fn_02394D84(int, int, int);
 extern void fn_02394DF8(int, int);
 extern void fn_0239477C(int, int);
-extern void fn_023A2F48(unsigned short *);
+extern void RxBeaconFrame(void *);
 extern void fn_023A3848(unsigned short *);
 extern int fn_023A3A3C(unsigned short *);
 extern int fn_023A3714(unsigned short *);
@@ -294,7 +294,7 @@ void fn_02399C24(void) {
                     break;
                 case 1:
                     if (pFrm->Dot11Header.FrameCtrl.Data == 0x80)
-                        fn_023A2F48((unsigned short *)pFrm);
+                        RxBeaconFrame(pFrm);
                     break;
                 case 0:
                     if ((pFrm->Dot11Header.FrameCtrl.Data & 0xF) == 0) {

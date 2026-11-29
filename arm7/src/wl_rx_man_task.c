@@ -17,7 +17,7 @@ extern void fn_0239A8F8(int a1, int a2);
 extern void RxAssReqFrame(unsigned short *p);
 extern int RxReAssReqFrame(unsigned short *p);
 extern int RxProbeReqFrame(unsigned short *p);
-extern void fn_023A2F48(unsigned short *p);
+extern void RxBeaconFrame(void *);
 extern int RxDisAssFrame(unsigned short *p);
 extern void RxAssResFrame(unsigned short *p);
 extern void RxReAssResFrame(unsigned short *p);
@@ -673,7 +673,7 @@ void RxManCtrlTask(void) {
                                         idx * 0x1C + 0x14) = p5[11];
                     switch (pk->nib) {
                     case 8:
-                        fn_023A2F48(p7);
+                        RxBeaconFrame(p7);
                         break;
                     case 0:
                         RxAssReqFrame(p7);
@@ -711,7 +711,7 @@ void RxManCtrlTask(void) {
                 if (pk->kind == 0) {
                     switch (pk->nib) {
                     case 8:
-                        fn_023A2F48(p7);
+                        RxBeaconFrame(p7);
                         break;
                     case 1:
                         RxAssResFrame(p7);

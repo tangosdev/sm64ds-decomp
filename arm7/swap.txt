@@ -844,6 +844,7 @@
 0x023A2AD4 0x19C RxAssResFrame src/wl_rx_man.c main tu=wl_rx_man
 0x023A2C70 0x1C0 RxAssReqFrame src/wl_rx_man.c main tu=wl_rx_man
 0x023A2E30 0x118 RxDisAssFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A2F48 0x7CC RxBeaconFrame src/wl_rx_beacon.c main
 0x023A3714 0x134 RxMpAckFrame src/wl_rx_data.c main tu=wl_rx_data
 0x023A3848 0x1F4 RxKeyDataFrame src/wl_rx_data.c main tu=wl_rx_data
 0x023A3A3C 0x270 RxMpFrame src/wl_rx_data.c main tu=wl_rx_data
