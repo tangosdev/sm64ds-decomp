@@ -45323,7 +45323,7 @@
     },
     "ov102:0x0214ad14": {
       "author": "tangosdev",
-      "name": "_ZN7daBmb_c19func_ov102_0214ad14Ev"
+      "name": "_ZN7daBmb_c18ChaseClosestPlayerEv"
     },
     "ov102:0x0214ad40": {
       "author": "tangosdev",
@@ -45335,11 +45335,11 @@
     },
     "ov102:0x0214ae1c": {
       "author": "tangosdev",
-      "name": "_ZN7daBmb_c19func_ov102_0214ae1cEv"
+      "name": "_ZN7daBmb_c7ExplodeEv"
     },
     "ov102:0x0214b03c": {
       "author": "tangosdev",
-      "name": "_ZN7daBmb_c19func_ov102_0214b03cEv"
+      "name": "_ZN7daBmb_c11UpdateStateEv"
     },
     "ov102:0x0214b128": {
       "author": "tangosdev",
@@ -45351,7 +45351,7 @@
     },
     "ov102:0x0214b384": {
       "author": "ruspecial",
-      "name": "_ZN7daBmb_c19func_ov102_0214b384Ej"
+      "name": "_ZN7daBmb_c9LightFuseEj"
     },
     "ov102:0x0214b3b8": {
       "author": "tangosdev",
@@ -45371,7 +45371,7 @@
     },
     "ov102:0x0214b988": {
       "author": "tangosdev",
-      "name": "_ZN7daBmb_c19func_ov102_0214b988Ev"
+      "name": "_ZN7daBmb_c12NoticePlayerEv"
     },
     "ov102:0x0214ba30": {
       "author": "tangosdev",
@@ -45379,7 +45379,7 @@
     },
     "ov102:0x0214baa0": {
       "author": "aitddlabs",
-      "name": "_ZN7daBmb_c19func_ov102_0214baa0Ev"
+      "name": "_ZN7daBmb_c12BeginRespawnEv"
     },
     "ov102:0x0214bbd8": {
       "author": "tangosdev",
@@ -45407,7 +45407,7 @@
     },
     "ov102:0x0214beb4": {
       "author": "tangosdev",
-      "name": "_ZN7daBmb_c19func_ov102_0214beb4Ev"
+      "name": "_ZN7daBmb_c9BeginTurnEv"
     },
     "ov102:0x0214bf64": {
       "author": "tangosdev",

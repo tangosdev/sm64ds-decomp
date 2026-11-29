@@ -68,14 +68,14 @@
       "ordinal": 3
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ab1cEv",
+      "symbol": "_ZN7daBmb_c18UpdateEatenByYoshiEv",
       "address": "0x0214ab1c",
       "size": "0x000001f8",
       "legacy_source": "src/func_ov102_0214ab1c.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ad14Ev",
+      "symbol": "_ZN7daBmb_c18ChaseClosestPlayerEv",
       "address": "0x0214ad14",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov102_0214ad14.c",
@@ -96,21 +96,21 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ae1cEv",
+      "symbol": "_ZN7daBmb_c7ExplodeEv",
       "address": "0x0214ae1c",
       "size": "0x00000220",
       "legacy_source": "src/func_ov102_0214ae1c.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b03cEv",
+      "symbol": "_ZN7daBmb_c11UpdateStateEv",
       "address": "0x0214b03c",
       "size": "0x000000ec",
       "legacy_source": "src/func_ov102_0214b03c.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b128Ev",
+      "symbol": "_ZN7daBmb_c17CheckInteractionsEv",
       "address": "0x0214b128",
       "size": "0x00000120",
       "legacy_source": "src/func_ov102_0214b128.cpp",
@@ -124,7 +124,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b384Ej",
+      "symbol": "_ZN7daBmb_c9LightFuseEj",
       "address": "0x0214b384",
       "size": "0x00000034",
       "legacy_source": "src/func_ov102_0214b384.c",
@@ -159,7 +159,7 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b988Ev",
+      "symbol": "_ZN7daBmb_c12NoticePlayerEv",
       "address": "0x0214b988",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov102_0214b988.cpp",
@@ -173,7 +173,7 @@
       "ordinal": 18
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214baa0Ev",
+      "symbol": "_ZN7daBmb_c12BeginRespawnEv",
       "address": "0x0214baa0",
       "size": "0x00000138",
       "legacy_source": "src/func_ov102_0214baa0.c",
@@ -222,7 +222,7 @@
       "ordinal": 25
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214beb4Ev",
+      "symbol": "_ZN7daBmb_c9BeginTurnEv",
       "address": "0x0214beb4",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov102_0214beb4.c",
@@ -236,7 +236,7 @@
       "ordinal": 27
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214c0b8Ev",
+      "symbol": "_ZN7daBmb_c9BeginWalkEv",
       "address": "0x0214c0b8",
       "size": "0x00000074",
       "legacy_source": "src/func_ov102_0214c0b8.c",
@@ -1290,7 +1290,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "UpdateAttachedPose, func_ov102_0214b988 and daBmb_c::InitResources hold Vector3 locals, and types.h gives Vector3 an inline destructor, so the compiler emits its own copy of the four-byte bx lr body. The ROM homes it in arm9; this copy is a duplicate and is discarded by text-only isolation."
+      "reason": "UpdateAttachedPose, NoticePlayer and daBmb_c::InitResources hold Vector3 locals, and types.h gives Vector3 an inline destructor, so the compiler emits its own copy of the four-byte bx lr body. The ROM homes it in arm9; this copy is a duplicate and is discarded by text-only isolation."
     },
     {
       "symbol": "_ZTI7fBase_c",
