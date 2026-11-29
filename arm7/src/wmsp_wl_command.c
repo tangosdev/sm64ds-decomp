@@ -11,7 +11,42 @@ extern unsigned short *fn_0238DE4C(void);
 extern int fn_0238DEF4(unsigned short *msg);
 extern unsigned short *fn_0238FA3C(unsigned short *a1, unsigned short a2, unsigned short a3);
 
-#pragma scheduling off
+void fn_02390518(int *a1);
+unsigned short *fn_023904C0(unsigned short *a1, unsigned short a2);
+unsigned short *fn_0239045C(unsigned short *a1, unsigned short a2, unsigned short a3, unsigned short a4);
+unsigned short *fn_023903A0(unsigned short *a1, unsigned a2, void *a3, unsigned short a4,
+                            void *a5, unsigned short a6, void *a7, unsigned short a8);
+unsigned short *fn_0239031C(unsigned short *a1, unsigned short a2, void *src);
+unsigned short *fn_02390298(unsigned short *a1, void *src, unsigned short a3, unsigned short a4);
+unsigned short *fn_02390214(unsigned short *a1, void *src, unsigned short a3);
+unsigned short *fn_02390194(unsigned short *a1, void *a2, short a3, short a4);
+unsigned short *fn_023900C0(unsigned short *a1, short a2, void *a3, short a4,
+                            unsigned short a5, unsigned short a6, unsigned short a7,
+                            unsigned short a8, unsigned short a9, void *a10);
+unsigned short *fn_02390034(unsigned short *a1, short a2, short a3, short a4, void *a5);
+unsigned short *fn_0238FF7C(unsigned short *a1, short *a2);
+unsigned short *fn_0238FF10(unsigned short *a1, short a2, short a3, int a4);
+unsigned short *fn_0238FE74(unsigned short *a1, short a2, short a3, short a4,
+                            unsigned short a5, unsigned short a6, unsigned short a7,
+                            unsigned short a8, unsigned short a9, int a10);
+unsigned short *fn_0238FE18(unsigned short *a1);
+unsigned short *fn_0238FDBC(unsigned short *a1, short a2);
+unsigned short *fn_0238FD50(unsigned short *a1, short a2, short a3, short a4);
+unsigned short *fn_0238FCF0(unsigned short *a1, short a2);
+unsigned short *fn_0238FC90(unsigned short *a1, short a2);
+unsigned short *fn_0238FBFC(unsigned short *a1, short a2, void *a3);
+unsigned short *fn_0238FBE4(void *a1);
+unsigned short *fn_0238FBCC(void *a1);
+unsigned short *fn_0238FBB8(void *a1);
+unsigned short *fn_0238FBA0(void *a1);
+unsigned short *fn_0238FB88(void *a1);
+unsigned short *fn_0238FB70(void *a1);
+unsigned short *fn_0238FB5C(void *a1);
+unsigned short *fn_0238FB44(void *a1);
+unsigned short *fn_0238FB2C(void *a1);
+unsigned short *fn_0238FB14(void *a1);
+unsigned short *fn_0238FB00(void *a1);
+
 #pragma opt_propagation off
 
 void fn_02390518(int *a1) {
