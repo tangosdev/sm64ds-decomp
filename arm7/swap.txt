@@ -283,11 +283,17 @@
 0x02387E08 0xF8 fn_02387E08 src/CARD_rom.c wram tu=card_rom
 0x02387F00 0xA0 fn_02387F00 src/CARD_rom.c wram tu=card_rom
 0x02387FA0 0xA4 fn_02387FA0 src/CARD_rom.c wram tu=card_rom
-0x023880E8 0x1C fn_023880E8 src/023880E8.c wram
-0x02388104 0x14 fn_02388104 src/02388104.c wram
-0x02388118 0x4 fn_02388118 src/02388118.c wram
-0x0238811C 0x4 fn_0238811C src/0238811C.c wram
-0x02388120 0x10 fn_02388120 src/02388120.c wram
+0x02388044 0x14 fn_02388044 src/CARD_request.c wram tu=card_request
+0x02388058 0x1C fn_02388058 src/CARD_request.c wram tu=card_request
+0x02388074 0x1C fn_02388074 src/CARD_request.c wram tu=card_request
+0x02388090 0x1C fn_02388090 src/CARD_request.c wram tu=card_request
+0x023880AC 0x1C fn_023880AC src/CARD_request.c wram tu=card_request
+0x023880C8 0x20 fn_023880C8 src/CARD_request.c wram tu=card_request
+0x023880E8 0x1C fn_023880E8 src/CARD_request.c wram tu=card_request
+0x02388104 0x14 fn_02388104 src/CARD_request.c wram tu=card_request
+0x02388118 0x4 fn_02388118 src/CARD_request.c wram tu=card_request
+0x0238811C 0x4 fn_0238811C src/CARD_request.c wram tu=card_request
+0x02388120 0x10 fn_02388120 src/CARD_request.c wram tu=card_request
 0x02388130 0x7C pack_02388130 src/02388130.s wram
 0x023881AC 0x70 fn_023881AC src/SPI_main.c wram tu=spi_main
 0x0238821C 0x6C fn_0238821C src/SPI_main.c wram tu=spi_main
