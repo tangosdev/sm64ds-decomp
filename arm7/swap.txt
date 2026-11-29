@@ -320,13 +320,13 @@
 0x02389D50 0x10 fn_02389D50 src/02389D50.c wram
 0x02389D60 0x24 fn_02389D60 src/02389D60.c wram
 0x02389D84 0x128 fn_02389D84 src/02389D84.c wram
-0x02389EAC 0x70 fn_02389EAC src/02389EAC.c wram
-0x02389F1C 0x14 fn_02389F1C src/02389F1C.c wram
-0x02389F30 0xFC fn_02389F30 src/02389F30.c wram
-0x0238A02C 0x4B4 fn_0238A02C src/0238A02C.c wram
-0x0238A4E0 0x2C fn_0238A4E0 src/0238A4E0.c wram
-0x0238A50C 0x13C fn_0238A50C src/0238A50C.c wram
-0x0238A648 0x134 fn_0238A648 src/0238A648.c wram
+0x02389EAC 0x70 fn_02389EAC src/RTC_external.c wram tu=rtc_external
+0x02389F1C 0x14 fn_02389F1C src/RTC_external.c wram tu=rtc_external
+0x02389F30 0xFC fn_02389F30 src/RTC_external.c wram tu=rtc_external
+0x0238A02C 0x4B4 fn_0238A02C src/RTC_external.c wram tu=rtc_external
+0x0238A4E0 0x2C fn_0238A4E0 src/RTC_external.c wram tu=rtc_external
+0x0238A50C 0x13C fn_0238A50C src/RTC_external.c wram tu=rtc_external
+0x0238A648 0x134 fn_0238A648 src/RTC_external.c wram tu=rtc_external
 0x0238A77C 0x64 fn_0238A77C src/0238A77C.c wram
 0x0238A7E0 0x118 fn_0238A7E0 src/0238A7E0.c wram
 0x0238A8F8 0x128 fn_0238A8F8 src/0238A8F8.c wram
