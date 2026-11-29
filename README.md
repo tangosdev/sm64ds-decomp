@@ -22,14 +22,14 @@ A lot of people have put real time into this. Thank you to everyone in [CREDITS.
 <!-- tiers:start -->
 ```
 MATCHED    ██████████████████████████████  100.0%   11,389 / 11,389 functions
-           of which 113 are byte-exact assembly (hand-written in the original, not C)
+           of which 107 are byte-exact assembly (hand-written in the original, not C)
 LINKED     ██████████████████████████████  100.0%   11,388 / 11,388 functions
 ```
 <!-- tiers:end -->
 
 <!-- data:start -->
 ```
-DATA       ████████████████████████░░░░░░  78.6%   15,643 / 19,901
+DATA       ███████████████████████░░░░░░░  78.1%   15,538 / 19,902
 ```
 
 Data progress: [notes/data-tracking.md](notes/data-tracking.md).
