@@ -327,31 +327,31 @@
 0x0238A4E0 0x2C fn_0238A4E0 src/RTC_external.c wram tu=rtc_external
 0x0238A50C 0x13C fn_0238A50C src/RTC_external.c wram tu=rtc_external
 0x0238A648 0x134 fn_0238A648 src/RTC_external.c wram tu=rtc_external
-0x0238A77C 0x64 fn_0238A77C src/0238A77C.c wram
-0x0238A7E0 0x118 fn_0238A7E0 src/0238A7E0.c wram
-0x0238A8F8 0x128 fn_0238A8F8 src/0238A8F8.c wram
-0x0238AA20 0x2C fn_0238AA20 src/0238AA20.c wram
-0x0238AA4C 0x2C fn_0238AA4C src/0238AA4C.c wram
-0x0238AA78 0x2C fn_0238AA78 src/0238AA78.c wram
-0x0238AAA4 0x2C fn_0238AAA4 src/0238AAA4.c wram
-0x0238AAD0 0x2C fn_0238AAD0 src/0238AAD0.c wram
-0x0238AAFC 0x2C fn_0238AAFC src/0238AAFC.c wram
-0x0238AB28 0x2C fn_0238AB28 src/0238AB28.c wram
-0x0238AB54 0x2C fn_0238AB54 src/0238AB54.c wram
-0x0238AB80 0x4C fn_0238AB80 src/0238AB80.c wram
-0x0238ABCC 0x4C fn_0238ABCC src/0238ABCC.c wram
-0x0238AC18 0x50 fn_0238AC18 src/0238AC18.c wram
-0x0238AC68 0x50 fn_0238AC68 src/0238AC68.c wram
-0x0238ACB8 0x54 fn_0238ACB8 src/0238ACB8.c wram
-0x0238AD0C 0x54 fn_0238AD0C src/0238AD0C.c wram
-0x0238AD60 0x2C fn_0238AD60 src/0238AD60.c wram
-0x0238AD8C 0x2C fn_0238AD8C src/0238AD8C.c wram
-0x0238ADB8 0x2C fn_0238ADB8 src/0238ADB8.c wram
-0x0238ADE4 0x2C fn_0238ADE4 src/0238ADE4.c wram
-0x0238AE10 0x2C fn_0238AE10 src/0238AE10.c wram
-0x0238AE3C 0x2C fn_0238AE3C src/0238AE3C.c wram
-0x0238AE68 0x100 fn_0238AE68 src/0238AE68.c wram
-0x0238AF68 0x40 fn_0238AF68 src/0238AF68.c wram
+0x0238A77C 0x64 fn_0238A77C src/RTC_internal.c wram tu=rtc_internal
+0x0238A7E0 0x118 fn_0238A7E0 src/RTC_internal.c wram tu=rtc_internal
+0x0238A8F8 0x128 fn_0238A8F8 src/RTC_internal.c wram tu=rtc_internal
+0x0238AA20 0x2C fn_0238AA20 src/RTC_internal.c wram tu=rtc_internal
+0x0238AA4C 0x2C fn_0238AA4C src/RTC_internal.c wram tu=rtc_internal
+0x0238AA78 0x2C fn_0238AA78 src/RTC_internal.c wram tu=rtc_internal
+0x0238AAA4 0x2C fn_0238AAA4 src/RTC_internal.c wram tu=rtc_internal
+0x0238AAD0 0x2C fn_0238AAD0 src/RTC_internal.c wram tu=rtc_internal
+0x0238AAFC 0x2C fn_0238AAFC src/RTC_internal.c wram tu=rtc_internal
+0x0238AB28 0x2C fn_0238AB28 src/RTC_internal.c wram tu=rtc_internal
+0x0238AB54 0x2C fn_0238AB54 src/RTC_internal.c wram tu=rtc_internal
+0x0238AB80 0x4C fn_0238AB80 src/RTC_internal.c wram tu=rtc_internal
+0x0238ABCC 0x4C fn_0238ABCC src/RTC_internal.c wram tu=rtc_internal
+0x0238AC18 0x50 fn_0238AC18 src/RTC_internal.c wram tu=rtc_internal
+0x0238AC68 0x50 fn_0238AC68 src/RTC_internal.c wram tu=rtc_internal
+0x0238ACB8 0x54 fn_0238ACB8 src/RTC_internal.c wram tu=rtc_internal
+0x0238AD0C 0x54 fn_0238AD0C src/RTC_internal.c wram tu=rtc_internal
+0x0238AD60 0x2C fn_0238AD60 src/RTC_internal.c wram tu=rtc_internal
+0x0238AD8C 0x2C fn_0238AD8C src/RTC_internal.c wram tu=rtc_internal
+0x0238ADB8 0x2C fn_0238ADB8 src/RTC_internal.c wram tu=rtc_internal
+0x0238ADE4 0x2C fn_0238ADE4 src/RTC_internal.c wram tu=rtc_internal
+0x0238AE10 0x2C fn_0238AE10 src/RTC_internal.c wram tu=rtc_internal
+0x0238AE3C 0x2C fn_0238AE3C src/RTC_internal.c wram tu=rtc_internal
+0x0238AE68 0x100 fn_0238AE68 src/RTC_internal.c wram tu=rtc_internal
+0x0238AF68 0x40 fn_0238AF68 src/RTC_internal.c wram tu=rtc_internal
 0x0238AFA8 0x40 fn_0238AFA8 src/0238AFA8.c wram
 0x0238AFE8 0x34 fn_0238AFE8 src/0238AFE8.c wram
 0x0238B01C 0x70 fn_0238B01C src/0238B01C.c wram
