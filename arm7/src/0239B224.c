@@ -1,10 +1,12 @@
-/* storage 0x0239B224 runtime 0x027CD19C size 0x38 main. */
+typedef volatile unsigned short vu16;
 
-extern int fn_02382C80(unsigned int a, char *b, unsigned int c);
+extern int fn_02382C80(int value, char *dst, int len);
+
+static inline int MI_CpuClear16(char *dst, int len) {
+    vu16 zero = 0;
+    return fn_02382C80(zero, dst, len);
+}
 
 int fn_0239B224(void) {
-    volatile unsigned short zero;
-
-    zero = 0;
-    return fn_02382C80(zero, *(char **)0x0380FFF4 + 0x3BC, 0x20);
+    return MI_CpuClear16(*(char **)0x0380FFF4 + 0x3BC, 0x20);
 }
