@@ -464,7 +464,7 @@
 0x0238F7B4 0x188 fn_0238F7B4 src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238F93C 0x7C fn_0238F93C src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238F9B8 0x4 fn_0238F9B8 src/wmsp_indicate.c main tu=wmsp_indicate
-0x0238F9BC 0x80 fn_0238F9BC src/0238F9BC.c main
+0x0238F9BC 0x80 fn_0238F9BC src/wmsp_request.c main
 0x0238FA3C 0x50 fn_0238FA3C src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x0238FA8C 0x74 fn_0238FA8C src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x0238FB00 0x14 fn_0238FB00 src/wmsp_wl_command.c main tu=wmsp_wl_command
@@ -522,8 +522,8 @@
 0x02391D0C 0x84 fn_02391D0C src/req_StartDCF.c main tu=req_start_dcf
 0x02391D90 0x104 fn_02391D90 src/req_SetDCFData.c main tu=req_set_dcf_data
 0x02391E94 0x2C fn_02391E94 src/req_EndDCF.c main tu=req_end_dcf
-0x02391EC0 0x94 fn_02391EC0 src/02391EC0.c main
-0x02391F54 0x104 fn_02391F54 src/02391F54.c main
+0x02391EC0 0x94 fn_02391EC0 src/req_SetWEPKey.c main
+0x02391F54 0x104 fn_02391F54 src/req_SetGameInfo.c main
 0x02392058 0x3C fn_02392058 src/req_SetBeaconTxRxInd.c main tu=req_beacon_txrx
 0x02392094 0x64 fn_02392094 src/req_SetBeaconTxRxInd.c main tu=req_beacon_txrx
 0x023920F8 0x3C fn_023920F8 src/req_StartTestMode.c main tu=req_start_test
