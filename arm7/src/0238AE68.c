@@ -1,83 +1,53 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x0238AE68 size 0x100 (runtime 0x03802D00, wram)
-// C tried by: AR57; asm taken from the AR57 job.
-/* storage 0x0238AE68 runtime 0x03802D00 linked 0x100 wram ARM.
- * Keeps the redundant halfword narrowings (lsl #16 / lsr #16 / and #1). */
+typedef unsigned short u16;
+typedef unsigned long u32;
 
-extern void fn_0238AB54(void *p);
-extern void fn_0238AB28(void *p);
-extern void fn_0238A77C(int a, int b, void *p, int c);
-extern void fn_0238A8F8(void *p);
-extern void fn_0238A7E0(void *p);
+typedef struct RtcStatus1 {
+    u16 reset : 1;
+    u16 hour24 : 1;
+    u16 unk2 : 2;
+    u16 alarm1Flag : 1;
+    u16 alarm2Flag : 1;
+    u16 lowVoltage : 1;
+    u16 powerLost : 1;
+    u16 : 8;
+} RtcStatus1;
 
-asm void fn_0238AE68(void) {
-    STMDB SP!, {R4, R5, LR}
-    SUB SP, SP, #0xC
-    MOV R4, R0
-    AND R5, R4, #1
-    MOV R0, R5, LSL #16
-    MOV R0, R0, LSR #16
-    CMP R0, #1
-    BNE done
-    ADD R0, SP, #0
-    BL fn_0238AB54
-    LDRH R1, [SP]
-    MOV R0, R1, LSL #30
-    MOV R2, R0, LSR #31
-    MOV R0, R5, LSL #16
-    CMP R2, R0, LSR #16
-    BEQ done
-    AND R4, R4, #1
-    BIC R1, R1, #2
-    MOV R0, R4, LSL #16
-    MOV R0, R0, LSR #16
-    AND R0, R0, #1
-    ORR R0, R1, R0, LSL #1
-    STRH R0, [SP]
-    ADD R0, SP, #0
-    BL fn_0238AB28
-    MOV R0, #0x86
-    MOV R1, #0x10
-    ADD R2, SP, #4
-    MOV R3, #3
-    BL fn_0238A77C
-    MOV R0, R4, LSL #16
-    MOVS R0, R0, LSR #16
-    BNE use_a7e0
-    ADD R0, SP, #4
-    BL fn_0238A8F8
-    B after_a
-use_a7e0:
-    ADD R0, SP, #4
-    BL fn_0238A7E0
-after_a:
-    MOV R0, #6
-    MOV R1, #0x10
-    ADD R2, SP, #4
-    MOV R3, #3
-    BL fn_0238A77C
-    MOV R0, #0x86
-    MOV R1, #0x50
-    ADD R2, SP, #4
-    MOV R3, #3
-    BL fn_0238A77C
-    MOV R0, R5, LSL #16
-    MOVS R0, R0, LSR #16
-    BNE use_a7e0b
-    ADD R0, SP, #4
-    BL fn_0238A8F8
-    B after_b
-use_a7e0b:
-    ADD R0, SP, #4
-    BL fn_0238A7E0
-after_b:
-    MOV R0, #6
-    MOV R1, #0x50
-    ADD R2, SP, #4
-    MOV R3, #3
-    BL fn_0238A77C
-done:
-    ADD SP, SP, #0xC
-    LDMIA SP!, {R4, R5, LR}
-    BX LR
+extern void fn_0238AB54(void *data);
+extern void fn_0238AB28(const void *data);
+extern void fn_0238A77C(u32 command, u32 reg, void *data, u32 size);
+extern void fn_0238A8F8(void *alarm);
+extern void fn_0238A7E0(void *alarm);
+
+void fn_0238AE68(int format) {
+    u32 alarm;
+    RtcStatus1 status;
+
+    format &= 1;
+    if ((u16)format != 1) {
+        return;
+    }
+
+    fn_0238AB54(&status);
+    if (status.hour24 == (u16)format) {
+        return;
+    }
+
+    status.hour24 = (u16)format;
+    fn_0238AB28(&status);
+
+    fn_0238A77C(0x86, 0x10, &alarm, 3);
+    if ((u16)format == 0) {
+        fn_0238A8F8(&alarm);
+    } else {
+        fn_0238A7E0(&alarm);
+    }
+    fn_0238A77C(6, 0x10, &alarm, 3);
+
+    fn_0238A77C(0x86, 0x50, &alarm, 3);
+    if ((u16)format == 0) {
+        fn_0238A8F8(&alarm);
+    } else {
+        fn_0238A7E0(&alarm);
+    }
+    fn_0238A77C(6, 0x50, &alarm, 3);
 }
