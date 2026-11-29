@@ -524,35 +524,35 @@
 0x02391E94 0x2C fn_02391E94 src/req_EndDCF.c main tu=req_end_dcf
 0x02391EC0 0x94 fn_02391EC0 src/02391EC0.c main
 0x02391F54 0x104 fn_02391F54 src/02391F54.c main
-0x02392058 0x3C fn_02392058 src/02392058.c main
-0x02392094 0x64 fn_02392094 src/02392094.c main
-0x023920F8 0x3C fn_023920F8 src/023920F8.c main
-0x02392134 0xBC fn_02392134 src/02392134.c main
-0x023921F0 0x3C fn_023921F0 src/023921F0.c main
-0x0239222C 0x7C fn_0239222C src/0239222C.c main
-0x023922A8 0x3C fn_023922A8 src/023922A8.c main
-0x023922E4 0x7C fn_023922E4 src/023922E4.c main
-0x02392360 0x3C fn_02392360 src/02392360.c main
-0x0239239C 0x190 fn_0239239C src/0239239C.c main
-0x0239252C 0x3C fn_0239252C src/0239252C.c main
-0x02392568 0x54 fn_02392568 src/02392568.c main
-0x023925BC 0x3C fn_023925BC src/023925BC.c main
-0x023925F8 0x70 fn_023925F8 src/023925F8.c main
-0x02392668 0x70 fn_02392668 src/02392668.c main
-0x023926D8 0x4C fn_023926D8 src/023926D8.c main
-0x02392724 0x7C fn_02392724 src/02392724.c main
-0x023927A0 0x4C fn_023927A0 src/023927A0.c main
-0x023927EC 0x48 fn_023927EC src/023927EC.c main
-0x02392834 0x90 fn_02392834 src/02392834.c main
-0x023928C4 0x118 fn_023928C4 src/023928C4.c main
-0x023929DC 0x100 fn_023929DC src/023929DC.c main
-0x02392ADC 0x58 fn_02392ADC src/02392ADC.c main
-0x02392B34 0x88 fn_02392B34 src/02392B34.c main
-0x02392BBC 0x9C fn_02392BBC src/02392BBC.c main
-0x02392C58 0x28 fn_02392C58 src/02392C58.c main
-0x02392C80 0x34 fn_02392C80 src/02392C80.c main
-0x02392CB4 0x3C fn_02392CB4 src/02392CB4.c main
-0x02392CF0 0x168 fn_02392CF0 src/02392CF0.c main
+0x02392058 0x3C fn_02392058 src/req_SetBeaconTxRxInd.c main tu=req_beacon_txrx
+0x02392094 0x64 fn_02392094 src/req_SetBeaconTxRxInd.c main tu=req_beacon_txrx
+0x023920F8 0x3C fn_023920F8 src/req_StartTestMode.c main tu=req_start_test
+0x02392134 0xBC fn_02392134 src/req_StartTestMode.c main tu=req_start_test
+0x023921F0 0x3C fn_023921F0 src/req_StopTestMode.c main tu=req_stop_test
+0x0239222C 0x7C fn_0239222C src/req_StopTestMode.c main tu=req_stop_test
+0x023922A8 0x3C fn_023922A8 src/req_SetLifeTime.c main tu=req_set_lifetime
+0x023922E4 0x7C fn_023922E4 src/req_SetLifeTime.c main tu=req_set_lifetime
+0x02392360 0x3C fn_02392360 src/req_MeasureChannel.c main tu=req_measure_channel
+0x0239239C 0x190 fn_0239239C src/req_MeasureChannel.c main tu=req_measure_channel
+0x0239252C 0x3C fn_0239252C src/req_InitWirelessCounter.c main tu=req_init_wcounter
+0x02392568 0x54 fn_02392568 src/req_InitWirelessCounter.c main tu=req_init_wcounter
+0x023925BC 0x3C fn_023925BC src/req_GetWirelessCounter.c main tu=req_get_wcounter
+0x023925F8 0x70 fn_023925F8 src/req_GetWirelessCounter.c main tu=req_get_wcounter
+0x02392668 0x70 fn_02392668 src/wmsp_valarm.c main tu=wmsp_valarm
+0x023926D8 0x4C fn_023926D8 src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392724 0x7C fn_02392724 src/wmsp_valarm.c main tu=wmsp_valarm
+0x023927A0 0x4C fn_023927A0 src/wmsp_valarm.c main tu=wmsp_valarm
+0x023927EC 0x48 fn_023927EC src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392834 0x90 fn_02392834 src/wmsp_valarm.c main tu=wmsp_valarm
+0x023928C4 0x118 fn_023928C4 src/wmsp_valarm.c main tu=wmsp_valarm
+0x023929DC 0x100 fn_023929DC src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392ADC 0x58 fn_02392ADC src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392B34 0x88 fn_02392B34 src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392BBC 0x9C fn_02392BBC src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392C58 0x28 fn_02392C58 src/wmsp_valarm.c main tu=wmsp_valarm
+0x02392C80 0x34 fn_02392C80 src/valarm_SetMPData.c main tu=wmsp_valarm_mpdata
+0x02392CB4 0x3C fn_02392CB4 src/valarm_SetMPData.c main tu=wmsp_valarm_mpdata
+0x02392CF0 0x168 fn_02392CF0 src/valarm_SetMPData.c main tu=wmsp_valarm_mpdata
 0x02392E58 0xC0 fn_02392E58 src/02392E58.c main
 0x02392F18 0x210 fn_02392F18 src/02392F18.c main
 0x02393128 0x2F4 fn_02393128 src/02393128.c main
@@ -563,12 +563,12 @@
 0x02393CA8 0xDC fn_02393CA8 src/02393CA8.c main
 0x02393D84 0x9C fn_02393D84 src/02393D84.c main
 0x02393E20 0x74 fn_02393E20 src/02393E20.c main
-0x02393E94 0xAC fn_02393E94 src/02393E94.c main
-0x02393F40 0x6C fn_02393F40 src/02393F40.c main
+0x02393E94 0xAC fn_02393E94 src/req_Enable.c main tu=req_enable
+0x02393F40 0x6C fn_02393F40 src/req_Enable.c main tu=req_enable
 0x02393FAC 0x70 fn_02393FAC src/02393FAC.c main
-0x0239401C 0x38 fn_0239401C src/0239401C.c main
-0x02394054 0x208 fn_02394054 src/02394054.c main
-0x0239425C 0xB0 fn_0239425C src/0239425C.c main
+0x0239401C 0x38 fn_0239401C src/req_PowerOn.c main tu=req_poweron
+0x02394054 0x208 fn_02394054 src/req_PowerOn.c main tu=req_poweron
+0x0239425C 0xB0 fn_0239425C src/req_PowerOn.c main tu=req_poweron
 0x0239430C 0xB8 fn_0239430C src/0239430C.c main
 0x023943C4 0x68 fn_023943C4 src/023943C4.c main
 0x0239442C 0x10 fn_0239442C src/0239442C.c main
