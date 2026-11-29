@@ -79,9 +79,9 @@
   "compiler_only_output": [],
   "defined_symbol_renames": [
     {
-      "from": "@40",
+      "from": "@46",
       "to": "@17",
-      "evidence": "mwcc numbers the registration node @38 after Vec2_Len adopts the shared Vector2 pointer type; ov081 already defines @38. @17 is unused and the same length. Re-keyed from @38 to @40 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "evidence": "mwcc numbers the registration node @38 after Vec2_Len adopts the shared Vector2 pointer type; ov081 already defines @38. @17 is unused and the same length. Re-keyed from @38 to @40 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @40 to @46 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "undefined_symbol_aliases": [

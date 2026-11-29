@@ -287,9 +287,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@33",
+      "from": "@39",
       "to": "data_0209d4bc",
-      "evidence": "compiler temp: the destructor-registration node for data_0209d4b8 (0x0209d4bc). mwcc numbered it @40, which ov081 already defines, so it keeps its configured address name. Re-keyed from @40 to @34 when the file-local RngSeed struct (its inline constructor and destructor) was retired for include/LevelRng.h, which shifted this local number (#4570). Re-keyed from @34 to @33 when Timer::Timer() replaced the func_0201964c declaration, whose named parameter held an @NNN number."
+      "evidence": "compiler temp: the destructor-registration node for data_0209d4b8 (0x0209d4bc). mwcc numbered it @40, which ov081 already defines, so it keeps its configured address name. Re-keyed from @40 to @34 when the file-local RngSeed struct (its inline constructor and destructor) was retired for include/LevelRng.h, which shifted this local number (#4570). Re-keyed from @34 to @33 when Timer::Timer() replaced the func_0201964c declaration, whose named parameter held an @NNN number. Re-keyed from @33 to @39 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

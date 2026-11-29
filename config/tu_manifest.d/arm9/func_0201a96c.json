@@ -133,9 +133,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@45",
+      "from": "@51",
       "to": "data_0209d528",
-      "evidence": "compiler temp: the destructor-registration node for data_0209d574. mwcc numbers it @45 and it keeps its configured address name. Re-keyed from @53 to @48 when include/IRQ.h, whose five named parameters each held an @NNN number, gave way to the unnamed-parameter nitro/os/system.h and nitro/os/interrupt.h, and from @48 to @45 when the local Struct_0201a96c view, the raw-byte WatchdogAlarm and the file's own externs gave way to private/watchdog_alarm.h."
+      "evidence": "compiler temp: the destructor-registration node for data_0209d574. mwcc numbers it @45 and it keeps its configured address name. Re-keyed from @53 to @48 when include/IRQ.h, whose five named parameters each held an @NNN number, gave way to the unnamed-parameter nitro/os/system.h and nitro/os/interrupt.h, and from @48 to @45 when the local Struct_0201a96c view, the raw-byte WatchdogAlarm and the file's own externs gave way to private/watchdog_alarm.h. Re-keyed from @45 to @51 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
