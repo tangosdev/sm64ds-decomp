@@ -302,13 +302,13 @@
 0x023885A0 0x120 fn_023885A0 src/SPI_main.c wram tu=spi_main
 0x023886C0 0x60 fn_023886C0 src/SPI_main.c wram tu=spi_main
 0x02388720 0x78 fn_02388720 src/SPI_main.c wram tu=spi_main
-0x02388798 0x224 fn_02388798 src/02388798.c wram
-0x023889BC 0x1C4 fn_023889BC src/023889BC.c wram
-0x02388B80 0x158 fn_02388B80 src/02388B80.c wram
+0x02388798 0x224 fn_02388798 src/SPI_tp.c wram tu=spi_tp
+0x023889BC 0x1C4 fn_023889BC src/SPI_tp.c wram tu=spi_tp
+0x02388B80 0x158 fn_02388B80 src/SPI_tp.c wram tu=spi_tp
 0x02388CD8 0x10 fn_02388CD8 src/02388CD8.c wram
-0x02388CE8 0x25C fn_02388CE8 src/02388CE8.c wram
-0x02388F44 0x344 fn_02388F44 src/02388F44.c wram
-0x02389288 0x1CC fn_02389288 src/02389288.c wram
+0x02388CE8 0x25C fn_02388CE8 src/SPI_tp_sampling.c wram tu=spi_tp_sampling
+0x02388F44 0x344 fn_02388F44 src/SPI_tp_sampling.c wram tu=spi_tp_sampling
+0x02389288 0x1CC fn_02389288 src/SPI_tp_sampling.c wram tu=spi_tp_sampling
 0x02389454 0x188 fn_02389454 src/SPI_pm.c wram tu=spi_pm
 0x023895DC 0x1D4 fn_023895DC src/SPI_pm.c wram tu=spi_pm
 0x023897B0 0x3C fn_023897B0 src/SPI_pm.c wram tu=spi_pm
