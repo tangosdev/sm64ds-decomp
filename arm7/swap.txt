@@ -576,18 +576,18 @@
 0x02395114 0x4C fn_02395114 src/02395114.c main
 0x02395160 0x44 fn_02395160 src/02395160.c main
 0x023951A4 0x94 fn_023951A4 src/023951A4.c main
-0x02395238 0x78 fn_02395238 src/02395238.c main
-0x023952B0 0x34 fn_023952B0 src/023952B0.c main
-0x023952E4 0x18 fn_023952E4 src/023952E4.c main
-0x023952FC 0x38 fn_023952FC src/023952FC.c main
-0x02395334 0x20 fn_02395334 src/02395334.c main
-0x02395354 0x34 fn_02395354 src/02395354.c main
-0x02395388 0x3C fn_02395388 src/02395388.c main
-0x023953C4 0x3C fn_023953C4 src/023953C4.c main
-0x02395400 0x14 fn_02395400 src/02395400.c main
-0x02395414 0x20 fn_02395414 src/02395414.c main
-0x02395434 0x90 fn_02395434 src/02395434.c main
-0x023954C4 0x24 fn_023954C4 src/023954C4.c main
+0x02395238 0x78 fn_02395238 src/wl_random.c main tu=wl_random
+0x023952B0 0x34 fn_023952B0 src/wl_random.c main tu=wl_random
+0x023952E4 0x18 fn_023952E4 src/wl_random.c main tu=wl_random
+0x023952FC 0x38 fn_023952FC src/wl_random.c main tu=wl_random
+0x02395334 0x20 fn_02395334 src/wl_mac_memory.c main tu=wl_mac_memory
+0x02395354 0x34 fn_02395354 src/wl_mac_memory.c main tu=wl_mac_memory
+0x02395388 0x3C fn_02395388 src/wl_mac_memory.c main tu=wl_mac_memory
+0x023953C4 0x3C fn_023953C4 src/wl_mac_memory.c main tu=wl_mac_memory
+0x02395400 0x14 fn_02395400 src/wl_mac_memory.c main tu=wl_mac_memory
+0x02395414 0x20 fn_02395414 src/wl_mac_memory.c main tu=wl_mac_memory
+0x02395434 0x90 fn_02395434 src/wl_mac_memory.c main tu=wl_mac_memory
+0x023954C4 0x24 fn_023954C4 src/wl_mac_memory.c main tu=wl_mac_memory
 0x023954E8 0x64 fn_023954E8 src/023954E8.c main
 0x0239554C 0x58 fn_0239554C src/0239554C.c main
 0x023955A4 0x9C fn_023955A4 src/023955A4.c main
