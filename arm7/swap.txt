@@ -7,7 +7,8 @@
 0x023803C8 0xA0 fn_023803C8 src/023803C8.c wram
 0x02380468 0x12C fn_02380468 src/02380468.c wram
 0x02380594 0x10 fn_02380594 src/02380594.c wram
-0x023805A4 0x54 fn_023805A4 src/023805A4.c wram
+0x023805A4 0x54 fn_023805A4 src/OS_irqHandler.c wram tu=os_irqhandler
+0x023805F8 0x11C OS_IrqHandler_ThreadSwitch src/OS_irqHandler.c wram tu=os_irqhandler
 0x02380714 0x58 fn_02380714 src/OS_irqTable.c wram tu=os_irq_table
 0x0238076C 0x10 fn_0238076C src/OS_irqTable.c wram tu=os_irq_table
 0x0238077C 0x10 fn_0238077C src/OS_irqTable.c wram tu=os_irq_table
@@ -218,19 +219,19 @@
 0x0238592C 0x3C fn_0238592C src/0238592C.c wram
 0x02385968 0x54 fn_02385968 src/02385968.c wram
 0x023859BC 0x10 fn_023859BC src/023859BC.c wram
-0x023859CC 0x2C fn_023859CC src/023859CC.c wram
-0x023859F8 0xB8 fn_023859F8 src/023859F8.c wram
-0x02385AB0 0x74 fn_02385AB0 src/02385AB0.c wram
-0x02385B24 0xA4 fn_02385B24 src/02385B24.c wram
-0x02385BC8 0x14 fn_02385BC8 src/02385BC8.c wram
-0x02385BDC 0xF0 fn_02385BDC src/02385BDC.c wram
-0x02385CCC 0xA8 fn_02385CCC src/02385CCC.c wram
-0x02385D74 0x40 fn_02385D74 src/02385D74.c wram
-0x02385DB4 0x6C fn_02385DB4 src/02385DB4.c wram
-0x02385E20 0x58 fn_02385E20 src/02385E20.c wram
-0x02385E78 0x28 fn_02385E78 src/02385E78.c wram
-0x02385EA0 0x50 fn_02385EA0 src/02385EA0.c wram
-0x02385EF0 0x3C fn_02385EF0 src/02385EF0.c wram
+0x023859CC 0x2C GetPlayerTrack src/SND_seq_player.c wram tu=snd_seq_player
+0x023859F8 0xB8 PlayerSeqTick src/SND_seq_player.c wram tu=snd_seq_player
+0x02385AB0 0x74 ReleaseTrackChannelAll src/SND_seq_player.c wram tu=snd_seq_player
+0x02385B24 0xA4 InitPlayer src/SND_seq_player.c wram tu=snd_seq_player
+0x02385BC8 0x14 StartTrack src/SND_seq_player.c wram tu=snd_seq_player
+0x02385BDC 0xF0 InitTrack src/SND_seq_player.c wram tu=snd_seq_player
+0x02385CCC 0xA8 ReadArg src/SND_seq_player.c wram tu=snd_seq_player
+0x02385D74 0x40 ReadVarLen src/SND_seq_player.c wram tu=snd_seq_player
+0x02385DB4 0x6C Read24 src/SND_seq_player.c wram tu=snd_seq_player
+0x02385E20 0x58 Read16 src/SND_seq_player.c wram tu=snd_seq_player
+0x02385E78 0x28 ReadByte src/SND_seq_player.c wram tu=snd_seq_player
+0x02385EA0 0x50 CacheReadByte src/SND_seq_player.c wram tu=snd_seq_player
+0x02385EF0 0x3C InitCache src/SND_seq_player.c wram tu=snd_seq_player
 0x02385FC0 0x4C fn_02385FC0 src/02385FC0.c wram
 0x0238600C 0x5C fn_0238600C src/0238600C.c wram
 0x02386068 0x98 fn_02386068 src/02386068.c wram
