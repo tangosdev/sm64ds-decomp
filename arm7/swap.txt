@@ -11,12 +11,12 @@
 0x02380714 0x58 fn_02380714 src/02380714.c wram
 0x023807EC 0x94 fn_023807EC src/023807EC.c wram
 0x02380880 0x4 fn_02380880 src/02380880.c wram
-0x02380884 0x3C fn_02380884 src/02380884.c wram
-0x023808C0 0x38 fn_023808C0 src/023808C0.c wram
-0x023808F8 0x34 fn_023808F8 src/023808F8.c wram
-0x0238092C 0x4C fn_0238092C src/0238092C.c wram
-0x02380978 0xA8 fn_02380978 src/02380978.c wram
-0x02380A20 0x20 fn_02380A20 src/02380A20.c wram
+0x02380884 0x3C fn_02380884 src/OS_interrupt.c wram tu=os_interrupt
+0x023808C0 0x38 fn_023808C0 src/OS_interrupt.c wram tu=os_interrupt
+0x023808F8 0x34 fn_023808F8 src/OS_interrupt.c wram tu=os_interrupt
+0x0238092C 0x4C fn_0238092C src/OS_interrupt.c wram tu=os_interrupt
+0x02380978 0xA8 fn_02380978 src/OS_interrupt.c wram tu=os_interrupt
+0x02380A20 0x20 fn_02380A20 src/OS_interrupt.c wram tu=os_interrupt
 0x02380A40 0xC fn_02380A40 src/02380A40.c wram
 0x02380A4C 0x98 fn_02380A4C src/02380A4C.c wram
 0x02380AE4 0x30 fn_02380AE4 src/02380AE4.c wram
