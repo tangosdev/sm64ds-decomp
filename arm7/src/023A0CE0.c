@@ -56,13 +56,9 @@ void fn_023A0CE0(unsigned short *a1, unsigned short *a2, int a3) {
         }
     }
     if (i != 3) {
-        char *slot16;
-        unsigned short cur;
         int r;
         char *slot;
-        unsigned int sh;
         unsigned int nib;
-        unsigned int bic;
         off2 = i * 0x18;
         slot = base + off2;
         v12 = (unsigned short *)(*(int *)(slot + 20) + 16);
