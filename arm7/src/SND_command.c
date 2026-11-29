@@ -1,8 +1,4 @@
-/* storage 0x02386D08 runtime 0x037FEBA0 size 0x428 + 5 pool words, wram ARM.
- * SND_CommandProc: drains sMsgQueue, walks each command's linked list and
- * dispatches on cmd.id. From NitroSDK arm7 SND_command.c (pokediamond),
- * older SM64DS revision: 30 commands, llNext-first SNDCommand, PCM/PSG/
- * NOISE at ids 11-13, CAPTURE/ALARM at 14-15, INVALIDATE_* at 27-29. */
+/* SND command queue and dispatch (ARM7). mwccarm emits the functions in reverse source order. */
 
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -27,6 +23,12 @@ extern struct SNDSharedWork *SNDi_SharedWork;        /* 0x038075C0 */
 extern unsigned char SNDi_Work[];                    /* 0x038075C4 */
 
 extern int fn_0238155C(struct OSMessageQueue *, OSMessage *, s32);   /* OS_ReceiveMessage */
+extern int fn_02381600(struct OSMessageQueue *, OSMessage, s32);     /* OS_SendMessage */
+extern void fn_02381698(struct OSMessageQueue *, void *, s32);       /* OS_InitMessageQueue */
+extern int fn_02382AC4(void);                                        /* OS_DisableInterrupts */
+extern void fn_02382AD8(int);                                        /* OS_RestoreInterrupts */
+extern void fn_023830C8(int, void (*)(int, u32, BOOL));              /* PXI_SetFifoRecvCallback */
+extern void fn_02383B54(void);                                       /* SND_SendWakeupMessage */
 extern void fn_023862C0(int, const void *, u32, void *);             /* SND_StartSeq */
 extern void fn_02386260(int);                                        /* SND_StopSeq */
 extern void fn_02386204(int, BOOL);                                  /* SND_PauseSeq */
@@ -36,16 +38,17 @@ extern void fn_02386170(int, u32, BOOL);                             /* SND_SetT
 extern void fn_02386100(int, u32, u32);                              /* SND_SetTrackAllocatableChannel */
 extern void fn_02386814(int, int, s16);                              /* SND_SetPlayerLocalVariable */
 extern void fn_023867F8(int, s16);                                   /* SND_SetPlayerGlobalVariable */
-extern int fn_02386ABC(u32, u32, u32, int);                          /* StartTimer */
-extern int fn_023869F8(u32, u32, u32, int);                          /* StopTimer */
 extern void fn_02383770(int, void *, int, int, int, int, int, int, int, int); /* SND_SetupChannelPcm */
 extern int fn_023836E0(int, int, int, int, int, int);                /* SND_SetupChannelPsg */
 extern int fn_02383658(int, int, int, int, int);                     /* SND_SetupChannelNoise */
 extern void fn_02383CA8(int, int, void *, int, int, int, int);       /* SND_SetupCapture */
 extern int fn_02386970(s32, OSTick, OSTick, u32);                    /* SND_SetupAlarm */
-extern void fn_02386C54(u32, int);                                   /* SetChannelTimer */
-extern void fn_02386BFC(u32, int, int);                              /* SetChannelVolume */
-extern void fn_02386BB4(u32, int);                                   /* SetChannelPan */
+extern void fn_02383634(int, int);                                   /* SND_StopChannel */
+extern void fn_02386864(int);                                        /* SND_StopAlarm */
+extern void fn_023868A8(int);                                        /* SND_StartAlarm */
+extern void fn_0238353C(int, int);                                   /* SND_SetChannelPan */
+extern void fn_023835B0(int, int, int);                              /* SND_SetChannelVolume */
+extern void fn_02383598(int, int);                                   /* SND_SetChannelTimer */
 extern void fn_023834BC(int);                                        /* SNDi_SetSurroundDecay */
 extern void fn_02383364(int);                                        /* SND_SetMasterVolume */
 extern void fn_0238332C(int, int, int, int);                         /* SND_SetOutputSelector */
@@ -56,6 +59,21 @@ extern void fn_02382CC8(void *, void *, u32);                        /* driver-i
 extern void fn_02386068(void *, void *);                             /* SND_InvalidateSeq */
 extern void fn_0238600C(void *, void *);                             /* SND_InvalidateBank */
 extern void fn_02384148(void *, void *);                             /* SND_InvalidateWave */
+extern void fn_02386758(void);                                       /* SND_UpdateSharedWork */
+
+static void fn_023869F8(u32 channelMask, u32 captureMask, u32 alarmMask, s32 hold);
+static void fn_02386ABC(u32 channelMask, u32 captureMask, u32 alarmMask, s32 unused);
+static void fn_02386BB4(u32 channelMask, int pan);
+static void fn_02386BFC(u32 channelMask, int vol, int shift);
+static void fn_02386C54(u32 channelMask, int timer);
+static void fn_02386C9C(void);
+static void fn_02386CB4(int tag, u32 data, BOOL error);
+
+void fn_02387144(void) {
+    fn_02381698(&sMsgQueue, (void *)0x03808758, 8);
+    fn_02386C9C();
+    SNDi_SharedWork = 0;
+}
 
 void fn_02386D08(void) {
     struct SNDCommand cmd;
@@ -189,4 +207,120 @@ void fn_02386D08(void) {
 
         SNDi_SharedWork->finishedCommandTag++;
     }
+}
+
+static void fn_02386CB4(int tag, u32 data, BOOL error) {
+    int tok;
+
+    (void)tag;
+    (void)error;
+
+    tok = fn_02382AC4();
+    if (data >= 0x2000000)
+        (void)fn_02381600(&sMsgQueue, (OSMessage)data, 0);
+    else if (data == 0)
+        fn_02383B54();
+    fn_02382AD8(tok);
+}
+
+static void fn_02386C9C(void) {
+    fn_023830C8(7, fn_02386CB4);
+}
+
+static void fn_02386C54(u32 channelMask, int timer) {
+    int i;
+
+    i = 0;
+    while (i < 16 && channelMask != 0) {
+        if ((channelMask & 1) != 0)
+            fn_02383598(i, timer);
+        i = i + 1;
+        channelMask >>= 1;
+    }
+}
+
+static void fn_02386BFC(u32 channelMask, int vol, int shift) {
+    int i;
+
+    i = 0;
+    while (i < 16 && channelMask != 0) {
+        if ((channelMask & 1) != 0)
+            fn_023835B0(i, vol, shift);
+        i = i + 1;
+        channelMask >>= 1;
+    }
+}
+
+static void fn_02386BB4(u32 channelMask, int pan) {
+    int i;
+
+    i = 0;
+    while (i < 16 && channelMask != 0) {
+        if ((channelMask & 1) != 0)
+            fn_0238353C(i, pan);
+        i = i + 1;
+        channelMask >>= 1;
+    }
+}
+
+static void fn_02386ABC(u32 channelMask, u32 captureMask, u32 alarmMask, s32 unused) {
+    int tok;
+    int i;
+    unsigned char *base;
+
+    (void)unused;
+
+    tok = fn_02382AC4();
+    base = (unsigned char *)0x04000403;
+    i = 0;
+    while (i < 16 && channelMask != 0) {
+        if ((channelMask & 1) != 0)
+            base[i << 4] |= 0x80;
+        i = i + 1;
+        channelMask >>= 1;
+    }
+    if ((captureMask & 1) != 0) {
+        if ((captureMask & 2) != 0)
+            *(volatile unsigned short *)0x04000508 |= 0x8080;
+        else
+            *(volatile unsigned char *)0x04000508 |= 0x80;
+    } else if ((captureMask & 2) != 0) {
+        *(volatile unsigned char *)0x04000509 |= 0x80;
+    }
+    i = 0;
+    while (i < 8 && alarmMask != 0) {
+        if ((alarmMask & 1) != 0)
+            fn_023868A8(i);
+        i = i + 1;
+        alarmMask >>= 1;
+    }
+    fn_02382AD8(tok);
+    fn_02386758();
+}
+
+static void fn_023869F8(u32 channelMask, u32 captureMask, u32 alarmMask, s32 hold) {
+    int tok;
+    int i;
+
+    tok = fn_02382AC4();
+    i = 0;
+    while (i < 8 && alarmMask != 0) {
+        if ((alarmMask & 1) != 0)
+            fn_02386864(i);
+        i = i + 1;
+        alarmMask >>= 1;
+    }
+    i = 0;
+    while (i < 16 && channelMask != 0) {
+        if ((channelMask & 1) != 0)
+            fn_02383634(i, hold);
+        i = i + 1;
+        channelMask >>= 1;
+    }
+    if ((captureMask & 1) != 0)
+        *(volatile unsigned char *)0x04000508 = 0;
+    if ((captureMask & 2) != 0)
+        *(volatile unsigned char *)0x04000509 = 0;
+    fn_02382AD8(tok);
+    fn_02386758();
 }

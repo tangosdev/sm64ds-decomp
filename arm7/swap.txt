@@ -240,15 +240,15 @@
 0x023868A8 0xC8 fn_023868A8 src/SND_alarm.c wram tu=snd_alarm
 0x02386970 0x5C fn_02386970 src/SND_alarm.c wram tu=snd_alarm
 0x023869CC 0x2C fn_023869CC src/SND_alarm.c wram tu=snd_alarm
-0x023869F8 0xC4 fn_023869F8 src/023869F8.c wram
-0x02386ABC 0xF8 fn_02386ABC src/02386ABC.c wram
-0x02386BB4 0x48 fn_02386BB4 src/02386BB4.c wram
-0x02386BFC 0x58 fn_02386BFC src/02386BFC.c wram
-0x02386C54 0x48 fn_02386C54 src/02386C54.c wram
-0x02386C9C 0x18 fn_02386C9C src/02386C9C.c wram
-0x02386CB4 0x54 fn_02386CB4 src/02386CB4.c wram
-0x02386D08 0x43C fn_02386D08 src/02386D08.c wram
-0x02387144 0x40 fn_02387144 src/02387144.c wram
+0x023869F8 0xC4 fn_023869F8 src/SND_command.c wram tu=snd_command
+0x02386ABC 0xF8 fn_02386ABC src/SND_command.c wram tu=snd_command
+0x02386BB4 0x48 fn_02386BB4 src/SND_command.c wram tu=snd_command
+0x02386BFC 0x58 fn_02386BFC src/SND_command.c wram tu=snd_command
+0x02386C54 0x48 fn_02386C54 src/SND_command.c wram tu=snd_command
+0x02386C9C 0x18 fn_02386C9C src/SND_command.c wram tu=snd_command
+0x02386CB4 0x54 fn_02386CB4 src/SND_command.c wram tu=snd_command
+0x02386D08 0x43C fn_02386D08 src/SND_command.c wram tu=snd_command
+0x02387144 0x40 fn_02387144 src/SND_command.c wram tu=snd_command
 0x02387184 0x34 fn_02387184 src/02387184.c wram
 0x023871B8 0xC fn_023871B8 src/023871B8.c wram
 0x023871C4 0x58 fn_023871C4 src/023871C4.c wram
