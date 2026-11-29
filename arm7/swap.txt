@@ -60,7 +60,7 @@
 0x0238176C 0x74 fn_0238176C src/OS_mutex.c wram tu=os_mutex
 0x023817E0 0x94 fn_023817E0 src/OS_mutex.c wram tu=os_mutex
 0x02381874 0x14 fn_02381874 src/OS_mutex.c wram tu=os_mutex
-0x02381888 0x38 fn_02381888 src/02381888.c wram
+0x02381888 0x38 fn_02381888 src/OS_init.c wram
 0x023818C0 0x14 fn_023818C0 src/OS_arena.c wram tu=os_arena
 0x023818D4 0x14 fn_023818D4 src/OS_arena.c wram tu=os_arena
 0x023818E8 0x58 fn_023818E8 src/OS_arena.c wram tu=os_arena
@@ -112,7 +112,7 @@
 0x02382B04 0x18 fn_02382B04 src/OS_system.c wram tu=os_system
 0x02382B1C 0xC fn_02382B1C src/OS_system.c wram tu=os_system
 0x02382B28 0x10 fn_02382B28 src/OS_system.c wram tu=os_system
-0x02382B38 0x14 fn_02382B38 src/02382B38.c wram
+0x02382B38 0x14 fn_02382B38 src/OS_terminate_proc.c wram
 0x02382B4C 0x30 fn_02382B4C src/OS_reset.c wram tu=os_reset
 0x02382B7C 0x3C fn_02382B7C src/OS_reset.c wram tu=os_reset
 0x02382BB8 0x10 fn_02382BB8 src/OS_reset.c wram tu=os_reset
@@ -126,8 +126,8 @@
 0x02382CE0 0x4C fn_02382CE0 src/MI_memory.c wram tu=mi_memory
 0x02382D2C 0x94 fn_02382D2C src/MI_memory.c wram tu=mi_memory
 0x02382DC0 0x130 fn_02382DC0 src/MI_memory.c wram tu=mi_memory
-0x02382EF0 0x8 fn_02382EF0 src/02382EF0.c wram
-0x02382EF8 0xC fn_02382EF8 src/02382EF8.c wram
+0x02382EF0 0x8 fn_02382EF0 src/MI_swap.c wram
+0x02382EF8 0xC fn_02382EF8 src/PXI_init.c wram
 0x02382F04 0x120 fn_02382F04 src/PXI_fifo.c wram tu=pxi_fifo
 0x02383024 0xA4 fn_02383024 src/PXI_fifo.c wram tu=pxi_fifo
 0x023830C8 0x74 fn_023830C8 src/PXI_fifo.c wram tu=pxi_fifo
@@ -257,8 +257,8 @@
 0x023871C4 0x58 fn_023871C4 src/023871C4.c wram
 0x0238721C 0x48 fn_0238721C src/CARD_common.c wram tu=card_common
 0x02387264 0x8C fn_02387264 src/CARD_common.c wram tu=card_common
-0x023872F0 0x120 fn_023872F0 src/023872F0.c wram
-0x02387410 0xFC fn_02387410 src/02387410.c wram
+0x023872F0 0x120 fn_023872F0 src/CARD_thread.c wram
+0x02387410 0xFC fn_02387410 src/CARD_fifo.c wram
 0x0238750C 0x50 fn_0238750C src/0238750C.c wram
 0x0238755C 0xA0 fn_0238755C src/0238755C.c wram
 0x023875FC 0xD4 fn_023875FC src/023875FC.c wram
