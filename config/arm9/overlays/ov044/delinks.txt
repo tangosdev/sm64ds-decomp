@@ -14,3 +14,7 @@ src/game/actors/d_a_obj_kb1_billboard.cpp:
     .ctor start:0x02111354 end:0x02111358
     .data start:0x021115bc end:0x02111680
     .bss start:0x02111680 end:0x02111694
+
+src/game/stages/d_s_data_ov044.c:
+    complete
+    .bss start:0x02111694 end:0x021116a0

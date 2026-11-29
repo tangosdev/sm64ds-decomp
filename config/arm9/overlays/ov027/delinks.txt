@@ -40,3 +40,7 @@ src/game/actors/d_a_snm_bth.cpp:
     .init start:0x02112f70 end:0x02112fc4
     .ctor start:0x02112fd0 end:0x02112fd4
     .bss start:0x02113d04 end:0x02113d1c
+
+src/game/stages/d_s_data_ov027.c:
+    complete
+    .bss start:0x02113d1c end:0x02113d20

@@ -23,3 +23,7 @@ src/game/actors/d_a_obj_c0_water.cpp:
     .init start:0x02111af4 end:0x02111b60
     .ctor start:0x02111b64 end:0x02111b68
     .bss start:0x021124c8 end:0x02112500
+
+src/game/actors/d_a_data_ov012.c:
+    complete
+    .data start:0x0211241c end:0x02112494

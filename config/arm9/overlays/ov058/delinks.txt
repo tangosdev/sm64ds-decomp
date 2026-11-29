@@ -9,3 +9,7 @@ src/game/actors/d_a_obj_closet.cpp:
 src/game/stages/d_s_map_ov058.c:
     complete
     .data start:0x02111700 end:0x02111a30
+
+src/game/stages/d_s_data_ov058.c:
+    complete
+    .data start:0x02111a78 end:0x02111af4

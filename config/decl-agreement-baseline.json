@@ -23,11 +23,67 @@
   "VEC_MultAdd": {
    "src/unnamed/ov007/func_ov007_020c8de0.c": ["param:#2 int *", "param:#3 int *", "param:#4 int *"]
   },
+  "_ZN14daObjC0Water_c6RenderEv": {
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN14daObjC0Water_c8BehaviorEv": {
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN7fBase_c13OnHeapCreatedEv": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN7fBase_c9Virtual34Ejj": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN7fBase_c9Virtual38Ejj": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN8dActor_c12BeforeRenderEv": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN8dActor_c13OnYoshiTryEatEv": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN8dActor_c14BeforeBehaviorEv": {
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN8dActor_c16OnAimedAtWithEggEv": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN8dActor_c9Virtual50Ev": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"],
+   "src/game/actors/d_a_data_ov012.c": ["return:void"]
+  },
+  "_ZN9daSBird_cD1Ev": {
+   "src/game/actors/d_a_data_ov009.c": ["return:void"]
+  },
   "__global_destructor_chain": {
    "src/__register_global_object.c": ["return:DestructorChain *"]
   },
   "__ptmf_null": {
    "src/minigames/unit020b2c84.cpp": ["return:ElemFn"]
+  },
+  "data_0208eb8c": {
+   "src/myFS_ReadFile.c": ["return:int []"]
+  },
+  "data_0208eb9c": {
+   "src/myFS_ReadFile.c": ["return:char"]
+  },
+  "data_0208ec74": {
+   "src/myFS_ReadFile.c": ["return:char"]
+  },
+  "data_0208ecc4": {
+   "src/myFS_ReadFile.c": ["return:int"]
   },
   "data_02092114": {
    "src/game/player/d_a_ply_methods.cpp": ["return:signed char"],
@@ -86,10 +142,43 @@
    "src/runtime/actor/d_actor.cpp": ["return:void *"],
    "src/unnamed/arm9/0201/func_0201a054.cpp": ["return:void *"]
   },
+  "data_020a63ac": {
+   "src/engine/os/OS_Exception.cpp": ["return:unsigned int"]
+  },
   "data_020a94c0": {
    "src/WBT_InitChild.cpp": ["return:int"],
    "src/WBT_InitParent.cpp": ["return:int"],
    "src/unnamed/arm9/0206/func_02065af0.cpp": ["return:int"]
+  },
+  "data_ov055_02111b60": {
+   "include/decl_common.h": ["return:int"],
+   "src/game/actors/d_a_luigi.cpp": ["return:int"]
+  },
+  "data_ov055_02111b64": {
+   "include/decl_common.h": ["return:int"],
+   "src/game/actors/d_a_luigi.cpp": ["return:int"],
+   "src/game/player/d_a_ply_methods.cpp": ["return:int"]
+  },
+  "data_ov055_02111b68": {
+   "include/decl_common.h": ["return:int"],
+   "src/game/actors/d_a_luigi.cpp": ["return:int"],
+   "src/game/actors/d_a_obj_key.cpp": ["return:int"]
+  },
+  "data_ov055_02111b6c": {
+   "include/decl_common.h": ["return:int"],
+   "src/game/actors/d_a_luigi.cpp": ["return:int"],
+   "src/game/player/d_a_ply_methods.cpp": ["return:int"]
+  },
+  "data_ov066_0211abe0": {
+   "src/game/actors/d_a_iwante.cpp": ["return:unsigned char"]
+  },
+  "data_ov066_0211abe4": {
+   "include/decl_common.h": ["return:int"],
+   "src/game/actors/d_a_iwante.cpp": ["return:int"]
+  },
+  "data_ov066_0211ad18": {
+   "include/decl_common.h": ["return:int []"],
+   "src/game/actors/d_a_iwante.cpp": ["return:int []"]
   },
   "data_ov070_0212360c": {
    "include/decl_common.h": ["return:int []"]
@@ -124,6 +213,9 @@
   },
   "sBootJobDone": {
    "src/game/stages/d_s_boot_methods.cpp": ["return:unsigned char"]
+  },
+  "sCurrent": {
+   "src/engine/sound/SoundEngine.cpp": ["return:data_020a5bb8_t *"]
   }
  }
 }

@@ -48,3 +48,7 @@ src/game/actors/d_a_obj_wanwan_shutter.cpp:
     .init start:0x021132fc end:0x02113368
     .ctor start:0x02113370 end:0x02113374
     .bss start:0x021149b8 end:0x021149e0
+
+src/game/actors/d_a_data_ov014.c:
+    complete
+    .data start:0x02114558 end:0x021145b8

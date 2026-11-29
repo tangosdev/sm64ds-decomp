@@ -39,3 +39,8 @@ src/game/actors/d_a_obj_casket.cpp:
     .data.casketStrings start:0x02122e64 end:0x02122e74
     .data.casketMain start:0x02122ecc end:0x02122ef4
     .bss start:0x021230d0 end:0x021230f8
+
+src/game/stages/d_s_data_ov071.c:
+    complete
+    .data start:0x02122b60 end:0x02122bf0
+    .bss start:0x021230f8 end:0x02123100

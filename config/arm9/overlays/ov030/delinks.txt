@@ -31,3 +31,8 @@ src/game/actors/d_a_mky.cpp:
     .ctor start:0x02114dd8 end:0x02114ddc
     .data start:0x02115ac8 end:0x02115b78
     .bss start:0x02115cd0 end:0x02115ebc
+
+src/game/stages/d_s_data_ov030.c:
+    complete
+    .rodata start:0x02114824 end:0x0211484c
+    .data start:0x02115bc8 end:0x02115bfc

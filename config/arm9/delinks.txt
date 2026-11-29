@@ -1685,3 +1685,114 @@ src/typeinfo.cpp:
     complete
     .text start:0x0207359c end:0x020736f4
 
+src/myFS_archive_names.c:
+    complete
+    .data start:0x0208eb54 end:0x0208eb8c
+
+src/myFS_archive_funcs.c:
+    complete
+    .data start:0x0208eb8c end:0x0208ebac
+
+src/myFS_archive_paths.c:
+    complete
+    .data start:0x0208ebac end:0x0208ecd8
+
+src/lib/msl/mb_isd_data.c:
+    complete
+    .data start:0x0209a084 end:0x0209a330
+
+src/lib/msl/ansi_files.c:
+    complete
+    .data start:0x0209a330 end:0x0209a414
+
+src/lib/msl/locale_data.c:
+    complete
+    .data start:0x0209a418 end:0x0209a5e4
+
+src/lib/msl/printf_inf.c:
+    complete
+    .data start:0x0209a5ec end:0x0209a5fc
+
+src/lib/msl/printf_nan.c:
+    complete
+    .data start:0x0209a5fc end:0x0209a614
+
+src/lib/msl/printf_hex.c:
+    complete
+    .data start:0x0209a614 end:0x0209a624
+
+src/lib/msl/rand_seed.c:
+    complete
+    .data start:0x0209a624 end:0x0209a628
+
+src/engine/particle/spl_fnd_bss.c:
+    complete
+    .bss start:0x020a4d30 end:0x020a4d44
+
+src/engine/sound/snd_player_bss.c:
+    complete
+    .bss start:0x020a4d44 end:0x020a552c
+
+src/engine/sound/snd_stream_lists.c:
+    complete
+    .bss start:0x020a552c end:0x020a55f8
+
+src/engine/sound/snd_capture_bss.c:
+    complete
+    .bss start:0x020a55f8 end:0x020a5bb8
+
+src/engine/sound/snd_archive_bss.c:
+    complete
+    .bss start:0x020a5bb8 end:0x020a6084
+
+src/engine/gx/gx_load_bss.c:
+    complete
+    .bss start:0x020a60a4 end:0x020a60c4
+
+src/engine/os/os_irq_bss.c:
+    complete
+    .bss start:0x020a60c4 end:0x020a6124
+
+src/engine/os/os_thread_bss.c:
+    complete
+    .bss start:0x020a6124 end:0x020a6378
+
+src/engine/os/os_arena_bss.c:
+    complete
+    .bss start:0x020a6378 end:0x020a63a0
+
+src/engine/os/os_exception_bss.c:
+    complete
+    .bss start:0x020a63a0 end:0x020a642c
+
+src/engine/os/os_tick_bss.c:
+    complete
+    .bss start:0x020a642c end:0x020a6440
+
+src/engine/os/os_alarm_bss.c:
+    complete
+    .bss start:0x020a6440 end:0x020a644c
+
+src/engine/os/os_valarm_bss.c:
+    complete
+    .bss start:0x020a644c end:0x020a6458
+
+src/engine/os/os_reset_bss.c:
+    complete
+    .bss start:0x020a6458 end:0x020a6480
+
+src/engine/snd/snd_cmd_state.c:
+    complete
+    .bss start:0x020a6480 end:0x020a64a8
+
+src/engine/snd/snd_work_bss.c:
+    complete
+    .bss start:0x020a64a8 end:0x020a7f60
+
+src/engine/snd/snd_alarm_bss.c:
+    complete
+    .bss start:0x020a7f60 end:0x020a7fc0
+
+src/engine/snd/snd_shared_ptr.c:
+    complete
+    .bss start:0x020a7fc0 end:0x020a7fc4

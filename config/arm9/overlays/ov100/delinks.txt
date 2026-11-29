@@ -65,3 +65,6 @@ src/game/actors/d_a_obj_path_lift.cpp:
     .ctor start:0x02147e00 end:0x02147e04
     .bss start:0x02148a54 end:0x02148a7c
 
+src/game/stages/d_s_data_ov100.c:
+    complete
+    .bss start:0x02148704 end:0x0214870a

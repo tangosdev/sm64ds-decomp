@@ -32,3 +32,7 @@ src/game/actors/d_a_onms.cpp:
     .data.seq1 start:0x021323dc end:0x0213246c
     .data.seq2 start:0x0213246c end:0x0213253c
     .bss start:0x02132540 end:0x021325b0
+
+src/game/stages/d_s_data_ov092.c:
+    complete
+    .bss start:0x021325b0 end:0x021325c0

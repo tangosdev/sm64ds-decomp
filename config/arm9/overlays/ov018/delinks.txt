@@ -34,3 +34,8 @@ src/game/actors/d_a_obj_ice_board.cpp:
     .init start:0x02112e00 end:0x02112e6c
     .ctor start:0x02112e74 end:0x02112e78
     .bss start:0x02113c7c end:0x02113ca4
+
+src/game/stages/d_s_data_ov018.c:
+    complete
+    .rodata start:0x02112c04 end:0x02112c14
+    .bss start:0x02113ca4 end:0x02113cc0

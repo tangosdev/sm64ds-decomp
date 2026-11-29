@@ -1826,3 +1826,7 @@ src/game/stages/d_s_dsmt.cpp:
     .data.dsmtMeta0 start:0x02103260 end:0x02103290
     .data.dsmtCallbacks start:0x02103290 end:0x021032a8
     .data.dsmtMeta1 start:0x021032a8 end:0x02103330
+
+src/game/stages/d_s_data_ov007.c:
+    complete
+    .bss start:0x02103458 end:0x02104b98

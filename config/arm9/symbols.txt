@@ -5077,7 +5077,6 @@ data_020a4c5c kind:bss addr:0x020a4c5c
 gCaptureEffect kind:bss addr:0x020a4c64
 data_020a4c70 kind:bss addr:0x020a4c70
 gSPLRandomState kind:bss addr:0x020a4d30
-PARTICLE_RNG_STATE kind:bss addr:0x020a4d30
 sRootListInitialized kind:bss addr:0x020a4d34
 sRootList kind:bss addr:0x020a4d38
 data_020a4d44 kind:bss addr:0x020a4d44

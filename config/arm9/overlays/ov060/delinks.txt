@@ -61,3 +61,6 @@ src/game/actors/d_a_f_ring.cpp:
     .data.ov060Tail start:0x0211ab20 end:0x0211ab30
     .bss start:0x0211b1f8 end:0x0211b240
 
+src/game/stages/d_s_data_ov060.c:
+    complete
+    .data start:0x0211a734 end:0x0211a7b4

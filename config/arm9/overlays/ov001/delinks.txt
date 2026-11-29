@@ -16,3 +16,9 @@ src/ui/hud/d_cap_icon.cpp:
 src/ui/hud/d_th_icon.cpp:
     complete
     .text start:0x020ab41c end:0x020ab5f8
+
+src/ui/hud/data_ov001.c:
+    complete
+    .rodata start:0x020ab5f8 end:0x020ab7e4
+    .data start:0x020ab9c8 end:0x020abac0
+    .bss start:0x020ad640 end:0x020ad660

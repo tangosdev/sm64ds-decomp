@@ -16,3 +16,7 @@ src/game/actors/d_a_obj_ks_water.cpp:
     .init start:0x0211198c end:0x021119f8
     .ctor start:0x021119f8 end:0x021119fc
     .bss start:0x02111c80 end:0x02111ca8
+
+src/game/stages/d_s_data_ov017.c:
+    complete
+    .bss start:0x02111ca8 end:0x02111cc0

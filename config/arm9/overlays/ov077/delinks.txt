@@ -27,3 +27,7 @@ src/game/actors/d_a_popoi.cpp:
     .ctor start:0x021277d4 end:0x021277d8
     .data start:0x02127a00 end:0x02127a50
     .bss start:0x02127c88 end:0x02127d40
+
+src/game/stages/d_s_data_ov077.c:
+    complete
+    .data start:0x021277e0 end:0x02127830

@@ -346,5 +346,22 @@ src/ov002_handles.cpp:
     .ctor start:0x021080d0 end:0x021080d4
     .bss start:0x0210d9a0 end:0x0210db80
 
+src/game/stages/d_s_data_ov002_02100000.c:
+    complete
+    .rodata start:0x02100000 end:0x021000a0
 
+src/game/stages/d_s_data_ov002_021000a0.c:
+    complete
+    .rodata start:0x021000a0 end:0x021000a8
 
+src/game/stages/d_s_data_ov002_021002a0.c:
+    complete
+    .rodata start:0x021002a0 end:0x02100320
+
+src/game/stages/d_s_data_ov002_02100320.c:
+    complete
+    .rodata start:0x02100320 end:0x0210035c
+
+src/game/stages/d_s_data_ov002_0210035c.c:
+    complete
+    .rodata start:0x0210035c end:0x02100560

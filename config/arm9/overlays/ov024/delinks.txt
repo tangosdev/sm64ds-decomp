@@ -15,3 +15,7 @@ src/game/actors/d_a_obj_dl_pyramid.cpp:
     .init start:0x02112808 end:0x02112874
     .ctor start:0x02112874 end:0x02112878
     .bss start:0x02113960 end:0x02113988
+
+src/game/stages/d_s_data_ov024.c:
+    complete
+    .bss start:0x02113988 end:0x021139a0

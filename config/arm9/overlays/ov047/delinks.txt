@@ -38,3 +38,7 @@ src/game/actors/d_a_obj_km3_dorifu.cpp:
     .ctor start:0x021119d0 end:0x021119d4
     .data start:0x02112508 end:0x02112530
     .bss start:0x02112658 end:0x02112720
+
+src/game/stages/d_s_data_ov047.c:
+    complete
+    .data start:0x02112530 end:0x02112544
