@@ -778,12 +778,12 @@
 0x0239D520 0x64 DEV_Class1ReqCmd src/wl_dev_cmd.c main tu=wl_dev
 0x0239D584 0x68 DEV_IdleReqCmd src/wl_dev_cmd.c main tu=wl_dev
 0x0239D5EC 0x4C DEV_ShutdownReqCmd src/wl_dev_cmd.c main tu=wl_dev
-0x0239D638 0x38 fn_0239D638 src/0239D638.c main
-0x0239D670 0x4C fn_0239D670 src/0239D670.c main
-0x0239D6BC 0x64 fn_0239D6BC src/0239D6BC.c main
-0x0239D720 0x504 fn_0239D720 src/0239D720.c main
-0x0239DC24 0x198 fn_0239DC24 src/0239DC24.c main
-0x0239DDBC 0x2B0 fn_0239DDBC src/0239DDBC.c main
+0x0239D638 0x38 fn_0239D638 src/wl_ma.c main tu=wl_ma
+0x0239D670 0x4C fn_0239D670 src/wl_ma.c main tu=wl_ma
+0x0239D6BC 0x64 fn_0239D6BC src/wl_ma.c main tu=wl_ma
+0x0239D720 0x504 fn_0239D720 src/wl_ma.c main tu=wl_ma
+0x0239DC24 0x198 fn_0239DC24 src/wl_ma.c main tu=wl_ma
+0x0239DDBC 0x2B0 fn_0239DDBC src/wl_ma.c main tu=wl_ma
 0x0239E06C 0x58C fn_0239E06C src/0239E06C.c main
 0x0239E5F8 0x144 fn_0239E5F8 src/0239E5F8.c main
 0x0239E73C 0x48 fn_0239E73C src/0239E73C.c main
