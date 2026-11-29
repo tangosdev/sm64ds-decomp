@@ -77,20 +77,20 @@
 0x02381E50 0x28 fn_02381E50 src/OS_alloc.c wram tu=os_alloc
 0x02381E78 0x1C fn_02381E78 src/OS_alloc.c wram tu=os_alloc
 0x02381E94 0x1C fn_02381E94 src/OS_alloc.c wram tu=os_alloc
-0x02381EB0 0xB0 fn_02381EB0 src/02381EB0.c wram
-0x02381F60 0x88 fn_02381F60 src/02381F60.c wram
-0x02381FE8 0x10 fn_02381FE8 src/02381FE8.c wram
-0x02381FF8 0x94 fn_02381FF8 src/02381FF8.c wram
-0x0238208C 0x10 fn_0238208C src/0238208C.c wram
-0x0238209C 0x100 fn_0238209C src/0238209C.c wram
-0x0238219C 0x90 fn_0238219C src/0238219C.c wram
-0x0238222C 0x7C fn_0238222C src/0238222C.c wram
-0x023822A8 0x74 fn_023822A8 src/023822A8.c wram
-0x0238231C 0x130 fn_0238231C src/0238231C.c wram
-0x0238244C 0x10 fn_0238244C src/0238244C.c wram
-0x0238245C 0x10 fn_0238245C src/0238245C.c wram
-0x0238246C 0x50 fn_0238246C src/0238246C.c wram
-0x023824BC 0x9C fn_023824BC src/023824BC.c wram
+0x02381EB0 0xB0 fn_02381EB0 src/OS_tick.c wram tu=os_tick
+0x02381F60 0x88 fn_02381F60 src/OS_tick.c wram tu=os_tick
+0x02381FE8 0x10 fn_02381FE8 src/OS_tick.c wram tu=os_tick
+0x02381FF8 0x94 fn_02381FF8 src/OS_tick.c wram tu=os_tick
+0x0238208C 0x10 fn_0238208C src/OS_alarm.c wram tu=os_alarm
+0x0238209C 0x100 fn_0238209C src/OS_alarm.c wram tu=os_alarm
+0x0238219C 0x90 fn_0238219C src/OS_alarm.c wram tu=os_alarm
+0x0238222C 0x7C fn_0238222C src/OS_alarm.c wram tu=os_alarm
+0x023822A8 0x74 fn_023822A8 src/OS_alarm.c wram tu=os_alarm
+0x0238231C 0x130 fn_0238231C src/OS_alarm.c wram tu=os_alarm
+0x0238244C 0x10 fn_0238244C src/OS_alarm.c wram tu=os_alarm
+0x0238245C 0x10 fn_0238245C src/OS_alarm.c wram tu=os_alarm
+0x0238246C 0x50 fn_0238246C src/OS_alarm.c wram tu=os_alarm
+0x023824BC 0x9C fn_023824BC src/OS_alarm.c wram tu=os_alarm
 0x02382558 0x10 fn_02382558 src/02382558.c wram
 0x02382568 0x74 fn_02382568 src/02382568.c wram
 0x023825DC 0x8 fn_023825DC src/023825DC.c wram
