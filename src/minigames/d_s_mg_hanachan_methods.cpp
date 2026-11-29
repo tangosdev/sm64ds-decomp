@@ -75,7 +75,6 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
-#include "Vector2Math.h"
 
 extern int data_ov006_0213c954;
 extern int sHanaFieldWigglerCount;
@@ -496,7 +495,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
         pos.x = pts[i].x;
         pos.y = pts[i].y;
         ang = (s16)(bob - A);
-        func_0203d388(&va, -0x4000);
+        va.Rotate(-0x4000);
         if (bloom == 0) {
             if (i == 0) {
                 rot += FX_SinIdx((u16)ang >> 4) >> 1;
@@ -505,7 +504,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
                 rot += (s16)FX_MUL(v, 0x1800 - B);
             }
         }
-        func_0203d680(&vout, &va, FX_SinIdx((u16)(ang * 2) >> 4));
+        vout.SetScaled(&va, FX_SinIdx((u16)(ang * 2) >> 4));
         pos.x = pos.x + vout.x;
         pos.y = pos.y + vout.y;
         res = GetFrame(i);
@@ -518,7 +517,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
                 if (IsStarVisible() != 0) {
                     vb.x = 0x2000;
                     vb.y = -0x18000;
-                    func_0203d388(&vb, rot);
+                    vb.Rotate(rot);
                     vb.x = vb.x + pos.x;
                     vb.y = vb.y + pos.y;
                     OAM::Render(0, sHanaWigglerTargetSprites[0], vb.x >> 12, vb.y >> 12, -1, -1,
@@ -538,7 +537,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
        locals give 0x3dc, the same locals unnested 0x3d8, DrawTarget's
        destructor-only point shape 0x3e4, and all 72 declaration orders of A/B with
        the points as Vector2 miss the size. Inside `s` the points are Vector2
-       (identical bytes; func_0203d388 takes a Vector2 *), at the cost of an
+       (identical bytes; Vector2::Rotate takes a Vector2 *), at the cost of an
        empty local-class destructor the TU manifest discards. */
     struct {
         int A, B, urot, va0x, res;
@@ -570,7 +569,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
         s.va.x = t.va0x;
         s.va.y = 0x1000;
         sway = (short)(bob - t.A);
-        func_0203d388(&s.va, rot);
+        s.va.Rotate(rot);
 
         if (bloom == 0) {
             if (i == 0) {
@@ -584,7 +583,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
         if (sHanaFieldWigglerCount >= 6) {
             rot = (short)(rot & 0xfc00);
         }
-        func_0203d680(&s.vout, &s.va, FX_SinIdx((unsigned short)(sway << 1) >> 4));
+        s.vout.SetScaled(&s.va, FX_SinIdx((unsigned short)(sway << 1) >> 4));
         s.pos.x += s.vout.x;
         s.pos.y += s.vout.y;
 
@@ -601,7 +600,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
                 fp2 = (0x3000 - flower) >> 12;
                 s.vb.x = vb0.x;
                 s.vb.y = vb0.y;
-                func_0203d388(&s.vb, rot);
+                s.vb.Rotate(rot);
                 s.vb.x += s.pos.x;
                 s.vb.y += s.pos.y;
                 if (fp2 != 0)
@@ -619,7 +618,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
                         idx = 1;
                         s.vc.y -= (0x30 - hold) * 0x600;
                     }
-                    func_0203d388(&s.vc, rot);
+                    s.vc.Rotate(rot);
                     s.vc.x += s.pos.x;
                     s.vc.y += s.pos.y;
                     OAM::Render(1, sHanaWigglerFieldSprites[idx], s.vc.x >> 12, s.vc.y >> 12, -1,
@@ -710,8 +709,8 @@ void dScMgHanachan_c::Wiggler::StateMoveA() {
     va.y = -0x10000;
     tgt = aim - 0x1000;
     ApproachLinear(ang[0], tgt, 0x400);
-    func_0203d388(&va, ang[0]);
-    func_0203d704(&vb, &seg[1], &va);
+    va.Rotate(ang[0]);
+    vb.SetSum(&seg[1], &va);
     seg[0].x = vb.x;
     seg[0].y = vb.y;
     {
@@ -777,8 +776,8 @@ void dScMgHanachan_c::Wiggler::StateMoveB() {
     va.y = -0x10000;
     tgt = aim - 0x1000;
     ApproachLinear(ang[0], tgt, 0x400);
-    func_0203d388(&va, ang[0]);
-    func_0203d704(&vb, &seg[1], &va);
+    va.Rotate(ang[0]);
+    vb.SetSum(&seg[1], &va);
     seg[0].x = vb.x;
     seg[0].y = vb.y;
     cnt = timer;
@@ -812,7 +811,7 @@ void dScMgHanachan_c::Wiggler::Move() {
         ApproachLinear(speed, speedTarget, step);
         v.y = -speed;
         v.x = 0;
-        func_0203d388(&v, ang[1]);
+        v.Rotate(ang[1]);
         seg[1].x += v.x;
         seg[1].y += v.y;
         if (busy != 0) {
@@ -840,7 +839,7 @@ void dScMgHanachan_c::Wiggler::Move() {
 int dScMgHanachan_c::Wiggler::HitTest(const Vector2 *touchPoint) {
     int segmentIndex;
     for (segmentIndex = 0; segmentIndex < 5; segmentIndex++) {
-        if (func_0203d5dc(&seg[segmentIndex], touchPoint) < 0x14000)
+        if (seg[segmentIndex].Dist(touchPoint) < 0x14000)
             return 1;
     }
     return 0;
@@ -1082,10 +1081,10 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
     for (; segmentIndex < 5; segmentIndex++) {
         previousIndex = segmentIndex - 1;
         previousSegment = &seg[previousIndex];
-        Vec2_Sub(&segmentOffset, &seg[segmentIndex], previousSegment);
-        if (func_0203d434(&segmentOffset) != 0) {
+        segmentOffset.SetDiff(&seg[segmentIndex], previousSegment);
+        if (segmentOffset.Normalize() != 0) {
             s16 offsetAngle, previousAngle, angleDifference;
-            func_0203d630(&segmentOffset, stretch[segmentIndex] + segmentIndex * 0x2000);
+            segmentOffset.Scale(stretch[segmentIndex] + segmentIndex * 0x2000);
             offsetAngle = cstd::atan2(segmentOffset.x, segmentOffset.y);
             previousAngle = ang[previousIndex];
             bendExcess = zero;
@@ -1101,9 +1100,9 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
             UpdateAngle(ang[segmentIndex], targetAngle, step, angleStep);
             angleCorrection = ang[segmentIndex];
             angleCorrection = targetAngle - angleCorrection;
-            func_0203d388(&segmentOffset, (s16)(bendExcess - angleCorrection));
+            segmentOffset.Rotate((s16)(bendExcess - angleCorrection));
         }
-        func_0203d704(&segmentPosition, previousSegment, &segmentOffset);
+        segmentPosition.SetSum(previousSegment, &segmentOffset);
         seg[segmentIndex].x = segmentPosition.x;
         seg[segmentIndex].y = segmentPosition.y;
     }
@@ -1114,9 +1113,9 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
         headOffset.y = -0x10000;
         UpdateAngle(ang[0], (s16)(ang[1] + dd), 8, 0x100);
     }
-    func_0203d388(&headOffset, ang[0]);
+    headOffset.Rotate(ang[0]);
     segments = seg;
-    func_0203d704(&headPosition, segments + 1, &headOffset);
+    headPosition.SetSum(segments + 1, &headOffset);
     seg[0].x = headPosition.x;
     seg[0].y = headPosition.y;
 }
@@ -1133,12 +1132,12 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
 
     for (; segmentIndex >= 1; segmentIndex--) {
         previousIndex = segmentIndex - 1;
-        Vec2_Sub(&segmentOffset, segment, &seg[previousIndex]);
-        if (func_0203d434(&segmentOffset) != 0) {
+        segmentOffset.SetDiff(segment, &seg[previousIndex]);
+        if (segmentOffset.Normalize() != 0) {
             s16 offsetAngle, previousAngle, targetAngle, bendExcess, angleDifference, currentAngle;
             {
                 int extraSpacing = stretch[segmentIndex];
-                func_0203d630(&segmentOffset, extraSpacing + baseSpacing);
+                segmentOffset.Scale(extraSpacing + baseSpacing);
             }
             offsetAngle = cstd::atan2(segmentOffset.x, segmentOffset.y);
             previousAngle = ang[previousIndex];
@@ -1153,9 +1152,9 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
                 targetAngle = (s16)(previousAngle + 0x2000);
             }
             currentAngle = ang[segmentIndex];
-            func_0203d388(&segmentOffset, (s16)(bendExcess - (targetAngle - currentAngle)));
+            segmentOffset.Rotate((s16)(bendExcess - (targetAngle - currentAngle)));
         }
-        Vec2_Sub(&segmentPosition, segment, &segmentOffset);
+        segmentPosition.SetDiff(segment, &segmentOffset);
         seg[previousIndex].x = segmentPosition.x;
         seg[previousIndex].y = segmentPosition.y;
         segment--;
@@ -1163,11 +1162,11 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
     }
     headOffset.x = 0;
     headOffset.y = -0x10000;
-    func_0203d388(&headOffset, ang[0]);
+    headOffset.Rotate(ang[0]);
     /* The (Vector2 *) spelling of the array decay is load-bearing: `&seg[1]`
        and `seg + 1` both fold the head address differently (-1 instruction,
        12 words moved, measured). */
-    func_0203d704(&headPosition, (Vector2 *)(seg) + 1, &headOffset);
+    headPosition.SetSum((Vector2 *)(seg) + 1, &headOffset);
     seg[0].x = headPosition.x;
     seg[0].y = headPosition.y;
 }
@@ -1183,10 +1182,10 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
 
     for (; segmentIndex < 5; segmentIndex++) {
         previousIndex = segmentIndex - 1;
-        Vec2_Sub(&segmentOffset, segment, &seg[previousIndex]);
-        if (func_0203d434(&segmentOffset) != 0) {
+        segmentOffset.SetDiff(segment, &seg[previousIndex]);
+        if (segmentOffset.Normalize() != 0) {
             s16 offsetAngle, previousAngle, targetAngle, bendExcess, angleDifference, currentAngle;
-            func_0203d630(&segmentOffset, (segmentIndex * 2 + 0x10) << 12);
+            segmentOffset.Scale((segmentIndex * 2 + 0x10) << 12);
             offsetAngle = cstd::atan2(segmentOffset.x, segmentOffset.y);
             previousAngle = ang[previousIndex];
             bendExcess = 0;
@@ -1201,9 +1200,9 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
             }
             ang[segmentIndex] = targetAngle;
             currentAngle = ang[segmentIndex];
-            func_0203d388(&segmentOffset, (s16)(bendExcess - (targetAngle - currentAngle)));
+            segmentOffset.Rotate((s16)(bendExcess - (targetAngle - currentAngle)));
         }
-        func_0203d704(&segmentPosition, &seg[previousIndex], &segmentOffset);
+        segmentPosition.SetSum(&seg[previousIndex], &segmentOffset);
         seg[segmentIndex].x = segmentPosition.x;
         seg[segmentIndex].y = segmentPosition.y;
         segment++;
@@ -1211,8 +1210,8 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
     headOffset.x = 0;
     headOffset.y = -0x10000;
     ang[0] = (s16)(ang[1] + (((ang[1] - ang[2]) << 14) >> 16));
-    func_0203d388(&headOffset, ang[0]);
-    func_0203d704(&headPosition, (Vector2 *)(seg) + 1, &headOffset);
+    headOffset.Rotate(ang[0]);
+    headPosition.SetSum((Vector2 *)(seg) + 1, &headOffset);
     seg[0].x = headPosition.x;
     seg[0].y = headPosition.y;
 }
@@ -1465,9 +1464,9 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
         previousIndex = segmentIndex - 1;
         segmentOffset.x = 0;
         segmentOffset.y = (segmentIndex * 2 + 0x10) << 12;
-        func_0203d388(&segmentOffset, (s16)(ang[previousIndex] + 0x2000));
+        segmentOffset.Rotate((s16)(ang[previousIndex] + 0x2000));
         ang[segmentIndex] = ang[previousIndex] + 0x2000;
-        func_0203d704(&segmentPosition, &seg[previousIndex], &segmentOffset);
+        segmentPosition.SetSum(&seg[previousIndex], &segmentOffset);
         seg[segmentIndex].x = segmentPosition.x;
         seg[segmentIndex].y = segmentPosition.y;
     }
@@ -1477,8 +1476,8 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
     headOffset.x = 0;
     headOffset.y = -0x10000;
     ang[0] = aim - 0x2000;
-    func_0203d388(&headOffset, ang[0]);
-    func_0203d704(&headPosition, &seg[1], &headOffset);
+    headOffset.Rotate(ang[0]);
+    headPosition.SetSum(&seg[1], &headOffset);
     seg[0].x = headPosition.x;
     seg[0].y = headPosition.y;
 
@@ -1726,7 +1725,7 @@ void dScMgHanachan_c::Phase_Play() {
                             Vector2 *s2 = ptr2->seg;
                             vec.x = s2->x;
                             vec.y = s2->y;
-                            ptr2->Retarget(func_0203d5dc(&vec, &a));
+                            ptr2->Retarget(vec.Dist(&a));
                             j++;
                             ptr2++;
                         } while (j < sHanaFieldWigglerCount);

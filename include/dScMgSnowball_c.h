@@ -27,7 +27,7 @@
  * its destructor call last, which is exactly where the ROM has it.
  *
  * mArray1 and mArray2 share an element ctor/dtor pair (func_0203d738 /
- * NullDestructor_0203d47c), the arm9 Vector2 structors (include/Vector2.h),
+ * Vector2::~Vector2), the arm9 Vector2 structors (include/Vector2.h),
  * and both hold fx32 {x, y} pairs, so they are Vector2[0x80]. mSprays has
  * its own pair (_ZN9SnowSprayC1Ev / _ZN9SnowSprayD1Ev), and its element
  * fields are read back from the three SnowSpray_* helpers (SnowSpray,

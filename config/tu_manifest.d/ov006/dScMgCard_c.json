@@ -426,8 +426,8 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z15ApproachLinear2Rsss' differs between the legacy file that used to hold func_ov006_020d978c and the one that held func_ov006_020d9c5c; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_020da8e4' differs between the legacy file that used to hold func_ov006_020d978c and the one that held func_ov006_020d9c5c; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_020da8e4' differs between the legacy file that used to hold func_ov006_020d978c and the one that held func_ov006_020da00c; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec2_Sub' differs between the legacy file that used to hold func_ov006_020da00c and the one that held func_ov006_020da0ac; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0203d680' differs between the legacy file that used to hold func_ov006_020da00c and the one that held func_ov006_020da0ac; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7Vector27SetDiffEPS_S0_' differs between the legacy file that used to hold func_ov006_020da00c and the one that held func_ov006_020da0ac; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7Vector29SetScaledEPKS_i' differs between the legacy file that used to hold func_ov006_020da00c and the one that held func_ov006_020da0ac; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_020da8e4' differs between the legacy file that used to hold func_ov006_020d978c and the one that held func_ov006_020da0ac; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_020da834' differs between the legacy file that used to hold func_ov006_020d9a14 and the one that held func_ov006_020dac34; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_020da860' differs between the legacy file that used to hold func_ov006_020d9a14 and the one that held func_ov006_020dac34; kept the first, the other is commented out for review",
@@ -768,10 +768,9 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "dMgCardObj_c's position, target, step and home pairs are Vector2 members, so its out-of-line destructor and dMgDilarCardObj_c's run Vector2's empty inline destructor and mwccarm emits this 4-byte vague-linkage copy. It is the same body as the ARM9 NullDestructor_0203d47c at 0x0203d47c, as for the other Vector2-using TUs (ov006/dScMgFlower_c); the inlined calls leave no relocation to it, and all 37 licensed functions reproduce unchanged."
+      "reason": "dMgCardObj_c's position, target, step and home pairs are Vector2 members, so its out-of-line destructor and dMgDilarCardObj_c's run Vector2's empty inline destructor and mwccarm emits this 4-byte vague-linkage copy. It is the same body as the ARM9 _ZN7Vector2D1Ev at 0x0203d47c, as for the other Vector2-using TUs (ov006/dScMgFlower_c); the inlined calls leave no relocation to it, and all 37 licensed functions reproduce unchanged."
     },
     {
       "symbol": "_ZTI7fBase_c",

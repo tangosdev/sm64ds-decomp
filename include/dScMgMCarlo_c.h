@@ -61,7 +61,7 @@
    the card through the Hud_RenderSprite bank table; Update runs the card's
    own motion/selection state machine. The fields: the 1:4096 fixed-point
    position pair (mX, mY); the deal/move target pair (mTargetX, mTargetY)
-   with its approach steps (mXStep, mYStep -- Vec2_Sub of target minus
+   with its approach steps (mXStep, mYStep -- Vector2::SetDiff of target minus
    position, scaled, then clamped by abs, and exactly the step pair
    ApproachLinear consumes); the raise amount (mLift, 0x4000 meaning fully
    raised, (mLift >> 12) indexing the flip frames); the deal/flip stagger

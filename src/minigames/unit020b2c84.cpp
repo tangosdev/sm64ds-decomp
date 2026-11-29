@@ -120,7 +120,6 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "Matrix2x2.h"
-#include "Vector2Math.h"
 
 struct SlotCharNos {
     int v[3];
@@ -1494,10 +1493,10 @@ void MgBanner::StartWaveBurst() {
     static Vector2 sBannerWaveFxGravity(0, 0xc0);
 
     for (i = 0; i < 32; i++) {
-        func_0203d704(&spawnPos, &center, &ringOffset);
-        func_0203d388(&burstVel, 0x800);
-        func_0203d388(&ringOffset, 0x800);
-        func_0203d704(&spawnVel, &liftVel, &burstVel);
+        spawnPos.SetSum(&center, &ringOffset);
+        burstVel.Rotate(0x800);
+        ringOffset.Rotate(0x800);
+        spawnVel.SetSum(&liftVel, &burstVel);
 
         Mg_SpawnFx(0, RAND_FX_SCALE(60) + 90, &spawnPos, &spawnVel, &sBannerWaveFxGravity);
     }
@@ -1856,10 +1855,10 @@ void MgBanner::SetupZoomBurst() {
     static Vector2 sBannerZoomFxGravity(0, 0xc0);
 
     for (i = 0; i < 32; i++) {
-        func_0203d704(&spawnPos, &center, &ringOffset);
-        func_0203d388(&burstVel, 0x800);
-        func_0203d388(&ringOffset, 0x800);
-        func_0203d704(&spawnVel, &liftVel, &burstVel);
+        spawnPos.SetSum(&center, &ringOffset);
+        burstVel.Rotate(0x800);
+        ringOffset.Rotate(0x800);
+        spawnVel.SetSum(&liftVel, &burstVel);
 
         Mg_SpawnFx(0, RAND_FX_SCALE(60) + 90, &spawnPos, &spawnVel, &sBannerZoomFxGravity);
     }
