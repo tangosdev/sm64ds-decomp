@@ -18,8 +18,8 @@
 0x02380978 0xA8 fn_02380978 src/OS_interrupt.c wram tu=os_interrupt
 0x02380A20 0x20 fn_02380A20 src/OS_interrupt.c wram tu=os_interrupt
 0x02380A40 0xC fn_02380A40 src/02380A40.c wram
-0x02380A4C 0x98 fn_02380A4C src/02380A4C.c wram
-0x02380AE4 0x30 fn_02380AE4 src/02380AE4.c wram
+0x02380A4C 0x98 fn_02380A4C src/os_lock_id_arm7.c wram tu=os_lock_id_arm7
+0x02380AE4 0x30 fn_02380AE4 src/os_lock_id_arm7.c wram tu=os_lock_id_arm7
 0x02380B14 0x10 fn_02380B14 src/02380B14.c wram
 0x02380B24 0x8 fn_02380B24 src/02380B24.c wram
 0x02380B2C 0x4 fn_02380B2C src/02380B2C.c wram
