@@ -1135,6 +1135,7 @@ int daStar_c::PickCollectSoundID() {
  * otherwise, in a VS match, it takes one star off the player's VS count
  * (GiveVsStars -1, when the count is not zero) and bounces away. */
 extern "C" {
+extern int func_ov002_020ca0f4(void *player);
 
 
 }

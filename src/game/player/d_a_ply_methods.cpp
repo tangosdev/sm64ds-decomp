@@ -105,7 +105,9 @@ MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationZ(Matrix4x3 *, short);
 
 extern "C" {
 int func_01ffa344(int, int);
+void func_ov002_020bcdf0(daPly_c *);
 void func_ov002_020cd190(daPly_c *);
+int func_ov002_020cf700(daPly_c *);
 int func_ov002_020d5cec(void *);
 int func_ov002_020d85fc(daPly_c *, daPly_c *, int);
 void func_ov002_020e25d4(daPly_c *);
@@ -113,6 +115,7 @@ void func_ov002_020e3e00(dExtSimpleModel_c *, Vector3 *, unsigned int);
 void func_ov002_020d2e74(daPly_c *);
 int func_ov002_020d5ab4(daPly_c *);
 int func_ov002_020d600c(daPly_c *);
+int func_ov002_020d9298(daPly_c *);
 }
 
 /* Engine and overlay symbols used here that no header declares yet. Each
@@ -960,6 +963,7 @@ extern TexSeqFile data_ov002_0210ecb8;
 extern int func_ov002_020f030c(int sel);
 extern "C" {
 extern void func_ov002_020d7430(daPly_c &player);
+extern int func_ov002_020db5f4(daPly_c *c, dActor_c *arg);
 extern void func_ov002_020e6b74(void *model, int *saved);
 extern int *func_ov002_020e6bb0(void *model);
 }
@@ -977,6 +981,7 @@ extern int func_ov002_020f02c8(int sel);
 extern "C" {
 extern int AngleDiff(int a, int b);
 extern struct S18a data_0209f4a4[];
+extern void func_ov002_020db54c(void *self, int a, int b, short c);
 extern void func_ov002_020dc09c(daPly_c *player);
 extern void func_ov002_020e69c0(void *unused);
 extern void func_ov002_020e6a78(void *ramp, int blend);

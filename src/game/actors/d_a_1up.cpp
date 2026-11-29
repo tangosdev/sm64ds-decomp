@@ -373,6 +373,7 @@ int da1up_c::UpdateExpiryCountdown(int n) {
    ordinals 19 and 22 retain the player lookup result and its null test. */
 extern "C" {
 void GiveLives(int count);
+void func_ov002_020bdf8c(daPly_c *player);
 }
 
 /* -------------------------------------------------------------------------- */
