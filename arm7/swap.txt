@@ -457,8 +457,8 @@
 0x0238F93C 0x7C fn_0238F93C src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238F9B8 0x4 fn_0238F9B8 src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238F9BC 0x80 fn_0238F9BC src/0238F9BC.c main
-0x0238FA3C 0x50 fn_0238FA3C src/0238FA3C.c main
-0x0238FA8C 0x74 fn_0238FA8C src/0238FA8C.c main
+0x0238FA3C 0x50 fn_0238FA3C src/wmsp_wl_command.c main tu=wmsp_wl_command
+0x0238FA8C 0x74 fn_0238FA8C src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x0238FB00 0x14 fn_0238FB00 src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x0238FB14 0x18 fn_0238FB14 src/wmsp_wl_command.c main tu=wmsp_wl_command
 0x0238FB2C 0x18 fn_0238FB2C src/wmsp_wl_command.c main tu=wmsp_wl_command
