@@ -752,16 +752,16 @@
 0x0239C858 0x17C fn_0239C858 src/0239C858.c main
 0x0239C9D4 0xC4 fn_0239C9D4 src/0239C9D4.c main
 0x0239CA98 0x40 fn_0239CA98 src/0239CA98.c main
-0x0239CAD8 0x28 fn_0239CAD8 src/0239CAD8.c main
-0x0239CB00 0x28 fn_0239CB00 src/0239CB00.c main
-0x0239CB28 0x38 fn_0239CB28 src/0239CB28.c main
-0x0239CB60 0x38 fn_0239CB60 src/0239CB60.c main
-0x0239CB98 0x70 fn_0239CB98 src/0239CB98.c main
-0x0239CC08 0x48 fn_0239CC08 src/0239CC08.c main
-0x0239CC50 0x5C fn_0239CC50 src/0239CC50.c main
-0x0239CCAC 0x10C fn_0239CCAC src/0239CCAC.c main
-0x0239CDB8 0x60 fn_0239CDB8 src/0239CDB8.c main
-0x0239CE18 0xF4 fn_0239CE18 src/0239CE18.c main
+0x0239CAD8 0x28 PARAMGET_WepModeReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
+0x0239CB00 0x28 PARAMGET_ModeReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
+0x0239CB28 0x38 PARAMGET_EnableChannelReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
+0x0239CB60 0x38 PARAMGET_MacAdrsReqCmd src/wl_paramget_cmd.c main tu=paramget_cmd
+0x0239CB98 0x70 PARAMSET_GameInfoReqCmd src/wl_paramset_cmd.c main tu=paramset_cmd
+0x0239CC08 0x48 PARAMSET_BcnSendRecvIndReqCmd src/wl_paramset_cmd.c main tu=paramset_cmd
+0x0239CC50 0x5C PARAMSET_MaxConnReqCmd src/wl_paramset_cmd.c main tu=paramset_cmd
+0x0239CCAC 0x10C PARAMSET_LifeTimeReqCmd src/wl_paramset_cmd.c main tu=paramset_cmd
+0x0239CDB8 0x60 PARAMSET_ModeReqCmd src/wl_paramset_cmd.c main tu=paramset_cmd
+0x0239CE18 0xF4 PARAMSET_AllReqCmd src/wl_paramset_cmd.c main tu=paramset_cmd
 0x0239CF0C 0xAC IntrCarrierSuppresionSignal src/wl_dev_cmd.c main tu=wl_dev
 0x0239CFB8 0x164 StartCarrierSuppressionSignal src/wl_dev_cmd.c main tu=wl_dev
 0x0239D11C 0x288 DEV_TestSignalReqCmd src/wl_dev_cmd.c main tu=wl_dev
