@@ -1,8 +1,8 @@
 {
   "id": "ov095/daObjSeesaw_c",
   "module": "ov095",
-  "source": "src/actors/daObjSeesaw_c.cpp",
-  "promoted_source": "src/actors/daObjSeesaw_c.cpp",
+  "source": "src/game/actors/d_a_obj_seesaw.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_seesaw.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
@@ -32,6 +32,11 @@
       "name": ".bss",
       "start": "0x02137780",
       "end": "0x02137898"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x02136f58",
+      "end": "0x02136f68"
     }
   ],
   "functions": [
@@ -50,7 +55,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov095_0213579c",
+      "symbol": "_ZN13daObjSeesaw_c14GetActorWeightEP8dActor_c",
       "address": "0x0213579c",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov095_0213579c.c",
@@ -64,14 +69,14 @@
       "ordinal": 3
     },
     {
-      "symbol": "func_ov095_021358cc",
+      "symbol": "_ZN13daObjSeesaw_c11SpringAngleEPsS0_isss",
       "address": "0x021358cc",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov095_021358cc.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_ov095_0213597c",
+      "symbol": "_ZN13daObjSeesaw_c17UpdateModelMatrixEv",
       "address": "0x0213597c",
       "size": "0x00000048",
       "legacy_source": "src/func_ov095_0213597c.c",
@@ -106,63 +111,63 @@
       "ordinal": 9
     },
     {
-      "symbol": "func_ov095_02135cdc",
+      "symbol": "_ZN13daObjSeesaw_c9OnStoodOnEP8dActor_c",
       "address": "0x02135cdc",
       "size": "0x000001b4",
       "legacy_source": "src/func_ov095_02135cdc.c",
       "ordinal": 10
     },
     {
-      "symbol": "func_ov095_02135e90",
+      "symbol": "_ZN13daObjSeesaw_c15StoodOnCallbackEPvPS_P8dActor_c",
       "address": "0x02135e90",
       "size": "0x00000014",
       "legacy_source": "src/func_ov095_02135e90.c",
       "ordinal": 11
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_RC_SEESAW",
+      "symbol": "_Z33daObjSeesaw_c_classInit_RC_SEESAWv",
       "address": "0x02135ea4",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_rc_seesaw.c",
       "ordinal": 12
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_KM3_YOKOSEESAW",
+      "symbol": "_Z38daObjSeesaw_c_classInit_KM3_YOKOSEESAWv",
       "address": "0x02135ed4",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_km3_yokoseesaw.c",
       "ordinal": 13
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_KM3_SEESAW",
+      "symbol": "_Z34daObjSeesaw_c_classInit_KM3_SEESAWv",
       "address": "0x02135f04",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_km3_seesaw.c",
       "ordinal": 14
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_KM2_YOKOSEESAW",
+      "symbol": "_Z38daObjSeesaw_c_classInit_KM2_YOKOSEESAWv",
       "address": "0x02135f34",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_km2_yokoseesaw.c",
       "ordinal": 15
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_KM1_SEESAW",
+      "symbol": "_Z34daObjSeesaw_c_classInit_KM1_SEESAWv",
       "address": "0x02135f64",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_km1_seesaw.c",
       "ordinal": 16
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_BOMB_SEESAW",
+      "symbol": "_Z35daObjSeesaw_c_classInit_BOMB_SEESAWv",
       "address": "0x02135f94",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_bomb_seesaw.c",
       "ordinal": 17
     },
     {
-      "symbol": "daObjSeesaw_c_classInit_SEESAW",
+      "symbol": "_Z30daObjSeesaw_c_classInit_SEESAWv",
       "address": "0x02135fc4",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_seesaw_seesaw.c",
@@ -170,100 +175,109 @@
     }
   ],
   "data": [],
+  "rodata": [
+    {
+      "symbol": "data_ov095_02136f58",
+      "address": "0x02136f58",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "four 20.12 actor weights indexed by param1 & 3"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov095_02137780",
+      "symbol": "gBSiSoModelFile",
       "address": "0x02137780",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1445; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1445; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_02137788",
+      "symbol": "gKm3ShisoModelFile",
       "address": "0x02137788",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1669; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1669; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_02137790",
+      "symbol": "gObjSeesawModelFile",
       "address": "0x02137790",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1162; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1162; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_02137798",
+      "symbol": "gKm1ShisoModelFile",
       "address": "0x02137798",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1623; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1623; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_021377a0",
+      "symbol": "gBSiSoCollisionFile",
       "address": "0x021377a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1446; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
     },
     {
-      "symbol": "data_ov095_021377a8",
+      "symbol": "gKm3YokoshisoCollisionFile",
       "address": "0x021377a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1672; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
     },
     {
-      "symbol": "data_ov095_021377b0",
+      "symbol": "gKm2YokoshisoModelFile",
       "address": "0x021377b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1645; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1645; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_021377b8",
+      "symbol": "gRcShisoModelFile",
       "address": "0x021377b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1709; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1709; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_021377c0",
+      "symbol": "gRcShisoCollisionFile",
       "address": "0x021377c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1710; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
     },
     {
-      "symbol": "data_ov095_021377c8",
+      "symbol": "gObjSeesawCollisionFile",
       "address": "0x021377c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1163; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
     },
     {
-      "symbol": "data_ov095_021377d0",
+      "symbol": "gKm2YokoshisoCollisionFile",
       "address": "0x021377d0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1646; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
     },
     {
-      "symbol": "data_ov095_021377d8",
+      "symbol": "gKm3YokoshisoModelFile",
       "address": "0x021377d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1671; Model::LoadFile reaches it through the data_ov095_021374a0 pointer table"
+      "evidence": "model resource handle constructed with file ID 1671; dExtSimpleModel_c::LoadFile reaches it through the data_ov095_021374a0 pointer table"
     },
     {
-      "symbol": "data_ov095_021377e0",
+      "symbol": "gKm1ShisoCollisionFile",
       "address": "0x021377e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1624; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
     },
     {
-      "symbol": "data_ov095_021377e8",
+      "symbol": "gKm3ShisoCollisionFile",
       "address": "0x021377e8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -372,7 +386,8 @@
     "Cartridge RTTI name is daObjSeesaw_c (_ZTS13daObjSeesaw_c at ov095 0x021373cc, _ZTI at 0x021373c0, vtable address point 0x021374fc). The licensed run is .text 0x02135700..0x02135ff4 (19 functions): methods, then the stood-on callback pair, then the seven classInit factories, matching the methods/callback/factories interleave of the neighboring daUdlift_c and daObjFlamethrower_c TUs. func_ov095_02135cdc keeps its func_ov095_* name because the callback pair is called through the collider's raw stored address, not through a vtable.",
     "The destructor is declared in the header and defined once, out of line, first in the file. Under #pragma defer_codegen off that emits D1 then D0 in ROM order, plus a homeless D2.",
     "Previous tree name SeesawBob was coined. class_rename kept SeesawBob_Spawn / SeesawBob_SpawnInfo chain rows (no --with-derived). RTTI stays at the addresses already in symbols.txt.",
-    "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares."
+    "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares.",
+    "Collision property member calls replace local helper declarations. Reconciled 14 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (62 sections, 187 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "compiler_only_output": [
     {
@@ -583,6 +598,13 @@
           "start": "0x02137780",
           "end": "0x02137898",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x02136f58",
+          "end": "0x02136f68",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
@@ -782,28 +804,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -815,7 +817,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_daObjSeesaw_c.cpp",
+      "symbol": "__sinit_d_a_obj_seesaw.cpp",
       "address": "0x02136fe0",
       "size": "0x24c",
       "binding": "STB_GLOBAL",
@@ -824,59 +826,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjSeesaw_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_seesaw.cpp",
       "address": "0x021373b4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN18SeesawModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN18SeesawModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN22SeesawCollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN22SeesawCollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the retail reference in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjSeesaw_c.cpp",
+      "symbol": "__sinit_d_a_obj_seesaw.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daObjSeesaw_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_seesaw.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -968,74 +933,74 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@919",
+      "from": "@873",
       "to": "@982",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @905 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @905 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @897 to @891 when the opt pragma was removed (#821). Re-keyed from @887 to @899 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @899 to @830 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @830 to @837 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @837: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @833 to @870 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @870 to @872 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @875 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @875 to @873 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@920",
+      "from": "@874",
       "to": "@898",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @906 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @906 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @898 to @892 when the opt pragma was removed (#821). Re-keyed from @888 to @900 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @900 to @831 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @831 to @838 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @838: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @834 to @871 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @871 to @873 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @876 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @876 to @874 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@921",
+      "from": "@875",
       "to": "@893",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @907 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @907 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @899 to @893 when the opt pragma was removed (#821). Re-keyed from @889 to @901 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @901 to @832 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @832 to @839 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @839: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @835 to @872 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @872 to @874 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @877 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @877 to @875 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@922",
+      "from": "@876",
       "to": "@889",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @908 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @908 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @900 to @894 when the opt pragma was removed (#821). Re-keyed from @890 to @902 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @902 to @833 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @833 to @840 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @840: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @836 to @873 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @873 to @875 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @878 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @878 to @876 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@923",
+      "from": "@877",
       "to": "@884",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @909 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @909 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @901 to @895 when the opt pragma was removed (#821). Re-keyed from @891 to @903 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @903 to @834 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @834 to @841 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @841: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @837 to @874 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @874 to @876 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @879 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @879 to @877 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@924",
+      "from": "@878",
       "to": "@880",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @910 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @910 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @902 to @896 when the opt pragma was removed (#821). Re-keyed from @892 to @904 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @904 to @835 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @835 to @842 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @842: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @838 to @875 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @875 to @877 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @880 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @880 to @878 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@925",
+      "from": "@879",
       "to": "@876",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @911 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @911 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @903 to @897 when the opt pragma was removed (#821). Re-keyed from @893 to @905 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @905 to @836 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @836 to @843 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @843: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @839 to @876 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @876 to @878 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @881 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @881 to @879 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@926",
+      "from": "@880",
       "to": "@865",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @912 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @912 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @904 to @898 when the opt pragma was removed (#821). Re-keyed from @894 to @906 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @906 to @837 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @837 to @844 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @844: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @840 to @877 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @877 to @879 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @882 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @882 to @880 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@927",
+      "from": "@881",
       "to": "@861",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @913 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @913 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @905 to @899 when the opt pragma was removed (#821). Re-keyed from @895 to @907 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @907 to @838 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @838 to @845 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @845: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @841 to @878 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @878 to @880 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @883 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @883 to @881 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@928",
+      "from": "@882",
       "to": "@814",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @914 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @914 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @906 to @900 when the opt pragma was removed (#821). Re-keyed from @896 to @908 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @908 to @839 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @839 to @846 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @846: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @842 to @879 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @879 to @881 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @884 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @884 to @882 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@929",
+      "from": "@883",
       "to": "@788",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @915 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @915 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @907 to @901 when the opt pragma was removed (#821). Re-keyed from @897 to @909 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @909 to @840 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @840 to @847 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @847: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @843 to @880 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @880 to @882 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @885 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @885 to @883 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@930",
+      "from": "@884",
       "to": "@782",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @916 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @916 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @908 to @902 when the opt pragma was removed (#821). Re-keyed from @898 to @910 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @910 to @841 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @841 to @848 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @848: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @844 to @881 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @881 to @883 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @886 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @886 to @884 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@931",
+      "from": "@885",
       "to": "@780",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @917 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @917 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @909 to @903 when the opt pragma was removed (#821). Re-keyed from @899 to @911 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @911 to @842 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @842 to @849 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @849: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @845 to @882 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @882 to @884 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @887 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @887 to @885 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@932",
+      "from": "@886",
       "to": "@650",
-      "evidence": "compiler-local destructor-registration node; mwcc numbers it @918 per TU and that name collides with global @NNN rows owned by other TUs on main"
+      "evidence": "compiler-local destructor-registration node; mwcc numbers it @918 per TU and that name collides with global @NNN rows owned by other TUs on main. Re-keyed from @910 to @904 when the opt pragma was removed (#821). Re-keyed from @900 to @912 when the two cosine-table reads became FX_CosIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier; measured from the compiled object). Re-keyed from @912 to @843 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @843 to @850 when daObjSeesaw_c::SpringAngle lost its opt_common_subs bracket and took accel as a short (measured from the compiled object). | Re-keyed from @850: typing the asset table as SeesawAssets rows renumbers the nodes -4 (measured) Re-keyed from @846 to @883 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @883 to @885 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @888 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @888 to @886 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -1044,7 +1009,7 @@
       "source": "0x02136ff0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1054,7 +1019,7 @@
       "source": "0x02137000",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1064,7 +1029,7 @@
       "source": "0x0213700c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1074,7 +1039,7 @@
       "source": "0x0213701c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1084,7 +1049,7 @@
       "source": "0x02137028",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1094,7 +1059,7 @@
       "source": "0x02137038",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1104,7 +1069,7 @@
       "source": "0x02137044",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1114,7 +1079,7 @@
       "source": "0x02137054",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1124,7 +1089,7 @@
       "source": "0x02137060",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1134,7 +1099,7 @@
       "source": "0x02137070",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1144,7 +1109,7 @@
       "source": "0x0213707c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1154,7 +1119,7 @@
       "source": "0x0213708c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1164,7 +1129,7 @@
       "source": "0x02137098",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1174,7 +1139,7 @@
       "source": "0x021370a8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1184,7 +1149,7 @@
       "source": "0x021370b4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1194,7 +1159,7 @@
       "source": "0x021370c4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1204,7 +1169,7 @@
       "source": "0x021370d0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1214,7 +1179,7 @@
       "source": "0x021370e0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1224,7 +1189,7 @@
       "source": "0x021370ec",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1234,7 +1199,7 @@
       "source": "0x021370fc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1244,7 +1209,7 @@
       "source": "0x02137108",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1254,7 +1219,7 @@
       "source": "0x02137118",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1264,7 +1229,7 @@
       "source": "0x02137124",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1274,7 +1239,7 @@
       "source": "0x02137134",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1284,7 +1249,7 @@
       "source": "0x02137140",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1294,7 +1259,7 @@
       "source": "0x02137150",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1304,7 +1269,7 @@
       "source": "0x0213715c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1314,7 +1279,7 @@
       "source": "0x0213716c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1324,7 +1289,7 @@
       "source": "0x0213717c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137790",
+      "symbol": "gObjSeesawModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137790"
@@ -1334,7 +1299,7 @@
       "source": "0x02137184",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -1354,7 +1319,7 @@
       "source": "0x0213718c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137780",
+      "symbol": "gBSiSoModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137780"
@@ -1374,7 +1339,7 @@
       "source": "0x02137198",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137798",
+      "symbol": "gKm1ShisoModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137798"
@@ -1394,7 +1359,7 @@
       "source": "0x021371a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377b0",
+      "symbol": "gKm2YokoshisoModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377b0"
@@ -1414,7 +1379,7 @@
       "source": "0x021371b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137788",
+      "symbol": "gKm3ShisoModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137788"
@@ -1434,7 +1399,7 @@
       "source": "0x021371bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377d8",
+      "symbol": "gKm3YokoshisoModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377d8"
@@ -1454,7 +1419,7 @@
       "source": "0x021371c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377b8",
+      "symbol": "gRcShisoModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377b8"
@@ -1474,7 +1439,7 @@
       "source": "0x021371d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377c8",
+      "symbol": "gObjSeesawCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377c8"
@@ -1484,7 +1449,7 @@
       "source": "0x021371dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -1504,7 +1469,7 @@
       "source": "0x021371e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377a0",
+      "symbol": "gBSiSoCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377a0"
@@ -1524,7 +1489,7 @@
       "source": "0x021371f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377e0",
+      "symbol": "gKm1ShisoCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377e0"
@@ -1544,7 +1509,7 @@
       "source": "0x021371fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377d0",
+      "symbol": "gKm2YokoshisoCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377d0"
@@ -1564,7 +1529,7 @@
       "source": "0x02137208",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377e8",
+      "symbol": "gKm3ShisoCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377e8"
@@ -1584,7 +1549,7 @@
       "source": "0x02137214",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377a8",
+      "symbol": "gKm3YokoshisoCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377a8"
@@ -1604,7 +1569,7 @@
       "source": "0x02137220",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021377c0",
+      "symbol": "gRcShisoCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021377c0"
@@ -1624,7 +1589,7 @@
       "source": "0x021373b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjSeesaw_c.cpp",
+      "symbol": "__sinit_d_a_obj_seesaw.cpp",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02136fe0"

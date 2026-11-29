@@ -1,37 +1,53 @@
 //cpp
 /* Model4 -- VRAM upload for a BMD model, 0x020458e0..0x020468a0.
  *
- * Not part of src/engine/model/Model.cpp: func_020458a8 sits between that TU
- * and this run. TextureSequence::UpdateFileOffsets begins at 0x020468a0.
- * The name is the tree's Model class plus the numeric suffix already used
+ * Not part of src/engine/model/d_ext_model.cpp: func_020458a8 sits between that TU
+ * and this run. dExtAnmTexPat_c::UpdateFileOffsets begins at 0x020468a0.
+ * The name is the tree's dExtSimpleModel_c class plus the numeric suffix already used
  * for a second translation unit (Juan 2026-10-11).
  *
  * mwccarm's default deferred codegen emits .text in reverse source order, so
  * the definitions are highest address first. Do not reorder.
  */
 
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
+#include "Dst.h"
+#include "nitro/gx/g3x.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/gx/gx_load.h"
+#include "msl/string.h"
+#include "GX.h"
+#include "nitro/os/tcm.h"
+#include "nitro/os/system.h"
 
+/* The texture and palette VRAM allocators. Each value is a VRAM offset.
+   InitialiseVramGlobals resets them, and the getters below hand them to
+   other allocators. Texture VRAM has two free spans:
+   - [sVramTex4x4TexelDataStart, sVramTex4x4TexelDataEnd) starts as slot 0
+     (0..0x20000). 4x4-compressed texels grow up from the bottom, and plain
+     textures may be taken down from the top (GetVramOffset).
+   - [sVramTex4x4IndexDataStart, sVramTexEnd) starts at slot 1
+     (0x20000..GX_GetSizeOfTex()). The 4x4 index data grows up from the
+     bottom at half the texel rate, and plain textures are taken down from
+     the top.
+   sVramTexSize counts the texture bytes loaded. Palettes grow up from
+   sVramPalStart and are taken down from sVramPalEnd.
+   Most names are the community map's (VRAM_Tex4x4_TexelData_Start and so
+   on). sVramTex4x4TexelDataEnd is coined: the community map calls it
+   VRAM_Tex4x4_MaxSize, but it is an offset that GetVramOffset lowers, not
+   a size. */
 extern "C" {
-extern u32 data_020a4bc8;
-extern u32 data_020a4bcc;
-extern u32 data_020a4bd8;
-extern u32 data_020a4bdc;
-extern u32 data_020a4be0;
-extern u32 data_020a4be4;
-extern u32 data_020a4be8;
-void Crash();
-void _ZN2GX16BeginLoadTexPlttEv(void);
-void _ZN2GX11LoadTexPlttEPKvjj(const void *src, u32 slot, u32 size);
-void _ZN2GX14EndLoadTexPlttEv(void);
-int func_02053e34(void);
-int func_02053e1c(void);
+extern u32 sVramTex4x4TexelDataStart;
+extern u32 sVramPalStart;
+extern u32 sVramPalEnd;
+extern u32 sVramTexEnd;
+extern u32 sVramTex4x4IndexDataStart;
+extern u32 sVramTexSize;
+extern u32 sVramTex4x4TexelDataEnd;
 }
 
-// @symbol _ZN5Model17UpdateFileOffsetsER8BMD_File
 #define REBASE(p) ((char *)(p) + base)
-void Model::UpdateFileOffsets(BMD_File &file)
-{
+void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
     u32 i;
     int k;
     int base = (int)&file;
@@ -41,7 +57,8 @@ void Model::UpdateFileOffsets(BMD_File &file)
         BMD_Bone *b = file.bones + i;
         if (b->unk_04) b->unk_04 = REBASE(b->unk_04);
         if (b->materialIds) b->materialIds = (u8 *)REBASE(b->materialIds);
-        if (b->unk_38) b->unk_38 = REBASE(b->unk_38);
+        if (b->displayListIds)
+            b->displayListIds = (u8 *)REBASE(b->displayListIds);
     }
 
     if (file.displayListGroups)
@@ -76,11 +93,14 @@ void Model::UpdateFileOffsets(BMD_File &file)
         if (e->name) e->name = REBASE(e->name);
     }
 
-    if (file.unk_2c) file.unk_2c = REBASE(file.unk_2c);
-    if (file.unk_30 == 0) return;
-    if (file.unk_34) file.unk_34 = REBASE(file.unk_34);
+    if (file.transformBoneMap)
+        file.transformBoneMap = (u16 *)REBASE(file.transformBoneMap);
+    if (file.numWeightedMatrices == 0)
+        return;
+    if (file.skin)
+        file.skin = REBASE(file.skin);
     {
-        void **e = (void **)file.unk_34;
+        void **e = (void **)file.skin;
         if (e[0]) e[0] = REBASE(e[0]);
         if (e[1]) e[1] = REBASE(e[1]);
         if (e[2]) e[2] = REBASE(e[2]);
@@ -89,59 +109,37 @@ void Model::UpdateFileOffsets(BMD_File &file)
 }
 #undef REBASE
 
-extern "C" int _ZN4cstd6strcmpEPKcS1_(const char *a, const char *b);
-
-// @symbol func_02046590
-extern "C" int func_02046590(const void *tbl, const char *name)
-{
-    struct Entry {
-        const char *name;
-        char pad[0x2c];
-    };
-    struct Table {
-        char pad[0x24];
-        u32 count;
-        struct Entry *entries;
-    };
-    const struct Table *t = (const struct Table *)tbl;
-    u32 count = t->count;
+extern "C" int func_02046590(const void *tbl, const char *name) {
+    const BMD_File *t = (const BMD_File *)tbl;
+    u32 count = t->numMaterials;
     u32 i = 0;
-    if (i >= count)
-        goto not_found;
-    {
-        struct Entry *entry = t->entries;
+    if (i < count) {
+        BMD_Material *entry = t->materials;
         while (1)
         {
-            if (_ZN4cstd6strcmpEPKcS1_(entry->name, name) == 0)
-                return (int)i;
+            if (strcmp(entry->name, name) == 0)
+                return i;
             i++;
-            entry = (struct Entry *)((char *)entry + 0x30);
-            if (i >= t->count)
+            entry++;
+            if (i >= t->numMaterials)
                 break;
         }
     }
-not_found:
-    Crash();
+    OS_Terminate();
     return -1;
 }
 
-// @symbol func_02046564
-extern "C" int func_02046564(void *p)
-{
-    struct S { int pad0; int a; char p8[0x24-8]; int c; char p28[0x30-0x28]; int b; };
-    struct A { char x[0x30]; };
-    struct S *s = (struct S *)p;
-    int a = s->a;
-    int b = s->b;
-    int c = s->c;
-    int t = (int)&((struct A *)0)[a + b];
+extern "C" int func_02046564(void *p) {
+    BMD_File *s = (BMD_File *)p;
+    int a = s->numBones;
+    int b = s->numWeightedMatrices;
+    int c = s->numMaterials;
+    int t = (int)&((Matrix4x3 *)0)[a + b];
     t += c * 0x30;
     t += a * 0x34;
     return t;
 }
 
-// @symbol func_020462d0
-extern "C" {
 typedef struct SrcA {
     int f0, f4, f8, fc, f10;
     u16 f14, f16;
@@ -191,33 +189,19 @@ typedef struct Desc {
     int f30;
 } Desc;
 
-typedef struct Dst {
-    Desc *f0;
-    ElemA *f4;
-    ElemB *f8;
-    ElemA *fc;
-    int f10;
-} Dst;
-
-void func_020462d0(Dst *d, Desc *h, ElemA *arr)
-{
+void RuntimeModel::func_020462d0(Desc *h, ElemA *arr) {
     u32 i;
     ElemA *p;
-    int t14;
     SrcB *s2;
     ElemB *e2;
-    u32 o40;
-    u32 o34;
-    u32 j;
 
     p = arr;
-    d->f0 = h;
-    d->f10 = 0;
-    d->fc = p;
+    this->f0 = h;
+    this->f10 = 0;
+    this->fc = p;
     p += h->f4 + h->f30;
-    d->f4 = p;
+    this->f4 = p;
     p += h->f24;
-    t14 = 0x14;
     for (i = 0; i < h->f24; i++) {
         SrcA *s;
         ElemA *e;
@@ -225,21 +209,21 @@ void func_020462d0(Dst *d, Desc *h, ElemA *arr)
         int idx2;
         int c1;
         s = &h->f28[i];
-        e = &d->f4[i];
+        e = &this->f4[i];
         e->f0 = s->f4;
         e->f4 = s->f8;
         c1 = h->f28[i].f4;
         e->f1c = s->f20;
         if (c1 != -1) {
-            u32 v = *(int *)((int)h->f18 + c1 * t14 + 0x10);
-            shift = (v >> 0x1a) & 7;
-            *(int *)(((int)e + 0x1c)) |= v;
+            u32 v = h->f18[c1].f10;
+            shift = (v >> 26) & 7;
+            e->f1c |= v;
         }
         idx2 = h->f28[i].f8;
         if (idx2 != -1) {
             u32 v2;
             if (h->f20 == 0)
-                Crash();
+                OS_Terminate();
             v2 = h->f20[idx2].fc;
             if (shift == 2)
                 e->f20 = v2 >> 3;
@@ -255,456 +239,325 @@ void func_020462d0(Dst *d, Desc *h, ElemA *arr)
         e->f14 = s->f18;
         e->f18 = s->f1c;
     }
-    d->f8 = (ElemB *)p;
-    j = 0;
-    if (j < h->f4) {
-        o40 = 0;
-        o34 = 0;
-        do {
-            s2 = (SrcB *)((int)h->f8 + o40);
-            e2 = (ElemB *)((int)d->f8 + o34);
-            e2->f18 = 0;
-            if (s2->f10 != 0x1000)
-                *(u16 *)(((int)e2 + 0x18)) |= 1;
-            if (s2->f14 != 0x1000)
-                *(u16 *)(((int)e2 + 0x18)) |= 1;
-            if (s2->f18 != 0x1000)
-                *(u16 *)(((int)e2 + 0x18)) |= 1;
-            *(u16 *)(((int)e2 + 0x18)) |= e2[s2->f8].f18;
-            e2->fc = s2->f10;
-            e2->f10 = s2->f14;
-            e2->f14 = s2->f18;
-            e2->f1a = s2->f1c << 4;
-            e2->f1c = s2->f1e << 4;
-            e2->f1e = s2->f20 << 4;
-            e2->f20 = s2->f24;
-            e2->f24 = s2->f28;
-            e2->f28 = s2->f2c;
-            e2->f2c = 0;
-            e2->f30 = 0;
-            o40 += 0x40;
-            o34 += 0x34;
-            j++;
-        } while (j < h->f4);
+    this->f8 = (ElemB *)p;
+    for (i = 0; i < h->f4; i++) {
+        s2 = &h->f8[i];
+        e2 = &this->f8[i];
+        e2->f18 = 0;
+        if (s2->f10 != 0x1000)
+            e2->f18 |= 1;
+        if (s2->f14 != 0x1000)
+            e2->f18 |= 1;
+        if (s2->f18 != 0x1000)
+            e2->f18 |= 1;
+        e2->f18 |= e2[s2->f8].f18;
+        e2->fc = s2->f10;
+        e2->f10 = s2->f14;
+        e2->f14 = s2->f18;
+        e2->f1a = s2->f1c << 4;
+        e2->f1c = s2->f1e << 4;
+        e2->f1e = s2->f20 << 4;
+        e2->f20 = s2->f24;
+        e2->f24 = s2->f28;
+        e2->f28 = s2->f2c;
+        e2->f2c = 0;
+        e2->f30 = 0;
     }
 }
+
+extern "C" int func_020462bc(void *p) {
+    BMD_File *s = (BMD_File *)p;
+    return (int)&((Matrix4x3 *)0)[s->numBones];
 }
 
-// @symbol func_020462bc
-extern "C" void *func_020462bc(int *p)
-{
-    struct E { char _pad[0x30]; };
-    return &((struct E *)0)[p[1]];
-}
-
-// @symbol func_020462b4
-extern "C" void func_020462b4(int *p, int v)
-{
+void func_020462b4(int *p, int v) {
     p[4] = v;
 }
 
-// @symbol func_02046288
-extern "C" void func_02046288(void *self, void *value, int index)
-{
-    struct Element { char pad[0x24]; unsigned int flags; char pad2[0x30 - 0x24 - 4]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
-    struct Element *e = &obj->arr[index];
-    unsigned int bits = (unsigned int)value;
-    unsigned int *flags = (unsigned int *)(&e->flags);
-    *flags &= ~0x30;
-    *flags |= bits << 4;
+void ModelComponents::SetMaterialPolygonMode(int mode, int index) {
+    BMD_Material *e = &materials[index];
+    e->flags &= ~0x30;
+    e->flags |= mode << 4;
 }
 
-// @symbol func_02046234
-extern "C" void func_02046234(void *a, void *b)
-{
+void ModelComponents::SetPolygonMode(int mode) {
     int i;
-    int count = (*(int **)a)[9];
+    int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02046288(a, b, i);
+        SetMaterialPolygonMode(mode, i);
 }
 
-// @symbol func_02046208
-extern "C" void func_02046208(void *self, unsigned int value, int index)
-{
-    struct Element { char pad[0x24]; unsigned int flags; char pad2[0x30 - 0x24 - 4]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
-    struct Element *e = &obj->arr[index];
-    unsigned int *flags = (unsigned int *)(&e->flags);
-    *flags &= ~0x1f0000;
-    *flags |= value << 16;
+void ModelComponents::func_02046208(unsigned int value, int index) {
+    BMD_Material *e = &materials[index];
+    e->flags &= ~0x1f0000;
+    e->flags |= value << 16;
 }
 
-// @symbol func_020461b4
-extern "C" void func_020461b4(void *a, unsigned int b)
-{
+void ModelComponents::SetAlpha(unsigned int alpha) {
     int i;
-    int count = (*(int **)a)[9];
+    int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02046208(a, b, i);
+        func_02046208(alpha, i);
 }
 
-// @symbol func_02046120
-extern "C" void func_02046120(void *self, int a)
-{
-    struct Sub { char _pad[0x24]; int count; };
-    struct Obj { struct Sub *sub; char *data; };
-    struct Obj *obj = (struct Obj *)self;
+/* The two passes dExtShadowModel_c::RenderAll draws each shadow volume with.
+   The mask pass draws back faces as shadow polygons with polygon ID 0, which
+   marks the stencil; the draw pass draws front faces as shadow polygons
+   with polygonID, which shades what the mask marked. */
+void ModelComponents::SetShadowMask(int alpha) {
     int i;
-    int n = obj->sub->count;
+    int n = modelFile->numMaterials;
     for (i = 0; i < n; i++) {
-        volatile u32 *p = (volatile u32 *)((int)obj->data + i * 0x30 + 0x24);
-        *p &= 0xc0ffff0f;
-        *p |= 0x40;
-        *p |= 0x30;
-        *p &= ~0x1f0000;
-        *p |= a << 16;
+        BMD_Material *e = &materials[i];
+        e->flags &= 0xc0ffff0f;
+        e->flags |= 0x40;
+        e->flags |= 0x30;
+        e->flags &= ~0x1f0000;
+        e->flags |= alpha << 16;
     }
 }
 
-// @symbol func_02046088
-extern "C" void func_02046088(void *self, int a, int b)
-{
-    struct Sub { char _pad[0x24]; int count; };
-    struct Obj { struct Sub *sub; char *data; };
-    struct Obj *obj = (struct Obj *)self;
+void ModelComponents::SetShadowDraw(int alpha, int polygonID) {
     int i;
-    int n = obj->sub->count;
+    int n = modelFile->numMaterials;
     for (i = 0; i < n; i++) {
-        volatile u32 *p = (volatile u32 *)((int)obj->data + i * 0x30 + 0x24);
-        *p &= 0xc0ffff0f;
-        *p |= b << 24;
-        *p |= 0x80;
-        *p |= 0x30;
-        *p &= ~0x1f0000;
-        *p |= a << 16;
+        BMD_Material *e = &materials[i];
+        e->flags &= 0xc0ffff0f;
+        e->flags |= polygonID << 24;
+        e->flags |= 0x80;
+        e->flags |= 0x30;
+        e->flags &= ~0x1f0000;
+        e->flags |= alpha << 16;
     }
 }
 
-// @symbol func_0204605c
-extern "C" void func_0204605c(void *self, void *value, int index)
-{
-    struct Element { char pad[0x24]; unsigned int flags; char pad2[0x30 - 0x24 - 4]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
-    struct Element *e = &obj->arr[index];
-    unsigned int bits = (unsigned int)value;
-    unsigned int *flags = (unsigned int *)(&e->flags);
-    *flags &= ~0x3f000000;
-    *flags |= bits << 24;
+void ModelComponents::SetMaterialPolygonID(int id, int index) {
+    BMD_Material *e = &materials[index];
+    e->flags &= ~0x3f000000;
+    e->flags |= id << 24;
 }
 
-// @symbol func_02046008
-extern "C" void func_02046008(void *a, void *b)
-{
+void ModelComponents::SetPolygonID(int id) {
     int i;
-    int count = (*(int **)a)[9];
+    int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_0204605c(a, b, i);
+        SetMaterialPolygonID(id, i);
 }
 
-// @symbol func_02045fd4
-extern "C" void func_02045fd4(void *self, void *value, int index)
-{
-    struct Element { char pad[0x28]; unsigned int flags; char pad2[0x30 - 0x28 - 4]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
-    struct Element *e = &obj->arr[index];
-    unsigned int bits = (unsigned int)value;
-    unsigned int *flags = (unsigned int *)(&e->flags);
-    *flags &= 0xffff8000;
-    *flags |= bits;
+void ModelComponents::SetMaterialDiffuse(unsigned int color, int index) {
+    BMD_Material *e = &materials[index];
+    e->diffuseAmbient &= 0xffff8000;
+    e->diffuseAmbient |= color;
 }
 
-// @symbol func_02045f80
-extern "C" void func_02045f80(void *a, void *b)
-{
+void ModelComponents::SetDiffuse(unsigned int color) {
     int i;
-    int count = (*(int **)a)[9];
+    int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02045fd4(a, b, i);
+        SetMaterialDiffuse(color, i);
 }
 
-// @symbol func_02045f4c
-extern "C" void func_02045f4c(void *self, void *value, int index)
-{
-    struct Element { char pad[0x28]; unsigned int flags; char pad2[0x30 - 0x28 - 4]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
-    struct Element *e = &obj->arr[index];
-    unsigned int bits = (unsigned int)value;
-    unsigned int *flags = (unsigned int *)(&e->flags);
-    *flags &= 0xffff;
-    *flags |= bits << 16;
+void ModelComponents::SetMaterialAmbient(unsigned int color, int index) {
+    BMD_Material *e = &materials[index];
+    e->diffuseAmbient &= 0xffff;
+    e->diffuseAmbient |= color << 16;
 }
 
-// @symbol func_02045ef8
-extern "C" void func_02045ef8(void *a, void *b)
-{
+void ModelComponents::SetAmbient(unsigned int color) {
     int i;
-    int count = (*(int **)a)[9];
+    int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02045f4c(a, b, i);
+        SetMaterialAmbient(color, i);
 }
 
-// @symbol func_02045ec4
-extern "C" void func_02045ec4(char *self, unsigned int value, int index)
-{
-    struct Element { char pad[0x2c]; unsigned int flags; char pad2[0x30 - 0x2c - 4]; };
-    struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
-    struct Element *e = &obj->arr[index];
-    unsigned int bits = value;
-    unsigned int *flags = (unsigned int *)(&e->flags);
-    *flags &= 0xffff;
-    *flags |= bits << 16;
+void ModelComponents::SetMaterialEmission(unsigned int color, int index) {
+    BMD_Material *e = &materials[index];
+    e->specularEmission &= 0xffff;
+    e->specularEmission |= color << 16;
 }
 
-// @symbol func_02045e70
-extern "C" void func_02045e70(char *thiz, void *arg1)
-{
+void ModelComponents::SetEmission(unsigned int color) {
     int i;
-    int count = *(int *)(*(char **)thiz + 0x24);
+    int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02045ec4(thiz, (unsigned int)arg1, i);
+        SetMaterialEmission(color, i);
 }
 
-// @symbol func_02045e44
-extern "C" void func_02045e44(void *self, unsigned int value, int index)
-{
+void ModelComponents::func_02045e44(unsigned int value, int index) {
     struct Element { char pad[0x1c]; unsigned int flags; char pad2[0x30 - 0x1c - 4]; };
     struct Obj { void *pad0; struct Element *arr; };
-    struct Obj *obj = (struct Obj *)self;
+    struct Obj *obj = (struct Obj *)this;
     struct Element *e = &obj->arr[index];
-    unsigned int *flags = (unsigned int *)(&e->flags);
+    unsigned int *flags = &e->flags;
     *flags &= ~0xc0000000;
     *flags |= value << 30;
 }
 
-// @symbol func_02045e2c
-extern "C" void func_02045e2c(int obj, int i, int a, short b)
-{
-    struct Elem {
-        char pad[0x2c];
-        int a;
-        short b;
-    };
-    struct Elem *e = (struct Elem *)(*(int *)(obj + 8) + i * 0x34);
-    e->a = a;
-    e->b = b;
+extern "C" void func_02045e2c(int obj, int i, BCA_File *a, short b) {
+    ModelBone *e = &((ModelComponents *)obj)->bones[i];
+    e->anim = a;
+    e->animFrame = b;
 }
 
-extern "C" void _ZN4CP1510EnableDTCMEv(void);
-extern "C" void _ZN3G3X13SetClearColorEtiiib(u16 color, int r, int g, int b, int alpha);
-extern "C" u16 func_02053ed0(void);
-extern "C" u16 func_02053ec0(void);
-
-// @symbol func_02045d9c
-extern "C" void func_02045d9c(void)
-{
-    _ZN4CP1510EnableDTCMEv();
-    u16 r3 = *(volatile u16 *)0x4000060;
-    u16 r1 = (u16)0x4000340;
-    int r2 = 0x7fff;
-    r3 = (r3 & ~0x3000u) | 4;
-    *(volatile u16 *)0x4000060 = r3;
-    *(volatile u16 *)0x4000340 = 0;
-    u16 ip = *(volatile u16 *)0x4000060;
-    ip = (ip & ~0x3000u) | 8;
-    *(volatile u16 *)0x4000060 = ip;
-    _ZN3G3X13SetClearColorEtiiib(0, 0, r2, 0, 0);
-    if (func_02053ed0() == 0) {
-        Crash();
+void func_02045d9c(void) {
+    OS_EnableDTCM();
+    G3X_AlphaTest(true, 0);
+    G3X_AlphaBlend(true);
+    G3X_SetClearColor(0, 0, 0x7fff, 0, false);
+    if (GX_GetBankForTex() == 0) {
+        OS_Terminate();
     }
-    if (func_02053ec0() != 0) {
+    if (GX_GetBankForTexPltt() != 0) {
         return;
     }
-    Crash();
+    OS_Terminate();
 }
 
-// @symbol InitialiseVramGlobals
-extern "C" void InitialiseVramGlobals(void)
-{
-    int r = func_02053e34();
-    data_020a4be4 = 0;
-    data_020a4bc8 = 0;
-    data_020a4be0 = 0x20000;
-    data_020a4be8 = 0x20000;
-    data_020a4bdc = r;
-    data_020a4bd8 = func_02053e1c();
-    data_020a4bcc = 0;
+extern "C" void InitialiseVramGlobals(void) {
+    int r = GX_GetSizeOfTex();
+    sVramTexSize = 0;
+    sVramTex4x4TexelDataStart = 0;
+    sVramTex4x4IndexDataStart = 0x20000;
+    sVramTex4x4TexelDataEnd = 0x20000;
+    sVramTexEnd = r;
+    sVramPalEnd = GX_GetSizeOfTexPltt();
+    sVramPalStart = 0;
 }
 
-// @symbol func_02045d10
-extern "C" int func_02045d10(void) { return data_020a4bc8; }
+extern "C" int func_02045d10(void) {
+    return sVramTex4x4TexelDataStart;
+}
 
-// @symbol func_02045d00
-extern "C" int func_02045d00(void) { return data_020a4bdc; }
+int func_02045d00(void) {
+    return sVramTexEnd;
+}
 
-// @symbol func_02045cf0
-extern "C" int func_02045cf0(void) { return data_020a4bcc; }
+extern "C" int func_02045cf0(void) {
+    return sVramPalStart;
+}
 
-// @symbol func_02045ce0
-extern "C" int func_02045ce0(void) { return data_020a4bd8; }
+extern "C" int func_02045ce0(void) {
+    return sVramPalEnd;
+}
 
-struct GX {
-    static void BeginLoadTexPltt();                          /* _ZN2GX16BeginLoadTexPlttEv */
-    static void LoadTexPltt(const void *src, u32 addr, u32 size);
-    static void EndLoadTexPltt();
-    static void BeginLoadTex();                              /* _ZN2GX12BeginLoadTexEv */
-    static void LoadTex(const void *src, u32 offset, u32 size);
-    static void EndLoadTex();
-};
-
-// @symbol _ZN5Model13GetVramOffsetEj
-u32 Model::GetVramOffset(u32 size)
-{
+u32 dExtSimpleModel_c::GetVramOffset(u32 size) {
     u32 *p;
-    u32 b = data_020a4be8 - data_020a4bc8;
-    u32 a = data_020a4bdc - data_020a4be0;
+    u32 b = sVramTex4x4TexelDataEnd - sVramTex4x4TexelDataStart;
+    u32 a = sVramTexEnd - sVramTex4x4IndexDataStart;
     if ((a << 1) > b && a > size) {
-        p = &data_020a4bdc;
+        p = &sVramTexEnd;
     } else if (b > size) {
-        p = &data_020a4be8;
+        p = &sVramTex4x4TexelDataEnd;
     } else {
-        Crash();
+        OS_Terminate();
     }
     *p -= size;
     return *p;
 }
 
-// @symbol _ZN5Model17LoadTextureToVramEPcj
-u32 Model::LoadTextureToVram(char *texData, u32 size)
-{
+u32 dExtSimpleModel_c::LoadTextureToVram(char *texData, u32 size) {
     u32 vramOffset = GetVramOffset(size);
-    GX::BeginLoadTex();
-    GX::LoadTex(texData, vramOffset, size);
-    data_020a4be4 += size;
-    GX::EndLoadTex();
+    GX_BeginLoadTex();
+    GX_LoadTex(texData, vramOffset, size);
+    sVramTexSize += size;
+    GX_EndLoadTex();
     return vramOffset;
 }
 
-// @symbol _ZN5Model27LoadCompressedTextureToVramEPcjS0_
-/* Stays off through the rest of the file. Restoring it before deferred
-   codegen emits this function reorders five words. */
-#pragma opt_common_subs off
-u32 Model::LoadCompressedTextureToVram(char *src, u32 size, char *dst)
-{
+u32 dExtSimpleModel_c::LoadCompressedTextureToVram(char *src, u32 size, char *dst) {
     u32 vramOffset;
 
-    if ((data_020a4be8 - data_020a4bc8) < size)
-        Crash();
-    GX::BeginLoadTex();
-    GX::LoadTex(src, data_020a4bc8, size);
-    data_020a4be4 += size;
-    GX::LoadTex(dst, data_020a4be0, size >> 1);
-    data_020a4be4 += size >> 1;
-    GX::EndLoadTex();
-    vramOffset = data_020a4bc8;
-    data_020a4bc8 += size;
-    data_020a4be0 += size >> 1;
+    if ((sVramTex4x4TexelDataEnd - sVramTex4x4TexelDataStart) < size)
+        OS_Terminate();
+    GX_BeginLoadTex();
+    GX_LoadTex(src, sVramTex4x4TexelDataStart, size);
+    sVramTexSize += size;
+    GX_LoadTex(dst, sVramTex4x4IndexDataStart, size / 2);
+    sVramTexSize += size >> 1;
+    GX_EndLoadTex();
+    vramOffset = sVramTex4x4TexelDataStart;
+    sVramTex4x4TexelDataStart += size;
+    sVramTex4x4IndexDataStart += size >> 1;
     return vramOffset;
 }
 
 // 0x02045ad8 (0x80)
-// @symbol func_02045ad8
-extern "C" u32 func_02045ad8(const void *src, u32 size)
-{
+u32 func_02045ad8(const void *src, u32 size) {
     u32 slot;
     u32 end;
 
-    slot = data_020a4bcc;
-    end  = data_020a4bd8;
+    slot = sVramPalStart;
+    end = sVramPalEnd;
 
     if (slot + size > end)
-        Crash();
+        OS_Terminate();
 
-    _ZN2GX16BeginLoadTexPlttEv();
-    _ZN2GX11LoadTexPlttEPKvjj(src, data_020a4bcc, size);
-    _ZN2GX14EndLoadTexPlttEv();
+    GX_BeginLoadTexPltt();
+    GX_LoadTexPltt(src, sVramPalStart, size);
+    GX_EndLoadTexPltt();
 
-    slot = data_020a4bcc;
-    data_020a4bcc = slot + ((size + 0xf) & 0xfff0);
+    slot = sVramPalStart;
+    sVramPalStart = slot + ((size + 0xf) & 0xfff0);
 
     return slot;
 }
 
 // 0x02045a50 (0x88)
-// @symbol func_02045a50
-extern "C" u32 func_02045a50(const void *src, u32 size)
-{
+u32 func_02045a50(const void *src, u32 size) {
     u32 slot;
     u32 end;
 
-    slot = data_020a4bcc;
-    end  = data_020a4bd8;
+    slot = sVramPalStart;
+    end = sVramPalEnd;
 
     if (slot + size > end)
-        Crash();
+        OS_Terminate();
 
-    data_020a4bd8 -= (size + 0xf) & 0xfff0;
+    sVramPalEnd -= (size + 0xf) & 0xfff0;
 
-    _ZN2GX16BeginLoadTexPlttEv();
-    _ZN2GX11LoadTexPlttEPKvjj(src, data_020a4bd8, size);
-    _ZN2GX14EndLoadTexPlttEv();
+    GX_BeginLoadTexPltt();
+    GX_LoadTexPltt(src, sVramPalEnd, size);
+    GX_EndLoadTexPltt();
 
-    return data_020a4bd8;
+    return sVramPalEnd;
 }
 
 // 0x020458e0 (0x170)
-// @symbol _ZN5Model13LoadTexAndPalER8BMD_File
-void Model::LoadTexAndPal(BMD_File &file)
-{
+void dExtSimpleModel_c::LoadTexAndPal(BMD_File &file) {
     u32 i;
     u32 ret;
     u32 sz;
     BMD_Palette *p;
-    u32 poff;
-    u32 j;
     BMD_Texture *t;
-    u32 off;
 
-    i = 0;
-    if (i < file.numTextures) {
-        off = i;
-        do {
-            t = (BMD_Texture *)((char *)file.textures + off);
-            sz = t->size;
-            if (((t->flags >> 26) & 7) == 5) {
-                ret = LoadCompressedTextureToVram(t->data, sz, t->data + sz);
-            } else {
-                ret = LoadTextureToVram(t->data, sz);
-            }
-            t->flags = (t->flags & ~0xffff) | ((ret >> 3) & 0xffff);
-            i++;
-            off += sizeof(BMD_Texture);
-        } while (i < file.numTextures);
+    for (i = 0; i < file.numTextures; i++) {
+        t = &file.textures[i];
+        sz = t->size;
+        if (((t->flags >> 26) & 7) == 5) {
+            ret = LoadCompressedTextureToVram(t->data, sz, t->data + sz);
+        } else {
+            ret = LoadTextureToVram(t->data, sz);
+        }
+        t->flags = (t->flags & ~0xffff) | ((ret >> 3) & 0xffff);
     }
 
-    GX::BeginLoadTexPltt();
+    GX_BeginLoadTexPltt();
 
-    j = 0;
-    if (j < file.numPalettes) {
-        poff = j;
-        do {
-            p = (BMD_Palette *)((char *)file.palettes + poff);
-            sz = p->size;
-            if (data_020a4bcc + sz > data_020a4bd8) Crash();
-            if (sz <= 8) {
-                GX::LoadTexPltt(p->data, data_020a4bcc, sz);
-                p->vramOffset = data_020a4bcc;
-                data_020a4bcc = data_020a4bcc + ((sz + 7) & 0xfff8);
-            } else {
-                data_020a4bd8 = data_020a4bd8 - ((sz + 0xf) & 0xfff0);
-                GX::LoadTexPltt(p->data, data_020a4bd8, sz);
-                p->vramOffset = data_020a4bd8;
-            }
-            j++;
-            poff += sizeof(BMD_Palette);
-        } while (j < file.numPalettes);
+    for (i = 0; i < file.numPalettes; i++) {
+        p = &file.palettes[i];
+        sz = p->size;
+        if (sVramPalStart + sz > sVramPalEnd)
+            OS_Terminate();
+        if (sz <= 8) {
+            GX_LoadTexPltt(p->data, sVramPalStart, sz);
+            p->vramOffset = sVramPalStart;
+            sVramPalStart = sVramPalStart + ((sz + 7) & 0xfff8);
+        } else {
+            sVramPalEnd = sVramPalEnd - ((sz + 0xf) & 0xfff0);
+            GX_LoadTexPltt(p->data, sVramPalEnd, sz);
+            p->vramOffset = sVramPalEnd;
+        }
     }
 
-    GX::EndLoadTexPltt();
+    GX_EndLoadTexPltt();
 }

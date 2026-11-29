@@ -1,8 +1,8 @@
-/* func_ov007_020c93b4 at 0x020c93b4 - thunk: func_020555a4(a + 4) */
+#include "Ov007PaletteBuf.h"
 
-extern int func_020555a4(int a);
+#include "nitro/gx/g3x.h"
 
-int func_ov007_020c93b4(int a)
-{
-    return func_020555a4(a + 4);
+/* Hands the buffer's colours to G3X_SetToonTable. */
+void func_ov007_020c93b4(Ov007PaletteBuf *buf) {
+    G3X_SetToonTable(buf->colors);
 }

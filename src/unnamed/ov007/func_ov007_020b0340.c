@@ -1,2 +1,7 @@
-extern char* data_ov007_0210342c;
-void func_ov007_020b0340(void){ *(int*)(data_ov007_0210342c+0x10)=0; }
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
+
+/* Clears the pending choice; func_ov007_020aed98 calls it for its case 6. */
+void func_ov007_020b0340(void) {
+    gMenuWork->pendingChoice = 0;
+}

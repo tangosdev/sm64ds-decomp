@@ -1,69 +1,84 @@
     .text       start:0x01ff8000 end:0x01ffdf3c kind:code align:32
     .bss        start:0x01ffdf40 end:0x01ffdf40 kind:bss align:32
-src/unnamed/arm9/01ff/func_01ff859c.c:
+src/_dadd.c:
+    complete
+    .text start:0x01ff8000 end:0x01ff859c
+
+src/_ll_ufrom_d.c:
     complete
     .text start:0x01ff859c end:0x01ff8708
+
+src/_dmul.c:
+    complete
+    .text start:0x01ff8708 end:0x01ff8e10
+
+src/_dsub.c:
+    complete
+    .text start:0x01ff8e10 end:0x01ff9378
+
+src/_fadd.c:
+    complete
+    .text start:0x01ff9378 end:0x01ff97d8
 
 src/unnamed/arm9/01ff/func_01ff97d8.c:
     complete
     .text start:0x01ff97d8 end:0x01ffa344
 
-src/unnamed/arm9/01ff/func_01ffa344.c:
+src/_ffix.c:
     complete
     .text start:0x01ffa344 end:0x01ffa440
 
-src/unnamed/arm9/01ff/func_01ffa4bc.c:
+src/_ffltu.c:
     complete
-    .text start:0x01ffa4bc end:0x01ffa588
+    .text start:0x01ffa440 end:0x01ffa4bc
 
-src/unnamed/arm9/01ff/func_01ffafd4.c:
+src/_fflt.c:
     complete
-    .text start:0x01ffafd4 end:0x01ffb008
+    .text start:0x01ffa4bc end:0x01ffa594
 
-src/unnamed/arm9/01ff/func_01ffb008.c:
+src/_fsub.c:
     complete
-    .text start:0x01ffb008 end:0x01ffb030
+    .text start:0x01ffa594 end:0x01ffa9dc
 
-src/unnamed/arm9/01ff/func_01ffb030.c:
+src/_ll_udiv.c:
     complete
-    .text start:0x01ffb030 end:0x01ffb07c
+    .text start:0x01ffa9dc end:0x01ffa9e8
 
-src/engine/collision/dBgW_Kc_itcm.cpp:
+src/_ull_mod.c:
+    complete
+    .text start:0x01ffa9e8 end:0x01ffaa34
+
+src/_ll_sdiv.c:
+    complete
+    .text start:0x01ffaa34 end:0x01ffabe4
+
+src/_s32_div_f.c:
+    complete
+    .text start:0x01ffabe4 end:0x01ffadf0
+
+src/_u32_div_f.c:
+    complete
+    .text start:0x01ffadf0 end:0x01ffafd4
+
+src/_fp_init.c:
+    complete
+    .text start:0x01ffafd4 end:0x01ffb07c
+
+src/engine/collision/d_bg_w_kc_itcm.cpp:
     complete
     .text start:0x01ffb07c end:0x01ffd97c
 
-src/_ZN3IRQ20UserInterruptHandlerEv.cpp:
+src/IRQHandler.cpp:
     complete
-    .text start:0x01ffd97c end:0x01ffd9d4
+    .text start:0x01ffd97c end:0x01ffdb28
 
-src/unnamed/arm9/01ff/func_01ffd9d4.c:
+src/OSi_DoBoot.c:
     complete
-    .text start:0x01ffd9d4 end:0x01ffdb28
+    .text start:0x01ffdb28 end:0x01ffdd08
 
-src/unnamed/arm9/01ff/func_01ffdb28.c:
+src/OSi_ReloadRomData.c:
     complete
-    .text start:0x01ffdb28 end:0x01ffdbd8
-
-src/OSReadROMArea.c:
+    .text start:0x01ffdd08 end:0x01ffde00
+src/MIi_DmaSetParams_wait.cpp:
     complete
-    .text start:0x01ffdbd8 end:0x01ffdd08
-
-src/unnamed/arm9/01ff/func_01ffdd08.c:
-    complete
-    .text start:0x01ffdd08 end:0x01ffdd98
-
-src/unnamed/arm9/01ff/func_01ffdd98.c:
-    complete
-    .text start:0x01ffdd98 end:0x01ffde00
-
-src/DMAStartTransferFB.c:
-    complete
-    .text start:0x01ffde00 end:0x01ffde50
-
-src/DMAStartTransfer.c:
-    complete
-    .text start:0x01ffde50 end:0x01ffde98
-
-src/unnamed/arm9/01ff/func_01ffde98.c:
-    complete
-    .text start:0x01ffde98 end:0x01ffdf3c
+    .text start:0x01ffde00 end:0x01ffdf3c

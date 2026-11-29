@@ -1,12 +1,12 @@
 {
   "id": "ov006/dMg3DEspAnimSet_c",
   "module": "ov006",
-  "source": "src/actors/dMg3DEspAnimSet_c.cpp",
-  "promoted_source": "src/actors/dMg3DEspAnimSet_c.cpp",
+  "source": "src/minigames/d_mg3d_esp_anim_set.cpp",
+  "promoted_source": "src/minigames/d_mg3d_esp_anim_set.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "The whole linker unit, 0x020e7660..0x020ea280, 68 functions: dScMg3DEsp_c's D1 (0x020e7660) through dScMg3DEsp_c::InitResources (0x020e9e70, 0x380) plus the scene factory dScMg3DEsp_c_classInit (0x020ea1f0, 0x90), zero-gap contiguous. tools/tu_map.py calls only 0x020e7660..0x020ea1f0 the unit because it never attributes `_classInit` to its class; the factory is folded here on its own evidence: it allocates exactly this class (fBase_c::operator new 0x5558 = sizeof(dScMg3DEsp_c), static_assert in include/dScMg3DEsp_c.h), stores this TU's own _ZTV12dScMg3DEsp_c address point (0x0213c8c4), and constructs the two Models, dMg3DEspModel_c and TextureTransformer members whose destructor sits at ordinal 0 of this TU. The unit below, src/actors/dScMgD3DBase_c.cpp, is dScMgD3DBase_c's own and ends at 0x020e7660; the next entry, src/actors/dScMgHanachan_c.cpp, begins at 0x020ea280 with dScMgHanachan_c's D1 (a different class, RTTI-distinct), so the unit is bounded by other classes on both sides.",
+    "The whole linker unit, 0x020e7660..0x020ea280, 68 functions: dScMg3DEsp_c's D1 (0x020e7660) through dScMg3DEsp_c::InitResources (0x020e9e70, 0x380) plus the scene factory dScMg3DEsp_c_classInit (0x020ea1f0, 0x90), zero-gap contiguous. tools/tu_map.py calls only 0x020e7660..0x020ea1f0 the unit because it never attributes `_classInit` to its class; the factory is folded here on its own evidence: it allocates exactly this class (fBase_c::operator new 0x5558 = sizeof(dScMg3DEsp_c), static_assert in include/dScMg3DEsp_c.h), stores this TU's own _ZTV12dScMg3DEsp_c address point (0x0213c8c4), and constructs the two Models, dMg3DEspModel_c and dExtAnmTexSRT_c members whose destructor sits at ordinal 0 of this TU. The unit below, src/minigames/d_s_mg_d3d_base.cpp, is dScMgD3DBase_c's own and ends at 0x020e7660; the next entry, src/minigames/d_s_mg_hanachan_methods.cpp, begins at 0x020ea280 with dScMgHanachan_c's D1 (a different class, RTTI-distinct), so the unit is bounded by other classes on both sides.",
     "class label(s): dScMg3DEsp_c (_ZTI12dScMg3DEsp_c at 0x0213c7c8, _ZTS12dScMg3DEsp_c at 0x0213c7d4, _ZTV12dScMg3DEsp_c address point 0x0213c8c4), dMg3DEspModel_c and dMg3DEspAnimSet_c (no RTTI; named by their constructor/destructor pairs, and embedded in dScMg3DEsp_c at 0x4fd8 and in dMg3DEspModel_c at 0x84).",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "Every member of the unit carried a `complete` delinks entry before this widen, so the unit has no hole: the 58 files around the nine-function dMg3DEspAnimSet_c span fold in with the bodies they matched with.",
@@ -31,7 +31,163 @@
     {
       "name": ".bss",
       "start": "0x02141e54",
-      "end": "0x02141fcc"
+      "end": "0x02142018"
+    },
+    {
+      "name": ".data.gap54",
+      "input_section": ".data",
+      "start": "0x0213c85c",
+      "end": "0x0213c88c"
+    },
+    {
+      "name": ".rodata.data_ov006_0212e57c",
+      "input_section": ".rodata",
+      "start": "0x0212e57c",
+      "end": "0x0212e580"
+    },
+    {
+      "name": ".rodata.sEsp3DCardsPerDifficulty",
+      "input_section": ".rodata",
+      "start": "0x0212e588",
+      "end": "0x0212e58c"
+    },
+    {
+      "name": ".rodata.data_ov006_0212e58c",
+      "input_section": ".rodata",
+      "start": "0x0212e58c",
+      "end": "0x0212e594"
+    },
+    {
+      "name": ".rodata.sEsp3DResultSfx",
+      "input_section": ".rodata",
+      "start": "0x0212e594",
+      "end": "0x0212e5a8"
+    },
+    {
+      "name": ".data.data_ov006_021339fc",
+      "input_section": ".data",
+      "start": "0x021339fc",
+      "end": "0x02133a04"
+    },
+    {
+      "name": ".data.data_ov006_02133a04",
+      "input_section": ".data",
+      "start": "0x02133a04",
+      "end": "0x02133a0c"
+    },
+    {
+      "name": ".data.data_ov006_02133a0c",
+      "input_section": ".data",
+      "start": "0x02133a0c",
+      "end": "0x02133a14"
+    },
+    {
+      "name": ".data.data_ov006_02133a14",
+      "input_section": ".data",
+      "start": "0x02133a14",
+      "end": "0x02133a1c"
+    },
+    {
+      "name": ".data.data_ov006_02133a1c",
+      "input_section": ".data",
+      "start": "0x02133a1c",
+      "end": "0x02133a24"
+    },
+    {
+      "name": ".data.data_ov006_02133a24",
+      "input_section": ".data",
+      "start": "0x02133a24",
+      "end": "0x02133a2c"
+    },
+    {
+      "name": ".data.data_ov006_02133a2c",
+      "input_section": ".data",
+      "start": "0x02133a2c",
+      "end": "0x02133a34"
+    },
+    {
+      "name": ".data.data_ov006_02133a34",
+      "input_section": ".data",
+      "start": "0x02133a34",
+      "end": "0x02133a3c"
+    },
+    {
+      "name": ".data.sEsp3DAnimSetSlotsSprites",
+      "input_section": ".data",
+      "start": "0x02133a3c",
+      "end": "0x02133a5c"
+    },
+    {
+      "name": ".data.data_ov006_02133f24",
+      "input_section": ".data",
+      "start": "0x02133f24",
+      "end": "0x02133f38"
+    },
+    {
+      "name": ".data.data_ov006_02133f38",
+      "input_section": ".data",
+      "start": "0x02133f38",
+      "end": "0x02133f50"
+    },
+    {
+      "name": ".data.data_ov006_02133f50",
+      "input_section": ".data",
+      "start": "0x02133f50",
+      "end": "0x02133f68"
+    },
+    {
+      "name": ".data.data_ov006_02133f68",
+      "input_section": ".data",
+      "start": "0x02133f68",
+      "end": "0x02133f80"
+    },
+    {
+      "name": ".data.data_ov006_02133f80",
+      "input_section": ".data",
+      "start": "0x02133f80",
+      "end": "0x02133f98"
+    },
+    {
+      "name": ".data.data_ov006_02133f98",
+      "input_section": ".data",
+      "start": "0x02133f98",
+      "end": "0x02133fb0"
+    },
+    {
+      "name": ".data.sEsp3DAnimSetRowsSprites",
+      "input_section": ".data",
+      "start": "0x02136e38",
+      "end": "0x02136e3c"
+    },
+    {
+      "name": ".data.data_ov006_02136e3c",
+      "input_section": ".data",
+      "start": "0x02136e3c",
+      "end": "0x02136e44"
+    },
+    {
+      "name": ".data.pmf_Esp3D_a",
+      "input_section": ".data",
+      "start": "0x0213c6c4",
+      "end": "0x0213c6d4"
+    },
+    {
+      "name": ".data.pmf_Esp3D_b",
+      "input_section": ".data",
+      "start": "0x0213c6dc",
+      "end": "0x0213c75c"
+    },
+    {
+      "name": ".data.pmf_Esp3D_c",
+      "input_section": ".data",
+      "start": "0x0213c764",
+      "end": "0x0213c78c"
+    },
+    {
+      "name": ".data.pmf_Esp3D_d",
+      "input_section": ".data",
+      "start": "0x0213c794",
+      "end": "0x0213c7bc"
     }
   ],
   "functions": [
@@ -463,14 +619,14 @@
       "ordinal": 60
     },
     {
-      "symbol": "_ZN12dScMg3DEsp_c9Virtual50Ev",
+      "symbol": "_ZN12dScMg3DEsp_c11OnNewRecordEv",
       "address": "0x020e9c10",
       "size": "0x00000010",
       "legacy_source": "src/_ZN12dScMg3DEsp_c9Virtual50Ev.cpp",
       "ordinal": 61
     },
     {
-      "symbol": "_ZN12dScMg3DEsp_c13OnYoshiTryEatEi",
+      "symbol": "_ZN12dScMg3DEsp_c10StartRoundEi",
       "address": "0x020e9c20",
       "size": "0x000000cc",
       "legacy_source": "src/_ZN12dScMg3DEsp_c13OnYoshiTryEatEi.cpp",
@@ -505,80 +661,403 @@
       "ordinal": 66
     },
     {
-      "symbol": "dScMg3DEsp_c_classInit",
+      "symbol": "_Z22dScMg3DEsp_c_classInitv",
       "address": "0x020ea1f0",
       "size": "0x00000090",
       "legacy_source": "src/d_s_mg3_d_esp.cpp",
       "ordinal": 67
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov006_021339fc",
+      "address": "0x021339fc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a04",
+      "address": "0x02133a04",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a0c",
+      "address": "0x02133a0c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a14",
+      "address": "0x02133a14",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a1c",
+      "address": "0x02133a1c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a24",
+      "address": "0x02133a24",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a2c",
+      "address": "0x02133a2c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a34",
+      "address": "0x02133a34",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "sEsp3DAnimSetSlotsSprites",
+      "address": "0x02133a3c",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133f24",
+      "address": "0x02133f24",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133f38",
+      "address": "0x02133f38",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133f50",
+      "address": "0x02133f50",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133f68",
+      "address": "0x02133f68",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133f80",
+      "address": "0x02133f80",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133f98",
+      "address": "0x02133f98",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "sEsp3DAnimSetRowsSprites",
+      "address": "0x02136e38",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02136e3c",
+      "address": "0x02136e3c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotDampen",
+      "address": "0x0213c6c4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::SlotDampen (0x020e83bc), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Wait",
+      "address": "0x0213c6cc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Wait (0x020e9bbc), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_FlashOnce",
+      "address": "0x0213c6dc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::FlashOnce (0x020e82c8), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_RowWait",
+      "address": "0x0213c6e4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::RowWait (0x020e8cb0), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotKick",
+      "address": "0x0213c6ec",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::SlotKick (0x020e84b8), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotSetup",
+      "address": "0x0213c6f4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::SlotSetup (0x020e8728), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Play",
+      "address": "0x0213c6fc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Play (0x020e9b70), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Idle",
+      "address": "0x0213c704",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dMg3DEspModel_c::Idle (0x020e7fac), emitted by dMg3DEspModel_c::Behavior; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotFall",
+      "address": "0x0213c70c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::SlotFall (0x020e8830), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_CardSeek",
+      "address": "0x0213c714",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::CardSeek (0x020e8f14), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_RowDecay",
+      "address": "0x0213c71c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::RowDecay (0x020e8c74), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_FlashSync",
+      "address": "0x0213c724",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::FlashSync (0x020e8214), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Fade",
+      "address": "0x0213c72c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Fade (0x020e96f4), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_CardExit",
+      "address": "0x0213c734",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::CardExit (0x020e9318), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_RowFade",
+      "address": "0x0213c73c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::RowFade (0x020e8bd0), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Idle_2",
+      "address": "0x0213c744",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dMg3DEspModel_c::Idle (0x020e7fac), emitted by dMg3DEspModel_c::Render; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotRise",
+      "address": "0x0213c74c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::SlotRise (0x020e85f0), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Hit",
+      "address": "0x0213c754",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dMg3DEspModel_c::Hit (0x020e7cc0), emitted by dMg3DEspModel_c::StartHit; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Intro",
+      "address": "0x0213c764",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dMg3DEspModel_c::Intro (0x020e7de8), emitted by dMg3DEspModel_c::StartIntro; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Wait",
+      "address": "0x0213c76c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dMg3DEspModel_c::Wait (0x020e7f04), emitted by dMg3DEspModel_c::StartWait; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Idle_3",
+      "address": "0x0213c774",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dMg3DEspModel_c::Idle (0x020e7fac), emitted by dMg3DEspModel_c::Reset; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_CardTouch",
+      "address": "0x0213c77c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::CardTouch (0x020e91a0), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_FlashQuick",
+      "address": "0x0213c784",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::FlashQuick (0x020e81e0), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Resolve",
+      "address": "0x0213c794",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Resolve (0x020e9670), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Await",
+      "address": "0x0213c79c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Await (0x020e968c), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotWait",
+      "address": "0x0213c7a4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::SlotWait (0x020e8928), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Deal",
+      "address": "0x0213c7ac",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Deal (0x020e97b0), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Results",
+      "address": "0x0213c7b4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMg3DEsp_c::Results (0x020e989c), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "data_ov006_0213c85c",
+      "address": "0x0213c85c",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov006_02141e54",
+      "symbol": "gEspCardModelFile",
       "address": "0x02141e54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x1e7; consumed by func_020179b4 in InitResources and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e5c",
+      "symbol": "gEspCardStartAnimFile",
       "address": "0x02141e5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x1eb; consumed by ModelAnim::SetAnim and released in CleanupResources"
+      "evidence": "animation resource handle constructed with file ID 0x1eb; consumed by dExtAnmModel_c::SetAnim and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e64",
+      "symbol": "gEspCardTexSeqFile",
       "address": "0x02141e64",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "texture-sequence resource handle constructed with file ID 0x1e8; consumed by TextureSequence::LoadFile in InitResources and released in CleanupResources"
+      "evidence": "texture-sequence resource handle constructed with file ID 0x1e8; consumed by dExtAnmTexPat_c::LoadFile in InitResources and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e6c",
+      "symbol": "gEspHamonAnimFile",
       "address": "0x02141e6c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x1ed; consumed by dExtFrameCtrl_c::LoadFile and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e74",
+      "symbol": "gIrieBackModelFile",
       "address": "0x02141e74",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x202; consumed by InitResources and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e7c",
+      "symbol": "gEspCardWaitAnimFile",
       "address": "0x02141e7c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x1ec; consumed by ModelAnim::SetAnim and released in CleanupResources"
+      "evidence": "animation resource handle constructed with file ID 0x1ec; consumed by dExtAnmModel_c::SetAnim and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e84",
+      "symbol": "gEspCardOpenWaitAnimFile",
       "address": "0x02141e84",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x1ea; consumed by ModelAnim::SetAnim and released in CleanupResources"
+      "evidence": "animation resource handle constructed with file ID 0x1ea; consumed by dExtAnmModel_c::SetAnim and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e8c",
+      "symbol": "gEspCardOpenAnimFile",
       "address": "0x02141e8c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x1e9; consumed by ModelAnim::SetAnim and released in CleanupResources"
+      "evidence": "animation resource handle constructed with file ID 0x1e9; consumed by dExtAnmModel_c::SetAnim and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e94",
+      "symbol": "gEspHamonModelFile",
       "address": "0x02141e94",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x1ee; consumed by Model::LoadFile in InitResources and released in CleanupResources"
+      "evidence": "model resource handle constructed with file ID 0x1ee; consumed by dExtSimpleModel_c::LoadFile in InitResources and released in CleanupResources"
     },
     {
-      "symbol": "data_ov006_02141e9c",
+      "symbol": "gEspIrieModelFile",
       "address": "0x02141e9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -655,63 +1134,100 @@
       "evidence": "compiler-generated destructor-registration node for the 0x1ed animation handle"
     },
     {
-      "symbol": "data_ov006_02141f1c",
+      "symbol": "s3DEspSlotFallTable",
       "address": "0x02141f1c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cObjState[2] slot state table; the initializer plain-copies the ROM PMF constants into it"
     },
     {
-      "symbol": "data_ov006_02141f2c",
+      "symbol": "s3DEspRoundTable",
       "address": "0x02141f2c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cState[3] round-state table; the initializer plain-copies the ROM PMF constants into it"
     },
     {
-      "symbol": "data_ov006_02141f44",
+      "symbol": "s3DEspFlashTable",
       "address": "0x02141f44",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cState[3] flash-mode table; the initializer plain-copies the ROM PMF constants into it"
     },
     {
-      "symbol": "data_ov006_02141f5c",
+      "symbol": "s3DEspCardTable",
       "address": "0x02141f5c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cObjState[3] row state table; the initializer plain-copies the ROM PMF constants into it"
     },
     {
-      "symbol": "data_ov006_02141f74",
+      "symbol": "s3DEspRowTable",
       "address": "0x02141f74",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cObjState[3] card state table; the initializer plain-copies the ROM PMF constants into it"
     },
     {
-      "symbol": "data_ov006_02141f8c",
+      "symbol": "s3DEspSlotRiseTable",
       "address": "0x02141f8c",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cObjState[4] slot-type handler table; the initializer plain-copies the ROM PMF constants into it"
     },
     {
-      "symbol": "data_ov006_02141fac",
+      "symbol": "s3DEspPhaseTable",
       "address": "0x02141fac",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "dScMg3DEsp_cState[4] play-phase table; the initializer plain-copies the ROM PMF constants into it"
+    },
+    {
+      "symbol": "sHanaSpinAngle",
+      "address": "0x02141fcc",
+      "size": "0x4c",
+      "binding": "STB_GLOBAL",
+      "evidence": "hanachan round words from the spin angle through sHanaUsedIds"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov006_0212e57c",
+      "address": "0x0212e57c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "sEsp3DCardsPerDifficulty",
+      "address": "0x0212e588",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_0212e58c",
+      "address": "0x0212e58c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "sEsp3DResultSfx",
+      "address": "0x0212e594",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
     }
   ],
   "notes": [
     "Widened from the nine-function dMg3DEspAnimSet_c span 0x020e777c..0x020e7b0c to the whole unit, which also holds dScMg3DEsp_c and dMg3DEspModel_c. The manifest id and the path stay dMg3DEspAnimSet_c's, the smaller change: renaming the TU after dScMg3DEsp_c would re-key the nine existing attribution and converted-baseline entries and the queue row as well. The folded files were dScMg3DEsp_c's D1 and D0, dMg3DEspModel_c's seven members, the 43 helpers from func_ov006_020e7cc0 to func_ov006_020e9bbc, and dScMg3DEsp_c's Virtual50, OnYoshiTryEat, CleanupResources, Render, Behavior and InitResources files; attribution.json keeps each one's credit through a path#symbol override.",
     "Written ROM-ASCENDING because `#pragma defer_codegen off` makes CodeWarrior emit each definition as it is encountered rather than in reverse source order. With dScMg3DEsp_c's out-of-line destructor first in the file it emits D1 and D0 at ordinals 0 and 1; the homeless D2s and C2s of the three classes are dispositioned deadstrip.",
-    "Pragma brackets carry each retired file's file-global pragma around its own function: opt_strength_reduction off around the nine dMg3DEspAnimSet_c members (the previous TU's file-global) and dScMg3DEsp_c::ResetSlots, opt_common_subs off around SlotKick (with opt_strength_reduction off), SlotRise, SlotSetup, SlotFall and SlotWait.",
-    "The file does not include decl_common.h, which declares the file handles and data_ov006_0213c844 as void * and func_ov006_020e8354 as taking char *. The ten SharedFilePtr file handles are declared as SharedFilePtr here, as the retired destructor and CleanupResources files did. The helper declarations decl_common.h used to carry for these functions were dropped when they methodized; the calls now go through the class member declarations. The ModelAnim::SetAnim, TextureSequence::SetFile and TextureTransformer::SetFile calls stay mangled with a scalar speed and an unsigned short last parameter.",
-    "Folding changed four spellings, all measured byte-identical: func_ov006_020e91a0 tests data_020a0de9 directly (the retired C file stored `x != 0` in an int, which in C++ is a bool conversion and costs three instructions); func_ov006_020e989c reads data_ov004_020beb68 through `char *` casts, and the one load the ROM repeats is a volatile read, because dScMgBase_c.h declares it void * and every non-volatile spelling reuses the earlier load; func_ov006_020e9b70 is void, as func_ov006_020e82fc is; and the retired files' mangled `_ZN5Sound12PlayBank2_2DEj` calls are spelled Sound::PlayBank2_2D.",
+    "No pragma brackets remain. The retired files' file-global pragmas (opt_strength_reduction off around the nine dMg3DEspAnimSet_c members and dScMg3DEsp_c::ResetSlots, opt_common_subs off around SlotKick, SlotRise, SlotSetup, SlotFall and SlotWait) are gone; the last opt_common_subs brackets only renumbered this TU's @NNN temps (#821).",
+    "The file does not include decl_common.h, which declares the file handles and sEsp3DTextureAnim as void * and func_ov006_020e8354 as taking char *. The ten SharedFilePtr file handles are declared as SharedFilePtr here, as the retired destructor and CleanupResources files did. The helper declarations decl_common.h used to carry for these functions were dropped when they methodized; the calls now go through the class member declarations. The dExtAnmModel_c::SetAnim, dExtAnmTexPat_c::SetFile and dExtAnmTexSRT_c::SetFile calls stay mangled with a scalar speed and an unsigned short last parameter.",
+    "Folding changed four spellings, all measured byte-identical: func_ov006_020e91a0 tests data_020a0de9 directly (the retired C file stored `x != 0` in an int, which in C++ is a bool conversion and costs three instructions); func_ov006_020e989c reads gMgScene through `char *` casts, and the one load the ROM repeats is a volatile read, because dScMgBase_c.h declares it void * and every non-volatile spelling reuses the earlier load; func_ov006_020e9b70 is void, as func_ov006_020e82fc is; and the retired files' mangled `_ZN5Sound12PlayBank2_2DEj` calls are spelled Sound::PlayBank2_2D.",
     "Each member keeps its own legacy shadow types, suffixed with the member's address (G2_7d7c, Ent_82fc, Outer_8354, C_8a44, C_8d08, P_8e10, C_9374, C_989c, C_9b70, ...) so that the retired files' independently-invented tags coexist. The incomplete structs and PMF typedefs above the pointer-to-member dispatchers (C_8a44, C_8d08, C_9374, C_9b70) keep their order: completing a struct before its PMF typedef changes the pointer-to-member representation mwcc emits.",
-    "The classInit tail fold keeps the hand-built construction sequence (fBase_c::operator new, dScMgBase_c C2, the Single3DBase vptr store, SysTracker, the own-vptr store, then the four embedded constructors) rather than `new dScMg3DEsp_c`: the header still keeps the Model/dMg3DEspModel_c/TextureTransformer members as raw storage, and typing them is a separate reconstruction that must change the factory and the destructor together. The own-vtable store is spelled `(int)&_ZTV12dScMg3DEsp_c[2]`: now that this TU owns the vtable, the emitted symbol addresses the storage start and the +8 address-point bias is computed by the compiler (the retired stand-alone file stored the bare symbol, which tubuild verify rejects here as an addend-0 relocation). The base vtable store is unchanged."
+    "The classInit tail fold keeps the hand-built construction sequence (fBase_c::operator new, dScMgBase_c C2, the Single3DBase vptr store, SysTracker, the own-vptr store, then the four embedded constructors) rather than `new dScMg3DEsp_c`: the header still keeps the dExtSimpleModel_c/dMg3DEspModel_c/dExtAnmTexSRT_c members as raw storage, and typing them is a separate reconstruction that must change the factory and the destructor together. The own-vtable store is spelled `(int)&_ZTV12dScMg3DEsp_c[2]`: now that this TU owns the vtable, the emitted symbol addresses the storage start and the +8 address-point bias is computed by the compiler (the retired stand-alone file stored the bare symbol, which tubuild verify rejects here as an addend-0 relocation). The base vtable store is unchanged."
   ],
   "production_mode": "intact-object",
   "verification": {
@@ -817,7 +1333,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -851,13 +1367,195 @@
         {
           "section": ".bss",
           "start": "0x02141e54",
-          "end": "0x02141fcc",
+          "end": "0x02142018",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data.gap54",
+          "start": "0x0213c85c",
+          "end": "0x0213c88c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.data_ov006_0212e57c",
+          "start": "0x0212e57c",
+          "end": "0x0212e580",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.sEsp3DCardsPerDifficulty",
+          "start": "0x0212e588",
+          "end": "0x0212e58c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.data_ov006_0212e58c",
+          "start": "0x0212e58c",
+          "end": "0x0212e594",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.sEsp3DResultSfx",
+          "start": "0x0212e594",
+          "end": "0x0212e5a8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_021339fc",
+          "start": "0x021339fc",
+          "end": "0x02133a04",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a04",
+          "start": "0x02133a04",
+          "end": "0x02133a0c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a0c",
+          "start": "0x02133a0c",
+          "end": "0x02133a14",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a14",
+          "start": "0x02133a14",
+          "end": "0x02133a1c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a1c",
+          "start": "0x02133a1c",
+          "end": "0x02133a24",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a24",
+          "start": "0x02133a24",
+          "end": "0x02133a2c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a2c",
+          "start": "0x02133a2c",
+          "end": "0x02133a34",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a34",
+          "start": "0x02133a34",
+          "end": "0x02133a3c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sEsp3DAnimSetSlotsSprites",
+          "start": "0x02133a3c",
+          "end": "0x02133a5c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133f24",
+          "start": "0x02133f24",
+          "end": "0x02133f38",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133f38",
+          "start": "0x02133f38",
+          "end": "0x02133f50",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133f50",
+          "start": "0x02133f50",
+          "end": "0x02133f68",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133f68",
+          "start": "0x02133f68",
+          "end": "0x02133f80",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133f80",
+          "start": "0x02133f80",
+          "end": "0x02133f98",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133f98",
+          "start": "0x02133f98",
+          "end": "0x02133fb0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sEsp3DAnimSetRowsSprites",
+          "start": "0x02136e38",
+          "end": "0x02136e3c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02136e3c",
+          "start": "0x02136e3c",
+          "end": "0x02136e44",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_Esp3D_a",
+          "start": "0x0213c6c4",
+          "end": "0x0213c6d4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_Esp3D_b",
+          "start": "0x0213c6dc",
+          "end": "0x0213c75c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_Esp3D_c",
+          "start": "0x0213c764",
+          "end": "0x0213c78c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_Esp3D_d",
+          "start": "0x0213c794",
+          "end": "0x0213c7bc",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 97
+          "LICENSED": 147
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -868,80 +1566,362 @@
           {
             "section": ".init",
             "original": [
-              186
+              269
             ],
             "desired": [
-              186
+              269
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              184
+              267
             ],
             "desired": [
-              184
+              267
             ]
           },
           {
             "section": ".bss",
             "original": [
-              137,
-              138,
-              139,
-              140,
-              141,
-              142,
-              143,
-              144,
-              145,
-              146,
-              147,
-              148,
-              149,
-              150,
-              151,
-              152,
-              153,
-              154,
-              155,
-              156,
-              157,
-              158,
-              159,
-              160,
-              161,
-              162,
-              163
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              202,
+              211,
+              218,
+              225,
+              230,
+              239,
+              246
             ],
             "desired": [
-              142,
-              146,
-              156,
-              154,
-              140,
-              148,
-              152,
-              150,
-              144,
-              138,
-              155,
-              137,
-              139,
-              141,
-              143,
-              145,
-              147,
-              149,
-              151,
-              153,
-              161,
-              157,
-              163,
-              159,
-              160,
-              162,
-              158
+              181,
+              185,
+              195,
+              193,
+              179,
+              187,
+              191,
+              189,
+              183,
+              177,
+              194,
+              176,
+              178,
+              180,
+              182,
+              184,
+              186,
+              188,
+              190,
+              192,
+              230,
+              202,
+              246,
+              218,
+              225,
+              239,
+              211
+            ]
+          },
+          {
+            "section": ".data.gap54",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          },
+          {
+            "section": ".rodata.data_ov006_0212e57c",
+            "original": [
+              98
+            ],
+            "desired": [
+              98
+            ]
+          },
+          {
+            "section": ".rodata.sEsp3DCardsPerDifficulty",
+            "original": [
+              138
+            ],
+            "desired": [
+              138
+            ]
+          },
+          {
+            "section": ".rodata.data_ov006_0212e58c",
+            "original": [
+              119
+            ],
+            "desired": [
+              119
+            ]
+          },
+          {
+            "section": ".rodata.sEsp3DResultSfx",
+            "original": [
+              154
+            ],
+            "desired": [
+              154
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021339fc",
+            "original": [
+              88
+            ],
+            "desired": [
+              88
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a04",
+            "original": [
+              87
+            ],
+            "desired": [
+              87
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a0c",
+            "original": [
+              86
+            ],
+            "desired": [
+              86
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a14",
+            "original": [
+              85
+            ],
+            "desired": [
+              85
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a1c",
+            "original": [
+              84
+            ],
+            "desired": [
+              84
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a24",
+            "original": [
+              83
+            ],
+            "desired": [
+              83
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a2c",
+            "original": [
+              82
+            ],
+            "desired": [
+              82
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a34",
+            "original": [
+              81
+            ],
+            "desired": [
+              81
+            ]
+          },
+          {
+            "section": ".data.sEsp3DAnimSetSlotsSprites",
+            "original": [
+              89
+            ],
+            "desired": [
+              89
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133f24",
+            "original": [
+              127
+            ],
+            "desired": [
+              127
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133f38",
+            "original": [
+              125
+            ],
+            "desired": [
+              125
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133f50",
+            "original": [
+              124
+            ],
+            "desired": [
+              124
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133f68",
+            "original": [
+              123
+            ],
+            "desired": [
+              123
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133f80",
+            "original": [
+              122
+            ],
+            "desired": [
+              122
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133f98",
+            "original": [
+              126
+            ],
+            "desired": [
+              126
+            ]
+          },
+          {
+            "section": ".data.sEsp3DAnimSetRowsSprites",
+            "original": [
+              109
+            ],
+            "desired": [
+              109
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02136e3c",
+            "original": [
+              108
+            ],
+            "desired": [
+              108
+            ]
+          },
+          {
+            "section": ".data.pmf_Esp3D_a",
+            "original": [
+              196,
+              237
+            ],
+            "desired": [
+              237,
+              196
+            ]
+          },
+          {
+            "section": ".data.pmf_Esp3D_b",
+            "original": [
+              32,
+              36,
+              42,
+              198,
+              205,
+              212,
+              216,
+              219,
+              221,
+              223,
+              228,
+              231,
+              233,
+              235,
+              240,
+              242
+            ],
+            "desired": [
+              240,
+              219,
+              235,
+              231,
+              198,
+              36,
+              228,
+              216,
+              221,
+              242,
+              205,
+              212,
+              223,
+              32,
+              233,
+              42
+            ]
+          },
+          {
+            "section": ".data.pmf_Esp3D_c",
+            "original": [
+              48,
+              54,
+              59,
+              214,
+              244
+            ],
+            "desired": [
+              48,
+              54,
+              59,
+              214,
+              244
+            ]
+          },
+          {
+            "section": ".data.pmf_Esp3D_d",
+            "original": [
+              200,
+              203,
+              207,
+              209,
+              226
+            ],
+            "desired": [
+              209,
+              207,
+              226,
+              203,
+              200
             ]
           }
         ],
@@ -950,125 +1930,201 @@
             {
               "section": ".bss",
               "original": [
-                137,
-                138,
-                139,
-                140,
-                141,
-                142,
-                143,
-                144,
-                145,
-                146,
-                147,
-                148,
-                149,
-                150,
-                151,
-                152,
-                153,
-                154,
-                155,
-                156,
-                157,
-                158,
-                159,
-                160,
-                161,
-                162,
-                163
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                185,
+                186,
+                187,
+                188,
+                189,
+                190,
+                191,
+                192,
+                193,
+                194,
+                195,
+                202,
+                211,
+                218,
+                225,
+                230,
+                239,
+                246
               ],
               "desired": [
-                142,
-                146,
-                156,
-                154,
-                140,
-                148,
-                152,
-                150,
-                144,
-                138,
-                155,
-                137,
-                139,
-                141,
-                143,
-                145,
-                147,
-                149,
-                151,
-                153,
-                161,
-                157,
-                163,
-                159,
-                160,
-                162,
-                158
+                181,
+                185,
+                195,
+                193,
+                179,
+                187,
+                191,
+                189,
+                183,
+                177,
+                194,
+                176,
+                178,
+                180,
+                182,
+                184,
+                186,
+                188,
+                190,
+                192,
+                230,
+                202,
+                246,
+                218,
+                225,
+                239,
+                211
               ],
               "slots": [
-                137,
-                138,
-                139,
-                140,
-                141,
-                142,
-                143,
-                144,
-                145,
-                146,
-                147,
-                148,
-                149,
-                150,
-                151,
-                152,
-                153,
-                154,
-                155,
-                156,
-                157,
-                158,
-                159,
-                160,
-                161,
-                162,
-                163
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                185,
+                186,
+                187,
+                188,
+                189,
+                190,
+                191,
+                192,
+                193,
+                194,
+                195,
+                202,
+                211,
+                218,
+                225,
+                230,
+                239,
+                246
+              ]
+            },
+            {
+              "section": ".data.pmf_Esp3D_a",
+              "original": [
+                196,
+                237
+              ],
+              "desired": [
+                237,
+                196
+              ],
+              "slots": [
+                196,
+                237
+              ]
+            },
+            {
+              "section": ".data.pmf_Esp3D_b",
+              "original": [
+                32,
+                36,
+                42,
+                198,
+                205,
+                212,
+                216,
+                219,
+                221,
+                223,
+                228,
+                231,
+                233,
+                235,
+                240,
+                242
+              ],
+              "desired": [
+                240,
+                219,
+                235,
+                231,
+                198,
+                36,
+                228,
+                216,
+                221,
+                242,
+                205,
+                212,
+                223,
+                32,
+                233,
+                42
+              ],
+              "slots": [
+                32,
+                36,
+                42,
+                198,
+                205,
+                212,
+                216,
+                219,
+                221,
+                223,
+                228,
+                231,
+                233,
+                235,
+                240,
+                242
+              ]
+            },
+            {
+              "section": ".data.pmf_Esp3D_d",
+              "original": [
+                200,
+                203,
+                207,
+                209,
+                226
+              ],
+              "desired": [
+                209,
+                207,
+                226,
+                203,
+                200
+              ],
+              "slots": [
+                200,
+                203,
+                207,
+                209,
+                226
               ]
             }
           ],
-          "symbolIndices": 27,
+          "symbolIndices": 50,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 23,
           "error": null
         },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -1194,11 +2250,16 @@
       "reason": "Ancestor passenger. This TU defines dScMg3DEsp_c's key function -- the destructor, which include/dScMg3DEsp_c.h declares out of line and declares FIRST -- so mwcc emits the whole inheritance chain's typeinfo as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020e7660-0x020ea1f0), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
+    },
+    {
+      "symbol": "_ZN19dScMgSingle3DBase_cD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor of dScMgSingle3DBase_c, emitted as vague linkage once the factory's `new dScMg3DEsp_c` expands the inline constructor chain (the same byproduct ov006/dScMgFlower_c and ov006/dScMgMemory2_c license for theirs). dScMg3DEsp_c's D1/D0 inline the base destructor rather than chain to it, and no module's symbols.txt gives _ZN19dScMgSingle3DBase_cD2Ev a home. Homeless and unreferenced, so a plain deadstrip."
     }
   ],
   "init": [
     {
-      "symbol": "__sinit_dMg3DEspAnimSet_c.cpp",
+      "symbol": "__sinit_d_mg3d_esp_anim_set.cpp",
       "address": "0x02130a08",
       "size": "0x3f0",
       "binding": "STB_GLOBAL",
@@ -1207,73 +2268,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_dMg3DEspAnimSet_c.cpp",
+      "symbol": ".p__sinit_d_mg3d_esp_anim_set.cpp",
       "address": "0x0213359c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN22EspAnimSetModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017a24",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017a24",
-      "evidence": "retail initializer call destination and the model wrapper constructor's PC24 relocation"
-    },
-    {
-      "symbol": "_ZN22EspAnimSetModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017a0c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017a0c",
-      "evidence": "retail destructor registration destination and the model wrapper destructor's ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN29EspAnimSetAnimationFileHandleC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the animation wrapper constructor's PC24 relocation"
-    },
-    {
-      "symbol": "_ZN29EspAnimSetAnimationFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the animation wrapper destructor's ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN28EspAnimSetTexSequenceFilePtrC1Ej",
-      "canonical_symbol": "SharedFilePtr_Construct_TexSeq",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017934",
-      "evidence": "retail initializer call destination and the texture-sequence wrapper constructor's PC24 relocation"
-    },
-    {
-      "symbol": "_ZN28EspAnimSetTexSequenceFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_TexSeq",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201791c",
-      "evidence": "retail destructor registration destination and the texture-sequence wrapper destructor's ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the retail reference in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_dMg3DEspAnimSet_c.cpp",
+      "symbol": "__sinit_d_mg3d_esp_anim_set.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_dMg3DEspAnimSet_c.cpp",
+      "symbol": ".p__sinit_d_mg3d_esp_anim_set.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1337,6 +2347,174 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02141f10"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotDampen",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Wait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_FlashOnce",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_RowWait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotKick",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotSetup",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Play",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Idle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotFall",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_CardSeek",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_RowDecay",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_FlashSync",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Fade",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_CardExit",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_RowFade",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Idle_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotRise",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Hit",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Intro",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Wait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dMg3DEspModel_c_Idle_3",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_CardTouch",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_FlashQuick",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Resolve",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Await",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_SlotWait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Deal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMg3DEsp_c_Results",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     }
   ],
   "relocations": [
@@ -1345,7 +2523,7 @@
       "source": "0x02130a18",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017a24",
+      "symbol": "_ZN10ModelFileAC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017a24"
@@ -1355,7 +2533,7 @@
       "source": "0x02130a28",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1365,7 +2543,7 @@
       "source": "0x02130a34",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017a24",
+      "symbol": "_ZN10ModelFileAC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017a24"
@@ -1375,7 +2553,7 @@
       "source": "0x02130a44",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1385,7 +2563,7 @@
       "source": "0x02130a50",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017a24",
+      "symbol": "_ZN10ModelFileAC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017a24"
@@ -1395,7 +2573,7 @@
       "source": "0x02130a60",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1405,7 +2583,7 @@
       "source": "0x02130a6c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017a24",
+      "symbol": "_ZN10ModelFileAC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017a24"
@@ -1415,7 +2593,7 @@
       "source": "0x02130a7c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1425,7 +2603,7 @@
       "source": "0x02130a88",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1435,7 +2613,7 @@
       "source": "0x02130a98",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1445,7 +2623,7 @@
       "source": "0x02130aa4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1455,7 +2633,7 @@
       "source": "0x02130ab4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1465,7 +2643,7 @@
       "source": "0x02130ac0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1475,7 +2653,7 @@
       "source": "0x02130ad0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1485,7 +2663,7 @@
       "source": "0x02130adc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1495,7 +2673,7 @@
       "source": "0x02130aec",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1505,7 +2683,7 @@
       "source": "0x02130af8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1515,7 +2693,7 @@
       "source": "0x02130b08",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1525,7 +2703,7 @@
       "source": "0x02130b14",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "SharedFilePtr_Construct_TexSeq",
+      "symbol": "_ZN10TexSeqFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017934"
@@ -1535,7 +2713,7 @@
       "source": "0x02130b24",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1545,7 +2723,7 @@
       "source": "0x02130d08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e9c",
+      "symbol": "gEspIrieModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e9c"
@@ -1555,7 +2733,7 @@
       "source": "0x02130d10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017a0c",
+      "symbol": "_ZN10ModelFileAD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017a0c"
@@ -1575,7 +2753,7 @@
       "source": "0x02130d18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e74",
+      "symbol": "gIrieBackModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e74"
@@ -1595,7 +2773,7 @@
       "source": "0x02130d24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e54",
+      "symbol": "gEspCardModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e54"
@@ -1615,7 +2793,7 @@
       "source": "0x02130d30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e94",
+      "symbol": "gEspHamonModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e94"
@@ -1635,7 +2813,7 @@
       "source": "0x02130d3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e5c",
+      "symbol": "gEspCardStartAnimFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e5c"
@@ -1645,7 +2823,7 @@
       "source": "0x02130d44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -1665,7 +2843,7 @@
       "source": "0x02130d4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e7c",
+      "symbol": "gEspCardWaitAnimFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e7c"
@@ -1685,7 +2863,7 @@
       "source": "0x02130d54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e8c",
+      "symbol": "gEspCardOpenAnimFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e8c"
@@ -1705,7 +2883,7 @@
       "source": "0x02130d60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e84",
+      "symbol": "gEspCardOpenWaitAnimFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e84"
@@ -1725,7 +2903,7 @@
       "source": "0x02130d6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e6c",
+      "symbol": "gEspHamonAnimFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e6c"
@@ -1745,7 +2923,7 @@
       "source": "0x02130d78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141e64",
+      "symbol": "gEspCardTexSeqFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141e64"
@@ -1755,7 +2933,7 @@
       "source": "0x02130d7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_TexSeq",
+      "symbol": "_ZN10TexSeqFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0201791c"
@@ -1775,7 +2953,7 @@
       "source": "0x02130d84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141f2c",
+      "symbol": "s3DEspRoundTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141f2c"
@@ -1785,7 +2963,7 @@
       "source": "0x02130d88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6cc",
+      "symbol": "pmf_dScMg3DEsp_c_Wait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6cc"
@@ -1795,7 +2973,7 @@
       "source": "0x02130d8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6fc",
+      "symbol": "pmf_dScMg3DEsp_c_Play",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6fc"
@@ -1805,7 +2983,7 @@
       "source": "0x02130d90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c7b4",
+      "symbol": "pmf_dScMg3DEsp_c_Results",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c7b4"
@@ -1815,7 +2993,7 @@
       "source": "0x02130d94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141fac",
+      "symbol": "s3DEspPhaseTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141fac"
@@ -1825,7 +3003,7 @@
       "source": "0x02130d98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c7ac",
+      "symbol": "pmf_dScMg3DEsp_c_Deal",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c7ac"
@@ -1835,7 +3013,7 @@
       "source": "0x02130d9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c72c",
+      "symbol": "pmf_dScMg3DEsp_c_Fade",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c72c"
@@ -1845,7 +3023,7 @@
       "source": "0x02130da0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c79c",
+      "symbol": "pmf_dScMg3DEsp_c_Await",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c79c"
@@ -1855,7 +3033,7 @@
       "source": "0x02130da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c794",
+      "symbol": "pmf_dScMg3DEsp_c_Resolve",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c794"
@@ -1865,7 +3043,7 @@
       "source": "0x02130da8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141f5c",
+      "symbol": "s3DEspCardTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141f5c"
@@ -1875,7 +3053,7 @@
       "source": "0x02130dac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c734",
+      "symbol": "pmf_dScMg3DEsp_c_CardExit",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c734"
@@ -1885,7 +3063,7 @@
       "source": "0x02130db0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c77c",
+      "symbol": "pmf_dScMg3DEsp_c_CardTouch",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c77c"
@@ -1895,7 +3073,7 @@
       "source": "0x02130db4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c714",
+      "symbol": "pmf_dScMg3DEsp_c_CardSeek",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c714"
@@ -1905,7 +3083,7 @@
       "source": "0x02130db8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141f74",
+      "symbol": "s3DEspRowTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141f74"
@@ -1915,7 +3093,7 @@
       "source": "0x02130dbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6e4",
+      "symbol": "pmf_dScMg3DEsp_c_RowWait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6e4"
@@ -1925,7 +3103,7 @@
       "source": "0x02130dc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c71c",
+      "symbol": "pmf_dScMg3DEsp_c_RowDecay",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c71c"
@@ -1935,7 +3113,7 @@
       "source": "0x02130dc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c73c",
+      "symbol": "pmf_dScMg3DEsp_c_RowFade",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c73c"
@@ -1945,7 +3123,7 @@
       "source": "0x02130dc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141f1c",
+      "symbol": "s3DEspSlotFallTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141f1c"
@@ -1955,7 +3133,7 @@
       "source": "0x02130dcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c7a4",
+      "symbol": "pmf_dScMg3DEsp_c_SlotWait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c7a4"
@@ -1965,7 +3143,7 @@
       "source": "0x02130dd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c70c",
+      "symbol": "pmf_dScMg3DEsp_c_SlotFall",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c70c"
@@ -1975,7 +3153,7 @@
       "source": "0x02130dd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141f8c",
+      "symbol": "s3DEspSlotRiseTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141f8c"
@@ -1985,7 +3163,7 @@
       "source": "0x02130dd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6f4",
+      "symbol": "pmf_dScMg3DEsp_c_SlotSetup",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6f4"
@@ -1995,7 +3173,7 @@
       "source": "0x02130ddc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c74c",
+      "symbol": "pmf_dScMg3DEsp_c_SlotRise",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c74c"
@@ -2005,7 +3183,7 @@
       "source": "0x02130de0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6ec",
+      "symbol": "pmf_dScMg3DEsp_c_SlotKick",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6ec"
@@ -2015,7 +3193,7 @@
       "source": "0x02130de4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6c4",
+      "symbol": "pmf_dScMg3DEsp_c_SlotDampen",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6c4"
@@ -2025,7 +3203,7 @@
       "source": "0x02130de8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02141f44",
+      "symbol": "s3DEspFlashTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02141f44"
@@ -2035,7 +3213,7 @@
       "source": "0x02130dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c6dc",
+      "symbol": "pmf_dScMg3DEsp_c_FlashOnce",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c6dc"
@@ -2045,7 +3223,7 @@
       "source": "0x02130df0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c724",
+      "symbol": "pmf_dScMg3DEsp_c_FlashSync",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c724"
@@ -2055,7 +3233,7 @@
       "source": "0x02130df4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213c784",
+      "symbol": "pmf_dScMg3DEsp_c_FlashQuick",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213c784"
@@ -2065,62 +3243,622 @@
       "source": "0x0213359c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_dMg3DEspAnimSet_c.cpp",
+      "symbol": "__sinit_d_mg3d_esp_anim_set.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02130a08"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021339fc",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021339fc"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a04",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a04"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a0c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a0c"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a14",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a14"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a1c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a1c"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a24",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a24"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a2c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a2c"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetSlotsSprites",
+      "source": "0x02133a3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a34",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a34"
+    },
+    {
+      "section": ".data.data_ov006_02133f24",
+      "source": "0x02133f34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133f98",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133f98"
+    },
+    {
+      "section": ".data.data_ov006_02133f24",
+      "source": "0x02133f30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133f38",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133f38"
+    },
+    {
+      "section": ".data.data_ov006_02133f24",
+      "source": "0x02133f2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133f50",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133f50"
+    },
+    {
+      "section": ".data.data_ov006_02133f24",
+      "source": "0x02133f28",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133f68",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133f68"
+    },
+    {
+      "section": ".data.data_ov006_02133f24",
+      "source": "0x02133f24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133f80",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133f80"
+    },
+    {
+      "section": ".data.sEsp3DAnimSetRowsSprites",
+      "source": "0x02136e38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02136e3c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02136e3c"
+    },
+    {
+      "section": ".data.pmf_Esp3D_a",
+      "source": "0x0213c6c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c10SlotDampenEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e83bc"
+    },
+    {
+      "section": ".data.pmf_Esp3D_a",
+      "source": "0x0213c6cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c4WaitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9bbc"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c6dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c9FlashOnceEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e82c8"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c6e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c7RowWaitEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8cb0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c6ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8SlotKickEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e84b8"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c6f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c9SlotSetupEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8728"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c6fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c4PlayEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9b70"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c704",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15dMg3DEspModel_c4IdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7fac"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c70c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8SlotFallEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8830"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c714",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8CardSeekEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8f14"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c71c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8RowDecayEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8c74"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c724",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c9FlashSyncEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8214"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c72c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c4FadeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e96f4"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c734",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8CardExitEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9318"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c73c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c7RowFadeEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8bd0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c744",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15dMg3DEspModel_c4IdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7fac"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c74c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8SlotRiseEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e85f0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_b",
+      "source": "0x0213c754",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15dMg3DEspModel_c3HitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7cc0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_c",
+      "source": "0x0213c764",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15dMg3DEspModel_c5IntroEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7de8"
+    },
+    {
+      "section": ".data.pmf_Esp3D_c",
+      "source": "0x0213c76c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15dMg3DEspModel_c4WaitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7f04"
+    },
+    {
+      "section": ".data.pmf_Esp3D_c",
+      "source": "0x0213c774",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15dMg3DEspModel_c4IdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7fac"
+    },
+    {
+      "section": ".data.pmf_Esp3D_c",
+      "source": "0x0213c77c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c9CardTouchEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e91a0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_c",
+      "source": "0x0213c784",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c10FlashQuickEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e81e0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_d",
+      "source": "0x0213c794",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c7ResolveEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9670"
+    },
+    {
+      "section": ".data.pmf_Esp3D_d",
+      "source": "0x0213c79c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c5AwaitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e968c"
+    },
+    {
+      "section": ".data.pmf_Esp3D_d",
+      "source": "0x0213c7a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8SlotWaitEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e8928"
+    },
+    {
+      "section": ".data.pmf_Esp3D_d",
+      "source": "0x0213c7ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c4DealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e97b0"
+    },
+    {
+      "section": ".data.pmf_Esp3D_d",
+      "source": "0x0213c7b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c7ResultsEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e989c"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@1823",
+      "from": "@1966",
       "to": "@1809",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1823 now; licensed under the existing pin @1809"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1823 now; licensed under the existing pin @1809 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1792) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1791 to @1837 when the opt pragma was removed (#821). Re-keyed from @1837 to @1841 (same symtab index 147, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 147 and 0xc size pair candidate @1840 to configured @1809; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1840 to @1843 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1843 to @1849 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1849 to @1859 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1859 to @1855 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1855 to @1856 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1856 to @1855 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1855 to @1874 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1874 to @1877 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1874 to @1890 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1874 to @1857 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1876 to @1879 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1879 to @1850 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1850 to @1849 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1849 to @1853 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1839 to @1876 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1876 to @1870 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1870 to @1884 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1884 to @1886 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1886 to @1888 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1888 to @1892 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1892 to @1972 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1972 to @1969 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1969 to @1966 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1814",
+      "from": "@1957",
       "to": "@1800",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1814 now; licensed under the existing pin @1800"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1814 now; licensed under the existing pin @1800 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1783) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1782 to @1828 when the opt pragma was removed (#821). Re-keyed from @1828 to @1832 (same symtab index 138, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 138 and 0xc size pair candidate @1831 to configured @1800; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1831 to @1834 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1834 to @1840 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1840 to @1850 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1850 to @1846 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1846 to @1847 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1847 to @1846 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1846 to @1865 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1865 to @1868 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1865 to @1881 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1865 to @1848 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1867 to @1870 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1870 to @1841 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1841 to @1840 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1840 to @1844 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1830 to @1867 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1867 to @1861 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1861 to @1875 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1875 to @1877 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1877 to @1879 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1879 to @1883 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1883 to @1963 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1963 to @1960 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1960 to @1957 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1815",
+      "from": "@1958",
       "to": "@1801",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1815 now; licensed under the existing pin @1801"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1815 now; licensed under the existing pin @1801 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1784) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1783 to @1829 when the opt pragma was removed (#821). Re-keyed from @1829 to @1833 (same symtab index 139, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 139 and 0xc size pair candidate @1832 to configured @1801; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1832 to @1835 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1835 to @1841 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1841 to @1851 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1851 to @1847 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1847 to @1848 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1848 to @1847 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1847 to @1866 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1866 to @1869 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1866 to @1882 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1866 to @1849 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1868 to @1871 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1871 to @1842 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1842 to @1841 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1841 to @1845 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1831 to @1868 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1868 to @1862 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1862 to @1876 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1876 to @1878 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1878 to @1880 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1880 to @1884 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1884 to @1964 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1964 to @1961 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1961 to @1958 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1816",
+      "from": "@1959",
       "to": "@1802",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1816 now; licensed under the existing pin @1802"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1816 now; licensed under the existing pin @1802 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1785) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1784 to @1830 when the opt pragma was removed (#821). Re-keyed from @1830 to @1834 (same symtab index 140, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 140 and 0xc size pair candidate @1833 to configured @1802; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1833 to @1836 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1836 to @1842 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1842 to @1852 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1852 to @1848 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1848 to @1849 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1849 to @1848 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1848 to @1867 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1867 to @1870 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1867 to @1883 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1867 to @1850 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1869 to @1872 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1872 to @1843 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1843 to @1842 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1842 to @1846 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1832 to @1869 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1869 to @1863 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1863 to @1877 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1877 to @1879 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1879 to @1881 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1881 to @1885 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1885 to @1965 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1965 to @1962 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1962 to @1959 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1817",
+      "from": "@1960",
       "to": "@1803",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1817 now; licensed under the existing pin @1803"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1817 now; licensed under the existing pin @1803 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1786) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1785 to @1831 when the opt pragma was removed (#821). Re-keyed from @1831 to @1835 (same symtab index 141, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 141 and 0xc size pair candidate @1834 to configured @1803; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1834 to @1837 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1837 to @1843 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1843 to @1853 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1853 to @1849 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1849 to @1850 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1850 to @1849 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1849 to @1868 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1868 to @1871 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1868 to @1884 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1868 to @1851 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1870 to @1873 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1873 to @1844 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1844 to @1843 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1843 to @1847 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1833 to @1870 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1870 to @1864 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1864 to @1878 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1878 to @1880 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1880 to @1882 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1882 to @1886 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1886 to @1966 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1966 to @1963 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1963 to @1960 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1818",
+      "from": "@1961",
       "to": "@1804",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1818 now; licensed under the existing pin @1804"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1818 now; licensed under the existing pin @1804 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1787) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1786 to @1832 when the opt pragma was removed (#821). Re-keyed from @1832 to @1836 (same symtab index 142, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 142 and 0xc size pair candidate @1835 to configured @1804; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1835 to @1838 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1838 to @1844 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1844 to @1854 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1854 to @1850 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1850 to @1851 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1851 to @1850 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1850 to @1869 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1869 to @1872 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1869 to @1885 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1869 to @1852 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1871 to @1874 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1874 to @1845 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1845 to @1844 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1844 to @1848 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1834 to @1871 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1871 to @1865 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1865 to @1879 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1879 to @1881 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1881 to @1883 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1883 to @1887 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1887 to @1967 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1967 to @1964 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1964 to @1961 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1819",
+      "from": "@1962",
       "to": "@1805",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1819 now; licensed under the existing pin @1805"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1819 now; licensed under the existing pin @1805 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1788) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1787 to @1833 when the opt pragma was removed (#821). Re-keyed from @1833 to @1837 (same symtab index 143, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 143 and 0xc size pair candidate @1836 to configured @1805; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1836 to @1839 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1839 to @1845 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1845 to @1855 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1855 to @1851 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1851 to @1852 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1852 to @1851 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1851 to @1870 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1870 to @1873 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1870 to @1886 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1870 to @1853 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1872 to @1875 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1875 to @1846 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1846 to @1845 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1845 to @1849 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1835 to @1872 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1872 to @1866 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1866 to @1880 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1880 to @1882 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1882 to @1884 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1884 to @1888 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1888 to @1968 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1968 to @1965 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1965 to @1962 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1820",
+      "from": "@1963",
       "to": "@1806",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1820 now; licensed under the existing pin @1806"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1820 now; licensed under the existing pin @1806 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1789) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1788 to @1834 when the opt pragma was removed (#821). Re-keyed from @1834 to @1838 (same symtab index 144, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 144 and 0xc size pair candidate @1837 to configured @1806; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1837 to @1840 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1840 to @1846 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1846 to @1856 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1856 to @1852 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1852 to @1853 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1853 to @1852 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1852 to @1871 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1871 to @1874 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1871 to @1887 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1871 to @1854 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1873 to @1876 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1876 to @1847 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1847 to @1846 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1846 to @1850 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1836 to @1873 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1873 to @1867 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1867 to @1881 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1881 to @1883 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1883 to @1885 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1885 to @1889 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1889 to @1969 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1969 to @1966 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1966 to @1963 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1821",
+      "from": "@1964",
       "to": "@1807",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1821 now; licensed under the existing pin @1807"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1821 now; licensed under the existing pin @1807 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1790) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1789 to @1835 when the opt pragma was removed (#821). Re-keyed from @1835 to @1839 (same symtab index 145, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 145 and 0xc size pair candidate @1838 to configured @1807; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1838 to @1841 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1841 to @1847 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1847 to @1857 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1857 to @1853 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1853 to @1854 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1854 to @1853 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1853 to @1872 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1872 to @1875 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1872 to @1888 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1872 to @1855 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1874 to @1877 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1877 to @1848 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1848 to @1847 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1847 to @1851 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1837 to @1874 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1874 to @1868 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1868 to @1882 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1882 to @1884 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1884 to @1886 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1886 to @1890 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1890 to @1970 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1970 to @1967 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1967 to @1964 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1822",
+      "from": "@1965",
       "to": "@1808",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1822 now; licensed under the existing pin @1808"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1822 now; licensed under the existing pin @1808 | compiler temp; the G2x::SetBlendAlpha signature correction deletes this TU's local G2x shadow and extern ahead of it, lowering the per-TU @NNN uniquifier. Re-keyed +1 (from @1791) when this TU's RenderRows cleanup and dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1790 to @1836 when the opt pragma was removed (#821). Re-keyed from @1836 to @1840 (same symtab index 146, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; deleting the local Obj_777c vtable shim shifts this TU's BSS local names down one; ELF symbol-table index 146 and 0xc size pair candidate @1839 to configured @1808; all 68 function bytes, object isolation and relocation destinations match Re-keyed from @1839 to @1842 when Re-keyed when SlotDampen dropped its stepped-pointer alias and index launder for plain mSlots[i] compound assignments (#821).. Re-keyed from @1842 to @1848 when Re-keyed again when SpawnRows read mCards[idx] directly instead of through a stepped-pointer alias (#821).. Re-keyed from @1848 to @1858 when Re-keyed when RenderRows and RenderCards took NitroSDK's G2_SetOBJMode inline from nitro/gx/g2_oam.h (#821).. Re-keyed from @1858 to @1854 when Re-keyed when FlashSync and FlashOnce dropped their mFlashStep pointer launders and FlashSync named mEspModel.mAnmModel's frame control (#821).. Re-keyed from @1854 to @1855 when Re-keyed when dMg3DEspAnimSet_c's Render, Behavior and InitResources indexed mModels/mMaterialChangers by element (#821).. Re-keyed from @1855 to @1854 when Re-keyed when DrawBanner passed this straight to Mg_DrawScoreTally (#821).. Re-keyed from @1854 to @1873 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @1873 to @1876 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1873 to @1889 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1873 to @1856 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1875 to @1878 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @1878 to @1849 when the TU took LevelRng.h's MG_RAND macro for its hand-expanded random draws (measured from the compiled object). Re-keyed from @1849 to @1848 when InitResources took the NitroSDK BG priority, mosaic, offset and control setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @1848 to @1852 when Results read gMgScene plainly instead of through a volatile-pointer cast (measured from the compiled object). Re-keyed from @1838 to @1875 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1875 to @1869 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1869 to @1883 when the model's and the scene tables' state constants became &Class::State literals (#821) (measured from the compiled object). Re-keyed from @1883 to @1885 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1885 to @1887 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1887 to @1891 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1891 to @1971 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1971 to @1968 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1968 to @1965 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2004",
+      "to": "pmf_dScMg3DEsp_c_SlotDampen",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::SlotDampen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3dc loads 0x0213c6c4 in the ROM) and by its own relocation target (dScMg3DEsp_c::SlotDampen at 0x020e83bc). Re-keyed from @1922 to @1924 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1924 to @1926 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1926 to @1930 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1930 to @2010 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2010 to @2007 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2007 to @2004 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1968",
+      "to": "pmf_dScMg3DEsp_c_Wait",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Wait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x380 loads 0x0213c6cc in the ROM) and by its own relocation target (dScMg3DEsp_c::Wait at 0x020e9bbc). Re-keyed from @1886 to @1888 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1888 to @1890 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1890 to @1894 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1894 to @1974 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1974 to @1971 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1971 to @1968 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2006",
+      "to": "pmf_dScMg3DEsp_c_FlashOnce",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::FlashOnce, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3e4 loads 0x0213c6dc in the ROM) and by its own relocation target (dScMg3DEsp_c::FlashOnce at 0x020e82c8). Re-keyed from @1924 to @1926 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1926 to @1928 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1928 to @1932 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1932 to @2012 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2012 to @2009 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2009 to @2006 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1988",
+      "to": "pmf_dScMg3DEsp_c_RowWait",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::RowWait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3b4 loads 0x0213c6e4 in the ROM) and by its own relocation target (dScMg3DEsp_c::RowWait at 0x020e8cb0). Re-keyed from @1906 to @1908 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1908 to @1910 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1910 to @1914 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1914 to @1994 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1994 to @1991 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1991 to @1988 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2002",
+      "to": "pmf_dScMg3DEsp_c_SlotKick",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::SlotKick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3d8 loads 0x0213c6ec in the ROM) and by its own relocation target (dScMg3DEsp_c::SlotKick at 0x020e84b8). Re-keyed from @1920 to @1922 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1922 to @1924 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1924 to @1928 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1928 to @2008 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2008 to @2005 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2005 to @2002 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1998",
+      "to": "pmf_dScMg3DEsp_c_SlotSetup",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::SlotSetup, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3d0 loads 0x0213c6f4 in the ROM) and by its own relocation target (dScMg3DEsp_c::SlotSetup at 0x020e8728). Re-keyed from @1916 to @1918 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1918 to @1920 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1920 to @1924 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1924 to @2004 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2004 to @2001 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2001 to @1998 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1970",
+      "to": "pmf_dScMg3DEsp_c_Play",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Play, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x384 loads 0x0213c6fc in the ROM) and by its own relocation target (dScMg3DEsp_c::Play at 0x020e9b70). Re-keyed from @1888 to @1890 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1890 to @1892 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1892 to @1896 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1896 to @1976 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1976 to @1973 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1973 to @1970 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@674",
+      "to": "pmf_dMg3DEspModel_c_Idle",
+      "evidence": "Compiler PMF literal: dMg3DEspModel_c::Behavior uses &dMg3DEspModel_c::Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMg3DEspModel_c::Behavior+0xd0 loads 0x0213c704 in the ROM) and by its own relocation target (dMg3DEspModel_c::Idle at 0x020e7fac). Re-keyed from @594 to @596 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @596 to @600 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @600 to @680 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @680 to @677 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @677 to @674 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1996",
+      "to": "pmf_dScMg3DEsp_c_SlotFall",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::SlotFall, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3c8 loads 0x0213c70c in the ROM) and by its own relocation target (dScMg3DEsp_c::SlotFall at 0x020e8830). Re-keyed from @1914 to @1916 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1916 to @1918 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1918 to @1922 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1922 to @2002 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2002 to @1999 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1999 to @1996 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1986",
+      "to": "pmf_dScMg3DEsp_c_CardSeek",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::CardSeek, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3ac loads 0x0213c714 in the ROM) and by its own relocation target (dScMg3DEsp_c::CardSeek at 0x020e8f14). Re-keyed from @1904 to @1906 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1906 to @1908 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1908 to @1912 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1912 to @1992 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1992 to @1989 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1989 to @1986 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1990",
+      "to": "pmf_dScMg3DEsp_c_RowDecay",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::RowDecay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3b8 loads 0x0213c71c in the ROM) and by its own relocation target (dScMg3DEsp_c::RowDecay at 0x020e8c74). Re-keyed from @1908 to @1910 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1910 to @1912 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1912 to @1916 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1916 to @1996 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1996 to @1993 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1993 to @1990 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2008",
+      "to": "pmf_dScMg3DEsp_c_FlashSync",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::FlashSync, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3e8 loads 0x0213c724 in the ROM) and by its own relocation target (dScMg3DEsp_c::FlashSync at 0x020e8214). Re-keyed from @1926 to @1928 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1928 to @1930 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1930 to @1934 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1934 to @2014 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2014 to @2011 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2011 to @2008 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1976",
+      "to": "pmf_dScMg3DEsp_c_Fade",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Fade, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x394 loads 0x0213c72c in the ROM) and by its own relocation target (dScMg3DEsp_c::Fade at 0x020e96f4). Re-keyed from @1894 to @1896 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1896 to @1898 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1898 to @1902 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1902 to @1982 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1982 to @1979 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1979 to @1976 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1982",
+      "to": "pmf_dScMg3DEsp_c_CardExit",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::CardExit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3a4 loads 0x0213c734 in the ROM) and by its own relocation target (dScMg3DEsp_c::CardExit at 0x020e9318). Re-keyed from @1900 to @1902 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1902 to @1904 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1904 to @1908 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1908 to @1988 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1988 to @1985 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1985 to @1982 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1992",
+      "to": "pmf_dScMg3DEsp_c_RowFade",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::RowFade, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3bc loads 0x0213c73c in the ROM) and by its own relocation target (dScMg3DEsp_c::RowFade at 0x020e8bd0). Re-keyed from @1910 to @1912 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1912 to @1914 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1914 to @1918 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1918 to @1998 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1998 to @1995 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1995 to @1992 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@658",
+      "to": "pmf_dMg3DEspModel_c_Idle_2",
+      "evidence": "Compiler PMF literal: dMg3DEspModel_c::Render uses &dMg3DEspModel_c::Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMg3DEspModel_c::Render+0xa0 loads 0x0213c744 in the ROM) and by its own relocation target (dMg3DEspModel_c::Idle at 0x020e7fac). Re-keyed from @578 to @580 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @580 to @584 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @584 to @664 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @664 to @661 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @661 to @658 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2000",
+      "to": "pmf_dScMg3DEsp_c_SlotRise",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::SlotRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3d4 loads 0x0213c74c in the ROM) and by its own relocation target (dScMg3DEsp_c::SlotRise at 0x020e85f0). Re-keyed from @1918 to @1920 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1920 to @1922 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1922 to @1926 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1926 to @2006 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2006 to @2003 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2003 to @2000 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@729",
+      "to": "pmf_dMg3DEspModel_c_Hit",
+      "evidence": "Compiler PMF literal: dMg3DEspModel_c::StartHit uses &dMg3DEspModel_c::Hit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMg3DEspModel_c::StartHit+0x68 loads 0x0213c754 in the ROM) and by its own relocation target (dMg3DEspModel_c::Hit at 0x020e7cc0). Re-keyed from @649 to @651 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @651 to @655 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @655 to @735 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @735 to @732 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @732 to @729 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@751",
+      "to": "pmf_dMg3DEspModel_c_Intro",
+      "evidence": "Compiler PMF literal: dMg3DEspModel_c::StartIntro uses &dMg3DEspModel_c::Intro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMg3DEspModel_c::StartIntro+0x8c loads 0x0213c764 in the ROM) and by its own relocation target (dMg3DEspModel_c::Intro at 0x020e7de8). Re-keyed from @671 to @673 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @673 to @677 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @677 to @757 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @757 to @754 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @754 to @751 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@771",
+      "to": "pmf_dMg3DEspModel_c_Wait",
+      "evidence": "Compiler PMF literal: dMg3DEspModel_c::StartWait uses &dMg3DEspModel_c::Wait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMg3DEspModel_c::StartWait+0x4c loads 0x0213c76c in the ROM) and by its own relocation target (dMg3DEspModel_c::Wait at 0x020e7f04). Re-keyed from @691 to @693 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @693 to @697 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @697 to @777 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @777 to @774 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @774 to @771 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@783",
+      "to": "pmf_dMg3DEspModel_c_Idle_3",
+      "evidence": "Compiler PMF literal: dMg3DEspModel_c::Reset uses &dMg3DEspModel_c::Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMg3DEspModel_c::Reset+0x34 loads 0x0213c774 in the ROM) and by its own relocation target (dMg3DEspModel_c::Idle at 0x020e7fac). Re-keyed from @703 to @705 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @705 to @709 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @709 to @789 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @789 to @786 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @786 to @783 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1984",
+      "to": "pmf_dScMg3DEsp_c_CardTouch",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::CardTouch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3a8 loads 0x0213c77c in the ROM) and by its own relocation target (dScMg3DEsp_c::CardTouch at 0x020e91a0). Re-keyed from @1902 to @1904 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1904 to @1906 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1906 to @1910 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1910 to @1990 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1990 to @1987 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1987 to @1984 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2010",
+      "to": "pmf_dScMg3DEsp_c_FlashQuick",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::FlashQuick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3ec loads 0x0213c784 in the ROM) and by its own relocation target (dScMg3DEsp_c::FlashQuick at 0x020e81e0). Re-keyed from @1928 to @1930 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1930 to @1932 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1932 to @1936 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1936 to @2016 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2016 to @2013 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @2013 to @2010 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1980",
+      "to": "pmf_dScMg3DEsp_c_Resolve",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Resolve, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x39c loads 0x0213c794 in the ROM) and by its own relocation target (dScMg3DEsp_c::Resolve at 0x020e9670). Re-keyed from @1898 to @1900 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1900 to @1902 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1902 to @1906 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1906 to @1986 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1986 to @1983 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1983 to @1980 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1978",
+      "to": "pmf_dScMg3DEsp_c_Await",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Await, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x398 loads 0x0213c79c in the ROM) and by its own relocation target (dScMg3DEsp_c::Await at 0x020e968c). Re-keyed from @1896 to @1898 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1898 to @1900 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1900 to @1904 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1904 to @1984 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1984 to @1981 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1981 to @1978 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1994",
+      "to": "pmf_dScMg3DEsp_c_SlotWait",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::SlotWait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x3c4 loads 0x0213c7a4 in the ROM) and by its own relocation target (dScMg3DEsp_c::SlotWait at 0x020e8928). Re-keyed from @1912 to @1914 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1914 to @1916 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1916 to @1920 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1920 to @2000 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @2000 to @1997 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1997 to @1994 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1974",
+      "to": "pmf_dScMg3DEsp_c_Deal",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Deal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x390 loads 0x0213c7ac in the ROM) and by its own relocation target (dScMg3DEsp_c::Deal at 0x020e97b0). Re-keyed from @1892 to @1894 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1894 to @1896 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1896 to @1900 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1900 to @1980 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1980 to @1977 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1977 to @1974 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1972",
+      "to": "pmf_dScMg3DEsp_c_Results",
+      "evidence": "Compiler PMF literal: __sinit_d_mg3d_esp_anim_set.cpp uses &dScMg3DEsp_c::Results, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_mg3d_esp_anim_set.cpp+0x388 loads 0x0213c7b4 in the ROM) and by its own relocation target (dScMg3DEsp_c::Results at 0x020e989c). Re-keyed from @1890 to @1892 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1892 to @1894 when sEsp3DIdentityMtx lost its volatile and InitResources its two (Matrix4x3 &) casts (#821 r79a) (measured from the compiled object). Re-keyed from @1894 to @1898 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1898 to @1978 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1978 to @1975 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1975 to @1972 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

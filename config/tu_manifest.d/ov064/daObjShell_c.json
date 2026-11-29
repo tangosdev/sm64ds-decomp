@@ -1,14 +1,14 @@
 {
   "id": "ov064/daObjShell_c",
   "module": "ov064",
-  "source": "src/actors/daObjShell_c.cpp",
-  "promoted_source": "src/actors/daObjShell_c.cpp",
+  "source": "src/game/actors/d_a_obj_shell.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_shell.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x211a930..0x211ad70, 7 function(s), from build/tu_map.json (tools/tu_map.py)",
-    "right edge extended to 0x0211adb0 to take in daObjShell_c_classInit at 0x0211ad70: the run carries no mangled name for tu_map to attribute, but it allocates this class's own 0x174, installs _ZTV12daObjShell_c, constructs ModelAnim at 0x0d4 and dCcAc_c at 0x138, is the factory word of g_profile_OBJ_SHELL at 0x0211c5a4, and ends exactly at the end of the overlay's .text. Same registry/factory-backed join ov064/daObjTbox_c was promoted on",
+    "right edge extended to 0x0211adb0 to take in daObjShell_c_classInit at 0x0211ad70: the run carries no mangled name for tu_map to attribute, but it allocates this class's own 0x174, installs _ZTV12daObjShell_c, constructs dExtAnmModel_c at 0x0d4 and dCcAc_c at 0x138, is the factory word of g_profile_OBJ_SHELL at 0x0211c5a4, and ends exactly at the end of the overlay's .text. Same registry/factory-backed join ov064/daObjTbox_c was promoted on",
     "left edge is the end of the already promoted ov064/daObjTbox_c entry (0x0211a930)",
     "class label(s): daObjShell_c",
     "module sinit corroboration: 11 sinit(s) / 11 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU)"
@@ -51,7 +51,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN12daObjShell_c19func_ov064_0211a9b4Ev",
+      "symbol": "_ZN12daObjShell_c20UpdateModelTransformEv",
       "address": "0x0211a9b4",
       "size": "0x00000040",
       "legacy_source": "src/func_ov064_0211a9b4.c",
@@ -86,7 +86,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "daObjShell_c_classInit",
+      "symbol": "_Z22daObjShell_c_classInitv",
       "address": "0x0211ad70",
       "size": "0x00000040",
       "legacy_source": "src/d_a_obj_shell.cpp",
@@ -139,11 +139,12 @@
     }
   ],
   "notes": [
-    "FOLDED 2026-11-29: __sinit_ov064_0211b698 folded in from src/unnamed/ov064. Three 8-byte file-scope resource handles -- one ShellModelFilePtr (ctor func_02017acc, dtor func_02017ab4) and two ShellAnimationFilePtr (ctor SharedFilePtr::Construct, dtor SharedFilePtr_Destruct_Anim) -- defined at the end of the TU in construction order (model 1164, lunge anim 1166, idle anim 1165). Wrapper ctor/dtor symbols are aliased to the retail functions through undefined_symbol_aliases. The three destructor-registration nodes emit as @360/@361/@362 and are renamed to @88/@89/@90 (ov023 owns @360 and ov036 owns @361/@362 on main). Claims: .init 0x0211b698..0x0211b72c, .ctor 0x0211b754..0x0211b758, .bss 0x0211c9bc..0x0211c9f8 (3 handles + 3 dtor nodes).",
+    "FOLDED 2026-11-29: __sinit_ov064_0211b698 folded in from src/unnamed/ov064. Three 8-byte file-scope resource handles -- one ShellModelFilePtr (ctor _ZN9ModelFileC1Ej, dtor _ZN9ModelFileD1Ev) and two ShellAnimationFilePtr (ctor _ZN8AnimFileC1Ej, dtor _ZN8AnimFileD1Ev) -- defined at the end of the TU in construction order (model 1164, lunge anim 1166, idle anim 1165). Wrapper ctor/dtor symbols are aliased to the retail functions through undefined_symbol_aliases. The three destructor-registration nodes emit as @360/@361/@362 and are renamed to @88/@89/@90 (ov023 owns @360 and ov036 owns @361/@362 on main). Claims: .init 0x0211b698..0x0211b72c, .ctor 0x0211b754..0x0211b758, .bss 0x0211c9bc..0x0211c9f8 (3 handles + 3 dtor nodes).",
     "Consolidates the seven daObjShell_c one-function sources plus the class factory into one translation unit. The destructor is inline in include/daObjShell_c.h so mwccarm emits D1 before D0, the cartridge's own order, and no leaf D2.",
-    "func_ov064_0211a9b4 at 0x0211a9b4 is this TU's own helper and keeps its linker name. Its body is structurally the twin of the already named daObjTbox_c::UpdateModelTransform in the same overlay, but the cartridge records no name for it; coining one belongs in a rename PR rather than this promotion, so it is kept as an extern \"C\" definition inside the TU and the configured symbol is unchanged.",
+    "daObjShell_c::UpdateModelTransform at 0x0211a9b4 is this TU's own helper. The cartridge records no name for it; it is named after its structural twin daObjTbox_c::UpdateModelTransform in the same overlay.",
     "Class identity is the ROM's own, not coined: _ZTS12daObjShell_c at 0x0211c594 holds the literal \"12daObjShell_c\", _ZTI12daObjShell_c at 0x0211c588 is an __si_class_type_info record naming _ZTI8dActor_c (arm9:0x0208e390) as its single direct base at offset zero, and _ZTV12daObjShell_c at 0x0211c5c8 is a 31-slot table overriding slots 0, 3, 6, 9, 16 and 17.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
+    "Collision property member calls replace local helper declarations. Reconciled 3 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (25 sections, 107 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -303,28 +304,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -397,11 +378,18 @@
       "canonical_module": "ov064",
       "canonical_address": "0x0211c5c8",
       "reason": "This TU defines every out-of-line virtual daObjShell_c declares, so it is the class's key-function TU and emits this class's own vtable. The cartridge keeps it in this same overlay; 0x0211c5c8 is the public address point, eight bytes past the offset-to-top and typeinfo words the emitted 0x84-byte object begins with, and it lies outside this entry's claimed .text range, so the emitted copy is discarded after romdata_check proves it."
+    },
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020072c0",
+      "reason": "daObjShell_c::Behavior keeps its two particle positions and the hurt source in Vector3 locals, and types.h gives Vector3 an inline destructor, so the compiler emits its own copy of the four-byte bx lr body. The ROM homes it in arm9; this copy is a duplicate and is discarded by text-only isolation."
     }
   ],
   "init": [
     {
-      "symbol": "__sinit_daObjShell_c.cpp",
+      "symbol": "__sinit_d_a_obj_shell.cpp",
       "address": "0x0211b698",
       "size": "0x94",
       "binding": "STB_GLOBAL",
@@ -410,59 +398,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjShell_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_shell.cpp",
       "address": "0x0211b754",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN17ShellModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail model-handle construction destination and the SharedFilePtr model family identity"
-    },
-    {
-      "symbol": "_ZN17ShellModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the SharedFilePtr model family identity"
-    },
-    {
-      "symbol": "_ZN21ShellAnimationFilePtrC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail animation-handle construction destination and the SharedFilePtr animation family identity"
-    },
-    {
-      "symbol": "_ZN21ShellAnimationFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the SharedFilePtr animation family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the three direct retail references in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjShell_c.cpp",
+      "symbol": "__sinit_d_a_obj_shell.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated static initializer is emitted local by mwcc but must be exposed as the configured .init destination at 0x0211b698"
     },
     {
-      "symbol": ".p__sinit_daObjShell_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_shell.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-generated ctor-table object is emitted local by mwcc but must be exposed as the configured .ctor destination at 0x0211b754"
@@ -488,19 +439,19 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@374",
+      "from": "@624",
       "to": "@88",
-      "evidence": "emitted destructor-registration node name collides with the configured @360 on ov023 on main; @88 is unused everywhere and shorter than the original"
+      "evidence": "emitted destructor-registration node name collides with the configured @360 on ov023 on main; @88 is unused everywhere and shorter than the original Re-keyed from @656 to @602 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @602 to @614 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @614 to @619 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @619 to @622 when daObjShell_c::Behavior's locals struct became Vector3 locals (measured from the compiled object). Re-keyed from @622 to @620 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @620 to @622 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @622 to @626 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @626 to @624 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@375",
+      "from": "@625",
       "to": "@89",
-      "evidence": "emitted destructor-registration node name collides with the configured @361 on ov036 on main; @89 is unused everywhere and shorter than the original"
+      "evidence": "emitted destructor-registration node name collides with the configured @361 on ov036 on main; @89 is unused everywhere and shorter than the original Re-keyed from @657 to @603 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @603 to @615 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @615 to @620 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @620 to @623 when daObjShell_c::Behavior's locals struct became Vector3 locals (measured from the compiled object). Re-keyed from @623 to @621 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @621 to @623 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @623 to @627 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @627 to @625 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@376",
+      "from": "@626",
       "to": "@90",
-      "evidence": "emitted destructor-registration node name collides with the configured @362 on ov036 on main; @90 is unused everywhere and shorter than the original"
+      "evidence": "emitted destructor-registration node name collides with the configured @362 on ov036 on main; @90 is unused everywhere and shorter than the original Re-keyed from @658 to @604 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @604 to @616 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @616 to @621 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @621 to @624 when daObjShell_c::Behavior's locals struct became Vector3 locals (measured from the compiled object). Re-keyed from @624 to @622 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @622 to @624 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @624 to @628 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @628 to @626 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -509,7 +460,7 @@
       "source": "0x0211b754",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjShell_c.cpp",
+      "symbol": "__sinit_d_a_obj_shell.cpp",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211b698"
@@ -519,7 +470,7 @@
       "source": "0x0211b6a8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -529,7 +480,7 @@
       "source": "0x0211b6b8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -539,7 +490,7 @@
       "source": "0x0211b6c4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -549,7 +500,7 @@
       "source": "0x0211b6d4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -559,7 +510,7 @@
       "source": "0x0211b6e0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -569,7 +520,7 @@
       "source": "0x0211b6f0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -589,7 +540,7 @@
       "source": "0x0211b708",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -619,7 +570,7 @@
       "source": "0x0211b718",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"

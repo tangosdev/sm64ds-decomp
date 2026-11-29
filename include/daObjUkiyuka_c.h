@@ -30,9 +30,9 @@
  * FOUR FIELDS, all of them read by this class's own Behavior, ov002 0x020b6494
  * -- now `_ZN14daObjUkiyuka_c8BehaviorEv`:
  *
- *   0x320  the rest height. Behavior compares mPosY against it
+ *   0x320  the rest height. Behavior compares mPos.y against it
  *          and, when the two are equal, restarts the rest timer.
- *   0x324  the bob amplitude, multiplied by sin(phase) and subtracted from mPosY.
+ *   0x324  the bob amplitude, multiplied by sin(phase) and subtracted from mPos.y.
  *   0x328  the bob phase, stepped 0x100 a frame.
  *   0x32a  the rest timer, 0x3c frames. While DecIfAbove0_Short is counting it
  *          down Behavior does nothing but the collider range check.
@@ -47,27 +47,33 @@
  * Field NAMES are coined from what the code does; nothing in the ROM names them.
  */
 
-#ifdef __cplusplus
-
 #include "dBgActor_c.h"
 
 struct daObjUkiyuka_c : dBgActor_c {
+    /* Resource record each descendant passes to the shared setup and teardown
+       below: the model and collision handles, then the collision surface table. */
+    struct Resources {
+        SharedFilePtr *model;
+        SharedFilePtr *collision;
+        CLPS_Block *clps;
+    };
+
     /* Field NAMES are placeholders. Offsets, widths and types are observed. */
-    s32 mRestY;             /* 0x320 */
-    Fix12i mBobAmplitude;   /* 0x324 */
-    s16 mBobPhase;          /* 0x328 */
-    u16 mRestTimer;         /* 0x32a */
+    s32 mRestY;           /* 0x320 */
+    fx32 mBobAmplitude;   /* 0x324 */
+    u16 mBobPhase;        /* 0x328 -- stepped by 0x100 per Behavior (ldrh/strh) */
+    u16 mRestTimer;       /* 0x32a */
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
        _ZN14daObjUkiyuka_cD1Ev (which does exist out of line, at ov002
-       0x020b63e0, still under its func_ov002_ name). An out-of-line declaration
+       0x020b63e0). An out-of-line declaration
        here would make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjUkiyuka_c() {}
 
     /* Slot 6, this class's own override, defined out of line in
-       src/actors/daObjUkiyuka_c.cpp. LAYOUT-NEUTRAL: it re-uses the
+       src/game/actors/d_a_obj_ukiyuka.cpp. LAYOUT-NEUTRAL: it re-uses the
        slot dBgActor_c already holds rather than appending one, and adds no
        field, so the 0x32c assert below is untouched.
 
@@ -80,7 +86,7 @@ struct daObjUkiyuka_c : dBgActor_c {
        function before eligible.py and rombuild.py judge it -- checked on this
        file, not assumed. */
     s32 Behavior();
-    s32 Render();                      /* slot 9, ov002 0x020b646c -- mModel.Render(0) */
+    s32 Render(); /* slot 9, ov002 0x020b646c -- mModel.Render(0) */
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --
        there is no __cxa_pure_virtual in this image for it to point at -- so a zero
@@ -94,28 +100,16 @@ struct daObjUkiyuka_c : dBgActor_c {
        pure-specifier is only valid on a declaration carrying the keyword, and a
        pure virtual has no body to emit, so it can never become the key function:
        whichever virtual was first and non-inline before is still first now. */
-    virtual s32 InitResources() = 0;        /* slot  0 */
-    virtual s32 CleanupResources() = 0;     /* slot  3 */
+    virtual s32 InitResources() = 0;    /* slot  0 */
+    virtual s32 CleanupResources() = 0; /* slot  3 */
+
+    /* The shared bodies both descendants' InitResources / CleanupResources
+       hand their own Resources record to; setup also seeds mRestY and
+       mBobAmplitude. */
+    int CleanupResourcesFrom(Resources *);
+    int InitResourcesFrom(Resources *, int);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjUkiyuka_c_size_must_be_0x32c[sizeof(daObjUkiyuka_c) == 0x32c ? 1 : -1];
-#endif
-
-#else
-
-/* The same object for a C translation unit, which has no base sub-object to
-   inherit dBgActor_c's fields from and so spells the layout flat. Same arrangement
-   as include/dBgActor_c.h. */
-struct daObjUkiyuka_c {
-    u8  pad_000[0x320];
-    s32 mRestY;             /* 0x320 */
-    Fix12i mBobAmplitude;   /* 0x324 */
-    s16 mBobPhase;          /* 0x328 */
-    u16 mRestTimer;         /* 0x32a */
-};
-
-#endif /* __cplusplus */
 
 #endif /* DAOBJUKIYUKA_C_H */

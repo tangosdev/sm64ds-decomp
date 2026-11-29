@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "dActor_c.h"
-#include "ModelAnim.h"
-#include "Model.h"
+#include "dExtAnmModel_c.h"
+#include "dExtSimpleModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
@@ -16,29 +16,20 @@
    declared below differ from dActor_c. */
 
 struct daGmch_c : dActor_c {
-    /* The actor whose position this one copies while mFlags bit 0x40000 (one
-       of dActor_c's yoshi-mouth states) is set.  EnterState7 reads its
-       mHorzSpeed, mAngleY and position, then clears the pointer.  A dActor_c
-       because those are the only fields ever read through it; that it is in
-       fact the player is not asserted here.
-       [UpdateState6, EnterState7] */
-    dActor_c *mHolder;                       /* 0x0d0 */
-    ModelAnim mModelAnim;                    /* 0x0d4 */
-    Model mModel;                            /* 0x138 */
+    dExtAnmModel_c mAnmModel;                /* 0x0d4 */
+    dExtSimpleModel_c mModel;                /* 0x138 */
     dExtShadowModel_c mShadowModel;                /* 0x188 */
     dCcAc_c mdCcAc_c;  /* 0x1b0 */
     dBgCh_Actr mWithMeshClsn;              /* 0x1e4 */
     /* InitResources assigns IDENTITY_MATRIX4X3 into it whole, and
        UpdateDrawMatrices writes the position, scaled by 8, into its
        translation row before handing it to DropShadowRadHeight.  The
-       Matrix4x3 type reaches this header through Model.h.
+       Matrix4x3 type reaches this header through dExtSimpleModel_c.h.
        [InitResources, UpdateDrawMatrices] */
     Matrix4x3 mMatrix;      /* 0x3a0 */
-    /* Copy of mPosX/Y/Z taken once in InitResources.
-       [_ZN8daGmch_c13InitResourcesEv, now in src/actors/daGmch_c.cpp] */
-    s32 mSpawnPosX;            /* 0x3d0 */
-    s32 mSpawnPosY;            /* 0x3d4 */
-    s32 mSpawnPosZ;            /* 0x3d8 */
+    /* Copy of mPos.x/.y/.z taken once in InitResources.
+       [_ZN8daGmch_c13InitResourcesEv, now in src/game/actors/d_a_gmch.cpp] */
+    Vector3 mSpawnPos; /* 0x3d0 */
     /* The current state's 16-byte pointer-to-member-function pair: SetState
        stores &mStateTable[n] here and the two invokers read it back.
        [SetState, CallStateEnter, CallStateUpdate] */
@@ -57,17 +48,15 @@ struct daGmch_c : dActor_c {
        by 0xc00 every frame.
        [UpdateDrawMatrices, UpdateState0] */
     s16 mSpinAngleY;           /* 0x3ec */
-    /* The heading UpdateState1 turns mAngleY toward, 0x2bc a frame; EnterState1
+    /* The heading UpdateState1 turns mAngle.y toward, 0x2bc a frame; EnterState1
        draws it at random.
        [EnterState1, UpdateState1] */
     s16 mTargetAngleY;         /* 0x3ee */
     /* Set to 1 by InitResources. Render draws the animated model when this
        is above 1 and the static model when it is at or below 0x1f, so both
        draw for 2..0x1f and only the animated model draws above 0x1f.
-       [_ZN8daGmch_c13InitResourcesEv, _ZN8daGmch_c6RenderEv, now in src/actors/daGmch_c.cpp] */
-    /* UpdateState0 also reaches this offset as an `int *` through
-       ApproachLinear2, so the four bytes 0x3f0..0x3f3 are read and written as
-       one word there and as three separate bytes everywhere else.
+       [_ZN8daGmch_c13InitResourcesEv, _ZN8daGmch_c6RenderEv, now in src/game/actors/d_a_gmch.cpp] */
+    /* UpdateState0 fades it with the byte stepper ApproachLinear2.
        [UpdateState0, Render, InitResources] */
     u8  mState;            /* 0x3f0 */
     /* The phase within a state: the two multi-phase states switch on it and
@@ -83,7 +72,7 @@ struct daGmch_c : dActor_c {
     virtual ~daGmch_c();            /* slots 16 (D1), 17 (D0) */
 
     virtual int   OnYoshiTryEat();               /* slot 18 */
-    virtual void  OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
     virtual int   OnAimedAtWithEgg();            /* slot 29 */
 
 
@@ -140,7 +129,7 @@ struct daGmch_c : dActor_c {
     void CheckPlayerContact();       /* 0x02126758 */
     /* void* (EPv) is a reconstruction choice; the original parameter type
        and pointer/reference spelling are not recovered from the body. */
-    int  ApplySlopeToVertSpeed(void *clsn); /* 0x02126950 */
+    void ApplySlopeToVertSpeed(dBgCh_Actr *clsn); /* 0x02126950 */
     void UpdateDrawMatrices();       /* 0x02126a20 */
 
     int Behavior();
@@ -150,10 +139,7 @@ struct daGmch_c : dActor_c {
     int Render();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daGmch_c_size_must_be_0x3f4[sizeof(daGmch_c) == 0x3f4 ? 1 : -1];
-#endif
 
 /* This class's vtable, for the factory's vptr store.  The declaration belongs
    here rather than in daGmch_c_classInit's body: before this promotion the
@@ -161,6 +147,5 @@ typedef char daGmch_c_size_must_be_0x3f4[sizeof(daGmch_c) == 0x3f4 ? 1 : -1];
    symbol through decl_common.h and carried no `extern` of its own, so a header
    is the declaration site this class already had.  A file-local `extern` would also be the one thing in
    this TU that langmode_audit counts as an unmodelled class. */
-extern int _ZTV8daGmch_c[];
 
 #endif /* DAGMCH_C_H */

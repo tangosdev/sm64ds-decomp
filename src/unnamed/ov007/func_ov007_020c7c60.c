@@ -1,28 +1,26 @@
-// @symbol func_ov007_020c7c60
-/* recovered: shared common types, declarations from a shared header */
-#include "decl_common.h"
-/* recovered: shared common types */
-#include "common.h"
-extern void SubVec3(struct Vector3 *a, struct Vector3 *b, struct Vector3 *c);
-extern void AddVec3(struct Vector3 *a, struct Vector3 *b, struct Vector3 *c);
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "Ov007Spring.h"
 
-void func_ov007_020c7c60(char **self, int r6, int r4)
-{
-    struct Vector3 d2, scaled, d1;
+/* func_ov007_020c7560's spring step that holds the link's rest offset: pulls
+ * from - to towards dir with `stiffness` (into each end's force, opposite
+ * signs), then damps each end's velocity by `damping`. */
+void func_ov007_020c7c60(Ov007Link *link, int stiffness, int damping) {
+    VecFx32 d2, scaled, d1;
     int m, s;
 
-    SubVec3((struct Vector3 *)*(void **)self[0], (struct Vector3 *)*(void **)self[1], &d1);
-    SubVec3(&d1, (struct Vector3 *)(self + 3), &d2);
+    VEC_Subtract(link->from->target, link->to->target, &d1);
+    VEC_Subtract(&d1, &link->dir, &d2);
 
-    m = -r6;
-    scaled.x = (int)(((long long)m * d2.x + 0x800) >> 12);
-    scaled.y = (int)(((long long)m * d2.y + 0x800) >> 12);
-    scaled.z = (int)(((long long)m * d2.z + 0x800) >> 12);
+    m = -stiffness;
+    scaled.x = FX_MUL(m, d2.x);
+    scaled.y = FX_MUL(m, d2.y);
+    scaled.z = FX_MUL(m, d2.z);
 
-    AddVec3((struct Vector3 *)(self[0] + 0x10), &scaled, (struct Vector3 *)(self[0] + 0x10));
-    SubVec3((struct Vector3 *)(self[1] + 0x10), &scaled, (struct Vector3 *)(self[1] + 0x10));
+    VEC_Add(&link->from->force, &scaled, &link->from->force);
+    VEC_Subtract(&link->to->force, &scaled, &link->to->force);
 
-    s = -r4;
-    func_02053320(s, (int *)(self[0] + 4), (int *)(self[0] + 0x10), (int *)(self[0] + 0x10));
-    func_02053320(s, (int *)(self[1] + 4), (int *)(self[1] + 0x10), (int *)(self[1] + 0x10));
+    s = -damping;
+    VEC_MultAdd(s, &link->from->velocity, &link->from->force, &link->from->force);
+    VEC_MultAdd(s, &link->to->velocity, &link->to->force, &link->to->force);
 }

@@ -1,13 +1,17 @@
-extern char* data_ov007_0210342c;
+#include "Ov007Work.h"
+#include "Ov007Model.h"
+#include "Ov007Figure.h"
 
+/* Holds the manager model's three animation players where they are playing,
+ * and stops both figures' bone animations (state 2). */
 void func_ov007_020b257c(void) {
     int* p;
-    p = *(int**)(*(char**)((char*)data_ov007_0210342c + 0xf4) + 0x18);
+    p = &gMenuWork->model->boneAnim->state;
     if (*p == 0) *p = 1;
-    p = *(int**)(*(char**)((char*)data_ov007_0210342c + 0xf4) + 0x24);
+    p = &gMenuWork->model->texSrtAnim->state;
     if (*p == 0) *p = 1;
-    p = *(int**)(*(char**)((char*)data_ov007_0210342c + 0xf4) + 0x30);
+    p = &gMenuWork->model->texSeqAnim->state;
     if (*p == 0) *p = 1;
-    *(int*)*(char**)(*(char**)(*(char**)((char*)data_ov007_0210342c + 0x100) + 4) + 0x18) = 2;
-    *(int*)*(char**)(*(char**)(*(char**)((char*)data_ov007_0210342c + 0x104) + 4) + 0x18) = 2;
+    gMenuWork->figure->model->boneAnim->state = 2;
+    gMenuWork->altFigure->model->boneAnim->state = 2;
 }

@@ -76,19 +76,10 @@
  *
  * NO PRAGMAS. None of the nine legacy sources carried one.
  *
- * deslop leftovers:
- * - dBgW_KcMbg::SetFile 6az: InitResources' by-value Fix12<int> scale makes
- *   the header method form size-DIFF.
- * - dBgActor_c::IsClsnInRange 6az: Behavior's two by-value Fix12<int>
- *   parameters; the header method form is refused by the bytes
- *   (include/dBgActor_c.h).
- * - Sound::ChangeMusicVolume 6az: Behavior passes Fix12<int> by value.
- * - func_020393c4: InitResources stores func_ov002_020f15b8 on
- *   mMeshCollider; dBgW.h has no setter.
+ * Notes:
  * - data_ov002_0210d6f4 CLPS handle: this TU claims .text only.
  * - InitResources 0x32a: named mCoinTimerSeed CSE's the field address.
  *   Keep (u16*)(c+0x300)[0x15] / ((int)c+0x32a).
- * - Event::SetBit stays mangled: no Event header.
  *
  * Consolidated from these legacy one-function sources (ROM address order):
  *   [0] 0x020f11b0  src/_ZN16daObjBC_Switch_cD1Ev.cpp
@@ -97,57 +88,41 @@
  *   [3] 0x020f1290  src/_ZN16daObjBC_Switch_c6RenderEv.cpp
  *   [4] 0x020f12c8  src/_ZN16daObjBC_Switch_c8BehaviorEv.cpp
  *   [5] 0x020f1468  src/_ZN16daObjBC_Switch_c13InitResourcesEv.cpp
- *   [6] 0x020f1578  src/func_ov002_020f1578.c
- *   [7] 0x020f15b8  src/func_ov002_020f15b8.c
+ *   [6] 0x020f1578  src/func_ov002_020f1578.c (now OnStoodOn)
+ *   [7] 0x020f15b8  src/func_ov002_020f15b8.c (now StoodOnCallback)
  *   [8] 0x020f15cc  src/daObjBC_Switch_c_classInit.c
  */
 
-/* daObjBC_Switch_c.h FIRST: it pulls in dBgActor_c.h, which must reach
-   common.h ahead of Model.h or the wrong Matrix4x3 spelling wins. */
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_a_obj_bc_switch_AssetId {
+    ASSET_B_COIN_SWITCH_BMD = 0x043c,
+    ASSET_B_COIN_SWITCH_KCL = 0x043d
+};
+
 #include "daObjBC_Switch_c.h"
+#include "daPly_c.h"
 #include "SharedFilePtr.h"
 #include "decl_common.h"
+#include "Event.h"
+#include "Sound.h"
+#include "math/CalcLib.h"
 
 /* File 1084 / 1085 resource handles. The static initializer registers
- * their destructors; the spellings are this TU's, mapped onto
- * func_02017acc / func_02017ab4 and func_02017b4c /
- * SharedFilePtr_Destruct_Clsn. */
-struct BcSwitchModelFilePtr : SharedFilePtr {
-    u32 words[2];
+ * their destructors. */
+extern ClsnFile daObjBC_Switch_c_ClsnFile;
+extern ModelFile daObjBC_Switch_c_ModelFile;
+extern CLPS_Block data_ov002_0210d6f4;
 
-    BcSwitchModelFilePtr(u32 fileID);
-    ~BcSwitchModelFilePtr();
-};
-
-struct BcSwitchCollisionFilePtr : SharedFilePtr {
-    u32 words[2];
-
-    BcSwitchCollisionFilePtr(u32 fileID);
-    ~BcSwitchCollisionFilePtr();
-};
-
-extern "C" {
-extern BcSwitchCollisionFilePtr daObjBC_Switch_c_ClsnFile;
-extern BcSwitchModelFilePtr daObjBC_Switch_c_ModelFile;
 extern u8 IsAreaShowing(s32 idx);
-/* Sound::ChangeMusicVolume(u32, Fix12<int>) -- wall 6az on Behavior. */
-extern s32 _ZN5Sound17ChangeMusicVolumeEj5Fix12IiE(u32 a, s32 vol);
-extern void _ZN5Event6SetBitEj(u32 bit);
-extern u16 DecIfAbove0_Short(u16 *p);
-/* dBgActor_c::IsClsnInRange(Fix12<int>, Fix12<int>) -- wall 6az on Behavior. */
-extern s32 _ZN10dBgActor_c13IsClsnInRangeE5Fix12IiES1_(void *self, s32 a, s32 b);
-/* dBgW_KcMbg::SetFile -- wall 6az on InitResources. */
-void _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-    dBgW_KcMbg *self, KCL_File *file, Matrix4x3 *mat, int scale,
-    short angY, void *clps);
-extern "C" void func_020393c4(void* p, void* v);
-extern int func_ov002_020dd8b8(void* c);
-extern void func_ov002_020f1578(daObjBC_Switch_c *c, char *arg);
+
+/* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
+ * ROM materialize 0/1 before testing it. */
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == 0xbf;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol daObjBC_Switch_c_classInit
 /* Reconstructed source-style name: the ROM proves daObjBC_Switch_c and the
  * BC_SWITCH profile relationship; later EAD lineage supplies classInit.
  * Exact original SM64DS spelling is not preserved.
@@ -157,37 +132,31 @@ extern void func_ov002_020f1578(daObjBC_Switch_c *c, char *arg);
  * inline operator new; 0x020f15e0 calls dBgActor_c's C2 and the store at
  * 0x020f15ec lays down this class's vptr. The null check is the one `new`
  * itself emits. */
-extern "C" daObjBC_Switch_c *daObjBC_Switch_c_classInit(void)
-{
+daObjBC_Switch_c *daObjBC_Switch_c_classInit(void) {
     return new daObjBC_Switch_c();
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol func_ov002_020f15b8
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov002_020f15b8(void* a, void* b, void* c) {
-    func_ov002_020f1578((daObjBC_Switch_c *)b, (char*)c);
-}
-}
-
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-// @symbol func_ov002_020f1578
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov002_020f1578(daObjBC_Switch_c *c, char *arg){
-    /* (int) on the comparison is load-bearing bool-widening. arg+0xc is the
-       colliding actor's actorID (PLAYER is 0xbf); Player.h is out of scope. */
-    int b = (int)(*(unsigned short*)(arg + 0xc) == 0xbf);
-    if (b == 0) return;
-    if (func_ov002_020dd8b8(arg) != 0)
-        c->mPressed = 1;
-}
+/* The callback InitResources installs: drops the collider argument and
+   forwards (switch, other). */
+void daObjBC_Switch_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
+    ((daObjBC_Switch_c *)self)->OnStoodOn(other);
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN16daObjBC_Switch_c13InitResourcesEv
+/* A player standing on the switch presses it once daPly_c::IsGroundPounding
+   accepts the contact. */
+void daObjBC_Switch_c::OnStoodOn(dActor_c *other) {
+    if (!IsPlayerActor(other))
+        return;
+    if (((daPly_c *)other)->IsGroundPounding() != 0)
+        mPressed = 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method
  *
  * Loads the model and collision mesh, unpacks the spawn word, and computes how
@@ -198,88 +167,59 @@ void func_ov002_020f1578(daObjBC_Switch_c *c, char *arg){
  * -- it is multiplied by 10 here -- and a byte of 0 or 0xff means "use the
  * default 0xfa" instead.
  *
- * mStopPosY is just mPosY - 0x64000, so the switch always sinks the same distance
+ * mStopPosY is just mPos.y - 0x64000, so the switch always sinks the same distance
  * from wherever it was placed rather than to a fixed height.
  *
  * mAreaId is copied into mHomeAreaId before Behavior sets mAreaId to -1, which is
  * how the switch still knows which area it belongs to after it stops claiming
  * membership.
  *
- * THE ODD SPELLINGS ARE LOAD-BEARING and are kept exactly: `p` is hoisted out
- * of the branch, and the 0x32a write is reached once through
- * `(u16*)(c + 0x300)[0x15]` and once through a masked direct address. Named
- * mCoinTimerSeed CSE's the field address and size-DIFFs.
+ * The seed is scaled with `mCoinTimerSeed *= 10`: the compound assignment
+ * takes the field address once from the pool, which is the ROM's shape.
+ * Spelled `mCoinTimerSeed = mCoinTimerSeed * 10` it CSE's the address with the
+ * earlier stores and shrinks the function by 16 bytes (measured).
  */
 /* The name comes from vtable slot identity, not from the image. */
-int daObjBC_Switch_c::InitResources()
-{
-    char* c = (char*)this;
-    void* bmd;
-    void* kcl;
-    int y;
-    unsigned int x;
-    unsigned short val;
-    unsigned short* p;
+int daObjBC_Switch_c::InitResources() {
+    void *bmd;
+    void *kcl;
 
-    bmd = Model::LoadFile(daObjBC_Switch_c_ModelFile);
+    bmd = dExtSimpleModel_c::LoadFile(daObjBC_Switch_c_ModelFile);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    mEventBit = (int)param1 & 0xf;
+    mEventBit = param1 & 15;
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     kcl = dBgW_Kc::LoadFile(daObjBC_Switch_c_ClsnFile);
-    /* MEASURED on ov002/daObjBC_Switch_c::InitResources: this one call has
-       to keep the mangled spelling. Its third parameter is a by-value
-       Fix12<int> -- wall 6az -- and materialising one costs stack traffic
-       the ROM does not have. */
-    _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-        &mMeshCollider, (KCL_File *)kcl, &mClsnMat, 0x199, mAngleY,
-        &data_ov002_0210d6f4);
+    /* Collision scale 0x199 is 0.1 in 20.12. */
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y, data_ov002_0210d6f4);
 
-    func_020393c4(&mMeshCollider, (void*)&func_ov002_020f15b8);
+    mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
     mPressed = 0;
 
-    /* Keep p out of the mid-block so y colors r1 and c+0x300 colors r0,
-       and so set_fa rematerializes add r0,r4,#0x300 after ldrh clobbers r0. */
-    y = mPosY;
-    mStopPosY = y - 0x64000;
-    x = param1;
-    mCoinTimerSeed = (x >> 8) & 0xff;
+    mStopPosY = mPos.y - 0x64000;
+    mCoinTimerSeed = (param1 >> 8) & 0xff;
     mHomeAreaId = mAreaId;
-    val = mCoinTimerSeed;
-    p = (unsigned short*)(c + 0x300);
 
-    /* ROM: if (val==0xff || val==0) store 0xfa; else *= 10 */
-    if (val == 0xff)
-        goto set_fa;
-    if (val != 0)
-        goto multiply;
-
-set_fa:
-    p = (unsigned short*)(c + 0x300);
-    p[0x15] = 0xfa;
-    goto done;
-
-multiply:
-    *(unsigned short*)((int)c + 0x32a) =
-        *(unsigned short*)((int)c + 0x32a) * 0xa;
-
-done:
+    if (mCoinTimerSeed == 0xff || mCoinTimerSeed == 0) {
+        mCoinTimerSeed = 250;
+    } else {
+        mCoinTimerSeed *= 10;
+    }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN16daObjBC_Switch_c8BehaviorEv
 /* recovered: named members + shared header, real C++ method
  *
  * The switch's whole life, and none of it runs until mPressed says it has been
  * pressed.
  *
  * Once pressed: mAreaId is set to -1 (the switch stops claiming its area, which
- * is why init stashed the original in mHomeAreaId), the music ducks, and mPosY
+ * is why init stashed the original in mHomeAreaId), the music ducks, and mPos.y
  * walks down 0x14000 a frame toward mStopPosY. On arrival it snaps exactly to
  * mStopPosY, sets its event bit, arms the countdown from mCoinTimerSeed, disables the
  * collider and poofs -- so the sinking animation and the "switch is now on"
@@ -296,21 +236,20 @@ done:
  * Position and collision are updated regardless, and the collider only when the
  * player is within 0x1f4000.
  */
-s32 daObjBC_Switch_c::Behavior()
-{
+s32 daObjBC_Switch_c::Behavior() {
     u16 t;
 
     if (mPressed == 1) {
         mAreaId = -1;
-        if (IsAreaShowing((s8)mHomeAreaId) == 0)
-            _ZN5Sound17ChangeMusicVolumeEj5Fix12IiE(0x7f, 0x3f000);
+        if (IsAreaShowing(mHomeAreaId) == 0)
+            Sound::ChangeMusicVolume(127, 0x3f000);
     }
     if (mPressed == 1) {
-        if (mPosY > mStopPosY) {
-            mPosY = mPosY - 0x14000;
-            if (mPosY <= mStopPosY) {
-                mPosY = mStopPosY;
-                _ZN5Event6SetBitEj(mEventBit);
+        if (mPos.y > mStopPosY) {
+            mPos.y = mPos.y - 0x14000;
+            if (mPos.y <= mStopPosY) {
+                mPos.y = mStopPosY;
+                Event::SetBit(mEventBit);
                 mCoinTimer = mCoinTimerSeed;
                 mMeshCollider.Disable();
                 PoofDust();
@@ -319,56 +258,50 @@ s32 daObjBC_Switch_c::Behavior()
         if (mCoinTimer != 0) {
             if (DecIfAbove0_Short(&mCoinTimer) == 0) {
                 mCoinTimer = 1;
-                if (_ZN5Sound17ChangeMusicVolumeEj5Fix12IiE(0x7f, 0x64cc) != 0)
+                if (Sound::ChangeMusicVolume(127, 0x64cc) != 0)
                     KillAndTrackInDeathTable();
             } else {
                 t = mCoinTimer;
-                if (t == 0x2d)
+                if (t == 45)
                     mTickSound = 0;
-                else if (t < 0x2d)
+                else if (t < 45)
                     mTickSound = func_02012310(mTickSound, 0x39, 0);
                 else
                     mTickSound = func_02012310(mTickSound, 0x38, 0);
-                _ZN5Sound17ChangeMusicVolumeEj5Fix12IiE(0x40, 0xc999);
+                Sound::ChangeMusicVolume(64, 0xc999);
                 if (dActor_c::FindWithActorID(0x122, 0) == 0)
                     mCoinTimer = 1;
             }
         }
     }
     UpdateModelPosAndRotY();
-    /* MEASURED on ov002/daObjBC_Switch_c::Behavior: the two by-value
-       Fix12<int> parameters are wall 6az. */
-    if (_ZN10dBgActor_c13IsClsnInRangeE5Fix12IiES1_(this, 0x1f4000, 0) != 0)
+    if (IsClsnInRange(0x1f4000, 0) != 0)
         UpdateClsnPosAndRot();
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN16daObjBC_Switch_c6RenderEv
 /* recovered: named members + shared header, real C++ method
  *
- * Draws the switch only while it is still above its stop. Behavior sinks mPosY
+ * Draws the switch only while it is still above its stop. Behavior sinks mPos.y
  * toward mStopPosY once pressed, so this comparison IS the visibility rule --
  * the switch vanishes exactly when it bottoms out, with no separate flag.
  */
-int daObjBC_Switch_c::Render()
-{
-    if (mPosY > mStopPosY)
+int daObjBC_Switch_c::Render() {
+    if (mPos.y > mStopPosY)
         mModel.Render(0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN16daObjBC_Switch_c16CleanupResourcesEv
 /* recovered: named members + shared header, real C++ method
  *
  * Disables the collider if it is still enabled -- so a second cleanup is
  * harmless -- then releases the model and collision files.
  */
-int daObjBC_Switch_c::CleanupResources()
-{
+int daObjBC_Switch_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     daObjBC_Switch_c_ModelFile.Release();
@@ -378,7 +311,6 @@ int daObjBC_Switch_c::CleanupResources()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN16daObjBC_Switch_cD0Ev
 /* recovered: real C++ deleting destructor -- the compiler emits the whole body
  *
  * D0 is the DELETING destructor: destroy through this class and its bases --
@@ -401,13 +333,12 @@ int daObjBC_Switch_c::CleanupResources()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN16daObjBC_Switch_cD1Ev
 /* recovered: real C++ destructor -- the compiler emits the whole body
  *
  * Two vtable stores and three destructor calls, every one a consequence of
  * `struct daObjBC_Switch_c : dBgActor_c`: its own vptr, then dBgActor_c's -- inlined,
  * because dBgActor_c's destructor is defined in its class body -- then
- * dBgActor_c's Model and dBgW_KcMbg, then dActor_c. This class adds no
+ * dBgActor_c's dExtSimpleModel_c and dBgW_KcMbg, then dActor_c. This class adds no
  * member with a destructor of its own.
  */
 /* The destructor body lives in the class declaration in
@@ -420,5 +351,7 @@ int daObjBC_Switch_c::CleanupResources()
 /* Definitions stay after the last .text function so they do not insert
  * a function into the ROM-ascending run. Construction order is the model
  * handle, then the collision handle. */
-BcSwitchModelFilePtr daObjBC_Switch_c_ModelFile(1084);
-BcSwitchCollisionFilePtr daObjBC_Switch_c_ClsnFile(1085);
+ModelFile daObjBC_Switch_c_ModelFile(ASSET_B_COIN_SWITCH_BMD);
+ClsnFile daObjBC_Switch_c_ClsnFile(ASSET_B_COIN_SWITCH_KCL);
+
+int gWaterfallSoundsDisabled[4];

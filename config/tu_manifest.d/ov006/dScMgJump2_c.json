@@ -9,7 +9,7 @@
     "HISTORY: contiguous linker run: 0x20eebe8..0x20efc08, 29 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): dScMgJump2_c",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "CLASSINIT TAIL FOLD (2026-10-10): the one-function source right of this run, func_ov006_020efc08 (0x020efc08, size 0x4, a bare return, formerly src/unnamed/ov006/func_ov006_020efc08.c), abuts its .text end -- the end of this TU's own factory dScMgJump2_c_classInit (0x020efaf0..0x020efc08) -- with no gap and is now inside it; the next ov006 delinks entry, src/actors/dScMgLuigi_c.cpp, starts exactly at 0x020efc0c. Membership: it is the empty element constructor this TU's factory passes to __cxa_vec_ctor for mArray3 (literal word 0x020efc00, 16 elements of 0x24), paired with the empty element destructor func_ov006_020eed64 that this TU already owns. The image's only other reference to it is dScMgTrampoline2_c's factory (0x0212488c, src/minigames/d_s_mg_trampoline2.cpp), which reuses the same ctor/dtor pair (it references func_ov006_020eed64 at 0x02124884 too), exactly the cross-TU shape func_ov006_020eed64 already has; nothing else refers to it. Written above the factory, with C linkage, because this TU emits .text in reverse source order."
+    "CLASSINIT TAIL FOLD (2026-10-10): the one-function source right of this run, Jump2Popup::Jump2Popup (_ZN10Jump2PopupC1Ev, formerly Jump2Popup_ElemCtor; 0x020efc08, size 0x4, a bare return, formerly src/unnamed/ov006/func_ov006_020efc08.c), abuts its .text end -- the end of this TU's own factory dScMgJump2_c_classInit (0x020efaf0..0x020efc08) -- with no gap and is now inside it; the next ov006 delinks entry, src/minigames/d_s_mg_luigi.cpp, starts exactly at 0x020efc0c. Membership: it is the empty element constructor this TU's factory passes to __cxa_vec_ctor for mArray3 (literal word 0x020efc00, 16 elements of 0x24), paired with the empty element destructor Jump2Popup::~Jump2Popup (_ZN10Jump2PopupD1Ev) that this TU already owns. The image's only other reference to it is dScMgTrampoline2_c's factory (0x0212488c, src/minigames/d_s_mg_trampoline2.cpp), which reuses the same ctor/dtor pair (it references the destructor at 0x02124884 too), exactly the cross-TU shape the destructor already has; nothing else refers to it. Written above the factory because this TU emits .text in reverse source order."
   ],
   "sections": [
     {
@@ -28,9 +28,21 @@
       "end": "0x021335ac"
     },
     {
+      "name": ".data.gap56",
+      "input_section": ".data",
+      "start": "0x0213cc74",
+      "end": "0x0213cca4"
+    },
+    {
       "name": ".bss",
       "start": "0x021421c4",
       "end": "0x021421ec"
+    },
+    {
+      "name": ".data.sJump2NcgByLanguage",
+      "input_section": ".data",
+      "start": "0x0213cce0",
+      "end": "0x0213ccf4"
     }
   ],
   "functions": [
@@ -49,77 +61,77 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov006_020eed64",
+      "symbol": "_ZN10Jump2PopupD1Ev",
       "address": "0x020eed64",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_020eed64.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN4Elem19func_ov006_020eed68Ev",
+      "symbol": "_ZN10Jump2Popup10DrawNumberEv",
       "address": "0x020eed68",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_020eed68.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN4Elem19func_ov006_020eedc8Ev",
+      "symbol": "_ZN10Jump2Popup4TickEv",
       "address": "0x020eedc8",
       "size": "0x00000074",
       "legacy_source": "src/func_ov006_020eedc8.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN4Elem19func_ov006_020eee3cEiii",
+      "symbol": "_ZN10Jump2Popup5SpawnEiii",
       "address": "0x020eee3c",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov006_020eee3c.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN4Node19func_ov006_020eeef4Ev",
+      "symbol": "_ZN14Jump2PopupLink6UnlinkEv",
       "address": "0x020eeef4",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov006_020eeef4.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN4Node19func_ov006_020eef40Ev",
+      "symbol": "_ZN14Jump2PopupLink4LinkEv",
       "address": "0x020eef40",
       "size": "0x00000018",
       "legacy_source": "src/func_ov006_020eef40.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_ov006_020eef58",
+      "symbol": "_Z18Jump2Popup_DrawAllv",
       "address": "0x020eef58",
       "size": "0x00000038",
       "legacy_source": "src/func_ov006_020eef58.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov006_020eef90",
+      "symbol": "_Z20Jump2Popup_UpdateAllv",
       "address": "0x020eef90",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_020eef90.c",
       "ordinal": 9
     },
     {
-      "symbol": "func_ov006_020eeff0",
+      "symbol": "_Z19Jump2Popup_ClearAllv",
       "address": "0x020eeff0",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_020eeff0.c",
       "ordinal": 10
     },
     {
-      "symbol": "func_ov006_020ef05c",
+      "symbol": "_Z16Jump2Popup_Spawniii",
       "address": "0x020ef05c",
       "size": "0x00000078",
       "legacy_source": "src/func_ov006_020ef05c.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_ov006_020ef0d4",
+      "symbol": "_Z19Jump2Popup_InitPoolii",
       "address": "0x020ef0d4",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov006_020ef0d4.c",
@@ -140,7 +152,7 @@
       "ordinal": 14
     },
     {
-      "symbol": "func_ov006_020ef2b8",
+      "symbol": "_Z15Jump2_SetLightsv",
       "address": "0x020ef2b8",
       "size": "0x00000128",
       "legacy_source": "src/func_ov006_020ef2b8.c",
@@ -154,56 +166,56 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef47cEv",
+      "symbol": "_ZN12dScMgJump2_c10State_IdleEv",
       "address": "0x020ef47c",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_020ef47c.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef480Ev",
+      "symbol": "_ZN12dScMgJump2_c12State_ResultEv",
       "address": "0x020ef480",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_020ef480.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef4ecEv",
+      "symbol": "_ZN12dScMgJump2_c9State_EndEv",
       "address": "0x020ef4ec",
       "size": "0x00000094",
       "legacy_source": "src/func_ov006_020ef4ec.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef580Ev",
+      "symbol": "_ZN12dScMgJump2_c8BeginEndEv",
       "address": "0x020ef580",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov006_020ef580.c",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef5acEv",
+      "symbol": "_ZN12dScMgJump2_c10State_PlayEv",
       "address": "0x020ef5ac",
       "size": "0x000001bc",
       "legacy_source": "src/func_ov006_020ef5ac.c",
       "ordinal": 21
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef768Ev",
+      "symbol": "_ZN12dScMgJump2_c9BeginPlayEv",
       "address": "0x020ef768",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov006_020ef768.c",
       "ordinal": 22
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef794Ev",
+      "symbol": "_ZN12dScMgJump2_c11State_IntroEv",
       "address": "0x020ef794",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_020ef794.c",
       "ordinal": 23
     },
     {
-      "symbol": "_ZN12dScMgJump2_c19func_ov006_020ef7f8Ev",
+      "symbol": "_ZN12dScMgJump2_c10BeginIntroEv",
       "address": "0x020ef7f8",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov006_020ef7f8.c",
@@ -217,45 +229,95 @@
       "ordinal": 25
     },
     {
-      "symbol": "_ZN12dScMgJump2_c13OnTurnIntoEggEi",
+      "symbol": "_ZN12dScMgJump2_c11CanEndStateEi",
       "address": "0x020efa84",
       "size": "0x00000024",
       "legacy_source": "src/_ZN12dScMgJump2_c13OnTurnIntoEggEi.cpp",
       "ordinal": 26
     },
     {
-      "symbol": "_ZN12dScMgJump2_c13OnYoshiTryEatEi",
+      "symbol": "_ZN12dScMgJump2_c10StartRoundEi",
       "address": "0x020efaa8",
       "size": "0x00000048",
       "legacy_source": "src/_ZN12dScMgJump2_c13OnYoshiTryEatEi.cpp",
       "ordinal": 27
     },
     {
-      "symbol": "dScMgJump2_c_classInit",
+      "symbol": "_Z22dScMgJump2_c_classInitv",
       "address": "0x020efaf0",
       "size": "0x00000118",
       "legacy_source": "src/dScMgJump2_c_Spawn.c",
       "ordinal": 28
     },
     {
-      "symbol": "func_ov006_020efc08",
+      "symbol": "_ZN10Jump2PopupC1Ev",
       "address": "0x020efc08",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/ov006/func_ov006_020efc08.c",
       "ordinal": 29
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Idle",
+      "address": "0x0213cc74",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgJump2_c::State_Idle (0x020ef47c), emitted by dScMgJump2_c::State_Result; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "g_profile_MG_JUMP2",
+      "address": "0x0213cc7c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "BaseSpawnInfo<dScMgJump2_c>: dScMgJump2_c_classInit and behavior/render priorities 0x175, verified against the cartridge words. It sits inside the PMF run, so this source defines it, as d_s_mg_jump_methods.cpp and d_s_mg_hanachan_methods.cpp define theirs."
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Play",
+      "address": "0x0213cc84",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgJump2_c::State_Play (0x020ef5ac), emitted by dScMgJump2_c::BeginPlay; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Result",
+      "address": "0x0213cc8c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgJump2_c::State_Result (0x020ef480), emitted by dScMgJump2_c::State_End; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Intro",
+      "address": "0x0213cc94",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgJump2_c::State_Intro (0x020ef794), emitted by dScMgJump2_c::BeginIntro; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_End",
+      "address": "0x0213cc9c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgJump2_c::State_End (0x020ef4ec), emitted by dScMgJump2_c::BeginEnd; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sJump2NcgByLanguage",
+      "address": "0x0213cce0",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "five overlay-0 file-table NCG ids in GetGameLanguage order; no relocations"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov006_021421c4",
+      "symbol": "sJump2Back02ModelFile",
       "address": "0x021421c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x204; InitResources loads it through the SharedFilePtr base"
     },
     {
-      "symbol": "data_ov006_021421cc",
+      "symbol": "gOV006JumpBack01ModelFile",
       "address": "0x021421cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -277,18 +339,19 @@
     }
   ],
   "notes": [
+    "Re-keyed 2026-11-13: func_0203cd80's local two-parameter declaration moved to decl_common.h, shifting the two compiler-local rows -2 (@878/@879 -> @876/@877; object measured).",
     "Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421c0' differs between the legacy file that used to hold func_ov006_020eeef4 and the one that held func_ov006_020eef40; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421c0' differs between the legacy file that used to hold func_ov006_020eeef4 and the one that held func_ov006_020eef58; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421b0' differs between the legacy file that used to hold func_ov006_020eef90 and the one that held func_ov006_020eeff0; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421c0' differs between the legacy file that used to hold func_ov006_020eeef4 and the one that held func_ov006_020eeff0; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421b0' differs between the legacy file that used to hold func_ov006_020eef90 and the one that held func_ov006_020ef05c; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421b0' differs between the legacy file that used to hold func_ov006_020eef90 and the one that held func_ov006_020ef0d4; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z15ApproachLinear2Rsss' differs between the legacy file that used to hold func_ov006_020eedc8 and the one that held func_ov006_020ef5ac; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov004_020adb1c' differs between the legacy file that used to hold func_ov006_020ef480 and the one that held func_ov006_020ef5ac; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2PopupList' differs between the legacy file that used to hold Unlink and the one that held Link; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2PopupList' differs between the legacy file that used to hold Unlink and the one that held Jump2Popup_DrawAll; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2Popups' differs between the legacy file that used to hold Jump2Popup_UpdateAll and the one that held Jump2Popup_ClearAll; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2PopupList' differs between the legacy file that used to hold Unlink and the one that held Jump2Popup_ClearAll; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2Popups' differs between the legacy file that used to hold Jump2Popup_UpdateAll and the one that held Jump2Popup_Spawn; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2Popups' differs between the legacy file that used to hold Jump2Popup_UpdateAll and the one that held Jump2Popup_InitPool; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z15ApproachLinear2Rsss' differs between the legacy file that used to hold Tick and the one that held State_Play; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Mg_SubmitScore' differs between the legacy file that used to hold State_Result and the one that held State_Play; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN12dScMgJump2_c6RenderEv and the one that held _ZN12dScMgJump2_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromTranslation' differs between the legacy file that used to hold _ZN12dScMgJump2_c6RenderEv and the one that held _ZN12dScMgJump2_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_021421b8' differs between the legacy file that used to hold _ZN12dScMgJump2_c16CleanupResourcesEv and the one that held _ZN12dScMgJump2_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sJump2BackFile' differs between the legacy file that used to hold _ZN12dScMgJump2_c16CleanupResourcesEv and the one that held _ZN12dScMgJump2_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold _ZN12dScMgJump2_c6RenderEv and the one that held _ZN12dScMgJump2_c13InitResourcesEv; kept the first; RESOLVED -- the TU now carries one declaration per symbol, typed to what the ROM bytes require (struct Elem */struct Node * for the two 021421xx pointers, one s16* spelling of ApproachLinear2, and data_020a0e68 copied whole as *(Mtx43T *)&data_020a0e68), and every call site casts to it; 29/29 MATCH with that spelling",
     "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares."
   ],
@@ -301,29 +364,44 @@
     "functions_matched": 30,
     "functions_declared": 30,
     "compilerOnlyOutput": {
-      "requested": [],
-      "deadstripped": [],
+      "requested": [
+        "_ZN10Jump2PopupC2Ev",
+        "_ZN10Jump2PopupD2Ev",
+        "_ZN14dScMgD3DBase_cD2Ev",
+        "_ZN7Vector2D1Ev"
+      ],
+      "deadstripped": [
+        "_ZN10Jump2PopupC2Ev",
+        "_ZN10Jump2PopupD2Ev",
+        "_ZN14dScMgD3DBase_cD2Ev",
+        "_ZN7Vector2D1Ev"
+      ],
       "droppedSections": [
-        7,
-        8,
-        9,
-        10,
         11,
         12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
         21,
-        24,
+        22,
+        23,
         25,
         26,
         27,
-        28
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        45,
+        98,
+        99,
+        101,
+        102
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -354,6 +432,17 @@
         "_ZTS7fBase_c",
         "_ZTS8dScene_c",
         "_ZTV12dScMgJump2_c"
+      ],
+      "canonicalDuplicates": [
+        {
+          "symbol": "_ZN7Vector2D1Ev",
+          "canonicalSymbol": "NullDestructor_0203d47c",
+          "module": "arm9",
+          "address": "0x0203d47c",
+          "size": 4,
+          "bodySha256": "379bec29dccd0a93c94826144d7ef6e42fab64ef195a3b8313a16926f66f388f",
+          "relocations": 0
+        }
       ]
     },
     "criteria": {
@@ -373,7 +462,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -405,15 +494,29 @@
           "firstDiff": null
         },
         {
+          "section": ".data.gap56",
+          "start": "0x0213cc74",
+          "end": "0x0213cca4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x021421c4",
           "end": "0x021421ec",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data.sJump2NcgByLanguage",
+          "start": "0x0213cce0",
+          "end": "0x0213ccf4",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 36
+          "LICENSED": 43
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -424,92 +527,127 @@
           {
             "section": ".init",
             "original": [
-              88
+              105
             ],
             "desired": [
-              88
+              105
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              86
+              103
             ],
             "desired": [
-              86
+              103
+            ]
+          },
+          {
+            "section": ".data.gap56",
+            "original": [
+              5,
+              7,
+              9,
+              15,
+              17,
+              19
+            ],
+            "desired": [
+              19,
+              9,
+              17,
+              5,
+              7,
+              15
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              6,
-              22,
-              23
+              13,
+              14,
+              24,
+              35
             ],
             "desired": [
-              6,
-              5,
-              22,
-              23
+              13,
+              14,
+              35,
+              24
+            ]
+          },
+          {
+            "section": ".data.sJump2NcgByLanguage",
+            "original": [
+              39
+            ],
+            "desired": [
+              39
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".data.gap56",
               "original": [
                 5,
-                6,
-                22,
-                23
+                7,
+                9,
+                15,
+                17,
+                19
               ],
               "desired": [
-                6,
+                19,
+                9,
+                17,
                 5,
-                22,
-                23
+                7,
+                15
               ],
               "slots": [
                 5,
-                6,
-                22,
-                23
+                7,
+                9,
+                15,
+                17,
+                19
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                13,
+                14,
+                24,
+                35
+              ],
+              "desired": [
+                13,
+                14,
+                35,
+                24
+              ],
+              "slots": [
+                13,
+                14,
+                24,
+                35
               ]
             }
           ],
-          "symbolIndices": 4,
+          "symbolIndices": 10,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 6,
           "error": null
         },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -607,9 +745,37 @@
     {
       "symbol": "_ZTV12dScMgJump2_c",
       "disposition": "deadstrip-data",
-      "reason": "Emitted here because this TU homes the class's vtable: include/dScMgJump2_c.h defines `virtual ~dScMgJump2_c()` in the class body, so the destructor is no longer the key function and the first virtual DECLARED but not defined inline -- OnYoshiTryEat, at ov006:0x020efaa8 -- takes that role. It is defined in this translation unit and in no other, so mwccarm puts _ZTI/_ZTS/_ZTV in this object alone. (The destructor has to be defined in the class body: the cartridge keeps D1 at 0x020eebe8 BELOW D0 at 0x020eec9c, and an out-of-line member definition makes mwccarm emit the group D0-then-D1 plus a homeless D2, which the whole-range link refuses.) This entry licenses text only, so the emitted record is still discarded: the cartridge keeps its canonical copy at ov006:0x0213ccfc, in ov006's .data (0x02133600-0x021402e0) and outside this entry's only licensed range (.text 0x020eebe8-0x020efc08), so dsd supplies that ROM data independently. tools/romdata_check.py compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. SCOPE OF THAT COMPARISON, limited once. 0x0213ccfc is the vtable's ADDRESS POINT, not the start of the emitted 0x98-byte object: the table begins two words earlier -- 0x0213ccf4 holds the offset-to-top 0 and 0x0213ccf8 holds 0x0213cca4, `&_ZTI12dScMgJump2_c` -- and those two words lie outside the symbol's extent (they fall inside data_ov006_0213cce0), so anchoring the comparison at the symbol leaves them uncompared. The slots themselves are covered in full, unlike ov018/daPgMthr_c: the next symbol is data_ov006_0213cd8c, so the _ZTV extent 0x0213ccfc-0x0213cd8c is 0x90 bytes, all 36 slots, exactly the emitted object minus its two preamble words.",
+      "reason": "Emitted here because this TU homes the class's vtable: include/dScMgJump2_c.h defines `virtual ~dScMgJump2_c()` in the class body, so the destructor is no longer the key function and the first virtual DECLARED but not defined inline -- OnYoshiTryEat, at ov006:0x020efaa8 -- takes that role. It is defined in this translation unit and in no other, so mwccarm puts _ZTI/_ZTS/_ZTV in this object alone. (The destructor has to be defined in the class body: the cartridge keeps D1 at 0x020eebe8 BELOW D0 at 0x020eec9c, and an out-of-line member definition makes mwccarm emit the group D0-then-D1 plus a homeless D2, which the whole-range link refuses.) This entry licenses text only, so the emitted record is still discarded: the cartridge keeps its canonical copy at ov006:0x0213ccfc, in ov006's .data (0x02133600-0x021402e0) and outside this entry's only licensed range (.text 0x020eebe8-0x020efc08), so dsd supplies that ROM data independently. tools/romdata_check.py compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. SCOPE OF THAT COMPARISON, limited once. 0x0213ccfc is the vtable's ADDRESS POINT, not the start of the emitted 0x98-byte object: the table begins two words earlier -- 0x0213ccf4 holds the offset-to-top 0 and 0x0213ccf8 holds 0x0213cca4, `&_ZTI12dScMgJump2_c` -- and those two words lie outside the symbol's extent (they fall inside sJump2NcgByLanguage), so anchoring the comparison at the symbol leaves them uncompared. The slots themselves are covered in full, unlike ov018/daPgMthr_c: the next symbol is data_ov006_0213cd8c, so the _ZTV extent 0x0213ccfc-0x0213cd8c is 0x90 bytes, all 36 slots, exactly the emitted object minus its two preamble words.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213ccfc"
+    },
+    {
+      "symbol": "_ZN10Jump2PopupC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line Jump2Popup::Jump2Popup(). The cartridge carries only C1 at 0x020efc08, and Jump2Popup is only ever constructed as a complete object (the dScMgJump2_c::mPopups array the factory builds), so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN10Jump2PopupD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line Jump2Popup::~Jump2Popup(). The cartridge carries only D1 at 0x020eed64, which the factory and dScMgJump2_c's D1 hand to the array helpers; no module's symbols.txt gives D2 a home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN14dScMgD3DBase_cD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor of dScMgD3DBase_c, emitted as vague linkage once the factory's `new dScMgJump2_c` expands the inline constructor chain (the same byproduct ov006/dScMgFlower_c licenses for dScMgSingle3DBase_c). dScMgJump2_c's D1/D0 inline the base destructor rather than chain to it, and no module's symbols.txt gives _ZN14dScMgD3DBase_cD2Ev a home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN7Vector2D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_symbol": "NullDestructor_0203d47c",
+      "canonical_module": "arm9",
+      "canonical_address": "0x0203d47c",
+      "reason": "Jump2Popup's speed is a Vector2 member (include/Jump2Popup.h); func_0203d630 damps it through a Vector2 *. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
+    },
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "reason": "Vector3's empty destructor from include/types.h, dragged in by Jump2_SetLights' two Vector3 lights (round 10: the rotate helpers take Vector3 *). It HAS a ROM home -- arm9:0x020072c0, kind:function(arm,size=0x4) in config/arm9/symbols.txt -- owned by another source, so this object's copy is a vague-linkage duplicate rather than compiler-only output. rombuild proves the body against the cartridge before discarding it."
     }
   ],
   "production_mode": "intact-object",
@@ -629,29 +795,6 @@
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other .ctor words belong to the remaining shards"
-    }
-  ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN14Jump2ModelFileC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN14Jump2ModelFileD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
     }
   ],
   "symbol_binding_rewrites": [
@@ -678,6 +821,36 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x021421e0 (emitted @732, renumbered fleet-free)"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Idle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Play",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Result",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_Intro",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgJump2_c_State_End",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     }
   ],
   "relocations": [
@@ -696,7 +869,7 @@
       "source": "0x02130f10",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -706,7 +879,7 @@
       "source": "0x02130f20",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -716,7 +889,7 @@
       "source": "0x02130f2c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -726,7 +899,7 @@
       "source": "0x02130f3c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -736,7 +909,7 @@
       "source": "0x02130f4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021421cc",
+      "symbol": "gOV006JumpBack01ModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021421cc"
@@ -746,7 +919,7 @@
       "source": "0x02130f54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -766,7 +939,7 @@
       "source": "0x02130f5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021421c4",
+      "symbol": "sJump2Back02ModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021421c4"
@@ -780,18 +953,103 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021421e0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c10State_IdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef47c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z22dScMgJump2_c_classInitv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020efaf0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c10State_PlayEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef5ac"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c12State_ResultEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef480"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c11State_IntroEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef794"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c9State_EndEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef4ec"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@748",
+      "from": "@953",
       "to": "@158",
-      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @748 where main emits @734; licensed under the existing pin @158"
+      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @748 where main emits @734; licensed under the existing pin @158. Re-keyed +6 (from @725) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @725) when the TU-local vtable-slot scaffold RoundStartCallbacks was deleted; removing d_s_mg_jump2NewUnkCallback818Hold and its sole Vector3_16f forward declaration re-keyed the compiler labels to @718/@719. Re-keyed -1 (from @718) when Jump3D_AllIdle and Heyho_AllIdle were declared int (void) to match their definitions and State_Result stopped threading their results through an obj local. Re-keyed from @717 to @716 (same symtab index 61, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; the #821 popup/state rewrites move this local number down by 11. Re-keyed from @705 to @702 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @705 to @727 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @705 to @703 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @705 to @678 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @695 to @701 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @701 to @804 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @804 to @878 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @876 to @873 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @873 to @885 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @885 to @890 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @890 to @900 when the five state transitions became real &dScMgJump2_c::State_* member pointers and the TU defined g_profile_MG_JUMP2 (paired by object: the .init relocations at +0x58 and +0x60). Re-keyed from @900 to @898 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @898 to @896 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @896 to @894 when #821 r77 retired the coined struct S3 for a VecFx32 copy-init of sJump2RenderScale (now struct VecFx32 in decl_common.h) (measured from the compiled object). Re-keyed to @896 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @896 to @900 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @900 to @917 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @917 to @954 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @954 to @953 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@749",
+      "from": "@954",
       "to": "@159",
-      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @749 where main emits @735; licensed under the existing pin @159"
+      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @749 where main emits @735; licensed under the existing pin @159. Re-keyed +6 (from @726) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @726) when the TU-local vtable-slot scaffold RoundStartCallbacks was deleted; removing d_s_mg_jump2NewUnkCallback818Hold and its sole Vector3_16f forward declaration re-keyed the compiler labels to @718/@719. Re-keyed -1 (from @719) when Jump3D_AllIdle and Heyho_AllIdle were declared int (void) to match their definitions and State_Result stopped threading their results through an obj local. Re-keyed from @718 to @717 (same symtab index 62, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; the #821 popup/state rewrites move this local number down by 11. Re-keyed from @706 to @703 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @706 to @728 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @706 to @704 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @706 to @679 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @696 to @702 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @702 to @805 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @805 to @879 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @877 to @874 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @874 to @886 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @886 to @891 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @891 to @901 when the five state transitions became real &dScMgJump2_c::State_* member pointers and the TU defined g_profile_MG_JUMP2 (paired by object: the .init relocations at +0x58 and +0x60). Re-keyed from @901 to @899 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @899 to @897 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @897 to @895 when #821 r77 retired the coined struct S3 for a VecFx32 copy-init of sJump2RenderScale (now struct VecFx32 in decl_common.h) (measured from the compiled object). Re-keyed to @897 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @897 to @901 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @901 to @918 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @918 to @955 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @955 to @954 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@807",
+      "to": "pmf_dScMgJump2_c_State_Idle",
+      "evidence": "Compiler PMF literal: dScMgJump2_c::State_Result assigns &dScMgJump2_c::State_Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::State_Result+0x68 loads 0x0213cc74 in the ROM) and by its own relocation target (dScMgJump2_c::State_Idle at 0x020ef47c). Re-keyed from @752 to @750 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @750 to @748 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @750 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @750 to @754 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @754 to @771 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @771 to @808 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @808 to @807 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@747",
+      "to": "pmf_dScMgJump2_c_State_Play",
+      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginPlay assigns &dScMgJump2_c::State_Play, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginPlay+0x28 loads 0x0213cc84 in the ROM) and by its own relocation target (dScMgJump2_c::State_Play at 0x020ef5ac). Re-keyed from @692 to @690 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @690 to @688 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @690 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @690 to @694 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @694 to @711 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @711 to @748 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @748 to @747 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@797",
+      "to": "pmf_dScMgJump2_c_State_Result",
+      "evidence": "Compiler PMF literal: dScMgJump2_c::State_End assigns &dScMgJump2_c::State_Result, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::State_End+0x90 loads 0x0213cc8c in the ROM) and by its own relocation target (dScMgJump2_c::State_Result at 0x020ef480). Re-keyed from @742 to @740 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @740 to @738 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @740 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @740 to @744 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @744 to @761 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @761 to @798 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @798 to @797 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@733",
+      "to": "pmf_dScMgJump2_c_State_Intro",
+      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginIntro assigns &dScMgJump2_c::State_Intro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginIntro+0x38 loads 0x0213cc94 in the ROM) and by its own relocation target (dScMgJump2_c::State_Intro at 0x020ef794). Re-keyed from @678 to @676 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @676 to @674 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @676 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @676 to @680 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @680 to @697 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @697 to @734 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @734 to @733 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@787",
+      "to": "pmf_dScMgJump2_c_State_End",
+      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginEnd assigns &dScMgJump2_c::State_End, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginEnd+0x28 loads 0x0213cc9c in the ROM) and by its own relocation target (dScMgJump2_c::State_End at 0x020ef4ec). Re-keyed from @732 to @730 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @730 to @728 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @730 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @730 to @734 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @734 to @751 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @751 to @788 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @788 to @787 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

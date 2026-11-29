@@ -1,10 +1,9 @@
-extern int func_02059bb0(void);
-extern int func_020599e8(void *a, void *b, void *c, void *d, int e);
+#include "private/watchdog_alarm.h"
 
-int func_0201aa50(void *a, void *b, void *c, void *d, int e)
-{
-    int r = func_02059bb0();
-    if (r == 0)
-        return r;
-    return func_020599e8(a, b, c, d, e);
+/* OS_SetAlarm, but only once the alarm system is up (OS_IsAlarmAvailable).
+   The watchdog (func_0201a8b4, func_0201a96c) arms its alarm through it. */
+void func_0201aa50(OSAlarm *alarm, long long tick, OSAlarmHandler handler, void *arg) {
+    if (OS_IsAlarmAvailable() == 0)
+        return;
+    OS_SetAlarm(alarm, tick, handler, arg);
 }

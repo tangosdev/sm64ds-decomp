@@ -1,11 +1,15 @@
-void func_ov007_020bc434(void* c){
-  *(int*)((char*)c+0x3c)=0;
-  *(int*)((char*)c+0x38)=*(int*)((char*)c+0x3c);
-  *(int*)((char*)c+0x34)=*(int*)((char*)c+0x38);
-  *(int*)((char*)c+0x48)=0x1000;
-  *(int*)((char*)c+0x44)=*(int*)((char*)c+0x48);
-  *(int*)((char*)c+0x40)=*(int*)((char*)c+0x44);
-  *(unsigned short*)((char*)c+0x50)=0;
-  *(unsigned short*)((char*)c+0x4e)=*(unsigned short*)((char*)c+0x50);
-  *(unsigned short*)((char*)c+0x4c)=*(unsigned short*)((char*)c+0x4e);
+#include "types.h"
+#include "Ov007Model.h"
+
+/* Resets the placement: pos and rotation 0, scale 1 (Q12). */
+void func_ov007_020bc434(Ov007Model *m) {
+    m->pos.z = 0;
+    m->pos.y = m->pos.z;
+    m->pos.x = m->pos.y;
+    m->scale.z = 0x1000;
+    m->scale.y = m->scale.z;
+    m->scale.x = m->scale.y;
+    m->rotZ = 0;
+    m->rotY = m->rotZ;
+    m->rotX = m->rotY;
 }

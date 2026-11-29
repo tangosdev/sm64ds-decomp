@@ -1,0 +1,324 @@
+//cpp
+/* The constructor/destructor order retains all five lifecycle variants used
+ * by dBgW_KcMbgSclY. The direction-to-world and movement-filter helpers retain C linkage.
+ * SetFile and dBgCh_SphCrr::SetObjAndSphere are scalar fx32 methods.
+ */
+/* dBgW_KcMbg: KCL mesh under a Matrix4x3, with a uniform scale.
+ * Type name 0x0209941c, typeinfo 0x02099410, vtable 0x02099434.
+ */
+#include "types.h"
+#include "dBgW_KcMbg.h"
+#include "dBgCh_Lin.h"
+#include "dBgCh_Gnd.h"
+#include "dBgCh_SphCrr.h"
+#include "dBgPi.h"
+#include "nitro/fx/fx.h"
+#include "private/mtx43.h"
+#include "math/MtxStack.h"
+#include "math/CalcLib.h"
+#include "nitro/fx/fx_cp.h"
+
+/* The shared scratch line, in collider space. A namespace-scope dBgCh_Lin,
+   so mwcc emits __sinit_d_bg_w_kc_mbg.cpp to construct it and register
+   ~dBgCh_Lin() (was the handwritten __sinit_0207501c). dBgW_KcMbgSclY
+   borrows it by this address name. */
+dBgCh_Lin data_020a0d0c;
+
+dBgW_KcMbg::dBgW_KcMbg() {}
+
+dBgW_KcMbg::~dBgW_KcMbg() {}
+
+/* The scratch aggregate holds two complete matrices and the local up axis.
+ * The two matrices are Mtx43 views, cleared through r[3].
+ * Measured (#821 r62): as Matrix4x3 members cleared through m[9..11],
+ * SetFile is 0x260 of 0x240.
+ * The scale and angY parameters shadow the members of the same name, so
+ * those stores and the scale reload are spelled through this->.
+ * Kept (#821 r111): `up` stays the SDK's VecFx32 and is cast at
+ * WorldToLocalDirection's Vector3 parameter. A Vector3 `up` member matches
+ * SetFile byte for byte but gives Scratch its own destructor
+ * (Scratch$329...D1Ev), a body the ROM does not have; a separate Vector3
+ * local does not match SetFile.
+ */
+void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 angY,
+                         CLPS_Block &clps) {
+    struct Scratch {
+        Mtx43 rotation;
+        Mtx43 scaled;
+        VecFx32 up;
+    } scratch;
+    dBgW_Kc::SetFile(file, clps);
+    Reset();
+    this->scale = scale;
+    mat = mtx;
+    invMat = mat;
+    MTX_Inverse43(&invMat, &invMat);
+    this->angY = angY;
+    angVelY = 0;
+    pos.x = mtx.t.x;
+    pos.y = mtx.t.y;
+    pos.z = mtx.t.z;
+    velocity.x = velocity.y = velocity.z = 0;
+    scratch.rotation = *(Mtx43 *)&mat;
+    scratch.rotation.r[3].x = 0;
+    scratch.rotation.r[3].y = 0;
+    scratch.rotation.r[3].z = 0;
+    *(Mtx43 *)&invRotMat = scratch.rotation;
+    MTX_Inverse43(&invRotMat, &invRotMat);
+    invScale = FX_Inv(scale);
+    gScratchMtx = mtx;
+    Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, this->scale, this->scale, this->scale);
+    scratch.scaled = *(Mtx43 *)&gScratchMtx;
+    newScaledMat = gScratchMtx;
+    *(Mtx43 *)&invScaledMat = scratch.scaled;
+    MTX_Inverse43(&invScaledMat, &invScaledMat);
+    prevInvScaledMat = invScaledMat;
+    *(Mtx43 *)&scaledMat = scratch.scaled;
+    scratch.up.x = 0;
+    scratch.up.y = 0x1000;
+    scratch.up.z = 0;
+    WorldToLocalDirection(*(Vector3 *)&scratch.up, upAxis);
+    filterByMoveDir = false;
+}
+
+void dBgW_KcMbg::Virtual08() {}
+
+void dBgW_KcMbg::Transform(const Matrix4x3 &mtx, s16 angle) {
+    invMat = mat;
+    MTX_Inverse43(&invMat, &invMat);
+
+    mat = mtx;
+
+    s16 oldAngle = angY;
+    angVelY = angle - oldAngle;
+    angY = angle;
+
+    velocity.x = mtx.t.x - pos.x;
+    velocity.y = mtx.t.y - pos.y;
+    velocity.z = mtx.t.z - pos.z;
+    pos.x = mtx.t.x;
+    pos.y = mtx.t.y;
+    pos.z = mtx.t.z;
+
+    Matrix4x3 rotation = mat;
+    rotation.t.x = 0;
+    rotation.t.y = 0;
+    rotation.t.z = 0;
+    invRotMat = rotation;
+    MTX_Inverse43(&invRotMat, &invRotMat);
+
+    scaledMat = newScaledMat;
+    gScratchMtx = mtx;
+    s32 currentScale = scale;
+    Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, currentScale, currentScale, currentScale);
+    newScaledMat = gScratchMtx;
+    prevInvScaledMat = invScaledMat;
+    invScaledMat = newScaledMat;
+    MTX_Inverse43(&invScaledMat, &invScaledMat);
+
+    Vector3 up;
+    up.x = 0;
+    up.y = 0x1000;
+    up.z = 0;
+    WorldToLocalDirection(up, upAxis);
+
+    if (!filterByMoveDir)
+        return;
+
+    /* Aim dBgW_Kc's depth policy along the horizontal motion: depthByDir on,
+       depthDir the direction in collider space, depthDirMinDot its threshold.
+       A collider that is not moving sideways sets shallowOnly instead. */
+    Vector3 moveDir;
+    GetVelocity(moveDir);
+    moveDir.y = 0;
+    if (VEC_Mag(&moveDir) != 0) {
+        SetDepthByDir();
+        VEC_Normalize(&moveDir, &moveDir);
+        Vector3 localDir;
+        WorldToLocalDirection(moveDir, localDir);
+        SetDepthDir(&localDir);
+        SetDepthDirMinDot(0xe66);
+        ClearShallowOnly();
+    } else {
+        SetShallowOnly();
+    }
+}
+
+void dBgW_KcMbg::GetNormal(s16 triID, Vector3 &res) {
+    KCL_File *mesh = kclFile;
+    u16 normalIndex = mesh->tris[triID].normalIdx;
+    s16 *packedNormal = mesh->normals[normalIndex];
+    Vector3 normal;
+    normal.x = packedNormal[0] << 2;
+    normal.y = packedNormal[1] << 2;
+    normal.z = packedNormal[2] << 2;
+    LocalToWorldDirection(normal, res);
+}
+
+void dBgW_KcMbg::GetTriangleOrigin(s16 triID, Vector3 &res) {
+    KCL_File *mesh = kclFile;
+    u16 positionIndex = mesh->tris[triID].posIdx;
+    s32 *packedPosition = mesh->positions[positionIndex];
+    Vector3 localOrigin;
+    localOrigin.x = packedPosition[0] << 6;
+    localOrigin.y = packedPosition[1] << 6;
+    localOrigin.z = packedPosition[2] << 6;
+    LocalToWorldPosition(localOrigin, res);
+}
+
+void dBgW_KcMbg::WorldToLocalPosition(const Vector3 &position, Vector3 &result) {
+    MTX_MultVec43(&position, &invScaledMat, &result);
+}
+
+void dBgW_KcMbg::LocalToWorldPosition(const Vector3 &position, Vector3 &result) {
+    MTX_MultVec43(&position, &newScaledMat, &result);
+}
+
+void dBgW_KcMbg::WorldToLocalDirection(const Vector3 &direction, Vector3 &result) {
+    MTX_MultVec43(&direction, &invRotMat, &result);
+}
+
+/* Transform a direction by mat, leaving out the translation. */
+void dBgW_KcMbg::LocalToWorldDirection(const Vector3 &direction, Vector3 &result) {
+    Matrix4x3 rotation;
+    rotation = mat;
+    rotation.t.x = 0;
+    rotation.t.y = 0;
+    rotation.t.z = 0;
+    MTX_MultVec43(&direction, &rotation, &result);
+}
+
+int dBgW_KcMbg::DetectClsn(dBgCh_Gnd &ray) {
+    Vector3 localStart;
+    Vector3 probePos;
+    Vector3 localEnd;
+    Vector3 lineEnd;
+    Vector3 worldPos;
+
+    ray.GetClsnPos(probePos);
+    lineEnd = probePos;
+
+    int probeHeight = ray.mProbeHeight;
+    if (ray.hasClsn != 0) {
+        int distanceToHit = probePos.y - ray.clsnY;
+        if (distanceToHit < probeHeight)
+            probeHeight = distanceToHit;
+    }
+    lineEnd.y -= probeHeight;
+
+    WorldToLocalPosition(probePos, localStart);
+    WorldToLocalPosition(lineEnd, localEnd);
+    data_020a0d0c.SetObjAndLine(localStart, localEnd, 0);
+    (dBgCh &)data_020a0d0c = ray;
+
+    int hit = dBgW_Kc::DetectClsn(data_020a0d0c);
+    if (hit != 0) {
+        LocalToWorldPosition(data_020a0d0c.lineEnd, worldPos);
+        (dBgPi &)ray = (data_020a0d0c);
+        ray.clsnY = worldPos.y;
+        ray.hasClsn = 1;
+    }
+    return hit;
+}
+
+
+int dBgW_KcMbg::DetectClsn(dBgCh_SphCrr &sphere) {
+    Vector3 localCentre;
+    /* The local query's push-out bounds, and the same bounds scaled back out. */
+    Vector3 localMin, localMax;
+    Vector3 scaledMin, scaledMax;
+    dBgCh_SphCrr localSphere;
+    int hit;
+
+    WorldToLocalPosition(sphere.centre, localCentre);
+    localSphere.SetObjAndSphere(localCentre, FX_MUL(sphere.radius, invScale), 0);
+    localSphere.mWallRejectHalfExtent = FX_MUL(sphere.mWallRejectHalfExtent, invScale);
+    localSphere.SetQueryFlags(sphere.flags);
+    (dBgCh &)localSphere = sphere;
+    hit = dBgW_Kc::DetectClsn(localSphere);
+    if (hit) {
+        localSphere.GetPushOutBounds(&localMin, &localMax);
+        scaledMin.x = FX_MUL(localMin.x, scale);
+        scaledMin.y = FX_MUL(localMin.y, scale);
+        scaledMin.z = FX_MUL(localMin.z, scale);
+        scaledMax.x = FX_MUL(localMax.x, scale);
+        scaledMax.y = FX_MUL(localMax.y, scale);
+        scaledMax.z = FX_MUL(localMax.z, scale);
+        sphere.ExpandPushOutBounds(scaledMin.x, scaledMin.y, scaledMin.z, scaledMax.x, scaledMax.y,
+                                   scaledMax.z);
+        (dBgPi &)sphere = localSphere;
+        sphere.flags |= 1;
+        if (localSphere.flags & 4) {
+            if (sphere.flags & 4) {
+                hit &= ~1;
+            } else {
+                sphere.SetFloorResult(localSphere.mClsnResult1);
+            }
+            sphere.flags |= 4;
+            if (sphere.mFloorNormal.y < localSphere.mFloorNormal.y) {
+                sphere.SetFloorNormal(&localSphere.mFloorNormal.x);
+            }
+        }
+        if (localSphere.flags & 8) {
+            sphere.SetWallResult(localSphere.mClsnResult2);
+            sphere.flags |= 8;
+        }
+        if (localSphere.flags & 0x10) {
+            sphere.SetUnderResult(localSphere.mClsnResult3);
+            sphere.flags |= 0x10;
+        }
+    }
+    return hit;
+}
+
+
+int dBgW_KcMbg::DetectClsn(dBgCh_Lin &ray) {
+    Vector3 start;
+    Vector3 end;
+    Vector3 worldPos;
+
+    WorldToLocalPosition(ray.start, start);
+    WorldToLocalPosition(ray.lineEnd, end);
+
+    u8 hadClsn = ray.hasClsn;
+    data_020a0d0c.SetObjAndLine(start, end, 0);
+    if (hadClsn != 0)
+        data_020a0d0c.hasClsn = 1;
+    (dBgCh &)data_020a0d0c = ray;
+
+    int hit = dBgW_Kc::DetectClsn(data_020a0d0c);
+    if (hit != 0) {
+        fx32 distance = data_020a0d0c.clsnDist;
+        LocalToWorldPosition(data_020a0d0c.lineEnd, worldPos);
+        ray.SetClsnPos(worldPos);
+        ray.clsnDist = distance;
+        (dBgPi &)ray = data_020a0d0c;
+        ray.hasClsn = 1;
+    }
+    return hit;
+}
+
+/* Out of the previous frame's space, into the current one. */
+int dBgW_KcMbg::TransformPos(const Vector3 &localCentre, Vector3 &res) {
+    Vector3 localPos;
+    MTX_MultVec43(&localCentre, &invMat, &localPos);
+    MTX_MultVec43(&localPos, &mat, &res);
+    return 1;
+}
+
+s16 dBgW_KcMbg::GetAngularVelY() {
+    return angVelY;
+}
+
+void dBgW_KcMbg::GetVelocity(Vector3 &res) {
+    res.x = velocity.x;
+    res.y = velocity.y;
+    res.z = velocity.z;
+}
+
+/* Sets filterByMoveDir, which makes Transform aim dBgW_Kc's depth policy
+ * along the collider's horizontal motion. Called by actor code (daIwante_c) once
+ * the collider starts moving. */
+void dBgW_KcMbg::SetFilterByMoveDir() {
+    filterByMoveDir = true;
+}

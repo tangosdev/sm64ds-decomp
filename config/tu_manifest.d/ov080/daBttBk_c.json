@@ -1,8 +1,8 @@
 {
   "id": "ov080/daBttBk_c",
   "module": "ov080",
-  "source": "src/actors/daBttBk_c.cpp",
-  "promoted_source": "src/actors/daBttBk_c.cpp",
+  "source": "src/game/actors/d_a_btt_bk.cpp",
+  "promoted_source": "src/game/actors/d_a_btt_bk.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -11,7 +11,7 @@
     "class label(s): daBttBk_c",
     "module sinit corroboration: 3 sinit(s) / 3 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "classInit fold (0930c): the BATTA_BLOCK registry factory daBttBk_c_classInit (0x021253b4, 0x50) abuts the run's end 0x021253b4 with no gap and no other symbol between; tu_map left it in its own unlabelled unit because it cuts on symbol name. The widened range 0x02124a20..0x02125404 (21 functions) ends where the next delinks entry, src/_ZN11daPicGate_cD1Ev.cpp, begins.",
-    "the compiler-generated __sinit_daBttBk_c.cpp is byte-identical to retail __sinit_ov080_02127a60 (0xcc). It constructs the model handle at 0x02128468 and copies six pointer-to-member descriptors into the state table at 0x0212847c. The ctor word at 0x02127f64 points at that initializer. Class RTTI, profile, and vtable stay externalized."
+    "the compiler-generated __sinit_d_a_btt_bk.cpp is byte-identical to retail __sinit_ov080_02127a60 (0xcc). It constructs the model handle at 0x02128468 and copies six pointer-to-member descriptors into the state table at 0x0212847c. The ctor word at 0x02127f64 points at that initializer. Class RTTI, profile, and vtable stay externalized."
   ],
   "sections": [
     {
@@ -63,77 +63,77 @@
       "ordinal": 2
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124accEv",
+      "symbol": "_ZN9daBttBk_c15HandleCollisionEv",
       "address": "0x02124acc",
       "size": "0x00000170",
       "legacy_source": "src/func_ov080_02124acc.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124c3cEv",
+      "symbol": "_ZN9daBttBk_c20UpdateModelTransformEv",
       "address": "0x02124c3c",
       "size": "0x00000224",
       "legacy_source": "src/func_ov080_02124c3c.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124e60Ev",
+      "symbol": "_ZN9daBttBk_c19StateYoshiMouthMainEv",
       "address": "0x02124e60",
       "size": "0x00000050",
       "legacy_source": "src/func_ov080_02124e60.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124eb0Ev",
+      "symbol": "_ZN9daBttBk_c19StateYoshiMouthInitEv",
       "address": "0x02124eb0",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov080_02124eb0.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124edcEv",
+      "symbol": "_ZN9daBttBk_c16StateCarriedMainEv",
       "address": "0x02124edc",
       "size": "0x00000110",
       "legacy_source": "src/func_ov080_02124edc.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124fecEv",
+      "symbol": "_ZN9daBttBk_c16StateCarriedInitEv",
       "address": "0x02124fec",
       "size": "0x00000020",
       "legacy_source": "src/func_ov080_02124fec.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_0212500cEv",
+      "symbol": "_ZN9daBttBk_c13StateFallMainEv",
       "address": "0x0212500c",
       "size": "0x00000090",
       "legacy_source": "src/func_ov080_0212500c.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_0212509cEv",
+      "symbol": "_ZN9daBttBk_c13StateFallInitEv",
       "address": "0x0212509c",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov080_0212509c.c",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_021250c8Ev",
+      "symbol": "_ZN9daBttBk_c11UpdateStateEv",
       "address": "0x021250c8",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov080_021250c8.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_02125104Ev",
+      "symbol": "_ZN9daBttBk_c10EnterStateEv",
       "address": "0x02125104",
       "size": "0x00000038",
       "legacy_source": "src/func_ov080_02125104.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN9daBttBk_c19func_ov080_0212513cEi",
+      "symbol": "_ZN9daBttBk_c8SetStateEi",
       "address": "0x0212513c",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov080_0212513c.c",
@@ -175,14 +175,14 @@
       "ordinal": 18
     },
     {
-      "symbol": "_ZN9daBttBk_c13OnTurnIntoEggER6Player",
+      "symbol": "_ZN9daBttBk_c13OnTurnIntoEggER7daPly_c",
       "address": "0x02125318",
       "size": "0x0000009c",
-      "legacy_source": "src/_ZN9daBttBk_c13OnTurnIntoEggER6Player.cpp",
+      "legacy_source": "src/_ZN9daBttBk_c13OnTurnIntoEggER7daPly_c.cpp",
       "ordinal": 19
     },
     {
-      "symbol": "daBttBk_c_classInit",
+      "symbol": "_Z19daBttBk_c_classInitv",
       "address": "0x021253b4",
       "size": "0x00000050",
       "legacy_source": "src/d_a_btt_bk.c",
@@ -191,7 +191,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_daBttBk_c.cpp",
+      "symbol": "__sinit_d_a_btt_bk.cpp",
       "address": "0x02127a60",
       "size": "0xcc",
       "binding": "STB_GLOBAL",
@@ -200,7 +200,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daBttBk_c.cpp",
+      "symbol": ".p__sinit_d_a_btt_bk.cpp",
       "address": "0x02127f64",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -253,7 +253,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov080_02128468",
+      "symbol": "gBattaBlockModelFile",
       "address": "0x02128468",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -274,38 +274,15 @@
       "evidence": "three-row state table InitResources installs; the initializer copies the six descriptors into it"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN17BttBkModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN17BttBkModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the retail registration call"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daBttBk_c.cpp",
+      "symbol": "__sinit_d_a_btt_bk.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daBttBk_c.cpp",
+      "symbol": ".p__sinit_d_a_btt_bk.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -359,7 +336,7 @@
       "source": "0x02127a6c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -369,7 +346,7 @@
       "source": "0x02127a7c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -379,7 +356,7 @@
       "source": "0x02127b04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_02128468",
+      "symbol": "gBattaBlockModelFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02128468"
@@ -389,7 +366,7 @@
       "source": "0x02127b08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -479,7 +456,7 @@
       "source": "0x02127f64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daBttBk_c.cpp",
+      "symbol": "__sinit_d_a_btt_bk.cpp",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02127a60"
@@ -489,7 +466,7 @@
       "source": "0x0212812c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124eb0Ev",
+      "symbol": "_ZN9daBttBk_c19StateYoshiMouthInitEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02124eb0"
@@ -499,7 +476,7 @@
       "source": "0x02128134",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124e60Ev",
+      "symbol": "_ZN9daBttBk_c19StateYoshiMouthMainEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02124e60"
@@ -509,7 +486,7 @@
       "source": "0x0212813c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124fecEv",
+      "symbol": "_ZN9daBttBk_c16StateCarriedInitEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02124fec"
@@ -519,7 +496,7 @@
       "source": "0x02128144",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daBttBk_c19func_ov080_0212500cEv",
+      "symbol": "_ZN9daBttBk_c13StateFallMainEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x0212500c"
@@ -529,7 +506,7 @@
       "source": "0x0212814c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daBttBk_c19func_ov080_0212509cEv",
+      "symbol": "_ZN9daBttBk_c13StateFallInitEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x0212509c"
@@ -539,7 +516,7 @@
       "source": "0x02128154",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daBttBk_c19func_ov080_02124edcEv",
+      "symbol": "_ZN9daBttBk_c16StateCarriedMainEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02124edc"
@@ -549,9 +526,10 @@
     "Promoted from the gap-free ov080 run 0x02124a20..0x021253b4 (20 complete delinks). The abutting factory daBttBk_c_classInit was folded in afterwards by the 0930c classInit fold (below). RTTI: _ZTS9daBttBk_c at 0x0212815c, _ZTI at 0x02128168 points at _ZTI8dActor_c, vtable preamble word at 0x02128194 is that _ZTI.",
     "The destructor is one out-of-line definition under #pragma defer_codegen off. mwccarm emits D1 then D0 in ROM order and also a D2 with no cartridge home. Vector3's inline destructor is the vague arm9 copy.",
     "func_ov080_0212513c is the member daBttBk_c::func_ov080_0212513c(int). InitResources and func_ov080_02124e60 pass 0. That member call matches; the old one-argument cast is gone.",
-    "classInit fold (0930c): daBttBk_c_classInit is folded in last, in ROM order, under the file's `#pragma defer_codegen off`, as `return new daBttBk_c();`. The retired one-function source hand-called fBase_c::operator new(888 = 0x378), dActor_c's C2 constructor, this class's vtable store and the four member C1 constructors (Model 0xd4, dExtShadowModel_c 0x124, dCcAc_c 0x14c, dBgCh_Actr 0x180); daBttBk_c has no user-declared constructor, so the synthesized one emits the identical sequence and no new compiler-only output. tubuild verify: 21/21 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED. Retired src/d_a_btt_bk.c; its credit carries in attribution.json as a path#symbol override.",
-    "The model handle data_ov080_02128468 and the state table data_ov080_0212847c are defined in this TU. mwcc emits __sinit_daBttBk_c.cpp, the ctor word, the registration node, and six anonymous pointer-to-member descriptors. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov080_02127a60.c is retired.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
+    "classInit fold (0930c): daBttBk_c_classInit is folded in last, in ROM order, under the file's `#pragma defer_codegen off`, as `return new daBttBk_c();`. The retired one-function source hand-called fBase_c::operator new(888 = 0x378), dActor_c's C2 constructor, this class's vtable store and the four member C1 constructors (dExtSimpleModel_c 0xd4, dExtShadowModel_c 0x124, dCcAc_c 0x14c, dBgCh_Actr 0x180); daBttBk_c has no user-declared constructor, so the synthesized one emits the identical sequence and no new compiler-only output. tubuild verify: 21/21 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED. Retired src/d_a_btt_bk.c; its credit carries in attribution.json as a path#symbol override.",
+    "The model handle gBattaBlockModelFile and the state table data_ov080_0212847c are defined in this TU. mwcc emits __sinit_d_a_btt_bk.cpp, the ctor word, the registration node, and six anonymous pointer-to-member descriptors. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov080_02127a60.c is retired.",
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
+    "Collision property member calls replace local helper declarations. Reconciled 7 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (43 sections, 150 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "compiler_only_output": [
     {
@@ -869,28 +847,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -902,39 +860,39 @@
   },
   "defined_symbol_renames": [
     {
-      "from": "@873",
+      "from": "@953",
       "to": "@848",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @957 to @898 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @898 to @908 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @908 to @910 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @910 to @904 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @904 to @916 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @916 to @921 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @921 to @919 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @919 to @921 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @914 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @920 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @924 to @919 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @919 to @954 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @954 to @953 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@875",
+      "from": "@955",
       "to": "@850",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @959 to @900 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @900 to @910 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @910 to @912 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @912 to @906 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @906 to @918 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @918 to @923 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @923 to @921 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @921 to @923 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @916 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @922 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @926 to @921 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @921 to @956 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @956 to @955 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@877",
+      "from": "@957",
       "to": "@852",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @961 to @902 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @902 to @912 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @912 to @914 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @914 to @908 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @908 to @920 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @920 to @925 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @925 to @923 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @923 to @925 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @918 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @924 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @928 to @923 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @923 to @958 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @958 to @957 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@879",
+      "from": "@959",
       "to": "@854",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @963 to @904 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @904 to @914 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @914 to @916 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @916 to @910 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @910 to @922 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @922 to @927 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @927 to @925 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @925 to @927 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @920 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @926 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @930 to @925 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @925 to @960 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @960 to @959 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@881",
+      "from": "@961",
       "to": "@856",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @965 to @906 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @906 to @916 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @916 to @918 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @918 to @912 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @912 to @924 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @924 to @929 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @929 to @927 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @927 to @929 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @922 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @928 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @932 to @927 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @927 to @962 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @962 to @961 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@883",
+      "from": "@963",
       "to": "@858",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @967 to @908 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @908 to @918 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @918 to @920 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @920 to @914 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @914 to @926 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @926 to @931 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @931 to @929 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @929 to @931 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @924 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @930 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @934 to @929 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @929 to @964 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @964 to @963 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@885",
+      "from": "@965",
       "to": "@860",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | compiler temp; including Particle__System.h for NewSimple (replacing the TU-local stub) raises this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @969 to @910 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @910 to @920 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @920 to @922 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @922 to @916 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @916 to @928 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @928 to @933 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @933 to @931 when #5479's changes composed with #5474/#5477 (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @931 to @933 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @926 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @932 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @936 to @931 after #821 r93 (StateCarriedMain's do-while(0) became one if). (measured from the compiled object). Re-keyed from @931 to @966 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @966 to @965 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

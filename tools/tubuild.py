@@ -60,8 +60,12 @@ TOOLS = REPO / "tools"
 sys.path.insert(0, str(TOOLS))
 
 import build_pin as BP          # noqa: E402
+import dsd_pin as DSP            # noqa: E402
+import data_section_routes as DSR  # noqa: E402
 import enroll as EN             # noqa: E402
 import lcf_interior as LI       # noqa: E402
+import linker_alignment as LA   # noqa: E402
+import initialized_boundaries as IB  # noqa: E402
 import match as M               # noqa: E402
 import modules as MOD           # noqa: E402
 import objisolate as OI         # noqa: E402
@@ -540,7 +544,7 @@ _PRAGMA_LINE_RE = re.compile(r'^\s*#\s*pragma\b.*$')
 _LONG_CALLS_ON_RE = re.compile(r'^\s*#\s*pragma\s+long_calls\s+on\b')
 _AT_SYMBOL_RE = re.compile(r'^\s*//\s*@symbol\s+(\S+)', re.M)
 # The compiler-generated destructor group is the one documented exception: it is
-# scored by tiers._lifecycle_member_fragment from the class header, not from a
+# scored from the class header, not from a
 # marker, so marking it here would cut a fragment nothing reads.
 _DTOR_VARIANT_RE = re.compile(r'D[012]Ev$')
 _INCLUDE_RE = re.compile(r'^\s*#\s*include\s*.+$')
@@ -826,7 +830,7 @@ def _promoted_member_fragment(path, text, name):
     if len(owned) <= 1:
         return None
     import tiers as TI
-    return TI._marked_member_fragment(text, name), len(owned)
+    return TI._marked_member_fragment(text, name, path), len(owned)
 
 
 def assemble_shadow_source(tu_id, ord_rows, parsed):
@@ -946,13 +950,12 @@ def assemble_shadow_source(tu_id, ord_rows, parsed):
             out.append(" * ROM's own bytes cover this range. Recover it before promotion. */")
             out.append("")
             continue
-        # `tiers._marked_member_fragment` slices a promoted TU's member source from
-        # each `// @symbol` marker to the NEXT marker, so an unmarked body is
-        # charged to whichever member is marked above it, and the ratchet reports
-        # a BACKSLID against a member that does not contain the offending code.
-        # Emitting the marker here is byte-neutral (measured on ov066/Eyerok: 29
-        # markers added, object sha256 and its 18136 bytes unchanged) and removes
-        # a manual step every promotion previously had to remember.
+        # Production source no longer carries marker comments; def_locate
+        # names an enrolled member from the ownership table. A shadow is not
+        # enrolled yet, so it still has no table to bind against, and the
+        # marker is what a later slice falls back to. Emitting it is
+        # byte-neutral (measured on ov066/Eyerok: 29 markers added, object
+        # sha256 and its 18136 bytes unchanged).
         if not _AT_SYMBOL_RE.search("\n".join(p["notes"])) \
                 and not _DTOR_VARIANT_RE.search(name):
             out.append(f"// @symbol {name}")
@@ -1286,6 +1289,9 @@ def cmd_compile(args):
         obj_bytes, entry)
     if not policy_reasons and compiler_only.get("deadstripped"):
         print(f"compiler-only     : exact deadstrip {compiler_only['deadstripped']}")
+    obj_bytes, audited_bytes, policy_reasons = _apply_defined_renames_for_audit(
+        obj_bytes, audited_bytes, policy_reasons, entry)
+    inv = elf_inventory(obj_bytes)
     audit_inv = elf_inventory(audited_bytes) if audited_bytes is not None else inv
     unlicensed_funcs, unlicensed_objs, unlicensed_secs = unlicensed_inventory(
         entry, audit_inv)
@@ -1353,6 +1359,9 @@ def cmd_verify(args):
     inv = elf_inventory(obj_bytes)
     audited_bytes, compiler_only, policy_reasons = apply_compiler_only_policy(
         obj_bytes, entry)
+    obj_bytes, audited_bytes, policy_reasons = _apply_defined_renames_for_audit(
+        obj_bytes, audited_bytes, policy_reasons, entry)
+    inv = elf_inventory(obj_bytes)
     audit_inv = elf_inventory(audited_bytes) if audited_bytes is not None else inv
 
     name_index = RA.build_name_index()
@@ -1549,6 +1558,18 @@ def cmd_verify(args):
         upsert_manifest_entry(data, entry)
         save_manifest(data)
 
+    if getattr(args, "verdict", False):
+        state = "text-verified" if text_verified else "not-verified"
+        print(unit_verdict(
+            "tubuild.verify", entry["id"], state,
+            bytes=f"{n_match}/{len(rows)}",
+            missing=sum(1 for _o, _s, v in rows if v == "MISSING"),
+            relocs="ok" if all_reloc_ok else "fail",
+            order="ok" if not bad_pairs else "partial",
+            unlicensed=n_unlicensed, policy=len(policy_reasons),
+            promotable="yes" if (text_verified and not promotion_refused) else "no",
+            exit=0 if (text_verified and not promotion_refused) else 1))
+
     # A PROMOTION REFUSED is a failure of this command even when the bytes
     # reproduced. `text_verified` is deliberately NOT folded into: it drives the
     # manifest status above, and "the bytes match but the policy refuses the
@@ -1556,6 +1577,28 @@ def cmd_verify(args):
     # Before this, a refused promotion exited 0 and any caller trusting the exit
     # code shipped it.
     return 0 if (text_verified and not promotion_refused) else 1
+
+
+# ========================================================== one-line verdict
+
+VERDICT_PREFIX = "UNIT-VERDICT"
+
+
+def unit_verdict(tool, unit_id, result, **fields):
+    """The stable machine line `--verdict` appends: one line, space-separated
+    ``key=value`` pairs after a fixed prefix, keys in a fixed order per tool.
+
+    For callers that cannot parse a human report (tangOS Console scores a run by
+    a success pattern): match ``^UNIT-VERDICT `` and read ``result=``. The line is
+    printed only when the command reached a verdict; an exception, a compile
+    error or a missing manifest entry prints none, and the absence is itself the
+    failure. Values never contain spaces, so splitting on whitespace is safe.
+    Adding a key at the end is compatible; renaming or reordering one is not.
+    """
+    parts = [VERDICT_PREFIX, f"tool={tool}", f"id={unit_id}", f"result={result}"]
+    for key, value in fields.items():
+        parts.append(f"{key}={str(value).replace(' ', '_')}")
+    return " ".join(parts)
 
 
 # ========================================================== `linkcheck` -- scratch delinks
@@ -1619,13 +1662,15 @@ def manifest_section_claims(entry):
     for ordinary linker mappings such as input ``.rodata`` being placed in output
     ``.data``; it does not weaken the byte, symbol, or relocation checks on the input.
 
-    One claim per input section name is deliberate for this first data phase:
-    mwldarm concatenates a TU's repeated input sections of the same name into one
-    contribution, while two disjoint ranges would need an explicit input-section
-    partition the manifest cannot yet express.  Refusing that ambiguity is safer than
-    assigning output by list position.
+    One claim per input section name is deliberate: mwldarm concatenates repeated
+    input sections of the same name. Explicit initialized routes can give complete
+    native sections unique names using ``input_section``; they never split an input
+    section or claim intervening gap bytes.
     """
     rows, reasons, seen = [], [], set()
+    named_routes, routing_errors = DSR.routes(entry)
+    reasons.extend(routing_errors)
+    route_names = {row["name"] for row in named_routes}
     raw = entry.get("sections")
     if not isinstance(raw, list) or not raw:
         return [], ["manifest has no section claims"]
@@ -1634,12 +1679,12 @@ def manifest_section_claims(entry):
             reasons.append(f"sections[{i}] is not an object")
             continue
         name = claim.get("name")
-        if name not in _TU_SECTION_NAMES:
+        if not isinstance(name, str) or (name not in _TU_SECTION_NAMES and name not in route_names):
             reasons.append(f"sections[{i}] has unsupported name {name!r}; expected one "
                            f"of {list(_TU_SECTION_NAMES)}")
             continue
         module_section = claim.get("module_section", name)
-        if module_section not in _TU_SECTION_NAMES:
+        if not isinstance(module_section, str) or (module_section not in _TU_SECTION_NAMES and module_section not in route_names):
             reasons.append(f"sections[{i}] has unsupported module_section "
                            f"{module_section!r}; expected one of "
                            f"{list(_TU_SECTION_NAMES)}")
@@ -1661,8 +1706,15 @@ def manifest_section_claims(entry):
             reasons.append(f"sections[{i}] {name} is empty/reversed: "
                            f"0x{start:08x}..0x{end:08x}")
             continue
-        rows.append({"name": name, "module_section": module_section,
-                     "start": start, "end": end})
+        normalized = {"name": name, "module_section": module_section,
+                      "start": start, "end": end}
+        try:
+            policy = IB.terminal_policy(claim)
+            if policy is not None:
+                normalized["terminal_linker_fill"] = policy
+        except (KeyError, TypeError, ValueError) as exc:
+            reasons.append(f"sections[{i}] {name}: {exc}")
+        rows.append(normalized)
 
     if sum(1 for r in rows if r["name"] == ".text") != 1:
         reasons.append("manifest must claim exactly one .text contribution")
@@ -1672,6 +1724,10 @@ def manifest_section_claims(entry):
             reasons.append(f"manifest section claims overlap: {left['name']} "
                            f"0x{left['start']:08x}..0x{left['end']:08x} and "
                            f"{right['name']} 0x{right['start']:08x}..0x{right['end']:08x}")
+    try:
+        IB.prefix_policies(entry)
+    except ValueError as exc:
+        reasons.append(str(exc))
     return rows, reasons
 
 
@@ -1691,6 +1747,14 @@ def validate_claims_in_module(delinks_path, claims):
                        f"{c['name']} -> {output_name}")
             reasons.append(f"{mapping} claim 0x{c['start']:08x}..0x{c['end']:08x} is "
                            f"not wholly inside exactly one declared module section")
+        elif IB.terminal_policy(c) is not None:
+            # Whole-section ownership, or an interior end whose successor
+            # placement link_plan proves against the actual link.
+            try:
+                IB.terminal_placement(c, {"name": output_name, "start": homes[0][0],
+                                          "end": homes[0][1]})
+            except ValueError as exc:
+                reasons.append(f"{c['name']} terminal fill: {exc}")
     return reasons
 
 
@@ -2179,13 +2243,14 @@ _SECTION_SYMBOL_FIELDS = {
 def manifest_owned_symbol_rows(entry):
     """All manifest-licensed non-text symbols, annotated with their section name."""
     out = []
+    routed = DSR.routes(entry)
     for section, field in _SECTION_SYMBOL_FIELDS.items():
         rows = entry.get(field, [])
         if not isinstance(rows, list):
             continue
         for row in rows:
             if isinstance(row, dict) and row.get("symbol"):
-                out.append((section, row))
+                out.append((DSR.owned_section(entry, section, row, routed), row))
     return out
 
 
@@ -2269,6 +2334,210 @@ def _relocation_destination_address(reloc_type, symbol, public_address, addend,
     return public_address + addend
 
 
+def canonical_duplicate_policies(entry, homes=None):
+    """Resolve explicit relocation-free duplicate imports, without changing config.
+
+    A canonical name identifies an existing function; it does not grant ownership
+    or infer identity from equal bytes. The row's reason records that source/ROM
+    evidence. Object shape and the complete body are proved separately, before any
+    section is discarded.
+    """
+    rows = entry.get("compiler_only_output") or []
+    if not isinstance(rows, list):
+        return [], []  # The existing policy parser reports malformed containers.
+    # deadstrip-data rows carry canonical_symbol for a different contract: a coined
+    # _ZTI/_ZTS name proved against the cartridge spelling, then discarded. They
+    # are not duplicate function imports, and selecting them here would refuse
+    # the row for lacking deadstrip-duplicate.
+    selected = [r for r in rows if isinstance(r, dict) and "canonical_symbol" in r
+                and r.get("disposition") != "deadstrip-data"]
+    if not selected:
+        return [], []
+    homes = all_symbol_homes() if homes is None else homes
+    owned = {r.get("symbol") for r in entry.get("functions", [])}
+    owned.update(r["symbol"] for _section, r in manifest_owned_symbol_rows(entry))
+    other_policy_names = set()
+    for field in ("undefined_symbol_aliases", "defined_symbol_renames",
+                  "symbol_binding_rewrites", "externalized_output"):
+        for row in entry.get(field, []) or []:
+            if isinstance(row, dict):
+                other_policy_names.update(row.get(k) for k in
+                                          ("symbol", "canonical_symbol", "from", "to"))
+    source_names = [r.get("symbol") for r in rows if isinstance(r, dict)]
+    targets = [r.get("canonical_symbol") for r in selected]
+    # Key by NAME as well as address: an object alias at a function address must
+    # never inherit the function's extent merely because the addresses coincide.
+    functions = collections.defaultdict(list)
+    for path, module in RL.module_universe():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = EN.SYM_RE.match(line)
+            if match:
+                functions[match.group(1)].append((RL.normalize_module(module),
+                    int(match.group(4), 16), int(match.group(3), 16)))
+    plans, reasons = [], []
+    for row in selected:
+        name, target = row.get("symbol"), row.get("canonical_symbol")
+        prefix = f"canonical duplicate {name}"
+        errors = []
+        if not isinstance(name, str) or not name or not isinstance(target, str) or not target:
+            reasons.append(f"{prefix}: symbol and canonical_symbol must be non-empty strings")
+            continue
+        if row.get("disposition") != "deadstrip-duplicate":
+            errors.append("canonical_symbol requires deadstrip-duplicate")
+        if not str(row.get("reason", "")).strip():
+            errors.append("needs a non-empty reason documenting callback identity")
+        if name in owned or target in owned:
+            errors.append("source or canonical symbol is owned by this manifest")
+        if source_names.count(name) != 1 or targets.count(target) != 1:
+            errors.append("duplicate source or canonical destination")
+        if target in source_names or {name, target} & other_policy_names:
+            errors.append("overlapping alias, binding, or removal policies")
+        actual = [(RL.normalize_module(m), a) for m, a in homes.get(target, [])]
+        if len(actual) != 1:
+            errors.append("canonical symbol needs exactly one configured ROM home")
+        if homes.get(name):
+            errors.append("emitted name already has configured ROM homes")
+        declared = RB._declared_home(row)
+        if (("canonical_module" in row) != ("canonical_address" in row)
+                or declared == "bad" or (declared is not None and actual != [declared])):
+            errors.append("declared canonical home does not match its unique configured home")
+        definitions = functions.get(target, [])
+        if len(definitions) != 1 or not actual or definitions[0][:2] != actual[0]:
+            errors.append("canonical symbol must be one uniquely configured sized function")
+        if errors:
+            reasons.extend(f"{prefix}: {error}" for error in errors)
+            continue
+        module, address, size = definitions[0]
+        if size <= 0:
+            errors.append("canonical function must have a positive extent")
+        if any(RL.normalize_module(m) == module and address <= a < address + size
+               for symbol in owned for m, a in homes.get(symbol, [])):
+            errors.append("canonical function contains a manifest-owned symbol")
+        if not entry.get("module"):
+            errors.append("manifest module is required to exclude owned ranges")
+        elif RL.normalize_module(entry["module"]) == module:
+            # Ordinary multi-function entries need not declare section ranges.
+            # A canonical callback inside an owned function must still be refused.
+            for function in entry.get("functions", []):
+                try:
+                    start = int(str(function["address"]), 0)
+                    extent = int(str(function["size"]), 0)
+                except (KeyError, TypeError, ValueError):
+                    errors.append("owned function needs a valid address and size")
+                    continue
+                if extent <= 0:
+                    errors.append("owned function needs a positive extent")
+                elif address < start + extent and start < address + size:
+                    errors.append("canonical function overlaps a manifest-owned function")
+            # Section rows are optional for ordinary manifests. Every declared
+            # non-text object also owns its full emitted storage, including a
+            # vtable's preamble before its public address point.
+            for field in _SECTION_SYMBOL_FIELDS.values():
+                rows = entry.get(field, [])
+                if not isinstance(rows, list) or any(
+                        not isinstance(row, dict) or not isinstance(row.get("symbol"), str)
+                        or not row["symbol"] for row in rows):
+                    errors.append(f"owned {field} must contain named object rows")
+            for section, row in manifest_owned_symbol_rows(entry):
+                label = f"owned {section} object {row['symbol']}"
+                address_fields = ("address", "rom_symbol_address",
+                                  "emitted_storage_address", "address_point_bias")
+                if any(not isinstance(row[key], (str, int)) or isinstance(row[key], bool)
+                       for key in address_fields if key in row):
+                    errors.append(f"{label} needs integer addresses and address-point bias")
+                    continue
+                start, storage_error = _manifest_emitted_addr(row)
+                try:
+                    extent = int(str(row["size"]), 0)
+                except (KeyError, TypeError, ValueError):
+                    errors.append(f"{label} needs a valid size")
+                    continue
+                if storage_error or start is None:
+                    errors.append(f"{label} needs a valid emitted storage address: "
+                                  f"{storage_error or 'missing or invalid address'}")
+                    continue
+                end = start + extent
+                public = _manifest_addr(row)
+                if (extent <= 0 or start < 0 or end > 0x100000000
+                        or not start <= public < end):
+                    errors.append(f"{label} needs a positive storage extent containing its public address")
+                elif address < end and start < address + size:
+                    errors.append(f"canonical function overlaps {label} storage")
+            for section in entry.get("sections", []):
+                try:
+                    start, end = int(str(section["start"]), 0), int(str(section["end"]), 0)
+                except (KeyError, TypeError, ValueError):
+                    errors.append("invalid owned range")
+                    continue
+                if address < end and start < address + size:
+                    errors.append("canonical function overlaps a manifest-owned range")
+        body = BP.target_bytes(module, address, size) if size > 0 else None
+        if body is None or len(body) != size:
+            errors.append("complete canonical ROM bytes are unavailable")
+        reasons.extend(f"{prefix}: {error}" for error in errors)
+        if not errors:
+            plans.append({"symbol": name, "canonical_symbol": target, "module": module,
+                          "address": address, "size": size, "body": bytes(body)})
+    return plans, reasons
+
+
+def verify_canonical_duplicates(obj_bytes, plans):
+    """Prove complete, dedicated vague bodies and reject every relocation in them."""
+    if not plans:
+        return []
+    elf = ELFFile(io.BytesIO(obj_bytes))
+    symtab = elf.get_section_by_name(".symtab")
+    if symtab is None:
+        return ["canonical duplicates: object has no symbol table"]
+    symbols = list(symtab.iter_symbols())
+    config = RA.build_config_relocs()
+    reasons = []
+    for plan in plans:
+        name = plan["symbol"]
+        prefix = f"canonical duplicate {name}"
+        matches = [s for s in symbols if s.name == name]
+        if len(matches) != 1:
+            reasons.append(f"{prefix}: needs exactly one emitted definition")
+            continue
+        symbol = matches[0]
+        index = symbol["st_shndx"]
+        if not isinstance(index, int) or index <= 0 or index >= elf.num_sections():
+            reasons.append(f"{prefix}: is not a section definition")
+            continue
+        section = elf.get_section(index)
+        if (symbol["st_info"]["type"] != "STT_FUNC"
+                or symbol["st_info"]["bind"] != "STB_LOPROC"
+                or section["sh_type"] != "SHT_PROGBITS"
+                or not section["sh_flags"] & 4):
+            reasons.append(f"{prefix}: needs executable STB_LOPROC/STT_FUNC output")
+        if (symbol["st_value"] != 0 or symbol["st_size"] != plan["size"]
+                or section["sh_size"] != plan["size"]):
+            reasons.append(f"{prefix}: symbol and dedicated section must span the exact canonical extent")
+        if any(s["st_shndx"] == index and s.name and s.name != name
+               and not s.name.startswith("$") and s["st_info"]["type"] != "STT_SECTION"
+               for s in symbols):
+            reasons.append(f"{prefix}: section has another occupant")
+        if any(s.name == plan["canonical_symbol"] for s in symbols):
+            reasons.append(f"{prefix}: canonical destination already exists in object")
+        if any(isinstance(section, RelocationSection) and section["sh_info"] == index
+               and section.num_relocations() for section in elf.iter_sections()):
+            reasons.append(f"{prefix}: emitted relocations are unsupported")
+        for relocations in elf.iter_sections():
+            if not isinstance(relocations, RelocationSection):
+                continue
+            for relocation in relocations.iter_relocations():
+                target = symbols[relocation["r_info_sym"]]
+                if target["st_shndx"] == index and target.name != name:
+                    reasons.append(f"{prefix}: reference to its section through another symbol")
+        address = plan["address"]
+        if any(address <= a < address + plan["size"]
+               for a in config.get(plan["module"], {})):
+            reasons.append(f"{prefix}: canonical configured relocations are unsupported")
+        if section.data() != plan["body"]:
+            reasons.append(f"{prefix}: complete body differs from canonical ROM bytes")
+    return reasons
+
+
 def apply_compiler_only_policy(obj_bytes, entry, homes=None):
     """Apply exact-symbol historical dead stripping, or refuse with named reasons.
 
@@ -2301,9 +2570,26 @@ def apply_compiler_only_policy(obj_bytes, entry, homes=None):
     stays green.  Rename the class to the cartridge's RTTI spelling (the row then
     resolves as ``deadstrip-data`` and is compared) or drop the row.
     """
+    canonical, canonical_errors = canonical_duplicate_policies(entry, homes)
+    canonical_errors += verify_canonical_duplicates(obj_bytes, canonical)
+    if canonical_errors:
+        return None, {"requested": [], "canonicalDuplicates": []}, canonical_errors
+    canonical_by_name = {row["symbol"]: row for row in canonical}
     inv = elf_inventory(obj_bytes)
     licensed = {f["symbol"] for f in entry.get("functions", [])}
     licensed |= {row["symbol"] for _sec, row in manifest_owned_symbol_rows(entry)}
+    # Classify the raw preimage of an explicitly owned function before the
+    # later rename stage. Validate the same ELF and unique canonical home;
+    # this adds no deadstrip policy and does not change the object bytes.
+    renames = entry.get("defined_symbol_renames") or []
+    if isinstance(renames, list) and any(
+            isinstance(row, dict) and "owned_function" in row for row in renames):
+        _mapping, requested, rename_errors = RA.validated_defined_symbol_rename_plan(
+            obj_bytes, entry)
+        if rename_errors:
+            return None, {"requested": [], "ownedFunctionCorrespondences": []}, rename_errors
+        licensed |= {row["from"] for row in requested
+                     if "owned_function" in row and row["to"] in licensed}
     extras = {s["name"]: s for s in inv["symbols"]
               if s["type"] == "STT_FUNC" and not s["name"].startswith("$")
               and s["name"] not in licensed}
@@ -2342,7 +2628,7 @@ def apply_compiler_only_policy(obj_bytes, entry, homes=None):
                                f"manifest")
             if sym in dict(data_rows):
                 reasons.append(f"duplicate compiler_only_output policy for {sym}")
-            data_rows.append((sym, row.get("disposition")))
+            data_rows.append((sym, row))
             continue
         if row.get("disposition") == "deadstrip-data":
             reasons.append(f"compiler_only_output {sym} is declared compiler-only data "
@@ -2370,13 +2656,16 @@ def apply_compiler_only_policy(obj_bytes, entry, homes=None):
     homes = all_symbol_homes() if homes is None else homes
     for sym in wanted:
         if sym in duplicates:
-            if not homes.get(sym):
+            if not homes.get(sym) and sym not in canonical_by_name:
                 reasons.append(f"compiler_only_output {sym} is declared a duplicate "
                                f"but has no configured ROM home")
         elif homes.get(sym):
             reasons.append(f"compiler_only_output {sym} has configured ROM home(s) "
                            f"{homes[sym]}; it is not compiler-only")
-    for sym, disposition in data_rows:
+    for sym, row in data_rows:
+        disposition = row.get("disposition")
+        canon = row.get("canonical_symbol")
+        proof = row.get("proof", "compare")
         if disposition == "deadstrip" and sym[:4] in ("_ZTI", "_ZTS", "_ZTV"):
             # Mirrors the rombuild.py guard, and must: the intact-object path
             # returns before rombuild's copy runs, so a guard there alone leaves
@@ -2392,6 +2681,26 @@ def apply_compiler_only_policy(obj_bytes, entry, homes=None):
                            f"name, rename it to the cartridge's RTTI spelling so "
                            f"the row resolves as deadstrip-data; if the ROM "
                            f"genuinely has no such record, drop the row")
+        elif disposition == "deadstrip-data" and canon and canon != sym:
+            # Mirrors rombuild.compiler_only_policies. The emitted spelling has no
+            # symbols.txt home; the canonical spelling does, and the byte proof
+            # below renames a copy onto it before anything is discarded.
+            homes_for = homes.get(canon) or []
+            if proof not in ("compare", "import"):
+                reasons.append(f"compiler_only_output {sym} proof must be compare "
+                               f"or import")
+            elif proof == "import" and not (sym.startswith("_ZTS")
+                                            and str(canon).startswith("_ZTS")):
+                reasons.append(f"compiler_only_output {sym} proof \"import\" is only "
+                               f"valid for a coined _ZTS retargeted onto a cartridge "
+                               f"_ZTS; a _ZTI/_ZTV record has to be compared")
+            elif homes.get(sym):
+                reasons.append(f"compiler_only_output {sym} already has configured "
+                               f"ROM home(s) {homes[sym]}; retarget a coined name, "
+                               f"or declare deadstrip-data on the homed spelling")
+            elif len(homes_for) != 1:
+                reasons.append(f"compiler_only_output {sym} retargets to {canon}, "
+                               f"which needs exactly one configured ROM home")
         elif disposition == "deadstrip-data":
             if not homes.get(sym):
                 reasons.append(f"compiler_only_output {sym} is declared compiler-only "
@@ -2410,14 +2719,40 @@ def apply_compiler_only_policy(obj_bytes, entry, homes=None):
     # `duplicates` licenses a surviving reference to a duplicate-homed function
     # without claiming the body is the cartridge's; this path has no cartridge bytes
     # and leaves that proof to rombuild, which passes `expect` instead.
+    # Coined RTTI is the exception: its proof IS the rename-and-compare, and a
+    # scratch verify must not report the TU clean when that compare was skipped.
+    retarget_rows = [row for sym, row in data_rows
+                     if row.get("canonical_symbol") and row.get("canonical_symbol") != sym
+                     and row.get("disposition") == "deadstrip-data"]
+    if retarget_rows:
+        why = RB.retargeted_data_reasons(obj_bytes, retarget_rows, data)
+        if why:
+            return None, {"requested": wanted, "data": data}, \
+                [f"compiler-only data policy: {reason}" for reason in why]
     out, plan = OI.derive_deadstrip(obj_bytes, wanted + data,
+                                    expect={r["symbol"]: r["body"] for r in canonical},
                                     duplicates=sorted(duplicates))
     if out is None:
         return None, {"requested": wanted, "objisolate": plan}, \
             [f"compiler-only deadstrip refused: {plan.get('error')}"]
+    if retarget_rows:
+        out, renamed = OI.rename_undefined_symbols(
+            out, {r["symbol"]: r["canonical_symbol"] for r in retarget_rows})
+        if out is None:
+            return None, {"requested": wanted}, [renamed["error"]]
+    if canonical:
+        out, renamed = OI.rename_undefined_symbols(
+            out, {r["symbol"]: r["canonical_symbol"] for r in canonical})
+        if out is None:
+            return None, {"requested": wanted}, [renamed["error"]]
     return out, {"requested": wanted, "deadstripped": plan.get("dead", []),
                  "droppedSections": plan.get("drop", []), "data": data,
-                 "dataExternalized": plan.get("externalise", [])}, []
+                 "dataExternalized": plan.get("externalise", []),
+                 "canonicalDuplicates": [{"symbol": r["symbol"],
+                     "canonicalSymbol": r["canonical_symbol"], "module": r["module"],
+                     "address": f"0x{r['address']:08x}", "size": r["size"],
+                     "bodySha256": hashlib.sha256(r["body"]).hexdigest(),
+                     "relocations": 0} for r in canonical]}, []
 
 
 def manifest_externalized_output(entry):
@@ -2789,34 +3124,28 @@ def apply_undefined_symbol_alias_policy(obj_bytes, entry, name_index=None):
                  "objisolate": plan}, []
 
 
+def _apply_defined_renames_for_audit(obj_bytes, audited_bytes, policy_reasons, entry):
+    """Return the object as production links it: after `defined_symbol_renames`.
+
+    Resolving a raw emitted `@NNN` through the fleet name index lands on whichever
+    module happens to pin the same number, so a slot the build links correctly reads
+    WRONG-DEST and the emitted temp reads as an unlicensed symbol.  A refused rename
+    is a policy refusal, exactly as production treats it, and the raw object is kept.
+    """
+    renamed, _report, reasons = apply_defined_symbol_rename_policy(obj_bytes, entry)
+    if reasons:
+        return obj_bytes, audited_bytes, list(policy_reasons) + reasons
+    if audited_bytes is not None:
+        audited_renamed, _report, _reasons = apply_defined_symbol_rename_policy(
+            audited_bytes, entry)
+        if audited_renamed is not None:
+            audited_bytes = audited_renamed
+    return renamed, audited_bytes, policy_reasons
+
+
 def apply_defined_symbol_rename_policy(obj_bytes, entry):
     """Renumber manifest-licensed compiler-local definitions to fleet-unique names."""
-    raw = entry.get("defined_symbol_renames", [])
-    if raw is None:
-        raw = []
-    if not isinstance(raw, list):
-        return None, {"requested": [], "renamed": []}, \
-            ["defined_symbol_renames must be a list"]
-    owned = {row["symbol"] for _section, row in manifest_owned_symbol_rows(entry)}
-    mapping, requested, reasons = {}, [], []
-    for ordinal, row in enumerate(raw):
-        label = f"defined_symbol_renames[{ordinal}]"
-        if not isinstance(row, dict):
-            reasons.append(f"{label} is not an object")
-            continue
-        missing = [key for key in ("from", "to", "evidence") if not row.get(key)]
-        if missing:
-            reasons.append(f"{label} is missing {missing}")
-            continue
-        old, new = str(row["from"]), str(row["to"])
-        if new not in owned:
-            reasons.append(f"{label} renames to {new}, which the manifest does not own")
-            continue
-        if old in mapping:
-            reasons.append(f"duplicate defined symbol rename for {old}")
-            continue
-        mapping[old] = new
-        requested.append(dict(row))
+    mapping, requested, reasons = RA.validated_defined_symbol_rename_plan(obj_bytes, entry)
     if reasons:
         return None, {"requested": requested, "renamed": []}, reasons
     out, plan = OI.rename_defined_symbols(obj_bytes, mapping)
@@ -2882,6 +3211,8 @@ def section_contribution(obj_bytes, section_name, start):
     offsets, and linked addresses for every symbol in those sections.  Section order,
     alignment, and ``sh_info`` are read from the real ELF rather than inferred from
     section names -- mwccarm emits many identically named `.data` sections in one TU.
+    The pinned DSD script's ALIGNALL(4) supplies the minimum input alignment;
+    generated scripts are checked before the scratch and production builds.
     """
     elf = ELFFile(io.BytesIO(obj_bytes))
     secs = list(elf.iter_sections())
@@ -2897,7 +3228,8 @@ def section_contribution(obj_bytes, section_name, start):
     image = bytearray()
     offsets = {}
     for shndx, sec in selected:
-        absolute = _align_up(start + len(image), sec.header["sh_addralign"])
+        absolute = _align_up(start + len(image),
+                             LA.effective_alignment(sec.header["sh_addralign"]))
         image.extend(b"\0" * (absolute - (start + len(image))))
         offsets[shndx] = len(image)
         size = sec.header["sh_size"]
@@ -2947,6 +3279,9 @@ def prepare_owned_nontext_section_order(obj_bytes, entry, claims):
     byte/symbol/relocation verifier.  This helper never guesses from symbol spelling or
     payload bytes and never changes content or relocation records.
     """
+    obj_bytes, routing, routing_errors = DSR.apply(obj_bytes, entry)
+    if routing_errors:
+        return None, {"groups": [], "objisolate": None, "routing": routing}, routing_errors
     nontext = [claim for claim in claims if claim["name"] != ".text"]
     if not nontext:
         return obj_bytes, {"groups": [], "objisolate": None}, []
@@ -3039,22 +3374,30 @@ def prepare_owned_nontext_section_order(obj_bytes, entry, claims):
         cursor = claim["start"]
         for shndx in desired:
             sec = secs[shndx]
-            cursor = _align_up(cursor, sec.header["sh_addralign"])
+            cursor = _align_up(cursor,
+                               LA.effective_alignment(sec.header["sh_addralign"]))
             if cursor != bases[shndx]:
                 reasons.append(f"retained {name} section[{shndx}] aligns at "
                                f"0x{cursor:08x}, manifest anchors require "
                                f"0x{bases[shndx]:08x}")
             cursor += sec.header["sh_size"]
-        if cursor != claim["end"]:
+        terminal = None
+        if "terminal_linker_fill" in claim:
+            try:
+                terminal = IB.terminal_extent(claim, cursor)
+            except ValueError as exc:
+                reasons.append(f"manifest-ordered {name}: {exc}")
+        elif cursor != claim["end"]:
             reasons.append(f"manifest-ordered {name} contribution ends at "
                            f"0x{cursor:08x}, claim ends at 0x{claim['end']:08x}")
 
         groups.append({"section": name, "original": selected,
-                       "desired": desired, "anchors": anchors})
+                       "desired": desired, "anchors": anchors,
+                       "terminalLinkerFillBytes": terminal or 0})
         if desired != selected:
             requested.append({"section": name, "indices": desired})
 
-    report = {"groups": groups, "objisolate": None}
+    report = {"groups": groups, "objisolate": None, "routing": routing}
     if reasons:
         return None, report, reasons
     if not requested:
@@ -3151,11 +3494,131 @@ def _configured_bss_boundaries(module, homes):
     return out
 
 
+def _configured_terminal_bss_end(module, claim, layout, owned_rows):
+    """Prove a sized final object end before configured module alignment padding.
+
+    This is an end-only alternative to the ordinary address anchors. Sizes must
+    be explicit in symbols.txt, independently reviewed from retail evidence.
+    Neither candidate object sizes nor the distance to module end invent one.
+    Returns (evidence, reasons); it never licenses ownership of the trailing gap.
+    """
+    directory = module_config_dir(RL.normalize_module(module))
+    delinks, symbols = directory / "delinks.txt", directory / "symbols.txt"
+    if not delinks.is_file() or not symbols.is_file():
+        return None, ["terminal BSS anchor needs module delinks.txt and symbols.txt"]
+    header, entries = parse_delinks_file(delinks)
+    declared = [(lo, hi) for name, lo, hi in EN.sections(header)
+                if name == ".bss" and lo <= claim["start"] < claim["end"] < hi]
+    if len(declared) != 1:
+        return None, ["terminal BSS anchor needs one containing section"]
+    containers = []
+    for line in header:
+        match = re.fullmatch(
+            r"\s*\.bss\s+start:(0x[0-9a-fA-F]+)\s+end:(0x[0-9a-fA-F]+)"
+            r"\s+kind:bss\s+align:(0x[0-9a-fA-F]+|[0-9]+)\s*",
+            line.split("//", 1)[0])
+        if match:
+            lo, hi, align = (int(value, 16 if value.startswith("0x") else 10)
+                             for value in match.groups())
+            if lo <= claim["start"] < claim["end"] < hi:
+                containers.append((lo, hi, align))
+    if len(containers) != 1:
+        return None, ["terminal BSS anchor needs one containing section with explicit alignment"]
+    _lo, module_end, align = containers[0]
+    end = claim["end"]
+    if align <= 0 or align & (align - 1) or not (0 < module_end - end < align) \
+            or _align_up(end, align) != module_end:
+        return None, ["terminal BSS remainder is not solely the configured alignment tail"]
+
+    records = []
+    for number, line in enumerate(symbols.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.split("//", 1)[0].strip()
+        if not line:
+            continue
+        name = line.split()[0]
+        address = re.search(r"(?:^|\s)addr:(0x[0-9a-fA-F]+)(?=\s|$)", line)
+        if address is None:
+            return None, [f"terminal BSS anchor cannot parse symbols.txt:{number} address"]
+        address = int(address.group(1), 0)
+        if end <= address < module_end:
+            return None, [f"configured symbol {name} occupies the alleged BSS alignment tail"]
+        kind = re.search(r"(?:^|\s)kind:(\S+)", line)
+        kind = kind.group(1) if kind else ""
+        size = None
+        if kind.startswith("bss"):
+            match = re.fullmatch(r"bss(?:\(size=(0x[0-9a-fA-F]+|[0-9]+)\))?", kind)
+            if match is None:
+                return None, [f"terminal BSS anchor has malformed BSS kind at symbols.txt:{number}"]
+            if match.group(1) is not None:
+                size = int(match.group(1), 16 if match.group(1).startswith("0x") else 10)
+                if size < 0 or address + size > 0x100000000:
+                    return None, [f"terminal BSS anchor has invalid size for {name}"]
+                if address < module_end and address + size > end:
+                    return None, [f"configured BSS object {name} crosses the proposed end"]
+        records.append((name, kind, address, size))
+
+    for owner, body in entries:
+        for section, lo, hi in entry_sections(body):
+            if max(lo, end) < min(hi, module_end):
+                return None, [f"existing {owner} {section} owns the alleged BSS alignment tail"]
+
+    terminal = [(name, row) for name, row in layout.get("symbols", {}).items()
+                if row.get("type") == "STT_OBJECT" and row.get("size", 0) > 0
+                and row["address"] + row["size"] == end
+                and claim["start"] <= row["address"]]
+    if len(terminal) != 1:
+        return None, ["terminal BSS anchor needs exactly one emitted final object"]
+    name, emitted = terminal[0]
+    configured = [record for record in records if record[0] == name]
+    if len(configured) != 1:
+        return None, [f"terminal BSS object {name} needs one configured symbol row"]
+    _name, kind, address, size = configured[0]
+    if not kind.startswith("bss(") or size is None:
+        return None, [f"terminal BSS object {name} needs an explicit configured BSS size"]
+    if size == 0:
+        return None, [f"terminal BSS anchor cannot use zero-sized object {name}"]
+    if address != emitted["address"] or size != emitted["size"]:
+        return None, [f"terminal BSS object {name} disagrees with its configured address/size"]
+    # A second configured label at the terminal address is ambiguous evidence.
+    if sum(record[2] == address for record in records) != 1:
+        return None, [f"terminal BSS object {name} has ambiguous configured aliases"]
+    # A native array may retain configured labels for its elements or fields.
+    # Only explicit zero-storage BSS aliases can coexist with this terminal extent;
+    # a positive size would overlap the full parent in DSD's baseline object.
+    # They cannot establish the end or describe another emitted/owned object.
+    for interior_name, interior_kind, interior_address, interior_size in records:
+        if not address < interior_address < end:
+            continue
+        if (not interior_kind.startswith("bss(") or interior_size != 0
+                or sum(r[0] == interior_name for r in records) != 1
+                or sum(r[2] == interior_address for r in records) != 1
+                or interior_name in layout.get("symbols", {})
+                or any(row.get("symbol") == interior_name for _section, row in owned_rows)):
+            return None, [f"terminal BSS object {name} contains another configured symbol"]
+    declared = [row for section, row in owned_rows
+                if section == ".bss" and row.get("symbol") == name]
+    if len(declared) != 1:
+        return None, [f"terminal BSS object {name} needs one manifest row"]
+    try:
+        manifest_size = declared[0]["size"]
+        manifest_size = int(manifest_size, 0) if isinstance(manifest_size, str) else int(manifest_size)
+    except (KeyError, TypeError, ValueError):
+        return None, [f"terminal BSS object {name} needs a valid manifest size"]
+    emitted_address, address_error = _manifest_emitted_addr(declared[0])
+    if address_error or _manifest_addr(declared[0]) != address \
+            or emitted_address != address or manifest_size != size:
+        return None, [f"terminal BSS object {name} disagrees with its manifest address/size"]
+    return {"symbol": name, "address": hex(address), "size": hex(size),
+            "end": hex(end), "moduleEnd": hex(module_end), "alignment": align,
+            "unclaimedTailBytes": module_end - end}, []
+
+
 def verify_owned_sections(obj_bytes, entry, claims, name_index=None,
                           config_relocs=None, sym_index=None, target_reader=None,
                           symbol_homes=None, bss_boundaries=None,
                           public_address_points=False,
-                          normalized_undefined_vtables=False):
+                          normalized_undefined_vtables=False,
+                          boundary_config_root=None):
     """Verify licensed non-text layout, bytes, symbols, and relocation destinations.
 
     Relocated words are wildcarded only after every relocation is independently tied
@@ -3190,6 +3653,15 @@ def verify_owned_sections(obj_bytes, entry, claims, name_index=None,
             reasons.append(error)
             rows.append({"section": claim["name"], "ok": False, "error": error})
             continue
+        physical_size = len(layout["bytes"])
+        terminal = None
+        try:
+            layout, terminal = IB.finalize_layout(
+                entry, claim, layout, boundary_config_root or CFG_ARM9, target_reader)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            reasons.append(f"{claim['name']} terminal linker fill: {exc}")
+            rows.append({"section": claim["name"], "ok": False, "error": str(exc)})
+            continue
         layouts[claim["name"]] = layout
         want = claim["end"] - claim["start"]
         size_ok = len(layout["bytes"]) == want
@@ -3204,9 +3676,11 @@ def verify_owned_sections(obj_bytes, entry, claims, name_index=None,
         elif not size_ok:
             byte_ok, ndiff = False, 999
         rows.append({"section": claim["name"], "start": f"0x{claim['start']:08x}",
-                     "end": f"0x{claim['end']:08x}", "emittedBytes": len(layout["bytes"]),
+                     "end": f"0x{claim['end']:08x}", "emittedBytes": physical_size,
                      "sizeOk": size_ok, "bytesOk": byte_ok,
                      "differingWords": ndiff, "relocCount": len(layout["relocs"])})
+        if terminal is not None:
+            rows[-1].update(linkedBytes=len(layout["bytes"]), terminalLinkerFill=terminal)
         if not size_ok:
             reasons.append(f"{claim['name']} emits 0x{len(layout['bytes']):x} bytes, "
                            f"manifest claims 0x{want:x}")
@@ -3294,7 +3768,18 @@ def verify_owned_sections(obj_bytes, entry, claims, name_index=None,
                                    f"manifest says 0x{want_size:x}")
 
     for claim in (c for c in nontext if c["name"] == ".bss"):
-        if claim["start"] not in bss_boundaries or claim["end"] not in bss_boundaries:
+        end_anchored = claim["end"] in bss_boundaries
+        if claim["start"] in bss_boundaries and not end_anchored:
+            evidence, errors = _configured_terminal_bss_end(
+                owner_module, claim, layouts.get(".bss", {}), expected_rows)
+            if evidence is not None:
+                end_anchored = True
+                for row in rows:
+                    if row["section"] == ".bss":
+                        row["terminalBssAnchor"] = evidence
+            else:
+                reasons.extend(errors)
+        if claim["start"] not in bss_boundaries or not end_anchored:
             reasons.append(f".bss claim 0x{claim['start']:08x}..0x{claim['end']:08x} "
                            "does not have independently configured boundary anchors")
 
@@ -3601,7 +4086,9 @@ def content_tree_sha256(root):
 
 BASELINE_CONTROL_TOOLS = tuple(
     REPO / "tools" / name for name in (
-        "objisolate.py", "reloc_audit.py", "rombuild.py", "rombuild_cache.py",
+        "dsd_pin.py", "halfword_text.py", "linker_alignment.py", "data_section_routes.py", "initialized_boundaries.py",
+        "lcf_interior.py", "objisolate.py", "reloc_audit.py",
+        "rombuild.py", "rombuild_cache.py",
         "rombuild_check.py", "rombuild_profile.py", "tu_manifest.py",
         "tu_production.py", "tubuild.py"))
 
@@ -4740,6 +5227,7 @@ def cmd_linkcheck(args):
     cfg_root = scratch / "config" / "arm9"
     report = {"id": tu_id, "baseline": baseline, "partial": partial,
               "partitioned": partitioned, "module": module,
+              "noRom": bool(getattr(args, "no_rom", False)),
               "scratch": scratch.relative_to(REPO).as_posix(), "phases": {}}
     shared_bins_before = shared_build_bin_snapshot() if partitioned else {}
 
@@ -4751,12 +5239,21 @@ def cmd_linkcheck(args):
     print("real config/ and the shared build/ outputs are read-only for this command; "
           "everything written below lives under that scratch tree (build/ is gitignored).\n")
 
+    try:
+        report["dsdTool"] = DSP.check(RB.DSD)
+    except DSP.DsdPinError as exc:
+        raise SystemExit(str(exc)) from exc
     for tool in (RB.DSD, RB.MW / RB.VERSION / "mwccarm.exe",
                  RB.MW / RB.LD_VERSION / "mwldarm.exe"):
         if not tool.is_file():
             raise SystemExit(f"missing {tool} - see notes/setup-mwccarm.md")
     if not (REPO / "extracted" / "dsd" / "config.yaml").is_file():
         raise SystemExit("no extracted ROM - run tools/unpack.py on your own dump first")
+    import cartridge_resources as CART
+    try:
+        CART.install()
+    except OSError as exc:
+        raise SystemExit(f"cartridge resources: {exc}") from exc
 
     # ---------------------------------------------------------------- scratch config
     print("[1/8] scratch configuration")
@@ -4958,6 +5455,14 @@ def cmd_linkcheck(args):
         return 1
     print(f"      ok ({dt:.1f}s) -> {(scratch / 'arm9.lcf').relative_to(REPO).as_posix()}, "
           f"{(scratch / 'objects.txt').relative_to(REPO).as_posix()}")
+    try:
+        report["linkerAlignment"] = LA.verify_lcf(scratch / "arm9.lcf")
+    except ValueError as error:
+        print(f"\nREFUSED -- {error}")
+        report["result"] = "linker-alignment-refused"
+        report["linkerAlignment"] = {"error": str(error)}
+        _write_link_report(scratch, report)
+        return 1
     if partitioned:
         artifact_report = validate_partitioned_link_artifacts(
             scratch / "arm9.lcf", scratch / "objects.txt", entry, claims)
@@ -5547,11 +6052,37 @@ def cmd_linkcheck(args):
                   "were resolved.")
 
     # -------------------------------------------------------------------------- link
-    defined_interior = LI.patch(scratch / "arm9.lcf", scratch / "objects.txt", cfg_root)
+    try:
+        boundary_entries = ([] if baseline else list(
+            (intact_override if intact_override is not None else RB.intact_tu_policies(srcs)).values()))
+        if not baseline and entry is not None and not any(row is entry for row in boundary_entries):
+            boundary_entries.append(entry)
+        boundaries = IB.link_plan(boundary_entries, scratch / "objects.txt",
+                                  scratch / "arm9.lcf", cfg_root)
+        report["initializedBoundaries"] = boundaries
+        defined_interior = LI.patch(scratch / "arm9.lcf", scratch / "objects.txt", cfg_root,
+                                    initialized_prefixes=boundaries["prefixes"])
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        report["initializedBoundaryError"] = str(exc)
+        _write_link_report(scratch, report)
+        print(f"REFUSED -- initialized boundary proof: {exc}")
+        return 1
     if defined_interior:
         print(f"      lcf: defined {len(defined_interior)} interior row(s) at their ROM "
               f"address ({', '.join(n for n, _a in defined_interior)})")
     report["lcfInteriorDefinitions"] = [n for n, _a in defined_interior]
+    try:
+        import halfword_text as HT
+        report["halfwordText"] = HT.apply(
+            scratch / "arm9.lcf", scratch / "objects.txt", cfg_root)
+    except (OSError, ValueError) as exc:
+        report["halfwordTextError"] = str(exc)
+        _write_link_report(scratch, report)
+        print(f"REFUSED -- halfword text placement: {exc}")
+        return 1
+    if report["halfwordText"]["patchedObjects"]:
+        print(f"      halfword: {report['halfwordText']['patchedObjects']} "
+              f"contribution(s) extended to a word boundary")
     print("[5/8] mwldarm (scratch module link)")
     ok, out, dt = _run_dsd([*RB.launcher(), str(RB.MW / RB.LD_VERSION / "mwldarm.exe"),
                             *RB.LDFLAGS.split(), f"@{scratch / 'objects.txt'}",
@@ -5835,6 +6366,10 @@ def cmd_linkcheck(args):
         print(f"BASELINE CONTROL: modules {'PASS' if module_ok else 'FAIL'}, "
               f"dsd check symbols --fail {'PASS' if symbols_ok else 'FAIL'}, "
               f"ROM {'built' if rom_ok else 'not built' if rom_ok is False else 'skipped'}.")
+        halfword = report.get("halfwordText") or {}
+        print(f"      halfword placement: {halfword.get('patchedObjects', 0)} "
+              f"contribution(s) extended, {len(halfword.get('objects', []))} object edit(s), "
+              f"error={report.get('halfwordTextError')!r}")
         print("This is the same scratch pipeline with NO TU substitution: anything failing "
               "here is pre-existing and belongs to the tree, not to any TU.")
     elif verified:
@@ -5859,6 +6394,8 @@ def cmd_linkcheck(args):
     _write_link_report(scratch, report)
     if partitioned:
         _record_partitioned(data, entry, report)
+    elif partial and _no_rom_leaves_manifest(report):
+        pass
     elif partial:
         p = report["partial"]
         _record_partial(data, entry, {
@@ -6032,9 +6569,31 @@ def _partition_attempt_record(report):
     }
 
 
+def _no_rom_leaves_manifest(report):
+    """True, after saying so, when this run must not touch the tracked manifest.
+
+    A `--no-rom` run stops before the ROM build, so it has no ROM phase, no ROM SHA-256
+    and no stock-ROM comparison. Those are exactly the fields an intact-object entry's
+    stored proof needs: rombuild.intact_tu_policies refuses an entry without them, and
+    every `tubuild linkcheck` validates every OTHER intact entry's proof that way before
+    it starts. So recording a `--no-rom` run on an intact TU replaced its full-ROM proof
+    with a weaker one, and the NEXT TU's linkcheck then aborted with "intact-object proof
+    has no full-ROM SHA-256" until someone re-ran the first TU's full linkcheck (PR
+    #4879). Nor can a `--no-rom` run earn anything: classify_link_result names it
+    `module-*`, which promotes no status, and notes/agent-partitioned-tu-workflow.md
+    already says it "cannot earn the strict status". It is a debugging run, and its whole
+    report is still written under the scratch tree."""
+    if not report.get("noRom"):
+        return False
+    print(f"manifest NOT updated: a --no-rom run has no full-ROM proof, and recording it "
+          f"would replace the entry's stored one. Full report: {report['scratch']}/"
+          f"linkcheck.json")
+    return True
+
+
 def _record_partitioned(data, entry, report):
     """Record an orthogonal attempt, preserving any earlier full-ROM proof."""
-    if entry is None:
+    if entry is None or _no_rom_leaves_manifest(report):
         return
     block = entry.setdefault("partitioned_link", {})
     attempt = _partition_attempt_record(report)
@@ -6060,8 +6619,9 @@ def _record_linkcheck(data, entry, report, baseline):
     """Record the run on the manifest entry. Promotes shadow->link-verified on a pass;
     NEVER downgrades an earned status on a failure -- a linkcheck failure says nothing
     about whether the text-only result still holds, and pilot #1's report predicted its
-    own linkcheck failure while its 7/7 text result stood."""
-    if baseline or entry is None:
+    own linkcheck failure while its 7/7 text result stood. A `--no-rom` run records
+    nothing at all: see _no_rom_leaves_manifest."""
+    if baseline or entry is None or _no_rom_leaves_manifest(report):
         return
     audit = report.get("objectAudit") or {}
     section_order = report.get("nontextSectionOrder") or {}
@@ -6120,8 +6680,8 @@ def _record_linkcheck(data, entry, report, baseline):
 # these files. A promotion does not edit that author file for a move.
 _PROMOTE_TRACKERS_LIVE = (
     "config/rombuild-versions.txt", "config/rombuild-exclude.txt",
-    "config/layout-known-issues.txt", "config/converted-baseline.json",
-    "config/unresolved-baseline.json", "config/port_linkage.json",
+    "config/layout-known-issues.txt",
+    "config/unresolved-baseline.json",
     "langmode-baseline.json",
     "stranding-baseline.json",
 )
@@ -6275,9 +6835,6 @@ def cmd_promote(args):
               f"reference(s), {len(found_stems)} stem reference(s)")
         for x in (found + found_stems)[:6]:
             print(f"        {x}")
-    print("   port/: port/tools reads the ROM-build outputs and src/ by path; a new "
-          "src/ subdirectory may need adding to port/CMakeLists.txt's source globs "
-          "(not checked mechanically here).")
 
     print("\n-- 4b. contributor attribution")
     print("   Who matched each function is function-authors.json, keyed by module and")
@@ -6352,6 +6909,9 @@ def main():
     p.add_argument("--no-write", action="store_true",
                    help="do not write the verification block back into the manifest "
                         "(sibling-control runs; the default still records it)")
+    p.add_argument("--verdict", action="store_true",
+                   help="append one stable `UNIT-VERDICT ...` line for machine callers; "
+                        "the report above it is unchanged")
     p.set_defaults(func=cmd_verify)
 
     p = sub.add_parser("partial", help="plan sec 9 -- derive one isolated object per "
@@ -6387,7 +6947,9 @@ def main():
     p.add_argument("-j", "--jobs", type=int, default=RB.default_jobs())
     p.add_argument("--no-cache", action="store_true",
                    help="compile every enrolled file instead of reusing build/objcache hits")
-    p.add_argument("--no-rom", action="store_true", help="stop after the module comparison")
+    p.add_argument("--no-rom", action="store_true",
+                   help="stop after the module comparison; a debugging run, so it does "
+                        "not touch the tracked manifest (the stored full-ROM proof stays)")
     p.add_argument("--clean", action="store_true",
                    help="delete this TU's scratch tree before running")
     p.set_defaults(func=cmd_linkcheck)

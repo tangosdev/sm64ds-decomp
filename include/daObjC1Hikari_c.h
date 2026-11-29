@@ -2,7 +2,7 @@
 #define DAOBJC1HIKARI_C_H
 
 #include "dActor_c.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dCcAcPos_c.h"
 
 /**
@@ -16,10 +16,9 @@
  * spelling is not.
  */
 struct daObjC1Hikari_c : dActor_c {
-    u8 pad_0d0[4];                    /* 0x0d0 */
-    Model mModel;                     /* 0x0d4 */
+    dExtSimpleModel_c mModel;         /* 0x0d4 */
     dCcAcPos_c mCylinder;             /* 0x124 */
-    dActor_c *mTalkPlayer;            /* 0x164 */
+    daPly_c *mTalkPlayer;             /* 0x164 */
     u16 mSoundTimers[2];              /* 0x168 */
 
     /* Inline so InitResources can own the vtable and emit retail's D1 then D0
@@ -34,10 +33,7 @@ struct daObjC1Hikari_c : dActor_c {
     void UpdateModelTransform();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjC1Hikari_c_size_must_be_0x16c[
     sizeof(daObjC1Hikari_c) == 0x16c ? 1 : -1];
-#endif
 
 #endif

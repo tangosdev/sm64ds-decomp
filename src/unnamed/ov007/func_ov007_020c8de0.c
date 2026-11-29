@@ -1,95 +1,60 @@
-typedef short s16;
-typedef long long s64;
-
-struct Vec3
-{
-  int x;
-  int y;
-  int z;
-};
+#include "types.h"
+#include "Ov007Tween.h"
+#include "math/CalcLib.h"
+/* Vector3 VEC_*: `out` is Ov007Camera's eye/target, which G3i_LookAt_ takes beside its
+ * Matrix4x3 viewMatrix (#5207). */
 
 extern void func_ov007_020c90c0(void *self);
-extern void SubVec3(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c);
-extern int LenVec3(struct Vec3 *v);
-extern void NormalizeVec3(struct Vec3 *a, struct Vec3 *b);
-extern void func_02053320(int s, int *a, int *b, int *out);
+extern void VEC_MultAdd(int s, int *a, int *b, int *out);
 
-struct T
-{
-  int state;
-  int sub;
-  char pad_8[4];
-  s16 f_c;
-  char pad_e[2];
-  int *f10;
-  int f14;
-  int f18;
-  int f1c;
-  int f20;
-  int f24;
-  int f28;
-};
+/* from at t <= 0, to at t >= 0x1000, between them the Q12 blend */
+static inline int TweenLerp(int t, int from, int to) {
+    if (t < 0x1000) {
+        if (t <= 0)
+            to = from;
+        else
+            to = (int)(((s64)(0x1000 - t) * from + (s64)t * to) >> 12);
+    }
+    return to;
+}
 
-int func_ov007_020c8de0(struct T *o)
-{
-  struct Vec3 tmp;
-  if (o->state == 2)
-  {
-    o->state = 3;
-  }
-  if (o->state != 1)
-  {
-    goto done;
-  }
-  switch (o->sub)
-  {
-    case 0:
-    {
-      int t0 = o->f_c;
-      int a0 = o->f20;
-      int b0 = o->f14;
-      o->f10[0] = (t0 >= 0x1000) ? (a0) : ((t0 <= 0) ? (b0) : (((((s64) (0x1000 - t0)) * b0) + (((s64) t0) * o->f20)) >> 0xc));
+/* One frame of a vector tween: mode 0 blends *out from `from` to `to` by t
+ * (then steps t, func_ov007_020c90c0), mode 1 moves *out toward `to` by
+ * at most step. Returns 1 once it has arrived (state 3). */
+int func_ov007_020c8de0(Ov007VecTween *o) {
+    Vector3 diff;
+    if (o->state == 2) {
+        o->state = 3;
     }
-    {
-      int t1 = o->f_c;
-      int a1 = o->f24;
-      int b1 = o->f18;
-      o->f10[1] = (t1 >= 0x1000) ? (a1) : ((t1 <= 0) ? (b1) : (((((s64) (0x1000 - t1)) * b1) + (((s64) t1) * o->f24)) >> 0xc));
-    }
-    {
-      int t2 = o->f_c;
-      int a2 = o->f28;
-      int b2 = o->f1c;
-      o->f10[2] = (t2 >= 0x1000) ? (a2) : ((t2 <= 0) ? (b2) : (((((s64) (0x1000 - t2)) * b2) + (((s64) t2) * o->f28)) >> 0xc));
-    }
-    func_ov007_020c90c0(o);
-    break;
+    if (o->state == 1) {
+        switch (o->mode) {
+        case 0:
+            o->out->x = TweenLerp(o->t, o->from.x, o->to.x);
+            o->out->y = TweenLerp(o->t, o->from.y, o->to.y);
+            o->out->z = TweenLerp(o->t, o->from.z, o->to.z);
+            func_ov007_020c90c0(o);
+            break;
 
-    case 1:
-    {
-      int *dst = o->f10;
-      int r5 = *((int *) (((char *) o) + 8));
-      int ok;
-      SubVec3((struct Vec3 *) (&o->f20), (struct Vec3 *) dst, &tmp);
-      if (LenVec3(&tmp) <= r5)
-      {
-        *((struct Vec3 *) dst) = *((struct Vec3 *) (&o->f20));
-        ok = 1;
-      }
-      else
-      {
-        NormalizeVec3(&tmp, &tmp);
-        func_02053320(r5, (int *) (&tmp), dst, dst);
-        ok = 0;
-      }
-      if (ok)
-      {
-        o->state = 2;
-      }
-      break;
+        case 1: {
+            Vector3 *dst = o->out;
+            int step = o->step;
+            int ok; /* stays a flag: setting state inside the arm shrinks it (0x170) */
+            VEC_Subtract(&o->to, dst, &diff);
+            if (VEC_Mag(&diff) <= step) {
+                *dst = o->to;
+                ok = 1;
+            } else {
+                VEC_Normalize(&diff, &diff);
+                VEC_MultAdd(step, (int *)&diff, (int *)dst, (int *)dst);
+                ok = 0;
+            }
+            if (ok) {
+                o->state = 2;
+            }
+            break;
+        }
+        }
     }
-  }
 
-done:
-  return (o->state == 3) ? (1) : (0);
+    return o->state == 3;
 }

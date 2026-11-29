@@ -15,7 +15,7 @@ See also `notes/actor-vtables.md`, `notes/mwccarm-codegen.md`, `notes/actor-nami
 `fBase_c`'s code is one contiguous run, `0x02043444..0x02043f4c`, 25 functions.
 
 That range is a correction. The banner used to say `0x02043494..0x02043e04` and
-both ends were wrong; `src/actors/ActorBase.cpp` reconciled it against the
+both ends were wrong; `src/runtime/actor/ActorBase.cpp` reconciled it against the
 cartridge while rebuilding the translation unit.
 
 * `0x02043444` is the real start: `_ZN7fBase_cnwEj`, this class's own
@@ -92,17 +92,22 @@ data. An override takes its base's slot wherever it is declared, so putting
 virtuals still take 18..30 from their declaration order, because new slots append
 after the inherited table.
 
-What makes that safe is NOT that the destructor lives in a C translation unit --
-`src/_ZN8dActor_cD1Ev.cpp` and `_ZN8dActor_cD2Ev.cpp` are C++ and do include the
-header; only `_ZN8dActor_cD0Ev.cpp` is C. The invariant is that all three define
-`extern "C"` free functions under the mangled names and none defines
-`dActor_c::~dActor_c`, so no TU is ever the key function's definition.
+What makes that safe for `dActor_c` is where the destructor is defined.
+`src/runtime/actor/d_actor.cpp` defines one out-of-line `~dActor_c()`, which is
+the key function, so that object also emits `_ZTV8dActor_c`, `_ZTI8dActor_c`
+and `_ZTS8dActor_c`. Those copies are deadstrip-data at their symbols.txt
+homes; the link keeps the retail table. The same definition emits D2, then D0,
+then D1, the cartridge order. The constructor in that file emits C1 and C2,
+and an unreachable `Vector3s` array places `Vector3s::~Vector3s` between them.
 
-Stated precisely: the key function -- the first non-inline virtual declared --
-must never be defined as a real method in any translation unit. Declaring the
-destructor first pins that role to TUs which by construction never will.
-`include/fBase_c.h` reaches the same end differently: it does declare
-`InitResources` (slot 0) in-class, but `src/actors/ActorBase.cpp`
+The retired per-variant shards defined `extern "C"` free functions under the
+mangled names and never a real `dActor_c::~dActor_c`, so no TU was the key
+function then. That split is gone. Defining the real destructor in a second
+TU, or dropping the deadstrip, would publish another vtable on top of the
+module's gap object.
+
+`include/fBase_c.h` still reaches the old end differently: it does declare
+`InitResources` (slot 0) in-class, but `src/runtime/actor/ActorBase.cpp`
 deliberately defines it as an `extern "C"` free function rather than a method. Do
 not "fix" that file into a real method, and do not remove the declaration from
 `fBase_c.h` -- removing it would delete slot 0 and shift all 18 slots.
@@ -126,7 +131,7 @@ D1 body plus those instructions:
     fBase_c::~fBase_c [D0]  0x02043d78  0x44 = D1's 0x30 + 0x14
     dBase_c::~dBase_c [D0]  0x02013ea4  0x38 = D1's 0x24 + 0x14
 
-Compiled without the declaration, `src/actors/ActorDerived.cpp`'s D0 came out the
+Compiled without the declaration, `src/runtime/actor/ActorDerived.cpp`'s D0 came out the
 wrong SIZE (`999 word(s) differ`); with it, 5/5 MATCH.
 
 Why it is declared on `dActor_c` as well as on `fBase_c`: mwcc inlines
@@ -136,20 +141,21 @@ base. A declaration on `fBase_c` does NOT reach `dActor_c` (two levels down), no
 classes `fBase_c`'s copy changes are `fBase_c` itself and `dBase_c` -- the two
 whose D0 the ROM shows inlining it. `dEnemyBase_c` carries its own copy for the
 same reason: it is a flattened struct that does not derive from `dActor_c` in
-these headers. The one `src/` file that still declares a local
-`struct dActor_c : fBase_c` (`EndKuppaScript.cpp`) uses its own local shadow
-`fBase_c`, not this one, so it is out of scope too. There used to be a second,
-the one-function shard behind `func_ov002_020b7e1c`; the daObjMarioCap_c
+these headers. No `src/` file still declares a local `struct dActor_c :
+fBase_c`. The `EndKuppaScript` shard did, with its own shadow `fBase_c`; the
+KuppaScript TU ([src/KuppaScript.cpp](../src/KuppaScript.cpp)) replaced it and
+uses the real `dActor_c`. There was a second, the one-function shard behind
+`func_ov002_020b7e1c`; the daObjMarioCap_c
 promotion folded it into
-[src/actors/daObjMarioCap_c.cpp](../src/actors/daObjMarioCap_c.cpp), where the
+[src/game/actors/d_a_obj_mario_cap.cpp](../src/game/actors/d_a_obj_mario_cap.cpp), where the
 real `dActor_c` and `fBase_c` are in scope and the shadow is gone.
 
 No layout effect: an inline non-virtual member adds no field and no vtable slot,
-and the `0x50` / `0xd0` size assertions still hold.
+and the `0x50` / `0xd4` size assertions still hold.
 
 ### 6a. Why the deallocator is declared with a `void *` second parameter
 
-`_ZN6Memory10DeallocateEPvP4Heap` is spelt in `dActor_c.h` and `fBase_c.h`
+`_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE` is spelt in `dActor_c.h` and `fBase_c.h`
 EXACTLY as `include/decl_common.h` spells it, deliberately. The mangled name says
 the second parameter is a `Heap*`, and `decl_common.h` says `void*`; declaring the
 honest type in the actor headers instead makes two incompatible `extern "C"`
@@ -162,20 +168,20 @@ once, for every caller at the same time.
 
 CW 1.2 rejects an in-class declaration of `operator new` ("illegal 'operator'
 declaration"), and it is neither virtual nor layout-affecting, so
-`src/actors/ActorBase.cpp` defines it under its mangled name instead.
+`src/runtime/actor/ActorBase.cpp` defines it under its mangled name instead.
 
 ## 7. `dActor_c` field widths -- the `0x080..0x0ab` block
 
 `0x080..0x08b` and the `0x098..0x0ab` block were bare padding and `u8`
-placeholders in `dActor_c.h`, while `Player.h` -- describing the same bytes --
-named them and typed them `s32`. Player is right, and the evidence is outside
-Player: `BooCage::InitResources` and `daPiano_c::InitResources` write `-0x4000`
+placeholders in `dActor_c.h`, while `daPly_c.h` -- describing the same bytes --
+named them and typed them `s32`. daPly_c is right, and the evidence is outside
+daPly_c: `BooCage::InitResources` and `daPiano_c::InitResources` write `-0x4000`
 and `-0x2000` to `0x09c` and `-0x46000` / `-0x3c000` to `0x0a0`, which are fix12
-gravity and terminal velocity, not bytes. `Player::St_Walk_Main` passes `0x098`
+gravity and terminal velocity, not bytes. `daPly_c::St_Walk_Main` passes `0x098`
 as a 32-bit argument.
 
 These were deliberately left wrong for a long time: nothing compiled against
-`dActor_c`'s copies, so no gate could prove a change either way. Once `Player`
+`dActor_c`'s copies, so no gate could prove a change either way. Once `daPly_c`
 inherits them, 62 files using `mHorzSpeed` and 49 using `mVertSpeed` resolve
 through this header, and a wrong width fails immediately.
 
@@ -382,7 +388,7 @@ visible: `and #0xf` then `orr #0x10`, so the value is squeezed into a nibble and
 tagged. `delay` is `ldrh` -- u16 -- and is written to the popup's own `0x14c`;
 callers pass 0 or `0x15`.
 
-`GivePlayerCoins` takes `Player` BY REFERENCE and then tests it against null,
+`GivePlayerCoins` takes `daPly_c` BY REFERENCE and then tests it against null,
 which the ROM does plainly (`movs r5, r1` into the argument, then a conditional
 return). That is not a contradiction to resolve away: the mangled name says
 `R6Player`, and the null test is real, so the source has to say both. `count` is
@@ -415,15 +421,19 @@ is tracked separately.
 
 ## 18. The size assertions
 
-`typedef char dActor_c_size_must_be_0xd0[...]` and its `fBase_c` counterpart sit
+`typedef char dActor_c_size_must_be_0xd4[...]` and its `fBase_c` counterpart sit
 OUTSIDE the `__cplusplus` split on purpose, so the C and C++ spellings cannot
 drift apart.
 
-Read what they do and do not claim. `0xd0` is the size the header's own field list
-computes -- it is NOT independent ROM evidence that a `dActor_c` is `0xd0` bytes.
-What it buys is real all the same: the two spellings are held to each other, a
+`0xd4` has ROM support: `StarCamera_Spawn` allocates `0xd4` bytes and runs only
+`dActor_c`'s constructor on them, every actor subclass without fields of its own
+(`daCamTag_c`, `daChRoom_c`, ...) is `0xd4`, and every subclass has a word at
+`0xd0`, which `daPly_c::func_ov002_020d7030` writes through a plain `dActor_c *`
+when the player takes any actor into its mouth. That word is
+`dActor_c::mEatingPlayer`; it was once redeclared in each subclass (or left there
+as `pad_0d0`). The assertion also does work of its own: the two spellings are held to each other, a
 field retyped without shrinking the pad after it stops compiling, and
-`include/Player.h` becomes checkable -- a derived struct's fields start at its
+`include/daPly_c.h` becomes checkable -- a derived struct's fields start at its
 base's size, and `tools/check_header_offsets.py` will not guess that number.
 
 ## 19. `dActor_c::BeforeBehavior` -- flag bits, and a dead lever

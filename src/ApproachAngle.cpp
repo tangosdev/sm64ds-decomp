@@ -1,20 +1,24 @@
 //cpp
-/* Linear approach and angle step. .text 0x0203adec..0x0203b0e8.
- * mwccarm emits .text in reverse source order, so the definitions run
- * ROM-descending. DecIfAbove0_Byte ends at the left edge; AngleDiff
- * begins at the right edge. */
+/* Step an angle toward a target, and the linear approaches beside it.
+ * Definitions run high address first so reverse emission is ROM order.
+ *
+ * leftovers:
+ * - ApproachAngle calls __aeabi_idiv by hand and widens diff through
+ *   (long long). Measured on 2004/b56: with `/` the function changes size,
+ *   and with `/` plus natural short/int locals it is 31 of 56 words off,
+ *   all register colouring (the ROM keeps diff in r8 and reuses c's r4 for
+ *   maxStep). UpdateAngle's twin shape (`short diff`, then `diff / divisor`)
+ *   matches with plain `/`, so the call there is gone.
+ */
 
-#ifndef _MSC_VER
-/* The host smoke build has no divider. These two call __aeabi_idiv. */
 extern "C" int __aeabi_idiv(int a, int b);
 
-// @symbol ApproachAngle
 extern "C" int ApproachAngle(short *cur, short target, int divisor, int band, int maxStep)
 {
     int diff;
     short c;
     c = *cur;
-    diff = (int)(((long long)(short)(target - c)));
+    diff = (((long long)(short)(target - c)));
     if (c != target) {
         int step = (short)__aeabi_idiv(diff, divisor);
         if (step > maxStep || step < -maxStep) {
@@ -32,44 +36,37 @@ extern "C" int ApproachAngle(short *cur, short target, int divisor, int band, in
     return target - *cur;
 }
 
-// @symbol _Z11UpdateAngleRssis
 void UpdateAngle(short &angle, short target, int divisor, short maxStep) {
-    short step = (short)(__aeabi_idiv((short)(target - angle), divisor));
+    short diff = target - angle;
+    short step = diff / divisor;
     if (step > maxStep) {
-        angle = angle + maxStep;
-        return;
-    }
-    if (step < -maxStep) {
-        angle = angle - maxStep;
+        angle += maxStep;
+    } else if (step < -maxStep) {
+        angle -= maxStep;
     } else {
-        angle = angle + step;
+        angle += step;
     }
 }
-#endif
 
-// @symbol _Z15ApproachLinear2Riii
-int ApproachLinear2(int &ref, int target, int step)
-{
-    unsigned char *p = (unsigned char *)&ref;
+int ApproachLinear2(unsigned char &value, int target, int step) {
     int cur;
     int ip;
     if (step != 0) {
-        cur = *p;
+        cur = value;
         if (cur > target)
             step = (short)(-step);
         ip = (short)(cur + step);
         if (step * (ip - target) >= 0) {
-            *p = (unsigned char)target;
+            value = target;
             return 1;
         }
-        *p = (unsigned char)ip;
-    } else if (*p == target) {
+        value = ip;
+    } else if (value == target) {
         return 1;
     }
     return 0;
 }
 
-// @symbol _Z15ApproachLinear2Rsss
 int ApproachLinear2(short &x, short target, short step)
 {
     if (step != 0) {
@@ -85,7 +82,6 @@ int ApproachLinear2(short &x, short target, short step)
     return 0;
 }
 
-// @symbol _Z14ApproachLinearRiii
 int ApproachLinear(int &ref, int target, int step)
 {
     if (step != 0) {
@@ -102,14 +98,13 @@ int ApproachLinear(int &ref, int target, int step)
     return 0;
 }
 
-// @symbol _Z14ApproachLinearRsss
 bool ApproachLinear(short &x, short target, short step)
 {
     if (step != 0) {
-        short d = (short)(x - target);
+        short d = (x - target);
         if (d > 0) step = -step;
         x += step;
-        d = (short)(x - target);
+        d = (x - target);
         if (step * d >= 0) {
             x = target;
             return true;

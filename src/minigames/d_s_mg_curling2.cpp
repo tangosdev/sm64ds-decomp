@@ -1,0 +1,1608 @@
+//cpp
+/* Two-player curling. mPiece falls from the top of the screen and wraps
+ * once y passes 0xc8. mValue is the number SpawnValue drops between two
+ * stones when they collide.
+ *
+ * The whole class TU, .text 0x020e3854..0x020e6c28: 52 member functions
+ * in ROM order from the destructor to InitResources, then the registry
+ * factory dScMgCurling2_c_classInit. Behavior state machine: BeginRound
+ * seeds a round into Play, Play ticks the drag table and every live stone
+ * and hands off to NextThrow once all eleven rest, NextThrow either deals
+ * the next stone or goes to EndRound, and Idle is the terminal state. The
+ * stones themselves run a second machine -- StoneWait (armed, thrown when
+ * the dragged stylus reaches them), StoneSlide, StoneRest and StoneSteer
+ * -- dispatched through the same pointer-to-member table shape.
+ */
+
+// The drag controls are declared in dScMgCurling2_c.h; this consolidated
+// TU is their sole consumer.
+
+/* Required: ROM order. */
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum dScMgCurling2_c_AssetId {
+    ASSET_D_2D_MG_BG_JOKYU_CURLING1_MATO_NSC_BIN = 0x0041,
+    ASSET_D_2D_MG_BG_JOKYU_CURLING1_NSC_BIN = 0x0042,
+    ASSET_D_2D_MG_BG_JOKYU_CURLING2_NSC_BIN = 0x0043,
+    ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN = 0x0045,
+    ASSET_D_2D_MG_CURLING_NCG_BIN = 0x00c7,
+    ASSET_D_2D_MG_CURLING_NCL_BIN = 0x00c8
+};
+
+#pragma defer_codegen off
+
+#include "types.h"
+#include "nitro/hw/registers.h"
+#include "dScMgCurling2_c.h"
+#include "OamAttr.h"
+#include "SpawnInfo.h"
+#include "PlayerInput.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/gx/g2.h"
+#include "LevelRng.h"
+#include "math/CalcLib.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+
+/* The state handler shapes the pointer-to-member tables hold. */
+typedef void (dScMgCurling2_c::*PMF)(int);
+typedef void (dScMgCurling2_c::*PMF0)();
+typedef void (dScMgCurling2_c::*PMF1)(int);
+
+/* Everything this file calls or reads that no included header declares.
+ * Keep it above the first function. */
+extern "C" {
+
+extern int Mg_GetSubmittedScore(void);
+extern void Mg_SubmitScore(int self);
+extern int Mg_IsNewRecord(void);
+extern int Mg_GetTopRecord(void);
+extern void *Ov004_LoadFileByPath(const char *p);
+extern void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
+extern void Mg_SetTopScreenYOffset(int a);
+extern void Mg_SetSharedState(s32 state);
+extern void Mg_DrawTopLeftCounter(int self);
+extern void Mg_DrawTopRightCounter(int a, int b);
+extern void Mg_DrawNumber(int a, int b, int c, int d, int e, int f, int g);
+extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
+extern void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
+extern void func_02012718(int id, int v);
+struct OamAttr;
+struct Matrix2x2;
+extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+extern void RenderOamBothScreens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+extern int GetGameLanguage(void);
+extern void SetBg2Offset(int a, int b);
+extern void SetBg0Offset(int a, int b);
+extern void DecompressLZ16(const void *src, void *dst);
+extern void *LoadFile(int handle);
+extern void Deallocate(void *p);
+extern void Ov004_Deallocate(void *p);
+/* local extern: nitro/gx/gx_load.h leaves GX_LoadBG3Scr out until
+ * decl_common.h's non-const spelling of it goes. */
+extern void GX_LoadBG3Scr(void *a, u32 b, u32 c);
+
+extern u8 gMainScreenLayers;
+extern u8 gSubScreenLayers;
+extern unsigned char sCurling2StepXPicks[];
+extern unsigned char sCurling2StepXFastPicks[];
+extern int sCurling2StepModes[];
+extern int data_ov006_0212e504[];
+extern int data_ov006_0212e51c[];
+extern int sCurling2ScrollX[];
+extern int sCurling2ScrollY[];
+extern OamAttr *sCurlingBitSprites[];
+extern OamAttr **sCurling2CounterSprites[];
+extern OamAttr sCurling2CursorSprites[];
+extern char sCurling2BgJokyuNcgPath;
+
+/* The seven pointer-to-member state tables this file's functions dispatch
+ * through; their definitions are the tail of this file. */
+extern PMF0 sCurling2DragTable[];
+extern PMF sCurling2StepModeTable[];
+extern PMF sCurling2StepYTable[];
+extern PMF sCurling2StepXFastTable[];
+extern PMF1 sCurling2StoneTable[];
+extern PMF sCurling2StepXTable[];
+extern PMF0 sCurling2BehaviorTable[];
+
+} /* extern "C" */
+
+/* The stone sprites: the body, the body of the target stone, and the
+ * shadow drawn under each. */
+OamAttr sCurling2StoneSprite = {0x00f0, 0x81f0, 0x2000, 0x0000};
+OamAttr sCurling2TargetStoneSprite = {0x00f0, 0x81f0, 0x4000, 0x0000};
+OamAttr sCurling2StonesSprites = {0x04f0, 0x81f0, 0x3404, 0x0000};
+extern int func_020126e8(int a);
+extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, s16 h);
+extern void func_020126ac(int a0, int a1, int a2, int a3, int s0);
+
+namespace cstd {
+s16 atan2(s32, s32);
+s32 sqrt(u64 value);
+}
+namespace Sound {
+void PlayBank2_2D(unsigned int id);
+}
+
+/* One out-of-line definition; with codegen not deferred it emits D1, then
+ * D0, as in the ROM. The body is only the compiler-generated vtable store
+ * and base destructor call. */
+dScMgCurling2_c::~dScMgCurling2_c() {}
+
+/* Draw every live mValue. mode 1 and mode 2 pick the last argument. */
+void dScMgCurling2_c::DrawValues() {
+    int i;
+    for (i = 0; i < 60; i++) {
+        unsigned char mode = mValue[i].mode;
+        if (mode != 0) {
+            int x = mValue[i].x >> 0xc;
+            int y = mValue[i].y >> 0xc;
+            int value = mValue[i].value;
+            if (mode == 1) {
+                Mg_DrawNumber(x, y, value, -1, -1, 0, 0);
+            } else {
+                Mg_DrawNumber(x, y, value, -1, -1, 0, 0x32);
+            }
+        }
+    }
+}
+
+/* Age mValue one frame: count lifetime down, apply yInc and decay it
+ * by 0x40, and clear the entry when the lifetime expires. */
+void dScMgCurling2_c::AgeValues() {
+    int i;
+    for (i = 0; i < 60; i++) {
+        if (mValue[i].live != 0) {
+            if (mValue[i].lifetime != 0) {
+                mValue[i].lifetime -= 1;
+                mValue[i].y += mValue[i].yInc;
+                mValue[i].yInc -= 0x40;
+            } else {
+                mValue[i].live = 0;
+                mValue[i].mode = 0;
+            }
+        }
+    }
+}
+
+/* Take the first free mValue and place it midway between the two
+ * stones. The number is (n+1)*10 when either stone is a target stone and
+ * (n+1)*100 when neither is, where n is the combo counter, saturating at
+ * 0x17. */
+void dScMgCurling2_c::SpawnValue(int stone, int other) {
+    int i;
+    int sx;
+    int sy;
+
+    for (i = 0; i < 60; i++) {
+        if (mValue[i].live != 0)
+            continue;
+
+        sx = mStone[stone].x + mStone[other].x;
+        sy = mStone[stone].y + mStone[other].y;
+
+        mValue[i].live = 1;
+        mValue[i].mode = 1;
+        mValue[i].x = sx >> 1;
+        mValue[i].y = sy >> 1;
+        mValue[i].lifetime = 0x40;
+        mValue[i].xInc = 0;
+        mValue[i].yInc = 0;
+
+        /* The && and || arms really do compute the same value; collapsing them
+           into one `||` changes the code, so the ROM branched twice too. */
+        if (mStone[stone].target != 0 && mStone[other].target != 0) {
+            mValue[i].value = (combo + 1) * 10;
+        } else if (mStone[stone].target != 0 || mStone[other].target != 0) {
+            mValue[i].value = (combo + 1) * 10;
+        } else {
+            mValue[i].value = (combo + 1) * 100;
+            mValue[i].mode = 2;
+        }
+
+        combo++;
+        if (combo >= 0x17)
+            combo = 0x17;
+        Mg_SubmitScore(mValue[i].value + Mg_GetSubmittedScore());
+        return;
+    }
+}
+
+/* Clear every collision value. */
+void dScMgCurling2_c::ClearValues() {
+    int i;
+    for (i = 0; i < 60; i++) {
+        mValue[i].live = 0;
+        mValue[i].mode = 0;
+    }
+}
+
+/* Draw every piece whose drawEnable is set, as two stacked sprites
+ * from sCurlingBitSprites. */
+void dScMgCurling2_c::DrawPieces() {
+    int i;
+    for (i = 0; i < 50; i++) {
+        if (mPiece[i].drawEnable) {
+            int x = mPiece[i].x >> 0xc;
+            int y = mPiece[i].y >> 0xc;
+            Mg_RenderSubSpriteMtx(sCurlingBitSprites[mPiece[i].sprite0], x, y, 0);
+            DrawOamSprite(sCurlingBitSprites[mPiece[i].sprite1], x, y, 0);
+        }
+    }
+}
+
+/* countdown3, else ease yInc back toward 0x100, else clear yIndex. */
+void dScMgCurling2_c::StepYRampDown(int entry) {
+    if (mPiece[entry].countdown3 != 0) {
+        mPiece[entry].countdown3--;
+        if ((s16)mPiece[entry].countdown3 < 0)
+            mPiece[entry].countdown3 = 0;
+    } else if (mPiece[entry].yInc > 0x100) {
+        mPiece[entry].yInc -= 0x10;
+        if ((short)mPiece[entry].yInc < 0x100)
+            mPiece[entry].yInc = 0x100;
+    } else {
+        mPiece[entry].yIndex = 0;
+    }
+}
+
+/* Ramp yInc up toward yTarget, then run countdown3 down. When it
+ * expires, set yIndex to 2 and reseed the countdown. */
+void dScMgCurling2_c::StepYRampUp(int entry) {
+    if (mPiece[entry].yTarget > mPiece[entry].yInc) {
+        mPiece[entry].yInc += 0x10;
+        if (mPiece[entry].yTarget > mPiece[entry].yInc)
+            mPiece[entry].yInc = mPiece[entry].yTarget;
+    }
+    if (mPiece[entry].countdown3 != 0) {
+        mPiece[entry].countdown3--;
+        if ((s16)mPiece[entry].countdown3 < 0)
+            mPiece[entry].countdown3 = 0;
+    } else {
+        mPiece[entry].yIndex = 2;
+        mPiece[entry].countdown3 = (u8)(MG_RAND(32) + 32);
+    }
+}
+
+/* Zero yInc, pick a fresh yTarget and countdown3, set yIndex to 1. */
+void dScMgCurling2_c::StepYRestart(int entry) {
+    mPiece[entry].yInc = 0;
+    mPiece[entry].yTarget = (MG_RAND(16) << 4) + 0x300;
+    mPiece[entry].yIndex = 1;
+    mPiece[entry].countdown3 = (u8)(MG_RAND(32) + 32);
+}
+
+/* Step the piece, hold while countdown is set (the hold decrements
+ * countdown2, not countdown), then bleed xInc toward zero 8 a frame. */
+void dScMgCurling2_c::StepXSettle(int entry) {
+    mPiece[entry].x = mPiece[entry].x + mPiece[entry].xInc;
+    mPiece[entry].y = mPiece[entry].y + mPiece[entry].yInc;
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown2--;
+        if ((s16)mPiece[entry].countdown2 < 0)
+            mPiece[entry].countdown2 = 0;
+        return;
+    }
+    if (mPiece[entry].xInc > 0) {
+        mPiece[entry].xInc = mPiece[entry].xInc - 8;
+        if ((s16)mPiece[entry].xInc < 0)
+            mPiece[entry].xInc = 0;
+        return;
+    }
+    if (mPiece[entry].xInc < 0) {
+        mPiece[entry].xInc = mPiece[entry].xInc + 8;
+        if (mPiece[entry].xInc > 0)
+            mPiece[entry].xInc = 0;
+        return;
+    }
+    mPiece[entry].xIndex = 0;
+}
+
+/* Step the piece, hold for countdown, push xInc down to a -0x300
+ * floor (the store at the floor is +0x300), hold for countdown2, then
+ * hand xIndex to 3. */
+void dScMgCurling2_c::StepXPushNeg(int entry) {
+    mPiece[entry].x = mPiece[entry].x + mPiece[entry].xInc;
+    mPiece[entry].y = mPiece[entry].y + mPiece[entry].yInc;
+
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown--;
+        if ((s16)mPiece[entry].countdown < 0)
+            mPiece[entry].countdown = 0;
+        return;
+    }
+
+    if (mPiece[entry].xInc > -0x300) {
+        mPiece[entry].xInc -= 8;
+        if (mPiece[entry].xInc <= -0x300)
+            mPiece[entry].xInc = 0x300;
+    }
+
+    if (mPiece[entry].countdown2 != 0) {
+        mPiece[entry].countdown2--;
+        if ((s16)mPiece[entry].countdown2 < 0)
+            mPiece[entry].countdown2 = 0;
+        return;
+    }
+
+    mPiece[entry].xIndex = 3;
+    mPiece[entry].countdown2 = (u8)(MG_RAND(32) + 32);
+}
+
+/* The mirror of StepXPushNeg: same shape, x increment pushed the
+ * other way to a +0x300 ceiling. */
+void dScMgCurling2_c::StepXPushPos(int entry) {
+    mPiece[entry].x += mPiece[entry].xInc;
+    mPiece[entry].y += mPiece[entry].yInc;
+
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown--;
+        if ((s16)mPiece[entry].countdown < 0)
+            mPiece[entry].countdown = 0;
+        return;
+    }
+
+    if (mPiece[entry].xInc < 0x300) {
+        mPiece[entry].xInc += 8;
+        if (mPiece[entry].xInc >= 0x300)
+            mPiece[entry].xInc = 0x300;
+    }
+
+    if (mPiece[entry].countdown2 != 0) {
+        mPiece[entry].countdown2--;
+        if ((s16)mPiece[entry].countdown2 < 0)
+            mPiece[entry].countdown2 = 0;
+        return;
+    }
+
+    mPiece[entry].xIndex = 3;
+    mPiece[entry].countdown2 = (u8)(MG_RAND(32) + 32);
+}
+
+/* Hold for countdown, then zero xInc, pick xIndex from
+ * sCurling2StepXPicks and reseed both countdowns. */
+void dScMgCurling2_c::StepXPick(int entry) {
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown--;
+        if ((s16)mPiece[entry].countdown < 0)
+            mPiece[entry].countdown = 0;
+        return;
+    }
+    mPiece[entry].xInc = 0;
+    mPiece[entry].xIndex = sCurling2StepXPicks[MG_RAND(2)];
+    mPiece[entry].countdown = (u8)MG_RAND(16);
+    mPiece[entry].countdown2 = (u8)(MG_RAND(0x40) + 0x60);
+}
+
+/* Run one piece's xIndex callback, then its yIndex callback. */
+void dScMgCurling2_c::StepXAndY(int entry) {
+    unsigned char k0 = mPiece[entry].xIndex;
+    (this->*sCurling2StepXTable[k0])(entry);
+    unsigned char k1 = mPiece[entry].yIndex;
+    (this->*sCurling2StepYTable[k1])(entry);
+}
+
+/* Step the piece, then bleed xInc toward zero 0x20 a frame. */
+void dScMgCurling2_c::StepXSettleFast(int entry) {
+    mPiece[entry].x += mPiece[entry].xInc;
+    mPiece[entry].y += mPiece[entry].yInc;
+    if (mPiece[entry].xInc > 0) {
+        mPiece[entry].xInc -= 0x20;
+        if ((short)mPiece[entry].xInc < 0)
+            mPiece[entry].xInc = 0;
+    } else if (mPiece[entry].xInc < 0) {
+        mPiece[entry].xInc += 0x20;
+        if (mPiece[entry].xInc > 0)
+            mPiece[entry].xInc = 0;
+    } else {
+        mPiece[entry].xIndex = 0;
+    }
+}
+
+/* As StepXPushNeg, 0x20 a frame and a -0x400 floor. The store at the
+ * floor is +0x400, and xIndex goes to 3 with no new countdown. */
+void dScMgCurling2_c::StepXPushNegFast(int entry) {
+    mPiece[entry].x = mPiece[entry].x + mPiece[entry].xInc;
+    mPiece[entry].y = mPiece[entry].y + mPiece[entry].yInc;
+
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown--;
+        if ((s16)mPiece[entry].countdown < 0)
+            mPiece[entry].countdown = 0;
+        return;
+    }
+
+    if (mPiece[entry].xInc > -0x400) {
+        mPiece[entry].xInc -= 0x20;
+        if (mPiece[entry].xInc <= -0x400)
+            mPiece[entry].xInc = 0x400;
+    }
+
+    if (mPiece[entry].countdown2 != 0) {
+        mPiece[entry].countdown2--;
+        if ((s16)mPiece[entry].countdown2 < 0)
+            mPiece[entry].countdown2 = 0;
+        return;
+    }
+
+    mPiece[entry].xIndex = 3;
+}
+
+/* The mirror of StepXPushNegFast, x increment pushed to a +0x400
+ * ceiling. */
+void dScMgCurling2_c::StepXPushPosFast(int entry) {
+    mPiece[entry].x += mPiece[entry].xInc;
+    mPiece[entry].y += mPiece[entry].yInc;
+
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown--;
+        if ((s16)mPiece[entry].countdown < 0)
+            mPiece[entry].countdown = 0;
+        return;
+    }
+
+    if (mPiece[entry].xInc < 0x400) {
+        mPiece[entry].xInc += 0x20;
+        if (mPiece[entry].xInc >= 0x400)
+            mPiece[entry].xInc = 0x400;
+    }
+
+    if (mPiece[entry].countdown2 != 0) {
+        mPiece[entry].countdown2--;
+        if ((s16)mPiece[entry].countdown2 < 0)
+            mPiece[entry].countdown2 = 0;
+        return;
+    }
+
+    mPiece[entry].xIndex = 3;
+}
+
+/* Hold for countdown, then zero xInc, pick a fresh yInc and an xIndex
+ * from sCurling2StepXFastPicks, and reseed both countdowns. */
+void dScMgCurling2_c::StepXPickFast(int entry) {
+    if (mPiece[entry].countdown != 0) {
+        mPiece[entry].countdown--;
+        if ((s16)mPiece[entry].countdown < 0)
+            mPiece[entry].countdown = 0;
+        return;
+    }
+    mPiece[entry].xInc = 0;
+    mPiece[entry].yInc = (MG_RAND(32) << 4) + 0x600;
+    mPiece[entry].xIndex = sCurling2StepXFastPicks[MG_RAND(2)];
+    mPiece[entry].countdown = (u8)MG_RAND(16);
+    mPiece[entry].countdown2 = (u8)(MG_RAND(0x30) + 0x30);
+}
+
+/* Run one piece's sCurling2StepXFastTable callback, indexed by xIndex. */
+void dScMgCurling2_c::StepXOnly(int entry) {
+    unsigned char idx = mPiece[entry].xIndex;
+    (this->*sCurling2StepXFastTable[idx])(entry);
+}
+
+/* Pick modeIndex from sCurling2StepModes (1 on one roll in eight)
+ * and clear xIndex. */
+void dScMgCurling2_c::PickStepMode(int entry) {
+    unsigned roll = MG_RAND(8);
+    int pick = 0;
+    if (roll == 5)
+        pick = 1;
+    mPiece[entry].modeIndex = sCurling2StepModes[pick];
+    mPiece[entry].xIndex = 0;
+}
+
+/* Step every piece whose updateEnable is set, and wrap the ones whose
+ * y has passed 0xc8 back to a random x at y = -0x8000. */
+void dScMgCurling2_c::StepPieces() {
+    int i;
+    for (i = 0; i < 50; i++) {
+        if (mPiece[i].updateEnable != 0) {
+            unsigned char idx = mPiece[i].modeIndex;
+            (this->*sCurling2StepModeTable[idx])(i);
+            if ((mPiece[i].y >> 0xc) >= 0xc8) {
+                mPiece[i].x = MG_RAND(32) << 15;
+                mPiece[i].y = -0x8000;
+                mPiece[i].xIndex = 0;
+                mPiece[i].modeIndex = 0;
+                mPiece[i].yIndex = 0;
+            }
+        }
+    }
+}
+
+/* Clear every piece, then seed it: enabled, a random x, two sprite
+ * indices (the second is the first plus one to four, modulo five) and a
+ * y spread over the screen. The first x, the y at -0x8000 and the first
+ * countdown store are overwritten a few lines later; those dead stores
+ * are the ROM's. */
+void dScMgCurling2_c::SeedPieces() {
+    int i;
+    unsigned int v;
+
+    i = 0;
+    for (; i < 50; i++) {
+        mPiece[i].x = 0;
+        mPiece[i].y = 0;
+        mPiece[i].xInc = 0;
+        mPiece[i].yInc = 0;
+        mPiece[i].countdown = 0;
+        mPiece[i].countdown2 = 0;
+        mPiece[i].countdown3 = 0;
+        mPiece[i].updateEnable = 0;
+        mPiece[i].modeIndex = 0;
+        mPiece[i].xIndex = 0;
+        mPiece[i].yIndex = 0;
+        mPiece[i].drawEnable = 0;
+        mPiece[i].sprite0 = 0;
+        mPiece[i].sprite1 = 1;
+    }
+
+    i = 0;
+    for (; i < 50; i++) {
+        mPiece[i].x = MG_RAND(32) << 15;
+        mPiece[i].y = -0x8000;
+        mPiece[i].updateEnable = 1;
+        mPiece[i].drawEnable = 1;
+        mPiece[i].modeIndex = 0;
+        mPiece[i].xIndex = 0;
+
+        mPiece[i].sprite0 = MG_RAND(5);
+
+        v = mPiece[i].sprite0 + MG_RAND(4) + 1;
+        v = v & 0xff;
+        if (v >= 5)
+            v = (v - 5) & 0xff;
+        mPiece[i].sprite1 = v;
+
+        mPiece[i].countdown = (((i & 7) << 6) + MG_RAND(0x30));
+
+        mPiece[i].x = MG_RAND(32) << 15;
+
+        mPiece[i].y = ((MG_RAND(0x1a) << 3) - 8) << 0xc;
+        mPiece[i].countdown = 0;
+    }
+}
+
+/* Draw the five score marks whose drawn flag is set, each with its
+ * value as the caption. */
+void dScMgCurling2_c::DrawMarks() {
+    int i;
+
+    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6);
+    for (i = 0; i < 5; i++) {
+        if (mMark[i].drawn)
+            Mg_DrawBigNumber(mMark[i].x >> 12, mMark[i].y >> 12, mMark[i].value, -1, -1, 0, 0);
+    }
+}
+
+/* Age the five score marks: run the countdown down
+ * and, on the frame it reaches zero, set the flag that DrawMarks draws on and
+ * play sound 0x1bc. */
+void dScMgCurling2_c::AgeMarks() {
+    int i;
+
+    for (i = 0; i < 5; i++) {
+        if (mMark[i].enable == 0)
+            continue;
+        if (mMark[i].countdown == 0)
+            continue;
+        mMark[i].countdown--;
+        if (mMark[i].countdown != 0)
+            continue;
+        mMark[i].drawn = 1;
+        Sound::PlayBank2_2D(0x1bc);
+    }
+}
+
+/* Draw the drag cursor at the mDragX/mDragY drag point,
+ * offset up and left, while the mCursorVisible flag is set. */
+void dScMgCurling2_c::DrawCursor() {
+    if (mCursorVisible == 0)
+        return;
+
+    int x = mDragX;
+    int y = mDragY;
+    Mg_RenderSpriteBoth(sCurling2CursorSprites, (x >> 12) - 32, (y >> 12) - 8, -1, 0);
+}
+
+/* Stylus drag update. Runs while the player drags a stone before the throw. With no touch in
+ * the current input record it just drops the drag flags. Otherwise it moves
+ * the drag point to the stylus plus the grab offset, clamps it to the rink,
+ * and bails out (restoring the old point) when the stylus moved a unit or
+ * less. The vertical direction-change tracker (mSwingState, mLastSwingDeltaY,
+ * mSwingReferenceY) plays the scrape sound on the first move and flips phases on
+ * reversals; the throw angle (mThrowAngle) is atan2 of the move with the
+ * horizontal halved, snapped to straight up inside [0x4000,0x8000] and to
+ * zero below, then averaged with the previous frame; the throw power
+ * (mThrowSpeed) follows the move length times 9 with a 0xc000 cap, rising
+ * instantly and decaying by half. Finally the grab offset is recomputed
+ * from the new point and a fresh read of the input index.
+ *
+ * As in the twin Aim_Swing in dScMgCurling_c, dx is halved in place
+ * before atan2 (spelled `dx >> 1` at both uses, the two shifts merge into
+ * one, which the ROM does not do), and the touch records are read through
+ * a `u8 *` cast, which keeps both stylus byte loads above the first store
+ * as the ROM has them. */
+void dScMgCurling2_c::DragUpdate() {
+    u8 idx;
+    int dx;
+    int oldx;
+    int oldy;
+    int diff;
+    u16 oldAng;
+    int mag;
+
+    idx = gActivePlayerSlot;
+    if (gTouchInfo[idx].held != 0) {
+        int dy2;
+        int dy;
+        u8 bx = gTouchInfo[idx].x;
+        u8 by = gTouchInfo[idx].y;
+
+        oldx = mDragX;
+        oldy = mDragY;
+        mDragX = (bx << 12) + mGrabOffsetX;
+        mDragY = mGrabOffsetY + (by << 12);
+        if (mDragY <= 0x94000)
+            mDragY = 0x94000;
+        if (mDragX <= 0x20000)
+            mDragX = 0x20000;
+        if (mDragX >= 0xe0000)
+            mDragX = 0xe0000;
+        if (mDragY >= 0xb8000)
+            mDragY = 0xb8000;
+        dx = (mDragX - oldx) >> 12;
+        dy = (mDragY - oldy) >> 12;
+        dy2 = dy * dy;
+        if (cstd::sqrt((dx * dx + dy2)) <= 1) {
+            mDragX = oldx;
+            mDragY = oldy;
+            return;
+        }
+        diff = (mDragY - mSwingReferenceY) >> 12;
+        if (mSwingState == 0) {
+            func_02012718(0x1d6, mDragX);
+            mSwingState = 2;
+            mLastSwingDeltaY = (mDragY - mSwingReferenceY) >> 12;
+            mSwingReferenceY = mDragY;
+        } else if (mSwingState == 1) {
+            if (mLastSwingDeltaY * diff > 0) {
+                if (diff < 0)
+                    diff = -diff;
+                if (diff >= 0xa)
+                    mSwingState = 0;
+            } else {
+                mLastSwingDeltaY = diff;
+                mSwingReferenceY = mDragY;
+            }
+        } else {
+            if (mLastSwingDeltaY * diff < 0)
+                mSwingState = 1;
+            mLastSwingDeltaY = (mDragY - mSwingReferenceY) >> 12;
+            mSwingReferenceY = mDragY;
+        }
+        oldAng = mThrowAngle;
+        dx >>= 1;
+        mThrowAngle = cstd::atan2(dy, dx);
+        {
+            u16 a = mThrowAngle;
+
+            if (a <= 0x8000 && a >= 0x4000) {
+                mThrowAngle = 0x8000;
+            } else if (a <= 0x4000) {
+                mThrowAngle = 0;
+            }
+        }
+        mThrowAngle = (mThrowAngle + oldAng) >> 1;
+        mag = cstd::sqrt((dx * dx + dy2)) * 9;
+        mag = (mag << 12) >> 4;
+        if (mag >= 0xc000)
+            mag = 0xc000;
+        if (mag > mThrowSpeed)
+            mThrowSpeed = mag;
+        if (mThrowSpeed > mag)
+            mThrowSpeed -= (mThrowSpeed - mag) >> 1;
+        {
+            int j = gActivePlayerSlot;
+            int ay = (mDragY >> 12) - gTouchInfo[j].y;
+            int ax = (mDragX >> 12) - gTouchInfo[j].x;
+
+            mGrabOffsetX = ax << 12;
+            mGrabOffsetY = ay << 12;
+        }
+        return;
+    }
+    mDragState = 0;
+    mCursorVisible = 1;
+}
+
+/* Begin a drag: latch the grab offset and the first angle. Entry 0 of
+ * sCurling2DragTable; DragUpdate is entry 1. */
+void dScMgCurling2_c::DragBegin() {
+    int idx;
+    int flag = 0;
+    int x;
+    int y;
+
+    idx = gActivePlayerSlot;
+    if (gTouchInfo[idx].held != 0) {
+        if (gTouchInfo[idx].edge != 0)
+            flag = 1;
+    }
+    if (flag == 0)
+        return;
+
+    x = (mDragX >> 0xc) - gTouchInfo[idx].x;
+    y = (mDragY >> 0xc) - gTouchInfo[idx].y;
+
+    mGrabOffsetX = x << 0xc;
+    mGrabOffsetY = y << 0xc;
+    mDragState = 1;
+    mThrowAngle = 0xc000;
+
+    if (sndCooldown == 0) {
+        func_02012718(0x1d2, mDragX);
+        sndCooldown = 6;
+    }
+
+    unk_55a0 = 0;
+    unk_55a4 = 0;
+    mGrabX = mDragX + mGrabOffsetX;
+    mSwingReferenceY = mDragY + mGrabOffsetY;
+    mLastSwingDeltaY = 0xff;
+    mSwingState = 0;
+}
+
+/* Draw the counter at the bottom of the screen: a fixed
+ * sprite, a language-dependent label out of sCurling2CounterSprites, and 5 minus
+ * the thrown count, floored at zero. */
+void dScMgCurling2_c::DrawCounter() {
+    int left;
+    if (mCounterVisible == 0)
+        return;
+    left = 5 - thrown;
+    if (left < 0)
+        left = 0;
+    Mg_RenderSubSpriteMtx(&sCurling2StoneSprite, 0xd0, 0xb4, 0);
+    Mg_RenderSubSpriteMtx(sCurling2CounterSprites[GetGameLanguage()][1], 0xe8, 0xb4, 0);
+    Mg_DrawBigNumber(0xf8, 0xb4, left, 0, 0, 0, 0);
+}
+
+/* Draw each live, visible stone on both screens: the body
+ * sprite, picked by the stone's target flag, and a shadow eight pixels down. */
+void dScMgCurling2_c::DrawStones() {
+    int x, y;
+    int i;
+
+    for (i = 0; i < STONE_NUM; i++) {
+        OamAttr *tex;
+        if (mStone[i].active == 0)
+            continue;
+        if (mStone[i].visible == 0)
+            continue;
+        x = mStone[i].x >> 12;
+        y = mStone[i].y >> 12;
+        if (mStone[i].target != 0)
+            tex = &sCurling2TargetStoneSprite;
+        else
+            tex = &sCurling2StoneSprite;
+        RenderOamBothScreens(tex, x, y, -1, 1, 0);
+        RenderOamBothScreens(&sCurling2StonesSprites, x, y + 8, -1, 2, 0);
+    }
+}
+
+/* Stone separation. The two-player rink's twin of SeparateStones in
+ * dScMgCurling_c: eleven stones at a 0x30 stride instead of five at 0x2c,
+ * and after the bump sound the pushed pair gets a SpawnValue. Keep separate temporaries
+ * for the rotated offsets and the inner scan's locals declared in the loop body; both
+ * shapes are needed, as in the Curling version. */
+void dScMgCurling2_c::SeparateStones(int stoneIndex) {
+    int hitIndex;
+    int nextIndex;
+    int dx;
+    int dy;
+    int distance;
+    u16 contactAngle;
+
+    for (hitIndex = 0; hitIndex < STONE_NUM; hitIndex++) {
+        if (mStone[hitIndex].active == 0)
+            continue;
+        if (stoneIndex == hitIndex)
+            continue;
+        dx = (mStone[hitIndex].x - mStone[stoneIndex].x) >> 12;
+        dy = (mStone[hitIndex].y - mStone[stoneIndex].y) >> 12;
+        distance = cstd::sqrt((dx * dx + dy * dy));
+        contactAngle = cstd::atan2(dy, dx);
+        if (distance > 0x18)
+            continue;
+        {
+            int contactCos;
+            int contactSin;
+            int separationX;
+            int separationY;
+
+            contactCos = FX_CosIdx(contactAngle >> 4);
+            separationX = FX_MUL(contactCos, 0x1a);
+            mStone[hitIndex].x = mStone[stoneIndex].x + (separationX << 12);
+            contactSin = FX_SinIdx(contactAngle >> 4);
+            separationY = FX_MUL(contactSin, 0x1a);
+            mStone[hitIndex].y = mStone[stoneIndex].y + (separationY << 12);
+            for (nextIndex = 0; nextIndex < STONE_NUM; nextIndex++) {
+                int dx2;
+                int dy2;
+                int nextDistance;
+                u16 nextContactAngle;
+
+                if (mStone[nextIndex].active == 0)
+                    continue;
+                if (hitIndex == nextIndex)
+                    continue;
+                dx2 = (mStone[nextIndex].x - mStone[hitIndex].x) >> 12;
+                dy2 = (mStone[nextIndex].y - mStone[hitIndex].y) >> 12;
+                nextDistance = cstd::sqrt((dx2 * dx2 + dy2 * dy2));
+                nextContactAngle = cstd::atan2(dy2, dx2);
+                if (nextDistance > 0x18)
+                    continue;
+                {
+                    int nextContactCos;
+                    int nextContactSin;
+                    int nextSeparationX;
+                    int nextSeparationY;
+
+                    nextContactCos = FX_CosIdx(nextContactAngle >> 4);
+                    nextSeparationX = FX_MUL(nextContactCos, 0x1a);
+                    mStone[nextIndex].x = mStone[hitIndex].x + (nextSeparationX << 12);
+                    nextContactSin = FX_SinIdx(nextContactAngle >> 4);
+                    nextSeparationY = FX_MUL(nextContactSin, 0x1a);
+                    mStone[nextIndex].y = mStone[hitIndex].y + (nextSeparationY << 12);
+                    func_02012718(0xe8, mStone[stoneIndex].x);
+                    SpawnValue(stoneIndex, hitIndex);
+                    return;
+                }
+            }
+            return;
+        }
+    }
+}
+
+/* Stone collision: find the first active stone within 0x18, excluding
+ * waiting and dragged stones. Both velocities are rotated into the contact
+ * frame, the normal components swapped, and the results become each stone's
+ * new angle and speed. The moving stone is set back 0x1b000 along the contact
+ * line and clamped to the rink, adjusting the hit stone when needed. Then the bump sound and a
+ * SpawnValue for the pair. StoneSlide calls it directly and StoneRest
+ * through a veneer. Coined, after dScMgCurling_c::ResolveStoneCollision.
+ *
+ * Two spellings are codegen levers, not style: the contact angle's cosine
+ * and sine get explicit long long copies, cast where they are made. Without
+ * the cast the sine's sign word is hoisted above the hit stone's table reads.
+ * The hit stone's normal velocity is computed before the contact table words
+ * are read, keeping both loads below that chain. The shared relative-angle
+ * and sine/cosine temporaries, pointers to fields written after a call,
+ * and hitAngle reference are
+ * described in notes/mwccarm-codegen.md 6cz. The two relative-angle pairs
+ * index FX_SinCosTable_ by hand: through FX_CosIdx/FX_SinIdx, with or
+ * without the shared index local, the function grows to 0x580.
+ * Kept (#821 r82): FX_MUL for all four wide products -> 30 words off (the sine
+ * sign word schedules early); FX_MUL for the cosine product alone -> 4 words
+ * (r4/fp swap); FX_MUL(normal, sin) operand order -> 0x52c of 0x560. */
+void dScMgCurling2_c::ResolveStoneCollision(int stoneIndex) {
+    long long wideContactSin;
+    long long wideContactCos;
+    int hitIndex;
+    int dx;
+    int dy;
+
+    for (hitIndex = 0; hitIndex < STONE_NUM; hitIndex++) {
+        if (mStone[hitIndex].active == 0)
+            continue;
+        if (stoneIndex == hitIndex)
+            continue;
+        if (mStone[hitIndex].state == 0)
+            continue;
+        if (mStone[hitIndex].state == 3)
+            continue;
+        dy = mStone[hitIndex].y;
+        dx = mStone[hitIndex].x - mStone[stoneIndex].x;
+        dy -= mStone[stoneIndex].y;
+        if ((cstd::sqrt(((long long)dx * dx + (long long)dy * dy)) >> 12) >= 0x18)
+            continue;
+        {
+            int hitVelocityX;
+            int hitVelocityY;
+            u16 contactAngle;
+            u16 relativeAngle;
+            int relativeAngleIndex;
+            int relativeCos;
+            int relativeSin;
+            int contactSin;
+            int contactCos;
+            int movingNormal;
+            int movingTangent;
+            int hitNormal;
+            int hitTangent;
+            int pixelY;
+            int xi;
+            int *pHitX;
+            int *pX;
+            int *pHitY;
+
+            dx = mStone[hitIndex].x - mStone[stoneIndex].x;
+            dy = mStone[hitIndex].y - mStone[stoneIndex].y;
+            pHitX = &mStone[hitIndex].x;
+            pX = &mStone[stoneIndex].x;
+            pHitY = &mStone[hitIndex].y;
+            contactAngle = cstd::atan2(dy, dx);
+            u16 &hitAngle = mStone[hitIndex].angle;
+            relativeAngle = mStone[stoneIndex].angle - contactAngle;
+            relativeAngleIndex = (relativeAngle >> 4) * 2;
+            relativeCos = FX_SinCosTable_[relativeAngleIndex + 1];
+            relativeSin = FX_SinCosTable_[relativeAngleIndex];
+            movingNormal = FX_MUL(relativeCos, mStone[stoneIndex].speed);
+            movingTangent = FX_MUL(relativeSin, mStone[stoneIndex].speed);
+            relativeAngle = mStone[hitIndex].angle - contactAngle;
+            relativeAngleIndex = (relativeAngle >> 4) * 2;
+            relativeCos = FX_SinCosTable_[relativeAngleIndex + 1];
+            relativeSin = FX_SinCosTable_[relativeAngleIndex];
+            hitNormal = FX_MUL(relativeCos, mStone[hitIndex].speed);
+            contactSin = FX_SinIdx(contactAngle >> 4);
+            contactCos = FX_CosIdx(contactAngle >> 4);
+            hitTangent = FX_MUL(relativeSin, mStone[hitIndex].speed);
+            /* Reuse dy/dx for the moving stone's resulting x/y velocity. */
+            wideContactCos = (long long)contactCos;
+            dy = (int)((wideContactCos * hitNormal + 0x800) >> 12) -
+                 FX_MUL(contactSin, movingTangent);
+            wideContactSin = (long long)contactSin;
+            dx = (int)((wideContactSin * hitNormal + 0x800) >> 12) +
+                 FX_MUL(contactCos, movingTangent);
+            hitVelocityX = FX_MUL(contactCos, movingNormal) - FX_MUL(contactSin, hitTangent);
+            hitVelocityY = (int)((wideContactSin * movingNormal + 0x800) >> 12) +
+                           FX_MUL(contactCos, hitTangent);
+            mStone[stoneIndex].angle = cstd::atan2(dx, dy);
+            mStone[stoneIndex].speed = cstd ::sqrt(((long long)dy * dy + (long long)dx * dx));
+            mStone[stoneIndex].x = mStone[hitIndex].x - FX_MUL(contactCos, 0x1b000);
+            mStone[stoneIndex].y =
+                mStone[hitIndex].y - (int)((wideContactSin * 0x1b000 + 0x800) >> 12);
+            xi = mStone[stoneIndex].x >> 12;
+            pixelY = mStone[stoneIndex].y >> 12;
+            if (xi - 0xc < 0) {
+                xi = mStone[stoneIndex].x - 0xc000;
+                *pHitX += xi;
+                mStone[stoneIndex].x = 0xc000;
+            }
+            if (xi + 0xc > 0x100) {
+                *pHitX += mStone[stoneIndex].x - 0xf4000;
+                mStone[stoneIndex].x = 0xf4000;
+            }
+            if (pixelY - 0xc < -0xe0) {
+                mStone[stoneIndex].y = -0xd4000;
+                *pHitY = mStone[stoneIndex].y + 0x18000;
+            }
+            hitAngle = cstd::atan2(hitVelocityY, hitVelocityX);
+            mStone[hitIndex].speed = cstd::sqrt(
+                ((long long)hitVelocityX * hitVelocityX + (long long)hitVelocityY * hitVelocityY));
+            mStone[stoneIndex].state = 1;
+            mStone[hitIndex].state = 1;
+            if (mStone[hitIndex].speed >= 0x3800) {
+                mStone[hitIndex].fast = 1;
+            } else {
+                mStone[hitIndex].fast = 0;
+            }
+            func_02012718(0xe8, *pX);
+            SpawnValue(stoneIndex, hitIndex);
+            return;
+        }
+    }
+}
+
+/* Spin-rate update for the stone sprite: -cos(heading) * speed, scaled. */
+void dScMgCurling2_c::StoneSpin(int stoneIndex) {
+    int cosHeading = FX_CosIdx(mStone[stoneIndex].angle >> 4);
+    int speed = mStone[stoneIndex].speed;
+    mStone[stoneIndex].spinVel = -FX_MUL(cosHeading, speed) >> 2;
+}
+
+/* Stone state 3: while the touch is down, the stone follows the stylus
+ * plus grabX/grabY (x clamped to the rink); once it lifts, the
+ * stone is armed again and, when the drag point is close, snaps above it. */
+void dScMgCurling2_c::StoneSteer(int stoneIndex) {
+    u8 playerSlot = gActivePlayerSlot;
+    if (gTouchInfo[playerSlot].held != 0) {
+        int grabX = mStone[stoneIndex].grabX;
+        mStone[stoneIndex].x = grabX + (gTouchInfo[playerSlot].x << 12);
+        int stoneXPixels = mStone[stoneIndex].x >> 12;
+        if (stoneXPixels < 0xe)
+            mStone[stoneIndex].x = 0xe000;
+        if (stoneXPixels > 0xf2)
+            mStone[stoneIndex].x = 0xf2000;
+        int stoneX = mStone[stoneIndex].x >> 12;
+        int grabXPixels = stoneX - gTouchInfo[playerSlot].x;
+        int stoneY = mStone[stoneIndex].y >> 12;
+        int grabYPixels = stoneY - gTouchInfo[playerSlot].y;
+        mStone[stoneIndex].grabX = grabXPixels << 12;
+        mStone[stoneIndex].grabY = grabYPixels << 12;
+    } else {
+        mStone[stoneIndex].state = 0;
+        int dx = (mDragX - mStone[stoneIndex].x) >> 12;
+        int stoneY = mStone[stoneIndex].y;
+        int dy = (mDragY - stoneY) >> 12;
+        if (dx < -0x2e)
+            return;
+        if (dx > 0x2e)
+            return;
+        if (dy < -0x14)
+            return;
+        if (dy > 0x14)
+            return;
+        mDragY = stoneY + 0x15000;
+    }
+}
+
+/* Stone state 2: run the shared collision step. */
+void dScMgCurling2_c::StoneRest(int i) {
+    ResolveStoneCollision(i);
+}
+
+/* Stone state 1: integrate by speed at the heading, bounce off the rink
+ * walls (the bounce flips the heading and plays 0x1d4), decay speed to a
+ * stop, run the collision step and the spin update, then feed the rolling
+ * sound from speed and position. */
+void dScMgCurling2_c::StoneSlide(int stoneIndex) {
+    int zi;
+    int x;
+    int z;
+    int xi;
+    int v;
+    int p;
+    int w;
+    int *pd;
+    int cosAngle;
+    int sinAngle;
+
+    cosAngle = FX_CosIdx(mStone[stoneIndex].angle >> 4);
+    mStone[stoneIndex].x += FX_MUL(cosAngle, mStone[stoneIndex].speed);
+    sinAngle = FX_SinIdx(mStone[stoneIndex].angle >> 4);
+    mStone[stoneIndex].y += FX_MUL(sinAngle, mStone[stoneIndex].speed);
+    mStone[stoneIndex].spinAngle += mStone[stoneIndex].spinVel;
+
+    x = mStone[stoneIndex].x;
+    z = mStone[stoneIndex].y;
+    xi = x >> 12;
+    zi = z >> 12;
+
+    if (xi + 0xc >= 0x100) {
+        mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
+        mStone[stoneIndex].x = 0xf4000;
+        func_02012718(0x1d4, mStone[stoneIndex].x);
+    } else if (xi - 0xc < 0) {
+        mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
+        mStone[stoneIndex].x = 0xc000;
+        func_02012718(0x1d4, mStone[stoneIndex].x);
+    }
+
+    if (zi + 0xc > 0xc0) {
+        mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
+        mStone[stoneIndex].y = 0xb4000;
+        func_02012718(0x1d4, mStone[stoneIndex].x);
+    } else if (zi - 0xc < -0xe0) {
+        mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
+        mStone[stoneIndex].y = -0xd4000;
+        func_02012718(0x1d4, mStone[stoneIndex].x);
+    }
+
+    zi = mStone[stoneIndex].speed;
+    v = zi >> 9;
+    if (v <= 0x1c)
+        v = 0x1c;
+
+    mStone[stoneIndex].speed -= v;
+    pd = &mStone[stoneIndex].speed;
+    if (mStone[stoneIndex].speed <= 0) {
+        mStone[stoneIndex].speed = 0;
+        mStone[stoneIndex].state = 2;
+    }
+
+    ResolveStoneCollision(stoneIndex);
+    StoneSpin(stoneIndex);
+
+    v = *pd;
+    w = -0xfa - ((0xc0 - (v >> 8)) * -0xfa) / 0xc0;
+    p = v >> 7;
+    if (p >= 0x7f)
+        p = 0x7f;
+    mStone[stoneIndex].snd = func_02012468(mStone[stoneIndex].snd, 2, 0xe7, 7, p, w,
+                                           func_020126e8(mStone[stoneIndex].x), 0);
+}
+
+/* Stone state 0: armed, waiting. While a drag is on (mDragState == 1) and
+ * the drag point overlaps the stone, throw it at the latched angle and
+ * power (clamped to the legal cone), mark it fast when the power is high,
+ * then re-arm the spawn slot and separate it from any stone it landed on. */
+void dScMgCurling2_c::StoneWait(int idx) {
+    if (mDragState != 1)
+        return;
+
+    int v = (mDragX - mStone[idx].x) >> 12;
+    int w = (mDragY - mStone[idx].y) >> 12;
+    if (v < -0x2e)
+        return;
+    if (v > 0x2e)
+        return;
+    if (w < -0x14)
+        return;
+    if (w > 0x14)
+        return;
+
+    mStone[idx].state = 1;
+    mStone[idx].angle = mThrowAngle;
+    mStone[idx].speed = mThrowSpeed;
+
+    if (mThrowAngle < 0x9800u || mThrowAngle > 0xe800u) {
+        if (mThrowAngle >= 0x4000u && mThrowAngle <= 0x9800u) {
+            mThrowAngle = 0x9800;
+        } else {
+            mThrowAngle = 0xe800;
+        }
+        mStone[idx].angle = mThrowAngle;
+    }
+
+    if (mThrowSpeed >= 0x3800) {
+        mStone[idx].fast = 1;
+    } else {
+        mStone[idx].fast = 0;
+    }
+
+    spawning = 1;
+    mSpawnTimer = 0;
+    combo = 0;
+    unk_55c0 = 0;
+    unk_55c1 = 0;
+    SeparateStones(idx);
+
+    int vol = 0x7f;
+    if (mStone[idx].fast == 0)
+        vol = 0x3f;
+    func_020126ac(0x1d3, 5, vol, 0, func_020126e8(mStone[idx].x));
+}
+
+/* Queue and deal the next stone: while spawning is set and the timer has
+ * run out, activate stone[thrown] at the top of the rink, seed the house
+ * stones on the first deal (the later deals play 0x1d7), then re-arm the
+ * drag point and the draw flags. */
+void dScMgCurling2_c::NextStone() {
+    if (spawning == 0)
+        return;
+    if (mSpawnTimer != 0) {
+        mSpawnTimer--;
+        if ((s16)mSpawnTimer <= 0) {
+            mSpawnTimer = 0;
+        }
+        return;
+    }
+    spawning = 0;
+    {
+        int n = thrown;
+        if (n >= 5)
+            return;
+        mStone[n].active = 1;
+        mStone[n].visible = 1;
+        mStone[n].x = 0x80000;
+        mStone[n].y = 0x80000;
+        mStone[n].timer = 0;
+        mStone[n].fast = 0;
+        mStone[n].state = 0;
+        mStone[n].target = 0;
+        mStone[n].unk2c = 0;
+        if (thrown == 0) {
+            SeedStones();
+        } else {
+            Sound::PlayBank2_2D(0x1d7);
+        }
+        thrown += 1;
+        mDragX = 0x80000;
+        mDragY = 0xb0000;
+        mDragState = 0;
+        mCursorVisible = 1;
+        ClearStoneFlags();
+    }
+}
+
+/* Place the six house stones (mStone[5]..mStone[10]) at their fixed
+ * positions, already at rest. */
+void dScMgCurling2_c::SeedStones() {
+    int i;
+    for (i = 0; i < 6; i++) {
+        mStone[i + 5].active = 1;
+        mStone[i + 5].visible = 1;
+        mStone[i + 5].x = data_ov006_0212e504[i] << 0xc;
+        mStone[i + 5].y = (-(data_ov006_0212e51c[i] + 0x20)) << 0xc;
+        mStone[i + 5].state = 2;
+        mStone[i + 5].speed = 0;
+        mStone[i + 5].target = 1;
+    }
+}
+
+/* Clear the +0x2c flag on every stone. */
+void dScMgCurling2_c::ClearStoneFlags() {
+    int i;
+    for (i = 0; i < STONE_NUM; i++) {
+        mStone[i].unk2c = 0;
+    }
+}
+
+/* Behavior state 4: terminal. */
+void dScMgCurling2_c::Idle() {}
+
+/* Behavior state 3: the last stone has settled. Wait out the state timer,
+ * clear the round flags, hide the stones, drop the prompt, hand the scene
+ * to Mg_SetSharedState and park in state 4. */
+void dScMgCurling2_c::EndRound() {
+    int i;
+    if (mStateTimer != 0) {
+        mStateTimer -= 1;
+        if ((s16)mStateTimer <= 0)
+            mStateTimer = 0;
+        return;
+    }
+
+    if (Mg_IsNewRecord() != 0) {
+        gameOver = 0;
+        mState = 4;
+        Mg_SetSharedState(MG_STATE_RESULTS);
+    } else {
+        mState = 4;
+        Mg_SetSharedState(MG_STATE_RESULTS);
+    }
+    mPromptEnabled = 0;
+    mCursorVisible = 0;
+    for (i = 0; i < STONE_NUM; i++) {
+        mStone[i].visible = 0;
+    }
+    mCounterVisible = 0;
+}
+
+/* Behavior state 2, reached once every stone rests. Age the score marks,
+ * then either go back to Play after dealing the next stone or -- with all
+ * five thrown -- set gameOver, sound the horn and advance to EndRound. */
+void dScMgCurling2_c::NextThrow() {
+    int i;
+    AgeMarks();
+    if (mStateTimer != 0) {
+        mStateTimer -= 1;
+        if ((s16)mStateTimer <= 0)
+            mStateTimer = 0;
+        return;
+    }
+    mState = 1;
+    if (thrown >= 5) {
+        mState = 3;
+        mStateTimer = 64;
+        gameOver = 1;
+        Sound::PlayBank2_2D(0x1d8);
+    }
+    for (i = 0; i < 5; i++) {
+        mMark[i].x = 0;
+        mMark[i].y = 0;
+        mMark[i].value = 0;
+        mMark[i].countdown = 0;
+        mMark[i].drawn = 0;
+        mMark[i].enable = 0;
+    }
+    NextStone();
+}
+
+/* Behavior state 1: one frame of play. Enable the prompt on the first
+ * pass, tick the sound throttle, run the drag-state handler, then step
+ * every live stone through its own state handler (prev position latched
+ * first, hit timer ticked). When all eleven are at rest, hand off to
+ * NextThrow with the usual 0x40 delay. */
+void dScMgCurling2_c::Play() {
+    if (mStateTimer != 0) {
+        mStateTimer--;
+        return;
+    }
+    if (mPromptBlinkCount == 0) {
+        mPromptEnabled = 1;
+        mPromptBlinkCount = 1;
+        mPromptBlinkTimer = 0;
+    }
+    if (sndCooldown != 0)
+        sndCooldown--;
+    (this->*sCurling2DragTable[mDragState])();
+
+    {
+        int count = 0;
+        int i = 0;
+        for (; i < STONE_NUM; i++) {
+            if (mStone[i].active != 0) {
+                mStone[i].prevX = mStone[i].x;
+                mStone[i].prevY = mStone[i].y;
+                if (mStone[i].timer != 0)
+                    mStone[i].timer--;
+                (this->*sCurling2StoneTable[mStone[i].state])(i);
+                if (mStone[i].state != 2)
+                    count++;
+            }
+        }
+        if (count != 0)
+            return;
+    }
+    mState = 2;
+    mStateTimer = 64;
+}
+
+/* Behavior state 0: (re)start a round -- full game reset, arm the spawn
+ * slot, deal the first stone, then play. */
+void dScMgCurling2_c::BeginRound() {
+    ResetGame();
+    spawning = 1;
+    mSpawnTimer = 0;
+    mCounterVisible = 1;
+    NextStone();
+    mState = 1;
+}
+
+/* Pick the rink's scroll mode: 0xff in scrollIdx forces mode 0, otherwise
+ * a random mode different from the current one. Apply the mode's BG2/BG0
+ * offsets and set the BG0 flag in gMainScreenLayers unless the mode is 0. */
+void dScMgCurling2_c::Scroll() {
+    int idx;
+
+    if (scrollIdx == 0xff) {
+        scrollIdx = 0;
+    } else {
+        idx = MG_RAND(4);
+        if (scrollIdx == idx) {
+            idx += MG_RAND(3) + 1;
+            if (idx >= 4)
+                idx -= 4;
+        }
+        scrollIdx = idx;
+    }
+
+    bg2x = sCurling2ScrollX[scrollIdx * 2];
+    bg2y = sCurling2ScrollY[scrollIdx * 2];
+    bg0x = sCurling2ScrollX[scrollIdx * 2 + 1];
+    bg0y = sCurling2ScrollY[scrollIdx * 2 + 1];
+
+    SetBg2Offset(0x80 - bg2x, 0x80 - bg2y);
+
+    if (scrollIdx == 0) {
+        gMainScreenLayers &= ~DISPLAY_LAYER_BG0;
+        return;
+    }
+    SetBg0Offset(0x80 - bg0x, 0x80 - bg0y);
+    gMainScreenLayers |= DISPLAY_LAYER_BG0;
+}
+
+/* Mark the scroll mode unset so Scroll repicks it. */
+void dScMgCurling2_c::ResetScroll() {
+    scrollIdx = 0xff;
+}
+
+/* Clear the stones, the score marks and every game variable back to a
+ * fresh round, then clear the collision values. */
+void dScMgCurling2_c::ResetGame() {
+    int i;
+    for (i = 0; i < STONE_NUM; i++) {
+        mStone[i].x = 0;
+        mStone[i].y = 0;
+        mStone[i].speed = 0;
+        mStone[i].prevX = 0;
+        mStone[i].prevY = 0;
+        mStone[i].snd = 0;
+        mStone[i].spinVel = 0;
+        mStone[i].spinAngle = 0;
+        mStone[i].angle = 0;
+        mStone[i].state = 0;
+        mStone[i].active = 0;
+        mStone[i].visible = 0;
+    }
+
+    for (i = 0; i < 5; i++) {
+        mMark[i].x = 0;
+        mMark[i].y = 0;
+        mMark[i].value = 0;
+        mMark[i].countdown = 0;
+        mMark[i].enable = 0;
+        mMark[i].drawn = 0;
+    }
+
+    mSpawnTimer = 0;
+    thrown = 0;
+    mDragX = 0;
+    mDragY = 0;
+    mGrabOffsetX = 0;
+    mGrabOffsetY = 0;
+    mThrowSpeed = 0;
+    mThrowAngle = 0;
+    mDragState = 0;
+    mCursorVisible = 0;
+    spawning = 0;
+    gameOver = 0;
+    mStateTimer = 0;
+    unk_55b0 = 0;
+    sndCooldown = 0;
+    Mg_SubmitScore(0);
+    ClearValues();
+}
+
+/* Slot 18. Yoshi ate the puck: restart the round and re-arm the screen
+ * blend and the frame counter. */
+void dScMgCurling2_c::StartRound(int /* arg */) {
+    mState = 0;
+    ResetGame();
+    Scroll();
+    G2_SetBlendAlpha(0, 0xd, 2, 0x10);
+    G2S_SetBlendAlpha(0, 4, 2, 0x10);
+    mTopRecord = Mg_GetTopRecord();
+}
+
+/* Slot 9. Per-frame draw: score marks, the throws counter, stones,
+ * collision values, pieces and the drag cursor. */
+s32 dScMgCurling2_c::Render() {
+    Mg_DrawTopLeftCounter(Mg_GetTopRecord());
+    DrawMarks();
+    DrawCounter();
+    DrawStones();
+    DrawValues();
+    DrawPieces();
+    DrawCursor();
+    return 1;
+}
+
+/* Slot 6. One state-handler call through sCurling2BehaviorTable, then the
+ * falling pieces and the collision values. */
+s32 dScMgCurling2_c::Behavior() {
+    (this->*sCurling2BehaviorTable[mState])();
+    StepPieces();
+    AgeValues();
+    return 1;
+}
+
+/* Slot 0. Load the rink and stone graphics for both engines, decompress
+ * the board layouts, set up the blends, then reset into the first round
+ * with a 0x40 state delay. */
+s32 dScMgCurling2_c::InitResources() {
+    char *r6 = (char *)Ov004_LoadFileByPath(&sCurling2BgJokyuNcgPath);
+    void *f;
+    void *c7;
+    void *c8;
+    volatile u16 bg2Fill;
+    volatile u16 bg0Fill;
+
+    if (r6 == 0)
+        return 0;
+
+    gMainScreenLayers |= DISPLAY_LAYER_BG3;
+    G2_SetBG3Priority(2);
+    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
+                         GX_BG_CHARBASE_0x20000);
+    DecompressLZ16(r6, G2_GetBG3CharPtr());
+
+    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
+    GX_LoadBGPltt(f, 0x60, 0x1a0);
+    Deallocate(f);
+
+    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING1_NSC_BIN);
+    GX_LoadBG3Scr(f, 0, 0x800);
+    Deallocate(f);
+
+    gMainScreenLayers |= DISPLAY_LAYER_BG2;
+    G2_SetBG2Priority(2);
+    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
+                         GX_BG_CHARBASE_0x20000);
+
+    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING1_MATO_NSC_BIN);
+    {
+        char *b = (char *)G2_GetBG2ScrPtr();
+        bg2Fill = 0x4300;
+        MI_CpuFill16(b, bg2Fill, 0x1000);
+    }
+    GX_LoadBG2Scr(f, 0, 0x800);
+
+    G2_SetBG0Priority(2);
+    G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
+                     GX_BG_CHARBASE_0x20000, GX_BG_EXTPLTT_01);
+    {
+        char *b = (char *)G2_GetBG0ScrPtr();
+        bg0Fill = 0x4300;
+        MI_CpuFill16(b, bg0Fill, 0x1000);
+    }
+    GX_LoadBG0Scr(f, 0, 0x800);
+    Deallocate(f);
+
+    c7 = LoadFile(ASSET_D_2D_MG_CURLING_NCG_BIN);
+    c8 = LoadFile(ASSET_D_2D_MG_CURLING_NCL_BIN);
+    DecompressLZ16(c7, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(c8, 0, 0x100);
+
+    gSubScreenLayers |= 4;
+    G2S_SetBG2Priority(2);
+    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
+                          GX_BG_CHARBASE_0x14000);
+    DecompressLZ16(r6, G2S_GetBG2CharPtr());
+
+    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
+    GXS_LoadBGPltt(f, 0x60, 0x1a0);
+    Deallocate(f);
+
+    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING2_NSC_BIN);
+    GXS_LoadBG2Scr(f, 0, 0x800);
+    Deallocate(f);
+
+    Ov004_Deallocate(r6);
+
+    DecompressLZ16(c7, G2S_GetOBJCharPtr());
+    GXS_LoadOBJPltt(c8, 0, 0x100);
+    Deallocate(c7);
+    Deallocate(c8);
+
+    ResetGame();
+    ResetScroll();
+    Scroll();
+    spawning = 1;
+    mSpawnTimer = 0;
+    mCounterVisible = 1;
+    NextStone();
+    SeedPieces();
+    mState = 1;
+    Mg_SetTopScreenYOffset(0x20);
+    mStateTimer = 64;
+    mRunDuringFade = 1;
+    G2_SetBlendAlpha(0, 0xd, 2, 0x10);
+    G2S_SetBlendAlpha(0, 4, 2, 0x10);
+    mTopRecord = Mg_GetTopRecord();
+    return 1;
+}
+
+/* Reconstructed source-style name: SM64DS proves the dScMgCurling2_c RTTI
+ * identity, MG_CURLING_J registry ID, base-profile/factory relationship,
+ * allocation size, and vtable identity; later EAD lineage supplies the
+ * classInit spelling prior. Exact original SM64DS spelling is not preserved.
+ * Historical project alias: func_ov006_020e6bf4. */
+void *dScMgCurling2_c_classInit() {
+    return new dScMgCurling2_c;
+}
+
+BaseSpawnInfo<void> g_profile_MG_CURLING_J = {dScMgCurling2_c_classInit, 375, 375};
+
+/* The seven state tables. Each &dScMgCurling2_c::X is its own {function,
+ * adjustment} constant in .data, which the static initializer copies in. */
+PMF0 sCurling2BehaviorTable[5] = {
+    &dScMgCurling2_c::BeginRound, &dScMgCurling2_c::Play, &dScMgCurling2_c::NextThrow,
+    &dScMgCurling2_c::EndRound,   &dScMgCurling2_c::Idle,
+};
+PMF1 sCurling2StoneTable[4] = {
+    &dScMgCurling2_c::StoneWait,
+    &dScMgCurling2_c::StoneSlide,
+    &dScMgCurling2_c::StoneRest,
+    &dScMgCurling2_c::StoneSteer,
+};
+PMF0 sCurling2DragTable[2] = {
+    &dScMgCurling2_c::DragBegin,
+    &dScMgCurling2_c::DragUpdate,
+};
+PMF sCurling2StepModeTable[3] = {
+    &dScMgCurling2_c::PickStepMode,
+    &dScMgCurling2_c::StepXOnly,
+    &dScMgCurling2_c::StepXAndY,
+};
+PMF sCurling2StepXFastTable[4] = {
+    &dScMgCurling2_c::StepXPickFast,
+    &dScMgCurling2_c::StepXPushPosFast,
+    &dScMgCurling2_c::StepXPushNegFast,
+    &dScMgCurling2_c::StepXSettleFast,
+};
+PMF sCurling2StepXTable[4] = {
+    &dScMgCurling2_c::StepXPick,
+    &dScMgCurling2_c::StepXPushPos,
+    &dScMgCurling2_c::StepXPushNeg,
+    &dScMgCurling2_c::StepXSettle,
+};
+PMF sCurling2StepYTable[3] = {
+    &dScMgCurling2_c::StepYRestart,
+    &dScMgCurling2_c::StepYRampUp,
+    &dScMgCurling2_c::StepYRampDown,
+};

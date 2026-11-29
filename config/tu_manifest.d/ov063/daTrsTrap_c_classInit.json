@@ -3,15 +3,10 @@
   "boundary_evidence": [
     "contiguous linker run: 0x0211d270..0x0211d3a0, 6 function(s) -- the whole tools/tu_map.py unit: the collision-callback pair func_ov063_0211d270 / func_ov063_0211d28c, then the four factories. Below it the method TU (entry ov063/daTrsTrap_c) ends with InitResources at 0x0211d270; above it daObjTh_Fall_Block_c opens at 0x0211d3a0.",
     "The callback pair is daTrsTrap_c's: InitResources stores func_ov063_0211d28c as mMovingMeshCollider's callback word (via func_020393c4), 0211d28c forwards its second and third arguments to 0211d270, and 0211d270 writes daTrsTrap_c::mStandingActor (0x124) when the colliding actor's actorID is 0xbf. Nothing places it in another TU.",
-    "All four factory bodies are the same construction sequence (operator new(852), dActor_c C2, vtable store, Model C1, dBgW_KcMbg C1) differing only in branch offsets, which is what proves four spawn profiles of the one ROM-_ZTS class daTrsTrap_c."
+    "All four factory bodies are the same construction sequence (operator new(852), dActor_c C2, vtable store, dExtSimpleModel_c C1, dBgW_KcMbg C1) differing only in branch offsets, which is what proves four spawn profiles of the one ROM-_ZTS class daTrsTrap_c."
   ],
   "bss": [],
   "compiler_only_output": [
-    {
-      "disposition": "deadstrip",
-      "reason": "mwccarm emits Matrix4x3's vague-linkage D1 while lowering the synthesized ctor from `return new daTrsTrap_c()` over the Matrix4x3 member at 0x324 (same shape as ov070/daKpFr_c); no configured ROM symbol of that name exists in any module and no surviving reference reaches it",
-      "symbol": "_ZN9Matrix4x3D1Ev"
-    },
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
@@ -28,42 +23,42 @@
       "legacy_source": "src/unnamed/ov063/func_ov063_0211d270.cpp",
       "ordinal": 0,
       "size": "0x0000001c",
-      "symbol": "func_ov063_0211d270"
+      "symbol": "_ZN11daTrsTrap_c18LatchStandingActorEP8dActor_c"
     },
     {
       "address": "0x0211d28c",
       "legacy_source": "src/unnamed/ov063/func_ov063_0211d28c.c",
       "ordinal": 1,
       "size": "0x00000014",
-      "symbol": "func_ov063_0211d28c"
+      "symbol": "_ZN11daTrsTrap_c15OnMeshClsnTouchEP4dBgWP8dActor_cS3_"
     },
     {
       "address": "0x0211d2a0",
       "legacy_source": "src/game/actors/daTrsTrap_c/d_a_trs_trap_teresapit.c",
       "ordinal": 2,
       "size": "0x00000040",
-      "symbol": "daTrsTrap_c_classInit_TERESAPIT"
+      "symbol": "_Z31daTrsTrap_c_classInit_TERESAPITv"
     },
     {
       "address": "0x0211d2e0",
       "legacy_source": "src/game/actors/daTrsTrap_c/d_a_trs_trap_merrygoround.c",
       "ordinal": 3,
       "size": "0x00000040",
-      "symbol": "daTrsTrap_c_classInit_MERRYGOROUND"
+      "symbol": "_Z34daTrsTrap_c_classInit_MERRYGOROUNDv"
     },
     {
       "address": "0x0211d320",
       "legacy_source": "src/game/actors/daTrsTrap_c/d_a_trs_trap_bookshelf.c",
       "ordinal": 4,
       "size": "0x00000040",
-      "symbol": "daTrsTrap_c_classInit_BOOKSHELF"
+      "symbol": "_Z31daTrsTrap_c_classInit_BOOKSHELFv"
     },
     {
       "address": "0x0211d360",
       "legacy_source": "src/game/actors/daTrsTrap_c/d_a_trs_trap_kaidan.c",
       "ordinal": 5,
       "size": "0x00000040",
-      "symbol": "daTrsTrap_c_classInit_KAIDAN"
+      "symbol": "_Z28daTrsTrap_c_classInit_KAIDANv"
     }
   ],
   "id": "ov063/daTrsTrap_c_classInit",
@@ -72,7 +67,7 @@
     "Six-function unit 0x0211d270..0x0211d3a0 in reverse source order (no defer_codegen pragma): the mesh-collision callback pair, then the four factories as `return new daTrsTrap_c()` each. The synthesized ctor reproduces the ROM sequence (operator new, dActor_c C2, vtable store, member C1s) exactly."
   ],
   "production_mode": "text-only",
-  "promoted_source": "src/game/actors/daTrsTrap_c/d_a_trs_trap_classinits.cpp",
+  "promoted_source": "src/game/actors/d_a_trs_trap_classinits.cpp",
   "sections": [
     {
       "end": "0x0211d3a0",
@@ -80,7 +75,7 @@
       "start": "0x0211d270"
     }
   ],
-  "source": "src/game/actors/daTrsTrap_c/d_a_trs_trap_classinits.cpp",
+  "source": "src/game/actors/d_a_trs_trap_classinits.cpp",
   "status": "promoted",
   "verification": {
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
@@ -99,16 +94,13 @@
     "object": "build/tu/ov063-daTrsTrap_c_classInit/d_a_trs_trap_classinits.o (gitignored)",
     "compilerOnlyOutput": {
       "requested": [
-        "_ZN9Matrix4x3D1Ev",
         "_ZN7Vector3D1Ev"
       ],
       "deadstripped": [
-        "_ZN7Vector3D1Ev",
-        "_ZN9Matrix4x3D1Ev"
+        "_ZN7Vector3D1Ev"
       ],
       "droppedSections": [
-        10,
-        11
+        10
       ],
       "data": [],
       "dataExternalized": []

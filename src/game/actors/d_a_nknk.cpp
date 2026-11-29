@@ -11,23 +11,25 @@
  */
 
 // leftovers:
-// - Particle::System::New / SetSelfDestructFlag, ModelAnim::SetAnim,
-//   dCcAc_c::Init, dBgCh_Actr::Init, dActor_c::ReflectAngle /
-//   DropShadowRadHeight / IsTooFarAwayFromPlayer,
-//   dEnemyBase_c::KillByInvincibleChar, Player::Bounce / Hurt and
-//   Particle::RunningSlidingDustAt stay mangled. Each passes Fix12<int>
-//   by value (notes/mwccarm-codegen.md 6az), or the header declaration
-//   does not mangle to the ROM symbol. func_0201267c is the bank-3
-//   Sound::Play wrapper.
-// - GetFloorResult is still called through its local extern (the wall
-//   lookup uses the dBgCh_Actr method). Deleting that prototype shifts the
-//   static initializer's @NNN temps, which the intact-object manifest pins
-//   by name, by one (code bytes otherwise identical).
-// - Vec3 / V3 below are local three-int aggregates. inline_fn() returns
-//   MATRIX_SCRATCH_PAPER; deleting its definition shifts the same @NNN
-//   temps by three (code bytes otherwise identical).
-// Inline definitions in Koopa.h, emitted here by the two factories:
+// - func_0201267c is the bank-3 Sound::Play wrapper.
+// Inline definitions in Koopa.h, emitted here by the two factories.
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_a_nknk_AssetId {
+    ASSET_NOKONOKO_BMD = 0x03ba,
+    ASSET_NOKONOKO_DIVE_BCA = 0x03bb,
+    ASSET_NOKONOKO_DIVE_ED_BCA = 0x03bc,
+    ASSET_NOKONOKO_DIVE_ST_BCA = 0x03bd,
+    ASSET_NOKONOKO_RED_BMD = 0x03c0,
+    ASSET_NOKONOKO_RUN_BCA = 0x03c1,
+    ASSET_NOKONOKO_WAIT1_BCA = 0x03c2,
+    ASSET_NOKONOKO_WAIT2_BCA = 0x03c3,
+    ASSET_NOKONOKO_WALK_BCA = 0x03c4,
+    ASSET_NOKONOKO_WALK_ED_BCA = 0x03c5,
+    ASSET_NOKONOKO_WALK_ST_BCA = 0x03c6
+};
+
 #include "Koopa.h"
+#include "ParticleIds.h"
 #include "common.h"
 #include "types.h"
 #include "dActor_c.h"
@@ -35,117 +37,60 @@
 #include "dExtFrameCtrl_c.h"
 #include "decl_dBgCh_Actr.h"
 #include "decl_common.h"
-#include "decl_Model.h"
 #include "decl_Enemy.h"
 #include "SharedFilePtr.h"
-#include "Player.h"
+#include "daPly_c.h"
 #include "decl_ActorBase.h"
-#include "decl_ModelAnim.h"
 #include "decl_dCcAc_c.h"
 #include "decl_ShadowModel.h"
 #include "Particle__System.h"
+#include "Particle__Manager.h"
 #include "dBgPi.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "Sound.h"
+#include "math/Approach.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+#include "LevelRng.h"
 
-int ApproachLinear(int &value, int target, int step);
-bool ApproachLinear(short &value, short target, short step);
+/* File-scope resource handles: the two models and the nine animation
+ * handles. The code reaches them through the data_ov062_0211ced8/cee0/cee8
+ * pointer tables. The model and animation initialization paths both store
+ * a u16 file ID at +0, a byte reference count at +2, and a loaded-file
+ * pointer at +4. */
 
-/* File-scope resource handles: the ctor/dtor are the ROM's SharedFilePtr
- * veneer pairs (func_02017acc / func_02017ab4 for the two models,
- * SharedFilePtr::Construct / SharedFilePtr_Destruct_Anim for the nine
- * animation handles), spelled through declared-only subclasses so the
- * static initializer names the real entry points. The code reaches them
- * through the data_ov062_0211ced8/cee0/cee8 pointer tables. */
-struct NknkModelFilePtr : SharedFilePtr {
-    u32 words[2];
-    NknkModelFilePtr(u32 fileID);
-    ~NknkModelFilePtr();
-};
-struct NknkAnimationFileHandle : SharedFilePtr {
-    u32 words[2];
-    NknkAnimationFileHandle(u32 fileID);
-    ~NknkAnimationFileHandle();
-};
+extern AnimFile *const data_ov062_0211cee8[9];
+extern const int data_ov062_0211cf0c[9];
 
-/* shadow typedef 'Vec3' */
-typedef struct { s32 x, y, z; } Vec3;
+extern SharedFilePtr *const data_ov062_0211ced8[2];
+extern SharedFilePtr *const data_ov062_0211cee0[2];
+extern ModelFile gShellGreenModelFile;
+extern ModelFile gShellRedModelFile;
 
-struct V3 { int x, y, z; };
+int SurfaceInfo_TestFlag0x20(int *p); /* CLPS bit 0x20: water */
 
-extern "C" {
-extern int _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(u32 uniqueID, u32 effectID, s32 x, s32 y, s32 z, const void *dir, void *callback);
-extern void _ZN8Particle19SetSelfDestructFlagEj(u32 id);
-extern void func_0201267c(unsigned int id, const Vector3 *pos);
-extern s16 data_02082214[];         /* SINE_TABLE: sin, cos pairs */
-extern NknkAnimationFileHandle *data_ov062_0211cee8[];
-extern int data_ov062_0211cf0c[];
-/* The called scalar definition takes u16 startFrame. The unused ModelAnim
- * member declaration takes Fix12<int>/u32; its measured form grew this helper. */
-extern void _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(ModelAnim *anim, BCA_File *file, int flags, int speed, u16 startFrame);
-extern int Vec3_Dist(void* a, void* b);
-/* Reconstructed receiver/attacker/nullable collision interface; the original
- * source prototype is not uniquely recoverable from the register traffic. */
-extern void func_ov002_020aea30(void* self, void* attacker, dBgCh_Actr* collision);
-extern void _ZN6Player6BounceE5Fix12IiE(void* p, int f);
-extern int _ZN6Player4HurtERK7Vector3j5Fix12IiEjjj(Player* p, void* v, u32 a, int f, u8 b, u8 c, u8 d);
-extern "C" void _ZN8Particle20RunningSlidingDustAtE5Fix12IiES1_S1_(int a, int b, int c);
-extern int RandomIntInternal(int *seed);
-extern int data_0209e650;
-extern short Vec3_HorzAngle(const Vector3* a, const Vector3* b);
-extern s16 _ZN8dActor_c12ReflectAngleE5Fix12IiES1_s(void *self, int a, int b, s16 ang);
-extern int _ZN8dActor_c22IsTooFarAwayFromPlayerE5Fix12IiE(void *self, int d);
-
-extern SharedFilePtr* data_ov062_0211ced8[2];
-extern SharedFilePtr* data_ov062_0211cee0[2];
-
-extern void _ZN7dCcAc_c4InitEP8dActor_c5Fix12IiES3_jj(void* self, dActor_c* a, int r, int h, unsigned int e, unsigned int g);
-extern void _ZN10dBgCh_Actr4InitEP8dActor_c5Fix12IiES3_P10Vector3_16S5_(void* self, dActor_c* a, int r, int h, Vector3_16* p, int q);
-extern void LoadBlueCoinModel(void* c);
-extern void UnloadBlueCoinModel(void *c);
-
-extern void Vec3_Asr(struct Vec3 *d, struct Vec3 *s, int sh);
-extern void Matrix4x3_FromTranslation(struct Matrix4x3 *m, int x, int y, int z);
-extern void Matrix4x3_ApplyInPlaceToRotationY(struct Matrix4x3 *m, short angY);
-extern void _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(void *thiz, void *sm, struct Matrix4x3 *m, int radHeight, int a, u8 b);
-extern struct Matrix4x3 data_020a0e68; /* MATRIX_SCRATCH_PAPER */
-inline struct Matrix4x3 *inline_fn()
-{
-  return &data_020a0e68;
-}
-
-extern void *_ZNK10dBgCh_Actr14GetFloorResultEv(struct dBgCh_Actr *self);
-extern int SurfaceInfo_TestFlag0x20(int *p); /* CLPS bit 0x20: water */
-}
-
-// @symbol daNknk_c_classInit_NOKONOKO
-extern "C" {
 daNknk_c *daNknk_c_classInit_NOKONOKO()
 {
     return new daNknk_c;
 }
-}
 
-// @symbol daNknk_c_classInit_NOKONOKO_S
-extern "C" {
 daNknk_c *daNknk_c_classInit_NOKONOKO_S()
 {
     return new daNknk_c;
 }
-}
 
-// @symbol _ZN8daNknk_c13OnYoshiTryEatEv
 s32 daNknk_c::OnYoshiTryEat() {
   if(mModelIndex==0) return 6;
   return 5;
 }
 
-// @symbol _ZN8daNknk_c13OnTurnIntoEggER6Player
 /* daNknk_c::OnTurnIntoEgg -- vtable slot 19, verified against ov062 relocs.txt:
  * _ZTV8daNknk_c (0x0211dab4) + 0x4c -> 0x02119628, exactly this placeholder's
  * former address (former name func_ov062_02119628).
  */
-void daNknk_c::OnTurnIntoEgg(Player &player)
-{
-    if (unk_108 == 3) {
+void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
+    if (mCoinType == 3) {
         if (OnYoshiTryEat() == 6 && !player.IsCollectingCap()) {
             player.RegisterEggCoinCount(0, 0, 1);
         } else {
@@ -155,7 +100,6 @@ void daNknk_c::OnTurnIntoEgg(Player &player)
     KillAndTrackInDeathTable();
 }
 
-// @symbol _ZN8daNknk_c16OnAimedAtWithEggEv
 /* daNknk_c::OnAimedAtWithEgg - named from vtable slot identity */
 s32 daNknk_c::OnAimedAtWithEgg() {
     unsigned short v = actorID;
@@ -165,7 +109,6 @@ s32 daNknk_c::OnAimedAtWithEgg() {
     return r;
 }
 
-// @symbol _ZN8daNknk_c13InitResourcesEv
 int daNknk_c::InitResources()
 {
     int i;
@@ -180,8 +123,8 @@ int daNknk_c::InitResources()
     for (i = 0; i < 9; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov062_0211cee8[i]);
 
-    f = (BMD_File*)Model::LoadFile(*data_ov062_0211ced8[mModelIndex]);
-    if (mModelAnim.SetFile(f, 1, -1) == 0)
+    f = dExtSimpleModel_c::LoadFile(*data_ov062_0211ced8[mModelIndex]);
+    if (mAnmModel.SetFile(f, 1, -1) == 0)
         return 0;
 
     if (mShadowModel.InitCylinder() == 0)
@@ -192,9 +135,9 @@ int daNknk_c::InitResources()
     {
         mKoopaVariant = 2;
         mAnimSpeed = 0x2000;
-        mScaleX = 0x599;
-        mScaleY = 0x599;
-        mScaleZ = 0x599;
+        mScale.x = 0x599;
+        mScale.y = 0x599;
+        mScale.z = 0x599;
         r = 0x1e000;
         h = 0x32000;
     }
@@ -202,131 +145,125 @@ int daNknk_c::InitResources()
     {
         mKoopaVariant = 0;
         mAnimSpeed = 0x1000;
-        mScaleX = 0xa66;
-        mScaleY = 0xa66;
-        mScaleZ = 0xa66;
+        mScale.x = 0xa66;
+        mScale.y = 0xa66;
+        mScale.z = 0xa66;
         r = 0x3c000;
         h = 0x64000;
-        Model::LoadFile(*data_ov062_0211cee0[mModelIndex]);
+        dExtSimpleModel_c::LoadFile(*data_ov062_0211cee0[mModelIndex]);
     }
 
-    _ZN7dCcAc_c4InitEP8dActor_c5Fix12IiES3_jj(&mdCc_c, this, r, h, 0x200000, 0xb6efe0);
+    mdCc_c.Init(this, r, h, 0x200000, 0xb6efe0);
 
     mStateTimer = 0;
     mWalkState = 0;
     mState = 1;
-    func_ov062_02117994(0);
+    SetAnimByIndex(0);
 
     mCliffState = 0;
     mInvincibleTimer = 0;
-    mHomePosX = mPosX;
-    mHomePosY = mPosY;
-    mHomePosZ = mPosZ;
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
-    _ZN10dBgCh_Actr4InitEP8dActor_c5Fix12IiES3_P10Vector3_16S5_(&mWithMeshClsn, this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
 
     mWithMeshClsn.StartDetectingWater();
 
-    unk_108 = 3;
-    LoadBlueCoinModel(this);
+    mCoinType = 3;
+    LoadBlueCoinModel();
 
     return 1;
 }
 
-// @symbol _ZN8daNknk_c8BehaviorEv
 int daNknk_c::Behavior()
 {
     int state;
     int kind;
 
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mModelAnim, 3) != 0)
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3) != 0)
         return 1;
 
     MakeVanishLuigiWork(mdCc_c);
 
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
-        int *pb0 = (int *)&mFlags;
-        *pb0 = *pb0 & ~0x10000000;
+        mFlags = mFlags & ~0x10000000;
         if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0) {
             PoofDust();
-            func_ov062_021179e4();
+            SpawnBlueCoin();
             KillAndTrackInDeathTable();
         }
         if (mEatenByYoshi != 0)
-            func_ov062_02117570();
-        func_ov062_02118334();
+            KillOnWaterFloor();
+        UpdateModelMatrixAndShadow();
         mdCc_c.Clear();
-        if (mEatenByYoshi != 0 && unk_104 == 0)
+        if (mEatenByYoshi != 0 && mSpitOutTimer == 0)
             mdCc_c.Update();
         if (mKoopaVariant == 1)
             mState = 4;
         else
             mState = 1;
         if (mWithMeshClsn.IsOnGround() != 0) {
-            mSafePosX = mPosX;
-            mSafePosY = mPosY;
-            mSafePosZ = mPosZ;
+            mSafePos.x = mPos.x;
+            mSafePos.y = mPos.y;
+            mSafePos.z = mPos.z;
         }
         return 1;
     }
 
     if (mDeathState == 0) {
-        if (_ZN8dActor_c22IsTooFarAwayFromPlayerE5Fix12IiE(this, 0x5dc000) != 0)
+        if (IsTooFarAwayFromPlayer(0x5dc000) != 0)
             return 1;
 
         {
-            int *pb0 = (int *)&mFlags;
             if (mLandingDustTimer != 0)
                 mLandingDustTimer -= 1;
-            *pb0 = *pb0 | 0x10000000;
+            mFlags = mFlags | 0x10000000;
         }
-        func_ov062_02118258(0x3e8000);
+        UpdateClosestPlayer(0x3e8000);
 
         if (mState != 0)
-            mModelAnim.Advance();
+            mAnmModel.Advance();
 
         kind = mKoopaVariant;
         state = mState;
         switch (kind) {
         case 0:
         case 2:
-            func_ov062_02117acc();
+            UpdateStateWithShell();
             break;
         case 1:
-            func_ov062_02117a3c();
+            UpdateStateNoShell();
             break;
         }
 
         {
-            int ang = mPrevAngleY;
-            mAngleY = (s16)ang;
-            {
-                u16 *p100 = (u16 *)&mStateTimer;
-                *p100 = (u16)(*p100 + 1);
-            }
+            int ang = mPrevAngle.y;
+            mAngle.y = (s16)ang;
+            mStateTimer++;
         }
         if (state != mState || kind != mKoopaVariant) {
             mStateTimer = 0;
             mWalkState = 0;
         }
-        func_ov062_02117c98();
+        HandleCollision();
         UpdatePos(&mdCc_c);
 
         if (mDeathState == 0 && mState != 0) {
             if (IsGoingOffCliff(mWithMeshClsn, 0x32000, 0x3800, false, true, 0x32000) != 0) {
-                mPosX = mSafePosX;
-                mPosY = mSafePosY;
-                mPosZ = mSafePosZ;
+                mPos.x = mSafePos.x;
+                mPos.y = mSafePos.y;
+                mPos.z = mSafePos.z;
             } else {
-                mSafePosX = mPosX;
-                mSafePosY = mPosY;
-                mSafePosZ = mPosZ;
+                mSafePos.x = mPos.x;
+                mSafePos.y = mPos.y;
+                mSafePos.z = mPos.z;
             }
         }
 
         UpdateWMClsn(mWithMeshClsn, 0);
-        func_ov062_02117570();
+        KillOnWaterFloor();
         mdCc_c.Clear();
         if (mDeathState == 0) {
             if (mInvincibleTimer == 0) {
@@ -339,46 +276,39 @@ int daNknk_c::Behavior()
         UpdateDeath(mWithMeshClsn);
     }
 
-    func_ov062_02118334();
+    UpdateModelMatrixAndShadow();
     return 1;
 }
 
-// @symbol _ZN8daNknk_c6RenderEv
 int daNknk_c::Render()
 {
-  volatile struct V3 saved;
-  int b = (mFlags & 0x40000) != 0;
-  if (b) return 1;
-  if (mKoopaVariant == 1) {
-    mModelAnim.ShowMaterial(0, 1);
-    mModelAnim.HideMaterial(0, 2);
-  } else {
-    mModelAnim.HideMaterial(0, 1);
-    mModelAnim.ShowMaterial(0, 2);
-  }
-  saved.x = mScaleX;
-  saved.y = mScaleY;
-  saved.z = mScaleZ;
-  if (mDeathState == 1 && mKoopaVariant == 2) {
-    mScaleX = (int)(((long long)*(volatile int *)&mScaleX * 0x800 + 0x800) >> 12);
-    mScaleY = (int)(((long long)*(volatile int *)&mScaleY * 0x800 + 0x800) >> 12);
-    mScaleZ = (int)(((long long)*(volatile int *)&mScaleZ * 0x800 + 0x800) >> 12);
-  }
-  mModelAnim.Render((const Vector3*)&mScaleX);
-  mScaleX = saved.x;
-  mScaleY = saved.y;
-  mScaleZ = saved.z;
-  return 1;
+    int b = (mFlags & 0x40000) != 0;
+    if (b)
+        return 1;
+    if (mKoopaVariant == 1) {
+        mAnmModel.ShowMaterial(0, 1);
+        mAnmModel.HideMaterial(0, 2);
+    } else {
+        mAnmModel.HideMaterial(0, 1);
+        mAnmModel.ShowMaterial(0, 2);
+    }
+    Vector3 saved = mScale;
+    if (mDeathState == 1 && mKoopaVariant == 2) {
+        mScale.x = FX_MUL(mScale.x, 0x800);
+        mScale.y = FX_MUL(mScale.y, 0x800);
+        mScale.z = FX_MUL(mScale.z, 0x800);
+    }
+    mAnmModel.Render(&mScale);
+    mScale = saved;
+    return 1;
 }
 
-// @symbol _ZN8daNknk_c16OnPendingDestroyEv
 /* fBase_c slot 12. Empty in the ROM: four bytes, `bx lr`.
  */
 void daNknk_c::OnPendingDestroy()
 {
 }
 
-// @symbol _ZN8daNknk_c16CleanupResourcesEv
 int daNknk_c::CleanupResources()
 {
   int b = actorID == 0xcc; /* NOKONOKO_S has no second model */
@@ -391,134 +321,128 @@ int daNknk_c::CleanupResources()
   {
     data_ov062_0211cee8[i]->Release();
   }
-  UnloadBlueCoinModel(this);
+  UnloadBlueCoinModel();
   return 1;
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118de8Ev
-void daNknk_c::func_ov062_02118de8()
-{
+void daNknk_c::UpdateWait() {
     mHorzSpeed = 0;
     if (mAnimIndex == 2) {
-        if (mModelAnim.Finished() == 0) return;
-        func_ov062_02117994(4);
+        if (mAnmModel.Finished() == 0)
+            return;
+        SetAnimByIndex(4);
         return;
     }
-    if (mModelAnim.WillHitFrame((unsigned short)(mModelAnim.GetFrameCount() - 1)) != 0) {
-        u16 *hp = &mWalkState;
-        *hp = (u16)(*hp + 1);
+    if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) != 0) {
+        mWalkState++;
     } else {
-        func_ov062_02118058();
+        TryStartRun();
         return;
     }
-    func_ov062_02117994(0);
+    SetAnimByIndex(0);
     if (mKoopaVariant == 1)
         mState = 5;
     else
         mState = 2;
-    if (((unsigned int)RandomIntInternal(&data_0209e650) >> 16) & 0x8000) {
-        int r = ((unsigned int)RandomIntInternal(&data_0209e650) >> 16) & 0x1fff;
-        mTargetAngle = (s16)(mPrevAngleY - r);
+    if (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x8000) {
+        int r = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+        mTargetAngle = (s16)(mPrevAngle.y - r);
     } else {
-        int r = ((unsigned int)RandomIntInternal(&data_0209e650) >> 16) & 0x1fff;
-        mTargetAngle = (s16)(mPrevAngleY + r);
+        int r = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+        mTargetAngle = (s16)(mPrevAngle.y + r);
     }
-    func_ov062_02118058();
+    TryStartRun();
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118cdcEv
-void daNknk_c::func_ov062_02118cdc()
-{
+void daNknk_c::UpdateWalkWithShell() {
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngleY, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
     } else {
         if (mPlayerDist >= 0x61a8000) {
             mTargetAngle = mAimAngle;
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngleY, mTargetAngle, 0x200);
+        ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
     }
     if (mAnimIndex == 1) {
-        func_ov062_02117724(2, 8, 0x13, 0x19);
+        SpawnFootstepDust(2, 8, 0x13, 0x19);
     }
     switch (mWalkState) {
-    case 0: func_ov062_021181a0(); break;
-    case 1: func_ov062_0211811c(); break;
-    case 2: func_ov062_021180d4(); break;
+    case 0:
+        UpdateWalkStart();
+        break;
+    case 1:
+        UpdateWalk();
+        break;
+    case 2:
+        UpdateWalkEnd();
+        break;
     }
-    func_ov062_02118058();
+    TryStartRun();
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118b4cEv
-void daNknk_c::func_ov062_02118b4c() {
+void daNknk_c::UpdateRun() {
     if (mAnimIndex == 3)
-        func_ov062_02117724(2, 5, 8, 0xb);
+        SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mModelIndex != 0) {
-        if ((u16)mStateTimer > 0x1e && func_ov062_02117b60() > 0x320000) {
+        if (mStateTimer > 30 && DistToClosestPlayer() > 0x320000) {
             if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
                 return;
             mState = 1;
-            func_ov062_02117994(2);
+            SetAnimByIndex(2);
             return;
         }
-        ApproachLinear(mPrevAngleY, mAimAngle, 0x400);
+        ApproachLinear(mPrevAngle.y, mAimAngle, 0x400);
         ApproachLinear(mHorzSpeed, 0x11000, 0x1000);
         return;
     }
 
     if (mPlayerDist >= 0x61a8000) {
-        s16 *aim = &mAimAngle;
-        *aim = (s16)(*aim + 0x8000);
+        mAimAngle += 0x8000;
         mPlayerDist = 0;
     }
-    if ((u16)mStateTimer > 0x1e && mPlayerDist > 0x320000) {
+    if (mStateTimer > 30 && mPlayerDist > 0x320000) {
         if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
             return;
         mState = 1;
-        func_ov062_02117994(2);
+        SetAnimByIndex(2);
         return;
     }
-    ApproachLinear(mPrevAngleY, (s16)(mAimAngle + 0x8000), 0x400);
+    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + 0x8000), 0x400);
     ApproachLinear(mHorzSpeed, 0x11000, 0x1000);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118a50Ev
-/* ldrh cannot encode 0x3c6, so the state helpers test mTimer and mTurnTimer
- * from mModelAnim (byte offsets 0xc6 and 0xc8) and decrement through &mTimer /
- * &mTurnTimer. A single member expression folds that reload. */
-void daNknk_c::func_ov062_02118a50()
-{
+void daNknk_c::UpdateShellSlide() {
     if (mHorzSpeed != 0) {
         if (mWithMeshClsn.IsOnWall() != 0) {
-            dBgPi *wall = (dBgPi *)mWithMeshClsn.GetWallResult();
-            wall->surface.CopyNormalTo(*(Vector3*)&mWallNormalX);
-            mPrevAngleY = _ZN8dActor_c12ReflectAngleE5Fix12IiES1_s(
-                this, mWallNormalX, mWallNormalZ, mPrevAngleY);
+            dBgPi *wall = mWithMeshClsn.GetWallResult();
+            wall->surface.CopyNormalTo(mWallNormal);
+            mPrevAngle.y = ReflectAngle(mWallNormal.x, mWallNormal.z, mPrevAngle.y);
         }
-        func_ov062_02118004(0x4cc);
+        SlideToStop(0x4cc);
         return;
     }
 
     {
-        if (*(u16 *)((char *)&mModelAnim + 0xc6) != 0) {
-            u16 *p = &mTimer;
-            *p = (u16)(*p - 1);
-            if (*(u16 *)((char *)&mModelAnim + 0xc6) != 0) return;
-            func_ov062_02117994(8); return;
+        if (mTimer != 0) {
+            mTimer--;
+            if (mTimer != 0)
+                return;
+            SetAnimByIndex(8);
+            return;
         }
     }
 
-    if (mModelAnim.WillHitFrame(0x1e) != 0)
-        func_ov062_021175c0();
-    if (mModelAnim.Finished() == 0)
+    if (mAnmModel.WillHitFrame(0x1e) != 0)
+        SpawnLandingDust();
+    if (mAnmModel.Finished() == 0)
         return;
     mState = 1;
-    func_ov062_02117994(2);
+    SetAnimByIndex(2);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118a00Ev
-void daNknk_c::func_ov062_02118a00() {
+void daNknk_c::WaitUntilGrounded() {
     int gr = mWithMeshClsn.IsOnGround();
     if (gr == 0) return;
     int v = mKoopaVariant;
@@ -527,59 +451,53 @@ void daNknk_c::func_ov062_02118a00() {
     } else {
         mState = 2;
     }
-    func_ov062_02117994(0);
-    func_ov062_021175c0();
+    SetAnimByIndex(0);
+    SpawnLandingDust();
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118718Ev
-/* See the ldrh note at func_ov062_02118a50 for the mModelAnim + 0xc6/0xc8 reads. */
-void daNknk_c::func_ov062_02118718()
-{
+void daNknk_c::UpdateChaseShell() {
     int dist = 0x7fffffff;
     dActor_c *other;
 
     if (mAnimIndex == 3)
-        func_ov062_02117724(2, 5, 8, 0xb);
+        SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mTurning) {
-        mTurning =
-            (ApproachLinear(mPrevAngleY, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
     } else {
         if (mPlayerDist >= 0x61a8000)
             mTargetAngle = mAimAngle;
 
-        other = func_ov062_02117b9c();
+        other = FindNearestShell();
         if (other) {
-            dist = Vec3_Dist(&mPosX, &other->mPosX);
-            mTargetAngle = Vec3_HorzAngle((const Vector3 *)&mPosX, (const Vector3 *)&other->mPosX);
+            dist = Vec3_Dist(&mPos, &other->mPos);
+            mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
         } else {
             mTurning =
                 AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
             if (!mTurning) {
-                if (*(u16 *)((char *)&mModelAnim + 0xc8) != 0) {
-                    u16 *turn = &mTurnTimer;
-                    *turn = (u16)(*turn - 1);
+                if (mTurnTimer != 0) {
+                    mTurnTimer--;
                 } else {
-                    /* (int)& forces the pool add. mTargetAngle -= folds to mModelAnim+0xc2. */
-                    if (((unsigned)RandomIntInternal(&data_0209e650) >> 16) & 0x8000)
-                        *(s16 *)((int)&mTargetAngle) -= ((unsigned)RandomIntInternal(&data_0209e650) >> 16) & 0x1fff;
+                    if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 0x8000)
+                        mTargetAngle -=
+                            ((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
                     else
-                        *(s16 *)((int)&mTargetAngle) += ((unsigned)RandomIntInternal(&data_0209e650) >> 16) & 0x1fff;
-                    mTurnTimer = 0x14;
+                        mTargetAngle +=
+                            ((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+                    mTurnTimer = 20;
                 }
             }
         }
 
         if (mPlayerDist > 0x320000 ||
-            (other != 0 &&
-             GetSubtraction(mTargetAngle,
-                 (short)(mPrevAngleY + 0x8000)) < 0x2000)) {
-            ApproachLinear(mPrevAngleY, mTargetAngle, 0x600);
+            (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + 0x8000)) < 0x2000)) {
+            ApproachLinear(mPrevAngle.y, mTargetAngle, 0x600);
         } else {
             if (mModelIndex != 0)
-                ApproachLinear(mPrevAngleY, mAimAngle, 0x600);
+                ApproachLinear(mPrevAngle.y, mAimAngle, 0x600);
             else
-                ApproachLinear(mPrevAngleY, (short)(mAimAngle + 0x8000), 0x600);
+                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + 0x8000), 0x600);
         }
     }
 
@@ -587,21 +505,18 @@ void daNknk_c::func_ov062_02118718()
         return;
     if (dist >= 0xc8000)
         return;
-    if (GetSubtraction(mTargetAngle, mPrevAngleY) >= 0xc00)
+    if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= 0xc00)
         return;
 
-    mPrevAngleY = mTargetAngle;
+    mPrevAngle.y = mTargetAngle;
     mState = 2;
     mHorzSpeed += mHorzSpeed / 5;
-    mVertSpeed = dist / 30;
-    func_ov062_02117994(6);
-    mTimer = 0x14;
+    mSpeed.y = dist / 30;
+    SetAnimByIndex(6);
+    mTimer = 20;
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118588Ev
-/* See the ldrh note at func_ov062_02118a50 for the mModelAnim + 0xc6/0xc8 reads. */
-void daNknk_c::func_ov062_02118588()
-{
+void daNknk_c::UpdateDive() {
     dActor_c *found = 0;
     int match = 0;
     if (mState == 2) {
@@ -623,65 +538,62 @@ void daNknk_c::func_ov062_02118588()
         return;
     }
     if (mHorzSpeed != 0) {
-        func_ov062_02118004(0x800);
+        SlideToStop(0x800);
         return;
     }
 
     {
-        if (*(u16 *)((char *)&mModelAnim + 0xc6) != 0) {
-            u16 *q = &mTimer;
-            *q = (u16)(*q - 1);
-            if (*(u16 *)((char *)&mModelAnim + 0xc6) != 0)
+        if (mTimer != 0) {
+            mTimer--;
+            if (mTimer != 0)
                 return;
-            func_ov062_02117994(8);
+            SetAnimByIndex(8);
             return;
         }
     }
 
-    if (mModelAnim.WillHitFrame(0x1e) != 0)
-        func_ov062_021175c0();
-    if (mModelAnim.Finished() == 0)
+    if (mAnmModel.WillHitFrame(0x1e) != 0)
+        SpawnLandingDust();
+    if (mAnmModel.Finished() == 0)
         return;
     if (mModelIndex != 0) {
         mState = 5;
-        func_ov062_02117994(0);
+        SetAnimByIndex(0);
         return;
     }
     mState = 1;
-    func_ov062_02117994(3);
+    SetAnimByIndex(3);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_021183e0Ev
-void daNknk_c::func_ov062_021183e0()
-{
+void daNknk_c::UpdateWalkNoShell() {
     int dist = 0x7fffffff;
     dActor_c *other;
 
-    if (mModelAnim.Finished())
-        func_ov062_02117994(1);
+    if (mAnmModel.Finished())
+        SetAnimByIndex(1);
 
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngleY, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
     } else {
         if (mPlayerDist >= 0x61a8000)
             mTargetAngle = mAimAngle;
-        other = func_ov062_02117b9c();
+        other = FindNearestShell();
         if (other) {
-            dist = Vec3_Dist(&mPosX, &other->mPosX);
+            dist = Vec3_Dist(&mPos, &other->mPos);
             if (dist < 0xc8000)
-                mTargetAngle = Vec3_HorzAngle((const Vector3 *)&mPosX, (const Vector3 *)&other->mPosX);
+                mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngleY, mTargetAngle, 0x200);
+        ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
     }
 
-    if (dist < 0xc8000 && GetSubtraction(mTargetAngle, mPrevAngleY) < 0xc00) {
-        mPrevAngleY = mTargetAngle;
+    if (dist < 0xc8000 && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
+        mPrevAngle.y = mTargetAngle;
         mState = 2;
         mHorzSpeed = 0x18000;
-        mVertSpeed = dist / 30;
-        func_ov062_02117994(6);
-        mTimer = 0x14;
+        mSpeed.y = dist / 30;
+        SetAnimByIndex(6);
+        mTimer = 20;
         return;
     }
 
@@ -690,130 +602,103 @@ void daNknk_c::func_ov062_021183e0()
     else
         ApproachLinear(mHorzSpeed, 0x3000, 0x4cc);
 
-    func_ov062_02118058();
+    TryStartRun();
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118334Ev
-void daNknk_c::func_ov062_02118334()
-{
-  short *angleY;
-  struct Vec3 v;
-  Vec3_Asr(&v, (struct Vec3 *)&mPosX, 3);
-  if (1)
-  {
-    Matrix4x3_FromTranslation(&data_020a0e68, v.x, v.y, v.z);
-    angleY = &mAngleY;
-    Matrix4x3_ApplyInPlaceToRotationY(inline_fn(), *angleY);
-    { struct M12w { int w[12]; };  /* array-wrapper copy: keeps C's block copy under -lang c++ */
-      *(M12w *)&mModelAnim.mat4x3 = *(M12w *)&data_020a0e68; }
-    {
-      int b = (int) ((mFlags & 0x40000) != 0);
-      if (b != 0)
-      {
+void daNknk_c::UpdateModelMatrixAndShadow() {
+    Vector3 v;
+    Vec3_Asr(&v, &mPos, 3);
+    MtxStack::transS(v.x, v.y, v.z);
+    MtxStack::YrotM(mAngle.y);
+    mAnmModel.mat4x3 = gScratchMtx;
+    /* No drop shadow while in Yoshi's mouth. */
+    int inMouth = (mFlags & 0x40000) != 0;
+    if (inMouth != 0)
         return;
-      }
-    }
-  }
-  _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(this, &mShadowModel, &mModelAnim.mat4x3, 0x50000, 0x50000, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x50000, 0xf);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118258Ei
-void daNknk_c::func_ov062_02118258(int lim)
-{
+void daNknk_c::UpdateClosestPlayer(int lim) {
     mClosestPlayer = ClosestPlayer();
 
-    if (mClosestPlayer == 0 || Vec3_Dist((Vector3*)&mPosX, (Vector3*)&mHomePosX) > lim) {
-        mAimAngle = Vec3_HorzAngle((Vector3*)&mPosX, (Vector3*)&mHomePosX);
+    if (mClosestPlayer == 0 || Vec3_Dist(&mPos, &mHomePos) > lim) {
+        mAimAngle = Vec3_HorzAngle(&mPos, &mHomePos);
         mPlayerDist = 0x61a8000;
     } else {
         Vector3 v;
-        int* src = &mClosestPlayer->mPosX;
+        int *src = &mClosestPlayer->mPos.x;
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
-        if (Vec3_Dist((Vector3*)&mHomePosX, &v) > lim) {
+        if (Vec3_Dist(&mHomePos, &v) > lim) {
             mPlayerDist = 0x4e20000;
             return;
         }
-        mPlayerDist = Vec3_Dist((Vector3*)&mPosX, &v);
-        mAimAngle = Vec3_HorzAngle((Vector3*)&mPosX, &v);
+        mPlayerDist = Vec3_Dist(&mPos, &v);
+        mAimAngle = Vec3_HorzAngle(&mPos, &v);
     }
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_021181a0Ev
-void daNknk_c::func_ov062_021181a0() {
+void daNknk_c::UpdateWalkStart() {
     if (mKoopaVariant == 2) {
         ApproachLinear(mHorzSpeed, 0x2000, 0x4cc);
     } else {
         ApproachLinear(mHorzSpeed, 0x3000, 0x4cc);
     }
-    if (mModelAnim.Finished() == 0) return;
-    {
-        u16 *p = &mWalkState;
-        *p = (u16)(*p + 1);
-    }
-    mTimer =
-        (u16)(((unsigned int)RandomIntInternal(&data_0209e650) >> 0x10) % 70 + 30);
-    func_ov062_02117994(1);
+    if (mAnmModel.Finished() == 0)
+        return;
+    mWalkState++;
+    mTimer = (u16)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 70 + 30);
+    SetAnimByIndex(1);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_0211811cEv
-/* See the ldrh note at func_ov062_02118a50 for the mModelAnim + 0xc6/0xc8 reads. */
-void daNknk_c::func_ov062_0211811c() {
-    if (*(u16 *)((char *)&mModelAnim + 0xc6) != 0) {
-        u16 *p = &mTimer;
-        *p = (u16)(*p - 1);
+void daNknk_c::UpdateWalk() {
+    if (mTimer != 0) {
+        mTimer--;
         return;
     }
-    if (mModelAnim.WillHitFrame((unsigned short)(mModelAnim.GetFrameCount() - 1)) == 0)
+    if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) == 0)
         return;
-    {
-        u16 *q = &mWalkState;
-        *q = (u16)(*q + 1);
-    }
-    func_ov062_02117994(2);
+    mWalkState++;
+    SetAnimByIndex(2);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_021180d4Ev
-void daNknk_c::func_ov062_021180d4() {
+void daNknk_c::UpdateWalkEnd() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
-    int done = mModelAnim.Finished();
+    int done = mAnmModel.Finished();
     if (!done) return;
     mState = 1;
-    func_ov062_02117994(4);
+    SetAnimByIndex(4);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118058Ev
-void daNknk_c::func_ov062_02118058() {
-  Player *o = mClosestPlayer;
-  int d = mPlayerDist;
-  if(o!=0) d=Vec3_Dist(&mPosX, &o->mPosX);
-  if(d>=0x12c000) return;
-  int s=GetSubtraction(mAimAngle, mPrevAngleY);
-  if(s>=0x3000) return;
-  if(mKoopaVariant==1) mState=1;
-  else mState=3;
-  func_ov062_02117994(3);
+void daNknk_c::TryStartRun() {
+    daPly_c *o = mClosestPlayer;
+    int d = mPlayerDist;
+    if (o != 0)
+        d = Vec3_Dist(&mPos, &o->mPos);
+    if (d >= 0x12c000)
+        return;
+    int s = GetSubtraction(mAimAngle, mPrevAngle.y);
+    if (s >= 0x3000)
+        return;
+    if (mKoopaVariant == 1)
+        mState = 1;
+    else
+        mState = 3;
+    SetAnimByIndex(3);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02118004Ei
-/* Signature deliberately copied from the local declaration above: the
-   ROM name carries by-value class parameters (e.g. Fix12<int>), which
-   mwccarm passes differently at the call site, so declaring the true
-   types breaks the byte match. See notes/mwccarm-codegen.md 6az. */
-void daNknk_c::func_ov062_02118004(int a1) {
+void daNknk_c::SlideToStop(int a1) {
     int r = mWithMeshClsn.IsOnGround();
     if (r == 0) return;
     ApproachLinear(mHorzSpeed, 0, a1);
-    int x = mPosX;
-    int y = mPosY;
-    int z = mPosZ;
-    _ZN8Particle20RunningSlidingDustAtE5Fix12IiES1_S1_(x, y, z);
+    int x = mPos.x;
+    int y = mPos.y;
+    int z = mPos.z;
+    Particle::RunningSlidingDustAt(x, y, z);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117c98Ev
-void daNknk_c::func_ov062_02117c98()
-{
+void daNknk_c::HandleCollision() {
     dActor_c *found;
     int turnAround;
     s32 flags;
@@ -831,22 +716,19 @@ void daNknk_c::func_ov062_02117c98()
 
     if (flags & 0x10) {
         Vector3_16 v;
-        v.x = (s16)-0x2000;
-        v.y = (s16)turnAround;
-        v.z = (s16)turnAround;
-        // The member's unused Fix12<int> argument is one raw register word.
-        // Native aggregate passing adds a load/copy here under 2004/b56;
-        // retain decl_Enemy.h's scalar ABI bridge to the actual member symbol.
-        _ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player5Fix12IiE(this, &v, found, 0x46000);
+        v.x = -0x2000;
+        v.y = turnAround;
+        v.z = turnAround;
+        KillByInvincibleChar(v, *(daPly_c *)found, 0x46000);
         return;
     }
     if (flags & 0x22400) {
         if (mKoopaVariant == 0) {
-            func_ov062_02117bf4();
+            DropShell();
             return;
         }
         mDeathState = 5;
-        func_ov002_020aea30(this, found, (dBgCh_Actr*)turnAround);
+        KillByAttack(found, (dBgCh_Actr *)turnAround);
         return;
     }
     if (flags & 0x4000) {
@@ -854,9 +736,9 @@ void daNknk_c::func_ov062_02117c98()
         turnAround = 1;
     } else if (flags & 0x447e0) {
         if (mKoopaVariant == 0) {
-            func_ov062_02117bf4();
+            DropShell();
             if (flags & 0x3c0)
-                mPrevAngleY = found->mAngleY;
+                mPrevAngle.y = found->mAngle.y;
         } else {
             if (flags & 0x40040)
                 mDeathState = 2;
@@ -868,114 +750,101 @@ void daNknk_c::func_ov062_02117c98()
                 mDeathState = 6;
             else {
                 mDeathState = 1;
-                func_0201267c(0x113, (const Vector3*)&mCamSpacePosX);
-                mScaleX = 0x1000;
-                mScaleY = 0x1000;
-                mScaleZ = 0x1000;
+                func_0201267c(0x113, &mCamSpacePos);
+                mScale.x = 0x1000;
+                mScale.y = 0x1000;
+                mScale.z = 0x1000;
             }
-            func_ov002_020aea30(this, found, 0);
+            KillByAttack(found, 0);
             return;
         }
     } else {
-        Player *player = (Player *)found;
-        struct { Vec3 sv; Vec3 hv; } L;
+        daPly_c *player = (daPly_c *)found;
+        Vector3 plPos; /* copied below and never read; the copy is in the ROM */
+        Vector3 hurtFrom;
         int isPlayer;
         isPlayer = (player->actorID == 0xbf /* PLAYER */) ? 1 : turnAround;
-        if (isPlayer == 0)
-            goto tail;
-        if (player->mIsMetal != 0) {
-            if (mKoopaVariant == 0) {
-                func_ov062_02117bf4();
-                goto tail;
-            }
-            mDeathState = 6;
-            func_ov002_020aea30(this, found, 0);
-            return;
-        }
-        {
-            s32* s = &player->mPosX;
-            L.sv.x = s[0];
-            L.sv.y = s[1];
-            L.sv.z = s[2];
-        }
-        if (player->IsOnShell()) {
-            mDeathState = 5;
-            turnAround = 1;
-            goto tail;
-        }
-        if (JumpedOnByPlayer(mdCc_c, *player)) {
-            if (mKoopaVariant == 0) {
-                func_ov062_02117bf4();
+        if (isPlayer != 0) {
+            if (player->mIsMetal != 0) {
+                if (mKoopaVariant == 0) {
+                    DropShell();
+                } else {
+                    mDeathState = 6;
+                    KillByAttack(found, 0);
+                    return;
+                }
             } else {
-                mDeathState = 1;
-                func_ov002_020aea30(this, found, 0);
-                mScaleX = 0x1000;
-                mScaleY = 0x1000;
-                mScaleZ = 0x1000;
-                func_0201267c(0x113, (const Vector3*)&mCamSpacePosX);
-            }
-            _ZN6Player6BounceE5Fix12IiE(found, 0x28000);
-            return;
-        }
-        if (player->mIsVanish != 0)
-            goto tail;
-        if ((mdCc_c.hitFlags & 0x400000) == 0)
-            goto tail;
-        if (mState == 0)
-            goto tail;
-        {
-            s32 pw;
-            L.hv.x = mPosX;
-            L.hv.y = mPosY;
-            L.hv.z = mPosZ;
-            pw = mHorzSpeed;
-            if (pw < 0xf000)
-                pw = 0xf000;
-            _ZN6Player4HurtERK7Vector3j5Fix12IiEjjj(player, &L.hv, 0, pw, 1, 0, 1);
-            func_ov062_02117b48();
-            if (mKoopaVariant == 2) {
-                PoofDust();
-                func_ov062_021179e4();
-                KillAndTrackInDeathTable();
+                {
+                    Vector3 *s = &player->mPos;
+                    plPos = *s;
+                }
+                if (player->IsOnShell()) {
+                    mDeathState = 5;
+                    turnAround = 1;
+                } else if (JumpedOnByPlayer(mdCc_c, *player)) {
+                    if (mKoopaVariant == 0) {
+                        DropShell();
+                    } else {
+                        mDeathState = 1;
+                        KillByAttack(found, 0);
+                        mScale.x = 0x1000;
+                        mScale.y = 0x1000;
+                        mScale.z = 0x1000;
+                        func_0201267c(0x113, &mCamSpacePos);
+                    }
+                    ((daPly_c *)found)->Bounce(0x28000);
+                    return;
+                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & 0x400000) != 0 &&
+                           mState != 0) {
+                    s32 pw;
+                    hurtFrom = mPos;
+                    pw = mHorzSpeed;
+                    if (pw < 0xf000)
+                        pw = 0xf000;
+                    player->Hurt(hurtFrom, 0, pw, 1, 0, 1);
+                    BounceOffHurtPlayer();
+                    if (mKoopaVariant == 2) {
+                        PoofDust();
+                        SpawnBlueCoin();
+                        KillAndTrackInDeathTable();
+                    }
+                }
             }
         }
     }
 
-tail:
-    func_ov002_020aea30(this, found, &mWithMeshClsn);
+    KillByAttack(found, &mWithMeshClsn);
     if (turnAround)
-        mAngleY = (u16)(mPrevAngleY + 0x8000);
+        mAngle.y = (u16)(mPrevAngle.y + 0x8000);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117bf4Ev
-void daNknk_c::func_ov062_02117bf4(){
-    func_0201267c(0xed, (const Vector3*)&mCamSpacePosX);
+void daNknk_c::DropShell() {
+    func_0201267c(0xed, &mCamSpacePos);
     mKoopaVariant = 1;
     mState = 3;
     mHorzSpeed = 0x14000;
-    func_ov062_02117994(7);
+    SetAnimByIndex(7);
     {
         Vector3 v;
-        int z = mPosZ;
-        int y = mPosY + 0x3c000;
-        v.x = mPosX;
+        int z = mPos.z;
+        int y = mPos.y + 0x3c000;
+        v.x = mPos.x;
         v.y = y;
         v.z = z;
         dActor_c::Spawn(0x11d /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
-    mInvincibleTimer = 0xa;
-    func_0201267c(1, (const Vector3*)&mCamSpacePosX);
+    mInvincibleTimer = 10;
+    func_0201267c(1, &mCamSpacePos);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117b9cEv
-dActor_c *daNknk_c::func_ov062_02117b9c() {
+dActor_c *daNknk_c::FindNearestShell() {
     dActor_c *found = 0;
     dActor_c *best = 0;
-    Fix12i bestDist = 0x7FFFFFFF;
+    fx32 bestDist = 0x7FFFFFFF;
     while (1) {
         found = dActor_c::FindWithActorID(0x11d /* SHELL */, found);
         if (!found) break;
-        Fix12i d = Vec3_Dist((Vector3*)&mPosX, (Vector3*)&found->mPosX);
+        fx32 d = Vec3_Dist(&mPos, &found->mPos);
         if (d < bestDist) {
             bestDist = d;
             best = found;
@@ -984,51 +853,65 @@ dActor_c *daNknk_c::func_ov062_02117b9c() {
     return best;
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117b60Ev
-int daNknk_c::func_ov062_02117b60()
-{
-    Player *target = mClosestPlayer;
+int daNknk_c::DistToClosestPlayer() {
+    daPly_c *target = mClosestPlayer;
     if (!target) return 0x61a8000;
-    return Vec3_Dist(&mPosX, &target->mPosX);
+    return Vec3_Dist(&mPos, &target->mPos);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117b48Ev
-void daNknk_c::func_ov062_02117b48()
-{
+void daNknk_c::BounceOffHurtPlayer() {
     mState = 0;
-    mVertSpeed = 81920;
+    mSpeed.y = 81920;
     mHorzSpeed = 0;
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117accEv
-void daNknk_c::func_ov062_02117acc(){
-  switch(mState){
-  case 0: func_ov062_02118a00(); break;
-  case 1: func_ov062_02118de8(); break;
-  case 2: func_ov062_02118cdc(); break;
-  case 3: func_ov062_02118b4c(); break;
-  case 4: func_ov062_02118a50(); break;
-  }
-}
-
-// @symbol _ZN8daNknk_c19func_ov062_02117a3cEv
-void daNknk_c::func_ov062_02117a3c()
-{
+void daNknk_c::UpdateStateWithShell() {
     switch (mState) {
-    case 0: func_ov062_02118a00(); break;
-    case 1: func_ov062_02118718(); break;
-    case 2: func_ov062_02118588(); break;
-    case 3: func_ov062_02118588(); break;
-    case 4: func_ov062_02118de8(); break;
-    case 5: func_ov062_021183e0(); break;
+    case 0:
+        WaitUntilGrounded();
+        break;
+    case 1:
+        UpdateWait();
+        break;
+    case 2:
+        UpdateWalkWithShell();
+        break;
+    case 3:
+        UpdateRun();
+        break;
+    case 4:
+        UpdateShellSlide();
+        break;
     }
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_021179e4Ev
-void daNknk_c::func_ov062_021179e4() {
-    int x = mPosX;
-    int z = mPosZ;
-    int y = mPosY + 0x78000;
+void daNknk_c::UpdateStateNoShell() {
+    switch (mState) {
+    case 0:
+        WaitUntilGrounded();
+        break;
+    case 1:
+        UpdateChaseShell();
+        break;
+    case 2:
+        UpdateDive();
+        break;
+    case 3:
+        UpdateDive();
+        break;
+    case 4:
+        UpdateWait();
+        break;
+    case 5:
+        UpdateWalkNoShell();
+        break;
+    }
+}
+
+void daNknk_c::SpawnBlueCoin() {
+    int x = mPos.x;
+    int z = mPos.z;
+    int y = mPos.y + 0x78000;
     Vector3 pos;
     pos.x = x;
     pos.y = y;
@@ -1036,23 +919,22 @@ void daNknk_c::func_ov062_021179e4() {
     dActor_c::Spawn(0x122, 2, pos, 0, mAreaId, -1);
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117994Ei
-void daNknk_c::func_ov062_02117994(int idx) {
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(
-        &mModelAnim,
-        (BCA_File*)data_ov062_0211cee8[idx]->words[1],
-        data_ov062_0211cf0c[idx],
-        mAnimSpeed,
-        0
-    );
+/* idx indexes data_ov062_0211cee8, whose nine handles are, in order:
+ * 0 WALK_ST, 1 WALK, 2 WALK_ED, 3 RUN, 4 WAIT1, 5 WAIT2, 6 DIVE_ST,
+ * 7 DIVE, 8 DIVE_ED. The state handlers above are named after the clip
+ * each one plays. */
+void daNknk_c::SetAnimByIndex(int idx) {
+    mAnmModel.SetAnim((BCA_File *)data_ov062_0211cee8[idx]->filePtr, data_ov062_0211cf0c[idx],
+                      mAnimSpeed, 0);
     mAnimIndex = (u8)idx;
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117724Ejjjt
 // 6f: keep constant live / flip coloring
-void daNknk_c::func_ov062_02117724(unsigned int a1, unsigned int a2, unsigned int a3, unsigned short a4) /* uxth vs a1-a3: ROM compares h<=a4 after a halfword arg */
+void daNknk_c::SpawnFootstepDust(
+    unsigned int a1, unsigned int a2, unsigned int a3,
+    unsigned short a4) /* uxth vs a1-a3: ROM compares h<=a4 after a halfword arg */
 {
-    unsigned int h = (unsigned int)(mModelAnim.currFrame << 4) >> 16;
+    unsigned int h = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
     if ((h >= a1 && h <= a2) || (h >= a3 && h <= a4)) {
         Vector3 pos;
         int k, iscb, idx, uid, iscb2;
@@ -1060,66 +942,50 @@ void daNknk_c::func_ov062_02117724(unsigned int a1, unsigned int a2, unsigned in
         Particle::System *ps;
         if (mFootstep != 0) return;
         mFootstep = 1;
-        func_0201267c(0xe4, (const Vector3*)&mCamSpacePosX);
+        func_0201267c(0xe4, &mCamSpacePos);
         if (mAnimIndex == 1) return;
-        ang = (short)(mAngleY + 0x4000);
-        pos.x = mPosX;
-        pos.y = mPosY;
-        pos.z = mPosZ;
+        ang = (mAngle.y + 0x4000);
+        pos.x = mPos.x;
+        pos.y = mPos.y;
+        pos.z = mPos.z;
         iscb = actorID == 0xcb;
         k = iscb ? 0xf : 0xa;
-        *(volatile int *)&pos.y = pos.y + (k << 12); /* pin y add dest */
+        pos.y = pos.y + (k << 12);
         if (h <= a2) {
-            int i2, i1, v, w;
             idx = (unsigned short)ang >> 4;
-            i2 = idx * 2;
-            i1 = i2 + 1;
-            i2 = i2 * 2;  /* byte offsets scaled in place: the ROM self-updates the register */
-            i1 = i1 * 2;
-            v = *(short *)((char *)data_02082214 + i2);
-            v = pos.x - k * v;
-            w = *(short *)((char *)data_02082214 + i1);
-            w = pos.z - k * w;
-            pos.x = v;
-            pos.z = w;
+            pos.x -= k * FX_SinIdx(idx);
+            pos.z -= k * FX_CosIdx(idx);
         } else {
-            int i2, i1, ev, ew;
             idx = (unsigned short)ang >> 4;
-            i2 = idx * 2;
-            i1 = i2 + 1;
-            i2 = i2 * 2;  /* mirrors the taken branch: scaled in place, load interleaved with the mla */
-            i1 = i1 * 2;
-            pos.x = k * *(short *)((char *)data_02082214 + i2) + pos.x;
-            pos.z = k * *(short *)((char *)data_02082214 + i1) + pos.z;
+            pos.x += k * FX_SinIdx(idx);
+            pos.z += k * FX_CosIdx(idx);
         }
-        uid = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(0, 0xf9, pos.x, pos.y, pos.z, 0, 0);
-        _ZN8Particle19SetSelfDestructFlagEj(0xf9);
+        uid = Particle::System::New(0, kPtclFootstepDust, pos.x, pos.y, pos.z, 0, 0);
+        Particle::SetSelfDestructFlag(0xf9);
         if (uid == 0) return;
         ps = Particle::System::FromUniqueID(uid);
         if (ps == 0) return;
         iscb2 = actorID == 0xcb;
         if (iscb2)
-            ps->callbackScale = (short)(((long long)ps->callbackScale * 0x800 + 0x800) >> 12);
+            ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x800);
         else
-            ps->callbackScale = (short)(((long long)ps->callbackScale * 0x500 + 0x800) >> 12);
+            ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x500);
     } else {
         mFootstep = 0;
     }
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_021175c0Ev
-void daNknk_c::func_ov062_021175c0()
-{
-    volatile Vector3 pos;
+void daNknk_c::SpawnLandingDust() {
+    Vector3 pos;
     int t;
     u32 spawned;
     Particle::System *particle;
 
     if (mLandingDustTimer != 0) return;
 
-    pos.x = mPosX;
-    pos.y = mPosY;
-    pos.z = mPosZ;
+    pos.x = mPos.x;
+    pos.y = mPos.y;
+    pos.z = mPos.z;
 
     t = actorID;
     t = t == 0xcb;
@@ -1131,13 +997,14 @@ void daNknk_c::func_ov062_021175c0()
             pos.y = pos.y + 0xa000;
         }
 
-        spawned = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-            0, 0xb2, pos.x, pos.y, zArg, (void *)0, (void *)0);
+        spawned = Particle::System::New(0, kPtclLandingDust, pos.x, pos.y, zArg,
+                                        (const Vector3_16f *)((void *)0),
+                                        (dPa_c::level_c::callback_c *)((void *)0));
     }
 
-    _ZN8Particle19SetSelfDestructFlagEj(0xb2);
+    Particle::SetSelfDestructFlag(kPtclLandingDust);
 
-    mLandingDustTimer = 0xa;
+    mLandingDustTimer = 10;
     if (spawned == 0) return;
 
     particle = Particle::System::FromUniqueID(spawned);
@@ -1148,21 +1015,20 @@ void daNknk_c::func_ov062_021175c0()
         t2 = t2 == 0xcb;
         if (t2 != 0) {
             int v = particle->callbackScale;
-            int r = (int)((((s64)v) * 0x800 + 0x800) >> 12);
+            int r = FX_MUL(v, 0x800);
             particle->callbackScale = (short)r;
         } else {
             int v = particle->callbackScale;
-            int r = (int)((((s64)v) * 0x500 + 0x800) >> 12);
+            int r = FX_MUL(v, 0x500);
             particle->callbackScale = (short)r;
         }
     }
 }
 
-// @symbol _ZN8daNknk_c19func_ov062_02117570Ev
 /* Standing on a water floor: drop a coin and die. */
-void daNknk_c::func_ov062_02117570() {
+void daNknk_c::KillOnWaterFloor() {
     if (!mWithMeshClsn.IsOnGround()) return;
-    dBgPi *floor = (dBgPi *)_ZNK10dBgCh_Actr14GetFloorResultEv(&mWithMeshClsn);
+    dBgPi *floor = mWithMeshClsn.GetFloorResult();
     if (!SurfaceInfo_TestFlag0x20((int *)&floor->surface)) return;
     SpawnCoin();
     KillAndTrackInDeathTable();
@@ -1171,14 +1037,32 @@ void daNknk_c::func_ov062_02117570() {
 /* Two model handles (param1 & 1 selects the variant through
  * data_ov062_0211ced8) and nine animation handles (the shared noko-noko
  * clip set indexed by data_ov062_0211cee8). */
-NknkModelFilePtr data_ov062_0211df40(0x3ba);
-NknkModelFilePtr data_ov062_0211df48(0x3c0);
-NknkAnimationFileHandle data_ov062_0211df70(0x3c6);
-NknkAnimationFileHandle data_ov062_0211df38(0x3c4);
-NknkAnimationFileHandle data_ov062_0211df50(0x3c5);
-NknkAnimationFileHandle data_ov062_0211df60(0x3c1);
-NknkAnimationFileHandle data_ov062_0211df78(0x3c2);
-NknkAnimationFileHandle data_ov062_0211df68(0x3c3);
-NknkAnimationFileHandle data_ov062_0211df28(0x3bd);
-NknkAnimationFileHandle data_ov062_0211df30(0x3bb);
-NknkAnimationFileHandle data_ov062_0211df58(0x3bc);
+ModelFile gNokonokoModelFile(ASSET_NOKONOKO_BMD);
+ModelFile gNokonokoRedModelFile(ASSET_NOKONOKO_RED_BMD);
+AnimFile gNokonokoWalkStAnimationFile(ASSET_NOKONOKO_WALK_ST_BCA);
+AnimFile gNokonokoWalkAnimationFile(ASSET_NOKONOKO_WALK_BCA);
+AnimFile gNokonokoWalkEdAnimationFile(ASSET_NOKONOKO_WALK_ED_BCA);
+AnimFile gNokonokoRunAnimationFile(ASSET_NOKONOKO_RUN_BCA);
+AnimFile gNokonokoWait1AnimationFile(ASSET_NOKONOKO_WAIT1_BCA);
+AnimFile gNokonokoWait2AnimationFile(ASSET_NOKONOKO_WAIT2_BCA);
+AnimFile gNokonokoDiveStAnimationFile(ASSET_NOKONOKO_DIVE_ST_BCA);
+AnimFile gNokonokoDiveAnimationFile(ASSET_NOKONOKO_DIVE_BCA);
+AnimFile gNokonokoDiveEdAnimationFile(ASSET_NOKONOKO_DIVE_ED_BCA);
+
+extern SharedFilePtr *const data_ov062_0211ced8[2] = {
+    &gNokonokoModelFile,
+    &gNokonokoRedModelFile,
+};
+extern SharedFilePtr *const data_ov062_0211cee0[2] = {
+    &gShellGreenModelFile,
+    &gShellRedModelFile,
+};
+extern AnimFile *const data_ov062_0211cee8[9] = {
+    &gNokonokoWalkStAnimationFile, &gNokonokoWalkAnimationFile,  &gNokonokoWalkEdAnimationFile,
+    &gNokonokoRunAnimationFile,    &gNokonokoWait1AnimationFile, &gNokonokoWait2AnimationFile,
+    &gNokonokoDiveStAnimationFile, &gNokonokoDiveAnimationFile,  &gNokonokoDiveEdAnimationFile,
+};
+extern const int data_ov062_0211cf0c[9] = {
+    0x40000000, 0x00000000, 0x40000000, 0x00000000, 0x00000000,
+    0x00000000, 0x40000000, 0x40000000, 0x40000000,
+};

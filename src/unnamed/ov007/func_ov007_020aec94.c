@@ -1,31 +1,35 @@
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
+#include "Ov007Settings.h"
+
 extern void func_ov007_020bd9e4(int);
-extern int* data_ov007_0210342c;
-void func_ov007_020aec94(int r4){
-  int* g = data_ov007_0210342c;
-  int* r2 = (int*)(g[0xa]);
-  int r5 = (*(unsigned char*)((char*)r2+0x37) == 1);
-  int r6 = (*(unsigned char*)((char*)r2+0x38) == 1);
-  g[4] = r4;
-  func_ov007_020bd9e4(0x50);
-  if(r4 == 9){
-    if(r5 != 0 || r6 != 0){
-      int* p = (int*)(data_ov007_0210342c[0xa]);
-      *(unsigned char*)((char*)p+0x39) = 1;
-      *(unsigned short*)((char*)(data_ov007_0210342c[2])+2) = 9;
-      return;
+
+/* Records the menu choice and routes it: choice 9 after either read
+ * failure, or 7 after the minigame one, first opens window 1 or 2 through
+ * state 9; otherwise choices 3..5 go to state 0xb and the rest to state 6. */
+void func_ov007_020aec94(int choice) {
+    Ov007Settings *settings = gMenuWork->settings;
+    int filesFailed = (settings->filesFailed == 1);
+    int minigamesFailed = (settings->minigamesFailed == 1);
+    gMenuWork->pendingChoice = choice;
+    func_ov007_020bd9e4(80);
+    if (choice == 9) {
+        if (filesFailed != 0 || minigamesFailed != 0) {
+            gMenuWork->settings->dialogKind = 1;
+            gMenuWork->states[1]->requestedState = 9;
+            return;
+        }
     }
-  }
-  if(r4 == 7){
-    if(r6 != 0){
-      int* p = (int*)(data_ov007_0210342c[0xa]);
-      *(unsigned char*)((char*)p+0x39) = 2;
-      *(unsigned short*)((char*)(data_ov007_0210342c[2])+2) = 9;
-      return;
+    if (choice == 7) {
+        if (minigamesFailed != 0) {
+            gMenuWork->settings->dialogKind = 2;
+            gMenuWork->states[1]->requestedState = 9;
+            return;
+        }
     }
-  }
-  if((unsigned int)(r4-3) <= 2){
-    *(unsigned short*)((char*)(data_ov007_0210342c[2])+2) = 0xb;
-  } else {
-    *(unsigned short*)((char*)(data_ov007_0210342c[2])+2) = 6;
-  }
+    if ((unsigned int)(choice - 3) <= 2) {
+        gMenuWork->states[1]->requestedState = 0xb;
+    } else {
+        gMenuWork->states[1]->requestedState = 6;
+    }
 }

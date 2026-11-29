@@ -43,7 +43,7 @@ Game code was built with asserts stripped. So the derived filenames are a naming
 
 The prefix mapping does not settle acronym or numeric word boundaries. Candidates
 such as `d_s_mg_bsc.cpp`, `d_s_mg_m_carlo.cpp`,
-`d_s_mg_single3_d_base.cpp`, and `d_s_mg3_d_esp.cpp` are adopted mechanical
+`d_s_mg_single3d_base.cpp`, and `d_s_mg3_d_esp.cpp` are adopted mechanical
 spellings, not evidence for Nintendo's exact tokenization. A numeric family suffix
 such as `jump2` or `memory2` is likewise preserved from the ROM class identity;
 whether an original filename separated the number is unknown.
@@ -104,8 +104,8 @@ only if each label occupies exactly one object. Two kinds of label break that, a
   **71** other labels. Same shape: `IRQ`, `cstd`, `GX`, `Sound`, `SaveData`,
   `Message`, `Particle`.
 - **genuinely multi-TU classes** — the case the plan predicts in section 2 ("A large
-  class can have methods defined across several TUs"). `Model`, `Scene`, `dScStage_c`,
-  `Animation`, `MeshCollider`, `TextureSequence` all *do* have `type_info` records
+  class can have methods defined across several TUs"). `dExtSimpleModel_c`, `Scene`, `dScStage_c`,
+  `Animation`, `MeshCollider`, `dExtAnmTexPat_c` all *do* have `type_info` records
   and still swallow.
 
 Because that second group exists, **"has RTTI" does not separate the two kinds** —

@@ -20,10 +20,8 @@
 extern "C" {
 #endif
 
-extern u32 _ZN4Heap7_SizeofEPv(void*, void*);
-extern void _ZN4Heap10ReallocateEPvj(void*, void*, unsigned int);
-extern void _ZN4Heap6RescueEv(int);
-
+/* mHeap::Heap_t::_Sizeof, Reallocate and Rescue are declared in Heap.h.
+   No translation unit includes this header to call the Itanium names. */
 
 #ifdef __cplusplus
 }

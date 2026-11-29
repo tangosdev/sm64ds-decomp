@@ -602,14 +602,13 @@ class ReadsTheDefinitionAndNotADeclaration(unittest.TestCase):
             self.assertEqual(acct["compared"], 2)
             self.assertEqual([(r[0], r[4]) for r in rows],
                              [("func_ov002_020bf5e0",
-                               "src/_ZN6Player19func_ov002_020d4748Ev.cpp")])
+                               "src/func_ov002_020d4748.cpp")])
 
     def test_a_row_with_no_body_anywhere_is_counted_not_guessed(self):
-        """One row on main is this: the body was renamed out of the family.
+        """A row whose body was renamed out of the family.
 
-        src/engine/message/func_0201fe08.c defines
-        LoadMessageBankForLanguage, and decl_common.h still carries the old
-        name. Counting it is how that shows up instead of being invisible.
+        The body defines a recovered name and decl_common.h still carries the
+        old one. Counting it is how that shows up instead of being invisible.
         """
         with Tree("extern void func_0201fe08(void);\n",
                   src={"func_0201fe08.c":
@@ -626,11 +625,11 @@ class ReadsTheDefinitionAndNotADeclaration(unittest.TestCase):
         fixing lane works, because "correct the declaration to match the body"
         is the wrong instruction when the body is hand-written assembly.
         """
-        body = "asm void func_0205a588(void *p, int a, int b)\n{\n}\n"
-        with Tree("extern void*func_0205a588(void*, int, int);\n",
-                  src={"func_0205a588.c": body}) as t:
+        body = "asm void MI_CpuFill8(void *p, int a, int b)\n{\n}\n"
+        with Tree("extern void*MI_CpuFill8(void*, int, int);\n",
+                  src={"MI_CpuFill8.c": body}) as t:
             rows, acct = t.check_c()
-            self.assertEqual(t.kinds(), {"func_0205a588": "asm-body"})
+            self.assertEqual(t.kinds(), {"MI_CpuFill8": "asm-body"})
             self.assertEqual(acct["asm_body"], 1)
 
     def test_an_asm_body_that_agrees_is_not_a_disagreement(self):

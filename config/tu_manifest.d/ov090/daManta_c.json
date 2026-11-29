@@ -1,18 +1,18 @@
 {
   "id": "ov090/daManta_c",
   "module": "ov090",
-  "source": "src/actors/daManta_c.cpp",
-  "promoted_source": "src/actors/daManta_c.cpp",
+  "source": "src/game/actors/d_a_manta.cpp",
+  "promoted_source": "src/game/actors/d_a_manta.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x0213269c..0x02132fe8, 12 function(s), all complete delinks with no hole. build/tu_map.json names the same run ov090/daManta_c+daMenbo_c because rtti_vtables.py reads the words at 0x021341e4 and 0x021341ec as extra daMenbo_c vtable slots. Those words are not slots: daMenbo_c's table is 31 slots and ends at 0x021341e4, and both words relocate to _ZN9daManta_c19func_ov090_021327e4Ev and _ZN9daManta_c19func_ov090_02132a58Ev in this run. No daMenbo_c function is in the span.",
     "class label: daManta_c. Cartridge type name at ov090:0x021341f4 is the bytes 9daManta_c.",
-    "daManta_c_classInit at 0x02132fe8..0x02133034 abuts this run and is left in src/d_a_manta.c.",
+    "daManta_c_classInit at 0x02132fe8..0x02133034 abuts the twelve-method run and is owned by this promoted TU, for thirteen functions total. The former standalone src/d_a_manta.c factory has been absorbed.",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, not narrowed to this TU).",
-    "fold-lane-D-0929: the daManta_c_classInit registry factory abuts this TU's own range with no gap (src/d_a_manta.c ended exactly at 0x02133034, the start of src/actors/daPukupuku_c.cpp, a different class) and no hole; tu_map never attributed it because it cuts on symbol name",
-    "the compiler-generated __sinit_daManta_c.cpp is byte-identical to retail __sinit_ov090_02133ea8 (0xa4). It constructs the model handle at 0x02134524 (file 0x39d) and the anim handle at 0x0213452c (file 0x39e), then copies the pointer-to-member descriptors at 0x021341ec and 0x021341e4 into the state record at 0x0213454c. The ctor word at 0x021340c8 points at that initializer."
+    "fold-lane-D-0929: the daManta_c_classInit registry factory abuts this TU's own range with no gap (src/d_a_manta.c ended exactly at 0x02133034, the start of src/game/actors/d_a_pukupuku.cpp, a different class) and no hole; tu_map never attributed it because it cuts on symbol name",
+    "the compiler-generated __sinit_d_a_manta.cpp is byte-identical to retail __sinit_ov090_02133ea8 (0xa4). It constructs the model handle at 0x02134524 (file 0x39d) and the anim handle at 0x0213452c (file 0x39e), then copies the pointer-to-member descriptors at 0x021341ec and 0x021341e4 into the state record at 0x0213454c. The ctor word at 0x021340c8 points at that initializer."
   ],
   "sections": [
     {
@@ -33,7 +33,7 @@
     {
       "name": ".data",
       "start": "0x021341e4",
-      "end": "0x021341f4"
+      "end": "0x0213420c"
     },
     {
       "name": ".bss",
@@ -57,35 +57,35 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN9daManta_c19func_ov090_02132730Ev",
+      "symbol": "_ZN9daManta_c18HurtTouchingPlayerEv",
       "address": "0x02132730",
       "size": "0x000000b4",
       "legacy_source": "src/func_ov090_02132730.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN9daManta_c19func_ov090_021327e4Ev",
+      "symbol": "_ZN9daManta_c11ExecuteSwimEv",
       "address": "0x021327e4",
       "size": "0x00000274",
       "legacy_source": "src/func_ov090_021327e4.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN9daManta_c19func_ov090_02132a58Ev",
+      "symbol": "_ZN9daManta_c9EnterSwimEv",
       "address": "0x02132a58",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov090_02132a58.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN9daManta_c19func_ov090_02132ac4EP10MantaState",
+      "symbol": "_ZN9daManta_c11ChangeStateEP10MantaState",
       "address": "0x02132ac4",
       "size": "0x00000050",
       "legacy_source": "src/func_ov090_02132ac4.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN9daManta_c19func_ov090_02132b14Ev",
+      "symbol": "_ZN9daManta_c21UpdateModelAndRingPosEv",
       "address": "0x02132b14",
       "size": "0x00000108",
       "legacy_source": "src/func_ov090_02132b14.c",
@@ -127,7 +127,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "daManta_c_classInit",
+      "symbol": "_Z19daManta_c_classInitv",
       "address": "0x02132fe8",
       "size": "0x0000004c",
       "legacy_source": "src/d_a_manta.c",
@@ -136,7 +136,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_daManta_c.cpp",
+      "symbol": "__sinit_d_a_manta.cpp",
       "address": "0x02133ea8",
       "size": "0xa4",
       "binding": "STB_GLOBAL",
@@ -145,7 +145,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daManta_c.cpp",
+      "symbol": ".p__sinit_d_a_manta.cpp",
       "address": "0x021340c8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -166,6 +166,20 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler temporary for the state record's init pointer-to-member; retail first word is 0x02132a58"
+    },
+    {
+      "symbol": "_ZTS9daManta_c",
+      "address": "0x021341f4",
+      "size": "0xb",
+      "binding": "STB_LOPROC",
+      "evidence": "class name string; reaching the cylinder offset forces the class's own RTTI name into this claim"
+    },
+    {
+      "symbol": "data_ov090_02134200",
+      "address": "0x02134200",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "collision-cylinder offset (0, -0x3c000, 0x50000)"
     }
   ],
   "bss": [
@@ -203,52 +217,15 @@
       "evidence": "the state record InitResources installs; the initializer copies the two descriptors into it"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN17MantaModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN17MantaModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN21MantaAnimationFilePtrC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the anim wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21MantaAnimationFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the anim SharedFilePtr family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and two direct retail references in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daManta_c.cpp",
+      "symbol": "__sinit_d_a_manta.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daManta_c.cpp",
+      "symbol": ".p__sinit_d_a_manta.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -284,7 +261,7 @@
       "source": "0x02133eb8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -294,7 +271,7 @@
       "source": "0x02133ec8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -304,7 +281,7 @@
       "source": "0x02133ed4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -314,7 +291,7 @@
       "source": "0x02133ee4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -334,7 +311,7 @@
       "source": "0x02133f28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -364,7 +341,7 @@
       "source": "0x02133f38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -414,7 +391,7 @@
       "source": "0x021340c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daManta_c.cpp",
+      "symbol": "__sinit_d_a_manta.cpp",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02133ea8"
@@ -424,7 +401,7 @@
       "source": "0x021341e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daManta_c19func_ov090_021327e4Ev",
+      "symbol": "_ZN9daManta_c11ExecuteSwimEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021327e4"
@@ -434,7 +411,7 @@
       "source": "0x021341ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daManta_c19func_ov090_02132a58Ev",
+      "symbol": "_ZN9daManta_c9EnterSwimEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02132a58"
@@ -442,9 +419,10 @@
   ],
   "notes": [
     "Key function is the out-of-line destructor under #pragma defer_codegen off. Factory is outside the licensed range, so this TU does not instantiate daManta_c.",
-    "fold-lane-D-0929: folded the daManta_c_classInit registry factory (0x02132fe8..0x02133034) into this already-promoted TU, widening the complete delinks.txt claim from 0x0213269c..0x02132fe8 to 0x0213269c..0x02133034. The loose one-function source hand-called fBase_c::operator new(1028) + the inherited dEnemyBase_c ctor + this class's vtable store + three member subobjects in field order (dCcAcPos_c, dBgCh_Actr, ModelAnim); daManta_c has no user-declared constructor, so `new daManta_c()` reproduces the identical sequence with zero mangled calls. This TU keeps #pragma defer_codegen off, so emission follows source order (ROM-ascending); the factory appends after InitResources. tools/tubuild.py verify reports 13/13 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN9daManta_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_manta.c (credited tangosdev, carried into attribution.json as a path#symbol override).",
-    "The file-scope model handle, anim handle, and state record are defined in this TU. mwcc emits __sinit_daManta_c.cpp, the ctor word, the two anonymous pointer-to-member descriptors, and the two destructor-registration nodes. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov090_02133ea8.c is retired.",
-    "Local scratch ROM matched this machine's baseline control. Recorded rom.sha256 is the fleet SHA from the arm9/dBgW.json local-worker note. Module set, symbol inventory, and the owned ranges matched."
+    "fold-lane-D-0929: folded the daManta_c_classInit registry factory (0x02132fe8..0x02133034) into this already-promoted TU, widening the complete delinks.txt claim from 0x0213269c..0x02132fe8 to 0x0213269c..0x02133034. The loose one-function source hand-called fBase_c::operator new(1028) + the inherited dEnemyBase_c ctor + this class's vtable store + three member subobjects in field order (dCcAcPos_c, dBgCh_Actr, dExtAnmModel_c); daManta_c has no user-declared constructor, so `new daManta_c()` reproduces the identical sequence with zero mangled calls. This TU keeps #pragma defer_codegen off, so emission follows source order (ROM-ascending); the factory appends after InitResources. tools/tubuild.py verify reports 13/13 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN9daManta_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_manta.c (credited tangosdev, carried into attribution.json as a path#symbol override).",
+    "The file-scope model handle, anim handle, and state record are defined in this TU. mwcc emits __sinit_d_a_manta.cpp, the ctor word, the two anonymous pointer-to-member descriptors, and the two destructor-registration nodes. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov090_02133ea8.c is retired.",
+    "Local scratch ROM matched this machine's baseline control. Recorded rom.sha256 is the fleet SHA from the arm9/dBgW.json local-worker note. Module set, symbol inventory, and the owned ranges matched.",
+    "Collision property member calls replace local helper declarations. Reconciled 4 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (35 sections, 150 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -529,7 +507,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -563,7 +541,7 @@
         {
           "section": ".data",
           "start": "0x021341e4",
-          "end": "0x021341f4",
+          "end": "0x0213420c",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -576,7 +554,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 22
+          "LICENSED": 24
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -587,30 +565,34 @@
           {
             "section": ".init",
             "original": [
-              59
+              60
             ],
             "desired": [
-              59
+              60
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              57
+              58
             ],
             "desired": [
-              57
+              58
             ]
           },
           {
             "section": ".data",
             "original": [
               35,
-              37
+              37,
+              40,
+              43
             ],
             "desired": [
               37,
-              35
+              35,
+              43,
+              40
             ]
           },
           {
@@ -637,15 +619,21 @@
               "section": ".data",
               "original": [
                 35,
-                37
+                37,
+                40,
+                43
               ],
               "desired": [
                 37,
-                35
+                35,
+                43,
+                40
               ],
               "slots": [
                 35,
-                37
+                37,
+                40,
+                43
               ]
             },
             {
@@ -673,7 +661,7 @@
               ]
             }
           ],
-          "symbolIndices": 7,
+          "symbolIndices": 9,
           "sectionLinks": 0,
           "sectionInfos": 2,
           "error": null
@@ -682,28 +670,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -787,43 +755,37 @@
       "disposition": "deadstrip-data",
       "canonical_module": "ov090",
       "canonical_address": "0x0213420c",
-      "reason": "this class's __si_class_type_info, emitted because the out-of-line destructor is the key function. Homes at ov090:0x0213420c, outside the licensed .text."
-    },
-    {
-      "symbol": "_ZTS9daManta_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov090",
-      "canonical_address": "0x021341f4",
-      "reason": "type-name string. The overlay bytes at 0x021341f4 are 9daManta_c. Text-only; the ROM keeps the string."
+      "reason": "Compiler-emitted class typeinfo is externalized to its canonical ov090:0x0213420c bytes outside the TU-owned code, PMF data, initializer and BSS ranges."
     },
     {
       "symbol": "_ZTV9daManta_c",
       "disposition": "deadstrip-data",
       "canonical_module": "ov090",
       "canonical_address": "0x0213423c",
-      "reason": "compiler-emitted vtable anchored by the out-of-line destructor. Public address point ov090:0x0213423c. g_profile_MANTA sits between the typeinfo and the vtable, so this promotion stays text-only and the ROM keeps the table."
+      "reason": "Compiler-emitted vtable is externalized to the canonical table with public address point ov090:0x0213423c. The intact-object TU owns its code, initializer, ctor, PMF data and BSS; g_profile_MANTA remains separate."
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@790",
+      "from": "@906",
       "to": "@766",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "Measured local resource-field reconstruction changes compiler input @790 to @789; section, offset, size, binding, bytes and typed relocation destinations preserved. Canonical destination unchanged. Re-keyed from @907 to @853 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @853 to @852 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @852 to @890 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @890 to @900 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @900 to @905 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @908 to @910 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @916 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @916 to @908 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @908 to @906 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@791",
+      "from": "@907",
       "to": "@767",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "Measured local resource-field reconstruction changes compiler input @791 to @790; section, offset, size, binding, bytes and typed relocation destinations preserved. Canonical destination unchanged. Re-keyed from @908 to @854 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @854 to @853 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @853 to @891 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @891 to @901 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @901 to @906 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @909 to @911 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @917 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @917 to @909 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @909 to @907 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@793",
+      "from": "@909",
       "to": "@769",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "Measured local resource-field reconstruction changes compiler input @793 to @792; section, offset, size, binding, bytes and typed relocation destinations preserved. Canonical destination unchanged. Re-keyed from @910 to @856 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @856 to @855 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @855 to @893 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @893 to @903 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @903 to @908 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @911 to @913 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @919 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @919 to @911 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @911 to @909 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@795",
+      "from": "@911",
       "to": "@771",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "Measured local resource-field reconstruction changes compiler input @795 to @794; section, offset, size, binding, bytes and typed relocation destinations preserved. Canonical destination unchanged. Re-keyed from @912 to @858 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @858 to @857 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @857 to @895 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @895 to @905 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @905 to @910 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @913 to @915 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @921 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @921 to @913 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @913 to @911 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
-  ]
+  ],
+  "rodata": null
 }

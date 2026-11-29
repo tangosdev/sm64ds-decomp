@@ -19,16 +19,12 @@
 #include "dBgActor_c.h"
 #include "dBgCh_Actr.h"
 
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
-
 struct dActor_c;
-struct Player;
+struct daPly_c;
 
 struct daObjPushblock_c : dBgActor_c {
     dBgCh_Actr mWithMeshClsn;       /* 0x320 */
-    s32 mHomePosX;                  /* 0x4dc */
-    s32 mHomePosY;                  /* 0x4e0 */
-    s32 mHomePosZ;                  /* 0x4e4 */
+    Vector3 mHomePos;               /* 0x4dc */
     s32 mGroundY;                   /* 0x4e8 */
     u32 mSlideSound;                /* 0x4ec */
     dActor_c *mLinkedActor;         /* 0x4f0 */
@@ -53,28 +49,21 @@ struct daObjPushblock_c : dBgActor_c {
        Itanium substitution only fires when the parameter type has already
        appeared earlier in the same mangled name, which happens inside
        dActor_c's own methods but not here. */
-    int OnPushed(dActor_c &other);         /* slot 25 */
+    void OnPushed(dActor_c &other); /* slot 25 */
 
-    /* Slot 27, dActor_c's own OnHitByMegaChar(Player&). Attributed the same way:
+    /* Slot 27, dActor_c's own OnHitByMegaChar(daPly_c&). Attributed the same way:
        _ZTV16daObjPushblock_c carries 0x020b8d14 at slot 27 -- vtable + 0x6c -- where
        _ZTV10dBgActor_c carries dActor_c's generic 0x02010124. Confirmed with
-       tools/mangle.py: _ZN16daObjPushblock_c15OnHitByMegaCharER6Player. */
-    void OnHitByMegaChar(Player &player);  /* slot 27 */
+       tools/mangle.py: _ZN16daObjPushblock_c15OnHitByMegaCharER7daPly_c. */
+    void OnHitByMegaChar(daPly_c &player); /* slot 27 */
 
     /* Slot 31, dBgActor_c's own new virtual (include/dBgActor_c.h). Attributed
        the same way: _ZTV16daObjPushblock_c carries 0x020b8c9c at slot 31 -- vtable +
        0x7c -- where _ZTV10dBgActor_c carries _ZN10dBgActor_c4KillEv. Confirmed
        with tools/mangle.py: _ZN16daObjPushblock_c4KillEv. */
     void Kill();                           /* slot 31 */
-
-    static void *operator new(size_t size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char PushBlock_size_must_be_0x4f4[sizeof(daObjPushblock_c) == 0x4f4 ? 1 : -1];
-#endif
 
 #endif /* DAOBJPUSHBLOCK_C_H */

@@ -2,12 +2,12 @@
 #define DAOBJC0WATER_C_H
 
 #include "dBgActor_c.h"
-#include "TextureTransformer.h"
+#include "dExtAnmTexSRT_c.h"
 
 /* daObjC0Water_c -- Castle basement water (profile C0_WATER / BASEMENT_WATER,
  * actor 35, ov012). It sits still until the switch pillars set the shared
- * group flag in data_0209caa0[2], then sinks (mPosY -= 0x5000) to mLoweredY
- * and publishes that height through data_0209f32c.
+ * group flag in gSaveBlock.file.flags2, then sinks (mPos.y -= 0x5000) to mLoweredY
+ * and publishes that height through gWaterHeight.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
  *   _ZTS  ov012 0x021123d0  "14daObjC0Water_c"
@@ -44,11 +44,11 @@ struct daObjC0Water_c : dBgActor_c {
     virtual int Render();                         /* slot 9 */
 
     u8  pad_31e[0x2];
-    TextureTransformer mTextureTransformer;       /* 0x320 -- scrolls the water's
+    dExtAnmTexSRT_c mTextureTransformer;          /* 0x320 -- scrolls the water's
                                                      surface texture every frame */
     s32 mLoweredY;                                /* 0x334 -- drain target:
                                                      InitResources stores
-                                                     mPosY - 0x4b0000 */
+                                                     mPos.y - 0x4b0000 */
     u32 mSoundID;                                 /* 0x338 -- looping drain
                                                      sound handle */
     u16 mSoundTimer;                              /* 0x33c -- PlaySecretSound
@@ -58,9 +58,6 @@ struct daObjC0Water_c : dBgActor_c {
                                                      starts sinking */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjC0Water_c_size_must_be_0x340[sizeof(daObjC0Water_c) == 0x340 ? 1 : -1];
-#endif
 
 #endif /* DAOBJC0WATER_C_H */

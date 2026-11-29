@@ -1,0 +1,2181 @@
+//cpp
+/* dScMgAmida_c -- the ladder-lottery (Amida) minigame, ov006, 28 functions
+ * (.text 0x020d1018..0x020d5a54).
+ *
+ * This file is the class's whole ov006 unit, in ROM order, lowest address
+ * first, under `#pragma defer_codegen off`: from the destructor pair at
+ * 0x020d1018 to dScMgAmida_c_Piece's constructor, the piece array's element
+ * constructor.
+ * The previous unit ends at 0x020d1018 with TrmpLine_Reset, and
+ * dScMgBomroom_c's D1 starts the next at 0x020d5a54. tu_map stops this unit
+ * at 0x020d5974; the relocation census in the manifest shows that the
+ * factory and the piece constructor above it belong to it too. The destructor
+ * is the key function, so this file also emits the vtable and RTTI.
+ * The native profile, tables and metadata now own .data 0x0213b814..0x0213b9ac.
+ * This production assignment does not establish the original source-file cut.
+ *
+ * The fifteen functions below Amida_RestoreBgChars came from one-function
+ * files. Their bodies are kept as they matched there, with these changes:
+ *   - ShuffleGoals, CheckHurryButton, CheckEdgeBoost and StepWalkers
+ *     called slot 36 through stand-in vtable structs; they now call
+ *     IsVariant2().
+ *   - ProbeRung took the two rung ends as int pointers; it now takes them
+ *     as by-value Points, the way the pen handler already declared it,
+ *     and uses the member names.
+ *   - the touch reads index gTouchInfo by player, the form
+ *     CheckHurryButton matches under. Indexing the bytes as one flat
+ *     array costs it four words.
+ *   - each shard's file-wide optimisation pragma is now a push/pop bracket
+ *     around its own function.
+ *   - StepWalkers was the last to match. It was an unmatched draft from
+ *     2026-09-14 and was matched on 2026-10-02.
+ *
+ * Remaining matching constraints:
+ * - StepWalkers steps a char* through the per-walker arrays and spells each
+ *   field as element 0 of the stepped pointer
+ *   (`((dScMgAmida_c *)p)->mWalkerDelay[0]`). Indexing the member directly
+ *   diffs there (see the function). Everything else, Behavior's piece
+ *   update included, takes plain members.
+ * - StepWalkers keeps both opt pragmas. Without opt_common_subs off the
+ *   literal arguments merge; the ROM hoists each one into its own stack
+ *   slot ahead of the walker loop. Without opt_strength_reduction off the
+ *   delay and walker loops turn index*4 / index*8 into pointer steps.
+ * - Amida_RestoreBgChars and Amida_SaveBgChars stay free helpers: the
+ *   object pointer they take is never read -- both only copy BG char VRAM --
+ *   so membership cannot be proven from the bodies.
+ * - The pattern table is five separate
+ *   data symbols. mLineColor is named for its only use, the colour
+ *   argument of the line-draw helper (always 2).
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum dScMgAmida_c_AssetId {
+    ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN = 0x000a,
+    ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN = 0x000b,
+    ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN = 0x000c,
+    ASSET_D_2D_MG_AMIDA_FACE_NCG_BIN = 0x000d,
+    ASSET_D_2D_MG_AMIDA_FACE_NCL_BIN = 0x000e,
+    ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN = 0x000f,
+    ASSET_D_2D_MG_AMIDA_NCG_BIN = 0x0010,
+    ASSET_D_2D_MG_AMIDA_NCL_BIN = 0x0011,
+    ASSET_D_2D_MG_BG_AMIDA1_NCG_BIN = 0x0015,
+    ASSET_D_2D_MG_BG_AMIDA1_NCL_BIN = 0x0016,
+    ASSET_D_2D_MG_BG_AMIDA1_NSC_BIN = 0x0017,
+    ASSET_D_2D_MG_BG_AMIDA2_1_NSC_BIN = 0x0018,
+    ASSET_D_2D_MG_BG_AMIDA2_2_NSC_BIN = 0x0019,
+    ASSET_D_2D_MG_BG_AMIDA2_NCG_BIN = 0x001a,
+    ASSET_D_2D_MG_BG_AMIDA2_NCL_BIN = 0x001b,
+    ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NCG_BIN = 0x001c,
+    ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NCL_BIN = 0x001d,
+    ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NSC_BIN = 0x001e,
+    ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NCG_BIN = 0x001f,
+    ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NCL_BIN = 0x0020,
+    ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NSC_BIN = 0x0021,
+    ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b,
+    ASSET_D_2D_MG_OPTION_F_NCG_BIN = 0x00db,
+    ASSET_D_2D_MG_OPTION_G_NCG_BIN = 0x00dc,
+    ASSET_D_2D_MG_OPTION_I_NCG_BIN = 0x00dd,
+    ASSET_D_2D_MG_OPTION_NCG_BIN = 0x00de,
+    ASSET_D_2D_MG_OPTION_S_NCG_BIN = 0x00df
+};
+
+#include "PlayerInput.h"
+#include "types.h"
+#include "nitro/hw/registers.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "decl_common.h"
+#include "LevelRng.h"
+#include "math/CalcLib.h"
+#include "dScMgAmida_c.h"
+#include "Vector2Math.h"
+#include "SpawnInfo.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "Sound.h"
+#include "nitro/os/cache.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/gx/g2.h"
+#include "nitro/mi/memory.h"
+
+extern "C" {
+/* --- shared ov004 and main helpers --- */
+extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern void FreeGfxSlotsById(int a);
+extern u32 LoadCompressedFileAt(int fileID, void *target);
+extern void *LoadFile(int handle);
+extern void SetSubBg2Offset(int a, int b);
+extern int GetGameLanguage(void);
+
+/* --- the class's own functions defined below --- */
+
+/* --- data --- */
+extern u8 gMainScreenLayers;
+extern u8 gSubScreenLayers;
+extern s32 gFrameStep;
+
+/* One 0x1c-byte pattern record, indexed by mPatternIndex. Every field but
+   walkerStagger also carries a linker label of its own (noted beside it);
+   the readers reach them all through sAmidaPatterns. walkerStagger (+0x14)
+   has none: the round setup multiplies it by 0x3c and the walker index into
+   mWalkerDelay, so it is the seconds between walkers. */
+struct AmidaPattern {
+    s32 walkerCount;   /* 0x00 sAmidaPatterns */
+    s32 goalShuffle;   /* 0x04 sAmidaPatternGoalShuffle */
+    s32 speed;         /* 0x08 sAmidaPatternSpeeds */
+    s32 rungSkip;      /* 0x0c sAmidaPatternRungSkip */
+    s32 extraRungs;    /* 0x10 sAmidaPatternExtraRungs */
+    s32 walkerStagger; /* 0x14 */
+    s32 speedUp;       /* 0x18 sAmidaPatternSpeedUp */
+};
+typedef char AmidaPattern_size_must_be_0x1c[sizeof(AmidaPattern) == 0x1c ? 1 : -1];
+extern AmidaPattern sAmidaPatterns[];
+extern OamAttr *sAmidaWalkerSprite;
+extern OamAttr *sAmidaSideSprite;
+extern OamAttr *sAmidaHurryButtonSprite;
+extern OamAttr *sAmidaBoardAnimSprites[];
+extern OamAttr *sAmidaLaneAnimSprites[];
+extern OamAttr *sAmidaPieceSprites[];
+extern OamAttr *sAmidaLaneResultSprites[];
+extern OamAttr *sAmidaLaneWantSprites[];
+struct AmidaBoardFrames {
+    int a[13];
+};
+extern AmidaBoardFrames sAmidaBoardAnimationFrames;
+extern s32 sAmidaLaneTargets[];
+extern s32 sAmidaLaneSaved[];
+}
+extern void func_02012dbc(int a);
+extern int func_020126e8(int a);
+extern void func_020126ac(int a0, int a1, int a2, int a3, int a4);
+extern int func_02012468(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
+extern void Amida_RestoreBgChars(void *);
+extern void Amida_SaveBgChars(void *sb);
+extern void *dScMgAmida_c_classInit(void);
+
+namespace Memory {
+void *Allocate(unsigned int size);
+void Deallocate(void *ptr);
+}
+
+typedef struct {
+    int x;
+    int y;
+} AmidaRungPosition;
+struct AmidaInitialRungs {
+    AmidaRungPosition e[11];
+};
+extern AmidaInitialRungs sAmidaInitialRungPositions;
+
+typedef struct {
+    int values[14];
+} AmidaRenderPeriods;
+extern AmidaRenderPeriods sAmidaRenderPeriods;
+
+#pragma defer_codegen off
+
+/* Empty: the compiler tears the four member arrays down in reverse
+   declaration order through __cxa_vec_cleanup -- the 0x80 pieces (with
+   dScMgAmida_c_Piece's destructor), then the lane velocities, the lane
+   positions and the cells (with Vector2's, NullDestructor_0203d47c). D1
+   stores the vptr and ends in dScMgBase_c's D2; D0 repeats the same body and
+   adds the delete. */
+dScMgAmida_c::~dScMgAmida_c() {}
+
+/* dScMgAmida_c_Piece's empty inline destructor (dScMgAmida_c.h), emitted
+   here, after the class destructor that first uses it. */
+
+/* Slot 35, the family's only override of it. The base asks whether the low
+   byte of fBase_c::param1 is nonzero; this asks whether it is exactly 1.
+   Nothing in this class calls it; the callers are in dScMgCoin_c,
+   dScMgPanel_c, dScMgSound_c and dScMgSnowball_c. */
+int dScMgAmida_c::IsAltVariant() {
+    return (param1 & 0xff) == 1;
+}
+
+/* Slot 36, this class's own: whether the low byte of param1 (the menu
+   entry's sceneParam) is 2. The Rec Room lists Amida twice, and its second
+   entry (row 24) passes 2 (notes/minigames/runtime-checks.md, IsAltVariant),
+   so this picks that variant. IsAltVariant above is the == 1 test (the
+   base's own asks only for nonzero). */
+int dScMgAmida_c::IsVariant2() {
+    return ((param1) & 0xff) == 2;
+}
+
+/* Slot 31: the sub screen's BG1 set up for this game. Same shape as the
+   base's, with 4 for the BG1CNT base bits and this class's own language
+   table. Not a Kill; see the slot-31 block in include/dScMgBase_c.h. */
+void dScMgAmida_c::InitSubScreenBg() {
+    int language;
+    void *chars;
+    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
+                      GX_BG_CHARBASE_0x04000, GX_BG_EXTPLTT_01);
+    G2S_BG1Mosaic(0);
+    G2S_SetBG1Priority(0);
+    SetSubBg1Offset(0, 0);
+    gSubScreenLayers &= ~2;
+    language = GetGameLanguage();
+    chars = G2S_GetBG1CharPtr();
+    LoadCompressedFileAt(sAmidaOptionNcgByLanguage[language], chars);
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
+}
+
+/* Refills and shuffles mLaneResult. When IsVariant2() holds, the entries
+   come from the pattern index, are copied to mLaneWants, and the table is
+   reshuffled until it differs somewhere from that copy as seen through
+   mLanePerm; otherwise the first count entries (at most 4) are 1 and
+   the rest 0, shuffled once. */
+void dScMgAmida_c::ShuffleGoals(int count) {
+    int i;
+    int k;
+    int j;
+    u32 t;
+    int u;
+
+    if (IsVariant2()) {
+        switch (mPatternIndex) {
+        case 0:
+            mLaneResult[0] = 0;
+            mLaneResult[1] = 0;
+            mLaneResult[2] = 3;
+            mLaneResult[3] = 3;
+            break;
+        case 1:
+        case 3:
+        case 5:
+            mLaneResult[0] = 0;
+            mLaneResult[1] = 0;
+            mLaneResult[2] = 1;
+            mLaneResult[3] = 3;
+            break;
+        default:
+            for (i = 0; i < 4; i++)
+                mLaneResult[i] = i;
+            break;
+        }
+        for (i = 0; i < 4; i++)
+            mLaneWants[i] = mLaneResult[i];
+        count = 1;
+        do {
+            for (i = 0; i < 4; i++) {
+                t = RandomIntInternal(&data_0209d4b8.value);
+                u = mLaneResult[i];
+                j = (((t >> 16) & 0x7fff) * 4) >> 15;
+                mLaneResult[i] = mLaneResult[j];
+                mLaneResult[j] = u;
+            }
+            for (k = 0; k < 4; k++) {
+                if (mLaneWants[k] != mLaneResult[mLanePerm[k]]) {
+                    count = 0;
+                    break;
+                }
+            }
+        } while (count == 1);
+    } else {
+        if (count > 4)
+            count = 4;
+        for (k = 0; k < count; k++)
+            mLaneResult[k] = 1;
+        for (; count < 4; count++)
+            mLaneResult[count] = 0;
+        for (i = 0; i < 4; i++) {
+            t = RandomIntInternal(&data_0209d4b8.value);
+            u = mLaneResult[i];
+            j = (((t >> 16) & 0x7fff) * 4) >> 15;
+            mLaneResult[i] = mLaneResult[j];
+            mLaneResult[j] = u;
+        }
+    }
+}
+
+void dScMgAmida_c::ClearStroke() {
+    int row = 0;
+    int col;
+    int rowoff = 0;
+    /* Kept: the integer add of rowoff to the loaded base; the plain
+       `mStrokeGrid + rowoff + col` spelling DIFFs here (measured 2026-11-08). */
+    for (; row < 0x100; row++) {
+        for (col = 0; col < 0x158; col++) {
+            unsigned char *base = mStrokeGrid;
+            unsigned char *p = (unsigned char *)(rowoff + (int)base) + col;
+            if (*p != 0)
+                *p = 0;
+        }
+        rowoff += 0x158;
+    }
+    Amida_RestoreBgChars(this);
+    mLineStartSet = 0;
+}
+
+/* Slot 34 probes or paints the ladder grid. Its first coordinate is the
+   horizontal lane position; the grid is stored by x, then by y + 0xc0.
+   In probe mode, a diagonal also tests the two adjacent cells so it cannot
+   slip between occupied cells. Marks of 3 or above are drawn rungs.
+
+   The fourth argument is unused: this override chooses a brush size of 2
+   or 4 before calling the base implementation. */
+void dScMgAmida_c::PaintSquare(int brushX, int brushY, int colour, int /* size */) {
+
+    u8 lineEndSet;
+    u8 setupInk;
+    int gridY;
+
+    if (mProbeMode == 1) {
+        int prevX;
+        int prevXMinusOne;
+        int prevXPlusOne;
+        if ((mInkGrid + brushX * 0x158)[brushY + 0xc0] >= 3u) {
+            mProbeHit = 1;
+        }
+        prevX = mPrev.x;
+        if (brushX != prevX || brushY != mPrev.y) {
+            prevXMinusOne = prevX - 1;
+            if (brushX == prevXMinusOne && brushY == mPrev.y - 1) {
+                u8 *ink = mInkGrid;
+                if ((ink + (brushX + 1) * 0x158)[brushY + 0xc0] >= 3u) {
+                    mProbeHit = 1;
+                } else if ((ink + brushX * 0x158)[brushY + 0xc1] >= 3u) {
+                    mProbeHit = 1;
+                }
+            } else {
+                prevXPlusOne = prevX + 1;
+                if (brushX == prevXPlusOne && brushY == mPrev.y - 1) {
+                    u8 *ink = mInkGrid;
+                    if ((ink + (brushX - 1) * 0x158)[brushY + 0xc0] >= 3u) {
+                        mProbeHit = 1;
+                    } else if ((ink + brushX * 0x158)[brushY + 0xc1] >= 3u) {
+                        mProbeHit = 1;
+                    }
+                } else if (brushX == prevXMinusOne && brushY == mPrev.y + 1) {
+                    u8 *ink = mInkGrid;
+                    if ((ink + (brushX + 1) * 0x158)[brushY + 0xc0] >= 3u) {
+                        mProbeHit = 1;
+                    } else if ((ink + brushX * 0x158)[brushY + 0xbf] >= 3u) {
+                        mProbeHit = 1;
+                    }
+                } else if (brushX == prevXPlusOne && brushY == mPrev.y + 1) {
+                    u8 *ink = mInkGrid;
+                    if ((ink + (brushX - 1) * 0x158)[brushY + 0xc0] >= 3u) {
+                        mProbeHit = 1;
+                    } else if ((ink + brushX * 0x158)[brushY + 0xbf] >= 3u) {
+                        mProbeHit = 1;
+                    }
+                }
+            }
+        }
+        mPrev.x = brushX;
+        mPrev.y = brushY;
+        return;
+    }
+
+    if (mLineCommit == 1) {
+        dScMgBase_c::PaintSquare(brushX, brushY, colour, 4);
+        if (brushX < 0)
+            return;
+        if (brushX >= 0x100)
+            return;
+        if (brushY < -0xc0)
+            return;
+        if (brushY >= 0x98)
+            return;
+        (mInkGrid + brushX * 0x158)[brushY + 0xc0] = mLineCount;
+        return;
+    }
+
+    lineEndSet = mLineEndSet;
+    if (lineEndSet == 1) {
+        dScMgBase_c::PaintSquare(brushX, brushY, colour, 2);
+        return;
+    }
+
+    setupInk = mSetupInk;
+    gridY = brushY + 0xc0;
+    if (setupInk != 0) {
+        dScMgBase_c::PaintSquare(brushX, brushY, colour, 4);
+        if (brushX >= 0 && brushX < 0x100 && gridY >= 0 && gridY < 0x158) {
+            (mInkGrid + brushX * 0x158)[gridY] = mLineCount;
+        }
+    } else {
+        u8 mark;
+        if (brushX < 0 || brushX >= 0x100 || gridY < 0 || gridY >= 0x158) {
+            dScMgBase_c::PaintSquare(brushX, brushY, colour, 4);
+            return;
+        }
+        if (brushX == 0x20 || brushX == 0x60 || brushX == 0xa0 || brushX == 0xe0) {
+            if (mLineStartSet == 0) {
+                mLineStartSet = 1;
+                mLineStart.x = brushX;
+                mLineStart.y = brushY;
+                mLineEnd.x = brushX;
+                mLineEnd.y = brushY;
+                return;
+            }
+            if (lineEndSet != 0)
+                return;
+            if (brushX == mLineStart.x) {
+                mLineEnd.y = brushY;
+            } else {
+                mLineEndSet = 1;
+                mLineEnd.x = brushX;
+                mLineEnd.y = brushY;
+            }
+            return;
+        }
+        if (mLineStartSet == 0) {
+            dScMgBase_c::PaintSquare(brushX, brushY, colour, 2);
+            return;
+        }
+        mark = (mStrokeGrid + brushX * 0x158)[gridY];
+        if ((mark != 0 && mLineCount != mark) ||
+            ((mark = (mInkGrid + brushX * 0x158)[gridY]), mark != 0 && mLineCount != mark)) {
+            mLineStartSet = 0;
+            mLineEndSet = 1;
+            return;
+        }
+    }
+
+    dScMgBase_c::PaintSquare(brushX, brushY, colour, 2);
+    (mStrokeGrid + brushX * 0x158)[gridY] = mLineCount;
+}
+
+void dScMgAmida_c::CheckHurryButton() {
+    if (IsVariant2() == 0)
+        return;
+    if (mHurry == 1)
+        return;
+    unsigned int pressed = 0;
+    int playerSlot = gActivePlayerSlot;
+    if (gTouchInfo[playerSlot].held != 0) {
+        if (gTouchInfo[playerSlot].edge != 0)
+            pressed = 1;
+    }
+    if (pressed == 0)
+        return;
+    int touchX = gTouchInfo[playerSlot].x;
+    int touchY = gTouchInfo[playerSlot].y;
+    if (touchX < 0x60)
+        return;
+    if (touchX >= 0xa0)
+        return;
+    if (touchY < 0xa0)
+        return;
+    if (touchY >= 0xc0)
+        return;
+    mHurry = 1;
+    Sound::PlayBank2_2D(0x151);
+}
+
+void dScMgAmida_c::CheckEdgeBoost() {
+    int playerSlot;
+    int pressed;
+    int touchX;
+    int touchY;
+
+    if (IsVariant2())
+        return;
+
+    playerSlot = gActivePlayerSlot;
+    pressed = 0;
+    if (gTouchInfo[playerSlot].held) {
+        if (gTouchInfo[playerSlot].edge != 0)
+            pressed = 1;
+    }
+    if (pressed != 0) {
+        mPenLocked = 0;
+        mEdgeBoostCount = 0;
+    }
+    playerSlot = gActivePlayerSlot;
+    if (gTouchInfo[playerSlot].held != 0) {
+        touchX = gTouchInfo[playerSlot].x;
+        touchY = gTouchInfo[playerSlot].y;
+        if ((touchX >= 0 && touchX < 0x10 && touchY >= 0x40 && touchY < 0x80) ||
+            (touchX >= 0xf0 && touchX < 0x100 && touchY >= 0x40 && touchY < 0x80)) {
+            if (mEdgeBoostCount >= 5) {
+                mEdgeBoost = 1;
+            } else {
+                mEdgeBoostCount += 1;
+                mEdgeBoost = 0;
+            }
+            mPenLocked = 1;
+        } else {
+            mEdgeBoost = 0;
+            mPenLocked = 0;
+            mEdgeBoostCount = 0;
+        }
+    } else {
+        mEdgeBoost = 0;
+        mEdgeBoostCount = 0;
+    }
+}
+
+static inline int Abs(int v) {
+    return v < 0 ? -v : v;
+}
+
+/* The pen handler: follows the stylus while it is down, and on release
+   turns the stroke into a rung between two neighbouring lanes, probed with
+   ProbeRung before it is painted. Point's special members are
+   what shape the calls; see include/dScMgAmida_c.h. */
+void dScMgAmida_c::HandlePen() {
+    int oldX;
+    int oldY;
+
+    if (this->mLineCount >= 0xff)
+        return;
+    if (this->mHurry == 1)
+        return;
+
+    oldX = this->mPen.x;
+    oldY = this->mPen.y;
+
+    if (gTouchInfo[gActivePlayerSlot].held != 0) {
+        int newX = gTouchInfo[gActivePlayerSlot].x;
+        int newY = gTouchInfo[gActivePlayerSlot].y;
+        if (newX < 0)
+            return;
+        if (newX >= 0x100)
+            return;
+        if (newY < 0)
+            return;
+        if (newY >= this->mLineEndY)
+            return;
+        if (this->mPenLocked != 0)
+            return;
+        this->mPen.x = newX;
+        this->mPen.y = newY;
+        if (this->mPenStart.x == -1 || this->mPenStart.y == -1) {
+            this->mPenStart.x = newX;
+            this->mPenStart.y = newY;
+            func_02012718(0xdc, this->mPenStart.x << 12);
+        }
+        if (oldX == -1 && oldY == -1)
+            return;
+        if (oldX == this->mPen.x && oldY == this->mPen.y) {
+            this->mPenTapped = 1;
+            return;
+        }
+        Mg_DrawLine(oldX, oldY, this->mPen.x, this->mPen.y, this->mLineColor, 1);
+        if (this->mPenTapped == 1) {
+            this->mPenSoundHandle = func_02012468(this->mPenSoundHandle, 2, 0xde, 4, 0, 0,
+                                                  func_020126e8(this->mPen.x << 12), 0);
+            return;
+        }
+        this->mPenSoundHandle = func_02012468(this->mPenSoundHandle, 2, 0xdd, 4, 0, 0,
+                                              func_020126e8(this->mPen.x << 12), 0);
+        return;
+    } else {
+        int released;
+        if (gTouchInfo[gActivePlayerSlot].held == 0 && gTouchInfo[gActivePlayerSlot].edge != 0) {
+            released = 1;
+        } else {
+            released = 0;
+        }
+        if (released != 0) {
+            if (this->mPenStart.x != -1 && this->mPenStart.y != -1 && oldX != -1 && oldY != -1) {
+                if (this->mLineStartSet == 0) {
+                    if (Abs(oldX - this->mPenStart.x) >= 0x10 ||
+                        Abs(oldY - this->mPenStart.y) >= 0x10) {
+                        if (oldX >= 0x21 && oldX <= 0x3f) {
+                            if (this->mPenStart.x >= 0x41 && this->mPenStart.x <= 0x5f) {
+                                this->mLineStart.x = 0x60;
+                                this->mLineStart.y = this->mPenStart.y;
+                                this->mLineEnd.x = 0x20;
+                                this->mLineEnd.y = this->mPen.y;
+                            }
+                        } else if (oldX >= 0x41 && oldX <= 0x5f) {
+                            if (this->mPenStart.x >= 0x21 && this->mPenStart.x <= 0x3f) {
+                                this->mLineStart.x = 0x20;
+                                this->mLineStart.y = this->mPenStart.y;
+                                this->mLineEnd.x = 0x60;
+                                this->mLineEnd.y = this->mPen.y;
+                            }
+                        } else if (oldX >= 0x61 && oldX <= 0x7f) {
+                            if (this->mPenStart.x >= 0x81 && this->mPenStart.x <= 0x9f) {
+                                this->mLineStart.x = 0xa0;
+                                this->mLineStart.y = this->mPenStart.y;
+                                this->mLineEnd.x = 0x60;
+                                this->mLineEnd.y = this->mPen.y;
+                            }
+                        } else if (oldX >= 0x81 && oldX <= 0x9f) {
+                            if (this->mPenStart.x >= 0x61 && this->mPenStart.x <= 0x7f) {
+                                this->mLineStart.x = 0x60;
+                                this->mLineStart.y = this->mPenStart.y;
+                                this->mLineEnd.x = 0xa0;
+                                this->mLineEnd.y = this->mPen.y;
+                            }
+                        } else if (oldX >= 0xa1 && oldX <= 0xbf) {
+                            if (this->mPenStart.x >= 0xc1 && this->mPenStart.x <= 0xdf) {
+                                this->mLineStart.x = 0xe0;
+                                this->mLineStart.y = this->mPenStart.y;
+                                this->mLineEnd.x = 0xa0;
+                                this->mLineEnd.y = this->mPen.y;
+                            }
+                        } else if (oldX >= 0xc1 && oldX <= 0xdf) {
+                            if (this->mPenStart.x >= 0xa1 && this->mPenStart.x <= 0xbf) {
+                                this->mLineStart.x = 0xa0;
+                                this->mLineStart.y = this->mPenStart.y;
+                                this->mLineEnd.x = 0xe0;
+                                this->mLineEnd.y = this->mPen.y;
+                            }
+                        }
+                        if (this->mLineStart.x >= 0 && this->mLineEnd.x >= 0) {
+                            if (ProbeRung(this->mLineStart, this->mLineEnd) == 0) {
+                                this->mLineStartSet = 1;
+                                this->mLineEndSet = 1;
+                            }
+                        }
+                    }
+                } else if (this->mLineEndSet == 0) {
+                    int dx, dsx, adx, adsx;
+                    dx = oldX - this->mLineStart.x;
+                    adx = dx < 0 ? -dx : dx;
+                    dsx = this->mPenStart.x - this->mLineStart.x;
+                    adsx = dsx < 0 ? -dsx : dsx;
+                    if (adx >= adsx) {
+                        dx = dx < 0 ? -dx : dx;
+                        if (dx >= 0x20) {
+                            if (oldX < this->mLineStart.x) {
+                                this->mLineEnd.x = this->mLineStart.x - 0x40;
+                            } else {
+                                this->mLineEnd.x = this->mLineStart.x + 0x40;
+                            }
+                            this->mLineStart.y = this->mLineEnd.y;
+                            this->mLineEnd.y = this->mPen.y;
+                        }
+                    } else {
+                        dsx = dsx < 0 ? -dsx : dsx;
+                        if (dsx >= 0x20) {
+                            if (this->mPenStart.x < this->mLineStart.x) {
+                                this->mLineEnd.x = this->mLineStart.x - 0x40;
+                            } else {
+                                this->mLineEnd.x = this->mLineStart.x + 0x40;
+                            }
+                            this->mLineEnd.y = this->mPenStart.y;
+                        }
+                    }
+                    if (this->mLineStart.x >= 0 && this->mLineEnd.x >= 0) {
+                        if (ProbeRung(this->mLineStart, this->mLineEnd) == 0) {
+                            this->mLineEndSet = 1;
+                        }
+                    }
+                }
+            }
+
+            if (this->mLineStartSet == 0 || this->mLineEndSet == 0) {
+                if (this->mPenLocked == 0 && this->mHurry == 0)
+                    func_02012790(0xe);
+                ClearStroke();
+                this->mLineStart.x = -1;
+                this->mLineStart.y = -1;
+                this->mLineEnd.x = -1;
+                this->mLineEnd.y = -1;
+                return;
+            }
+            if (this->mLineEnd.x == this->mLineStart.x) {
+                Amida_RestoreBgChars(this);
+                int row = 0;
+                int col;
+                int rowoff = 0;
+                for (; row < 0x100; row++) {
+                    for (col = 0; col < 0x158; col++) {
+                        (this->mStrokeGrid + rowoff)[col] = 0;
+                    }
+                    rowoff += 0x158;
+                }
+            } else {
+                Point a(mLineStart);
+                Point b(mLineEnd);
+                int hit;
+                if (a.x < b.x) {
+                    a.x += 2;
+                    b.x -= 2;
+                } else {
+                    a.x -= 2;
+                    b.x += 2;
+                }
+                {
+                    if (ProbeRung(a, b) == 1) {
+                        if (this->mPenLocked == 0 && this->mHurry == 0)
+                            func_02012790(0xe);
+                        ClearStroke();
+                        this->mLineStart.x = -1;
+                        this->mLineStart.y = -1;
+                        this->mLineEnd.x = -1;
+                        this->mLineEnd.y = -1;
+                        return;
+                    }
+                }
+                if (this->mLineStart.x < this->mLineEnd.x) {
+                    u8 *row = this->mInkGrid + this->mLineEnd.x * 0x158;
+                    hit = *(row + this->mLineEnd.y + 0x218);
+                    if (hit == 0) {
+                        hit = *(this->mInkGrid + this->mLineStart.x * 0x158 + this->mLineStart.y -
+                                0x98);
+                    }
+                } else {
+                    u8 *row = this->mInkGrid + this->mLineEnd.x * 0x158;
+                    hit = *(row + this->mLineEnd.y - 0x98);
+                    if (hit == 0) {
+                        hit = *(this->mInkGrid + this->mLineStart.x * 0x158 + this->mLineStart.y +
+                                0x218);
+                    }
+                }
+                if (hit == 0) {
+                    ClearStroke();
+                    this->mLineCommit = 1;
+                    Mg_DrawLine(a.x, a.y, b.x, b.y, this->mLineColor, 1);
+                    if (a.x < b.x) {
+                        Mg_DrawLine(a.x - 1, a.y, a.x - 1, a.y, this->mLineColor, 1);
+                        Mg_DrawLine(b.x + 1, b.y, b.x + 1, b.y, this->mLineColor, 1);
+                    } else {
+                        Mg_DrawLine(a.x + 1, a.y, a.x + 1, a.y, this->mLineColor, 1);
+                        Mg_DrawLine(b.x - 1, b.y, b.x - 1, b.y, this->mLineColor, 1);
+                    }
+                    this->mLineCommit = 0;
+                    Amida_SaveBgChars(this);
+                    this->mLineCount++;
+                    Sound::PlayBank2_2D(0xdf);
+                } else {
+                    if (this->mPenLocked == 0 && this->mHurry == 0)
+                        func_02012790(0xe);
+                    ClearStroke();
+                    this->mLineStart.x = -1;
+                    this->mLineStart.y = -1;
+                    this->mLineEnd.x = -1;
+                    this->mLineEnd.y = -1;
+                    return;
+                }
+            }
+        }
+        this->mPen.x = -1;
+        this->mPen.y = -1;
+        this->mPenStart.x = -1;
+        this->mPenStart.y = -1;
+        this->mLineStartSet = 0;
+        this->mLineEndSet = 0;
+        this->mPenTapped = 0;
+    }
+}
+
+/* Probes the rung from p1 to p2 without painting it: slot 34 runs in probe
+   mode over the line and reports whether any cell it crosses is taken. */
+int dScMgAmida_c::ProbeRung(Point p1, Point p2) {
+    int startY, startX;
+    this->mProbeHit = 0;
+    this->mProbeMode = 1;
+    startY = p1.y;
+    startX = p1.x;
+    this->mPrev.x = startX;
+    this->mPrev.y = startY;
+    Mg_DrawLine(p1.x, p1.y, p2.x, p2.y, this->mLineColor, 1);
+    this->mProbeMode = 0;
+    return this->mProbeHit;
+}
+
+int dScMgAmida_c::StepWalker(int walker, int dir) {
+    int gridX, gridY;
+    u8 lineMark;
+    u8 *walkerMark;
+
+    gridX = mWalkerCell[walker].x;
+    gridY = mWalkerCell[walker].y + 0xc0;
+
+    // Directions run across a 3x3 neighbourhood, skipping the centre.
+    switch (dir) {
+    case 0:
+        gridX--;
+        gridY--;
+        break;
+    case 1:
+        gridY--;
+        break;
+    case 2:
+        gridX++;
+        gridY--;
+        break;
+    case 3:
+        gridX--;
+        break;
+    case 4:
+        gridX++;
+        break;
+    case 5:
+        gridX--;
+        gridY++;
+        break;
+    case 6:
+        gridY++;
+        break;
+    case 7:
+        gridX++;
+        gridY++;
+        break;
+    default:
+        return 0;
+    }
+
+    {
+        u8 *marks = (u8 *)mWalkerMark;
+        lineMark = marks[walker];
+        walkerMark = marks + walker;
+    }
+
+    if (lineMark >= 2) {
+        u8 nextMark = *(mInkGrid + gridX * 0x158 + gridY);
+        if (nextMark != lineMark)
+            return 0;
+
+        mWalkerDir[walker] = dir;
+        mWalkerCell[walker].x = gridX;
+        mWalkerCell[walker].y = gridY - 0xc0;
+        return 1;
+    } else {
+        int progress500, soundPosition;
+
+        if (*(mInkGrid + gridX * 0x158 + gridY) < 2)
+            return 0;
+
+        mWalkerDir[walker] = dir;
+        *walkerMark = *(mInkGrid + gridX * 0x158 + gridY);
+        mWalkerCell[walker].x = gridX;
+        mWalkerCell[walker].y = gridY - 0xc0;
+
+        progress500 = (mWalkerCell[walker].y + 0xd4) * 0x1f4 / (mLineEndY + 0xd4);
+        soundPosition = func_020126e8(mWalkerCell[walker].x << 0xc);
+        func_020126ac(0x1bf, 6, 0, progress500, soundPosition);
+        return 1;
+    }
+}
+
+/* The per-step routine Behavior runs mScrollAccum / 16 times a frame:
+   counts down mWalkerDelay, then steps each walker along the drawn lines
+   with StepWalker; once every walker is in (mWalkersDone reaches
+   mWalkerCount) it closes the round.
+   The `if (mRoundCount >= 5)` arm returns on its own while the
+   0x1e path and the next-round store share the one `return` after the
+   `reachedGoal == 1` if/else. That keeps the two arms in different blocks, so
+   mwccarm keeps the ROM's branch there instead of predicating it
+   (notes/mwccarm-codegen.md 6cn). */
+/* Both kept: measured 2026-11-06, StepWalkers is the only function this
+   bracket reaches and its size changes when EITHER setting goes back on.
+   The `sceneBytes` slot pointers stay too: the ROM forms each one as
+   (this + i*stride) + offset, and &mWalkerDelay[i] / &mWalkerCell[i] /
+   &mWalkerDone[i] put the offset first, 0xe4c against 0xe48 (2026-11-16).
+   Round 18, common subexpressions on (strength reduction still off): 0xe54
+   as written; the eight walker-x pointers as &mWalkerCell[walker].x 0xe14,
+   the literal stack slots then right but each case's x compares sharing the
+   walkerX address; only the two goal-check pointers typed 0xe40. Without
+   strength reduction off it is 0xe8c.
+   Round 20 (2026-11-16, both pragmas kept): the delay loop as a plain
+   `if (mWalkerDelay[i] > 0) mWalkerDelay[i]--;` 0xe4c; `Vector2 &cell =
+   mWalkerCell[walker]` for walkerY / the first walkerX 0xe44, 8 words off
+   (the ROM keeps this + walker * 8 in a register and adds 0x4664 / 0x4660
+   to it; the reference adds 0x4660 first); &mWalkerDone[walker],
+   &mWalkerMark[walker] and &mWalkerDir[walker] alone 0xe48 but 9 words off;
+   every slot pointer typed 0xe4c (s8 * for the two byte arrays the same). */
+#pragma push
+#pragma opt_strength_reduction off
+/* Kept (#821 r79): walker x pointers taken off ent, and the delay loop indexed as
+   mWalkerDelay[delayIndex]--, are 0xe44 and 0xe54 against 0xe48. */
+#pragma opt_common_subs off
+void dScMgAmida_c::StepWalkers() {
+    /* Kept (#821 r73): every slot pointer as &mWalkerX[walker] is 0xe4c of
+       0xe48; the ROM forms (this + i * stride) + offset. */
+    char *sceneBytes = (char *)this;
+    s32 delayIndex;
+    s32 walker;
+    s32 walkerCount;
+
+    for (delayIndex = 0; delayIndex < (walkerCount = mWalkerCount);) {
+        s32 *delaySlot = &((dScMgAmida_c *)(sceneBytes + delayIndex * 4))->mWalkerDelay[0];
+        s32 delay = *delaySlot;
+        delayIndex++;
+        if (delay > 0) {
+            *delaySlot = delay - 1;
+        }
+    }
+
+    walker = 0;
+    if (walkerCount <= 0) {
+        return;
+    }
+
+    do {
+        if (mWalkerDelay[walker] > 0) {
+            continue;
+        }
+
+        {
+            int ent = (int)sceneBytes + walker * 8;
+            s32 progress500;
+            s32 *walkerY = &((dScMgAmida_c *)ent)->mWalkerCell[0].y;
+            s32 y = *walkerY;
+            s32 goalY = mLineEndY;
+
+            if (y > goalY) {
+                u8 *done = (u8 *)&((dScMgAmida_c *)(sceneBytes + walker))->mWalkerDone[0];
+                if (*done != 1) {
+                    s32 reachedGoal = 0;
+                    s32 *walkerX;
+                    s32 x;
+
+                    if (IsVariant2() != 0) {
+                        u32 wantedGoal = mLaneWants[walker];
+                        walkerX = &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                        x = *walkerX;
+                        switch (x) {
+                        case 0x20:
+                            if (mLaneResult[0] == wantedGoal) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[0] = 1;
+                            }
+                            break;
+                        case 0x60:
+                            if (mLaneResult[1] == wantedGoal) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[1] = 1;
+                            }
+                            break;
+                        case 0xa0:
+                            if (mLaneResult[2] == wantedGoal) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[2] = 1;
+                            }
+                            break;
+                        case 0xe0:
+                            if (mLaneResult[3] == wantedGoal) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[3] = 1;
+                            }
+                            break;
+                        }
+                    } else {
+                        walkerX = &((dScMgAmida_c *)ent)->mWalkerCell[0].x;
+                        x = *walkerX;
+                        switch (x) {
+                        case 0x20:
+                            if (mLaneResult[0] == 1) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[0] = 1;
+                            }
+                            break;
+                        case 0x60:
+                            if (mLaneResult[1] == 1) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[1] = 1;
+                            }
+                            break;
+                        case 0xa0:
+                            if (mLaneResult[2] == 1) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[2] = 1;
+                            }
+                            break;
+                        case 0xe0:
+                            if (mLaneResult[3] == 1) {
+                                reachedGoal = 1;
+                            } else {
+                                mLaneFlashFlag[3] = 1;
+                            }
+                            break;
+                        }
+                    }
+
+                    if (reachedGoal == 1) {
+                        if (IsVariant2() != 0) {
+                            if (mRoundFailed == 0) {
+                                func_02012718(0xe0, *walkerX << 0xc);
+                                u32 wantedGoal = mLaneWants[walker];
+                                switch (wantedGoal) {
+                                default:
+                                    break;
+                                case 0:
+                                    func_02012718(0xbf, *walkerX << 0xc);
+                                    break;
+                                case 1:
+                                    func_02012718(0xc7, *walkerX << 0xc);
+                                    break;
+                                case 2:
+                                    func_02012718(0xcf, *walkerX << 0xc);
+                                    break;
+                                case 3:
+                                    func_02012718(0xd7, *walkerX << 0xc);
+                                    break;
+                                }
+                            } else {
+                                func_02012718(0x1c3, *walkerX << 0xc);
+                            }
+                            *done = 1;
+                            mWalkersDone += 1;
+                            if (mWalkersDone < mWalkerCount) {
+                                continue;
+                            }
+                            if (mRoundFailed == 0) {
+                                mRoundCount += 1;
+                                mScore += 1;
+                                if (mScore > 0x270f) {
+                                    mScore = 0x270f;
+                                }
+                                mRoundTimer = 120;
+                                return;
+                            }
+                            mRoundTimer = 30;
+                        } else {
+                            s32 *walkerX =
+                                &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                            s32 speedMode;
+                            func_02012718(0xe0, *walkerX << 0xc);
+                            func_02012718(0x1c1, *walkerX << 0xc);
+                            *done = 1;
+                            mWalkersDone += 1;
+                            if (mWalkersDone < mWalkerCount) {
+                                continue;
+                            }
+                            mRoundCount += 1;
+                            mScore += 1;
+                            if (mScore > 0x270f) {
+                                mScore = 0x270f;
+                            }
+                            speedMode = sAmidaPatterns[mPatternIndex].speedUp;
+                            switch (speedMode) {
+                            case 0:
+                                break;
+                            case 1:
+                                if ((mRoundCount % 2) == 0) {
+                                    mScrollSpeed += 5;
+                                }
+                                break;
+                            case 2:
+                                mScrollSpeed += 5;
+                                break;
+                            }
+                            if (mScrollSpeed > 0x64) {
+                                mScrollSpeed = 0x64;
+                            }
+                            if (mRoundCount >= 5) {
+                                mResultWaitTimer = 60;
+                                mState = 2;
+                                mFinished = 1;
+                                return;
+                            }
+                            mState = 0;
+                        }
+                        return;
+                    }
+
+                    if (IsVariant2() != 0) {
+                        func_02012dbc(5);
+                        if (mRoundFailed == 0) {
+                            func_02012718(0x1c2, mWalkerCell[walker].x << 0xc);
+                        } else {
+                            func_02012718(0x1c3, mWalkerCell[walker].x << 0xc);
+                        }
+                        *done = 1;
+                        mRoundFailed = 1;
+                        mWalkersDone += 1;
+                        if (mWalkersDone >= mWalkerCount) {
+                            mRoundTimer = 60;
+                        }
+                        return;
+                    }
+                    func_02012718(0xe1, mWalkerCell[walker].x << 0xc);
+                    mResultWaitTimer = 60;
+                    mState = 2;
+                    mRoundFailed = 1;
+                    return;
+                }
+                continue;
+            }
+
+            if (y < -0xc0 || y >= 0x98) {
+                *walkerY += 1;
+            } else {
+                u8 *walkerMark = (u8 *)&((dScMgAmida_c *)(sceneBytes + walker))->mWalkerMark[0];
+                if (*walkerMark <= 1) {
+                    *walkerY = y + 1;
+                    if (StepWalker(walker, 3) == 0) {
+                        StepWalker(walker, 4);
+                    }
+                } else {
+                    progress500 = ((y + 0xd4) * 0x1f4) / (goalY + 0xd4);
+                    s32 *walkerDir = &((dScMgAmida_c *)(sceneBytes + walker * 4))->mWalkerDir[0];
+                    u32 direction = *walkerDir;
+                    switch (direction) {
+                    default:
+                        break;
+                    case 0:
+                        if (mWalkerCell[walker].x == 0x21 || mWalkerCell[walker].x == 0x61 ||
+                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == 0xe1) {
+                            {
+                                s32 *walkerX =
+                                    &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                                *walkerX -= 1;
+                                *walkerDir = 6;
+                                *walkerMark = 1;
+                                func_020126ac(0x1c0, 6, 0, progress500,
+                                              func_020126e8(*walkerX << 0xc));
+                            }
+                        } else if (StepWalker(walker, 0) == 0 && StepWalker(walker, 1) == 0 &&
+                                   StepWalker(walker, 3) == 0 && StepWalker(walker, 5) == 0) {
+                            if (StepWalker(walker, 2) == 0) {
+                                *walkerDir = 7;
+                            }
+                        }
+                        break;
+                    case 1:
+                        if (StepWalker(walker, 1) == 0 && StepWalker(walker, 0) == 0 &&
+                            StepWalker(walker, 2) == 0 && StepWalker(walker, 3) == 0) {
+                            if (StepWalker(walker, 4) == 0) {
+                                *walkerDir = 6;
+                            }
+                        }
+                        break;
+                    case 2:
+                        if (mWalkerCell[walker].x == 0x1f || mWalkerCell[walker].x == 0x5f ||
+                            mWalkerCell[walker].x == 0x9f || mWalkerCell[walker].x == 0xdf) {
+                            {
+                                s32 *walkerX =
+                                    &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                                *walkerX += 1;
+                                *walkerDir = 6;
+                                *walkerMark = 1;
+                                func_020126ac(0x1c0, 6, 0, progress500,
+                                              func_020126e8(*walkerX << 0xc));
+                            }
+                        } else if (StepWalker(walker, 2) == 0 && StepWalker(walker, 1) == 0 &&
+                                   StepWalker(walker, 4) == 0 && StepWalker(walker, 0) == 0) {
+                            if (StepWalker(walker, 7) == 0) {
+                                *walkerDir = 5;
+                            }
+                        }
+                        break;
+                    case 3:
+                        if (mWalkerCell[walker].x == 0x21 || mWalkerCell[walker].x == 0x61 ||
+                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == 0xe1) {
+                            {
+                                s32 *walkerX =
+                                    &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                                *walkerX -= 1;
+                                *walkerDir = 6;
+                                *walkerMark = 1;
+                                func_020126ac(0x1c0, 6, 0, progress500,
+                                              func_020126e8(*walkerX << 0xc));
+                            }
+                        } else if (StepWalker(walker, 3) == 0 && StepWalker(walker, 0) == 0 &&
+                                   StepWalker(walker, 5) == 0 && StepWalker(walker, 1) == 0) {
+                            if (StepWalker(walker, 6) == 0) {
+                                *walkerDir = 4;
+                            }
+                        }
+                        break;
+                    case 4:
+                        if (mWalkerCell[walker].x == 0x1f || mWalkerCell[walker].x == 0x5f ||
+                            mWalkerCell[walker].x == 0x9f || mWalkerCell[walker].x == 0xdf) {
+                            {
+                                s32 *walkerX =
+                                    &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                                *walkerX += 1;
+                                *walkerDir = 6;
+                                *walkerMark = 1;
+                                func_020126ac(0x1c0, 6, 0, progress500,
+                                              func_020126e8(*walkerX << 0xc));
+                            }
+                        } else if (StepWalker(walker, 4) == 0 && StepWalker(walker, 2) == 0 &&
+                                   StepWalker(walker, 7) == 0 && StepWalker(walker, 1) == 0) {
+                            if (StepWalker(walker, 6) == 0) {
+                                *walkerDir = 3;
+                            }
+                        }
+                        break;
+                    case 5:
+                        if (mWalkerCell[walker].x == 0x21 || mWalkerCell[walker].x == 0x61 ||
+                            mWalkerCell[walker].x == 0xa1 || mWalkerCell[walker].x == 0xe1) {
+                            {
+                                s32 *walkerX =
+                                    &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                                *walkerX -= 1;
+                                *walkerDir = 6;
+                                *walkerMark = 1;
+                                func_020126ac(0x1c0, 6, 0, progress500,
+                                              func_020126e8(*walkerX << 0xc));
+                            }
+                        } else if (StepWalker(walker, 5) == 0 && StepWalker(walker, 6) == 0 &&
+                                   StepWalker(walker, 3) == 0 && StepWalker(walker, 0) == 0) {
+                            if (StepWalker(walker, 7) == 0) {
+                                *walkerDir = 2;
+                            }
+                        }
+                        break;
+                    case 6:
+                        if (StepWalker(walker, 6) == 0 && StepWalker(walker, 5) == 0 &&
+                            StepWalker(walker, 7) == 0 && StepWalker(walker, 3) == 0) {
+                            if (StepWalker(walker, 4) == 0) {
+                                *walkerDir = 1;
+                            }
+                        }
+                        break;
+                    case 7:
+                        if (mWalkerCell[walker].x == 0x1f || mWalkerCell[walker].x == 0x5f ||
+                            mWalkerCell[walker].x == 0x9f || mWalkerCell[walker].x == 0xdf) {
+                            {
+                                s32 *walkerX =
+                                    &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
+                                *walkerX += 1;
+                                *walkerDir = 6;
+                                *walkerMark = 1;
+                                func_020126ac(0x1c0, 6, 0, progress500,
+                                              func_020126e8(*walkerX << 0xc));
+                            }
+                        } else if (StepWalker(walker, 7) == 0 && StepWalker(walker, 6) == 0 &&
+                                   StepWalker(walker, 4) == 0 && StepWalker(walker, 5) == 0 &&
+                                   StepWalker(walker, 2) == 0) {
+                            *walkerDir = 0;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    } while (++walker < mWalkerCount);
+}
+#pragma pop
+
+void Amida_RestoreBgChars(void *) {
+    char *mainChars = (char *)G2_GetBG0CharPtr();
+    MI_CpuCopy16((char *)G2_GetBG0CharPtr() + 0xc000, mainChars, 0x6000);
+    char *subChars = (char *)G2S_GetBG0CharPtr();
+    MI_CpuCopy16((char *)G2S_GetBG0CharPtr() + 0x6000, subChars, 0x6000);
+}
+
+/* The scene pointer its caller passes is never read. */
+void Amida_SaveBgChars(void *) {
+    char *mainChars = (char *)G2_GetBG0CharPtr() + 0xc000;
+    MI_CpuCopy16(G2_GetBG0CharPtr(), mainChars, 0x6000);
+    char *subChars = (char *)G2S_GetBG0CharPtr() + 0x6000;
+    MI_CpuCopy16(G2S_GetBG0CharPtr(), subChars, 0x6000);
+}
+
+/* Both four-lane shuffles keep the generator's value in `rand` and mask it
+ * at the multiply: through MG_RAND the function grows by a word. */
+void dScMgAmida_c::InitWalkers() {
+    int i;
+    int j;
+    int k;
+    int pick;
+    int lane;
+    u32 rand;
+    int again;
+    u8 seenNow[4];
+    u8 seenBefore[4];
+
+    this->mHurry = 0;
+    if (this->IsVariant2() != 0) {
+        again = 1;
+        for (i = 0; i < 4; i++) {
+            this->mLanePerm[i] = i;
+        }
+        do {
+            for (k = 0; k < 4; k++) {
+                rand = (u32)RandomIntInternal(&data_0209d4b8.value) >> 16;
+                pick = ((rand & 0x7fff) * 4) >> 15;
+                lane = this->mLanePerm[k];
+                this->mLanePerm[k] = this->mLanePerm[pick];
+                this->mLanePerm[pick] = lane;
+            }
+            if (this->mRoundCount == 0) {
+                again = 0;
+                switch (this->mPatternIndex) {
+                case 0:
+                    this->mLaneWants[0] = 0;
+                    this->mLaneWants[1] = 0;
+                    this->mLaneWants[2] = 3;
+                    this->mLaneWants[3] = 3;
+                    break;
+                case 1:
+                case 3:
+                case 5:
+                    this->mLaneWants[0] = 0;
+                    this->mLaneWants[1] = 0;
+                    this->mLaneWants[2] = 1;
+                    this->mLaneWants[3] = 3;
+                    break;
+                default:
+                    for (i = 0; i < 4; i++) {
+                        this->mLaneWants[i] = i;
+                    }
+                    break;
+                }
+                for (j = 0; j < 4; j++) {
+                    sAmidaLaneTargets[this->mLanePerm[j]] = this->mLaneWants[j];
+                }
+            } else {
+                for (i = 0; i < 4; i++) {
+                    sAmidaLaneSaved[i] = sAmidaLaneTargets[i];
+                }
+                for (j = 0; j < 4; j++) {
+                    sAmidaLaneTargets[this->mLanePerm[j]] = this->mLaneWants[j];
+                }
+                for (j = 0; j < 4; j++) {
+                    if (sAmidaLaneSaved[j] != sAmidaLaneTargets[j]) {
+                        again = 0;
+                        break;
+                    }
+                }
+            }
+        } while (again == 1);
+    } else if (this->mWalkerCount == 1) {
+        if (this->mRoundCount == 0) {
+            pick = MG_RAND(4);
+            lane = this->mLanePerm[0];
+            this->mLanePerm[0] = this->mLanePerm[pick];
+            this->mLanePerm[pick] = lane;
+        } else {
+            pick = MG_RAND(3) + 1;
+            lane = this->mLanePerm[0];
+            this->mLanePerm[0] = this->mLanePerm[pick];
+            this->mLanePerm[pick] = lane;
+        }
+    } else {
+        again = 1;
+        for (int n = 0; n < 4; n++) {
+            seenBefore[n] = 0;
+        }
+        for (j = 0; j < this->mWalkerCount; j++) {
+            seenBefore[this->mLanePerm[j]] = 1;
+        }
+        do {
+            for (int n = 0; n < 4; n++) {
+                seenNow[n] = 0;
+            }
+            for (i = 0; i < 4; i++) {
+                this->mLanePerm[i] = i;
+            }
+            for (k = 0; k < 4; k++) {
+                rand = (u32)RandomIntInternal(&data_0209d4b8.value) >> 16;
+                pick = ((rand & 0x7fff) * 4) >> 15;
+                lane = this->mLanePerm[k];
+                this->mLanePerm[k] = this->mLanePerm[pick];
+                this->mLanePerm[pick] = lane;
+            }
+            for (j = 0; j < this->mWalkerCount; j++) {
+                seenNow[this->mLanePerm[j]] = 1;
+            }
+            if (this->mRoundCount == 0) {
+                again = 0;
+            } else {
+                for (int n = 0; n < 4; n++) {
+                    if (seenNow[n] != seenBefore[n]) {
+                        again = 0;
+                        break;
+                    }
+                }
+            }
+        } while (again == 1);
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (this->IsVariant2() != 0) {
+            this->mWalkerDelay[i] = 0;
+        } else {
+            this->mWalkerDelay[i] = i * sAmidaPatterns[this->mPatternIndex].walkerStagger * 0x3c;
+        }
+        this->mWalkerCell[i].x = (this->mLanePerm[i] << 6) + 0x20;
+        if (this->IsVariant2() != 0) {
+            this->mWalkerCell[i].y = -0xcc;
+        } else {
+            this->mWalkerCell[i].y = -0xd4;
+        }
+        this->mWalkerDir[i] = -1;
+        this->mWalkerMark[i] = 0;
+        this->mWalkerDone[i] = 0;
+    }
+    this->mWalkersDone = 0;
+    this->mRoundTimer = 0;
+}
+
+void dScMgAmida_c::SetupRound() {
+    int level;
+    int shuffle;
+    AmidaInitialRungs rungs;
+    int skip[11];
+
+    mFinished = 0;
+    mRoundFailed = 0;
+
+    if (mScore > 0x270f) {
+        mScore = 0x270f;
+    }
+    shuffle = 0;
+
+    level = mLevel;
+    if (IsVariant2() != 0) {
+        if (mLevel >= 7) {
+            level = 7;
+            shuffle = 1;
+        }
+    } else if (level >= 0xa) {
+        shuffle = 1;
+        level = MG_RAND(5) + 4;
+        if (level == mPatternIndex) {
+            level = 9;
+        }
+    }
+    mPatternIndex = level;
+
+    if (IsVariant2() != 0) {
+        mWalkerCount = 4;
+    } else {
+        mWalkerCount = sAmidaPatterns[mPatternIndex].walkerCount;
+    }
+
+    mScrollSpeed = ((sAmidaPatterns[mPatternIndex].speed - 1) * 5) + 0xb;
+
+    {
+        u32 stage = mLevel;
+        if (stage >= 0x13) {
+            mScrollSpeed = (int)((stage / 10 - 1) * 5) + mScrollSpeed;
+            if (mScrollSpeed > 0x64) {
+                mScrollSpeed = 0x64;
+            }
+        }
+    }
+
+    {
+        void *chars;
+        volatile u16 fillMain;
+        volatile u16 fillSub;
+        chars = G2_GetBG0CharPtr();
+        fillMain = 0;
+        MI_CpuFill16(chars, fillMain, 0x6000);
+        chars = G2S_GetBG0CharPtr();
+        fillSub = 0;
+        MI_CpuFill16(chars, fillSub, 0x6000);
+    }
+
+    mLineStart.x = -1;
+    mLineStart.y = -1;
+    mLineEnd.x = -1;
+    mLineEnd.y = -1;
+    mPen.x = -1;
+    mPen.y = -1;
+    mPenStart.x = -1;
+    mPenStart.y = -1;
+
+    {
+        int i;
+        mLineStartSet = 0;
+        mLineEndSet = 0;
+        mProbeMode = 0;
+        mProbeHit = 0;
+        mPenTapped = 0;
+        mPenSoundHandle = 0;
+        for (i = 0; i < 4; i++) {
+            mLanePerm[i] = i;
+        }
+    }
+
+    mRoundCount = 0;
+    InitWalkers();
+    ShuffleGoals(sAmidaPatterns[mPatternIndex].goalShuffle);
+    Mg_SetTopScreenYOffset(0x20);
+
+    mSetupInk = 1;
+    mLineCount = 1;
+    /* Both buffers are cleared through a raw read of the pointer: indexing
+       mStrokeGrid and mInkGrid as members changes the code. */
+    {
+        int i, j, off;
+        for (i = 0, off = 0; i < 0x100; i++, off += 0x158) {
+            for (j = 0; j < 0x158; j++) {
+                *(mStrokeGrid + off + j) = 0;
+                *(mInkGrid + off + j) = 0;
+            }
+        }
+    }
+
+    if (IsVariant2() != 0) {
+        Mg_DrawLine(0x20, -0xb4, 0x20, mLineEndY, mLineColor, 1);
+        Mg_DrawLine(0x60, -0xb4, 0x60, mLineEndY, mLineColor, 1);
+        Mg_DrawLine(0xa0, -0xb4, 0xa0, mLineEndY, mLineColor, 1);
+        Mg_DrawLine(0xe0, -0xb4, 0xe0, mLineEndY, mLineColor, 1);
+    } else {
+        Mg_DrawLine(0x20, -0xd4, 0x20, mLineEndY, mLineColor, 1);
+        Mg_DrawLine(0x60, -0xd4, 0x60, mLineEndY, mLineColor, 1);
+        Mg_DrawLine(0xa0, -0xd4, 0xa0, mLineEndY, mLineColor, 1);
+        Mg_DrawLine(0xe0, -0xd4, 0xe0, mLineEndY, mLineColor, 1);
+    }
+
+    mLineCount++;
+    rungs = sAmidaInitialRungPositions;
+
+    {
+        int i;
+        for (i = 0; i < 11; i++) {
+            skip[i] = 0;
+        }
+    }
+
+    if (shuffle == 1) {
+        if (IsVariant2() != 0) {
+            int remaining = 3;
+            do {
+                int idx = MG_RAND(0xb);
+                if (skip[idx] == 0) {
+                    remaining--;
+                    skip[idx] = 1;
+                }
+            } while (remaining > 0);
+        } else {
+            int sel = sAmidaPatterns[mPatternIndex].rungSkip;
+            switch (sel) {
+            case 0:
+                break;
+            case 1:
+                skip[MG_RAND(5)] = 1;
+                break;
+            case 2: {
+                int count = MG_RAND(3) + 1;
+                int j = 0;
+                if (count > 0) {
+                    do {
+                        skip[MG_RAND(0xb)] = 1;
+                        j++;
+                    } while (j < count);
+                }
+                break;
+            }
+            default:
+                break;
+            }
+        }
+    }
+
+    {
+        int sel2;
+        if (IsVariant2() != 0) {
+            switch (mPatternIndex) {
+            case 0:
+            case 1:
+            case 2:
+                sel2 = 0;
+                break;
+            case 3:
+            case 4:
+                sel2 = 1;
+                break;
+            default:
+                sel2 = 2;
+                break;
+            }
+        } else {
+            sel2 = sAmidaPatterns[mPatternIndex].rungSkip;
+        }
+
+        switch (sel2) {
+        case 0:
+            break;
+        case 1: {
+            int i;
+            for (i = 0; i < 5; i++) {
+                if (skip[i] == 0) {
+                    int x = rungs.e[i].x;
+                    int y = rungs.e[i].y - 0x20;
+                    Mg_DrawLine(x, y, x + 0x40, y, mLineColor, 1);
+                }
+            }
+            break;
+        }
+        case 2:
+        case 3: {
+            int i;
+            for (i = 0; i < 11; i++) {
+                if (skip[i] == 0) {
+                    int x = rungs.e[i].x;
+                    int y = rungs.e[i].y - 0x20;
+                    Mg_DrawLine(x, y, x + 0x40, y, mLineColor, 1);
+                }
+            }
+            break;
+        }
+        default:
+            break;
+        }
+    }
+
+    mLineCount++;
+    if (IsVariant2() == 0) {
+        int v = sAmidaPatterns[mPatternIndex].extraRungs;
+        if (v != 0 && v == 1) {
+            Mg_DrawLine(0x60, 0x2d, 0xa0, 0x2d, mLineColor, 1);
+            Mg_DrawLine(0x20, 0x5a, 0x60, 0x5a, mLineColor, 1);
+            Mg_DrawLine(0xa0, 0x5a, 0xe0, 0x5a, mLineColor, 1);
+        }
+    }
+
+    mSetupInk = 0;
+    mLineCount++;
+    {
+        int i, j, off;
+        for (i = 0, off = 0; i < 0x100; i++, off += 0x158) {
+            for (j = 0; j < 0x158; j++) {
+                *(mStrokeGrid + off + j) = 0;
+            }
+        }
+    }
+
+    Amida_SaveBgChars(this);
+    unk_5370 = 1;
+    G2_BlendNone();
+    G2S_SetBlendAlpha(4, 8, 6, 0x10);
+    Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+
+    mStartBannerTimer = 60;
+    mState = 1;
+    {
+        int i = 0;
+        for (; i < 4; i++) {
+            mLaneFlashTimer[i] = 0;
+            mLaneFlashFrame[i] = 0;
+            mLaneFlashFlag[i] = 0;
+            mLaneAnimTimer[i] = 0;
+            mLaneAnimFrame[i] = 0;
+        }
+        mBgScrollPhase = 0;
+        mEndDelayTimer = 0;
+        mEdgeBoostCount = 0;
+        mEdgeBoost = 0;
+        mHurry = 0;
+        mPenLocked = 0;
+        {
+            int lane = 0;
+            for (; lane < 4; lane++) {
+                mLanePos[lane].x = (lane * 0x40 + 0x20) << 12;
+                mLanePos[lane].y = 0xb0000;
+                mLaneVel[lane].x = 0;
+                mLaneVel[lane].y = 0;
+            }
+            mFinaleTimer = 0;
+            {
+                int v;
+                for (v = 0; v < 128; v++) {
+                    mPieces[v].active = 0;
+                    mPieces[v].timer = 0;
+                }
+            }
+        }
+    }
+}
+
+void dScMgAmida_c::RenderBoard() {
+    int i;
+    int y;
+
+    i = 0;
+    y = 0x20;
+    for (; i < 4; y += 0x40, i++) {
+        if (mLaneResult[i] != 0) {
+            mLaneAnimTimer[i]++;
+            if (mLaneAnimTimer[i] >= 6) {
+                mLaneAnimTimer[i] = 0;
+                mLaneAnimFrame[i]++;
+                if (mLaneAnimFrame[i] >= 14)
+                    mLaneAnimFrame[i] = 0;
+            }
+            Mg_RenderSpriteBoth(sAmidaLaneAnimSprites[mLaneAnimFrame[i]], mLanePos[i].x >> 12,
+                                (mLanePos[i].y >> 12) - 4, -1, 0);
+        } else {
+            AmidaBoardFrames frames;
+            if (mLaneFlashFlag[i] == 0) {
+                mLaneFlashTimer[i]++;
+                if (mLaneFlashFrame[i] >= 12) {
+                    if (mLaneFlashTimer[i] >= 6) {
+                        mLaneFlashTimer[i] = 0;
+                        mLaneFlashFrame[i] = 0;
+                    }
+                } else if (mLaneFlashTimer[i] >= 4) {
+                    mLaneFlashTimer[i] = 0;
+                    mLaneFlashFrame[i]++;
+                }
+            } else {
+                mLaneFlashTimer[i]++;
+                if (mLaneFlashFrame[i] >= 12) {
+                    if (mLaneFlashTimer[i] >= 5) {
+                        mLaneFlashTimer[i] = 0;
+                        mLaneFlashFrame[i] = 0;
+                    }
+                } else if (mLaneFlashTimer[i] >= 2) {
+                    mLaneFlashTimer[i] = 0;
+                    mLaneFlashFrame[i]++;
+                }
+            }
+            frames = sAmidaBoardAnimationFrames;
+            Mg_RenderSpriteBoth(sAmidaBoardAnimSprites[frames.a[mLaneFlashFrame[i]]], y, 184, -1,
+                                0);
+        }
+    }
+    {
+        int j;
+        for (j = 0; j < mWalkerCount; j++) {
+            Mg_RenderSpriteBoth(sAmidaWalkerSprite, mWalkerCell[j].x, mWalkerCell[j].y, -1, 0);
+        }
+    }
+    Mg_RenderSpriteBoth(sAmidaSideSprite, 8, 96, -1, 0);
+    Mg_RenderSpriteBoth(sAmidaSideSprite, 248, 96, -1, 0);
+}
+
+void dScMgAmida_c::RenderBoardAlt() {
+    int i;
+    int j;
+    int x;
+    if (mHurry == 0) {
+        Mg_RenderSpriteBoth(sAmidaHurryButtonSprite, 128, 176, -1, 0);
+    }
+    for (i = 0; i < 4; i++) {
+        Mg_RenderSpriteBoth(sAmidaLaneWantSprites[mLaneWants[i]], mWalkerCell[i].x,
+                            mWalkerCell[i].y, -1, 0);
+    }
+    j = 0;
+    x = 0x20;
+    for (; j < 4; x += 0x40, j++) {
+        Mg_RenderSpriteBoth(sAmidaLaneResultSprites[mLaneResult[j]], x, 120, -1, 0);
+    }
+}
+s32 dScMgAmida_c::Render() {
+    mBgScrollPhase += 0xc0;
+    {
+        u16 idx = mBgScrollPhase;
+        int sine = FX_SinIdx(idx >> 4);
+        int off = sine / 0x100;
+        SetSubBg2Offset(off, 0);
+    }
+    DrawScoreTally(0xe0, 0x14, 1);
+
+    if (mState == 3 && mEndDelayTimer == 0) {
+        gMainScreenLayers &= ~DISPLAY_LAYER_BG0;
+        gSubScreenLayers &= ~1;
+        if (IsVariant2() == 0 && mFinished == 1) {
+            int i;
+            for (i = 0; i < 4; i++) {
+                if (mLaneResult[i] != 0) {
+                    mLaneAnimTimer[i]++;
+                    AmidaRenderPeriods periods = sAmidaRenderPeriods;
+                    if (mLaneAnimTimer[i] >= periods.values[i]) {
+                        mLaneAnimTimer[i] = 0;
+                        mLaneAnimFrame[i]++;
+                        if (mLaneAnimFrame[i] >= 0xe)
+                            mLaneAnimFrame[i] = 0;
+                    }
+                    Mg_RenderSpriteBoth(sAmidaLaneAnimSprites[mLaneAnimFrame[i]],
+                                        mLanePos[i].x >> 12, (mLanePos[i].y >> 12) - 4, -1, 0);
+                }
+            }
+
+            int piece;
+            for (piece = 0; piece < 128; piece++) {
+                if (mPieces[piece].active != 0) {
+                    Mg_RenderSpriteBoth(sAmidaPieceSprites[mPieces[piece].timer / 4],
+                                        mPieces[piece].pos.x >> 12, mPieces[piece].pos.y >> 12, -1,
+                                        0);
+                }
+            }
+        }
+        return 1;
+    } else {
+        gMainScreenLayers |= DISPLAY_LAYER_BG0;
+        gSubScreenLayers |= 1;
+        if (IsVariant2() != 0) {
+            RenderBoardAlt();
+        } else {
+            RenderBoard();
+        }
+        return 1;
+    }
+}
+
+s32 dScMgAmida_c::Behavior() {
+    int piece;
+    int speed;
+    int steps;
+    int k;
+    int accum;
+    int touchSlot, touched;
+    int lane;
+    int j;
+    int slot;
+    u32 randA, randB;
+    u32 randBits15, randAngle15;
+    s16 cosA;
+    int idxA;
+    int cosB, sinA;
+
+    switch (mState) {
+    case 0:
+        if (mFinished == 1) {
+            SetupRound();
+        } else if (mRoundFailed == 1) {
+            SetupRound();
+        } else {
+            InitWalkers();
+        }
+        mState = 1;
+        // fall through
+    case 1:
+        CheckEdgeBoost();
+        CheckHurryButton();
+        HandlePen();
+        if (IsVariant2() != 0) {
+            if (mHurry == 1) {
+                mScrollAccum += mRoundCount * 5 + 0x20;
+            }
+        } else if (mEdgeBoost == 1) {
+            mScrollAccum += 0x64;
+        } else {
+            mScrollAccum += mScrollSpeed;
+        }
+        accum = mScrollAccum;
+        mScrollAccum &= 0xf;
+        steps = accum / 16;
+        if (IsVariant2() == 0 || mHurry != 0) {
+            if (mRoundTimer > 0) {
+                mRoundTimer -= 1;
+                if (mRoundTimer == 0) {
+                    if (mRoundFailed == 1) {
+                        mResultWaitTimer = 60;
+                        mState = 2;
+                    } else if (mRoundCount < 5) {
+                        mState = 0;
+                    } else {
+                        mResultWaitTimer = 60;
+                        mState = 2;
+                        mFinished = 1;
+                    }
+                }
+            }
+            k = 0;
+            if (steps > 0) {
+                do {
+                    if (mState != 1)
+                        break;
+                    StepWalkers();
+                    k++;
+                } while (k < steps);
+            }
+        }
+        if (mStartBannerTimer > 0) {
+            mStartBannerTimer -= 1;
+            if (mStartBannerTimer <= 0) {
+                FreeGfxSlotsById(0xd);
+                if (mPromptBlinkCount == 0) {
+                    mPromptEnabled = 1;
+                    mPromptBlinkCount = 1;
+                    mPromptBlinkTimer = 0;
+                }
+            }
+        }
+        Mg_SubmitScore(mScore);
+        mHudScore = mScore;
+        break;
+    case 2:
+        mEdgeBoost = 0;
+        if (IsVariant2() != 0) {
+            if (mResultWaitTimer > 0)
+                mResultWaitTimer -= 1;
+        } else {
+            if (mResultWaitTimer > 0)
+                mResultWaitTimer -= 1;
+        }
+        if (mResultWaitTimer != 0)
+            break;
+        mPromptEnabled = 0;
+        if (mFinished == 1) {
+            mState = 3;
+            Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
+        } else {
+            mState = 3;
+            Mg_SetSharedState(MG_STATE_GAME_OVER);
+            mEndDelayTimer = 180;
+            mFinaleTimer = 0;
+        }
+        break;
+    case 3:
+        if (mEndDelayTimer > 0)
+            mEndDelayTimer -= 1;
+        touched = 0;
+        touchSlot = gActivePlayerSlot;
+        if (gTouchInfo[touchSlot].held != 0) {
+            if (gTouchInfo[touchSlot].edge != 0)
+                touched = 1;
+        }
+        if (touched != 0)
+            mEndDelayTimer = 0;
+        if (IsVariant2() != 0)
+            break;
+        if (mFinished != 1)
+            break;
+        mFinaleTimer += 1;
+        lane = 0;
+        do {
+            mLaneVel[lane].y -= 0x100;
+            mLanePos[lane].x += mLaneVel[lane].x;
+            mLanePos[lane].y += mLaneVel[lane].y;
+            lane++;
+        } while (lane < 4);
+
+        for (piece = 0; piece < 128; piece++) {
+            if (mPieces[piece].active != 0) {
+                mPieces[piece].pos.x += mPieces[piece].vel.x;
+                mPieces[piece].pos.y += mPieces[piece].vel.y;
+                /* The explicit const conversion is load-bearing: left
+                   implicit, mwcc strength-reduces &mPieces[piece].vel into a
+                   second induction register for this call and Behavior
+                   grows from 0x774 to 0x77c (measured 2026-11-19). */
+                speed = Vec2_Len((const Vector2 *)&mPieces[piece].vel);
+                speed = speed * 7 / 8;
+                if (func_0203d434(&mPieces[piece].vel) != 0)
+                    func_0203d630(&mPieces[piece].vel, speed);
+                mPieces[piece].timer += 1;
+                if (mPieces[piece].timer >= 16)
+                    mPieces[piece].active = 0;
+            }
+        }
+
+        for (j = 0; j < 4; j++) {
+            if (mLaneResult[j] != 0) {
+                slot = 0;
+                do {
+                    if (mPieces[slot].active != 1) {
+                        randA = RandomIntInternal(&data_0209d4b8.value);
+                        randB = RandomIntInternal(&data_0209d4b8.value);
+                        randBits15 = (randB >> 16) & 0x7fff;
+                        randAngle15 = (randA >> 16) & 0x7fff;
+                        cosB = FX_CosIdx((int)((randBits15 << 15) >> 16) >> 4);
+                        idxA = (int)((randAngle15 << 17) >> 16) >> 4;
+                        cosA = FX_CosIdx(idxA);
+                        {
+                            mPieces[slot].pos.x = FX_MUL(cosB, FX_MUL(0x8000, cosA));
+                            sinA = FX_SinIdx(idxA);
+                            mPieces[slot].pos.y = FX_MUL(cosB, FX_MUL(0x8000, sinA));
+                            mPieces[slot].pos.x += mLanePos[j].x;
+                            mPieces[slot].pos.y += mLanePos[j].y;
+                            /* (int)cosA: without the cast, or with cosA
+                               declared int, Behavior differs by 13 words.
+                               Kept (#821 r81): re-measured, the plain cosA
+                               still differs; cosA is a local, so no accessor
+                               or block-copy lever applies. */
+                            mPieces[slot].vel.x = FX_MUL(cosB, FX_MUL(0x1000, (int)cosA));
+                            mPieces[slot].vel.y = FX_MUL(cosB, FX_MUL(0x1000, sinA));
+                        }
+                        mPieces[slot].vel.y -= 0x400;
+                        mPieces[slot].active = 1;
+                        mPieces[slot].timer = 0;
+                        break;
+                    }
+                    slot++;
+                } while (slot < 128);
+            }
+        }
+        break;
+    }
+    return 1;
+}
+
+/* Slot 18: counts a win (arg 0) or resets the score, then sets up the next board. */
+void dScMgAmida_c::StartRound(int arg) {
+    if (arg == 0) {
+        if (mLevel < 0x7cf) {
+            mLevel = mLevel + 1;
+            if (mLevel > 0x270e)
+                mLevel = 0x270e;
+        }
+    } else {
+        mScore = 0;
+        mLevel = 0;
+        if (mLevel > 0x270e)
+            mLevel = 0x270e;
+        Mg_SubmitScore(mScore);
+        mHudScore = mScore;
+    }
+    SetupRound();
+}
+
+s32 dScMgAmida_c::InitResources() {
+    volatile u16 fillMain;
+    volatile u16 fillSub;
+    void *file;
+
+    mStrokeGrid = (u8 *)Memory::Allocate(0x15800);
+    mInkGrid = (u8 *)Memory::Allocate(0x15800);
+
+    if (IsVariant2() != 0) {
+        mLineEndY = 0x78;
+        mLineColor = 2;
+    } else {
+        mLineEndY = 0x98;
+        mLineColor = 2;
+    }
+
+    gFrameStep = 1;
+    G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
+                     GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_23);
+    G2_BG0Mosaic(0);
+    G2_SetBG0Offset(0, 0);
+    G2_SetBG0Priority(1);
+
+    file = G2_GetBG0CharPtr();
+    fillMain = 0;
+    MI_CpuFill16(file, fillMain, 0x6000);
+
+    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
+                      GX_BG_CHARBASE_0x14000, GX_BG_EXTPLTT_23);
+    G2S_BG0Mosaic(0);
+    G2S_SetBG0Offset(0, 0);
+    G2S_SetBG0Priority(1);
+
+    file = G2S_GetBG0CharPtr();
+    fillSub = 0;
+    MI_CpuFill16(file, fillSub, 0x6000);
+
+    InitBrush(1, 0, 2);
+
+    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
+                         GX_BG_CHARBASE_0x0c000);
+    G2_BG3Mosaic(0);
+    G2_SetBG3Offset(0, 0);
+    G2_SetBG3Priority(3);
+
+    if (IsVariant2() != 0) {
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NCG_BIN, G2_GetBG3CharPtr());
+        file = LoadFile(ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NCL_BIN);
+        DC_FlushRange(file, 0x1a0);
+        GX_LoadBGPltt(file, 0x60, 0x1a0);
+        Deallocate(file);
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NSC_BIN, G2_GetBG3ScrPtr());
+    } else {
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA1_NCG_BIN, G2_GetBG3CharPtr());
+        file = LoadFile(ASSET_D_2D_MG_BG_AMIDA1_NCL_BIN);
+        DC_FlushRange(file, 0x1a0);
+        GX_LoadBGPltt(file, 0x60, 0x1a0);
+        Deallocate(file);
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA1_NSC_BIN, G2_GetBG3ScrPtr());
+    }
+
+    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
+                          GX_BG_CHARBASE_0x0c000);
+    G2S_BG2Mosaic(0);
+    G2S_SetBG2Offset(0, 0);
+    G2S_SetBG2Priority(0);
+    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
+                          GX_BG_CHARBASE_0x0c000);
+    G2S_BG3Mosaic(0);
+    G2S_SetBG3Offset(0, 0);
+    G2S_SetBG3Priority(3);
+
+    if (IsVariant2() != 0) {
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NCG_BIN, G2S_GetBG3CharPtr());
+        file = LoadFile(ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NCL_BIN);
+        GXS_LoadBGPltt(file, 0x60, 0x1a0);
+        Deallocate(file);
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NSC_BIN, G2S_GetBG3ScrPtr());
+        gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3;
+        gSubScreenLayers |= 9;
+    } else {
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA2_NCG_BIN, G2S_GetBG3CharPtr());
+        file = LoadFile(ASSET_D_2D_MG_BG_AMIDA2_NCL_BIN);
+        GXS_LoadBGPltt(file, 0x60, 0x1a0);
+        Deallocate(file);
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA2_2_NSC_BIN, G2S_GetBG2ScrPtr());
+        LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA2_1_NSC_BIN, G2S_GetBG3ScrPtr());
+        G2_BlendNone();
+        G2S_SetBlendAlpha(4, 8, 6, 0x10);
+        gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3;
+        gSubScreenLayers |= 0xd;
+    }
+
+    if (IsVariant2() != 0) {
+        if (GetOwnerLanguage() == 5) {
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2_GetOBJCharPtr());
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2S_GetOBJCharPtr());
+        } else if (GetOwnerLanguage() == 4) {
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2_GetOBJCharPtr());
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2S_GetOBJCharPtr());
+        } else if (GetOwnerLanguage() == 3) {
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2_GetOBJCharPtr());
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2S_GetOBJCharPtr());
+        } else if (GetOwnerLanguage() == 2) {
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2_GetOBJCharPtr());
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2S_GetOBJCharPtr());
+        } else {
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_NCG_BIN, G2_GetOBJCharPtr());
+            LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_NCG_BIN, G2S_GetOBJCharPtr());
+        }
+        file = LoadFile(ASSET_D_2D_MG_AMIDA_FACE_NCL_BIN);
+        GX_LoadOBJPltt(file, 0, 0x100);
+        GXS_LoadOBJPltt(file, 0, 0x100);
+        Deallocate(file);
+    } else {
+        LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_NCG_BIN, G2_GetOBJCharPtr());
+        LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_NCG_BIN, G2S_GetOBJCharPtr());
+        file = LoadFile(ASSET_D_2D_MG_AMIDA_NCL_BIN);
+        GX_LoadOBJPltt(file, 0, 0x100);
+        GXS_LoadOBJPltt(file, 0, 0x100);
+        Deallocate(file);
+    }
+
+    mPatternIndex = 0;
+    mScore = mLevel * 5;
+    SetupRound();
+    return 1;
+}
+
+/* Returns before the base call too when vfSuccess != 2, as the ROM does. */
+void dScMgAmida_c::AfterCleanupResources(u32 vfSuccess) {
+    if (vfSuccess != 2)
+        return;
+    Memory::Deallocate(mStrokeGrid);
+    Memory::Deallocate(mInkGrid);
+    dScMgBase_c::AfterCleanupResources(vfSuccess);
+}
+
+/* `new` inlines the implicit constructor: dScMgBase_c's C2, this class's
+   vptr, then the four member arrays in declaration order through
+   __cxa_vec_ctor -- the cells, lane positions and lane velocities with
+   Vector2's structors, the pieces with dScMgAmida_c_Piece's. */
+void *dScMgAmida_c_classInit(void) {
+    return new dScMgAmida_c;
+}
+
+/* dScMgAmida_c_Piece's empty inline constructor (dScMgAmida_c.h), emitted
+   here, after the factory that first uses it. */
+
+/* Runtime asset handles in GetGameLanguage order. These are IDs in the
+ * overlay 0 file table, not NitroFS file numbers. */
+int sAmidaOptionNcgByLanguage[5] = {
+    ASSET_D_2D_MG_OPTION_NCG_BIN,   ASSET_D_2D_MG_OPTION_S_NCG_BIN, ASSET_D_2D_MG_OPTION_F_NCG_BIN,
+    ASSET_D_2D_MG_OPTION_G_NCG_BIN, ASSET_D_2D_MG_OPTION_I_NCG_BIN,
+};
+
+/* RenderBoard copies all thirteen frame selectors before drawing. */
+AmidaBoardFrames sAmidaBoardAnimationFrames = {{0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0}};
+
+/* Render copies this entire block, then indexes it by lane. That access
+ * and the fourteen-word extent are preserved; the original grouping of
+ * these values is not established by the observed lane accesses alone. */
+AmidaRenderPeriods sAmidaRenderPeriods = {{2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1}};
+
+/* Initial rung endpoints used by the five- and eleven-rung line loops. */
+AmidaInitialRungs sAmidaInitialRungPositions = {{
+    {32, -135}, {160, -135}, {96, -90}, {32, -45},  {160, -45}, {96, -120},
+    {32, -105}, {160, -105}, {32, -75}, {160, -75}, {96, -60},
+}};
+
+/* Match the existing void* factory declaration; its original return type
+ * remains a separate source-reconstruction question. */
+extern "C" {
+BaseSpawnInfo<void> g_profile_MG_AMIDA = {dScMgAmida_c_classInit, 371, 371};
+}

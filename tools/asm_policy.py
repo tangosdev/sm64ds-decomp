@@ -31,7 +31,7 @@ game -- so this textual gate is the honesty mechanism.
   "unbannered-asm"  -- the file has an asm body (mnemonics, no dcd) and no banner.
                        WARN only: real C with an embedded asm hatch (CP15
                        intrinsics inside a C function, e.g.
-                       Player::InitResources in src/actors/Player.cpp) lives in this gray
+                       Player::InitResources in src/game/player/d_a_ply_methods.cpp) lives in this gray
                        zone, so demoting it wholesale would rescind legitimate
                        matches. These are surfaced for a human to banner or
                        reclassify deliberately.
@@ -208,7 +208,8 @@ def counts_as_matched(text):
          original C to recover and no match to chase. Counts as done under the
          asm-primitive policy" -- and were then not counted, because the counting
          tools only read the word NONMATCHING. Those twenty are byte-verified
-         against the ROM under the pinned 2004/b56 compiler (audit/unmatched_census.md).
+         against the ROM under the pinned 2004/b56 compiler (the 2026-09-09 census,
+         retired; in git history).
          The hand-asm exception additionally refuses any file carrying a raw dcd
          word. Clause 1 cannot catch that case on its own -- ``classify`` treats
          ANY banner as exculpatory and returns None -- so without this the new rule

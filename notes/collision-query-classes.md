@@ -497,9 +497,9 @@ ldrb r0,[sl,#0x35]        this->unk_35
 ```
 
 Those are the `MeshCollider` bytes at 0x34/0x35 and the `Vector3` at 0x38 — and their
-set/clear accessors were among **the original eleven ITCM matches**: `func_01ffb098` /
-`func_01ffb0a4` clear and set 0x35, `func_01ffb0b0` / `func_01ffb0bc` clear and set 0x34, and
-`func_01ffb07c` writes the 0x38 vector, which `SetFile` seeds to the unit X vector.
+set/clear accessors were among **the original eleven ITCM matches**: `ClearDepthByDir` /
+`SetDepthByDir` clear and set 0x35, `ClearShallowOnly` / `SetShallowOnly` clear and set 0x34, and
+`SetDepthDir` writes the 0x38 vector, which `SetFile` seeds to the unit X vector.
 
 Those five were matched a batch ago as bare one-line accessors with no known purpose.
 **This is the purpose.** They are a normal filter on the face test — a face-angle cutoff
@@ -758,7 +758,7 @@ The earlier note's "compares it against the squared radius" is the wrong operati
 
 Four sites (`0x1ffc2d8`, `0x1ffc448`, `0x1ffc5b8`, `0x1ffca78`) inline the DS hardware sqrt:
 save IME, `SQRTCNT = 1`, 64-bit `SQRT_PARAM`, restore IME, spin on `SQRTCNT & 0x8000`, read
-`SQRT_RESULT`. But `cstd::sqrt(u64)` at `0x0203d744` (matched, `src/_ZN4cstd4sqrtEy.cpp`)
+`SQRT_RESULT`. But `cstd::sqrt(u64)` at `0x0203d744` (matched, `src/cstd_sqrt.cpp`)
 pre-shifts `x << 2` and rounds its result `(r + 1) >> 1`. **Neither appears here.** So this
 is a separate raw inline helper, not that function -- and the `0` and `1` it writes come from
 frame slots `sp+0x118` and `sp+0x10c` rather than immediates, which is what four expansions

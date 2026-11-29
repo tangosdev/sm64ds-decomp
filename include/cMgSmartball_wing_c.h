@@ -3,11 +3,12 @@
  * One of eleven direct children of cMgSmartball_object_c -- see that header
  * for the family's shape (a root, three slots, no virtual destructor).
  *
- * SIZE 0x88, from _Znwj(0x88) in dScMgSmartball_c::SpawnObjects. Base ends at 0x34, so
- * this class adds 0x54 bytes.
+ * SIZE 0x88, from operator new(0x88) in dScMgSmartball_c::SpawnObjects. The
+ * base's data ends at 0x31, so this class adds 0x57 bytes, starting with
+ * mAngle at 0x32 in the base's tail padding.
  *
- * FIVE FIELDS, TWO OF THEM NAMED. All five are zeroed by RestoreInitial, but
- * only two are ever READ, and neither reader is in this class:
+ * FIVE CONTROL FIELDS. All five are zeroed by RestoreInitial, but
+ * only two of these five control fields are read:
  *
  *   - 0x40 mTriggerCount is incremented by Trigger, which
  *     cMgSmartball_pakkun_c::SaveSnapshot calls on this object (reached as
@@ -26,31 +27,14 @@
  *
  * The other three (0x34, 0x38, 0x3c) are WRITTEN by Trigger on
  * the same call that bumps mTriggerCount -- 0x34 to 0x14 the first time and 0
- * after, 0x3c to 1, 0x38 to 0 -- and zeroed by RestoreInitial. NOTHING IN THE
- * TREE READS THEM BACK, so they keep unk_ names: the shape suggests a timer,
- * a flag and a counter, but a suggestion is not evidence.
+ * after, 0x3c to 1, 0x38 to 0 -- and zeroed by RestoreInitial. No reader has
+ * been identified for these fields. mTriggerTime, mTriggerPhase and
+ * mTriggerFlag are provisional names; their runtime roles remain uncertain.
  *
- * ONE FIELD DOES NOT APPEAR BELOW: offset 0x32, a 16-bit angle eased toward
- * 0x3000 by SaveSnapshot and zeroed by RestoreInitial and the constructor,
- * belongs to the BASE -- it sits below 0x34. Migrating this class is what
- * turned it up: the base header used to call bytes 0x31-0x33 padding, and
- * they are not padding (11 files touch 0x31, 43 touch 0x32). The base header
- * now declares all three as u8, because migrating cMgSmartball_board_c
- * showed the region has no single type -- three children read the same three
- * bytes three incompatible ways, and this class's signed 16-bit angle at
- * 0x32-0x33 is one of them. The explicit `(char*)this + 0x32` cast stays for
- * exactly that reason: it states this reader's view without asserting it is
- * the region's type.
- *
- * THE TAIL FROM 0x45 TO 0x87 IS AN EXPLICIT PAD, and it is UNMODELLED, NOT
- * UNREAD. RebuildVerts -- a free helper called from both
- * SaveSnapshot and RestoreInitial -- reinterprets `this` through its own
- * local struct and read-modify-writes eight (int x, int y) pairs at
- * 0x48..0x87 (its `v[8]`), plus reads mCurrent0/mCurrent1 and the 0x32
- * angle. That evidence lives in the helper's own file, not in this class's
- * methods, so this header does not assert field names for it -- the range
- * is a real gap in what THIS file models, not a gap in the ROM's use of the
- * bytes. */
+ * RebuildVerts stores eight collision vertices at 0x48..0x87. The first
+ * four form one wing and the last four its mirror; HitTest splits each
+ * four-vertex rectangle into two triangles. The three bytes before the
+ * vertices are alignment padding. */
 #ifndef CMGSMARTBALL_WING_C_H
 #define CMGSMARTBALL_WING_C_H
 #include "types.h"
@@ -60,34 +44,45 @@ struct cMgSmartball_wing_c : cMgSmartball_object_c {
     virtual void SaveSnapshot();   /* slot 0 */
     virtual void Update();         /* slot 1 */
     virtual void RestoreInitial(); /* slot 2 */
+    cMgSmartball_wing_c(dScMgSmartball_c *manager, int index, Vector2 pos);
+    ~cMgSmartball_wing_c() {}
 
     /* Recovered helpers: IsSettled reports the wing done (never triggered or
        angle at its 0x3000 limit); Trigger is the piranha's feed bump;
-       RebuildVerts rewrites the 0x48..0x87 fan from the 0x32 angle;
+       RebuildVerts rewrites the 0x48..0x87 fan from mAngle;
        HitTest is the ball-vs-wing collision routine. */
-    int  IsSettled();
+    int IsSettled();
     void Trigger();
     void RebuildVerts();
-    int  HitTest(int *pos);
+    int HitTest(Vector2 *pos);
 
-    s32 unk_034;       /* 0x034 -- set to 0x14 on the first trigger and 0 on
+    s16 mAngle;        /* 0x032 -- wing angle: SaveSnapshot eases it toward
+                           0x3000 by 0x200 a frame; RestoreInitial zeroes it */
+    s32 mTriggerTime;  /* 0x034 -- set to 0x14 on the first trigger and 0 on
                            every later one by Trigger; no reader */
-    s32 unk_038;       /* 0x038 -- zeroed by the same call; no reader */
-    u8  unk_03c;       /* 0x03c -- set to 1 by the same call; no reader */
-    u8  pad_03d[0x3];  /* explicit: the compiler inserts this either way, but
+    s32 mTriggerPhase; /* 0x038 -- zeroed by the same call; no reader */
+    u8 mTriggerFlag;   /* 0x03c -- set to 1 by the same call; no reader */
+    u8 pad_03d[0x3];   /* explicit: the compiler inserts this either way, but
                           an implicit gap is a gap nobody has looked at */
     s32 mTriggerCount; /* 0x040 -- how many times the piranha has fed this
                            wing; see the header comment for its three
                            readers */
-    u8  mAngleSettled; /* 0x044 -- the angle has finished easing. Raised by
+    u8 mAngleSettled;  /* 0x044 -- the angle has finished easing. Raised by
                            IsTableAtRest; while set, SaveSnapshot leaves
                            the angle alone */
-    u8  pad_045[0x43]; /* 0x45..0x87 -- unmodelled, not unread; see above */
+    u8 pad_045[3];     /* align the collision vertices */
+    /* A plain {x, y} pair, not Vector2: the vertices go to func_0203d388 as
+       Vector2 *, but a Vector2[8] member gives the constructor an array
+       construction it does not have (both constructors 0x50 -> 0x74, and
+       SpawnObjects / AfterCleanupResources grow, measured 2026-11-19). */
+    struct CollisionVertex {
+        s32 x, y;
+    };
+    CollisionVertex mVertices[8]; /* 0x048..0x087, rebuilt from the wing angle */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
+typedef char cMgSmartball_wing_CollisionVertex_size_must_be_0x8
+    [sizeof(cMgSmartball_wing_c::CollisionVertex) == 0x8 ? 1 : -1];
 typedef char cMgSmartball_wing_c_size_must_be_0x88[sizeof(cMgSmartball_wing_c) == 0x88 ? 1 : -1];
-#endif
 
 #endif

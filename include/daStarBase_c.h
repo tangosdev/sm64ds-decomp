@@ -18,10 +18,12 @@
 #ifndef DASTARBASE_C_H
 #define DASTARBASE_C_H
 #include "dActor_c.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dCcAcPos_c.h"
 #include "math/Matrix.h"
+
+struct daStar_c;
 
 /* RTTI calls this class daStarBase_c. daStarBase_c is the readable compatibility
  * spelling already fixed by the matched function names. The ROM's
@@ -29,20 +31,19 @@
  * its 31-slot vtable has the same extent as dActor_c's. Only resource,
  * behavior, render, pending-destroy, and destructor slots are overridden. */
 struct daStarBase_c : dActor_c {
-    u8 pad_0d0[0x4];
     /* dCcAcPos_c member. The cartridge's own ~daStarBase_c calls _ZN10dCcAcPos_cD1Ev at
        +0x0d4 (D0/D1), a relocation the ROM build checks; recovered by
        tools/dtor_members.py. D1 and not D2, so it is this type and not an inlined base. */
     dCcAcPos_c mdCcAcPos_c;            /* 0x0d4 */
-    /* Model member, named by _ZN5ModelD1Ev at +0x114 -- a relocation the ROM build checks.
+    /* dExtSimpleModel_c member, named by _ZN17dExtSimpleModel_cD1Ev at +0x114 -- a relocation the ROM build checks.
        D1 and not D2, so it is this type and not an inlined base. The marker's pad stopped
        short of the object, so the member also takes over unk_154 (+0x40 = mat4x3.t.x),
        unk_158 (+0x44 = mat4x3.t.y), unk_15c (+0x48 = mat4x3.t.z), which the header
        declared separately inside it. */
-    Model mModel;            /* 0x114 */
+    dExtSimpleModel_c mModel; /* 0x114 */
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x164 -- a relocation the ROM build
-       checks. Was a u8 marker. [_ZN12daStarBase_cD0Ev, now in src/actors/daStar_c.cpp] */
+       checks. Was a u8 marker. [_ZN12daStarBase_cD0Ev, now in src/game/actors/d_a_star.cpp] */
     dExtShadowModel_c mShadowModel;            /* 0x164 */
     Matrix4x3 mShadowMtx;        /* 0x18c -- shadow transform */
     Vector3 mSpawnPos;           /* 0x1bc -- mPos as InitResources found it.
@@ -50,9 +51,9 @@ struct daStarBase_c : dActor_c {
                                      tree; the name records the copy. */
     s32 mGroundY;                /* 0x1c8 -- the ground height under the
                                      marker: InitResources raycasts down with
-                                     a dBgCh_Gnd from mPosY + 0x1e000 and
+                                     a dBgCh_Gnd from mPos.y + 0x1e000 and
                                      stores the result's own +0x44. Behavior
-                                     turns mPosY - mGroundY into the shadow's
+                                     turns mPos.y - mGroundY into the shadow's
                                      drop height. */
     u32 mLinkedStarID;           /* 0x1cc -- uniqueID of the star (daStar_c) this
                                      marker is linked to, 0 for none. Stored by
@@ -67,7 +68,7 @@ struct daStarBase_c : dActor_c {
                                      A dActor_c*, stored through an int. */
     u16 mAppearTimer;            /* 0x1d4 -- appear delay, in frames: Behavior sets
                                      it to 0x2a while this marker's star id is not
-                                     the next one in data_0209f344[data_0209f208]
+                                     the next one in gVsStarSpawnOrder[gNumVsStarsCollected]
                                      (VS_STAR_SPAWN_ORDER indexed by
                                      NUM_VS_STARS_COLLECTED), counts it down once
                                      it is, and shows the marker at 0 */
@@ -109,12 +110,9 @@ struct daStarBase_c : dActor_c {
     void Collect();
 
     /* Receivers. The address is the method name. */
-    void LinkSilverStarAndStarMarker(char* b);
+    void LinkSilverStarAndStarMarker(daStar_c *star);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char StarMarker_size_must_be_0x1dc[sizeof(struct daStarBase_c) == 0x1dc ? 1 : -1];
-#endif
 
 #endif

@@ -1,41 +1,33 @@
-// @symbol func_ov007_020c6314
-/* recovered: shared common types */
-#include "common.h"
-struct Elem {
-    struct Vector3** a;   /* 0x0 */
-    struct Vector3** b;   /* 0x4 */
-    int len;           /* 0x8 */
-    struct Vector3 v;     /* 0xc */
-};
+#include "Ov007Picker.h"
+#include "nitro/fx/fx_vec.h"
 
-extern void SubVec3(struct Vector3* a, struct Vector3* b, struct Vector3* c);
-extern int LenVec3(struct Vector3* v);
-
-void func_ov007_020c6314(char* t, int idx, int flag)
-{
+/* Re-measures group idx's links: from restPos to each rest point (flag 0),
+ * between their own end points (flag 1), or from restPos to each live point
+ * (flag 2). */
+void func_ov007_020c6314(Ov007Picker *self, int idx, int flag) {
     int i;
-    struct Elem* e;
+    Ov007Link *e;
 
     switch (flag) {
     case 0:
-        for (i = 0; i < *(unsigned short*)((char*)(*(struct Elem***)(t + 0x38))[idx] + 8); i++) {
-            e = (*(struct Elem****)(t + 0x34))[idx][i];
-            SubVec3((struct Vector3*)(t + 0x7c), &(*(struct Vector3***)(t + 0x2c))[idx][i], &e->v);
-            e->len = LenVec3(&e->v);
+        for (i = 0; i < self->groups[idx]->pointCount; i++) {
+            e = self->groupLinks[idx][i];
+            VEC_Subtract(&self->restPos, &self->groupPointCopies[idx][i], &e->dir);
+            e->length = VEC_Mag(&e->dir);
         }
         break;
     case 1:
-        for (i = 0; i < *(unsigned short*)((char*)(*(struct Elem***)(t + 0x38))[idx] + 8); i++) {
-            e = (*(struct Elem****)(t + 0x34))[idx][i];
-            SubVec3(*e->a, *e->b, &e->v);
-            e->len = LenVec3(&e->v);
+        for (i = 0; i < self->groups[idx]->pointCount; i++) {
+            e = self->groupLinks[idx][i];
+            VEC_Subtract(e->from->target, e->to->target, &e->dir);
+            e->length = VEC_Mag(&e->dir);
         }
         break;
     case 2:
-        for (i = 0; i < *(unsigned short*)((char*)(*(struct Elem***)(t + 0x38))[idx] + 8); i++) {
-            e = (*(struct Elem****)(t + 0x34))[idx][i];
-            SubVec3((struct Vector3*)(t + 0x7c), &(*(struct Vector3***)(t + 0x28))[idx][i], &e->v);
-            e->len = LenVec3(&e->v);
+        for (i = 0; i < self->groups[idx]->pointCount; i++) {
+            e = self->groupLinks[idx][i];
+            VEC_Subtract(&self->restPos, &self->groupPoints[idx][i], &e->dir);
+            e->length = VEC_Mag(&e->dir);
         }
         break;
     }

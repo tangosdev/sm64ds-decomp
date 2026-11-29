@@ -1,8 +1,8 @@
 {
   "id": "ov006/dScMgPanel_c",
   "module": "ov006",
-  "source": "src/actors/dScMgPanel_c.cpp",
-  "promoted_source": "src/actors/dScMgPanel_c.cpp",
+  "source": "src/minigames/d_s_mg_panel.cpp",
+  "promoted_source": "src/minigames/d_s_mg_panel.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -32,7 +32,8 @@
       "end": "0x021335cc"
     },
     {
-      "name": ".data",
+      "name": ".data.gap60",
+      "input_section": ".data",
       "start": "0x0213dc4c",
       "end": "0x0213dd34"
     },
@@ -40,6 +41,12 @@
       "name": ".bss",
       "start": "0x021427bc",
       "end": "0x021428c8"
+    },
+    {
+      "name": ".data.data_ov006_0213e1fc",
+      "input_section": ".data",
+      "start": "0x0213e1fc",
+      "end": "0x0213e244"
     }
   ],
   "functions": [
@@ -58,462 +65,462 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021042e8Ev",
+      "symbol": "_ZN12dScMgPanel_c16Particle_DrawAllEv",
       "address": "0x021042e8",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_021042e8.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104354Ev",
+      "symbol": "_ZN12dScMgPanel_c18Particle_UpdateAllEv",
       "address": "0x02104354",
       "size": "0x00000118",
       "legacy_source": "src/func_ov006_02104354.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210446cEiii",
+      "symbol": "_ZN12dScMgPanel_c14Particle_SpawnEiii",
       "address": "0x0210446c",
       "size": "0x000000ec",
       "legacy_source": "src/func_ov006_0210446c.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104558Ev",
+      "symbol": "_ZN12dScMgPanel_c17Particle_ClearAllEv",
       "address": "0x02104558",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_02104558.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104580Ev",
+      "symbol": "_ZN12dScMgPanel_c13Scroll_UpdateEv",
       "address": "0x02104580",
       "size": "0x000002f0",
       "legacy_source": "src/func_ov006_02104580.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104870Ev",
+      "symbol": "_ZN12dScMgPanel_c12Scroll_StartEv",
       "address": "0x02104870",
       "size": "0x00000040",
       "legacy_source": "src/func_ov006_02104870.c",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021048b0Ev",
+      "symbol": "_ZN12dScMgPanel_c11Scroll_StopEv",
       "address": "0x021048b0",
       "size": "0x00000034",
       "legacy_source": "src/func_ov006_021048b0.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021048e4Ev",
+      "symbol": "_ZN12dScMgPanel_c18EnableOverlayLayerEv",
       "address": "0x021048e4",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov006_021048e4.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104920Ei",
+      "symbol": "_ZN12dScMgPanel_c18Shake_StateLoseTryEi",
       "address": "0x02104920",
       "size": "0x000000f0",
       "legacy_source": "src/func_ov006_02104920.c",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104a10Ei",
+      "symbol": "_ZN12dScMgPanel_c16Shake_StateShakeEi",
       "address": "0x02104a10",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov006_02104a10.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104ac0Ei",
+      "symbol": "_ZN12dScMgPanel_c15Shake_StateIdleEi",
       "address": "0x02104ac0",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_02104ac0.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104ac4Ev",
+      "symbol": "_ZN12dScMgPanel_c12Shake_UpdateEv",
       "address": "0x02104ac4",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_02104ac4.cpp",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104b24Ev",
+      "symbol": "_ZN12dScMgPanel_c11Shake_StartEv",
       "address": "0x02104b24",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_02104b24.c",
       "ordinal": 14
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104b4cEv",
+      "symbol": "_ZN12dScMgPanel_c10Shake_StopEv",
       "address": "0x02104b4c",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_02104b4c.c",
       "ordinal": 15
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104b5cEv",
+      "symbol": "_ZN12dScMgPanel_c11Banner_DrawEv",
       "address": "0x02104b5c",
       "size": "0x00000050",
       "legacy_source": "src/func_ov006_02104b5c.c",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104bacEv",
+      "symbol": "_ZN12dScMgPanel_c16Banner_StateIdleEv",
       "address": "0x02104bac",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_02104bac.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104bb0Ev",
+      "symbol": "_ZN12dScMgPanel_c18Banner_StateSettleEv",
       "address": "0x02104bb0",
       "size": "0x00000058",
       "legacy_source": "src/func_ov006_02104bb0.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104c08Ev",
+      "symbol": "_ZN12dScMgPanel_c17Banner_StatePopUpEv",
       "address": "0x02104c08",
       "size": "0x00000058",
       "legacy_source": "src/func_ov006_02104c08.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104c60Ev",
+      "symbol": "_ZN12dScMgPanel_c13Banner_UpdateEv",
       "address": "0x02104c60",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov006_02104c60.cpp",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104cfcEi",
+      "symbol": "_ZN12dScMgPanel_c11Banner_ShowEi",
       "address": "0x02104cfc",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_02104cfc.c",
       "ordinal": 21
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104d44Ev",
+      "symbol": "_ZN12dScMgPanel_c10DrawCursorEv",
       "address": "0x02104d44",
       "size": "0x00000050",
       "legacy_source": "src/func_ov006_02104d44.c",
       "ordinal": 22
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104d94Ev",
+      "symbol": "_ZN12dScMgPanel_c7DrawHudEv",
       "address": "0x02104d94",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov006_02104d94.c",
       "ordinal": 23
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104e70Ev",
+      "symbol": "_ZN12dScMgPanel_c16ReloadSlideDelayEv",
       "address": "0x02104e70",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_02104e70.c",
       "ordinal": 24
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104e80Ev",
+      "symbol": "_ZN12dScMgPanel_c14TickSlideDelayEv",
       "address": "0x02104e80",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_02104e80.c",
       "ordinal": 25
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104ea8Ev",
+      "symbol": "_ZN12dScMgPanel_c14ClearSlideFlagEv",
       "address": "0x02104ea8",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_02104ea8.c",
       "ordinal": 26
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104eb8Ev",
+      "symbol": "_ZN12dScMgPanel_c12SetSlideFlagEv",
       "address": "0x02104eb8",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_02104eb8.c",
       "ordinal": 27
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104ec8Ev",
+      "symbol": "_ZN12dScMgPanel_c19IntroCard_StateDoneEv",
       "address": "0x02104ec8",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_02104ec8.c",
       "ordinal": 28
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104eccEv",
+      "symbol": "_ZN12dScMgPanel_c23IntroCard_StateSlideOutEv",
       "address": "0x02104ecc",
       "size": "0x000000e8",
       "legacy_source": "src/func_ov006_02104ecc.cpp",
       "ordinal": 29
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104fb4Ev",
+      "symbol": "_ZN12dScMgPanel_c19IntroCard_StateHoldEv",
       "address": "0x02104fb4",
       "size": "0x00000058",
       "legacy_source": "src/func_ov006_02104fb4.c",
       "ordinal": 30
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210500cEv",
+      "symbol": "_ZN12dScMgPanel_c22IntroCard_StateSlideInEv",
       "address": "0x0210500c",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0210500c.c",
       "ordinal": 31
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210508cEv",
+      "symbol": "_ZN12dScMgPanel_c20IntroCard_StateStartEv",
       "address": "0x0210508c",
       "size": "0x00000030",
       "legacy_source": "src/func_ov006_0210508c.c",
       "ordinal": 32
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021050bcEv",
+      "symbol": "_ZN12dScMgPanel_c16IntroCard_UpdateEv",
       "address": "0x021050bc",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov006_021050bc.cpp",
       "ordinal": 33
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105118Ev",
+      "symbol": "_ZN12dScMgPanel_c15IntroCard_StartEv",
       "address": "0x02105118",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov006_02105118.c",
       "ordinal": 34
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105134Ev",
+      "symbol": "_ZN12dScMgPanel_c15StartSolveCheckEv",
       "address": "0x02105134",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov006_02105134.c",
       "ordinal": 35
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021051dcEv",
+      "symbol": "_ZN12dScMgPanel_c24Answer_StateFlipSolutionEv",
       "address": "0x021051dc",
       "size": "0x000001cc",
       "legacy_source": "src/func_ov006_021051dc.c",
       "ordinal": 36
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021053a8Ev",
+      "symbol": "_ZN12dScMgPanel_c24Answer_StateFindSolutionEv",
       "address": "0x021053a8",
       "size": "0x000002c8",
       "legacy_source": "src/func_ov006_021053a8.cpp",
       "ordinal": 37
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105670Ev",
+      "symbol": "_ZN12dScMgPanel_c22Answer_StateResetBoardEv",
       "address": "0x02105670",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov006_02105670.c",
       "ordinal": 38
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105730Ev",
+      "symbol": "_ZN12dScMgPanel_c22Answer_StateWaitButtonEv",
       "address": "0x02105730",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov006_02105730.c",
       "ordinal": 39
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021057f0Ev",
+      "symbol": "_ZN12dScMgPanel_c13Answer_UpdateEv",
       "address": "0x021057f0",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_021057f0.cpp",
       "ordinal": 40
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105854Ev",
+      "symbol": "_ZN12dScMgPanel_c11UpdateMovesEv",
       "address": "0x02105854",
       "size": "0x00000260",
       "legacy_source": "src/func_ov006_02105854.c",
       "ordinal": 41
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105ab4Ev",
+      "symbol": "_ZN12dScMgPanel_c10DrawPanelsEv",
       "address": "0x02105ab4",
       "size": "0x00000168",
       "legacy_source": "src/func_ov006_02105ab4.c",
       "ordinal": 42
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105c1cEv",
+      "symbol": "_ZN12dScMgPanel_c12CountMatchesEv",
       "address": "0x02105c1c",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_02105c1c.c",
       "ordinal": 43
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105c88Ev",
+      "symbol": "_ZN12dScMgPanel_c13CountFlippingEv",
       "address": "0x02105c88",
       "size": "0x00000098",
       "legacy_source": "src/func_ov006_02105c88.c",
       "ordinal": 44
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105d20Ev",
+      "symbol": "_ZN12dScMgPanel_c11CheckSolvedEv",
       "address": "0x02105d20",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov006_02105d20.c",
       "ordinal": 45
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105de4Ev",
+      "symbol": "_ZN12dScMgPanel_c11UpdateTouchEv",
       "address": "0x02105de4",
       "size": "0x00000264",
       "legacy_source": "src/func_ov006_02105de4.c",
       "ordinal": 46
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106048Ev",
+      "symbol": "_ZN12dScMgPanel_c13ShowAllPanelsEv",
       "address": "0x02106048",
       "size": "0x00000038",
       "legacy_source": "src/func_ov006_02106048.c",
       "ordinal": 47
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106080Ei",
+      "symbol": "_ZN12dScMgPanel_c6FlipAtEi",
       "address": "0x02106080",
       "size": "0x000000e8",
       "legacy_source": "src/func_ov006_02106080.c",
       "ordinal": 48
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106168Ev",
+      "symbol": "_ZN12dScMgPanel_c10DealPuzzleEv",
       "address": "0x02106168",
       "size": "0x00000238",
       "legacy_source": "src/func_ov006_02106168.cpp",
       "ordinal": 49
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021063a0Ev",
+      "symbol": "_ZN12dScMgPanel_c14ScramblePanelsEv",
       "address": "0x021063a0",
       "size": "0x000002c4",
       "legacy_source": "src/func_ov006_021063a0.cpp",
       "ordinal": 50
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106664Ev",
+      "symbol": "_ZN12dScMgPanel_c16HasDuplicateRowsEv",
       "address": "0x02106664",
       "size": "0x000000f4",
       "legacy_source": "src/func_ov006_02106664.c",
       "ordinal": 51
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106758Ev",
+      "symbol": "_ZN12dScMgPanel_c9ClearGridEv",
       "address": "0x02106758",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov006_02106758.c",
       "ordinal": 52
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021067a4Ev",
+      "symbol": "_ZN12dScMgPanel_c10ResetRoundEv",
       "address": "0x021067a4",
       "size": "0x00000134",
       "legacy_source": "src/func_ov006_021067a4.c",
       "ordinal": 53
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021068d8Ev",
+      "symbol": "_ZN12dScMgPanel_c14Panel_StartAllEv",
       "address": "0x021068d8",
       "size": "0x00000038",
       "legacy_source": "src/func_ov006_021068d8.c",
       "ordinal": 54
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106910Ei",
+      "symbol": "_ZN12dScMgPanel_c15Panel_StateFallEi",
       "address": "0x02106910",
       "size": "0x000000f8",
       "legacy_source": "src/func_ov006_02106910.c",
       "ordinal": 55
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106a08Ei",
+      "symbol": "_ZN12dScMgPanel_c16Panel_StateBlinkEi",
       "address": "0x02106a08",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov006_02106a08.c",
       "ordinal": 56
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106aa8Ei",
+      "symbol": "_ZN12dScMgPanel_c15Panel_StateFlipEi",
       "address": "0x02106aa8",
       "size": "0x00000104",
       "legacy_source": "src/func_ov006_02106aa8.c",
       "ordinal": 57
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106bacEi",
+      "symbol": "_ZN12dScMgPanel_c15Panel_StateIdleEi",
       "address": "0x02106bac",
       "size": "0x00000014",
       "legacy_source": "src/func_ov006_02106bac.c",
       "ordinal": 58
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106bc0Ev",
+      "symbol": "_ZN12dScMgPanel_c19Scene_StateGameOverEv",
       "address": "0x02106bc0",
       "size": "0x000000e4",
       "legacy_source": "src/func_ov006_02106bc0.c",
       "ordinal": 59
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106ca4Ev",
+      "symbol": "_ZN12dScMgPanel_c17Scene_StateResultEv",
       "address": "0x02106ca4",
       "size": "0x00000214",
       "legacy_source": "src/func_ov006_02106ca4.cpp",
       "ordinal": 60
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106eb8Ev",
+      "symbol": "_ZN12dScMgPanel_c21Scene_StateShowAnswerEv",
       "address": "0x02106eb8",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov006_02106eb8.cpp",
       "ordinal": 61
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106f44Ev",
+      "symbol": "_ZN12dScMgPanel_c17Scene_StateRewindEv",
       "address": "0x02106f44",
       "size": "0x00000098",
       "legacy_source": "src/func_ov006_02106f44.cpp",
       "ordinal": 62
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106fdcEv",
+      "symbol": "_ZN12dScMgPanel_c21Scene_StateShowMissesEv",
       "address": "0x02106fdc",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov006_02106fdc.cpp",
       "ordinal": 63
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210709cEv",
+      "symbol": "_ZN12dScMgPanel_c15Scene_StatePlayEv",
       "address": "0x0210709c",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov006_0210709c.cpp",
       "ordinal": 64
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210713cEv",
+      "symbol": "_ZN12dScMgPanel_c16Scene_StateIntroEv",
       "address": "0x0210713c",
       "size": "0x00000098",
       "legacy_source": "src/func_ov006_0210713c.cpp",
       "ordinal": 65
     },
     {
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021071d4Ev",
+      "symbol": "_ZN12dScMgPanel_c15Scene_StateInitEv",
       "address": "0x021071d4",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_021071d4.c",
       "ordinal": 66
     },
     {
-      "symbol": "_ZN12dScMgPanel_c13OnYoshiTryEatEi",
+      "symbol": "_ZN12dScMgPanel_c10StartRoundEi",
       "address": "0x021071fc",
       "size": "0x00000110",
       "legacy_source": "src/_ZN12dScMgPanel_c13OnYoshiTryEatEi.cpp",
@@ -541,7 +548,7 @@
       "ordinal": 70
     },
     {
-      "symbol": "dScMgPanel_c_classInit",
+      "symbol": "_Z22dScMgPanel_c_classInitv",
       "address": "0x02107858",
       "size": "0x00000034",
       "legacy_source": "src/d_s_mg_panel.cpp",
@@ -554,21 +561,21 @@
       "address": "0x0213dc4c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_0210713cEv, 0}, copied into data_ov006_02142888"
+      "evidence": "PMF record {_ZN12dScMgPanel_c16Scene_StateIntroEv, 0}, copied into sPanelSceneStateTable"
     },
     {
       "symbol": "@2240",
       "address": "0x0213dc54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106fdcEv, 0}, copied into data_ov006_02142888; mwcc numbers it @2226, which arm9 already defines, so the manifest renames it to @8802"
+      "evidence": "PMF record {_ZN12dScMgPanel_c21Scene_StateShowMissesEv, 0}, copied into sPanelSceneStateTable; mwcc numbers it @2226, which arm9 already defines, so the manifest renames it to @8802"
     },
     {
       "symbol": "@2238",
       "address": "0x0213dc5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_0210709cEv, 0}, copied into data_ov006_02142888; mwcc numbers it @2224, which arm9 already defines, so the manifest renames it to @8801"
+      "evidence": "PMF record {_ZN12dScMgPanel_c15Scene_StatePlayEv, 0}, copied into sPanelSceneStateTable; mwcc numbers it @2224, which arm9 already defines, so the manifest renames it to @8801"
     },
     {
       "symbol": "g_profile_MG_PANEL",
@@ -582,35 +589,35 @@
       "address": "0x0213dc6c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106eb8Ev, 0}, copied into data_ov006_02142888; mwcc numbers it @2230, which arm9 already defines, so the manifest renames it to @8804"
+      "evidence": "PMF record {_ZN12dScMgPanel_c21Scene_StateShowAnswerEv, 0}, copied into sPanelSceneStateTable; mwcc numbers it @2230, which arm9 already defines, so the manifest renames it to @8804"
     },
     {
       "symbol": "@2242",
       "address": "0x0213dc74",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106f44Ev, 0}, copied into data_ov006_02142888; mwcc numbers it @2228, which arm9 already defines, so the manifest renames it to @8803"
+      "evidence": "PMF record {_ZN12dScMgPanel_c17Scene_StateRewindEv, 0}, copied into sPanelSceneStateTable; mwcc numbers it @2228, which arm9 already defines, so the manifest renames it to @8803"
     },
     {
       "symbol": "@8814",
       "address": "0x0213dc7c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104fb4Ev, 0}, copied into data_ov006_02142860"
+      "evidence": "PMF record {_ZN12dScMgPanel_c19IntroCard_StateHoldEv, 0}, copied into sPanelIntroCardStateTable"
     },
     {
       "symbol": "@2246",
       "address": "0x0213dc84",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106ca4Ev, 0}, copied into data_ov006_02142888"
+      "evidence": "PMF record {_ZN12dScMgPanel_c17Scene_StateResultEv, 0}, copied into sPanelSceneStateTable"
     },
     {
       "symbol": "@2276",
       "address": "0x0213dc8c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104c08Ev, 0}, copied into data_ov006_021427ec; mwcc numbers it @2262, which arm9 already defines, so the manifest renames it to @8805"
+      "evidence": "PMF record {_ZN12dScMgPanel_c17Banner_StatePopUpEv, 0}, copied into sPanelBannerStateTable; mwcc numbers it @2262, which arm9 already defines, so the manifest renames it to @8805"
     },
     {
       "symbol": "data_ov006_0213dc94",
@@ -624,152 +631,159 @@
       "address": "0x0213dc9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_021051dcEv, 0}, copied into data_ov006_02142820"
+      "evidence": "PMF record {_ZN12dScMgPanel_c24Answer_StateFlipSolutionEv, 0}, copied into sPanelAnswerStateTable"
     },
     {
       "symbol": "@8815",
       "address": "0x0213dca4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104eccEv, 0}, copied into data_ov006_02142860"
+      "evidence": "PMF record {_ZN12dScMgPanel_c23IntroCard_StateSlideOutEv, 0}, copied into sPanelIntroCardStateTable"
     },
     {
       "symbol": "@2258",
       "address": "0x0213dcac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02105730Ev, 0}, copied into data_ov006_02142820"
+      "evidence": "PMF record {_ZN12dScMgPanel_c22Answer_StateWaitButtonEv, 0}, copied into sPanelAnswerStateTable"
     },
     {
       "symbol": "@8816",
       "address": "0x0213dcb4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104ec8Ev, 0}, copied into data_ov006_02142860"
+      "evidence": "PMF record {_ZN12dScMgPanel_c19IntroCard_StateDoneEv, 0}, copied into sPanelIntroCardStateTable"
     },
     {
       "symbol": "@2282",
       "address": "0x0213dcbc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104ac0Ei, 0}, copied into data_ov006_021427bc; mwcc numbers it @2268, which arm9 already defines, so the manifest renames it to @8808"
+      "evidence": "PMF record {_ZN12dScMgPanel_c15Shake_StateIdleEi, 0}, copied into sPanelShakeStateTable; mwcc numbers it @2268, which arm9 already defines, so the manifest renames it to @8808"
     },
     {
       "symbol": "@8813",
       "address": "0x0213dcc4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_0210500cEv, 0}, copied into data_ov006_02142860"
+      "evidence": "PMF record {_ZN12dScMgPanel_c22IntroCard_StateSlideInEv, 0}, copied into sPanelIntroCardStateTable"
     },
     {
       "symbol": "@2248",
       "address": "0x0213dccc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106bc0Ev, 0}, copied into data_ov006_02142888"
+      "evidence": "PMF record {_ZN12dScMgPanel_c19Scene_StateGameOverEv, 0}, copied into sPanelSceneStateTable"
     },
     {
       "symbol": "@8812",
       "address": "0x0213dcd4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_0210508cEv, 0}, copied into data_ov006_02142860"
+      "evidence": "PMF record {_ZN12dScMgPanel_c20IntroCard_StateStartEv, 0}, copied into sPanelIntroCardStateTable"
     },
     {
       "symbol": "@2260",
       "address": "0x0213dcdc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02105670Ev, 0}, copied into data_ov006_02142820"
+      "evidence": "PMF record {_ZN12dScMgPanel_c22Answer_StateResetBoardEv, 0}, copied into sPanelAnswerStateTable"
     },
     {
       "symbol": "@2252",
       "address": "0x0213dce4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106aa8Ei, 0}, copied into data_ov006_02142840"
+      "evidence": "PMF record {_ZN12dScMgPanel_c15Panel_StateFlipEi, 0}, copied into sPanelPanelStateTable"
     },
     {
       "symbol": "@8810",
       "address": "0x0213dcec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_021053a8Ev, 0}, copied into data_ov006_02142820"
+      "evidence": "PMF record {_ZN12dScMgPanel_c24Answer_StateFindSolutionEv, 0}, copied into sPanelAnswerStateTable"
     },
     {
       "symbol": "@2284",
       "address": "0x0213dcf4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104a10Ei, 0}, copied into data_ov006_021427bc; mwcc numbers it @2270, which arm9 already defines, so the manifest renames it to @8809"
+      "evidence": "PMF record {_ZN12dScMgPanel_c16Shake_StateShakeEi, 0}, copied into sPanelShakeStateTable; mwcc numbers it @2270, which arm9 already defines, so the manifest renames it to @8809"
     },
     {
       "symbol": "@2254",
       "address": "0x0213dcfc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106a08Ei, 0}, copied into data_ov006_02142840"
+      "evidence": "PMF record {_ZN12dScMgPanel_c16Panel_StateBlinkEi, 0}, copied into sPanelPanelStateTable"
     },
     {
       "symbol": "@2278",
       "address": "0x0213dd04",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104bb0Ev, 0}, copied into data_ov006_021427ec; mwcc numbers it @2264, which arm9 already defines, so the manifest renames it to @8806"
+      "evidence": "PMF record {_ZN12dScMgPanel_c18Banner_StateSettleEv, 0}, copied into sPanelBannerStateTable; mwcc numbers it @2264, which arm9 already defines, so the manifest renames it to @8806"
     },
     {
       "symbol": "@2234",
       "address": "0x0213dd0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_021071d4Ev, 0}, copied into data_ov006_02142888"
+      "evidence": "PMF record {_ZN12dScMgPanel_c15Scene_StateInitEv, 0}, copied into sPanelSceneStateTable"
     },
     {
       "symbol": "@2250",
       "address": "0x0213dd14",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106bacEi, 0}, copied into data_ov006_02142840"
+      "evidence": "PMF record {_ZN12dScMgPanel_c15Panel_StateIdleEi, 0}, copied into sPanelPanelStateTable"
     },
     {
       "symbol": "@2256",
       "address": "0x0213dd1c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02106910Ei, 0}, copied into data_ov006_02142840"
+      "evidence": "PMF record {_ZN12dScMgPanel_c15Panel_StateFallEi, 0}, copied into sPanelPanelStateTable"
     },
     {
       "symbol": "@2286",
       "address": "0x0213dd24",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104920Ei, 0}, copied into data_ov006_021427bc; mwcc numbers it @2272, which arm9 already defines, so the manifest renames it to @8810"
+      "evidence": "PMF record {_ZN12dScMgPanel_c18Shake_StateLoseTryEi, 0}, copied into sPanelShakeStateTable; mwcc numbers it @2272, which arm9 already defines, so the manifest renames it to @8810"
     },
     {
       "symbol": "@2280",
       "address": "0x0213dd2c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "PMF record {_ZN12dScMgPanel_c19func_ov006_02104bacEv, 0}, copied into data_ov006_021427ec; mwcc numbers it @2266, which arm9 already defines, so the manifest renames it to @8807"
+      "evidence": "PMF record {_ZN12dScMgPanel_c16Banner_StateIdleEv, 0}, copied into sPanelBannerStateTable; mwcc numbers it @2266, which arm9 already defines, so the manifest renames it to @8807"
+    },
+    {
+      "symbol": "data_ov006_0213e1fc",
+      "address": "0x0213e1fc",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "the six-column board's y coordinate per cell, reached as sPanelPuzzleYPerMode[2] from the unclaimed cartridge table; no relocations; the eight bytes at 0x0213e244 are _ZTV12dScMgPanel_c's ABI header and stay ROM"
     }
   ],
   "bss": [
     {
-      "symbol": "data_ov006_021427bc",
+      "symbol": "sPanelShakeStateTable",
       "address": "0x021427bc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "PanelStateFnI table [3] (the shake states); the initializer copies three PMF records into it"
     },
     {
-      "symbol": "data_ov006_021427d4",
+      "symbol": "sPanelSprites",
       "address": "0x021427d4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "six sprite handles; the initializer copies data_ov006_02136cf0[3] then data_ov006_02136d1c[3] into it"
     },
     {
-      "symbol": "data_ov006_021427ec",
+      "symbol": "sPanelBannerStateTable",
       "address": "0x021427ec",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -783,28 +797,28 @@
       "evidence": "zero-initialised object inside this TU's contiguous .bss run; the pointer table word at 0x0213e08c refers to it"
     },
     {
-      "symbol": "data_ov006_02142820",
+      "symbol": "sPanelAnswerStateTable",
       "address": "0x02142820",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "PanelStateFn table [4]; the initializer copies four PMF records into it"
     },
     {
-      "symbol": "data_ov006_02142840",
+      "symbol": "sPanelPanelStateTable",
       "address": "0x02142840",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "PanelStateFnI per-panel table [4]; the initializer copies four PMF records into it"
     },
     {
-      "symbol": "data_ov006_02142860",
+      "symbol": "sPanelIntroCardStateTable",
       "address": "0x02142860",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "PanelStateFn intro-card table [5]; the initializer copies five PMF records into it"
     },
     {
-      "symbol": "data_ov006_02142888",
+      "symbol": "sPanelSceneStateTable",
       "address": "0x02142888",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -812,45 +826,45 @@
     }
   ],
   "notes": [
-    "SINIT FOLDED (fold/mg-sinits-b-1011): the retail static initializer __sinit_ov006_02131fa4 (.init 0x02131fa4-0x021322bc, ctor word 0x021335c8) is this TU's own __sinit_dScMgPanel_c.cpp. In .init link order it sits between __sinit_dScMgPachinko2_c.cpp and __sinit_ov006_021322bc, exactly where this TU's .text sits between dScMgPachinko2_c and dScMgRoulette_c, and every global it writes (the six sprite handles at data_ov006_021427d4 and the seven pointer-to-member state tables at data_ov006_021427bc..02142888) is read only by members of this file. The tables are now file-scope arrays of PanelStateFn / PanelStateFnI, so mwcc emits the initializer with the same 0x318 bytes and 36 relocations, and the 27 PMF records it copies from become this TU's .data at 0x0213dc4c-0x0213dd34, together with g_profile_MG_PANEL and data_ov006_0213dc94. The three empty state handlers 02104ac0, 02104bac and 02104ec8 became dScMgPanel_c members, because a pointer-to-member constant needs a member; include/dScMgPanel_c.h has no other consumer. Ten compiled @NNN records collide with arm9 names and are renamed to the free @8801-@8810 through defined_symbol_renames. Guided by lunavyqo's unmerged fold (sinit/ov006-panel, 44d9c4d4b6), re-derived on the methodized TU.",
-    "LINK DEFECT FOUND AND FIXED AT STAGE 4, and it is the reason ordinals 67-70 do not follow the block-scope rule the other 67 members do. As written by stages 2 and 3 this TU compiled, byte-matched 71/71, passed objisolate, passed reloc-destinations and passed the [4b] object audit -- and did not link. Every `func_ov006_*` member sits inside its own file-scope `extern \"C\" { }` region, so its block-scope `extern` declarations have C linkage and name the ROM symbol. A class member function cannot sit inside such a region, so the identical block-scope declarations in the four C++-named members had C++ LINKAGE: the object carried 41 mangled undefined symbols that do not exist in the image (`_Z8LoadFilei`, `_Z10DeallocatePv`, `_Z19func_ov006_021063a0Pv`, ...) and mwldarm aborted with 22 `Undefined`, all `Referenced from \"dScMgPanel_c::InitResources()\"`. mwccarm 2004/b56 rejects a block-scope `extern \"C\"` (measured: `Error: declarator expected`), so the repair is the shape dScMgTeresa_c and dScMgRoulette_c already use -- ONE file-scope `extern \"C\"` region carrying the 24 genuinely external ROM symbols those four members call, placed after ordinal 66 so the 67 members above it keep their own recovered spellings unchanged. The 13 declarations that named members OF THIS TU were deleted outright rather than moved: those symbols are now defined earlier in the same file, so the call binds to the definition, and three call sites took the definition's own pointer type (`func_ov006_02106168(this)` in ordinals 67 and 70, `(PanelObj_ab4 *)` in 68, `(PanelC_ac4 *)` in 69). One declaration, `func_02073244` in ordinal 69, was dead -- nothing in the body referenced it -- and was dropped. Data symbols were NOT touched and did not need to be: mwccarm leaves a file-scope variable's name unmangled in C++, which is why `data_0209d454`, `data_0209d45c` and `data_ov006_02142888` still sit at block scope. AFTER the repair: 71/71 MATCH unchanged, object audit order_ok true with {'LICENSED': 71} and zero refusals, 0 mangled undefined symbols left in the object, and `tools/rombuild.py -j 6` reaches `module fidelity: 106/106 exact, 100.000000%` with `ROM-build analysis: PASS`. NOTE FOR THE READER OF THE `linkcheck` BLOCK BELOW: its recorded `scratch-link-verified` was NOT reproducible on the source as shipped by stage 2 -- the same scratch pipeline, reached through rombuild's own BASELINE CONTROL, failed to link it. It is reproducible now.",
-    "Hand-assembled from the 71 legacy shards; tools/tubuild.py create ran, and its generated preamble was DISCARDED WHOLE rather than repaired. At 71 members it carried the failure modes writer.md documents: two contradictory PMF typedefs, three incompatible `struct C` bodies (0x4692 pad / 0x4674 pad / derived from a 36-virtual base), two incompatible `Obj` typedefs, and data_0209d454 declared both as a scalar and as an array. The shipped file follows ov002/Player for the 67 `extern \"C\"` members: each keeps its own declarations inside its own body and nothing is canonicalised. The four C++-NAMED members (ordinals 67-70) cannot, because a class member function cannot sit inside an `extern \"C\"` region -- see the link note below.",
-    "decl_common.h is deliberately NOT included, and this is a departure from the daDsnBase_c / daObjCtMecha03_c / dScMgTeresa_c precedent. It declares ten of this TU's own members and seven of the ten contradict the shard that defines them: func_ov006_02104354 and func_ov006_02104ac4 on the RETURN TYPE (`int` against the shards' `void`), and func_ov006_021042e8, 02104b5c, 02104d44, 02104d94 and 02105ab4 on the parameter type (`void*` against `char*` or a shadow struct). Including it makes each of those an `illegal function overloading` error against a body that already matches byte-for-byte. ov002/Player, the largest promoted TU in the tree, excludes it for the same reason. The four class-method members that used to lean on it -- ordinals 67-70 -- carry the declarations they actually used, copied from decl_common.h, in one FILE-SCOPE `extern \"C\"` region placed after ordinal 66 so that none of the 67 members above can see it; their block-scope spelling did not link (see the link note below).",
-    "One member needed a source change the merge forced. include/dScMgBase_c.h:12 declares `extern \"C\" void *data_ov004_020beb68;` at file scope, and ordinal 60 (func_ov006_02106ca4) recovered the same ROM object as `char *`. The block-scope licence covers FUNCTIONS with C linkage, not a second declaration of one variable with a different type, so the shard's view is spelled as a reinterpreting read of the header's object -- `#define PANEL_BEB68 (*(char **)&data_ov004_020beb68)` -- rather than a redeclaration. Same address, same load width, no extra local, and the member matches.",
+    "SINIT FOLDED (fold/mg-sinits-b-1011): the retail static initializer __sinit_ov006_02131fa4 (.init 0x02131fa4-0x021322bc, ctor word 0x021335c8) is this TU's own __sinit_d_s_mg_panel.cpp. In .init link order it sits between __sinit_d_s_mg_pachinko2.cpp and __sinit_ov006_021322bc, exactly where this TU's .text sits between dScMgPachinko2_c and dScMgRoulette_c, and every global it writes (the six sprite handles at sPanelSprites and the seven pointer-to-member state tables at sPanelShakeStateTable..02142888) is read only by members of this file. The tables are now file-scope arrays of PanelStateFn / PanelStateFnI, so mwcc emits the initializer with the same 0x318 bytes and 36 relocations, and the 27 PMF records it copies from become this TU's .data at 0x0213dc4c-0x0213dd34, together with g_profile_MG_PANEL and data_ov006_0213dc94. The three empty state handlers 02104ac0, 02104bac and 02104ec8 became dScMgPanel_c members, because a pointer-to-member constant needs a member; include/dScMgPanel_c.h has no other consumer. Ten compiled @NNN records collide with arm9 names and are renamed to the free @8801-@8810 through defined_symbol_renames. Guided by lunavyqo's unmerged fold (sinit/ov006-panel, 44d9c4d4b6), re-derived on the methodized TU.",
+    "LINK DEFECT FOUND AND FIXED AT STAGE 4, and it is the reason ordinals 67-70 do not follow the block-scope rule the other 67 members do. As written by stages 2 and 3 this TU compiled, byte-matched 71/71, passed objisolate, passed reloc-destinations and passed the [4b] object audit -- and did not link. Every `func_ov006_*` member sits inside its own file-scope `extern \"C\" { }` region, so its block-scope `extern` declarations have C linkage and name the ROM symbol. A class member function cannot sit inside such a region, so the identical block-scope declarations in the four C++-named members had C++ LINKAGE: the object carried 41 mangled undefined symbols that do not exist in the image (`_Z8LoadFilei`, `_Z10DeallocatePv`, `_Z19func_ov006_021063a0Pv`, ...) and mwldarm aborted with 22 `Undefined`, all `Referenced from \"dScMgPanel_c::InitResources()\"`. mwccarm 2004/b56 rejects a block-scope `extern \"C\"` (measured: `Error: declarator expected`), so the repair is the shape dScMgTeresa_c and dScMgRoulette_c already use -- ONE file-scope `extern \"C\"` region carrying the 24 genuinely external ROM symbols those four members call, placed after ordinal 66 so the 67 members above it keep their own recovered spellings unchanged. The 13 declarations that named members OF THIS TU were deleted outright rather than moved: those symbols are now defined earlier in the same file, so the call binds to the definition, and three call sites took the definition's own pointer type (`DealPuzzle(this)` in ordinals 67 and 70, `(PanelObj_ab4 *)` in 68, `(PanelC_ac4 *)` in 69). One declaration, `__cxa_vec_delete` in ordinal 69, was dead -- nothing in the body referenced it -- and was dropped. Data symbols were NOT touched and did not need to be: mwccarm leaves a file-scope variable's name unmangled in C++, which is why `data_0209d454`, `data_0209d45c` and `sPanelSceneStateTable` still sit at block scope. AFTER the repair: 71/71 MATCH unchanged, object audit order_ok true with {'LICENSED': 71} and zero refusals, 0 mangled undefined symbols left in the object, and `tools/rombuild.py -j 6` reaches `module fidelity: 106/106 exact, 100.000000%` with `ROM-build analysis: PASS`. NOTE FOR THE READER OF THE `linkcheck` BLOCK BELOW: its recorded `scratch-link-verified` was NOT reproducible on the source as shipped by stage 2 -- the same scratch pipeline, reached through rombuild's own BASELINE CONTROL, failed to link it. It is reproducible now.",
+    "Hand-assembled from the 71 legacy shards; tools/tubuild.py create ran, and its generated preamble was DISCARDED WHOLE rather than repaired. At 71 members it carried the failure modes writer.md documents: two contradictory PMF typedefs, three incompatible `struct C` bodies (0x4692 pad / 0x4674 pad / derived from a 36-virtual base), two incompatible `Obj` typedefs, and data_0209d454 declared both as a scalar and as an array. The shipped file follows ov002/daPly_c for the 67 `extern \"C\"` members: each keeps its own declarations inside its own body and nothing is canonicalised. The four C++-NAMED members (ordinals 67-70) cannot, because a class member function cannot sit inside an `extern \"C\"` region -- see the link note below.",
+    "decl_common.h is deliberately NOT included, and this is a departure from the daDsnBase_c / daObjCtMecha03_c / dScMgTeresa_c precedent. It declares ten of this TU's own members and seven of the ten contradict the shard that defines them: Particle_UpdateAll and Shake_Update on the RETURN TYPE (`int` against the shards' `void`), and Particle_DrawAll, 02104b5c, 02104d44, 02104d94 and 02105ab4 on the parameter type (`void*` against `char*` or a shadow struct). Including it makes each of those an `illegal function overloading` error against a body that already matches byte-for-byte. ov002/daPly_c, the largest promoted TU in the tree, excludes it for the same reason. The four class-method members that used to lean on it -- ordinals 67-70 -- carry the declarations they actually used, copied from decl_common.h, in one FILE-SCOPE `extern \"C\"` region placed after ordinal 66 so that none of the 67 members above can see it; their block-scope spelling did not link (see the link note below).",
+    "One member needed a source change the merge forced. include/dScMgBase_c.h:12 declares `extern \"C\" void *gMgScene;` at file scope, and ordinal 60 (Scene_StateResult) recovered the same ROM object as `char *`. The block-scope licence covers FUNCTIONS with C linkage, not a second declaration of one variable with a different type, so the shard's view is spelled as a reinterpreting read of the header's object -- `#define PANEL_BEB68 (*(char **)&gMgScene)` -- rather than a redeclaration. Same address, same load width, no extra local, and the member matches.",
     "Ordinals 0 and 1 are two shards of ONE C++ definition. src/_ZN12dScMgPanel_cD1Ev.cpp and src/_ZN12dScMgPanel_cD0Ev.cpp each spell `dScMgPanel_c::~dScMgPanel_c() {}`; merged, writing both would be a duplicate definition. The file carries the body once, under ordinal 0, and mwcc emits D1, D0 and a homeless D2 from it.",
-    "Eight bracketed optimisation pragmas across three families, not the seven notes/data/tu-promotion-queue.tsv claims: opt_common_subs off on ordinals 3, 4, 6, 50 and 57; opt_strength_reduction off on 51 and 53; opt_propagation off on 60. `tools/tubuild.py inspect` prints 8 and a direct grep of the 71 shards finds the same eight files. Each keeps its own #pragma push / #pragma pop bracket, which binds positionally only because `#pragma defer_codegen off` is at the top of the file; with codegen deferred the state that binds is the state at end of file and the bracket is worth zero members. That pragma also emits .text in SOURCE order rather than reversed, which is why this file is written ROM-ascending -- one decision, not two.",
-    "CONTROLS, measured at this revision on the shipped file, both required by notes/agents/roles/writer.md before claiming a pragma does anything. (A) Delete all eight pragma brackets outright, change nothing else: 67/71, and the four DIFFs are func_ov006_0210446c, 02106664, 021067a4 and 02106aa8. So four of the eight are load-bearing and the other four -- 02104354, 02104580, 021063a0, 02106ca4 -- are inert at plain -O4,p in this TU; they are kept because they are what the shards recovered and deleting them buys nothing. (B) Delete ONLY `#pragma defer_codegen off`, keep every bracket: 67/71 -- byte-identical to deleting the pragmas outright, because the bracket binds to nothing while codegen is deferred -- AND emission order inverts to \"70 ordinal pair(s) NOT in ROM order\", which linkcheck [4b/8] refuses. One pragma buys the bytes and the order together, exactly as writer.md predicts.",
+    "No optimisation pragmas remain (#821). The promotion carried six bracketed opt_* overrides (opt_common_subs off on Particle_Spawn, ScramblePanels, HasDuplicateRows and Panel_StateFlip; opt_strength_reduction off on ResetRound; opt_propagation off on Scene_StateResult). Each function was respelled with plain member indexing and compiles byte-identical at plain -O4,p; the brackets only moved this file's compiler-numbered @NNN data labels, which defined_symbol_renames now keys at their new numbers. `#pragma defer_codegen off` stays: it emits .text in source order, which is why this file is written ROM-ascending.",
+    "CONTROL for defer_codegen: deleting `#pragma defer_codegen off` inverts emission order to \"70 ordinal pair(s) NOT in ROM order\", which linkcheck [4b/8] refuses. (The earlier claim here that four opt_* brackets were load-bearing measured the shard spellings; the respelled functions need none of them.)",
     "The queue row's shard_count of 72 counts src/d_s_mg_panel.c (dScMgPanel_c_classInit); this promotion absorbs 71 shards, not 72.",
-    "tubuild create warning: RAW: src/func_ov006_02104a10.cpp (func_ov006_02104a10) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning: RAW: src/func_ov006_021053a8.cpp (func_ov006_021053a8) did not split (the definition is inside the extern \"C\" block opened on line 5, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning: RAW: src/func_ov006_021063a0.cpp (func_ov006_021063a0) did not split (the definition is inside the extern \"C\" block opened on line 20, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning: RAW: src/func_ov006_0210713c.cpp (func_ov006_0210713c) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetBg2Offset' differs between the legacy file that used to hold func_ov006_02104580 and the one that held func_ov006_021048b0; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetSubBg2Offset' differs between the legacy file that used to hold func_ov006_02104580 and the one that held func_ov006_021048b0; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold func_ov006_02104870 and the one that held func_ov006_02104920; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov004_020afdd0' differs between the legacy file that used to hold func_ov006_021042e8 and the one that held func_ov006_02104d94; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold func_ov006_02104870 and the one that held func_ov006_02104ecc; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_02104c60' differs between the legacy file that used to hold func_ov006_02104c60 and the one that held func_ov006_021057f0; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold func_ov006_02104870 and the one that held func_ov006_02105854; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold func_ov006_02104870 and the one that held func_ov006_02105d20; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold func_ov006_02104870 and the one that held func_ov006_02105de4; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold func_ov006_0210446c and the one that held func_ov006_02106168; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_02104ea8' differs between the legacy file that used to hold func_ov006_02106bc0 and the one that held func_ov006_02106ca4; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov004_020b0a54' differs between the legacy file that used to hold func_ov006_02106bc0 and the one that held func_ov006_02106ca4; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_021050bc' differs between the legacy file that used to hold func_ov006_02106ca4 and the one that held func_ov006_02106fdc; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_021050bc' differs between the legacy file that used to hold func_ov006_02106ca4 and the one that held func_ov006_0210709c; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'FreeGfxSlotsById' differs between the legacy file that used to hold func_ov006_02104ecc and the one that held _ZN12dScMgPanel_c13OnYoshiTryEatEi; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'FreeGfxSlotsById' differs between the legacy file that used to hold func_ov006_02104ecc and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_021067a4' differs between the legacy file that used to hold _ZN12dScMgPanel_c13OnYoshiTryEatEi and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_021063a0' differs between the legacy file that used to hold _ZN12dScMgPanel_c13OnYoshiTryEatEi and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_02106168' differs between the legacy file that used to hold _ZN12dScMgPanel_c13OnYoshiTryEatEi and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209d454' differs between the legacy file that used to hold func_ov006_02104920 and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold func_ov006_02104ac4 and the one that held func_ov006_02104c60; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold func_ov006_02104ac4 and the one that held func_ov006_021057f0; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold func_ov006_02104ac4 and the one that held func_ov006_021057f0; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'Obj') differs between the legacy file that used to hold func_ov006_02105ab4 and the one that held func_ov006_02105de4; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold func_ov006_02104ac4 and the one that held func_ov006_02106bc0; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
-    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold func_ov006_02104ac4 and the one that held func_ov006_02106fdc; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged."
+    "tubuild create warning: RAW: src/func_ov006_02104a10.cpp (Shake_StateShake) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning: RAW: src/func_ov006_021053a8.cpp (Answer_StateFindSolution) did not split (the definition is inside the extern \"C\" block opened on line 5, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning: RAW: src/func_ov006_021063a0.cpp (ScramblePanels) did not split (the definition is inside the extern \"C\" block opened on line 20, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning: RAW: src/func_ov006_0210713c.cpp (Scene_StateIntro) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetBg2Offset' differs between the legacy file that used to hold Scroll_Update and the one that held Scroll_Stop; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetSubBg2Offset' differs between the legacy file that used to hold Scroll_Update and the one that held Scroll_Stop; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold Scroll_Start and the one that held Shake_StateLoseTry; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Mg_RenderSpriteBoth' differs between the legacy file that used to hold Particle_DrawAll and the one that held DrawHud; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold Scroll_Start and the one that held IntroCard_StateSlideOut; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Banner_Update' differs between the legacy file that used to hold Banner_Update and the one that held Answer_Update; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold Scroll_Start and the one that held UpdateMoves; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold Scroll_Start and the one that held CheckSolved; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold Scroll_Start and the one that held UpdateTouch; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold Particle_Spawn and the one that held DealPuzzle; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ClearSlideFlag' differs between the legacy file that used to hold Scene_StateGameOver and the one that held Scene_StateResult; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Mg_SetSharedState' differs between the legacy file that used to hold Scene_StateGameOver and the one that held Scene_StateResult; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'IntroCard_Update' differs between the legacy file that used to hold Scene_StateResult and the one that held Scene_StateShowMisses; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'IntroCard_Update' differs between the legacy file that used to hold Scene_StateResult and the one that held Scene_StatePlay; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'FreeGfxSlotsById' differs between the legacy file that used to hold IntroCard_StateSlideOut and the one that held _ZN12dScMgPanel_c10StartRoundEi; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'FreeGfxSlotsById' differs between the legacy file that used to hold IntroCard_StateSlideOut and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ResetRound' differs between the legacy file that used to hold _ZN12dScMgPanel_c10StartRoundEi and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ScramblePanels' differs between the legacy file that used to hold _ZN12dScMgPanel_c10StartRoundEi and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'DealPuzzle' differs between the legacy file that used to hold _ZN12dScMgPanel_c10StartRoundEi and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209d454' differs between the legacy file that used to hold Shake_StateLoseTry and the one that held _ZN12dScMgPanel_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold Shake_Update and the one that held Banner_Update; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold Shake_Update and the one that held Answer_Update; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold Shake_Update and the one that held Answer_Update; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'Obj') differs between the legacy file that used to hold DrawPanels and the one that held UpdateTouch; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold Shake_Update and the one that held Scene_StateGameOver; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged.",
+    "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'void') differs between the legacy file that used to hold Shake_Update and the one that held Scene_StateShowMisses; kept the first, the other is commented out for review. RESOLVED: the generated preamble was discarded whole and neither spelling was hoisted; each member keeps its own declaration inside its own body, where a block-scope declaration in an extern \"C\" region has C linkage, so both recovered views stand as recovered and no call site was rewritten. Local type declarations are kept at file scope with per-member tag names instead of being merged."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -932,7 +946,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -964,7 +978,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data",
+          "section": ".data.gap60",
           "start": "0x0213dc4c",
           "end": "0x0213dd34",
           "differingBytes": 0,
@@ -975,11 +989,18 @@
           "start": "0x021427bc",
           "end": "0x021428c8",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data.data_ov006_0213e1fc",
+          "start": "0x0213e1fc",
+          "end": "0x0213e244",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 111
+          "LICENSED": 112
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -990,23 +1011,23 @@
           {
             "section": ".init",
             "original": [
-              206
+              207
             ],
             "desired": [
-              206
+              207
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              204
+              205
             ],
             "desired": [
-              204
+              205
             ]
           },
           {
-            "section": ".data",
+            "section": ".data.gap60",
             "original": [
               123,
               125,
@@ -1035,20 +1056,20 @@
               176,
               178,
               180,
-              183,
-              185
+              184,
+              186
             ],
             "desired": [
               125,
               129,
               127,
-              183,
+              184,
               133,
               131,
               162,
               135,
               169,
-              185,
+              186,
               155,
               164,
               149,
@@ -1080,24 +1101,33 @@
               168,
               175,
               182,
-              186
+              187
             ],
             "desired": [
               182,
               122,
               175,
-              186,
+              187,
               157,
               148,
               168,
               139
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213e1fc",
+            "original": [
+              183
+            ],
+            "desired": [
+              183
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".data.gap60",
               "original": [
                 123,
                 125,
@@ -1126,20 +1156,20 @@
                 176,
                 178,
                 180,
-                183,
-                185
+                184,
+                186
               ],
               "desired": [
                 125,
                 129,
                 127,
-                183,
+                184,
                 133,
                 131,
                 162,
                 135,
                 169,
-                185,
+                186,
                 155,
                 164,
                 149,
@@ -1188,8 +1218,8 @@
                 176,
                 178,
                 180,
-                183,
-                185
+                184,
+                186
               ]
             },
             {
@@ -1202,13 +1232,13 @@
                 168,
                 175,
                 182,
-                186
+                187
               ],
               "desired": [
                 182,
                 122,
                 175,
-                186,
+                187,
                 157,
                 148,
                 168,
@@ -1222,7 +1252,7 @@
                 168,
                 175,
                 182,
-                186
+                187
               ]
             }
           ],
@@ -1235,28 +1265,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -1386,7 +1396,7 @@
   "language": "c++",
   "init": [
     {
-      "symbol": "__sinit_dScMgPanel_c.cpp",
+      "symbol": "__sinit_d_s_mg_panel.cpp",
       "address": "0x02131fa4",
       "size": "0x318",
       "binding": "STB_GLOBAL",
@@ -1395,7 +1405,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_dScMgPanel_c.cpp",
+      "symbol": ".p__sinit_d_s_mg_panel.cpp",
       "address": "0x021335c8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1404,50 +1414,150 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@2262",
+      "from": "@2215",
+      "to": "@2234",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2234 to @2228; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2234; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2221) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2229 to @2245 when the opt pragma was removed (#821). Re-keyed from @2245 to @2243 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2243 to @2245 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2245 to @2240 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2240 to @2253 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2253 to @2197 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2197 to @2192 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2192 to @2195 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2195 to @2183 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2192 to @2190 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2181 to @2184 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2184 to @2181 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2181 to @2180 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2180 to @2179 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2148 to @2147 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2178 to @2215 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2215 to @2213 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2215 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2217",
+      "to": "@2236",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2236 to @2230; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2236; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2223) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2231 to @2247 when the opt pragma was removed (#821). Re-keyed from @2247 to @2245 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2245 to @2247 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2247 to @2242 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2242 to @2255 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2255 to @2199 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2199 to @2194 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2194 to @2197 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2197 to @2185 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2194 to @2192 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2183 to @2186 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2186 to @2183 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2183 to @2182 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2182 to @2181 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2150 to @2149 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2180 to @2217 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2217 to @2215 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2217 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2219",
+      "to": "@2238",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2238 to @2232; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2238; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2225) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2233 to @2249 when the opt pragma was removed (#821). Re-keyed from @2249 to @2247 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2247 to @2249 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2249 to @2244 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2244 to @2257 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2257 to @2201 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2201 to @2196 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2196 to @2199 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2199 to @2187 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2196 to @2194 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2185 to @2188 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2188 to @2185 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2185 to @2184 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2184 to @2183 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2152 to @2151 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2182 to @2219 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2219 to @2217 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2219 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2221",
+      "to": "@2240",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2240 to @2234; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2240; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2227) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2235 to @2251 when the opt pragma was removed (#821). Re-keyed from @2251 to @2249 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2249 to @2251 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2251 to @2246 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2246 to @2259 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2259 to @2203 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2203 to @2198 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2198 to @2201 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2201 to @2189 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2198 to @2196 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2187 to @2190 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2190 to @2187 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2187 to @2186 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2186 to @2185 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2154 to @2153 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2184 to @2221 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2221 to @2219 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2221 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2223",
+      "to": "@2242",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2242 to @2236; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2242; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2229) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2237 to @2253 when the opt pragma was removed (#821). Re-keyed from @2253 to @2251 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2251 to @2253 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2253 to @2248 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2248 to @2261 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2261 to @2205 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2205 to @2200 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2200 to @2203 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2203 to @2191 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2200 to @2198 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2189 to @2192 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2192 to @2189 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2189 to @2188 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2188 to @2187 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2156 to @2155 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2186 to @2223 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2223 to @2221 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2223 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2237",
+      "to": "@2256",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2256 to @2250; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2256; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2243) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2251 to @2267 when the opt pragma was removed (#821). Re-keyed from @2267 to @2265 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2265 to @2267 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2267 to @2262 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2262 to @2275 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2275 to @2219 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2219 to @2214 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2214 to @2217 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2217 to @2205 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2214 to @2212 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2203 to @2206 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2206 to @2203 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2203 to @2202 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2202 to @2201 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2170 to @2169 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2200 to @2237 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2237 to @2235 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2237 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2225",
+      "to": "@2244",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2244 to @2238; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2244; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2231) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2239 to @2255 when the opt pragma was removed (#821). Re-keyed from @2255 to @2253 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2253 to @2255 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2255 to @2250 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2250 to @2263 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2263 to @2207 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2207 to @2202 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2202 to @2205 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2205 to @2193 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2202 to @2200 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2191 to @2194 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2194 to @2191 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2191 to @2190 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2190 to @2189 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2158 to @2157 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2188 to @2225 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2225 to @2223 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2225 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2227",
+      "to": "@2246",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2246 to @2240; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2246; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2233) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2241 to @2257 when the opt pragma was removed (#821). Re-keyed from @2257 to @2255 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2255 to @2257 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2257 to @2252 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2252 to @2265 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2265 to @2209 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2209 to @2204 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2204 to @2207 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2207 to @2195 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2204 to @2202 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2193 to @2196 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2196 to @2193 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2193 to @2192 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2192 to @2191 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2160 to @2159 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2190 to @2227 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2227 to @2225 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2227 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2229",
+      "to": "@2248",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2248 to @2242; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2248; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2235) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2243 to @2259 when the opt pragma was removed (#821). Re-keyed from @2259 to @2257 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2257 to @2259 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2259 to @2254 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2254 to @2267 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2267 to @2211 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2211 to @2206 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2206 to @2209 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2209 to @2197 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2206 to @2204 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2195 to @2198 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2198 to @2195 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2195 to @2194 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2194 to @2193 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2162 to @2161 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2192 to @2229 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2229 to @2227 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2229 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2231",
+      "to": "@2250",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2250 to @2244; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2250; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2237) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2245 to @2261 when the opt pragma was removed (#821). Re-keyed from @2261 to @2259 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2259 to @2261 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2261 to @2256 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2256 to @2269 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2269 to @2213 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2213 to @2208 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2208 to @2211 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2211 to @2199 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2208 to @2206 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2197 to @2200 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2200 to @2197 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2197 to @2196 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2196 to @2195 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2164 to @2163 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2194 to @2231 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2231 to @2229 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2231 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2233",
+      "to": "@2252",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2252 to @2246; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2252; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2239) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2247 to @2263 when the opt pragma was removed (#821). Re-keyed from @2263 to @2261 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2261 to @2263 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2263 to @2258 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2258 to @2271 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2271 to @2215 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2215 to @2210 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2210 to @2213 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2213 to @2201 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2210 to @2208 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2199 to @2202 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2202 to @2199 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2199 to @2198 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2198 to @2197 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2166 to @2165 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2196 to @2233 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2233 to @2231 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2233 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2235",
+      "to": "@2254",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2254 to @2248; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2254; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2241) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2249 to @2265 when the opt pragma was removed (#821). Re-keyed from @2265 to @2263 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2263 to @2265 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2265 to @2260 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2260 to @2273 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2273 to @2217 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2217 to @2212 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2212 to @2215 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2215 to @2203 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2212 to @2210 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2201 to @2204 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2204 to @2201 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2201 to @2200 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2200 to @2199 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2168 to @2167 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2198 to @2235 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2235 to @2233 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2235 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2239",
+      "to": "@2258",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2258 to @2252; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2258; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2245) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2253 to @2269 when the opt pragma was removed (#821). Re-keyed from @2269 to @2267 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2267 to @2269 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2269 to @2264 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2264 to @2277 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2277 to @2221 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2221 to @2216 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2216 to @2219 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2219 to @2207 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2216 to @2214 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2205 to @2208 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2208 to @2205 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2205 to @2204 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2204 to @2203 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2172 to @2171 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2202 to @2239 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2239 to @2237 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2239 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2241",
+      "to": "@2260",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2260 to @2254; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2260; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2247) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2255 to @2271 when the opt pragma was removed (#821). Re-keyed from @2271 to @2269 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2269 to @2271 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2271 to @2266 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2266 to @2279 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2279 to @2223 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2223 to @2218 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2218 to @2221 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2221 to @2209 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2218 to @2216 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2207 to @2210 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2210 to @2207 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2207 to @2206 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2206 to @2205 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2174 to @2173 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2204 to @2241 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2241 to @2239 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2241 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2243",
       "to": "@8810",
-      "evidence": "mwcc numbers this PMF record @2262. Another module already defines @2262, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8810."
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2262 to @2256; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8810; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2249) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2257 to @2273 when the opt pragma was removed (#821). Re-keyed from @2273 to @2271 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2271 to @2273 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2273 to @2268 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2268 to @2281 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2281 to @2225 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2225 to @2220 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2220 to @2223 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2223 to @2211 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2220 to @2218 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2209 to @2212 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2212 to @2209 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2209 to @2208 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2208 to @2207 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2176 to @2175 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2206 to @2243 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2243 to @2241 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2243 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
     },
     {
-      "from": "@2264",
-      "to": "@8811",
-      "evidence": "mwcc numbers this PMF record @2264. Another module already defines @2264, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8811."
-    },
-    {
-      "from": "@2266",
+      "from": "@2247",
       "to": "@8812",
-      "evidence": "mwcc numbers this PMF record @2266. Another module already defines @2266, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8812."
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2266 to @2260; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8812; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2253) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2261 to @2277 when the opt pragma was removed (#821). Re-keyed from @2277 to @2275 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2275 to @2277 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2277 to @2272 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2272 to @2285 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2285 to @2229 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2229 to @2224 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2224 to @2227 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2227 to @2215 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2224 to @2222 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2213 to @2216 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2216 to @2213 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2213 to @2212 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2212 to @2211 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2180 to @2179 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2210 to @2247 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2247 to @2245 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2247 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
     },
     {
-      "from": "@2268",
-      "to": "@8813",
-      "evidence": "mwcc numbers this PMF record @2268. Another module already defines @2268, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8813."
+      "from": "@2245",
+      "to": "@8811",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2264 to @2258; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8811; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2251) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2259 to @2275 when the opt pragma was removed (#821). Re-keyed from @2275 to @2273 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2273 to @2275 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2275 to @2270 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2270 to @2283 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2283 to @2227 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2227 to @2222 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2222 to @2225 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2225 to @2213 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2222 to @2220 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2211 to @2214 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2214 to @2211 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2211 to @2210 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2210 to @2209 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2178 to @2177 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2208 to @2245 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2245 to @2243 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2245 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
     },
     {
-      "from": "@2270",
-      "to": "@8814",
-      "evidence": "mwcc numbers this PMF record @2270. Another module already defines @2270, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8814."
-    },
-    {
-      "from": "@2272",
+      "from": "@2253",
       "to": "@8815",
-      "evidence": "mwcc numbers this PMF record @2272. Another module already defines @2272, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8815."
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2272 to @2266; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8815; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2259) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2267 to @2283 when the opt pragma was removed (#821). Re-keyed from @2283 to @2281 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2281 to @2283 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2283 to @2278 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2278 to @2291 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2291 to @2235 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2235 to @2230 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2230 to @2233 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2233 to @2221 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2230 to @2228 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2219 to @2222 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2222 to @2219 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2219 to @2218 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2218 to @2217 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2186 to @2185 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2216 to @2253 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2253 to @2251 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2253 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
     },
     {
-      "from": "@2274",
+      "from": "@2249",
+      "to": "@8813",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2268 to @2262; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8813; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2255) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2263 to @2279 when the opt pragma was removed (#821). Re-keyed from @2279 to @2277 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2277 to @2279 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2279 to @2274 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2274 to @2287 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2287 to @2231 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2231 to @2226 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2226 to @2229 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2229 to @2217 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2226 to @2224 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2215 to @2218 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2218 to @2215 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2215 to @2214 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2214 to @2213 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2182 to @2181 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2212 to @2249 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2249 to @2247 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2249 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2251",
+      "to": "@8814",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2270 to @2264; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8814; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2257) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2265 to @2281 when the opt pragma was removed (#821). Re-keyed from @2281 to @2279 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2279 to @2281 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2281 to @2276 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2276 to @2289 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2289 to @2233 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2233 to @2228 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2228 to @2231 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2231 to @2219 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2228 to @2226 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2217 to @2220 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2220 to @2217 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2217 to @2216 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2216 to @2215 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2184 to @2183 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2214 to @2251 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2251 to @2249 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2251 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2255",
       "to": "@8816",
-      "evidence": "mwcc numbers this PMF record @2274. Another module already defines @2274, and objisolate cannot grow a name, so this row maps the compiled name to the unused same-length @8816."
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2274 to @2268; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @8816; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2261) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2269 to @2285 when the opt pragma was removed (#821). Re-keyed from @2285 to @2283 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2283 to @2285 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2285 to @2280 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2280 to @2293 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2293 to @2237 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2237 to @2232 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2232 to @2235 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2235 to @2223 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2232 to @2230 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2221 to @2224 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2224 to @2221 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2221 to @2220 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2220 to @2219 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2188 to @2187 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2218 to @2255 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2255 to @2253 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2255 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2257",
+      "to": "@2276",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2276 to @2270; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2276; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2263) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2271 to @2287 when the opt pragma was removed (#821). Re-keyed from @2287 to @2285 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2285 to @2287 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2287 to @2282 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2282 to @2295 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2295 to @2239 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2239 to @2234 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2234 to @2237 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2237 to @2225 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2234 to @2232 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2223 to @2226 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2226 to @2223 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2223 to @2222 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2222 to @2221 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2190 to @2189 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2220 to @2257 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2257 to @2255 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2257 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2259",
+      "to": "@2278",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2278 to @2272; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2278; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2265) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2273 to @2289 when the opt pragma was removed (#821). Re-keyed from @2289 to @2287 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2287 to @2289 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2289 to @2284 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2284 to @2297 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2297 to @2241 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2241 to @2236 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2236 to @2239 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2239 to @2227 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2236 to @2234 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2225 to @2228 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2228 to @2225 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2225 to @2224 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2224 to @2223 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2192 to @2191 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2222 to @2259 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2259 to @2257 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2259 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2261",
+      "to": "@2280",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2280 to @2274; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2280; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2267) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2275 to @2291 when the opt pragma was removed (#821). Re-keyed from @2291 to @2289 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2289 to @2291 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2291 to @2286 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2286 to @2299 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2299 to @2243 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2243 to @2238 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2238 to @2241 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2241 to @2229 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2238 to @2236 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2227 to @2230 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2230 to @2227 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2227 to @2226 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2226 to @2225 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2194 to @2193 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2224 to @2261 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2261 to @2259 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2261 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2263",
+      "to": "@2282",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2282 to @2276; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2282; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2269) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2277 to @2293 when the opt pragma was removed (#821). Re-keyed from @2293 to @2291 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2291 to @2293 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2293 to @2288 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2288 to @2301 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2301 to @2245 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2245 to @2240 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2240 to @2243 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2243 to @2231 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2240 to @2238 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2229 to @2232 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2232 to @2229 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2229 to @2228 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2228 to @2227 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2196 to @2195 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2226 to @2263 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2263 to @2261 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2263 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2265",
+      "to": "@2284",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2284 to @2278; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2284; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2271) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2279 to @2295 when the opt pragma was removed (#821). Re-keyed from @2295 to @2293 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2293 to @2295 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2295 to @2290 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2290 to @2303 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2303 to @2247 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2247 to @2242 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2242 to @2245 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2245 to @2233 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2242 to @2240 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2231 to @2234 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2234 to @2231 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2231 to @2230 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2230 to @2229 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2198 to @2197 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2228 to @2265 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2265 to @2263 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2265 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
+    },
+    {
+      "from": "@2267",
+      "to": "@2286",
+      "evidence": "Native dispatcher cleanup renumbers compiler PMF @2286 to @2280; same local object section, offset, size, bytes and relocations verified against 6a985edeaf. Preserve canonical @2286; see notes/experiments/scene-physics3955-review.md. Re-keyed +6 (from @2273) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @2281 to @2297 when the opt pragma was removed (#821). Re-keyed from @2297 to @2295 when the unused named-parameter __aeabi_idiv extern was deleted (#821). Re-keyed from @2295 to @2297 when CountMatches's strided long-long index became a plain mAnimTimer[i] loop over the members (#821). Re-keyed from @2297 to @2292 when Panel_StateBlink's split-base timer reset became plain mAnimTimer[idx] member access (#821). Re-keyed from @2292 to @2305 when Shake_StateLoseTry, Shake_StateShake and EnableOverlayLayer dropped their stepped scene pointers and dead locals for plain mShake[index] member access (#821). Re-keyed from @2305 to @2249 when 33 members dropped their dead scene/self aliases for bare member access (#821). Re-keyed from @2249 to @2244 when the remaining stepped-pointer, layout-view, launder and hand-expanded PMF sites became plain member access (#821). Re-keyed from @2244 to @2247 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @2247 to @2235 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @2244 to @2242 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @2233 to @2236 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @2236 to @2233 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @2233 to @2232 when the puzzle panel took the NitroSDK BG control, priority and mosaic setters (#5157) (measured from the compiled object, same symtab index). Re-keyed from @2232 to @2231 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @2200 to @2199 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @2230 to @2267 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2267 to @2265 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @2267 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify)."
     }
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_dScMgPanel_c.cpp",
+      "symbol": "__sinit_d_s_mg_panel.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_dScMgPanel_c.cpp",
+      "symbol": ".p__sinit_d_s_mg_panel.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -1621,7 +1731,7 @@
       "source": "0x021335c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_dScMgPanel_c.cpp",
+      "symbol": "__sinit_d_s_mg_panel.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02131fa4"
@@ -1651,7 +1761,7 @@
       "source": "0x02132234",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021427d4",
+      "symbol": "sPanelSprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021427d4"
@@ -1681,7 +1791,7 @@
       "source": "0x02132240",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142888",
+      "symbol": "sPanelSceneStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142888"
@@ -1771,7 +1881,7 @@
       "source": "0x02132264",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142840",
+      "symbol": "sPanelPanelStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142840"
@@ -1811,7 +1921,7 @@
       "source": "0x02132274",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142820",
+      "symbol": "sPanelAnswerStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142820"
@@ -1901,7 +2011,7 @@
       "source": "0x02132298",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142860",
+      "symbol": "sPanelIntroCardStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142860"
@@ -1971,7 +2081,7 @@
       "source": "0x021322b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021427ec",
+      "symbol": "sPanelBannerStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021427ec"
@@ -1981,287 +2091,287 @@
       "source": "0x021322b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021427bc",
+      "symbol": "sPanelShakeStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021427bc"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210713cEv",
+      "symbol": "_ZN12dScMgPanel_c16Scene_StateIntroEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0210713c"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106fdcEv",
+      "symbol": "_ZN12dScMgPanel_c21Scene_StateShowMissesEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106fdc"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210709cEv",
+      "symbol": "_ZN12dScMgPanel_c15Scene_StatePlayEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0210709c"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "dScMgPanel_c_classInit",
+      "symbol": "_Z22dScMgPanel_c_classInitv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02107858"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106eb8Ev",
+      "symbol": "_ZN12dScMgPanel_c21Scene_StateShowAnswerEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106eb8"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106f44Ev",
+      "symbol": "_ZN12dScMgPanel_c17Scene_StateRewindEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106f44"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104fb4Ev",
+      "symbol": "_ZN12dScMgPanel_c19IntroCard_StateHoldEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104fb4"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106ca4Ev",
+      "symbol": "_ZN12dScMgPanel_c17Scene_StateResultEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106ca4"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104c08Ev",
+      "symbol": "_ZN12dScMgPanel_c17Banner_StatePopUpEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104c08"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dc9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021051dcEv",
+      "symbol": "_ZN12dScMgPanel_c24Answer_StateFlipSolutionEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021051dc"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dca4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104eccEv",
+      "symbol": "_ZN12dScMgPanel_c23IntroCard_StateSlideOutEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104ecc"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105730Ev",
+      "symbol": "_ZN12dScMgPanel_c22Answer_StateWaitButtonEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02105730"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104ec8Ev",
+      "symbol": "_ZN12dScMgPanel_c19IntroCard_StateDoneEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104ec8"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104ac0Ei",
+      "symbol": "_ZN12dScMgPanel_c15Shake_StateIdleEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104ac0"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210500cEv",
+      "symbol": "_ZN12dScMgPanel_c22IntroCard_StateSlideInEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0210500c"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dccc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106bc0Ev",
+      "symbol": "_ZN12dScMgPanel_c19Scene_StateGameOverEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106bc0"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_0210508cEv",
+      "symbol": "_ZN12dScMgPanel_c20IntroCard_StateStartEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0210508c"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02105670Ev",
+      "symbol": "_ZN12dScMgPanel_c22Answer_StateResetBoardEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02105670"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dce4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106aa8Ei",
+      "symbol": "_ZN12dScMgPanel_c15Panel_StateFlipEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106aa8"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021053a8Ev",
+      "symbol": "_ZN12dScMgPanel_c24Answer_StateFindSolutionEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021053a8"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104a10Ei",
+      "symbol": "_ZN12dScMgPanel_c16Shake_StateShakeEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104a10"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dcfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106a08Ei",
+      "symbol": "_ZN12dScMgPanel_c16Panel_StateBlinkEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106a08"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dd04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104bb0Ev",
+      "symbol": "_ZN12dScMgPanel_c18Banner_StateSettleEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104bb0"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dd0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_021071d4Ev",
+      "symbol": "_ZN12dScMgPanel_c15Scene_StateInitEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021071d4"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dd14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106bacEi",
+      "symbol": "_ZN12dScMgPanel_c15Panel_StateIdleEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106bac"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dd1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02106910Ei",
+      "symbol": "_ZN12dScMgPanel_c15Panel_StateFallEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02106910"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dd24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104920Ei",
+      "symbol": "_ZN12dScMgPanel_c18Shake_StateLoseTryEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104920"
     },
     {
-      "section": ".data",
+      "section": ".data.gap60",
       "source": "0x0213dd2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dScMgPanel_c19func_ov006_02104bacEv",
+      "symbol": "_ZN12dScMgPanel_c16Banner_StateIdleEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02104bac"

@@ -12,9 +12,7 @@ registers untouched --
 -- can be decompiled as `int func_02018e3c(void) { int r = func_0205d644(); ... }`
 and be byte-exact, because on ARM the arguments ride through the registers and the
 compiler emits no argument setup either way. The C is wrong all the same: it names
-no parameters and forwards none, so every host that passes arguments on the stack
-(the PC port's cdecl) loses them. Three of these were found by hand -- func_0205d23c
-(a null archive lookup that crashed the port's seven-window session),
+no parameters and forwards none. Three of these were found by hand -- func_0205d23c,
 func_02018e3c/func_0205d644, and the SharedFilePtr::Construct chain -- and each was
 byte-identical once the parameters were spelled and forwarded. Nothing in the byte
 gate, the relocation gate or the link gate can see the difference, so it needs a
@@ -32,14 +30,14 @@ in nearmiss/db.jsonl against matched src/, to stop a wrong signature burying an
 otherwise-correct candidate before it is landed. This runs over the LANDED tree in
 the opposite direction, looking for the signature that already matched and is still
 wrong, and it counts all callees rather than only `func_`-named ones -- the
-SharedFilePtr::Construct chain is reached through a mangled name and sigaudit's
-CALL_RE cannot see it. Its split_args/paren_span/nargs helpers are imported here
+SharedFilePtr handle constructors were reached through mangled names, which
+sigaudit's CALL_RE cannot see. Its split_args/paren_span/nargs helpers are imported here
 rather than copied.
 
     python tools/check_call_arity.py                  # the census
     python tools/check_call_arity.py --summary        # plus what was not decidable
     python tools/check_call_arity.py --json out.json
-    python tools/check_call_arity.py --callee func_02017e48
+    python tools/check_call_arity.py --callee func_02017e0c
 
 `f()` IS NOT `f(void)`. In C an empty parameter list means UNSPECIFIED, not zero, so
 a call reached through one cannot be scored against it. Those declarations are
@@ -238,7 +236,7 @@ def _looks_like_declaration(text, start, inner):
 def _is_member_call(text, i):
     """True when the identifier at offset i is reached through `.`, `->`, `::` or `~`.
 
-    `ptr.LoadFile()` is a method on a class, not the free function src/LoadFile.c
+    `ptr.LoadFile()` is a method on a class, not the free function src/FileLoader.cpp
     defines, and scoring one against the other produced 40 rows of nonsense.
     """
     j = i - 1

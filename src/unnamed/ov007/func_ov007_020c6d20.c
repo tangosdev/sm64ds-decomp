@@ -1,29 +1,31 @@
-extern void func_ov007_020c6d90(char* self, int idx);
+#include "Ov007StrokePath.h"
+#include "Ov007Picker.h"
 
-struct S { int f0; int f4; char pad8[0x18]; int f20; int f24; int f28; int f2c; };
-extern struct S *func_ov007_020c2a04(struct S *src, int start, int end);
-extern void func_ov007_020c281c(char* self, int arg1);
-extern void func_ov007_020c27b4(struct S *s);
-extern void func_ov007_020c26fc(char* c);
-extern void func_ov007_020c6e68(char* self, int i);
+extern Ov007StrokePath *func_ov007_020c2a04(Ov007StrokePath *src, int start, int end);
+extern void func_ov007_020c281c(Ov007StrokePath *path, int minTurn);
+extern void func_ov007_020c27b4(Ov007StrokePath *path);
+extern void func_ov007_020c26fc(Ov007StrokePath *path);
 
-void func_ov007_020c6d20(char* self, int idx)
-{
-    struct S *src;
-    struct S *d;
+/* Commits the stroke being drawn as group idx: frees what the slot held,
+ * copies the path into it, and unless mergeAngle is negative straightens it
+ * and recomputes its extrema before building the group's points
+ * (func_ov007_020c6e68). */
+void func_ov007_020c6d20(Ov007Picker *self, int idx) {
+    Ov007StrokePath *src;
+    Ov007StrokePath *d;
     int check;
 
     func_ov007_020c6d90(self, idx);
 
-    src = *(struct S**)(self + 0x20);
-    (*(struct S***)(self + 0x38))[idx] = func_ov007_020c2a04(src, 0, *(unsigned short*)((char*)src + 8) - 1);
+    src = self->path;
+    self->groups[idx] = func_ov007_020c2a04(src, 0, src->pointCount - 1);
 
-    d = (*(struct S***)(self + 0x38))[idx];
-    check = *(int*)(*(char**)(self + 0x1c) + 0x18);
+    d = self->groups[idx];
+    check = self->params->mergeAngle;
     if (check >= 0) {
-        func_ov007_020c281c((char*)d, check);
+        func_ov007_020c281c(d, check);
         func_ov007_020c27b4(d);
-        func_ov007_020c26fc((char*)d);
+        func_ov007_020c26fc(d);
     }
 
     func_ov007_020c6e68(self, idx);

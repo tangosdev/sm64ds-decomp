@@ -1,68 +1,61 @@
-struct Vec3 { int x; int y; int z; };
+#include "Ov007Picker.h"
+#include "nitro/fx/fx_vec.h"
 
-#define LAUNDER(p) (p)
-
-extern void AddVec3(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c);
-
-void func_ov007_020c5948(char *self, struct Vec3 *src)
-{
+/* Moves the picked point to src: its follower's velocity and force are
+ * cleared and its x/y set. Then mode 0 moves pos to src, mode 1 moves it
+ * to src plus hitOffset clamped to the bounds on x and y, and mode 2 moves
+ * anchorPos to src. */
+void func_ov007_020c5948(Ov007Picker *s, VecFx32 *src) {
     int i;
     int j;
-    int **tab;
-    int *obj;
-    int *vec;
+    Ov007Follower *f;
+    VecFx32 *vec;
     int mode;
-    int *dst;
-    int *hi;
-    int *lo;
+    VecFx32 *dst;
+    VecFx32 *min;
+    VecFx32 *max;
 
-    i = *(int *)(self + 0x58);
+    i = s->hitGroup;
     if (i == -1)
         return;
-    j = *(int *)(self + 0x5c);
+    j = s->hitIndex;
     if (j == -1)
         return;
 
-    tab = *(int ***)(self + 0x3c);
-    obj = (*(int ***)tab[i])[j];
-    vec = (int *)obj[0];
+    f = s->pointLists[i]->items[j];
+    vec = f->target;
 
-    obj[6] = 0;
-    obj[5] = obj[6];
-    obj[4] = obj[5];
-    obj[3] = obj[4];
-    obj[2] = obj[3];
-    obj[1] = obj[2];
+    f->force.z = 0;
+    f->force.y = f->force.z;
+    f->force.x = f->force.y;
+    f->velocity.z = f->force.x;
+    f->velocity.y = f->velocity.z;
+    f->velocity.x = f->velocity.y;
 
-    vec[0] = src->x;
-    vec[1] = src->y;
+    vec->x = src->x;
+    vec->y = src->y;
 
-    mode = *(int *)(self + 4);
-    if (mode == 0)
-        goto do_mode0;
-    if (mode == 1)
-        goto do_mode1;
-    if (mode == 2) {
-        *(struct Vec3 *)(self + 0x98) = *src;
+    mode = s->mode;
+    switch (mode) {
+    case 0:
+        s->pos = *src;
+        break;
+    case 1:
+        dst = &s->pos;
+        min = &s->boundsMin;
+        max = &s->boundsMax;
+        VEC_Add(src, &s->hitOffset, dst);
+        if (min->x > dst->x)
+            dst->x = min->x;
+        if (max->x < dst->x)
+            dst->x = max->x;
+        if (min->y > dst->y)
+            dst->y = min->y;
+        if (max->y < dst->y)
+            dst->y = max->y;
+        break;
+    case 2:
+        s->anchorPos = *src;
+        break;
     }
-    return;
-
-do_mode0:
-    *(struct Vec3 *)(self + 0x70) = *src;
-    return;
-
-do_mode1:
-    dst = (int *)(int)LAUNDER(self + 0x70);
-    hi = (int *)(int)LAUNDER(self + 0xb8);
-    lo = (int *)(int)LAUNDER(self + 0xc4);
-    AddVec3(src, (struct Vec3 *)(self + 0x60), (struct Vec3 *)dst);
-    if (hi[0] > dst[0])
-        dst[0] = hi[0];
-    if (lo[0] < dst[0])
-        dst[0] = lo[0];
-    if (hi[1] > dst[1])
-        dst[1] = hi[1];
-    if (lo[1] < dst[1])
-        dst[1] = lo[1];
-    return;
 }

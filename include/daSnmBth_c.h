@@ -5,7 +5,7 @@
 #include "dCcPos_c.h"
 #include "math/Matrix.h"
 
-struct Player;
+struct daPly_c;
 
 /* One collision-bearing breath particle. The constructor/destructor calls in
  * the ROM prove composition, not inheritance: dCcPos_c lives at offset zero,
@@ -36,14 +36,11 @@ struct SnowmanBreathParticle {
     void UpdatePosition();
     void Render();
     void Behavior();
-    int TrySpawn(Player &player);
+    int TrySpawn(daPly_c &player);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char SnowmanBreathParticle_size_must_be_0x60[
     sizeof(SnowmanBreathParticle) == 0x60 ? 1 : -1];
-#endif
 
 /* The cartridge RTTI calls this class daSnmBth_c. daSnmBth_c is the
  * readable compatibility spelling already carried by all seven named
@@ -56,15 +53,11 @@ typedef char SnowmanBreathParticle_size_must_be_0x60[
  * the player's local-range test.
  */
 struct daSnmBth_c : dActor_c {
-    u8 mPad0d0[0x4];                       /* 0x0d0 */
-    SnowmanBreathParticle mParticles[50];  /* 0x0d4 */
-    /* Inverse model matrix, flat words. A Matrix4x3 member (math/Matrix.h's
-       spelling, whose Vector3 `t` has an inline destructor) makes the
-       out-of-line ~daSnmBth_c emit D2, D0, D1 even under
-       `defer_codegen off`; the cartridge has D1 then D0. Same as
-       Scuttlebug's and Eyerok's shadow matrices. */
-    s32 mInvModelMat[12];                  /* 0x1394 */
-    Player *mTalkPlayer;                   /* 0x13c4 */
+    static const int PARTICLE_NUM = 50;
+    SnowmanBreathParticle mParticles[PARTICLE_NUM]; /* 0x0d4 */
+    /* The inverse model matrix, for the player's local-range test. */
+    Matrix4x3 mInvModelMat;                /* 0x1394 */
+    daPly_c *mTalkPlayer;                  /* 0x13c4 */
     s32 mTalkTimer;                        /* 0x13c8 */
     u32 mSoundHandle;                      /* 0x13cc */
     u8 mTalkDone;                          /* 0x13d0 */
@@ -83,10 +76,7 @@ struct daSnmBth_c : dActor_c {
     int IsPlayerInRange();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char SnowmanBreath_size_must_be_0x13d4[
     sizeof(daSnmBth_c) == 0x13d4 ? 1 : -1];
-#endif
 
 #endif

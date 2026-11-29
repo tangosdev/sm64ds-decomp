@@ -1,11 +1,11 @@
 _ZN11daObjKumo_cD1Ev kind:function(arm,size=0x30) addr:0x021111a0
 _ZN11daObjKumo_cD0Ev kind:function(arm,size=0x44) addr:0x021111d0
-func_ov039_02111214 kind:function(arm,size=0x40) addr:0x02111214
+_ZN11daObjKumo_c17UpdateModelMatrixEv kind:function(arm,size=0x40) addr:0x02111214
 _ZN11daObjKumo_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x02111254
 _ZN11daObjKumo_c6RenderEv kind:function(arm,size=0x28) addr:0x02111278
 _ZN11daObjKumo_c8BehaviorEv kind:function(arm,size=0x8c) addr:0x021112a0
 _ZN11daObjKumo_c13InitResourcesEv kind:function(arm,size=0x50) addr:0x0211132c
-daObjKumo_c_classInit kind:function(arm,size=0x38) addr:0x0211137c
+_Z21daObjKumo_c_classInitv kind:function(arm,size=0x38) addr:0x0211137c
 __sinit_d_a_obj_kumo.cpp kind:function(arm,size=0x40) addr:0x021113b4
 .p__sinit_d_a_obj_kumo.cpp kind:data(word) addr:0x021113f4
 data_ov039_02111400 kind:data(any) addr:0x02111400
@@ -51,6 +51,6 @@ g_profile_OBJ_KUMO kind:data(any) addr:0x02111834 ambiguous
 data_ov039_02111844 kind:data(any) addr:0x02111844 ambiguous
 _ZTV11daObjKumo_c kind:data(any) addr:0x02111858
 data_ov039_021118e0 kind:bss addr:0x021118e0
-data_ov039_021118e4 kind:bss addr:0x021118e4
+gOV039ObjKumoModelFile kind:bss addr:0x021118e4
 @273 kind:bss addr:0x021118ec
 data_ov039_021118f8 kind:bss addr:0x021118f8

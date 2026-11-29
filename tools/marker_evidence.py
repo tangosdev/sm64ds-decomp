@@ -91,7 +91,8 @@ HIST = "be9d58ed~1"
 REPORT = os.path.join(ROOT, "build", "gen_header_report.json")
 MARKER_BUCKET = "marker: object, extent unknown"
 
-# include/G2x.h describes hardware registers, not an object (issue #1148).
+# The G2x header (include/nitro/gx/g2.h since the SDK rename) describes hardware
+# registers, not an object (issue #1148).
 BOGUS_HEADERS = {"G2x"}
 
 
@@ -710,7 +711,7 @@ def scan_local_layout(code, cls, origin, path):
     Named by class, not by path, on purpose: check_dead_references resolves any
     `a/b`-shaped token in prose as a live repo-rooted reference, and the file
     this came from is a per-symbol one -- those die on rename AND on TU
-    promotion, which folds them into src/actors/<Class>.cpp.
+    promotion, which folds them into the class's one TU under src/game/.
     """
     texts = EH.find_struct_texts(code)
     if cls not in texts:

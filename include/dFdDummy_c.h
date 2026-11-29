@@ -18,7 +18,7 @@
  *
  * CONSTRUCTION. Not spawned on its own. It is an embedded member of
  * dScDSMT_c (ov007) at offset 0x54: dScDSMT_c_classInit (dScDSMT_c's
- * factory) calls `_ZN7fBase_cnwEj(0x64)`, builds the outer object, places a
+ * factory) calls `_ZN7fBase_cnwEm(0x64)`, builds the outer object, places a
  * dGraph_c::callback_c-derived sub-object at 0x50, then constructs this
  * class's sub-object at 0x54 via _ZN10dFdDummy_cC1Ev -- which writes the full
  * dFader_c -> dFdBrightness_c -> dFdColor_c -> dFdDummy_c vtable chain and the
@@ -45,28 +45,14 @@
  * Dtor-pair slot index confirmed 0/1 (D1/D0), matching the dFader_c-family
  * convention (see dWipe_c.h), not Platform's 16/17.
  */
-#ifdef __cplusplus
 struct dFdDummy_c : dFdColor_c {
     dFdDummy_c();                                /* 0x02017278 */
     virtual ~dFdDummy_c();                       /* slots 0 (D1), 1 (D0) */
     virtual void AdvanceFade();                  /* slot 2 */
-    virtual int  SetBackwardTime(u32 frames);    /* slot 3 */
-    virtual int  SetForwardTime(u32 frames);     /* slot 4 */
+    virtual int SetBackwardTime(u32 frames, u32); /* slot 3 */
+    virtual int SetForwardTime(u32 frames, u32);  /* slot 4 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dFdDummy_c_size_must_be_0x10[sizeof(dFdDummy_c) == 0x10 ? 1 : -1];
-#endif
-#else
-/* Spelled for remaining C consumers, which cannot express the virtuals and so
-   write out the vptr the compiler would place. */
-struct dFdDummy_c {
-    void*  vtable;      /* 0x00 */
-    Fix12i currInterp;  /* 0x04 (from dFader_c) */
-    Fix12i speed;       /* 0x08 (from dFader_c) */
-    u16    color;       /* 0x0c (from dFdColor_c) */
-};
-#endif
 
 #endif

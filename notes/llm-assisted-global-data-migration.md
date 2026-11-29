@@ -2,6 +2,15 @@
 
 This note explains the global-data migration problem in `sm64ds-decomp` and proposes a practical way to use static analysis, LLM inference, and runtime ROM instrumentation to reconstruct likely global ownership.
 
+**Status, 2026-10-17:** the counts and initial tooling restrictions below describe
+the [2026-08-14 design snapshot](global-data-migration.md), not current migration
+coverage. Source-built data and promoted TUs have since changed that starting
+point. [The evidence collector](../tools/data_evidence.py) implements the first
+static evidence packet described here. It does not establish semantic identity,
+historical ownership, or a successful compiled-data comparison. An opt-in
+`rombuild.py` check now verifies requested linked providers and bytes or BSS
+storage layout. Pointer-target semantics and runtime tracing remain separate work.
+
 It builds on the repository design note:
 
 - [Global data migration — what it would take to source-build `.data` / `.rodata` / `.bss`](global-data-migration.md)
@@ -10,7 +19,10 @@ It builds on the repository design note:
 
 Think of the ROM as a LEGO model the project is rebuilding from instructions.
 
-The decompilation has rewritten most of the game's **actions**—its functions—in C and C++. However, almost all global objects, variables, constants, strings, and lookup tables are still supplied as pieces copied from the original ROM.
+The decompilation rewrites the game's **actions**—its functions—in C and C++.
+Those functions also need stored values: variables, constants, strings, and lookup
+tables. Until each such object is migrated, its storage is supplied from the
+original ROM rather than generated from a source definition.
 
 For example, reconstructed code may contain:
 
@@ -18,7 +30,9 @@ For example, reconstructed code may contain:
 extern int playerLives;
 ```
 
-This does not create `playerLives`. It promises the linker that some other object will provide it. Today, that other object is generally a generated gap object containing content delinked from the original ROM.
+This does not create `playerLives`. It promises the linker that some other object
+will provide it. For an unmigrated global, that provider is generally a generated
+gap object containing content delinked from the original ROM.
 
 Conceptually:
 
@@ -29,15 +43,16 @@ Functions                        Global storage
 References to globals  ------->  Data and BSS symbols
 ```
 
-Consequently, the project can reconstruct most executable functions while still source-building approximately none of the global data.
+Consequently, reconstructing a function does not itself reconstruct the data that
+function uses.
 
-The scale is significant:
+The original 2026-08-14 inventory counted:
 
 - 11,394 function symbols
 - 15,409 initialized or read-only data symbols
 - 4,973 BSS symbols
 
-There are more unmigrated global-data symbols than function symbols.
+These are historical symbol counts, not a current count of unmigrated objects.
 
 ## 2. What migrating a global means
 
@@ -73,20 +88,24 @@ Compiled object
 
 `dsd` can carve those ranges out of gap objects, arrange the resulting sections in address order, and select the compiled object when the entry is marked `complete`.
 
-No new `delinks.txt` schema is required for ordinary `.data`, `.rodata`, or `.bss`. The repository's own enrollment, eligibility, isolation, verification, and reporting tools are the blockers.
+No new `delinks.txt` schema is required for ordinary `.data`, `.rodata`, or `.bss`.
+The original design identified enrollment, eligibility, isolation, verification,
+and reporting as the integration work needed around that support.
 
-## 4. Why the repository tooling currently rejects globals
+## 4. Historical tooling restrictions and the enduring contract
 
-The safety tooling presently assumes that a reconstructed object contains exactly one function and no global data:
+At the original design snapshot, the function-oriented tooling imposed these
+restrictions; inspect the current implementation before treating one as a blocker:
 
-- `enroll.py` only produces function candidates and emits one section range per entry.
-- `eligible.py` expects exactly one `.text` content section and one global function symbol.
-- `objisolate.py` preserves the selected function while discarding other sections.
-- `check_data_definitions.py` correctly rejects definitions that would conflict with gap-object symbols.
-- Reporting attributes reconstructed coverage to functions rather than global data.
-- Data and BSS symbols do not currently carry explicit sizes.
+- `enroll.py` only produced function candidates and emitted one section range per entry.
+- `eligible.py` expected exactly one `.text` content section and one global function symbol.
+- `objisolate.py` preserved the selected function while discarding other sections.
+- `check_data_definitions.py` rejected definitions that would conflict with gap-object symbols.
+- Reporting attributed reconstructed coverage to functions rather than global data.
+- Data and BSS symbols lacked explicit sizes.
 
-These restrictions protect the layout from silent shifts. They should not be disabled. They should be generalized from:
+These restrictions protected the layout from silent shifts. The enduring
+requirement is to generalize the license from:
 
 > A source object contains exactly one declared function.
 
@@ -117,13 +136,16 @@ Initialized `.data` is harder because it may contain both literal values and rel
 
 ### 5.2 The BSS size problem
 
-Data and BSS entries in `symbols.txt` provide addresses but not sizes. The distance to the next symbol gives an implied stride:
+An address-only data or BSS entry in `symbols.txt` does not establish object size.
+The next distinct symbol address or section end gives a candidate boundary:
 
 ```text
-implied stride = next symbol address - current symbol address
+boundary span = next boundary address - current symbol address
 ```
 
-That stride is not necessarily the variable's historical C++ size. For example:
+That span is an upper bound under the assumption of separate, non-overlapping
+objects; aliases and interior labels require review. It is not necessarily the
+variable's historical C++ size. For example:
 
 ```text
 symbol A starts at 0x1000
@@ -134,12 +156,18 @@ The original source might have defined a two-byte `short` followed by two bytes 
 
 Matching the ROM may initially require an explicitly padded representation, with the uncertainty documented rather than hidden.
 
+Keep the boundary span, any explicitly supplied inspection range, and the
+evidence for the actual object size separate. Access widths and offsets, array
+indexing, constructor behavior, and compiler-emitted symbol sizes can strengthen
+the size claim. Supplying `--size` to the collector selects bytes to inspect; it
+does not prove that the selected extent was one original object.
+
 ## 6. The ownership problem
 
 The current decompilation commonly stores one function per source file. The original game used normal translation units containing multiple functions and globals:
 
 ```cpp
-// Possible original shape: daMoray_c.cpp
+// Possible original shape: d_a_moray.cpp
 
 UnagiResources resources;
 int instanceCount;
@@ -160,6 +188,10 @@ The project should distinguish three questions:
 3. **Historical ownership:** Which original translation unit probably defined it?
 
 The first can often be proven. The second and third may remain probabilistic.
+Track a proposed descriptive name separately from the type and owner. A useful
+name such as `identityQuaternion` need not be Nintendo's original identifier.
+Likewise, a current delinks owner is a build-configuration fact, not proof of the
+historical source file or of the object actually selected by a completed link.
 
 ## 7. Why LLM-assisted inference is promising
 
@@ -188,15 +220,22 @@ An evidence-ranking system might treat signals approximately as follows:
 | --- | --- |
 | Hard constraint | The symbol and proposed owner are compatible with the same module or overlay |
 | Very strong | Its constructor is called by a `__sinit` routine associated with the reconstructed TU |
-| Very strong | Most independent static references come from functions clustered into one TU |
+| Strong | Independent binary references cluster in one well-supported TU; shared users have been considered |
 | Strong | Constructor or destructor calls reveal the likely class type |
-| Strong | Runtime access is exclusive to one subsystem or actor family |
+| Supporting | Observed runtime accesses cluster in one subsystem across contrasting scenarios |
 | Medium | Nearby globals form a coherent layout and behavior cluster |
 | Medium | Initialization and destruction timing matches the candidate subsystem |
 | Weak | The nearest reconstructed function references it |
 | Very weak | The symbol is merely physically close to a function in the linked image |
 
 No single weak signal should decide ownership.
+
+Configured relocations describe known pointer relationships, including their
+target offsets; they are not a complete record of CPU reads and writes. Source
+text matches may be declarations, comments, or aliases. Label both evidence kinds
+explicitly and do not count repeated mentions as independent behavioral evidence.
+Use module-qualified identities throughout: different overlays can occupy the
+same RAM address, and a symbol name or numeric address alone can be ambiguous.
 
 ## 8. `__sinit` is a clue, not the destination file
 
@@ -225,6 +264,11 @@ __sinit routine
 ```
 
 The globals should not simply be left in the artificial `__sinit` source file.
+Constructor calls also distinguish an object's initial storage from its later
+contents. An eight-byte resource handle may begin as zeroed BSS and receive its
+file ID during initialization; the handle is bookkeeping for a model or animation
+file, not the asset file itself. Preserve construction order, destructor
+registration, and relocation targets when rebuilding this behavior.
 
 ## 9. Runtime instrumentation
 
@@ -284,7 +328,7 @@ Tracing every memory access for an entire playthrough would create excessive noi
 4. Summarize the resulting traces deterministically.
 5. Ask the LLM which hypothesis best explains the observations.
 
-For an daMoray_c-related candidate, contrasting experiments might include:
+For a daMoray_c-related candidate, contrasting experiments might include:
 
 ```text
 Run A: Enter the stage without spawning daMoray_c
@@ -294,86 +338,246 @@ Run D: Trigger another water enemy without daMoray_c present
 Run E: Leave and reload the stage
 ```
 
-The LLM can also recommend the next discriminating experiment. If two likely owners are `daMoray_c.cpp` and a shared water-enemy resource TU, running another water enemy without daMoray_c may separate the hypotheses.
+The LLM can also recommend the next discriminating experiment. If two likely owners are `d_a_moray.cpp` and a shared water-enemy resource TU, running another water enemy without daMoray_c may separate the hypotheses.
 
-## 10. Proposed ownership manifest
+## 10. Per-object evidence reports
 
-Inferred ownership should be recorded before definitions are moved. A machine-readable manifest can preserve the reasoning:
+For a whole-tree backlog, first run [tools/data_inventory.py](../tools/data_inventory.py):
 
-```yaml
-symbol: data_ov016_02114d4c
-module: ov016
-address: 0x02114d4c
-inferred_stride: 0x0c
-
-candidate_owners:
-  - tu: daMoray_c.cpp
-    confidence: 0.91
-    evidence:
-      - constructed by __sinit_ov016_02114c20
-      - constructor appears to be UnagiResources::UnagiResources
-      - 8 of 9 static references belong to the daMoray_c TU cluster
-      - runtime writes occur during daMoray_c::InitResources
-      - runtime reads occur only while daMoray_c actors are active
-    contradictions:
-      - one reference from shared actor-resource cleanup
-
-inferred_type:
-  candidate: UnagiResources
-  confidence: 0.78
-
-status: proposed
+```sh
+python tools/data_inventory.py --json build/data-inventory.json --summary-json build/data-inventory-summary.json
 ```
 
-Useful status categories include:
+It groups configured symbols by module and address, preserving aliases and unknown
+object sizes. Its section coverage also counts unnamed storage, so a symbol census
+cannot hide unclaimed prefixes or padding. Initialized storage and BSS are reported
+separately. Code labels, code-embedded data, and addresses outside configured sections
+remain separate categories. All ownership is declared configuration; no compiler or
+link proof is imported. The report contains no ROM bytes.
 
-- `confirmed`: supported by surviving explicit metadata
-- `high-confidence`: several independent signals agree
-- `probable`: best current explanation, but alternatives remain
-- `mechanical-only`: address and size are established; ownership is unknown
+Research groups combine a declared complete owner's entries with unowned entries
+having one identified source in the same module among resolved configured references.
+Cross-module consumers remain dependency evidence, not owner candidates. Other references
+may still be ambiguous or lack a source owner; the groups retain those counts.
+That second relationship is only a research lead, not a historical ownership decision. Shared users, conflicts,
+and unassigned addresses remain visible. In particular, a generated initializer
+file is a clue to a TU, not an acceptable destination for all data it constructs.
+Ambiguous overlay sets remain unresolved instead of becoming concrete pointer
+targets. Source mentions include comments and declarations and never count as
+definitions. Freeze the checkout while collecting; input hashes are rechecked but
+are not an atomic filesystem snapshot.
 
-This format makes inferred claims reviewable instead of silently presenting them as facts.
+Start a review with [tools/data_evidence.py](../tools/data_evidence.py):
 
-## 11. Suggested inference workflow
+```sh
+python tools/data_evidence.py --symbol data_02075b04 --module arm9
+python tools/data_evidence.py --symbol data_02075b04 --module arm9 --size 0x10 --json build/quaternion-evidence.json
+python tools/data_evidence.py --symbol data_02075b04 --no-rom
+```
 
-### Phase 1: Establish hard safety gates
+Repeat `--symbol` for several objects. Use `--module` to disambiguate a name;
+`--no-rom` produces metadata-only evidence when extracted ROM inputs are absent.
+The default output is human-readable; `--json` also writes a structured report.
+An explicit `--size` applies to a single `--symbol` only.
 
-1. Wire `dsd check symbols --fail` into the ROM build.
-2. Add a deliberately mis-sized BSS negative control and confirm that verification fails.
-3. Ensure module image comparison, symbol-address verification, and section eligibility remain separate gates.
+The collector reports configured symbols and section boundaries, incoming and
+outgoing configured relocation references with modules and offsets, source text
+references, declared delinks owners, and manifest references. When ROM bytes are
+available, it adds hashes of the inspected ranges and small word previews. A
+boundary-derived range is labeled as such, not presented as a recovered type size.
+The collector does not infer a type, rename a symbol, select a historical owner,
+trace accesses, or compare a compiled object against the ROM. Compiled proof
+remains `not-run`, even if a manifest records an earlier successful check.
 
-### Phase 2: Build the static evidence database
+Keep the generated observations with a reviewed record for each object:
 
-1. Parse all data and BSS symbols, addresses, sections, and implied strides.
-2. Extract every relocation and code reference to each global.
-3. Import reconstructed TU candidates from `tu_map` data.
-4. Extract `__sinit` construction groups and inferred constructor types.
-5. Record adjacency, module, overlay, vtable, registration, and resource relationships.
+| Record | Required distinction |
+| --- | --- |
+| Identity | Module/overlay, address, configured symbol, section |
+| Extent | Candidate boundary, inspected range, proposed object size/alignment, and the evidence for each |
+| Contents | Original bytes/range hash and pointer targets plus addends; BSS has no stored initializer bytes |
+| References | Configured relocations, source mentions, decoded binary accesses, and runtime observations are separate categories |
+| Placement | Configured owner, actual linked provider, and proposed historical owner are separate claims |
+| Interpretation | Type, descriptive name, and historical owner each have evidence, alternatives, contradictions, and uncertainty |
+| Reproducibility | Exact source commit, dirty-tree status or patch fingerprint, tool/compiler versions, ROM version and input fingerprints |
+| Verification | Each check's status, command, exact tested commit, and retained output/artifact |
 
-This can be modeled as a graph containing symbol, function, type, initializer, module, overlay, and candidate-TU nodes.
+Use `confirmed by metadata`, `strong inference`, `tentative`, or `unknown` for
+each interpretation separately. Avoid unexplained decimal confidence scores.
+Use `not-run`, `pass`, or `fail` for verification; an inference label cannot stand
+in for a byte check. The full reviewed record is the target workflow, not a claim
+that the initial collector populates every field.
 
-### Phase 3: Add targeted runtime tracing
+### First researched group: ov047 cart resources
 
-1. Add address-range watch instrumentation to an emulator build.
-2. Map PCs back to the decomp's function-symbol database.
-3. Record active overlays and scenario metadata.
-4. Produce compact per-symbol access summaries rather than sending raw traces directly to the LLM.
+Independent static/binary research on the PR #4015 source snapshot
+`62ebf5bbc03f406d09f384a784e57c0c397c24f8` established the following proposals.
+These readable names are reconstructions, not recovered Nintendo variable names.
+They have not yet replaced the configured symbols.
 
-### Phase 4: Rank and review ownership
+| Configured symbol | Proposed descriptive name | Format and evidence |
+| --- | --- | --- |
+| `data_ov047_02112408` | `gKm3KurumaResources` | 12 bytes: model handle pointer, collision handle pointer, CLPS block pointer; raw pointer words, configured relocations, and the ov002 loader agree |
+| `data_ov047_02112638` | `gKm3KurumaModelFile` | 8-byte model handle; initializer supplies runtime asset handle 0x067f, resolving to NitroFS file 0x04d0 and the cart BMD |
+| `data_ov047_02112630` | `gKm3KurumaCollisionFile` | 8-byte collision handle; runtime handle 0x0680 resolves to NitroFS file 0x04d1 and the cart KCL |
+| `data_ov047_02111ab4` | `gKm3KurumaClps` | 8-byte CLPS header plus one 8-byte entry; semantic identity strong, historical TU owner unproven |
 
-1. Generate focused evidence packets for a small symbol batch.
-2. Ask the LLM for ranked owners, type hypotheses, contradictions, confidence, and a next experiment.
-3. Review the first 50–100 symbols manually.
-4. Measure agreement and identify consistently misleading signals.
-5. Refine deterministic scores and LLM prompts before scaling.
+The handle constructor at 0x02017e0c stores a resolved `u16` file ID at +0,
+a `u8` reference count at +2, and a 32-bit loaded-file pointer at +4; +3 is
+padding. These are runtime bookkeeping objects, not the BMD/KCL files themselves.
+The fieldless public SharedFilePtr declaration and local wrappers still need a
+consumer-wide layout audit before a shared-header change.
 
-### Phase 5: Drive source migration
+The CLPS header contains magic `CLPS`, entry stride 8, and a likely entry count 1.
+The count interpretation is supported by the asset's 12 collision prisms all
+referencing entry 0; the game's lookup directly checks stride but does not read the
+count field. The entry at header+8 has two words, 0x00000fc0 and 0x000000ff.
+Its separate configured label is an interior address, not evidence for an
+independent 24-byte object. Sixteen following 0xff bytes remain padding/ownership
+research. The existing production map selects this block from a retail gap.
+Neither the descriptor's consumer relationship nor a coincident cross-overlay
+actor-table address establishes the block's historical owner.
 
-1. Generalize `eligible.py`, `objisolate.py`, and the licensed-definition checks.
-2. Teach enrollment to emit several declared section ranges per reconstructed TU.
-3. Start with the mechanically safe one-symbol BSS pilot.
-4. Gradually migrate high-confidence TU clusters.
-5. Keep mechanically correct but historically uncertain definitions explicitly labeled.
+The complete catalog also identifies the existing compiler-generated RTTI,
+type-name, vtable, constructor-table entry, and two destructor-registration nodes,
+plus the already named spawn profile. The vtable's 136-byte storage starts at
+0x02112444; its public address point is 0x0211244c. The registration nodes are
+three pointers (next node, destructor, object), established by runtime routine
+0x020731dc. Preserve these ABI symbols and compiler generation instead of replacing
+them with arbitrary variable names.
+
+The ten declared addresses tile 252 bytes across `.ctor`, `.data`, and `.bss`
+without internal holes; this is catalog arithmetic, not a new compilation proof.
+The additional CLPS block and its interior entry bring the research catalog to
+12 records. Cross-module base-class RTTI is an external dependency and belongs
+with the base-class review, not with the cart's ownership expansion.
+
+The private research packet is `build/kuruma-research/research.json` in the resumed
+PR #4015 worktree; it retains disassembly, asset resolution, map references,
+confidence, and unresolved questions. Actual migration must update the source,
+symbol/configuration/manifest references, initializer machinery, and complete
+section claims coherently, then rerun full-TU and final-provider verification.
+No game-source changes are made by the inventory tooling.
+
+### What establishes source-built accuracy
+
+A matching final image can still contain the original gap bytes. Verification
+must establish that the new source definition actually supplied the linked range.
+The opt-in provenance checker follows the selected compiled object and section
+through the module-qualified linker map, final ELF symbols, linker selectors,
+and actual object paths. It rejects a gap-object fallback, including a ROM-derived
+object with the same basename as the expected compiler object.
+
+Create an ignored request file, for example `build/data-requests.json`:
+
+```json
+[
+  {"module": "ov047", "symbol": "data_ov047_02112408", "source": "src/game/actors/d_a_obj_km3_kuruma.cpp", "size": 12},
+  {"module": "ov047", "symbol": "data_ov047_02112638", "source": "src/game/actors/d_a_obj_km3_kuruma.cpp", "size": 8}
+]
+```
+
+Then run:
+
+```sh
+python tools/rombuild.py -j16 --no-rom --data-provenance-requests build/data-requests.json --report-json build/data-build-report.json
+```
+
+Each size is an explicit review claim. The tool checks it against configured
+bounds and the exact emitted and linked symbol extent; it does not infer a C++
+type or establish a missing historical size. Requests currently support `.data`,
+`.rodata`, and `.bss` with one complete `src/` owner. A failed requested proof
+fails the build; ordinary builds are unchanged. Existing full-build gates still
+run, and their failure cannot be replaced by a successful per-object check.
+
+The report's `dataProvenance` field contains separate results:
+
+- `source-bytes-verified`: the requested compiler object supplied the exact
+  initialized range and every linked byte equals the retail reference.
+- `source-storage-layout-verified`: the requested compiler object supplied the
+  BSS symbol at the requested address and size, with NOBITS storage, input-section
+  alignment, and configured section bounds checked. Startup clearing and
+  constructor behavior remain `not-run`.
+- `refused`: provider, placement, extent, byte comparison, or freshness evidence
+  failed. Missing outputs and changed inputs cannot produce a pass.
+
+Source, headers, configuration, Python tools, and compiler/linker executables are
+fingerprinted before compilation. The generated build configuration, actual
+post-isolation objects, LCF, and object list are also bound. Expected output files
+are removed immediately before the linker runs; the receipt hashes the new map,
+ELF, and module images. Retain the report as evidence for those exact inputs;
+an old receipt is not automatically valid for a new checkout. The static
+collector does not import receipts or turn their claims into a current pass.
+
+Use the documented `dsd` 0.11.0 pin. `rombuild.py` and `tubuild.py linkcheck`
+check it before preparing build inputs and record its path, version, and SHA-256
+under `dsdTool`. A later tool version can change the linker script even when
+the C++ source and compiler are unchanged; such a build is a separate toolchain
+experiment, not evidence for the pinned pipeline.
+
+For initialized data, compare the complete affected linked bytes after relocation:
+values, pointers, ordering, alignment, padding, and section tails. Check the
+module-qualified relocation destination and addend as well as the numeric word;
+overlay address reuse can hide a wrong destination. Report compared extents and
+lengths explicitly so an unchecked trailing range cannot disappear behind a pass.
+
+For BSS, matching ROM file bytes is insufficient because the reserved zeroed
+storage is not stored as initialized bytes. Check its linked address, size,
+alignment, section extent, neighboring boundaries, and zero-initialization
+contract. Constructor code, constructor pointers, and destructor registrations
+need their own byte and relocation proof where they initialize these objects.
+
+Bind every proof to the exact candidate commit and ROM/module fingerprints. A
+report from an older PR revision is historical evidence, not a pass for the
+current head. ROM-range hashes describe the input; by themselves they prove
+nothing about newly compiled output or original source ownership.
+
+## 11. Implementation phases
+
+### Phase 1: Collect static evidence (initial collector)
+
+Use the collector above for a small batch and review the reported boundaries,
+configured relationships, text references, and ROM ranges. Preserve missing or
+ambiguous evidence explicitly. Current configuration and manifest claims must
+remain distinguishable from independently measured binary facts.
+
+### Phase 2: Establish linked provenance and complete comparisons (in progress)
+
+1. Implemented for explicit requests: actual compiled-object/link-map provenance,
+   exact symbol address/size checks, complete initialized-byte comparisons, and
+   BSS storage layout. ROM gap fallback cannot satisfy a source-provider request.
+2. Still required for broader migration acceptance: module-qualified pointer
+   destination/addend checks and BSS startup/constructor checks. Numeric pointer
+   bytes alone cannot distinguish destinations at the same overlay address.
+3. Regression controls cover changed pointer bytes and tails, mis-sized BSS,
+   wrong overlay/provider, stale inputs, and an unchanged final image supplied by
+   a gap object. A same-address wrong-overlay pointer needs its own semantic
+   relocation check before that stronger claim can be made.
+4. Verify both individual licensed ranges and affected module extents, recording
+   any exclusions and the exact tested source/input fingerprints.
+
+### Phase 3: Enrich identity and ownership evidence (remaining)
+
+Decode binary accesses and array strides; connect constructor/destructor groups,
+resource IDs and paths, RTTI/vtables, and existing TU candidates. Review a small
+sample manually before scaling. Propose separate types, names, and owners with
+contradictions and the next useful experiment. Existing reconstructed names and
+comments are leads, not independent confirmation of themselves.
+
+### Phase 4: Add targeted runtime experiments (remaining)
+
+Implement the address watches and controlled scenarios in section 9. Record the
+active overlay, scenario, PCs, access widths, and relevant values; include
+interrupt/DMA coverage or its absence. Use traces to discriminate hypotheses,
+not to assert that unobserved accesses never happen.
+
+### Phase 5: Migrate reviewed objects and retain uncertainty
+
+Move definitions in coherent TU groups using the current production build path.
+Run the applicable byte, relocation, declaration, and reference checks at the
+candidate head; retain the per-object evidence beside the PR's proof. Keep a
+mechanically verified object marked historically uncertain when ownership is
+still an inference. Tooling and source migrations belong in separate PRs.
 
 ## 12. Limitations
 
@@ -389,10 +593,6 @@ Runtime and LLM inference cannot restore information that no longer exists with 
 
 The system should therefore preserve uncertainty and evidence rather than forcing every symbol into a supposedly definitive owner.
 
-## 13. Bottom line
-
-The project currently rebuilds the game's instructions while copying almost all global state and constants from the original ROM. The underlying delinker already supports replacing those copied ranges with source-built sections. The primary blockers are repository safety tooling, missing sizes, compiler section behavior, and uncertainty about original translation-unit ownership.
-
-An LLM-assisted approach is promising because ownership is a multi-signal inference problem. Static references, TU reconstruction, constructors, `__sinit` groups, runtime memory accesses, overlay context, and controlled experiments can be combined into explainable ownership rankings.
-
-The hard linker rules must remain deterministic. The LLM should interpret semantics, rank candidates, identify contradictions, and propose additional experiments. Done this way, global-data migration becomes both a source-reconstruction project and an evidence-backed research pipeline rather than a mass relocation of `extern` declarations.
+The collector is the starting point for that review. Deterministic build checks
+establish source provenance and layout accuracy; human and LLM review can assess
+meaning, rank ownership hypotheses, and choose the next discriminating experiment.

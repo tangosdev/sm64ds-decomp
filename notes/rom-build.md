@@ -6,9 +6,9 @@ else. Then change a line of C, rebuild, and see the change in a running game.
 
 This is the "hybrid link" that ds-decomp is designed for. It does **not** require 100%
 matching first — at 97.9% of functions we can already source-build the overwhelming
-majority and let delinked gap objects supply the residue. Phase 1 of
-[`roadmap.md`](roadmap.md) ("`dsd rom build` turns the source back into the exact retail
-ROM") is the 100% version of the same pipeline; this document is the path to standing
+majority and let delinked gap objects supply the residue. Matching to 100%
+([`roadmap.md`](roadmap.md): "`dsd rom build` turns the source back into the exact retail
+ROM") is the complete version of the same pipeline; this document is the path to standing
 that pipeline up now.
 
 ## Status
@@ -449,21 +449,21 @@ compiling the same snippet under both compilers in isolation:
   computed address and then RE-READS the field with a base+displacement load, b56
   recognises the second access as the first lvalue and reuses the register. Writing the
   two accesses with different expression shapes (`(char *)p + K` vs `(int)p + K`, or an
-  index) stops it. Every sharing site has to be respelled together -- `func_02062428`
-  has three, and respelling any one alone left the other two sharing. Fixed
-  [func_ov015_02111e80](../src/game/actors/d_a_obj_bk_dossunbar.cpp) (func 12 used to assemble the TU - `d_a_obj_bk_dossunbar`), [func_ov006_020ded00](../src/actors/dScMgCup_c.cpp) (part of `dScMgCup_c.cpp`, element 11 used to assemble the TU), `func_02062428`,
-  [func_ov006_02111e90](../src/actors/dScMgSmartball_c.cpp).
+  index) stops it. Every sharing site has to be respelled together --
+  `WM_SetMPDataToPortEx` (then `func_02062428`) has three, and respelling any one alone left the other two sharing. Fixed
+  [func_ov015_02111e80](../src/game/actors/d_a_obj_bk_dossunbar.cpp) (func 12 used to assemble the TU - `d_a_obj_bk_dossunbar`), [func_ov006_020ded00](../src/minigames/d_s_mg_cup.cpp) (part of `d_s_mg_cup.cpp`, element 11 used to assemble the TU), `WM_SetMPDataToPortEx`,
+  [func_ov006_02111e90](../src/minigames/d_s_mg_smartball.cpp).
 - **Prefer pointer arithmetic on a typed pointer over integer arithmetic then a cast.**
   `ldr` carries a 12-bit displacement and `ldrh`/`ldrsh`/`strh` only 8, so a large
   offset must be split. Given pointer arithmetic b56 splits it the ROM's way; given
   integer arithmetic it materialises the whole constant, from the literal pool if
   needed. In `func_0206a6d0` that one extra pool entry shifted every pc-relative load in
   the function by 4 -- a 52-word diff from a single spelling. Also fixed
-  `func_ov081_02127558` (weak ref to [daGmch_c.cpp](../src/actors/daGmch_c.cpp)), where the compound-assignment form is the only spelling b56
+  `func_ov081_02127558` (weak ref to [d_a_gmch.cpp](../src/game/actors/d_a_gmch.cpp)), where the compound-assignment form is the only spelling b56
   refuses to split; an explicit read-modify-write through a temporary reproduces, and
   pre-splitting the base in the source does NOT work -- b56 has to do its own splitting.
 
-[func_ov084_0212f460](../src/actors/daPkn_c.cpp) (local helper declaration of [Piranha Plant](../src/actors/daPkn_c.cpp)) was neither: a straight r6/r7 swap. Callee-saved registers are
+[func_ov084_0212f460](../src/game/actors/d_a_pkn.cpp) (local helper declaration of [Piranha Plant](../src/game/actors/d_a_pkn.cpp)) was neither: a straight r6/r7 swap. Callee-saved registers are
 handed out in **assignment order** under b56 -- declaration order moves nothing -- so
 hoisting the pointer's assignment above the other local's put them the ROM's way round.
 The ROM emits the two in the opposite order regardless, because the independent store
@@ -518,13 +518,13 @@ individually with `match.py` before the link confirmed them:
 
 | function | source named | ROM uses |
 |---|---|---|
-| `_ZN9daPeach_c6RenderEv` | `CommonModel::Render` | `Model::Render` |
-| `_ZN7daTor_c6RenderEv`, `_ZN14daWater_Ring_c6RenderEv` | `TextureSequence::Update` | `TextureTransformer::Update` |
+| `_ZN9daPeach_c6RenderEv` | `CommonModel::Render` | `dExtSimpleModel_c::Render` |
+| `_ZN7daTor_c6RenderEv`, `_ZN14daWater_Ring_c6RenderEv` | `dExtAnmTexPat_c::Update` | `dExtAnmTexSRT_c::Update` |
 | `_ZN18daObjBkKillerdai_c4KillEv` (then `func_ov079_02126e58`) | `Actor::DisappearPoofDustAt` | `Actor::PoofDustAt` |
-| [func_ov085_0212e778](../src/actors/daC_Jugem_c.cpp) | `…ApplyInPlaceToRotationXYZExt` | `…ApplyInPlaceToRotationZXYExt` |
-| [func_ov006_0211a048](../src/actors/dScMgSound_c.cpp)(func 17 used to assemble TU), [func_ov006_0211a5ec](../src/actors/dScMgSound_c.cpp)(func 29 used to assemble TU) | wrong `data_ov006_*` base | the adjacent one |
+| [func_ov085_0212e778](../src/game/actors/d_a_c_jugem.cpp) | `…ApplyInPlaceToRotationXYZExt` | `…ApplyInPlaceToRotationZXYExt` |
+| [func_ov006_0211a048](../src/minigames/d_s_mg_sound.cpp)(func 17 used to assemble TU), [func_ov006_0211a5ec](../src/minigames/d_s_mg_sound.cpp)(func 29 used to assemble TU) | wrong `data_ov006_*` base | the adjacent one |
 | [func_ov006_02120c08](../src//minigames/d_s_mg_trampoline.cpp)(func 13 used to assemble TU) | [func_ov006_020eed68](../src\minigames\d_s_mg_jump2.cpp)(func 3 used to assemble TU) | [func_ov006_02120a64](../src\minigames\d_s_mg_trampoline.cpp)(func 8 used to assemble TU) |
-| [func_ov002_020f23d0](../src/actors/daDemo_c.cpp) | the veneer `func_0203cbc0` | `Memory::operator_delete2` |
+| [func_ov002_020f23d0](../src/game/actors/d_a_demo.cpp) | the veneer `func_0203cbc0` | `Memory::operator_delete2` |
 
 The `XYZExt` → `ZXYExt` one is a genuine behavioural bug, not just a naming slip.
 
@@ -537,8 +537,8 @@ while the ROM's pool word is the symbol **+ 0**:
 | function | `_ZTV*` symbol | ROM pool word |
 |---|---|---|
 | `_ZN11ShadowModelC1Ev` | `0x0208e868` | `0x0208e868` (+0) |
-| `_ZN5ModelC1Ev` | `0x0208e90c` | `0x0208e90c` (+0) |
-| `_ZN5ModelC2Ev` | `0x0208e90c` | `0x0208e90c` (+0) |
+| `_ZN17dExtSimpleModel_cC1Ev` | `0x0208e90c` | `0x0208e90c` (+0) |
+| `_ZN17dExtSimpleModel_cC2Ev` | `0x0208e90c` | `0x0208e90c` (+0) |
 | `_ZN11CommonModelC1Ev` | `0x0208e8a4` | `0x0208e8a4` (+0) |
 
 The `+ 2` is the Itanium-ABI reflex (skip offset-to-top and RTTI), but this ABI points
@@ -552,21 +552,16 @@ every relocated word, so all four "matched" byte-for-byte with the bug in place.
 argument for the ROM build as a gate** — it catches a class the byte oracle is blind to
 by construction.
 
-**Three remain. All three of the original six that took the cast-and-call shape were
-retired by the C++ class migration; see the struck-through bullet below.**
+**None remain. The three that took the cast-and-call shape were retired by the C++ class
+migration, and the other three turned out to be a misnamed operator; see both bullets below.**
 
-- three (`_ZN5ModelD1Ev`, `_ZN5ModelD2Ev`, `_ZN14BlendModelAnimD1Ev`) call `_ZdlPv`
-  where the ROM goes through the 12-byte veneer at `0x0203cbc0`. That trampoline is the
-  standard `LDR ip,[pc]; BX ip; .word target` shape, and its target word is
-  **`0x0203cbf0` = `_ZdlPv`** —
-  the same callee the source names — passing *over* `_ZN6Memory16operator_delete2EPv` at
-  `0x0203cbcc`. So ROM and source call the identical function and only the route differs.
-  [`link-verification.md`](link-verification.md) is explicit that naming the real symbol
-  is correct and inserting a veneer is the linker's job. It is also unreachable: the
-  veneer is a pre-existing ROM function living in the gap object, and mwldarm only
-  synthesizes veneers it *needs* (out-of-range or interworking, neither of which applies
-  to an in-range ARM→ARM `BL`). No linker flag routes a call through another object's
-  existing trampoline. Left alone deliberately.
+- ~~three (`_ZN17dExtSimpleModel_cD1Ev`, `_ZN17dExtSimpleModel_cD2Ev`, `_ZN19dExtBlendAnmModel_cD1Ev`) call `_ZdlPv`
+  where the ROM goes through the 12-byte veneer at `0x0203cbc0`~~ **Resolved: the names were wrong, not the
+  route.** `0x0203cbf0` is reached only by the loads in the veneers at `0x0203cbc0` and `0x0203cbcc`, so it is
+  the body both forward to, not an operator. `0x0203cbcc` (every deleting destructor calls it) is
+  `operator delete(void*)`, `_ZdlPv`; `0x0203cbc0` (where `__cxa_vec_delete` releases an array) is
+  `operator delete[](void*)`, `_ZdaPv`. The three destructors free a `new[]` buffer, so `delete[]` is the
+  call they make; see `config/tu_manifest.d/arm9/Heap.json`.
 - ~~three (`_ZN11MirrorLuigiD1Ev`, `_ZN13daObjCloset_cD0Ev`, `_ZN13daObjCloset_cD1Ev`)
   write `((Actor *)c)->~Actor()`, for which the compiler emits the D1 complete-object
   destructor while the ROM calls the D2 base-object one.~~ **Two of the three are fixed,
@@ -587,7 +582,7 @@ Why the rest are not source-built yet:
 | count | reason |
 |---:|---|
 | 1,972 | references a symbol name `config/**/symbols.txt` does not define — the BLIND matches. No address means nothing to link to, and gap objects import weakly, so it would silently resolve to 0. |
-| 711 | the object defines a different symbol than the file/config name (e.g. `src/func_ov091_02132a0c.c` defines [daDsn_c_OnAimedAtWithEgg](../src/actors/daDsn_c.cpp)) — a src/config naming drift, likely recoverable by reconciling names. |
+| 711 | the object defines a different symbol than the file/config name (e.g. `src/func_ov091_02132a0c.c` defines [daDsn_c_OnAimedAtWithEgg](../src/game/actors/d_a_dsn.cpp)) — a src/config naming drift, likely recoverable by reconciling names. |
 | 70 | compiled `st_size` ≠ the size `symbols.txt` declares |
 | 301 | lives in a `.init` range, where a `File.o(.init)` selector would match nothing in an object whose code is in `.text` |
 | 88 | emits `.data` or `.bss` whose ROM address we do not know |
@@ -619,9 +614,9 @@ divergence quietly broke two things:
   `symbols.txt` name as a *weak* undefined, so a differently-named definition leaves every
   caller silently binding to address 0 instead of erroring.
 
-`tools/reconcile_names.py` renames the emitted function to the `@symbol` name, replaces
+The reconcile_names pass (#944, since retired) renamed the emitted function to the `@symbol` name, replaces
 the now-redundant `@emits` line with `// recovered name: <name>` so the recovered identity
-is preserved, and byte-verifies each file against the ROM before keeping the edit.
+was preserved, and byte-verified each file against the ROM before keeping the edit.
 
 **711 of 712 verified and were applied.** The one holdout, `func_ov022_021123d0`, declares
 its own symbol with a conflicting signature and needs a human. Of the 711, **699 reproduce

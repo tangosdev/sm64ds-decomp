@@ -1,25 +1,25 @@
-extern void func_0205f270(void);
-extern void func_0205f1e4(void *p);
-extern void func_0205f0e0(void *p);
-extern void func_0205edd8(int a, int b);
-extern void func_0205ea10(int mask);
-extern int func_0205e9fc(int mask);
-extern void Crash(void);
-extern void func_0205eeac(int a, int b, void *p, int d);
-extern void *data_020a0de0;
-extern void *data_020a0df8;
+#include "nitro/spi/tp.h"
+#include "nitro/os/system.h"
 
+extern TPCalibrateParam data_020a0de0;
+extern volatile TPData data_020a0df8[];
+
+/* Touch-panel setup at boot (func_0201a054): TP_Init, TP_GetUserInfo and
+   TP_SetCalibrateParam on the calibration data_020a0de0, then the SDK's
+   synchronous TP_RequestSetStability(3, 30) and TP_RequestAutoSamplingStart
+   at V-count 0, four samples a frame, into the nine-entry ring
+   data_020a0df8 that func_0203b9bc reads. An error from either crashes. */
 void func_0203bbc0(void)
 {
-    func_0205f270();
-    func_0205f1e4(&data_020a0de0);
-    func_0205f0e0(&data_020a0de0);
-    func_0205edd8(3, 0x1e);
-    func_0205ea10(8);
-    if (func_0205e9fc(8) != 0)
-        Crash();
-    func_0205eeac(0, 4, &data_020a0df8, 9);
-    func_0205ea10(2);
-    if (func_0205e9fc(2) != 0)
-        Crash();
+    TP_Init();
+    TP_GetUserInfo(&data_020a0de0);
+    TP_SetCalibrateParam(&data_020a0de0);
+    if (TP_RequestSetStability(3, 30) != 0)
+        OS_Terminate();
+    if (TP_RequestAutoSamplingStart(0, 4, (TPData *)data_020a0df8, 9) != 0)
+        OS_Terminate();
 }
+
+/* The nine-entry auto-sampling ring func_0203b9bc reads. One object; the
+   player-slot and heap words the ROM keeps after it are interior labels. */
+volatile TPData data_020a0df8[23];

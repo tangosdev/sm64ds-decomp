@@ -20,7 +20,7 @@ conversation.
 | stage | role | consumes | produces |
 |---|---|---|---|
 | 1 | `scout` | the ROM | `notes/data/class-facts/<Class>.json` |
-| 2 | `writer` | the facts file | one `src/actors/<Class>.cpp`, its manifest, and the bookkeeping below |
+| 2 | `writer` | the facts file | one `src/game/<dir>/<file>.cpp`, its manifest, and the bookkeeping below |
 | 3 | `humanizer` | the written source | a revised source that reads like 2004 EAD C++ |
 | 3b | `writer` again | the humanized source | as many members as byte-match allows turned into real `<Class>::` methods |
 | 4 | `builder` | the revised source | green byte gates, then a PR |
@@ -33,9 +33,7 @@ open at once, and it exists purely because the validator is one box. See
 fresh base and proves that the composition changed nothing.
 
 dScStage_c 2 is wider than its one row suggests. Besides the source and manifest, a
-promotion edits `delinks.txt`, `converted-baseline.json` (via `tiers_ratchet
---update`, never by hand), `converted-backslide-exceptions.jsonl`, any `port/`
-slice manifest naming a deleted shard, and any prose naming one. Six non-source
+promotion edits `delinks.txt` and any prose naming a deleted shard. Three non-source
 files is typical.
 
 The writer is **gathering, not authoring**: 387 of 429 classes already have a
@@ -59,7 +57,7 @@ role file asked for any. The result, measured on `origin/main` from each manifes
 
 Every one of those is `promoted`, and every queue and coverage metric counts them
 equally. A TU of thirty `extern "C" func_ovNNN_*(char *self)` free functions in
-`src/actors/<Class>.cpp` is a **merged file, not a reconstructed class** -- and the
+`src/game/<dir>/<file>.cpp` is a **merged file, not a reconstructed class** -- and the
 goal is writing the classes back.
 
 **The ruling: convert as far as byte-match allows.** `dScMgMemory2_c` is the proof
@@ -80,7 +78,7 @@ carrying a mangled name converts as a codegen question -- does it byte-match.
 A member carrying an auto-generated `func_ovNNN_*` name converts only by being
 **renamed**, which is a different, larger, and riskier act: the new name must
 reach `symbols.txt` in the same commit (see below), and every external caller
-must move with it. Measured on [ov071](../../../config/arm9/overlays/ov071/symbols.txt)/`Scuttlebug`, all 27 unconverted members
+must move with it. Measured on [ov071](../../../config/arm9/overlays/ov071/symbols.txt)/`daSpd_c`, all 27 still-unrenamed members
 were auto-named, so its ceiling was **name recovery, not codegen and not
 scope** -- a different wall from `dScMgCurling2_c`'s, where all 29 compiled
 byte-neutrally and 12 were refused for scope alone.
@@ -103,7 +101,7 @@ region goes after the last surviving `func_*` member.
 An earlier version of this file **parked** every class whose name was not read from
 the cartridge's RTTI. That rule is withdrawn: it was stricter than the project's own
 practice and it retroactively condemned merged work. Ten classes with coined names
-have already shipped -- `Player`, `Goomboss`, `Eyerok`, `ActorDerived`,
+have already shipped -- `daPly_c`, `Goomboss`, `daIwante_c`, `ActorDerived`,
 `ActorBase_SceneNode`, and five `Mg*` minigame classes.
 
 **The standard is disclosure, not abstention.** Promote the class; record the name as

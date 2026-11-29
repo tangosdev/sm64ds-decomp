@@ -6,69 +6,36 @@
  * not daObjWc_Obj02_c (ARROW_LIFT), not daObjWc_Obj03_c (WATER_DIAMOND), not
  * daObjWc_Obj05_c (CAGE_LIFT).
  *
- * common.h FIRST (via dBgActor_c.h): Model.h would otherwise win with
- * math/Matrix.h's nested Matrix4x3, and InitResources' SetFile matrix
- * argument scalarizes. The two helpers write translation as m[9..11].
- *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S. Highest-address first.
  * The destructor is inline in include/daObjWc_Obj04_c.h (D1 then D0, no D2).
  *
- * deslop leftovers:
- * - dBgW_KcMbg::SetFile 6az: InitResources passes Fix12<int> by value; the
- *   header method form size-DIFFs.
- * - func_020393d4: InitResources stores dBgW::UpdatePosWithTransform on
- *   mMeshCollider; dBgW.h has no setter.
- * - func_020393a4: Behavior pokes mMeshCollider with 0x100000 (no setter).
- * - Event::GetBit stays the scalar mangled ABI (Behavior).
- * - func_ov029_021126dc / 02112710 stay placeholder labels (Y-rot + pos
- *   into mClsnMat2 / mModel2.mat4x3). Not coined.
+ * What stays:
+ * - dBgW::SetBeforeClsnCallback: InitResources stores dBgW::UpdatePosWithTransform on
+ *   mMeshCollider.
+ * - dBgW::SetClipRadius: Behavior sets the collider range to 0x100000.
  * - data_ov029_0211432c / 02114324 are this TU's BMD/KCL file handles;
- *   data_ov029_0211304c the CLPS block stays unowned overlay data.
- * - Behavior case 1 keeps the unsigned short* increment pointer plus the
- *   raw 0x3a0 reload (`*p > 0x168` CSEs and size-DIFFs).
+ *   data_ov029_0211304c, the CLPS block, is defined in the stage-map TU
+ *   (d_s_map_ov029.c).
  * - S14: g_profile_WC_OBJ04 stays outside the licensed .text.
- * - common.h first via dBgActor_c.h (SetFile matrix argument).
  */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL = 0x06d2 };
 
 #include "common.h"
 #include "daObjWc_Obj04_c.h"
 #include "SharedFilePtr.h"
+#include "Event.h"
+#include "math/MtxStack.h"
 
-/* Retail constructs these 8-byte handles in this order and registers
- * their destructors. The wrapper names are local; the ctor/dtor
- * addresses are the ROM resource-family functions. */
-struct WcObj04ModelFilePtr : SharedFilePtr {
-    u32 words[2];
+extern ModelFile data_ov029_0211432c;
+extern ClsnFile data_ov029_02114324;
 
-    WcObj04ModelFilePtr(u32 fileID);
-    ~WcObj04ModelFilePtr();
-};
-
-struct WcObj04CollisionFilePtr : SharedFilePtr {
-    u32 words[2];
-
-    WcObj04CollisionFilePtr(u32 fileID);
-    ~WcObj04CollisionFilePtr();
-};
-
-extern "C" {
-void func_020393a4(void *p, int v);
-void func_020393d4(int *p, int v);
-int _ZN5Event6GetBitEj(unsigned int);
-void _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-    dBgW_KcMbg *self, KCL_File *file, Matrix4x3 *mat, int scale,
-    short angY, CLPS_Block &clps);
-void Matrix4x3_FromRotationY(Matrix4x3 *m, int angY);
-void func_ov029_021126dc(daObjWc_Obj04_c *c);
-void func_ov029_02112710(daObjWc_Obj04_c *t);
-extern WcObj04ModelFilePtr data_ov029_0211432c;
-extern WcObj04CollisionFilePtr data_ov029_02114324;
+/* The float board's floor and wall pair; stage data in d_s_map_ov029.c. */
 extern CLPS_Block data_ov029_0211304c;
-}
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol daObjWc_Obj04_c_classInit
 /* Historical alias: SwitchActivatedPlank_Spawn -- this entry point carried the
  * project's coined class name until the ROM's RTTI name was adopted.
  * The ROM proves the class through RTTI (_ZTS15daObjWc_Obj04_c at
@@ -78,31 +45,25 @@ extern CLPS_Block data_ov029_0211304c;
  * Every instruction the cartridge has here falls out of the one `new`.
  * 0x02112968 loads 0x3a8 -- the class's own size -- into the header's leaf
  * operator new; 0x02112978 calls dBgActor_c's C2, the store at 0x02112984
- * lays down this class's vptr, and Model's C1 at 0x320 follows. The null
+ * lays down this class's vptr, and dExtSimpleModel_c's C1 at 0x320 follows. The null
  * check is the one `new` itself emits. The implicit constructor is what
  * keeps the intervening construction inlined; declaring a constructor of
  * our own would emit a `bl` the factory does not have. */
-extern "C" daObjWc_Obj04_c *daObjWc_Obj04_c_classInit()
-{
+daObjWc_Obj04_c *daObjWc_Obj04_c_classInit() {
     return new daObjWc_Obj04_c();
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN15daObjWc_Obj04_c13InitResourcesEv
-int daObjWc_Obj04_c::InitResources()
-{
-    mModel2.SetFile((BMD_File *)Model::LoadFile(data_ov029_0211432c), 1, -1);
-    func_ov029_02112710(this);
-    func_ov029_021126dc(this);
+int daObjWc_Obj04_c::InitResources() {
+    mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov029_0211432c), 1, -1);
+    UpdateModelMatrix();
+    UpdateClsnMatrix();
     {
-        KCL_File *kcl = (KCL_File *)dBgW_Kc::LoadFile(data_ov029_02114324);
-        _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-            &mMeshCollider, kcl, &mClsnMat2, 0x199, mAngleY, data_ov029_0211304c);
+        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov029_02114324);
+        mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, data_ov029_0211304c);
     }
-    func_020393d4(
-        (int *)&mMeshCollider,
-        (int)&dBgW::UpdatePosWithTransform);
+    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mState = 0;
     mStateTimer = 0;
     mVisible = 0;
@@ -112,40 +73,30 @@ int daObjWc_Obj04_c::InitResources()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN15daObjWc_Obj04_c8BehaviorEv
-#pragma optimize_for_size on
-int daObjWc_Obj04_c::Behavior()
-{
-    func_020393a4(&mMeshCollider, 0x100000);
+int daObjWc_Obj04_c::Behavior() {
+    mMeshCollider.SetClipRadius(0x100000);
 
     switch (mState) {
     case 0:
-        if (_ZN5Event6GetBitEj(mEventID) == 0)
+        if (Event::GetBit(mEventID) == 0)
             break;
 
-        {
-            u8 *st_ptr = &mState;
-            *st_ptr = *st_ptr + 1;
-        }
+        mState++;
 
         mStateTimer = 0;
         mVisible = 1;
 
         mMeshCollider.Enable(this);
-        func_ov029_021126dc(this);
-        mMeshCollider.Transform(mClsnMat2, mAngleY);
+        UpdateClsnMatrix();
+        mMeshCollider.Transform(mClsnMat2, mAngle.y);
         break;
 
     case 1: {
-        /* MATCH: `*p > 0x168` CSEs the timer load and size-DIFFs. The
-         * unsigned short* increment pointer plus the raw 0x3a0 reload are
-         * the cartridge form. */
-        unsigned short *p = (unsigned short *)((char *)&mStateTimer);
-        if (*(unsigned short *)(((char *)this) + 0x300 + 0xa0) > 0x168) {
-            mVisible = *(unsigned short *)(((char *)this) + 0x300 + 0xa0) & 1;
+        if (mStateTimer > 360) {
+            mVisible = mStateTimer & 1;
         }
-        *p = *p + 1;
-        if (_ZN5Event6GetBitEj(mEventID) != 0)
+        mStateTimer++;
+        if (Event::GetBit(mEventID) != 0)
             break;
         mMeshCollider.Disable();
         mState = 0;
@@ -159,9 +110,7 @@ int daObjWc_Obj04_c::Behavior()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN15daObjWc_Obj04_c6RenderEv
-int daObjWc_Obj04_c::Render()
-{
+int daObjWc_Obj04_c::Render() {
     if (mVisible != 0) {
         mModel2.Render(0);
     }
@@ -170,9 +119,7 @@ int daObjWc_Obj04_c::Render()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN15daObjWc_Obj04_c16CleanupResourcesEv
-int daObjWc_Obj04_c::CleanupResources()
-{
+int daObjWc_Obj04_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
@@ -183,30 +130,26 @@ int daObjWc_Obj04_c::CleanupResources()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol func_ov029_02112710
-extern "C" void func_ov029_02112710(daObjWc_Obj04_c *t)
-{
-    Matrix4x3_FromRotationY(&t->mModel2.mat4x3, t->mAngleY);
-    t->mModel2.mat4x3.m[9] = t->mPosX >> 3;
-    t->mModel2.mat4x3.m[10] = t->mPosY >> 3;
-    t->mModel2.mat4x3.m[11] = t->mPosZ >> 3;
+/* The plank model's matrix: yaw plus position >> 3 (world fix12 to model units). */
+void daObjWc_Obj04_c::UpdateModelMatrix() {
+    Matrix4x3_FromRotationY(&mModel2.mat4x3, mAngle.y);
+    mModel2.mat4x3.t.x = mPos.x >> 3;
+    mModel2.mat4x3.t.y = mPos.y >> 3;
+    mModel2.mat4x3.t.z = mPos.z >> 3;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol func_ov029_021126dc
-extern "C" void func_ov029_021126dc(daObjWc_Obj04_c *c)
-{
-    Matrix4x3_FromRotationY(&c->mClsnMat2, c->mAngleY);
-    c->mClsnMat2.m[9] = c->mPosX;
-    c->mClsnMat2.m[10] = c->mPosY;
-    c->mClsnMat2.m[11] = c->mPosZ;
+/* The plank collision matrix: yaw plus the world position. */
+void daObjWc_Obj04_c::UpdateClsnMatrix() {
+    Matrix4x3_FromRotationY(&mClsnMat2, mAngle.y);
+    mClsnMat2.t.x = mPos.x;
+    mClsnMat2.t.y = mPos.y;
+    mClsnMat2.t.z = mPos.z;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN15daObjWc_Obj04_cD1Ev
-// @symbol _ZN15daObjWc_Obj04_cD0Ev
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjWc_Obj04_c.h and declared LAST. Two measurements force that:
  *   - out of line, mwcc emits D0 ahead of D1 and the cartridge has D1 first,
@@ -217,16 +160,19 @@ extern "C" void func_ov029_021126dc(daObjWc_Obj04_c *c)
  * what emits the used D1/D0 pair in cartridge order and keeps this TU the
  * vtable's home.
  *
- * Both bodies destroy Model at +0x320 first, then the inlined dBgActor_c
- * step stores _ZTV10dBgActor_c, destroys dBgW_KcMbg at +0x124 and Model at
+ * Both bodies destroy dExtSimpleModel_c at +0x320 first, then the inlined dBgActor_c
+ * step stores _ZTV10dBgActor_c, destroys dBgW_KcMbg at +0x124 and dExtSimpleModel_c at
  * +0xd4, and chains to dActor_c. D0 then returns the object to the actor
  * heap through dActor_c's inline operator delete.
  */
 
 /* Closes the `optimize_for_size on` opened above. */
-#pragma optimize_for_size off
 
 /* The static-init globals -- mwcc emits __sinit_d_a_obj_wc_obj04.cpp
    from these: one ctor veneer plus destructor registration per handle. */
-WcObj04ModelFilePtr data_ov029_0211432c(0x6d1);
-WcObj04CollisionFilePtr data_ov029_02114324(0x6d2);
+ModelFile data_ov029_0211432c(ASSET_WC_OBJ04_BMD);
+ClsnFile data_ov029_02114324(ASSET_WC_OBJ04_KCL);
+
+extern "C" {
+u32 data_ov029_0211434c[5];
+}

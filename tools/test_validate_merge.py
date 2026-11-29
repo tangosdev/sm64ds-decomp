@@ -185,37 +185,10 @@ class ValidateMerge(unittest.TestCase):
         self.assertEqual(state["tally"], {"WRONG": 1})
         self.assertEqual(len(state["blocking"]), 1)
 
-    def test_port_refcheck_absent_is_neutral_and_stale_refs_are_named(self):
-        # The phase is optional: a worker that never ran it, or a PR that
-        # touches no source, must read exactly like a clean run -- no row, no
-        # reason. When it does fail, the reason has to name the stale
-        # reference, because the PR author never sees the worker's log.
-        neutral = VM.build_report(self.base, "HEAD")
-        self.assertEqual(neutral["portRefcheck"], {"available": False})
-        self.assertNotIn("Port reference check", neutral["reportMarkdown"])
-
-        stale = {"schemaVersion": 1, "ok": False, "checked": 395, "failed": 1,
-                 "failures": [{"check": "manifests", "file": "port/slice_gate8.txt",
-                               "line": 6, "message": "src/Example.c not found (renamed?)"}]}
-        report = VM.build_report(self.base, "HEAD", port_report=stale)
-        self.assertEqual(report["status"], "Failed")
-        self.assertIn("port/slice_gate8.txt:6: src/Example.c not found (renamed?)",
-                      "; ".join(report["reasons"]))
-        self.assertIn("| Port reference check | 395 checked; 1 stale |",
-                      report["reportMarkdown"])
-
-    def test_port_refcheck_report_without_the_flat_failure_list_still_reads(self):
-        # Tolerate a report written by an older port_refcheck that only groups
-        # failures per check, so a base/worker version skew cannot make a real
-        # failure look like a pass.
-        grouped = {"ok": False, "checked": 2, "checks": {
-            "cmake-symbols": {"checked": 2, "failures": [
-                {"file": "port/CMakeLists.txt", "line": 9,
-                 "message": "symbol 'Example' has no src/Example.c"}]}}}
-        state = VM._port_state(grouped)
-        self.assertFalse(state["passed"])
-        self.assertEqual(state["failures"][0]["check"], "cmake-symbols")
-        self.assertTrue(VM._port_state({"ok": True, "checked": 2, "failures": []})["passed"])
+    def test_merge_report_has_no_port_reference_check(self):
+        report = VM.build_report(self.base, "HEAD")
+        self.assertNotIn("portRefcheck", report)
+        self.assertNotIn("Port reference", report["reportMarkdown"])
 
     def test_committed_test_merge_is_accepted_and_keeps_feature_author_credit(self):
         git(self.repo, "switch", "-q", "-c", "feature")
@@ -604,6 +577,55 @@ class RomDataRatchet(unittest.TestCase):
         out = VM.rom_data_regressions(base, head)
         self.assertTrue(any("lost 1 exact symbol" in reason for reason in out))
 
+    def test_a_label_inside_a_larger_verified_object_is_not_a_loss(self):
+        """`data_ov*` names a word inside a profile or a CLPS block. One object
+        proves those bytes. The label is not a second object the source lost."""
+        base = self.data(verified=(("ov009", "data_ov009_02112c08", 0x02112c08, 16),
+                                   ("ov009", "data_ov009_02112bf8", 0x02112bf8, 32)),
+                         verified_bytes=32)
+        head = self.data(verified=(("ov009", "data_ov009_02112bf8", 0x02112bf8, 32),),
+                         verified_bytes=32)
+        self.assertEqual(VM.rom_data_regressions(base, head), [])
+
+    def test_several_labels_inside_one_object_are_not_losses(self):
+        base = self.data(verified=(("ov010", "data_ov010_02112aa4", 0x02112aa4, 4),
+                                   ("ov010", "data_ov010_02112aa8", 0x02112aa8, 4),
+                                   ("ov010", "_ZTI14daObjC1_Trap_c", 0x02112aa0, 12)),
+                         verified_bytes=12)
+        head = self.data(verified=(("ov010", "_ZTI14daObjC1_Trap_c", 0x02112aa0, 12),),
+                         verified_bytes=12)
+        self.assertEqual(VM.rom_data_regressions(base, head), [])
+
+    def test_a_range_split_across_two_verified_objects_is_not_a_loss(self):
+        base = self.data(verified=(("ov009", "data_ov009_02113a00", 0x02113a00, 24),),
+                         verified_bytes=24)
+        head = self.data(verified=(("ov009", "g_profile_MC_WATER", 0x021139f4, 16),
+                                   ("ov009", "data_ov009_02113a04", 0x02113a04, 20)),
+                         verified_bytes=36)
+        self.assertEqual(VM.rom_data_regressions(base, head), [])
+
+    def test_a_vtable_preamble_label_is_not_a_loss(self):
+        """The checker scores `_ZTV` at the slot array. The eight bytes in front
+        of it are the emitted offset-to-top and typeinfo."""
+        base = self.data(verified=(("ov010", "data_ov010_02112adc", 0x02112adc, 8),
+                                   ("ov010", "_ZTV14daObjC1_Trap_c", 0x02112ae4, 0x80)),
+                         verified_bytes=0x80)
+        head = self.data(verified=(("ov010", "_ZTV14daObjC1_Trap_c", 0x02112ae4, 0x80),),
+                         verified_bytes=0x80)
+        self.assertEqual(VM.rom_data_regressions(base, head), [])
+
+    def test_a_label_running_through_type_name_padding_is_not_a_loss(self):
+        base = self.data(verified=(("ov022", "data_ov022_02113cec", 0x02113cec, 8),))
+        head = self.data(verified=(("ov022", "_ZTS14daObjFl_Ring_c", 0x02113ce0, 17),))
+        self.assertEqual(VM.rom_data_regressions(base, head), [])
+
+    def test_a_partly_covered_range_is_still_a_loss(self):
+        base = self.data(verified=(("ov009", "data_ov009_02112c08", 0x02112c08, 16),))
+        head = self.data(verified=(("ov009", "data_ov009_02112bf8", 0x02112c08, 8),))
+        out = VM.rom_data_regressions(base, head)
+        self.assertTrue(any("lost 1 exact symbol" in reason for reason in out))
+        self.assertIn("ov009:data_ov009_02112c08", "; ".join(out))
+
     def test_a_replacement_proving_fewer_bytes_is_still_a_loss(self):
         """Same address, less of it proven: the anchor is address AND extent, so a
         shorter arrival cannot stand in for what the base actually verified."""
@@ -641,6 +663,74 @@ class RomDataRatchet(unittest.TestCase):
         out = VM.rom_data_regressions(base, head)
         self.assertTrue(any("gained 1 differing symbol" in reason for reason in out))
         self.assertIn("ov081:_ZTV5Other", "; ".join(out))
+
+    def test_a_waived_cartridge_range_is_not_a_loss(self):
+        """A coverage waiver records a range handed back to the cartridge image.
+        The symbol and its bytes leave together, and that is the whole decrease."""
+        base = self.data(verified=(("arm9", "data_02075f14", 0x02075f14, 16),
+                                   ("arm9", "Kept", 0x02000000, 4)),
+                         verified_bytes=20)
+        head = self.data(verified=(("arm9", "Kept", 0x02000000, 4),),
+                         verified_bytes=4)
+        waivers = [("arm9", ".rodata", 0x02075f14, 0x02075f24, "cartridge image")]
+        self.assertEqual(VM.rom_data_regressions(base, head, waivers), [])
+
+    def test_a_waiver_does_not_hide_a_symbol_outside_it(self):
+        base = self.data(verified=(("arm9", "data_02075f14", 0x02075f14, 16),))
+        head = self.data(verified=())
+        waivers = [("arm9", ".rodata", 0x02076000, 0x02076010, "other range")]
+        out = VM.rom_data_regressions(base, head, waivers)
+        self.assertTrue(any("lost 1 exact symbol" in reason for reason in out))
+        self.assertTrue(any("verified bytes fell" in reason for reason in out))
+
+    def test_a_waiver_does_not_hide_a_partly_covered_symbol(self):
+        base = self.data(verified=(("arm9", "data_02075f14", 0x02075f14, 16),))
+        head = self.data(verified=())
+        waivers = [("arm9", ".rodata", 0x02075f14, 0x02075f18, "short")]
+        out = VM.rom_data_regressions(base, head, waivers)
+        self.assertTrue(any("lost 1 exact symbol" in reason for reason in out))
+
+    def test_a_string_address_still_matches_a_waiver(self):
+        base = self.data(verified=(("arm9", "Kept", 0x02000000, 4),), verified_bytes=20)
+        base["verifiedSymbols"].insert(0, {
+            "module": "arm9", "symbol": "data_02075f14",
+            "addr": "0x02075f14", "bytes": "16"})
+        base["verified"] = 2
+        head = self.data(verified=(("arm9", "Kept", 0x02000000, 4),), verified_bytes=4)
+        waivers = [("arm9", ".rodata", 0x02075f14, 0x02075f24, "cartridge image")]
+        self.assertEqual(VM.rom_data_regressions(base, head, waivers), [])
+
+    def test_an_unanchored_row_uses_the_configured_address(self):
+        """A cached report that names the symbol and not its address still sits
+        on the waiver when symbols.txt knows where that symbol was linked."""
+        base = self.data(verified=(("arm9", "data_02075f14"), ("arm9", "Kept")),
+                         verified_bytes=20)
+        head = self.data(verified=(("arm9", "Kept"),), verified_bytes=4)
+        waivers = [("arm9", ".rodata", 0x02075f14, 0x02075f24, "cartridge image")]
+        addresses = {("arm9", "data_02075f14"): 0x02075f14}
+        self.assertEqual(
+            VM.rom_data_regressions(base, head, waivers, addresses), [])
+
+    def test_an_unanchored_row_outside_the_waiver_stays_a_loss(self):
+        base = self.data(verified=(("arm9", "Other"),), verified_bytes=16)
+        head = self.data(verified=(), verified_bytes=0)
+        waivers = [("arm9", ".rodata", 0x02075f14, 0x02075f24, "cartridge image")]
+        addresses = {("arm9", "Other"): 0x02000000}
+        out = VM.rom_data_regressions(base, head, waivers, addresses)
+        self.assertTrue(any("lost 1 exact symbol" in reason for reason in out))
+        self.assertTrue(any("verified bytes fell" in reason for reason in out))
+
+    def test_one_symbol_outside_the_waiver_keeps_the_byte_decrease(self):
+        base = self.data(verified=(("arm9", "data_02075f14"), ("arm9", "Other")),
+                         verified_bytes=32)
+        head = self.data(verified=(), verified_bytes=0)
+        waivers = [("arm9", ".rodata", 0x02075f14, 0x02075f24, "cartridge image")]
+        addresses = {("arm9", "data_02075f14"): 0x02075f14,
+                     ("arm9", "Other"): 0x02000000}
+        out = VM.rom_data_regressions(base, head, waivers, addresses)
+        self.assertTrue(any("Other" in reason for reason in out))
+        self.assertFalse(any("data_02075f14" in reason for reason in out))
+        self.assertTrue(any("verified bytes fell" in reason for reason in out))
 
     def test_a_rename_that_also_breaks_the_data_is_caught_both_ways(self):
         """VERIFIED -> DIFFERS across a rename: the address anchor must not launder

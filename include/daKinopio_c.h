@@ -12,7 +12,7 @@
  * SIZE 0x210 is the literal passed to fBase_c::operator new by the factory at
  * 0x02129cd0 (historical alias Toad_Spawn).
  * Member subobjects are pinned independently by both constructor and
- * destructor calls: dCcAc_c at 0x0d4, ModelAnim at 0x108, and dExtShadowModel_c at
+ * destructor calls: dCcAc_c at 0x0d4, dExtAnmModel_c at 0x108, and dExtShadowModel_c at
  * 0x16c. The two Matrix4x3 objects and state fields are addressed by the
  * class's own nonvirtual methods and pointer-to-member state table.
  *
@@ -31,15 +31,13 @@
 
 #include "types.h"
 
-#ifdef __cplusplus
-
 #include "dActor_c.h"
 #include "dCcAc_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "math/Matrix.h"
 
-struct Player;
+struct daPly_c;
 
 struct daKinopio_c : dActor_c {
     typedef void (daKinopio_c::*StateFunc)();
@@ -47,17 +45,16 @@ struct daKinopio_c : dActor_c {
     struct State {
         StateFunc init;
         StateFunc main;
-        u32 unk_10;
+        const char *name;
     };
 
-    u8 mPadD0[0x4];               /* 0x0d0 */
     dCcAc_c mCollider;             /* 0x0d4 */
-    ModelAnim mModelAnim;          /* 0x108 */
+    dExtAnmModel_c mAnmModel;      /* 0x108 */
     dExtShadowModel_c mShadowModel;      /* 0x16c */
     Matrix4x3 mCapTransform;       /* 0x194 */
     Matrix4x3 mShadowTransform;    /* 0x1c4 */
     u32 mCapUniqueID;              /* 0x1f4 */
-    Player *mTalkPlayer;           /* 0x1f8 */
+    daPly_c *mTalkPlayer;          /* 0x1f8 */
     s32 mState;                    /* 0x1fc */
     s16 mHeadYaw;                  /* 0x200 */
     s16 mHeadYawTarget;            /* 0x202 */
@@ -87,7 +84,7 @@ struct daKinopio_c : dActor_c {
     virtual int Behavior();
     virtual int Render();
 
-    u16 GetMessageID();
+    int GetMessageID();
     void St_Talk_Main();
     void St_Talk_Init();
     void St_Idle_Main();
@@ -97,26 +94,10 @@ struct daKinopio_c : dActor_c {
     void UpdateModelPose();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daKinopio_c_State_size_must_be_0x14[
     sizeof(daKinopio_c::State) == 0x14 ? 1 : -1];
-#endif
 
-#else
-
-/* No C source needs the reconstructed fields. Keep a flat compatibility
- * view so incidental C includes still agree on the allocation size. */
-struct daKinopio_c {
-    u8 bytes[0x210];
-};
-
-#endif
-
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daKinopio_c_size_must_be_0x210[
     sizeof(struct daKinopio_c) == 0x210 ? 1 : -1];
-#endif
 
 #endif /* DAKINOPIO_C_H */

@@ -12,16 +12,17 @@ struct Fog {
     u16 mOffset;            /* 0x022 */
     u16 mColor;             /* 0x024 -- 15-bit BGR */
     u8  pad_026[0x2];
+#ifdef __cplusplus
+    /* Types only. A named parameter renumbers @NNN in every consumer. */
+    void Init(unsigned short, fx32, fx32);
+#endif
 };
 
 /* 0x28, from the array stride: dScStage_c::LoadFog walks its fog array with
    `dst += 0x28` and hands each element to Fog::Init. check_header_offsets.py
    sizes a member type from this typedef -- without it, dScStage_c.h's Fog member is
    UNPARSED and the checker goes blind for the rest of that struct. */
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char Fog_size_must_be_0x28[sizeof(struct Fog) == 0x28 ? 1 : -1];
-#endif
 typedef struct Fog Fog;
 
 #endif

@@ -1,28 +1,30 @@
-typedef short s16;
+#include "Ov007Mesh.h"
 
-extern void func_ov007_020cb7c0(int a, int b, int c, int d, int e, int f);
-extern void func_ov007_020cb4b0(char* p, int a, int b, int c, int x, int y);
-extern void func_ov007_020c368c(void* p, int n, int k);
+extern void func_ov007_020cb7c0(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
+                                s16 cellHeight);
+extern void func_ov007_020cb4b0(s16 *p, s16 *nrm, int w1, int h1, int x, int y);
+extern void func_ov007_020c368c(Vector3_16 *v, int count, int clamp);
 
-void func_ov007_020cb3dc(char* self)
-{
+/* Recomputes the mesh's normals: the face normals of every cell
+ * (func_ov007_020cb7c0), then each point's normal from the faces around it
+ * (func_ov007_020cb4b0), and flushes the point normals with
+ * func_ov007_020c368c. */
+void func_ov007_020cb3dc(Ov007Mesh *mesh) {
     int x, y;
-    int* t = *(int**)(self + 4);
-    int w1 = t[0] - 1;
-    int h1 = t[1] - 1;
-    char* p;
+    Ov007Grid *grid = mesh->grid;
+    int w1 = grid->columns - 1;
+    int h1 = grid->rows - 1;
+    Vector3_16 *p;
 
-    func_ov007_020cb7c0(*(int*)(self + 0x28), w1, h1, *(int*)self,
-                        *(s16*)(self + 0x24), *(s16*)(self + 0x26));
+    func_ov007_020cb7c0(mesh->faceNormals, w1, h1, mesh->verts, mesh->cellWidth, mesh->cellHeight);
 
-    p = *(char**)(self + 0x2c);
-    for (y = 0; y < (*(int**)(self + 4))[1]; y++) {
-        for (x = 0; x < (*(int**)(self + 4))[0]; x++) {
-            func_ov007_020cb4b0(p, *(int*)(self + 0x28), w1, h1, x, y);
-            p += 6;
+    p = mesh->vertexNormals;
+    for (y = 0; y < mesh->grid->rows; y++) {
+        for (x = 0; x < mesh->grid->columns; x++) {
+            func_ov007_020cb4b0((s16 *)p, (s16 *)mesh->faceNormals, w1, h1, x, y);
+            p++;
         }
     }
 
-    func_ov007_020c368c(*(void**)(self + 0x2c),
-                        (*(int**)(self + 4))[0] * (*(int**)(self + 4))[1], 1);
+    func_ov007_020c368c(mesh->vertexNormals, mesh->grid->columns * mesh->grid->rows, 1);
 }

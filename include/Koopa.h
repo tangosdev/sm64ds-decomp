@@ -10,11 +10,11 @@
  *
  * Field names below are from this TU's reads. mKoopaVariant is 0 while
  * the Koopa still has its shell, 1 after the shell is popped
- * (func_ov062_02117bf4), back to 0 when it touches a SHELL (actor 0x11d)
+ * (DropShell), back to 0 when it touches a SHELL (actor 0x11d)
  * in state 2, and 2 for the small Koopa. mHomePos is the spawn point the
  * leash is measured from. mSafePos is the last spot that was not a
  * cliff edge. mAimAngle faces the closest player, or home when that
- * player is outside the leash. mTargetAngle is what mPrevAngleY is
+ * player is outside the leash. mTargetAngle is what mPrevAngle.y is
  * steered toward. mTimer counts the idle pause and the post-kick wait.
  * mTurnTimer counts down to the next random heading. mTurning stays set
  * while AngleAwayFromWallOrCliff's turn is still running. mFootstep
@@ -22,8 +22,8 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "BlendModelAnim.h"
-#include "ModelAnim.h"
+#include "dExtBlendAnmModel_c.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAc_c.h"
 #include "PathPtr.h"
 #include "dExtShadowModel_c.h"
@@ -32,20 +32,16 @@
 struct daNknk_c : dEnemyBase_c {
     dCcAc_c         mdCc_c;                  /* 0x110 */
     dBgCh_Actr      mWithMeshClsn;           /* 0x144 */
-    ModelAnim       mModelAnim;              /* 0x300 */
+    dExtAnmModel_c mAnmModel;                /* 0x300 */
     dExtShadowModel_c     mShadowModel;            /* 0x364 */
     s32             mState;                  /* 0x38c */
     s32             mKoopaVariant;           /* 0x390 */
     s32             mModelIndex;             /* 0x394 */
     u8              mAnimIndex;              /* 0x398 */
     u8              pad_399[3];              /* 0x399 */
-    s32             mHomePosX;               /* 0x39c */
-    s32             mHomePosY;               /* 0x3a0 */
-    s32             mHomePosZ;               /* 0x3a4 */
-    s32             mSafePosX;               /* 0x3a8 */
-    s32             mSafePosY;               /* 0x3ac */
-    s32             mSafePosZ;               /* 0x3b0 */
-    Player         *mClosestPlayer;          /* 0x3b4 */
+    Vector3 mHomePos; /* 0x39c -- spawn point used by the leash and return heading */
+    Vector3 mSafePos; /* 0x3a8 */
+    daPly_c *mClosestPlayer;                 /* 0x3b4 */
     s32             mPlayerDist;             /* 0x3b8 */
     s32             mAnimSpeed;              /* 0x3bc */
     s16             mAimAngle;               /* 0x3c0 */
@@ -63,7 +59,7 @@ struct daNknk_c : dEnemyBase_c {
     virtual ~daNknk_c() {}
 
     virtual s32   OnYoshiTryEat();         /* slot 18 */
-    virtual void  OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
     virtual s32   OnAimedAtWithEgg();      /* slot 29 */
 
     int Behavior();
@@ -72,46 +68,55 @@ struct daNknk_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
 
-    /* State and behavior helpers. They keep their ROM addresses as names
-     * (the cartridge has no English names for them); the vtable and the
-     * sinit do not reference any of them, so these spellings only matter
-     * to this file and symbols.txt.
+    /* State and behavior helpers. The cartridge records no English names
+     * for them, so every spelling below is reconstructed from this TU's
+     * reads; the vtable and the sinit do not reference any of them, so
+     * these spellings only matter to this file and symbols.txt.
+     *
+     * Behavior dispatches on mKoopaVariant: 0 and 2 (shelled, normal and
+     * small) go to UpdateStateWithShell, 1 (shell popped) to
+     * UpdateStateNoShell. Those switch on mState:
+     *
+     *   mState  with shell (0, 2)   no shell (1)
+     *   0       WaitUntilGrounded   WaitUntilGrounded
+     *   1       UpdateWait          UpdateChaseShell
+     *   2       UpdateWalkWithShell UpdateDive
+     *   3       UpdateRun           UpdateDive
+     *   4       UpdateShellSlide    UpdateWait
+     *   5       --                  UpdateWalkNoShell
      */
-    void func_ov062_02117570();
-    void func_ov062_021175c0();
-    void func_ov062_02117724(unsigned int a1, unsigned int a2, unsigned int a3, unsigned short a4);
-    void func_ov062_02117994(int idx);
-    void func_ov062_021179e4();
-    void func_ov062_02117a3c();
-    void func_ov062_02117acc();
-    void func_ov062_02117b48();
-    int  func_ov062_02117b60();
-    dActor_c *func_ov062_02117b9c(); /* nearest SHELL (actor 0x11d), or 0 */
-    void func_ov062_02117bf4();
-    void func_ov062_02117c98();
-    void func_ov062_02118004(int limit);
-    void func_ov062_02118058();
-    void func_ov062_021180d4();
-    void func_ov062_0211811c();
-    void func_ov062_021181a0();
-    void func_ov062_02118258(int lim);
-    void func_ov062_02118334();
-    void func_ov062_021183e0();
-    void func_ov062_02118588();
-    void func_ov062_02118718();
-    void func_ov062_02118a00();
-    void func_ov062_02118a50();
-    void func_ov062_02118b4c();
-    void func_ov062_02118cdc();
-    void func_ov062_02118de8();
+    void KillOnWaterFloor();
+    void SpawnLandingDust();
+    void SpawnFootstepDust(unsigned int a1, unsigned int a2, unsigned int a3, unsigned short a4);
+    void SetAnimByIndex(int idx);
+    void SpawnBlueCoin();
+    void UpdateStateNoShell();
+    void UpdateStateWithShell();
+    void BounceOffHurtPlayer();
+    int DistToClosestPlayer();
+    dActor_c *FindNearestShell(); /* nearest SHELL (actor 0x11d), or 0 */
+    void DropShell();
+    void HandleCollision();
+    void SlideToStop(int limit);
+    void TryStartRun();
+    void UpdateWalkEnd();
+    void UpdateWalk();
+    void UpdateWalkStart();
+    void UpdateClosestPlayer(int lim);
+    void UpdateModelMatrixAndShadow();
+    void UpdateWalkNoShell();
+    void UpdateDive();
+    void UpdateChaseShell();
+    void WaitUntilGrounded();
+    void UpdateShellSlide();
+    void UpdateRun();
+    void UpdateWalkWithShell();
+    void UpdateWait();
 };
 
 // Community source compatibility name; retail RTTI is daNknk_c.
 typedef daNknk_c Koopa;
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char Koopa_size_must_be_0x3d0[sizeof(Koopa) == 0x3d0 ? 1 : -1];
-#endif
 
 #endif /* KOOPA_H */

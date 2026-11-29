@@ -46,7 +46,7 @@
   "inherited_unchanged_slots": "slots 0-15 and 18-30 still hold dActor_c's own words (all point into arm9); no other override.",
   "non_virtual": [
     {
-      "symbol": "_ZN10dBgActor_c14KillByMegaCharER6Player",
+      "symbol": "_ZN10dBgActor_c14KillByMegaCharER7daPly_c",
       "address": "0x020ee4b0",
       "size": "0xac"
     },
@@ -100,8 +100,8 @@
     {
       "offset": "0x0d4",
       "name": "mModel",
-      "type": "Model",
-      "evidence": "D1 destroys a Model here (_ZN5ModelD1Ev); UpdateModelPosAndRotY writes its matrix at 0xf0 and translation row at 0x114/0x118/0x11c"
+      "type": "dExtSimpleModel_c",
+      "evidence": "D1 destroys a dExtSimpleModel_c here (_ZN17dExtSimpleModel_cD1Ev); UpdateModelPosAndRotY writes its matrix at 0xf0 and translation row at 0x114/0x118/0x11c"
     },
     {
       "offset": "0x124",

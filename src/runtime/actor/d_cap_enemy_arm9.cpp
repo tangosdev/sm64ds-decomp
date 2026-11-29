@@ -1,0 +1,281 @@
+//cpp
+/* dCapEnemy_c, the arm9 half (0x02005d94..0x02006588): the cap attach,
+ * release, respawn and state helpers, then D1 and C2.
+ * src/runtime/actor/d_cap_enemy.cpp is the ov002 half and already owns that
+ * path, so this file is the other module. rombuild refuses one complete path
+ * in two modules; D2 and D0 stay in the ov002 TU.
+ *
+ * The constructor and the destructor are the real members. The destructor is
+ * inline, so D1 and D0 come out vague and D2 is not emitted. D0 duplicates
+ * the ov002 body and is discarded; C1, emitted beside C2, has no ROM home
+ * and is discarded. PinD1 is the use that places D1 before C2 -- without it
+ * the vague destructor trails the constructor. That destructor is also what
+ * emits _ZTV11dCapEnemy_c.
+ *
+ * Source order is reverse ROM order. The constructor is written before D1.
+ *
+ * leftovers:
+ *  - UpdateCapPos reads mCapIcon.mFlags (+0x17f) through a
+ *    local bitfield view, and func_02005ed8 shifts bit 2 out of it: a
+ *    plain `& 4` test is a word shorter.
+ *    AddCap's mFlags &= ~1 and its mCapId store go through plain `&member`
+ *    pointers.
+ */
+#include "dCapEnemy_c.h"
+#include "daPly_c.h"
+#include "SharedFilePtr.h"
+#include "decl_Enemy.h"
+#include "nitro/fx/fx.h"
+#include "math/MtxStack.h"
+#include "math/CalcLib.h"
+
+extern "C" {
+extern SharedFilePtr *data_ov002_020ff028[];
+
+extern unsigned char gGameMode;
+extern unsigned char data_0208a0e0;
+extern daPly_c *gPlayers[];
+}
+
+/* gGameMode is 1 in VS mode: PrepareVsMode stores it. This int-returning
+   predicate is what makes the ROM materialize 0/1 before testing it. */
+static inline int IsVsMode(void) {
+    return gGameMode == 1;
+}
+
+static inline int IsOffScreen(dActor_c *actor) {
+    return (actor->mFlags & 8) != 0;
+}
+
+dCapEnemy_c::dCapEnemy_c() {}
+
+/* The call is not in the ROM. It is the odr-use that makes mwcc emit the
+ * inline destructor's D1 section here, ahead of C2, instead of trailing it. */
+void PinD1(dCapEnemy_c *self) {
+    self->~dCapEnemy_c();
+}
+
+#pragma never_inline on
+inline dCapEnemy_c::~dCapEnemy_c() {}
+#pragma never_inline off
+
+void dCapEnemy_c::UnloadCapModel()
+{
+    s32 idx = mCapId & 7;
+    if (idx >= 6) return;
+    data_ov002_020ff028[idx]->Release();
+}
+
+int dCapEnemy_c::AddCap(unsigned int param)
+{
+    mIsDormant = 0;
+    if (param >= 6) {
+        mCapId = 6;
+        return 6;
+    }
+
+    mCapId = (int)param % 3;
+
+    if (param >= 3) {
+        mCapBank = 1;
+        if (mHadBank1Cap == 0) mHadBank1Cap = 1;
+    } else {
+        mCapBank = 0;
+    }
+
+    BMD_File *file = dExtSimpleModel_c::LoadFile(*data_ov002_020ff028[mCapId]);
+    int ok = mModel.SetFile(file, 1, -1);
+    if (ok == 0) {
+        mCapId = 6;
+        /* Release is void. The value it leaves in r0 is AddCap's result. */
+        data_ov002_020ff028[mCapId]->Release();
+        return;
+    }
+
+    mFlags &= ~1;
+    mCapIcon.Link(this, mCapId, mHadBank1Cap, mCapBank != 0);
+
+    int result = func_02005e28();
+    if (result != 0) {
+        unsigned char *p = (unsigned char *)(&mCapId);
+        result = *p | 0x80;
+        *p = result;
+    }
+    return result;
+}
+
+void dCapEnemy_c::UpdateCapPos(const Vector3& pos, const Vector3_16& rot)
+{
+    /* mCapIcon.mFlags (+0x17f) is read through an inline cast on each
+       access. A local CapFlags* there makes mwcc materialize the (non-immediate) offset
+       through the literal pool (ldr r3,[pc] / ldrb r0,[r5,r3]) and the
+       function grows a word; the cartridge folds it (ldrb r0,[r5,#0x17f]). */
+    struct CapFlags {
+        unsigned char bank : 1;
+        unsigned char real : 1;
+        unsigned char unlinked : 1;
+        unsigned char rest : 5;
+    };
+    if (((CapFlags *)&mCapIcon.mFlags)->unlinked != 0 ||
+        ((CapFlags *)&mCapIcon.mFlags)->real == 0) {
+        if ((mCapId & 15) < 6) {
+            mCapId |= 0x80;
+        }
+    } else {
+        mCapId &= 7;
+    }
+    if (mCapId >= 6) return;
+
+    Vector3 sum, asr;
+    Vec3_Add(&sum, &mPos, &pos);
+    Vec3_Asr(&asr, &sum, 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
+    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, rot.x, rot.y, rot.z);
+    mModel.mat4x3 = gScratchMtx;
+}
+
+void dCapEnemy_c::RenderCapModel(const Vector3 * v)
+{
+    if (mCapId >= 6) return;
+    mModel.Render(v);
+}
+
+struct dActor_c *dCapEnemy_c::ReleaseCap(const Vector3 &v) {
+    struct dActor_c *ret = 0;
+
+    if ((mCapId & 7) < 6) {
+        func_02005ed8();
+        if (mCapId < 6u) {
+            Vector3 out;
+            Vec3_Add(&out, &mPos, &v);
+            ret = dActor_c::Spawn(0x10d, 0x1012 | (mCapId << 8), out, &mAngle, mAreaId, -1);
+            if (mCapBank != 0) {
+                mCapId |= 8;
+            } else {
+                mCapId |= 0x80;
+            }
+        } else {
+            ret = this;
+        }
+    }
+    return ret;
+}
+
+int dCapEnemy_c::GetCapEatenOffIt(const Vector3 &v) {
+    Vector3 local = v;
+    dActor_c *p;
+    p = ReleaseCap(local);
+    if (p != 0 && p != this) {
+        unsigned char idx;
+        p->mEatingPlayer = mEatingPlayer;
+        mEatingPlayer->mObjInMouth = p;
+        p->mFlags |= 0x20000;
+        mFlags &= ~0x20000;
+        mEatingPlayer = 0;
+        if (mCapBank == 0) {
+            idx = mCapId & 7;
+            mCapIcon.Link(this, idx, 0, 0);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+struct dActor_c * dCapEnemy_c::RespawnIfHasCap()
+{
+    struct dActor_c *r;
+    func_02005ed8();
+    if ((mCapId & 15) >= 6)
+        return 0;
+    r = dActor_c::Spawn(actorID, param1, mPos, &mAngle, mAreaId, -1);
+    if (!r) return r;
+    ((dCapEnemy_c *)r)->mIsDormant = 1;
+    ((dCapEnemy_c *)r)->mDormantFlags = r->mFlags;
+    ((dEnemyBase_c *)r)->mCoinType = 0;
+    {
+        r->mFlags &= ~1;
+        r->mFlags &= ~0x10000000;
+    }
+    return r;
+}
+
+int dCapEnemy_c::GetCapState() {
+    if (mIsDormant == 0) {
+        return 2;
+    }
+
+    if (!IsVsMode()) {
+        daPly_c *p = ClosestPlayer();
+        if (p != 0) {
+            int s = mCapId & 7;
+            int ps = p->param1;
+            if (s == ps) {
+                return 0;
+            }
+        }
+    }
+
+    unsigned int b = mCapIcon.mFlags;
+    b = (b << 0x1e) >> 0x1f;
+    if (b != 0) {
+        mIsDormant = 0;
+        mFlags = mDormantFlags;
+        mCapId &= 7;
+        return 1;
+    }
+    return 0;
+}
+
+int dCapEnemy_c::DestroyIfCapNotNeeded() {
+    if (mCapId >= 6)
+        return 1;
+    if (IsVsMode())
+        return 1;
+    daPly_c *p = ClosestPlayer();
+    if (p == 0) {
+        func_02005ed8();
+        return 0;
+    }
+    if (mCapId != p->mCharacter)
+        return 1;
+    func_02005ed8();
+    return 0;
+}
+
+void dCapEnemy_c::func_02005ed8() {
+    if (((unsigned)mCapIcon.mFlags << 29) >> 31)
+        return;
+    mCapIcon.Unlink();
+}
+
+int dCapEnemy_c::func_02005e28()
+{
+    int i;
+    int n;
+    if (IsVsMode()) {
+        n = data_0208a0e0;
+        for (i = 0; i < n; i++) {
+            daPly_c *p = gPlayers[i];
+            if (p != 0) {
+                if (p->param1 == mCapId) return 1;
+            }
+        }
+        return 0;
+    } else {
+        daPly_c *p = ClosestPlayer();
+        int r1;
+        if (p != 0) r1 = p->param1;
+        else r1 = mCapId;
+        return r1 == mCapId;
+    }
+}
+
+void dCapEnemy_c::Unk_02005d94()
+{
+    if (!(mCapId & 0x80)) return;
+    if (!IsOffScreen(this) && !IsVsMode())
+        return;
+    mCapId &= 7;
+    if (func_02005e28())
+        mCapId |= 0x80;
+}

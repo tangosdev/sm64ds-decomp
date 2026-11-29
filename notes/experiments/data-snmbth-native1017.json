@@ -1,0 +1,971 @@
+{
+  "schema": "native-data-campaign-evidence-v1",
+  "task": "data-snmbth-native1017",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+  "producer": "codex-snmbth-compose1018",
+  "base": "37112dfd8a6860fe5675506cc3021ab2e2863cef",
+  "dependency_pr": 4055,
+  "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "independent_review": "pending",
+  "source_completion": "partial: native metadata production contribution; existing ABI/layout, original grouping and historical review limitations retained",
+  "raw_object_proof": {
+    "result": "pass",
+    "base": "37112dfd8a6860fe5675506cc3021ab2e2863cef",
+    "base_sha256": "dc3f35ac9e4598a32bc709fc9e468e0c1118af133f3adb0cac792f385cf8b387",
+    "native_sha256": "01b30c902b7ee9fba068f5765e038e19a552a60cf0819e66952466c5bd82ca80",
+    "preserved_definitions": 34,
+    "preserved_functions": 22,
+    "preserved_function_relocations": 95,
+    "objects": [
+      {
+        "symbol": "_ZTI10daSnmBth_c",
+        "address": "0x2113b10",
+        "size": 12,
+        "relocations": [
+          {
+            "offset": 0,
+            "symbol": "_ZTVN3abi20__si_class_type_infoE",
+            "addend": 8,
+            "target_module": "arm9",
+            "target_address": "0x209a764",
+            "address_point_bias": 8
+          },
+          {
+            "offset": 4,
+            "symbol": "_ZTS10daSnmBth_c",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x2113b1c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 8,
+            "symbol": "_ZTI8dActor_c",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x208e390",
+            "address_point_bias": 0
+          }
+        ],
+        "retail_exact": true
+      },
+      {
+        "symbol": "_ZTS10daSnmBth_c",
+        "address": "0x2113b1c",
+        "size": 13,
+        "relocations": [],
+        "retail_exact": true
+      },
+      {
+        "symbol": "g_profile_SNOWMAN_BREATH",
+        "address": "0x2113b2c",
+        "size": 28,
+        "relocations": [
+          {
+            "offset": 0,
+            "symbol": "daSnmBth_c_classInit",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x2112ab4",
+            "address_point_bias": 0
+          }
+        ],
+        "retail_exact": true
+      },
+      {
+        "symbol": "_ZTV10daSnmBth_c",
+        "address": "0x2113b48",
+        "size": 132,
+        "relocations": [
+          {
+            "offset": 4,
+            "symbol": "_ZTI10daSnmBth_c",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x2113b10",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 8,
+            "symbol": "_ZN10daSnmBth_c13InitResourcesEv",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x21129dc",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 12,
+            "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2011268",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 16,
+            "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2011244",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 20,
+            "symbol": "_ZN10daSnmBth_c16CleanupResourcesEv",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x2112700",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 24,
+            "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2011220",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 28,
+            "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2011214",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 32,
+            "symbol": "_ZN10daSnmBth_c8BehaviorEv",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x21127a4",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 36,
+            "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010fd4",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 40,
+            "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010fc8",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 44,
+            "symbol": "_ZN10daSnmBth_c6RenderEv",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x2112740",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 48,
+            "symbol": "_ZN8dActor_c12BeforeRenderEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010f78",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 52,
+            "symbol": "_ZN8dActor_c11AfterRenderEj",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010f6c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 56,
+            "symbol": "_ZN10daSnmBth_c16OnPendingDestroyEv",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x211273c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 60,
+            "symbol": "_ZN7fBase_c9Virtual34Ejj",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x204357c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 64,
+            "symbol": "_ZN7fBase_c9Virtual38Ejj",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x204349c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 68,
+            "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2043494",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 72,
+            "symbol": "_ZN10daSnmBth_cD1Ev",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x21120c4",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 76,
+            "symbol": "_ZN10daSnmBth_cD0Ev",
+            "addend": 0,
+            "target_module": "ov027",
+            "target_address": "0x2112104",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 80,
+            "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010160",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 84,
+            "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010154",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 88,
+            "symbol": "_ZN8dActor_c9Virtual50Ev",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x201014c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 92,
+            "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010148",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 96,
+            "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010144",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 100,
+            "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010140",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 104,
+            "symbol": "_ZN8dActor_c8OnKickedERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x201013c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 108,
+            "symbol": "_ZN8dActor_c8OnPushedERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010138",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 112,
+            "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010134",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 116,
+            "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010130",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 120,
+            "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x201012c",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 124,
+            "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x2010124",
+            "address_point_bias": 0
+          },
+          {
+            "offset": 128,
+            "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+            "addend": 0,
+            "target_module": "arm9",
+            "target_address": "0x20100dc",
+            "address_point_bias": 0
+          }
+        ],
+        "retail_exact": true
+      }
+    ],
+    "new_owned_bytes": 188,
+    "object_bytes": 185,
+    "alignment_bytes": 3,
+    "data_relocations": 36,
+    "native_initializer": {
+      "size": 84,
+      "kind": "STT_FUNC",
+      "binding": "STB_LOCAL",
+      "section": ".init",
+      "section_type": "SHT_PROGBITS",
+      "alignment": 4,
+      "payload": "00402de904d04de22ce09fe52c009fe52cc09fe52c309fe52c109fe52c209fe500e080e504c080e5083080e5000000eb04d08de20040bde81eff2fe12ba52700000000000020df00bb2626000000000000000000",
+      "relocations": [
+        [
+          44,
+          1,
+          "__register_global_object",
+          -8
+        ],
+        [
+          64,
+          2,
+          "data_ov027_02113d10",
+          0
+        ],
+        [
+          76,
+          2,
+          "_ZN7Vector3D1Ev",
+          0
+        ],
+        [
+          80,
+          2,
+          "@818",
+          0
+        ]
+      ]
+    },
+    "unknown_tail": {
+      "start": "0x02113bcc",
+      "end": "0x02113be0",
+      "claimed": false
+    },
+    "production_claim": false
+  },
+  "source_findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-01",
+      "kind": "correctness",
+      "location": "Original fifteen direct native D1 declaration sites",
+      "original_legacy_kind": "verification_dependency",
+      "reason": "All fifteen direct sites retain one receiver and pointer result; exact raw source matches the reviewed packet and all 1162 affected complete object pairs match.",
+      "summary": "The original missing-receiver dependency is corrected in the actual candidate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-02",
+      "kind": "correctness",
+      "location": "tools/check_decl_agreement.py native receiver compatibility",
+      "original_legacy_kind": "prior_proposal_objection",
+      "reason": "The reviewed checker is already on base and unchanged in this candidate; opaque storage compatibility remains bounded without asserting a false concrete receiver type.",
+      "summary": "The rejected concrete receiver-type override remains absent."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-03",
+      "kind": "provenance",
+      "location": "Historical native-destructor scratch replay encoding",
+      "original_legacy_kind": "review_harness",
+      "reason": "All source/checker bindings use exact Git bytes and explicit UTF-8 decoding; the historical failure is retained as harness evidence, not a candidate defect.",
+      "summary": "The prior BOM/default-decoding harness failure remains resolved."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-01",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp block-local registrar sites",
+      "reason": "Both declarations and calls retain pointer-valued object/destructor arguments and the existing registration-node pointer.",
+      "summary": "Both previously omitted registrar sites are corrected."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-02",
+      "kind": "correctness",
+      "location": "Complete lifecycle-family source census and declaration ledger",
+      "reason": "The checker is already merged. This candidate repairs the actual contracts and removes exactly 340 newly banked healed keys, preserving unrelated keys and the twelve Vector address-only rows.",
+      "summary": "The scoped checker dependencies are repaired in source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-03",
+      "kind": "correctness",
+      "location": "Clipper C1/D1 entry views and static registration boundary",
+      "reason": "Typed pointer results and one receiver remain intact; the registration boundary carries the callback address without inventing a callable function prototype.",
+      "summary": "Clipper signatures and opaque callback transport remain truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-04",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp Vector destructor imports",
+      "reason": "All five are present in the independent raw census; all 22 original parser-omitted declarations remain accounted for without broadening the checker into block-local parsing.",
+      "summary": "The five omitted daPly_c Vector imports are covered."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-SHADOW-01",
+      "kind": "correctness",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
+      "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-01",
+      "kind": "correctness",
+      "location": "Direct non-deleting destructor declarations in the reviewed source set",
+      "reason": "The independent raw declaration review accounts for all fifteen original D1 sites in this exact source commit.",
+      "summary": "Direct destructor receiver/result contracts are truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-02",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp and static-destructor registration callers",
+      "reason": "The actual candidate preserves repaired pointer/pointer/node contracts, including both block-local daPly_c declarations and calls.",
+      "summary": "Registration carries object and callback addresses as pointers."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-03",
+      "kind": "correctness",
+      "location": "Constructor imports and array callback boundaries",
+      "reason": "The exact candidate contains 392 truthful constructor/Vector imports; repaired array counts/strides and callback conversions retain their measured ABI behavior. Native supersessions preserve current method batches.",
+      "summary": "Adjacent lifecycle declarations and selected runtime interfaces are reconciled."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-04",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
+      "summary": "Source completion and ABI comments are accurate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "STALE-ARRAY-RUNTIME-TEST",
+      "kind": "correctness",
+      "location": "tools/test_check_decl_agreement.py historical runtime fixtures",
+      "reason": "The already merged checker/tests retain isolated historical bad and corrected fixtures. The exact 40f4 successor ran all 226 tests with zero failures or skips.",
+      "summary": "The stale live-source assertion is replaced by honest isolated controls."
+    },
+    {
+      "id": "SNMBTH-ABI-001",
+      "location": "src/game/actors/d_a_snm_bth.cpp imported Particle, Sound, dCcPos and daPly_c contracts",
+      "summary": "Existing raw ABI declarations remain partial.",
+      "reason": "Fix12<int> by-value compiler constraints and existing raw callback views are unchanged; no shared header agreement is asserted.",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
+    },
+    {
+      "id": "SNMBTH-PARTICLE-001",
+      "location": "include/daSnmBth_c.h SnowmanBreathParticle",
+      "summary": "The particle type name and original declaration grouping remain reconstructed.",
+      "reason": "Fifty 0x60-byte members and their consumers establish current layout, but no retail member type string proves the coined name.",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
+    },
+    {
+      "id": "SNMBTH-MATRIX-001",
+      "location": "mInvModelMat and MatrixWords copies",
+      "summary": "Flat matrix storage and whole-matrix casts remain.",
+      "reason": "The existing source records that a Matrix4x3 member changes destructor emission order; this data continuation preserves all old definitions.",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
+    },
+    {
+      "id": "SNMBTH-RANGE-001",
+      "location": "daSnmBth_c::IsPlayerInRange",
+      "summary": "The measured positive conjunction is retained.",
+      "reason": "Existing source records that the negated disjunction adds four bytes. This continuation does not reopen that compiler floor.",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
+    },
+    {
+      "id": "SNMBTH-BOUNDARY-001",
+      "location": "ov027 data 0x02113bcc..0x02113be0 and source grouping",
+      "summary": "The following 20 bytes and historical TU boundary remain unknown.",
+      "reason": "Native objects establish the 188-byte current contribution. The new address-only boundary label is not a recovered identifier or source allocation.",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
+    },
+    {
+      "id": "SNMBTH-INIT-REVIEW-001",
+      "location": "native-inits-three1015-review-snm",
+      "summary": "Historical initializer source review is still pending.",
+      "reason": "PR3887 merged the native initializer; the old cancelled batch was a workflow handoff, not acceptance. This current TU requires fresh independent review without closing the historical task.",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064",
+      "owner": "Next independently claimed Snowman Breath reconstruction producer on issue 4064."
+    },
+    {
+      "id": "SNMBTH-PROSPECTIVE-BASE-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "PR target refs/heads/tools/linker-align1017 and final composition evidence",
+      "summary": "Prospective publication base advanced from1b981 to37112dfd with substantive source/tool changes.",
+      "reason": "The successor merges pinned37112dfd without changing Snowman source. Both fresh raw objects retain the prior hashes; final-configuration control, all five section ranges/41relocations, native rombuild five-provider proof/full vtable/init/ctor/aliases and106modules/fullROM all pass. Exact successor independent review remains the next stage; old400/base1b evidence is preserved separately.",
+      "owner": "codex-snmbth-native1017",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4064"
+    }
+  ],
+  "inherited_findings_preserved_from_live_queue": "a4e6da1820ae8b8da392a46652bb21337707997b",
+  "historical_initializer": {
+    "commit": "388ef26b456bb3d2540cb37d77b2ae8072d34811",
+    "pr": 3887,
+    "review_task": "native-inits-three1015-review-snm",
+    "review_status": "pending; not adopted as prior acceptance"
+  },
+  "limitations": [
+    "Current owned ranges do not establish the original source-file boundary.",
+    "Twenty trailing initialized bytes and four prior BSS tail bytes remain outside source ownership.",
+    "Profile/type interface names are reconstructed; only the daSnmBth_c RTTI string is retail evidence.",
+    "Nine pre-existing strict-symbol errors remain in the stock control.",
+    "Independent review and private CI remain pending."
+  ],
+  "input_files": [
+    {
+      "path": "src/game/actors/d_a_snm_bth.cpp",
+      "sha256": "c16487dfeea1368d5244ec77d05055987b334457a4c04965d9447070b322672d"
+    },
+    {
+      "path": "include/daSnmBth_c.h",
+      "sha256": "3bd164ea6e9b4af1b23b6549dac2726a1887f84764b1197b97002af37108c119"
+    },
+    {
+      "path": "config/tu_manifest.d/ov027/SnowmanBreathParticle+daSnmBth_c.json",
+      "sha256": "e4f297a85fa8f8eed90ae0f2c51c0f451aef38a707be49883f21cdd416318fb8"
+    },
+    {
+      "path": "config/arm9/overlays/ov027/symbols.txt",
+      "sha256": "69fc90b33e9cf2fa38e8a185115a75bc504bc63244be61f2cc415493c28b5e1d"
+    },
+    {
+      "path": "config/arm9/overlays/ov027/delinks.txt",
+      "sha256": "b0ac0a4c8e87b4c0e3c0ba03f1bb061e1de1fae2636960e695ac4c9424b58b78"
+    }
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x021120c4",
+      "end": "0x02112b14"
+    },
+    {
+      "name": ".init",
+      "start": "0x02112f70",
+      "end": "0x02112fc4"
+    },
+    {
+      "name": ".ctor",
+      "start": "0x02112fd0",
+      "end": "0x02112fd4"
+    },
+    {
+      "name": ".data",
+      "start": "0x02113b10",
+      "end": "0x02113bcc"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02113d04",
+      "end": "0x02113d1c"
+    }
+  ],
+  "validation": {
+    "stock_control": "link-verified",
+    "candidate": "scratch-data-verified",
+    "owned_sections": [
+      {
+        "section": ".init",
+        "start": "0x02112f70",
+        "end": "0x02112fc4",
+        "emittedBytes": 84,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 4
+      },
+      {
+        "section": ".ctor",
+        "start": "0x02112fd0",
+        "end": "0x02112fd4",
+        "emittedBytes": 4,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 1
+      },
+      {
+        "section": ".data",
+        "start": "0x02113b10",
+        "end": "0x02113bcc",
+        "emittedBytes": 188,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 36
+      },
+      {
+        "section": ".bss",
+        "start": "0x02113d04",
+        "end": "0x02113d1c",
+        "emittedBytes": 24,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 0
+      }
+    ],
+    "object_audit": {
+      "counts": {
+        "LICENSED": 25
+      },
+      "orderOk": true,
+      "nonLicensed": [],
+      "unlicensedSections": []
+    },
+    "licensed_nontext_relocations": 41,
+    "production_status": "passed",
+    "modules_exact": 106,
+    "full_rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "requested_provider_objects": 5,
+    "full_vtable_initializer_ctor_and_alias_proof": {
+      "result": "pass",
+      "aliases": [
+        {
+          "name": "data_ov027_02113b7c",
+          "address": "0x2113b7c"
+        },
+        {
+          "name": "data_ov027_02113b80",
+          "address": "0x2113b80"
+        },
+        {
+          "name": "data_ov027_02113b90",
+          "address": "0x2113b90"
+        }
+      ],
+      "unclaimed_tail_map": [
+        "02113BCC 00000020 .data   data_ov016_02113bcc\t(_dsd_gap@ov016_1.o)",
+        "02113BCC 00000014 .data   data_ov027_02113bcc\t(_dsd_gap@ov027_3.o)",
+        "02113BCC 00000000 .data   .data\t(_dsd_gap@ov027_3.o)"
+      ],
+      "final_elf_sha256": "9e1b8bb7147fc8bdc45afaf767069449806aac213ae06876593832472dd4d16c",
+      "checks": [
+        {
+          "name": "new data",
+          "address": "0x2113b10",
+          "size": 188,
+          "retail_exact": true
+        },
+        {
+          "name": "full vtable",
+          "address": "0x2113b48",
+          "size": 132,
+          "retail_exact": true
+        },
+        {
+          "name": "native initializer",
+          "address": "0x2112f70",
+          "size": 84,
+          "retail_exact": true
+        },
+        {
+          "name": "constructor pointer",
+          "address": "0x2112fd0",
+          "size": 4,
+          "retail_exact": true
+        },
+        {
+          "name": "unclaimed tail",
+          "address": "0x2113bcc",
+          "size": 20,
+          "retail_exact": true
+        }
+      ],
+      "providers": {
+        "full vtable": [
+          "02113B50 0000007C .data   virtual table for daSnmBth_c\t(d_a_snm_bth.o)"
+        ],
+        "native initializer": [
+          "02112F70 00000000 .init   $a\t(d_a_snm_bth.o)",
+          "02112F70 00000054 .init   __sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+        ],
+        "registration node": [
+          "02113D04 0000000C .bss    @930\t(d_a_snm_bth.o)"
+        ],
+        "constructor pointer": [
+          "02112FD0 00000004 .ctor   .p__sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+        ]
+      },
+      "new_data_object_bytes": 185,
+      "natural_linker_alignment_bytes": 3
+    },
+    "baseline_symbol_errors": 9,
+    "new_symbol_errors": 0,
+    "focused_tool_tests": 62
+  },
+  "private_artifact_sha256": {
+    "build/snmbth-native-proof.json": "8044fbe290bffc4a7132ee390c17136283b0e342aae2f4ccb223e80e696214bd",
+    "build/snmbth-compose-gates.json": "b76c730c199ec2e9f990d2eb92fd367d7efc84d27f159dba1bae3870d23938cd",
+    "build/snmbth-compose-tools.log": "ee68eea5a2fd3c8b57d76c77d76f907c1cca1be8824c852f84b6ae0870447247",
+    "build/snmbth-compose-baseline.log": "9591ff5bc29f1ff4a9cded5d6657a2fe30e2f4f4af931cafa3c73f215107f76a",
+    "build/snmbth-compose-scratch.log": "89ef45ff0d61aa6d2ca8aa21df695304c26efd6af78f35f8d6badbb6491d4024",
+    "build/snmbth-compose-normal.log": "1d0f8e173c237290a459f919d3a5af6e25bd2d71e5ef52d4ad4bc8ecb7a14c17",
+    "build/snmbth-compose-production.json": "4e1ea0ae285bf8d4ca85b21d72a8aad97258cb29ffda754ff933d194e7e05d07",
+    "build/snmbth-production-final-ownership.json": "498dc678ea0e8ac23ca2ad797fd7deba7fcf11bb710d7cecb5ce18c703199588",
+    "build/run-snmbth-composition-gates.py": "796b500f8999ad35b8f4400ed05ab403195d0f52ae386fd03738281edce32a25",
+    "build/prove-snmbth-final-ownership.py": "04aaa78be04bc2348951055571887ff87bce7bebf84841066a6a0c11dedc2d54",
+    "build/verify-snmbth-native.py": "01a88f885d403a042e0a763712eff5e27c77f3abf5ced97e557aa4ebac7b3ebc"
+  },
+  "provider_interface_limit": "Native rombuild --data-provenance-requests binds five data/BSS objects. Full vtable, initializer, ctor pointer and aliases retain separate map/module-byte proof; unsupported ctor requests were a historical wrapper diagnostic only.",
+  "optional_romdata_diagnostic": {
+    "verified": 975,
+    "partial": 1559,
+    "differs": 1,
+    "unnamed": 15,
+    "verifiedBytes": 49144,
+    "totalRecords": 5298,
+    "differingSymbols": [
+      {
+        "module": "arm9",
+        "symbol": "_ZTV10dCcAcPos_c",
+        "addr": 34137860,
+        "bytes": 16
+      }
+    ]
+  },
+  "historical_producer_commit": "400abf63a9a871f3fce5f1b62a4524b2c8a43f92",
+  "historical_producer_base": "1b98141e598440a0432317b58678f3c5c088d558",
+  "historical_validation": {
+    "stock_control": "link-verified",
+    "candidate": "scratch-data-verified",
+    "licensed_nontext_relocations": 41,
+    "owned_sections": [
+      {
+        "section": ".init",
+        "start": "0x02112f70",
+        "end": "0x02112fc4",
+        "emittedBytes": 84,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 4
+      },
+      {
+        "section": ".ctor",
+        "start": "0x02112fd0",
+        "end": "0x02112fd4",
+        "emittedBytes": 4,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 1
+      },
+      {
+        "section": ".data",
+        "start": "0x02113b10",
+        "end": "0x02113bcc",
+        "emittedBytes": 188,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 36
+      },
+      {
+        "section": ".bss",
+        "start": "0x02113d04",
+        "end": "0x02113d1c",
+        "emittedBytes": 24,
+        "sizeOk": true,
+        "bytesOk": true,
+        "differingWords": 0,
+        "relocCount": 0
+      }
+    ],
+    "object_audit": {
+      "counts": {
+        "LICENSED": 25
+      },
+      "orderOk": true,
+      "nonLicensed": [],
+      "unlicensedSections": []
+    },
+    "production_status": "passed",
+    "modules_exact": 106,
+    "full_rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "requested_provider_objects": 5,
+    "full_vtable_initializer_ctor_and_alias_proof": {
+      "result": "pass",
+      "aliases": [
+        {
+          "name": "data_ov027_02113b7c",
+          "address": "0x2113b7c"
+        },
+        {
+          "name": "data_ov027_02113b80",
+          "address": "0x2113b80"
+        },
+        {
+          "name": "data_ov027_02113b90",
+          "address": "0x2113b90"
+        }
+      ],
+      "unclaimed_tail_map": [
+        "02113BCC 00000020 .data   data_ov016_02113bcc\t(_dsd_gap@ov016_1.o)",
+        "02113BCC 00000014 .data   data_ov027_02113bcc\t(_dsd_gap@ov027_3.o)",
+        "02113BCC 00000000 .data   .data\t(_dsd_gap@ov027_3.o)"
+      ],
+      "final_elf_sha256": "1a6e8b4fbbe1390381d1c2486610b6842effa3f38b548eb2332c2edce53f7b7b",
+      "checks": [
+        {
+          "name": "new data",
+          "address": "0x2113b10",
+          "size": 188,
+          "retail_exact": true
+        },
+        {
+          "name": "full vtable",
+          "address": "0x2113b48",
+          "size": 132,
+          "retail_exact": true
+        },
+        {
+          "name": "native initializer",
+          "address": "0x2112f70",
+          "size": 84,
+          "retail_exact": true
+        },
+        {
+          "name": "constructor pointer",
+          "address": "0x2112fd0",
+          "size": 4,
+          "retail_exact": true
+        },
+        {
+          "name": "unclaimed tail",
+          "address": "0x2113bcc",
+          "size": 20,
+          "retail_exact": true
+        }
+      ],
+      "providers": {
+        "full vtable": [
+          "02113B50 0000007C .data   virtual table for daSnmBth_c\t(d_a_snm_bth.o)"
+        ],
+        "native initializer": [
+          "02112F70 00000000 .init   $a\t(d_a_snm_bth.o)",
+          "02112F70 00000054 .init   __sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+        ],
+        "registration node": [
+          "02113D04 0000000C .bss    @930\t(d_a_snm_bth.o)"
+        ],
+        "constructor pointer": [
+          "02112FD0 00000004 .ctor   .p__sinit_d_a_snm_bth.cpp\t(d_a_snm_bth.o)"
+        ]
+      },
+      "new_data_object_bytes": 185,
+      "natural_linker_alignment_bytes": 3
+    },
+    "strict": {
+      "verified": 17,
+      "blind_initializer": 1,
+      "blocking": 0
+    },
+    "standalone": {
+      "methods_matched": 17,
+      "unlicensed_initializer": 1,
+      "exact_base_control_same": true
+    },
+    "baseline_symbol_errors": 9,
+    "new_symbol_errors": 0
+  },
+  "historical_artifact_sha256": {
+    "build/snmbth-native-proof.json": "10879085af1fc8e65f91f0f6747fab786ef2719824008532088e3ca902fa0e90",
+    "build/snmbth-baseline.log": "6a0edbb877a82278626adec73261cba7ca02614f77af6b866baa5638795be6e5",
+    "build/snmbth-baseline-final.log": "5fafeb7a6f1444bf616bb086e5fbf48b1e2f1906b725596d7559d47701ad1d46",
+    "build/snmbth-scratch-final.log": "c2d48f407ccce07b0f0f9d046793939979c779b45019e38f152365176bb7a973",
+    "build/snmbth-standalone.log": "acd64c191b02229140600ee542f8f3f1196bef78fc9564ef8d0e3d13cfa881c4",
+    "build/snmbth-base-standalone.log": "d916ebfda25df2308a7d26caa4151dd180e4d0635818ff93716b60d258889348",
+    "build/snmbth-production.json": "518dc9242161e70c8417e16d40b05f7c76642b1aa751b00a32c47bac91543d29",
+    "build/snmbth-data-provenance.json": "88e7be5b30c1706dad95c471e4c2385591d4699f34c6118e89f07b6f48d7dc1d",
+    "build/snmbth-production-final-ownership.json": "423956c72822b18a94262e94311bd9493ccd49342bf59f52d67c541039e7477d",
+    "build/snmbth-provider-ctor-interface-refusal.log": "786633e7fc76b08713384f21e9d2e36ece31407cae9895c585609980e4d6d658",
+    "build/snmbth-style.log": "ef17e7345702c3f6ccb9325488eb91dd0a8b1e3358dc468bdc0d23aeacb56d4f",
+    "build/snmbth-final-decl.log": "0f1fe0abf4327486c417f9926f8ed9feb12e96b3681107a4600496f0289192b3",
+    "build/snmbth-port.log": "f9899ea366a208907cb7c9aea9da63f28b71795bc0d711739d44b5aef9439ce6",
+    "build/snmbth-renames.log": "d58828689589f3eb1dad9b5daa189f1559518df47c3c41e9350173afeaa4baa6",
+    "build/snmbth-deadrefs.log": "e57bd2eb196c4f57ba9a09eb7a5ba9077c51d8fcdaf16d4356f8fd4de66edff2",
+    "build/snmbth-strict.log": "cc708ec7d62ab48bfd8ab0b94da9811286b85f19aab147879d9396f3686ad54a",
+    "build/snmbth-conflicts.log": "9dc41afd798cb2e6ff0b13ea4ed478cb51cd5622656cd8f7aceae4ced9eaf1ce",
+    "build/snmbth-unrelated-restoration.json": "01c64adc7353340506d833754b509a88488947866fe966e6a8f17b571e47fc16",
+    "build/run-snmbth-provenance.py": "ca06b4dd0499ef5f0dc7e38bd962b0c299b96e0ddb36fe91c3f3bd653f628b98",
+    "build/prove-snmbth-final-ownership.py": "04aaa78be04bc2348951055571887ff87bce7bebf84841066a6a0c11dedc2d54",
+    "build/verify-snmbth-native.py": "1dce3b59f014370ce4968a085ce9dbfb9b7f5838b638964593ce0a79a68c4078"
+  },
+  "historical_artifact_worktree": "C:/tmp/sm64ds-snmbth-native1017"
+}

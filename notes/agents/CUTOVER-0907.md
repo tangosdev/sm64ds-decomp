@@ -75,7 +75,7 @@ because `main` moved. A second pass compared **the class's own files** — its a
 source, its `tu_manifest.d` entry, its header — and read 14 landed, 8 differing, and
 39 adding class files `main` does not have.
 
-`dScMgTeresa_c`, `Goomboss` and `Player` all read as unbanked under the loose test
+`dScMgTeresa_c`, `Goomboss` and `daPly_c` all read as unbanked under the loose test
 and are byte-identical to `main` under the strict one. **Diff the class files, not
 the aggregates.** The aggregates are the integration lane's problem.
 
@@ -175,10 +175,10 @@ against a measured D1/D0 address justification. Wave 25 re-declares the cap
 destructor out of line, and wave 29 does the same to `daDgr_c` while also dropping
 `main`'s richer Wiggler field decode.
 
-**Corrected prose, and one corrected declaration.** `cpp/Eyerok-tu-build` would
+**Corrected prose, and one corrected declaration.** `cpp/daIwante_c-tu-build` would
 restore a `0x4b0 -> 0x4ac` size claim that `main` re-measured and explicitly
 retracted; `main`'s comment now records the size as UNCHANGED at `0x4b0` and says so
-in as many words. `cpp/Player-tu-build` would drop a `char*` local and the codegen
+in as many words. `cpp/daPly_c-tu-build` would drop a `char*` local and the codegen
 comment explaining why the int-typed parameter costs a literal-pool load instead of
 a folded offset. Sharpest of the three is `cpp/dScMgSound_c-tu-build`: `main`
 corrected one shared forward declaration from a K&R `extern int f()` to
@@ -226,8 +226,6 @@ verify, then delete — in that order, and never the last two together.
   an auto-generated `daKpa3Bg_c` header. The branch is also *behind*: it would
   rename six method addresses to `daKpa3Bg_c::*` that `main` has since settled as
   `daKirai_c::*`. Re-derive the `daKpa3Bg_c` half on top of `main`; do not restack.
-- **`port-linux-fwd-sweep`** — unchanged by this re-measurement and still the only
-  Linux host lane. See the port-lane paragraph below for what is on it.
 
 ## Two commits were reachable from nothing
 
@@ -243,7 +241,7 @@ the `profile-lifecycle-crosswalk` docs branch (1). The fourth, `constitution-lan
 would have destroyed them. Its local tip went to
 `rescue/constitution-lane-local-9b129018` instead.
 
-One match had landed without its credit. [func_ov006_0212a764](../../src/actors/dScMgFlower_c.cpp)(ROM Ordinal 4 used for `dScMgFlower_c.cpp`, see [dScMgFlower_c.json](../../config/tu_manifest.d/ov006/dScMgFlower_c.json)) is on `main` and the
+One match had landed without its credit. [func_ov006_0212a764](../../src/minigames/d_s_mg_flower.cpp)(ROM Ordinal 4 used for `d_s_mg_flower.cpp`, see [dScMgFlower_c.json](../../config/tu_manifest.d/ov006/dScMgFlower_c.json)) is on `main` and the
 delinks route to it, but the winning attempt and its provenance row were sitting
 uncommitted in a working tree. Recovered in #2408, which was then closed as a
 duplicate of #2399 — the credit is banked either way.
@@ -274,21 +272,6 @@ of an inline-destructor census, now 17 classes rather than the 43 first recorded
 stays on the do-not-delete list. Two earlier entries are settled and no longer needed:
 `main` has `~dPathLiftActor_c(){}`, and `WDW_Water` promoted without the inline form.
 
-**The port lane is the one with real unbanked work, and one branch in it is
-irreplaceable.** `port-linux-fwd-sweep` is contained in no other ref and is the only
-Linux/GCC/SDL2 host lane: 20 files exist nowhere else, among them a Linux
-host-platform HAL source, an MSVC-compatibility header, a 155-entry `--defsym`
-alias list and twelve WSL harness scripts. The modern `l3` chain
-is Windows-only. 25 other port branches are strict git ancestors of a surviving tip
-and are safe to retire. Two premises this file inherited were also wrong: the `l1`,
-`l2`, `l3` names are a DAG rather than a line, and the older `port-*` branches conflict
-at 19-37 markers, not the 100-226 first reported — that larger figure belongs to
-`port-0.2.7-hotfix` and the deep chain. The `l3-recon-c` port branch merges today's `main`
-with zero conflicts and is the natural lane trunk. One operational note for whoever
-takes the lane next: the port stack needed a restack at **every** step of the merge
-train, because squash-merging a base detaches the branch stacked above it. Budget for
-that; it will recur on any stacked lane.
-
 **#2392 has landed, so #2360's dependency is cleared.** The dependency was real and
 confirmed from the validator's own message and `tools/validate_merge.py:665-667`:
 #2360 splits a symbol, which changes the coverage denominator, and #2392 is the
@@ -300,7 +283,7 @@ still open on its own merits.
 Everything the approved train carried is on `main`, in this order: #2392
 (`fbd2b64e2`), #2425 (`abda09fdd`), #2372 (`81dd44ac8`), #2399 (`2c321f3e1`), #2373
 (`13853dedb`) and #2380 (`c48a1c027`, which is `main`'s tip as this was written).
-#2408 was closed as a duplicate of #2399 — the [func_ov006_0212a764](../../src/actors/dScMgFlower_c.cpp) attribution it
+#2408 was closed as a duplicate of #2399 — the [func_ov006_0212a764](../../src/minigames/d_s_mg_flower.cpp) attribution it
 carried is banked either way. Treat any sentence above about these PRs as history,
 not as a plan.
 

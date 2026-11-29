@@ -6,7 +6,7 @@
  * SIZE AND BASE come from the factory. daObjCloset_c_classInit (0x02111688)
  * allocates fBase_c::operator new(0x21c), calls _ZN8dActor_cC2Ev on it and then
  * stores _ZTV13daObjCloset_c -- so the object is 0x21c bytes and the base is
- * dActor_c (0xd0). Spawn also runs __cxa_vec_ctor over `this + 0xd4` as
+ * dActor_c (0xd4). Spawn also runs __cxa_vec_ctor over `this + 0xd4` as
  * 5 x 0x40 with _ZN10dCcAcPos_cC1Ev / _ZN10dCcAcPos_cD1Ev, which is the
  * array-construct helper; ~daObjCloset_c runs the matching
  * __cxa_vec_cleanup(this + 0xd4, 5, 0x40, _ZN10dCcAcPos_cD1Ev). D1 and not D2, so
@@ -27,9 +27,8 @@
  * so neither is redeclared here -- declaring them would invent overrides the
  * ROM does not have.
  *
- * LAYOUT. dActor_c ends at 0xd0 and the collider array starts at 0xd4, so four
- * bytes at 0xd0 are unaccounted for by anything that reads them; they stay a
- * pad. 0xd4 + 5*0x40 = 0x214, and Behavior reaches exactly three things past
+ * LAYOUT. dActor_c ends at 0xd4, where the collider array starts.
+ * 0xd4 + 5*0x40 = 0x214, and Behavior reaches exactly three things past
  * that: a word at 0x214, a byte at 0x218 and a halfword at 0x21a, which fills
  * the object to its 0x21c.
  *
@@ -48,7 +47,7 @@
  * SM64DS RTTI names the implementation daObjCloset_c. The reconstructed factory
  * daObjCloset_c_classInit (0x02111688, historical alias RecRoomCupboard_Spawn)
  * installs this class's cartridge vtable and lives in
- * src/actors/daObjCloset_c.cpp alongside the rest of the class; the
+ * src/game/actors/d_a_obj_closet.cpp alongside the rest of the class; the
  * reconstructed profile global g_profile_PL_CLOSET (historical alias
  * RecRoomCupboard_SpawnInfo) is its registry descriptor.
  */
@@ -59,38 +58,34 @@
 #include "dCcAcPos_c.h"
 
 struct daObjCloset_c : dActor_c {
-    u8  pad_0d0[0x4];
     /* Five attached cylinders, laid out left to right in front of the cupboard:
        Behavior places mColliders[j] at 100 * (2 - j) units along the actor's
        facing normal, so they span two units either side of it. Named by the
        _ZN10dCcAcPos_cC1Ev / _ZN10dCcAcPos_cD1Ev pair the factory and the
        destructor run over the array -- relocations the ROM build checks. */
-    dCcAcPos_c mColliders[5];  /* 0x0d4 */
-    /* The Player currently being talked to, or null. Behavior only ever fills
+    dCcAcPos_c mColliders[5]; /* 0x0d4 */
+    /* The daPly_c currently being talked to, or null. Behavior only ever fills
        it from dActor_c::FindWithID(mColliders[i].otherOwner) after checking that
-       actor's actorID is 0xbf, and only when Player::StartTalk accepts; it
+       actor's actorID is 0xbf, and only when daPly_c::StartTalk accepts; it
        clears it again when the talk ends. */
-    Player *mTalkingPlayer;    /* 0x214 */
+    daPly_c *mTalkingPlayer; /* 0x214 */
     /* Latch so the "menu" / "saving" jingle plays once per talk rather than
        once per frame: set the frame func_02012790 is called, cleared with
        mTalkingPlayer. */
-    u8  mSoundStarted;         /* 0x218 */
-    u8  pad_219[0x1];
+    u8 mSoundStarted; /* 0x218 */
+    u8 pad_219[0x1];
     /* Seeded 0xb09 when the talk starts and re-checked before every branch of
        the talk state machine, so a message put up by something else does not
        drive this actor's menu. */
-    u16 mMessageID;            /* 0x21a */
+    u16 mMessageID; /* 0x21a */
 
     /* --- vtable. Only the slots the ROM table actually overrides. --- */
-    virtual ~daObjCloset_c();        /* slots 16 (D1), 17 (D0) */
-    virtual s32 InitResources();       /* slot  0 */
-    virtual s32 CleanupResources();    /* slot  3 */
-    virtual s32 Behavior();            /* slot  6 */
+    virtual ~daObjCloset_c();       /* slots 16 (D1), 17 (D0) */
+    virtual s32 InitResources();    /* slot  0 */
+    virtual s32 CleanupResources(); /* slot  3 */
+    virtual s32 Behavior();         /* slot  6 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjCloset_c_size_must_be_0x21c[sizeof(daObjCloset_c) == 0x21c ? 1 : -1];
-#endif
 
 #endif

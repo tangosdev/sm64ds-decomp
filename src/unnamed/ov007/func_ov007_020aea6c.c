@@ -1,20 +1,26 @@
-extern char* func_ov007_020c3df4(int a, int b);
-extern int func_ov007_020c9388(int a);
-extern void func_ov007_020ae810(char* c);
-char* func_ov007_020aea6c(short a, void* b, void* c)
-{
-    char* o = func_ov007_020c3df4(0, 0x2c);
-    *(int*)(o+4) = func_ov007_020c9388(1);
-    *(short*)(o+0) = a;
-    *(short*)(o+2) = 0;
-    *(void**)(o+0x24) = b;
-    *(void**)(o+0x28) = c;
-    *(int*)(o+0xc) = 0;
-    *(int*)(o+8) = *(int*)(o+0xc);
-    *(int*)(o+0x20) = 1;
-    *(int*)(o+0x10) = 0x1000;
-    *(int*)(o+0x14) = 0x1000;
-    *(int*)(o+0x18) = 0;
-    func_ov007_020ae810(o);
-    return o;
+#include "types.h"
+#include "Ov007MenuState.h"
+#include "Ov007Item.h"
+#include "Ov007MenuMem.h"
+extern void *func_ov007_020c9388(int initialState);
+extern void func_ov007_020ae810(Ov007Item *item);
+
+/* Allocates an item: its id, layout row and hit box; position 0, fade and
+ * slideOut at 0x1000, visible; then seeds its position from the
+ * layout's home (func_ov007_020ae810). */
+Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
+    Ov007Item *item = func_ov007_020c3df4(0, sizeof(Ov007Item));
+    item->state = func_ov007_020c9388(1);
+    item->id = id;
+    item->half02 = 0;
+    item->layout = layout;
+    item->hitBox = hitBox;
+    item->posY = 0;
+    item->posX = item->posY;
+    item->visible = 1;
+    item->fade = 0x1000;
+    item->slideOut = 0x1000;
+    item->wiggleTimer = 0;
+    func_ov007_020ae810(item);
+    return item;
 }

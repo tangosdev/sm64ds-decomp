@@ -24,8 +24,7 @@ import rombuild as RB      # noqa: E402
 
 # The tools that rewrite a source file and keep the rewrite when a check passes. These
 # are the ones where "any version in the sweep" is a false green rather than a report.
-VERIFY_AND_KEEP = ["resolve_placeholders.py", "extern_c_wrap.py", "resolve_blind.py",
-                   "reconcile_names.py", "demember_calls.py"]
+VERIFY_AND_KEEP = ["resolve_placeholders.py", "resolve_blind.py", "demember_calls.py"]
 
 
 def _toolchain():
@@ -115,10 +114,11 @@ def test_flags_are_the_builds_flags():
     """`match.DEFAULT_FLAGS` is not the build's flag set -- it lacks `-Cpp_exceptions
     off`. Checking with different flags than the link compiles with can bless a version
     the build then breaks on, the same defect by another route."""
+    cpp = RB.CFLAGS.replace("-lang c99", "-lang c++")
     assert BP.flags_for("x.c", "int f(void);") == RB.CFLAGS
-    assert BP.flags_for("x.cpp", "//cpp\n") == RB.CFLAGS.replace("-lang c99", "-lang c++")
-    # The marker decides, not the extension -- because that is what rombuild does.
-    assert BP.flags_for("x.c", "//cpp\n") == RB.CFLAGS.replace("-lang c99", "-lang c++")
+    assert BP.flags_for("x.cpp", "int f(void);") == cpp
+    assert BP.flags_for("x.cpp", "//cpp\n") == cpp
+    assert BP.flags_for("x.c", "//cpp\n") == cpp
     assert "-Cpp_exceptions off" in BP.flags_for("x.c", "")
 
 
@@ -147,7 +147,7 @@ def test_bytes_matching_is_not_a_pass_when_a_relocation_points_elsewhere():
     in the folded trampoline-Mario TU."""
     if not _toolchain():
         return
-    rel = "src/actors/dMgTrmpln2Mario_c.cpp"
+    rel = "src/minigames/d_mg_trmpln2_mario.cpp"
     name, addr, size, label = "func_ov006_020cb030", 0x020cb030, 0x104, "ov006"
     ok, _ = BP.verify(REPO / rel, name, addr, size, label)
     assert ok, "precondition: this file's BYTES reproduce under the pinned compiler"
@@ -160,7 +160,7 @@ def test_bytes_matching_is_not_a_pass_when_a_relocation_points_elsewhere():
 def test_a_destination_check_that_could_not_run_is_not_a_pass():
     if not _toolchain():
         return
-    rel = "src/actors/dMgTrmpln2Mario_c.cpp"
+    rel = "src/minigames/d_mg_trmpln2_mario.cpp"
     args = ("func_ov006_020cb030", 0x020cb030, 0x104, "ov006")
     for strict in (_strict(None), _strict(exc=RuntimeError("index unavailable"))):
         ok, why = BP.verify(REPO / rel, *args, strict=strict)

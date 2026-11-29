@@ -3,16 +3,16 @@
  * sprite, OAM and graphics helpers that sit with it
  * (.text 0x020ad660..0x020b2c58, 125 functions).
  *
- * This is the whole ov004 linker unit, from dScMgBase_c::Virtual8C at the
+ * This is the whole ov004 linker unit, from dScMgBase_c::IsAltVariant at the
  * first byte of ov004's .text up to the constructor, which ends where
  * func_ov004_020b2c58 begins. It holds the eight scene overrides at
  * 0x020b04e8..0x020b0a38 plus 117 former one-function sources folded in
- * around them, among them the score-number drawer func_ov004_020b2220, the
+ * around them, among them the score-number drawer Mg_DrawNumberRotated, the
  * engine and background set-up slots 31 to 33, the destructor and the
- * constructor. Each former source keeps its own namespace block. Copies
- * that repeated decl_common.h or dScMgBase_c.h are gone; the local struct
- * views and extern declarations left disagree with a header or with each
- * other, and are separate work.
+ * constructor. Each former source keeps its own namespace block, except
+ * Mg_DrawLine, now a dScMgBase_c member. Copies that repeated decl_common.h
+ * or dScMgBase_c.h are gone; the local struct views and extern declarations
+ * left disagree with a header or with each other, and are separate work.
  *
  * Definitions are in ROM order, lowest address first, under
  * defer_codegen off. The one exception is the constructor and destructor
@@ -24,107 +24,766 @@
  * file emits both classes' vtables and RTTI.
  *
  * Still unnamed: the header's unk_ fields, and the bytes it leaves as
- * padding that this file reaches by offset (+0x68/+0x6c, +0xb0,
- * +0x2228/+0x4228, +0x4000, +0x4644, +0x4650), plus dScMgD3DBase_c's
- * +0x4664; the func_ov004 and data_ov004 helpers are unnamed in
- * symbols.txt.
+ * padding that this file reaches by offset (+0xb0); the func_ov004 and data_ov004
+ * helpers are unnamed in symbols.txt.
  */
 
 #include "dScMgBase_c.h"
+#include "MgMenuRow.h"
 #include "dWipe_c.h"
+#include "dFdBrightness_c.h"
 #include "decl_common.h"
+#include "MgBanner.h"
+#include "OamAttr.h"
+#include "Matrix2x2.h"
 #include "Sound.h"
 #include "types.h"
+#include "nitro/fx/fx_trig.h"
 #include "dEnemyBase_c.h"
 #include "PlayerInput.h"
+#include "nitro/os/cache.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gxcommon.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/gx/gx_load.h"
+#include "GX.h"
+#include "Memory.h"
+#include "math/Approach.h"
+#include "nitro/hw/registers.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/mi/memory.h"
+#include "dScMgD3DBase_c.h"
+#include "Vector2.h"
+#include "Vector2Math.h"
 
 #pragma defer_codegen off
 
-/* The 0x40 records at data_ov004_020bebe8 are 0x20 bytes each. func_ov004_020adf70
-   fills one: a Fix12 position, two optional vectors, a frame timer and a state.
-   State 0 (func_ov004_020adeb0 / func_ov004_020adcc8) adds mVecB into mVecA and
-   mVecA into mPos each frame; state 1 (func_ov004_020addcc /
-   func_ov004_020adc80) interpolates mPos between the two vectors as the timer
+/* The 0x40 records at sMgFxPool are 0x20 bytes each. Mg_InitFx
+   fills one: an fx32 position, two optional vectors, a frame timer and a state.
+   State 0 (UpdateDrift / DrawSparkle) adds mVecB into mVecA and
+   mVecA into mPos each frame; state 1 (UpdateFlyTo /
+   DrawFlyTo) interpolates mPos between the two vectors as the timer
    runs down. The class is not recovered, so the type stays a local view.
-   The three s32 pairs stay raw offsets: declaring them as s32 members makes
-   the struct 4-aligned, and the pool's .bss section goes from 2-byte to
-   4-byte alignment. */
-struct Ent {
-    char pad[0x1a];                     /* 0x00 mPos, 0x08 mVecA, 0x10 mVecB */
-    s16 mTimer;                         /* 0x1a -- counts down to 0; 0 = free */
-    s16 mDuration;                      /* 0x1c -- mTimer's starting value */
-    s16 mState;                         /* 0x1e -- index into both PMF tables */
-    Ent() {}
-    ~Ent() {}
-    void func_ov004_020adc80();
-    void func_ov004_020adcc8();
-    void func_ov004_020addcc();
-    void func_ov004_020adeb0();
+   The s32 members make the struct 4-aligned, so the pool's .bss section is
+   4-aligned where the old byte-pad view left it 2-aligned. The ROM cannot
+   tell the two apart: sMgFxPool sits at 0x020bebe8, right after the 0x40
+   bytes of sMgSparkleSprites, and every function and the link are
+   unchanged. */
+struct MgFx {
+    Vector2 mPos;  /* 0x00 */
+    Vector2 mVecA; /* 0x08 */
+    Vector2 mVecB; /* 0x10 */
+    u8 pad_18[2];
+    s16 mTimer;    /* 0x1a -- counts down to 0; 0 = free */
+    s16 mDuration; /* 0x1c -- mTimer's starting value */
+    s16 mState;    /* 0x1e -- index into both PMF tables */
+    MgFx() {}
+    ~MgFx() {}
+    void DrawFlyTo();
+    void DrawSparkle();
+    void UpdateFlyTo();
+    void UpdateDrift();
 };
 
-typedef void (Ent::*EntPMF)();
+typedef void (MgFx::*EntPMF)();
 
 extern "C" {
 /* Static minigame base state: the graphCallback_c registry instance, the
-   Ent record pool, and the two PMF state tables the dispatchers call
+   MgFx record pool, and the two PMF state tables the dispatchers call
    through. Declaration order is the ROM's __sinit order. */
-dScMgBase_c::graphCallback_c data_ov004_020beb74;
-Ent data_ov004_020bebe8[0x40];
-EntPMF data_ov004_020beb88[2] = { &Ent::func_ov004_020adeb0, &Ent::func_ov004_020addcc };
-EntPMF data_ov004_020beb98[2] = { &Ent::func_ov004_020adcc8, &Ent::func_ov004_020adc80 };
-int data_ov004_020beba8[16];
+void *sMgWorkBuffer;
+int sMgPaintWord;
+dScMgBase_c *gMgScene;
+int sMgTopScreenYOffset;
+int sMgSparkleSpritesGuard;
+dScMgBase_c::graphCallback_c sMgGraphCallback;
+MgFx sMgFxPool[0x40];
+EntPMF sMgFxUpdateTable[2] = {&MgFx::UpdateDrift, &MgFx::UpdateFlyTo};
+EntPMF sMgFxDrawTable[2] = {&MgFx::DrawSparkle, &MgFx::DrawFlyTo};
+OamAttr *sMgSparkleSprites[16];
+unsigned char sMgBannerGfxSlotUsed[4];
 }
 
-/* Local view of the stylus owner at data_0209f5bc, also used by
- * dScMiniGm_c. Only slot 5 is known: it says whether input is live. The
- * owner's real class is not recovered. */
-struct SceneVCall6 {
-    virtual int v0(); virtual int v1(); virtual int v2();
-    virtual int v3(); virtual int v4(); virtual int IsActive();
-};
-
-int ApproachLinear(int &value, int target, int step);
-int ApproachLinear2(short &value, short target, short step);
-namespace cstd { int fdiv(int num, int den); }
-
 extern "C" {
-extern void *data_ov004_020beb60;
-extern void **data_0209d4a8;
-int func_ov004_020b8ee0(char *p);
-void func_ov004_020aeb24(char *c);
-void func_ov004_020b321c(char *c);
-void func_ov004_020adf2c(char *c);
-extern SceneVCall6 *data_0209f5bc;
+extern void *sMgWorkBuffer;
+extern dGraph_c::callback_c *gGraphCallback;
+void Mg_UpdateFx(MgFx *c);
+extern dFdBrightness_c *gSceneFader; /* the installed screen fader */
 extern unsigned short data_020a0e5a[];
-extern int data_0208ee44;
-extern void func_ov004_020ad90c(void);
+extern int gFrameStep;
+extern void Mg_CommitRecords(void);
 extern void FreeGfxSlotsById(int arg);
-extern void func_0203cbc0(void *ptr);
-extern void func_02012e1c(void);
-void func_ov004_020ae330();
+void Mg_InitMusic();
 extern void Enable3dEngines(void);
-extern char data_0209b308[];
-extern dWipe_c data_0209f61c;
-extern unsigned char data_0209d460[];
-extern unsigned char data_0209d458[];
+extern MgEntry gMgMenuRow;
+extern unsigned char data_0209d460;
+extern unsigned char data_0209d458;
 
 /* The scene's five saved records: func_02013580(table, i) reads record i of
    save table `table`, func_02013568(table, i, v) writes it, and
-   func_ov004_020adc3c(scene) picks the table from byte 1 of param1. */
+   GetSaveTable() picks the table from byte 1 of param1. */
+
+/* One table of OAM sprite lists per language, indexed by
+   GetGameLanguage(); the helpers below hand its lists to the OAM
+   wrappers. */
+extern OamAttr *sMgTextSpritesEnglish[];
+extern OamAttr *sMgTextSpritesSpanish[];
+extern OamAttr *sMgTextSpritesFrench[];
+extern OamAttr *sMgTextSpritesGerman[];
+extern OamAttr *sMgTextSpritesItalian[];
+OamAttr **sMgSpriteTables[] = {
+    sMgTextSpritesEnglish, sMgTextSpritesSpanish, sMgTextSpritesFrench,
+    sMgTextSpritesGerman,  sMgTextSpritesItalian,
+};
+extern unsigned char gMgSaveDirty;
+extern void Mg_RankSessionBest(dScMgBase_c *scene);
+extern int Mg_GetTopRecord(void);
+extern int Mg_GetSessionBest(void);
+extern void Mg_SetSessionBest(int);
+extern void *LoadFile(int handle);
+extern void *func_020182bc(const char *path);
+extern int sMgSparkleSpritesGuard;
+/* Five one-entry OamAttr templates; attr3 = 0xffff ends each list.
+   DrawSparkle interleaves them into the 16-frame sMgSparkleSprites. */
+int sMgBannerButtonsArmed = 1;
+
+OamAttr data_ov004_020be9ec[] = {
+    {0x00f8, 0x41f8, 0xe293, 0xffff},
+};
+OamAttr data_ov004_020be9f4[] = {
+    {0x00f8, 0x41f8, 0xe291, 0xffff},
+};
+OamAttr data_ov004_020be9fc[] = {
+    {0x00fc, 0x01fc, 0xe295, 0xffff},
+};
+OamAttr data_ov004_020bea04[] = {
+    {0x00fc, 0x01fc, 0xe290, 0xffff},
+};
+OamAttr data_ov004_020bea0c[] = {
+    {0x00fc, 0x01fc, 0xe2b0, 0xffff},
+};
+OamAttr *data_ov004_020bea14[] = {
+    data_ov004_020bea0c, data_ov004_020bea04, data_ov004_020be9fc,
+    data_ov004_020be9f4, data_ov004_020be9ec,
+};
+extern int Mg_GetMusicMode(void);
+extern int Mg_GetMusicTrack(void);
+extern int sMgPaintWord;
+extern int sMgTopScreenYOffset;
+extern int data_ov006_021347cc[];
+extern int data_ov006_021347c0[];
+extern int data_ov006_021347c4[];
+extern int data_ov006_021347d0[];
+extern int data_ov006_021347c8[];
+int *sMgMenuItem0SpritesByLanguage[] = {
+    data_ov006_021347cc, data_ov006_021347c0, data_ov006_021347c4,
+    data_ov006_021347d0, data_ov006_021347c8,
+};
+extern int data_ov006_0213491c[];
+extern int data_ov006_02134914[];
+extern int data_ov006_02134918[];
+extern int data_ov006_02134924[];
+extern int data_ov006_02134920[];
+int *sMgMenuItem1SpritesByLanguage[] = {
+    data_ov006_0213491c, data_ov006_02134914, data_ov006_02134918,
+    data_ov006_02134924, data_ov006_02134920,
+};
+extern int data_ov006_02134a0c[];
+extern int data_ov006_02134a04[];
+extern int data_ov006_02134a08[];
+extern int data_ov006_02134a10[];
+extern int data_ov006_02134a00[];
+int *sMgMenuItem2SpritesByLanguage[] = {
+    data_ov006_02134a0c, data_ov006_02134a04, data_ov006_02134a08,
+    data_ov006_02134a10, data_ov006_02134a00,
+};
+extern OamAttr *data_ov006_021346bc;
+extern u8 gMainScreenLayers;
+extern u8 gSubScreenLayers;
+extern const char sMgBrushPalette[0x20] = {
+    0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+extern int sMgBannerButtonsArmed;
+extern void Banner_Init(struct MgBanner *e, int c, int a1, int a2, int a3, int s1, short s2);
+extern unsigned char sMgBannerGfxSlotUsed[];
+extern void Mg_DrawRecordRow(dScMgBase_c *scene, int x, int y, int val);
+extern const int sMgCounterMaxByDigits[] = {0, 9, 99, 999, 9999, 99999, 999999};
+/* The five sub-screen OBJ images SaveScreenForMenu decompresses over
+   OBJ VRAM, indexed by GetGameLanguage(): 0 English, 1 Spanish,
+   2 French, 3 German, 4 Italian. Each is an LZ16 stream that expands
+   to the 0x2000 bytes it copied out of the sub-screen OBJ area. */
+/* 0: English */
+char data_ov004_020bcaa0[] = {
+    0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
+    0x21, 0x33, 0x00, 0x11, 0x32, 0x33, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0xa0,
+    0x50, 0x03, 0x11, 0x00, 0x1d, 0x22, 0x12, 0x01, 0x00, 0x33, 0x00, 0x43, 0x11, 0x00, 0x33, 0x33,
+    0x14, 0x01, 0x31, 0x43, 0x44, 0x00, 0x13, 0x43, 0x44, 0x15, 0x11, 0x00, 0x27, 0x10, 0x03, 0x30,
+    0x00, 0x00, 0x00, 0x01, 0x10, 0x25, 0x21, 0x22, 0x22, 0x00, 0x0e, 0x21, 0x33, 0x43, 0x00, 0x00,
+    0x20, 0xa0, 0x03, 0x00, 0x1e, 0x01, 0x80, 0x30, 0x22, 0x01, 0x11, 0x32, 0x43, 0x01, 0x11, 0x43,
+    0x70, 0x54, 0xa0, 0x03, 0x20, 0x3f, 0x00, 0x1d, 0x00, 0x00, 0x21, 0x12, 0xa7, 0x00, 0x03, 0x33,
+    0x30, 0x03, 0x31, 0x44, 0x70, 0x03, 0x40, 0x21, 0x00, 0x03, 0x43, 0x14, 0x00, 0x04, 0x33, 0x14,
+    0x00, 0x00, 0x10, 0x75, 0x50, 0x03, 0xa2, 0x80, 0x7b, 0x33, 0x20, 0x03, 0x31, 0x44, 0x44, 0x00,
+    0x13, 0x31, 0xc8, 0x00, 0x19, 0x00, 0x03, 0x10, 0x31, 0x10, 0x77, 0x22, 0x22, 0x22, 0x0d, 0x01,
+    0x33, 0x33, 0x43, 0x20, 0x03, 0x00, 0xbd, 0x01, 0x10, 0x75, 0xff, 0x50, 0x03, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x90, 0x01, 0x10, 0x54, 0x65, 0x11, 0x80, 0x20, 0x03, 0x41,
+    0x55, 0x16, 0x00, 0x11, 0x54, 0x55, 0x0a, 0x00, 0x10, 0x51, 0x66, 0x03, 0x54, 0x65, 0x34, 0x17,
+    0x00, 0x21, 0x00, 0x64, 0x00, 0x17, 0x54, 0x55, 0x65, 0x11, 0x00, 0x06, 0x20, 0x01, 0x55, 0x00,
+    0x07, 0x66, 0x66, 0x66, 0x16, 0x66, 0x28, 0x11, 0x65, 0x03, 0x56, 0x11, 0x33, 0x3d, 0x41, 0x55,
+    0x65, 0xd6, 0x20, 0x03, 0x30, 0x3b, 0x55, 0x40, 0x3b, 0x51, 0x43, 0xb2, 0x00, 0x16, 0x65, 0x70,
+    0x01, 0x10, 0x03, 0x00, 0x3b, 0x00, 0x03, 0x16, 0x01, 0x66, 0x66, 0x07, 0x11, 0x00, 0x66, 0x16,
+    0x01, 0x23, 0xf1, 0x30, 0x01, 0x13, 0xe3, 0x7d, 0x41, 0x00, 0x37, 0x50, 0x03, 0x10, 0x7f, 0x20,
+    0x83, 0x20, 0x21, 0x54, 0x00, 0x05, 0x73, 0x65, 0x00, 0x69, 0x10, 0x03, 0x00, 0x36, 0x00, 0x16,
+    0x00, 0x13, 0x10, 0x03, 0xef, 0x60, 0x3e, 0x00, 0xc1, 0x30, 0x03, 0x11, 0x00, 0x03, 0xf0, 0x3f,
+    0x50, 0x3b, 0x50, 0x03, 0x7f, 0x66, 0x40, 0x03, 0x40, 0xbd, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xfe, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xe4, 0x02, 0x33, 0x4e, 0x10, 0x50, 0x21, 0x00, 0x06, 0x32, 0x07, 0x32, 0x54,
+    0x00, 0x11, 0x43, 0x78, 0x15, 0x03, 0x96, 0x20, 0x03, 0xf7, 0xff, 0x17, 0xb7, 0x15, 0x01, 0x11,
+    0x3c, 0x51, 0x11, 0x03, 0x61, 0x63, 0x44, 0x80, 0x3f, 0x18, 0x47, 0x43, 0x44, 0xec, 0x58, 0x47,
+    0x20, 0x1c, 0x00, 0x26, 0x22, 0x27, 0xbb, 0x30, 0x47, 0x44, 0x44, 0x6d, 0x15, 0x40, 0x47, 0x67,
+    0xff, 0x01, 0x00, 0x37, 0x00, 0x50, 0x42, 0x10, 0x73, 0xb0, 0x18, 0x37, 0x44, 0x60, 0x03, 0x38,
+    0x1e, 0x01, 0x00, 0x21, 0x43, 0x1a, 0x01, 0x01, 0x31, 0x00, 0x33, 0x00, 0x03, 0x15, 0x00, 0x03,
+    0x54, 0x0f, 0x41, 0x54, 0x01, 0x44, 0x00, 0x43, 0xf7, 0xff, 0xf7, 0xff, 0xf7, 0xff, 0xff, 0xd7,
+    0xff, 0xf8, 0x7f, 0xf8, 0x7f, 0xf8, 0x7f, 0x48, 0xfd, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xfc,
+    0x50, 0xbf, 0xf9, 0x3f, 0xf9, 0x3f, 0xf9, 0x3f, 0xc9, 0x3f, 0x00, 0x9e, 0x11, 0x11, 0x78, 0x21,
+    0x60, 0xff, 0x70, 0x3f, 0x20, 0x7f, 0x10, 0x5e, 0x22, 0x22, 0x12, 0xff, 0x11, 0xbf, 0x11, 0x7b,
+    0x20, 0x0f, 0x10, 0xf1, 0x70, 0xbf, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xd6,
+    0xf0, 0x01, 0x27, 0xbf, 0x16, 0x47, 0xc3, 0x55, 0xf7, 0xff, 0x32, 0xba, 0x11, 0xfe, 0x03, 0xc6,
+    0x17, 0xbb, 0x17, 0xc3, 0x07, 0xfe, 0x27, 0xc3, 0x53, 0xfb, 0x38, 0x3f, 0x55, 0x67, 0x16, 0x08,
+    0x3f, 0x00, 0x3f, 0x65, 0x66, 0xe0, 0x3f, 0x07, 0xfb, 0x00, 0x5e, 0xf9, 0xa7, 0xfb, 0x00, 0x06,
+    0x77, 0x7f, 0x30, 0x7f, 0x70, 0x03, 0x51, 0x66, 0x30, 0x03, 0xf9, 0x2c, 0x79, 0x03, 0xa3, 0x00,
+    0x3b, 0x10, 0x3f, 0x10, 0x47, 0x10, 0x41, 0x07, 0xc1, 0x7f, 0x11, 0x00, 0x40, 0x30, 0x5a, 0xf7,
+    0xff, 0xf7, 0xff, 0xf7, 0xff, 0xe7, 0xff, 0xf8, 0x7f, 0xff, 0xf8, 0x7f, 0xf8, 0x7f, 0x60, 0x81,
+    0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0x91, 0x7f, 0xf9, 0x3f, 0xf7, 0xf9, 0x3f, 0xf9, 0x3f, 0x50,
+    0x42, 0x31, 0xb7, 0x16, 0x01, 0x02, 0x10, 0x03, 0x00, 0x43, 0xfc, 0x11, 0x83, 0x10, 0x03, 0x30,
+    0x21, 0x00, 0x91, 0x20, 0x2b, 0x10, 0x8e, 0x55, 0x55, 0x3f, 0x15, 0x00, 0x01, 0xbf, 0x20, 0x03,
+    0x40, 0x9e, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xfe, 0xf0, 0x01, 0xd0, 0x01,
+    0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x16, 0x7f, 0x12, 0x67, 0x11, 0x23, 0x22, 0x11, 0x00, 0x36,
+    0x33, 0x10, 0x32, 0x00, 0x03, 0x36, 0x77, 0xcf, 0x06, 0x64, 0x08, 0x43, 0x10, 0x43, 0xe8, 0x3f,
+    0x26, 0xb7, 0x47, 0x07, 0x18, 0x47, 0xff, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7,
+    0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf0, 0xff, 0xff, 0xf0, 0xff, 0xf0, 0xff, 0xf8, 0xbf, 0xf7, 0xff,
+    0xf7, 0xff, 0xf7, 0xff, 0x37, 0xff, 0x14, 0x0c, 0x24, 0x11, 0x22, 0x30, 0x77, 0x32, 0x43, 0x50,
+    0x77, 0x10, 0x43, 0x1a, 0x44, 0x44, 0x10, 0x00, 0x87, 0x91, 0x3f, 0x31, 0x61, 0x3f, 0x15, 0x7f,
+    0x01, 0x11, 0x58, 0x09, 0x9d, 0xf1, 0xc9, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x97,
+    0xbf, 0x26, 0x73, 0xb7, 0x20, 0x03, 0x65, 0x30, 0x03, 0xc6, 0x7f, 0x65, 0x06, 0x77, 0x46, 0xaf,
+    0x10, 0x32, 0xff, 0x90, 0x03, 0xf7, 0xbf, 0xf7, 0x7f, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7,
+    0xbf, 0xf7, 0xbf, 0xff, 0xf0, 0xff, 0xf0, 0xff, 0xf0, 0xff, 0xf8, 0xbf, 0xf7, 0xff, 0xf7, 0xff,
+    0xf7, 0xff, 0x70, 0xfe, 0x02, 0x11, 0x41, 0x00, 0x11, 0x64, 0x11, 0x00, 0x7f, 0x16, 0x9f, 0x00,
+    0x87, 0x55, 0x10, 0x20, 0x83, 0x70, 0x7f, 0x10, 0x77, 0xf0, 0x83, 0x87, 0xff, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xc0,
+    0xf0, 0x01, 0xa0, 0x01,
+};
+
+/* 2: French */
+char data_ov004_020bd074[] = {
+    0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
+    0x21, 0x33, 0x00, 0x11, 0x32, 0x33, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0xa0,
+    0x50, 0x03, 0x11, 0x00, 0x1d, 0x22, 0x12, 0x01, 0x00, 0x33, 0x00, 0x43, 0x11, 0x00, 0x33, 0x33,
+    0x14, 0x01, 0x31, 0x43, 0x44, 0x00, 0x13, 0x43, 0x44, 0x15, 0x11, 0x00, 0x27, 0x10, 0x03, 0x30,
+    0x00, 0x00, 0x00, 0x01, 0x10, 0x25, 0x21, 0x22, 0x22, 0x00, 0x0e, 0x21, 0x33, 0x43, 0x00, 0x00,
+    0x20, 0xa0, 0x03, 0x00, 0x1e, 0x01, 0x80, 0x30, 0x22, 0x01, 0x11, 0x32, 0x43, 0x01, 0x11, 0x43,
+    0x70, 0x54, 0xa0, 0x03, 0x20, 0x3f, 0x00, 0x1d, 0x00, 0x00, 0x21, 0x12, 0xa7, 0x00, 0x03, 0x33,
+    0x30, 0x03, 0x31, 0x44, 0x70, 0x03, 0x40, 0x21, 0x00, 0x03, 0x43, 0x14, 0x00, 0x04, 0x33, 0x14,
+    0x00, 0x00, 0x10, 0x75, 0x50, 0x03, 0xa2, 0x80, 0x7b, 0x33, 0x20, 0x03, 0x31, 0x44, 0x44, 0x00,
+    0x13, 0x31, 0xc8, 0x00, 0x19, 0x00, 0x03, 0x10, 0x31, 0x10, 0x77, 0x22, 0x22, 0x22, 0x0d, 0x01,
+    0x33, 0x33, 0x43, 0x20, 0x03, 0x00, 0xbd, 0x01, 0x10, 0x75, 0xfc, 0x50, 0x03, 0xf0, 0x3f, 0xf0,
+    0x3f, 0xf0, 0x3f, 0x80, 0x3f, 0x50, 0x9e, 0x11, 0x11, 0x78, 0x21, 0x60, 0x3f, 0x70, 0xff, 0x20,
+    0xbf, 0x10, 0x62, 0x22, 0x22, 0x12, 0x9f, 0x11, 0x3f, 0x00, 0x44, 0x00, 0xb4, 0x10, 0x0f, 0x10,
+    0xf1, 0x31, 0x3d, 0x01, 0x7f, 0x0d, 0x11, 0x11, 0x22, 0x11, 0x00, 0x3b, 0x00, 0x02, 0x33, 0x00,
+    0x32, 0x6d, 0x44, 0x41, 0x5a, 0x10, 0x03, 0x31, 0x10, 0xf7, 0x01, 0x7e, 0x00, 0x01, 0x7e, 0x8e,
+    0x00, 0xfb, 0x01, 0x00, 0x44, 0x00, 0x74, 0x11, 0x36, 0x10, 0x03, 0x44, 0x7f, 0x15, 0x70, 0x80,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xc2,
+    0xf0, 0x01, 0x70, 0x01, 0x10, 0x54, 0x65, 0x11, 0x20, 0x03, 0x41, 0x00, 0x55, 0x16, 0x00, 0x11,
+    0x54, 0x55, 0x00, 0x10, 0x28, 0x51, 0x66, 0x02, 0xb1, 0x65, 0x34, 0x17, 0x00, 0x00, 0x64, 0x84,
+    0x00, 0x17, 0x54, 0x55, 0x65, 0x11, 0x00, 0x06, 0x01, 0x55, 0x80, 0x00, 0x07, 0x66, 0x66, 0x66,
+    0x16, 0x66, 0x11, 0x65, 0xa3, 0x02, 0xc2, 0x11, 0x32, 0x7c, 0x41, 0x55, 0x65, 0x20, 0x03, 0x30,
+    0x3b, 0x59, 0x55, 0x40, 0x3b, 0x51, 0x43, 0xb2, 0x00, 0x16, 0x65, 0x01, 0x10, 0x03, 0xc0, 0x00,
+    0x3b, 0x00, 0x03, 0x16, 0x01, 0x66, 0x66, 0x11, 0x00, 0x1d, 0x66, 0x16, 0x01, 0x22, 0xff, 0x30,
+    0x01, 0x13, 0xe3, 0x41, 0x00, 0x37, 0xf5, 0x50, 0x03, 0x10, 0x7f, 0x20, 0x83, 0x20, 0x21, 0x54,
+    0x00, 0x05, 0x65, 0x00, 0x69, 0xcf, 0x10, 0x03, 0x00, 0x36, 0x00, 0x16, 0x00, 0x13, 0x10, 0x03,
+    0x60, 0x3e, 0x00, 0xc1, 0xbd, 0x30, 0x03, 0x11, 0x00, 0x03, 0xf0, 0x3f, 0x50, 0x3b, 0x50, 0x03,
+    0x66, 0x40, 0x03, 0xf8, 0x40, 0xbd, 0xf0, 0x3f, 0xf0, 0x3f, 0xf0, 0x3f, 0x90, 0x3f, 0x41, 0x55,
+    0x55, 0xb9, 0x00, 0x3a, 0x16, 0x00, 0x42, 0x10, 0x03, 0x01, 0x03, 0x65, 0x66, 0x30, 0x03, 0xf0,
+    0x30, 0x3f, 0x01, 0x55, 0x20, 0x49, 0x13, 0xf3, 0x55, 0x55, 0x15, 0x00, 0xf1, 0x01, 0x3e, 0x20,
+    0x03, 0x25, 0x58, 0x10, 0xfd, 0x55, 0x55, 0x55, 0x10, 0x03, 0xa0, 0x00, 0x46, 0x65, 0x00, 0x46,
+    0x54, 0x10, 0x65, 0x16, 0x51, 0xaf, 0x00, 0x03, 0x11, 0x00, 0x3e, 0x10, 0x20, 0x7f, 0x00, 0x26,
+    0x10, 0xf7, 0x10, 0x6f, 0x57, 0x65, 0x00, 0x04, 0x66, 0x00, 0x7c, 0x65, 0x00, 0x03, 0x51, 0x7e,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0x13, 0x00, 0x94, 0x33, 0x4e, 0x10, 0x21, 0x00, 0x06, 0x32, 0x06, 0xf2,
+    0x54, 0x00, 0x1e, 0x11, 0x43, 0x15, 0x03, 0x96, 0x20, 0x03, 0xf7, 0xff, 0x17, 0xb7, 0x15, 0x1e,
+    0x01, 0x11, 0x51, 0x16, 0xb6, 0x62, 0x83, 0x80, 0x3f, 0x18, 0x47, 0x43, 0x77, 0x44, 0x58, 0x47,
+    0x20, 0x1c, 0x00, 0x26, 0x22, 0x46, 0xbf, 0x10, 0x47, 0x07, 0x03, 0xdb, 0x40, 0x47, 0x67, 0xff,
+    0x01, 0x00, 0x37, 0x00, 0x50, 0x42, 0x10, 0x73, 0x37, 0x37, 0xc0, 0x50, 0x03, 0x37, 0x40, 0x01,
+    0x00, 0x21, 0x43, 0x01, 0x01, 0x68, 0x31, 0x00, 0x33, 0x00, 0x03, 0x15, 0x00, 0x03, 0x54, 0x41,
+    0x54, 0x3f, 0x01, 0x44, 0x17, 0x0c, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xc7, 0xbf, 0xf8, 0x7f,
+    0xff, 0xf8, 0x7f, 0xf8, 0x7f, 0x48, 0xfd, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0x50, 0xbf, 0xf9,
+    0x3f, 0xff, 0xf9, 0x3f, 0xf9, 0x3f, 0xc9, 0x3f, 0xf8, 0x7f, 0xf8, 0x7f, 0xf8, 0x7f, 0xf8, 0x7f,
+    0xf8, 0x7f, 0xff, 0xf8, 0x7f, 0xf8, 0x7f, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xa0, 0x01, 0x17, 0xf7, 0x37, 0xc3,
+    0x16, 0xc7, 0xe7, 0xff, 0x12, 0xba, 0x7f, 0x11, 0x03, 0xc6, 0x17, 0xbb, 0x17, 0xc3, 0x06, 0xbb,
+    0x27, 0xc3, 0x53, 0xfb, 0x38, 0x3f, 0x3f, 0x55, 0x16, 0x08, 0x3f, 0x00, 0x3f, 0x16, 0xf7, 0xc0,
+    0x3f, 0x07, 0xfb, 0x00, 0x5e, 0xfb, 0xa7, 0xfb, 0x00, 0x06, 0x97, 0x3f, 0x10, 0x7f, 0x70, 0x03,
+    0x51, 0x07, 0x1c, 0x10, 0x03, 0xf2, 0x47, 0x20, 0x08, 0x7b, 0x20, 0x3f, 0x10, 0x47, 0x10, 0x41,
+    0x07, 0x81, 0x11, 0xff, 0x00, 0x40, 0x30, 0x5a, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xe7, 0xff,
+    0xf8, 0x7f, 0xf8, 0x7f, 0xff, 0xf8, 0x7f, 0x60, 0x81, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0x91,
+    0x7f, 0xf9, 0x3f, 0xf9, 0x3f, 0xff, 0xf9, 0x3f, 0x50, 0x42, 0xf8, 0x7f, 0xf8, 0x7f, 0xf8, 0x7f,
+    0xf8, 0x7f, 0xf8, 0x7f, 0xf8, 0x7f, 0xff, 0xf8, 0x7f, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf7, 0xbf,
+    0xf7, 0xbf, 0xf7, 0xbf, 0x77, 0xbf, 0x12, 0x67, 0x06, 0x3e, 0x8f, 0x00, 0x36, 0x33, 0x10, 0x32,
+    0x00, 0x03, 0x36, 0x77, 0x06, 0x64, 0x08, 0x43, 0x3f, 0x10, 0x43, 0xe8, 0x3f, 0x26, 0xb7, 0x47,
+    0x07, 0x18, 0x47, 0xf7, 0xbf, 0xf7, 0xbf, 0xff, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf,
+    0xf7, 0xbf, 0xf0, 0xff, 0xf0, 0xff, 0xf0, 0xff, 0xfc, 0xf8, 0xbf, 0xf7, 0xff, 0xf7, 0xff, 0xf7,
+    0xff, 0x37, 0xff, 0x14, 0x0c, 0x11, 0x22, 0x90, 0x30, 0x77, 0x32, 0x43, 0x50, 0x77, 0x10, 0x43,
+    0x44, 0x44, 0x69, 0x10, 0x00, 0x87, 0x91, 0x3f, 0x31, 0x61, 0x3f, 0x15, 0x01, 0x11, 0x58, 0xff,
+    0x07, 0xa2, 0xf1, 0xc9, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xfe, 0xf0, 0x01, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x97, 0xbf, 0x26, 0x73,
+    0x20, 0x03, 0x65, 0xff, 0x30, 0x03, 0xc6, 0x7f, 0x06, 0x40, 0x00, 0x3a, 0x23, 0xa1, 0x10, 0x32,
+    0x90, 0x03, 0xf7, 0xbf, 0xff, 0xf7, 0x7f, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7,
+    0xbf, 0xf0, 0xff, 0xf0, 0xff, 0xfc, 0xf0, 0xff, 0xf8, 0xbf, 0xf7, 0xff, 0xf7, 0xff, 0xf7, 0xff,
+    0x70, 0xfe, 0x11, 0x41, 0x0a, 0x00, 0x11, 0x64, 0x11, 0x00, 0x7f, 0x16, 0x00, 0x87, 0x55, 0x7f,
+    0x10, 0x20, 0x83, 0x70, 0x7f, 0x10, 0x77, 0xf0, 0x83, 0x87, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xa0,
+    0x01, 0x00, 0x00, 0x00,
+};
+
+/* 4: Italian */
+char data_ov004_020bd698[] = {
+    0x10, 0x00, 0x20, 0x00, 0x20, 0x00, 0x00, 0x20, 0x01, 0x11, 0x00, 0x11, 0x11, 0x21, 0x00, 0x00,
+    0x21, 0x33, 0x33, 0x00, 0x31, 0x44, 0x44, 0xa8, 0x00, 0x03, 0x54, 0x40, 0x03, 0x44, 0x20, 0x1c,
+    0x11, 0x11, 0x00, 0x00, 0x22, 0x22, 0x12, 0x00, 0x33, 0x33, 0x14, 0x00, 0x1b, 0x44, 0x44, 0x15,
+    0x20, 0x0f, 0x00, 0x02, 0x00, 0x00, 0x0a, 0x00, 0x1d, 0x40, 0x10, 0x00, 0x09, 0x11, 0x22, 0x00,
+    0x10, 0x21, 0x33, 0x00, 0x00, 0x11, 0x32, 0x43, 0x10, 0x31, 0x44, 0x15, 0x00, 0x10, 0x43, 0x54,
+    0x11, 0x10, 0x43, 0x44, 0x44, 0x08, 0x10, 0x11, 0x43, 0x44, 0x10, 0x27, 0x22, 0x12, 0x01, 0x00,
+    0x00, 0x33, 0x43, 0x11, 0x00, 0x31, 0x33, 0x14, 0x00, 0x01, 0x11, 0x43, 0x54, 0x01, 0x11, 0x31,
+    0x15, 0x27, 0x01, 0x15, 0x00, 0x18, 0x44, 0x15, 0x00, 0x1c, 0x00, 0x40, 0x20, 0x7f, 0xc0, 0x00,
+    0x40, 0x00, 0x06, 0x32, 0x00, 0x10, 0x31, 0x54, 0x00, 0x1e, 0x11, 0x43, 0x15, 0x00, 0x7b, 0x20,
+    0x03, 0x90, 0x3f, 0x00, 0x7f, 0x01, 0xc2, 0x00, 0x96, 0x00, 0x43, 0x15, 0x01, 0x11, 0x51, 0x10,
+    0x83, 0x01, 0xca, 0x50, 0xbe, 0x00, 0x25, 0x21, 0x12, 0x00, 0x03, 0x33, 0x30, 0x03, 0x31, 0xe3,
+    0x00, 0xb7, 0x50, 0x03, 0x50, 0xe0, 0x00, 0x00, 0x14, 0x00, 0x04, 0x00, 0xc2, 0xff, 0x20, 0xb7,
+    0x50, 0x03, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf8, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xa0, 0x01, 0x41, 0x55, 0x55,
+    0x02, 0x00, 0x11, 0x54, 0x16, 0x00, 0x10, 0x20, 0x03, 0x55, 0x0c, 0x00, 0x10, 0x65, 0x66, 0x30,
+    0x03, 0x13, 0x53, 0x00, 0x00, 0x30, 0x55, 0x16, 0x33, 0x5d, 0x13, 0xf3, 0x55, 0x55, 0x15, 0x00,
+    0x1c, 0x66, 0x66, 0x16, 0x20, 0x03, 0x10, 0x0f, 0x20, 0x3f, 0x10, 0x11, 0x00, 0x41, 0x00, 0x11,
+    0x64, 0x11, 0x10, 0x41, 0x55, 0x45, 0x16, 0x00, 0x3e, 0x55, 0x10, 0x11, 0x20, 0x3b, 0x65, 0x34,
+    0x17, 0x80, 0x00, 0x3f, 0x55, 0x16, 0x01, 0x11, 0x54, 0x65, 0x01, 0x08, 0x41, 0x55, 0x65, 0x01,
+    0x10, 0x0b, 0x66, 0x66, 0x11, 0x0d, 0x00, 0x66, 0x16, 0x01, 0x20, 0x53, 0x40, 0x7f, 0x16, 0x00,
+    0x03, 0x67, 0x65, 0x40, 0x87, 0x00, 0x7f, 0x51, 0x66, 0x00, 0x6d, 0x60, 0x3f, 0x13, 0xe3, 0x2b,
+    0x11, 0x54, 0x10, 0x7b, 0x16, 0x00, 0x3f, 0x65, 0x00, 0x3f, 0x30, 0x43, 0xcf, 0x73, 0xfb, 0x13,
+    0xe3, 0x41, 0x55, 0x70, 0x03, 0x10, 0x3f, 0x20, 0x43, 0x20, 0x3f, 0x9d, 0x00, 0x3a, 0x00, 0x65,
+    0x00, 0x2a, 0x10, 0x03, 0x00, 0x76, 0x00, 0x00, 0xce, 0xff, 0x20, 0x03, 0x50, 0x7e, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xc0, 0x01, 0xf7, 0x7f, 0xf7, 0x7f, 0xf7, 0x7f, 0xe7,
+    0xa7, 0x7f, 0x90, 0x3f, 0x18, 0x07, 0x43, 0x44, 0x58, 0x07, 0x20, 0x1c, 0x00, 0x26, 0x7b, 0x22,
+    0x27, 0x7b, 0x30, 0x47, 0x08, 0x43, 0x40, 0x47, 0x54, 0x40, 0x40, 0x00, 0x21, 0x2f, 0x10, 0x21,
+    0x00, 0x50, 0x42, 0x10, 0x73, 0x38, 0x77, 0x50, 0x03, 0x54, 0x04, 0x04, 0x21, 0x43, 0x01, 0x01,
+    0x31, 0x18, 0x3b, 0x54, 0x01, 0x41, 0x15, 0x00, 0x03, 0x54, 0x41, 0x54, 0x01, 0x44, 0x00, 0x43,
+    0x8c, 0x24, 0x88, 0x21, 0x22, 0x22, 0x28, 0xbb, 0x58, 0xbf, 0x11, 0x11, 0x68, 0x31, 0x14, 0x18,
+    0x00, 0x93, 0x31, 0x00, 0x1e, 0x01, 0x22, 0x22, 0x05, 0x22, 0x01, 0x33, 0x33, 0x43, 0x20, 0x03,
+    0x54, 0x00, 0x0f, 0xff, 0x10, 0x75, 0x50, 0x03, 0xf8, 0x3f, 0xf8, 0x3f, 0xf8, 0x3f, 0xd8, 0x3f,
+    0xf0, 0xbf, 0xf0, 0xbf, 0xf7, 0xf0, 0xbf, 0x20, 0xbf, 0x59, 0x60, 0x30, 0xc3, 0x43, 0x89, 0x7b,
+    0x30, 0x03, 0x00, 0x1e, 0xfe, 0x10, 0x24, 0x10, 0xc7, 0x09, 0x5e, 0x39, 0x3f, 0x80, 0x03, 0x55,
+    0x84, 0x00, 0x03, 0x22, 0xc0, 0x21, 0x7f, 0x10, 0xbf, 0x10, 0x31, 0x15, 0x00, 0x10, 0x53, 0xe7,
+    0x00, 0x8f, 0x00, 0x03, 0xe1, 0x7f, 0x01, 0x00, 0x10, 0x36, 0x00, 0x82, 0x20, 0x03, 0xff, 0xf2,
+    0x0e, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x87, 0xff, 0xf7, 0x7f, 0xf7, 0x7f,
+    0xf7, 0x7f, 0x85, 0x43, 0xfb, 0x10, 0x54, 0x65, 0x11, 0x07, 0xf7, 0x16, 0x07, 0xff, 0xf7, 0x00,
+    0x3f, 0x17, 0xfb, 0xc0, 0x3f, 0xf7, 0xfb, 0x00, 0x00, 0x06, 0x22, 0x93, 0x80, 0x7f, 0xbb, 0x70,
+    0x03, 0x51, 0x08, 0x5c, 0x10, 0x03, 0x48, 0x60, 0x54, 0x00, 0x3b, 0x10, 0x3f, 0x97, 0x10, 0x47,
+    0x10, 0x41, 0x07, 0xc5, 0x11, 0x00, 0x40, 0x30, 0x5a, 0x54, 0xbe, 0xde, 0x03, 0x23, 0x10, 0x03,
+    0x11, 0x00, 0x03, 0xf7, 0xff, 0x57, 0xfb, 0x50, 0x03, 0x66, 0xff, 0x40, 0x03, 0x74, 0xba, 0xf8,
+    0x3f, 0xf8, 0x3f, 0xf8, 0x3f, 0x60, 0x81, 0xf0, 0xbf, 0xf0, 0xbf, 0xee, 0xf0, 0xbf, 0x91, 0x7f,
+    0x11, 0x7b, 0x65, 0x41, 0x7b, 0x00, 0x7f, 0x21, 0x3b, 0x51, 0xff, 0x50, 0x62, 0x10, 0x37, 0x10,
+    0x03, 0x11, 0x7b, 0xf9, 0x3f, 0x10, 0x3f, 0x01, 0x7f, 0x01, 0x7b, 0xd6, 0x19, 0x7b, 0x00, 0x42,
+    0x55, 0x00, 0x7a, 0x11, 0x00, 0x03, 0x09, 0xbd, 0x11, 0xcd, 0x15, 0xd7, 0x00, 0x1e, 0x01, 0x00,
+    0x00, 0x3a, 0x60, 0x03, 0x65, 0x00, 0xfc, 0xff, 0x10, 0x03, 0x85, 0xbb, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x90, 0x01, 0xf7, 0xbf, 0xf1, 0xf7, 0xbf, 0xf7, 0xbf,
+    0x16, 0x48, 0x1c, 0x27, 0x11, 0x22, 0x11, 0x00, 0x36, 0x1a, 0x33, 0x10, 0x32, 0x00, 0x03, 0x36,
+    0xb7, 0x15, 0x28, 0x43, 0x10, 0x7e, 0x43, 0xe8, 0x3f, 0x3f, 0xff, 0x40, 0x03, 0x18, 0x47, 0x02,
+    0xa8, 0x06, 0xfa, 0x22, 0xb5, 0x00, 0x3e, 0x33, 0x10, 0x03, 0x07, 0x32, 0x44, 0x00, 0x12, 0x43,
+    0x06, 0xc3, 0x9f, 0x07, 0xc7, 0x43, 0x44, 0x26, 0xfb, 0x17, 0x7b, 0x00, 0x08, 0x00, 0x42, 0x67,
+    0x77, 0xbf, 0x10, 0x99, 0x15, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0xf0, 0xff, 0xf0,
+    0xff, 0xff, 0xf0, 0xff, 0xf8, 0xbf, 0xf7, 0xff, 0xf7, 0xff, 0xf7, 0xff, 0xf0, 0xbf, 0xf0, 0xbf,
+    0xf0, 0xbf, 0xff, 0xb0, 0xbf, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xfe, 0xa7, 0x3d, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x66,
+    0x3e, 0x00, 0x3c, 0x40, 0x03, 0x65, 0xf3, 0x30, 0x03, 0x10, 0x43, 0x10, 0x03, 0x36, 0xa1, 0x55,
+    0x65, 0x08, 0x3b, 0x46, 0xaf, 0xfb, 0x10, 0x32, 0x90, 0x03, 0x20, 0x3e, 0x00, 0x5c, 0x06, 0xb7,
+    0x16, 0x10, 0x06, 0x00, 0x82, 0x56, 0x55, 0x00, 0x82, 0x66, 0x00, 0x82, 0x66, 0x57, 0x3f, 0x10,
+    0x05, 0x41, 0xef, 0x00, 0x3f, 0x00, 0x86, 0x26, 0xbf, 0x66, 0x06, 0xbb, 0x10, 0x03, 0xff, 0xff,
+    0xf7, 0xbf, 0xff, 0xf7, 0xbf, 0xf7, 0xbf, 0xf0, 0xff, 0xf0, 0xff, 0xf0, 0xff, 0xf8, 0xbf, 0xf7,
+    0xff, 0xf7, 0xff, 0xff, 0xf7, 0xff, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xa8, 0x7f, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xfe, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xa0, 0x01,
+};
+
+/* 1: Spanish */
+char data_ov004_020bdccc[] = {
+    0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
+    0x21, 0x33, 0x00, 0x11, 0x32, 0x43, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0x00,
+    0x10, 0x43, 0x44, 0x44, 0x10, 0x11, 0x43, 0x44, 0x40, 0x11, 0x00, 0x1d, 0x22, 0x12, 0x01, 0x00,
+    0x33, 0x43, 0x00, 0x11, 0x00, 0x31, 0x33, 0x14, 0x01, 0x11, 0x43, 0x01, 0x54, 0x01, 0x11, 0x31,
+    0x15, 0x01, 0x15, 0x00, 0x18, 0x39, 0x44, 0x15, 0x00, 0x1c, 0x20, 0x01, 0x10, 0x43, 0x10, 0x22,
+    0x00, 0x47, 0x10, 0x32, 0x00, 0x00, 0x00, 0x47, 0x10, 0x31, 0x15, 0x00, 0x06, 0x10, 0x53, 0x11,
+    0x00, 0x11, 0x00, 0x03, 0x00, 0x1d, 0x11, 0x79, 0x01, 0x00, 0x43, 0x00, 0x09, 0x00, 0x3e, 0x00,
+    0x47, 0x01, 0x00, 0x00, 0x42, 0x34, 0x00, 0x31, 0x40, 0x03, 0x00, 0x3a, 0x11, 0x00, 0x3a, 0x12,
+    0x00, 0x15, 0x10, 0x32, 0x14, 0x00, 0x3e, 0x14, 0x10, 0x64, 0x00, 0x10, 0x83, 0x7c, 0x31, 0x10,
+    0x83, 0x10, 0x20, 0xf0, 0x01, 0xf0, 0x01, 0x10, 0xa5, 0x21, 0x12, 0xce, 0x20, 0x7b, 0x20, 0x03,
+    0x31, 0x44, 0x70, 0x03, 0x40, 0x21, 0x00, 0x03, 0x14, 0xb8, 0x20, 0x83, 0x00, 0x00, 0xb7, 0x70,
+    0x03, 0x20, 0xbb, 0x11, 0x11, 0x22, 0x08, 0x11, 0x21, 0x33, 0x33, 0x00, 0x02, 0x33, 0x31, 0x44,
+    0x2b, 0x44, 0x44, 0x00, 0x7e, 0x11, 0x40, 0x03, 0x31, 0x10, 0x37, 0x00, 0xfe, 0x6e, 0x00, 0x00,
+    0xfe, 0x20, 0xbf, 0x44, 0x00, 0x92, 0x10, 0x96, 0x10, 0x03, 0x44, 0x7f, 0x15, 0xf0, 0x9e, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x80,
+    0x43, 0xba, 0x41, 0x00, 0x11, 0x64, 0x11, 0x10, 0x41, 0x00, 0x55, 0x16, 0x10, 0x54, 0x55, 0x55,
+    0x10, 0x11, 0x28, 0x65, 0x66, 0x00, 0x13, 0x65, 0x33, 0xd3, 0x00, 0x00, 0x55, 0x00, 0x55, 0x16,
+    0x01, 0x11, 0x54, 0x65, 0x01, 0x41, 0x10, 0x55, 0x65, 0x01, 0x10, 0x0b, 0x66, 0x66, 0x11, 0x00,
+    0x19, 0x66, 0x16, 0x01, 0x23, 0x71, 0x20, 0x01, 0x41, 0x65, 0x10, 0x3b, 0x50, 0x55, 0x10, 0x3b,
+    0x11, 0x00, 0x03, 0x51, 0x66, 0x16, 0x11, 0xc9, 0x00, 0x03, 0x03, 0xd5, 0x11, 0x10, 0x30, 0x1e,
+    0x01, 0x00, 0x00, 0x3a, 0x97, 0x60, 0x03, 0x65, 0x66, 0x30, 0x03, 0x11, 0x14, 0x14, 0x10, 0x7e,
+    0x14, 0x4f, 0x14, 0x54, 0x65, 0x11, 0x00, 0x42, 0x55, 0x10, 0x03, 0x51, 0x66, 0x8f, 0x00, 0x61,
+    0x11, 0x11, 0x51, 0x43, 0xb2, 0x43, 0xdd, 0x70, 0x3f, 0x10, 0x7b, 0x39, 0x66, 0x16, 0x33, 0xf1,
+    0x30, 0x01, 0x13, 0xe3, 0x41, 0x55, 0x70, 0x03, 0x37, 0x51, 0x66, 0x30, 0x03, 0x30, 0x21, 0x54,
+    0x00, 0x05, 0x00, 0x36, 0x20, 0x03, 0xbb, 0x00, 0x3a, 0x00, 0x00, 0x3a, 0x20, 0x03, 0x50, 0x3e,
+    0x31, 0x00, 0x73, 0x10, 0x03, 0x80, 0x00, 0x7b, 0x65, 0x11, 0x54, 0x16, 0x54, 0x10, 0x65, 0x2d,
+    0x16, 0x51, 0x00, 0x03, 0x11, 0x00, 0xc0, 0x20, 0xbf, 0x65, 0x00, 0x28, 0xd7, 0x10, 0x37, 0x10,
+    0xae, 0x65, 0x00, 0x04, 0x66, 0xc0, 0xbf, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xfe,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x33, 0x82, 0x33, 0x0e, 0x10, 0x61,
+    0x21, 0x27, 0xbf, 0x07, 0x78, 0x00, 0x11, 0x43, 0x15, 0x17, 0x83, 0xd6, 0x10, 0x03, 0x97, 0xff,
+    0x33, 0x07, 0x00, 0x31, 0x07, 0x00, 0x00, 0x1e, 0x01, 0x3c, 0x11, 0x51, 0x17, 0x36, 0x63, 0x03,
+    0x80, 0x3f, 0x18, 0x47, 0x43, 0x44, 0xfe, 0x58, 0x47, 0xf7, 0xff, 0x08, 0x37, 0x07, 0x38, 0x30,
+    0x47, 0x57, 0xdf, 0x00, 0x21, 0x10, 0x55, 0x21, 0x00, 0x50, 0x42, 0x10, 0x73, 0x54, 0x00, 0x03,
+    0x44, 0x60, 0x03, 0x85, 0x54, 0x00, 0x21, 0x43, 0x01, 0x01, 0x08, 0x30, 0x11, 0x00, 0x03, 0x41,
+    0x15, 0x00, 0x03, 0x54, 0x41, 0x54, 0x01, 0x44, 0x17, 0x8c, 0x85, 0x04, 0x2c, 0x00, 0x21, 0x22,
+    0x22, 0x07, 0xf6, 0x33, 0x20, 0x03, 0x8d, 0x10, 0x33, 0x11, 0x11, 0x31, 0x13, 0xda, 0x00, 0x93,
+    0x31, 0x00, 0x1e, 0x03, 0x01, 0x22, 0x22, 0x22, 0x01, 0x33, 0x08, 0x78, 0x10, 0x03, 0x7f, 0x54,
+    0x00, 0x0f, 0x10, 0x75, 0x50, 0x03, 0xf8, 0x3f, 0xf8, 0x3f, 0xf8, 0x3f, 0x98, 0x3f, 0xfd, 0xf0,
+    0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0x60, 0xbf, 0x30, 0x1f, 0x50, 0xc3, 0x43, 0x40, 0x3f, 0xff, 0x70,
+    0x03, 0x00, 0x1e, 0x10, 0x24, 0x10, 0xc7, 0x09, 0x9e, 0x39, 0x7f, 0x80, 0x03, 0xf9, 0x7f, 0xff,
+    0xf9, 0x7f, 0xf9, 0x7f, 0x89, 0x7f, 0xf8, 0xff, 0xf8, 0xff, 0xf8, 0xff, 0xf8, 0xff, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0x50, 0x01, 0xd2, 0x07, 0xf7, 0x00, 0x03, 0x65, 0x00, 0x03, 0x55, 0x00, 0x07, 0xc0, 0x00,
+    0x77, 0x10, 0x27, 0x3b, 0x67, 0xff, 0x12, 0xba, 0x11, 0x03, 0xc6, 0x17, 0xfb, 0x07, 0x22, 0xfb,
+    0x07, 0xff, 0x38, 0x03, 0x67, 0xbf, 0x07, 0xbb, 0x07, 0xfb, 0x16, 0x18, 0x03, 0x00, 0x36, 0xef,
+    0x08, 0x3b, 0xc0, 0x3f, 0xf8, 0x3b, 0x00, 0x00, 0x06, 0x22, 0x93, 0x80, 0x7f, 0x70, 0x03, 0xfe,
+    0x08, 0x3c, 0x20, 0x03, 0x13, 0x13, 0x17, 0xbf, 0x00, 0x3b, 0x10, 0x3f, 0x10, 0x47, 0x10, 0xbe,
+    0x18, 0x4c, 0x11, 0x00, 0x40, 0x30, 0x5a, 0x54, 0xbe, 0x03, 0x23, 0x10, 0x03, 0x11, 0xff, 0x00,
+    0x03, 0xf7, 0xff, 0x57, 0xfb, 0x50, 0x03, 0x07, 0xba, 0x20, 0x03, 0x74, 0xba, 0xf8, 0x3f, 0xff,
+    0xf8, 0x3f, 0xf8, 0x3f, 0x60, 0x81, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0x91, 0x7f, 0x11, 0x7b,
+    0x7f, 0x65, 0x41, 0x7b, 0x00, 0x7f, 0x21, 0x3b, 0x68, 0xff, 0x10, 0x37, 0x10, 0x03, 0x11, 0x7b,
+    0xff, 0xf9, 0x7f, 0xf9, 0x7f, 0xf9, 0x7f, 0xf9, 0x7f, 0x98, 0xbf, 0xf8, 0xff, 0xf8, 0xff, 0xf8,
+    0xff, 0xff, 0xf8, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xdf, 0x40, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x06,
+    0x04, 0x1f, 0xbf, 0x06, 0x3e, 0x8d, 0x00, 0x36, 0x33, 0x10, 0x32, 0x00, 0x03, 0x36, 0xb7, 0x15,
+    0x28, 0x43, 0x3f, 0x10, 0x43, 0xe8, 0x3f, 0x26, 0xb7, 0x47, 0x07, 0x18, 0x47, 0xf8, 0x7f, 0xf8,
+    0x7f, 0xff, 0xf8, 0x7f, 0xd8, 0x7f, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x77, 0xbf, 0xf0, 0xff,
+    0xf0, 0xff, 0xfc, 0xf0, 0xff, 0xf8, 0xbf, 0xf7, 0xff, 0xf7, 0xff, 0xf7, 0xff, 0x27, 0xdd, 0x11,
+    0x21, 0x6f, 0x22, 0x27, 0x7f, 0x27, 0x83, 0x54, 0x07, 0x7b, 0x10, 0x03, 0x30, 0x3f, 0x31, 0x03,
+    0xfc, 0x30, 0xbb, 0x10, 0x03, 0x10, 0x0f, 0x10, 0x98, 0x30, 0xbe, 0x14, 0x4c, 0x11, 0x22, 0x90,
+    0x30, 0xb7, 0x32, 0x43, 0x50, 0xb7, 0x10, 0x43, 0x44, 0x44, 0x69, 0x10, 0x00, 0xc7, 0x91, 0x3f,
+    0x31, 0x61, 0x7f, 0x15, 0x01, 0x11, 0x58, 0xff, 0x01, 0x5d, 0xf2, 0x09, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0x87, 0x3d, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xf7, 0xbf, 0x63, 0x7a,
+    0x00, 0x3c, 0x40, 0x03, 0x65, 0x30, 0x03, 0x10, 0x43, 0x10, 0x03, 0xdf, 0x36, 0xa1, 0x06, 0x55,
+    0x00, 0x00, 0x3a, 0x22, 0xb3, 0x10, 0x32, 0x90, 0x03, 0xf8, 0x7f, 0xff, 0xf8, 0x7f, 0xf8, 0x7f,
+    0xb8, 0x7f, 0xf7, 0xbf, 0xf7, 0xbf, 0xf7, 0xbf, 0x77, 0xbf, 0xf0, 0xff, 0xff, 0xf0, 0xff, 0xf0,
+    0xff, 0xf8, 0xbf, 0xf7, 0xff, 0xf7, 0xff, 0xf7, 0xff, 0x10, 0x3e, 0x17, 0xb7, 0xe3, 0x07, 0x6f,
+    0x20, 0x03, 0x07, 0xc7, 0x65, 0x66, 0x66, 0x20, 0x03, 0x40, 0x3f, 0xde, 0x50, 0xab, 0x10, 0x0d,
+    0x55, 0x03, 0xf0, 0x00, 0x59, 0x20, 0x03, 0x67, 0xff, 0x10, 0x05, 0x11, 0x41, 0x00, 0x11, 0x64,
+    0x18, 0x03, 0x16, 0x20, 0x3f, 0xff, 0x20, 0xc3, 0x70, 0xbf, 0x10, 0xb7, 0xf0, 0xc3, 0x88, 0x3f,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x00, 0x01,
+};
+
+/* 3: German */
+char data_ov004_020be34c[] = {
+    0x10, 0x00, 0x20, 0x00, 0x00, 0x10, 0x11, 0x11, 0x11, 0x10, 0x22, 0x22, 0x22, 0x02, 0x10, 0x32,
+    0x33, 0x33, 0x10, 0x33, 0x00, 0x03, 0x43, 0x10, 0x15, 0x11, 0x11, 0x00, 0x03, 0x31, 0x44, 0x15,
+    0x31, 0x00, 0x31, 0x44, 0x44, 0x44, 0x11, 0x00, 0x00, 0x00, 0x04, 0x12, 0x01, 0x00, 0x00, 0x43,
+    0x00, 0x08, 0x33, 0x14, 0xab, 0x00, 0x07, 0x15, 0x30, 0x03, 0x54, 0x00, 0x0f, 0x15, 0x10, 0x1c,
+    0x20, 0x01, 0x85, 0x00, 0x44, 0x11, 0x21, 0x22, 0x21, 0x00, 0x3f, 0x31, 0x10, 0x03, 0x32, 0x44,
+    0x54, 0x00, 0x3f, 0x10, 0x03, 0x44, 0x44, 0x30, 0x1d, 0x00, 0x1f, 0x00, 0x22, 0x12, 0x30, 0x3f,
+    0x10, 0x03, 0x10, 0x0f, 0x10, 0x3a, 0x00, 0x46, 0xf0, 0xf0, 0x3f, 0xf0, 0x3f, 0xf0, 0x3f, 0xd0,
+    0x3f, 0x11, 0x01, 0x00, 0x10, 0x00, 0x21, 0x11, 0x00, 0x11, 0x32, 0x14, 0x01, 0x21, 0x15, 0x33,
+    0x43, 0x11, 0x00, 0x43, 0x14, 0x00, 0x3b, 0x54, 0x70, 0x3f, 0x0a, 0x01, 0x00, 0x21, 0x22, 0x00,
+    0x03, 0x43, 0x30, 0x03, 0x31, 0x86, 0x10, 0x03, 0x54, 0x01, 0x00, 0x44, 0x00, 0x03, 0x40, 0x7d,
+    0x01, 0x0a, 0x21, 0x22, 0x22, 0x11, 0x00, 0x7f, 0x43, 0x30, 0x7f, 0x44, 0x7f, 0x44, 0x30, 0x03,
+    0x70, 0xe1, 0x10, 0x29, 0x00, 0x46, 0x01, 0x07, 0x30, 0x37, 0x10, 0x03, 0x7f, 0x43, 0x40, 0x3f,
+    0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xff, 0xf0, 0xbf, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0x80, 0xd0, 0x01, 0x41, 0x55, 0x55, 0x55, 0x41, 0x55, 0x16, 0x41, 0x11, 0x40, 0x03, 0x41, 0x51,
+    0x66, 0x66, 0x66, 0x10, 0x03, 0xc0, 0x12, 0xd1, 0x10, 0x1f, 0x55, 0x16, 0x01, 0x00, 0x54, 0x65,
+    0xab, 0x30, 0x03, 0x55, 0x00, 0x03, 0x66, 0x00, 0x0f, 0x16, 0x42, 0xbf, 0x50, 0x3f, 0x04, 0x11,
+    0x54, 0x16, 0x11, 0x10, 0x20, 0x03, 0x55, 0x55, 0x0d, 0x10, 0x65, 0x66, 0x66, 0x20, 0x03, 0x40,
+    0x3f, 0x16, 0x12, 0xbf, 0xaf, 0x43, 0x03, 0x55, 0x02, 0xf0, 0x66, 0x00, 0x10, 0x10, 0x03, 0x30,
+    0x1d, 0xf0, 0x3f, 0xf6, 0xf0, 0x3f, 0xf0, 0x3f, 0x90, 0x3f, 0x03, 0xa3, 0x44, 0x10, 0xb7, 0x40,
+    0xbf, 0x10, 0x7e, 0x51, 0x00, 0x1c, 0x10, 0x03, 0x40, 0x3e, 0x23, 0x23, 0x10, 0xb7, 0x10, 0xbf,
+    0x41, 0xac, 0x00, 0x03, 0x11, 0x00, 0xbf, 0x10, 0x63, 0xd5, 0x10, 0x7f, 0x16, 0x11, 0xab, 0x00,
+    0x7f, 0x41, 0x00, 0x7f, 0x54, 0x80, 0x7f, 0x16, 0x50, 0x7f, 0x20, 0xf7, 0x7f, 0x15, 0x00, 0x03,
+    0x14, 0xef, 0x03, 0x6e, 0x10, 0x14, 0x93, 0x75, 0xf0, 0xbf, 0xf0, 0xbf, 0xff, 0xf0, 0xbf, 0xf0,
+    0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xfe, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x00, 0x01, 0x12, 0x4c, 0x11,
+    0x5e, 0x12, 0x06, 0x7f, 0x14, 0x16, 0x7f, 0x12, 0x8f, 0x10, 0x03, 0x17, 0xff, 0x51, 0xa8, 0x08,
+    0x07, 0x43, 0x10, 0x1e, 0x10, 0x08, 0x00, 0x10, 0x42, 0x11, 0x2a, 0x00, 0x10, 0x06, 0x9f, 0x10,
+    0x06, 0xf4, 0x11, 0x40, 0x03, 0x15, 0x7e, 0x43, 0x13, 0x11, 0xf6, 0xff, 0xf6, 0xff, 0xf6, 0xff,
+    0x96, 0xff, 0x10, 0x0f, 0x21, 0x03, 0x12, 0x11, 0x00, 0x21, 0x33, 0x14, 0x17, 0x83, 0x16, 0xfb,
+    0x7b, 0x15, 0x50, 0x03, 0xf0, 0xb0, 0xb0, 0x01, 0x30, 0x79, 0x22, 0x20, 0x7b, 0x20, 0x7f, 0x84,
+    0x07, 0x37, 0x11, 0x11, 0x31, 0x54, 0x03, 0x59, 0x54, 0x00, 0x22, 0x10, 0x31, 0x00, 0x0b, 0x01,
+    0x00, 0x22, 0x07, 0x3b, 0x33, 0xff, 0x07, 0x33, 0x10, 0x03, 0x10, 0x0f, 0x10, 0xb4, 0x50, 0x03,
+    0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xcf, 0x90, 0xbf, 0x01, 0x21, 0x11, 0x11, 0x28, 0x3c, 0x40,
+    0x7f, 0x28, 0x37, 0x40, 0x03, 0x77, 0x31, 0xb9, 0x3f, 0x78, 0x37, 0x10, 0x03, 0x44, 0x51, 0x3e,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xe8, 0xf0, 0x01, 0x32, 0xbd, 0x16, 0xb3, 0x54,
+    0x06, 0x78, 0x54, 0x65, 0x11, 0x54, 0x10, 0x16, 0x60, 0x51, 0x06, 0x60, 0x51, 0x76, 0xa0, 0x55,
+    0x55, 0x3d, 0x16, 0x00, 0x00, 0x1e, 0x17, 0x27, 0x06, 0x7f, 0x02, 0xea, 0x66, 0x04, 0x0b, 0xfd,
+    0x10, 0x03, 0x1b, 0x0c, 0xf6, 0xff, 0xf6, 0xff, 0xf6, 0xff, 0xc6, 0xff, 0x54, 0x06, 0xf7, 0x27,
+    0x65, 0x01, 0x30, 0x03, 0x16, 0x01, 0xd6, 0xff, 0xf0, 0x01, 0xe0, 0xc0, 0x5d, 0x65, 0x20, 0x03,
+    0x11, 0x00, 0x03, 0x00, 0x44, 0x00, 0x3c, 0x66, 0x20, 0x03, 0xff, 0x40, 0x40, 0x93, 0xeb, 0xd0,
+    0x03, 0xf0, 0xbf, 0xf0, 0xbf, 0xf0, 0xbf, 0xc0, 0xbf, 0x00, 0x3f, 0xd0, 0x10, 0x03, 0x00, 0x47,
+    0x65, 0x00, 0x47, 0x54, 0x10, 0x65, 0x16, 0x56, 0x51, 0x00, 0x03, 0x11, 0x00, 0x3f, 0x10, 0x10,
+    0x1f, 0x01, 0x32, 0x00, 0xd5, 0x01, 0x51, 0x2c, 0x3b, 0x65, 0x00, 0x04, 0x66, 0x01, 0x3b, 0x65,
+    0x00, 0x03, 0xff, 0x14, 0x87, 0xf0, 0xcc, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xfc, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0x32, 0xe2, 0x10, 0x21, 0xa0, 0x00, 0x06, 0x32, 0x00, 0x06, 0x33, 0x00, 0x11, 0x43, 0x44,
+    0x7b, 0x10, 0x06, 0xbc, 0x07, 0xeb, 0x22, 0xe5, 0x12, 0xaa, 0x22, 0x46, 0xbf, 0x0e, 0x9e, 0x5e,
+    0x00, 0x07, 0x96, 0x01, 0x03, 0xb7, 0x28, 0x03, 0x04, 0x08, 0x04, 0x14, 0x22, 0x47, 0x11, 0x00,
+    0x36, 0x33, 0x10, 0x32, 0x00, 0x03, 0x00, 0x18, 0x28, 0x44, 0x87, 0x08, 0x3c, 0x00, 0x10, 0x43,
+    0x15, 0x37, 0x3b, 0x30, 0x37, 0x07, 0xda, 0xfe, 0x38, 0x3b, 0x0e, 0xbc, 0x20, 0x03, 0x18, 0x3f,
+    0x13, 0x67, 0x07, 0xc0, 0x07, 0xfc, 0x33, 0xed, 0x20, 0x03, 0x07, 0x40, 0x00, 0x13, 0x31, 0x13,
+    0x5a, 0x00, 0x93, 0x31, 0x1f, 0x9b, 0xbf, 0x07, 0xde, 0x01, 0x0f, 0x9a, 0x20, 0x03, 0x17, 0xd0,
+    0x1e, 0xf6, 0x50, 0x03, 0x98, 0x41, 0xae, 0x00, 0x03, 0x33, 0x30, 0x03, 0x31, 0x07, 0xb7, 0x50,
+    0x03, 0x60, 0xe0, 0x00, 0x7f, 0x14, 0x20, 0xc3, 0x0b, 0x53, 0x03, 0xc7, 0x50, 0x03, 0xf0, 0xff,
+    0xf0, 0xff, 0xf0, 0xff, 0xdb, 0x80, 0xff, 0xaf, 0xc0, 0x42, 0x19, 0x3c, 0x10, 0xff, 0x44, 0x60,
+    0x03, 0x6f, 0xc0, 0x14, 0x43, 0x01, 0x01, 0x40, 0xf7, 0x15, 0x00, 0x03, 0x54, 0x41, 0x3f, 0x54,
+    0x01, 0x08, 0xaa, 0xf9, 0x3f, 0xf8, 0x7f, 0xf8, 0x7f, 0xc9, 0x3f, 0x60, 0x7e, 0xbb, 0x09, 0x9f,
+    0x21, 0x00, 0xa0, 0x00, 0x43, 0x19, 0x43, 0x54, 0x70, 0x3f, 0x00, 0x7e, 0xef, 0x09, 0x03, 0x00,
+    0x82, 0x20, 0x03, 0x31, 0x10, 0x03, 0x18, 0x7f, 0x71, 0x40, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf9,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x17, 0x3a, 0x16, 0xf7, 0x16, 0x10, 0x06, 0xc0, 0x06, 0x00,
+    0x11, 0x65, 0x66, 0x00, 0x0e, 0x81, 0x02, 0x31, 0x65, 0xf8, 0x3c, 0x18, 0x00, 0x09, 0x0e, 0x78,
+    0x17, 0x9b, 0x08, 0x07, 0x01, 0x66, 0x66, 0x7f, 0x11, 0x2f, 0xff, 0x00, 0x06, 0x23, 0x13, 0x58,
+    0x40, 0x40, 0x03, 0x37, 0x87, 0x07, 0x3c, 0xef, 0x30, 0x03, 0x37, 0x21, 0x07, 0x15, 0x00, 0x00,
+    0x3a, 0x22, 0xb3, 0xf7, 0x7f, 0x30, 0x40, 0xa3, 0x30, 0x03, 0x11, 0x00, 0x03, 0x41, 0x55, 0x00,
+    0x07, 0xbc, 0x30, 0x03, 0xff, 0x30, 0x3f, 0x08, 0x91, 0xa0, 0x03, 0x07, 0x3a, 0x20, 0x03, 0x77,
+    0x3e, 0x13, 0xe3, 0x10, 0x37, 0xff, 0x50, 0x03, 0xb0, 0x3f, 0x13, 0xc1, 0x50, 0x3b, 0x17, 0x87,
+    0x17, 0xcf, 0x57, 0xd3, 0xf0, 0xff, 0xfd, 0xf0, 0xff, 0xf0, 0xff, 0xc0, 0xff, 0x29, 0x18, 0x80,
+    0x03, 0xc8, 0xc0, 0x54, 0x48, 0xdb, 0xfe, 0x10, 0x47, 0x29, 0x5f, 0xcf, 0xc0, 0xf8, 0x7f, 0xf8,
+    0x7f, 0xf8, 0x7f, 0x99, 0x3f, 0x15, 0x5b, 0x44, 0x00, 0x76, 0x41, 0x00, 0x03, 0x09, 0x47, 0x16,
+    0x00, 0xbd, 0xb9, 0x3f, 0xdf, 0x13, 0xe3, 0x00, 0x7e, 0x00, 0x00, 0x7e, 0x09, 0xbf, 0xe0, 0x7e,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xff,
+    0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01,
+    0xf0, 0x01, 0xf0, 0x01, 0xff, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0,
+    0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf8, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x20, 0x01,
+};
+
+void *sMgMenuScreenByLanguage[] = {
+    data_ov004_020bcaa0, data_ov004_020bdccc, data_ov004_020bd074,
+    data_ov004_020be34c, data_ov004_020bd698,
+};
+int sMgPauseBgNcgByLanguage[] = {101, 104, 98, 99, 100};
+int sMgOptionNcgByLanguage[] = {222, 223, 219, 220, 221};
+char sMgMenuBgPltt[] = {
+    0x94, 0x7d, 0x00, 0x00, 0xff, 0x7f, 0x3e, 0x77, 0x7d, 0x6e, 0x9c, 0x65, 0xdb, 0x5c, 0x1a, 0x54,
+    0x1a, 0x40, 0x1a, 0x2c, 0x1a, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xf8, 0x67, 0x00, 0x00, 0xff, 0x7f, 0x9f, 0x73, 0x1f, 0x63, 0x9f, 0x52, 0x1f, 0x42, 0x9f, 0x31,
+    0x1f, 0x21, 0x9f, 0x10, 0x1f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xed, 0x6b, 0x00, 0x00, 0xff, 0x7f, 0xb9, 0x67, 0x73, 0x4f, 0x2d, 0x37, 0xc7, 0x1e, 0x81, 0x06,
+    0x20, 0x0a, 0xe0, 0x11, 0x80, 0x19, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x7f, 0x55, 0x00, 0x00, 0xff, 0x7f, 0x9c, 0x7f, 0x18, 0x7b, 0x94, 0x76, 0x10, 0x72, 0x8c, 0x6d,
+    0x08, 0x69, 0x84, 0x64, 0x00, 0x60, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xe8, 0x0f, 0x00, 0x00, 0xff, 0x7f, 0xde, 0x63, 0x9d, 0x43, 0x5c, 0x23, 0x1a, 0x03, 0xb9, 0x02,
+    0x37, 0x02, 0xd6, 0x01, 0x54, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+char sMgMenuSubBgPltt[] = {
+    0xdc, 0x7e, 0x00, 0x00, 0xff, 0x7f, 0xde, 0x43, 0xff, 0x1b, 0x9c, 0x0f, 0x3a, 0x03, 0xd9, 0x02,
+    0xa0, 0x40, 0x00, 0x00, 0xff, 0x7f, 0xb8, 0x7f, 0x70, 0x7f, 0x28, 0x7f, 0xe0, 0x7e, 0xff, 0x73,
+    0x5f, 0x7e, 0x00, 0x00, 0xff, 0x7f, 0xb8, 0x7f, 0x70, 0x7f, 0x28, 0x7f, 0xe0, 0x7e, 0xad, 0x35,
+    0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x0c, 0x3e, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x33, 0x7f, 0x2f, 0x1f, 0x2a,
+    0xf2, 0x76, 0x00, 0x00, 0x94, 0x52, 0x73, 0x2a, 0x31, 0x02, 0xb1, 0x01, 0x4d, 0x01, 0xa7, 0x00,
+    0xff, 0x7f, 0x00, 0x00, 0xff, 0x7f, 0xb8, 0x7f, 0x70, 0x7f, 0x28, 0x7f, 0xe0, 0x7e, 0x08, 0x21,
+};
+extern void Mg_SubCredits(void *c, int val);
+extern void Mg_AddCredits(void *c, s32 delta);
+extern void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3);
+extern void DecompressLZ16(void *src, void *dst);
+extern void RenderOamBothScreens(void *attr, int x, int y, int palette, int priority,
+                                 Matrix2x2 *mtx);
+extern void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int priority,
+                                      Matrix2x2 *mtx);
+}
+void Banner_Update(MgBanner *e);
+extern void func_02012e1c(void);
 int func_02013580(int table, int index);
 void func_02013568(int table, int index, int value);
-int func_ov004_020adc3c(void *scene);
+#include "Message.h"
+extern void Banner_Free(MgBanner *e);
+extern void Banner_Press(MgBanner *e);
+extern int Banner_IsPressFinished(MgBanner *e);
 
-/* One table of sprite-list words per language, indexed by
-   GetGameLanguage(); the helpers below hand its words to the OAM
-   wrappers. */
-extern int *data_ov004_020bbfa8[];
-}
-
-namespace s20ad660 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c9Virtual8CEv
-/* dScMgBase_c::Virtual8C - slot 35, the LAST slot of dScMgBase_c's own
+/* dScMgBase_c::IsAltVariant - slot 35, the LAST slot of dScMgBase_c's own
    eighteen.  Twenty bytes, and the end of the 18-35 keystone range: with this
    declared the class emits its full 36-slot vtable from source and no table in
    the minigame family is a prefix any more.
@@ -146,21 +805,17 @@ extern "C" {
    slot in the campaign whose return value is not merely permitted by the ROM
    but seen to be consumed by it.
 
-   `Virtual8C` is a placeholder after the +0x8c vtable offset, not a ROM name;
-   as at slots 33 and 34 there was no `recovered name:` line here to correct.
+   `IsAltVariant` is coined here (it was `Virtual8C`, after the +0x8c vtable
+   offset): the low byte of param1 picks the second menu-row variant.
 
    The rename had to be scoped: 0x020ad660 is an overlay load base, so ov000,
    ov002, ov003, ov004 and ov007 all have unrelated symbols at that address
    (ov003's is dScTitle_c's D1).  Only ov004's is this function. */
-}
-}
-
-int dScMgBase_c::Virtual8C()
+int dScMgBase_c::IsAltVariant()
 {
     return (param1 & 0xff) != 0;
 }
 
-// @symbol GetGameLanguage
 namespace s20ad674 {
 extern "C" {
 s32 GetGameLanguage(void)
@@ -182,102 +837,86 @@ s32 GetGameLanguage(void)
 }
 }
 
-// @symbol func_ov004_020ad6f4
-namespace s20ad6f4 {
-extern "C" {
-/* Returns unk_064: the index (0..4) at which func_ov004_020ad940 last
+/* Returns mLastRecordRank: the index (0..4) at which RankSessionBest last
    inserted a score into the five saved records, or -1 if it placed nowhere
-   (the constructor also seeds -1). */
-int func_ov004_020ad6f4(dScMgBase_c *scene)
-{
-    return scene->unk_064;
-}
-}
+   (the constructor also seeds -1). The int is unused: the one caller,
+   DrawRecordTable, passes mRankedScore in r1 (ROM 0x020b1524). */
+int dScMgBase_c::GetLastRecordRank(int) {
+    return mLastRecordRank;
 }
 
-// @symbol func_ov004_020ad6fc
-namespace s20ad6fc {
-extern "C" {
-extern int data_0209b308[];
 /* Returns the index (0..4) at which `value` would enter the scene's five
-   saved records, or -1. Scoring mode 5 (word 2 of the menu row) is
+   saved records, or -1. Scoring mode 5 (gMgMenuRow.scoringMode) is
    lower-is-better and never places a value <= 0; every other mode is
    higher-is-better. The `(unsigned)` casts make the compares unsigned. */
-int func_ov004_020ad6fc(void *scene, int value)
-{
+int dScMgBase_c::FindRecordRank(int value) {
     int i;
-    if (data_0209b308[2] == 5) {
+    if (gMgMenuRow.scoringMode == 5) {
         if (value <= 0) return -1;
         for (i = 0; i < 5; i++) {
-            if (func_02013580(func_ov004_020adc3c(scene), i) > (unsigned)value) return i;
+            if (func_02013580(GetSaveTable(), i) > (unsigned)value)
+                return i;
         }
     } else {
         for (i = 0; i < 5; i++) {
-            if (func_02013580(func_ov004_020adc3c(scene), i) < (unsigned)value) return i;
+            if (func_02013580(GetSaveTable(), i) < (unsigned)value)
+                return i;
         }
     }
     return -1;
 }
-}
-}
 
-// @symbol func_ov004_020ad79c
 namespace s20ad79c {
 extern "C" {
-extern int data_0209b308[];
-extern int data_0209b300[];
-
 /* Saves a two-value result into saved records 0 and 1 of the current scene.
-   A first value <= 0 replaces both with the menu row's defaults (words 5
-   and 6); a second value <= 0 alone falls back to word 6. A positive value
+   A first value <= 0 replaces both with the menu row's record defaults 0
+   and 1; a second value <= 0 alone falls back to default 1. A positive value
    is capped at 9999. Nothing is written when both already match;
-   otherwise data_0209b300 is set to 1. */
-void func_ov004_020ad79c(int first, int second) {
+   otherwise gMgSaveDirty is set to 1. */
+void Mg_SaveRecordPair(int first, int second) {
     int v0 = first, v1 = second;
-    if (data_ov004_020beb68 == 0) return;
+    if (gMgScene == 0) return;
     if (v0 <= 0) {
-        v0 = data_0209b308[5];
-        v1 = data_0209b308[6];
+        v0 = gMgMenuRow.recordDefaults.v[0];
+        v1 = gMgMenuRow.recordDefaults.v[1];
     } else {
         if (v0 > 9999) v0 = 9999;
     }
     if (v1 <= 0) {
-        v1 = data_0209b308[6];
+        v1 = gMgMenuRow.recordDefaults.v[1];
     } else {
         if (v1 > 9999) v1 = 9999;
     }
-    if (v0 == func_ov004_020ad8b8()) {
-        if (v1 == func_ov004_020ad878()) return;
+    if (v0 == Mg_GetSavedRecord0()) {
+        if (v1 == Mg_GetSavedRecord1()) return;
     }
-    func_02013568(func_ov004_020adc3c(data_ov004_020beb68), 0, v0);
-    func_02013568(func_ov004_020adc3c(data_ov004_020beb68), 1, v1);
-    *(unsigned char*)data_0209b300 = 1;
+    func_02013568(gMgScene->GetSaveTable(), 0, v0);
+    func_02013568(gMgScene->GetSaveTable(), 1, v1);
+    gMgSaveDirty = 1;
 }
 }
 }
 
-// @symbol func_ov004_020ad878
 namespace s20ad878 {
 extern "C" {
 /* Saved record 1 of the current scene, or 0 with no scene. */
-int func_ov004_020ad878(void) {
-    void *scene = data_ov004_020beb68;
+int Mg_GetSavedRecord1(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene == 0) return 0;
-    return func_02013580(func_ov004_020adc3c(scene), 1);
+    return func_02013580(scene->GetSaveTable(), 1);
 }
 }
 }
 
-// @symbol func_ov004_020ad8b8
 namespace s20ad8b8 {
 extern "C" {
-extern int data_0209b308[];
 /* Saved record 0 of the current scene; an empty record reads as the menu
-   row's word 5. 0 with no scene. */
-int func_ov004_020ad8b8(void) {
-    if (data_ov004_020beb68 != 0) {
-        int r = func_02013580(func_ov004_020adc3c(data_ov004_020beb68), 0);
-        if (r == 0) return data_0209b308[5];
+   row's record default 0. 0 with no scene. */
+int Mg_GetSavedRecord0(void) {
+    if (gMgScene != 0) {
+        int r = func_02013580(gMgScene->GetSaveTable(), 0);
+        if (r == 0)
+            return gMgMenuRow.recordDefaults.v[0];
         return r;
     }
     return 0;
@@ -285,467 +924,401 @@ int func_ov004_020ad8b8(void) {
 }
 }
 
-// @symbol func_ov004_020ad90c
 namespace s20ad90c {
 extern "C" {
-extern void func_ov004_020ad940(dScMgBase_c *scene);
-
-void func_ov004_020ad90c(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+void Mg_CommitRecords(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene == 0) return;
-    func_ov004_020ad940(scene);
+    scene->RankSessionBest();
 }
 }
 }
 
-// @symbol func_ov004_020ad940
 namespace s20ad940 {
 extern "C" {
-int func_ov004_020adafc(void);
-int func_ov004_020ad6fc(void *scene, int value);
-void func_ov004_020ada20(void);
-void func_ov004_020ada40(int score);
-int func_ov004_020adbc0(void);
-extern unsigned char data_0209b300[];
+void Mg_ClearNewRecordFlag(void);
+int Mg_GetSubmittedScore(void);
+}
+}
 
-/* Ranks the session best (unk_4654, from func_ov004_020adafc) among the
-   five saved records with func_ov004_020ad6fc and keeps that rank in
-   unk_064 (-1 when it placed nowhere). If it placed, the lower rows shift
-   down and the submitted score unk_464c (func_ov004_020adbc0) -- not the
-   ranked value -- is written into that row, and data_0209b300 is set to 1.
+/* Ranks the session best (mSessionBest, from Mg_GetSessionBest) among the
+   five saved records with FindRecordRank and keeps that rank in
+   mLastRecordRank (-1 when it placed nowhere). If it placed, the lower rows shift
+   down and the submitted score mSubmittedScore (Mg_GetSubmittedScore) -- not the
+   ranked value -- is written into that row, and gMgSaveDirty is set to 1.
    Either way the new-record flag is cleared, the session best moves to
-   unk_4658 and is then reset to 0. */
-void func_ov004_020ad940(dScMgBase_c *scene)
-{
-    int n = func_ov004_020ad6fc(scene, func_ov004_020adafc());
-    scene->unk_064 = n;
-    if (scene->unk_064 < 0) {
-        func_ov004_020ada20();
-        scene->unk_4658 = func_ov004_020adafc();
-        func_ov004_020ada40(0);
+   mRankedScore and is then reset to 0. */
+void dScMgBase_c::RankSessionBest() {
+    using namespace s20ad940;
+    int n = FindRecordRank(Mg_GetSessionBest());
+    mLastRecordRank = n;
+    if (mLastRecordRank < 0) {
+        Mg_ClearNewRecordFlag();
+        mRankedScore = Mg_GetSessionBest();
+        Mg_SetSessionBest(0);
         return;
     }
     int i;
-    for (i = 4; i > scene->unk_064; i--) {
-        int a = func_ov004_020adc3c(scene);
-        int b = func_ov004_020adc3c(scene);
+    for (i = 4; i > mLastRecordRank; i--) {
+        int a = GetSaveTable();
+        int b = GetSaveTable();
         int v = func_02013580(b, i-1);
         func_02013568(a, i, v);
     }
-    int a = func_ov004_020adc3c(scene);
-    int v = func_ov004_020adbc0();
-    func_02013568(a, scene->unk_064, v);
-    data_0209b300[0] = 1;
-    func_ov004_020ada20();
-    scene->unk_4658 = func_ov004_020adafc();
-    func_ov004_020ada40(0);
-}
-}
+    int a = GetSaveTable();
+    int v = Mg_GetSubmittedScore();
+    func_02013568(a, mLastRecordRank, v);
+    gMgSaveDirty = 1;
+    Mg_ClearNewRecordFlag();
+    mRankedScore = Mg_GetSessionBest();
+    Mg_SetSessionBest(0);
 }
 
-// @symbol func_ov004_020ada20
 namespace s20ada20 {
 extern "C" {
-/* Clears the new-record flag unk_465c. */
-void func_ov004_020ada20(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+/* Clears the new-record flag mNewRecord. */
+void Mg_ClearNewRecordFlag(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
-        scene->unk_465c = 0;
+        scene->mNewRecord = 0;
     }
 }
 }
 }
 
-// @symbol func_ov004_020ada40
 namespace s20ada40 {
 extern "C" {
-extern int data_0209b308[];
-extern int func_ov004_020adc1c(void);
-
-/* Stores `score` as the session best (unk_4654). If it beats the record
-   copy at +0x4650, it becomes the new copy and unk_465c is set. Beating
-   it means, compared unsigned: in scoring mode 5, nonzero and either lower
-   or the copy is 0; otherwise higher. */
-void func_ov004_020ada40(int score)
+/* Stores `score` as the session best (mSessionBest). If it beats the saved
+   top record (mTopRecord), it becomes the new record and mNewRecord is set.
+   Beating it means, compared unsigned: in scoring mode 5, nonzero and either
+   lower or no record yet (0); otherwise higher. */
+void Mg_SetSessionBest(int score)
 {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+    dScMgBase_c *scene = gMgScene;
     if (scene == 0) return;
-    scene->unk_4654 = score;
-    if (data_0209b308[2] == 5) {
+    scene->mSessionBest = score;
+    if (gMgMenuRow.scoringMode == 5) {
         if (score == 0) return;
-        if (func_ov004_020adc1c() != 0) {
-            if ((unsigned)score >= (unsigned)func_ov004_020adc1c()) return;
+        if (Mg_GetTopRecord() != 0) {
+            if ((unsigned)score >= (unsigned)Mg_GetTopRecord()) return;
         }
-        func_ov004_020adc00(score);
-        ((dScMgBase_c *)data_ov004_020beb68)->unk_465c = 1;
+        Mg_SetTopRecord(score);
+        gMgScene->mNewRecord = 1;
         return;
     }
-    if ((unsigned)score <= (unsigned)func_ov004_020adc1c()) return;
-    func_ov004_020adc00(score);
-    ((dScMgBase_c *)data_ov004_020beb68)->unk_465c = 1;
+    if ((unsigned)score <= (unsigned)Mg_GetTopRecord()) return;
+    Mg_SetTopRecord(score);
+    gMgScene->mNewRecord = 1;
 }
 }
 }
 
-// @symbol func_ov004_020adafc
 namespace s20adafc {
 extern "C" {
-/* The session best, unk_4654; 0 with no scene. */
-int func_ov004_020adafc(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+/* The session best, mSessionBest; 0 with no scene. */
+int Mg_GetSessionBest(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
-        return scene->unk_4654;
+        return scene->mSessionBest;
     }
     return 0;
 }
 }
 }
 
-// @symbol func_ov004_020adb1c
 namespace s20adb1c {
 extern "C" {
-extern int func_ov004_020adafc(void);
-extern int func_ov004_020ada40(int);
-extern int data_0209b308[];
-/* Submits a score: stores it in unk_464c (outside scoring mode 5, capped
-   at the menu row's word 3 when that is nonzero) and passes it to
-   func_ov004_020ada40 when it beats the session best. */
-void func_ov004_020adb1c(int score) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+/* Submits a score: stores it in mSubmittedScore (outside scoring mode 5, capped
+   at the menu row's scoreCap when that is nonzero) and passes it to
+   Mg_SetSessionBest when it beats the session best. */
+void Mg_SubmitScore(int score) {
+    dScMgBase_c *scene = gMgScene;
     if (scene == 0) return;
-    if (data_0209b308[2] == 5) {
-        scene->unk_464c = score;
-        if (func_ov004_020adafc() != 0) {
-            if ((unsigned)score >= (unsigned)func_ov004_020adafc()) return;
+    if (gMgMenuRow.scoringMode == 5) {
+        scene->mSubmittedScore = score;
+        if (Mg_GetSessionBest() != 0) {
+            if ((unsigned)score >= (unsigned)Mg_GetSessionBest()) return;
         }
-        func_ov004_020ada40(score);
+        Mg_SetSessionBest(score);
     } else {
-        int cap = data_0209b308[3];
+        int cap = gMgMenuRow.scoreCap;
         if (cap != 0) {
             if ((unsigned)score > (unsigned)cap) score = cap;
         }
-        scene->unk_464c = score;
-        if ((unsigned)score <= (unsigned)func_ov004_020adafc()) return;
-        func_ov004_020ada40(score);
+        scene->mSubmittedScore = score;
+        if ((unsigned)score <= (unsigned)Mg_GetSessionBest()) return;
+        Mg_SetSessionBest(score);
     }
 }
 }
 }
 
-// @symbol func_ov004_020adbc0
 namespace s20adbc0 {
 extern "C" {
-/* The submitted score, unk_464c; 0 with no scene. */
-int func_ov004_020adbc0(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+/* The submitted score, mSubmittedScore; 0 with no scene. */
+int Mg_GetSubmittedScore(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
-        return scene->unk_464c;
+        return scene->mSubmittedScore;
     }
     return 0;
 }
 }
 }
 
-// @symbol func_ov004_020adbe0
 namespace s20adbe0 {
 extern "C" {
-/* The new-record flag, unk_465c; 0 with no scene. */
-int func_ov004_020adbe0(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+/* The new-record flag, mNewRecord; 0 with no scene. */
+int Mg_IsNewRecord(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
-        return scene->unk_465c;
+        return scene->mNewRecord;
     }
     return 0;
 }
 }
 }
 
-// @symbol func_ov004_020adc00
 namespace s20adc00 {
 extern "C" {
-/* Spelled char * here and in func_ov004_020adc1c, as unit020b4aa4.cpp
-   spells it: with no char * copy in this file the declaration-agreement
-   count ties 1-1 with the header's void *, the tie goes to the header and
-   unit020b4aa4.cpp goes red. */
-extern char *data_ov004_020beb68;
-/* Sets the record copy at +0x4650 (unnamed padding in the header). Here
-   and in func_ov004_020adc1c the base is a char *: with an int-typed base
-   mwcc materializes the +0x46xx offset from the literal pool instead of
-   splitting it as add r0,r0,#0x4000 / ldr r0,[r0,#0x6xx] the way the
-   cartridge does. */
-void func_ov004_020adc00(int v) {
-    char *scene = data_ov004_020beb68;
+/* Sets the saved top record (mTopRecord); no-op with no scene. */
+void Mg_SetTopRecord(int v) {
+    dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
-        *(int*)(scene + 0x4650) = v;
+        scene->mTopRecord = v;
     }
 }
 }
 }
 
-// @symbol func_ov004_020adc1c
 namespace s20adc1c {
 extern "C" {
-extern char *data_ov004_020beb68;
-/* The record copy at +0x4650; 0 with no scene. */
-int func_ov004_020adc1c(void) {
-    char *scene = data_ov004_020beb68;
+/* The saved top record (mTopRecord); 0 with no scene. */
+int Mg_GetTopRecord(void) {
+    dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
-        return *(int*)(scene + 0x4650);
+        return scene->mTopRecord;
     }
     return 0;
 }
 }
 }
 
-// @symbol func_ov004_020adc3c
-namespace s20adc3c {
-extern "C" {
 /* The scene's save-table id: byte 1 of param1. */
-int func_ov004_020adc3c(void *scene) {
-    return (((dScMgBase_c *)scene)->param1 & 0xff00) >> 8;
-}
-}
+int dScMgBase_c::GetSaveTable() {
+    return (param1 & 0xff00) >> 8;
 }
 
-// @symbol func_ov004_020adc4c
 namespace s20adc4c {
 extern "C" {
-extern int data_ov004_020beb60[];
-int func_ov004_020adc4c(void) { return data_ov004_020beb60[0]; }
+extern void *sMgWorkBuffer;
+void *Mg_GetWorkBuffer(void) {
+    return sMgWorkBuffer;
+}
 }
 }
 
-// @symbol Ov004_Deallocate
 namespace s20adc5c {
 extern "C" {
-void Ov004_Deallocate(void *ptr)
-{
+void Ov004_Deallocate(void *ptr) {
     Deallocate(ptr);
 }
 }
 }
 
-// @symbol func_ov004_020adc68
 namespace s20adc68 {
 extern "C" {
-extern void LoadFile(void);
-void func_ov004_020adc68(void) { LoadFile(); }
+void *Ov004_LoadFile(int id) {
+    return LoadFile(id);
+}
 }
 }
 
-// @symbol func_ov004_020adc74
 namespace s20adc74 {
 extern "C" {
-extern void *func_020182bc(const char *path);
-
-void *func_ov004_020adc74(const char *path)
-{
+void *Ov004_LoadFileByPath(const char *path) {
     return func_020182bc(path);
 }
 }
 }
 
-// @symbol _ZN3Ent19func_ov004_020adc80Ev
 namespace s20adc80 {
 extern "C" {
 extern int GetGameLanguage(void);
-extern int func_ov004_020b1d60(int,int,int,long long);
+extern void Mg_RenderSpriteOnNoMtx(OamAttr *, int, int, int, int);
 }
 }
 /* State 1's draw: word 2 of the current language's entry in
-   data_ov004_020bbfa8, at mPos >> 12. */
-void Ent::func_ov004_020adc80(){
-    int idx=s20adc80::GetGameLanguage();
-    int *t=data_ov004_020bbfa8[idx];
-    s20adc80::func_ov004_020b1d60(t[2], ((int*)this)[0]>>0xc, ((int*)this)[1]>>0xc, -1);
+   sMgSpriteTables, at mPos >> 12. */
+void MgFx::DrawFlyTo() {
+    int idx = s20adc80::GetGameLanguage();
+    OamAttr **t = sMgSpriteTables[idx];
+    s20adc80::Mg_RenderSpriteOnNoMtx(t[2], mPos.x >> 0xc, mPos.y >> 0xc, -1, -1);
 }
 
-// @symbol _ZN3Ent19func_ov004_020adcc8Ev
 namespace s20adcc8 {
 extern "C" {
-extern void func_ov004_020b1d60(int a0,int a1,int a2,int a3,int a4);
-extern int data_ov004_020beb70;
-extern int data_ov004_020bea14[];
-extern int data_ov004_020beba8[];
+extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
 /* State 0's draw. The first call builds the 16-entry frame table
-   data_ov004_020beba8 from five words at data_ov004_020bea14 (bit 0 of
-   data_ov004_020beb70 marks it built); the frame is picked by the low four
+   sMgSparkleSprites from five words at data_ov004_020bea14 (bit 0 of
+   sMgSparkleSpritesGuard marks it built); the frame is picked by the low four
    bits of mTimer. */
-void Ent::func_ov004_020adcc8(){
-  if((s20adcc8::data_ov004_020beb70 & 1) == 0){
-    int* s = s20adcc8::data_ov004_020bea14;
-    int* d = s20adcc8::data_ov004_020beba8;
-    d[0]=s[0];d[1]=s[0];d[2]=s[0];d[3]=s[0];d[4]=s[0];
-    d[5]=s[4];d[6]=s[4];d[7]=s[3];d[8]=s[2];d[9]=s[1];
-    d[10]=s[2];d[11]=s[2];d[12]=s[3];d[13]=s[4];d[14]=s[4];d[15]=s[0];
-    s20adcc8::data_ov004_020beb70 |= 1;
-  }
-  {
-    int idx=((int)mTimer)&0xf;
-    int x=*(int*)this>>0xc; int y=*(int*)((char*)this+4)>>0xc;
-    s20adcc8::func_ov004_020b1d60(s20adcc8::data_ov004_020beba8[idx],x,y,-1,-1);
-  }
+void MgFx::DrawSparkle() {
+    if ((sMgSparkleSpritesGuard & 1) == 0) {
+        OamAttr **s = data_ov004_020bea14;
+        OamAttr **d = sMgSparkleSprites;
+        d[0] = s[0];
+        d[1] = s[0];
+        d[2] = s[0];
+        d[3] = s[0];
+        d[4] = s[0];
+        d[5] = s[4];
+        d[6] = s[4];
+        d[7] = s[3];
+        d[8] = s[2];
+        d[9] = s[1];
+        d[10] = s[2];
+        d[11] = s[2];
+        d[12] = s[3];
+        d[13] = s[4];
+        d[14] = s[4];
+        d[15] = s[0];
+        sMgSparkleSpritesGuard |= 1;
+    }
+    {
+        int idx = mTimer & 0xf;
+        int x = mPos.x >> 0xc;
+        int y = mPos.y >> 0xc;
+        s20adcc8::Mg_RenderSpriteOnNoMtx(sMgSparkleSprites[idx], x, y, -1, -1);
+    }
 }
 
-// @symbol func_ov004_020add88
 namespace s20add88 {
 extern "C" {
-extern EntPMF data_ov004_020beb98[];
 /* Draws one record through its state's handler. */
-extern "C" void func_ov004_020add88(Ent *c) {
-  (c->*data_ov004_020beb98[c->mState])();
+extern "C" void Mg_DrawFx(MgFx *c) {
+    (c->*sMgFxDrawTable[c->mState])();
 }
 }
 }
 
-// @symbol _ZN3Ent19func_ov004_020addccEv
 namespace s20addcc {
 extern "C" {
-void func_ov004_020b1b40(void *c);
-inline long long inline_fn(int arg0)
-{
-  return (long long) arg0;
+void Mg_GainCredits(int c);
+inline long long inline_fn(int value) {
+    return value;
 }
 }
 }
-/* State 1's update. Counts mTimer down, calling func_ov004_020b1b40(1) on
+/* State 1's update. Counts mTimer down, calling Mg_GainCredits(1) on
    the frame it reaches 0, then places mPos between the two vectors by the
    remaining fraction s = mTimer / mDuration: x = mVecA.x * s + mVecB.x * (1 - s),
-   y = mVecB.y + s * s * (mVecA.y - mVecB.y), all Fix12. */
-void Ent::func_ov004_020addcc()
-{
-  char *r5 = (char *)this;
-  using namespace s20addcc;
-  {
-  if (ApproachLinear2(mTimer, 0, 1))
-  {
-    func_ov004_020b1b40((void *) 1);
-  }
-  int a = mTimer;
-  int b = mDuration;
-  int s = cstd::fdiv(a << 0xc, b << 0xc);
-  int c3 = mDuration;
-  int c2 = mTimer;
-  int t = cstd::fdiv((c3 - c2) << 0xc, c3 << 0xc);
-  int v8 = *((int *) (r5 + 8));
-  int v10 = *((int *) (r5 + 0x10));
-  long long m1 = inline_fn(v8) * inline_fn(s);
-  long long m2 = inline_fn(v10) * inline_fn(t);
-  long long m3 = inline_fn(s) * inline_fn(s);
-  long long m4 = inline_fn((int) ((m3 + 0x800) >> 0xc)) * inline_fn((*((int *) (r5 + 0xc))) - (*((int *) (r5 + 0x14))));
-  *((int *) r5) = ((int) ((m1 + 0x800) >> 0xc)) + ((int) ((m2 + 0x800) >> 0xc));
-  *((int *) (r5 + 4)) = (*((int *) (r5 + 0x14))) + ((int) ((m4 + 0x800) >> 0xc));
-  }
+   y = mVecB.y + s * s * (mVecA.y - mVecB.y), all fx32. */
+void MgFx::UpdateFlyTo() {
+    using namespace s20addcc;
+    {
+        if (ApproachLinear2(mTimer, 0, 1)) {
+            Mg_GainCredits(1);
+        }
+        int a = mTimer;
+        int b = mDuration;
+        int s = FX_Div(a << 0xc, b << 0xc);
+        int c3 = mDuration;
+        int c2 = mTimer;
+        int t = FX_Div((c3 - c2) << 0xc, c3 << 0xc);
+        int v8 = mVecA.x;
+        int v10 = mVecB.x;
+        long long m1 = inline_fn(v8) * inline_fn(s);
+        long long m2 = inline_fn(v10) * inline_fn(t);
+        long long m3 = inline_fn(s) * inline_fn(s);
+        long long m4 = inline_fn((int)((m3 + 0x800) >> 0xc)) * inline_fn(mVecA.y - mVecB.y);
+        mPos.x = ((int)((m1 + 0x800) >> 0xc)) + ((int)((m2 + 0x800) >> 0xc));
+        mPos.y = mVecB.y + ((int)((m4 + 0x800) >> 0xc));
+    }
 }
 
-// @symbol _ZN3Ent19func_ov004_020adeb0Ev
 /* State 0's update: counts mTimer down, passes mVecA to func_0203d630 with
    0xff8, then adds mVecB into mVecA and mVecA into mPos. */
-void Ent::func_ov004_020adeb0()
-{
-    char* c = (char*)this;
+void MgFx::UpdateDrift() {
     ApproachLinear2(mTimer, 0, 1);
-    func_0203d630((int*)(c + 8), 0xff8);
-    int *p = (int*)(((int)c + 8));
-    int *p2 = (int*)(((int)c + 0xc));
-    *p += *(int*)(c + 0x10);
-    *p2 += *(int*)(c + 0x14);
-    p = (int*)(((int)c + 4));
-    *(int*)c += *(int*)(c + 8);
-    *p += *(int*)(c + 0xc);
+    func_0203d630(&mVecA, 0xff8);
+    mVecA.x += mVecB.x;
+    mVecA.y += mVecB.y;
+    mPos.x += mVecA.x;
+    mPos.y += mVecA.y;
 }
 
-// @symbol func_ov004_020adf2c
 namespace s20adf2c {
 extern "C" {
-extern EntPMF data_ov004_020beb88[];
 /* Updates one record through its state's handler. */
-extern "C" void func_ov004_020adf2c(Ent *c) {
-  (c->*data_ov004_020beb88[c->mState])();
+extern "C" void Mg_UpdateFx(MgFx *c) {
+    (c->*sMgFxUpdateTable[c->mState])();
 }
 }
 }
 
-// @symbol func_ov004_020adf70
 namespace s20adf70 {
 extern "C" {
 /* Fills record `c`. mDuration starts equal to mTimer; either vector may
    be omitted with a null pointer. */
-void func_ov004_020adf70(char *c, short state, short timer, int *pos, int *vecA, int *vecB){
-  Ent *e=(Ent*)c;
-  e->mState=state;
-  e->mTimer=timer;
-  e->mDuration=e->mTimer;
-  *(int*)(c)=pos[0];
-  *(int*)(c+4)=pos[1];
-  if(vecA){
-    *(int*)(c+8)=vecA[0];
-    *(int*)(c+0xc)=vecA[1];
-  }
-  if(vecB){
-    *(int*)(c+0x10)=vecB[0];
-    *(int*)(c+0x14)=vecB[1];
-  }
+void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
+    e->mState = state;
+    e->mTimer = timer;
+    e->mDuration = e->mTimer;
+    e->mPos.x = pos->x;
+    e->mPos.y = pos->y;
+    if (vecA) {
+        e->mVecA.x = vecA->x;
+        e->mVecA.y = vecA->y;
+    }
+    if (vecB) {
+        e->mVecB.x = vecB->x;
+        e->mVecB.y = vecB->y;
+    }
 }
 }
 }
 
-// @symbol func_ov004_020adfc4
 namespace s20adfc4 {
 extern "C" {
-extern void func_ov004_020adf70(void *rec, char *state, short timer, short pos, int *vecA, int *vecB);
-/* Fills the first free record of the 0x40 at data_ov004_020bebe8 (see
-   func_ov004_020adf70); does nothing without a position or a free record.
-   The parameter types are not the callers': `state` arrives as an int and
-   `pos` is the position pointer, tested whole (movs r4, r2). They are left
-   as they are because retyping them adds new disagreements with the
-   callers' differing declarations in the declaration-agreement gate. */
-void func_ov004_020adfc4(char *state, short timer, short pos, int *vecA, int *vecB, int *unused){
-  if(pos==0) return;
-  int i;
-  for(i=0;i<0x40;i++){
-    if(data_ov004_020bebe8[i].mTimer == 0){
-      func_ov004_020adf70(&data_ov004_020bebe8[i], state, timer, pos, vecA, vecB);
-      return;
+void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB);
+/* Fills the first free record of the 0x40 at sMgFxPool (see
+   Mg_InitFx); does nothing without a position or a free record. */
+void Mg_SpawnFx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
+    if (pos == 0)
+        return;
+    int i;
+    for (i = 0; i < 64; i++) {
+        if (sMgFxPool[i].mTimer == 0) {
+            Mg_InitFx(&sMgFxPool[i], state, timer, pos, vecA, vecB);
+            return;
+        }
     }
-  }
 }
 }
 }
 
-namespace s20ae03c {
-extern "C" {
-// @symbol _ZN11dScMgBase_c15graphCallback_c14GraphCallback3Ev
 /* dScMgBase_c::graphCallback_c::GraphCallback3 -- slot 3: calls the
-   registered scene's OnPushed (slot 25, +0x64) and reports handled. */
-}
-}
-
+   registered scene's OnGraphCallback3 (slot 25, +0x64) and reports handled. */
 int dScMgBase_c::graphCallback_c::GraphCallback3()
 {
     dScMgBase_c *p = mScene;
 
     if (p != 0) {
-        p->OnPushed();
+        p->OnGraphCallback3();
     }
 
     return 1;
 }
 
-namespace s20ae06c {
-extern "C" {
-// @symbol _ZN11dScMgBase_c15graphCallback_c14GraphCallback2Ev
 /* dScMgBase_c::graphCallback_c::GraphCallback2 -- slot 2.
  *
- * Unlike slots 0, 1 and 3, this one RETURNS the scene's OnKicked (slot 24,
+ * Unlike slots 0, 1 and 3, this one RETURNS the scene's OnGraphCallback2 (slot 24,
  * +0x60) result rather than discarding it and reporting handled; it only
  * reports handled when no scene is registered.
  */
-}
-}
-
 int dScMgBase_c::graphCallback_c::GraphCallback2()
 {
     dScMgBase_c *p = mScene;
@@ -754,261 +1327,195 @@ int dScMgBase_c::graphCallback_c::GraphCallback2()
         return 1;
     }
 
-    return p->OnKicked();
+    return p->OnGraphCallback2();
 }
 
-namespace s20ae0a4 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c15graphCallback_c14GraphCallback1Ev
 /* dScMgBase_c::graphCallback_c::GraphCallback1 -- slot 1: calls the
-   registered scene's OnAttacked1 (slot 22, +0x58) and reports handled. */
-}
-}
-
+   registered scene's OnGraphCallback1 (slot 22, +0x58) and reports handled. */
 int dScMgBase_c::graphCallback_c::GraphCallback1()
 {
     dScMgBase_c *p = mScene;
 
     if (p != 0) {
-        p->OnAttacked1();
+        p->OnGraphCallback1();
     }
 
     return 1;
 }
 
-namespace s20ae0d4 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c15graphCallback_c14GraphCallback0Ev
 /* dScMgBase_c::graphCallback_c::GraphCallback0 -- slot 0: calls the
-   registered scene's OnAttacked2 (slot 23, +0x5c) and reports handled. */
-}
-}
-
+   registered scene's OnGraphCallback0 (slot 23, +0x5c) and reports handled. */
 int dScMgBase_c::graphCallback_c::GraphCallback0()
 {
     dScMgBase_c *p = mScene;
 
     if (p != 0) {
-        p->OnAttacked2();
+        p->OnGraphCallback0();
     }
 
     return 1;
 }
 
-// @symbol _ZN11dScMgBase_c15graphCallback_cC1Ev
 /* graphCallback_c ctor -- the base callback_c vptr store, the derived vptr
    store, and mScene = 0 are the three writes the ROM body makes. */
 dScMgBase_c::graphCallback_c::graphCallback_c() : mScene(0) {}
 
-namespace s20ae128 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c8OnPushedEv
-// recovered name: dScMgBase_c_OnPushed
-/* dScMgBase_c::OnPushed - slot 25: nonzero while the menu is closed. */
-}
-}
-
-int dScMgBase_c::OnPushed()
+/* dScMgBase_c::OnGraphCallback3 - slot 25: nonzero while the menu is closed. */
+int dScMgBase_c::OnGraphCallback3()
 {
     return mMenuOpen == 0;
 }
 
-namespace s20ae140 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c8OnKickedEv
-// recovered name: dScMgBase_c_OnKicked
-/* dScMgBase_c::OnKicked - slot 24. When mMenuOpen differs from its latch
-   unk_462c, calls OnAimedAtWithEgg (slot 29) if the menu has opened or
-   OnAimedAtWithEggReturnVec (slot 30) if it has closed, then latches it. */
-}
-}
-
-int dScMgBase_c::OnKicked()
+/* dScMgBase_c::OnGraphCallback2 - slot 24. When mMenuOpen differs from its latch
+   mMenuScreenSaved, calls SaveScreenForMenu (slot 29) if the menu has opened or
+   RestoreScreenFromMenu (slot 30) if it has closed, then latches it. */
+int dScMgBase_c::OnGraphCallback2()
 {
     int v2 = mMenuOpen;
-    int v1 = unk_462c;
-    if (v1 == v2) goto done;
-    if (v2 == 0) {
-        OnAimedAtWithEggReturnVec();
-    } else {
-        OnAimedAtWithEgg();
+    int v1 = mMenuScreenSaved;
+    if (v1 != v2) {
+        if (v2 == 0) {
+            RestoreScreenFromMenu();
+        } else {
+            SaveScreenForMenu();
+        }
+        mMenuScreenSaved = mMenuOpen;
     }
-    unk_462c = mMenuOpen;
-done:
     return 1;
 }
 
-namespace s20ae198 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c11OnAttacked1Ev
-// recovered name: dScMgBase_c_OnAttacked1
-/* dScMgBase_c::OnAttacked1 - slot 22 */
-}
-}
-
-int dScMgBase_c::OnAttacked1()
+/* dScMgBase_c::OnGraphCallback1 - slot 22 */
+int dScMgBase_c::OnGraphCallback1()
 {
     return 1;
 }
 
-namespace s20ae1a0 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c11OnAttacked2Ev
-// recovered name: dScMgBase_c_OnAttacked2
-/* dScMgBase_c::OnAttacked2 - slot 23 */
-}
-}
-
-int dScMgBase_c::OnAttacked2()
+/* dScMgBase_c::OnGraphCallback0 - slot 23 */
+int dScMgBase_c::OnGraphCallback0()
 {
     return 1;
 }
 
-// @symbol func_ov004_020ae1a8
 namespace s20ae1a8 {
 extern "C" {
-extern int data_0209b308[];
-/* The menu row's scoring mode (word 2), or -1 with no scene. */
-int func_ov004_020ae1a8(void) {
-    if (data_ov004_020beb68 != 0) {
-        return data_0209b308[2];
+/* The menu row's scoring mode, or -1 with no scene. */
+int Mg_GetScoringMode(void) {
+    if (gMgScene != 0) {
+        return gMgMenuRow.scoringMode;
     }
     return -1;
 }
 }
 }
 
-// @symbol func_ov004_020ae1cc
 namespace s20ae1cc {
 extern "C" {
-extern int data_0209b308[];
-
-/* The menu row's music mode (word 11, +0x2c), or 0 with no scene. The
+/* The menu row's music mode, or 0 with no scene. The
    music helpers below treat 0 as "stop the music" and 1 as "play
-   func_ov004_020ae1f0's track". */
-int func_ov004_020ae1cc(void) {
-    if (data_ov004_020beb68 != 0) {
-        return data_0209b308[11];
+   Mg_GetMusicTrack's track". */
+int Mg_GetMusicMode(void) {
+    if (gMgScene != 0) {
+        return gMgMenuRow.musicMode;
     }
     return 0;
 }
 }
 }
 
-// @symbol func_ov004_020ae1f0
 namespace s20ae1f0 {
 extern "C" {
-/* The scene's music track, unk_0c8; 5 with no scene. */
-int func_ov004_020ae1f0(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene != 0) return scene->unk_0c8;
+/* The scene's music track, mMusicTrack; 5 with no scene. */
+int Mg_GetMusicTrack(void) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene != 0) return scene->mMusicTrack;
     return 5;
 }
 }
 }
 
-// @symbol func_ov004_020ae20c
 namespace s20ae20c {
 extern "C" {
-extern void _ZN5Sound7PlaySubEjjj5Fix12IiEb(unsigned int a, unsigned int b, unsigned int c, int d, int e);
-extern int func_ov004_020ae1cc(void);
-extern int func_ov004_020ae1f0(void);
 /* Sound::PlaySub with third argument 0 and its flag set starts nothing:
-   it only sets the music volume target (data_0208e42c, which
+   it only sets the music volume target (sMusicVolumeTarget, which
    ChangeMusicVolume and PauseMusic also write) back to 0x7f, with step
-   0x7f000, and zeroes data_0209b470. Then, while a scene exists and in
-   music mode 1, this loads the scene's track. PlaySub stays mangled:
-   nothing in the tree mangles to its Fix12<int> parameter (see
-   include/Sound.h). */
-void func_ov004_020ae20c(void)
+   0x7f000, and zeroes sSubVolumeTarget. Then, while a scene exists and in
+   music mode 1, this loads the scene's track. */
+void Mg_RestoreMusic(void)
 {
-    _ZN5Sound7PlaySubEjjj5Fix12IiEb(0, 0x7f, 0, 0x7f000, 1);
-    if (data_ov004_020beb68 == 0) return;
-    if (func_ov004_020ae1cc() != 1) return;
-    Sound::LoadAndSetMusic_Layer1(func_ov004_020ae1f0());
+    Sound::PlaySub(0, 0x7f, 0, 0x7f000, 1);
+    if (gMgScene == 0) return;
+    if (Mg_GetMusicMode() != 1) return;
+    Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
 }
 }
 }
 
-// @symbol func_ov004_020ae274
 namespace s20ae274 {
 extern "C" {
-extern int func_ov004_020ae1cc(void);
-extern void _ZN5Sound7PlaySubEjjj5Fix12IiEb(unsigned int, unsigned int, unsigned int, int, int);
-
 /* While a scene exists, starts sequence `id` on Sound::PlaySub's own
-   player (data_0209b4b0) unless it is already the current one, and sets
+   player (sSubHandle) unless it is already the current one, and sets
    the music volume target to 0x40 [GUESS: ducks the music; PauseMusic uses
-   0x40 too]. The func_ov004_020ae1cc result is not used. */
-void func_ov004_020ae274(void* id) {
-    if (data_ov004_020beb68 == 0) return;
-    func_ov004_020ae1cc();
-    _ZN5Sound7PlaySubEjjj5Fix12IiEb((unsigned int)id, 0x40, 0x7f, 0x7f000, 1);
+   0x40 too]. The Mg_GetMusicMode result is not used. */
+void Mg_PlayJingle(void* id) {
+    if (gMgScene == 0) return;
+    Mg_GetMusicMode();
+    Sound::PlaySub((unsigned int)id, 0x40, 0x7f, 0x7f000, 1);
 }
 }
 }
 
-// @symbol func_ov004_020ae2c8
 namespace s20ae2c8 {
 extern "C" {
-int func_ov004_020ae1cc(void);
-int func_ov004_020ae1f0(void);
 /* Music mode 0 stops the music; mode 1 plays the scene's track. */
-void func_ov004_020ae2c8(void) {
-    if (data_ov004_020beb68 == 0) return;
-    int r = func_ov004_020ae1cc();
+void Mg_StartMusic(void) {
+    if (gMgScene == 0) return;
+    int r = Mg_GetMusicMode();
     if (r == 0) {
         Sound::StopLoadedMusic_Layer1(1);
         return;
     }
     if (r != 1) return;
-    Sound::LoadAndSetMusic_Layer1(func_ov004_020ae1f0());
+    Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
 }
 }
 }
 
-// @symbol func_ov004_020ae330
 namespace s20ae330 {
 extern "C" {
-extern int func_ov004_020ae1cc(void);
-extern int func_ov004_020ae1f0(void);
-extern unsigned short data_0209b308;
-
 /* Music mode 0 stops the music, and replays the scene's track only when
-   the menu row's first halfword is 0x16f; any nonzero mode plays the
+   the menu row's scene ID is 0x16f; any nonzero mode plays the
    track. */
-void func_ov004_020ae330(void){
-    if(data_ov004_020beb68==0) return;
-    if(func_ov004_020ae1cc()==0){
+void Mg_InitMusic(void) {
+    if (gMgScene == 0)
+        return;
+    if (Mg_GetMusicMode() == 0) {
         Sound::StopLoadedMusic_Layer1(1);
-        if(data_0209b308 != 0x16f) return;
-        Sound::LoadAndSetMusic_Layer1(func_ov004_020ae1f0());
+        if (gMgMenuRow.id != 0x16f)
+            return;
+        Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
         return;
     }
-    Sound::LoadAndSetMusic_Layer1(func_ov004_020ae1f0());
+    Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
 }
 }
 }
 
-namespace s20ae3b4 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c9Virtual88Eiiii
-/* dScMgBase_c::Virtual88 - slot 34.  THE BRUSH.
+/* dScMgBase_c::PaintSquare - slot 34.  THE BRUSH.
 
    Walks a `size` x `size` square centred on (cx, cy) and paints every cell
    inside it with palette index `colour`.  The address arithmetic is the DS
    4bpp background-character layout: `(x/8 + (y/8)*32)*32 + (y&7)*4` picks the
    word holding eight pixels of one row of one 8x8 tile, `(x&7)*4` is the
-   nibble inside it, and MultiCopy_Int is used for the read and the write-back
+   nibble inside it, and MIi_CpuCopy32 is used for the read and the write-back
    rather than a plain load/store.  Sixteen colours, one nibble per pixel.  All
    four sides clip.
 
-   It reads exactly the two object fields slot 33 (Virtual84) initialises.
-   `obj+0x6c` is the layer index: 0..3 select G2S::GetBG0CharPtr through
+   It reads exactly the two object fields slot 33 (InitEngines) initialises.
+   mBrushLayer is the layer index: 0..3 select G2S_GetBG0CharPtr through
    GetBG3CharPtr, and anything else returns without drawing -- which is what
-   slot 33's -1 buys.  `obj+0x68` gates the wrapped region above the touch
-   screen, where the MAIN engine's G2::GetBG*CharPtr are used instead and y is
-   folded by `+ data_ov004_020beb6c + 0xc0`.  So slot 33 leaves the brush
+   slot 33's -1 buys.  mBrushOnMain gates the wrapped region above the touch
+   screen, where the MAIN engine's G2_GetBG*CharPtr are used instead and y is
+   folded by `+ sMgTopScreenYOffset + 0xc0`.  So slot 33 leaves the brush
    disabled and a minigame arms it by choosing a layer.
 
    Its only in-family caller is ov004:0x020ae5c4, the line rasteriser sitting
@@ -1016,32 +1523,11 @@ extern "C" {
    separate sites as it walks a segment.  See the slot-34 block in
    include/dScMgBase_c.h for the arity and return-type measurements.
 
-   `Virtual88` is a placeholder after the +0x88 vtable offset, not a ROM name --
-   but unlike slots 29-32 there is no wrong name being retired here, because
-   the recovery pass never guessed one for this address. */
-extern "C" {
-extern int* func_02054efc(void);
-extern int* func_02054ea8(void);
-extern int* _ZN2G213GetBG2CharPtrEv(void);
-extern int* func_02054d88(void);
-extern int* _ZN3G2S13GetBG0CharPtrEv(void);
-extern int* _ZN3G2S13GetBG1CharPtrEv(void);
-extern int* _ZN3G2S13GetBG2CharPtrEv(void);
-extern int* _ZN3G2S13GetBG3CharPtrEv(void);
-extern void MultiCopy_Int(void* a, void* b, int n);
-}
+   `PaintSquare` is coined here from what the body does; it was `Virtual88`,
+   after the +0x88 vtable offset. The cartridge names no method of this
+   class. */
 
-extern "C" {
-extern int data_ov004_020beb64;
-extern int data_ov004_020beb6c;
-}
-}
-}
-
-void dScMgBase_c::Virtual88(int cx, int cy, int colour, int size)
-{ using s20ae3b4::MultiCopy_Int; using s20ae3b4::_ZN2G213GetBG2CharPtrEv; using s20ae3b4::_ZN3G2S13GetBG0CharPtrEv; using s20ae3b4::_ZN3G2S13GetBG1CharPtrEv; using s20ae3b4::_ZN3G2S13GetBG2CharPtrEv; using s20ae3b4::_ZN3G2S13GetBG3CharPtrEv; using s20ae3b4::data_ov004_020beb64; using s20ae3b4::data_ov004_020beb6c; using s20ae3b4::func_02054d88; using s20ae3b4::func_02054ea8; using s20ae3b4::func_02054efc;
-    char *obj = (char *)this;
-
+void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
     int oi;
     int x0;
     int ci0;
@@ -1073,40 +1559,56 @@ void dScMgBase_c::Virtual88(int cx, int cy, int colour, int size)
                 int sh;
 
                 if (xx < 0)
-                    goto inc;
+                    continue;
                 if (xx >= 0x100)
-                    goto inc;
-                if (yrow < -0xc0 - data_ov004_020beb6c)
-                    goto inc;
-                if (yrow < -data_ov004_020beb6c) {
-                    if (*(u8*)(obj + 0x68) == 0)
-                        goto inc;
-                    switch (*(int*)(obj + 0x6c)) {
-                    case 0: base = func_02054efc(); break;
-                    case 1: base = func_02054ea8(); break;
-                    case 2: base = _ZN2G213GetBG2CharPtrEv(); break;
-                    case 3: base = func_02054d88(); break;
+                    continue;
+                if (yrow < -0xc0 - sMgTopScreenYOffset)
+                    continue;
+                if (yrow < -sMgTopScreenYOffset) {
+                    if (mBrushOnMain == 0)
+                        continue;
+                    switch (mBrushLayer) {
+                    case 0:
+                        base = (int *)G2_GetBG0CharPtr();
+                        break;
+                    case 1:
+                        base = (int *)G2_GetBG1CharPtr();
+                        break;
+                    case 2:
+                        base = (int *)G2_GetBG2CharPtr();
+                        break;
+                    case 3:
+                        base = (int *)G2_GetBG3CharPtr();
+                        break;
                     default: return;
                     }
-                    yy += data_ov004_020beb6c + 0xc0;
+                    yy += sMgTopScreenYOffset + 0xc0;
                 } else {
                     if (yrow < 0)
-                        goto inc;
+                        continue;
                     if (yrow >= 0xc0)
-                        goto inc;
-                    switch (*(int*)(obj + 0x6c)) {
-                    case 0: base = _ZN3G2S13GetBG0CharPtrEv(); break;
-                    case 1: base = _ZN3G2S13GetBG1CharPtrEv(); break;
-                    case 2: base = _ZN3G2S13GetBG2CharPtrEv(); break;
-                    case 3: base = _ZN3G2S13GetBG3CharPtrEv(); break;
+                        continue;
+                    switch (mBrushLayer) {
+                    case 0:
+                        base = (int *)G2S_GetBG0CharPtr();
+                        break;
+                    case 1:
+                        base = (int *)G2S_GetBG1CharPtr();
+                        break;
+                    case 2:
+                        base = (int *)G2S_GetBG2CharPtr();
+                        break;
+                    case 3:
+                        base = (int *)G2S_GetBG3CharPtr();
+                        break;
                     default: return;
                     }
                 }
                 cell = (int*)((char*)base + ((xx / 8 + (yy / 8) * 32) * 32) + ((yy & 7) * 4));
-                MultiCopy_Int(cell, &data_ov004_020beb64, four);
+                MI_CpuCopy32(cell, &sMgPaintWord, four);
                 sh = (xx & 7) << 2;
-                data_ov004_020beb64 = (data_ov004_020beb64 & (-1 ^ (m << sh))) | (colour << sh);
-                MultiCopy_Int(&data_ov004_020beb64, cell, four);
+                sMgPaintWord = (sMgPaintWord & (-1 ^ (m << sh))) | (colour << sh);
+                MI_CpuCopy32(&sMgPaintWord, cell, four);
             inc:;
             } while (++ci < size);
         }
@@ -1115,40 +1617,25 @@ void dScMgBase_c::Virtual88(int cx, int cy, int colour, int size)
     } while (oi < size);
 }
 
-// @symbol func_ov004_020ae5c4
-namespace s20ae5c4 {
-extern "C" {
-/* Minigame canvas line rasteriser (ov004 0x020ae5c4, 0x294 bytes). Walks a
- * Bresenham line from (x0, y0) to (x1, y1) and plots every point through the
- * canvas's virtual dScMgBase_c::Virtual88(x, y, colour, size) (vtable slot 34),
- * stepping along the major axis with the error term seeded at half the major
- * span; a zero-length line plots once. Callers: the trampoline minigame's
- * trajectory trace (src/minigames/d_s_mg_trampoline.cpp).
- *
- * Written against include/dScMgBase_c.h so the plot call is the real virtual
- * call: the ROM's ldr rN,[r0]; ldr rN,[rN,#0x88]; blx chain with the fifth
- * argument stored to the stack first is what the header's declaration
- * produces; a function-pointer temp evaluated before the call put the vtable
- * load before the stack argument and loaded it into a separate register.
- * The end row is copied into a local (yy1) that the vertical loop compares
- * against, the ROM's [sp, #0xc] slot; the horizontal loop compares x1 itself.
- * The two absolute values must be spelled as the copies first and the two
- * sign tests after (adx = dx; ady = dy; if (adx < 0) ...; if (ady < 0) ...):
- * that order colours dx/dy into r6/fp and lets the x-span test reuse the
- * flags of the dx subtraction (subs + rsbmi) while the y-span gets its own
- * cmp; testing them in the other order, or each right after its copy, swaps
- * the pair or the flag reuse. */
-
-extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, int y1, int colour, int size)
-{
+/* dScMgBase_c::Mg_DrawLine (ov004 0x020ae5c4): a Bresenham line from (x0, y0)
+ * to (x1, y1), plotted point by point through the virtual PaintSquare (slot 34).
+ * A zero-length line plots once. Load-bearing codegen, measured:
+ * - The plot calls are the header's virtual PaintSquare, spelled directly. A
+ *   function-pointer temp evaluated before the call puts the vtable load ahead
+ *   of the stack argument, in a separate register.
+ * - yy1 = y1 is a copy the vertical loop compares against (the ROM's [sp, #0xc]
+ *   slot); the horizontal loop compares x1 itself.
+ * - adx and ady are copied before their sign tests, in that order. Testing in
+ *   the other order swaps the register pair and the flag reuse. */
+void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int size) {
     int dx, dy, adx, ady, err;
     int yy1;
     if (x0 == x1 && y0 == y1) {
-        thiz->Virtual88(x0, y0, colour, size);
+        PaintSquare(x0, y0, colour, size);
         return;
     }
     yy1 = y1;
-    thiz->Virtual88(x0, y0, colour, size);
+    PaintSquare(x0, y0, colour, size);
     dy = y1 - y0;
     dx = x1 - x0;
     adx = dx;
@@ -1159,7 +1646,7 @@ extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, i
         err = adx / 2;
         for (;;) {
             if (dx == 0) {
-                thiz->Virtual88(x0, y0, colour, size);
+                PaintSquare(x0, y0, colour, size);
                 return;
             }
             if (dx > 0) {
@@ -1169,7 +1656,7 @@ extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, i
                     if (dy >= 0) y0++; else y0--;
                     err -= adx;
                 }
-                thiz->Virtual88(x0, y0, colour, size);
+                PaintSquare(x0, y0, colour, size);
                 if (x0 == x1) return;
             } else {
                 err += ady;
@@ -1178,7 +1665,7 @@ extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, i
                     if (dy >= 0) y0++; else y0--;
                     err -= adx;
                 }
-                thiz->Virtual88(x0, y0, colour, size);
+                PaintSquare(x0, y0, colour, size);
                 if (x0 == x1) return;
             }
         }
@@ -1186,7 +1673,7 @@ extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, i
         err = ady / 2;
         for (;;) {
             if (dy == 0) {
-                thiz->Virtual88(x0, y0, colour, size);
+                PaintSquare(x0, y0, colour, size);
                 return;
             }
             if (dy > 0) {
@@ -1196,7 +1683,7 @@ extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, i
                     if (dx >= 0) x0++; else x0--;
                     err -= ady;
                 }
-                thiz->Virtual88(x0, y0, colour, size);
+                PaintSquare(x0, y0, colour, size);
                 if (y0 == yy1) return;
             } else {
                 err += adx;
@@ -1205,278 +1692,218 @@ extern "C" void func_ov004_020ae5c4(dScMgBase_c *thiz, int x0, int y0, int x1, i
                     if (dx >= 0) x0++; else x0--;
                     err -= ady;
                 }
-                thiz->Virtual88(x0, y0, colour, size);
+                PaintSquare(x0, y0, colour, size);
                 if (y0 == yy1) return;
             }
         }
     }
 }
-}
-}
 
-#pragma push
-#pragma opt_common_subs off
-// @symbol func_ov004_020ae858
 namespace s20ae858 {
 extern "C" {
-extern "C" {
-int func_ov004_020b8f18(void *c);
 int GetGameLanguage(void);
-void func_ov004_020aea30(void *self, int a1, int a2, int a3);
+void Mg_DrawSpriteList(OamAttr *list, int x, int y, Matrix2x2 *mtx);
 }
-
-extern int *data_ov004_020bc020[];
-extern int *data_ov004_020bbfbc[];
-extern int *data_ov004_020bbfd0[];
-extern s16 data_02082214[];
-extern int data_ov006_021346bc;
+}
 
 /* Draws the three-item overlay menu: each item's per-language sprite list
    at its mMenuItemNX/Y, followed by data_ov006_021346bc at the same spot.
    The highlighted item (mMenuCursor) goes through a matrix whose diagonal
-   is func_02053200 of a pulse that mMenuCursorPhase drives through the
-   sin/cos table data_02082214. Nothing is drawn while
-   func_ov004_020b8f18 returns nonzero for mTouchOptions. */
-extern "C" void func_ov004_020ae858(dScMgBase_c *scene)
-{
+   is FX_Inv of a pulse that mMenuCursorPhase drives through
+   FX_SinIdx. Nothing is drawn while mTouchOptions.Draw() returns
+   nonzero. */
+void dScMgBase_c::DrawMenu() {
+    using namespace s20ae858;
     int extra[3];
     s16 *tbl[3];
-    int buf[4];
-    int zero1;
-    int zero2;
-    int zero0;
+    Matrix2x2 mtx;
     int i;
 
-    if (func_ov004_020b8f18((void *)&scene->mTouchOptions) != 0)
+    if (mTouchOptions.Draw() != 0)
         return;
 
-    extra[0] = *data_ov004_020bc020[GetGameLanguage()];
-    extra[1] = *data_ov004_020bbfbc[GetGameLanguage()];
-    extra[2] = *data_ov004_020bbfd0[GetGameLanguage()];
+    extra[0] = *sMgMenuItem0SpritesByLanguage[GetGameLanguage()];
+    extra[1] = *sMgMenuItem1SpritesByLanguage[GetGameLanguage()];
+    extra[2] = *sMgMenuItem2SpritesByLanguage[GetGameLanguage()];
 
-    tbl[0] = &scene->mMenuItem0X;
-    tbl[1] = &scene->mMenuItem1X;
-    tbl[2] = &scene->mMenuItem2X;
+    tbl[0] = &mMenuItem0X;
+    tbl[1] = &mMenuItem1X;
+    tbl[2] = &mMenuItem2X;
 
-    i = 0;
-    zero1 = 0;
-    zero2 = 0;
-    zero0 = 0;
-
-    for (; i < 3; i++) {
-        if (i == scene->mMenuCursor) {
-            unsigned int field = (unsigned int)scene->mMenuCursorPhase;
-            unsigned int shifted = (field << 0xf) >> 0x10;
-            int idx0 = (int)shifted >> 4;
-            int s0 = data_02082214[idx0 * 2];
-            char *cursor = (char *)extra[i];
-            int arg0;
-            int result;
+    for (i = 0; i < 3; i++) {
+        if (i == mMenuCursor) {
+            int idx = (int)(((u32)mMenuCursorPhase << 0xf) >> 0x10) >> 4;
+            OamAttr *cursor = (OamAttr *)extra[i];
             s16 *pos;
             u16 v;
-            int *pbuf = buf;
+            Matrix2x2 *pmtx = &mtx;
+            int scale = FX_Inv(FX_MUL(FX_SinIdx(idx), 0x800) + 0x1000);
 
-            arg0 = (int)((((s64)s0 << 11) + 0x800) >> 12) + 0x1000;
-            result = func_02053200(arg0);
-
+            /* Kept volatile: the ROM clears the matrix through a pointer
+               held in r6, in order 0, 4, 8, 0xc, before the diagonal
+               stores. Measured 2026-11-16 (#821 r22): plain stores through
+               pmtx, and the matrix cleared by member (directly or through
+               pmtx), fold the address to sp-relative and reorder the
+               stores (10/118); a counted clear loop gives 0x1e0 or 0x1e4,
+               and a copy from a const zero matrix 0x204, against 0x1d8.
+               r28: the volatile pointer taken from &mtx in this block
+               instead of pmtx, 24 of 118 words off. */
             {
-                volatile int *vp = pbuf;
-                vp[0] = 0;
-                vp[1] = 0;
-                vp[2] = 0;
-                vp[3] = 0;
+                /* Kept (#821 r79): an inline ClearMtx22 through pmtx or &mtx is 10 words off. */
+                volatile Matrix2x2 *vp = pmtx;
+                vp->m00 = 0;
+                vp->m01 = 0;
+                vp->m10 = 0;
+                vp->m11 = 0;
             }
-            buf[0] = result;
-            buf[3] = result;
+            mtx.m00 = scale;
+            mtx.m11 = scale;
 
             pos = tbl[i];
             do {
-                func_ov004_020aea78((void *)cursor, (void *)(int)pos[0], (void *)(int)pos[1], (void *)pbuf);
-                v = *(u16 *)(cursor + 6);
-                cursor += 8;
+                Mg_DrawSpriteListEntry(cursor, pos[0], pos[1], &mtx);
+                v = cursor->attr3;
+                cursor++;
             } while (v != 0xffff);
 
-            pos = tbl[i];
-            func_ov004_020aea30((void *)data_ov006_021346bc, pos[0], pos[1], zero0);
+            Mg_DrawSpriteList(data_ov006_021346bc, tbl[i][0], tbl[i][1], 0);
         } else {
             s16 *pos = tbl[i];
-            char *ep = (char *)extra[i];
-            func_ov004_020aea30((void *)ep, pos[0], pos[1], zero1);
-            func_ov004_020aea30((void *)data_ov006_021346bc, pos[0], pos[1], zero2);
+            Mg_DrawSpriteList((OamAttr *)extra[i], pos[0], pos[1], 0);
+            Mg_DrawSpriteList(data_ov006_021346bc, pos[0], pos[1], 0);
         }
     }
 }
-}
-}
-#pragma pop
 
-// @symbol func_ov004_020aea30
 namespace s20aea30 {
 extern "C" {
-/* Draws an OAM sprite list: calls func_ov004_020aea78 on each 8-byte
-   entry from `self`, up to and including the one whose attr3 is 0xffff. */
-extern "C" void func_ov004_020aea30(void *self, void *actor, void *c2, void *c3)
-{
-    void *r8 = self;
-    void *r7 = actor;
-    void *r6 = c2;
-    void *r5 = c3;
-    u16 sentinel = 0xffff;
+/* Draws an OAM sprite list: calls Mg_DrawSpriteListEntry on each 8-byte
+   entry from `list`, up to and including the one whose attr3 is 0xffff. */
+extern "C" void Mg_DrawSpriteList(OamAttr *list, int x, int y, Matrix2x2 *mtx) {
+    u16 attr3;
     do {
-        func_ov004_020aea78(r8, r7, r6, r5);
-        u16 v = *(u16*)((char*)r8 + 6);
-        r8 = (char*)r8 + 8;
-        if (v == sentinel) break;
-    } while (1);
+        Mg_DrawSpriteListEntry(list, x, y, mtx);
+        attr3 = list->attr3;
+        list++;
+    } while (attr3 != 0xffff);
 }
 }
 }
 
-// @symbol func_ov004_020aea78
 namespace s20aea78 {
 extern "C" {
-struct M { int _00, _01, _10, _11; };
-extern "C" {
-extern void func_ov004_020b1c68(void* a0, int a1, int a2, int a3, int a4, struct M* a5);
-}
+extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
 
-struct BF { unsigned int lo:10; unsigned int hi:22; };
-struct S { int x; BF y; };
-
-/* Draws one sprite-list entry at (a1, a2) through func_ov004_020b1c68.
-   When the scene's OnHitByCannonBlastedChar (slot 26) returns 2, the copy
-   drawn has 0x200 subtracted from its tile number (attr2 bits 0..9). */
-extern "C" void func_ov004_020aea78(S* self, int a1, int a2, struct M* a3)
-{
-    S v = *self;
-    if (((dScMgBase_c *)data_ov004_020beb68)->OnHitByCannonBlastedChar() == 2) {
-        v.y.lo = (self->y.lo - 0x200) & 0x3ff;
+/* Draws one sprite-list entry at (x, y) through Mg_RenderSpriteOnMtx.
+   When the scene's GetDisplayMode (slot 26) returns 2, the copy
+   drawn has 0x200 subtracted from its charNo (attr2 bits 0..9). */
+extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2 *mtx) {
+    GXOamAttr attr = *entry;
+    if (gMgScene->GetDisplayMode() == 2) {
+        attr.charNo = (entry->charNo - 0x200) & 0x3ff;
     }
-    func_ov004_020b1c68(&v, a1, a2, 0, -1, a3);
+    Mg_RenderSpriteOnMtx(&attr, x, y, 0, -1, mtx);
 }
 }
 }
 
-// @symbol func_ov004_020aeb24
-namespace s20aeb24 {
 extern "C" {
-extern "C" {
-extern void func_02012790(int a);
-extern int func_ov004_020b8f78(char* p);
 extern void func_0203b958(short* o, short* a, short* b);
-extern void func_02012dd0(int a);
-extern void func_ov004_020b9220(char* p);
+}
+extern void func_02012dd0(void *a);
 
-extern unsigned short data_020a0e5a[];
-extern dWipe_c data_0209f61c;
+static inline short Abs(short v) {
+    if (v < 0)
+        v = -v;
+    return v;
+}
 
 /* The overlay menu's frame while it is open: slides the items in and, on
    a new touch with nothing highlighted, highlights the touched item in
    mMenuCursor (within 0x60 x 0x18 of item 0, 0x40 x 0x13 of the others, by
-   func_0203b958's offsets) and sets the s16 timer at +0x4644 (0x10 for
+   func_0203b958's offsets) and sets the pick delay (0x10 for
    item 0, else 0). Once mMenuCursorPhase reaches 0x10000 and that timer
-   reaches 0, item 0 (and any other value) calls OnHitFromUnderneath
+   reaches 0, item 0 (and any other value) calls CloseMenu
    (slot 28), item 1 starts a scene fade, and item 2 calls
-   func_ov004_020b9220 on the touch options and clears the highlight. */
-void func_ov004_020aeb24(char* c)
-{
-    dScMgBase_c *self = (dScMgBase_c *)c;
+   mTouchOptions.Open() and clears the highlight. */
+void dScMgBase_c::UpdateMenu() {
     unsigned char idx = gActivePlayerSlot;
     unsigned short flags = data_020a0e5a[idx * 2];
     int unlocked;
-    short tmp[2];
+    short touchPos[2];
     short d0[2];
     short d1[2];
     short d2[2];
-    short a, b;
 
     if ((flags & 0x40) || (flags & 0x80) || (flags & 0x20) || (flags & 0x10)) {
         func_02012790(0xe);
     }
-    if (func_ov004_020b8f78((char *)&self->mTouchOptions) != 0) return;
+    if (mTouchOptions.Update() != 0)
+        return;
 
-    ApproachLinear2(self->mMenuItem0X, 0x80, 0x10);
-    ApproachLinear2(self->mMenuItem1X, 0x80, 0x10);
-    ApproachLinear2(self->mMenuItem2Y, 0x90, 5);
+    ApproachLinear2(mMenuItem0X, 0x80, 0x10);
+    ApproachLinear2(mMenuItem1X, 0x80, 0x10);
+    ApproachLinear2(mMenuItem2Y, 0x90, 5);
 
     idx = gActivePlayerSlot;
     unlocked = 0;
-    if (gTouchHeld[idx * 4] != 0) {
-        unlocked = (gTouchEdge[idx * 4] != 0);
+    if (gTouchInfo[idx].held != 0) {
+        unlocked = (gTouchInfo[idx].edge != 0);
     }
-    if (unlocked == 0) goto after;
-    if (self->mMenuCursor >= 0) goto after;
-    tmp[0] = gTouchX[idx * 4];
-    tmp[1] = gTouchY[idx * 4];
-    func_0203b958(d0, tmp, &self->mMenuItem0X);
-    func_0203b958(d1, tmp, &self->mMenuItem1X);
-    func_0203b958(d2, tmp, &self->mMenuItem2X);
-    a = d0[0]; if (a < 0) a = -a;
-    if (a < 0x60) {
-        b = d0[1]; if (b < 0) b = -b;
-        if (b < 0x18) {
+    if (unlocked != 0 && mMenuCursor < 0) {
+        touchPos[0] = gTouchInfo[idx].x;
+        touchPos[1] = gTouchInfo[idx].y;
+        func_0203b958(d0, touchPos, &mMenuItem0X);
+        func_0203b958(d1, touchPos, &mMenuItem1X);
+        func_0203b958(d2, touchPos, &mMenuItem2X);
+        if (Abs(d0[0]) < 0x60 && Abs(d0[1]) < 0x18) {
             func_02012790(0x62);
-            self->mMenuCursor = 0;
-            *(short*)(c + 0x4644) = 0x10;
-            goto after;
-        }
-    }
-    a = d1[0]; if (a < 0) a = -a;
-    if (a < 0x40) {
-        b = d1[1]; if (b < 0) b = -b;
-        if (b < 0x13) {
+            mMenuCursor = 0;
+            /* 0x10 for item 0 and 0 for the others */
+            mMenuPickDelay = 16;
+        } else if (Abs(d1[0]) < 0x40 && Abs(d1[1]) < 0x13) {
             func_02012790(0x63);
-            self->mMenuCursor = 1;
-            *(short*)(c + 0x4644) = 0;
-            goto after;
-        }
-    }
-    a = d2[0]; if (a < 0) a = -a;
-    if (a < 0x40) {
-        b = d2[1]; if (b < 0) b = -b;
-        if (b < 0x13) {
+            mMenuCursor = 1;
+            mMenuPickDelay = 0;
+        } else if (Abs(d2[0]) < 0x40 && Abs(d2[1]) < 0x13) {
             func_02012790(0x62);
-            self->mMenuCursor = 2;
-            *(short*)(c + 0x4644) = 0;
+            mMenuCursor = 2;
+            mMenuPickDelay = 0;
         }
     }
 
-after:
-    if (self->mMenuCursor < 0) return;
-    if (ApproachLinear(self->mMenuCursorPhase, 0x10000, 0x1000) == 0) return;
-    if (ApproachLinear2(*(short*)(c + 0x4644), 0, 1) == 0) return;
+    if (mMenuCursor < 0)
+        return;
+    if (ApproachLinear(mMenuCursorPhase, 0x10000, 0x1000) == 0)
+        return;
+    if (ApproachLinear2(mMenuPickDelay, 0, 1) == 0)
+        return;
 
-    switch (self->mMenuCursor) {
+    switch (mMenuCursor) {
     case 0:
-        self->OnHitFromUnderneath();
+        CloseMenu();
         return;
     case 1:
-        dScene_c::SetFaders(&data_0209f61c);
-        data_0209f61c.func_0202ec9c(1);
+        dScene_c::SetFaders(&gSceneWipe);
+        gSceneWipe.SetType(1);
         dScene_c::StartSceneFade(5, 0, 0);
-        if (self->unk_4648 != 0) return;
-        func_02012dd0(0x3c);
-        self->unk_4648 = 1;
+        if (mQuitFadeStarted != 0)
+            return;
+        func_02012dd0((void *)0x3c);
+        mQuitFadeStarted = 1;
         return;
     case 2:
-        func_ov004_020b9220((char *)&self->mTouchOptions);
-        self->mMenuCursor = -1;
-        self->mMenuCursorPhase = 0;
+        mTouchOptions.Open();
+        mMenuCursor = -1;
+        mMenuCursorPhase = 0;
         return;
     default:
-        self->OnHitFromUnderneath();
+        CloseMenu();
         return;
     }
 }
-}
-}
-}
 
-namespace s20aeed8 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c25OnAimedAtWithEggReturnVecEv
-// recovered name: dScMgBase_c_OnAimedAtWithEggReturnVec
-/* dScMgBase_c::OnAimedAtWithEggReturnVec - slot 30.
+/* dScMgBase_c::RestoreScreenFromMenu - slot 30.
 
    WHAT IT DOES, because the name says the opposite of both halves.  This is
    the exact mirror of slot 29: 29 saves the screen and draws the three-item
@@ -1486,18 +1913,11 @@ extern "C" {
    BG-enable fields back from mSavedMainBgBits / mSavedSubBgBits; 0x400 bytes
    of BG palette come back out of the buffer at +0x4228, the second 0x200 of it
    to the sub screen; and 0x2000 bytes of sub-screen OBJ VRAM go back to
-   0x06606000 from +0x2228.  dScMgBase_c::OnKicked calls this one when
+   0x06606000 from +0x2228.  dScMgBase_c::OnGraphCallback2 calls this one when
    mMenuOpen falls to zero and slot 29 when it rises.  It is the menu coming
    down.  It is not a Yoshi egg, and it does not return a vector -- see the
    slot-30 block in include/dScMgBase_c.h for the AAPCS measurement that
    refutes the `ReturnVec` in the name. */
-extern "C" u8 data_0209d45c;
-extern "C" u8 data_0209d454;
-extern "C" u8 data_0209d460;
-extern "C" u8 data_0209d458;
-
-extern "C" int _ZN2GX10LoadBGPlttEPKvjj(const void* p, u32 a, u32 b);
-extern "C" int _ZN3GXS10LoadBGPlttEPKvjj(const void* p, u32 a, u32 b);
 
 /* RETURN TYPE, MEASURED -- and it corrects the header's earlier `int`, which
    that slot's own evidence block called "a HINT".  Declaring this member `int`
@@ -1512,189 +1932,140 @@ extern "C" int _ZN3GXS10LoadBGPlttEPKvjj(const void* p, u32 a, u32 b);
 
    Spelled `void` it is byte-exact.  Both overrides and decl_common.h:2321
    already said void; the retail source did too. */
-}
-}
 
-void dScMgBase_c::OnAimedAtWithEggReturnVec()
-{ using s20aeed8::_ZN2GX10LoadBGPlttEPKvjj; using s20aeed8::_ZN3GXS10LoadBGPlttEPKvjj; using s20aeed8::data_0209d454; using s20aeed8::data_0209d458; using s20aeed8::data_0209d45c; using s20aeed8::data_0209d460;
-    char *c = (char *)this;
+void dScMgBase_c::RestoreScreenFromMenu() {
+    gMainScreenLayers = 0;
+    gSubScreenLayers = 0;
 
-    data_0209d45c = 0;
-    data_0209d454 = 0;
+    REG_DISPCNT &= ~0x1f00;
+    REG_DISPCNT_SUB &= ~0x1f00;
+    REG_POWCNT1 = (mSavedScreenSwap << 15) | (REG_POWCNT1 & ~0x8000);
+    GX_SetVisibleWnd(data_0209d460);
+    GXS_SetVisibleWnd(data_0209d458);
 
-    *(u32*)0x4000000 &= ~0x1f00;
-    *(u32*)0x4001000 &= ~0x1f00;
-    *(u16*)0x4000304 = (mSavedScreenSwap << 15) | (*(u16*)0x4000304 & ~0x8000);
-    *(u32*)0x4000000 = (*(u32*)0x4000000 & ~0xe000) | ((u32)data_0209d460 << 13);
-    *(u32*)0x4001000 = (*(u32*)0x4001000 & ~0xe000) | ((u32)data_0209d458 << 13);
+    GX_LoadBGPltt(mSavedBgPltt, 0x20, 0x1e0);
+    /* The sub palette is reached as colour 0x100 of the buffer: as
+       mSavedBgPltt + 0x200 (or &mSavedBgPltt[0x200], a stepped u8 local, or a
+       u16 [0x200] / [2][0x100] buffer) mwccarm folds the two offsets into one
+       0x4428 literal, 53 of 93 words off (#821, 2026-11-16). */
+    GXS_LoadBGPltt((u16 *)mSavedBgPltt + 0x100, 0, 0x80);
 
-    _ZN2GX10LoadBGPlttEPKvjj(c + 0x4228, 0x20, 0x1e0);
-    {
-        char *p = c + 0x4228; p += 0x200;
-        _ZN3GXS10LoadBGPlttEPKvjj(p, 0, 0x80);
+    if (GetDisplayMode() != 2) {
+        MI_CpuCopy32(mSavedSubObjChars, (u8 *)G2S_GetOBJCharPtr() + 0x6000, 0x2000);
     }
 
-    if (OnHitByCannonBlastedChar() != 2)
-    {
-        char *src = (char*)0x6600000; src += 0x6000;
-        MultiCopy_Int((int*)(c + 0x2228), (int*)src, 0x2000);
-    }
+    gMainScreenLayers = mSavedMainBgBits;
+    gSubScreenLayers = mSavedSubBgBits;
 
-    data_0209d45c = (u8)mSavedMainBgBits;
-    data_0209d454 = (u8)mSavedSubBgBits;
-
-    if (OnHitByCannonBlastedChar() == 2)
+    if (GetDisplayMode() == 2)
         return;
 
-    *(u32*)0x4000000 = (*(u32*)0x4000000 & ~0x1f00) | ((u32)data_0209d45c << 8);
-    *(u32*)0x4001000 = (*(u32*)0x4001000 & ~0x1f00) | ((u32)data_0209d454 << 8);
+    GX_SetVisiblePlane(gMainScreenLayers);
+    GXS_SetVisiblePlane(gSubScreenLayers);
 }
 
 namespace s20af04c {
 extern "C" {
-// @symbol _ZN11dScMgBase_c19OnHitFromUnderneathEv
-// recovered name: dScMgBase_c_OnHitFromUnderneath
-/* dScMgBase_c::OnHitFromUnderneath - slot 28.
+/* dScMgBase_c::CloseMenu - slot 28.
 
    A hit from underneath closes the three-item overlay menu
-   that OnHitByMegaChar opens, resets the polymorphic touch-icon set, and
-   re-enables the 3D engines only if the class's own OnHitByCannonBlastedChar
+   that OpenMenu opens, resets the polymorphic touch-icon set, and
+   re-enables the 3D engines only if the class's own GetDisplayMode
    says so. */
 
-extern "C" void func_02012e1c(char *c);
-extern "C" void Enable3dEngines();
-
-/* THE EARLY EXITS ARE SPELT AS NESTED IFS, NOT `return;`. mwccarm accepts a
-   valueless `return` in a non-void function; C++ does not, and no host option
-   reaches it (MSVC C2561). The ROM sets no return value on these paths -- it
-   leaves r0 holding whatever the last call left there and branches straight to
-   the epilogue -- so the faithful shape is a body that reaches its closing
-   brace with nothing to return, which is what the host already accepts for the
-   rest of this family. Byte-identical under 2004/b56: the compiled object is
-   unchanged. */
+extern void Enable3dEngines();
 }
 }
 
-int dScMgBase_c::OnHitFromUnderneath()
-{ using s20af04c::Enable3dEngines; using s20af04c::func_02012e1c;
-    func_02012e1c((char *)this);
+void dScMgBase_c::CloseMenu() {
+    using s20af04c::Enable3dEngines;
+    func_02012e1c();
     mMenuOpen = 0;
-    func_ov004_020b91fc((char *)&mTouchOptions);
-    int r = OnHitByCannonBlastedChar();
+    mTouchOptions.Close();
+    int r = GetDisplayMode();
     if (r != 0) Enable3dEngines();
 }
 
 namespace s20af094 {
 extern "C" {
-// @symbol _ZN11dScMgBase_c16OnAimedAtWithEggEv
-// recovered name: dScMgBase_c_OnAimedAtWithEgg
-/* dScMgBase_c::OnAimedAtWithEgg - slot 29.
+/* dScMgBase_c::SaveScreenForMenu - slot 29.
 
-   The two buffers at +0x2228 and +0x4228 stay as raw offsets: they are
-   inside pad_228, and this body is the only evidence for their extent.
+   It fills mSavedSubObjChars and mSavedBgPltt; RestoreScreenFromMenu puts
+   them back. The sub palette goes in as `(u16 *)mSavedBgPltt + 0x100`, as in
+   RestoreScreenFromMenu: mSavedBgPltt + 0x200 folds the two offsets into one
+   0x4428 literal, 63 of 122 words off (#821, 2026-11-16).
 
-   WHAT IT DOES, worth writing down because the NAME DOES NOT SAY IT.
-   `OnAimedAtWithEgg` is transplanted from include/dActor_c.h at the same slot
-   index; nothing in the cartridge carries a method name for this class.  The
-   body saves the screen and then draws over it.  It stashes POWCNT1's
+   WHAT IT DOES.  The name is coined from this body; until 2026-10-14 the
+   slot carried `OnAimedAtWithEgg`, transplanted from include/dActor_c.h at
+   the same slot index.  Nothing in the cartridge carries a method name for
+   this class.  The body saves the screen and then draws over it.  It stashes POWCNT1's
    screen-swap bit and the two BG-enable bytes into the object, clears every
    layer- and window-enable bit in both DISPCNTs, saves 0x400 bytes of BG
    palette out of palette RAM into +0x4228 and loads the menu's palettes over
    the top, then saves 0x2000 bytes of sub-screen OBJ VRAM at 0x06606000 into
    +0x2228 and decompresses a per-language image over that.  Its one caller in
-   this module is dScMgBase_c::OnKicked, which reaches it only on a rising edge
+   this module is dScMgBase_c::OnGraphCallback2, which reaches it only on a rising edge
    of mMenuOpen.  That is the three-item overlay menu going up, not a Yoshi egg.
    See the slot 29 block in include/dScMgBase_c.h for why the name is kept. */
-extern "C" void _ZN4CP1527FlushAndInvalidateDataCacheEjj(void *addr, unsigned int size);
-extern "C" void _ZN2GX10LoadBGPlttEPKvjj(const void *src, unsigned int offset, unsigned int size);
-extern "C" void _ZN3GXS10LoadBGPlttEPKvjj(const void *src, unsigned int offset, unsigned int size);
-extern "C" void MultiStore16(unsigned short val, char *dst, int nbytes);
-extern "C" void func_0201f32c(int arg0);
-extern "C" int GetGameLanguage(void);
-extern "C" void DecompressLZ16(void *src, void *dst);
-
-extern "C" unsigned char data_0209d45c;
-extern "C" unsigned char data_0209d454;
-
-/* THE EARLY EXITS ARE SPELT AS NESTED IFS, NOT `return;`. mwccarm accepts a
-   valueless `return` in a non-void function; C++ does not, and no host option
-   reaches it (MSVC C2561). The ROM sets no return value on these paths -- it
-   leaves r0 holding whatever the last call left there and branches straight to
-   the epilogue -- so the faithful shape is a body that reaches its closing
-   brace with nothing to return, which is what the host already accepts for the
-   rest of this family. Byte-identical under 2004/b56: the compiled object is
-   unchanged. */
+extern int GetGameLanguage(void);
 }
 }
 
-int dScMgBase_c::OnAimedAtWithEgg()
-{ using s20af094::DecompressLZ16; using s20af094::GetGameLanguage; using s20af094::MultiStore16; using s20af094::_ZN2GX10LoadBGPlttEPKvjj; using s20af094::_ZN3GXS10LoadBGPlttEPKvjj; using s20af094::_ZN4CP1527FlushAndInvalidateDataCacheEjj; using s20af094::data_0209d454; using s20af094::data_0209d45c; using s20af094::func_0201f32c;
-    char *c = (char *)this;
+void dScMgBase_c::SaveScreenForMenu() {
+    using s20af094::GetGameLanguage;
+    if (GetDisplayMode() != 0)
+        Disable3dEngines();
 
-    if (OnHitByCannonBlastedChar() != 0)
-        func_02019028();
+    mSavedScreenSwap = GX_GetDispSelect();
 
-    mSavedScreenSwap = (*(volatile u16 *)0x4000304 & 0x8000) >> 15;
+    mSavedMainBgBits = gMainScreenLayers;
+    mSavedSubBgBits = gSubScreenLayers;
 
-    mSavedMainBgBits = data_0209d45c;
-    mSavedSubBgBits = data_0209d454;
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+    gMainScreenLayers = 0;
+    gSubScreenLayers = 0;
 
-    *(volatile u16 *)0x4000304 |= 0x8000;
-    data_0209d45c = 0;
-    data_0209d454 = 0;
+    REG_DISPCNT &= ~0x1f00;
+    REG_DISPCNT_SUB &= ~0x1f00;
+    REG_DISPCNT &= ~0xe000;
+    REG_DISPCNT_SUB &= ~0xe000;
 
-    *(volatile int *)0x4000000 &= ~0x1f00;
-    *(volatile int *)0x4001000 &= ~0x1f00;
-    *(volatile int *)0x4000000 &= ~0xe000;
-    *(volatile int *)0x4001000 &= ~0xe000;
+    MI_CpuCopy32((int *)0x5000020, mSavedBgPltt, 0x1e0);
+    MI_CpuCopy32((int *)0x5000400, (u16 *)mSavedBgPltt + 0x100, 0x80);
+    DC_FlushRange(mSavedBgPltt, 0x400);
 
-    MultiCopy_Int((int *)0x5000020, (int *)(c + 0x4228), 0x1e0);
-    {
-        int *ip4228 = (int *)(c + 0x4228);
-        MultiCopy_Int((int *)0x5000400, ip4228 + 0x80, 0x80);
-    }
-    _ZN4CP1527FlushAndInvalidateDataCacheEjj((void *)(c + 0x4228), 0x400);
-
-    _ZN2GX10LoadBGPlttEPKvjj((const void *)data_ov004_020bea28, 0x20, 0xa0);
-    _ZN3GXS10LoadBGPlttEPKvjj((const void *)data_ov004_020beac8, 0, 0x80);
+    GX_LoadBGPltt((const void *)sMgMenuBgPltt, 0x20, 0xa0);
+    GXS_LoadBGPltt((const void *)sMgMenuSubBgPltt, 0, 0x80);
 
     {
-        volatile unsigned short tmp = 0;
-        MultiStore16(tmp, (char *)0x5000000, 2);
+        volatile unsigned short fill = 0;
+        MI_CpuFill16((char *)0x5000000, fill, 2);
     }
     {
-        volatile unsigned short tmp = 0;
-        MultiStore16(tmp, (char *)0x5000400, 2);
+        volatile unsigned short fill = 0;
+        MI_CpuFill16((char *)0x5000400, fill, 2);
     }
 
-    func_0201f32c(mSceneKind);
+    Message::func_0201f32c(mSceneKind);
 
-    data_0209d45c = 0x12;
-    data_0209d454 = 0x10;
+    gMainScreenLayers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
+    gSubScreenLayers = 0x10;
 
-    if (OnHitByCannonBlastedChar() != 2) {
-        int *vbase = (int *)0x6600000;
-        int *vram = vbase + 0x1800;
-        MultiCopy_Int(vram, (int *)(c + 0x2228), 0x2000);
+    if (GetDisplayMode() != 2) {
+        int *vram = (int *)((u8 *)G2S_GetOBJCharPtr() + 0x6000);
+        MI_CpuCopy32(vram, mSavedSubObjChars, 0x2000);
         int idx = GetGameLanguage();
-        DecompressLZ16(data_ov004_020bbf94[idx], vram);
-        _ZN4CP1527FlushAndInvalidateDataCacheEjj((void *)(c + 0x2228), 0x2000);
+        DecompressLZ16(sMgMenuScreenByLanguage[idx], vram);
+        DC_FlushRange(mSavedSubObjChars, 0x2000);
     }
 }
 
-namespace s20af27c {
-extern "C" {
-// @symbol _ZN11dScMgBase_c15OnHitByMegaCharEv
-// recovered name: dScMgBase_c_OnHitByMegaChar
-/* dScMgBase_c::OnHitByMegaChar - slot 27. Unless unk_4630 is set, opens
+/* dScMgBase_c::OpenMenu - slot 27. Unless mMenuDisabled is set, opens
    the three-item overlay menu: items start at their slide-in positions,
    the prompt is disabled and nothing is highlighted. */
-}
-}
-
-void dScMgBase_c::OnHitByMegaChar()
+void dScMgBase_c::OpenMenu()
 {
-    if (unk_4630 != 0) return;
+    if (mMenuDisabled != 0) return;
     func_02012e78();
     mMenuItem0X = -0x80;
     mMenuItem0Y = 0x30;
@@ -1708,441 +2079,386 @@ void dScMgBase_c::OnHitByMegaChar()
     mMenuCursorPhase = 0;
 }
 
-// @symbol func_ov004_020af2f8
-namespace s20af2f8 {
-extern "C" {
-extern "C" {
-extern int _ZN2G212GetBG0ScrPtrEv(void);
-extern void MultiStore16(int val, int ptr, int n);
-extern int _ZN3G2S12GetBG0ScrPtrEv(void);
-extern int _ZN2G212GetBG1ScrPtrEv(void);
-extern int _ZN3G2S12GetBG1ScrPtrEv(void);
-extern int _ZN2G212GetBG2ScrPtrEv(void);
-extern int _ZN3G2S12GetBG2ScrPtrEv(void);
-extern int _ZN2G212GetBG3ScrPtrEv(void);
-extern int _ZN3G2S12GetBG3ScrPtrEv(void);
-extern int func_02054efc(void);
-extern int _ZN3G2S13GetBG0CharPtrEv(void);
-extern int func_02054ea8(void);
-extern int _ZN3G2S13GetBG1CharPtrEv(void);
-extern int _ZN2G213GetBG2CharPtrEv(void);
-extern int _ZN3G2S13GetBG2CharPtrEv(void);
-extern int _ZN3G2S13GetBG3CharPtrEv(void);
-extern void _ZN2GX10LoadBGPlttEPKvjj(const void* p, unsigned int a, unsigned int b);
-extern void _ZN3GXS10LoadBGPlttEPKvjj(const void* p, unsigned int a, unsigned int b);
-
-extern char data_ov004_020b9468;
-
-/* Sets up the brush that Virtual88 paints with. Stores `en` at +0x68 and
-   the layer `mode` (0..3) at +0x6c, fills the first 0x300 screen entries of
-   that sub-screen BG layer (and of the main-screen one when `en` is set)
-   with tile numbers 0..0x2ff under palette `base`, zeroes 0x6000 bytes of
-   the layer's character data, and loads the 0x20-byte palette
-   data_ov004_020b9468 into palette slot `base` on both screens. Any other
-   mode returns at once. */
-void func_ov004_020af2f8(char* sb, char en, int mode, int base)
-{
+/* Sets up the brush that PaintSquare paints with: stores
+   `en` in mBrushOnMain and the layer `mode` (0..3) in mBrushLayer, fills
+   the first 0x300 screen entries of that sub-screen BG layer (and of the
+   main-screen one when `en` is set) with tile numbers 0..0x2ff under
+   palette `base`, zeroes 0x6000 bytes of the layer's character data, and
+   loads the 0x20-byte palette sMgBrushPalette into palette slot `base` on
+   both screens. Any other mode returns at once. */
+void dScMgBase_c::InitBrush(char en, int mode, int base) {
     volatile unsigned short v0, v1, v2, v3, v4, v5, v6, v7;
     volatile unsigned short w0, w1, w2, w3, w4, w5, w6, w7;
     int val;
     int i;
     int off;
-    int t;
+    void *t;
 
-    *(unsigned char*)(sb + 0x68) = en;
+    mBrushOnMain = en;
     i = 0;
     off = i;
-    *(int*)(sb + 0x6c) = mode;
+    mBrushLayer = mode;
     val = i;
     val += base << 12;
 
-    for (; i < 0x300; i++, val++, off += 2) {
-        switch (*(int*)(sb + 0x6c)) {
+    for (; i < 768; i++, val++, off += 2) {
+        switch (mBrushLayer) {
         case 0:
-            if (*(unsigned char*)(sb + 0x68)) {
-                t = _ZN2G212GetBG0ScrPtrEv();
-                t = t + off;
-                MultiStore16(v0 = val, t, 2);
+            if (mBrushOnMain) {
+                t = (char *)G2_GetBG0ScrPtr() + off;
+                MI_CpuFill16(t, v0 = val, 2);
             }
-            t = _ZN3G2S12GetBG0ScrPtrEv();
-            t = t + off;
-            MultiStore16(v1 = val, t, 2);
+            t = (char *)G2S_GetBG0ScrPtr() + off;
+            MI_CpuFill16(t, v1 = val, 2);
             break;
         case 1:
-            if (*(unsigned char*)(sb + 0x68)) {
-                t = _ZN2G212GetBG1ScrPtrEv();
-                t = t + off;
-                MultiStore16(v2 = val, t, 2);
+            if (mBrushOnMain) {
+                t = (char *)G2_GetBG1ScrPtr() + off;
+                MI_CpuFill16(t, v2 = val, 2);
             }
-            t = _ZN3G2S12GetBG1ScrPtrEv();
-            t = t + off;
-            MultiStore16(v3 = val, t, 2);
+            t = (char *)G2S_GetBG1ScrPtr() + off;
+            MI_CpuFill16(t, v3 = val, 2);
             break;
         case 2:
-            if (*(unsigned char*)(sb + 0x68)) {
-                t = _ZN2G212GetBG2ScrPtrEv();
-                t = t + off;
-                MultiStore16(v4 = val, t, 2);
+            if (mBrushOnMain) {
+                t = (char *)G2_GetBG2ScrPtr() + off;
+                MI_CpuFill16(t, v4 = val, 2);
             }
-            t = _ZN3G2S12GetBG2ScrPtrEv();
-            t = t + off;
-            MultiStore16(v5 = val, t, 2);
+            t = (char *)G2S_GetBG2ScrPtr() + off;
+            MI_CpuFill16(t, v5 = val, 2);
             break;
         case 3:
-            if (*(unsigned char*)(sb + 0x68)) {
-                t = _ZN2G212GetBG3ScrPtrEv();
-                t = t + off;
-                MultiStore16(v6 = val, t, 2);
+            if (mBrushOnMain) {
+                t = (char *)G2_GetBG3ScrPtr() + off;
+                MI_CpuFill16(t, v6 = val, 2);
             }
-            t = _ZN3G2S12GetBG3ScrPtrEv();
-            t = t + off;
-            MultiStore16(v7 = val, t, 2);
+            t = (char *)G2S_GetBG3ScrPtr() + off;
+            MI_CpuFill16(t, v7 = val, 2);
             break;
         default:
             return;
         }
     }
 
-    switch (*(int*)(sb + 0x6c)) {
+    switch (mBrushLayer) {
     case 0:
-        if (*(unsigned char*)(sb + 0x68)) {
-            t = func_02054efc();
+        if (mBrushOnMain) {
+            t = G2_GetBG0CharPtr();
             w0 = 0;
-            MultiStore16(w0, t, 0x6000);
+            MI_CpuFill16(t, w0, 0x6000);
         }
-        t = _ZN3G2S13GetBG0CharPtrEv();
+        t = G2S_GetBG0CharPtr();
         w1 = 0;
-        MultiStore16(w1, t, 0x6000);
+        MI_CpuFill16(t, w1, 0x6000);
         break;
     case 1:
-        if (*(unsigned char*)(sb + 0x68)) {
-            t = func_02054ea8();
+        if (mBrushOnMain) {
+            t = G2_GetBG1CharPtr();
             w2 = 0;
-            MultiStore16(w2, t, 0x6000);
+            MI_CpuFill16(t, w2, 0x6000);
         }
-        t = _ZN3G2S13GetBG1CharPtrEv();
+        t = G2S_GetBG1CharPtr();
         w3 = 0;
-        MultiStore16(w3, t, 0x6000);
+        MI_CpuFill16(t, w3, 0x6000);
         break;
     case 2:
-        if (*(unsigned char*)(sb + 0x68)) {
-            t = _ZN2G213GetBG2CharPtrEv();
+        if (mBrushOnMain) {
+            t = G2_GetBG2CharPtr();
             w4 = 0;
-            MultiStore16(w4, t, 0x6000);
+            MI_CpuFill16(t, w4, 0x6000);
         }
-        t = _ZN3G2S13GetBG2CharPtrEv();
+        t = G2S_GetBG2CharPtr();
         w5 = 0;
-        MultiStore16(w5, t, 0x6000);
+        MI_CpuFill16(t, w5, 0x6000);
         break;
     case 3:
-        if (*(unsigned char*)(sb + 0x68)) {
-            t = func_02054d88();
+        if (mBrushOnMain) {
+            t = (void *)G2_GetBG3CharPtr();
             w6 = 0;
-            MultiStore16(w6, t, 0x6000);
+            MI_CpuFill16(t, w6, 0x6000);
         }
-        t = _ZN3G2S13GetBG3CharPtrEv();
+        t = G2S_GetBG3CharPtr();
         w7 = 0;
-        MultiStore16(w7, t, 0x6000);
+        MI_CpuFill16(t, w7, 0x6000);
         break;
     default:
         return;
     }
 
-    _ZN2GX10LoadBGPlttEPKvjj(&data_ov004_020b9468, base << 5, 0x20);
-    _ZN3GXS10LoadBGPlttEPKvjj(&data_ov004_020b9468, base << 5, 0x20);
-}
-}
-}
+    GX_LoadBGPltt(&sMgBrushPalette, base << 5, 0x20);
+    GXS_LoadBGPltt(&sMgBrushPalette, base << 5, 0x20);
 }
 
-#pragma push
-#pragma opt_strength_reduction off
-// @symbol func_ov004_020af5e0
 namespace s20af5e0 {
 extern "C" {
+/* One OAM record: GXOamAttr's attr0/attr1 word, then attr2's fields and
+   attr3. GXOamAttr itself (nitro/gx/gxcommon.h) compiles Mg_CopySpriteList
+   to 0xa4 bytes against the ROM's 0xac, through either of its attr3
+   spellings. */
 typedef struct Item {
-    u32 w0;
-    u32 val : 10;
-    u32 rest : 22;
+    u32 attr01;
+    u32 charNo : 10;
+    u32 priority : 2;
+    u32 cParam : 4;
+    u32 attr3 : 16;
 } Item;
 
 /* Copies an OAM sprite list (8-byte entries, ending at the one whose
    attr3 is 0xffff) from `src` to `dst`, adding `add` to each tile number
    (the low ten bits of attr2). At most 0x20 entries: the 32nd is given the
    0xffff terminator. Returns the number of entries written. */
-int func_ov004_020af5e0(Item* src, Item* dst, int add)
-{
+int Mg_CopySpriteList(Item *src, Item *dst, int add) {
     int n = 1;
-    int i = 0;
-    Item* q = dst;
-    do {
-        u32 w;
-        u32* p;
-        dst[i].w0 = src->w0;
-        *(u32*)((char*)&dst[i] + 4) = *(u32*)((char*)src + 4);
-        w = (add + src->val) & 0x3ff;
-        p = (u32*)((char*)q + 4);
-        *p = (*p & ~0x3ff) | ((u32)(w) & 0x3ff);
-        if (*(u16*)((char*)src + 6) == 0xffff)
+    int i;
+    for (i = 0; i < 32; i++) {
+        dst[i] = *src;
+        dst[i].charNo = (add + src->charNo) & 0x3ff;
+        if (src->attr3 == 0xffff)
             break;
         if (i == 0x1f) {
-            *(u16*)((char*)&dst[i] + 6) = 0xffff;
+            dst[i].attr3 = 0xffff;
             break;
         }
-        i++;
         src++;
         n++;
-        q++;
-    } while (i < 0x20);
+    }
     return n;
 }
 }
 }
-#pragma pop
 
 /* OAM::Render is a C++-linkage member of the global OAM namespace, so its
  * declaration sits outside the address namespace and its extern "C" block. */
 struct OamAttr; struct Matrix2x2;
 namespace OAM {
 void Render(bool draw, OamAttr *obj, int px, int py, int pal, int prio, Matrix2x2 *mtx);
+void Render(bool, OamAttr *, int, int, int, int, int, int, int, int);
+int Render(bool, OamAttr *, int, int, int, int, int, int);
 void RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority);
 }
 
-/* The sprite wrappers from here to func_ov004_020b0380 share one gate.
+/* The sprite wrappers from here to Mg_RenderSpriteBothMtx share one gate.
  * With no scene they draw nothing. With the menu closed and the scene's
- * OnHitByCannonBlastedChar (slot 26) returning 2 -- the value
- * dScMgD3DBase_c's body returns -- they read the u16 at +0x4664
- * (dScMgD3DBase_c::unk_4664) and draw once, or not at all. Otherwise they
- * take their normal path. +0x4664 is past dScMgBase_c, so it is read
- * raw: including dScMgD3DBase_c.h renumbers this file's
- * compiler-generated @ labels (@329 becomes @529). The OAM::Render
- * overloads taking a Fix12<int> by value stay mangled (see
- * include/OAM.h). */
+ * GetDisplayMode (slot 26) returning 2 they read
+ * dScMgD3DBase_c::mDrawSubScreen and draw once, or not at all. Otherwise they
+ * take their normal path. The cast is proven by that gate: 2 is returned only
+ * by dScMgD3DBase_c's body (ov006:0x020e6e4c), which its four children
+ * inherit without overriding, so the scene is a dScMgD3DBase_c whenever the
+ * field is read. */
 
-// @symbol Hud_RenderSprite
 namespace s20af68c {
 extern "C" {
 extern "C" {
-void _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(int, OamAttr*, s32, s32, int, int, int, int, int, int);
-void Hud_RenderSprite(void* attr, int x, int y, int palette, int priority){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 0) return;
-      _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, (OamAttr*)attr, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
-      return;
+void Hud_RenderSprite(OamAttr *attr, int x, int y, int palette, int priority) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+                return;
+            OAM::Render(0, attr, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+            return;
+        }
     }
-  }
-  OAM::RenderSub((OamAttr*)attr, x, y, palette, priority);
+    OAM::RenderSub(attr, x, y, palette, priority);
 }
 }
 }
 }
 
-// @symbol func_ov004_020af770
 namespace s20af770 {
 extern "C" {
 extern "C" {
 struct OamAttr;
 }
-typedef int Fix12i;
-extern "C" int _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(
-    int show, struct OamAttr* attr, int a, int b, int c, int d, Fix12i e, int f);
 
-extern "C" int func_ov004_020af770(int a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene == 0) return 0;
+extern "C" int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4, int a5,
+                                        unsigned short a6) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return 0;
     if (scene->mMenuOpen == 0) {
-        if (scene->OnHitByCannonBlastedChar() == 2) {
-            if (*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 0) return 0;
-            return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(0, (struct OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+                return 0;
+            return OAM::Render(0, (::OamAttr *)a0, a1, a2, a3, a4, a5, a6);
         }
     }
-    return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(1, (struct OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+    return OAM::Render(1, (::OamAttr *)a0, a1, a2, a3, a4, a5, a6);
 }
 }
 }
 
-// @symbol func_ov004_020af868
 namespace s20af868 {
 extern "C" {
-void func_ov004_020af868(void* a0, int a1, int a2, int a3, int a4, void* a5){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 0) return;
-      OAM::Render(0, (OamAttr*)a0, a1, a2, a3, a4, (Matrix2x2*)a5);
-      return;
-    }
-  }
-  OAM::Render(1, (OamAttr*)a0, a1, a2, a3, a4, (Matrix2x2*)a5);
-}
-}
-}
-
-// @symbol func_ov004_020af948
-namespace s20af948 {
-extern "C" {
-void func_ov004_020af948(void* a, int b, int c, void* m)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene == 0) return;
+void Mg_RenderSubSpritePalMtx(void *attr, int x, int y, int palette, int priority, Matrix2x2 *mtx) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
     if (scene->mMenuOpen == 0) {
-        if (scene->OnHitByCannonBlastedChar() == 2) {
-            if (*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 0) return;
-            OAM::Render(false, (OamAttr*)a, b, c, -1, -1, (Matrix2x2*)m);
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+                return;
+            OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
             return;
         }
     }
-    OAM::Render(true, (OamAttr*)a, b, c, -1, -1, (Matrix2x2*)m);
+    OAM::Render(1, (OamAttr *)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
-// @symbol RenderOamMainScreen
+namespace s20af948 {
+extern "C" {
+void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *m) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
+                return;
+            OAM::Render(false, a, b, c, -1, -1, m);
+            return;
+        }
+    }
+    OAM::Render(true, a, b, c, -1, -1, m);
+}
+}
+}
+
 namespace s20afa20 {
 extern "C" {
 extern "C" {
-void _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(int, OamAttr*, s32, s32, int, int, int, int, int, int);
 
-extern "C" void RenderOamMainScreen(int oam, int x, int y, int palette, int priority)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene == 0) return;
+extern "C" void RenderOamMainScreen(OamAttr *oam, int x, int y, int palette, int priority) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
     if (scene->mMenuOpen == 0) {
-        if (scene->OnHitByCannonBlastedChar() == 2) {
-            if (*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 1) return;
-            _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, (OamAttr*)oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+                return;
+            OAM::Render(0, oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
             return;
         }
     }
-    _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, (OamAttr*)oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
 }
 }
 }
 }
 
-// @symbol func_ov004_020afb20
 namespace s20afb20 {
 extern "C" {
-extern "C" {
-struct OamAttr;
-}
-typedef int Fix12i;
-extern "C" int _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(
-    int show, struct OamAttr* attr, int a, int b, int c, int d, Fix12i e, int f);
-
-extern "C" int func_ov004_020afb20(int a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene == 0) return 0;
+extern "C" int Mg_RenderMainSpriteScaled(OamAttr *a0, int a1, int a2, int a3, int a4, int a5,
+                                         unsigned short a6) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return 0;
     if (scene->mMenuOpen == 0) {
-        if (scene->OnHitByCannonBlastedChar() == 2) {
-            if (*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 1) return 0;
-            return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(0, (struct OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+                return 0;
+            return OAM::Render(0, a0, a1, a2, a3, a4, a5, a6);
         }
     }
-    return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(0, (struct OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+    return OAM::Render(0, a0, a1, a2, a3, a4, a5, a6);
 }
 }
 }
 
-// @symbol func_ov004_020afc18
 namespace s20afc18 {
 extern "C" {
-void func_ov004_020afc18(void* a0, int a1, int a2, int a3, int a4, void* a5){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 1) return;
-      OAM::Render(0, (OamAttr*)a0, a1, a2, a3, a4, (Matrix2x2*)a5);
-      return;
+void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int priority,
+                               Matrix2x2 *mtx) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+                return;
+            OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
+            return;
+        }
     }
-  }
-  OAM::Render(0, (OamAttr*)a0, a1, a2, a3, a4, (Matrix2x2*)a5);
+    OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
-// @symbol DrawOamSprite
 namespace s20afcf8 {
 extern "C" {
-extern "C" void DrawOamSprite(void *arg0, void *arg1, int arg2, void *arg3)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene == 0) return;
-    if (scene->mMenuOpen == 0 && scene->OnHitByCannonBlastedChar() == 2) {
-        if (*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) != 1) return;
-        OAM::Render(false, (OamAttr*)arg0, (int)arg1, arg2, -1, -1, (Matrix2x2*)arg3);
+extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
+    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == 2) {
+        if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
+            return;
+        OAM::Render(false, attr, x, y, -1, -1, mtx);
         return;
     }
-    OAM::Render(false, (OamAttr*)arg0, (int)arg1, arg2, -1, -1, (Matrix2x2*)arg3);
+    OAM::Render(false, attr, x, y, -1, -1, mtx);
 }
 }
 }
 
-// @symbol func_ov004_020afdd0
 namespace s20afdd0 {
 extern "C" {
 extern "C" {
-extern int data_ov004_020beb6c;
-int _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(int, void*, int, int, int, int, int, int, int, int);
-void func_ov004_020afdd0(void* a0, int a1, int a2, int a3, int a4){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) == 1){
-        _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, a0, a1, a2 + 0xc0 + data_ov004_020beb6c, a3, a4, 0x1000, 0x1000, 0, -1);
+void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
         return;
-      }
-      _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, a0, a1, a2, a3, a4, 0x1000, 0x1000, 0, -1);
-      return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
+                OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, a4, 0x1000, 0x1000, 0,
+                            -1);
+                return;
+            }
+            OAM::Render(0, a0, a1, a2, a3, a4, 0x1000, 0x1000, 0, -1);
+            return;
+        }
     }
-  }
-  _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, a0, a1, a2 + 0xc0 + data_ov004_020beb6c, a3, a4, 0x1000, 0x1000, 0, -1);
-  OAM::RenderSub((OamAttr*)a0, a1, a2, a3, a4);
+    OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, a4, 0x1000, 0x1000, 0, -1);
+    OAM::RenderSub(a0, a1, a2, a3, a4);
 }
 }
 }
 }
 
-// @symbol func_ov004_020aff38
 namespace s20aff38 {
 extern "C" {
 extern "C" {
-struct OamAttr;
-extern int data_ov004_020beb6c;
+extern int sMgTopScreenYOffset;
 }
-typedef int Fix12i;
-extern "C" int _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(
-    int show, struct OamAttr* attr, int a, int b, int c, int d, Fix12i e, int f);
 
-extern "C" int func_ov004_020aff38(struct OamAttr* a0, int a1, int a2, int a3, int a4, Fix12i a5, int a6)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene == 0) return 0;
-    if (scene->mMenuOpen == 0 && scene->OnHitByCannonBlastedChar() == 2) {
-        if (*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) == 1) {
-            int hp = data_ov004_020beb6c;
+extern "C" int Mg_RenderSpriteBothScaled(OamAttr *a0, int a1, int a2, int a3, int a4, fx32 a5,
+                                         int a6) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return 0;
+    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == 2) {
+        if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
+            int hp = sMgTopScreenYOffset;
             if (a2 >= -0x100 - hp && a2 < -hp) {
-                return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(0, a0, a1, a2 + 0xc0 + hp, a3, a4, a5, a6);
+                return OAM::Render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
             }
             if (a2 >= -0x40 && a2 < 0xc0) {
-                return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(0, a0, a1, a2, a3, a4, a5, a6);
+                return OAM::Render(0, a0, a1, a2, a3, a4, a5, a6);
             }
         }
     } else {
-        int hp = data_ov004_020beb6c;
+        int hp = sMgTopScreenYOffset;
         if (a2 >= -0x100 - hp && a2 < -hp) {
-            return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(0, a0, a1, a2 + 0xc0 + hp, a3, a4, a5, a6);
+            return OAM::Render(0, a0, a1, a2 + 192 + hp, a3, a4, a5, a6);
         }
         if (a2 >= -0x40 && a2 < 0xc0) {
-            return _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi(1, a0, a1, a2, a3, a4, a5, a6);
+            return OAM::Render(1, a0, a1, a2, a3, a4, a5, a6);
         }
     }
     return 0;
@@ -2150,180 +2466,168 @@ extern "C" int func_ov004_020aff38(struct OamAttr* a0, int a1, int a2, int a3, i
 }
 }
 
-// @symbol RenderOamBothScreens
 namespace s20b0104 {
 extern "C" {
-extern "C" {
-extern int data_ov004_020beb6c;
-void RenderOamBothScreens(void* attr, int x, int y, int palette, int priority, void* mtx){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) == 1){
-        OAM::Render(false, (OamAttr*)attr, x, y + 0xc0 + data_ov004_020beb6c, palette, priority, (Matrix2x2*)mtx);
+void RenderOamBothScreens(void *attr, int x, int y, int palette, int priority, Matrix2x2 *mtx) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
         return;
-      }
-      OAM::Render(false, (OamAttr*)attr, x, y, palette, priority, (Matrix2x2*)mtx);
-      return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
+                OAM::Render(false, (OamAttr *)attr, x, y + 192 + sMgTopScreenYOffset, palette,
+                            priority, mtx);
+                return;
+            }
+            OAM::Render(false, (OamAttr *)attr, x, y, palette, priority, mtx);
+            return;
+        }
     }
-  }
-  OAM::Render(false, (OamAttr*)attr, x, y + 0xc0 + data_ov004_020beb6c, palette, priority, (Matrix2x2*)mtx);
-  OAM::Render(true, (OamAttr*)attr, x, y, palette, priority, (Matrix2x2*)mtx);
-}
+    OAM::Render(false, (OamAttr *)attr, x, y + 192 + sMgTopScreenYOffset, palette, priority, mtx);
+    OAM::Render(true, (OamAttr *)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
-// @symbol func_ov004_020b023c
 namespace s20b023c {
 extern "C" {
-extern "C" {
-extern int data_ov004_020beb6c;
-void func_ov004_020b023c(void* a0, int a1, int a2, int a3, void* a4){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) == 1){
-        OAM::Render(0, (OamAttr*)a0, a1, a2 + 0xc0 + data_ov004_020beb6c, a3, -1, (Matrix2x2*)a4);
+void Mg_RenderSpriteBothPalMtx(OamAttr *a0, int a1, int a2, int a3, Matrix2x2 *a4) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
         return;
-      }
-      OAM::Render(0, (OamAttr*)a0, a1, a2, a3, -1, (Matrix2x2*)a4);
-      return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
+                OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, -1, a4);
+                return;
+            }
+            OAM::Render(0, a0, a1, a2, a3, -1, a4);
+            return;
+        }
     }
-  }
-  OAM::Render(0, (OamAttr*)a0, a1, a2 + 0xc0 + data_ov004_020beb6c, a3, -1, (Matrix2x2*)a4);
-  OAM::Render(1, (OamAttr*)a0, a1, a2, a3, -1, (Matrix2x2*)a4);
-}
+    OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, -1, a4);
+    OAM::Render(1, a0, a1, a2, a3, -1, a4);
 }
 }
 }
 
-// @symbol func_ov004_020b0380
 namespace s20b0380 {
 extern "C" {
-extern "C" {
-extern int data_ov004_020beb6c;
-void func_ov004_020b0380(void* a0, int a1, int a2, void* a3){
-  dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-  if(scene == 0) return;
-  if(scene->mMenuOpen == 0){
-    if(scene->OnHitByCannonBlastedChar() == 2){
-      if(*(unsigned short*)((char*)data_ov004_020beb68 + 0x4664) == 1){
-        OAM::Render(0, (OamAttr*)a0, a1, a2 + 0xc0 + data_ov004_020beb6c, -1, -1, (Matrix2x2*)a3);
+void Mg_RenderSpriteBothMtx(OamAttr *a0, int a1, int a2, Matrix2x2 *a3) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
         return;
-      }
-      OAM::Render(0, (OamAttr*)a0, a1, a2, -1, -1, (Matrix2x2*)a3);
-      return;
+    if (scene->mMenuOpen == 0) {
+        if (scene->GetDisplayMode() == 2) {
+            if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
+                OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, -1, -1, a3);
+                return;
+            }
+            OAM::Render(0, a0, a1, a2, -1, -1, a3);
+            return;
+        }
     }
-  }
-  OAM::Render(0, (OamAttr*)a0, a1, a2 + 0xc0 + data_ov004_020beb6c, -1, -1, (Matrix2x2*)a3);
-  OAM::Render(1, (OamAttr*)a0, a1, a2, -1, -1, (Matrix2x2*)a3);
-}
+    OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, -1, -1, a3);
+    OAM::Render(1, a0, a1, a2, -1, -1, a3);
 }
 }
 }
 
-// @symbol func_ov004_020b04c0
 namespace s20b04c0 {
 extern "C" {
-extern int data_ov004_020beb6c[];
-/* Get and set data_ov004_020beb6c: the offset Virtual88 and the sprite
+/* Get and set sMgTopScreenYOffset: the offset PaintSquare and the sprite
    wrappers above add, with 0xc0, to y on their upper-screen path. */
-int func_ov004_020b04c0(void) { return data_ov004_020beb6c[0]; }
+int Mg_GetTopScreenYOffset(void) {
+    return sMgTopScreenYOffset;
+}
 }
 }
 
-// @symbol func_ov004_020b04d0
 namespace s20b04d0 {
 extern "C" {
-extern int data_ov004_020beb6c[];
-void func_ov004_020b04d0(int v) { data_ov004_020beb6c[0] = v; }
+void Mg_SetTopScreenYOffset(int v) {
+    sMgTopScreenYOffset = v;
+}
 }
 }
 
-namespace s20b04e0 {
-extern "C" {
-// @symbol _ZN11dScMgBase_c24OnHitByCannonBlastedCharEv
-// recovered name: dScMgBase_c_OnHitByCannonBlastedChar
-/* dScMgBase_c::OnHitByCannonBlastedChar - slot 26.  The recovered name above is
- * this one's own and is correct; the two overrides' were not, and both are
- * corrected where they live.
+/* dScMgBase_c::GetDisplayMode - slot 26: which display layout the scene
+ * uses. BeforeInitResources turns the 3D engines on for any nonzero answer.
  *
  * `return 0;` here, `return 1;` in dScMgSingle3DBase_c's override and
  * `return 2;` in dScMgD3DBase_c's.  Three distinct constants out of three
  * bodies is what makes the return type int rather than void, and it is why the
  * caller has to be able to tell the three apart. */
-}
-}
-
-int dScMgBase_c::OnHitByCannonBlastedChar()
+int dScMgBase_c::GetDisplayMode()
 {
     return 0;
 }
 
-// @symbol _ZN11dScMgBase_c16OnPendingDestroyEv
 void dScMgBase_c::OnPendingDestroy()
 {
 }
 
-// @symbol _ZN11dScMgBase_c6RenderEv
 s32 dScMgBase_c::Render()
 {
     return 1;
 }
 
-// @symbol _ZN11dScMgBase_c12BeforeRenderEv
 /* Draws the menu instead of the scene while it is open. The two loops draw
- * the three UI records in two passes, those with 0x30 clear first. */
+ * the three banner records in two passes, those with mGfxSlot clear first. */
 int dScMgBase_c::BeforeRender()
 {
-    int i; char *p; int i2; char *p2; int j;
+    int i;
+    MgBanner *p;
+    int i2;
+    MgBanner *p2;
+    int j;
+    MgFx *fx;
 
     if (dScene_c::BeforeRender() == 0)
         return 0;
 
     if (mMenuOpen != 0) {
-        func_ov004_020ae858(this);
+        DrawMenu();
         return 0;
     }
 
-    if (mStateController.unk_024 == 0) {
-        p = data_ov004_020bf648;
-        for (i = 0; i < 3; i++, p += 0x134) {
-            if (*(int *)(p + 0x20) == 0x1d) continue;
-            if (*(s16 *)(p + 0x30) != 0) continue;
-            func_ov004_020b31b4(p);
+    if (mStateController.mSuspended == 0) {
+        p = gMgBanners;
+        for (i = 0; i < 3; i++, p++) {
+            if (p->mFileIndex == 0x1d)
+                continue;
+            if (p->mGfxSlot != 0)
+                continue;
+            Banner_Draw(p);
         }
-        p2 = data_ov004_020bf648;
-        for (i2 = 0; i2 < 3; i2++, p2 += 0x134) {
-            if (*(int *)(p2 + 0x20) == 0x1d) continue;
-            if (*(s16 *)(p2 + 0x30) == 0) continue;
-            func_ov004_020b31b4(p2);
+        p2 = gMgBanners;
+        for (i2 = 0; i2 < 3; i2++, p2++) {
+            if (p2->mFileIndex == 0x1d)
+                continue;
+            if (p2->mGfxSlot == 0)
+                continue;
+            Banner_Draw(p2);
         }
         mStateController.Render();
     }
 
-    p = (char *)data_ov004_020bebe8;
-    for (j = 0; j < 0x40; j++, p += 0x20) {
-        if (data_ov004_020bebe8[j].mTimer != 0)
-            func_ov004_020add88(p);
+    fx = sMgFxPool;
+    for (j = 0; j < 64; j++, fx++) {
+        if (sMgFxPool[j].mTimer != 0)
+            Mg_DrawFx(fx);
     }
 
-    func_ov004_020b0de0(this);
+    DrawPrompt();
     return 1;
 }
 
-// @symbol _ZN11dScMgBase_c8BehaviorEv
 s32 dScMgBase_c::Behavior()
 {
     return 1;
 }
 
-// @symbol _ZN11dScMgBase_c14BeforeBehaviorEv
 /* Handles input and the menu, runs the UI state controller and the shared
- * records, approaches unk_0ac toward unk_0a8, and advances the 40-frame
+ * records, approaches mCreditsShown toward mCredits, and advances the 40-frame
  * counter. Returns 0 to stop the derived scene's behavior this frame. */
 int dScMgBase_c::BeforeBehavior()
 {
@@ -2333,58 +2637,58 @@ int dScMgBase_c::BeforeBehavior()
     if (dScene_c::BeforeBehavior() == 0)
         return 0;
 
-    if (data_0209f5bc->IsActive()) {
+    if (gSceneFader->IsAtStart()) {
         mode = gActivePlayerSlot;
         flags = data_020a0e5a[mode * 2];
         if ((flags & 8) || (flags & 4) || (flags & 1) || (flags & 2)) {
             if (mMenuOpen != 0) {
                 if (mMenuCursor < 0) {
-                    if (func_ov004_020b8ee0((char *)&mTouchOptions))
-                        OnHitFromUnderneath();
+                    if (mTouchOptions.IsIdle())
+                        CloseMenu();
                 }
             } else {
-                if (gTouchHeld[mode * 4] == 0)
-                    OnHitByMegaChar();
+                if (gTouchInfo[mode].held == 0)
+                    OpenMenu();
             }
         }
     }
 
     if (mMenuOpen != 0) {
-        func_ov004_020aeb24((char *)this);
+        UpdateMenu();
         return 0;
     }
-    if (unk_462c != 0)
+    if (mMenuScreenSaved != 0)
         return 0;
 
-    if (mStateController.unk_024 == 0) {
+    if (mStateController.mSuspended == 0) {
         int i;
-        char *g;
+        MgBanner *g;
         mStateController.Behavior();
-        g = data_ov004_020bf648;
+        g = gMgBanners;
         for (i = 0; i < 3; i++) {
-            if (*(int *)(g + 0x20) != 0x1d)
-                func_ov004_020b321c(g);
-            g += 0x134;
+            if (g->mFileIndex != 0x1d)
+                Banner_Update(g);
+            g++;
         }
     }
 
     {
         int j;
-        char *p = (char *)data_ov004_020bebe8;
-        Ent *base = data_ov004_020bebe8;
-        for (j = 0; j < 0x40; j++) {
+        MgFx *p = sMgFxPool;
+        MgFx *base = sMgFxPool;
+        for (j = 0; j < 64; j++) {
             if (base[j].mTimer != 0)
-                func_ov004_020adf2c(p);
-            p += 0x20;
+                Mg_UpdateFx(p);
+            p++;
         }
     }
 
-    if (unk_0a4 == 0) {
-        if (data_0209f5bc->IsActive() == 0)
+    if (mRunDuringFade == 0) {
+        if (gSceneFader->IsAtStart() == 0)
             return 0;
     }
 
-    ApproachLinear(unk_0ac, unk_0a8, data_0208ee44);
+    ApproachLinear(mCreditsShown, mCredits, gFrameStep);
 
     mFrameCounter++;
     if (mFrameCounter >= 0x28)
@@ -2393,139 +2697,126 @@ int dScMgBase_c::BeforeBehavior()
     return 1;
 }
 
-// @symbol _ZN11dScMgBase_c21AfterCleanupResourcesEj
 void dScMgBase_c::AfterCleanupResources(u32 vfSuccess)
 {
     if (vfSuccess == 2) {
-        if (((int *)data_0209b308)[4] == 0)
-            func_ov004_020ad90c();
-        data_0209d4a8 = 0;
-        data_ov004_020beb74.mScene = 0;
+        if (gMgMenuRow.ownRecords == 0)
+            Mg_CommitRecords();
+        gGraphCallback = 0;
+        sMgGraphCallback.mScene = 0;
         FreeGfxSlotsById(0x1d);
-        if (data_ov004_020beb60 != 0) {
-            func_0203cbc0(data_ov004_020beb60);
-            data_ov004_020beb60 = 0;
+        if (sMgWorkBuffer != 0) {
+            ::operator delete[](sMgWorkBuffer);
+            sMgWorkBuffer = 0;
         }
         if (mMenuOpen != 0) {
             func_02012e1c();
             Sound::StopLoadedMusic_Layer1(1);
         }
-        func_ov004_020b2c84();
+        Mg_FreeBannerFiles();
     }
     dScene_c::AfterCleanupResources(vfSuccess);
 }
 
-// @symbol _ZN11dScMgBase_c18AfterInitResourcesEj
 /* Finishes the display and font setup, then reports to dScene_c. */
 void dScMgBase_c::AfterInitResources(u32 vfSuccess)
 {
-    Virtual80();
+    InitMainScreenBg();
     LoadFont(2);
-    func_ov004_020ae330();
+    Mg_InitMusic();
     dScene_c::AfterInitResources(vfSuccess);
 }
 
-// @symbol _ZN11dScMgBase_c19BeforeInitResourcesEv
+/* Mg_ResetBannerLayout takes no parameter. The `add r0, r4, #0x4000` just
+   before the call is the base of the mNewRecord store, left in r0. */
+void Mg_ResetBannerLayout(void);
+
 /* Sets up the scene and both displays. Slots 26, 31 and 33 must stay
- * virtual calls so derived scenes can override them. The block at 0x4000 is
- * padding in the header, so it is still passed by offset. */
+ * virtual calls so derived scenes can override them. */
 bool dScMgBase_c::BeforeInitResources()
 {
     if (dScene_c::BeforeInitResources() == 0) return 0;
-    if (OnHitByCannonBlastedChar() == 0)
-        func_02019028();
+    if (GetDisplayMode() == 0)
+        Disable3dEngines();
     else
         Enable3dEngines();
-    unk_0c8 = *(int*)(data_0209b308 + 0x28);
-    if (data_ov004_020beb60 == 0)
-        data_ov004_020beb60 = _ZN6Memory13operator_new2Ej(0x4000);
-    if (data_ov004_020beb68 != 0)
-        *(int*)((char*)data_ov004_020beb68 + 0xb0) = 0;
+    mMusicTrack = gMgMenuRow.musicTrack;
+    if (sMgWorkBuffer == 0)
+        sMgWorkBuffer = ::operator new[](0x4000);
+    if (gMgScene != 0)
+        gMgScene->unk_0b0 = 0;
     mHudScore = 0;
-    unk_0b8 = 0;
-    unk_465c = 0;
-    func_ov004_020b8a8c((char *)this + 0x4000);
-    Virtual84();
-    func_ov004_020b2cb8();
-    dScene_c::SetFaders(&data_0209f61c);
-    data_0209f61c.func_0202ec9c(0);
-    data_0209d460[0] = 0;
-    data_0209d458[0] = 0;
-    Virtual7C();
+    mBestHudScore = 0;
+    mNewRecord = 0;
+    Mg_ResetBannerLayout();
+    InitEngines();
+    Mg_LoadBannerFiles();
+    dScene_c::SetFaders(&gSceneWipe);
+    gSceneWipe.SetType(0);
+    data_0209d460 = 0;
+    data_0209d458 = 0;
+    InitSubScreenBg();
     return 1;
 }
 
-// @symbol func_ov004_020b0a38
 namespace s20b0a38 {
 extern "C" {
-/* Clears mStateController.unk_024, so BeforeBehavior and BeforeRender
+/* Clears mStateController.mSuspended, so BeforeBehavior and BeforeRender
    step and draw the UI state controller again. */
-void func_ov004_020b0a38(void)
+void Mg_ResumeSharedState(void)
 {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+    dScMgBase_c *scene = gMgScene;
     if (scene == 0) return;
-    scene->mStateController.unk_024 = 0;
+    scene->mStateController.mSuspended = 0;
 }
 }
 }
 
-// @symbol func_ov004_020b0a54
 namespace s20b0a54 {
 extern "C" {
-/* Sets the UI state controller's state and clears unk_060. The singleton
+/* Sets the UI state controller's state and clears mRecordRevealTimer. The singleton
    is read again after SetState, as the ROM does. */
-extern "C" void func_ov004_020b0a54(s32 state)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
+extern "C" void Mg_SetSharedState(s32 state) {
+    dScMgBase_c *scene = gMgScene;
     if (!scene)
         return;
     scene->mStateController.SetState(state);
-    ((dScMgBase_c *)data_ov004_020beb68)->unk_060 = 0;
+    gMgScene->mRecordRevealTimer = 0;
 }
 }
 }
 
-// @symbol FreeGfxSlotsById
 namespace s20b0aa0 {
 extern "C" {
-extern void func_ov004_020b3194(void *c);
-struct E
-{
-  char pad[0x20];
-  int f20;
-  char pad2[0x134 - 0x24];
-};
-extern struct E data_ov004_020bf648[];
-/* Calls func_ov004_020b3194 on each of the three 0x134-byte records at
-   data_ov004_020bf648 whose word at +0x20 equals `arg` -- or, for 0x1d,
+extern MgBanner gMgBanners[];
+/* Calls Banner_Free on each of the three 0x134-byte records at
+   gMgBanners whose word at +0x20 equals `arg` -- or, for 0x1d,
    on each whose word is not 0x1d. */
 void FreeGfxSlotsById(int arg)
 {
   int i;
-  struct E *p;
+  MgBanner *p;
   i = arg;
   if (i == 0x1d)
   {
-    p = data_ov004_020bf648;
+    p = gMgBanners;
     for (i = 0; i < 3; i++)
     {
-      if (p->f20 != 0x1d)
-      {
-        func_ov004_020b3194(p);
-      }
+        if (p->mFileIndex != 0x1d) {
+            Banner_Free(p);
+        }
       p++;
     }
 
   }
   else
   {
-    p = data_ov004_020bf648;
+    p = gMgBanners;
     for (i = 0; i < 3; i++)
     {
-      if (arg == p->f20)
-      {
-        func_ov004_020b3194(p);
-      }
+        if (arg == p->mFileIndex) {
+            Banner_Free(p);
+        }
       p++;
     }
 
@@ -2534,7 +2825,6 @@ void FreeGfxSlotsById(int arg)
 }
 }
 
-// @symbol func_ov004_020b0b1c
 namespace s20b0b1c {
 extern "C" {
 
@@ -2543,52 +2833,46 @@ struct Vec2 {
     short y;
 };
 
-struct Obj004 {
-    char pad0[0x10];
-    struct Vec2 pos;  /* 0x10 */
-    char pad14[0xc];
-    int f20;          /* 0x20 */
-    char pad24[0xe];
-    unsigned short f32;/* 0x32 */
-    char pad34[0x100];
-};
+extern MgBanner gMgBanners[3];
 
-extern struct Obj004 data_ov004_020bf648[3];
-extern int data_ov004_020bc150;
-
-extern void func_ov004_020b422c(struct Obj004 *o);
-extern int func_ov004_020b40c0(struct Obj004 *o);
-
-// The ROM scales idx into the addressing mode here, which only the 4-byte-record view of the lane reproduces.
-#define TOUCH_REC(lane) ((unsigned char (*)[4])(lane))
-int func_ov004_020b0b1c(int arg) {
+int Mg_CheckBannerButton(int arg) {
     int idx = gActivePlayerSlot;
     int flag = 0;
     int i;
 
-    if (TOUCH_REC(gTouchHeld)[idx][0] != 0) {
-        if (TOUCH_REC(gTouchEdge)[idx][0] != 0) flag = 1;
+    if (gTouchInfo[idx].held != 0) {
+        if (gTouchInfo[idx].edge != 0)
+            flag = 1;
     }
 
     if (flag) {
-        struct Obj004 *o = data_ov004_020bf648;
-        int cx = TOUCH_REC(gTouchX)[idx][0];
-        int cy = TOUCH_REC(gTouchY)[idx][0];
+        MgBanner *o = gMgBanners;
+        int cx = gTouchInfo[idx].x;
+        int cy = gTouchInfo[idx].y;
         for (i = 0; i < 3; i++, o++) {
-            if (arg == o->f20 && o->f32 != 0) {
+            if (arg == o->mFileIndex && o->mArrived != 0) {
+                /* Kept volatile: the ROM round-trips the banner position
+                   through a stack pair (strh, then ldrsh) before the
+                   subtractions. Measured 2026-11-16 (#821 r22): direct
+                   `o->mX - cx` ints, a plain Vec2 assigned by member, a
+                   short[2] and a brace-initialised Vec2 all drop the
+                   round trip (0x180 against 0x190). */
+                /* Kept (#821 r72): the only shared short pair, Vec2s, belongs
+                   to TrmpLine.h; retyping would not remove the volatile. */
+                /* Kept (#821 r79): an inline GetBannerPos(o, &pos) into a plain Vec2 is 0x180. */
                 volatile struct Vec2 pos;
                 int dx, dy;
                 short ty;
-                pos.x = o->pos.x;
-                ty = o->pos.y;
+                pos.x = o->mX;
+                ty = o->mY;
                 dx = pos.x - cx;
                 pos.y = ty;
                 dy = pos.y - cy;
                 if (dx <= 0x40 && dx >= -0x40 && dy <= 0x13 && dy >= -0x13) {
-                    if (data_ov004_020bc150 != 0) {
-                        func_ov004_020b422c(o);
+                    if (sMgBannerButtonsArmed != 0) {
+                        Banner_Press(o);
                         if ((unsigned int)(arg - 1) <= 1) {
-                            ((dScMgBase_c *)data_ov004_020beb68)->unk_4630 = 1;
+                            gMgScene->mMenuDisabled = 1;
                         }
                     }
                 }
@@ -2596,14 +2880,14 @@ int func_ov004_020b0b1c(int arg) {
         }
     } else {
         int j;
-        struct Obj004 *o = data_ov004_020bf648;
+        MgBanner *o = gMgBanners;
         for (j = 0; j < 3; j++, o++) {
-            if (arg == o->f20) {
-                if (func_ov004_020b40c0(o) != 0) {
+            if (arg == o->mFileIndex) {
+                if (Banner_IsPressFinished(o) != 0) {
                     if (arg == 1) {
                     } else if (arg == 2) {
                     } else {
-                        data_ov004_020bc150 = 1;
+                        sMgBannerButtonsArmed = 1;
                     }
                     return 1;
                 }
@@ -2615,20 +2899,17 @@ int func_ov004_020b0b1c(int arg) {
 }
 }
 
-// @symbol func_ov004_020b0cac
 namespace s20b0cac {
 extern "C" {
-struct Elem { char pad[0x134]; };
-extern struct Elem data_ov004_020bf648[];
-extern void func_ov004_020b3278(struct Elem *e, int c, int a1, int a2, int a3, int s1, short s2);
-/* Hands its arguments to func_ov004_020b3278 for the first of the three
-   records at data_ov004_020bf648 whose word at +0x20 is 0x1d; does nothing
+extern struct MgBanner gMgBanners[];
+/* Hands its arguments to Banner_Init for the first of the three
+   records at gMgBanners whose mFileIndex is 0x1d (free); does nothing
    when none is. */
-void func_ov004_020b0cac(int c, int a1, int a2, int a3, int arg5, short arg6) {
+void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6) {
     int i;
     for (i = 0; i < 3; i++) {
-        if (*(int*)((char*)&data_ov004_020bf648[i] + 0x20) == 0x1d) {
-            func_ov004_020b3278(&data_ov004_020bf648[i], c, a1, a2, a3, arg5, arg6);
+        if (gMgBanners[i].mFileIndex == 0x1d) {
+            Banner_Init(&gMgBanners[i], c, a1, a2, a3, arg5, arg6);
             return;
         }
     }
@@ -2636,20 +2917,17 @@ void func_ov004_020b0cac(int c, int a1, int a2, int a3, int arg5, short arg6) {
 }
 }
 
-// @symbol func_ov004_020b0d30
 namespace s20b0d30 {
 extern "C" {
-extern char data_ov004_020bf3e8[];
-
-void func_ov004_020b0d30(void) {
+void Mg_ResetOverlays(void) {
     FreeGfxSlotsById(0x1d);
     int i = 0;
     do {
-        data_ov004_020bebe8[i].mTimer = 0;
+        sMgFxPool[i].mTimer = 0;
         i++;
-    } while (i < 0x40);
+    } while (i < 64);
     int j = 0;
-    char* p = data_ov004_020bf3e8;
+    unsigned char *p = sMgBannerGfxSlotUsed;
     do {
         j++;
         *p++ = 0;
@@ -2658,62 +2936,58 @@ void func_ov004_020b0d30(void) {
 }
 }
 
-// @symbol func_ov004_020b0d8c
 namespace s20b0d8c {
 extern "C" {
 extern s32 GetGameLanguage(void);
-extern void Hud_RenderSprite(void *fn, s32 a, s32 b, s32 r3arg, s32 stack_arg);
-/* Draws per-language sprite word 0x11 or 0x12 at (arg1, arg2): word 0x11
-   for the first 20 frames of the scene's 40-frame mFrameCounter cycle,
-   word 0x12 for the rest. */
-void func_ov004_020b0d8c(void *c, s32 arg1, s32 arg2)
-{
-    s32 idx1 = ((dScMgBase_c *)c)->mFrameCounter;
-    s32 r4 = (idx1 < 0x14) ? 0x11 : 0x12;
-    s32 idx2 = GetGameLanguage();
-    int *table = data_ov004_020bbfa8[idx2];
-    Hud_RenderSprite((void *)table[r4], arg1, arg2, -1, -1);
-}
+extern void Hud_RenderSprite(OamAttr *fn, s32 a, s32 b, s32 r3arg, s32 stack_arg);
 }
 }
 
-// @symbol func_ov004_020b0de0
+/* Draws per-language sprite word 0x11 or 0x12 at (x, y): word 0x11 for the
+   first 20 frames of the 40-frame mFrameCounter cycle, word 0x12 for the
+   rest. */
+void dScMgBase_c::DrawBlinkSprite(s32 x, s32 y) {
+    using namespace s20b0d8c;
+    s32 frame = mFrameCounter;
+    s32 word = (frame < 20) ? 0x11 : 0x12;
+    s32 language = GetGameLanguage();
+    OamAttr **table = sMgSpriteTables[language];
+    Hud_RenderSprite(table[word], x, y, -1, -1);
+}
+
 namespace s20b0de0 {
 extern "C" {
 s32 GetGameLanguage(void);
-void RenderOamMainScreen(int a0, int a1, int a2, int a3, int a4);
+void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
+}
+}
 
 /* Draws the per-language prompt sprite at (0xc0, 0xb0) while mPromptEnabled
    is set: blinking (shown for the first 0x18 frames of each 0x30-frame
    mPromptBlinkTimer cycle) for four cycles, then every frame. */
-void func_ov004_020b0de0(char* c)
-{
-    dScMgBase_c *self = (dScMgBase_c *)c;
-    if (self->mPromptEnabled == 0)
+void dScMgBase_c::DrawPrompt() {
+    using namespace s20b0de0;
+    if (mPromptEnabled == 0)
         return;
-    if ((unsigned int)self->mPromptBlinkCount < 4U) {
-        self->mPromptBlinkTimer++;
-        if ((unsigned int)self->mPromptBlinkTimer >= 0x30U) {
-            self->mPromptBlinkTimer = 0U;
-            self->mPromptBlinkCount++;
+    if ((unsigned int)mPromptBlinkCount < 4U) {
+        mPromptBlinkTimer++;
+        if ((unsigned int)mPromptBlinkTimer >= 48U) {
+            mPromptBlinkTimer = 0U;
+            mPromptBlinkCount++;
         }
-        if ((unsigned int)self->mPromptBlinkTimer >= 0x18U)
+        if ((unsigned int)mPromptBlinkTimer >= 24U)
             return;
     }
     {
         int i = GetGameLanguage();
-        RenderOamMainScreen(data_ov004_020bbfa8[i][10], 0xc0, 0xb0, -1, -1);
+        RenderOamMainScreen(sMgSpriteTables[i][10], 192, 176, -1, -1);
     }
 }
-}
-}
 
-// @symbol func_ov004_020b0e84
 namespace s20b0e84 {
 extern "C" {
-extern "C" void func_02012790(int);
-extern "C" int GetGameLanguage(void);
-extern "C" void RenderOamMainScreen(int a0, int a1, int a2, int a3, int a4);
+extern int GetGameLanguage(void);
+extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 
 static inline int sdiv4(int d) {
     int t = d + (int)((unsigned)(d >> 1) >> 0x1e);
@@ -2723,42 +2997,45 @@ static inline int sdiv4(int d) {
 static inline int sdiv2(int e) {
     return (e + (int)((unsigned)e >> 31)) >> 1;
 }
+}
+}
 
 /* Draws a tally of `sb` in a column at x 0xf0, upward from y 0xa8: one
    icon (per-language sprite word 9) per unit, and from five upward the
-   whole fives as a number (func_ov004_020b1ea4) beside sprite word 11 with
-   only the remainder as icons. unk_050 holds the last tally. A rise plays
-   sound 0x1bb (func_02012790) and starts the unk_054 counter -- one step a
+   whole fives as a number (Mg_DrawNumber) beside sprite word 11 with
+   only the remainder as icons. mTallyShown holds the last tally. A rise plays
+   sound 0x1bb (func_02012790) and starts the mTallyAnimTimer counter -- one step a
    frame, two when slot 26 returns 2 -- while the newest icon blinks with a
-   period of 60 unk_054 steps (30 frames when slot 26 returns 2); a fall
+   period of 60 mTallyAnimTimer steps (30 frames when slot 26 returns 2); a fall
    stops it. When the tally reaches a multiple of
-   five, the icons close up as unk_054 runs from mTimeLimit to
+   five, the icons close up as mTallyAnimTimer runs from mTimeLimit to
    mTimeLimit + 0x20, with sound 0x1ba as they start. */
-extern "C" void func_ov004_020b0e84(dScMgBase_c *sl, int sb) {
-    int *r8;
+void dScMgBase_c::DrawTally(int sb) {
+    using namespace s20b0e84;
+    OamAttr **r8;
     int r7;
     int i;
     int pin;
 
     {
-        int t = sl->unk_050;
+        int t = mTallyShown;
         if (t < sb) {
-            sl->unk_054 = 1;
-            sl->unk_050 = sb;
+            mTallyAnimTimer = 1;
+            mTallyShown = sb;
             func_02012790(0x1bb);
         } else if (t > sb) {
-            sl->unk_054 = 0;
-            sl->unk_050 = sb;
-        } else if (sl->unk_054 > 0) {
-            if (sl->OnHitByCannonBlastedChar() == 2) {
-                sl->unk_054 += 2;
+            mTallyAnimTimer = 0;
+            mTallyShown = sb;
+        } else if (mTallyAnimTimer > 0) {
+            if (GetDisplayMode() == 2) {
+                mTallyAnimTimer += 2;
             } else {
-                sl->unk_054 += 1;
+                mTallyAnimTimer += 1;
             }
         }
     }
 
-    r8 = data_ov004_020bbfa8[GetGameLanguage()];
+    r8 = sMgSpriteTables[GetGameLanguage()];
     r7 = 0xa8;
 
     if (sb < 5) {
@@ -2766,60 +3043,60 @@ extern "C" void func_ov004_020b0e84(dScMgBase_c *sl, int sb) {
         i = 0;
         if (sb > 0) {
             do {
-                if (i == sb - 1 && sl->unk_054 > 0 && sl->unk_054 % 0x3c >= 0x1e) {
+                if (i == sb - 1 && mTallyAnimTimer > 0 && mTallyAnimTimer % 60 >= 30) {
                     break;
                 }
-                RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
                 i += 1;
-                r7 -= 0x10;
+                r7 -= 16;
             } while (i < sb);
         }
-        if (sl->unk_054 >= sl->mTimeLimit) {
-            sl->unk_054 = 0;
+        if (mTallyAnimTimer >= mTimeLimit) {
+            mTallyAnimTimer = 0;
         }
         return;
     }
 
     if (sb == 5) {
-        int u = sl->unk_054;
+        int u = mTallyAnimTimer;
         if (u == 0) {
-            func_ov004_020b1ea4(0xf0, r7, 5, 1, 0, 0, 0x14);
-            RenderOamMainScreen(r8[11], 0xf0, r7, -1, -1);
-        } else if (u < sl->mTimeLimit) {
+            Mg_DrawNumber(240, r7, 5, 1, 0, 0, 0x14);
+            RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+        } else if (u < mTimeLimit) {
             r7 -= 8;
             i = 0;
             do {
-                RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
                 i += 1;
-                r7 -= 0x10;
+                r7 -= 16;
             } while (i < 4);
-            if (sl->unk_054 % 0x3c < 0x1e) {
-                RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+            if (mTallyAnimTimer % 60 < 30) {
+                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
             }
         } else {
-            int d = (sl->mTimeLimit + 0x20) - sl->unk_054;
+            int d = (mTimeLimit + 32) - mTallyAnimTimer;
             r7 -= sdiv4(d);
             i = 0;
             do {
-                RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
                 {
-                    unsigned e = (sl->mTimeLimit + 0x20) - sl->unk_054;
-                    r7 -= sdiv2((int)e);
+                    unsigned e = (mTimeLimit + 32) - mTallyAnimTimer;
+                    r7 -= sdiv2(e);
                 }
                 i += 1;
             } while (i < 5);
         }
-        if (sl->OnHitByCannonBlastedChar() == 2) {
-            int b = sl->mTimeLimit;
-            int c = sl->unk_054;
+        if (GetDisplayMode() == 2) {
+            int b = mTimeLimit;
+            int c = mTallyAnimTimer;
             if (c == b || c == b + 1) {
                 func_02012790(0x1ba);
             }
-        } else if (sl->unk_054 == sl->mTimeLimit) {
+        } else if (mTallyAnimTimer == mTimeLimit) {
             func_02012790(0x1ba);
         }
-        if (sl->unk_054 >= sl->mTimeLimit + 0x20) {
-            sl->unk_054 = 0;
+        if (mTallyAnimTimer >= mTimeLimit + 32) {
+            mTallyAnimTimer = 0;
         }
         return;
     }
@@ -2827,183 +3104,162 @@ extern "C" void func_ov004_020b0e84(dScMgBase_c *sl, int sb) {
     {
         int rem = sb % 5;
         if (rem == 0) {
-            int u = sl->unk_054;
+            int u = mTallyAnimTimer;
             if (u == 0) {
-                func_ov004_020b1ea4(0xf0, r7, sb, 1, 0, 0, 0x14);
-                RenderOamMainScreen(r8[11], 0xf0, r7, -1, -1);
-            } else if (u < sl->mTimeLimit) {
-                func_ov004_020b1ea4(0xf0, r7, sb - 5, 1, 0, 0, 0x14);
-                RenderOamMainScreen(r8[11], 0xf0, r7, -1, -1);
-                r7 -= 0x18;
+                Mg_DrawNumber(240, r7, sb, 1, 0, 0, 0x14);
+                RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+            } else if (u < mTimeLimit) {
+                Mg_DrawNumber(240, r7, sb - 5, 1, 0, 0, 0x14);
+                RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+                r7 -= 24;
                 i = 0;
                 do {
-                    if (i == 4 && sl->unk_054 > 0 && sl->unk_054 % 0x3c >= 0x1e) {
+                    if (i == 4 && mTallyAnimTimer > 0 && mTallyAnimTimer % 60 >= 30) {
                         break;
                     }
-                    RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+                    RenderOamMainScreen(r8[9], 240, r7, -1, -1);
                     i += 1;
-                    r7 -= 0x10;
+                    r7 -= 16;
                 } while (i < 5);
             } else {
                 int d;
-                func_ov004_020b1ea4(0xf0, r7, sb - 5, 1, 0, 0, 0x14);
-                RenderOamMainScreen(r8[11], 0xf0, r7, -1, -1);
-                d = (sl->mTimeLimit + 0x20) - sl->unk_054;
+                Mg_DrawNumber(240, r7, sb - 5, 1, 0, 0, 0x14);
+                RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+                d = (mTimeLimit + 32) - mTallyAnimTimer;
                 r7 -= sdiv4(d);
                 i = 0;
                 do {
-                    unsigned e = (sl->mTimeLimit + 0x20) - sl->unk_054;
-                    r7 -= sdiv2((int)e);
-                    RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+                    unsigned e = (mTimeLimit + 32) - mTallyAnimTimer;
+                    r7 -= sdiv2(e);
+                    RenderOamMainScreen(r8[9], 240, r7, -1, -1);
                     i += 1;
                 } while (i < 5);
             }
-            if (sl->OnHitByCannonBlastedChar() == 2) {
-                int b = sl->mTimeLimit;
-                int c = sl->unk_054;
+            if (GetDisplayMode() == 2) {
+                int b = mTimeLimit;
+                int c = mTallyAnimTimer;
                 if (c == b || c == b + 1) {
                     func_02012790(0x1ba);
                 }
-            } else if (sl->unk_054 == sl->mTimeLimit) {
+            } else if (mTallyAnimTimer == mTimeLimit) {
                 func_02012790(0x1ba);
             }
-            if (sl->unk_054 >= sl->mTimeLimit + 0x20) {
-                sl->unk_054 = 0;
+            if (mTallyAnimTimer >= mTimeLimit + 32) {
+                mTallyAnimTimer = 0;
             }
             return;
         }
 
         {
             int base5 = (sb / 5) * 5;
-            func_ov004_020b1ea4(0xf0, r7, base5, 1, 0, 0, 0x14);
+            Mg_DrawNumber(240, r7, base5, 1, 0, 0, 0x14);
         }
-        RenderOamMainScreen(r8[11], 0xf0, r7, -1, -1);
-        r7 -= 0x18;
+        RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+        r7 -= 24;
         sb = 0;
         if (rem > 0) {
             pin = rem - 1;
             do {
-                if (sb == pin && sl->unk_054 > 0 && sl->unk_054 % 0x3c >= 0x1e) {
+                if (sb == pin && mTallyAnimTimer > 0 && mTallyAnimTimer % 60 >= 30) {
                     break;
                 }
-                RenderOamMainScreen(r8[9], 0xf0, r7, -1, -1);
+                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
                 sb += 1;
-                r7 -= 0x10;
+                r7 -= 16;
             } while (sb < rem);
         }
-        if (sl->unk_054 >= sl->mTimeLimit) {
-            sl->unk_054 = 0;
+        if (mTallyAnimTimer >= mTimeLimit) {
+            mTallyAnimTimer = 0;
         }
     }
 }
-}
-}
-
-// @symbol func_ov004_020b14f0
-namespace s20b14f0 {
-extern "C" {
-extern int func_ov004_020ad6f4(void* self, int a);
-extern int func_ov004_020adc3c(void* self);
-extern int func_02013580(int a, int b);
-extern void func_ov004_020b1710(void* self, int a1, int a2, int a3);
 
 /* Draws the five saved records in rows 0x18 apart from (0xa8, 0x28),
-   revealing one more row every 0x14 frames as unk_060 counts up. unk_060
-   then loops over 0x64..0x8b, and the session best (unk_4658) blinks on
-   that 40-frame loop: in the row of the rank it took (unk_064, read
-   through func_ov004_020ad6f4), or in a row below the five when it placed
-   nowhere. func_ov004_020ad6f4 takes only the scene; the second argument
-   passed here is unused. */
-void func_ov004_020b14f0(char* self)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)self;
+   revealing one more row every 0x14 frames as mRecordRevealTimer counts up. mRecordRevealTimer
+   then loops over 0x64..0x8b, and the session best (mRankedScore) blinks on
+   that 40-frame loop: in the row of the rank it took (mLastRecordRank, read
+   through GetLastRecordRank), or in a row below the five when it placed
+   nowhere. GetLastRecordRank ignores the score passed to it. */
+void dScMgBase_c::DrawRecordTable() {
     int a2 = 0x28;
     int n;
     int i;
     int j;
     int k;
 
-    scene->unk_060 += 1;
-    if (scene->unk_060 >= 0x8c)
-        scene->unk_060 = 0x64;
+    mRecordRevealTimer += 1;
+    if (mRecordRevealTimer >= 140)
+        mRecordRevealTimer = 100;
 
-    n = func_ov004_020ad6f4(self, scene->unk_4658);
-    if (n < 0)
-        goto neg;
+    n = GetLastRecordRank(mRankedScore);
+    if (n >= 0) {
+        i = 0;
+        if (n > 0) {
+            do {
+                if (mRecordRevealTimer >= i * 20)
+                    DrawRecordRow(0xa8, a2, func_02013580(GetSaveTable(), i));
+                a2 += 0x18;
+                i++;
+            } while (i < n);
+        }
 
-    i = 0;
-    if (n > 0)
-    {
+        if (mRecordRevealTimer >= n * 20) {
+            if (mRecordRevealTimer < 100 || mRecordRevealTimer - 100 < 20)
+                DrawRecordRow(0xa8, a2, mRankedScore);
+            else
+                DrawRecordRow(0xa8, a2, -1);
+        }
+
+        a2 += 0x18;
+        j = n + 1;
+        if (j >= 5)
+            return;
         do
         {
-            if (scene->unk_060 >= i * 0x14)
-                func_ov004_020b1710(self, 0xa8, a2, func_02013580(func_ov004_020adc3c(self), i));
+            if (mRecordRevealTimer >= j * 20)
+                DrawRecordRow(0xa8, a2, func_02013580(GetSaveTable(), j));
             a2 += 0x18;
-            i++;
-        } while (i < n);
-    }
-
-    if (scene->unk_060 >= n * 0x14)
-    {
-        if (scene->unk_060 < 0x64 || scene->unk_060 - 0x64 < 0x14)
-            func_ov004_020b1710(self, 0xa8, a2, scene->unk_4658);
-        else
-            func_ov004_020b1710(self, 0xa8, a2, -1);
-    }
-
-    a2 += 0x18;
-    j = n + 1;
-    if (j >= 5)
+            j++;
+        } while (j < 5);
         return;
-    do
-    {
-        if (scene->unk_060 >= j * 0x14)
-            func_ov004_020b1710(self, 0xa8, a2, func_02013580(func_ov004_020adc3c(self), j));
-        a2 += 0x18;
-        j++;
-    } while (j < 5);
-    return;
+    }
 
-neg:
     k = 0;
     do
     {
-        if (scene->unk_060 >= k * 0x14)
-            func_ov004_020b1710(self, 0xa8, a2, func_02013580(func_ov004_020adc3c(self), k));
+        if (mRecordRevealTimer >= k * 20)
+            DrawRecordRow(0xa8, a2, func_02013580(GetSaveTable(), k));
         a2 += 0x18;
         k++;
     } while (k < 5);
 
-    if (scene->unk_060 < 0x64)
+    if (mRecordRevealTimer < 100)
         return;
 
-    if (scene->unk_060 - 0x64 < 0x14)
-        func_ov004_020b1710(self, 0xa8, a2 + 0x10, scene->unk_4658);
+    if (mRecordRevealTimer - 100 < 20)
+        DrawRecordRow(0xa8, a2 + 0x10, mRankedScore);
     else
-        func_ov004_020b1710(self, 0xa8, a2 + 0x10, -1);
-}
-}
+        DrawRecordRow(0xa8, a2 + 0x10, -1);
 }
 
-// @symbol func_ov004_020b1710
 namespace s20b1710 {
 extern "C" {
 extern int GetGameLanguage(void);
-extern void Hud_RenderSprite(void *a0, int a1, int a2, int a3, int a4);
+extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
+}
+}
 
-extern int data_0209b308[];
-
-/* Draws one record row at y. In scoring mode 5 (word 2 of the menu row)
+/* Draws one record row at y. In scoring mode 5 (gMgMenuRow.scoringMode)
    `val` is a time in frames, drawn as seconds, sprite word 7, tenths and
    hundredths ending at x, and a negative val draws nothing. Otherwise
    modes 1, 2 and 4 draw two label sprites at x 0x58 and 0x68 first; mode
-   3 then draws val 4 px left through func_ov004_020b1ea4, every other mode
-   through func_ov004_020b2444. A negative val draws no number. */
-void func_ov004_020b1710(int a0, int x, int y, int val)
-{
+   3 then draws val 4 px left through Mg_DrawNumber, every other mode
+   through Mg_DrawBigNumber. A negative val draws no number. */
+void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
+    using namespace s20b1710;
     int idx = GetGameLanguage();
-    int mode = data_0209b308[2];
-    int *tbl = data_ov004_020bbfa8[idx];
+    int mode = gMgMenuRow.scoringMode;
+    OamAttr **tbl = sMgSpriteTables[idx];
     int flag = 0;
 
     if (mode == 5) {
@@ -3013,16 +3269,16 @@ void func_ov004_020b1710(int a0, int x, int y, int val)
         if (val < 0)
             return;
         major = val / 60;
-        func_ov004_020b1ea4(x - 0x18, y, major, flag, -1, 1, 0xa);
-        Hud_RenderSprite((void *)tbl[7], x - 0x10, y, -1, -1);
+        Mg_DrawNumber(x - 24, y, major, flag, -1, 1, 0xa);
+        Hud_RenderSprite(tbl[7], x - 0x10, y, -1, -1);
 
         rem = val % 60;
         pct = rem * 100;
-        func_ov004_020b1ea4(x - 8, y, pct / 600, 0, -1, 1, 0xa);
+        Mg_DrawNumber(x - 8, y, pct / 600, 0, -1, 1, 0xa);
 
         rem = val % 60;
         pct = rem * 100 / 60;
-        func_ov004_020b1ea4(x, y, pct % 10, 0, -1, 1, 0xa);
+        Mg_DrawNumber(x, y, pct % 10, 0, -1, 1, 0xa);
         return;
     }
 
@@ -3030,19 +3286,19 @@ void func_ov004_020b1710(int a0, int x, int y, int val)
         flag = 1;
     switch (mode) {
     case 1:
-        Hud_RenderSprite((void *)tbl[9], 0x58, y, -1, -1);
-        Hud_RenderSprite((void *)tbl[1], 0x68, y, -1, -1);
+        Hud_RenderSprite(tbl[9], 0x58, y, -1, -1);
+        Hud_RenderSprite(tbl[1], 0x68, y, -1, -1);
         break;
     case 2:
-        Hud_RenderSprite((void *)tbl[2], 0x58, y, -1, -1);
-        Hud_RenderSprite((void *)tbl[1], 0x68, y, -1, -1);
+        Hud_RenderSprite(tbl[2], 0x58, y, -1, -1);
+        Hud_RenderSprite(tbl[1], 0x68, y, -1, -1);
         break;
     case 3:
         flag = 1;
         break;
     case 4:
-        Hud_RenderSprite((void *)tbl[0x13], 0x58, y, -1, -1);
-        Hud_RenderSprite((void *)tbl[1], 0x68, y, -1, -1);
+        Hud_RenderSprite(tbl[0x13], 0x58, y, -1, -1);
+        Hud_RenderSprite(tbl[1], 0x68, y, -1, -1);
         break;
     default:
         break;
@@ -3053,252 +3309,217 @@ void func_ov004_020b1710(int a0, int x, int y, int val)
     if (val < 0)
         return;
     if (flag == 1)
-        func_ov004_020b1ea4(x, y, val, 0, -1, 1, 0xa);
+        Mg_DrawNumber(x, y, val, 0, -1, 1, 0xa);
     else
-        func_ov004_020b2444(x, y, val, 0, -1, 1, 0);
-}
-}
+        Mg_DrawBigNumber(x, y, val, 0, -1, 1, 0);
 }
 
-// @symbol func_ov004_020b19f0
 namespace s20b19f0 {
 extern "C" {
 s32 GetGameLanguage(void);
-int RenderOamMainScreen(int a, int b, int c, int d, int e);
-int func_ov004_020b1ea4(int a, int b, void* c, int d, int e, int f, int g);
+void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
 /* Draws sprite word 8 at (0x20, 0xc) and `value`, starting at x
-   0x48, through func_ov004_020b1ea4. */
-int func_ov004_020b19f0(void* value){
-  int i = GetGameLanguage();
-  RenderOamMainScreen(data_ov004_020bbfa8[i][8], 0x20, 0xc, -1, -1);
-  return func_ov004_020b1ea4(0x48, 0xc, value, 1, -1, 2, 0xa);
+   0x48, through Mg_DrawNumber. */
+void Mg_DrawTopLeftCounter(int value) {
+    int i = GetGameLanguage();
+    RenderOamMainScreen(sMgSpriteTables[i][8], 32, 12, -1, -1);
+    Mg_DrawNumber(72, 12, value, 1, -1, 2, 0xa);
 }
 }
 }
 
-// @symbol func_ov004_020b1a5c
 namespace s20b1a5c {
 extern "C" {
 s32 GetGameLanguage(void);
-int RenderOamMainScreen(int a, int b, int c, int d, int e);
-int func_ov004_020b1ea4(int a, int b, int c, int d, int e, int f, int g);
-extern int data_ov004_020b944c[];
-/* Draws a0, capped at data_ov004_020b944c[a1], right-aligned at (0xf4,
+void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
+/* Draws a0, capped at sMgCounterMaxByDigits[a1], right-aligned at (0xf4,
    0xc), and sprite word 4 to its left at an x that a1 sets. */
-void func_ov004_020b1a5c(int a0, int a1){
-  int lim = data_ov004_020b944c[a1];
-  int c = a0;
-  int r4 = 0xf4;
-  int i;
-  if (c >= lim) c = lim;
-  func_ov004_020b1ea4(0xf4, 0xc, c, 1, -1, 1, 0xa);
-  r4 = r4 - (0x44 - (6 - a1) * 8);
-  i = GetGameLanguage();
-  RenderOamMainScreen(data_ov004_020bbfa8[i][4], r4, 0xc, -1, -1);
+void Mg_DrawTopRightCounter(int a0, int a1){
+    int lim = sMgCounterMaxByDigits[a1];
+    int c = a0;
+    int r4 = 0xf4;
+    int i;
+    if (c >= lim)
+        c = lim;
+    Mg_DrawNumber(244, 12, c, 1, -1, 1, 0xa);
+    r4 = r4 - (0x44 - (6 - a1) * 8);
+    i = GetGameLanguage();
+    RenderOamMainScreen(sMgSpriteTables[i][4], r4, 12, -1, -1);
 }
 }
 }
 
-// @symbol func_ov004_020b1aec
 namespace s20b1aec {
 extern "C" {
-/* The scene's unk_0bc; 0 with no scene. */
-int func_ov004_020b1aec(void) {
-    dScMgBase_c *scene = (dScMgBase_c *)data_ov004_020beb68;
-    if (scene != 0) return scene->unk_0bc;
+/* The scene's mLevel; 0 with no scene. */
+int Mg_GetLevel(void) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene != 0) return scene->mLevel;
     return 0;
 }
 }
 }
 
-// @symbol func_ov004_020b1b08
 namespace s20b1b08 {
 extern "C" {
-extern void func_ov004_020b1b78(void *c, int val);
-/* Subtracts `amount` from the scene's unk_0a8 (func_ov004_020b1b78). Most
-   callers declare the amount as a void *, so it stays one here. */
-void func_ov004_020b1b08(void *amount) {
-    void *v = data_ov004_020beb68;
-    if (v == 0) return;
-    func_ov004_020b1b78(v, (int)amount);
+/* Subtracts `amount` from the scene's mCredits (dScMgBase_c::SubCredits). */
+void Mg_LoseCredits(int amount) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
+    scene->SubCredits(amount);
 }
 }
 }
 
-// @symbol func_ov004_020b1b40
 namespace s20b1b40 {
 extern "C" {
-extern void func_ov004_020b1ba0(void *c, s32 delta);
-/* Adds `amount` to the scene's unk_0a8 (func_ov004_020b1ba0). */
-void func_ov004_020b1b40(void *amount) {
-    void *v = data_ov004_020beb68;
-    if (v == 0) return;
-    func_ov004_020b1ba0(v, (s32)amount);
+/* Adds `amount` to the scene's mCredits (dScMgBase_c::AddCredits). */
+void Mg_GainCredits(int amount) {
+    dScMgBase_c *scene = gMgScene;
+    if (scene == 0)
+        return;
+    scene->AddCredits(amount);
 }
 }
 }
 
-// @symbol func_ov004_020b1b78
-namespace s20b1b78 {
-extern "C" {
-/* unk_0a8 -= val, clamped to 0..9999. */
-void func_ov004_020b1b78(void* c, int val) {
-    dScMgBase_c *scene = (dScMgBase_c *)c;
-    int r2 = scene->unk_0a8;
-    r2 -= val;
-    if (r2 < 0) r2 = 0;
-    else if (r2 > 0x270f) r2 = 0x270f;
-    scene->unk_0a8 = r2;
-}
-}
+/* mCredits -= val, clamped to 0..9999. */
+void dScMgBase_c::SubCredits(int val) {
+    int credits = mCredits;
+    credits -= val;
+    if (credits < 0)
+        credits = 0;
+    else if (credits > 9999)
+        credits = 9999;
+    mCredits = credits;
 }
 
-// @symbol func_ov004_020b1ba0
-namespace s20b1ba0 {
-extern "C" {
-/* unk_0a8 += delta, clamped to 0..9999. */
-void func_ov004_020b1ba0(void *c, s32 delta)
-{
-    dScMgBase_c *scene = (dScMgBase_c *)c;
-    s32 v = scene->unk_0a8 + delta;
-    if (v < 0) v = 0;
-    else if (v > 0x270f) v = 0x270f;
-    scene->unk_0a8 = v;
-}
-}
+/* mCredits += delta, clamped to 0..9999. */
+void dScMgBase_c::AddCredits(s32 delta) {
+    s32 credits = mCredits + delta;
+    if (credits < 0)
+        credits = 0;
+    else if (credits > 9999)
+        credits = 9999;
+    mCredits = credits;
 }
 
-// @symbol func_ov004_020b1bc8
-namespace s20b1bc8 {
-extern "C" {
-extern void func_ov004_020b1de8(int r0, int r1, int r2, int r3);
-/* Draws sprite word 2 at (a1, a2) on wrapper a3 (func_ov004_020b1de8),
-   then the scene's unk_0ac beside it: below 100 through
-   func_ov004_020b2444, otherwise through func_ov004_020b1ea4. */
-void func_ov004_020b1bc8(char *a0, int a1, int a2, int a3)
-{
-    func_ov004_020b1de8(a1, a2, a3, -1);
-    int v = ((dScMgBase_c *)a0)->unk_0ac;
-    if (v < 0x64) {
-        func_ov004_020b2444(a1+0x12, a2, v, a3, -1, 2, 0);
+/* Draws sprite word 2 at (x, y) on wrapper `screen` (Mg_DrawCreditsIcon),
+   then mCreditsShown beside it: below 100 through Mg_DrawBigNumber,
+   otherwise through Mg_DrawNumber. */
+void dScMgBase_c::DrawCredits(int x, int y, int screen) {
+    Mg_DrawCreditsIcon(x, y, screen, -1);
+    int shown = mCreditsShown;
+    if (shown < 100) {
+        Mg_DrawBigNumber(x + 18, y, shown, screen, -1, 2, 0);
     } else {
-        func_ov004_020b1ea4(a1+0xc, a2, v, a3, -1, 2, 0x32);
+        Mg_DrawNumber(x + 12, y, shown, screen, -1, 2, 50);
     }
 }
-}
-}
 
-// @symbol func_ov004_020b1c68
 namespace s20b1c68 {
 extern "C" {
-struct M { int _00, _01, _10, _11; };
-extern void RenderOamBothScreens(void* a0, int a1, int a2, int a3, int a4, void* a5);
-extern void func_ov004_020afc18(void* a0, int a1, int a2, int a3, int a4, void* a5);
-/* a3 picks the wrapper: -1 RenderOamBothScreens, 0 func_ov004_020af868,
-   anything else func_ov004_020afc18; each is passed -1 in its place. */
-void func_ov004_020b1c68(void* a0, int a1, int a2, int a3, int a4, struct M* a5){
-  if(a3==-1){
-    RenderOamBothScreens(a0, a1, a2, -1, a4, a5);
-    return;
-  }
-  if(a3==0){
-    func_ov004_020af868(a0, a1, a2, -1, a4, a5);
-    return;
-  }
-  func_ov004_020afc18(a0, a1, a2, -1, a4, a5);
+/* a3 picks the wrapper: -1 RenderOamBothScreens, 0 Mg_RenderSubSpritePalMtx,
+   anything else Mg_RenderMainSpritePalMtx; each is passed -1 in its place. */
+void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5) {
+    if (a3 == -1) {
+        RenderOamBothScreens(a0, a1, a2, -1, a4, a5);
+        return;
+    }
+    if (a3 == 0) {
+        Mg_RenderSubSpritePalMtx(a0, a1, a2, -1, a4, a5);
+        return;
+    }
+    Mg_RenderMainSpritePalMtx(a0, a1, a2, -1, a4, a5);
 }
 }
 }
 
-// @symbol func_ov004_020b1cf0
 namespace s20b1cf0 {
 extern "C" {
-void func_ov004_020afdd0(int a, int b, int c, int d, int e);
-void Hud_RenderSprite(int a, int b, int c, int d, int e);
-void RenderOamMainScreen(int a, int b, int c, int d, int e);
-/* `sel` picks the wrapper: -1 func_ov004_020afdd0, 0 Hud_RenderSprite,
+void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
+void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);
+void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
+/* `sel` picks the wrapper: -1 Mg_RenderSpriteBoth, 0 Hud_RenderSprite,
    anything else RenderOamMainScreen; each is passed -1 in its place. */
-void func_ov004_020b1cf0(int a, int b, int c, int sel, int e){
-  if(sel == -1){ func_ov004_020afdd0(a,b,c,-1,e); return; }
-  if(sel == 0){ Hud_RenderSprite(a,b,c,-1,e); return; }
-  RenderOamMainScreen(a,b,c,-1,e);
+void Mg_RenderSpriteOn(OamAttr *a, int b, int c, int sel, int e) {
+    if (sel == -1) {
+        Mg_RenderSpriteBoth(a, b, c, -1, e);
+        return;
+    }
+    if (sel == 0) {
+        Hud_RenderSprite(a, b, c, -1, e);
+        return;
+    }
+    RenderOamMainScreen(a, b, c, -1, e);
 }
 }
 }
 
-// @symbol func_ov004_020b1d60
 namespace s20b1d60 {
 extern "C" {
-extern void RenderOamBothScreens(void* a0, int a1, int a2, int a3, int a4, void* a5);
-extern void func_ov004_020afc18(void* a0, int a1, int a2, int a3, int a4, void* a5);
-/* func_ov004_020b1c68 without a matrix: the wrappers get 0. */
-void func_ov004_020b1d60(void* a0, int a1, int a2, int a3, int a4){
-  if(a3==-1){
-    RenderOamBothScreens(a0, a1, a2, -1, a4, 0);
-    return;
-  }
-  if(a3==0){
-    func_ov004_020af868(a0, a1, a2, -1, a4, 0);
-    return;
-  }
-  func_ov004_020afc18(a0, a1, a2, -1, a4, 0);
+/* Mg_RenderSpriteOnMtx without a matrix: the wrappers get 0. `screen` picks
+   the wrapper as there; `list` is the sprite list each one hands on to
+   OAM::Render. */
+void Mg_RenderSpriteOnNoMtx(OamAttr *list, int x, int y, int screen, int priority) {
+    if (screen == -1) {
+        RenderOamBothScreens(list, x, y, -1, priority, 0);
+        return;
+    }
+    if (screen == 0) {
+        Mg_RenderSubSpritePalMtx(list, x, y, -1, priority, 0);
+        return;
+    }
+    Mg_RenderMainSpritePalMtx(list, x, y, -1, priority, 0);
 }
 }
 }
 
-// @symbol func_ov004_020b1de8
 namespace s20b1de8 {
 extern "C" {
 extern int GetGameLanguage(void);
-extern int func_ov004_020b1d60(int, int, int, int, int);
+extern void Mg_RenderSpriteOnNoMtx(OamAttr *, int, int, int, int);
 
-/* Draws sprite word 2 at (r0, r1) through func_ov004_020b1d60. */
-void func_ov004_020b1de8(int r0, int r1, int r2, int r3) {
+/* Draws sprite word 2 at (r0, r1) through Mg_RenderSpriteOnNoMtx. */
+void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3) {
     int idx = GetGameLanguage();
-    int *t = data_ov004_020bbfa8[idx];
-    func_ov004_020b1d60(t[2], r0, r1, r2, r3);
+    OamAttr **t = sMgSpriteTables[idx];
+    Mg_RenderSpriteOnNoMtx(t[2], r0, r1, r2, r3);
 }
 }
 }
 
-// @symbol func_ov004_020b1e34
-namespace s20b1e34 {
-extern "C" {
-extern void func_ov004_020b0e84(dScMgBase_c *sl, int sb);
-
-/* Draws the mHudScore tally through func_ov004_020b0e84 (a tail call). */
-void func_ov004_020b1e34(void* a, int unused1, int unused2, int unused3) {
-    func_ov004_020b0e84((dScMgBase_c *)a, ((dScMgBase_c *)a)->mHudScore);
-}
-}
+/* Draws the mHudScore tally through DrawTally (a tail call). The three
+   arguments every caller passes go unread. */
+void dScMgBase_c::DrawScoreTally(int, int, int) {
+    DrawTally(mHudScore);
 }
 
-// @symbol func_ov004_020b1e44
 namespace s20b1e44 {
 extern "C" {
 extern int GetGameLanguage(void);
-extern void DrawOamSprite(int a, int b, int c, int d);
+extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 /* Draws `arg` centred at (0x80, 0xc) and sprite word 3 at (0x60, 0xc). */
-void func_ov004_020b1e44(int arg) {
+void Mg_DrawTopCenterCounter(int arg) {
     int r;
-    func_ov004_020b2444(0x80, 0xc, arg, 1, -1, 0, 0);
+    Mg_DrawBigNumber(0x80, 0xc, arg, 1, -1, 0, 0);
     r = GetGameLanguage();
-    DrawOamSprite(data_ov004_020bbfa8[r][3], 0x60, 0xc, 0);
+    DrawOamSprite(sMgSpriteTables[r][3], 96, 12, 0);
 }
 }
 }
 
-// @symbol func_ov004_020b1ea4
 namespace s20b1ea4 {
 extern "C" {
-extern int data_ov006_02137cd8[];
-extern void func_ov004_020b1d60(void *glyph, int x, int a2, int a3, int a4);
+extern OamAttr *sMgDigitSprites[];
+extern void Mg_RenderSpriteOnNoMtx(OamAttr *glyph, int x, int a2, int a3, int a4);
 
 /* Draws `val`, capped at 999999, in digits 8 px apart: glyph
-   data_ov006_02137cd8[fb + digit], where fb 0 means 0xa and 0x14 means
+   sMgDigitSprites[fb + digit], where fb 0 means 0xa and 0x14 means
    0x1e. Mode 0 centres the number on x, mode 1 ends it at x, any other
    mode starts it at x. */
-void func_ov004_020b1ea4(int x, int a1, int val, int a3, int a4, int mode, int fb) {
+void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
     int d[6];
     int i;
     if (val >= 0xf423f) val = 0xf423f;
@@ -3317,33 +3538,39 @@ void func_ov004_020b1ea4(int x, int a1, int val, int a3, int a4, int mode, int f
     if (d[5] != 0) {
         int r5;
         int k;
-        if (mode == 0) x -= 0x14;
-        else if (mode == 1) x -= 0x28;
+        if (mode == 0)
+            x -= 20;
+        else if (mode == 1)
+            x -= 40;
         r5 = 5;
         for (k = 0; k < 5; k++) {
-            func_ov004_020b1d60((void*)data_ov006_02137cd8[fb + d[r5]], x, a1, a3, a4);
+            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
             x += 8;
             r5--;
         }
     } else if (d[4] != 0) {
         int r5;
         int k;
-        if (mode == 0) x -= 0x10;
-        else if (mode == 1) x -= 0x20;
+        if (mode == 0)
+            x -= 16;
+        else if (mode == 1)
+            x -= 32;
         r5 = 4;
         for (k = 0; k < 4; k++) {
-            func_ov004_020b1d60((void*)data_ov006_02137cd8[fb + d[r5]], x, a1, a3, a4);
+            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
             x += 8;
             r5--;
         }
     } else if (d[3] != 0) {
         int r5;
         int k;
-        if (mode == 0) x -= 0xc;
-        else if (mode == 1) x -= 0x18;
+        if (mode == 0)
+            x -= 12;
+        else if (mode == 1)
+            x -= 24;
         r5 = 3;
         for (k = 0; k < 3; k++) {
-            func_ov004_020b1d60((void*)data_ov006_02137cd8[fb + d[r5]], x, a1, a3, a4);
+            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
             x += 8;
             r5--;
         }
@@ -3351,25 +3578,25 @@ void func_ov004_020b1ea4(int x, int a1, int val, int a3, int a4, int mode, int f
         int r5;
         int k;
         if (mode == 0) x -= 8;
-        else if (mode == 1) x -= 0x10;
+        else if (mode == 1)
+            x -= 16;
         r5 = 2;
         for (k = 0; k < 2; k++) {
-            func_ov004_020b1d60((void*)data_ov006_02137cd8[fb + d[r5]], x, a1, a3, a4);
+            Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
             x += 8;
             r5--;
         }
     } else if (d[1] != 0) {
         if (mode == 0) x -= 4;
         else if (mode == 1) x -= 8;
-        func_ov004_020b1d60((void*)data_ov006_02137cd8[fb + d[1]], x, a1, a3, a4);
+        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[1]], x, a1, a3, a4);
         x += 8;
     }
-    func_ov004_020b1d60((void*)data_ov006_02137cd8[d[0] + fb], x, a1, a3, a4);
+    Mg_RenderSpriteOnNoMtx(sMgDigitSprites[d[0] + fb], x, a1, a3, a4);
 }
 }
 }
 
-// @symbol func_ov004_020b2220
 #pragma push
 #pragma opt_propagation off
 namespace s20b2220 {
@@ -3381,32 +3608,33 @@ extern "C" {
    The fixed-point multiply and the 2x2 rotation are the NitroSDK FX_Mul and
    MTX_Rot22 shapes, written as local inlines. Spelled that way the
    allocator keeps the thousands counter in r0 as the cartridge does; with
-   the products written out in the body it lands in ip or r3. */
-struct M { int _00, _01, _10, _11; };
-extern void func_ov004_020b1c68(void* a0, int a1, int a2, int a3, int a4, struct M* a5);
-extern s16 data_02082214[];
-extern int data_ov006_02137cd8[];
+   the products written out in the body it lands in ip or r3.
+   Kept, measured (#821, 2026-11-16): without opt_propagation off this body is
+   38 of 137 words off (the counters start from a zero in r3 or lr, not the
+   thousands counter in r0, and the two smulls take other registers); through
+   fx.h's FX_MUL 36; `th = hu = te = 0` or three separate zeros 36-40; the
+   counters as for-loop variables 51-52; divide-and-subtract digits 0x23c.
+   Round 17: each counter zeroed just before its own while loop 52, the
+   `x = x - k` / `th = th + 1` spellings 52. */
+extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+extern OamAttr *sMgDigitSprites[];
 
 static inline int FX_Mul(int v1, int v2)
 {
     s64 t = (s64)v1 * v2;
-    return (int)((t + 0x800) >> 12);
+    return ((t + 0x800) >> 12);
 }
 
-static inline void MTX_Rot22(struct M *p, int sinVal, int cosVal)
-{
-    p->_00 = cosVal;
-    p->_01 = sinVal;
-    p->_10 = -sinVal;
-    p->_11 = cosVal;
+static inline void MTX_Rot22(Matrix2x2 *p, int sinVal, int cosVal) {
+    p->m00 = cosVal;
+    p->m01 = sinVal;
+    p->m10 = -sinVal;
+    p->m11 = cosVal;
 }
 
-static inline s16 FX_SinIdx(int idx) { return data_02082214[idx << 1]; }
-static inline s16 FX_CosIdx(int idx) { return data_02082214[(idx << 1) + 1]; }
-
-void func_ov004_020b2220(int x, int y, int value, int a3, int a4, int scale, u16 angle)
+void Mg_DrawNumberRotated(int x, int y, int value, int a3, int a4, int scale, u16 angle)
 {
-    struct M m;
+    Matrix2x2 m;
     int idx;
     int te, hu, th;
 
@@ -3420,36 +3648,35 @@ void func_ov004_020b2220(int x, int y, int value, int a3, int a4, int scale, u16
     MTX_Rot22(&m, FX_Mul(FX_SinIdx(idx), scale), FX_Mul(FX_CosIdx(idx), scale));
 
     if (th != 0) {
-        func_ov004_020b1c68((void *)data_ov006_02137cd8[th], x - 0x30, y, a3, a4, &m);
-        func_ov004_020b1c68((void *)data_ov006_02137cd8[hu], x - 0x10, y, a3, a4, &m);
-        func_ov004_020b1c68((void *)data_ov006_02137cd8[te], x + 0x10, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[th], x - 48, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - 16, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x + 16, y, a3, a4, &m);
         x += 0x30;
     } else if (hu != 0) {
-        func_ov004_020b1c68((void *)data_ov006_02137cd8[hu], x - 0x20, y, a3, a4, &m);
-        func_ov004_020b1c68((void *)data_ov006_02137cd8[te], x, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - 32, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x, y, a3, a4, &m);
         x += 0x20;
     } else if (te != 0) {
-        func_ov004_020b1c68((void *)data_ov006_02137cd8[te], x - 0x10, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x - 16, y, a3, a4, &m);
         x += 0x10;
     }
-    func_ov004_020b1c68((void *)data_ov006_02137cd8[value], x, y, a3, a4, &m);
+    Mg_RenderSpriteOnMtx(sMgDigitSprites[value], x, y, a3, a4, &m);
 }
 }
 }
 #pragma pop
 
-// @symbol func_ov004_020b2444
 namespace s20b2444 {
 extern "C" {
-extern int data_ov006_02137cd8[];
-extern void func_ov004_020b1d60(int a0, int a1, int a2, int a3, int a4);
+extern OamAttr *sMgDigitSprites[];
+extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
 
-/* Draws `num` in digits 16 px apart, glyph data_ov006_02137cd8[idx +
+/* Draws `num` in digits 16 px apart, glyph sMgDigitSprites[idx +
    digit]. The units digit sits at a1 for sel 1 (or any value but 0 and
    2), at a1 + 8 per extra digit for sel 0, and at a1 + 16 per extra digit
    for sel 2, so the number ends at, centres on, or starts at a1. 0 draws
    one glyph; a negative num draws nothing. */
-void func_ov004_020b2444(int a1, int a2, int num, int a4, int a5, int sel, int idx)
+void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
 {
     unsigned t = num;
     int digits = 0;
@@ -3472,13 +3699,13 @@ void func_ov004_020b2444(int a1, int a2, int num, int a4, int a5, int sel, int i
         break;
     }
     if (num == 0) {
-        func_ov004_020b1d60(data_ov006_02137cd8[idx], a1, a2, a4, a5);
+        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[idx], a1, a2, a4, a5);
         return;
     }
     if (num <= 0)
         return;
     do {
-        func_ov004_020b1d60(data_ov006_02137cd8[num % 10 + idx], a1 + off, a2, a4, a5);
+        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[num % 10 + idx], a1 + off, a2, a4, a5);
         num /= 10;
         off -= 0x10;
     } while (num > 0);
@@ -3486,28 +3713,26 @@ void func_ov004_020b2444(int a1, int a2, int num, int a4, int a5, int sel, int i
 }
 }
 
-// @symbol func_ov004_020b2574
 namespace s20b2574 {
 extern "C" {
 extern int GetGameLanguage(void);
-extern void DrawOamSprite(void *arg0, void *arg1, int arg2, void *arg3);
+extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 
-/* Unless arg1 is 1, draws sprite words 0 and 1 at (12, 12) and (30, 12)
-   and arg0 from x 0x30. With arg1 1, draws sprite word 0 arg0 times,
+/* Unless asIcons is 1, draws sprite words 0 and 1 at (12, 12) and (30, 12)
+   and count from x 0x30. With asIcons 1, draws sprite word 0 count times,
    16 px apart from (12, 12). */
-void func_ov004_020b2574(int arg0, int arg1)
-{
-    int *table = data_ov004_020bbfa8[GetGameLanguage()];
-    void *sb = (void *)table[0];
+void Mg_DrawStockCounter(int count, int asIcons) {
+    OamAttr **table = sMgSpriteTables[GetGameLanguage()];
+    OamAttr *sb = table[0];
     int b = 12;
-    if (arg1 != 1) {
-        DrawOamSprite(sb, (void *)b, b, 0);
-        DrawOamSprite((void *)data_ov004_020bbfa8[GetGameLanguage()][1], (void *)30, b, 0);
-        func_ov004_020b2444(0x30, b, arg0, 1, -1, 2, 0);
+    if (asIcons != 1) {
+        DrawOamSprite(sb, b, b, 0);
+        DrawOamSprite(sMgSpriteTables[GetGameLanguage()][1], 30, b, 0);
+        Mg_DrawBigNumber(0x30, b, count, 1, -1, 2, 0);
     } else {
         int i;
-        for (i = 0; i < arg0; i++) {
-            func_ov004_020af948(sb, b, 12, 0);
+        for (i = 0; i < count; i++) {
+            Mg_RenderSubSpriteMtx(sb, b, 12, 0);
             b += 16;
         }
     }
@@ -3517,21 +3742,20 @@ void func_ov004_020b2574(int arg0, int arg1)
 
 namespace s20b265c {
 extern "C" {
-// @symbol _ZN11dScMgBase_c9Virtual84Ev
-/* dScMgBase_c::Virtual84 - slot 33.  The ROM names nothing here: Virtual84
+/* dScMgBase_c::InitEngines - slot 33.  The ROM names nothing here: InitEngines
    is the repo's no-name spelling after the +0x84 vtable offset, as fBase_c
    uses for Virtual34 and Virtual38.  See the slot-33 block in
    include/dScMgBase_c.h.
 
    ENGINE BRING-UP.  Graphics modes for both engines (GX mode 1/0/0, GXS mode
    0), VRAM banks assigned to BG and OBJ on both screens, and BOTH BG-enable
-   shadows -- data_0209d45c for the main engine, data_0209d454 for the sub --
+   shadows -- gMainScreenLayers for the main engine, gSubScreenLayers for the sub --
    initialised to 0x10, which is the value slots 30 and 31 later save, clear
    bits out of and restore.  A language-indexed character file (indexed by
-   GetGameLanguage into data_ov004_020bbfe4) is decompressed into BOTH engines'
+   GetGameLanguage into sMgStockCounterFiles) is decompressed into BOTH engines'
    BG char VRAM at 0x06404000 and 0x06604000, OBJ palette file 0xc3 is loaded
    into both, and the scene object is published into the global registry --
-   data_ov004_020beb74[1] = this, then data_0209d4a8 points at that registry.
+   sMgGraphCallback.mScene = this, then gGraphCallback points at that registry.
    The object fields it touches are its own: +0x68 cleared and +0x6c set to -1.
 
    WHEN IT RUNS.  First out of dScMgBase_c::BeforeInitResources
@@ -3550,81 +3774,78 @@ extern "C" {
    re-running it at +0x80 and reproducing slot 32's known call site.
    return type: void, which is what all three bodies do -- none assigns a
    result and the one caller ignores whatever falls out. */
-extern void func_ov004_020b2980(void);
-extern void func_ov004_020b290c(void);
-extern void _ZN2GX12SetBankForBGEt(u16 a);
-extern void _ZN2GX13SetBankForOBJEt(u16 a);
-extern void _ZN2GX15SetBankForSubBGEt(u16 a);
-extern void _ZN2GX16SetBankForSubOBJEt(u16 a);
+extern void Mg_DisableAllBanks(void);
+extern void Mg_ResetBgOffsets(void);
 extern s32 GetGameLanguage(void);
-extern void *func_ov004_020adc68(int id);
+extern void *Ov004_LoadFile(int id);
 extern void DecompressLZ16(void *src, void *dst);
 extern void Ov004_Deallocate(void *p);
-extern void _ZN4CP1527FlushAndInvalidateDataCacheEjj(void *p, u32 len);
-extern void _ZN2GX11LoadOBJPlttEPKvjj(const void *p, u32 a, u32 b);
-extern void _ZN3GXS11LoadOBJPlttEPKvjj(const void *p, u32 a, u32 b);
-extern void func_ov004_020b0d30(void);
+extern void Mg_ResetOverlays(void);
 extern void FreeGfxSlotsById(int arg);
-extern int data_ov004_020beb6c;
-extern u8 data_0209d45c;
-extern int data_ov004_020bbfe4[];
-extern u8 data_0209d454;
-extern void **data_0209d4a8;
-extern int data_0208ee44;
+extern int sMgTopScreenYOffset;
+extern u8 gMainScreenLayers;
+int sMgStockCounterFiles[] = {194, 196, 191, 192, 193};
+extern u8 gSubScreenLayers;
+extern dGraph_c::callback_c *gGraphCallback;
+extern int gFrameStep;
 }
 }
 
-void dScMgBase_c::Virtual84()
-{ using s20b265c::DecompressLZ16; using s20b265c::FreeGfxSlotsById; using s20b265c::GetGameLanguage; using s20b265c::Ov004_Deallocate; using s20b265c::_ZN2GX11LoadOBJPlttEPKvjj; using s20b265c::_ZN2GX12SetBankForBGEt; using s20b265c::_ZN2GX13SetBankForOBJEt; using s20b265c::_ZN2GX15SetBankForSubBGEt; using s20b265c::_ZN2GX16SetBankForSubOBJEt; using s20b265c::_ZN3GXS11LoadOBJPlttEPKvjj; using s20b265c::_ZN4CP1527FlushAndInvalidateDataCacheEjj; using s20b265c::data_0208ee44; using s20b265c::data_0209d454; using s20b265c::data_0209d45c; using s20b265c::data_0209d4a8; using s20b265c::data_ov004_020bbfe4; using s20b265c::data_ov004_020beb6c; using s20b265c::func_ov004_020adc68; using s20b265c::func_ov004_020b0d30; using s20b265c::func_ov004_020b290c; using s20b265c::func_ov004_020b2980;
-    char *obj = (char *)this;
-
+void dScMgBase_c::InitEngines() {
+    using s20b265c::DecompressLZ16;
+    using s20b265c::FreeGfxSlotsById;
+    using s20b265c::GetGameLanguage;
+    using s20b265c::Ov004_Deallocate;
+    using s20b265c::gFrameStep;
+    using s20b265c::gSubScreenLayers;
+    using s20b265c::gMainScreenLayers;
+    using s20b265c::gGraphCallback;
+    using s20b265c::sMgStockCounterFiles;
+    using s20b265c::sMgTopScreenYOffset;
+    using s20b265c::Ov004_LoadFile;
+    using s20b265c::Mg_ResetOverlays;
+    using s20b265c::Mg_ResetBgOffsets;
+    using s20b265c::Mg_DisableAllBanks;
     void *p;
 
-    data_ov004_020beb6c = 0;
-    obj[0x68] = 0;
-    *(int *)(obj + 0x6c) = -1;
-    *(vu32 *)0x4001000u |= 0x10000u;
-    _ZN2GX15SetGraphicsModeEiii(1, 0, 0);
-    _ZN3GXS15SetGraphicsModeEi(0);
-    *(vu32 *)0x4001000u &= 0xffcfffefu;
-    *(vu16 *)0x4000304u |= 0x8000u;
-    func_ov004_020b2980();
-    func_ov004_020b290c();
-    *(vu32 *)0x4000000u &= ~0x7000000u;
-    *(vu32 *)0x4000000u &= ~0x38000000u;
-    _ZN2GX12SetBankForBGEt(3);
-    _ZN2GX13SetBankForOBJEt(0x10);
-    data_0209d45c = 0x10;
-    _ZN2GX15SetBankForSubBGEt(4);
-    _ZN2GX16SetBankForSubOBJEt(8);
-    p = func_ov004_020adc68(data_ov004_020bbfe4[GetGameLanguage()]);
-    {
-        char *dst = (char *)0x6400000; dst += 0x4000;
-        DecompressLZ16(p, dst);
-    }
-    {
-        char *dst = (char *)0x6600000; dst += 0x4000;
-        DecompressLZ16(p, dst);
-    }
+    sMgTopScreenYOffset = 0;
+    mBrushOnMain = 0;
+    mBrushLayer = -1;
+    GXS_DispOn();
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+    Mg_DisableAllBanks();
+    Mg_ResetBgOffsets();
+    REG_DISPCNT &= ~REG_GX_DISPCNT_BGCHAROFFSET_MASK;
+    REG_DISPCNT &= ~REG_GX_DISPCNT_BGSCREENOFFSET_MASK;
+    GX_SetBankForBG(GX_VRAM_BG_256_AB);
+    GX_SetBankForOBJ(GX_VRAM_OBJ_64_E);
+    gMainScreenLayers = DISPLAY_LAYER_OBJ;
+    GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
+    GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
+    p = Ov004_LoadFile(sMgStockCounterFiles[GetGameLanguage()]);
+    DecompressLZ16(p, (u8 *)G2_GetOBJCharPtr() + 0x4000);
+    DecompressLZ16(p, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
     Ov004_Deallocate(p);
-    p = func_ov004_020adc68(0xc3);
-    _ZN4CP1527FlushAndInvalidateDataCacheEjj(p, 0x100u);
-    _ZN2GX11LoadOBJPlttEPKvjj(p, 0x100u, 0x100u);
-    _ZN3GXS11LoadOBJPlttEPKvjj(p, 0x100u, 0x100u);
+    p = Ov004_LoadFile(0xc3);
+    DC_FlushRange(p, 0x100u);
+    GX_LoadOBJPltt(p, 0x100u, 0x100u);
+    GXS_LoadOBJPltt(p, 0x100u, 0x100u);
     Ov004_Deallocate(p);
-    data_0209d454 = 0x10;
-    data_ov004_020beb74.mScene = this;
-    data_0209d4a8 = (void **)&data_ov004_020beb74;
-    func_ov004_020b0d30();
+    gSubScreenLayers = 0x10;
+    sMgGraphCallback.mScene = this;
+    gGraphCallback = &sMgGraphCallback;
+    Mg_ResetOverlays();
     FreeGfxSlotsById(0x1d);
-    data_0208ee44 = 1;
+    gFrameStep = 1;
 }
 
 namespace s20b27f4 {
 extern "C" {
-// @symbol _ZN11dScMgBase_c9Virtual80Ev
 // recovered name: dScMgBase_c_AfterClsn  -- WRONG, see below
-/* dScMgBase_c::Virtual80 - slot 32.
+/* dScMgBase_c::InitMainScreenBg - slot 32.
 
    The `recovered name:` line above is kept visible because it is wrong.  This
    time the borrowed name is a REAL ROM name -- _ZN16dPathLiftActor_c9AfterClsnEi,
@@ -3637,35 +3858,37 @@ extern "C" {
 
    It touches no collision.  It is slot 31 with the other display engine: three
    read-modify-writes leave the MAIN BG1CNT at 0x0400000a holding exactly 0x1000,
-   the layer's scroll is reset, BG1's bit is cleared from data_0209d45c -- the
+   the layer's scroll is reset, BG1's bit is cleared from gMainScreenLayers -- the
    MAIN BG-enable shadow slot 30 restores the main DISPCNT from, where 31 cleared
-   the sub's data_0209d454 -- and a language-indexed character file plus the
+   the sub's gSubScreenLayers -- and a language-indexed character file plus the
    shared screen map (file 0x67 here, 0x5b there) are installed.  It builds this
    minigame's TOP-screen background, from AfterInitResources. */
 extern int GetGameLanguage(void);
 extern unsigned int LoadCompressedFileAt(int fileID, void *target);
-extern unsigned char data_0209d45c[];
+extern unsigned char gMainScreenLayers;
 }
 }
 
-void dScMgBase_c::Virtual80()
-{ using s20b27f4::GetGameLanguage; using s20b27f4::LoadCompressedFileAt; using s20b27f4::data_0209d45c;
+void dScMgBase_c::InitMainScreenBg() {
+    using s20b27f4::GetGameLanguage;
+    using s20b27f4::LoadCompressedFileAt;
+    using s20b27f4::gMainScreenLayers;
     int f;
-    *(volatile unsigned short *)0x400000a = *(volatile unsigned short *)0x400000a & ~3;
-    *(volatile unsigned short *)0x400000a = (*(volatile unsigned short *)0x400000a & 0x43) | 0x1000;
-    *(volatile unsigned short *)0x400000a = *(volatile unsigned short *)0x400000a & ~0x40;
+    G2_SetBG1Priority(0);
+    G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
+                     GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2_BG1Mosaic(false);
     SetBg1Offset(0, 0);
-    data_0209d45c[0] &= ~2;
+    gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
-    LoadCompressedFileAt(data_ov004_020bbff8[f], (void *)func_02054ea8());
-    LoadCompressedFileAt(0x67, _ZN2G212GetBG1ScrPtrEv());
+    LoadCompressedFileAt(sMgPauseBgNcgByLanguage[f], (void *)G2_GetBG1CharPtr());
+    LoadCompressedFileAt(0x67, G2_GetBG1ScrPtr());
 }
 
 namespace s20b2880 {
 extern "C" {
-// @symbol _ZN11dScMgBase_c9Virtual7CEv
 // recovered name: dScMgBase_c_Kill  -- WRONG, see below
-/* dScMgBase_c::Virtual7C - slot 31.
+/* dScMgBase_c::InitSubScreenBg - slot 31.
 
    The `recovered name:` line above is kept visible because it is wrong.  The
    ROM names nothing here: dScMgBase_c is a SCENE (fBase_c -> dBase_c ->
@@ -3682,31 +3905,31 @@ extern "C" {
    file plus the shared screen map (file 0x5b) are installed.  It builds this
    minigame's touch-screen background, from BeforeInitResources. */
 extern int GetGameLanguage(void);
-extern unsigned int _ZN3G2S13GetBG1CharPtrEv(void);
 extern unsigned int LoadCompressedFileAt(int fileID, void *target);
-extern void *_ZN3G2S12GetBG1ScrPtrEv(void);
-extern unsigned char data_0209d454[];
+extern unsigned char gSubScreenLayers;
 }
 }
 
-int dScMgBase_c::Virtual7C()
-{ using s20b2880::GetGameLanguage; using s20b2880::LoadCompressedFileAt; using s20b2880::_ZN3G2S12GetBG1ScrPtrEv; using s20b2880::_ZN3G2S13GetBG1CharPtrEv; using s20b2880::data_0209d454;
+void dScMgBase_c::InitSubScreenBg() {
+    using s20b2880::GetGameLanguage;
+    using s20b2880::LoadCompressedFileAt;
+    using s20b2880::gSubScreenLayers;
     int f;
-    *(volatile unsigned short *)0x400100a = (*(volatile unsigned short *)0x400100a & 0x43) | 0x10;
-    *(volatile unsigned short *)0x400100a = *(volatile unsigned short *)0x400100a & ~0x40;
-    *(volatile unsigned short *)0x400100a = *(volatile unsigned short *)0x400100a & ~3;
+    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
+                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
+    G2S_BG1Mosaic(false);
+    G2S_SetBG1Priority(0);
     SetSubBg1Offset(0, 0);
-    data_0209d454[0] &= ~2;
+    gSubScreenLayers &= ~2;
     f = GetGameLanguage();
-    LoadCompressedFileAt(data_ov004_020bc00c[f], (void *)_ZN3G2S13GetBG1CharPtrEv());
-    LoadCompressedFileAt(0x5b, _ZN3G2S12GetBG1ScrPtrEv());
+    LoadCompressedFileAt(sMgOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
+    LoadCompressedFileAt(0x5b, G2S_GetBG1ScrPtr());
 }
 
-// @symbol func_ov004_020b290c
 namespace s20b290c {
 extern "C" {
 /* Resets the scroll of all eight BG layers, main and sub, to (0, 0). */
-void func_ov004_020b290c(void) {
+void Mg_ResetBgOffsets(void) {
     SetBg0Offset(0, 0);
     SetBg1Offset(0, 0);
     SetBg2Offset(0, 0);
@@ -3719,96 +3942,85 @@ void func_ov004_020b290c(void) {
 }
 }
 
-// @symbol func_ov004_020b2980
 namespace s20b2980 {
 extern "C" {
-void func_ov004_020b2980(void) { _ZN2GX15DisableAllBanksEv(); }
+void Mg_DisableAllBanks(void) {
+    GX::DisableAllBanks();
+}
 }
 }
 
-// @symbol _ZN11dScMgBase_c15OnGroundPoundedEv
-// recovered name: dScMgBase_c_OnGroundPounded
-/* dScMgBase_c::OnGroundPounded - slot 21. */
-void dScMgBase_c::OnGroundPounded()
+/* dScMgBase_c::OnDealDone - slot 21. */
+void dScMgBase_c::OnDealDone()
 {
 }
 
-// @symbol _ZN11dScMgBase_c9Virtual50Ev
-/* Minigame slot 20; Virtual50 is a placeholder, not an original name.
-   The reconstructed void contract is documented in dScMgBase_c.h. */
+/* Slot 20: the shared results state calls it once while it shows a new
+   record (dMgState_c, state 17). See dScMgBase_c.h. */
 /* The base does nothing: the ROM body is a single `bx lr`. */
-void dScMgBase_c::Virtual50()
+void dScMgBase_c::OnNewRecord()
 {
 }
 
-// @symbol _ZN11dScMgBase_c13OnTurnIntoEggEi
-// recovered name: dScMgBase_c_OnTurnIntoEgg
-/* dScMgBase_c::OnTurnIntoEgg - vtable slot 19. Both the name and the signature are evidenced here: this
+/* dScMgBase_c::CanEndState - vtable slot 19. Both the name and the signature are evidenced here: this
    body carries its own `recovered name:` above, and dScMgJump_c and
    dScMgBSC_c carry theirs. The parameter is an int, not dActor_c.h:132's
-   `Player &` -- see include/dScMgBase_c.h. The base ignores the mode. */
-int dScMgBase_c::OnTurnIntoEgg(int /* mode */)
+   `daPly_c &` -- see include/dScMgBase_c.h. The base ignores the mode. */
+int dScMgBase_c::CanEndState(int /* mode */)
 {
     return 1;
 }
 
-// @symbol _ZN11dScMgBase_c13OnYoshiTryEatEi
 /* vtable slot 18. The name is NOT a `recovered name:` -- this body carried
    none. It comes from include/dActor_c.h:131 and from ov006/symbols.txt,
    which already named dScMgCoin_c's override of this slot. The signature,
    unlike the name, is measured; see include/dScMgBase_c.h.
    The base ignores both arguments -- every descendant that cares reads
    them. */
-void dScMgBase_c::OnYoshiTryEat(int arg)
+void dScMgBase_c::StartRound(int arg)
 {
 }
 
-// @symbol func_ov004_020b29a0
-namespace s20b29a0 {
-/* Calls the scene's OnYoshiTryEat (slot 18). Its callers, all in dMgState_c,
-   pass the scene singleton and its mState, declaring the state as a
-   void *, so the parameter stays one here. */
-extern "C" void func_ov004_020b29a0(dScMgBase_c *scene, void *state)
-{
-    scene->OnYoshiTryEat((int)state);
-}
+/* Calls StartRound (slot 18) with `state`. Its callers, all in dMgState_c,
+   pass the finished state's mState. */
+void dScMgBase_c::CallStartRound(int state) {
+    StartRound(state);
 }
 
-/* The constructor and destructor are the end of the unit, and the one place
-   the file is not in ROM order. Under defer_codegen off the out-of-line
-   destructor comes out D1, D0, D2; the cartridge has D2, D0, D1 and then C2.
-   With deferred codegen mwccarm emits a run of definitions in reverse, so
-   writing the constructor first and the destructor after it, inside this
-   bracket, produces D2, D0, D1, C2 as on the cartridge. */
 #pragma push
 #pragma defer_codegen on
 
 namespace s20b2adc {
 extern "C" {
-// @symbol _ZN11dScMgBase_cC2Ev
-extern short data_ov004_020bc070[];
+short sMgSceneKindByGame[] = {
+    0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022a, 0x022b, 0x022c, 0x022d, 0x022e, 0x022f,
+    0x0230, 0x0231, 0x0232, 0x0233, 0x0234, 0x0235, 0x0236, 0x0237, 0x0238, 0x0239, 0x023a, 0x023b,
+    0x024c, 0x023d, 0x024a, 0x023f, 0x0240, 0x0241, 0x0249, 0x024d, 0x0244, 0x024b, 0x0246, 0x0247,
+};
 }
 }
 
-dScMgBase_c::dScMgBase_c()
-    : unk_0a4(0), unk_0c2(1)
-{ using s20b2adc::data_ov004_020bc070;
+/* The constructor keeps param1's low half with a read through this
+   accessor. Measured (#821 r68): a plain `param1 = param1 & 0xffff` or
+   `&=` makes the constructor 0x180 of 0x17c. */
+inline u32 dScMgBase_c::GetParam1() const {
+    return param1;
+}
+
+dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), unk_0c2(1) {
+    using s20b2adc::sMgSceneKindByGame;
     mMenuOpen = 0;
-    unk_462c = 0;
-    unk_4630 = 0;
-    unk_4648 = 0;
+    mMenuScreenSaved = 0;
+    mMenuDisabled = 0;
+    mQuitFadeStarted = 0;
 
-    data_ov004_020beb68 = this;
-    unk_0bc = *(u32 *)(data_0209b308 + 0x30);
+    gMgScene = this;
+    mLevel = gMgMenuRow.level; /* dScMiniGm_c::mStartLevel */
 
-    mSceneKind = data_ov004_020bc070[(param1 >> 16) & 0xff];
-    /* param1 &= 0xffff, through a char *: spelled with the member, either
-       as &= or as a plain assignment, mwccarm forms the address this + 8
-       in ip first and the constructor grows by 4 bytes. */
-    *(s32 *)((char *)this + 8) =
-        *(u32 *)((char *)this + 8) & 0xffff;
-    unk_050 = 0;
-    unk_054 = 0;
+    mSceneKind = sMgSceneKindByGame[(param1 >> 16) & 0xff];
+    param1 = GetParam1() & 0xffff;
+    mTallyShown = 0;
+    mTallyAnimTimer = 0;
 
     if (actorID == 0x16e || actorID == 0x185 ||
         actorID == 0x16d || actorID == 0x182)
@@ -3816,19 +4028,16 @@ dScMgBase_c::dScMgBase_c()
     else
         mTimeLimit = 0x78;
 
-    unk_060 = 0;
+    mRecordRevealTimer = 0;
     mFrameCounter = 0;
-    unk_464c = 0;
-    unk_4654 = 0;
-    unk_4658 = 0;
-    unk_064 = -1;
+    mSubmittedScore = 0;
+    mSessionBest = 0;
+    mRankedScore = 0;
+    mLastRecordRank = -1;
 
-    func_ov004_020adc00(func_02013580(func_ov004_020adc3c(this), 0));
+    Mg_SetTopRecord(func_02013580(GetSaveTable(), 0));
 }
 
-// @symbol _ZN11dScMgBase_cD2Ev
-// @symbol _ZN11dScMgBase_cD0Ev
-// @symbol _ZN11dScMgBase_cD1Ev
 /* The destructor clears the shared minigame pointer; CodeWarrior supplies the
    vptr restores and the dScene_c teardown. This one out-of-line definition
    emits all three variants, D2 at 0x020b29c0, D0 at 0x020b2a18 and D1 at
@@ -3837,30 +4046,7 @@ dScMgBase_c::dScMgBase_c()
    dScMgBase_c vtable and RTTI. */
 dScMgBase_c::~dScMgBase_c()
 {
-    data_ov004_020beb68 = 0;
+    gMgScene = 0;
 }
-
-#ifdef _MSC_VER
-/* THE HOST NEEDS THE ROM'S FLAT D2 AND D0 NAMES, AND MSVC NEVER EMITS THEM.
- * MSVC folds the Itanium destructor variants into the one ~dScMgBase_c()
- * above. Descendants tearing down a dScMgBase_c base subobject call the
- * base-object variant by its flat name; the deleting variant is the D1 body
- * followed by the class-specific operator delete. Each is spelled here in
- * terms of the one host destructor, called qualified so it is a direct call.
- * mwccarm never defines _MSC_VER, so nothing here reaches the cartridge
- * object. */
-extern "C" dScMgBase_c *_ZN11dScMgBase_cD2Ev(dScMgBase_c *thiz)
-{
-    thiz->dScMgBase_c::~dScMgBase_c();
-    return thiz;
-}
-
-extern "C" dScMgBase_c *_ZN11dScMgBase_cD0Ev(dScMgBase_c *thiz)
-{
-    thiz->dScMgBase_c::~dScMgBase_c();
-    dScMgBase_c::operator delete(thiz);
-    return thiz;
-}
-#endif
 
 #pragma pop

@@ -1,8 +1,8 @@
 {
   "id": "ov071/daEykn_c",
   "module": "ov071",
-  "source": "src/actors/daEykn_c.cpp",
-  "promoted_source": "src/actors/daEykn_c.cpp",
+  "source": "src/game/actors/d_a_eykn.cpp",
+  "promoted_source": "src/game/actors/d_a_eykn.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -17,6 +17,31 @@
       "name": ".text",
       "start": "0x02120668",
       "end": "0x02121a6c"
+    },
+    {
+      "name": ".init",
+      "start": "0x021228c8",
+      "end": "0x02122a1c"
+    },
+    {
+      "name": ".ctor",
+      "start": "0x02122b34",
+      "end": "0x02122b38"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02123038",
+      "end": "0x021230b8"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x021226a0",
+      "end": "0x021226ac"
+    },
+    {
+      "name": ".data",
+      "start": "0x02122ca8",
+      "end": "0x02122dac"
     }
   ],
   "functions": [
@@ -182,33 +207,175 @@
       "ordinal": 22
     },
     {
-      "symbol": "daEykn_c_classInit_EYEKUN_BOSS",
+      "symbol": "_Z30daEykn_c_classInit_EYEKUN_BOSSv",
       "address": "0x021219cc",
       "size": "0x00000050",
       "legacy_source": "src/d_a_eykn_eyekun_boss.c",
       "ordinal": 23
     },
     {
-      "symbol": "daEykn_c_classInit_EYEKUN",
+      "symbol": "_Z25daEykn_c_classInit_EYEKUNv",
       "address": "0x02121a1c",
       "size": "0x00000050",
       "legacy_source": "src/d_a_eykn_eyekun.c",
       "ordinal": 24
     }
   ],
-  "data": [],
-  "bss": [],
+  "data": [
+    {
+      "symbol": "pmf_daEykn_c_St_Attack_Init",
+      "address": "0x02122ca8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native int (daEykn_c::*)() literal; exact target method and zero adjustment match the retail state descriptor."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Die_Init",
+      "address": "0x02122cb0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native int (daEykn_c::*)() literal; exact target method and zero adjustment match the retail state descriptor."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Wait_Init",
+      "address": "0x02122cb8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native int (daEykn_c::*)() literal; exact target method and zero adjustment match the retail state descriptor."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Wait_Main",
+      "address": "0x02122cc0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native int (daEykn_c::*)() literal; exact target method and zero adjustment match the retail state descriptor."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Die_Main",
+      "address": "0x02122cc8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native int (daEykn_c::*)() literal; exact target method and zero adjustment match the retail state descriptor."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Attack_Main",
+      "address": "0x02122cd0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native int (daEykn_c::*)() literal; exact target method and zero adjustment match the retail state descriptor."
+    },
+    {
+      "symbol": "_ZTS8daEykn_c",
+      "address": "0x02122cd8",
+      "size": "0xa",
+      "evidence": "Compiler type-name string; following two-byte alignment is padding, not a second object."
+    },
+    {
+      "symbol": "_ZTI8daEykn_c",
+      "address": "0x02122ce4",
+      "size": "0xc",
+      "evidence": "Compiler single-inheritance RTTI; exact type-name, runtime ABI and dActor_c base relocations."
+    },
+    {
+      "symbol": "g_profile_EYEKUN",
+      "address": "0x02122cf0",
+      "size": "0x1c",
+      "evidence": "SpawnInfo<daEykn_c>; typed normal-size factory, priorities, flags and four clip-range fields match retail."
+    },
+    {
+      "symbol": "g_profile_EYEKUN_BOSS",
+      "address": "0x02122d0c",
+      "size": "0x1c",
+      "evidence": "SpawnInfo<daEykn_c>; typed boss factory, priorities, flags and four clip-range fields match retail."
+    },
+    {
+      "symbol": "_ZTV8daEykn_c",
+      "address": "0x02122d30",
+      "emitted_storage_address": "0x02122d28",
+      "address_point_bias": "0x8",
+      "size": "0x84",
+      "evidence": "Compiler vtable storage includes its eight-byte preamble; public address point and all31function slots match retail."
+    }
+  ],
+  "bss": [
+    {
+      "symbol": "gEyknCloseTextureSequenceFile",
+      "address": "0x02123038",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Original initializer destination and exact eight-byte resource or three-row PMF state-table extent."
+    },
+    {
+      "symbol": "gEyknOpenTextureSequenceFile",
+      "address": "0x02123040",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Original initializer destination and exact eight-byte resource or three-row PMF state-table extent."
+    },
+    {
+      "symbol": "gEyknDeathAnimationFile",
+      "address": "0x02123048",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Original initializer destination and exact eight-byte resource or three-row PMF state-table extent."
+    },
+    {
+      "symbol": "gEyknModelFile",
+      "address": "0x02123050",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Original initializer destination and exact eight-byte resource or three-row PMF state-table extent."
+    },
+    {
+      "symbol": "@182",
+      "address": "0x02123058",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native destructor-registration node at the unchanged retail initializer destination."
+    },
+    {
+      "symbol": "@183",
+      "address": "0x02123064",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native destructor-registration node at the unchanged retail initializer destination."
+    },
+    {
+      "symbol": "@184",
+      "address": "0x02123070",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native destructor-registration node at the unchanged retail initializer destination."
+    },
+    {
+      "symbol": "@185",
+      "address": "0x0212307c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native destructor-registration node at the unchanged retail initializer destination."
+    },
+    {
+      "symbol": "gEyknStates",
+      "address": "0x02123088",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "Original initializer destination and exact eight-byte resource or three-row PMF state-table extent."
+    }
+  ],
   "notes": [
     "_ZN8daEykn_c13InitResourcesEv (0x02121734) was absorbed after promotion, extending the delinks.txt range to 0x021219cc.",
     "The destructor is defined once, out of line, first in the file. Under #pragma defer_codegen off that emits D1 then D0 in ROM order, plus a homeless D2.",
     "The state helpers are members with coined names (see include/daEykn_c.h); their symbols.txt rows were renamed in place. Previous tree name MrI was coined. class_rename kept MrI_Spawn / MrI_Projectile rows (no --with-derived). The duplicate _ZTV3MrI alias of _ZTV8daEykn_c was deleted.",
-    "fold-lane-D-0929: folded the daEykn_c_classInit_EYEKUN_BOSS and daEykn_c_classInit_EYEKUN registry factories (0x021219cc..0x02121a6c) into this already-promoted TU, widening the complete delinks.txt claim from 0x02120668..0x021219cc to 0x02120668..0x02121a6c. Each loose one-function source hand-called fBase_c::operator new(536) + the inherited dActor_c ctor + this class's vtable store + the four member subobjects in field order (ModelAnim, TextureSequence, dExtShadowModel_c, dCcAcPos_c); daEykn_c has no user-declared constructor, so both are now `new daEykn_c()` -- same bytes, zero mangled calls. This TU keeps `#pragma defer_codegen off`, so emission follows source order (ROM-ascending); the two factories append after InitResources, in ROM order (EYEKUN_BOSS then EYEKUN). `tubuild.py verify` reports 25/25 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN8daEykn_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_eykn_eyekun_boss.c, src/d_a_eykn_eyekun.c (both credited tangosdev, carried into attribution.json as path#symbol overrides)."
+    "fold-lane-D-0929: folded the daEykn_c_classInit_EYEKUN_BOSS and daEykn_c_classInit_EYEKUN registry factories (0x021219cc..0x02121a6c) into this already-promoted TU, widening the complete delinks.txt claim from 0x02120668..0x021219cc to 0x02120668..0x02121a6c. Each loose one-function source hand-called fBase_c::operator new(536) + the inherited dActor_c ctor + this class's vtable store + the four member subobjects in field order (dExtAnmModel_c, dExtAnmTexPat_c, dExtShadowModel_c, dCcAcPos_c); daEykn_c has no user-declared constructor, so both are now `new daEykn_c()` -- same bytes, zero mangled calls. This TU keeps `#pragma defer_codegen off`, so emission follows source order (ROM-ascending); the two factories append after InitResources, in ROM order (EYEKUN_BOSS then EYEKUN). `tubuild.py verify` reports 25/25 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output needed (the existing _ZN8daEykn_cD2Ev deadstrip row, from the out-of-line destructor, already covers the homeless base-object-destructor helper `return new` emits here). Retired: src/d_a_eykn_eyekun_boss.c, src/d_a_eykn_eyekun.c (both credited tangosdev, carried into attribution.json as path#symbol overrides).",
+    "Native initializer follow-up: four file handles and three two-PMF state rows replace the handwritten __sinit_ov071_021228c8.c. Local EyknModelFile/EyknTextureSequenceFile/EyknAnimationFileHandle type names are inferred eight-byte resource-family ABI views; the C1/D1 aliases assert their measured exact helper destinations, not recovered original class names. Six copied ROM PMF descriptors remain ROM-owned; their native C++ imports and the BSS state table leave the C-linkage block. All prior Fix12/interface/layout leftovers remain partial reconstruction.",
+    "data-eykn-native1017: six native member-pointer literals replace ROM imports in the existing State aggregate, preserving all 25 methods and the 340-byte initializer. Two readonly resource-pointer objects, both SpawnInfo profiles and current compiler RTTI/vtable own the complete new 12-byte .rodata and 260-byte .data ranges. Existing 128-byte BSS and constructor entry remain native. Four handle names derive from ROM asset paths; the names are reconstructed. Local handle fields reflect the measured u16 file ID, u8 reference count, u8 padding and loaded-pointer layout. The shared SharedFilePtr contract and prior body/ABI findings remain deferred. DD243 commit 2ba06ba42c42226706fde3c6274ef1f73001d311 preserves pointer-table candidate provenance; the current modern class and header are retained.",
+    "Collision property member calls replace local helper declarations. Reconciled 10 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (57 sections, 243 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov071-daEykn_c/daEykn_c.o (gitignored)",
+    "object": "build/tu/ov071-daEykn_c/d_a_eykn.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 25,
     "functions_declared": 25,
@@ -222,28 +389,20 @@
         "_ZN8daEykn_cD2Ev"
       ],
       "droppedSections": [
-        9,
-        10,
-        20,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        64,
-        65,
-        66,
-        67
+        34,
+        35,
+        45,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
       ],
       "data": [
-        "_ZTV8daEykn_c",
-        "_ZTI8daEykn_c",
-        "_ZTS8daEykn_c",
         "_ZTI8dActor_c",
         "_ZTS8dActor_c",
         "_ZTI7dBase_c",
@@ -255,20 +414,274 @@
         "_ZTI7dBase_c",
         "_ZTI7fBase_c",
         "_ZTI8dActor_c",
-        "_ZTI8daEykn_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
-        "_ZTS8dActor_c",
-        "_ZTS8daEykn_c",
-        "_ZTV8daEykn_c"
-      ]
+        "_ZTS8dActor_c"
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "PASS",
       "functions_occur_in_expected_order": "PASS",
-      "relocation_destinations_verified": "PASS"
+      "relocation_destinations_verified": "PASS",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 1 unlicensed section/symbol(s), 0 compiler-only policy error(s)"
+    },
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/ov071-daEykn_c/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": false,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x02120668",
+        "end": "0x02121a6c",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x02120668",
+          "end": "0x02121a6c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".init",
+          "start": "0x021228c8",
+          "end": "0x02122a1c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".ctor",
+          "start": "0x02122b34",
+          "end": "0x02122b38",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02123038",
+          "end": "0x021230b8",
+          "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x021226a0",
+          "end": "0x021226ac",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x02122ca8",
+          "end": "0x02122dac",
+          "differingBytes": 0,
+          "firstDiff": null
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 49
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".init",
+            "original": [
+              99
+            ],
+            "desired": [
+              99
+            ]
+          },
+          {
+            "section": ".ctor",
+            "original": [
+              97
+            ],
+            "desired": [
+              97
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              7,
+              12,
+              19,
+              22,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "desired": [
+              7,
+              12,
+              19,
+              22,
+              28,
+              25,
+              26,
+              27,
+              29
+            ]
+          },
+          {
+            "section": ".rodata",
+            "original": [
+              5,
+              15
+            ],
+            "desired": [
+              5,
+              15
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              8,
+              10,
+              13,
+              17,
+              20,
+              23,
+              79,
+              81,
+              83,
+              85,
+              86
+            ],
+            "desired": [
+              13,
+              20,
+              17,
+              10,
+              8,
+              23,
+              85,
+              86,
+              79,
+              81,
+              83
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".bss",
+              "original": [
+                7,
+                12,
+                19,
+                22,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              "desired": [
+                7,
+                12,
+                19,
+                22,
+                28,
+                25,
+                26,
+                27,
+                29
+              ],
+              "slots": [
+                7,
+                12,
+                19,
+                22,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                8,
+                10,
+                13,
+                17,
+                20,
+                23,
+                79,
+                81,
+                83,
+                85,
+                86
+              ],
+              "desired": [
+                13,
+                20,
+                17,
+                10,
+                8,
+                23,
+                85,
+                86,
+                79,
+                81,
+                83
+              ],
+              "slots": [
+                8,
+                10,
+                13,
+                17,
+                20,
+                23,
+                79,
+                81,
+                83,
+                85,
+                86
+              ]
+            }
+          ],
+          "symbolIndices": 20,
+          "sectionLinks": 0,
+          "sectionInfos": 10,
+          "error": null
+        },
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
     }
   },
   "compiler_only_output": [
@@ -285,67 +698,937 @@
       "reason": "Vector3 declares an inline destructor in include/types.h, so this TU's Vector3 locals emit a vague-linkage 4-byte copy. The real home is arm9:0x020072c0, owned by src/_ZN7Vector3D1Ev.cpp."
     },
     {
-      "symbol": "_ZTV8daEykn_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov071",
-      "canonical_address": "0x02122d30",
-      "reason": "Text-only TU: externalize to canonical public address 0x02122d30."
-    },
-    {
-      "symbol": "_ZTI8daEykn_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov071",
-      "canonical_address": "0x02122ce4",
-      "reason": "Text-only TU: externalize to canonical public address 0x02122ce4."
-    },
-    {
-      "symbol": "_ZTS8daEykn_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov071",
-      "canonical_address": "0x02122cd8",
-      "reason": "Text-only TU: externalize to canonical public address 0x02122cd8."
-    },
-    {
       "symbol": "_ZTI8dActor_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x0208e390",
-      "reason": "Text-only TU: externalize to canonical public address 0x0208e390."
+      "reason": "Metadata remains ROM-owned outside the native-initializer TU claims: externalize to canonical public address 0x0208e390."
     },
     {
       "symbol": "_ZTS8dActor_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x0208e384",
-      "reason": "Text-only TU: externalize to canonical public address 0x0208e384."
+      "reason": "Metadata remains ROM-owned outside the native-initializer TU claims: externalize to canonical public address 0x0208e384."
     },
     {
       "symbol": "_ZTI7dBase_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78",
-      "reason": "Text-only TU: externalize to canonical public address 0x02086e78."
+      "reason": "Metadata remains ROM-owned outside the native-initializer TU claims: externalize to canonical public address 0x02086e78."
     },
     {
       "symbol": "_ZTS7dBase_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e54",
-      "reason": "Text-only TU: externalize to canonical public address 0x02086e54."
+      "reason": "Metadata remains ROM-owned outside the native-initializer TU claims: externalize to canonical public address 0x02086e54."
     },
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70",
-      "reason": "Text-only TU: externalize to canonical public address 0x02086d70."
+      "reason": "Metadata remains ROM-owned outside the native-initializer TU claims: externalize to canonical public address 0x02086d70."
     },
     {
       "symbol": "_ZTS7fBase_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60",
-      "reason": "Text-only TU: externalize to canonical public address 0x02086e60."
+      "reason": "Metadata remains ROM-owned outside the native-initializer TU claims: externalize to canonical public address 0x02086e60."
+    }
+  ],
+  "production_mode": "intact-object",
+  "init": [
+    {
+      "symbol": "__sinit_d_a_eykn.cpp",
+      "address": "0x021228c8",
+      "size": "0x154",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native four-handle construction and three PMF state rows reproduce the 340-byte retail initializer."
+    }
+  ],
+  "ctor": [
+    {
+      "symbol": ".p__sinit_d_a_eykn.cpp",
+      "address": "0x02122b34",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Original constructor-table entry for this native initializer."
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@606",
+      "to": "@182",
+      "evidence": "Compiler-local registration node at ov071:0x02123058; fleet-unique short label changes no storage or relocation.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @602 to @543 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @543 to @551 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @551 to @563 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @563 to @568 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @566 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @566 to @568 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @572 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @572 to @609 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @609 to @606 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@607",
+      "to": "@183",
+      "evidence": "Compiler-local registration node at ov071:0x02123064; fleet-unique short label changes no storage or relocation.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @603 to @544 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @544 to @552 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @552 to @564 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @564 to @569 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @567 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @567 to @569 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @573 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @573 to @610 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @610 to @607 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@608",
+      "to": "@184",
+      "evidence": "Compiler-local registration node at ov071:0x02123070; fleet-unique short label changes no storage or relocation.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @604 to @545 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @545 to @553 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @553 to @565 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @565 to @570 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @568 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @570 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @574 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @574 to @611 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @611 to @608 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@609",
+      "to": "@185",
+      "evidence": "Compiler-local registration node at ov071:0x0212307c; fleet-unique short label changes no storage or relocation.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @605 to @546 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @546 to @554 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @554 to @566 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @566 to @571 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @571 to @569 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @571 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @571 to @575 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @575 to @612 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @612 to @609 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@621",
+      "to": "pmf_daEykn_c_St_Die_Main",
+      "evidence": "Native eight-byte member-pointer literal identified by exact state method relocation and zero this adjustment.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @617 to @558 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @558 to @566 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @566 to @578 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @578 to @583 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @583 to @581 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @581 to @583 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @583 to @587 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @587 to @624 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @624 to @621 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@613",
+      "to": "pmf_daEykn_c_St_Wait_Main",
+      "evidence": "Native eight-byte member-pointer literal identified by exact state method relocation and zero this adjustment.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @609 to @550 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @550 to @558 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @558 to @570 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @575 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @575 to @573 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @573 to @575 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @575 to @579 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @579 to @616 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @616 to @613 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@615",
+      "to": "pmf_daEykn_c_St_Attack_Init",
+      "evidence": "Native eight-byte member-pointer literal identified by exact state method relocation and zero this adjustment.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @611 to @552 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @552 to @560 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @560 to @572 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @572 to @577 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @577 to @575 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @575 to @577 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @577 to @581 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @581 to @618 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @618 to @615 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@611",
+      "to": "pmf_daEykn_c_St_Wait_Init",
+      "evidence": "Native eight-byte member-pointer literal identified by exact state method relocation and zero this adjustment.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @607 to @548 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @548 to @556 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @556 to @568 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @573 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @573 to @571 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @571 to @573 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @573 to @577 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @577 to @614 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @614 to @611 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@619",
+      "to": "pmf_daEykn_c_St_Die_Init",
+      "evidence": "Native eight-byte member-pointer literal identified by exact state method relocation and zero this adjustment.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @615 to @556 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @556 to @564 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @564 to @576 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @576 to @581 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @581 to @579 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @579 to @581 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @581 to @585 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @585 to @622 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @622 to @619 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@617",
+      "to": "pmf_daEykn_c_St_Attack_Main",
+      "evidence": "Native eight-byte member-pointer literal identified by exact state method relocation and zero this adjustment.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @613 to @554 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @554 to @562 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @562 to @574 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @574 to @579 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @579 to @577 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @577 to @579 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @579 to @583 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @583 to @620 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @620 to @617 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    }
+  ],
+  "symbol_binding_rewrites": [
+    {
+      "symbol": "__sinit_d_a_eykn.cpp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
+    },
+    {
+      "symbol": ".p__sinit_d_a_eykn.cpp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
+    },
+    {
+      "symbol": "@182",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
+    },
+    {
+      "symbol": "@183",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
+    },
+    {
+      "symbol": "@184",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
+    },
+    {
+      "symbol": "@185",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose the exact owned compiler-local symbol to the DSD global symbol surface without changing storage or relocations."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Die_Main",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose this owned compiler-generated member-pointer constant without changing storage or relocations."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Wait_Main",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose this owned compiler-generated member-pointer constant without changing storage or relocations."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Attack_Init",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose this owned compiler-generated member-pointer constant without changing storage or relocations."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Wait_Init",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose this owned compiler-generated member-pointer constant without changing storage or relocations."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Die_Init",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose this owned compiler-generated member-pointer constant without changing storage or relocations."
+    },
+    {
+      "symbol": "pmf_daEykn_c_St_Attack_Main",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Expose this owned compiler-generated member-pointer constant without changing storage or relocations."
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".init",
+      "source": "0x021228d8",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "_ZN9ModelFileC1Ej",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x02017acc"
+    },
+    {
+      "section": ".init",
+      "source": "0x021228e8",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "__register_global_object",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x020731dc"
+    },
+    {
+      "section": ".init",
+      "source": "0x021228f4",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "_ZN10TexSeqFileC1Ej",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x02017934"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122904",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "__register_global_object",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x020731dc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122910",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "_ZN10TexSeqFileC1Ej",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x02017934"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122920",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "__register_global_object",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x020731dc"
+    },
+    {
+      "section": ".init",
+      "source": "0x0212292c",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "_ZN8AnimFileC1Ej",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x0201799c"
+    },
+    {
+      "section": ".init",
+      "source": "0x0212293c",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "__register_global_object",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x020731dc"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknModelFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123050"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9ModelFileD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02017ab4"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "@182",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123058"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknCloseTextureSequenceFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123038"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10TexSeqFileD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201791c"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "@183",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123064"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknOpenTextureSequenceFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123040"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "@184",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123070"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknDeathAnimationFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123048"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8AnimFileD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02017984"
+    },
+    {
+      "section": ".init",
+      "source": "0x021229fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "@185",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0212307c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknStates",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123088"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "pmf_daEykn_c_St_Wait_Init",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122cb8"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "pmf_daEykn_c_St_Wait_Main",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122cc0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "pmf_daEykn_c_St_Attack_Init",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122ca8"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "pmf_daEykn_c_St_Attack_Main",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122cd0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "pmf_daEykn_c_St_Die_Init",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122cb0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02122a18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "pmf_daEykn_c_St_Die_Main",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122cc8"
+    },
+    {
+      "section": ".ctor",
+      "source": "0x02122b34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "__sinit_d_a_eykn.cpp",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021228c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122ca8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c14St_Attack_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021214f4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c11St_Die_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0212110c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c12St_Wait_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02121570"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c12St_Wait_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0212152c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c11St_Die_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02120d30"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c14St_Attack_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021211e0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122ce8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS8daEykn_c",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122cd8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122ce4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122cf0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z25daEykn_c_classInit_EYEKUNv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02121a1c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z30daEykn_c_classInit_EYEKUN_BOSSv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021219cc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8daEykn_c",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02122ce4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122da8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122da4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122da0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_cD0Ev",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021206b0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021216b4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021216b8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021216ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02121650"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02121734"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122d70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daEykn_cD1Ev",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02120668"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021226a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknDeathAnimationFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123048"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021226a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknOpenTextureSequenceFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123040"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021226a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEyknCloseTextureSequenceFile",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02123038"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "gEyknDeathAnimationFilePtr",
+      "address": "0x021226a0",
+      "size": "0x4",
+      "evidence": "Readonly pointer to the asset-backed death animation handle."
+    },
+    {
+      "symbol": "gEyknTextureSequenceFiles",
+      "address": "0x021226a4",
+      "size": "0x8",
+      "evidence": "Readonly close/open BTP handle pointer array, matching the loading, texture-prepare and cleanup loops."
     }
   ]
 }

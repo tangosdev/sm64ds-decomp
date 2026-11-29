@@ -33,9 +33,9 @@ struct daStarBase_c;
  * SIZE 0x3b4 is the factory's own literal; the last member (mInBrickBlock, 1 byte)
  * closes at 0x3b1 and rounds up to 0x3b4 under 4-byte alignment.
  *
- * Everything below 0x0d0 duplicated dActor_c's own fields under placeholder
- * names -- dActor_c ends at exactly 0x0d0 (mAreaId + pad_0cd + unk_0ce), so
- * mEatingPlayer at 0x0d0 is daCoin_c's first own field. Consumers that used the
+ * Everything below 0x0d4 duplicated dActor_c's own fields under placeholder
+ * names -- dActor_c ends at exactly 0x0d4 (mDeathTableID, then mEatingPlayer),
+ * so mPuzzleManagerID at 0x0d4 is daCoin_c's first own field. Consumers that used the
  * old duplicated names (mParam, mActorID, mAreaId, unk_074, unk_0b0, ...)
  * were repointed to the inherited dActor_c/fBase_c names.
  *
@@ -45,44 +45,43 @@ struct daStarBase_c;
  * (OnYoshiTryEat) and 19 (OnTurnIntoEgg). Every other slot holds the base's
  * own word and is inherited, so it is deliberately not redeclared here.
  * Every override, InitResources and CleanupResources included, is defined as
- * a real member in src/actors/daCoin_c.cpp. The out-of-line destructor is the
+ * a real member in src/game/actors/d_a_coin.cpp. The out-of-line destructor is the
  * key function, so that TU owns the vtable.
  */
 struct daCoin_c : dActor_c {
-    s32 mEatingPlayer;            /* 0x0d0 */
     s32 mPuzzleManagerID;            /* 0x0d4 */
     /* dExtCommonModel_c member, named by the class's own destructor calling
        dExtCommonModel_c's D1 at +0x0d8 -- a relocation the ROM build
-       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/actors/daCoin_c.cpp] */
+       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
     dExtCommonModel_c mCommonModel1;            /* 0x0d8 */
     /* dExtCommonModel_c member, named by the class's own destructor calling
        dExtCommonModel_c's D1 at +0x114 -- a relocation the ROM build
-       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/actors/daCoin_c.cpp] */
+       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
     dExtCommonModel_c mCommonModel2;            /* 0x114 */
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x150 -- a relocation the ROM build
-       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/actors/daCoin_c.cpp] */
+       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
     dExtShadowModel_c mShadowModel;            /* 0x150 */
     /* dCcAc_c member, named by the class's own destructor calling
        dCcAc_c's D1 at +0x178 -- a relocation the ROM build
-       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/actors/daCoin_c.cpp] */
+       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
     dCcAc_c mdCc_c;            /* 0x178 */
     /* dBgCh_Actr member, named by the class's own destructor calling
        dBgCh_Actr's D1 at +0x1ac -- a relocation the ROM build
-       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/actors/daCoin_c.cpp] */
+       checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
     dBgCh_Actr mWithMeshClsn;            /* 0x1ac */
     Matrix4x3 mShadowMat;        /* 0x368 */
     s32 mFloorPosY;            /* 0x398 */
-    /* Read only by func_ov002_020b1a60, which copies that actor's position
-       (raised by 0xc8000) into the coin every frame. Nothing in the tree
-       writes it. */
+    /* Read only by StateFollowTarget, which copies that actor's position
+       (raised by 0xc8000) into the coin every frame. Written by
+       dActor_c::GivePlayerCoins, which points it at the player it pays. */
     dActor_c *mFollowTarget;            /* 0x39c */
     s32 mCoinType;            /* 0x3a0 */
     s32 mBehaviorType;            /* 0x3a4 */
     u16 mDisappearTimer;            /* 0x3a8 -- every read in the ROM is ldrh */
     u8  mNoClsnTimer;            /* 0x3aa */
     /* param1 bits 4..6 for a red (0x121) or blue (0x122) coin, 0xff otherwise
-       -- the same three-bit value LoadObjects compares against data_0209f220 to
+       -- the same three-bit value LoadObjects compares against gCurrentStarId to
        decide whether an object belongs to the entrance the level was started
        from. A red coin claims a
        star-marker slot only when it matches (or the level is 0x13); a blue
@@ -90,11 +89,11 @@ struct daCoin_c : dActor_c {
     u8  mSpawnFilter;            /* 0x3ab */
     s8  mTrackStarID;            /* 0x3ac */
     u8  pad_3ad[0x1];
-    /* Packed flags; the bit layout is CoinFlagBits in daCoin_c.cpp. Bit 0
-       gates Render entirely; Behavior tests bits 0 and 1. The read-modify-write
-       sites keep a raw `*(u8*)((int)this + 0x3ae)` spelling. */
+    /* Packed flags; the bit layout is CoinFlagBits in d_a_coin.cpp. Bit 0
+       gates Render entirely; Behavior tests bits 0 and 1. InitResources'
+       three masked stores keep a `*(u8 *)((int)&mCoinFlags)` launder. */
     u8  mCoinFlags;            /* 0x3ae */
-    /* Set to 1 by func_ov002_020b1008 once it has looked for a BLOCK_L
+    /* Set to 1 by LinkToBlock once it has looked for a BLOCK_L
        actor near a red coin, so the search runs one time. */
     u8  mBlockScanned;            /* 0x3af */
     u8  mInBrickBlock;            /* 0x3b0 */
@@ -106,35 +105,33 @@ struct daCoin_c : dActor_c {
     virtual s32  Behavior();         /* slot  6 */
     virtual s32  Render();           /* slot  9 */
     virtual s32  OnYoshiTryEat();         /* slot 18 */
-    virtual void OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
 
     /* Per-frame helpers and the nine state handlers the behavior table
      * (data_ov002_0210dc70) dispatches through. The ROM names no symbol for
-     * them; the address stays in the identifier. */
-    void func_ov002_020b1008();
-    int func_ov002_020b10a0();
-    void func_ov002_020b10e4();
-    int func_ov002_020b12ec();
-    daStarBase_c *func_ov002_020b1328();
-    void func_ov002_020b1384();
-    void func_ov002_020b13e0();
-    void func_ov002_020b14d8();
-    void func_ov002_020b1674(Player *player);
-    void func_ov002_020b16c4(Player *player);
-    void func_ov002_020b1884(Player *player);
-    int func_ov002_020b19dc();
-    void func_ov002_020b1a60();
-    void func_ov002_020b1ad4();
-    void func_ov002_020b1bfc();
-    void func_ov002_020b1cc0();
-    void func_ov002_020b2070();
-    void func_ov002_020b20b4();
-    void func_ov002_020b2150();
+     * them: Step and StateSlideAwayFromMario follow the N64 coin_step and
+     * blue_coin_sliding_away_from_mario, the rest are coined or in-tree. */
+    void LinkToBlock();
+    int KillIfCollected();
+    void ProbeFloor();
+    int CheckInYoshiMouth();
+    daStarBase_c *FindStarMarker();
+    void BounceOffWall();
+    void Step();
+    void UpdateModelMatrix();
+    void CollectBlueCoin(daPly_c *player);
+    void CollectRedCoin(daPly_c *player);
+    void CollectYellowCoin(daPly_c *player);
+    int CheckPlayerHit();
+    void StateFollowTarget();
+    void StateLaunchNearPlayer();
+    void StateSlideAwayFromMario();
+    void StateBounce();
+    void StateRest();
+    void StateIdle();
+    void StateDrop();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daCoin_c_size_must_be_0x3b4[sizeof(daCoin_c) == 0x3b4 ? 1 : -1];
-#endif
 
 #endif

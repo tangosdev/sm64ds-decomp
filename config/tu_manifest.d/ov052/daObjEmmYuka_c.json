@@ -1,8 +1,8 @@
 {
   "id": "ov052/daObjEmmYuka_c",
   "module": "ov052",
-  "source": "src/actors/daObjEmmYuka_c.cpp",
-  "promoted_source": "src/actors/daObjEmmYuka_c.cpp",
+  "source": "src/game/actors/d_a_obj_emm_yuka.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_emm_yuka.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -13,6 +13,11 @@
     "fold-lane-c-0929: loose src/d_a_obj_emm_yuka.c (daObjEmmYuka_c_classInit, 0x02111830..0x02111868) sits immediately after this TU's InitResources with no gap before the next symbol, __sinit_ov052_02111b64 (this module's static initializer, outside this .text run); folded in as `return new daObjEmmYuka_c();` -- daObjEmmYuka_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(816) + dBgActor_c::dBgActor_c() + vtable store + PathPtr sub-object construction sequence byte-for-byte."
   ],
   "sections": [
+    {
+      "name": ".data",
+      "start": "0x021125a0",
+      "end": "0x021125ac"
+    },
     {
       "name": ".text",
       "start": "0x02111440",
@@ -78,24 +83,32 @@
       "ordinal": 5
     },
     {
-      "symbol": "daObjEmmYuka_c_classInit",
+      "symbol": "_Z24daObjEmmYuka_c_classInitv",
       "address": "0x02111830",
       "size": "0x00000038",
       "legacy_source": "src/d_a_obj_emm_yuka.c",
       "ordinal": 6
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov052_021125a0",
+      "address": "0x021125a0",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Model, collision and CLPS pointers for the floor."
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov052_021126a8",
+      "symbol": "gEmmYukaModelFile",
       "address": "0x021126a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1509; Model::LoadFile reaches it through data_ov052_021125a0.model"
+      "evidence": "model resource handle constructed with file ID 1509; dExtSimpleModel_c::LoadFile reaches it through data_ov052_021125a0.model"
     },
     {
-      "symbol": "data_ov052_021126b0",
+      "symbol": "gEmmYukaCollisionFile",
       "address": "0x021126b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -218,6 +231,13 @@
       },
       "tuRanges": [
         {
+          "section": ".data",
+          "start": "0x021125a0",
+          "end": "0x021125ac",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".text",
           "start": "0x02111440",
           "end": "0x02111868",
@@ -322,28 +342,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -440,11 +440,18 @@
       "symbol": "_ZN10dBgActor_cD2Ev",
       "disposition": "deadstrip",
       "reason": "fold-lane-c-0929: `return new daObjEmmYuka_c();` synthesizes the implicit default constructor, which pulls in the immediate base class dBgActor_c's compiler-emitted base-object destructor as an unwind helper (same pattern as the ov016/ov027/ov033 classInit folds already in this batch). No configured ROM symbol and no inbound relocation after the licensed leaf D1/D0 pair is retained."
+    },
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020072c0",
+      "reason": "Behavior holds Vector3 locals filled by PathPtr::GetNode, Vec3_Sub and Vec3_MulScalar, so mwccarm re-emits Vector3's trivial vague-linkage D1 alongside the licensed text. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), and an enrolled source already owns it; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
     }
   ],
   "init": [
     {
-      "symbol": "__sinit_daObjEmmYuka_c.cpp",
+      "symbol": "__sinit_d_a_obj_emm_yuka.cpp",
       "address": "0x02111bd0",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -453,59 +460,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjEmmYuka_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_emm_yuka.cpp",
       "address": "0x02111c40",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN19EmmYukaModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN19EmmYukaModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN23EmmYukaCollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN23EmmYukaCollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the retail reference in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjEmmYuka_c.cpp",
+      "symbol": "__sinit_d_a_obj_emm_yuka.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daObjEmmYuka_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_emm_yuka.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -525,11 +495,41 @@
   ],
   "relocations": [
     {
+      "section": ".data",
+      "source": "0x021125a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEmmYukaModelFile",
+      "addend": 0,
+      "target_module": "ov052",
+      "target_address": "0x021126a8"
+    },
+    {
+      "section": ".data",
+      "source": "0x021125a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEmmYukaCollisionFile",
+      "addend": 0,
+      "target_module": "ov052",
+      "target_address": "0x021126b0"
+    },
+    {
+      "section": ".data",
+      "source": "0x021125a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov064_0211ba0c",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x0211ba0c"
+    },
+    {
       "section": ".init",
       "source": "0x02111be0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -539,7 +539,7 @@
       "source": "0x02111bf0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -549,7 +549,7 @@
       "source": "0x02111bfc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -559,7 +559,7 @@
       "source": "0x02111c0c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -569,7 +569,7 @@
       "source": "0x02111c1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov052_021126a8",
+      "symbol": "gEmmYukaModelFile",
       "addend": 0,
       "target_module": "ov052",
       "target_address": "0x021126a8"
@@ -579,7 +579,7 @@
       "source": "0x02111c24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -599,7 +599,7 @@
       "source": "0x02111c2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov052_021126b0",
+      "symbol": "gEmmYukaCollisionFile",
       "addend": 0,
       "target_module": "ov052",
       "target_address": "0x021126b0"
@@ -609,7 +609,7 @@
       "source": "0x02111c34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -629,7 +629,7 @@
       "source": "0x02111c40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjEmmYuka_c.cpp",
+      "symbol": "__sinit_d_a_obj_emm_yuka.cpp",
       "addend": 0,
       "target_module": "ov052",
       "target_address": "0x02111bd0"
@@ -637,14 +637,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@495",
+      "from": "@537",
       "to": "@481",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @495 now; licensed under the existing pin @481"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @495 now; licensed under the existing pin @481 Re-keyed from @487 to @486 when Behavior's function-local POD Vec was respelled as VecFx32 (#4570). Re-keyed from @484 to @482 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @484 to @462 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @460 to @506 when Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @506 to @543 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @543 to @545 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @545 to @539 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @539 to @537 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@496",
+      "from": "@538",
       "to": "@482",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @496 now; licensed under the existing pin @482"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @496 now; licensed under the existing pin @482 Re-keyed from @488 to @487 when Behavior's function-local POD Vec was respelled as VecFx32 (#4570). Re-keyed from @485 to @483 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @485 to @463 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @461 to @507 when Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @507 to @544 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @544 to @546 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @546 to @540 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @540 to @538 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

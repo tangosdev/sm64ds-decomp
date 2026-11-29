@@ -1,17 +1,30 @@
 //cpp
-/* engine/gx/G2x.cpp — G2x TU (arm9 0x02055238..0x0205532c)
+/* engine/gx/G2x.cpp -- the Nitro SDK's gx_g2.c (arm9 0x020551f0..0x0205532c)
  *
- * G2x has no instance state: every member is static and writes the 2D
- * engine's blend/affine registers through the caller's `volatile u16*`
- * (include/G2x.h). The file is written ROM-descending because mwccarm
- * emits .text in reverse source order under default deferred codegen.
+ * The 2D engine's blend/affine register writers, under the SDK's names with
+ * C linkage (include/nitro/gx/g2.h; ntrtwl/NitroSDK libraries/gx/src/g2.c).
+ * Each writes the registers behind the caller's `volatile u16 *`. The file
+ * is written ROM-descending because mwccarm emits .text in reverse source
+ * order under default deferred codegen.
+ *
+ * Four of the SDK file's five functions are here, in the SDK's order and at
+ * the SDK's sizes. The fifth, G2x_SetBlendBrightnessExt_, is not in this
+ * ROM: nothing calls it, so the linker dropped it.
  */
-#include "G2x.h"
+#include "nitro/gx/g2.h"
 #include "types.h"
 
-struct Matrix2x2 { int m[4]; };
+#include "Matrix2x2.h"
 
-// @symbol _ZN3G2x12SetBGyAffineEPVtP9Matrix2x2iiii
+/* The BG affine registers as this writer programs them: PA/PB and PC/PD as
+   packed halfword pairs, then the X and Y reference-point words. */
+typedef struct GXBGAffineRegs {
+    volatile u32 pa_pb;
+    volatile u32 pc_pd;
+    volatile int x;
+    volatile int y;
+} GXBGAffineRegs;
+
 /* Loads a background's affine transform into the hardware registers behind `p`.
  *
  * The four matrix terms go out as TWO 32-bit writes, packed in pairs, each term
@@ -22,50 +35,67 @@ struct Matrix2x2 { int m[4]; };
  * to (c,d), and the displacement written is `m * d + (origin << 12)`. So the
  * caller gives a point to rotate ABOUT and a point to rotate TO, and this
  * resolves them into the single origin the hardware actually takes. */
-void G2x::SetBGyAffine(volatile unsigned short *p, Matrix2x2 *m, int a, int b, int c, int d)
-{
-    u16 pa = (u16)(s16)(m->m[0] >> 4);
-    u16 pb = (u16)(s16)(m->m[1] >> 4);
-    *(volatile unsigned int *)p = pa | (pb << 16);
+void G2x_SetBGyAffine_(volatile unsigned short *p, Matrix2x2 *m, int a, int b, int c, int d) {
+    GXBGAffineRegs *regs = (GXBGAffineRegs *)p;
 
-    u16 pc = (u16)(s16)(m->m[2] >> 4);
-    u16 pd = (u16)(s16)(m->m[3] >> 4);
-    *(volatile unsigned int *)(p + 2) = pc | (pd << 16);
+    u16 pa = (u16)(s16)(m->m00 >> 4);
+    u16 pb = (u16)(s16)(m->m01 >> 4);
+    regs->pa_pb = pa | (pb << 16);
+
+    u16 pc = (u16)(s16)(m->m10 >> 4);
+    u16 pd = (u16)(s16)(m->m11 >> 4);
+    regs->pc_pd = pc | (pd << 16);
 
     int dx = c - a;
     int dy = d - b;
-    int x = m->m[0] * dx + m->m[1] * dy + (a << 12);
-    int y = m->m[2] * dx + m->m[3] * dy + (b << 12);
+    int x = m->m00 * dx + m->m01 * dy + (a << 12);
+    int y = m->m10 * dx + m->m11 * dy + (b << 12);
 
-    *(volatile int *)(p + 4) = x >> 4;
-    *(volatile int *)(p + 6) = y >> 4;
+    regs->x = x >> 4;
+    regs->y = y >> 4;
 }
 
-// @symbol _ZN3G2x13SetBlendAlphaEPVttttj
-/* The final argument is 32-bit: the ROM loads its stack slot with `ldr`, not
-   `ldrh`. The former `...ttttt` name contradicted that instruction. */
-void G2x::SetBlendAlpha(volatile u16 *reg, u16 firstTarget,
-                        u16 secondTarget, u16 firstAlpha,
-                        u32 secondAlpha)
-{
+/* The final argument is 32-bit: the ROM loads its stack slot with `ldr`,
+   not `ldrh`. */
+void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget, int secondTarget, int firstAlpha,
+                        int secondAlpha) {
     *(volatile u32 *)reg =
         ((firstTarget | 0x40) | (secondTarget << 8)) |
         ((firstAlpha | (secondAlpha << 8)) << 16);
 }
 
-// @symbol _ZN3G2x18SetBlendBrightnessEPVtts
 /* Writes the hardware brightness registers behind `p`. The SIGN of `amt`
  * selects the mode rather than a separate flag: negative sets bits 0xc0
  * (fade to black) and writes the magnitude, positive sets 0x80 (fade to
  * white) and writes the value as-is. So one signed argument carries both
  * "which way" and "how much". */
-void G2x::SetBlendBrightness(volatile unsigned short *p, unsigned short val, short amt)
-{
+void G2x_SetBlendBrightness_(volatile unsigned short *p, int val, int amt) {
     if (amt < 0) {
         p[0] = val | 0xc0;
         p[2] = -amt;
     } else {
         p[0] = val | 0x80;
         p[2] = amt;
+    }
+}
+
+/* The first function of the SDK's file; the ROM puts it directly below
+ * G2x_SetBlendBrightness_. It retunes a fade that
+ * is already set up: the magnitude always goes to p[2], but the direction
+ * bits in p[0] are rewritten only when the sign of `amt` reverses an existing
+ * fade (0x80 to white, 0xc0 to black). A register with no fade selected keeps
+ * its mode. */
+void G2x_ChangeBlendBrightness_(volatile unsigned short *p, int amt) {
+    unsigned short h = p[0];
+    if (amt < 0) {
+        if ((h & 0xc0) == 0x80) {
+            p[0] = (h & ~0xc0) | 0xc0;
+        }
+        p[2] = (short)(-amt);
+    } else {
+        if ((h & 0xc0) == 0xc0) {
+            p[0] = (h & ~0xc0) | 0x80;
+        }
+        p[2] = (short)amt;
     }
 }

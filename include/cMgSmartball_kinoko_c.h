@@ -4,7 +4,7 @@
  * One of eleven direct children of cMgSmartball_object_c -- see that header
  * for the family's shape (a root, three slots, no virtual destructor).
  *
- * SIZE 0x40, from _Znwj(0x40) in dScMgSmartball_c::SpawnObjects. Base ends at
+ * SIZE 0x40, from operator new(0x40) in dScMgSmartball_c::SpawnObjects. Base ends at
  * 0x34, so this class adds 0x0c bytes -- one of the smallest children.
  *
  * FIELD EVIDENCE. SaveSnapshot and Update
@@ -17,7 +17,7 @@
  * written exactly twice in the whole tree, both by the spawner
  * dScMgSmartball_c::SpawnObjects, which walks two different tilemap layers looking for
  * the same tile id 0x328: the objects it builds from the first layer get 0,
- * the ones from the second get 1. The constructor func_ov006_02111b40 leaves
+ * the ones from the second get 1. The constructor leaves
  * 2 behind, which is the value Update has no case for -- a kinoko the spawner
  * never claimed renders nothing. Update switches on it and SaveSnapshot only
  * reads it; nothing ever assigns it at runtime.
@@ -49,10 +49,10 @@
  * touches it (house style: explicit pad over an implicit compiler-inserted
  * one).
  *
- * CONSTRUCTED BY func_ov006_02111b40, left a free function per the recipe
- * (this tree has migrated zero constructors), with only its vtable-symbol
- * reference renamed. It sets the base's mRadius to 0x7000 and mVariant to 2;
- * it does not touch mWasHit or mHitTimer. */
+ * CONSTRUCTED BY the real cMgSmartball_kinoko_c(dScMgSmartball_c *, int, Vector2)
+ * constructor; the cartridge keeps its C1, the C2 is deadstripped. It sets
+ * the base's mRadius to 0x7000 and mVariant to 2; it does not touch mWasHit
+ * or mHitTimer. */
 #ifndef CMGSMARTBALL_KINOKO_C_H
 #define CMGSMARTBALL_KINOKO_C_H
 #include "types.h"
@@ -62,6 +62,8 @@ struct cMgSmartball_kinoko_c : cMgSmartball_object_c {
     virtual void SaveSnapshot();   /* slot 0 */
     virtual void Update();         /* slot 1 */
     virtual void RestoreInitial(); /* slot 2 */
+    cMgSmartball_kinoko_c(dScMgSmartball_c *manager, int index, Vector2 pos);
+    ~cMgSmartball_kinoko_c() {}
 
     /* Recovered helper: the squared hit radius the ball's HitKinokos sweep
        compares a plane distance against -- mRadius * mRadius in fixed
@@ -78,9 +80,6 @@ struct cMgSmartball_kinoko_c : cMgSmartball_object_c {
                           while a ball is still resting on it */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char cMgSmartball_kinoko_c_size_must_be_0x40[sizeof(cMgSmartball_kinoko_c) == 0x40 ? 1 : -1];
-#endif
 
 #endif

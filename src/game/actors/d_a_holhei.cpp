@@ -6,177 +6,167 @@
  * ov062/daHolhei_c. Source order is the reverse of the ROM: mwccarm emits
  * one .text section per function backwards. The destructor stays inline in
  * include/daHolhei_c.h so the cartridge gets D1 then D0 and no D2.
- * common.h is first so Matrix4x3 is the flat s32 m[12]; the nested
- * math/Matrix.h spelling scalarizes a twelve-word copy.
+ *
+ * The file handles, the carry offsets, the ten state records and
+ * g_profile_HOLHEI are this TU's statics; mwcc emits their initializer,
+ * __sinit_d_a_holhei.cpp (0x0211cf30). Each file handle's filePtr is the
+ * loaded BMD or BCA. The records keep their data_ov062_* address names;
+ * their two handlers are now named for the state they run.
  *
  * Known limits, measured in this TU:
- * - dCcAc_c::Init, dBgCh_Actr::Init, ModelAnim::SetAnim,
- *   dActor_c::DropShadowRadHeight, dActor_c::SpawnCoins and
- *   dEnemyBase_c::KillByInvincibleChar stay mangled. Each carries
- *   Fix12<int> by value (notes/mwccarm-codegen.md, wall 6az).
- * - The six file handles and the ten state records keep data_ov062_*
- *   names; symbols.txt has no other. de90, dec0 and def0 keep the
- *   char[]/int[] types decl_common.h declares (another type is a new
- *   check_decl_agreement disagreement); the other seven keep their
- *   existing spellings, so each use casts to HolheiState *.
- *   __sinit_ov062_0211cf30 constructs the file handles and copies each
- *   record's two PMFs in. The second word of each file handle is the
- *   loaded BMD or BCA.
- * - g_profile_HOLHEI stays outside this text-only TU.
- * - func_ov062_02116d28 reloads mHeld before each pos word.
- *   func_ov062_02116a08 copies the player's position through one int
- *   pointer; three separate pl->mPos loads change the code.
- * - The grabbed actor's +0xc8 and this object's +0xc8 are the unnamed gap
- *   before dActor_c::mAreaId. func_ov062_02116e80 stores &mHoldMtx there.
- * - func_ov062_021165e8 keeps a volatile Vector3 so the player's position
- *   occupies that stack slot.
+ * - UpdateHeldShadow reloads mHeld before each pos word.
+ *   St_Walk_Main copies the player's position through one int pointer;
+ *   three separate pl->mPos loads change the code.
+ * - BuildHoldMatrix hands &mHoldMtx out through this object's
+ *   mCarryMatrix; a grabbed actor's mCarryMatrix gates the hold path.
  *
- * Naming: helpers keep func_ov062_* names; daHolhei_c_ChangeState is
- * coined. The extern "C" helpers take the actor as daHolhei_c *self.
+ * Naming: ChangeState is coined, and so is every St_<State>_Init /
+ * St_<State>_Main pair -- the suffix names the record slot the handler
+ * sits in, as in daEykn_c and daPly_c. The state handlers and ChangeState
+ * are members.
  */
 
 #include "common.h"
 #include "daHolhei_c.h"
 #include "SharedFilePtr.h"
-#include "Player.h"
+#include "daPly_c.h"
+#include "dCamera_c.h"
 #include "SurfaceInfo.h"
 #include "dBgPi.h"
 #include "Sound.h"
+#include "math/Approach.h"
+#include "math/CalcLib.h"
+#include "SpawnInfo.h"
+#include "LevelRng.h"
+#include "math/MtxStack.h"
 
-/* Second word is the loaded file. SharedFilePtr.h has no fields.
-   The externs below keep the spellings already banked against
-   __sinit_ov062_0211cf30; this view is only a cast at the use. */
-struct HolheiFile { int id; void *file; };
-
-/* A state record: daHolhei_c_ChangeState stores its address in mState
+/* A state record: ChangeState stores its address in mState
    and calls a non-null enter; past the UpdateKillByInvincibleChar check,
-   Behavior calls a non-null update. __sinit_ov062_0211cf30 copies each
-   record's two PMFs in. */
-typedef int (daHolhei_c::*HolheiEnter)();
-typedef void (daHolhei_c::*HolheiUpdate)();
+   Behavior calls a non-null update. Every handler returns 1. */
+typedef int (daHolhei_c::*HolheiStateFn)();
 struct HolheiState {
-    HolheiEnter  enter;   /* 0x0 */
-    HolheiUpdate update;  /* 0x8 */
+    HolheiStateFn enter;  /* 0x0 */
+    HolheiStateFn update; /* 0x8 */
 };
 
-int ApproachLinear(int &ref, int target, int step);
+extern void func_02012694(unsigned int a, const Vector3 *p);
+extern "C" int func_ov002_020db5f4(daPly_c *c, dActor_c *arg);
+extern "C" void func_ov002_020db54c(void *self, int a, int b, short c);
+extern int gLevelMinY;
+extern dCamera_c *gCamera;
+extern "C" int Math_Function_0203b14c(void *, int, int, int, int);
+extern signed char gCurrentSublevel;
+extern "C" int AngleDiff(int a, int b);
 
-extern "C" {
-/* local extern: Fix12<int> by value, wall 6az. Header method homes the arg. */
-extern void _ZN7dCcAc_c4InitEP8dActor_c5Fix12IiES3_jj(void* self, dActor_c* a, int r, int h, unsigned int e, unsigned int g);
-/* local extern: Fix12<int> by value, wall 6az. Header method homes the arg. */
-extern void _ZN10dBgCh_Actr4InitEP8dActor_c5Fix12IiES3_P10Vector3_16S5_(void* self, dActor_c* a, int r, int h, Vector3_16* p, Vector3_16* q);
-/* local extern: Fix12<int> by value, wall 6az. Header method homes the arg. */
-extern int _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(void *m, void *f, int a, int b, unsigned int e);
-/* local extern: Fix12<int> by value, wall 6az. Header method homes the arg. */
-extern void _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(void *, dExtShadowModel_c &sm, Matrix4x3 &mtx, int a, int b, unsigned int c);
-/* local extern: Fix12<int> by value, wall 6az. Header method homes the arg. */
-extern int _ZN8dActor_c10SpawnCoinsERK7Vector3j5Fix12IiEs(void* a, Vector3* v, unsigned n, int f, short s);
-/* local extern: Fix12<int> by value, wall 6az. Header method homes the arg. */
-extern void _ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player5Fix12IiE(void *c, void *v, void *a, int flag);
+/* Resource handles owned by this TU. The static initializer constructs the
+   model (id 0x327) and five animations (ids 0x328..0x32c) and registers each
+   destructor. Names follow the runtime asset paths; they are reconstructed
+   identifiers. */
 
-extern short func_02010844(void* unused, Vector3* v, short angle);
-extern void func_02012694(int a, void *p);
-extern int daHolhei_c_ChangeState(daHolhei_c *self, HolheiState *p);
-extern int func_ov002_020db5f4(void *c, void *arg);
-extern int func_ov002_020db54c(int p, int a, int b, int s);
-extern void func_0200d8c8(void* cam, void* v, int strength);
-extern int data_02092138;
-extern void* data_0209f318;
-extern int ApproachAngle(void* angle, int target, int a, int b, int c);
-extern int data_0209e650[];
-extern s16 Vec3_HorzAngle(const void* v0, const void* v1);
-extern int Vec3_Dist(const void* a, const void* b);
-extern Matrix4x3 IDENTITY_MATRIX4X3;
-extern void Matrix4x3_FromRotationY(struct Matrix4x3 *mF, s16 angY);
-extern void MulMat4x3Mat4x3(const struct Matrix4x3 *m1, const struct Matrix4x3 *m0, struct Matrix4x3 *mF);
-extern int Math_Function_0203b14c(void*, int, int, int, int);
-extern unsigned short DecIfAbove0_Short(unsigned short* p);
-extern signed char data_0209f2f8;
-extern int AngleDiff(int a, int b);
-extern unsigned int RandomIntInternal(void* s);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum HolheiAssetId {
+    ASSET_HORUHEI_BMD = 0x0327,
+    ASSET_HORUHEI_LIFT_BCA = 0x0328,
+    ASSET_HORUHEI_LIFT_LOOP_BCA = 0x0329,
+    ASSET_HORUHEI_STRUGGLE_BCA = 0x032a,
+    ASSET_HORUHEI_THROW_BCA = 0x032b,
+    ASSET_HORUHEI_WALK_BCA = 0x032c
+};
 
-extern int data_ov062_0211ddf0[]; /* model, file id 0x327 */
-extern int data_ov062_0211dde8[]; /* animation 0x328 */
-extern void *data_ov062_0211dde0; /* animation 0x329 */
-extern void *data_ov062_0211de00[]; /* animation 0x32a, grab */
-extern int *data_ov062_0211de08[]; /* animation 0x32b */
-extern void *data_ov062_0211ddf8; /* animation 0x32c, walk */
+/* This TU's statics, in the order the retail initializer (0x0211cf30)
+   builds them. */
+ModelFile gHoruheiModelFile(ASSET_HORUHEI_BMD);
+AnimFile gHoruheiLiftAnimationFile(ASSET_HORUHEI_LIFT_BCA);
+AnimFile gHoruheiLiftLoopAnimationFile(ASSET_HORUHEI_LIFT_LOOP_BCA);
+AnimFile gHoruheiStruggleAnimationFile(ASSET_HORUHEI_STRUGGLE_BCA);
+AnimFile gHoruheiThrowAnimationFile(ASSET_HORUHEI_THROW_BCA);
+AnimFile gHoruheiWalkAnimationFile(ASSET_HORUHEI_WALK_BCA);
 
-/* The ten state records (HolheiState, 0x10 apart). See the banner for
-   why they keep these element types. */
-extern int data_ov062_0211dea0[];
-extern int data_ov062_0211deb0[];
-extern char data_ov062_0211df00[];
-extern char data_ov062_0211de70[];
-extern char data_ov062_0211de90[];
-extern char data_ov062_0211dee0[];
-extern char data_ov062_0211dec0[];
-extern char data_ov062_0211ded0[];
-extern int data_ov062_0211de80[];
-extern int data_ov062_0211def0[];
+/* Where a carried actor sits, indexed by its param1 == 2 in
+   HomeCarryOffset. */
+Vector3 data_ov062_0211df10[2] = {
+    Vector3(0x2c000, -0x14000, -0x78000),
+    Vector3(0x44000, -0x14000, -0x78000),
+};
 
-/* x, y, z words of two Vector3s, stride 0xc. __sinit writes both triples. */
-extern int data_ov062_0211df10[];
-extern int data_ov062_0211df14[];
-extern int data_ov062_0211df18[];
+/* State records: {enter, update}. Each record's pair is named for the state
+   it runs; the records themselves keep their address names, because nothing
+   in the ROM says what this file called them. */
+HolheiState data_ov062_0211ded0 = {&daHolhei_c::St_TurnHome_Init, &daHolhei_c::St_TurnHome_Main};
+HolheiState data_ov062_0211dee0 = {&daHolhei_c::St_Walk_Init, &daHolhei_c::St_Walk_Main};
+HolheiState data_ov062_0211df00 = {&daHolhei_c::St_WallTurn_Init, &daHolhei_c::St_WallTurn_Main};
+HolheiState data_ov062_0211de70 = {&daHolhei_c::St_SlopeTurn_Init, &daHolhei_c::St_SlopeTurn_Main};
+HolheiState data_ov062_0211de90 = {&daHolhei_c::St_Charge_Init, &daHolhei_c::St_Charge_Main};
+HolheiState data_ov062_0211dea0 = {&daHolhei_c::St_Grabbed_Init, &daHolhei_c::St_Grabbed_Main};
+HolheiState data_ov062_0211dec0 = {&daHolhei_c::St_Thrown_Init, &daHolhei_c::St_Thrown_Main};
+HolheiState data_ov062_0211def0 = {&daHolhei_c::St_Lift_Init, &daHolhei_c::St_Lift_Main};
+HolheiState data_ov062_0211de80 = {&daHolhei_c::St_LiftLoop_Init, &daHolhei_c::St_LiftLoop_Main};
+HolheiState data_ov062_0211deb0 = {&daHolhei_c::St_Throw_Init, &daHolhei_c::St_Throw_Main};
 
-extern int func_ov062_02115f84(daHolhei_c *self);
-void func_ov062_02116010(daHolhei_c *self);
-void func_ov062_02116e80(daHolhei_c *self);
-void func_ov062_02116dbc(daHolhei_c *self);
-extern void func_ov062_02116edc(daHolhei_c *self);
+/* Actor ID 0xbf is PLAYER. The mFlags bits this file tests (0x100, 0x400,
+   0x2000, 0x4000) are undocumented, so they go through IsFlagSet. Both are
+   int-returning: that is what makes the ROM materialize the 0/1 before
+   testing it. */
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == 0xbf;
 }
 
-// @symbol daHolhei_c_classInit
+static inline int IsFlagSet(dActor_c *actor, u32 bit) {
+    return (actor->mFlags & bit) != 0;
+}
+
 /* The cartridge's body is the one `new`: 0x438 into fBase_c::operator new,
    dEnemyBase_c's C2, this TU's vtable, then the member C1s. */
-extern "C" daHolhei_c *daHolhei_c_classInit(void)
-{
+daHolhei_c *daHolhei_c_classInit(void) {
     return new daHolhei_c();
 }
 
-// @symbol _ZN10daHolhei_c16OnAimedAtWithEggEv
+/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h): the
+   factory, behavior and render priorities (the behavior priority equals the
+   HOLHEI registry id, 190), actor flags, then the clip offset Y, clip radius,
+   clip distance and far distance passed to SetRanges. The retail values are
+   unchanged. */
+SpawnInfo<daHolhei_c> g_profile_HOLHEI = {
+    daHolhei_c_classInit, 0x00be, 0x0064, 0x10000003, 0xc8000, 0x320000, 0x01000000, 0x01000000};
+
 s32 daHolhei_c::OnAimedAtWithEgg() {
     return 0xca000;
 }
 
-// @symbol _ZN10daHolhei_c13InitResourcesEv
 /* One model and five animations, the shadow, both collision volumes,
    home and previous positions, then the starting state. */
 int daHolhei_c::InitResources()
 {
-    mModel.SetFile((BMD_File *)Model::LoadFile(*(SharedFilePtr *)data_ov062_0211ddf0), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gHoruheiModelFile), 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(*(SharedFilePtr *)data_ov062_0211dde8);
-    dExtFrameCtrl_c::LoadFile(*(SharedFilePtr *)&data_ov062_0211dde0);
-    dExtFrameCtrl_c::LoadFile(*(SharedFilePtr *)data_ov062_0211de00);
-    dExtFrameCtrl_c::LoadFile(*(SharedFilePtr *)data_ov062_0211de08);
-    dExtFrameCtrl_c::LoadFile(*(SharedFilePtr *)&data_ov062_0211ddf8);
+    dExtFrameCtrl_c::LoadFile(gHoruheiLiftAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gHoruheiLiftLoopAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gHoruheiStruggleAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gHoruheiThrowAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gHoruheiWalkAnimationFile);
     mVertAccel = -0x3000;
     mTerminalVelocity = -0x1e000;
-    _ZN7dCcAc_c4InitEP8dActor_c5Fix12IiES3_jj(&mdCc_c, (dActor_c*)this, 0xc8000, 0xfa000, 0x200004, 0x3010);
+    mdCc_c.Init(this, 0xc8000, 0xfa000, 0x200004, 0x3010);
     mModel.speed = 0x1000;
-    _ZN10dBgCh_Actr4InitEP8dActor_c5Fix12IiES3_P10Vector3_16S5_(&mMeshClsn, (dActor_c*)this, 0x118000, 0x118000, 0, 0);
-    mHomePosX = mPosX;
-    mHomePosY = mPosY;
-    mHomePosZ = mPosZ;
-    unk_108 = 1;
-    unk_10a = 4;
-    mPrevPosX = mPosX;
-    mPrevPosY = mPosY;
-    mPrevPosZ = mPosZ;
-    ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211dee0);
+    mMeshClsn.Init(this, 0x118000, 0x118000, 0, 0);
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    mCoinType = 1;
+    mExtraCoinCount = 4;
+    mPrevPosX = mPos.x;
+    mPrevPosY = mPos.y;
+    mPrevPosZ = mPos.z;
+    ChangeState(&data_ov062_0211dee0);
     return 1;
 }
 
-// @symbol _ZN10daHolhei_c8BehaviorEv
 int daHolhei_c::Behavior()
 {
     if (UpdateKillByInvincibleChar(mMeshClsn, mModel, 3))
         return 1;
 
-    DecIfAbove0_Short((unsigned short *)&mStateTimer);
+    DecIfAbove0_Short(&mStateTimer);
     DecIfAbove0_Short(&mTurnWait);
     DecIfAbove0_Short(&mChaseCooldown);
 
@@ -186,532 +176,450 @@ int daHolhei_c::Behavior()
             (this->*(m->update))();
     }
 
-    mAngleX = mPrevAngleX;
-    mAngleY = mPrevAngleY;
-    mAngleZ = mPrevAngleZ;
-    UpdatePos((dCc_c*)&mdCc_c);
+    mAngle.x = mPrevAngle.x;
+    mAngle.y = mPrevAngle.y;
+    mAngle.z = mPrevAngle.z;
+    UpdatePos(&mdCc_c);
 
-    if (mState != (HolheiState *)data_ov062_0211dea0) {
-        if (mState != (HolheiState *)data_ov062_0211dec0
-            && mState != (HolheiState *)data_ov062_0211de70) {
+    if (mState != &data_ov062_0211dea0) {
+        if (mState != &data_ov062_0211dec0 && mState != &data_ov062_0211de70) {
             int atEdge = 0;
-            signed char t = data_0209f2f8;
+            signed char t = gCurrentSublevel;
             if (t == 0x16) {
-                if (mPosX > (int)0xff95c000)
+                if (mPos.x > -0x6a4000)
                     atEdge = 1;
             } else if (t == 0x15) {
-                if (mPosZ < (int)0xff2f4000)
+                if (mPos.z < -0xd0c000)
                     atEdge = 1;
             }
-            if (atEdge != 0
-                || (mHorzSpeed != 0
-                    && IsGoingOffCliff(mMeshClsn, 0x3c000, (s16)0x2888, 0, 1, 0x32000))) {
+            if (atEdge != 0 ||
+                (mHorzSpeed != 0 && IsGoingOffCliff(mMeshClsn, 0x3c000, 0x2888, 0, 1, 0x32000))) {
                 mHorzSpeed = 0;
                 mEdgeStop = 1;
-                mPosX = mPrevPosX;
-                mPosY = mPrevPosY;
-                mPosZ = mPrevPosZ;
+                mPos.x = mPrevPosX;
+                mPos.y = mPrevPosY;
+                mPos.z = mPrevPosZ;
             } else {
                 if (mEdgeStop == 1)
                     mEdgeStop = 0;
             }
         }
-        mPrevPosX = mPosX;
-        mPrevPosY = mPosY;
-        mPrevPosZ = mPosZ;
+        mPrevPosX = mPos.x;
+        mPrevPosY = mPos.y;
+        mPrevPosZ = mPos.z;
         UpdateWMClsn(mMeshClsn, 3);
     }
 
-    if (mState == (HolheiState *)data_ov062_0211ded0
-        || mState == (HolheiState *)data_ov062_0211dee0
-        || mState == (HolheiState *)data_ov062_0211de90
-        || mState == (HolheiState *)data_ov062_0211df00) {
-        func_ov062_02116010(this);
+    if (mState == &data_ov062_0211ded0 || mState == &data_ov062_0211dee0 ||
+        mState == &data_ov062_0211de90 || mState == &data_ov062_0211df00) {
+        HandleCylinderHit();
     }
 
     mdCc_c.Clear();
     mModel.Advance();
     mModel.UpdateVerts();
 
-    {
-        dActor_c *held = mHeld;
-        if (held != 0) {
-            int flag = (mFlags & 0x4000) != 0;
-            if (flag) {
-                if (*(int*)((char*)held + 0xc8) != 0) {
-                    func_ov062_02116d28();
-                    goto ret;
-                }
-            }
-        }
+    dActor_c *held = mHeld;
+    if (held != 0 && IsFlagSet(this, 0x4000) && held->mCarryMatrix != 0) {
+        UpdateHeldShadow();
+    } else {
+        mdCc_c.Update();
+        mCarryOffs.x = 0;
+        mCarryOffs.y = 0;
+        mCarryOffs.z = 0;
+        BuildHoldMatrix();
+        UpdateShadow();
     }
-
-    mdCc_c.Update();
-    mCarryOffsX = 0;
-    mCarryOffsY = 0;
-    mCarryOffsZ = 0;
-    func_ov062_02116e80(this);
-    func_ov062_02116dbc(this);
-
-ret:
     return 1;
 }
 
-// @symbol _ZN10daHolhei_c6RenderEv
 int daHolhei_c::Render()
 {
     dActor_c *held = mHeld;
-    if (held != 0) {
-        int flags = mFlags;
-        int flag = (flags & 0x4000) ? 1 : 0;
-        if (flag != 0) {
-            if (*(int*)((char*)held + 0xc8) != 0) {
-                func_ov062_02116edc(this);
-            }
-        }
-    }
-    /* ModelAnim overrides Render; the ROM calls Model::Render on this member. */
-    mModel.Model::Render((const Vector3 *)0);
+    if (held != 0 && IsFlagSet(this, 0x4000) && held->mCarryMatrix != 0)
+        HomeCarryOffset();
+    /* dExtAnmModel_c overrides Render; the ROM calls dExtSimpleModel_c::Render on this member. */
+    mModel.dExtSimpleModel_c::Render((const Vector3 *)0);
     return 1;
 }
 
-// @symbol _ZN10daHolhei_c16OnPendingDestroyEv
 void daHolhei_c::OnPendingDestroy()
 {
 }
 
-// @symbol _ZN10daHolhei_c16CleanupResourcesEv
 int daHolhei_c::CleanupResources()
 {
-    ((SharedFilePtr *)data_ov062_0211ddf0)->Release();
-    ((SharedFilePtr *)data_ov062_0211dde8)->Release();
-    ((SharedFilePtr *)&data_ov062_0211dde0)->Release();
-    ((SharedFilePtr *)data_ov062_0211de00)->Release();
-    ((SharedFilePtr *)data_ov062_0211de08)->Release();
-    ((SharedFilePtr *)&data_ov062_0211ddf8)->Release();
+    gHoruheiModelFile.Release();
+    gHoruheiLiftAnimationFile.Release();
+    gHoruheiLiftLoopAnimationFile.Release();
+    gHoruheiStruggleAnimationFile.Release();
+    gHoruheiThrowAnimationFile.Release();
+    gHoruheiWalkAnimationFile.Release();
     return 1;
 }
 
 /* Home the carry offset toward the param1-selected Vector3, then publish
    the carried matrix onto the model. */
-// @symbol func_ov062_02116edc
-extern "C" void func_ov062_02116edc(daHolhei_c *self){
+void daHolhei_c::HomeCarryOffset() {
     int idx = 0;
-    if (self->mHeld->param1 == 2)
+    if (mHeld->param1 == 2)
         idx = 1;
-    int k = idx * 0xc;
-    Math_Function_0203b14c(&self->mCarryOffsX, *(int*)((char*)data_ov062_0211df10 + k), 0x800, 0x3e8000, 4);
-    Math_Function_0203b14c(&self->mCarryOffsY, *(int*)((char*)data_ov062_0211df14 + k), 0x800, 0x3e8000, 4);
-    Math_Function_0203b14c(&self->mCarryOffsZ, *(int*)((char*)data_ov062_0211df18 + k), 0x800, 0x3e8000, 4);
-    void* r = self->UpdateCarry(*(Player *)self->mHeld, *(Vector3 *)&self->mCarryOffsX);
-    struct M12w { int w[12]; };
-    *(M12w *)&self->mModel.mat4x3 = *(M12w *)r;
+    Math_Function_0203b14c(&mCarryOffs.x, data_ov062_0211df10[idx].x, 0x800, 0x3e8000, 4);
+    Math_Function_0203b14c(&mCarryOffs.y, data_ov062_0211df10[idx].y, 0x800, 0x3e8000, 4);
+    Math_Function_0203b14c(&mCarryOffs.z, data_ov062_0211df10[idx].z, 0x800, 0x3e8000, 4);
+    Matrix4x3 *r = UpdateCarry(*mHeld, mCarryOffs);
+    mModel.mat4x3 = *r;
 }
 
 /* Bone 3's transform times the model's yaw, stored where a holder looks. */
-// @symbol func_ov062_02116e80
-extern "C" void func_ov062_02116e80(daHolhei_c *self) {
-    Matrix4x3_FromRotationY(&self->mModel.mat4x3, self->mAngleY);
-    self->mModel.mat4x3.m[9] = self->mPosX >> 3;
-    self->mModel.mat4x3.m[10] = self->mPosY >> 3;
-    self->mModel.mat4x3.m[11] = self->mPosZ >> 3;
-    MulMat4x3Mat4x3(&self->mModel.data.transforms[3],
-                    &self->mModel.mat4x3,
-                    &self->mHoldMtx);
-    *(int *)((char *)self + 0xc8) = (int)&self->mHoldMtx;
+void daHolhei_c::BuildHoldMatrix() {
+    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
+    mModel.mat4x3.t.x = mPos.x >> 3;
+    mModel.mat4x3.t.y = mPos.y >> 3;
+    mModel.mat4x3.t.z = mPos.z >> 3;
+    MTX_Concat43(&mModel.data.transforms[3], &mModel.mat4x3, &mHoldMtx);
+    mCarryMatrix = &mHoldMtx;
 }
 
 /* Shadow under this actor. Off the ground the radius grows. */
-// @symbol func_ov062_02116dbc
-extern "C" void func_ov062_02116dbc(daHolhei_c *self)
-{
-    struct M12w { int w[12]; };
-    *(M12w *)&self->mShadowMtx = *(M12w *)&IDENTITY_MATRIX4X3;
-    self->mShadowMtx.m[9] = self->mPosX >> 3;
-    self->mShadowMtx.m[10] = self->mPosY >> 3;
-    self->mShadowMtx.m[11] = self->mPosZ >> 3;
-    if (self->mMeshClsn.IsOnGround() != 0) {
-        _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-            self, self->mShadowModel, self->mShadowMtx, 0x12c000, 0x32000, 0xf);
+void daHolhei_c::UpdateShadow() {
+    mShadowMtx = IDENTITY_MATRIX4X3;
+    mShadowMtx.t.x = mPos.x >> 3;
+    mShadowMtx.t.y = mPos.y >> 3;
+    mShadowMtx.t.z = mPos.z >> 3;
+    if (mMeshClsn.IsOnGround() != 0) {
+        DropShadowRadHeight(mShadowModel, mShadowMtx, 0x12c000, 0x32000, 0xf);
     } else {
-        _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-            self, self->mShadowModel, self->mShadowMtx, 0x12c000, 0x3e8000, 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMtx, 0x12c000, 0x3e8000, 0xf);
     }
 }
 
 /* Shadow under the held actor. mHeld is reloaded before each word. */
-// @symbol _ZN10daHolhei_c19func_ov062_02116d28Ev
-void daHolhei_c::func_ov062_02116d28()
-{
-    struct M12w { int w[12]; };
-    *(M12w *)&mShadowMtx = *(M12w *)&IDENTITY_MATRIX4X3;
-    mShadowMtx.m[9] = mHeld->mPosX >> 3;
-    mShadowMtx.m[10] = mHeld->mPosY >> 3;
-    mShadowMtx.m[11] = mHeld->mPosZ >> 3;
-    _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-        this, mShadowModel, mShadowMtx, 0x12c000, 0x32000, 0xf);
+void daHolhei_c::UpdateHeldShadow() {
+    mShadowMtx = IDENTITY_MATRIX4X3;
+    mShadowMtx.t.x = mHeld->mPos.x >> 3;
+    mShadowMtx.t.y = mHeld->mPos.y >> 3;
+    mShadowMtx.t.z = mHeld->mPos.z >> 3;
+    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x12c000, 0x32000, 0xf);
 }
 
 /* Coined name. Switches to state p and runs its enter function, if any;
    Behavior runs the record's update from then on. */
-// @symbol daHolhei_c_ChangeState
-extern "C" int daHolhei_c_ChangeState(daHolhei_c *self, HolheiState *p)
-{
-    self->mState = p;
-    HolheiState *q = self->mState;
+int daHolhei_c::ChangeState(HolheiState *p) {
+    mState = p;
+    HolheiState *q = mState;
     if (q->enter == 0)
         return 1;
-    return (self->*q->enter)();
+    return (this->*q->enter)();
 }
 
 /* Face home, on the walk animation, and wait before turning. */
-// @symbol _ZN10daHolhei_c19func_ov062_02116c78Ev
-int daHolhei_c::func_ov062_02116c78(){
-    mTurnWait = 0x3c;
+int daHolhei_c::St_TurnHome_Init() {
+    mTurnWait = 60;
     mChargeStep = 0;
     mModel.speed = 0x1000;
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&mModel, ((HolheiFile *)&data_ov062_0211ddf8)->file, 0, 0x1000, 0);
-    mTargetAngY = Vec3_HorzAngle(&mPosX, &mHomePosX);
+    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
+    mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
     return 1;
 }
 
 /* Brake, then turn onto mTargetAngY and go back to the walk state. */
-// @symbol _ZN10daHolhei_c19func_ov062_02116bf8Ev
-int daHolhei_c::func_ov062_02116bf8(){
+int daHolhei_c::St_TurnHome_Main() {
     ApproachLinear(mHorzSpeed, 0, 0x2000);
     if (mTurnWait == 0) {
-        ApproachAngle(&mPrevAngleY, mTargetAngY, 0xa, 0x200, 0x100);
-        if (AngleDiff(mTargetAngY, mAngleY) < 0x100)
-            ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211dee0);
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
+        if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
+            ChangeState(&data_ov062_0211dee0);
     }
     return 1;
 }
 
 /* Pick a random facing and a random time on the walk animation. */
-// @symbol func_ov062_02116b80
-extern "C" int func_ov062_02116b80(daHolhei_c *self){
-    self->mTargetAngY = (short)((RandomIntInternal(data_0209e650) >> 8) << 0xc);
-    self->mStateTimer = (short)(((RandomIntInternal(data_0209e650) >> 8) & 0x3f) + 0x64);
-    self->mModel.speed = 0x1000;
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&self->mModel, ((HolheiFile *)&data_ov062_0211ddf8)->file, 0, 0x1000, 0);
+int daHolhei_c::St_Walk_Init() {
+    mTargetAngY = (short)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
+    mStateTimer =
+        (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 0x64);
+    mModel.speed = 0x1000;
+    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
     return 1;
 }
 
 /* Walk. A wall or the edge bails out; a player near home pulls Chuckya off
    the path once the chase cooldown has run out. */
-// @symbol func_ov062_02116a08
-extern "C" int func_ov062_02116a08(daHolhei_c *self)
-{
-    struct { int vd0[3]; int vd1[3]; } L;
+int daHolhei_c::St_Walk_Main() {
+    /* Zeroed and never read again; the three stores are in the ROM.
+       Kept (#821 r84): deleted -> 0x10 shorter; plPos(0, 0, 0) in its place -> frame 8 smaller. */
+    Vector3 unused(0, 0, 0);
+    Vector3 plPos;
     int r;
     dActor_c *pl;
 
-    L.vd0[0] = 0;
-    L.vd0[1] = 0;
-    L.vd0[2] = 0;
+    Vec3_Dist(&mPos, &mHomePos);
 
-    Vec3_Dist(&self->mPosX, &self->mHomePosX);
-
-    r = func_ov062_02115f84(self);
-    if (r != 0 || self->mEdgeStop == 1) {
+    r = ClassifyObstruction();
+    if (r != 0 || mEdgeStop == 1) {
         if (r != 2)
-            ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211df00);
+            ChangeState(&data_ov062_0211df00);
         else
-            ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211de70);
+            ChangeState(&data_ov062_0211de70);
         return 1;
     }
 
-    ApproachAngle(&self->mPrevAngleY, self->mTargetAngY, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
 
-    self->mHorzSpeed = 0xa000;
-    pl = self->ClosestPlayer();
+    mHorzSpeed = 0xa000;
+    pl = ClosestPlayer();
 
-    self->mMoveSound = Sound::PlayLong(self->mMoveSound, 3, 0x18a, *(const Vector3 *)&self->mCamSpacePosX, 0);
+    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, mCamSpacePos, 0);
 
-    if (pl != 0 && self->mChaseCooldown == 0) {
-        int *pos = &pl->mPosX;
-        L.vd1[0] = pos[0];
-        L.vd1[1] = pos[1];
-        L.vd1[2] = pos[2];
+    if (pl != 0 && mChaseCooldown == 0) {
+        Vector3 *pos = &pl->mPos;
+        plPos = *pos;
 
-        if (Vec3_Dist(&self->mHomePosX, L.vd1) < 0x3e8000) {
-            self->mHorzSpeed = 0;
-            ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211de90);
+        if (Vec3_Dist(&mHomePos, &plPos) < 0x3e8000) {
+            mHorzSpeed = 0;
+            ChangeState(&data_ov062_0211de90);
         }
         return 1;
     }
 
-    if (*(unsigned short *)&self->mStateTimer == 0)
-        ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211dee0);
+    if (mStateTimer == 0)
+        ChangeState(&data_ov062_0211dee0);
 
     return 1;
 }
 
 /* Step back to the saved position and pick a new facing toward home. */
-// @symbol _ZN10daHolhei_c19func_ov062_02116980Ev
-int daHolhei_c::func_ov062_02116980() {
-    mPosX = mPrevPosX;
-    mPosY = mPrevPosY;
-    mPosZ = mPrevPosZ;
+int daHolhei_c::St_WallTurn_Init() {
+    mPos.x = mPrevPosX;
+    mPos.y = mPrevPosY;
+    mPos.z = mPrevPosZ;
     mHorzSpeed = 0;
-    if (AngleDiff(mTargetAngY, Vec3_HorzAngle(&mPosX, &mHomePosX)) <= 0x2000)
-        mTargetAngY = (s16)(mPrevAngleY - 0x1000);
+    if (AngleDiff(mTargetAngY, Vec3_HorzAngle(&mPos, &mHomePos)) <= 0x2000)
+        mTargetAngY = (s16)(mPrevAngle.y - 0x1000);
     else
-        mTargetAngY = Vec3_HorzAngle(&mPosX, &mHomePosX);
-    mStateTimer = 0x46;
+        mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
+    mStateTimer = 70;
     return 1;
 }
 
 /* After the timer, either commit the turn into a walk or keep steering. */
-// @symbol _ZN10daHolhei_c19func_ov062_02116894Ev
-int daHolhei_c::func_ov062_02116894(){
-    if (*(unsigned short *)&mStateTimer != 0)
+int daHolhei_c::St_WallTurn_Main() {
+    if (mStateTimer != 0)
         return 1;
-    if (mHorzSpeed == 0)
-        goto angle;
-    if (func_ov062_02115f84(this) != 0 || mEdgeStop == 1) {
-        mTargetAngY = (s16)(mPrevAngleY - 0x2000);
-        goto angle;
+    if (mHorzSpeed != 0) {
+        if (ClassifyObstruction() != 0 || mEdgeStop == 1) {
+            mTargetAngY = (s16)(mPrevAngle.y - 0x2000);
+        } else {
+            mPrevAngle.y = mTargetAngY;
+            ChangeState(&data_ov062_0211dee0);
+            mChaseCooldown = 30;
+            mTargetAngY = mPrevAngle.y;
+            return 1;
+        }
     }
-    mPrevAngleY = mTargetAngY;
-    ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211dee0);
-    mChaseCooldown = 0x1e;
-    mTargetAngY = mPrevAngleY;
-    return 1;
-angle:
-    if (AngleDiff(mTargetAngY, mAngleY) < 0x100)
+    if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
         mHorzSpeed = 0xa000;
-    ApproachAngle(&mPrevAngleY, mTargetAngY, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
     return 1;
 }
 
 /* Stop, and aim the next turn at home. */
-// @symbol func_ov062_02116850
-extern "C" s16 func_ov062_02116850(daHolhei_c *self) {
-    self->mVertSpeed = 0;
-    self->mTargetAngY = Vec3_HorzAngle(&self->mPosX, &self->mHomePosX);
-    self->mStateTimer = 0x14;
-    self->mHorzSpeed = 0;
+int daHolhei_c::St_SlopeTurn_Init() {
+    mSpeed.y = 0;
+    mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
+    mStateTimer = 20;
+    mHorzSpeed = 0;
     return 1;
 }
 
 /* Turn toward mTargetAngY. Facing it starts the walk; otherwise the timer
    is refreshed. When the timer expires, cool down and return to the walk. */
-// @symbol _ZN10daHolhei_c19func_ov062_021167c0Ev
-int daHolhei_c::func_ov062_021167c0(){
-    ApproachAngle(&mPrevAngleY, mTargetAngY, 0xa, 0x200, 0x100);
-    if (AngleDiff(mTargetAngY, mAngleY) < 0x100)
+int daHolhei_c::St_SlopeTurn_Main() {
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
+    if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
         mHorzSpeed = 0xa000;
     else
-        mStateTimer = 0x14;
-    if (*(unsigned short *)&mStateTimer == 0) {
-        mChaseCooldown = 0x1e;
-        ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211dee0);
+        mStateTimer = 20;
+    if (mStateTimer == 0) {
+        mChaseCooldown = 30;
+        ChangeState(&data_ov062_0211dee0);
     }
     return 1;
 }
 
 /* Restart the walk animation with the charge not yet begun. */
-// @symbol func_ov062_02116784
-extern "C" int func_ov062_02116784(daHolhei_c *self) {
-    self->mChargeStep = 0;
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&self->mModel, ((HolheiFile *)&data_ov062_0211ddf8)->file, 0, 0x1000, 0);
+int daHolhei_c::St_Charge_Init() {
+    mChargeStep = 0;
+    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
     return 1;
 }
 
 /* Charge the player. Step 0 turns, step 1 runs at the saved point, step 2
    gives up once Chuckya has gone past it. */
-// @symbol _ZN10daHolhei_c19func_ov062_021165e8Ev
-int daHolhei_c::func_ov062_021165e8()
-{
-    Player* player;
+int daHolhei_c::St_Charge_Main() {
+    daPly_c *player;
     int r;
-    volatile struct Vector3 pos;
-    struct Vector3* pp;
+    Vector3 pos;
 
     player = ClosestPlayer();
-    r = func_ov062_02115f84(this);
+    r = ClassifyObstruction();
     if (r != 0 || mEdgeStop == 1) {
         if (r != 2)
-            ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211df00);
+            ChangeState(&data_ov062_0211df00);
         else
-            ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211de70);
+            ChangeState(&data_ov062_0211de70);
         return 1;
     }
 
     if (player == 0)
         return 1;
 
-    pp = (struct Vector3*)&player->mPosX;
-    pos.x = pp->x;
-    pos.y = pp->y;
-    pos.z = pp->z;
+    {
+        const Vector3 &p = player->mPos;
+        pos = p;
+    }
 
     if (mChargeStep == 0) {
-        mTargetAngY = (short)HorzAngleToCPlayer();
-        ApproachAngle(&mPrevAngleY, mTargetAngY, 0x80, 0x200, 0x400);
-        if (AngleDiff(mTargetAngY, mAngleY) < 0x200) {
+        mTargetAngY = HorzAngleToCPlayer();
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0x80, 0x200, 0x400);
+        if (AngleDiff(mTargetAngY, mAngle.y) < 0x200) {
             mHorzSpeed = 0x1e000;
             mChargeStep = 1;
-            mChasePosX = pos.x;
-            mChasePosY = pos.y;
-            mChasePosZ = pos.z;
+            mChasePos.x = pos.x;
+            mChasePos.y = pos.y;
+            mChasePos.z = pos.z;
         }
     }
 
-    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, *(const Vector3 *)&mCamSpacePosX, 0);
+    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, mCamSpacePos, 0);
 
     {
         int s = mChargeStep;
         if (s != 0) {
             if (s == 1) {
-                if (Vec3_Dist(&mPosX, &mChasePosX) < 0x3c000)
+                if (Vec3_Dist(&mPos, &mChasePos) < 0x3c000)
                     mChargeStep = 2;
             } else {
-                if (Vec3_Dist(&mPosX, &mChasePosX) > 0xc8000)
-                    ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211ded0);
+                if (Vec3_Dist(&mPos, &mChasePos) > 0xc8000)
+                    ChangeState(&data_ov062_0211ded0);
             }
         }
     }
     return 1;
 }
 
-// @symbol func_ov062_021165e0
-extern "C" int func_ov062_021165e0(void)
-{
+/* Nothing to set up: the player's TryGrab has already filled mHeld. */
+int daHolhei_c::St_Grabbed_Init() {
     return 1;
 }
 
 /* While carried: play the grab animation once, then on release copy the
    holder's facing, mark the cylinder, and hop if param1 is 2. */
-// @symbol _ZN10daHolhei_c19func_ov062_021164e8Ev
-int daHolhei_c::func_ov062_021164e8()
-{
-    int flag;
-    int t;
-    if (mGrabAnim == 0) {
-        t = (mFlags & 0x4000) != 0;
-        if (t) {
-            _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&mModel, ((HolheiFile *)data_ov062_0211de00)->file, 0, 0x1000, 0);
-            mGrabAnim = 1;
-        }
+int daHolhei_c::St_Grabbed_Main() {
+    if (mGrabAnim == 0 && IsFlagSet(this, 0x4000)) {
+        mModel.SetAnim((BCA_File *)(gHoruheiStruggleAnimationFile.filePtr), 0, 0x1000, 0);
+        mGrabAnim = 1;
     }
-    flag = mFlags;
-    t = (flag & 0x400) != 0;
-    if (t) goto do_block;
-    t = (flag & 0x2000) != 0;
-    if (t) goto do_block;
-    t = (flag & 0x100) != 0;
-    if (t) goto done;
-do_block:
-    {
+    if (IsFlagSet(this, 0x400) || IsFlagSet(this, 0x2000) || !IsFlagSet(this, 0x100)) {
         dActor_c *held = mHeld;
-        mPrevAngleY = held->mAngleY;
+        mPrevAngle.y = held->mAngle.y;
         mdCc_c.flags |= 2;
-        ::daHolhei_c_ChangeState(this, (HolheiState *)data_ov062_0211dec0);
+        ChangeState(&data_ov062_0211dec0);
         if (mHeld->param1 == 2) {
-            mVertSpeed = 0x50000;
+            mSpeed.y = 0x50000;
             mHorzSpeed = 0x14000;
         }
         mHeld = 0;
     }
-done:
     return 1;
 }
 
 /* Pop off: gravity, a launch, and a clear of the runtime flags. */
-// @symbol func_ov062_02116498
-extern "C" int func_ov062_02116498(daHolhei_c *self){
-    self->mVertAccel = -0x4000;
-    self->mVertSpeed = 0x3c000;
-    self->mHorzSpeed = 0xa000;
-    self->mTerminalVelocity = -0x64000;
-    func_02012694(0xf7, &self->mCamSpacePosX);
-    self->mFlags = 0;
+int daHolhei_c::St_Thrown_Init() {
+    mVertAccel = -0x4000;
+    mSpeed.y = 0x3c000;
+    mHorzSpeed = 0xa000;
+    mTerminalVelocity = -0x64000;
+    func_02012694(0xf7, &mCamSpacePos);
+    mFlags = 0;
     return 1;
 }
 
 /* Below the death plane, or on landing: poof, shake, drop coins, die. */
-// @symbol func_ov062_021163b0
-extern "C" int func_ov062_021163b0(daHolhei_c *self)
-{
+int daHolhei_c::St_Thrown_Main() {
     Vector3 v[2];
-    if (data_02092138 > self->mPosY) {
-        self->KillAndTrackInDeathTable();
+    if (gLevelMinY > mPos.y) {
+        KillAndTrackInDeathTable();
         return 1;
     }
-    if (self->mMeshClsn.IsOnGround() != 0) {
-        self->TriplePoofDust();
-        self->KillAndTrackInDeathTable();
-        func_02012694(0x125, &self->mCamSpacePosX);
-        func_0200d8c8(data_0209f318, &self->mPosX, 0x7d0000);
-        v[0].x = self->mPosX;
-        v[0].y = self->mPosY;
-        v[0].z = self->mPosZ;
+    if (mMeshClsn.IsOnGround() != 0) {
+        TriplePoofDust();
+        KillAndTrackInDeathTable();
+        func_02012694(0x125, &mCamSpacePos);
+        gCamera->func_0200d8c8(&mPos, 0x7d0000);
+        v[0].x = mPos.x;
+        v[0].y = mPos.y;
+        v[0].z = mPos.z;
         v[0].y += 0x32000;
-        v[1].x = self->mPosX;
-        v[1].y = self->mPosY;
-        v[1].z = self->mPosZ;
-        _ZN8dActor_c10SpawnCoinsERK7Vector3j5Fix12IiEs(self, &v[1], self->unk_10a + 1, 0xa000, 0);
+        v[1].x = mPos.x;
+        v[1].y = mPos.y;
+        v[1].z = mPos.z;
+        SpawnCoins(v[1], mExtraCoinCount + 1, 0xa000, 0);
     }
     return 1;
 }
 
-// @symbol func_ov062_02116368
-extern "C" int func_ov062_02116368(daHolhei_c *self) {
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&self->mModel, ((HolheiFile *)data_ov062_0211dde8)->file, 0x40000000, 0x1000, 0);
-    self->mChargeStep = 0;
+/* Play the lift animation once, from the top. */
+int daHolhei_c::St_Lift_Init() {
+    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), 0x40000000, 0x1000, 0);
+    mChargeStep = 0;
     return 1;
 }
 
 /* When the animation finishes, leave this state. */
-// @symbol func_ov062_0211632c
-extern "C" int func_ov062_0211632c(daHolhei_c *self){
-    if (self->mModel.Finished()) {
-        self->mChargeStep = 0;
-        ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211de80);
+int daHolhei_c::St_Lift_Main() {
+    if (mModel.Finished()) {
+        mChargeStep = 0;
+        ChangeState(&data_ov062_0211de80);
     }
     return 1;
 }
 
 /* Start an animation, then wait a random few frames facing a random way. */
-// @symbol func_ov062_021162b8
-extern "C" int func_ov062_021162b8(daHolhei_c *self){
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&self->mModel, ((HolheiFile *)&data_ov062_0211dde0)->file, 0, 0x1000, 0);
-    self->mStateTimer = (short)(((RandomIntInternal(data_0209e650) >> 8) & 0x1f) + 0x14);
-    self->mTargetAngY = (short)((RandomIntInternal(data_0209e650) >> 8) << 0xc);
+int daHolhei_c::St_LiftLoop_Init() {
+    mModel.SetAnim((BCA_File *)(gHoruheiLiftLoopAnimationFile.filePtr), 0, 0x1000, 0);
+    mStateTimer =
+        (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x1f) + 0x14);
+    mTargetAngY = (short)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
     return 1;
 }
 
 /* Spin, and leave once the timer reaches zero. */
-// @symbol func_ov062_02116274
-extern "C" int func_ov062_02116274(daHolhei_c *self)
-{
-    self->mPrevAngleY += 0x500;
-    if (*(unsigned short *)&self->mStateTimer == 0)
-        ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211deb0);
+int daHolhei_c::St_LiftLoop_Main() {
+    mPrevAngle.y += 0x500;
+    if (mStateTimer == 0)
+        ChangeState(&data_ov062_0211deb0);
     return 1;
 }
 
-// @symbol func_ov062_02116238
-extern "C" int func_ov062_02116238(daHolhei_c *self){
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(&self->mModel, ((HolheiFile *)data_ov062_0211de08)->file, 0x40000000, 0x1000, 0);
+/* Play the throw animation once, from the top. */
+int daHolhei_c::St_Throw_Init() {
+    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), 0x40000000, 0x1000, 0);
     return 1;
 }
 
 /* On frame 0x14 of the throw animation, launch whoever is held. When the
    animation finishes, clear the cylinder bit and leave. */
-// @symbol func_ov062_021161a8
-extern "C" int func_ov062_021161a8(daHolhei_c *self)
-{
-    if (self->mHeld != 0 && self->mModel.WillHitFrame(0x14)) {
-        func_ov002_020db54c((int)self->mHeld, 0x28000, 0x50000, self->mAngleY);
-        self->mHeld = 0;
-        func_02012694(0x126, &self->mCamSpacePosX);
+int daHolhei_c::St_Throw_Main() {
+    if (mHeld != 0 && mModel.WillHitFrame(0x14)) {
+        (mHeld)->func_ov002_020db54c(0x28000, 0x50000, mAngle.y);
+        mHeld = 0;
+        func_02012694(0x126, &mCamSpacePos);
     }
-    if (self->mModel.Finished()) {
-        self->mdCc_c.flags &= ~2;
-        ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211ded0);
+    if (mModel.Finished()) {
+        mdCc_c.flags &= ~2;
+        ChangeState(&data_ov062_0211ded0);
     }
     return 1;
 }
@@ -721,70 +629,64 @@ extern "C" int func_ov062_021161a8(daHolhei_c *self)
    than 0x2000 (45 degrees) off Chuckya's facing, hit flag 0x1000 lets the
    hitter try to grab it; within 0x2000, Chuckya tries to grab the hitter
    (func_ov002_020db5f4). */
-// @symbol func_ov062_02116010
-extern "C" void func_ov062_02116010(daHolhei_c *self)
-{
+void daHolhei_c::HandleCylinderHit() {
     u32 id;
     dActor_c *a;
-    int b;
     int angle;
     struct Vector3_16 v;
 
-    id = self->mdCc_c.otherOwner;
-    if (id != 0 &&
-        (a = dActor_c::FindWithID(id)) != 0 &&
-        (self->mdCc_c.hitFlags & 0x10) != 0) {
+    id = mdCc_c.otherOwner;
+    if (id != 0 && (a = dActor_c::FindWithID(id)) != 0 && (mdCc_c.hitFlags & 0x10) != 0) {
         v.x = 0x1000;
         v.y = 0;
         v.z = 0;
-        _ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player5Fix12IiE(self, &v, a, 0);
-        func_02012694(0x125, &self->mCamSpacePosX);
+        KillByInvincibleChar(v, *(daPly_c *)a, 0);
+        func_02012694(0x125, &mCamSpacePos);
         return;
     }
 
-    self->mFlags &= ~0x80;
+    mFlags &= ~0x80;
 
-    id = self->mdCc_c.otherOwner;
+    id = mdCc_c.otherOwner;
     if (id == 0)
         return;
     a = dActor_c::FindWithID(id);
     if (a == 0)
         return;
-    b = (int)(a->actorID == 0xbf); /* PLAYER */
-    if (b == 0)
+    if (!IsPlayerActor(a))
         return;
-    angle = self->HorzAngleToCPlayer();
-    angle = AngleDiff(angle, self->mAngleY);
+    daPly_c *player = static_cast<daPly_c *>(a);
+    angle = HorzAngleToCPlayer();
+    angle = AngleDiff(angle, mAngle.y);
     if (angle > 0x2000) {
-        if ((self->mdCc_c.hitFlags & 0x1000) == 0)
+        if ((mdCc_c.hitFlags & 0x1000) == 0)
             return;
-        self->mFlags |= 0x80;
-        if (((Player *)a)->TryGrab(*self) == 0)
+        mFlags |= 0x80;
+        if (player->TryGrab(*this) == 0)
             return;
-        self->mHeld = a;
-        self->mdCc_c.flags |= 2;
-        self->mHorzSpeed = 0;
-        ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211dea0);
+        mHeld = player;
+        mdCc_c.flags |= 2;
+        mHorzSpeed = 0;
+        ChangeState(&data_ov062_0211dea0);
         return;
     }
-    if (func_ov002_020db5f4(a, self) == 0)
+    if ((player)->func_ov002_020db5f4(this) == 0)
         return;
-    self->mHeld = a;
-    self->mHorzSpeed = 0;
-    ::daHolhei_c_ChangeState(self, (HolheiState *)data_ov062_0211def0);
+    mHeld = player;
+    mHorzSpeed = 0;
+    ChangeState(&data_ov062_0211def0);
 }
 
 /* 1 on a wall, 2 on a slope steeper than 0x1000, else 0. */
-// @symbol func_ov062_02115f84
-extern "C" int func_ov062_02115f84(daHolhei_c *self) {
+int daHolhei_c::ClassifyObstruction() {
     Vector3 v;
     short slope = 0;
-    if (self->mMeshClsn.IsOnGround()) {
-        dBgPi *floor = (dBgPi *)self->mMeshClsn.GetFloorResult();
+    if (mMeshClsn.IsOnGround()) {
+        dBgPi *floor = mMeshClsn.GetFloorResult();
         floor->surface.CopyNormalTo(v);
-        slope = func_02010844(self, &v, self->mAngleY);
+        slope = func_02010844(&v, mAngle.y);
     }
-    if (self->mMeshClsn.IsOnWall())
+    if (mMeshClsn.IsOnWall())
         return 1;
     if (slope < 0)
         slope = (short)-slope;

@@ -62,7 +62,7 @@ the module string is right.
 | group | count | bytes | notes |
 |---|---|---|---|
 | `MeshCollider` collision core | 8 | 10,412 | the octree; three `DetectClsn` overloads plus five named accessors |
-| `MeshCollider`, unnamed | 6 | 88 | `func_01ffb07c`..`func_01ffb0c8` — all matched, see below |
+| `MeshCollider` field accessors | 6 | 88 | 0x01ffb07c..0x01ffb0c8, now `dBgW_Kc::SetDepthDir`..`GetFile` — all matched, see below |
 | unnamed `func_01ff…`, unexamined | 19 | 10,764 | `func_01ff8000`..`func_01ffde98` |
 | runtime / SDK | 8 | 1,640 | `__aeabi_idiv`, `__aeabi_uidiv`, `__aeabi_uldiv`, `__aeabi_ulmod`, `OSReadROMArea`, `DMAStartTransfer`, `DMAStartTransferFB`, `IRQ::UserInterruptHandler` |
 
@@ -90,12 +90,12 @@ unmatched function in the game.
 
 | function | addr | size |
 |---|---|---|
-| `func_01ffb07c` — copies a Vector3 into the 0x38 member | 0x01ffb07c | 0x1c |
-| `func_01ffb098` — clears the 0x35 flag | 0x01ffb098 | 0xc |
-| `func_01ffb0a4` — sets the 0x35 flag | 0x01ffb0a4 | 0xc |
-| `func_01ffb0b0` — clears the 0x34 flag | 0x01ffb0b0 | 0xc |
-| `func_01ffb0bc` — sets the 0x34 flag | 0x01ffb0bc | 0xc |
-| `func_01ffb0c8` — `GetFile()`, returns the 0x20 member | 0x01ffb0c8 | 0x8 |
+| `dBgW_Kc::SetDepthDir` (was `func_01ffb07c`) — copies a Vector3 into the 0x38 member | 0x01ffb07c | 0x1c |
+| `dBgW_Kc::ClearDepthByDir` (was `func_01ffb098`) — clears the 0x35 flag | 0x01ffb098 | 0xc |
+| `dBgW_Kc::SetDepthByDir` (was `func_01ffb0a4`) — sets the 0x35 flag | 0x01ffb0a4 | 0xc |
+| `dBgW_Kc::ClearShallowOnly` (was `func_01ffb0b0`) — clears the 0x34 flag | 0x01ffb0b0 | 0xc |
+| `dBgW_Kc::SetShallowOnly` (was `func_01ffb0bc`) — sets the 0x34 flag | 0x01ffb0bc | 0xc |
+| `dBgW_Kc::GetFile() const` (was `func_01ffb0c8`) — returns the 0x20 member | 0x01ffb0c8 | 0x8 |
 | `MeshCollider::GetUnkOctreeY() const` | 0x01ffb0d0 | 0x1c |
 | `MeshCollider::GetOctreeOriginY() const` | 0x01ffb0ec | 0x10 |
 | `MeshCollider::GetTriangleOrigin(s16, Vector3&)` | 0x01ffd890 | 0x48 |
@@ -105,10 +105,11 @@ unmatched function in the game.
 All `1.2/sp2p3`, all byte-identical with reloc destinations checked.
 
 The six `func_01ff…` entries are MeshCollider methods whose symbols were never
-recovered, so they keep their `func_` names — `symbols.txt` is the authority and the
-filename is the symbol. They sit immediately before the named accessors, which is how
+recovered, so they kept their `func_` names at first. They are now `dBgW_Kc` members
+named for the fields they write (`symbols/actor_renames.tsv` records the evidence); the
+ROM still carries no symbol for them. They sit immediately before the named accessors, which is how
 they were found: disassembling the gap between the last unnamed function and
-`GetUnkOctreeY` turned up six one-liners. `func_01ffb07c` is what pins 0x38..0x40 as a
+`GetUnkOctreeY` turned up six one-liners. `SetDepthDir` (0x01ffb07c) is what pins 0x38..0x40 as a
 single `Vector3` (three word loads copied straight in), corroborated by `SetFile` seeding
 it to (0x1000, 0, 0), the unit X vector. #989 declares those three as scalars
 (`unk_38`/`unk_3c`/`unk_40`) and they are left that way here -- the bytes are identical
@@ -116,12 +117,13 @@ either way, and changing a struct other files build against is not this change's
 
 ### The prologue wall, which blocks four of their neighbours
 
-`func_01ffafd4` (0x34), `func_01ffb008` (0x28), `func_01ffb030` (0x4c) and `func_01ffa3e0`
-(0x5c) contain no privileged instruction, so the objective test does not exempt them.
+`_fp_init` (0x01ffafd4, 0x34), `__ieee_status` (0x01ffb008, 0x28), `__fp_status` (0x01ffb030,
+0x4c) and `func_01ffa3e0` (0x5c) contain no privileged instruction, so the objective test does
+not exempt them.
 **CORRECTED 2026-08-03: that reading was too literal — see "wall #2 is a tell, not a wall" below.** They are blocked on the
 same thing, and it is worth naming because it is cheap to mistake for "this was assembly".
 
-`func_01ffafd4` is the clean specimen: thirteen instructions, and the obvious C reproduces
+`_fp_init` (0x01ffafd4) is the clean specimen: thirteen instructions, and the obvious C reproduces
 **all thirteen**, in order, with the right registers. The only difference is that mwccarm
 brackets the body with `sub sp,sp,#4` / `add sp,sp,#4` and the ROM does not — 0x3c against
 0x34. That is 8-byte stack alignment for a prologue that pushes an odd number of registers
@@ -180,7 +182,7 @@ every source file that writes `/` or `%` on an `int` emits `bl _s32_div_f`. `eli
 rejects a file whose undefined references are not named in `config/**/symbols.txt`, so those
 files could byte-match forever and never enrol — the `bl` is a relocation, so the `.text`
 compares equal whether or not the target has a name. Adding the CodeWarrior spelling as a second
-symbol at the same address (the shape `_ZTV5Actor` / [data_0208e3a4](../config/arm9/symbols.txt) already uses) unblocked 64 files at once. Do not *rename* `__aeabi_idiv`: `tools/reloc_audit.py` maps the two spellings onto
+symbol at the same address (the shape the vtable aliases used before naming round 13 retired them) unblocked 64 files at once. Do not *rename* `__aeabi_idiv`: `tools/reloc_audit.py` maps the two spellings onto
 each other and wants both.
 
 **An alias must carry `size=0x0` (2026-08-04).** The aliases originally repeated the real size,
@@ -240,12 +242,12 @@ C function cannot have two entry points, so even a byte-exact C body would be a 
 
 Net: there are **no** clean C targets left in the maths block. It is vendor runtime end to end.
 Their body is a masked read-modify-write of the word at `func_0207322c()` — a function that
-just returns the constant 0x020aa3f4 (the FP status word) — returning the old value. `func_01ffb030` additionally
+just returns the constant 0x020aa3f4 (the FP status word) — returning the old value: ARM's `__ieee_status`. `__fp_status` additionally
 packs two 5-bit fields from bits [4:0] and [20:16] into [4:0] and [12:8] on the way in,
 unpacks the reverse on the way out, and sets bit 30.
 
 **A finding about the existing tree, not about ITCM.** The two arm9 functions that skip the
-padding are `func_02059468` and `func_02059824`, and both are currently committed as
+padding are `OSi_GetAndDisplayContext` and `OSi_AlarmHandler`, and both are currently committed as
 whole-function `asm` blocks carrying the `HAND-ASM PRIMITIVE` banner. Their bodies are
 `stmdb`/`bl`/`ldmia`/`bx` and nothing else, which does not meet the objective test in
 `notes/asm-policy.md` — so under the project's own rule they are misclassified and should
@@ -353,9 +355,9 @@ vendor code.
 
 ### Routing for whoever goes next
 
-`func_01ff859c` is `double -> unsigned long long`; `func_01ff8708` is the soft-double multiply;
+`_ll_ufrom_d` (0x01ff859c) is `double -> unsigned long long`; `func_01ff8708` is the soft-double multiply;
 `func_01ff8000` is the add; `func_01ff8e10` the subtract; `func_01ffa344` is `__aeabi_f2iz`;
-`func_01ffa440` is the int-to-float pair. All of them carry the caller-saved tell and several
+`_ffltu` (0x01ffa440) and `_fflt` are the int-to-float pair. All of them carry the caller-saved tell and several
 have no prologue at all, so the whole 0x01ff8000..0x01ffa9dc block -- about 9.2 KB -- is one
 hand-written soft-float library. Do not route cold C matching at it.
 

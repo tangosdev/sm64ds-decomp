@@ -1,0 +1,288 @@
+//cpp
+/* Push Block (PUSH_BLOCK 192) -- ov002/daObjPushblock_c.
+ *
+ * ov002 is mixed (Yoshi egg / switches / stars / player / ...). RTTI ov002:
+ * 0x0210966c names this class daObjPushblock_c; overlay_actors and the debug
+ * table name the profile PUSH_BLOCK. Base is dBgActor_c.
+ *
+ * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
+ * emits one .text section per function, in the REVERSE of source order, so
+ * the highest-address ROM function is written FIRST here. Do not reorder;
+ * InitResources is the key function, so the inline destructor in the class
+ * header makes mwccarm emit retail's D1-then-D0 pair with no D2 and no forcing
+ * helper. The compiler-owned RTTI and vtable are audited through the manifest.
+ *
+ * What stays:
+ * - dBgCh_Actr_UpdateContinuous_Veneer: named UpdateContinuous misses the
+ *   veneer dest (Behavior).
+ * - data_ov002_0210d7b4 CLPS: this TU consumes it, overlay .data owns it.
+ *   S14: g_profile_PUSHBLOCK stays outside the licensed .text.
+ * - daSCoin_c::Collect linked-actor helper (Behavior).
+ * - OnPushed fall-off-the-end return: adding `return 0;` emits mov r0,#0
+ *   and DIFFs (measured 2026-08-22).
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjPushblock_c_AssetId {
+    ASSET_OBJ_PUSHBLOCK_BMD = 0x0486,
+    ASSET_OBJ_PUSHBLOCK_KCL = 0x0487
+};
+
+#include "daObjPushblock_c.h"
+#include "Sound.h"
+#include "daPly_c.h"
+#include "SharedFilePtr.h"
+#include "decl_common.h"
+#include "daSCoin_c.h"
+#include "decl_Platform.h"
+#include "dBgCh_Gnd.h"
+#include "Particle__System.h"
+#include "ParticleIds.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+
+extern ModelFile data_ov002_0210df9c;
+extern ClsnFile data_ov002_0210df94;
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* Reconstructed source-style name: SM64DS proves daObjPushblock_c through RTTI,
+ * allocation size, vtable identity, and the PUSHBLOCK registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: PushBlock_Spawn.
+ *
+ * A natural `new daObjPushblock_c` calls the inherited fBase_c::operator new
+ * (_ZN7fBase_cnwEm) and emits the retail allocation/base/member seam
+ * (dBgActor_c C2, vptr, dBgCh_Actr C1). */
+daObjPushblock_c *daObjPushblock_c_classInit() {
+    return new daObjPushblock_c();
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* recovered: vtable identified, shared common types, declarations from a shared header
+ *
+ * daObjPushblock_c::InitResources -- vtable slot 0, ov002 0x020b8fe0. Attributed by
+ * the vtable: _ZTV16daObjPushblock_c (ov002 0x021096b0) carries this address at slot
+ * 0, where _ZTV10dBgActor_c carries fBase_c's generic 0x02043c80.
+ *
+ * A real method over the shared header. It used to be an extern "C" free
+ * function over a raw `char *self` reading every field by hand offset; the
+ * conversion is byte-exact under the pinned 2004/b56. */
+int daObjPushblock_c::InitResources() {
+    Vector3 v;
+    BMD_File *bmd;
+    KCL_File *kcl;
+
+    bmd = dExtSimpleModel_c::LoadFile(data_ov002_0210df9c);
+    mModel.SetFile(bmd, 1, -1);
+    UpdateModelPosAndRotY();
+    UpdateClsnPosAndRot();
+    kcl = dBgW_Kc::LoadFile(data_ov002_0210df94);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov002_0210d7b4);
+
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mWithMeshClsn.Init(this, 0x96000, 0x96000, 0, 0);
+
+    v.x = mPos.x;
+    v.y = mPos.y;
+    v.z = mPos.z;
+    v.y = v.y + 0x14000;
+    dBgCh_Gnd ground;
+    ground.SetObjAndPos(v, 0);
+    mGroundY = v.y;
+    if (ground.DetectClsn())
+        mGroundY = ground.clsnY;
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    return 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* recovered: renamed to Class_Method, RTTI class fields named, declarations from a shared header
+ *
+ * daObjPushblock_c::Behavior -- vtable slot 6, ov002 0x020b8dd4. Attributed by the
+ * vtable: _ZTV16daObjPushblock_c carries this address at slot 6, where
+ * _ZTV10dBgActor_c carries fBase_c's generic 0x02043b24.
+ *
+ * The real member form is byte-exact in this whole-TU context. Keeping the
+ * home-coordinate declarations beside their first uses reproduces the retail
+ * load/register order without raw field offsets. */
+int daObjPushblock_c::Behavior() {
+    Vector3 v;
+    Vector3 dst;
+    Vector3 pos;
+    dActor_c *q;
+
+    if (UpdateKillByMegaChar(0x1800, 0, 0, 0x96000) != 0) {
+        return 1;
+    }
+
+    if (mHorzSpeed != 0) {
+        v.x = 0;
+        dst.x = 0;
+        dst.y = 0;
+        dst.z = 0;
+        v.y = 0x96000;
+        v.z = 0x96000;
+        Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
+        MTX_MultVec43(&v, &gScratchMtx, &dst);
+        VEC_Add(&dst, &mPos, &dst);
+        dBgCh_Gnd ray;
+        ray.SetObjAndPos(dst, 0);
+        if (ray.DetectClsn()) {
+            if (mGroundY != ray.clsnY) {
+                mHorzSpeed = 0;
+            }
+        } else {
+            mHorzSpeed = 0;
+        }
+        UpdatePos(0);
+        dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+        UpdateModelPosAndRotY();
+        UpdateClsnPosAndRot();
+    }
+
+    mMeshCollider.SetClipRadius(0x12c000);
+    mMeshCollider.SetClipOffsetY(0x96000);
+    IsClsnInRangeOnScreen(0x3e8000, 0x96000);
+
+    if (mHorzSpeed != 0 && Vec3_Dist(&mPos, &mPrevPos) != 0) {
+        mSlideSound = Sound::PlayLong(mSlideSound, 3, 0x97, mCamSpacePos, 0);
+    }
+
+    if (Vec3_HorzDist(&mHomePos, &mPos) >= 0x12c000) {
+        if (mLinkedActor != 0) {
+            if (mLinkedActor->actorID == 0x149) {
+                const int homeX = mHomePos.x;
+                pos.x = homeX;
+                const int homeY = mHomePos.y;
+                pos.y = homeY;
+                const int homeZ = mHomePos.z;
+                pos.z = homeZ;
+                pos.y = homeY + 0x96000;
+                q = mLinkedActor;
+                q->mPos.x = homeX;
+                q->mPos.y = pos.y;
+                q->mPos.z = pos.z;
+                ((daSCoin_c *)mLinkedActor)->Collect();
+            }
+            mLinkedActor = 0;
+        }
+    }
+
+    mHorzSpeed = 0;
+    return 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* daObjPushblock_c::Render -- vtable slot 9, ov002 0x020b8dac. Attributed by the
+ * vtable: _ZTV16daObjPushblock_c carries this address at slot 9, where
+ * _ZTV10dBgActor_c carries fBase_c's generic 0x02043af0.
+ *
+ * Draws the block's own dExtSimpleModel_c sub-object at +0xd4 (dBgActor_c::mModel, inherited)
+ * through dExtSimpleModel_c::Render (vtable slot 5). mwccarm dispatches the embedded-member
+ * call through the vtable rather than devirtualizing it, so the ROM's indirect
+ * call is reproduced from the plain named form. */
+int daObjPushblock_c::Render() {
+    mModel.Render(0);
+    return 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* recovered: real C++ method */
+/* daObjPushblock_c::CleanupResources() -- takes the block's dBgW collision out of the
+ * world if it is still registered, then gives back the two shared files. */
+int daObjPushblock_c::CleanupResources() {
+    if (mMeshCollider.IsEnabled()) {
+        mMeshCollider.Disable();
+    }
+    data_ov002_0210df9c.Release();
+    data_ov002_0210df94.Release();
+    return 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* recovered: named members + real C++ method */
+/* daObjPushblock_c::OnPushed(dActor_c &) -- slot 25. Takes the pusher's facing as its
+ * own slide direction and picks the speed from the pusher's character id:
+ * 2 (Wario) gets the fast 0x8000, anything else 0x4000. */
+/* THE MISSING RETURN IS DELIBERATE AND LOAD-BEARING. The header declares slot 25
+ * as `int`, but this body sets no return value and the ROM's 0x2c bytes leave r0
+ * holding whatever the caller had. Adding `return 0;` to satisfy the declaration
+ * emits a real `mov r0,#0` and BREAKS THE MATCH -- measured 2026-08-22.
+ *
+ * Slot 25's return type is UNCONSTRAINED by evidence: this is the only recovered
+ * OnPushed body in the tree, and a fall-off-the-end body compiles identically
+ * under `int` and `void`. The `int` comes from the family convention and from
+ * the neighbouring slots (OnAttacked1/2, OnHitFromUnderneath,
+ * OnHitByCannonBlastedChar) which DO return values -- the same unfalsifiable
+ * shape already analysed for slot 19, where four constrained overrides settle it.
+ *
+ * The ROM sets no return value on the early exits: r0 keeps whatever the last
+ * call left there, and the body falls through to the epilogue. A bare `return`
+ * is not valid C++ in a function that returns int. */
+void daObjPushblock_c::OnPushed(dActor_c &other) {
+    dActor_c *pusher = &other;
+    if (pusher != 0) {
+        mPrevAngle.y = pusher->mAngle.y;
+        if (pusher->param1 == 2)
+            mHorzSpeed = 0x8000;
+        else
+            mHorzSpeed = 0x4000;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* daObjPushblock_c::OnHitByMegaChar -- vtable slot 27, ov002 0x020b8d14. Attributed by
+ * the vtable: _ZTV16daObjPushblock_c carries 0x020b8d14 at slot 27 -- vtable + 0x6c --
+ * where _ZTV10dBgActor_c carries dActor_c's generic 0x02010124. Confirmed with
+ * tools/mangle.py: _ZN16daObjPushblock_c15OnHitByMegaCharER7daPly_c.
+ *
+ * Same idiom as daObjSlIceBlock_c::OnHitByMegaChar: daPly_c::IncMegaKillCount is a real
+ * method, and the trailing unqualified Kill() dispatches virtually through slot
+ * 31. daObjPushblock_c does override slot 31 (its own _ZN16daObjPushblock_c4KillEv), so this
+ * reaches daObjPushblock_c::Kill through the vtable rather than the base. */
+void daObjPushblock_c::OnHitByMegaChar(daPly_c &player) {
+    player.IncMegaKillCount();
+    Kill();
+}
+
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* daObjPushblock_c::Kill() -- vtable slot 31, ov002 0x020b8c9c. Attributed by the
+ * vtable: _ZTV16daObjPushblock_c carries this address at slot 31 -- vtable + 0x7c --
+ * where _ZTV10dBgActor_c carries _ZN10dBgActor_c4KillEv, and slot 30 carries
+ * dActor_c's 0x020100dc in both tables. So this is daObjPushblock_c's own override of
+ * the one virtual dBgActor_c adds.
+ *
+ * Same shape as dBgActor_c::Kill (its base's slot 31): spawn a poof particle
+ * above the block, poof-dust at that point, play the break sound at
+ * mCamSpacePos, then mark for destruction. */
+void daObjPushblock_c::Kill() {
+    Vector3 vec;
+    Vector3 vec2;
+    vec.x = mPos.x;
+    vec.y = mPos.y;
+    vec.z = mPos.z;
+    vec.y += 0x96000;
+    Particle::System::NewSimple(kPtclStoneBlockBreak, vec.x, vec.y, vec.z);
+    vec2.x = vec.x;
+    vec2.y = vec.y;
+    vec2.z = vec.z;
+    PoofDustAt(vec2);
+    Sound::PlayBank3(0x41, mCamSpacePos);
+    MarkForDestruction();
+}
+
+/* Order is the retail initializer: model 0x486, mesh-collision 0x487. mwcc
+ * emits __sinit_d_a_obj_pushblock.cpp from these two definitions. */
+ModelFile data_ov002_0210df9c(ASSET_OBJ_PUSHBLOCK_BMD);
+ClsnFile data_ov002_0210df94(ASSET_OBJ_PUSHBLOCK_KCL);

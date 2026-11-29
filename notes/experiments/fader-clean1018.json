@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "task": "fader-clean1018",
+  "base_commit": "39e85ae247da338885b6063c69bf7fef40e99454",
+  "candidate": "this commit; immutable SHA recorded by the queue",
+  "completion": "partial",
+  "source": "src/runtime/graphics/fader/d_fader.cpp",
+  "raw_object_comparison": {
+    "baseline_commit": "39e85ae247da338885b6063c69bf7fef40e99454",
+    "candidate_source": "src/runtime/graphics/fader/d_fader.cpp",
+    "candidate_source_sha256": "ffe77bcda5c661173978225292d8647abfa2fc2dbc177c53c57d1a62de0f7a2b",
+    "baseline_source_sha256": "ef31535175d59c73cad8ce24a9cdc58aa72db44631236f8db9d327cec1139bfc",
+    "compiler": "2004/b56",
+    "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "raw_object_equal": true,
+    "original_object_bytes": 12920,
+    "candidate_object_bytes": 12920,
+    "original_object_sha256": "93cfa557e878e4ef846d30012690703b06c50d919cbfc3793f19f8887e270f49",
+    "candidate_object_sha256": "93cfa557e878e4ef846d30012690703b06c50d919cbfc3793f19f8887e270f49"
+  },
+  "source_changes": {
+    "removed_field_casts": 7,
+    "native_helper_interfaces": [
+      "cstd::fdiv",
+      "CP15::FlushAndInvalidateDataCache",
+      "GX::LoadBGPltt",
+      "GXS::LoadBGPltt",
+      "ApproachLinear"
+    ],
+    "approach_linear_contract": "int return and int reference agree with definition; return unused here",
+    "typed_matrix_pointer_declarations": 3,
+    "shared_headers_changed": false,
+    "actors_or_minigames_changed": false
+  },
+  "negative_experiments": {
+    "interface": "G2x::SetBlendBrightness final argument int -> existing header short",
+    "native_variants_tried": 15,
+    "exact_matches": 0,
+    "sizes": {
+      "dFdWipe_c::AdvanceFade": [
+        320,
+        328
+      ],
+      "dFdColor_c::AdvanceFade": [
+        148,
+        156
+      ]
+    },
+    "explanation": "Direct native calls add signed-16-bit argument extension; these experiments do not prove the original parameter width or impossibility of a matching native formulation."
+  },
+  "production_ownership": {
+    "text": [
+      "0x020171c8",
+      "0x0201787c"
+    ],
+    "text_bytes": 1716,
+    "functions": 30,
+    "data": [
+      "0x0208ea50",
+      "0x0208eb54"
+    ],
+    "data_bytes": 260,
+    "mode": "intact-object",
+    "policy_changed": false
+  },
+  "strict_linkcheck": {
+    "command": "python tools/prepush_linkcheck.py --files src/runtime/graphics/fader/d_fader.cpp --json build/fader-clean1018-linkcheck.json",
+    "exit_code": 0,
+    "verified": 30,
+    "blind": 0,
+    "log": "build/fader-clean1018-linkcheck.log"
+  },
+  "full_production": {
+    "command": "python tools/rombuild.py -j16 --no-rom",
+    "exit_code": 0,
+    "log": "build/fader-clean1018-rombuild-final.log",
+    "modules_exact": 106,
+    "module_count": 106,
+    "source_build": {
+      "totalCodeFunctions": 11397,
+      "totalCodeBytes": 2238108,
+      "compiledFunctions": 11334,
+      "compiledBytes": 2225480,
+      "sourceFunctions": 11334,
+      "sourceBytes": 2225480,
+      "modFunctions": 0,
+      "modBytes": 0,
+      "sourceBytesPercent": 99.43577343005789,
+      "reproducingFunctions": 11334,
+      "reproducingBytes": 2225480,
+      "mismatchingFunctions": 0,
+      "mismatchingFunctionBytes": 0,
+      "differingSourceBytes": 0,
+      "sourceDataClaims": 348,
+      "sourceBssClaims": 246,
+      "sourceBssBytes": 31320,
+      "reproducingDataClaims": 348,
+      "reproducingDataClaimBytes": 14532,
+      "mismatchingDataClaims": 0,
+      "mismatchingDataClaimBytes": 0
+    },
+    "new_symbol_errors": [],
+    "baseline_symbol_error_count": 9,
+    "data_advisory": {
+      "verified": 1003,
+      "partial": 1572,
+      "differs": 1,
+      "unnamed": 15,
+      "differingSymbols": [
+        {
+          "module": "arm9",
+          "symbol": "_ZTV10dCcAcPos_c",
+          "addr": 34137860,
+          "bytes": 16
+        }
+      ]
+    },
+    "packaged_candidate_rom": false
+  },
+  "baseline_control": {
+    "command": "python tools/tubuild.py linkcheck --baseline -j16",
+    "exit_code": 0,
+    "modules_exact": 106,
+    "strict_symbols_exit_code": 1,
+    "strict_symbol_errors": 9,
+    "rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "scope": "scratch control only; not all source providers admitted",
+    "log": "build/fader-clean1018-baseline.log"
+  },
+  "other_checks": {
+    "declaration_agreement": "--changed base: no new disagreements; whole scan 6935 -> 6933, no baseline edit",
+    "source_style": "0 findings, 0 formatting deferrals",
+    "dead_references": "no new dead references, no broken Markdown links"
+  },
+  "remaining": [
+    "G2x argument-width interface needs callee/caller provenance and matching study.",
+    "Base header retains the Memory::operator_delete2 encoded allocator boundary.",
+    "Matrix declaration improvement does not unify other matrix source definitions.",
+    "Scene/frame consumers retain manual virtual dispatch outside this slice.",
+    "Nine emitted metadata/name records retain existing licensed externalization; no storage-policy change."
+  ],
+  "independent_review": "pending; recorded separately against the immutable candidate",
+  "pr_or_merge": "not requested"
+}

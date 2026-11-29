@@ -12,7 +12,7 @@
  *
  *     0x110 dCcAc_c         0x34   -> 0x144
  *     0x144 dBgCh_Actr               0x1bc  -> 0x300
- *     0x300 ModelAnim                  0x64   -> 0x364
+ *     0x300 dExtAnmModel_c                  0x64   -> 0x364
  *     0x364 dExtShadowModel_c                0x28   -> 0x38c
  *
  * Member NAMES are the ones this header already used -- a rebase should not
@@ -28,15 +28,13 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "Model.h"
-#include "ModelAnim.h"
+#include "dExtSimpleModel_c.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAc_c.h"
 #include "dCcAcPos_c.h"
 #include "dExtShadowModel_c.h"
-#include "TextureTransformer.h"
+#include "dExtAnmTexSRT_c.h"
 #include "dBgCh_Actr.h"
-
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
 
 struct daPropeller_Heyho_c : dEnemyBase_c {
     /* What mCurrentState points at. ChangeState writes the pointer and calls
@@ -50,34 +48,36 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
 
     dCcAc_c           mdCcAc_c;   /* 0x110 */
     dBgCh_Actr                 mWithMeshClsn;         /* 0x144 */
-    ModelAnim                    mModelAnim;            /* 0x300 */
+    dExtAnmModel_c mAnmModel;                         /* 0x300 */
     dExtShadowModel_c                  mShadowModel;          /* 0x364 */
-    /* 0x30-byte block copy from data_020a0e68 in func_ov070_02120070; that
-       helper then passes it to DropShadowRadHeight. Left as twelve words
-       rather than Matrix4x3: Vector3's destructor would change D1/D0.
-       [func_ov070_02120070, in src/game/actors/d_a_propeller_heyho.cpp] */
-    s32                          mShadowMatrix[12];     /* 0x38c */
+    /* Shadow matrix written by UpdateModelAndShadow and passed to
+       DropShadowRadHeight. */
+    Matrix4x3 mShadowMatrix;                            /* 0x38c */
     State                       *mCurrentState;         /* 0x3bc */
-    /* InitResources copies mPosX/Y/Z here. Wander/chase compare Vec3_Dist
+    /* InitResources copies mPos.x/.y/.z here. Wander/chase compare Vec3_Dist
        against this triple; several states rewrite it from the live position
-       and add a Y lift (0xc8000 / 0x12c000). 0211fd98 only reads it;
-       0211f62c writes `+= 0x12c000`.
-       [InitResources / func_ov070_0211f62c / func_ov070_0211fae4 /
-        func_ov070_0211f6e0, in src/game/actors/d_a_propeller_heyho.cpp] */
-    s32                          mHomePosX;             /* 0x3c0 */
-    s32                          mHomePosY;             /* 0x3c4 */
-    s32                          mHomePosZ;             /* 0x3c8 */
+       and add a Y lift (0xc8000 / 0x12c000). Keep both component names and
+       the Vector3 view over the same 0x3c0-0x3cc storage. 0211fd98 only reads
+       it; 0211f62c writes `+= 0x12c000`.
+       [InitResources / St_Settle_Main / St_Chase_Main /
+        St_Dive_Main, in src/game/actors/d_a_propeller_heyho.cpp] */
+    union {
+        struct {
+            s32 mHomePosX, mHomePosY, mHomePosZ;
+        };
+        Vector3 mHomePos; /* 0x3c0 */
+    };
     /* Attack cooldown, in frames. Behavior ticks it with DecIfAbove0_Short;
        wander skips its chase trigger while it is non-zero; fire/dive/settle exits store
        0x5a (90 frames).
-       [Behavior / func_ov070_0211fd98 / func_ov070_0211f48c /
-        func_ov070_0211f62c / func_ov070_0211f6e0,
+       [Behavior / St_Wander_Main / St_Fire_Main /
+        St_Settle_Main / St_Dive_Main,
         in src/game/actors/d_a_propeller_heyho.cpp] */
     u16                          mCooldown;             /* 0x3cc */
     u8  pad_3ce[0x2];
-    /* Particle uniqueIDs: System::New 0x13a and NewUnkCallback818 0x13b in
+    /* Particle uniqueIDs: System::New 0x13a and NewCleanParticle 0x13b in
        the defeated-state helper, only while mStateStep is set.
-       [func_ov070_0211f368, in src/game/actors/d_a_propeller_heyho.cpp] */
+       [St_Knocked_Main, in src/game/actors/d_a_propeller_heyho.cpp] */
     u32                          mParticle0;            /* 0x3d0 */
     u32                          mParticle1;            /* 0x3d4 */
     /* Per-state step/sub-phase word. Dive init (0211fa80), settle init
@@ -87,26 +87,26 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
        starts the 02123528 animation, and 0 for the attack-mask and metal/shell
        knock-outs; the mega-character knock-out leaves it unchanged. The knocked-state main (0211f368) spawns its particles only
        while it is non-zero.
-       [func_ov070_0211fa80 / func_ov070_0211f694 / func_ov070_0211f62c /
-        func_ov070_0211f100, in src/game/actors/d_a_propeller_heyho.cpp] */
+       [St_Dive_Init / St_Settle_Init / St_Settle_Main /
+        HandleContact, in src/game/actors/d_a_propeller_heyho.cpp] */
     s32                          mStateStep;            /* 0x3d8 */
-    /* Set 1 by 0211f100 when a contact that called Player::Hurt starts the
+    /* Set 1 by 0211f100 when a contact that called daPly_c::Hurt starts the
        02123528 animation during the dive state; only the dive init (0211fa80)
        clears it. 0211f694 only reads it. Dive's finished-anim path only
        returns to wander while this is 1.
-       [func_ov070_0211f100 / func_ov070_0211fa80 / func_ov070_0211f6e0 /
-        func_ov070_0211f694, in src/game/actors/d_a_propeller_heyho.cpp] */
+       [HandleContact / St_Dive_Init / St_Dive_Main /
+        St_Settle_Init, in src/game/actors/d_a_propeller_heyho.cpp] */
     s32                          mHitDuringAttack;      /* 0x3dc */
     /* param1 & 0xff, with 0xff folded to 0. Zero disables the fireball
        state; non-zero is a 50% roll in the chase helper.
-       [InitResources / func_ov070_0211fae4,
+       [InitResources / St_Chase_Main,
         in src/game/actors/d_a_propeller_heyho.cpp] */
     s32                          mCanSpitFire;          /* 0x3e0 */
     u8  pad_3e4[0x2];
     /* Heading toward the player or home. Chase/fire/dive inits and
        ApproachAngle targets write it.
-       [func_ov070_0211fa80 / func_ov070_0211fae4 / func_ov070_0211fd98 /
-        func_ov070_0211f48c / func_ov070_0211f6e0,
+       [St_Dive_Init / St_Chase_Main / St_Wander_Main /
+        St_Fire_Main / St_Dive_Main,
         in src/game/actors/d_a_propeller_heyho.cpp] */
     s16                          mTargetAngY;           /* 0x3e6 */
 
@@ -114,7 +114,7 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
     virtual ~daPropeller_Heyho_c() {}
 
     virtual s32   OnYoshiTryEat();         /* slot 18 */
-    virtual void  OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
     virtual s32   OnAimedAtWithEgg();      /* slot 29 */
 
     int Behavior();
@@ -123,30 +123,31 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
 
-    int func_ov070_0211f48c();
-    int func_ov070_0211f62c();
-    int func_ov070_0211f6e0();
-
-    static void *operator new(size_t size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
+    int St_Fire_Main();
+    int St_Settle_Main();
+    int St_Dive_Main();
+    void UpdateModelAndShadow();
+    int St_Wander_Init();
+    int St_Wander_Main();
+    int St_Chase_Init();
+    int St_Chase_Main();
+    int St_Dive_Init();
+    int St_Settle_Init();
+    int St_Fire_Init();
+    short St_Knocked_Init();
+    int St_Knocked_Main();
+    void HandleContact();
+    void func_ov070_0211f0a4();
 };
 
 /* Inline destructor is not the key function; OnYoshiTryEat is the first
  * out-of-line virtual, so this TU emits the vtable. The factory is
- * `return new daPropeller_Heyho_c()`; the leaf size_t operator new
- * forwards to `_ZN7fBase_cnwEj` until #2570's fBase overload lands. */
-extern int _ZTV19daPropeller_Heyho_c[];
+ * `return new daPropeller_Heyho_c()`, which calls the inherited
+ * fBase_c::operator new (`_ZN7fBase_cnwEm`). */
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daPropeller_Heyho_c_State_size_must_be_0x10[
     sizeof(daPropeller_Heyho_c::State) == 0x10 ? 1 : -1];
-#endif
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daPropeller_Heyho_c_size_must_be_0x3e8[
     sizeof(daPropeller_Heyho_c) == 0x3e8 ? 1 : -1];
-#endif
 
 #endif /* DAPROPELLER_HEYHO_C_H */

@@ -8,15 +8,15 @@
  * 0x0212ed54 (historical alias LakituBro_Spawn) constructs the same types at
  * the same offsets before storing _ZTV11daC_Jugem_c.
  *
- *     0x110 ModelAnim                  0x64    -> 0x174
- *     0x174 ModelAnim                  0x64    -> 0x1d8
- *     0x1d8 TextureSequence            0x14    -> 0x1ec
+ *     0x110 dExtAnmModel_c                  0x64    -> 0x174
+ *     0x174 dExtAnmModel_c                  0x64    -> 0x1d8
+ *     0x1d8 dExtAnmTexPat_c            0x14    -> 0x1ec
  *     0x1ec state-record pointer        0x4    -> 0x1f0
  *     0x1f0 dExtShadowModel_c          0x28    -> 0x218
  *     0x218 dExtShadowModel_c          0x28    -> 0x240
  *     0x240 shadow matrix              0x30    -> 0x270
  *     0x270 shadow matrix              0x30    -> 0x2a0
- *     0x2a0 Player* (who he talks to)   0x4    -> 0x2a4
+ *     0x2a0 daPly_c* (who he talks to)   0x4    -> 0x2a4
  *
  * The factory calls fBase_c::operator new(744), so 0x2e8 is this class's
  * sizeof. SM64DS proves it as daC_Jugem_c through RTTI, allocation size and
@@ -25,38 +25,28 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dExtShadowModel_c.h"
-#include "TextureSequence.h"
+#include "dExtAnmTexPat_c.h"
 
 struct daC_Jugem_c : dEnemyBase_c {
-    /* Not Matrix4x3: this TU sees math/Matrix.h first, and that spelling's
-       Vector3 destructor would reorder ~daC_Jugem_c. The copies are 12 words. */
-    struct ShadowMat { s32 m[12]; };
-
     /* The state machine this class drives itself with: twelve records, each
        an {enter, run} pair of pointers-to-member, built by the module sinit.
        SetState installs one and runs its enter; Behavior calls the run. */
     typedef int (daC_Jugem_c::*StateFn)();
 
-    ModelAnim                    mModelAnim1;           /* 0x110 */
-    ModelAnim                    mModelAnim2;           /* 0x174 */
-    TextureSequence              mTextureSequence;      /* 0x1d8 */
+    dExtAnmModel_c mAnmModel1;                          /* 0x110 */
+    dExtAnmModel_c mAnmModel2;                          /* 0x174 */
+    dExtAnmTexPat_c mTextureSequence;                   /* 0x1d8 */
     StateFn                     *mState;                /* 0x1ec */
     dExtShadowModel_c            mShadowModel1;         /* 0x1f0 */
     dExtShadowModel_c            mShadowModel2;         /* 0x218 */
-    ShadowMat                    mShadowMat1;           /* 0x240 */
-    ShadowMat                    mShadowMat2;           /* 0x270 */
-    Player                      *mTalkPlayer;           /* 0x2a0 */
-    s32                          mTargetX;              /* 0x2a4 */
-    s32                          mTargetY;              /* 0x2a8 */
-    s32                          mTargetZ;              /* 0x2ac */
-    s32                          mCamLookX;             /* 0x2b0 */
-    s32                          mCamLookY;             /* 0x2b4 */
-    s32                          mCamLookZ;             /* 0x2b8 */
-    s32                          mCamPosX;              /* 0x2bc */
-    s32                          mCamPosY;              /* 0x2c0 */
-    s32                          mCamPosZ;              /* 0x2c4 */
+    Matrix4x3 mShadowMat1;                              /* 0x240 */
+    Matrix4x3 mShadowMat2;                              /* 0x270 */
+    daPly_c *mTalkPlayer;                               /* 0x2a0 */
+    Vector3 mTarget;                                    /* 0x2a4 */
+    Vector3 mCamLook;                                   /* 0x2b0 */
+    Vector3 mCamPos;                                    /* 0x2bc */
     s32                          mTimer;                /* 0x2c8 */
     s32                          mAuxCounter;           /* 0x2cc -- per-state scratch */
     s32                          mVariant;              /* 0x2d0 -- spawn-param variant; picks the init path and the shadow update */
@@ -107,9 +97,6 @@ struct daC_Jugem_c : dEnemyBase_c {
     void UpdateShadowPlayer();   /* ambient variant: own shadow plus one ahead of the player */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daC_Jugem_c_size_must_be_0x2e8[sizeof(daC_Jugem_c) == 0x2e8 ? 1 : -1];
-#endif
 
 #endif /* DAC_JUGEM_C_H */

@@ -1,21 +1,17 @@
-extern void func_ov007_020c78dc(int x);
-extern void func_ov007_020c3d1c(void *p);
+#include "Ov007Spring.h"
+#include "Ov007MenuMem.h"
 
-struct S {
-    int n;        /* [0] */
-    int m;        /* [4] */
-    int *a;       /* [8] */
-    int *b;       /* [0xc] */
-};
+extern void func_ov007_020c78dc(Ov007PointList *list);
 
-void func_ov007_020c7368(struct S *s)
-{
+/* Frees a func_ov007_020c73f0 grid: every row list, then every column list
+ * (func_ov007_020c78dc), both list arrays and the grid itself. */
+void func_ov007_020c7368(Ov007Grid *grid) {
     int i;
-    for (i = 0; i < s->m; i++)
-        func_ov007_020c78dc(s->a[i]);
-    for (i = 0; i < s->n; i++)
-        func_ov007_020c78dc(s->b[i]);
-    func_ov007_020c3d1c(s->a);
-    func_ov007_020c3d1c(s->b);
-    func_ov007_020c3d1c(s);
+    for (i = 0; i < grid->rows; i++)
+        func_ov007_020c78dc(grid->rowLists[i]);
+    for (i = 0; i < grid->columns; i++)
+        func_ov007_020c78dc(grid->columnLists[i]);
+    func_ov007_020c3d1c(grid->rowLists);
+    func_ov007_020c3d1c(grid->columnLists);
+    func_ov007_020c3d1c(grid);
 }

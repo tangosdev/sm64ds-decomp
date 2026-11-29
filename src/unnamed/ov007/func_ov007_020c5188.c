@@ -1,18 +1,21 @@
-// @symbol func_ov007_020c5188
-/* recovered: shared common types, declarations from a shared header */
-#include "decl_common.h"
-/* recovered: shared common types */
 #include "common.h"
-extern void AddVec3(struct Vector3 *a, struct Vector3 *b, struct Vector3 *c);
+#include "nitro/fx/fx.h"
+#include "Ov007Picker.h"
+#include "nitro/fx/fx_vec.h"
 
-#define DIVR(x) ((int)(((long long)(x) * -1000 + 0x800) >> 12))
+extern void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping);
+extern void func_ov007_020c7b2c(struct Ov007Link *link, int stiffness, int damping);
+extern void func_ov007_020c81a0(Ov007Follower *f, int damping, int shift);
+extern void func_ov007_020c831c(Ov007Follower *f, int damping, int shift);
 
-void func_ov007_020c5188(char *sb, int arg1)
-{
+#define DIVR(x) FX_MUL(x, -1000)
+
+void func_ov007_020c5188(char *sb, int shift) {
+    Ov007Picker *self = (Ov007Picker *)sb;
     int p;
     int oc;
     int count;
-    int stride;
+    int damping;
     int fp;
     int r8;
     int start_fp;
@@ -20,17 +23,17 @@ void func_ov007_020c5188(char *sb, int arg1)
     int v18;
     int v1c;
     int v20;
-    struct Vector3 backup;
-    int *r7;
-    int *r6;
+    VecFx32 backup;
+    VecFx32 *min;
+    VecFx32 *max;
 
-    p = arg1;
-    stride = *(int *)(*(char **)(sb + 0x1c) + 4);
+    p = shift;
+    damping = self->params->damping;
     count = 1 << p;
-    backup = *(struct Vector3 *)(sb + 0x70);
-    r7 = (int *)(sb + 0xb8);
-    r6 = (int *)(sb + 0xc4);
-    AddVec3((struct Vector3 *)(sb + 0x88), (struct Vector3 *)(sb + 0x70), (struct Vector3 *)(sb + 0x70));
+    backup = self->pos;
+    min = &self->boundsMin;
+    max = &self->boundsMax;
+    VEC_Add(&self->posOffset, &self->pos, &self->pos);
 
     oc = 0;
     if (count > 0) {
@@ -41,48 +44,59 @@ void func_ov007_020c5188(char *sb, int arg1)
         v20 = 0;
         do {
             fp = start_fp;
-            if (*(int *)(sb + 8) > 0) {
+            if (self->groupCount > 0) {
                 do {
-                    int *r5 = ((int **)*(void **)(sb + 0x3c))[fp];
-                    func_ov007_020c7560(r5, ((int *)*(void **)(sb + 0x18))[0], ((int *)*(void **)(sb + 0x18))[1]);
+                    Ov007PointList *r5 = self->pointLists[fp];
+                    func_ov007_020c7560(r5, self->springConstants[0], self->springConstants[1]);
                     if (fp >= 1) {
-                        func_ov007_020c7b2c((int)((void **)*(void **)(sb + 0x40))[fp], ((int *)*(void **)(sb + 0x18))[4], ((int *)*(void **)(sb + 0x18))[5]);
-                        func_ov007_020c7b2c((int)((void **)*(void **)(sb + 0x44))[fp], ((int *)*(void **)(sb + 0x18))[4], ((int *)*(void **)(sb + 0x18))[5]);
+                        func_ov007_020c7b2c(self->headLinks[fp], self->springConstants[4],
+                                            self->springConstants[5]);
+                        func_ov007_020c7b2c(self->tailLinks[fp], self->springConstants[4],
+                                            self->springConstants[5]);
                     }
                     r8 = start_r8;
-                    if (r5[1] > 0) {
+                    if (r5->count > 0) {
                         do {
-                            int *node = ((int **)r5[0])[r8];
-                            func_ov007_020c7b2c(((int *)(((void **)*(void **)(sb + 0x34))[fp]))[r8],
-                                                ((int *)*(void **)(sb + 0x18))[2],
-                                                ((int *)*(void **)(sb + 0x18))[3]);
-                            func_ov007_020c81a0(node, stride, p);
+                            Ov007Follower *node = r5->items[r8];
+                            func_ov007_020c7b2c(self->groupLinks[fp][r8], self->springConstants[2],
+                                                self->springConstants[3]);
+                            func_ov007_020c81a0(node, damping, p);
                             {
-                                int *pt = (int *)node[0];
-                                if (r7[0] > pt[0]) { pt[0] = r7[0]; node[1] = DIVR(node[1]); }
-                                else if (r6[0] < pt[0]) { pt[0] = r6[0]; node[1] = DIVR(node[1]); }
+                                VecFx32 *pt = node->target;
+                                if (min->x > pt->x) {
+                                    pt->x = min->x;
+                                    node->velocity.x = DIVR(node->velocity.x);
+                                } else if (max->x < pt->x) {
+                                    pt->x = max->x;
+                                    node->velocity.x = DIVR(node->velocity.x);
+                                }
                             }
                             {
-                                int *pt = (int *)node[0];
-                                if (r7[1] > pt[1]) { pt[1] = r7[1]; node[2] = DIVR(node[2]); }
-                                else if (r6[1] < pt[1]) { pt[1] = r6[1]; node[2] = DIVR(node[2]); }
+                                VecFx32 *pt = node->target;
+                                if (min->y > pt->y) {
+                                    pt->y = min->y;
+                                    node->velocity.y = DIVR(node->velocity.y);
+                                } else if (max->y < pt->y) {
+                                    pt->y = max->y;
+                                    node->velocity.y = DIVR(node->velocity.y);
+                                }
                             }
                             r8++;
-                        } while (r8 < r5[1]);
+                        } while (r8 < r5->count);
                     }
                     fp++;
-                } while (fp < *(int *)(sb + 8));
+                } while (fp < self->groupCount);
             }
-            if (*(int *)(sb + 4) == 2) {
-                (*(int **)(sb + 0x6c))[6] = v18;
-                (*(int **)(sb + 0x6c))[5] = (*(int **)(sb + 0x6c))[6];
-                (*(int **)(sb + 0x6c))[4] = (*(int **)(sb + 0x6c))[5];
-                func_ov007_020c7b2c(*(int *)(sb + 0xa4), 0xbb8, v1c);
-                func_ov007_020c831c(*(void **)(sb + 0x6c), v20, p);
+            if (self->mode == 2) {
+                self->posPoint->force.z = v18;
+                self->posPoint->force.y = self->posPoint->force.z;
+                self->posPoint->force.x = self->posPoint->force.y;
+                func_ov007_020c7b2c(self->link, 0xbb8, v1c);
+                func_ov007_020c831c(self->posPoint, v20, p);
             }
             oc++;
         } while (oc < count);
     }
 
-    *(struct Vector3 *)(sb + 0x70) = backup;
+    self->pos = backup;
 }

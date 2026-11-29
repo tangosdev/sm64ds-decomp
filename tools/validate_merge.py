@@ -30,7 +30,9 @@ import tempfile
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import asm_policy as AP  # noqa: E402
+import objisolate as OI  # noqa: E402
 import rombuild_check as RBC  # noqa: E402
+import source_coverage as SC  # noqa: E402
 
 FUNC_RE = re.compile(
     r"^(\S+)\s+kind:function\((?:arm|thumb),size=0x([0-9a-fA-F]+)\).*?addr:0x([0-9a-fA-F]+)")
@@ -1222,7 +1224,7 @@ def classify_repartition(bf, hf):
     the gate as written makes the correction the one edit that cannot land, and holds the
     tree in a state where its own count is a fiction. PR #2360 is the live case:
     `func_020610fc` is declared 0x3c, the routine is 0x2c and ends in `b self`, and the
-    remaining 0x10 is a separate routine that `src/unnamed/arm9/0201/func_02019ebc.c` CALLS -- a call
+    remaining 0x10 is a separate routine that `src/unnamed/arm9/0201/func_02019dfc.cpp` CALLS -- a call
     `config/unresolved-baseline.json` records as missing because nothing defines it.
 
     That is the trap the WITHDRAWN carve-out below was written for: "treating both as
@@ -1444,8 +1446,8 @@ def _load_json(path, optional=False):
         return None
     p = pathlib.Path(path)
     if optional and not p.exists():
-        # An optional phase that did not run leaves no artifact.  That is "not
-        # checked", not "failed" -- see _port_state.
+        # An optional report that was not produced leaves no artifact. That is
+        # "not checked", not "failed".
         return None
     return json.loads(p.read_text(encoding="utf-8"))
 
@@ -1514,8 +1516,71 @@ def _data_anchor(row):
     return (row.get("module"), addr, size)
 
 
+def _spans_cover(spans, start, end):
+    """True when every byte of ``[start, end)`` sits in the union of half-open spans."""
+    if end <= start:
+        return False
+    cursor = start
+    for span_start, span_end in spans:
+        if span_end <= cursor:
+            continue
+        if span_start > cursor:
+            return False
+        cursor = span_end
+        if cursor >= end:
+            return True
+    return False
+
+
+def _head_cover(head_rows):
+    """Proven ranges per module, plus the vtable preamble the checker does not score.
+
+    ``romdata_check`` reports ``_ZTV`` at the slot array and compares only past
+    ``objisolate.VTABLE_PREAMBLE``. The two words below that address are still the
+    emitted object: offset-to-top and typeinfo. A label that names those words is
+    covered by the vtable even though the verified row starts eight bytes later.
+    ``_ZTS`` is lengthened to its four-byte alignment for the same reason: the
+    reported size is the string, and the label extent includes the pad.
+    """
+    real = collections.defaultdict(list)
+    preamble = collections.defaultdict(list)
+    for row in head_rows:
+        anchor = _data_anchor(row)
+        if anchor is None:
+            continue
+        module, addr, size = anchor
+        if size <= 0:
+            continue
+        symbol = row.get("symbol") or ""
+        end = addr + size
+        # `_ZTS` is reported as the string length. mwcc pads it to four bytes,
+        # and a label's extent runs through that padding to the next symbol.
+        if symbol.startswith("_ZTS"):
+            end = (end + 3) & ~3
+        real[module].append((addr, end))
+        if symbol.startswith("_ZTV") and addr >= OI.VTABLE_PREAMBLE:
+            preamble[module].append((addr - OI.VTABLE_PREAMBLE, addr))
+    return real, preamble
+
+
+def _covered_by_other_proof(anchor, real, preamble):
+    """True when this range is inside head proofs other than its own exact span.
+
+    An exact copy of the same span is the one-to-one rename case and must not
+    excuse a second symbol standing on those same bytes. A larger object, several
+    objects, or the unscored vtable preamble may.
+    """
+    module, addr, size = anchor
+    end = addr + size
+    spans = [(start, stop) for start, stop in real.get(module, [])
+             if not (start == addr and stop == end)]
+    spans.extend(preamble.get(module, []))
+    spans.sort()
+    return _spans_cover(spans, addr, end)
+
+
 def _data_departures(base_rows, head_rows):
-    """Base identities absent from head, after cancelling address-anchored renames.
+    """Base identities absent from head, after proven bytes have been accounted for.
 
     Identity by ``(module, symbol)`` alone reads every symbol RENAME as a deletion,
     which is what blocked adopting the ROM's own RTTI name over a coined one. The
@@ -1523,11 +1588,12 @@ def _data_departures(base_rows, head_rows):
     that address to appear in the report at all, and neither an alias row in
     `symbols.txt` nor the PR's own rename ledger takes part in the decision.
 
-    Matching is strictly one-to-one per anchor, so two departures answered by a
-    single arrival still lose one symbol, and a departure whose only arrival sits at
-    a different address -- or proves a different number of bytes -- is still a loss.
-    A row carrying no anchor, on either side, never matches; that is exactly the
-    pre-existing name-only behaviour.
+    An exact ``(module, addr, bytes)`` match is one-to-one, so two names for the
+    same span cannot both hide behind one arrival. A departure whose bytes sit
+    inside other verified ranges -- one larger object, or several -- is not a loss:
+    the label was ours, and the cartridge bytes are still proven. A shorter proof,
+    a different address, or another module is still a loss. A row carrying no
+    anchor never matches; that is the pre-existing name-only behaviour.
     """
     head_ids = {_data_identity(r) for r in head_rows}
     base_ids = {_data_identity(r) for r in base_rows}
@@ -1536,11 +1602,14 @@ def _data_departures(base_rows, head_rows):
         anchor for anchor in (_data_anchor(r) for r in head_rows
                               if _data_identity(r) not in base_ids)
         if anchor is not None)
+    real, preamble = _head_cover(head_rows)
     lost = []
     for row in sorted(gone, key=lambda r: (r.get("module") or "", r["symbol"])):
         anchor = _data_anchor(row)
         if anchor is not None and arrivals[anchor] > 0:
             arrivals[anchor] -= 1
+            continue
+        if anchor is not None and _covered_by_other_proof(anchor, real, preamble):
             continue
         lost.append(_data_identity(row))
     return lost
@@ -1551,18 +1620,131 @@ def _data_name(identity):
     return f"{module or '?'}:{symbol}"
 
 
-def rom_data_regressions(base_data, head_data):
-    """Name data-verification losses that a count-only ratchet can hide."""
+def _waiver_spans(waivers, module):
+    """Half-open address spans a coverage waiver excuses in one module.
+
+    The ROM-data report has no section, so the address is the join. The coverage
+    gate still requires the section. A symbol is excused only when its whole
+    proven extent sits inside the union.
+    """
+    return sorted((start, end) for mod, _section, start, end, _reason in waivers
+                  if mod == module)
+
+
+def _coerce_int(value):
+    """An address or a size from a report row, or None when it is not one.
+
+    A current ``romdata_check`` writes both as ints. A report cached before that,
+    or one that stored the same number as text, still names the symbol.
+    """
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        try:
+            return int(value, 0)
+        except ValueError:
+            return None
+    return None
+
+
+_SYMBOL_ADDR = re.compile(r"^(\S+)\s+.*?addr:(0x[0-9a-fA-F]+)")
+
+
+def _symbol_addresses():
+    """``{(module, name): addr}`` from every ``symbols.txt``.
+
+    Used only when a verified-symbol row has no address of its own. The address
+    in that file is the one the cartridge build already linked; it does not
+    replace an address the report itself measured.
+    """
+    index = {}
+    root = SC.REPO / "config"
+    if not root.is_dir():
+        return index
+    for path in root.rglob("symbols.txt"):
+        module = path.parent.name
+        try:
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            match = _SYMBOL_ADDR.match(line.strip())
+            if match and (module, match.group(1)) not in index:
+                index[(module, match.group(1))] = int(match.group(2), 16)
+    return index
+
+
+def _waive_lost_symbols(lost, base_verified, waivers, addresses, base_bytes, head_bytes):
+    """Drop lost symbols a coverage waiver already records, and the bytes they took.
+
+    A row with an address and a size is excused only when its whole extent sits in
+    the waiver. A row the report did not anchor is excused when its configured
+    address sits in a waiver; the byte credit for those rows is capped by the
+    spans that contain them and by the measured decrease, so a second loss outside
+    the waiver still fails both checks.
+    """
+    kept = []
+    known = 0
+    unknown_spans = set()
+    table = addresses
+    by_id = {_data_identity(row): row for row in base_verified}
+    for identity in lost:
+        row = by_id.get(identity, {})
+        module, symbol = identity
+        addr = _coerce_int(row.get("addr"))
+        size = _coerce_int(row.get("bytes"))
+        if addr is None:
+            if table is None:
+                table = _symbol_addresses()
+            addr = table.get((module, symbol))
+        spans = _waiver_spans(waivers, module)
+        if (addr is not None and size is not None
+                and _spans_cover(spans, addr, addr + size)):
+            known += size
+            continue
+        if addr is not None and size is None and any(
+                start <= addr < end for start, end in spans):
+            unknown_spans.update((start, end) for start, end in spans
+                                 if start <= addr < end)
+            continue
+        kept.append(identity)
+    if kept:
+        return kept, known
+    drop = 0
+    if base_bytes is not None and head_bytes is not None:
+        drop = base_bytes - head_bytes
+    budget = known + sum(end - start for start, end in unknown_spans)
+    if drop > 0:
+        return [], min(drop, budget)
+    return [], known
+
+
+def rom_data_regressions(base_data, head_data, waivers=(), addresses=None):
+    """Name data-verification losses that a count-only ratchet can hide.
+
+    ``waivers`` are ``source_coverage.load_exceptions`` rows. A range handed back
+    to the cartridge image is a coverage decrease that file already records; the
+    same row excuses the verified symbol and the verified bytes that left with it.
+    ``addresses`` is an optional ``{(module, symbol): addr}`` table for tests; the
+    default reads ``config/**/symbols.txt`` when a row has no address.
+    """
     if base_data.get("verified") is None:
         return []
     if head_data.get("verified") is None:
         return ["head full-ROM report omitted the ROM-data measurement"]
 
     out = []
+    waived_bytes = 0
     base_verified = _data_symbol_rows(base_data, "verifiedSymbols")
     head_verified = _data_symbol_rows(head_data, "verifiedSymbols")
     if base_verified is not None and head_verified is not None:
         lost = _data_departures(base_verified, head_verified)
+        if waivers and lost:
+            lost, waived_bytes = _waive_lost_symbols(
+                lost, base_verified, waivers, addresses,
+                base_data.get("verifiedBytes"), head_data.get("verifiedBytes"))
         if lost:
             names = ", ".join(_data_name(x) for x in lost[:3])
             more = f", +{len(lost) - 3} more" if len(lost) > 3 else ""
@@ -1575,7 +1757,8 @@ def rom_data_regressions(base_data, head_data):
 
     if (base_data.get("verifiedBytes") is not None
             and head_data.get("verifiedBytes") is not None
-            and head_data["verifiedBytes"] < base_data["verifiedBytes"]):
+            and head_data["verifiedBytes"] + waived_bytes
+            < base_data["verifiedBytes"]):
         out.append(
             f"ROM data verified bytes fell from {base_data['verifiedBytes']} to "
             f"{head_data['verifiedBytes']}")
@@ -1648,39 +1831,6 @@ def _link_state(rows):
             "rows": flattened}
 
 
-def _port_state(report):
-    """tools/port_refcheck.py's JSON: port/'s literal src/ path and symbol
-    references, checked against the merged tree.
-
-    The phase is optional -- an older worker, a PR that touches no source, or a
-    base that predates the tool all leave no report -- so an absent report is
-    "not run" and never a failure.  `failures` is port_refcheck's flat
-    {check,file,line,message} list; the per-check grouping is accepted as a
-    fallback so a report written by an older copy of the tool still reads.
-    """
-    if report is None:
-        return {"available": False}
-    failures = report.get("failures")
-    if failures is None:
-        failures = [dict(f, check=name)
-                    for name, check in (report.get("checks") or {}).items()
-                    for f in check.get("failures") or []]
-    passed = bool(report.get("ok", not failures)) and not failures
-    return {"available": True, "passed": passed,
-            "checked": report.get("checked", 0), "failures": failures}
-
-
-def _port_reason(port):
-    """Name what broke, not just that something did: a PR author reading the
-    check has to be able to find the stale reference without the worker log."""
-    failures = port["failures"]
-    shown = "; ".join(f"{f.get('file')}:{f.get('line')}: {f.get('message')}"
-                      for f in failures[:3])
-    if len(failures) > 3:
-        shown += f"; +{len(failures) - 3} more"
-    return f"port refcheck: {len(failures)} stale reference(s) ({shown})"
-
-
 def _credit_detail(changed, lost):
     """Name whose credit moved, not just how many did: "2 changed" sends a PR author
     to the worker log to find out which two files and which two contributors.
@@ -1701,7 +1851,7 @@ def _credit_detail(changed, lost):
 
 def build_report(base, head, base_rom=None, head_rom=None, link_rows=None,
                  require_merge_commit=False, expected_pr_head=None,
-                 port_report=None, code_evidence=None):
+                 code_evidence=None):
     base_sha, head_sha = resolve_commit(base), resolve_commit(head)
     parents = _git("rev-list", "--parents", "-n", "1", head_sha).split()
     is_merge = len(parents) >= 3
@@ -1779,7 +1929,6 @@ def build_report(base, head, base_rom=None, head_rom=None, link_rows=None,
                              and base_rom_state.get("signature")
                              == head_rom_state.get("signature"))
     link = _link_state(link_rows)
-    port = _port_state(port_report)
     reasons = []
     # A function can leave `matched` two ways, and they are opposite acts.
     #
@@ -1792,8 +1941,7 @@ def build_report(base, head, base_rom=None, head_rom=None, link_rows=None,
     # Treating both as loss made the gate reward the lie: a file that compiles to 916
     # bytes where the ROM has 912 was never a match, and bannering it -- the only
     # mechanism this repo HAS for saying so -- was the one edit that could not land.
-    # Same shape as the CONVERTED defect, where un-converting a class was the only way
-    # to score. See tools/bytegate.py: policy D already stopped counting the
+    # See tools/bytegate.py: policy D already stopped counting the
     # unevidenced half of `matched`; this is the same judgement at the PR gate.
     #
     # WITHDRAWN is restricted to functions that were NOT byte-verified in the base.
@@ -1914,8 +2062,6 @@ def build_report(base, head, base_rom=None, head_rom=None, link_rows=None,
                        "quotes the bare word: " + ", ".join(stranded_markers))
     if link["blocking"]:
         reasons.append(f"{len(link['blocking'])} blocking relocation verdict(s)")
-    if port.get("available") and not port["passed"]:
-        reasons.append(_port_reason(port))
     # A RATCHET, not a gate. The emitted vtable and RTTI that `objisolate` discards are
     # compared against the cartridge, and most of the tree fails that today for a
     # understood reason -- a generated flat header declares no virtuals, so mwcc emits a
@@ -1925,7 +2071,12 @@ def build_report(base, head, base_rom=None, head_rom=None, link_rows=None,
     # is not allowed to disable the ratchet.
     base_data = base_rom_state.get("romData") or {}
     head_data = head_rom_state.get("romData") or {}
-    reasons.extend(rom_data_regressions(base_data, head_data))
+    try:
+        coverage_waivers = SC.load_exceptions()
+    except ValueError as exc:
+        reasons.append(f"malformed source-coverage waiver: {exc}")
+        coverage_waivers = []
+    reasons.extend(rom_data_regressions(base_data, head_data, coverage_waivers))
     if rom_regression:
         reasons.append("full-ROM result regressed from the base commit")
     if head_rom_state.get("available") and not head_rom_state.get("passed") \
@@ -2089,7 +2240,6 @@ def build_report(base, head, base_rom=None, head_rom=None, link_rows=None,
             "defectCount": len(reloc["defects"])},
         "repartition": repartition,
         "linkcheck": link,
-        "portRefcheck": port,
         "rom": {"base": base_rom_state, "head": head_rom_state,
                 "regression": rom_regression, "sameBaselineFailure": same_baseline_failure},
     }
@@ -2159,12 +2309,6 @@ def render_markdown(r):
              f"{len(r['attribution']['changed'])} changed, "
              f"{len(r['attribution']['lost'])} lost |",
              f"| Relocation check | {l['checked']} checked; {relocation_summary} |"]
-    # Optional phase: no row at all when it did not run, so an older worker's
-    # report reads exactly as it did before.
-    port = r.get("portRefcheck") or {}
-    if port.get("available"):
-        lines.append(f"| Port reference check | {port['checked']} checked; "
-                     f"{len(port['failures'])} stale |")
     head_rom = r["rom"]["head"]
     if head_rom.get("analysis"):
         mf = head_rom["analysis"]["moduleFidelity"]
@@ -2354,16 +2498,12 @@ def main():
     ap.add_argument("--base-rom-report")
     ap.add_argument("--head-rom-report")
     ap.add_argument("--link-report")
-    ap.add_argument("--port-refcheck-report",
-                    help="tools/port_refcheck.py --json output; the check is "
-                         "reported only when this is supplied and exists")
     ap.add_argument("--out", required=True)
     ap.add_argument("--markdown")
     args = ap.parse_args()
     report = build_report(args.base, args.head, _load_json(args.base_rom_report),
                           _load_json(args.head_rom_report), _load_json(args.link_report),
-                          args.require_merge_commit, args.expected_pr_head,
-                          _load_json(args.port_refcheck_report, optional=True))
+                          args.require_merge_commit, args.expected_pr_head)
     pathlib.Path(args.out).write_text(json.dumps(report, indent=2) + "\n",
                                       encoding="utf-8", newline="\n")
     if args.markdown:

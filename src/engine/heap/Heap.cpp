@@ -1,35 +1,208 @@
 //cpp
 /* Heap -- abstract base of the ROM's mHeap::Heap_t family (RTTI at
    0x02099ce4 spells the cartridge name; SolidHeap and ExpandingHeap derive
-   from it). TU claims 0x0203c1b4..0x0203c970. Memory's five wrappers sit at the low end; the class's own contiguous run
-   in delinks order: the game-heap bootstrap, the four tail-call veneers, the
-   scratch-heap push/pop pair and the default-heap setter; then the dispatch
-   run, where each public Heap forwarder follows the SolidHeap and
-   ExpandingHeap overrides of the slot it calls (ResizeToFit through Destroy);
-   then the three factories, CreateSolidHeap, CreateExpandingHeap and
-   CreateRootHeap. Written back-to-front: mwccarm emits .text in reverse
-   source order under default deferred codegen.
+   from it). TU claims .text 0x0203c1b4..0x0203cc28, and .data
+   0x02099d28..0x02099e18 -- SolidHeap_t's type-name string and the three
+   vtables; the rest of the family's type_info, below it, is emitted here too
+   and checked against the ROM's copy. Memory's five wrappers sit at the
+   low end; the class's own contiguous run in delinks order: the game-heap
+   bootstrap, the four tail-call veneers, the scratch-heap push/pop pair and
+   the default-heap setter; then the dispatch run, where each public Heap
+   forwarder follows the SolidHeap and ExpandingHeap overrides of the slot it
+   calls (ResizeToFit through Destroy); then the three factories,
+   CreateSolidHeap, CreateExpandingHeap and CreateRootHeap; then the three
+   classes' destructors and constructors; then the root-heap bootstrap,
+   InitializeRootHeap and SetupRootHeap; and last the global allocation
+   entry points over the default heap -- the global operator new, new[],
+   delete and delete[], and the two unnamed bodies they forward to. Written back-to-front: mwccarm emits
+   .text in reverse source order under default deferred codegen.
  *
  * leftovers:
  * - The Heap* forms are defined first. Deferred codegen emits definitions in
  *   reverse source order, and the convenience overloads call those forms.
- *   A null heap selects defaultHeapPtr. */
+ *   A null heap selects defaultHeapPtr.
+ * - Only the structors the cartridge kept have a ROM home. One empty
+ *   destructor per class makes mwccarm emit D0, D1 and D2, and one constructor
+ *   emits C1 and C2; nothing derives from SolidHeap_t or ExpHeap_t, so their D2
+ *   and C2 never reached the cartridge, and Heap_t is only ever constructed as
+ *   a base, so its C1 did not either. The manifest deadstrips those five.
+ * - ~Heap_t is the family's key function, so this TU emits all three vtables
+ *   and their type_info. That is only correct under the cartridge's mHeap
+ *   names: the strings are the ROM's own `N5mHeap6Heap_tE' and siblings. */
 #include "Heap.h"
 #include "decl_common.h"
 #include "SolidHeap.h"
-#include "SolidHeapAllocator.h"
 #include "ExpandingHeap.h"
-#include "ExpandingHeapAllocator.h"
+#include "nnsys/fnd.h"
+#include "Memory.h"
+
+/* Placement new, as <new> declares it. The factories construct each heap
+   in a block they have already carved out, and the null test the ROM
+   makes before every one of those constructor calls is this operator's:
+   a non-throwing allocation function may return null, so the compiler
+   checks before it constructs. Spelled out, that test emitted twice. */
+inline void* operator new(size_t, void* p) { return p; }
 
 /* 0x020a0eac, already named in config/arm9/symbols.txt. */
-extern "C" Heap* GAME_HEAP_PTR;
-namespace Memory { extern Heap* defaultHeapPtr; }   /* 0x020a0ea0 */
-/* 0x020a0ea8 -- where SetupSolidHeapAsDefault parks the outgoing default heap.
-   Unnamed in config/arm9/symbols.txt; left as the address symbol rather than
-   minted here, since naming it is a claim of its own. */
-extern "C" Heap* data_020a0ea8;
+extern "C" mHeap::Heap_t *GAME_HEAP_PTR;
 
-// @symbol _ZN4Heap14CreateRootHeapEPvj
+extern "C" {
+/* `extern' is load-bearing here, and specifically because the declaration
+       sits inside a BRACED linkage block. Written `extern "C" u32 X;' on its own
+       line the extern specifier is implied and the line is a declaration.
+       Written `extern "C" { u32 X; }' mwccarm emits a DEFINITION, which
+       collides with the ROM's own bss. The root-heap pointer (now
+       Memory::rootHeapPtr, declared in Memory.h) was declared here once and
+       hit exactly that:
+
+         mwldarm.exe: Multiply-defined: "data_020a0e9c" in ...SetupRootHeapEv.o
+         mwldarm.exe: Previously defined in _dsd_gap@main_40.o
+
+       build_pin.verify compiles a single file and never links, so it returned
+       (True, '2004/b56') on the broken spelling. Only rombuild.py caught it. */
+extern u32 ROOT_HEAP_ARENA_ID; /* 0x020a0ea4 */
+
+unsigned int OS_GetArenaLo(s32 arena);
+unsigned int OS_GetArenaHi(s32 arena);
+void *OS_InitAlloc(s32 arena, void *lo, void *hi, int maxHeaps);
+void OS_SetArenaLo(s32 arena, unsigned int lo);
+void *OS_AllocFromArenaLo(s32 arena, unsigned int size, unsigned int align);
+}
+
+/* The global allocation entry points, highest addresses first: two bodies
+   over the default heap, then the four global operators as three-word
+   tail-call veneers to them (`ldr ip,[pc] / bx ip / .word'). The ROM's call
+   sites settle which operator is which: every deleting destructor calls
+   0x0203cbcc, so that is operator delete; new[] buffers are released through
+   0x0203cbc0, which __cxa_vec_delete and __cxa_vec_new's cleanup call as the
+   array deallocator; 0x0203cbd8 is what __cxa_vec_new allocates the array
+   with. The two bodies are reached only through the veneers (two loads each)
+   and keep their address names.
+
+   mwccarm's size_t is unsigned long, so the two allocators mangle to _Znwm
+   and _Znam. An explicit call is spelled `::operator new': inside a member
+   of an fBase_c-derived class, plain `operator new' finds fBase_c's class
+   allocator first. The library declarations of the deallocators carry
+   `throw()', so the definitions do as well. */
+
+/* func_0203cc0c at 0x0203cc0c -- allocate from the default heap with the
+ * default alignment. The body of operator new and operator new[]. */
+void *func_0203cc0c(u32 size) {
+    return Memory::defaultHeapPtr->Allocate(size);
+}
+
+/* func_0203cbf0 at 0x0203cbf0 -- hand a block back to the default heap
+ * through its _Deallocate veneer. The body of operator delete and
+ * operator delete[]. */
+void func_0203cbf0(void *ptr) {
+    Memory::defaultHeapPtr->_Deallocate(ptr);
+}
+
+/* operator new(size_t) at 0x0203cbe4. Every new-expression in src/ resolves
+ * here. */
+void *operator new(size_t size) {
+    return func_0203cc0c(size);
+}
+
+/* operator new[](size_t) at 0x0203cbd8. */
+void *operator new[](size_t size) {
+    return func_0203cc0c(size);
+}
+
+/* operator delete(void*) at 0x0203cbcc. */
+void operator delete(void *ptr) throw() {
+    func_0203cbf0(ptr);
+}
+
+/* operator delete[](void*) at 0x0203cbc0. */
+void operator delete[](void *ptr) throw() {
+    func_0203cbf0(ptr);
+}
+
+namespace mHeap {
+
+/* Heap::SetupRootHeap() at 0x0203cb04 -- take the whole of the NitroSDK arena
+ * selected by ROOT_HEAP_ARENA_ID and turn it into the root heap.
+ *
+ * The sequence is the standard OS_*Arena dance: read lo and hi, round lo up to
+ * a 32-byte boundary and publish it back so nothing else claims the space, then
+ * allocate everything from there to hi. `sz' is deliberately computed from the
+ * RE-READ hi rather than from the one captured earlier.
+ *
+ * ROOT_HEAP_ARENA_ID is an arena id, not a pointer: InitializeRootHeap stores 0
+ * into it to select OS_ARENA_MAIN, and it is passed by value as the first
+ * argument to each OS entry point.
+ *
+ * OS_InitAlloc's last argument is a heap count, not an alignment: it reserves
+ * descriptors for four OS heaps at lo and returns the 32-aligned memory after
+ * them (src/engine/os/OS_Alloc.cpp). */
+Heap_t* Heap_t::SetupRootHeap()
+{
+    int lo = OS_GetArenaLo(ROOT_HEAP_ARENA_ID);
+    int hi = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
+
+    lo = (int)OS_InitAlloc(ROOT_HEAP_ARENA_ID, (void *)lo, (void *)hi, 4);
+    OS_SetArenaLo(ROOT_HEAP_ARENA_ID, lo);
+
+    int top = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
+    int sz = top - ((lo + 0x1f) & ~0x1f);
+
+    void *mem = OS_AllocFromArenaLo(ROOT_HEAP_ARENA_ID, sz, 0x20);
+    /* The failure return stays last. The ROM branches (`beq') to a tail block
+       holding its own `mov r0,#0 / pop / bx'; an early `if (mem == 0) return 0;'
+       is predicated in place instead (`moveq/popeq/bxeq'), four bytes short. */
+    if (mem != 0) {
+        Heap* heap = CreateRootHeap(mem, sz);
+        if (heap != 0)
+        {
+            Memory::rootHeapPtr = heap;
+            Memory::defaultHeapPtr = heap;
+        }
+        return heap;
+    }
+    return 0;
+}
+
+/* Heap::InitializeRootHeap() at 0x0203cae8 -- clears ROOT_HEAP_ARENA_ID then
+ * tail-calls SetupRootHeap(). The word at 0x020a0ea4 is the NitroSDK arena id
+ * the root heap is carved from; zeroing it selects OS_ARENA_MAIN. */
+void Heap_t::InitializeRootHeap()
+{
+    ROOT_HEAP_ARENA_ID = 0;
+    SetupRootHeap();
+}
+
+/* The three constructors. Each initializer list is the ROM body: Heap_t's sets
+   the four fields and then raises the fail-fast bit; the derived two construct
+   Heap_t, let CodeWarrior install their own vptr, then store the allocator. */
+Heap_t::Heap_t(void* start, u32 size, Heap_t* root)
+    : heapStart(start), heapSize(size), parentHeap(root), flags(0)
+{
+    flags = 0x4000;
+}
+
+ExpHeap_t::ExpHeap_t(void *start, u32 size, Heap_t *root, NNSFndHeapHandle allocator_)
+    : Heap_t(start, size, root), allocator(allocator_) {}
+
+SolidHeap_t::SolidHeap_t(void *start, u32 size, Heap_t *root, NNSFndHeapHandle allocator_)
+    : Heap_t(start, size, root), allocator(allocator_) {}
+
+/* The destructors are empty: CodeWarrior supplies each vptr transition, the
+   base teardown and, in D0, the inline operator delete. ~Heap_t is the
+   family's key function -- the first virtual not defined inline -- so these
+   three definitions are what make this TU emit the vtables and type_info. */
+Heap_t::~Heap_t()
+{
+}
+
+ExpHeap_t::~ExpHeap_t()
+{
+}
+
+SolidHeap_t::~SolidHeap_t()
+{
+}
+
 /* Heap::CreateRootHeap(void*, u32) at 0x0203c8e8 -- build the one heap that has
  * no parent, directly on a block the caller already owns.
  *
@@ -51,21 +224,16 @@ extern "C" Heap* data_020a0ea8;
  * 0x08 `heapEnd'. The mangled name says `j' -- a u32 -- and both values are
  * sizes. */
 
-extern "C" ExpandingHeap* _ZN13ExpandingHeapC1EPvjP4HeapP22ExpandingHeapAllocator(
-    ExpandingHeap* heap, void* start, u32 size, Heap* root, ExpandingHeapAllocator* allocator);
-
-Heap* Heap::CreateRootHeap(void* mem, u32 size)
+Heap_t* Heap_t::CreateRootHeap(void* mem, u32 size)
 {
     ExpandingHeap* heap = (ExpandingHeap*)mem;
 
-    heap->heapStart = (char*)heap + 0x18;
-    heap->allocator = CreateExpandingHeapAllocator(heap->heapStart, size - 0x18, 3);
+    heap->heapStart = heap + 1;
+    heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size - 0x18, 3);
     if (heap->allocator != 0)
     {
         heap->heapSize = size - 0x18;
-        if (heap != 0)
-            _ZN13ExpandingHeapC1EPvjP4HeapP22ExpandingHeapAllocator(
-                heap, heap->heapStart, heap->heapSize, 0, heap->allocator);
+        new (heap) ExpHeap_t(heap->heapStart, heap->heapSize, 0, heap->allocator);
         return heap;
     }
 
@@ -73,7 +241,6 @@ Heap* Heap::CreateRootHeap(void* mem, u32 size)
     return 0;
 }
 
-// @symbol _ZN4Heap19CreateExpandingHeapEjPS_i
 /* Heap::CreateExpandingHeap(u32, Heap*, int) at 0x0203c844 -- the expanding twin
  * of Heap::CreateSolidHeap, instruction for instruction bar the allocator it
  * builds and the constructor it calls. See CreateSolidHeap for the 0x18 and for why
@@ -82,7 +249,7 @@ Heap* Heap::CreateRootHeap(void* mem, u32 size)
  * Same correction: 0x08 is `heapSize' and always held a size, not an end
  * address. */
 
-Heap* Heap::CreateExpandingHeap(u32 size, Heap* root, int align)
+Heap_t* Heap_t::CreateExpandingHeap(u32 size, Heap_t* root, int align)
 {
     Heap* parent = root;
     if (root == 0)
@@ -91,8 +258,8 @@ Heap* Heap::CreateExpandingHeap(u32 size, Heap* root, int align)
     ExpandingHeap* heap = (ExpandingHeap*)parent->Allocate(size + 0x18, align);
     if (heap != 0)
     {
-        heap->heapStart = (char*)heap + 0x18;
-        heap->allocator = CreateExpandingHeapAllocator(heap->heapStart, size, 3);
+        heap->heapStart = heap + 1;
+        heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size, 3);
         if (heap->allocator == 0)
         {
             parent->Deallocate(heap);
@@ -101,15 +268,12 @@ Heap* Heap::CreateExpandingHeap(u32 size, Heap* root, int align)
         else
         {
             heap->heapSize = size;
-            if (heap != 0)
-                _ZN13ExpandingHeapC1EPvjP4HeapP22ExpandingHeapAllocator(
-                    heap, heap->heapStart, heap->heapSize, parent, heap->allocator);
+            new (heap) ExpHeap_t(heap->heapStart, heap->heapSize, parent, heap->allocator);
         }
     }
     return heap;
 }
 
-// @symbol _ZN4Heap15CreateSolidHeapEjPS_i
 /* Heap::CreateSolidHeap(u32, Heap*, int) at 0x0203c7a0 -- allocate a block out
  * of `root' and build a SolidHeap in the first 0x18 bytes of it, with the
  * remaining `size' bytes as the new heap's arena.
@@ -129,14 +293,11 @@ Heap* Heap::CreateExpandingHeap(u32 size, Heap* root, int align)
  * `(void*)size' into it, then read it back and cast it to u32 to pass on. The
  * field is `heapSize' and the value was a size the whole way through.
  *
- * The `if (heap != 0)' before the constructor is redundant -- the enclosing
- * branch already established it -- but the ROM emits the second test, so it
- * stays. */
+ * The ROM tests `heap' a second time just before the constructor, inside a
+ * branch that already established it. That second test is placement new's
+ * own; see the operator at the top of this file. */
 
-extern "C" SolidHeap* _ZN9SolidHeapC1EPvjP4HeapP18SolidHeapAllocator(
-    SolidHeap* heap, void* start, u32 size, Heap* root, SolidHeapAllocator* allocator);
-
-Heap* Heap::CreateSolidHeap(u32 size, Heap* root, int align)
+Heap_t* Heap_t::CreateSolidHeap(u32 size, Heap_t* root, int align)
 {
     Heap* parent = root;
     if (root == 0)
@@ -145,8 +306,8 @@ Heap* Heap::CreateSolidHeap(u32 size, Heap* root, int align)
     SolidHeap* heap = (SolidHeap*)parent->Allocate(size + 0x18, align);
     if (heap != 0)
     {
-        heap->heapStart = (char*)heap + 0x18;
-        heap->allocator = CreateSolidHeapAllocator(heap->heapStart, size, 3);
+        heap->heapStart = heap + 1;
+        heap->allocator = NNS_FndCreateFrmHeapEx(heap->heapStart, size, 3);
         if (heap->allocator == 0)
         {
             parent->Deallocate(heap);
@@ -155,15 +316,12 @@ Heap* Heap::CreateSolidHeap(u32 size, Heap* root, int align)
         else
         {
             heap->heapSize = size;
-            if (heap != 0)
-                _ZN9SolidHeapC1EPvjP4HeapP18SolidHeapAllocator(
-                    heap, heap->heapStart, heap->heapSize, parent, heap->allocator);
+            new (heap) SolidHeap_t(heap->heapStart, heap->heapSize, parent, heap->allocator);
         }
     }
     return heap;
 }
 
-// @symbol _ZN4Heap7DestroyEv
 /* Heap::Destroy() at 0x0203c758 -- tears the heap down: let the concrete heap
  * release its own bookkeeping (slot 2), forget the arena, then hand the block
  * back to the heap this one was carved out of.
@@ -173,7 +331,7 @@ Heap* Heap::CreateSolidHeap(u32 size, Heap* root, int align)
  * casts existed because the header declared those fields but nothing would
  * admit what they were. They are named now, so the writes are plain. */
 
-void Heap::Destroy()
+void Heap_t::Destroy()
 {
     VDestroy();
 
@@ -189,7 +347,6 @@ void Heap::Destroy()
     parentHeap = 0;
 }
 
-// @symbol _ZN4Heap8_DestroyEv
 /* Heap::_Destroy() at 0x0203c74c -- a three-word tail-call veneer to
  * Heap::Destroy (0x0203c758): `ldr ip,[pc] / bx ip / .word 0x0203c758'.
  *
@@ -200,27 +357,24 @@ void Heap::Destroy()
  * unexamined. Written as a real member forwarding real arguments it should emit
  * the same three words. */
 
-void Heap::_Destroy()
+void Heap_t::_Destroy()
 {
     Destroy();
 }
 
-// @symbol _ZN13ExpandingHeap8VDestroyEv
 /* ExpandingHeap::VDestroy() at 0x0203c72c -- Heap vtable slot 2. Tear the
  * allocator down and forget it; Heap::Destroy calls this before returning the
  * block to the parent heap.
  *
- * The call goes to HeapAllocator::Destroy(), not a derived override. The typed
- * ExpandingHeapAllocator inheritance records that base relationship directly;
- * SolidHeap::VDestroy's parallel but still-unnamed target remains raw. */
+ * The allocator is a NitroSystem expanded heap; NNS_FndDestroyExpHeap
+ * unlinks it from the heap that contains it. */
 
-void ExpandingHeap::VDestroy()
+void ExpHeap_t::VDestroy()
 {
-    allocator->Destroy();
+    NNS_FndDestroyExpHeap(allocator);
     allocator = 0;
 }
 
-// @symbol _ZN9SolidHeap8VDestroyEv
 /* SolidHeap::VDestroy() at 0x0203c70c -- Heap vtable slot 2. Tear the allocator
  * down and forget it; Heap::Destroy calls this before returning the block to
  * the parent heap.
@@ -229,26 +383,20 @@ void ExpandingHeap::VDestroy()
  * being adapted: its comments named ExpandingHeap::VDestroy, quoted
  * ExpandingHeap's address 0x0203c72c instead of this one, and its local struct
  * was called `ExpandingHeap'. Only the symbol on the definition made it a
- * SolidHeap function at all. */
+ * SolidHeap function at all.
+ *
+ * The allocator is a NitroSystem frame heap; NNS_FndDestroyFrmHeap unlinks
+ * it from the heap that contains it. */
 
-/* 0x0204ebb8, twelve bytes and still unnamed. It is almost certainly
-   SolidHeapAllocator::Destroy -- _ZN13HeapAllocator7DestroyEv at 0x0204e3b4 is
-   the same size and shape -- but "almost certainly" is not evidence, and minting
-   a mangled symbol is a claim with its own gate (see the naming rule in
-   notes/plan-cpp-language-mode.md section 4). The call stays raw until then;
-   migration is per-reference, not only per-function. */
-extern "C" void func_0204ebb8(SolidHeapAllocator* allocator);
-
-void SolidHeap::VDestroy()
+void SolidHeap_t::VDestroy()
 {
-    func_0204ebb8(allocator);
+    NNS_FndDestroyFrmHeap(allocator);
     allocator = 0;
 }
 
-// @symbol _ZN4Heap8AllocateEji
 /* Heap::Allocate(u32, int) at 0x0203c6cc -- the allocation entry point: call
  * slot 3, and if it comes back empty on a fail-fast heap, do not return the
- * NULL to the caller, Crash() instead.
+ * NULL to the caller, OS_Terminate() instead.
  *
  * RETURN TYPE: void*, from the definition. Its old shard declared `int
  * Heap::Allocate(...)' while the sibling overload in this file, which
@@ -260,15 +408,14 @@ void SolidHeap::VDestroy()
  * Was a cast of `this' to a local `struct Base' with three anonymous virtuals
  * padding `m' out to index 3, plus an address-cast read of `&unk_010'. */
 
-void* Heap::Allocate(u32 size, int align)
+void* Heap_t::Allocate(u32 size, int align)
 {
     void* block = VAllocate(size, align);
     if (block == 0 && (flags & 0x4000))
-        Crash();
+        OS_Terminate();
     return block;
 }
 
-// @symbol _ZN13ExpandingHeap9VAllocateEji
 /* ExpandingHeap::VAllocate(u32, int) at 0x0203c6bc -- Heap vtable slot 3. Four
  * instructions: load the allocator from this+0x14 and tail-call it, passing
  * r1/r2 through untouched.
@@ -277,26 +424,25 @@ void* Heap::Allocate(u32 size, int align)
  * claimed `Ejj' for the same slot, and the ROM agreed with this one; see
  * include/SolidHeap.h for the signed `blt' that settles it. */
 
-void* ExpandingHeap::VAllocate(u32 size, int align)
+void* ExpHeap_t::VAllocate(u32 size, int align)
 {
-    return allocator->Allocate(size, align);
+    return NNS_FndAllocFromExpHeapEx(allocator, size, align);
 }
 
-// @symbol _ZN9SolidHeap9VAllocateEji
 /* SolidHeap::VAllocate(u32, int) at 0x0203c6ac -- Heap vtable slot 3. Four
  * instructions: load the allocator from this+0x14 and tail-call it, passing
  * r1 and r2 through untouched.
  *
- * THE SYMBOL WAS _ZN9SolidHeap9VAllocateEjj AND THAT WAS WRONG. `Ejj' claims
+ * THE SYMBOL WAS SolidHeap::VAllocate(u32, u32) AND THAT WAS WRONG. `Ejj' claims
  * (u32, u32); ExpandingHeap's override of the SAME SLOT is
- * _ZN13ExpandingHeap9VAllocateEji, which claims (u32, int). Two overrides of
+ * mHeap::ExpHeap_t::VAllocate(u32, int), which claims (u32, int). Two overrides of
  * one slot cannot have different parameter types, so one import was wrong, and
  * nothing in the tree could tell which -- a caller cannot observe a parameter's
  * signedness through a virtual call, and until SolidHeap actually derived from
  * Heap nothing compiled the two declarations against each other.
  *
  * The ROM decides it. This function forwards r2 straight into
- * SolidHeapAllocator::Allocate (0x0204eb70), which does:
+ * NNS_FndAllocFromFrmHeapEx (0x0204eb70), which does:
  *
  *     cmp r2, #0
  *     blt 0x0204eba4        <- SIGNED branch
@@ -307,19 +453,18 @@ void* ExpandingHeap::VAllocate(u32 size, int align)
  * negate-and-allocate-backwards path becomes unreachable, so the alignment
  * argument is an `int' whose sign selects the direction. Every sibling in the
  * family already spelled it that way: Heap::Allocate,
- * SolidHeapAllocator::Allocate and ExpandingHeapAllocator::Allocate are all
- * `Eji'. The symbol is renamed in config/arm9/symbols.txt to match, and this
+ * NNS_FndAllocFromFrmHeapEx and NNS_FndAllocFromExpHeapEx all take an int
+ * alignment. The symbol is renamed in config/arm9/symbols.txt to match, and this
  * file with it.
  *
  * It also carried a local `class SolidHeap { u32 unk00; ... }' rather than
  * including the header. */
 
-void* SolidHeap::VAllocate(u32 size, int align)
+void* SolidHeap_t::VAllocate(u32 size, int align)
 {
-    return allocator->Allocate(size, align);
+    return NNS_FndAllocFromFrmHeapEx(allocator, size, align);
 }
 
-// @symbol _ZN4Heap6IntactEv
 /* Heap::Intact() at 0x0203c664. Asks the concrete heap whether its bookkeeping
  * is still consistent (slot 6), and latches a global the first time one says no.
  *
@@ -329,7 +474,7 @@ void* SolidHeap::VAllocate(u32 size, int align)
  * declares VIntact as its own slot-6 pure virtual, so this is an ordinary
  * virtual call and the slot index is the header's business, not this file's. */
 
-bool Heap::Intact()
+bool Heap_t::Intact()
 {
     bool intact = VIntact();
     if (intact)
@@ -337,12 +482,11 @@ bool Heap::Intact()
 
     /* Latched once and never cleared -- the first corrupted heap in the run is
        the one worth reporting. */
-    if (!data_020a0e98)
-        data_020a0e98 = 1;
+    if (!Memory::heapDamaged)
+        Memory::heapDamaged = 1;
     return intact;
 }
 
-// @symbol _ZN13ExpandingHeap7VIntactEv
 /* ExpandingHeap::VIntact() at 0x0203c65c -- Heap vtable slot 6. Eight bytes:
  * `mov r0,#1 / bx lr'.
  *
@@ -351,12 +495,11 @@ bool Heap::Intact()
  * global the first time any heap reports damage; nothing in this family can
  * ever trip it. */
 
-bool ExpandingHeap::VIntact()
+bool ExpHeap_t::VIntact()
 {
     return 1;
 }
 
-// @symbol _ZN9SolidHeap7VIntactEv
 /* SolidHeap::VIntact() at 0x0203c654 -- Heap vtable slot 6. Eight bytes:
  * `mov r0,#1 / bx lr'.
  *
@@ -365,14 +508,13 @@ bool ExpandingHeap::VIntact()
  * what that costs the caller: Heap::Intact latches a global the first time any
  * heap reports damage, and a solid heap can never trip it. */
 
-bool SolidHeap::VIntact()
+bool SolidHeap_t::VIntact()
 {
     return 1;
 }
 
-// @symbol _ZN4Heap6RescueEv
 /* Heap::Rescue() at 0x0203c634 -- plain forward to slot 7, the concrete heap's
- * last-ditch recovery. Called from Heap::ResizeToFit just before Crash().
+ * last-ditch recovery. Called from Heap::ResizeToFit just before OS_Terminate().
  *
  * RETURN TYPE: void, from the definitions. The old shadow here declared its
  * fake slot as `int m()' and returned it, which is unobservable for a pure
@@ -381,65 +523,59 @@ bool SolidHeap::VIntact()
  * (ExpandingHeap::VRescue, SolidHeap::VRescue), and the reconstruction that was
  * already written for Heap::ResizeToFit said `void Rescue()' too. */
 
-void Heap::Rescue()
+void Heap_t::Rescue()
 {
     VRescue();
 }
 
-// @symbol _ZN13ExpandingHeap7VRescueEv
 /* ExpandingHeap::VRescue() at 0x0203c630 -- Heap vtable slot 7. Four bytes:
  * `bx lr'. No recovery is attempted.
  *
  * The previous comment guessed that the name "appears to be called just
- * before/by Crash, perhaps to rescue heap data before a fatal exception". The
+ * before/by OS_Terminate, perhaps to rescue heap data before a fatal exception". The
  * caller is known and it is Heap::ResizeToFit, which calls Rescue() and then
- * Crash() when a fail-fast heap cannot shrink -- so the guess had the order
- * right and the direction wrong: Rescue runs before Crash because Crash is what
- * follows a failure, not because Crash calls it. */
+ * OS_Terminate() when a fail-fast heap cannot shrink -- so the guess had the order
+ * right and the direction wrong: Rescue runs before OS_Terminate because OS_Terminate is what
+ * follows a failure, not because OS_Terminate calls it. */
 
-void ExpandingHeap::VRescue()
+void ExpHeap_t::VRescue()
 {
 }
 
-// @symbol _ZN9SolidHeap7VRescueEv
 /* SolidHeap::VRescue() at 0x0203c62c -- Heap vtable slot 7. Four bytes: `bx lr'.
  * There is no recovery to attempt on a linear allocator. */
 
-void SolidHeap::VRescue()
+void SolidHeap_t::VRescue()
 {
 }
 
-// @symbol _ZN4Heap21MaxAllocationUnitSizeEv
 /* Heap::MaxAllocationUnitSize() at 0x0203c60c -- plain forward to slot 10.
  *
  * Was a cast of `this' to a local `struct Base' with ten anonymous virtuals
  * padding `m' out to index 10. */
 
-u32 Heap::MaxAllocationUnitSize()
+u32 Heap_t::MaxAllocationUnitSize()
 {
     return VMaxAllocationUnitSize();
 }
 
-// @symbol _ZN13ExpandingHeap22VMaxAllocationUnitSizeEv
 /* ExpandingHeap::VMaxAllocationUnitSize() at 0x0203c5f8 -- Heap vtable slot 10.
  * Same call as slot 11 on this heap: the largest allocatable block and the
  * largest allocation unit are both "the biggest free node". */
 
-u32 ExpandingHeap::VMaxAllocationUnitSize()
+u32 ExpHeap_t::VMaxAllocationUnitSize()
 {
-    return allocator->MaxAllocatableSize(4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, 4);
 }
 
-// @symbol _ZN9SolidHeap22VMaxAllocationUnitSizeEv
 /* SolidHeap::VMaxAllocationUnitSize() at 0x0203c5e4 -- Heap vtable slot 10.
  * Identical to slots 11 and 12 on a linear allocator; see VMemoryLeft. */
 
-u32 SolidHeap::VMaxAllocationUnitSize()
+u32 SolidHeap_t::VMaxAllocationUnitSize()
 {
-    return allocator->MemoryLeft(4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4);
 }
 
-// @symbol _ZN13ExpandingHeap19VMaxAllocatableSizeEv
 /* ExpandingHeap::VMaxAllocatableSize() at 0x0203c5d0 -- Heap vtable slot 11.
  * The LARGEST SINGLE free node at 4-byte alignment, not the total; see
  * VMemoryLeft for why the distinction matters here and not on a solid heap.
@@ -447,21 +583,19 @@ u32 SolidHeap::VMaxAllocationUnitSize()
  * Reached `*(void**)((char*)&unk_014)' through an address cast before the
  * allocator was a named, typed member. */
 
-u32 ExpandingHeap::VMaxAllocatableSize()
+u32 ExpHeap_t::VMaxAllocatableSize()
 {
-    return allocator->MaxAllocatableSize(4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, 4);
 }
 
-// @symbol _ZN9SolidHeap19VMaxAllocatableSizeEv
 /* SolidHeap::VMaxAllocatableSize() at 0x0203c5bc -- Heap vtable slot 11.
  * Identical to slots 10 and 12 on a linear allocator; see VMemoryLeft. */
 
-u32 SolidHeap::VMaxAllocatableSize()
+u32 SolidHeap_t::VMaxAllocatableSize()
 {
-    return allocator->MemoryLeft(4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4);
 }
 
-// @symbol _ZN13ExpandingHeap11VMemoryLeftEv
 /* ExpandingHeap::VMemoryLeft() at 0x0203c5ac -- Heap vtable slot 12. The SUM of
  * every free node's size.
  *
@@ -470,25 +604,24 @@ u32 SolidHeap::VMaxAllocatableSize()
  * largest single node -- so a fragmented heap can report plenty of memory left
  * and still refuse an allocation. */
 
-u32 ExpandingHeap::VMemoryLeft()
+u32 ExpHeap_t::VMemoryLeft()
 {
-    return allocator->MemoryLeft();
+    return NNS_FndGetTotalFreeSizeForExpHeap(allocator);
 }
 
-// @symbol _ZN9SolidHeap11VMemoryLeftEv
 /* SolidHeap::VMemoryLeft() at 0x0203c598 -- Heap vtable slot 12.
  *
- * Slots 10, 11 and 12 all forward to the same MemoryLeft(4) on a solid heap:
+ * Slots 10, 11 and 12 all make the same
+ * NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4) call on a solid heap:
  * the allocator is linear, so the memory left, the largest allocatable block
  * and the largest single unit are all the same number. On an expanding heap
  * they differ, which is why the three slots exist at all. */
 
-u32 SolidHeap::VMemoryLeft()
+u32 SolidHeap_t::VMemoryLeft()
 {
-    return allocator->MemoryLeft(4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4);
 }
 
-// @symbol _ZN4Heap10ReallocateEPvj
 /* Heap::Reallocate(void*, u32) at 0x0203c578 -- forwards to slot 8 and hands
  * back the resulting SIZE, or 0 if the block could not be resized.
  *
@@ -502,8 +635,8 @@ u32 SolidHeap::VMemoryLeft()
  * those was available before.
  *
  * It is a SIZE and not a moved pointer. Both allocators say so in their own
- * bodies: SolidHeapAllocator::Reallocate returns `size' or 0, and
- * ExpandingHeapAllocator::Reallocate returns `size', 0 or `node->size'. The
+ * bodies: NNS_FndResizeForMBlockFrmHeap returns `size' or 0, and
+ * NNS_FndResizeForMBlockExpHeap returns `size', 0 or the block's old size. The
  * `void*' this once claimed came from a local shadow in
  * ExpandingHeap::VReallocate's old shard that declared the allocator method
  * itself as pointer-returning -- a guess nothing ever checked, because a
@@ -512,44 +645,42 @@ u32 SolidHeap::VMemoryLeft()
  * Was a cast of `this' to a local `struct Base' with eight anonymous virtuals
  * padding `m' out to index 8. */
 
-u32 Heap::Reallocate(void* ptr, u32 size)
+u32 Heap_t::Reallocate(void* ptr, u32 size)
 {
     return VReallocate(ptr, size);
 }
 
-// @symbol _ZN13ExpandingHeap11VReallocateEPvj
 /* ExpandingHeap::VReallocate(void*, u32) at 0x0203c568 -- Heap vtable slot 8.
  * Four instructions: load the allocator from this+0x14 and tail-call it.
  *
  * RETURN TYPE: u32, changed from void*. THIS FILE IS WHERE THE void* CAME FROM.
- * It declared its own `class ExpandingHeapAllocator { void* Reallocate(void*,
- * u32); }', and that local guess propagated outwards until Heap vtable slot 8
- * was documented as returning a moved pointer. The real definition returns
- * `size', 0 or `node->size' -- a size every time. Nothing could catch it,
+ * It declared its own allocator class with a `void* Reallocate(void*, u32)',
+ * and that local guess propagated outwards until Heap vtable slot 8
+ * was documented as returning a moved pointer. The real definition,
+ * NNS_FndResizeForMBlockExpHeap, returns `size', 0 or the block's old size --
+ * a size every time. Nothing could catch it,
  * because a tail-call forwarder cannot disagree with its callee about a value it
  * merely passes on. */
 
-u32 ExpandingHeap::VReallocate(void* ptr, u32 size)
+u32 ExpHeap_t::VReallocate(void* ptr, u32 size)
 {
-    return allocator->Reallocate(ptr, size);
+    return NNS_FndResizeForMBlockExpHeap(allocator, ptr, size);
 }
 
-// @symbol _ZN9SolidHeap11VReallocateEPvj
 /* SolidHeap::VReallocate(void*, u32) at 0x0203c558 -- Heap vtable slot 8.
  * Four instructions: load the allocator from this+0x14 and tail-call it.
  *
- * Returns the new SIZE, not a moved pointer -- SolidHeapAllocator::Reallocate
+ * Returns the new SIZE, not a moved pointer -- NNS_FndResizeForMBlockFrmHeap
  * resizes in place and returns `size' or 0. This file used to declare its own
- * `class SolidHeap' with members named unk00..unk10 plus a `class
- * SolidHeapAllocator' whose Reallocate it declared pointer-returning, which is
+ * `class SolidHeap' with members named unk00..unk10 plus an allocator class
+ * whose Reallocate it declared pointer-returning, which is
  * where the tree's `void*' for this slot came from. */
 
-u32 SolidHeap::VReallocate(void* ptr, u32 size)
+u32 SolidHeap_t::VReallocate(void* ptr, u32 size)
 {
-    return allocator->Reallocate(ptr, size);
+    return NNS_FndResizeForMBlockFrmHeap(allocator, ptr, size);
 }
 
-// @symbol _ZN4Heap10DeallocateEPv
 /* Heap::Deallocate(void*) at 0x0203c538 -- forwards to the concrete heap's
  * slot 4. No guard: freeing is the one operation with nothing to fail at.
  *
@@ -557,12 +688,11 @@ u32 SolidHeap::VReallocate(void* ptr, u32 size)
  * padding `m' out to index 4; VDeallocate is now Heap's own slot-4 pure
  * virtual. */
 
-void Heap::Deallocate(void* ptr)
+void Heap_t::Deallocate(void* ptr)
 {
     VDeallocate(ptr);
 }
 
-// @symbol _ZN13ExpandingHeap11VDeallocateEPv
 /* ExpandingHeap::VDeallocate(void*) at 0x0203c50c -- Heap vtable slot 4. Free
  * one block back to the node list.
  *
@@ -571,15 +701,14 @@ void Heap::Deallocate(void* ptr)
  * SolidHeap's override crashes on any non-null pointer, because a linear
  * allocator cannot return a single block. */
 
-void ExpandingHeap::VDeallocate(void* ptr)
+void ExpHeap_t::VDeallocate(void* ptr)
 {
     if (!ptr)
         return;
 
-    allocator->Deallocate(ptr);
+    NNS_FndFreeToExpHeap(allocator, ptr);
 }
 
-// @symbol _ZN9SolidHeap11VDeallocateEPv
 /* SolidHeap::VDeallocate(void*) at 0x0203c4e4 -- Heap vtable slot 4.
  *
  * Freeing a single block from a linear allocator is not supported, so a
@@ -587,80 +716,52 @@ void ExpandingHeap::VDeallocate(void* ptr)
  * tolerated silently, which is what lets callers deallocate unconditionally.
  * VDeallocateAll is the only real free a solid heap has. */
 
-void SolidHeap::VDeallocate(void* ptr)
+void SolidHeap_t::VDeallocate(void* ptr)
 {
     if (ptr == 0)
         return;
-    Crash();
+    OS_Terminate();
 }
 
-// @symbol _ZN22ExpandingHeapAllocator16InvokeDeallocateEPvPS_j
+} /* namespace mHeap */
 
-/* ExpandingHeapAllocator::InvokeDeallocate(void*, ExpandingHeapAllocator*, u32)
- * at 0x0203c4cc -- STATIC.
+/* FreeVisitedBlock(void*, NNSFndHeapHandle, u32) at 0x0203c4cc -- the visitor
+ * ExpHeap_t::VDeallocateAll hands to NNS_FndVisitAllocatedForExpHeap. It has
+ * the NNSFndHeapVisitor shape (block, heap, user parameter), ignores the user
+ * parameter, and frees the block. The ROM keeps no name for it; this one is
+ * coined. It used to be spelled as a static member of a coined allocator
+ * class, ExpandingHeapAllocator::InvokeDeallocate; the NitroSystem heap
+ * underneath was never a class. */
+void FreeVisitedBlock(void *memBlock, NNSFndHeapHandle heap, u32 userParam) {
+    NNS_FndFreeToExpHeap(heap, memBlock);
+}
+
+namespace mHeap {
+
+/* ExpandingHeap::VDeallocateAll() at 0x0203c4b0 -- Heap vtable slot 5. Visits
+ * every allocated block of the expanded heap with FreeVisitedBlock, which
+ * frees each one.
  *
- * The mangled name declares three parameters (`EPvPS_j`, where `S_` is a substitution
- * for ExpandingHeapAllocator itself) and the ROM body takes exactly three arguments,
- * leaving no room for a `this`. It is the default trampoline DeallocateAll hands each
- * live block to, so it has to match that callback's shape -- (block, allocator, arg)
- * -- which is exactly why the allocator arrives as an ordinary parameter.
- *
- * It ignores `size` and forwards to the ordinary Deallocate. Note the argument order
- * flips: the callback receives (block, allocator) and the method needs (allocator,
- * block).
- *
- * Deallocate is now a real member call, replacing the hand-spelled
- * `extern void _ZN22ExpandingHeapAllocator10DeallocateEPv(void*, void*)` -- which in a
- * C++ TU would have mangled a second time.
- */
-void ExpandingHeapAllocator::InvokeDeallocate(void* p, ExpandingHeapAllocator* alloc, u32 size)
+ * An earlier copy of the allocator declared in this file took the visitor as
+ * a pointer to a function pointer, and the call carried a cast to fit it.
+ * Byte-identical either way -- an address is an address -- which is why
+ * nothing caught it while the declaration lived here. */
+
+void ExpHeap_t::VDeallocateAll()
 {
-    alloc->Deallocate(p);
+    NNS_FndVisitAllocatedForExpHeap(allocator, FreeVisitedBlock, 0);
 }
 
-// @symbol _ZN13ExpandingHeap14VDeallocateAllEv
-/* ExpandingHeap::VDeallocateAll() at 0x0203c4b0 -- Heap vtable slot 5. Forwards
- * to the allocator, passing the InvokeDeallocate trampoline as the visitor.
- *
- * THIS FILE ONCE CARRIED ITS OWN COPY OF ExpandingHeapAllocator and that copy is
- * what kept a wrong signature alive: it declared `DeallocateAll(Visitor*
- * visitor, u32)', pointer-to-pointer-to-function, so the call mangled
- * `PPFvPvPS_jE' and the linker was satisfied. The tell was sitting in the call
- * itself --
- *
- *     (Visitor*)&ExpandingHeapAllocator::InvokeDeallocate
- *
- * `&InvokeDeallocate' already IS a Visitor; casting it to `Visitor*' is a fudge
- * the wrong declaration demanded, and a cast that exists only to satisfy a
- * signature is evidence against the signature. With DeallocateAll taking a plain
- * DeallocationFunction, the trampoline goes in as itself and the cast
- * disappears. Byte-identical either way -- an address is an address -- which is
- * exactly why nothing caught it for as long as the declaration lived here
- * instead of in the header.
- *
- * The last local shape goes with this slice: ExpandingHeap was still spelled
- * here as a flat `class ExpandingHeap { u32 unk00; ... }' because the class had
- * not been reconstructed. It has now, so the allocator comes from the header
- * like everything else. */
-
-void ExpandingHeap::VDeallocateAll()
-{
-    allocator->DeallocateAll(&ExpandingHeapAllocator::InvokeDeallocate, 0);
-}
-
-// @symbol _ZN9SolidHeap14VDeallocateAllEv
 /* SolidHeap::VDeallocateAll() at 0x0203c49c -- Heap vtable slot 5. Throws the
  * whole arena away at once, which for a linear allocator is the only kind of
  * free that works: individual blocks cannot be returned (VDeallocate calls
- * Crash), so everything goes together or nothing does. */
+ * OS_Terminate), so everything goes together or nothing does. */
 
-void SolidHeap::VDeallocateAll()
+void SolidHeap_t::VDeallocateAll()
 {
-    /* 3 = both bits -- ResetStart and ResetEnd. */
-    allocator->Reset(3);
+    NNS_FndFreeToFrmHeap(allocator, NNS_FND_FRMHEAP_FREE_ALL);
 }
 
-// @symbol _ZN4Heap6SizeofEPv
 /* Heap::Sizeof(void*) at 0x0203c454 -- asks slot 9 how large an allocated block
  * is, and treats -1 as the failure report.
  *
@@ -678,51 +779,48 @@ void SolidHeap::VDeallocateAll()
  * Was a cast of `this' to a local `struct Base' with nine anonymous virtuals
  * padding `m' out to index 9. */
 
-int Heap::Sizeof(void* ptr)
+int Heap_t::Sizeof(void* ptr)
 {
     int size = VSizeof(ptr);
     if (size == -1 && (flags & 0x4000))
-        Crash();
+        OS_Terminate();
     return size;
 }
 
-// @symbol _ZN13ExpandingHeap7VSizeofEPv
 /* ExpandingHeap::VSizeof(void*) at 0x0203c444 -- Heap vtable slot 9. Node
  * headers carry their own size, so this ignores `this' entirely and forwards to
- * the STATIC ExpandingHeapAllocator::SizeofInternal -- which is why the ROM body
+ * NNS_FndGetSizeForMBlockExpHeap, which takes the block alone -- which is why
+ * the ROM body
  * is `mov r0, r1' followed by a tail call: it moves the pointer argument into
  * r0 over the incoming `this'.
  *
  * SolidHeap's override crashes instead, because a linear allocator records no
  * sizes to look up. */
 
-u32 ExpandingHeap::VSizeof(void* ptr)
+u32 ExpHeap_t::VSizeof(void* ptr)
 {
-    return ExpandingHeapAllocator::SizeofInternal(ptr);
+    return NNS_FndGetSizeForMBlockExpHeap(ptr);
 }
 
-// @symbol _ZN9SolidHeap7VSizeofEPv
 /* SolidHeap::VSizeof(void*) at 0x0203c428 -- Heap vtable slot 9.
  *
  * A linear allocator does not record block sizes, so asking is a programming
- * error: it calls Crash() and, if that ever returns, reports -1 -- the failure
+ * error: it calls OS_Terminate() and, if that ever returns, reports -1 -- the failure
  * value Heap::Sizeof tests for.
  *
  * Return type widened from int to u32 to match the slot. Byte-unobservable:
  * both spellings lower the -1 to `mvn r0,#0'. It is a consistency change, not
  * evidence of a width. */
 
-u32 SolidHeap::VSizeof(void* ptr)
+u32 SolidHeap_t::VSizeof(void* ptr)
 {
-    Crash();
-    return (u32)-1;
+    OS_Terminate();
+    return -1;
 }
 
-// @symbol _ZN4Heap9SetNodeIDEj
 /* Heap::SetNodeID(u32) at 0x0203c408 -- plain forward to slot 13. The node id
  * is the tag the allocator stamps on blocks it hands out, so a later sweep can
- * free everything belonging to one id (see
- * ExpandingHeapAllocator::DeallocateAll).
+ * free everything belonging to one id (see NNS_FndVisitAllocatedForExpHeap).
  *
  * Slot 13 returns u32 -- SolidHeap's override is eight bytes of `mov r0,#0 /
  * bx lr', which a void declaration could not emit. This wrapper drops it, so
@@ -732,27 +830,25 @@ u32 SolidHeap::VSizeof(void* ptr)
  * incoming id to a pointer to call it -- an invented cast that existed only to
  * satisfy the invented declaration. */
 
-void Heap::SetNodeID(u32 id)
+void Heap_t::SetNodeID(u32 id)
 {
     VSetNodeID(id);
 }
 
-// @symbol _ZN13ExpandingHeap10VSetNodeIDEj
 /* ExpandingHeap::VSetNodeID(u32) at 0x0203c3f8 -- Heap vtable slot 13. Four
  * instructions: load the allocator from this+0x14 and tail-call it.
  *
  * RETURN TYPE: u32, changed from void. The slot returns the PREVIOUS id --
- * ExpandingHeapAllocator::SetNodeID is declared that way from its own body, and
+ * NNS_FndSetGroupIDForExpHeap returns it, and
  * SolidHeap's override materializes `mov r0,#0' in eight bytes, which void
  * cannot emit. This one is a pure tail call, so it byte-matches either way and
  * could never have settled the question itself; it just has to agree. */
 
-u32 ExpandingHeap::VSetNodeID(u32 id)
+u32 ExpHeap_t::VSetNodeID(u32 id)
 {
-    return allocator->SetNodeID(id);
+    return NNS_FndSetGroupIDForExpHeap(allocator, id);
 }
 
-// @symbol _ZN9SolidHeap10VSetNodeIDEj
 /* SolidHeap::VSetNodeID(u32) at 0x0203c3f0 -- Heap vtable slot 13. Eight bytes:
  * `mov r0,#0 / bx lr'. The id is accepted and dropped; a linear allocator has
  * nothing to stamp it on.
@@ -766,34 +862,31 @@ u32 ExpandingHeap::VSetNodeID(u32 id)
  * The previous text opened with `u32 id = (u32)id_;', converting the parameter
  * to its own type and then never using it. */
 
-u32 SolidHeap::VSetNodeID(u32 id)
+u32 SolidHeap_t::VSetNodeID(u32 id)
 {
     return 0;
 }
 
-// @symbol _ZN13ExpandingHeap10VGetNodeIDEv
 /* ExpandingHeap::VGetNodeID() at 0x0203c3e0 -- Heap vtable slot 14. Forwards to
  * the allocator, which really does keep an id: it stamps every node it hands
- * out, so DeallocateAll can later free just one id's worth. SolidHeap's
+ * out, so a visitor can later free just one id's worth. SolidHeap's
  * override returns a constant 0 because a linear allocator has nothing to
  * stamp. */
 
-u32 ExpandingHeap::VGetNodeID()
+u32 ExpHeap_t::VGetNodeID()
 {
-    return allocator->GetNodeID();
+    return NNS_FndGetGroupIDForExpHeap(allocator);
 }
 
-// @symbol _ZN9SolidHeap10VGetNodeIDEv
 /* SolidHeap::VGetNodeID() at 0x0203c3d8 -- Heap vtable slot 14. Eight bytes:
  * `mov r0,#0 / bx lr'. A linear allocator does not tag blocks, so there is no
  * node id to report. */
 
-u32 SolidHeap::VGetNodeID()
+u32 SolidHeap_t::VGetNodeID()
 {
     return 0;
 }
 
-// @symbol _ZN4Heap11ResizeToFitEv
 /* Heap::ResizeToFit() at 0x0203c390 -- hand the arena's unused tail back (slot
  * 15) and, on a fail-fast heap, treat a refusal as fatal.
  *
@@ -808,7 +901,7 @@ u32 SolidHeap::VGetNodeID()
  * VSetNodeID', where both overrides return void. Neither error was reachable
  * from this file, so nothing could ever have caught them. */
 
-u32 Heap::ResizeToFit()
+u32 Heap_t::ResizeToFit()
 {
     u32 shrunk = VResizeToFit();
     if (!shrunk)
@@ -816,13 +909,12 @@ u32 Heap::ResizeToFit()
         if (flags & 0x4000)
         {
             Rescue();
-            Crash();
+            OS_Terminate();
         }
     }
     return shrunk;
 }
 
-// @symbol _ZN13ExpandingHeap12VResizeToFitEv
 /* ExpandingHeap::VResizeToFit() at 0x0203c388 -- Heap vtable slot 15. Eight
  * bytes: `mov r0,#0 / bx lr'.
  *
@@ -831,12 +923,11 @@ u32 Heap::ResizeToFit()
  * back to the parent, while an expanding heap's free space is scattered across a
  * node list and there is no tail to give. */
 
-u32 ExpandingHeap::VResizeToFit()
+u32 ExpHeap_t::VResizeToFit()
 {
     return 0;
 }
 
-// @symbol _ZN9SolidHeap12VResizeToFitEv
 /* SolidHeap::VResizeToFit() at 0x0203c33c -- Heap vtable slot 15. Give back the
  * arena's unused tail.
  *
@@ -853,9 +944,9 @@ u32 ExpandingHeap::VResizeToFit()
  * once. Its call to Heap::Reallocate is also what proved that method returns a
  * value at all -- see Heap::Reallocate. */
 
-u32 SolidHeap::VResizeToFit()
+u32 SolidHeap_t::VResizeToFit()
 {
-    u32 used = allocator->TryResizeToFit();
+    u32 used = NNS_FndAdjustFrmHeap(allocator);
     if (!used)
         return 0;
 
@@ -867,17 +958,15 @@ u32 SolidHeap::VResizeToFit()
     return total;
 }
 
-// @symbol _ZN4Heap10SetDefaultEv
 /* Install this heap as the process-wide default and hand back the one it
    replaced, so a caller can put it back. */
-Heap* Heap::SetDefault()
+Heap_t* Heap_t::SetDefault()
 {
     Heap* previous = Memory::defaultHeapPtr;
     Memory::defaultHeapPtr = this;
     return previous;
 }
 
-// @symbol _ZN4Heap23SetupSolidHeapAsDefaultEjPS_i
 /* Push a solid scratch heap in front of the current default, remembering the
    old one so RestoreFromTemporary can put it back. One level deep only: a
    second call overwrites the saved pointer and the first default is lost.
@@ -885,71 +974,64 @@ Heap* Heap::SetDefault()
    Note the order. The outgoing default is read straight out of the global
    rather than from SetDefault's return value, even though SetDefault returns
    exactly that -- so the save happens before the swap, not after it. */
-void* Heap::SetupSolidHeapAsDefault(u32 size, Heap* root, int align)
+void* Heap_t::SetupSolidHeapAsDefault(u32 size, Heap_t* root, int align)
 {
     Heap* heap = CreateSolidHeap(size, root, align);
     if (!heap)
         return 0;
 
-    data_020a0ea8 = Memory::defaultHeapPtr;
+    Memory::tmpHeapPtr = Memory::defaultHeapPtr;
     heap->SetDefault();
     return heap;
 }
 
-// @symbol _ZN4Heap28InitializeSolidHeapAsDefaultEjPS_i
 /* Three-word tail-call veneer to SetupSolidHeapAsDefault above:
    `ldr ip,[pc] / bx ip / .word 0x0203c2e4'. Static, by the same argument-count
    test as its target: three declared parameters, three arguments in the body,
    no room for a `this'. The veneer sits twelve bytes BEFORE what it jumps to
    -- the pair is adjacent and the thunk is still a long-form ldr/bx, which is
    what these veneers look like throughout: they are not distance-driven. */
-void* Heap::InitializeSolidHeapAsDefault(u32 size, Heap* root, int align)
+void* Heap_t::InitializeSolidHeapAsDefault(u32 size, Heap_t* root, int align)
 {
     return SetupSolidHeapAsDefault(size, root, align);
 }
 
-// @symbol _ZN4Heap20RestoreFromTemporaryEv
 /* Undoes SetupSolidHeapAsDefault: reinstate the heap that was default before
    the scratch heap was pushed, and drop the saved pointer. */
-void Heap::RestoreFromTemporary()
+void Heap_t::RestoreFromTemporary()
 {
-    data_020a0ea8->SetDefault();
-    data_020a0ea8 = 0;
+    Memory::tmpHeapPtr->SetDefault();
+    Memory::tmpHeapPtr = 0;
 }
 
-// @symbol _ZN4Heap9_AllocateEji
 /* Three-word tail-call veneer to Allocate(u32, int) (0x0203c6cc). */
-void* Heap::_Allocate(u32 size, int align)
+void* Heap_t::_Allocate(u32 size, int align)
 {
     return Allocate(size, align);
 }
 
-// @symbol _ZN4Heap8AllocateEj
 /* Convenience overload that forwards to Allocate(u32, int) with the default
    alignment of 4. */
-void* Heap::Allocate(u32 size)
+void* Heap_t::Allocate(u32 size)
 {
     return Allocate(size, 4);
 }
 
-// @symbol _ZN4Heap11_DeallocateEPv
 /* Three-word tail-call veneer to Deallocate (0x0203c538). */
-void Heap::_Deallocate(void* ptr)
+void Heap_t::_Deallocate(void* ptr)
 {
     Deallocate(ptr);
 }
 
-// @symbol _ZN4Heap7_SizeofEPv
 /* Three-word tail-call veneer to Sizeof (0x0203c454). */
-int Heap::_Sizeof(void* ptr)
+int Heap_t::_Sizeof(void* ptr)
 {
     return Sizeof(ptr);
 }
 
-// @symbol _ZN4Heap18InitializeGameHeapEjPS_
 /* Carve the game heap out of `root' and publish it. Alignment 4 is hard-coded
    here; callers do not get a say. */
-void Heap::InitializeGameHeap(u32 size, Heap* root)
+void Heap_t::InitializeGameHeap(u32 size, Heap_t* root)
 {
     GAME_HEAP_PTR = CreateExpandingHeap(size, root, 4);
 }
@@ -957,9 +1039,10 @@ void Heap::InitializeGameHeap(u32 size, Heap* root)
 /* Memory::Allocate / Deallocate, 0x0203c1b4..0x0203c24c.
  * The Heap*-taking forms come first so reverse emission puts them
  * above the one-argument wrappers, which call them. */
+} /* namespace mHeap */
+
 namespace Memory {
 
-// @symbol _ZN6Memory8AllocateEjiP4Heap
 void *Allocate(u32 size, int align, Heap *heap)
 {
     if (!heap)
@@ -967,7 +1050,6 @@ void *Allocate(u32 size, int align, Heap *heap)
     return heap->Allocate(size, align);
 }
 
-// @symbol _ZN6Memory10DeallocateEPvP4Heap
 void Deallocate(void *ptr, Heap *heap)
 {
     if (!heap)
@@ -975,19 +1057,16 @@ void Deallocate(void *ptr, Heap *heap)
     heap->Deallocate(ptr);
 }
 
-// @symbol _ZN6Memory8AllocateEji
 void *Allocate(u32 size, int align)
 {
     return Allocate(size, align, 0);
 }
 
-// @symbol _ZN6Memory8AllocateEj
 void *Allocate(u32 size)
 {
     return Allocate(size, 4, 0);
 }
 
-// @symbol _ZN6Memory10DeallocateEPv
 void Deallocate(void *ptr)
 {
     Deallocate(ptr, 0);
@@ -995,3 +1074,18 @@ void Deallocate(void *ptr)
 
 }
 
+/* Zero Vector3 immediately after GAME_HEAP_PTR. Vector3(x, y, z) scalarizes,
+ * and a type derived from Vector3 would emit ~Vector3 into this object, so
+ * the stores are a file-local type. Its destructor is aliased to ~Vector3. */
+struct VecOff {
+    int x, y, z;
+    VecOff(int px, int py, int pz) {
+        x = px;
+        y = py;
+        z = pz;
+    }
+    ~VecOff();
+};
+typedef char VecOff_size_must_be_0xc[sizeof(VecOff) == 0xc ? 1 : -1];
+
+VecOff data_020a0ebc(0, 0, 0);

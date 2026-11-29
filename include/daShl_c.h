@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "dEnemyBase_c.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
 #include "dCcAc_c.h"
@@ -16,13 +16,13 @@
  *
  *     dEnemyBase_c               ends 0x110
  *     dCcAc_c     0x110 + 0x034 = 0x144  -> dBgCh_Actr
- *     dBgCh_Actr  0x144 + 0x1bc = 0x300  -> Model
- *     Model       0x300 + 0x050 = 0x350  -> dExtShadowModel_c
+ *     dBgCh_Actr  0x144 + 0x1bc = 0x300  -> dExtSimpleModel_c
+ *     dExtSimpleModel_c       0x300 + 0x050 = 0x350  -> dExtShadowModel_c
  *     dExtShadowModel_c 0x350 + 0x028 = 0x378  -> the second cylinder
  *     dCcAc_c     0x378 + 0x034 = 0x3ac  -> mState
  *
  * Two cylinder collisions: mdCc_c is set up in InitResources, mdCc_c2 only
- * when the shell is spat out and sent sliding (func_ov102_0214d148).
+ * when the shell is spat out and sent sliding (St_Sliding_Init).
  *
  * The vtable (ov102:0x0214e650, 31 slots) was read slot by slot: only the
  * slots declared below differ from dEnemyBase_c's inherited words.
@@ -36,23 +36,21 @@ struct ShlState;
 struct daShl_c : dEnemyBase_c {
     dCcAc_c mdCc_c;            /* 0x110 */
     dBgCh_Actr mMeshClsn;      /* 0x144 */
-    Model mModel;              /* 0x300 */
+    dExtSimpleModel_c mModel;  /* 0x300 */
     dExtShadowModel_c mShadowModel;  /* 0x350 */
     dCcAc_c mdCc_c2;           /* 0x378 */
     /* Current state record: {enter, tick}, two pointers-to-member. Behavior
        compares it against the four file-scope records by ADDRESS. */
     ShlState *mState;          /* 0x3ac */
     /* Where it was spawned: InitResources copies mPos here verbatim, and
-       Behavior stashes mPrevAngleY into mSpawnAngleY when the shell is spat
+       Behavior stashes mPrevAngle.y into mSpawnAngleY when the shell is spat
        back out of Yoshi's mouth. */
-    s32 mSpawnPosX;            /* 0x3b0 */
-    s32 mSpawnPosY;            /* 0x3b4 */
-    s32 mSpawnPosZ;            /* 0x3b8 */
+    Vector3 mSpawnPos;         /* 0x3b0 */
     s16 mSpawnAngleY;          /* 0x3bc */
     u8  pad_3be[0x2];
     /* The player riding or holding the shell. */
-    dActor_c *mCarrier;        /* 0x3c0 */
-    /* Model index, 0 or 1, off bit 0 of param1. Behavior gives index 0 a
+    daPly_c *mCarrier; /* 0x3c0 */
+    /* dExtSimpleModel_c index, 0 or 1, off bit 0 of param1. Behavior gives index 0 a
        per-frame splash/trail pass the other does not get. */
     u8  mModelIndex;           /* 0x3c4 */
     u8  mVariant;              /* 0x3c5 -- param1 bit 4 */
@@ -82,27 +80,24 @@ struct daShl_c : dEnemyBase_c {
 
     /* The shell's own helpers, under their ROM addresses. The four pairs
        marked state are the {enter, tick} records the state machine dispatches;
-       func_ov102_0214d1f8 switches states and runs the new record's enter. */
-    void func_ov102_0214c7fc();                        /* splash-floor check */
-    void func_ov102_0214c84c();                        /* ridden trail/sound */
-    void func_ov102_0214cbec();                        /* touch resolution */
-    void func_ov102_0214ce60();                        /* model mtx + shadow */
-    int  func_ov102_0214cf4c(dActor_c *kicker);        /* kicked -> sliding */
-    int  func_ov102_0214cf98(dActor_c *player);        /* jumped on -> ridden */
-    int  func_ov102_0214cfe4();                        /* state: held tick */
-    int  func_ov102_0214d020();                        /* state: held enter */
-    int  func_ov102_0214d044();                        /* state: ridden tick */
-    int  func_ov102_0214d0bc();                        /* state: ridden enter */
-    int  func_ov102_0214d114();                        /* state: sliding tick */
-    int  func_ov102_0214d148();                        /* state: sliding enter */
-    int  func_ov102_0214d1b0();                        /* state: idle tick */
-    int  func_ov102_0214d1b8();                        /* state: idle enter */
-    int  func_ov102_0214d1f8(ShlState *state);         /* state switch */
+       SetState switches states and runs the new record's enter. */
+    void VanishOnWater();                              /* splash-floor check */
+    void UpdateRideTrail();                            /* ridden trail/sound */
+    void HandlePlayerTouch();                          /* touch resolution */
+    void UpdateModelAndShadow();                       /* model mtx + shadow */
+    int OnKicked(dActor_c *kicker);                    /* kicked -> sliding */
+    int OnJumpedOn(dActor_c *player);                  /* jumped on -> ridden */
+    int St_Held_Main();                                /* state: held tick */
+    int St_Held_Init();                                /* state: held enter */
+    int St_Ridden_Main();                              /* state: ridden tick */
+    int St_Ridden_Init();                              /* state: ridden enter */
+    int St_Sliding_Main();                             /* state: sliding tick */
+    int St_Sliding_Init();                             /* state: sliding enter */
+    int St_Idle_Main();                                /* state: idle tick */
+    int St_Idle_Init();                                /* state: idle enter */
+    int SetState(ShlState *state);                     /* state switch */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daShl_c_size_must_be_0x3e0[sizeof(daShl_c) == 0x3e0 ? 1 : -1];
-#endif
 
 #endif /* DASHL_C_H */

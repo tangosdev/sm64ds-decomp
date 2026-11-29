@@ -1,11 +1,15 @@
-extern short func_ov007_020c3be0(void* a, unsigned short h1, unsigned short h2);
+#include "types.h"
+#include "Ov007PaletteBuf.h"
 
-void func_ov007_020c93c4(void* a, char* b, char* c, short* d){
-  int i = 0;
-  unsigned short* pb = (unsigned short*)(b+4);
-  unsigned short* pc = (unsigned short*)(c+4);
-  do {
-    (d + i)[2] = func_ov007_020c3be0(a, pb[i], pc[i]);
-    i++;
-  } while (i < 0x20);
+extern unsigned short func_ov007_020c3be0(int t, int a, int b);
+
+/* Blends all 32 colours: out = from at t = 0, to at t = 0x1000 (Q12). */
+void func_ov007_020c93c4(int t, Ov007PaletteBuf *from, Ov007PaletteBuf *to, Ov007PaletteBuf *out) {
+    int i = 0;
+    u16 *fromColors = from->colors;
+    u16 *toColors = to->colors;
+    do {
+        out->colors[i] = func_ov007_020c3be0(t, fromColors[i], toColors[i]);
+        i++;
+    } while (i < 32);
 }

@@ -1,70 +1,72 @@
 //cpp
 /* arm9/cstd3 -- cstd::__assert plus the two card-wait register helpers at
- * .text 0x0206ccd8..0x0206ce90, folded from four legacy shards. The division-
- * unit TU (arm9/cstd) and the square-root TU (arm9/cstd2) are elsewhere; this
- * run is bounded by func_0206cbc0 ending at 0x0206ccd8 below and an
- * undelinked ROM gap starting at 0x0206ce90 above.
- * Written in descending address order so reverse-source emission lands the
- * ROM-ascending run.
+ * .text 0x0206ccd8..0x0206ce90. The run is bounded by func_0206cbc0 ending
+ * at 0x0206ccd8 below and an undelinked ROM gap starting at 0x0206ce90
+ * above; written in descending address order so reverse-source emission
+ * lands the ROM-ascending run.
+ *
+ * leftovers:
+ * - The debugger bus pokes at 0x9fe2ffe / 0x9fe20f0 stay raw addresses:
+ *   these two helpers are their only consumers and no header names them.
+ *   The value written there is mirrored in the debugger block
+ *   (DebuggerBlock::busMirror, private/debugger_block.h).
  */
 
+#include "types.h"
+#include "nitro/hw/registers.h"
+#include "nitro/hw/mmap_shared.h"
+#include "private/debugger_block.h"
+
+/* optimize_for_size is this library's own build setting, not a matching lever:
+   the ISD debug console and its soft-float helpers were shipped size-optimized. */
+#pragma optimize_for_size on
+
 extern "C" {
-extern char data_020868a0;
-extern char data_020868d4;
-void func_0206ccd8(int first, ...);
+extern const char data_020868a0[52];
+extern const char data_020868d4[40];
 int func_0206cf7c(int mask);
 /* local extern: no header declares it; func_0206ccd8 formats through it */
-void func_0206a928(void *a, int b, void *c, void *d);
+void func_0206a928(void *ctx, const char *fmt, void *ap);
 /* local extern: no header declares it; func_0206ccd8 stores it as the print callback */
-void func_0206cbc0(void);
+void func_0206cbc0(struct Csl *sl, u8 *sb, int count);
 }
+void func_0206ccd8(const char *fmt, ...);
 
-struct S {
-    unsigned short f0;
-    unsigned short f2;
-    unsigned short f4;
+struct CardBusState {
+    unsigned short exmemcnt;
+    unsigned short busMirror;
+    unsigned short ready;
 };
 
 extern "C" {
-#pragma optimize_for_size on
-// @symbol func_0206ce20
-void func_0206ce20(struct S* s){
-  unsigned short v = *(volatile unsigned short*)0x4000204;
-  s->f0 = v;
-  *(volatile unsigned short*)0x4000204 = (v & 0xffe3) | 0xf;
+void func_0206ce20(struct CardBusState* s){
+  unsigned short v = REG_EXMEMCNT;
+  s->exmemcnt = v;
+  REG_EXMEMCNT = (v & 0xffe3) | 15;
   if(func_0206cf7c(1) != 0){
-    s->f4 = 1;
-    s->f2 = *(volatile unsigned short*)0x27fff72;
+    s->ready = 1;
+    s->busMirror = ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror;
     *(volatile unsigned short*)0x9fe2ffe = 0x20;
-    *(volatile unsigned short*)0x27fff72 = 0x20;
+    ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = 0x20;
   }
 }
 }
 
 extern "C" {
-#pragma optimize_for_size on
-#pragma opt_common_subs off
-// @symbol func_0206cd9c
-void func_0206cd9c(struct S *s)
+void func_0206cd9c(struct CardBusState *s)
 {
+    /* The three reads of 0x9fe20f0 are dummy reads that let the debugger bus
+       settle; the cartridge stores each one to this stack slot. */
     volatile unsigned short scratch;
 
-    if (func_0206cf7c(1) != 0 && s->f4 != 0) {
-        volatile unsigned short *p27;
-        volatile unsigned short *p9fe;
-        unsigned short v2;
-
-        p27 = (volatile unsigned short *)0x27fff72;
-        p9fe = (volatile unsigned short *)0x9fe2ffe;
-        v2 = s->f2;
-        *p27 = v2;
-        v2 = s->f2;
-        *p9fe = v2;
+    if (func_0206cf7c(1) != 0 && s->ready != 0) {
+        ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = s->busMirror;
+        *(volatile unsigned short *)0x9fe2ffe = s->busMirror;
         scratch = *(volatile unsigned short *)0x9fe20f0;
         scratch = *(volatile unsigned short *)0x9fe20f0;
-        scratch = *(volatile unsigned short *)0x9fe20f0;
+        scratch = *(volatile unsigned short*)0x9fe20f0;
     }
-    *(volatile unsigned short *)0x4000204 = s->f0;
+    REG_EXMEMCNT = s->exmemcnt;
 }
 }
 
@@ -72,56 +74,45 @@ namespace cstd {
 
 void __builtin_trap();
 
-// @symbol _ZN4cstd8__assertEPKcS1_S1_i
-//
-// cstd::__assert(const char*, const char*, const char*, int) at 0x0206cd44 --
-// assertion failure path used by the game's cstd helpers. When `line` is
-// non-zero, print with format data_020868a0 and trap forever; when zero,
-// print with format data_020868d4 and return. Itanium substitution compresses
-// the repeated `const char*` parameters to `EPKcS1_S1_i` (same pattern as
-// cstd::strcmp's enrolled name).
-void __assert(const char* file, const char* expr, const char* func, int line)
-{
-    if (line) {
-        func_0206ccd8((int)&data_020868a0, file, expr, func);
+// The IS-NITRO debugger library's assert, the twin of the IS-AGB library's
+// AGBAssert (pret's pokeemerald/src/libisagbprn.c) down to its two format
+// strings: with stop set, print "ASSERTION FAILED  FILE=[%s] LINE=[%d]
+// EXP=[%s]" (data_020868a0) and trap forever; otherwise print the "WARING"
+// line (data_020868d4) and return. isdoverlay.c is its only caller.
+void __assert(const char *file, int line, const char *exp, int stop) {
+    if (stop) {
+        func_0206ccd8(data_020868a0, file, line, exp);
         __builtin_trap();
         for (;;) {
         }
     } else {
-        func_0206ccd8((int)&data_020868d4, file, expr, func);
+        func_0206ccd8(data_020868d4, file, line, exp);
     }
 }
-
 }
 
 /* The print helper __assert calls: card-wait gate, then formats the varargs
- * through func_0206a928 with a print-argument struct. Body verbatim from the
- * one-function shard, with two TU adjustments: the shard's file-scope struct
- * S would collide with this TU's register-helper struct S, so the print
- * struct goes function-local (identical layout), and the shard's file-scope
- * optimize_for_size pragma is scoped push/pop -- with opt_common_subs
- * restored on, undoing the off state the register helper above leaks.
- * Lowest address in the TU, so it goes last for reverse-source emission. */
-#pragma push
-#pragma optimize_for_size on
-#pragma opt_common_subs on
-// @symbol func_0206ccd8
-extern "C" void func_0206ccd8(int first, ...)
-{
+ * through func_0206a928 with a print-argument struct and the func_0206cbc0
+ * console callback. The print struct stays function-local. Lowest address
+ * in the TU, so it goes last for reverse-source emission. */
+void func_0206ccd8(const char *fmt, ...) {
     struct S { int f0, f1, f2, f3; void *cb; };
     S s;
     int *p;
 
-    if (func_0206cf7c(0x20000) == 0) goto done;
+    if (func_0206cf7c(0x20000) != 0) {
+        s.f0 = 0;
+        s.f3 = 0;
+        s.f1 = -1;
+        s.cb = (void *)func_0206cbc0;
 
-    s.f0 = 0;
-    s.f3 = 0;
-    s.f1 = -1;
-    s.cb = (void *)func_0206cbc0;
-
-    p = (int *)(((int)&first) & ~3) + 1;
-    func_0206a928(&s, first, &p, p);
-done:
-    ;
+        p = (int *)(((int)&fmt) & ~3) + 1;
+        func_0206a928(&s, fmt, &p);
+    }
 }
-#pragma pop
+/* The fatal assert line. */
+const char data_020868a0[52] = "ASSERTION FAILED  FILE=[%s] LINE=[%d]  EXP=[%s] \n";
+
+/* The non-fatal assert line: prints the file, line and expression and
+   returns, where the stop branch above traps. */
+const char data_020868d4[40] = "WARING FILE=[%s] LINE=[%d]  EXP=[%s] \n";

@@ -20,8 +20,8 @@
  * stores this vtable, then nulls the owner.
  *
  * THE DESTRUCTOR IS DECLARED FIRST AND D1 IS A REAL METHOD -- see
- * include/ModelBase.h for the key-function rule and the objisolate exemption
- * to it. One ~dCcAc_c() in src/engine/collision/dCcAc_c.cpp emits the ROM's
+ * include/dExtModel_c.h for the key-function rule and the objisolate exemption
+ * to it. One ~dCcAc_c() in src/engine/collision/d_cc_ac.cpp emits the ROM's
  * D2, D0 and D1 copies.
  *
  * LAYOUT: the base is 0x30 and owner sits at 0x30, so the object is 0x34 --
@@ -35,11 +35,8 @@
 
 #ifdef __cplusplus
 
-#include "math/Fix12.h"
 
 struct dActor_c;
-
-extern "C" void _ZN6Memory16operator_delete2EPv(void *);
 
 struct dCcAc_c : dCc_c {
     dActor_c *owner;           /* 0x30 - nulled by C2 */
@@ -49,37 +46,17 @@ struct dCcAc_c : dCc_c {
     virtual Vector3 &GetPos();          /* slot 2 - the owner's pos, not ours */
     virtual u32 GetOwnerID();           /* slot 3 - owner->uniqueID */
 
-    /* DECLARED, defined out of line in src/engine/collision/dCcAc_c.cpp --
+    /* DECLARED, defined out of line in src/engine/collision/d_cc_ac.cpp --
      * one dCcAc_c() emits the ROM's C1 and C2 copies; the init list nulls
      * owner, which is the only store past the vptr the ROM makes. */
     dCcAc_c();
 
     /* --- non-virtual --- */
-    void Init(dActor_c *actor, Fix12<int> radius, Fix12<int> height, u32 flags, u32 vulnFlags);
-
-    /* WHAT LETS A REAL `~Class()` REPRODUCE THE ROM'S DELETING DESTRUCTOR.
-       The compiler generates D0 as "run the destructor body, then call operator
-       delete on the class". Without this it emits the global `_ZdlPv`, which
-       exists nowhere in this image, and the D0 comes out one relocated word
-       different from the ROM -- a difference build_pin.verify CANNOT SEE,
-       because it wildcards relocated words. Only the link catches it.
-
-       This family deallocates through Memory::operator_delete2, not the actor
-       heap: every D0 below ends with a call to 0x0203cbcc. dActor_c's copy of this
-       member calls Memory::Deallocate instead, which is why each needs its own.
-
-       Inline, and in the IMMEDIATE base -- mwcc inlines it only when it finds it
-       in the class or one level up, as include/dActor_c.h records. No layout
-       effect: a non-virtual inline member adds no field and no vtable slot. */
-    void operator delete(void *ptr) { _ZN6Memory16operator_delete2EPv(ptr); }
-
+    void Init(dActor_c *actor, fx32 radius, fx32 height, u32 flags, u32 vulnFlags);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dCcAc_c_size_must_be_0x34[
     sizeof(dCcAc_c) == 0x34 ? 1 : -1];
-#endif
 
 #else
 
@@ -99,10 +76,7 @@ typedef struct dCcAc_c dCcAc_c;
 /* The C view substitutes for the C++ class only while it is the SAME SIZE. Once
    an owner embeds one by value the two branches lay that owner out differently if
    they ever disagree, and nothing else in the build compares them. */
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dCcAc_c_size_must_be_0x34[sizeof(struct dCcAc_c) == 0x34 ? 1 : -1];
-#endif
 
 #endif /* __cplusplus */
 

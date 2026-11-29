@@ -1,60 +1,55 @@
 #include "types.h"
-extern char *data_ov007_0210342c;
+#include "Ov007Sprite.h"
+#include "Ov007Work.h"
+#include "Ov007BgLayer.h"
+#include "Ov007Item.h"
+#include "Ov007LayerSlot.h"
+
 extern u8 data_ov007_020ccc44[];
-extern void func_ov007_020c0288(u16 *p, int count, int val);
-extern void func_ov007_020c0638(void *a, int b, int c, int d);
-void func_ov007_020b1390(int mode)
-{
-  char *g = data_ov007_0210342c;
-  char *p6 = *((char **) ((*((char **) (g + 0xcc))) + 4));
-  char *p5 = *((char **) (*((char **) (g + 0xc0))));
-  int v;
-  char *base;
-  v = data_ov007_020ccc44[(mode == 0) ? (1) : (0)];
-  base = *((char **) (p6 + 0x14));
-  func_ov007_020c0288((u16 *) (base + 0x106), 0x20, v);
-  base = *((char **) (p6 + 0x14));
-  func_ov007_020c0288((u16 *) (base + 0x146), 0x20, v);
-  v = data_ov007_020ccc44[(mode == 1) ? (1) : (0)];
-  base = *((char **) (p6 + 0x14));
-  func_ov007_020c0288((u16 *) (base + 0x286), 0x20, v);
-  base = *((char **) (p6 + 0x14));
-  func_ov007_020c0288((u16 *) (base + 0x2c6), 0x20, v);
-  v = data_ov007_020ccc44[(mode == 2) ? (1) : (0)];
-  base = *((char **) (p6 + 0x14));
-  func_ov007_020c0288((u16 *) (base + 0x386), 0x20, v);
-  base = *((char **) (p6 + 0x14));
-  func_ov007_020c0288((u16 *) (base + 0x3c6), 0x20, v);
-  func_ov007_020c0638(p6, 0, 0, 0);
-  switch (mode)
-  {
-    case 0:
-    {
-      char *q = *((char **) (p5 + 0x24));
-      *((int *) (p5 + 8)) = (*((s16 *) (q + 2))) << 0xc;
-      *((int *) (p5 + 0xc)) = 0x28000;
-      break;
+
+extern void func_ov007_020c0288(u16 *entries, int count, int palette);
+extern void func_ov007_020c0638(Ov007BgLayer *layer, int x, int y, u16 tile);
+void func_ov007_020b1390(int mode) {
+    Ov007Work *g = gMenuWork;
+    Ov007BgLayer *p6 = g->layerSlots[1]->layer;
+    Ov007Item *p5 = g->itemNodes[7]->item;
+    int v;
+    /* Recolours rows 4-5, 10-11 and 14-15 of the 32-tile-wide source map from
+     * column 3: the selected mode's rows get palette data_ov007_020ccc44[1], the
+     * others data_ov007_020ccc44[0]. */
+    v = data_ov007_020ccc44[mode == 0];
+    func_ov007_020c0288((u16 *)p6->source + 4 * 32 + 3, 32, v);
+    func_ov007_020c0288((u16 *)p6->source + 5 * 32 + 3, 32, v);
+    v = data_ov007_020ccc44[mode == 1];
+    func_ov007_020c0288((u16 *)p6->source + 10 * 32 + 3, 32, v);
+    func_ov007_020c0288((u16 *)p6->source + 11 * 32 + 3, 32, v);
+    v = data_ov007_020ccc44[mode == 2];
+    func_ov007_020c0288((u16 *)p6->source + 14 * 32 + 3, 32, v);
+    func_ov007_020c0288((u16 *)p6->source + 15 * 32 + 3, 32, v);
+    func_ov007_020c0638(p6, 0, 0, 0);
+    switch (mode) {
+    case 0: {
+        Ov007ItemLayout *q = p5->layout;
+        p5->posX = q->homeX << 12;
+        p5->posY = 0x28000;
+        break;
     }
 
-    case 1:
-    {
-      char *q = *((char **) (p5 + 0x24));
-      *((int *) (p5 + 8)) = (*((s16 *) (q + 2))) << 0xc;
-      *((int *) (p5 + 0xc)) = 0x58000;
-      break;
+    case 1: {
+        Ov007ItemLayout *q = p5->layout;
+        p5->posX = q->homeX << 12;
+        p5->posY = 0x58000;
+        break;
     }
 
-    case 3:
-    {
-      char **r2 = *((char ***) (data_ov007_0210342c + 0x134));
-      unsigned int o = *((u16 *) (r2[1] + 0xc));
-      o = o >> 1;
-      o = o + 0xc;
-      *((int *) (p5 + 8)) = (*((int *) (r2[0] + 8))) - (o << 12);
-      *((int *) (p5 + 0xc)) = 0xa2000;
-      break;
+    case 3: {
+        Ov007ItemView *r2 = gMenuWork->itemViews[8];
+        unsigned int o = r2->sprite->width;
+        o = o >> 1;
+        o = o + 12;
+        p5->posX = r2->item->posX - (o << 12);
+        p5->posY = 0xa2000;
+        break;
     }
-
-  }
-
+    }
 }

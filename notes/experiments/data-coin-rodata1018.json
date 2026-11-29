@@ -1,0 +1,1577 @@
+{
+  "task": "data-coin-rodata1018",
+  "base": "75ece80c18d825535cbaf669a761a2853f87c2f1",
+  "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial",
+  "scope": {
+    "new_source_bytes": 328,
+    "native_object_bytes": 324,
+    "internal_alignment_bytes": 4,
+    "objects": 22,
+    "range": [
+      "0x0212e308",
+      "0x0212e450"
+    ]
+  },
+  "native_proof": {
+    "status": "PASS",
+    "base_sha256": "244eaf3201394001d1a73b8bd103252145053aa931c7549e9691d0efbd95f2f0",
+    "candidate_sha256": "473710ace7bb75ba7d3f484414c8ad2bcd8703b6050c19bd691a9e15e47dc760",
+    "source_sha256": "9f1cafb1f4d9ce188d8adddc1998de71b8a6982e465c2904e37d7ca2171931b6",
+    "prior_definitions": 82,
+    "prior_functions": 65,
+    "prior_relocations": 276,
+    "exact_target_spelling_changes": [
+      {
+        "symbol": "_ZN11dScMgCoin_c13Sparkle_BurstEi",
+        "offset": 288,
+        "kind": 2,
+        "addend": 0,
+        "before": "data_ov006_0212e430",
+        "after": "sCoinSparkleSpawnOffsets"
+      }
+    ],
+    "new_objects": 22,
+    "native_object_bytes": 324,
+    "internal_alignment_bytes": 4,
+    "complete_rodata_bytes": 328,
+    "initializer": {
+      "size": 644,
+      "relocations": 29
+    },
+    "ctor": {
+      "size": 4,
+      "kind": "STT_OBJECT",
+      "binding": "STB_LOCAL",
+      "section": ".ctor",
+      "section_type": "SHT_PROGBITS",
+      "alignment": 4,
+      "payload": "00000000",
+      "relocations": [
+        [
+          0,
+          2,
+          "__sinit_d_s_mg_coin.cpp",
+          0
+        ]
+      ]
+    },
+    "ordering_report": {
+      "groups": [
+        {
+          "section": ".rodata.coin_tables",
+          "original": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "desired": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "anchors": {
+            "120": [
+              {
+                "symbol": "sCoinCaptionBlinkTimes",
+                "address": 34792200,
+                "sectionBase": 34792200
+              }
+            ],
+            "121": [
+              {
+                "symbol": "sCoinCaptionBlinkSprites",
+                "address": 34792204,
+                "sectionBase": 34792204
+              }
+            ],
+            "122": [
+              {
+                "symbol": "sCoinCaptionCountInSprites",
+                "address": 34792208,
+                "sectionBase": 34792208
+              }
+            ],
+            "123": [
+              {
+                "symbol": "sCoinBlockFrameSprites",
+                "address": 34792212,
+                "sectionBase": 34792212
+              }
+            ],
+            "124": [
+              {
+                "symbol": "sCoinCaptionLoopSprites",
+                "address": 34792220,
+                "sectionBase": 34792220
+              }
+            ],
+            "125": [
+              {
+                "symbol": "sCoinCaptionLoopTimes",
+                "address": 34792228,
+                "sectionBase": 34792228
+              }
+            ],
+            "126": [
+              {
+                "symbol": "sCoinBlockFrameTimes",
+                "address": 34792236,
+                "sectionBase": 34792236
+              }
+            ],
+            "127": [
+              {
+                "symbol": "sCoinSparkleAngles",
+                "address": 34792244,
+                "sectionBase": 34792244
+              }
+            ],
+            "128": [
+              {
+                "symbol": "sCoinCaptionCountInTimes",
+                "address": 34792252,
+                "sectionBase": 34792252
+              }
+            ],
+            "129": [
+              {
+                "symbol": "sCoinBagHopVX",
+                "address": 34792260,
+                "sectionBase": 34792260
+              }
+            ],
+            "130": [
+              {
+                "symbol": "sCoinBlockHopVX",
+                "address": 34792268,
+                "sectionBase": 34792268
+              }
+            ],
+            "131": [
+              {
+                "symbol": "sCoinRowY",
+                "address": 34792280,
+                "sectionBase": 34792280
+              }
+            ],
+            "132": [
+              {
+                "symbol": "sCoinPopupY",
+                "address": 34792292,
+                "sectionBase": 34792292
+              }
+            ],
+            "133": [
+              {
+                "symbol": "sCoinBagRowTopY",
+                "address": 34792304,
+                "sectionBase": 34792304
+              }
+            ],
+            "134": [
+              {
+                "symbol": "sCoinBagRowHeight",
+                "address": 34792328,
+                "sectionBase": 34792328
+              }
+            ],
+            "135": [
+              {
+                "symbol": "sCoinBlockHopRowY",
+                "address": 34792352,
+                "sectionBase": 34792352
+              }
+            ],
+            "136": [
+              {
+                "symbol": "sCoinBlockHopRowHeight",
+                "address": 34792376,
+                "sectionBase": 34792376
+              }
+            ],
+            "137": [
+              {
+                "symbol": "sCoinBlockWanderRowY",
+                "address": 34792400,
+                "sectionBase": 34792400
+              }
+            ],
+            "138": [
+              {
+                "symbol": "sCoinBlockWanderRowHeight",
+                "address": 34792424,
+                "sectionBase": 34792424
+              }
+            ],
+            "139": [
+              {
+                "symbol": "sCoinBlockDropRowY",
+                "address": 34792448,
+                "sectionBase": 34792448
+              }
+            ],
+            "140": [
+              {
+                "symbol": "sCoinBlockFallRowY",
+                "address": 34792472,
+                "sectionBase": 34792472
+              }
+            ],
+            "141": [
+              {
+                "symbol": "sCoinSparkleSpawnOffsets",
+                "address": 34792496,
+                "sectionBase": 34792496
+              }
+            ]
+          }
+        }
+      ],
+      "objisolate": null,
+      "routing": {
+        "routes": [
+          {
+            "sectionIndex": 120,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e308",
+            "bytes": 2,
+            "symbols": [
+              "sCoinCaptionBlinkTimes"
+            ]
+          },
+          {
+            "sectionIndex": 121,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e30c",
+            "bytes": 2,
+            "symbols": [
+              "sCoinCaptionBlinkSprites"
+            ]
+          },
+          {
+            "sectionIndex": 122,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e310",
+            "bytes": 4,
+            "symbols": [
+              "sCoinCaptionCountInSprites"
+            ]
+          },
+          {
+            "sectionIndex": 123,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e314",
+            "bytes": 8,
+            "symbols": [
+              "sCoinBlockFrameSprites"
+            ]
+          },
+          {
+            "sectionIndex": 124,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e31c",
+            "bytes": 8,
+            "symbols": [
+              "sCoinCaptionLoopSprites"
+            ]
+          },
+          {
+            "sectionIndex": 125,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e324",
+            "bytes": 8,
+            "symbols": [
+              "sCoinCaptionLoopTimes"
+            ]
+          },
+          {
+            "sectionIndex": 126,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e32c",
+            "bytes": 8,
+            "symbols": [
+              "sCoinBlockFrameTimes"
+            ]
+          },
+          {
+            "sectionIndex": 127,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e334",
+            "bytes": 8,
+            "symbols": [
+              "sCoinSparkleAngles"
+            ]
+          },
+          {
+            "sectionIndex": 128,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e33c",
+            "bytes": 8,
+            "symbols": [
+              "sCoinCaptionCountInTimes"
+            ]
+          },
+          {
+            "sectionIndex": 129,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e344",
+            "bytes": 8,
+            "symbols": [
+              "sCoinBagHopVX"
+            ]
+          },
+          {
+            "sectionIndex": 130,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e34c",
+            "bytes": 12,
+            "symbols": [
+              "sCoinBlockHopVX"
+            ]
+          },
+          {
+            "sectionIndex": 131,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e358",
+            "bytes": 12,
+            "symbols": [
+              "sCoinRowY"
+            ]
+          },
+          {
+            "sectionIndex": 132,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e364",
+            "bytes": 12,
+            "symbols": [
+              "sCoinPopupY"
+            ]
+          },
+          {
+            "sectionIndex": 133,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e370",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBagRowTopY"
+            ]
+          },
+          {
+            "sectionIndex": 134,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e388",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBagRowHeight"
+            ]
+          },
+          {
+            "sectionIndex": 135,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e3a0",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBlockHopRowY"
+            ]
+          },
+          {
+            "sectionIndex": 136,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e3b8",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBlockHopRowHeight"
+            ]
+          },
+          {
+            "sectionIndex": 137,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e3d0",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBlockWanderRowY"
+            ]
+          },
+          {
+            "sectionIndex": 138,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e3e8",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBlockWanderRowHeight"
+            ]
+          },
+          {
+            "sectionIndex": 139,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e400",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBlockDropRowY"
+            ]
+          },
+          {
+            "sectionIndex": 140,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e418",
+            "bytes": 24,
+            "symbols": [
+              "sCoinBlockFallRowY"
+            ]
+          },
+          {
+            "sectionIndex": 141,
+            "from": ".rodata",
+            "to": ".rodata.coin_tables",
+            "address": "0x212e430",
+            "bytes": 32,
+            "symbols": [
+              "sCoinSparkleSpawnOffsets"
+            ]
+          }
+        ],
+        "stringTable": {
+          "sectionIndex": 3,
+          "oldSize": 1293,
+          "newSize": 1733,
+          "shift": 440,
+          "appendedBytes": 440,
+          "paddingBytes": 0,
+          "error": null
+        }
+      }
+    }
+  },
+  "final_production": {
+    "status": "PASS",
+    "head": "75ece80c18d825535cbaf669a761a2853f87c2f1",
+    "committed_input_check": false,
+    "committed_blobs_verified": 0,
+    "actual_providers": 27,
+    "new_objects": 22,
+    "new_source_bytes": 328,
+    "native_object_bytes": 324,
+    "internal_alignment": [
+      {
+        "start": "0x212e30a",
+        "size": 2,
+        "bytes": "0000",
+        "basis": "Pinned linker ALIGNALL4 spacing after a complete two-byte native array; no synthetic source object."
+      },
+      {
+        "start": "0x212e30e",
+        "size": 2,
+        "bytes": "0000",
+        "basis": "Pinned linker ALIGNALL4 spacing after a complete two-byte native array; no synthetic source object."
+      }
+    ],
+    "complete_section": {
+      "section": ".rodata.coin_tables",
+      "start": "0x0212e308",
+      "end": "0x0212e450",
+      "bytes": 328,
+      "relocations": 0
+    },
+    "initializer_ctor": [
+      {
+        "symbol": "__sinit_d_s_mg_coin.cpp",
+        "storage_address": "0x213014c",
+        "size": 644,
+        "provider": "d_s_mg_coin.o",
+        "sha256": "8d721e8ae3d988f6fdf7e7434ad08eb915214121fee893c385a4e9af325bb540"
+      },
+      {
+        "symbol": ".p__sinit_d_s_mg_coin.cpp",
+        "storage_address": "0x2133588",
+        "size": 4,
+        "provider": "d_s_mg_coin.o",
+        "sha256": "0bcd38c47e61b042a67abf51889354341c077bb31602fa92f91e19831286e4f7"
+      }
+    ],
+    "rom_owned_exclusions": [
+      {
+        "label": "preceding Bomroom tail",
+        "start": "0x212e304",
+        "end": "0x212e308",
+        "bytes": 4,
+        "providers": [
+          "_dsd_gap@ov006_25.o"
+        ],
+        "sha256": "8610831f75a6b7da7c428c7c490db797438e90a401d6fa31ffa5fe8ac1470f84"
+      },
+      {
+        "label": "following Curling selector",
+        "start": "0x212e450",
+        "end": "0x212e454",
+        "bytes": 4,
+        "providers": [
+          "_dsd_gap@ov006_25.o"
+        ],
+        "sha256": "d81fe96dc500bc43e1cd5800bef9d72b3d030bdb7e860e10c522e4246b30bd93"
+      },
+      {
+        "label": "unclaimed Coin PMFs profile pointers and own metadata",
+        "start": "0x213be44",
+        "end": "0x213bfe0",
+        "bytes": 412,
+        "providers": [
+          "_dsd_gap@ov006_25.o"
+        ],
+        "sha256": "16a5173b5d7a4237ab251fedd65c65b0389a6eaef4a88d3af68682f78dfddc5a"
+      }
+    ],
+    "all_bound_inputs_rechecked": 7171,
+    "provider_sha256": "c64dc9aae9d21beea2a98b94213e8750dec23ee3a1940ba64be3c9c7c2d393d3",
+    "full_rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8"
+  },
+  "production_snapshot_scope": "This committed snapshot records the bound working-tree run before this commit. The immutable producer offer adds a fresh clean-HEAD normal run and committed input audit; independent review and private validation remain separate gates.",
+  "consumer_evidence": {
+    "blink": "Caption_StateBlink masks frame&1, so two bytes each plus two alignment bytes after each object.",
+    "count_in": "Caption_StateCountIn reads time before increment and switches at4; sprite uses indices1..3 and4stored entries remain explicit.",
+    "loop": "Caption_StateLoop wraps at8 to1 and initializes at0; eight stored bytes in each table.",
+    "block_frames": "Block_Animate masks frame&3; DrawBlocks reads corresponding sprite.",
+    "angles_offsets": "Sparkle_Burst iterates4, reads u16angle[i] and flat offset[j/k] where j=2i,k=2i+1; values are four pixel XY pairs converted toQ12 by <<12. Keep flat int[8] to preserve established codegen.",
+    "hop_vx": "RNG scaling produces2 bag and3 block choices, stored Q12 vx.",
+    "rows": "Three coin/popup rows, six bag stages guarded stage>=6, block destination rows cycle3..5; block stage advances from0 until beyond destination. Stored Y/height tables are six ints; untouched general runtime preconditions are not independently strengthened."
+  },
+  "tables": [
+    {
+      "symbol": "sCoinCaptionBlinkTimes",
+      "address": "0x212e308",
+      "size": "0x2",
+      "ctype": "unsigned char",
+      "count": 2,
+      "values": [
+        7,
+        9
+      ],
+      "raw_alignment": 1
+    },
+    {
+      "symbol": "sCoinCaptionBlinkSprites",
+      "address": "0x212e30c",
+      "size": "0x2",
+      "ctype": "unsigned char",
+      "count": 2,
+      "values": [
+        2,
+        1
+      ],
+      "raw_alignment": 1
+    },
+    {
+      "symbol": "sCoinCaptionCountInSprites",
+      "address": "0x212e310",
+      "size": "0x4",
+      "ctype": "u8",
+      "count": 4,
+      "values": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "raw_alignment": 1
+    },
+    {
+      "symbol": "sCoinBlockFrameSprites",
+      "address": "0x212e314",
+      "size": "0x8",
+      "ctype": "u16",
+      "count": 4,
+      "values": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "raw_alignment": 2
+    },
+    {
+      "symbol": "sCoinCaptionLoopSprites",
+      "address": "0x212e31c",
+      "size": "0x8",
+      "ctype": "unsigned char",
+      "count": 8,
+      "values": [
+        7,
+        8,
+        9,
+        8,
+        9,
+        8,
+        9,
+        8
+      ],
+      "raw_alignment": 1
+    },
+    {
+      "symbol": "sCoinCaptionLoopTimes",
+      "address": "0x212e324",
+      "size": "0x8",
+      "ctype": "unsigned char",
+      "count": 8,
+      "values": [
+        10,
+        60,
+        7,
+        45,
+        6,
+        7,
+        6,
+        3
+      ],
+      "raw_alignment": 1
+    },
+    {
+      "symbol": "sCoinBlockFrameTimes",
+      "address": "0x212e32c",
+      "size": "0x8",
+      "ctype": "u16",
+      "count": 4,
+      "values": [
+        10,
+        8,
+        6,
+        8
+      ],
+      "raw_alignment": 2
+    },
+    {
+      "symbol": "sCoinSparkleAngles",
+      "address": "0x212e334",
+      "size": "0x8",
+      "ctype": "u16",
+      "count": 4,
+      "values": [
+        45056,
+        53248,
+        36864,
+        61440
+      ],
+      "raw_alignment": 2
+    },
+    {
+      "symbol": "sCoinCaptionCountInTimes",
+      "address": "0x212e33c",
+      "size": "0x8",
+      "ctype": "u16",
+      "count": 4,
+      "values": [
+        30,
+        3,
+        10,
+        60
+      ],
+      "raw_alignment": 2
+    },
+    {
+      "symbol": "sCoinBagHopVX",
+      "address": "0x212e344",
+      "size": "0x8",
+      "ctype": "int",
+      "count": 2,
+      "values": [
+        3072,
+        -3072
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockHopVX",
+      "address": "0x212e34c",
+      "size": "0xc",
+      "ctype": "int",
+      "count": 3,
+      "values": [
+        0,
+        3072,
+        -3072
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinRowY",
+      "address": "0x212e358",
+      "size": "0xc",
+      "ctype": "int",
+      "count": 3,
+      "values": [
+        48,
+        112,
+        176
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinPopupY",
+      "address": "0x212e364",
+      "size": "0xc",
+      "ctype": "int",
+      "count": 3,
+      "values": [
+        -168,
+        -108,
+        -48
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBagRowTopY",
+      "address": "0x212e370",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        -168,
+        -108,
+        -48,
+        48,
+        112,
+        176
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBagRowHeight",
+      "address": "0x212e388",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        18,
+        18,
+        18,
+        26,
+        26,
+        26
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockHopRowY",
+      "address": "0x212e3a0",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        -168,
+        -108,
+        -48,
+        48,
+        112,
+        176
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockHopRowHeight",
+      "address": "0x212e3b8",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        16,
+        16,
+        16,
+        24,
+        24,
+        24
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockWanderRowY",
+      "address": "0x212e3d0",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        -168,
+        -108,
+        -48,
+        48,
+        112,
+        176
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockWanderRowHeight",
+      "address": "0x212e3e8",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        16,
+        16,
+        16,
+        24,
+        24,
+        24
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockDropRowY",
+      "address": "0x212e400",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        -168,
+        -108,
+        -48,
+        48,
+        112,
+        176
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinBlockFallRowY",
+      "address": "0x212e418",
+      "size": "0x18",
+      "ctype": "int",
+      "count": 6,
+      "values": [
+        -168,
+        -108,
+        -48,
+        48,
+        112,
+        176
+      ],
+      "raw_alignment": 4
+    },
+    {
+      "symbol": "sCoinSparkleSpawnOffsets",
+      "address": "0x212e430",
+      "size": "0x20",
+      "ctype": "int",
+      "count": 8,
+      "values": [
+        -4,
+        -4,
+        4,
+        -4,
+        -4,
+        4,
+        4,
+        4
+      ],
+      "raw_alignment": 4
+    }
+  ],
+  "one_renamed_symbol_incoming_census": [
+    {
+      "path": "config/arm9/overlays/ov006/relocs.txt",
+      "line": 3030,
+      "record": "from:0x020dcc3c kind:load to:0x0212e430 module:overlay(6)"
+    }
+  ],
+  "open_pr_overlap": [
+    {
+      "pr": 4093,
+      "head": "9ae9e1ef33f11909ca6aeccfa59a15cbab4f43c2",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt",
+        "config/arm9/overlays/ov006/symbols.txt"
+      ]
+    },
+    {
+      "pr": 4087,
+      "head": "77b878007ae71820181490b736badaca90369e5c",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt",
+        "config/arm9/overlays/ov006/symbols.txt"
+      ]
+    },
+    {
+      "pr": 4077,
+      "head": "ac44b8909309d297192f209ee58d912ff4b3959d",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt",
+        "config/arm9/overlays/ov006/symbols.txt"
+      ]
+    },
+    {
+      "pr": 4062,
+      "head": "52d9940f1a2987338375f2613984e6bc67afceba",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt",
+        "config/arm9/overlays/ov006/symbols.txt"
+      ]
+    },
+    {
+      "pr": 4053,
+      "head": "f1231f9a12419f01aab4ccdf2b39131ce6d2d77f",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt",
+        "config/arm9/overlays/ov006/symbols.txt"
+      ]
+    },
+    {
+      "pr": 4047,
+      "head": "b39e7a4a75036ae9836cd7e0f9c8f041651497fe",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt",
+        "config/arm9/overlays/ov006/symbols.txt"
+      ]
+    },
+    {
+      "pr": 3937,
+      "head": "96a5819fb0c939045f2e9707c4811c7d0d2a4ba2",
+      "files": [
+        "config/arm9/overlays/ov006/delinks.txt"
+      ]
+    }
+  ],
+  "ownership_snapshot": {
+    "queue_commit": "3b039f38bab130ae46148afee83a47b9282902e4",
+    "conflicts": [],
+    "resources": [
+      "class:dScMgCoin_c",
+      "file:src/minigames/d_s_mg_coin.cpp",
+      "file:config/tu_manifest.d/ov006/dScMgCoin_c.json",
+      "file:config/arm9/overlays/ov006/symbols.txt",
+      "file:config/arm9/overlays/ov006/delinks.txt",
+      "file:notes/agents/data-coin-rodata1018.md",
+      "file:notes/experiments/data-coin-rodata1018.json",
+      "range:ov006:34455104:34466184",
+      "range:ov006:34799948:34800592",
+      "range:ov006:34813320:34813324",
+      "range:ov006:34871216:34871408",
+      "range:ov006:34792200:34792528"
+    ],
+    "predecessor_tasks": [
+      "asset-readability1014",
+      "mg-p1-factories-0926",
+      "native-destructor-repair-0922",
+      "widen-mg-coin-hanachan-0930",
+      "tools-data-section-routes1018",
+      "tools-named-section-coverage1018"
+    ],
+    "inherited_ids": [
+      "ASSET-NAMING-RECONSTRUCTION-01",
+      "DATA-ROUTES-DORIFU-CONTINUATION-001",
+      "DATA-ROUTES-NAME-GUARD-001",
+      "DATA-ROUTES-POLICY-BINDING-001",
+      "FAC-R1",
+      "FAC-R2",
+      "FAC-R3",
+      "FAC-R4",
+      "FAC-R5",
+      "FAC-R6",
+      "FAC-R7",
+      "FAC-R8",
+      "NAMED-COVERAGE-ACCOUNTING-001",
+      "NAMED-COVERAGE-CI-DEPENDENCY-001",
+      "NDT0922-01",
+      "NDT0922-02",
+      "NDT0922-03",
+      "RCV-PACKET-01",
+      "RCV-PACKET-02",
+      "RCV-PACKET-03",
+      "RCV-PACKET-04",
+      "RCV-SHADOW-01",
+      "RCV2908-01",
+      "RCV2908-02",
+      "RCV2908-03",
+      "RCV2908-04",
+      "STALE-ARRAY-RUNTIME-TEST"
+    ]
+  },
+  "inherited_findings_history": {
+    "ASSET-NAMING-RECONSTRUCTION-01": {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    "FAC-R1": {
+      "disposition": "fixed",
+      "id": "FAC-R1",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_bomroom.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213bbb4 + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213bbb4. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgBomroom_c_classInit is now `return new dScMgBomroom_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    "FAC-R2": {
+      "disposition": "fixed",
+      "id": "FAC-R2",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_curling.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213c304 + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213c304. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgCurling_c_classInit is now `return new dScMgCurling_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    "FAC-R3": {
+      "disposition": "fixed",
+      "id": "FAC-R3",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_curling2.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213c510 + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213c510. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgCurling2_c_classInit is now `return new dScMgCurling2_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    "FAC-R4": {
+      "disposition": "fixed",
+      "id": "FAC-R4",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_pachinko.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213d9cc + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213d9cc. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgPachinko_c_classInit is now `return new dScMgPachinko_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    "FAC-R5": {
+      "disposition": "fixed",
+      "id": "FAC-R5",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_panel.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213e24c + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213e24c. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgPanel_c_classInit is now `return new dScMgPanel_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    "FAC-R6": {
+      "disposition": "fixed",
+      "id": "FAC-R6",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_teresa.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213fa0c + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213fa0c. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgTeresa_c_classInit is now `return new dScMgTeresa_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    "FAC-R7": {
+      "disposition": "deferred",
+      "id": "FAC-R7",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigames/d_s_mg_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
+      "owner": "the tasks that reserve each class header, through the issue 3171 coordinator",
+      "reason": "Re-measured by the verifier for all seven: sizes and first differing words agree with the handoff and themes.md. The scratch-header claims hold for Coin (inline constructor, MATCHING at 0x48) and Snowball (out-of-line constructor, MATCHING at 0x34, but the call names _ZN15dScMgSnowball_cC1Ev, which 0x021295ac would have to carry). Each needed header change is recorded in the handoff and in themes.md theme 4. The kept files are untouched and their objects are byte-identical to the base's.",
+      "summary": "Seven of the thirteen reserved factories keep the hand-built form: `new` needs header changes in headers this task could not edit."
+    },
+    "FAC-R8": {
+      "disposition": "deferred",
+      "id": "FAC-R8",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_bomroom.c, src/d_s_mg_curling.c, src/d_s_mg_curling2.c, src/d_s_mg_pachinko.c, src/d_s_mg_panel.c, src/d_s_mg_teresa.c",
+      "owner": "issue 3171 coordinator",
+      "reason": "Deliberate and required by the task: a rename would flip each factory's row under the filename rule in tools/check_profile_campaign.py, whose output is identical at base and candidate. rombuild, match.py and eligible.py all honour the marker, and theme 4 records the convention. A rename to .cpp belongs with a profile-registry update or the TU promotion that absorbs each factory.",
+      "summary": "The six files now hold C++ under a .c name, selected by the //cpp first line."
+    },
+    "NDT0922-01": {
+      "disposition": "fixed",
+      "id": "NDT0922-01",
+      "kind": "correctness",
+      "location": "Original fifteen direct native D1 declaration sites",
+      "original_legacy_kind": "verification_dependency",
+      "reason": "All fifteen direct sites retain one receiver and pointer result; exact raw source matches the reviewed packet and all 1162 affected complete object pairs match.",
+      "summary": "The original missing-receiver dependency is corrected in the actual candidate."
+    },
+    "NDT0922-02": {
+      "disposition": "fixed",
+      "id": "NDT0922-02",
+      "kind": "correctness",
+      "location": "tools/check_decl_agreement.py native receiver compatibility",
+      "original_legacy_kind": "prior_proposal_objection",
+      "reason": "The reviewed checker is already on base and unchanged in this candidate; opaque storage compatibility remains bounded without asserting a false concrete receiver type.",
+      "summary": "The rejected concrete receiver-type override remains absent."
+    },
+    "NDT0922-03": {
+      "disposition": "fixed",
+      "id": "NDT0922-03",
+      "kind": "provenance",
+      "location": "Historical native-destructor scratch replay encoding",
+      "original_legacy_kind": "review_harness",
+      "reason": "All source/checker bindings use exact Git bytes and explicit UTF-8 decoding; the historical failure is retained as harness evidence, not a candidate defect.",
+      "summary": "The prior BOM/default-decoding harness failure remains resolved."
+    },
+    "RCV2908-01": {
+      "disposition": "fixed",
+      "id": "RCV2908-01",
+      "kind": "correctness",
+      "location": "Direct non-deleting destructor declarations in the reviewed source set",
+      "reason": "The independent raw declaration review accounts for all fifteen original D1 sites in this exact source commit.",
+      "summary": "Direct destructor receiver/result contracts are truthful."
+    },
+    "RCV2908-02": {
+      "disposition": "fixed",
+      "id": "RCV2908-02",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp and static-destructor registration callers",
+      "reason": "The actual candidate preserves repaired pointer/pointer/node contracts, including both block-local daPly_c declarations and calls.",
+      "summary": "Registration carries object and callback addresses as pointers."
+    },
+    "RCV2908-03": {
+      "disposition": "fixed",
+      "id": "RCV2908-03",
+      "kind": "correctness",
+      "location": "Constructor imports and array callback boundaries",
+      "reason": "The exact candidate contains 392 truthful constructor/Vector imports; repaired array counts/strides and callback conversions retain their measured ABI behavior. Native supersessions preserve current method batches.",
+      "summary": "Adjacent lifecycle declarations and selected runtime interfaces are reconciled."
+    },
+    "RCV2908-04": {
+      "disposition": "fixed",
+      "id": "RCV2908-04",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
+      "summary": "Source completion and ABI comments are accurate."
+    },
+    "RCV-PACKET-01": {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-01",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp block-local registrar sites",
+      "reason": "Both declarations and calls retain pointer-valued object/destructor arguments and the existing registration-node pointer.",
+      "summary": "Both previously omitted registrar sites are corrected."
+    },
+    "RCV-PACKET-02": {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-02",
+      "kind": "correctness",
+      "location": "Complete lifecycle-family source census and declaration ledger",
+      "reason": "The checker is already merged. This candidate repairs the actual contracts and removes exactly 340 newly banked healed keys, preserving unrelated keys and the twelve Vector address-only rows.",
+      "summary": "The scoped checker dependencies are repaired in source."
+    },
+    "RCV-PACKET-03": {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-03",
+      "kind": "correctness",
+      "location": "Clipper C1/D1 entry views and static registration boundary",
+      "reason": "Typed pointer results and one receiver remain intact; the registration boundary carries the callback address without inventing a callable function prototype.",
+      "summary": "Clipper signatures and opaque callback transport remain truthful."
+    },
+    "RCV-PACKET-04": {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-04",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp Vector destructor imports",
+      "reason": "All five are present in the independent raw census; all 22 original parser-omitted declarations remain accounted for without broadening the checker into block-local parsing.",
+      "summary": "The five omitted daPly_c Vector imports are covered."
+    },
+    "STALE-ARRAY-RUNTIME-TEST": {
+      "disposition": "fixed",
+      "id": "STALE-ARRAY-RUNTIME-TEST",
+      "kind": "correctness",
+      "location": "tools/test_check_decl_agreement.py historical runtime fixtures",
+      "reason": "The already merged checker/tests retain isolated historical bad and corrected fixtures. The exact 40f4 successor ran all 226 tests with zero failures or skips.",
+      "summary": "The stale live-source assertion is replaced by honest isolated controls."
+    },
+    "RCV-SHADOW-01": {
+      "disposition": "fixed",
+      "id": "RCV-SHADOW-01",
+      "kind": "correctness",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
+      "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
+    },
+    "DATA-ROUTES-NAME-GUARD-001": {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-NAME-GUARD-001",
+      "kind": "correctness",
+      "location": "tools/data_section_routes.py; tools/tubuild.py; tools/rombuild.py",
+      "reason": "Nonstring name/module_section and malformed section-list guards now precede hash lookups; focused tests exercise lists, dictionaries, null and integers through both scratch claims and normal admission.",
+      "summary": "Early review reproduced unhashable malformed section names escaping structured refusal."
+    },
+    "DATA-ROUTES-POLICY-BINDING-001": {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-POLICY-BINDING-001",
+      "kind": "provenance",
+      "location": "tools/tubuild.py; tools/data_provenance.py",
+      "reason": "The helper is an explicit baseline-control dependency and standalone snapshot input, with regressions. Normal actual-provider preparation additionally hashes all active Python tools.",
+      "summary": "The new routing policy must be part of baseline and standalone provider proof identity."
+    },
+    "DATA-ROUTES-DORIFU-CONTINUATION-001": {
+      "disposition": "deferred",
+      "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "kind": "reconstruction",
+      "location": "Private OV043 Dorifu fixture and future source ownership",
+      "owner": "codex-data-section-routes1018 and root global-data coordinator",
+      "reason": "A separate source task must reserve current leaf/config resources, retain prior class findings, review consumer-derived CLPS types and exact ownership, preserve the gaps, and obtain fresh independent production acceptance after this tool is accepted.",
+      "summary": "The private native fixture does not enroll or independently accept Dorifu source, recover original names, or explain its five following eight-byte tails."
+    },
+    "NAMED-COVERAGE-ACCOUNTING-001": {
+      "disposition": "fixed",
+      "id": "NAMED-COVERAGE-ACCOUNTING-001",
+      "kind": "correctness",
+      "location": "tools/source_coverage.py",
+      "reason": "Parse full section names and normalize only build-supported initialized section families before interval accounting and waiver application. Tests retain module, family, source existence and byte-extent boundaries.",
+      "summary": "Named initialized ranges were silently omitted, hiding new ownership and reporting false loss when plain ranges became named."
+    },
+    "NAMED-COVERAGE-CI-DEPENDENCY-001": {
+      "disposition": "fixed",
+      "id": "NAMED-COVERAGE-CI-DEPENDENCY-001",
+      "kind": "correctness",
+      "location": ".github/workflows/source-coverage.yml",
+      "reason": "Both pull-request and push path filters include tools/data_section_routes.py; no ROM or compiler dependency is introduced.",
+      "summary": "Coverage now imports the existing route-name classifier."
+    }
+  },
+  "findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "id": "FAC-R1",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_bomroom.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213bbb4 + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213bbb4. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgBomroom_c_classInit is now `return new dScMgBomroom_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    {
+      "disposition": "fixed",
+      "id": "FAC-R2",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_curling.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213c304 + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213c304. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgCurling_c_classInit is now `return new dScMgCurling_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    {
+      "disposition": "fixed",
+      "id": "FAC-R3",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_curling2.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213c510 + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213c510. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgCurling2_c_classInit is now `return new dScMgCurling2_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    {
+      "disposition": "fixed",
+      "id": "FAC-R4",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_pachinko.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213d9cc + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213d9cc. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgPachinko_c_classInit is now `return new dScMgPachinko_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    {
+      "disposition": "fixed",
+      "id": "FAC-R5",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_panel.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213e24c + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213e24c. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgPanel_c_classInit is now `return new dScMgPanel_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    {
+      "disposition": "fixed",
+      "id": "FAC-R6",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_teresa.c",
+      "reason": "Inspected in this candidate. The linked object's .text is byte-identical to the base's, the two call relocations keep their destinations, and the vptr literal moves from data_ov006_0213fa0c + 0 to the class's _ZTV + 0 after isolation, the same address 0x0213fa0c. Full ROM identical. The form matches the dScMgMemory2_c_classInit precedent.",
+      "summary": "dScMgTeresa_c_classInit is now `return new dScMgTeresa_c;` in place of the mangled fBase_c::operator new call, the mangled base C2 call and a store of the unnamed data_ov006 label."
+    },
+    {
+      "disposition": "deferred",
+      "id": "FAC-R7",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_coin.cpp, src/d_s_mg3_d_esp.cpp, src/d_s_mg_flower.cpp, src/d_s_mg_slot3.c, src/minigames/d_s_mg_roulette.cpp, src/minigames/d_s_mg_slot1.cpp, src/d_s_mg_snowball.cpp",
+      "owner": "the tasks that reserve each class header, through the issue 3171 coordinator",
+      "reason": "Re-measured by the verifier for all seven: sizes and first differing words agree with the handoff and themes.md. The scratch-header claims hold for Coin (inline constructor, MATCHING at 0x48) and Snowball (out-of-line constructor, MATCHING at 0x34, but the call names _ZN15dScMgSnowball_cC1Ev, which 0x021295ac would have to carry). Each needed header change is recorded in the handoff and in themes.md theme 4. The kept files are untouched and their objects are byte-identical to the base's.",
+      "summary": "Seven of the thirteen reserved factories keep the hand-built form: `new` needs header changes in headers this task could not edit."
+    },
+    {
+      "disposition": "deferred",
+      "id": "FAC-R8",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3171",
+      "kind": "reconstruction",
+      "location": "src/d_s_mg_bomroom.c, src/d_s_mg_curling.c, src/d_s_mg_curling2.c, src/d_s_mg_pachinko.c, src/d_s_mg_panel.c, src/d_s_mg_teresa.c",
+      "owner": "issue 3171 coordinator",
+      "reason": "Deliberate and required by the task: a rename would flip each factory's row under the filename rule in tools/check_profile_campaign.py, whose output is identical at base and candidate. rombuild, match.py and eligible.py all honour the marker, and theme 4 records the convention. A rename to .cpp belongs with a profile-registry update or the TU promotion that absorbs each factory.",
+      "summary": "The six files now hold C++ under a .c name, selected by the //cpp first line."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-01",
+      "kind": "correctness",
+      "location": "Original fifteen direct native D1 declaration sites",
+      "original_legacy_kind": "verification_dependency",
+      "reason": "All fifteen direct sites retain one receiver and pointer result; exact raw source matches the reviewed packet and all 1162 affected complete object pairs match.",
+      "summary": "The original missing-receiver dependency is corrected in the actual candidate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-02",
+      "kind": "correctness",
+      "location": "tools/check_decl_agreement.py native receiver compatibility",
+      "original_legacy_kind": "prior_proposal_objection",
+      "reason": "The reviewed checker is already on base and unchanged in this candidate; opaque storage compatibility remains bounded without asserting a false concrete receiver type.",
+      "summary": "The rejected concrete receiver-type override remains absent."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-03",
+      "kind": "provenance",
+      "location": "Historical native-destructor scratch replay encoding",
+      "original_legacy_kind": "review_harness",
+      "reason": "All source/checker bindings use exact Git bytes and explicit UTF-8 decoding; the historical failure is retained as harness evidence, not a candidate defect.",
+      "summary": "The prior BOM/default-decoding harness failure remains resolved."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-01",
+      "kind": "correctness",
+      "location": "Direct non-deleting destructor declarations in the reviewed source set",
+      "reason": "The independent raw declaration review accounts for all fifteen original D1 sites in this exact source commit.",
+      "summary": "Direct destructor receiver/result contracts are truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-02",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp and static-destructor registration callers",
+      "reason": "The actual candidate preserves repaired pointer/pointer/node contracts, including both block-local daPly_c declarations and calls.",
+      "summary": "Registration carries object and callback addresses as pointers."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-03",
+      "kind": "correctness",
+      "location": "Constructor imports and array callback boundaries",
+      "reason": "The exact candidate contains 392 truthful constructor/Vector imports; repaired array counts/strides and callback conversions retain their measured ABI behavior. Native supersessions preserve current method batches.",
+      "summary": "Adjacent lifecycle declarations and selected runtime interfaces are reconciled."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-04",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
+      "summary": "Source completion and ABI comments are accurate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-01",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp block-local registrar sites",
+      "reason": "Both declarations and calls retain pointer-valued object/destructor arguments and the existing registration-node pointer.",
+      "summary": "Both previously omitted registrar sites are corrected."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-02",
+      "kind": "correctness",
+      "location": "Complete lifecycle-family source census and declaration ledger",
+      "reason": "The checker is already merged. This candidate repairs the actual contracts and removes exactly 340 newly banked healed keys, preserving unrelated keys and the twelve Vector address-only rows.",
+      "summary": "The scoped checker dependencies are repaired in source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-03",
+      "kind": "correctness",
+      "location": "Clipper C1/D1 entry views and static registration boundary",
+      "reason": "Typed pointer results and one receiver remain intact; the registration boundary carries the callback address without inventing a callable function prototype.",
+      "summary": "Clipper signatures and opaque callback transport remain truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-04",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp Vector destructor imports",
+      "reason": "All five are present in the independent raw census; all 22 original parser-omitted declarations remain accounted for without broadening the checker into block-local parsing.",
+      "summary": "The five omitted daPly_c Vector imports are covered."
+    },
+    {
+      "disposition": "fixed",
+      "id": "STALE-ARRAY-RUNTIME-TEST",
+      "kind": "correctness",
+      "location": "tools/test_check_decl_agreement.py historical runtime fixtures",
+      "reason": "The already merged checker/tests retain isolated historical bad and corrected fixtures. The exact 40f4 successor ran all 226 tests with zero failures or skips.",
+      "summary": "The stale live-source assertion is replaced by honest isolated controls."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-SHADOW-01",
+      "kind": "correctness",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
+      "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-NAME-GUARD-001",
+      "kind": "correctness",
+      "location": "tools/data_section_routes.py; tools/tubuild.py; tools/rombuild.py",
+      "reason": "Nonstring name/module_section and malformed section-list guards now precede hash lookups; focused tests exercise lists, dictionaries, null and integers through both scratch claims and normal admission.",
+      "summary": "Early review reproduced unhashable malformed section names escaping structured refusal."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-POLICY-BINDING-001",
+      "kind": "provenance",
+      "location": "tools/tubuild.py; tools/data_provenance.py",
+      "reason": "The helper is an explicit baseline-control dependency and standalone snapshot input, with regressions. Normal actual-provider preparation additionally hashes all active Python tools.",
+      "summary": "The new routing policy must be part of baseline and standalone provider proof identity."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "kind": "reconstruction",
+      "location": "Private OV043 Dorifu fixture and future source ownership",
+      "owner": "codex-data-section-routes1018 and root global-data coordinator",
+      "reason": "The separately owned and independently accepted Dorifu continuation was published as PR4075 and is present in this tested main snapshot. Its original deferred record is preserved in inherited_findings_history. Coin proof does not substitute for that separate source acceptance; Dorifu gaps and original-name uncertainty remain in its own findings.",
+      "summary": "The private native fixture does not enroll or independently accept Dorifu source, recover original names, or explain its five following eight-byte tails."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NAMED-COVERAGE-ACCOUNTING-001",
+      "kind": "correctness",
+      "location": "tools/source_coverage.py",
+      "reason": "Parse full section names and normalize only build-supported initialized section families before interval accounting and waiver application. Tests retain module, family, source existence and byte-extent boundaries.",
+      "summary": "Named initialized ranges were silently omitted, hiding new ownership and reporting false loss when plain ranges became named."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NAMED-COVERAGE-CI-DEPENDENCY-001",
+      "kind": "correctness",
+      "location": ".github/workflows/source-coverage.yml",
+      "reason": "Both pull-request and push path filters include tools/data_section_routes.py; no ROM or compiler dependency is introduced.",
+      "summary": "Coverage now imports the existing route-name classifier."
+    },
+    {
+      "id": "COIN-SCALARS-NATIVE-01",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Twenty-two scalar tables previously depended on ROM storage.",
+      "reason": "Native const arrays emit 324 bytes plus 4 natural internal linker alignment bytes and exactly fill ov006:0212e308..0212e450. All 27 actual requested providers, five source ranges, existing 644-byte initializer/29 relocations, constructor slot and192BSS bytes are preserved; complete ROM matches.",
+      "disposition": "fixed"
+    },
+    {
+      "id": "COIN-SCALARS-NAMES-01",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Original identifiers, grouping and declaration syntax remain uncertain.",
+      "reason": "Existing semantic names follow the observed consumers. sCoinSparkleSpawnOffsets names four XY pixel offset pairs but retains flat int[8] access; exactly one raw ABS32 site changes spelling. Const arrays match retail storage and read-only consumers, without claiming unique original constness, grouping or syntax.",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "owner": "Next reserved Coincentration producer and global-data coordinator"
+    },
+    {
+      "id": "COIN-SCALARS-BOUNDS-01",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Stored counts do not independently prove every external runtime state precondition.",
+      "reason": "Blink frame&1 justifies two byte entries each; count-in/block animation4, loop 8, angle loop 4, hop choices 2/3, coin/popup rows 3 and guarded bag stages 6 follow explicit consumers. Block rows cycle 3..5 and stage advances from 0 until passing the destination. The tables and all existing indexing behavior are preserved; no new runtime bounds checks or general corruption-proof indexing guarantee is claimed.",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "owner": "Next reserved Coincentration producer and global-data coordinator"
+    },
+    {
+      "id": "COIN-SCALARS-PMF-CONTRACT-01",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "The 24-PMF data family still needs coherent signature reconstruction.",
+      "reason": "Bag_StateIdle, Coin_StateSettled and Block_StateResting are empty void() methods while their imported descriptors dispatch through void(int). Live Ev rename-ledger rows would need legitimate signature-hop updates; issue2410-sound-playsub1015 owns the shared ledger at the recorded snapshot. All 24 imports and signatures remain unchanged. No cast or stale-alias workaround is used in this scalar slice.",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "owner": "Next reserved Coincentration producer and global-data coordinator"
+    },
+    {
+      "id": "COIN-SCALARS-DATA-REMAINDER-01",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Other Coin data remains required reconstruction work.",
+      "reason": "The 412-byte data interval 0213be44..0213bfe0 containing PMFs/profile/pointers/own metadata remains DSD-owned, proven through actual final map and bytes. Far sprite/OAM lists likewise remain outside this claim. This source group does not complete the entire historical TU or global-data backlog.",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "owner": "Next reserved Coincentration producer and global-data coordinator"
+    },
+    {
+      "id": "COIN-SCALARS-BINDING-PROVENANCE-01",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Inherited initializer/ctor rationale falsely stated that DSD cannot encode local symbols.",
+      "reason": "Only the two explanatory strings are corrected: existing guarded local-to-global rewrites preserve their established configured global identities. Actual rewrite values and lifecycle behavior are unchanged. The old strings and verification snapshot are retained privately; the earlier text-only boundary note is explicitly qualified by current native ownership.",
+      "disposition": "fixed"
+    },
+    {
+      "id": "COIN-SCALARS-STANDALONE-01",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Standalone function census omits the native initializer.",
+      "reason": "Standalone 63/63 MATCH has clean relocation destinations but refuses promotion for one initializer classification. Focused strict verification covers 64/64 including that initializer with 0 warnings/0 blocking. Complete raw, all claimed sections, actual provider/map and fullROM evidence establish production ownership separately.",
+      "disposition": "fixed"
+    },
+    {
+      "id": "COIN-SCALARS-PR-OVERLAP-01",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_coin.cpp",
+      "summary": "Other open proposals touch OV006 module config files.",
+      "reason": "Fresh open-PR audit uses all 591 files of PR3937 and all 834 files of PR3758, with exact recorded heads. No proposal touches this leaf/header/manifest; other OV006 symbols/delinks changes must be reconciled before later integration. No external branch or PR is overwritten, closed or merged.",
+      "disposition": "deferred",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4097",
+      "owner": "Next reserved Coincentration producer and global-data coordinator"
+    }
+  ]
+}

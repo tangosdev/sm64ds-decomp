@@ -1,8 +1,8 @@
 {
   "id": "ov006/dScMgSlot1_c+dScMgSlot3_c",
   "module": "ov006",
-  "source": "src/actors/dScMgSlots.cpp",
-  "promoted_source": "src/actors/dScMgSlots.cpp",
+  "source": "src/minigames/d_s_mg_slots.cpp",
+  "promoted_source": "src/minigames/d_s_mg_slots.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -12,7 +12,7 @@
     "Current production src/actors/dScMgSlot1_c.cpp supplies the existing 18-function c180..c6c0 subset. Its latest accepted bodies are reused; the combined promotion supersedes that subset manifest and retires all absorbed sources through tu_promote.",
     "The complete 42-function probe had given 41 MATCH with clean isolation and relocation destinations, Behavior retaining its 19-word mismatch. That mismatch closed on 2026-10-12: it was never a compiler floor but a source artefact -- the draft named the object both as this-members and through a char* with literal offsets, and that mix is what makes 2004/b56 fold the hoisted touch-record address into one `add r0, r0, r2, lsl #2` (0x818). Spelled through members alone the preheader comes out `lsl r1, r2, #2` / `add r0, r0, r1` as retail has it, and the whole TU verifies 42/42.",
     "HISTORY of the Behavior barrier: notes/mwccarm-codegen.md section 6cm recorded the exhaustive index-type/placement/pragma grid that could not reach the retail preheader; every cell there kept the draft's mixed object spelling, which is the one axis the grid never varied. Section 6cm's floor claim is superseded by the match recorded in this manifest.",
-    "PRAGMA COLLISION RESOLVED BY #pragma defer_codegen off, MEASURED NOT ASSUMED. Three configurations of this same 39-function source were compiled and byte-compared. (a) file-global `opt_strength_reduction off`: 34/39, DIFF at ROM ordinals 12, 13, 19, 30, 35. (b) no optimisation pragma at all: 34/39, DIFF at ordinals 13, 15, 16, 19, 38. The two DIFF sets are disjoint apart from 13 and 19, which is the delete-outright positive control: the pragma demonstrably moves bytes at file scope, so a bracket test on it can carry signal. (c) `#pragma defer_codegen off` plus an ascending-ROM-order rewrite, with `opt_strength_reduction off` bracketed around ordinals 15, 16 and 38 and both it and `opt_loop_invariants off` around ordinal 13: 38/39, and the brackets bind per function -- ordinals 12, 30 and 35 stay matching outside them. Deferred codegen is why these pragmas are otherwise file-global last-wins; with it off they bind positionally, and mwccarm then emits .text in source order, which is why the source is written ascending."
+    "PRAGMA COLLISION RESOLVED BY #pragma defer_codegen off, MEASURED NOT ASSUMED. Three configurations of this same 39-function source were compiled and byte-compared. (a) file-global `opt_strength_reduction off`: 34/39, DIFF at ROM ordinals 12, 13, 19, 30, 35. (b) no optimisation pragma at all: 34/39, DIFF at ordinals 13, 15, 16, 19, 38. The two DIFF sets are disjoint apart from 13 and 19, which is the delete-outright positive control: the pragma demonstrably moves bytes at file scope, so a bracket test on it can carry signal. (c) `#pragma defer_codegen off` plus an ascending-ROM-order rewrite, with `opt_strength_reduction off` bracketed around ordinals 15, 16 and 38 and both it and `opt_loop_invariants off` around ordinal 13: 38/39, and the brackets bind per function -- ordinals 12, 30 and 35 stay matching outside them. Deferred codegen is why these pragmas are otherwise file-global last-wins; with it off they bind positionally, and mwccarm then emits .text in source order, which is why the source is written ascending. (Superseded in part, #821: the Slot3_StateSpin `opt_strength_reduction off` bracket was retired 2026-11-05 -- member-indexed per-reel arrays reproduce the ROM without it; only the Render bracket remains.)"
   ],
   "sections": [
     {
@@ -31,9 +31,14 @@
       "end": "0x021335d4"
     },
     {
+      "name": ".data",
+      "start": "0x0213e4e0",
+      "end": "0x0213e588"
+    },
+    {
       "name": ".bss",
       "start": "0x02142bdc",
-      "end": "0x02142c1c"
+      "end": "0x02142cc0"
     }
   ],
   "functions": [
@@ -66,84 +71,84 @@
       "ordinal": 3
     },
     {
-      "symbol": "_ZN12dScMgSlot3_c25OnAimedAtWithEggReturnVecEv",
+      "symbol": "_ZN12dScMgSlot3_c21RestoreScreenFromMenuEv",
       "address": "0x0210aa10",
       "size": "0x0000002c",
       "legacy_source": "src/_ZN12dScMgSlot3_c25OnAimedAtWithEggReturnVecEv.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN12dScMgSlot3_c16OnAimedAtWithEggEv",
+      "symbol": "_ZN12dScMgSlot3_c17SaveScreenForMenuEv",
       "address": "0x0210aa3c",
       "size": "0x00000024",
       "legacy_source": "src/_ZN12dScMgSlot3_c16OnAimedAtWithEggEv.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN12dScMgSlot3_c9Virtual80Ev",
+      "symbol": "_ZN12dScMgSlot3_c16InitMainScreenBgEv",
       "address": "0x0210aa60",
       "size": "0x000000a8",
       "legacy_source": "src/_ZN12dScMgSlot3_c9Virtual80Ev.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov006_0210ab08",
+      "symbol": "_ZN12dScMgSlot3_c10ReelDigitsEi",
       "address": "0x0210ab08",
       "size": "0x00000088",
       "legacy_source": "src/func_ov006_0210ab08.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_ov006_0210ab90",
+      "symbol": "_ZN12dScMgSlot3_c9StateDoneEv",
       "address": "0x0210ab90",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_0210ab90.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov006_0210ab94",
+      "symbol": "_ZN12dScMgSlot3_c13StateGameOverEv",
       "address": "0x0210ab94",
       "size": "0x000000a4",
       "legacy_source": "src/func_ov006_0210ab94.c",
       "ordinal": 9
     },
     {
-      "symbol": "func_ov006_0210ac38",
+      "symbol": "_ZN12dScMgSlot3_c9StateWaitEv",
       "address": "0x0210ac38",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_0210ac38.c",
       "ordinal": 10
     },
     {
-      "symbol": "func_ov006_0210ac3c",
+      "symbol": "_ZN12dScMgSlot3_c11StatePayoutEv",
       "address": "0x0210ac3c",
       "size": "0x00000170",
       "legacy_source": "src/func_ov006_0210ac3c.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "func_ov006_0210adac",
+      "symbol": "_ZN12dScMgSlot3_c10StateJudgeEv",
       "address": "0x0210adac",
       "size": "0x000001b8",
       "legacy_source": "src/func_ov006_0210adac.c",
       "ordinal": 12
     },
     {
-      "symbol": "func_ov006_0210af64",
+      "symbol": "_ZN12dScMgSlot3_c9StateSpinEv",
       "address": "0x0210af64",
       "size": "0x00000298",
       "legacy_source": "src/func_ov006_0210af64.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_ov006_0210b1fc",
+      "symbol": "_ZN12dScMgSlot3_c10StateIntroEv",
       "address": "0x0210b1fc",
       "size": "0x00000118",
       "legacy_source": "src/func_ov006_0210b1fc.c",
       "ordinal": 14
     },
     {
-      "symbol": "_ZN12dScMgSlot3_c13OnYoshiTryEatEi",
+      "symbol": "_ZN12dScMgSlot3_c10StartRoundEi",
       "address": "0x0210b314",
       "size": "0x00000334",
       "legacy_source": "src/_ZN12dScMgSlot3_c13OnYoshiTryEatEi.cpp",
@@ -171,77 +176,77 @@
       "ordinal": 18
     },
     {
-      "symbol": "dScMgSlot3_c_classInit",
+      "symbol": "_Z22dScMgSlot3_c_classInitv",
       "address": "0x0210c120",
       "size": "0x00000060",
       "legacy_source": "src/d_s_mg_slot3.c",
       "ordinal": 19
     },
     {
-      "symbol": "func_ov006_0210c180",
+      "symbol": "_ZN8SlotLamp5StartEv",
       "address": "0x0210c180",
       "size": "0x00000028",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 20
     },
     {
-      "symbol": "func_ov006_0210c1a8",
+      "symbol": "_ZN8SlotLamp4TickEv",
       "address": "0x0210c1a8",
       "size": "0x00000060",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 21
     },
     {
-      "symbol": "func_ov006_0210c208",
+      "symbol": "_ZN8SlotLamp5ClearEv",
       "address": "0x0210c208",
       "size": "0x00000010",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 22
     },
     {
-      "symbol": "func_ov006_0210c218",
+      "symbol": "_ZN9SlotBlink5StartEss",
       "address": "0x0210c218",
       "size": "0x0000001c",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 23
     },
     {
-      "symbol": "func_ov006_0210c234",
+      "symbol": "_ZN9SlotBlink4DrawEv",
       "address": "0x0210c234",
       "size": "0x00000044",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 24
     },
     {
-      "symbol": "func_ov006_0210c278",
+      "symbol": "_ZN9SlotBlink4TickEv",
       "address": "0x0210c278",
       "size": "0x00000038",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 25
     },
     {
-      "symbol": "func_ov006_0210c2b0",
+      "symbol": "_ZN9SlotBlink5ClearEv",
       "address": "0x0210c2b0",
       "size": "0x00000010",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 26
     },
     {
-      "symbol": "func_ov006_0210c2c0",
+      "symbol": "_ZN12dScMgSlot1_c9betIcon_c9ArmPayoutEi",
       "address": "0x0210c2c0",
       "size": "0x00000014",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 27
     },
     {
-      "symbol": "func_ov006_0210c2d4",
+      "symbol": "_ZN12dScMgSlot1_c9betIcon_c7OnTouchEv",
       "address": "0x0210c2d4",
       "size": "0x00000080",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 28
     },
     {
-      "symbol": "func_ov006_0210c354",
+      "symbol": "_ZN12dScMgSlot1_c9betIcon_c5ResetEv",
       "address": "0x0210c354",
       "size": "0x00000020",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
@@ -262,42 +267,42 @@
       "ordinal": 31
     },
     {
-      "symbol": "func_ov006_0210c478",
+      "symbol": "_ZN12dScMgSlot1_c9betIcon_c5PlaceEv",
       "address": "0x0210c478",
       "size": "0x00000040",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 32
     },
     {
-      "symbol": "_ZN12dScMgSlot1_c19OnHitFromUnderneathEv",
+      "symbol": "_ZN12dScMgSlot1_c9CloseMenuEv",
       "address": "0x0210c4b8",
       "size": "0x00000024",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 33
     },
     {
-      "symbol": "_ZN12dScMgSlot1_c15OnHitByMegaCharEv",
+      "symbol": "_ZN12dScMgSlot1_c8OpenMenuEv",
       "address": "0x0210c4dc",
       "size": "0x00000024",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 34
     },
     {
-      "symbol": "func_ov006_0210c500",
+      "symbol": "_ZN12dScMgSlot1_c22SlotReels_CheckStoppedEv",
       "address": "0x0210c500",
       "size": "0x00000138",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 35
     },
     {
-      "symbol": "func_ov006_0210c638",
+      "symbol": "_ZN12dScMgSlot1_c7InitHudEv",
       "address": "0x0210c638",
       "size": "0x0000003c",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
       "ordinal": 36
     },
     {
-      "symbol": "_ZN12dScMgSlot1_c13OnYoshiTryEatEi",
+      "symbol": "_ZN12dScMgSlot1_c10StartRoundEi",
       "address": "0x0210c674",
       "size": "0x0000004c",
       "legacy_source": "src/actors/dScMgSlot1_c.cpp",
@@ -325,34 +330,189 @@
       "ordinal": 40
     },
     {
-      "symbol": "dScMgSlot1_c_classInit",
+      "symbol": "_Z22dScMgSlot1_c_classInitv",
       "address": "0x0210d6b8",
       "size": "0x00000088",
       "legacy_source": "src/d_s_mg_slot1.cpp",
       "ordinal": 41
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "pmf_Slot3_StateJudge",
+      "address": "0x0213e4e0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StateJudge (0x0210adac), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sSlot1SymbolIcon0",
+      "address": "0x0213e4e8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell sprite list (attr3 0xffff terminator): sSlot1Sprites[6] at 0x0213e984 points here; dScMgSlot1_c::Render draws it through sSlot1Sprites[mMatchedSymbol + 6]. ROM words match the initializer."
+    },
+    {
+      "symbol": "sSlot1SymbolIcon1",
+      "address": "0x0213e4f0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell sprite list (attr3 0xffff terminator): sSlot1Sprites[7] at 0x0213e988 points here; dScMgSlot1_c::Render draws it through sSlot1Sprites[mMatchedSymbol + 6]. ROM words match the initializer."
+    },
+    {
+      "symbol": "sSlotWildBlinkPos",
+      "address": "0x0213e4f8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "s16[2][2] {x, y} rows read by dScMgSlot1_c::Behavior case 4 for mWildBlink.Start: the ROM pool words 0x0210d1e0 / 0x0210d1e4 are the row base and base + 2 (the y column)."
+    },
+    {
+      "symbol": "sSlotBetIconSprite",
+      "address": "0x0213e500",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr sprite list, the unlit bet icon: sSlotBetIconSprites[0] (0x0213e528) points here and betIcon_c::Render passes it to OAM::RenderSub when mOn is 0."
+    },
+    {
+      "symbol": "g_profile_MG_SLOT3",
+      "address": "0x0213e508",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "BaseSpawnInfo<void> {dScMgSlot3_c_classInit, 365, 365}: word 0 relocates to the factory 0x0210c120; the arm9 minigame registry (0x02090e18) points here."
+    },
+    {
+      "symbol": "sSlot1GameOverReelSprite",
+      "address": "0x0213e510",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell 64x64 sprite list: sSlot1Sprites[13] at 0x0213e9a0 points here; dScMgSlot1_c::Render draws reel symbol 13 with it, the symbol Behavior case 7 writes into every reel when the credits run out. ROM words match the initializer."
+    },
+    {
+      "symbol": "sSlot1SymbolIcon4",
+      "address": "0x0213e518",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell sprite list (attr3 0xffff terminator): sSlot1Sprites[10] at 0x0213e994 points here; dScMgSlot1_c::Render draws it through sSlot1Sprites[mMatchedSymbol + 6]. ROM words match the initializer."
+    },
+    {
+      "symbol": "pmf_Slot3_StateIntro",
+      "address": "0x0213e520",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StateIntro (0x0210b1fc), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sSlotBetIconSprites",
+      "address": "0x0213e528",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr *[2] indexed by dThIcon_c::mOn in dScMgSlot1_c::betIcon_c::Render (0x0210c408 loads it); its two words relocate to 0x0213e500 and 0x0213e540."
+    },
+    {
+      "symbol": "pmf_Slot3_StateSpin",
+      "address": "0x0213e530",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StateSpin (0x0210af64), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Slot3_StatePayout",
+      "address": "0x0213e538",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StatePayout (0x0210ac3c), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sSlotBetIconLitSprite",
+      "address": "0x0213e540",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr sprite list, the lit bet icon: sSlotBetIconSprites[1] (0x0213e52c) points here and betIcon_c::Render passes it to OAM::RenderSub when mOn is 1."
+    },
+    {
+      "symbol": "pmf_Slot3_StateWait",
+      "address": "0x0213e548",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StateWait (0x0210ac38), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Slot3_StatePayout_2",
+      "address": "0x0213e550",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StatePayout (0x0210ac3c), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sSlot1SymbolIcon2",
+      "address": "0x0213e558",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell sprite list (attr3 0xffff terminator): sSlot1Sprites[8] at 0x0213e98c points here; dScMgSlot1_c::Render draws it through sSlot1Sprites[mMatchedSymbol + 6]. ROM words match the initializer."
+    },
+    {
+      "symbol": "g_profile_MG_SLOT1",
+      "address": "0x0213e560",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "BaseSpawnInfo<void> {dScMgSlot1_c_classInit, 364, 364}: word 0 relocates to the factory 0x0210d6b8; the arm9 minigame registry (0x02090e14) points here."
+    },
+    {
+      "symbol": "sSlot1SymbolIcon3",
+      "address": "0x0213e568",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell sprite list (attr3 0xffff terminator): sSlot1Sprites[9] at 0x0213e990 points here; dScMgSlot1_c::Render draws it through sSlot1Sprites[mMatchedSymbol + 6]. ROM words match the initializer."
+    },
+    {
+      "symbol": "sSlot1SymbolIcon5",
+      "address": "0x0213e570",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr one-cell sprite list (attr3 0xffff terminator): sSlot1Sprites[11] at 0x0213e998 points here; dScMgSlot1_c::Render draws it through sSlot1Sprites[mMatchedSymbol + 6] and, once per wild reel, as sSlot1Sprites[11]. ROM words match the initializer."
+    },
+    {
+      "symbol": "pmf_Slot3_StateDone",
+      "address": "0x0213e578",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StateDone (0x0210ab90), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Slot3_StateGameOver",
+      "address": "0x0213e580",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgSlot3_c::StateGameOver (0x0210ab94), emitted by __sinit_d_s_mg_slots.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov006_02142bdc",
+      "symbol": "sSlot3StateTable",
       "address": "0x02142bdc",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "Slot3 state table plain-copied from the eight ROM PMF constants in retail order"
+    },
+    {
+      "symbol": "sSmartballCellOrder",
+      "address": "0x02142c1c",
+      "size": "0xa4",
+      "binding": "STB_GLOBAL",
+      "evidence": "cell order; sSmartballPathBuf is the interior label at +0x24"
     }
   ],
   "notes": [
     "RESOLVED generated Obj alternates: removed the shared shadow class entirely. Slot3 state dispatch uses void (dScMgSlot3_c::*)() and mState; self-dispatch uses the real OnYoshiTryEat override. The eighteen existing Slot1 helpers/methods reuse their production bodies and typed betIcon_c interface.",
     "RESOLVED Sound/G2/local-layout alternates: Sound.h and OAM.h provide existing public interfaces; unused T4fe4 removed. SlotReels retains only the established private reel layout used by the accepted Slot1 helper. No shared header changed.",
     "RESOLVED declaration alternates: DecIfAbove0_Byte returns unsigned char and accepts unsigned char*; RandomIntInternal returns int and accepts int*; func_02012790 now agrees with its definition as unsigned int(unsigned int). Equivalent u8/unsigned char and redundant C-linkage spellings were consolidated. Existing Hud_RenderSprite, GetGameLanguage, Sound_PlayIfNotActive and helper declarations are unchanged.",
-    "RESOLVED data_ov006_0213e5ec conflict: use void**[] as in the current production Slot1 owner, with typed pointer indexing in Slot3 calls instead of byte-offset pointer casts. Existing data_0209d45c/data_0209d454 byte declarations are retained.",
-    "RESOLVED missing import: Slot3 InitResources writes data_ov004_020bc8b4, the configured data symbol at 0x020bc8b4, instead of the unresolved func_020bc8b4 spelling. The exact relocation destination is checked for its store; no config symbol alias is invented.",
+    "RESOLVED sSlotLangSprites conflict: use void**[] as in the current production Slot1 owner, with typed pointer indexing in Slot3 calls instead of byte-offset pointer casts. Existing data_0209d45c/data_0209d454 byte declarations are retained.",
+    "RESOLVED missing import: Slot3 InitResources writes sMgMainBannerY, the configured data symbol at 0x020bc8b4, instead of the unresolved func_020bc8b4 spelling. The exact relocation destination is checked for its store; no config symbol alias is invented.",
     "RETAINED measured LoadCompressedFileAt caller ABI: its definition uses u16, while this candidate preserves the existing int parameter declaration. Changing this declaration to u16 adds a narrowing operation in Slot3 Virtual80, changing its size and bytes. This declaration disagreement is not represented as fully reconstructed interface agreement; it needs a separate matching repair.",
     "RESOLVED non-text ownership: 21 compiler-emitted metadata symbols have explicit canonical homes outside this text-only unit. romdata_check reports 12 VERIFIED, 9 PARTIAL name strings, zero DIFFERS, zero UNNAMED and zero blind words. A direct LC.link_function comparison additionally proves all 552 emitted bytes including vtable preambles and string tails against their canonical ROM storage.",
     "RESOLVED emitted-vtable factory addresses: The Slot3 factory addresses its emitted class table at +8 bytes; the imported base table retains its configured address point.",
     "Both D2 variants remain explicit compiler-only deadstrip outputs with no configured ROM home. All 39 licensed ROM functions are emitted in ascending ROM order. Unnamed helper identities, opaque embedded fields and explicit factory construction remain reconstruction work; promotion is a production ownership claim, not complete original-source recovery.",
-    "Static initializer folded: the Slot3 state table data_ov006_02142bdc[8] moves out of the handwritten src/unnamed shard into src/actors/dScMgSlots.cpp, defined through the existing SlotState typedef and plain-copied from the eight ROM PMF constants in retail copy order (curling precedent). The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov006_02132894; no handles, no compiler temporaries, no renames. The .bss claim 0x02142bdc..0x02142c1c ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
+    "Static initializer folded: the Slot3 state table sSlot3StateTable[8] moves out of the handwritten src/unnamed shard into src/minigames/d_s_mg_slots.cpp, defined through the existing SlotState typedef and plain-copied from the eight ROM PMF constants in retail copy order (curling precedent). The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov006_02132894; no handles, no compiler temporaries, no renames. The .bss claim 0x02142bdc..0x02142c1c ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
     "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares.",
     "FOLD 2026-10-12: Slot1 Behavior, InitResources and dScMgSlot1_c_classInit joined the TU as ordinals 39-41, appended in ascending ROM order after Render, before the static-init table. The factory's vptr stores take the object-relative &_ZTV...[2] form for the two vtables this TU emits (_ZTV12dScMgSlot1_c, _ZTVN12dScMgSlot1_c9betIcon_cE) and the configured-address form for ov001's _ZTV9dThIcon_c, exactly as the Slot3 factory does for its own and dScMgSingle3DBase_c's tables. func_02012718 is called through include/decl_common.h's (int, int) spelling instead of the shard's local (void *, int); the bytes are the same."
   ],
@@ -360,30 +520,36 @@
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov006-dScMgSlot1_c+dScMgSlot3_c/dScMgSlots.o (gitignored)",
+    "object": "build/tu/ov006-dScMgSlot1_c+dScMgSlot3_c/d_s_mg_slots.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 42,
     "functions_declared": 42,
     "compilerOnlyOutput": {
       "requested": [
         "_ZN12dScMgSlot1_cD2Ev",
-        "_ZN12dScMgSlot3_cD2Ev"
+        "_ZN12dScMgSlot3_cD2Ev",
+        "_ZN12dScMgSlot1_c9betIcon_cD1Ev",
+        "_ZN9dThIcon_cD2Ev",
+        "_ZN19dScMgSingle3DBase_cD2Ev"
       ],
       "deadstripped": [
+        "_ZN12dScMgSlot1_c9betIcon_cD1Ev",
         "_ZN12dScMgSlot1_cD2Ev",
-        "_ZN12dScMgSlot3_cD2Ev"
+        "_ZN12dScMgSlot3_cD2Ev",
+        "_ZN19dScMgSingle3DBase_cD2Ev",
+        "_ZN9dThIcon_cD2Ev"
       ],
       "droppedSections": [
         9,
         10,
         15,
         16,
-        85,
+        47,
+        48,
         86,
         87,
         88,
         89,
-        90,
         91,
         92,
         93,
@@ -410,7 +576,13 @@
         114,
         115,
         116,
-        117
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
       ],
       "data": [
         "_ZTV12dScMgSlot1_c",
@@ -457,7 +629,8 @@
         "_ZTV12dScMgSlot1_c",
         "_ZTV12dScMgSlot3_c",
         "_ZTVN12dScMgSlot1_c9betIcon_cE"
-      ]
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -476,7 +649,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -508,15 +681,22 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0213e4e0",
+          "end": "0x0213e588",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02142bdc",
-          "end": "0x02142c1c",
+          "end": "0x02142cc0",
           "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 45
+          "LICENSED": 66
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -527,58 +707,166 @@
           {
             "section": ".init",
             "original": [
-              120
+              158
             ],
             "desired": [
-              120
+              158
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              118
+              156
             ],
             "desired": [
+              156
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              61,
+              104,
+              106,
+              108,
+              110,
+              112,
+              114,
+              116,
+              118,
+              120
+            ],
+            "desired": [
+              110,
+              15,
+              14,
+              16,
+              8,
+              61,
+              9,
+              11,
+              106,
+              5,
+              108,
+              112,
+              7,
+              116,
+              114,
+              13,
+              104,
+              12,
+              10,
+              120,
               118
             ]
           },
           {
             "section": ".bss",
             "original": [
-              84
+              122
             ],
             "desired": [
-              84
+              122
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                5,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                61,
+                104,
+                106,
+                108,
+                110,
+                112,
+                114,
+                116,
+                118,
+                120
+              ],
+              "desired": [
+                110,
+                15,
+                14,
+                16,
+                8,
+                61,
+                9,
+                11,
+                106,
+                5,
+                108,
+                112,
+                7,
+                116,
+                114,
+                13,
+                104,
+                12,
+                10,
+                120,
+                118
+              ],
+              "slots": [
+                5,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                61,
+                104,
+                106,
+                108,
+                110,
+                112,
+                114,
+                116,
+                118,
+                120
+              ]
+            }
+          ],
+          "symbolIndices": 21,
+          "sectionLinks": 0,
+          "sectionInfos": 11,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -597,7 +885,17 @@
     {
       "symbol": "_ZN12dScMgSlot3_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "Homeless, and independently of the dScMgSlot1_c row above -- this is the second of the two classes this TU folds, and each one's destructor is its own definition. This TU carries the one out-of-line dScMgSlot3_c::~dScMgSlot3_c() definition, ROM ordinal 2, whose body is the single explicit func_ov006_020c21e4((char *)this + 0x4f38) call; mwccarm 2004/b56 emits D1, D0 and D2 from it. The cartridge keeps D1 at ov006:0x0210a954 and D0 at ov006:0x0210a9a8, both licensed here, and drops D2. dScMgSlot3_c is likewise a leaf: no edge in the ROM's RTTI graph names its typeinfo record ov006:0x0213e588 as a base, so its base-object destructor is never odr-used. No address in config/ names a D2 for this class -- relocs.load_symbol_homes() over all 106 symbols.txt returns 0 homes for the name, with the same positive controls as the row above. 0 configured homes, so plain deadstrip rather than deadstrip-duplicate. Emitted inside the leading structor group, ahead of ordinal 4, so the licensed run's ROM-ascending emission order is unaffected."
+      "reason": "Homeless, and independently of the dScMgSlot1_c row above -- this is the second of the two classes this TU folds, and each one's destructor is its own definition. This TU carries the one out-of-line dScMgSlot3_c::~dScMgSlot3_c() definition, ROM ordinal 2, whose body is empty since mMascot became a typed Mascot member (its destructor, _ZN6MascotD1Ev, runs as the member's; it was an explicit Mascot_Destruct((char *)this + 0x4f38) call before); mwccarm 2004/b56 emits D1, D0 and D2 from it. The cartridge keeps D1 at ov006:0x0210a954 and D0 at ov006:0x0210a9a8, both licensed here, and drops D2. dScMgSlot3_c is likewise a leaf: no edge in the ROM's RTTI graph names its typeinfo record ov006:0x0213e588 as a base, so its base-object destructor is never odr-used. No address in config/ names a D2 for this class -- relocs.load_symbol_homes() over all 106 symbols.txt returns 0 homes for the name, with the same positive controls as the row above. 0 configured homes, so plain deadstrip rather than deadstrip-duplicate. Emitted inside the leading structor group, ahead of ordinal 4, so the licensed run's ROM-ascending emission order is unaffected."
+    },
+    {
+      "symbol": "_ZN12dScMgSlot1_c9betIcon_cD1Ev",
+      "disposition": "deadstrip",
+      "reason": "Homeless. dScMgSlot1_c's constructor constructs mBetIcon, and mwccarm 2004/b56 materialises the inline ~betIcon_c() as an unreferenced STB_LOPROC D1 of 0x1c bytes (betIcon vtable, then the dThIcon vtable). ~dScMgSlot1_c already inlines that teardown, and no symbols.txt names a betIcon_c destructor. Home count 0, so plain deadstrip rather than deadstrip-duplicate."
+    },
+    {
+      "symbol": "_ZN9dThIcon_cD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Homeless. include/dThIcon_c.h defines ~dThIcon_c() {} inline, so constructing mBetIcon in this TU also materialises the base-object destructor as unreferenced STB_LOPROC, 0x10 bytes. No symbols.txt names a dThIcon_c destructor of any variant, the same finding ov004/dMgPsOpt_c and ov075/d_s_entry_methods record. Home count 0, so plain deadstrip rather than deadstrip-duplicate."
     },
     {
       "symbol": "_ZTV12dScMgSlot1_c",
@@ -745,12 +1043,17 @@
       "reason": "Compiler-emitted metadata, compared against its unique configured ROM home: PARTIAL, 8 compared bytes, zero blind words. Retained canonical storage lies outside this text-only promotion; the isolated object imports that storage. The direct full-symbol comparison also verifies every emitted byte, including vtable preambles and null-terminated name tails; padding to the next ROM symbol remains ROM-owned.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
+    },
+    {
+      "symbol": "_ZN19dScMgSingle3DBase_cD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor of dScMgSingle3DBase_c, emitted as vague linkage once the factory's `new dScMgSlot3_c` expands the inline constructor chain (the same byproduct ov006/dScMgBSC_c, ov006/dScMgCard_c, ov006/dScMgFlower_c, ov006/dScMgSound_c and ov006/dScMgCup_c license for theirs). dScMgSlot3_c's D1/D0 inline the base destructor rather than chain to it, and no module's symbols.txt gives _ZN19dScMgSingle3DBase_cD2Ev a home. Homeless and unreferenced, so a plain deadstrip."
     }
   ],
   "remaining_work": [],
   "init": [
     {
-      "symbol": "__sinit_dScMgSlots.cpp",
+      "symbol": "__sinit_d_s_mg_slots.cpp",
       "address": "0x02132894",
       "size": "0xdc",
       "binding": "STB_GLOBAL",
@@ -759,7 +1062,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_dScMgSlots.cpp",
+      "symbol": ".p__sinit_d_s_mg_slots.cpp",
       "address": "0x021335d0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -768,16 +1071,64 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_dScMgSlots.cpp",
+      "symbol": "__sinit_d_s_mg_slots.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_dScMgSlots.cpp",
+      "symbol": ".p__sinit_d_s_mg_slots.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "pmf_Slot3_StateJudge",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StateIntro",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StateSpin",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StatePayout",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StateWait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StatePayout_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StateDone",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Slot3_StateGameOver",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     }
   ],
   "relocations": [
@@ -786,7 +1137,7 @@
       "source": "0x021335d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_dScMgSlots.cpp",
+      "symbol": "__sinit_d_s_mg_slots.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02132894"
@@ -796,7 +1147,7 @@
       "source": "0x0213294c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e520",
+      "symbol": "pmf_Slot3_StateIntro",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e520"
@@ -806,7 +1157,7 @@
       "source": "0x02132950",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e530",
+      "symbol": "pmf_Slot3_StateSpin",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e530"
@@ -816,7 +1167,7 @@
       "source": "0x02132954",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e4e0",
+      "symbol": "pmf_Slot3_StateJudge",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e4e0"
@@ -826,7 +1177,7 @@
       "source": "0x02132958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e538",
+      "symbol": "pmf_Slot3_StatePayout",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e538"
@@ -836,7 +1187,7 @@
       "source": "0x0213295c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e550",
+      "symbol": "pmf_Slot3_StatePayout_2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e550"
@@ -846,7 +1197,7 @@
       "source": "0x02132960",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e548",
+      "symbol": "pmf_Slot3_StateWait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e548"
@@ -856,7 +1207,7 @@
       "source": "0x02132964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e580",
+      "symbol": "pmf_Slot3_StateGameOver",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e580"
@@ -866,7 +1217,7 @@
       "source": "0x02132968",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213e578",
+      "symbol": "pmf_Slot3_StateDone",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213e578"
@@ -876,10 +1227,172 @@
       "source": "0x0213296c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142bdc",
+      "symbol": "sSlot3StateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142bdc"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e4e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c10StateJudgeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210adac"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e508",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z22dScMgSlot3_c_classInitv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210c120"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e520",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c10StateIntroEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210b1fc"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e528",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSlotBetIconSprite",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213e500"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e52c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSlotBetIconLitSprite",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213e540"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e530",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c9StateSpinEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210af64"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e538",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c11StatePayoutEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210ac3c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e548",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c9StateWaitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210ac38"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e550",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c11StatePayoutEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210ac3c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e560",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z22dScMgSlot1_c_classInitv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210d6b8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e578",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c9StateDoneEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210ab90"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213e580",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgSlot3_c13StateGameOverEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210ab94"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@1816",
+      "to": "pmf_Slot3_StateJudge",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StateJudge, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xc0 loads 0x0213e4e0 in the ROM) and by its own relocation target (dScMgSlot3_c::StateJudge at 0x0210adac). Re-keyed from @1823 to @1825 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1821 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1821 to @1819 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1819 to @1818 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1818 to @1816 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1812",
+      "to": "pmf_Slot3_StateIntro",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StateIntro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xb8 loads 0x0213e520 in the ROM) and by its own relocation target (dScMgSlot3_c::StateIntro at 0x0210b1fc). Re-keyed from @1819 to @1821 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1817 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1817 to @1815 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1815 to @1814 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1814 to @1812 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1814",
+      "to": "pmf_Slot3_StateSpin",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StateSpin, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xbc loads 0x0213e530 in the ROM) and by its own relocation target (dScMgSlot3_c::StateSpin at 0x0210af64). Re-keyed from @1821 to @1823 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1819 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1819 to @1817 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1817 to @1816 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1816 to @1814 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1818",
+      "to": "pmf_Slot3_StatePayout",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StatePayout, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xc4 loads 0x0213e538 in the ROM) and by its own relocation target (dScMgSlot3_c::StatePayout at 0x0210ac3c). Re-keyed from @1825 to @1827 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1823 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1823 to @1821 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1821 to @1820 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1820 to @1818 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1822",
+      "to": "pmf_Slot3_StateWait",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StateWait, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xcc loads 0x0213e548 in the ROM) and by its own relocation target (dScMgSlot3_c::StateWait at 0x0210ac38). Re-keyed from @1829 to @1831 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1827 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1827 to @1825 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1825 to @1824 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1824 to @1822 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1820",
+      "to": "pmf_Slot3_StatePayout_2",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StatePayout, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xc8 loads 0x0213e550 in the ROM) and by its own relocation target (dScMgSlot3_c::StatePayout at 0x0210ac3c). Re-keyed from @1827 to @1829 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1825 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1825 to @1823 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1823 to @1822 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1822 to @1820 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1826",
+      "to": "pmf_Slot3_StateDone",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StateDone, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xd4 loads 0x0213e578 in the ROM) and by its own relocation target (dScMgSlot3_c::StateDone at 0x0210ab90). Re-keyed from @1833 to @1835 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1831 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1831 to @1829 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1829 to @1828 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1828 to @1826 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1824",
+      "to": "pmf_Slot3_StateGameOver",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_slots.cpp assigns &dScMgSlot3_c::StateGameOver, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_slots.cpp+0xd0 loads 0x0213e580 in the ROM) and by its own relocation target (dScMgSlot3_c::StateGameOver at 0x0210ab94). Re-keyed from @1831 to @1833 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1829 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1829 to @1827 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1827 to @1826 when the functions that return nothing were declared void (measured from the compiled object). Re-keyed from @1826 to @1824 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

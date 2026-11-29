@@ -19,6 +19,11 @@
       "end": "0x0211975c"
     },
     {
+      "name": ".rodata",
+      "start": "0x0211ced8",
+      "end": "0x0211cf30"
+    },
+    {
       "name": ".init",
       "start": "0x0211d2d8",
       "end": "0x0211d4a0"
@@ -50,189 +55,189 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117570Ev",
+      "symbol": "_ZN8daNknk_c16KillOnWaterFloorEv",
       "address": "0x02117570",
       "size": "0x00000050",
       "legacy_source": "src/func_ov062_02117570.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_021175c0Ev",
+      "symbol": "_ZN8daNknk_c16SpawnLandingDustEv",
       "address": "0x021175c0",
       "size": "0x00000164",
       "legacy_source": "src/func_ov062_021175c0.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117724Ejjjt",
+      "symbol": "_ZN8daNknk_c17SpawnFootstepDustEjjjt",
       "address": "0x02117724",
       "size": "0x00000270",
       "legacy_source": "src/func_ov062_02117724.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117994Ei",
+      "symbol": "_ZN8daNknk_c14SetAnimByIndexEi",
       "address": "0x02117994",
       "size": "0x00000050",
       "legacy_source": "src/func_ov062_02117994.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_021179e4Ev",
+      "symbol": "_ZN8daNknk_c13SpawnBlueCoinEv",
       "address": "0x021179e4",
       "size": "0x00000058",
       "legacy_source": "src/func_ov062_021179e4.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117a3cEv",
+      "symbol": "_ZN8daNknk_c18UpdateStateNoShellEv",
       "address": "0x02117a3c",
       "size": "0x00000090",
       "legacy_source": "src/func_ov062_02117a3c.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117accEv",
+      "symbol": "_ZN8daNknk_c20UpdateStateWithShellEv",
       "address": "0x02117acc",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov062_02117acc.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117b48Ev",
+      "symbol": "_ZN8daNknk_c19BounceOffHurtPlayerEv",
       "address": "0x02117b48",
       "size": "0x00000018",
       "legacy_source": "src/func_ov062_02117b48.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117b60Ev",
+      "symbol": "_ZN8daNknk_c19DistToClosestPlayerEv",
       "address": "0x02117b60",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov062_02117b60.c",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117b9cEv",
+      "symbol": "_ZN8daNknk_c16FindNearestShellEv",
       "address": "0x02117b9c",
       "size": "0x00000058",
       "legacy_source": "src/func_ov062_02117b9c.c",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117bf4Ev",
+      "symbol": "_ZN8daNknk_c9DropShellEv",
       "address": "0x02117bf4",
       "size": "0x000000a4",
       "legacy_source": "src/func_ov062_02117bf4.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02117c98Ev",
+      "symbol": "_ZN8daNknk_c15HandleCollisionEv",
       "address": "0x02117c98",
       "size": "0x0000036c",
       "legacy_source": "src/func_ov062_02117c98.c",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118004Ei",
+      "symbol": "_ZN8daNknk_c11SlideToStopEi",
       "address": "0x02118004",
       "size": "0x00000054",
       "legacy_source": "src/func_ov062_02118004.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118058Ev",
+      "symbol": "_ZN8daNknk_c11TryStartRunEv",
       "address": "0x02118058",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov062_02118058.c",
       "ordinal": 15
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_021180d4Ev",
+      "symbol": "_ZN8daNknk_c13UpdateWalkEndEv",
       "address": "0x021180d4",
       "size": "0x00000048",
       "legacy_source": "src/func_ov062_021180d4.c",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_0211811cEv",
+      "symbol": "_ZN8daNknk_c10UpdateWalkEv",
       "address": "0x0211811c",
       "size": "0x00000084",
       "legacy_source": "src/func_ov062_0211811c.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_021181a0Ev",
+      "symbol": "_ZN8daNknk_c15UpdateWalkStartEv",
       "address": "0x021181a0",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov062_021181a0.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118258Ei",
+      "symbol": "_ZN8daNknk_c19UpdateClosestPlayerEi",
       "address": "0x02118258",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov062_02118258.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118334Ev",
+      "symbol": "_ZN8daNknk_c26UpdateModelMatrixAndShadowEv",
       "address": "0x02118334",
       "size": "0x000000ac",
       "legacy_source": "src/func_ov062_02118334.c",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_021183e0Ev",
+      "symbol": "_ZN8daNknk_c17UpdateWalkNoShellEv",
       "address": "0x021183e0",
       "size": "0x000001a8",
       "legacy_source": "src/func_ov062_021183e0.c",
       "ordinal": 21
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118588Ev",
+      "symbol": "_ZN8daNknk_c10UpdateDiveEv",
       "address": "0x02118588",
       "size": "0x00000190",
       "legacy_source": "src/func_ov062_02118588.c",
       "ordinal": 22
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118718Ev",
+      "symbol": "_ZN8daNknk_c16UpdateChaseShellEv",
       "address": "0x02118718",
       "size": "0x000002e8",
       "legacy_source": "src/func_ov062_02118718.c",
       "ordinal": 23
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118a00Ev",
+      "symbol": "_ZN8daNknk_c17WaitUntilGroundedEv",
       "address": "0x02118a00",
       "size": "0x00000050",
       "legacy_source": "src/func_ov062_02118a00.cpp",
       "ordinal": 24
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118a50Ev",
+      "symbol": "_ZN8daNknk_c16UpdateShellSlideEv",
       "address": "0x02118a50",
       "size": "0x000000fc",
       "legacy_source": "src/func_ov062_02118a50.c",
       "ordinal": 25
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118b4cEv",
+      "symbol": "_ZN8daNknk_c9UpdateRunEv",
       "address": "0x02118b4c",
       "size": "0x00000190",
       "legacy_source": "src/func_ov062_02118b4c.c",
       "ordinal": 26
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118cdcEv",
+      "symbol": "_ZN8daNknk_c19UpdateWalkWithShellEv",
       "address": "0x02118cdc",
       "size": "0x0000010c",
       "legacy_source": "src/func_ov062_02118cdc.c",
       "ordinal": 27
     },
     {
-      "symbol": "_ZN8daNknk_c19func_ov062_02118de8Ev",
+      "symbol": "_ZN8daNknk_c10UpdateWaitEv",
       "address": "0x02118de8",
       "size": "0x0000011c",
       "legacy_source": "src/func_ov062_02118de8.cpp",
@@ -281,10 +286,10 @@
       "ordinal": 34
     },
     {
-      "symbol": "_ZN8daNknk_c13OnTurnIntoEggER6Player",
+      "symbol": "_ZN8daNknk_c13OnTurnIntoEggER7daPly_c",
       "address": "0x02119628",
       "size": "0x00000080",
-      "legacy_source": "src/_ZN5Koopa13OnTurnIntoEggER6Player.cpp",
+      "legacy_source": "src/_ZN5Koopa13OnTurnIntoEggER7daPly_c.cpp",
       "ordinal": 35
     },
     {
@@ -295,14 +300,14 @@
       "ordinal": 36
     },
     {
-      "symbol": "daNknk_c_classInit_NOKONOKO_S",
+      "symbol": "_Z29daNknk_c_classInit_NOKONOKO_Sv",
       "address": "0x021196bc",
       "size": "0x00000050",
       "legacy_source": "src/d_a_nknk_nokonoko_s.c",
       "ordinal": 37
     },
     {
-      "symbol": "daNknk_c_classInit_NOKONOKO",
+      "symbol": "_Z27daNknk_c_classInit_NOKONOKOv",
       "address": "0x0211970c",
       "size": "0x00000050",
       "legacy_source": "src/d_a_nknk_nokonoko.c",
@@ -312,77 +317,77 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov062_0211df28",
+      "symbol": "gNokonokoDiveStAnimationFile",
       "address": "0x0211df28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3bd; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df30",
+      "symbol": "gNokonokoDiveAnimationFile",
       "address": "0x0211df30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3bb; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df38",
+      "symbol": "gNokonokoWalkAnimationFile",
       "address": "0x0211df38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3c4; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df40",
+      "symbol": "gNokonokoModelFile",
       "address": "0x0211df40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x3ba; Model::LoadFile reaches it through the data_ov062_0211ced8 pointer table"
+      "evidence": "model resource handle constructed with file ID 0x3ba; dExtSimpleModel_c::LoadFile reaches it through the data_ov062_0211ced8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df48",
+      "symbol": "gNokonokoRedModelFile",
       "address": "0x0211df48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x3c0; Model::LoadFile reaches it through the data_ov062_0211ced8 pointer table"
+      "evidence": "model resource handle constructed with file ID 0x3c0; dExtSimpleModel_c::LoadFile reaches it through the data_ov062_0211ced8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df50",
+      "symbol": "gNokonokoWalkEdAnimationFile",
       "address": "0x0211df50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3c5; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df58",
+      "symbol": "gNokonokoDiveEdAnimationFile",
       "address": "0x0211df58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3bc; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df60",
+      "symbol": "gNokonokoRunAnimationFile",
       "address": "0x0211df60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3c1; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df68",
+      "symbol": "gNokonokoWait2AnimationFile",
       "address": "0x0211df68",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3c3; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df70",
+      "symbol": "gNokonokoWalkStAnimationFile",
       "address": "0x0211df70",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x3c6; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
     },
     {
-      "symbol": "data_ov062_0211df78",
+      "symbol": "gNokonokoWait1AnimationFile",
       "address": "0x0211df78",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -525,7 +530,8 @@
     "The historical conflict records resolved here are individually tied to corrected void animation/transition helpers, unsigned sound ID/Vector3 argument, dExtFrameCtrl_c return contracts, genuine FindWithID, and signed Particle::System::New result. Remaining open markers stay visible and issue2871 tracks reconstruction debt.",
     "2026-10-04 S33 pass: the 27 func_ov062_* helpers are daNknk_c methods (first argument is the Koopa). No vtable, sinit, or state-table word names any of them, so the rename touches only this TU spellings: manifest function symbols, ov062 symbols.txt and attribution.json re-keyed, ten dead decl_common.h externs dropped, the duplicate _ZTV5Koopa alias row removed (same 0x0211dab4 address as _ZTV8daNknk_c). 39/39 TEXT-VERIFIED; all four Koopa.h consumer TUs re-verified.",
     "2026-10-04 gates: `tubuild.py linkcheck ov062/Koopa+KoopaSmall` refuses 'intact production requires one .text claim and at least one non-text claim' -- the pre-existing tu_production gap for text-only intact TUs documented in ov091/daObjSimpleLift_c (15 landed manifests carry the identical refusal; the same run refuses the untouched ov036/daObjRcCarpet_c and ov070/daPropeller_Heyho_c controls). Full-ROM proof instead: `rombuild.py -j16` PASS -- baseline control rebuilt clean (matchesStockRom true, ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to main's pre-change baseline output; the build/sm64ds.nds reference had gone missing from the tree and was restored from main's verified baseline output), intact TU gates dsd modules PASS / zero new symbol errors / storage aliases exact, dsd check symbols reports the same 9 pre-existing ITCM/ARM9-main errors as always (0 new), module fidelity 106/106 exact, 0 mismatching functions, ROM-build analysis PASS.",
-    "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares."
+    "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares.",
+    "Collision property member calls replace local helper declarations. Reconciled 11 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (75 sections, 341 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -620,6 +626,13 @@
           "section": ".text",
           "start": "0x021174cc",
           "end": "0x0211975c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata",
+          "start": "0x0211ced8",
+          "end": "0x0211cf30",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -811,28 +824,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -946,43 +939,6 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN16NknkModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN16NknkModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN23NknkAnimationFileHandleC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN23NknkAnimationFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the retail reference in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
       "symbol": "__sinit_d_a_nknk.cpp",
@@ -1069,7 +1025,7 @@
       "source": "0x0211d2e8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1079,7 +1035,7 @@
       "source": "0x0211d2f8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1089,7 +1045,7 @@
       "source": "0x0211d304",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1099,7 +1055,7 @@
       "source": "0x0211d314",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1109,7 +1065,7 @@
       "source": "0x0211d320",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1119,7 +1075,7 @@
       "source": "0x0211d330",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1129,7 +1085,7 @@
       "source": "0x0211d33c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1139,7 +1095,7 @@
       "source": "0x0211d34c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1149,7 +1105,7 @@
       "source": "0x0211d358",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1159,7 +1115,7 @@
       "source": "0x0211d368",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1169,7 +1125,7 @@
       "source": "0x0211d374",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1179,7 +1135,7 @@
       "source": "0x0211d384",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1189,7 +1145,7 @@
       "source": "0x0211d390",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1199,7 +1155,7 @@
       "source": "0x0211d3a0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1209,7 +1165,7 @@
       "source": "0x0211d3ac",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1219,7 +1175,7 @@
       "source": "0x0211d3bc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1229,7 +1185,7 @@
       "source": "0x0211d3c8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1239,7 +1195,7 @@
       "source": "0x0211d3d8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1249,7 +1205,7 @@
       "source": "0x0211d3e4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1259,7 +1215,7 @@
       "source": "0x0211d3f4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1269,7 +1225,7 @@
       "source": "0x0211d400",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1279,7 +1235,7 @@
       "source": "0x0211d410",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1289,7 +1245,7 @@
       "source": "0x0211d420",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df40",
+      "symbol": "gNokonokoModelFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df40"
@@ -1299,7 +1255,7 @@
       "source": "0x0211d428",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -1319,7 +1275,7 @@
       "source": "0x0211d430",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df48",
+      "symbol": "gNokonokoRedModelFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df48"
@@ -1339,7 +1295,7 @@
       "source": "0x0211d438",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df70",
+      "symbol": "gNokonokoWalkStAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df70"
@@ -1349,7 +1305,7 @@
       "source": "0x0211d440",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -1369,7 +1325,7 @@
       "source": "0x0211d448",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df38",
+      "symbol": "gNokonokoWalkAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df38"
@@ -1389,7 +1345,7 @@
       "source": "0x0211d450",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df50",
+      "symbol": "gNokonokoWalkEdAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df50"
@@ -1409,7 +1365,7 @@
       "source": "0x0211d45c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df60",
+      "symbol": "gNokonokoRunAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df60"
@@ -1429,7 +1385,7 @@
       "source": "0x0211d468",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df78",
+      "symbol": "gNokonokoWait1AnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df78"
@@ -1449,7 +1405,7 @@
       "source": "0x0211d474",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df68",
+      "symbol": "gNokonokoWait2AnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df68"
@@ -1469,7 +1425,7 @@
       "source": "0x0211d480",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df28",
+      "symbol": "gNokonokoDiveStAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df28"
@@ -1489,7 +1445,7 @@
       "source": "0x0211d48c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df30",
+      "symbol": "gNokonokoDiveAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df30"
@@ -1509,7 +1465,7 @@
       "source": "0x0211d498",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df58",
+      "symbol": "gNokonokoDiveEdAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df58"
@@ -1533,63 +1489,223 @@
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d2d8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211ced8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoModelFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df40"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cedc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoRedModelFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df48"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cee0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gShellGreenModelFile",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210da18"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cee4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gShellRedModelFile",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210da20"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cee8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoWalkStAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df70"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211ceec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoWalkAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df38"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cef0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoWalkEdAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df50"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cef4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoRunAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df60"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cef8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoWait1AnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df78"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cefc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoWait2AnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df68"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cf00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoDiveStAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df28"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cf04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoDiveAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df30"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0211cf08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gNokonokoDiveEdAnimationFile",
+      "addend": 0,
+      "target_module": "ov062",
+      "target_address": "0x0211df58"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@1306",
+      "from": "@1297",
       "to": "@1292",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1306 now; licensed under the existing pin @1292"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 26, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1264 to @1271 after adding the mHomePos Vector3 view. The existing target @1292 is unchanged. Re-keyed from @1271 to @1270 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1342 to @1341 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1341 to @1345 when Render's scale save became a Vector3 local (#821). Re-keyed from @1345 to @1286 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1286 to @1287 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1282 to @1266 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1266 to @1257 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1257 to @1254 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1254 to @1291 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1291 to @1303 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1303 to @1308 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1308 to @1301 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1304 to @1302 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1302 to @1301 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1303 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1295 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1299 to @1300 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1300 to @1299 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1299 to @1297 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1299",
+      "from": "@1290",
       "to": "@1285",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1299 now; licensed under the existing pin @1285"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 34, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1257 to @1264 after adding the mHomePos Vector3 view. The existing target @1285 is unchanged. Re-keyed from @1264 to @1263 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1335 to @1334 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1334 to @1338 when Render's scale save became a Vector3 local (#821). Re-keyed from @1338 to @1279 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1279 to @1280 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1275 to @1259 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1259 to @1250 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1250 to @1247 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1247 to @1284 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1284 to @1296 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1296 to @1301 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1301 to @1294 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1297 to @1295 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1295 to @1294 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1296 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1288 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1292 to @1293 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1293 to @1292 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1292 to @1290 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1301",
+      "from": "@1292",
       "to": "@1287",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1301 now; licensed under the existing pin @1287"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 30, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1259 to @1266 after adding the mHomePos Vector3 view. The existing target @1287 is unchanged. Re-keyed from @1266 to @1265 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1337 to @1336 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1336 to @1340 when Render's scale save became a Vector3 local (#821). Re-keyed from @1340 to @1281 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1281 to @1282 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1277 to @1261 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1261 to @1252 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1252 to @1249 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1249 to @1286 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1286 to @1298 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1298 to @1303 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1303 to @1296 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1299 to @1297 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1297 to @1296 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1298 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1290 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1294 to @1295 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1295 to @1294 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1294 to @1292 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1302",
+      "from": "@1293",
       "to": "@1288",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1302 now; licensed under the existing pin @1288"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 33, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1260 to @1267 after adding the mHomePos Vector3 view. The existing target @1288 is unchanged. Re-keyed from @1267 to @1266 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1338 to @1337 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1337 to @1341 when Render's scale save became a Vector3 local (#821). Re-keyed from @1341 to @1282 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1282 to @1283 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1278 to @1262 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1262 to @1253 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1253 to @1250 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1250 to @1287 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1287 to @1299 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1299 to @1304 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1304 to @1297 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1300 to @1298 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1298 to @1297 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1299 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1291 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1295 to @1296 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1296 to @1295 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1295 to @1293 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1300",
+      "from": "@1291",
       "to": "@1286",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1300 now; licensed under the existing pin @1286"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 27, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1258 to @1265 after adding the mHomePos Vector3 view. The existing target @1286 is unchanged. Re-keyed from @1265 to @1264 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1336 to @1335 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1335 to @1339 when Render's scale save became a Vector3 local (#821). Re-keyed from @1339 to @1280 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1280 to @1281 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1276 to @1260 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1260 to @1251 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1251 to @1248 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1248 to @1285 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1285 to @1297 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1297 to @1302 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1302 to @1295 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1298 to @1296 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1296 to @1295 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1297 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1289 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1293 to @1294 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1294 to @1293 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1293 to @1291 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1303",
+      "from": "@1294",
       "to": "@1289",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1303 now; licensed under the existing pin @1289"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 35, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1261 to @1268 after adding the mHomePos Vector3 view. The existing target @1289 is unchanged. Re-keyed from @1268 to @1267 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1339 to @1338 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1338 to @1342 when Render's scale save became a Vector3 local (#821). Re-keyed from @1342 to @1283 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1283 to @1284 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1279 to @1263 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1263 to @1254 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1254 to @1251 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1251 to @1288 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1288 to @1300 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1300 to @1305 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1305 to @1298 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1301 to @1299 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1299 to @1298 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1300 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1292 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1296 to @1297 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1297 to @1296 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1296 to @1294 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1304",
+      "from": "@1295",
       "to": "@1290",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1304 now; licensed under the existing pin @1290"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 38, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1262 to @1269 after adding the mHomePos Vector3 view. The existing target @1290 is unchanged. Re-keyed from @1269 to @1268 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1340 to @1339 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1339 to @1343 when Render's scale save became a Vector3 local (#821). Re-keyed from @1343 to @1284 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1284 to @1285 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1280 to @1264 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1264 to @1255 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1255 to @1252 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1252 to @1289 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1289 to @1301 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1301 to @1306 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1306 to @1299 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1302 to @1300 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1300 to @1299 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1301 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1293 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1297 to @1298 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1298 to @1297 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1297 to @1295 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1298",
+      "from": "@1289",
       "to": "@1284",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1298 now; licensed under the existing pin @1284"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 23, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1256 to @1263 after adding the mHomePos Vector3 view. The existing target @1284 is unchanged. Re-keyed from @1263 to @1262 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1334 to @1333 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1333 to @1337 when Render's scale save became a Vector3 local (#821). Re-keyed from @1337 to @1278 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1278 to @1279 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1274 to @1258 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1258 to @1249 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1249 to @1246 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1246 to @1283 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1283 to @1295 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1295 to @1300 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1300 to @1293 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1296 to @1294 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1294 to @1293 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1295 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1287 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1291 to @1292 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1292 to @1291 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1291 to @1289 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1287",
+      "to": "@1282",
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 40, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1254 to @1261 after adding the mHomePos Vector3 view. The existing target @1282 is unchanged. Re-keyed from @1261 to @1260 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1332 to @1331 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1331 to @1335 when Render's scale save became a Vector3 local (#821). Re-keyed from @1335 to @1276 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1276 to @1277 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1272 to @1256 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1256 to @1247 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1247 to @1244 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1244 to @1281 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1281 to @1293 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1293 to @1298 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1298 to @1291 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1294 to @1292 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1292 to @1291 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1293 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1285 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1289 to @1290 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1290 to @1289 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1289 to @1287 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1288",
+      "to": "@1283",
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 39, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1255 to @1262 after adding the mHomePos Vector3 view. The existing target @1283 is unchanged. Re-keyed from @1262 to @1261 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1333 to @1332 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1332 to @1336 when Render's scale save became a Vector3 local (#821). Re-keyed from @1336 to @1277 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1277 to @1278 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1273 to @1257 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1257 to @1248 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1248 to @1245 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1245 to @1282 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1282 to @1294 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1294 to @1299 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1299 to @1292 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1295 to @1293 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1293 to @1292 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1294 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1286 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1290 to @1291 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1291 to @1290 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1290 to @1288 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1296",
-      "to": "@1282",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1296 now; licensed under the existing pin @1282"
-    },
-    {
-      "from": "@1297",
-      "to": "@1283",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1297 now; licensed under the existing pin @1283"
-    },
-    {
-      "from": "@1305",
       "to": "@1291",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1305 now; licensed under the existing pin @1291"
+      "evidence": "Untouched origin/main and candidate objects pair this compiler-local BSS storage at section index 22, offset 0, size 0xc, binding STB_LOCAL; its name changed from @1263 to @1270 after adding the mHomePos Vector3 view. The existing target @1291 is unchanged. Re-keyed from @1270 to @1269 when the local M12w copy struct was retired (#4570).; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @1341 to @1340 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from @1340 to @1344 when Render's scale save became a Vector3 local (#821). Re-keyed from @1344 to @1285 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1285 to @1286 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @1286 to @1284 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1281 to @1265 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1265 to @1256 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1256 to @1253 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1253 to @1290 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1290 to @1302 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1302 to @1307 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1307 to @1300 when daNknk_c's home and safe positions became plain Vector3 members (mHomePos, mSafePos) and the anonymous union went (measured from the compiled object). Re-keyed from @1303 to @1301 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1301 to @1300 when the state-timer step became a plain mStateTimer++ (#821 r81) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1302 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1294 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1298 to @1299 #821 r95: daNknk_c func_ov062_02117c98 gotos -> nested if/else-if; literal pool renumbered (measured from the compiled object). Re-keyed from @1299 to @1298 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1298 to @1296 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov062_0211ced8",
+      "address": "0x0211ced8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "green and red model file pointers"
+    },
+    {
+      "symbol": "data_ov062_0211cee0",
+      "address": "0x0211cee0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "two ov002 file pointers"
+    },
+    {
+      "symbol": "data_ov062_0211cee8",
+      "address": "0x0211cee8",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "nine animation file pointers"
+    },
+    {
+      "symbol": "data_ov062_0211cf0c",
+      "address": "0x0211cf0c",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "nine animation flags"
     }
   ]
 }

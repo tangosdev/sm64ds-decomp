@@ -1,41 +1,41 @@
 _ZN12daBakubaku_cD1Ev kind:function(arm,size=0x50) addr:0x021111a0
 _ZN12daBakubaku_cD0Ev kind:function(arm,size=0x64) addr:0x021111f0
-_ZN12daBakubaku_c19func_ov032_02111254Ev kind:function(arm,size=0xfc) addr:0x02111254
-_ZN12daBakubaku_c19func_ov032_02111350Ev kind:function(arm,size=0xac) addr:0x02111350
-_ZN12daBakubaku_c19func_ov032_021113fcEv kind:function(arm,size=0x224) addr:0x021113fc
-_ZN12daBakubaku_c19func_ov032_02111620Ev kind:function(arm,size=0x1f4) addr:0x02111620
-_ZN12daBakubaku_c19func_ov032_02111814Ev kind:function(arm,size=0x1c) addr:0x02111814
-_ZN12daBakubaku_c19func_ov032_02111830Ev kind:function(arm,size=0x320) addr:0x02111830
-_ZN12daBakubaku_c19func_ov032_02111b50Ev kind:function(arm,size=0x4c) addr:0x02111b50
-_ZN12daBakubaku_c19func_ov032_02111b9cEv kind:function(arm,size=0x1bc) addr:0x02111b9c
-_ZN12daBakubaku_c19func_ov032_02111d58Ev kind:function(arm,size=0x24) addr:0x02111d58
-_ZN12daBakubaku_c19func_ov032_02111d7cEv kind:function(arm,size=0x5c) addr:0x02111d7c
-_ZN12daBakubaku_c19func_ov032_02111dd8Ev kind:function(arm,size=0x4c) addr:0x02111dd8
-_ZN12daBakubaku_c19func_ov032_02111e24Ev kind:function(arm,size=0x178) addr:0x02111e24
-_ZN12daBakubaku_c19func_ov032_02111f9cEv kind:function(arm,size=0x58) addr:0x02111f9c
-_ZN12daBakubaku_c19func_ov032_02111ff4EPv kind:function(arm,size=0x50) addr:0x02111ff4
-_ZN12daBakubaku_c19func_ov032_02112044Ev kind:function(arm,size=0xe0) addr:0x02112044
+_ZN12daBakubaku_c15FindChaseTargetEv kind:function(arm,size=0xfc) addr:0x02111254
+_ZN12daBakubaku_c16ShouldReturnHomeEv kind:function(arm,size=0xac) addr:0x02111350
+_ZN12daBakubaku_c17HandleCylinderHitEv kind:function(arm,size=0x224) addr:0x021113fc
+_ZN12daBakubaku_c14ExecuteSurfaceEv kind:function(arm,size=0x1f4) addr:0x02111620
+_ZN12daBakubaku_c12EnterSurfaceEv kind:function(arm,size=0x1c) addr:0x02111814
+_ZN12daBakubaku_c11ExecuteDiveEv kind:function(arm,size=0x320) addr:0x02111830
+_ZN12daBakubaku_c9EnterDiveEv kind:function(arm,size=0x4c) addr:0x02111b50
+_ZN12daBakubaku_c12ExecuteChaseEv kind:function(arm,size=0x1bc) addr:0x02111b9c
+_ZN12daBakubaku_c10EnterChaseEv kind:function(arm,size=0x24) addr:0x02111d58
+_ZN12daBakubaku_c12ExecutePauseEv kind:function(arm,size=0x5c) addr:0x02111d7c
+_ZN12daBakubaku_c10EnterPauseEv kind:function(arm,size=0x4c) addr:0x02111dd8
+_ZN12daBakubaku_c13ExecuteWanderEv kind:function(arm,size=0x178) addr:0x02111e24
+_ZN12daBakubaku_c11EnterWanderEv kind:function(arm,size=0x58) addr:0x02111f9c
+_ZN12daBakubaku_c8SetStateEPv kind:function(arm,size=0x50) addr:0x02111ff4
+_ZN12daBakubaku_c17UpdateModelMatrixEv kind:function(arm,size=0xe0) addr:0x02112044
 _ZN12daBakubaku_c16CleanupResourcesEv kind:function(arm,size=0x3c) addr:0x02112124
 _ZN12daBakubaku_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x02112160
 _ZN12daBakubaku_c6RenderEv kind:function(arm,size=0x50) addr:0x02112164
 _ZN12daBakubaku_c8BehaviorEv kind:function(arm,size=0x128) addr:0x021121b4
 _ZN12daBakubaku_c13InitResourcesEv kind:function(arm,size=0x168) addr:0x021122dc
 _ZN12daBakubaku_c16OnAimedAtWithEggEv kind:function(arm,size=0x8) addr:0x02112444
-daBakubaku_c_classInit kind:function(arm,size=0x5c) addr:0x0211244c
+_Z22daBakubaku_c_classInitv kind:function(arm,size=0x5c) addr:0x0211244c
 _ZN13daObjTdFuta_cD1Ev kind:function(arm,size=0x44) addr:0x021124a8
 _ZN13daObjTdFuta_cD0Ev kind:function(arm,size=0x58) addr:0x021124ec
 _ZN13daObjTdFuta_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02112544
 _ZN13daObjTdFuta_c6RenderEv kind:function(arm,size=0x28) addr:0x02112588
 _ZN13daObjTdFuta_c8BehaviorEv kind:function(arm,size=0x24) addr:0x021125b0
 _ZN13daObjTdFuta_c13InitResourcesEv kind:function(arm,size=0x94) addr:0x021125d4
-daObjTdFuta_c_classInit kind:function(arm,size=0x30) addr:0x02112668
+_Z23daObjTdFuta_c_classInitv kind:function(arm,size=0x30) addr:0x02112668
 _ZN14daObjTdWater_cD1Ev kind:function(arm,size=0x4c) addr:0x02112698
 _ZN14daObjTdWater_cD0Ev kind:function(arm,size=0x60) addr:0x021126e4
 _ZN14daObjTdWater_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02112744
 _ZN14daObjTdWater_c6RenderEv kind:function(arm,size=0x34) addr:0x02112788
 _ZN14daObjTdWater_c8BehaviorEv kind:function(arm,size=0x34) addr:0x021127bc
 _ZN14daObjTdWater_c13InitResourcesEv kind:function(arm,size=0xc8) addr:0x021127f0
-daObjTdWater_c_classInit kind:function(arm,size=0x38) addr:0x021128b8
+_Z24daObjTdWater_c_classInitv kind:function(arm,size=0x38) addr:0x021128b8
 data_ov032_021128f0 kind:data(any) addr:0x021128f0
 data_ov032_021128f4 kind:data(any) addr:0x021128f4
 data_ov032_021128f8 kind:data(any) addr:0x021128f8
@@ -56,10 +56,10 @@ data_ov032_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
 data_ov032_02112bdc kind:data(any) addr:0x02112bdc ambiguous
 data_ov032_02112bec kind:data(any) addr:0x02112bec ambiguous
 data_ov032_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-__sinit_daBakubaku_c.cpp kind:function(arm,size=0x1ac) addr:0x02112c10
+__sinit_d_a_bakubaku.cpp kind:function(arm,size=0x1ac) addr:0x02112c10
 __sinit_d_a_obj_td_futa.cpp kind:function(arm,size=0x6c) addr:0x02112dbc
 __sinit_d_a_obj_td_water.cpp kind:function(arm,size=0x6c) addr:0x02112e28
-.p__sinit_daBakubaku_c.cpp kind:data(word) addr:0x02112e94
+.p__sinit_d_a_bakubaku.cpp kind:data(word) addr:0x02112e94
 .p__sinit_d_a_obj_td_futa.cpp kind:data(word) addr:0x02112e98
 .p__sinit_d_a_obj_td_water.cpp kind:data(word) addr:0x02112e9c
 data_ov032_02112ec0 kind:data(any) addr:0x02112ec0
@@ -131,9 +131,6 @@ g_profile_TD_FUTA kind:data(any) addr:0x021138bc ambiguous
 data_ov032_021138c4 kind:data(any) addr:0x021138c4 ambiguous
 data_ov032_021138d8 kind:data(any) addr:0x021138d8 ambiguous
 _ZTV13daObjTdFuta_c kind:data(any) addr:0x021138e0
-data_ov032_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov032_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov032_02113934 kind:data(any) addr:0x02113934 ambiguous
 _ZTI14daObjTdWater_c kind:data(any) addr:0x02113960
 _ZTS14daObjTdWater_c kind:data(any) addr:0x0211396c
 g_profile_TD_WATER kind:data(any) addr:0x02113980 ambiguous
@@ -142,7 +139,8 @@ _ZTV14daObjTdWater_c kind:data(any) addr:0x021139a4
 data_ov032_021139b0 kind:data(any) addr:0x021139b0 ambiguous
 data_ov032_021139f4 kind:data(any) addr:0x021139f4 ambiguous
 data_ov032_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov032_02113a40 kind:bss addr:0x02113a40
+data_ov032_02113a24 kind:data(any) addr:0x02113a24
+gBakubakuModelFile kind:bss addr:0x02113a40
 data_ov032_02113a48 kind:bss addr:0x02113a48
 data_ov032_02113a50 kind:bss addr:0x02113a50
 @838 kind:bss addr:0x02113a58

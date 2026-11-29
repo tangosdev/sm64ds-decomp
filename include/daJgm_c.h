@@ -2,14 +2,12 @@
 #define DAJGM_C_H
 
 #include "dActor_c.h"
-#include "ModelAnim.h"
-#include "Model.h"
+#include "dExtAnmModel_c.h"
+#include "dExtSimpleModel_c.h"
 #include "dExtShadowModel_c.h"
-#include "TextureSequence.h"
+#include "dExtAnmTexPat_c.h"
 #include "dCcAcPos_c.h"
 #include "dBgCh_Actr.h"
-
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
 
 struct daJgm_c;
 
@@ -20,11 +18,8 @@ struct DaJgmStateHandlers {
     DaJgmStateHandler update;
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char DaJgmStateHandlers_size_must_be_0x10[
     sizeof(DaJgmStateHandlers) == 0x10 ? 1 : -1];
-#endif
 
 /* Lakitu (JUGEM 265) -- ov077/daJgm_c.
  *
@@ -38,8 +33,8 @@ typedef char DaJgmStateHandlers_size_must_be_0x10[
  * vtable; g_profile_JUGEM is the registry descriptor.
  *
  * deslop leftovers (this TU):
- * - Factory stays `return new daJgm_c()`. Leaf unsigned-long
- *   operator new forwards `_ZN7fBase_cnwEj` until #2570.
+ * - Factory stays `return new daJgm_c()`, through the inherited
+ *   fBase_c::operator new (`_ZN7fBase_cnwEm`).
  * - Inline destructor: out-of-line emits D0 before D1. Reverse
  *   source order of the ordinary members is the TU's.
  * - sizeof wrap stays (0x420 / DaJgmStateHandlers 0x10).
@@ -49,11 +44,10 @@ typedef char DaJgmStateHandlers_size_must_be_0x10[
  *   `int` signedness is not distinguishable.
  */
 struct daJgm_c : dActor_c {
-    dActor_c                 *mCarryActor;          /* 0x0d0 */
-    ModelAnim                 mModelAnim;            /* 0x0d4 */
-    Model                     mModel;                /* 0x138 */
+    dExtAnmModel_c mAnmModel;                       /* 0x0d4 */
+    dExtSimpleModel_c mModel;                       /* 0x138 */
     dExtShadowModel_c               mShadowModel;          /* 0x188 */
-    TextureSequence           mTextureSequence;      /* 0x1b0 */
+    dExtAnmTexPat_c mTextureSequence;                      /* 0x1b0 */
     dCcAcPos_c                mdCcAcPos_c;           /* 0x1c4 */
     dBgCh_Actr                mWithMeshClsn;         /* 0x204 */
     /* InitResources assigns IDENTITY_MATRIX4X3 straight into this slot, so
@@ -61,12 +55,8 @@ struct daJgm_c : dActor_c {
     Matrix4x3                 mMatrix;               /* 0x3c0 */
     DaJgmStateHandlers       *mStateHandlers;        /* 0x3f0 */
     s32                       mState;                /* 0x3f4 */
-    s32                       mSpawnPosX;            /* 0x3f8 */
-    s32                       mSpawnPosY;            /* 0x3fc */
-    s32                       mSpawnPosZ;            /* 0x400 */
-    s32                       mThrowPosX;            /* 0x404 */
-    s32                       mThrowPosY;            /* 0x408 */
-    s32                       mThrowPosZ;            /* 0x40c */
+    Vector3 mSpawnPos;                               /* 0x3f8 */
+    Vector3 mThrowPos;                               /* 0x404 */
     u32                       mSoundHandle;          /* 0x410 */
     s32                       mBobOffsetY;           /* 0x414 */
     s16                       mBobAngle;             /* 0x418 */
@@ -84,12 +74,8 @@ struct daJgm_c : dActor_c {
     virtual s32  Render();              /* slot 9 */
     virtual void OnPendingDestroy();    /* slot 12 */
     virtual int  OnYoshiTryEat();       /* slot 18 */
-    virtual void OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
     virtual int  OnAimedAtWithEgg();    /* slot 29 */
-
-    static void *operator new(size_t size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
 
 private:
     void EnterState();
@@ -115,10 +101,7 @@ private:
     void UpdateHoverBob();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daJgm_c_size_must_be_0x420[
     sizeof(daJgm_c) == 0x420 ? 1 : -1];
-#endif
 
 #endif /* DAJGM_C_H */

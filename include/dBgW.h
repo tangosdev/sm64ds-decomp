@@ -24,8 +24,8 @@
  *   slot 11    GetAngularVelY()                 - 0 here
  *   slot 12    GetVelocity(Vector3 &)           - zeroes it here
  *
- * THE DESTRUCTOR IS DECLARED FIRST AND NEVER DEFINED AS A METHOD -- the
- * key-function arrangement from include/ModelBase.h.
+ * THE DESTRUCTOR IS DECLARED FIRST; its out-of-line definition in
+ * d_bg_w.cpp owns the vtable.
  *
  * THE TWO DESTRUCTOR BODIES. Both are `ldr r1,[pc,#4]; str r1,[r0]; bx lr'
  * storing the vtable word, and they are byte-identical -- but the compiler
@@ -55,12 +55,10 @@
  * in the vtable, 0x020397fc direct-called), so "only one body is ever
  * emitted" does not hold for this family.
  *
- * LAYOUT is pinned by the shared init func_02039624 (called from C2) and
+ * LAYOUT is pinned by the Reset member (called from C2) and
  * Enable/Disable/IsEnabled: 0x18 in the slot byte means "not enabled",
- * and enabled colliders live in the 0x18-entry table at data_020a0c80.
+ * and enabled colliders live in the 0x18-entry table at gActiveMeshColliders.
  */
-
-#ifdef __cplusplus
 
 struct dActor_c;
 struct dBgPi;
@@ -75,20 +73,33 @@ struct SurfaceInfo;
 struct Vector3_16 { s16 x, y, z; };
 #endif
 
-extern "C" void _ZN6Memory16operator_delete2EPv(void *);
+#include "Memory.h"
+
+struct dBgW;
+/* dBgW::BeforeClsn's hook, spelt as the stock callbacks below take it and as
+   BeforeClsn forwards its own reference parameters. Its parameters stay named:
+   each name is one of every consumer TU's @NNN numbers, as they were when the
+   member spelled the type inline. */
+typedef void (*BeforeClsnCallback)(dBgW &self, dActor_c *actor, dBgPi &res, Vector3 &pos,
+                                   Vector3_16 *motionAng, Vector3_16 *ang);
+
+typedef void (*StoodOnCallback)(dBgW *, dActor_c *, dActor_c *);
 
 struct dBgW {
     /* 0x00 is the vptr, placed implicitly by the first virtual declaration. */
-    dActor_c *owner;             /* 0x04 - set by Enable, null when free */
-    s32 ownerUniqueID;        /* 0x08 - owner->uniqueID, -1 when free */
-    Fix12i unk_0c;            /* 0x0c - init -0x1000 */
-    s32 unk_10;               /* 0x10 */
-    u8 slotIdx;               /* 0x14 - index into data_020a0c80; 0x18 = disabled */
+    dActor_c *owner;   /* 0x04 - set by Enable, null when free */
+    s32 ownerUniqueID; /* 0x08 - owner->uniqueID, -1 when free */
+    /* The query TUs cull a collider by distance from its owner's position
+       raised by clipOffsetY. -0x1000 (the init value) means "use the owner's
+       own clip box": owner mClipOffsetY, and mClipRadius << 3 as the radius. */
+    fx32 clipRadius;  /* 0x0c - init -0x1000 */
+    fx32 clipOffsetY; /* 0x10 */
+    u8 slotIdx;       /* 0x14 - index into gActiveMeshColliders; 0x18 = disabled */
     u8 pad_15[3];
-    void (*beforeClsnCallback)(dBgW *self, dActor_c *actor,
-                               dBgPi *res, Vector3 *pos,
-                               Vector3_16 *motionAng, Vector3_16 *ang); /* 0x18 */
-    s32 unk_1c;               /* 0x1c */
+    BeforeClsnCallback beforeClsnCallback; /* 0x18 */
+    /* Run by dBgS_RideCallBack when an actor commits a floor hit on this collider
+       (dBgCh_Actr's floor-result path), as (collider, owner, actor). */
+    StoodOnCallback stoodOnCallback; /* 0x1c */
 
     /* --- vtable, in ROM order. Do not reorder. --- */
     virtual ~dBgW();                          /* slots 0/1 */
@@ -105,7 +116,7 @@ struct dBgW {
     virtual s16 GetAngularVelY();                         /* slot 11 */
     virtual void GetVelocity(Vector3 &res);               /* slot 12 */
 
-    /* DECLARED, never defined as a method here -- src/engine/collision/dBgW.cpp owns
+    /* DECLARED, never defined as a method here -- src/engine/collision/d_bg_w.cpp owns
        the one out-of-line definition, and declaring it is what makes derived
        constructors emit `bl _ZN4dBgWC2Ev' instead of synthesising the base
        step inline (notes/ctor-migration.md section 2). */
@@ -116,8 +127,26 @@ struct dBgW {
     int Disable();
     int IsEnabled();
 
+    /* Inferred from constructor/file setup, Enable/Disable and query scans.
+       Reset clears per-object state; it does not remove a registry entry. */
+    void Reset();
+    void SetActor(dActor_c *);
+    dActor_c *GetActor() const;
+    s32 GetActorUniqueID() const;
+    int GetSlotIndex() const;
+    void SetSlotIndex(int);
+    void ClearSlotIndex();
+    void SetClipRadius(fx32);
+    fx32 GetClipRadius() const;
+    void SetClipOffsetY(fx32);
+    fx32 GetClipOffsetY() const;
+    void SetBeforeClsnCallback(BeforeClsnCallback);
+    BeforeClsnCallback GetBeforeClsnCallback() const;
+    void SetStoodOnCallback(StoodOnCallback);
+    StoodOnCallback GetStoodOnCallback() const;
+
     /* --- static: the stock BeforeClsn callbacks. Call sites take their
-       addresses and store them via func_020393d4; BeforeClsn invokes the
+       addresses and store them via SetBeforeClsnCallback; BeforeClsn invokes the
        stored one as (collider, actor, res, pos, motionAng, ang). They
        update POS from the collider's motion; the dBgPi rides along
        untouched. --- */
@@ -133,37 +162,13 @@ struct dBgW {
     static void UpdateAngsWithAngularVelY(dBgW &clsn, dActor_c *clsnActor,
                                           dBgPi &res, Vector3 &pos,
                                           Vector3_16 *motionAng, Vector3_16 *ang);
-
-    /* This family deallocates through Memory::operator_delete2 (0x0203cbcc),
-       not the actor heap. CW inlines operator delete into the deleting
-       destructor (D0) only when it finds one on the class or its immediate
-       base, so it has to be spelt here. Without it D0 calls the global
-       _ZdlPv (0x0203cbf0) and still BYTE-MATCHES -- match.compare wildcards
-       every relocated word -- while calling the wrong function; only the
-       reloc-destination check sees it. No layout effect: a non-virtual
-       inline member adds no field and no vtable slot. */
-    void operator delete(void *ptr) { _ZN6Memory16operator_delete2EPv(ptr); }
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
+/* The enabled-collider table: Enable puts a collider in the first free
+   entry and records the index in slotIdx, Disable and
+   dScStage_c::ResetMeshColliders clear entries, and the query TUs walk it. */
+extern "C" dBgW *gActiveMeshColliders[];
+
 typedef char dBgW_size_must_be_0x20[sizeof(dBgW) == 0x20 ? 1 : -1];
-#endif
-
-#else
-
-struct dBgW {
-    void **vtable;            /* 0x00 */
-    struct dActor_c *owner;      /* 0x04 */
-    s32 ownerUniqueID;        /* 0x08 */
-    s32 unk_0c;               /* 0x0c */
-    s32 unk_10;               /* 0x10 */
-    u8 slotIdx;               /* 0x14 */
-    u8 pad_15[3];
-    void *beforeClsnCallback; /* 0x18 */
-    s32 unk_1c;               /* 0x1c */
-};
-
-#endif /* __cplusplus */
 
 #endif /* DBGW_H */

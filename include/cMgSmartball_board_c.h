@@ -4,9 +4,9 @@
  * The eleventh and last direct child of cMgSmartball_object_c -- see that
  * header for the family's shape (a root, three slots, no virtual destructor).
  *
- * SIZE 0x9c, from _Znwj(0x9c) in dScMgSmartball_c::SpawnObjects immediately before the
- * call to this class's constructor func_ov006_0210f9f8. Base ends at 0x34, so
- * this class adds 0x68 bytes.
+ * SIZE 0x9c, from operator new(0x9c) in dScMgSmartball_c::SpawnObjects immediately before the
+ * call to this class's constructor. The base's data
+ * ends at 0x31, so this class adds 0x6b bytes.
  *
  * FIELD EVIDENCE. RestoreInitial (ov006:0x0210f914) is exhaustive: it
  * zeroes every field this class owns, in address order, with the loop bounds
@@ -16,10 +16,11 @@
  * eight-element arrays in the pre-migration matched source.
  *
  * THE FIELD NAMES BELOW MOSTLY COME FROM cMgSmartball_board_c::ClaimCell, the out-of-scope
- * helper SaveSnapshot calls the instant a ball claims a cell. It reaches this
- * object through its own shadow struct -- `u8 cells[9]` at 0x31, `int
- * lines[8]` at 0x6c, `u8 marks[8]` at 0x8c, and the two scalars at 0x94/0x98
- * -- and it is the only place any of the last four are WRITTEN: on completing
+ * helper SaveSnapshot calls the instant a ball claims a cell. Before it was
+ * converted to these members it reached the object through its own shadow
+ * struct -- `u8 cells[9]` at 0x31, `int lines[8]` at 0x6c, `u8 marks[8]` at
+ * 0x8c, and the two scalars at 0x94/0x98 -- and it is the only place any of
+ * the last four are WRITTEN: on completing
  * a line it sets that line's timer to 0x21d, raises its mark, arms 0x94 with
  * 0xb5 and increments 0x98. That is what settles 0x94 as a fanfare countdown
  * and 0x98 as a count of completed lines rather than a second timer.
@@ -33,30 +34,15 @@
  * diagonals). That reading is why the nine-element arrays and the
  * eight-element arrays are two different lengths and not one.
  *
- * THE NINE-BYTE CELL ARRAY STRADDLES THE BASE BOUNDARY, and that is the one
- * thing about this class C++ cannot say. It runs 0x31..0x39; the base ends at
- * 0x34, so its first THREE elements are the base's unk_031/unk_032/unk_033
- * and only the last six are ours. A member cannot begin inside the base, and
- * widening the base to swallow it would change cMgSmartball_object_c's size
- * for its other ten children. So only the tail is declared (mCellsTail[6]) and
- * the array is indexed as `(&unk_031)[i]` -- pointer arithmetic off the
- * base's first cell byte, walking through unk_032/unk_033 and into
- * mCellsTail[6]. That spelling is not a stylistic pick: it is the only one of
- * six measured that reproduces. `((u8 *)this)[0x31 + i]` compiles a
- * register-offset store where the ROM has a displacement, and
- * `*(u8 *)((char *)this + i + 0x31)` lets strength reduction build an
- * induction variable the ROM does not have.
+ * THE NINE-BYTE CELL ARRAY BEGINS AT 0x31, inside the base's tail padding.
+ * cMgSmartball_object_c is not a POD and its data ends at 0x31, so mwccarm
+ * places this class's first member there; mCells runs 0x31..0x39.
  *
- * This class is also what settled the base's 0x31-0x33 span: see
- * cMgSmartball_object_c.h, where those three bytes are now three u8s because
- * three children read them three incompatible ways and a board cell is one of
- * the three.
- *
- * CONSTRUCTED BY func_ov006_0210f9f8, left a free function per the recipe
- * (this tree has migrated zero constructors), with only its vtable-symbol
- * reference renamed. It writes this vtable and sets the base's mRadius to
- * 0x18000 -- the per-child constant every sibling's constructor also writes,
- * each with its own value. */
+ * CONSTRUCTED BY the real cMgSmartball_board_c(dScMgSmartball_c *, int, Vector2)
+ * constructor; the cartridge keeps its C1, the C2 is deadstripped. It stores
+ * this vtable and sets the base's mRadius to 0x18000 -- the per-child
+ * constant every sibling's constructor also writes, each with its own
+ * value. */
 #ifndef CMGSMARTBALL_BOARD_C_H
 #define CMGSMARTBALL_BOARD_C_H
 #include "types.h"
@@ -66,6 +52,8 @@ struct cMgSmartball_board_c : cMgSmartball_object_c {
     virtual void SaveSnapshot();   /* slot 0 */
     virtual void Update();         /* slot 1 */
     virtual void RestoreInitial(); /* slot 2 */
+    cMgSmartball_board_c(dScMgSmartball_c *manager, int index, Vector2 pos);
+    ~cMgSmartball_board_c() {}
 
     /* Recovered helpers: AnyLineActive reports a line banner still in its
        score window (mLineTimer[i] > 0x168); PaintCell writes a claimed cell's
@@ -77,25 +65,15 @@ struct cMgSmartball_board_c : cMgSmartball_object_c {
     void ClaimCell(int idx);
     static void ShuffleCells();
 
-    u8  mCellsTail[6]; /* 0x034-0x039 -- the TAIL of a 9-element per-cell CLAIMED
-                        flag array that BEGINS AT 0x31, inside the base (1 = a
-                        ball has flipped this cell). Never indexed through this
-                        name: the whole array is reached as (&unk_031)[i],
-                        because a member cannot straddle the base boundary.
-                        Declared only so the layout below sits at the right
-                        offsets. cMgSmartball_board_c::ClaimCell models the same nine bytes
-                        as a plain `u8 cells[9]` at 0x31 in its own shadow
-                        struct, which is the corroboration for the length. */
-
-    /* Genuine gap -- RestoreInitial's exhaustive zero pass steps straight from
-       the 9 bytes ending at 0x39 to the s32 array at 0x3c. UNMODELLED, NOT
-       UNREAD; the alignment of the next member accounts for it. */
-    u8  pad_03a[2]; /* 0x03a-0x03b */
+    u8 mCells[9]; /* 0x031 -- per-cell CLAIMED flag (1 = a ball has flipped
+                        this cell). cMgSmartball_board_c::ClaimCell's former
+                        shadow struct modelled the same nine bytes as a plain
+                        `u8 cells[9]` at 0x31. */
 
     s32 mCellFlipAngle[9]; /* 0x03c -- per-cell flip angle. SaveSnapshot advances a
                         claimed cell's angle by 0x400 a frame and clamps at
                         0x8000 (a half turn); Update feeds it to the shared
-                        sine table data_02082214 to shear the sprite, and
+                        sine table FX_SinCosTable_ to shear the sprite, and
                         picks a flipped-face sprite once it passes 0x4000. */
     u8  mCellHighlight[9]; /* 0x060 -- per-cell: this cell is part of a line that
                         is currently scoring. Update sets it for each of a
@@ -127,9 +105,6 @@ struct cMgSmartball_board_c : cMgSmartball_object_c {
                         which of four jingles mFanfareTimer replays. */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char cMgSmartball_board_c_size_must_be_0x9c[sizeof(cMgSmartball_board_c) == 0x9c ? 1 : -1];
-#endif
 
 #endif

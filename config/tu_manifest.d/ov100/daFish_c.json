@@ -31,6 +31,17 @@
       "name": ".bss",
       "start": "0x021489a4",
       "end": "0x02148a54"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x021473a4",
+      "end": "0x021473bc"
+    },
+    {
+      "name": ".data.afterDoorPmf",
+      "start": "0x02148448",
+      "end": "0x02148480",
+      "input_section": ".data"
     }
   ],
   "functions": [
@@ -49,70 +60,70 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_02146280Ev",
+      "symbol": "_ZN8daFish_c10OnFishGoneEv",
       "address": "0x02146280",
       "size": "0x0000001c",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_02146280Ev.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_0214629cEj",
+      "symbol": "_ZN8daFish_c15InitFromSpawnerEj",
       "address": "0x0214629c",
       "size": "0x00000100",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_0214629cEj.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_0214639cEv",
+      "symbol": "_ZN8daFish_c13IsSpawnerIdleEv",
       "address": "0x0214639c",
       "size": "0x00000014",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_0214639cEv.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_021463b0Ev",
+      "symbol": "_ZN8daFish_c14StateTurnAboutEv",
       "address": "0x021463b0",
       "size": "0x000000b8",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_021463b0Ev.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_02146468Ev",
+      "symbol": "_ZN8daFish_c11StateWanderEv",
       "address": "0x02146468",
       "size": "0x0000008c",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_02146468Ev.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_021464f4Ev",
+      "symbol": "_ZN8daFish_c9StateFleeEv",
       "address": "0x021464f4",
       "size": "0x0000014c",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_021464f4Ev.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_02146640Ev",
+      "symbol": "_ZN8daFish_c9StateIdleEv",
       "address": "0x02146640",
       "size": "0x00000194",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_02146640Ev.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_021467d4Ev",
+      "symbol": "_ZN8daFish_c19StateWaitSchoolGoneEv",
       "address": "0x021467d4",
       "size": "0x00000014",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_021467d4Ev.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_021467e8Ev",
+      "symbol": "_ZN8daFish_c19StateWaitPlayerAwayEv",
       "address": "0x021467e8",
       "size": "0x00000040",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_021467e8Ev.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN8daFish_c19func_ov100_02146828Ev",
+      "symbol": "_ZN8daFish_c18StateWaitForPlayerEv",
       "address": "0x02146828",
       "size": "0x00000270",
       "legacy_source": "src/_ZN8daFish_c19func_ov100_02146828Ev.c",
@@ -154,45 +165,95 @@
       "ordinal": 16
     },
     {
-      "symbol": "daFish_c_classInit",
+      "symbol": "_Z18daFish_c_classInitv",
       "address": "0x02146d38",
       "size": "0x00000044",
       "legacy_source": "src/d_a_fish.cpp",
       "ordinal": 17
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov100_02148448",
+      "address": "0x02148448",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the wait until the school is gone state"
+    },
+    {
+      "symbol": "data_ov100_02148450",
+      "address": "0x02148450",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the wait for the player state"
+    },
+    {
+      "symbol": "data_ov100_02148458",
+      "address": "0x02148458",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the flee state"
+    },
+    {
+      "symbol": "data_ov100_02148460",
+      "address": "0x02148460",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the wait until the player leaves state"
+    },
+    {
+      "symbol": "data_ov100_02148468",
+      "address": "0x02148468",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the idle state"
+    },
+    {
+      "symbol": "data_ov100_02148470",
+      "address": "0x02148470",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the wander state"
+    },
+    {
+      "symbol": "data_ov100_02148478",
+      "address": "0x02148478",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member image of the turn about state"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov100_021489a4",
+      "symbol": "gFishModelFile",
       "address": "0x021489a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x447"
     },
     {
-      "symbol": "data_ov100_021489ac",
+      "symbol": "gFishAbSwimAnimationFile",
       "address": "0x021489ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x449"
     },
     {
-      "symbol": "data_ov100_021489b4",
+      "symbol": "gFishBModelFile",
       "address": "0x021489b4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x44a"
     },
     {
-      "symbol": "data_ov100_021489bc",
+      "symbol": "gFishAModelFile",
       "address": "0x021489bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x448"
     },
     {
-      "symbol": "data_ov100_021489c4",
+      "symbol": "gFishSwimAnimationFile",
       "address": "0x021489c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -257,7 +318,8 @@
   ],
   "notes": [
     "Hand-assembled: tubuild create generated the seventeen class members and helpers; the classInit factory was folded in by hand, following the ov045 daObjKm2_Agaru_c and ov091 daLinelift2_c promotions.",
-    "Static initializer folded: the FishModelFilePtr handles (files 0x447/0x448/0x44a), the three FishAnimationFileHandle handles (files 0x44b/0x44c/0x449), their destructor-registration nodes and the seven state-record copies make mwcc emit __sinit_d_a_fish.cpp itself (0x1bc, raw-byte-identical to retail __sinit_ov100_02147bc0 with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. @679-@684 clash with ov070 daKrpa_c's renamed nodes in this batch and are renamed (@679->@152, @680->@153, @681->@154, @682->@155, @683->@156, @684->@157). This fold does NOT license the .data PMF descriptors or any other .data."
+    "Static initializer folded: the FishModelFilePtr handles (files 0x447/0x448/0x44a), the three FishAnimationFileHandle handles (files 0x44b/0x44c/0x449), their destructor-registration nodes and the seven state-record copies make mwcc emit __sinit_d_a_fish.cpp itself (0x1bc, raw-byte-identical to retail __sinit_ov100_02147bc0 with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. @679-@684 clash with ov070 daKrpa_c's renamed nodes in this batch and are renamed (@679->@152, @680->@153, @681->@154, @682->@155, @683->@156, @684->@157). This fold does NOT license the .data PMF descriptors or any other .data.",
+    "Collision property member calls replace local helper declarations. Reconciled 6 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (43 sections, 173 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -331,7 +393,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -367,11 +429,25 @@
           "start": "0x021489a4",
           "end": "0x02148a54",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x021473a4",
+          "end": "0x021473bc",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.afterDoorPmf",
+          "start": "0x02148448",
+          "end": "0x02148480",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 33
+          "LICENSED": 42
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -382,52 +458,84 @@
           {
             "section": ".init",
             "original": [
-              66
+              84
             ],
             "desired": [
-              66
+              84
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              64
+              82
             ],
             "desired": [
-              64
+              82
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              6,
-              9,
-              10,
-              11,
+              7,
               12,
               17,
               20,
-              23,
-              24,
-              27,
-              28,
-              29
+              21,
+              26,
+              33,
+              36,
+              37,
+              40,
+              41,
+              44,
+              47
             ],
             "desired": [
-              5,
-              9,
-              12,
-              6,
-              11,
-              10,
-              23,
-              24,
-              27,
-              28,
-              17,
               20,
-              29
+              7,
+              21,
+              17,
+              26,
+              12,
+              33,
+              36,
+              37,
+              40,
+              41,
+              44,
+              47
+            ]
+          },
+          {
+            "section": ".rodata",
+            "original": [
+              31,
+              45
+            ],
+            "desired": [
+              45,
+              31
+            ]
+          },
+          {
+            "section": ".data.afterDoorPmf",
+            "original": [
+              5,
+              8,
+              10,
+              15,
+              18,
+              22,
+              24
+            ],
+            "desired": [
+              15,
+              8,
+              10,
+              5,
+              18,
+              22,
+              24
             ]
           }
         ],
@@ -436,83 +544,108 @@
             {
               "section": ".bss",
               "original": [
-                5,
-                6,
-                9,
-                10,
-                11,
+                7,
                 12,
                 17,
                 20,
-                23,
-                24,
-                27,
-                28,
-                29
+                21,
+                26,
+                33,
+                36,
+                37,
+                40,
+                41,
+                44,
+                47
               ],
               "desired": [
-                5,
-                9,
+                20,
+                7,
+                21,
+                17,
+                26,
                 12,
-                6,
-                11,
-                10,
-                23,
-                24,
-                27,
-                28,
+                33,
+                36,
+                37,
+                40,
+                41,
+                44,
+                47
+              ],
+              "slots": [
+                7,
+                12,
                 17,
                 20,
-                29
+                21,
+                26,
+                33,
+                36,
+                37,
+                40,
+                41,
+                44,
+                47
+              ]
+            },
+            {
+              "section": ".rodata",
+              "original": [
+                31,
+                45
+              ],
+              "desired": [
+                45,
+                31
+              ],
+              "slots": [
+                31,
+                45
+              ]
+            },
+            {
+              "section": ".data.afterDoorPmf",
+              "original": [
+                5,
+                8,
+                10,
+                15,
+                18,
+                22,
+                24
+              ],
+              "desired": [
+                15,
+                8,
+                10,
+                5,
+                18,
+                22,
+                24
               ],
               "slots": [
                 5,
-                6,
-                9,
+                8,
                 10,
-                11,
-                12,
-                17,
-                20,
-                23,
-                24,
-                27,
-                28,
-                29
+                15,
+                18,
+                22,
+                24
               ]
             }
           ],
-          "symbolIndices": 13,
+          "symbolIndices": 22,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 9,
           "error": null
         },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -612,73 +745,71 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other .ctor words belong to the remaining shards"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN16FishModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN16FishModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN23FishAnimationFileHandleC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the animation wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN23FishAnimationFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the animation wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
-    }
-  ],
   "defined_symbol_renames": [
     {
-      "from": "@693",
+      "from": "@750",
       "to": "@152",
-      "evidence": "compiler temporary; mwcc numbers it @679 per TU and ov070 daKrpa_c (this batch) also defines a global @679, so the scratch link collides"
+      "evidence": "compiler temporary; mwcc numbers it @679 per TU and ov070 daKrpa_c (this batch) also defines a global @679, so the scratch link collides Re-keyed from @763 to @709 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @709 to @746 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @746 to @758 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @758 to @763 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @761 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @761 to @759 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @757 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @759 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @758 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @758 to @752 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @752 to @750 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@694",
+      "from": "@751",
       "to": "@153",
-      "evidence": "compiler temporary; mwcc numbers it @680 per TU and ov070 daKrpa_c (this batch) also defines a global @680, so the scratch link collides"
+      "evidence": "compiler temporary; mwcc numbers it @680 per TU and ov070 daKrpa_c (this batch) also defines a global @680, so the scratch link collides Re-keyed from @764 to @710 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @710 to @747 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @747 to @759 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @764 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @764 to @762 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @762 to @760 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @760 to @758 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @758 to @760 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @759 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @759 to @753 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @753 to @751 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@695",
+      "from": "@752",
       "to": "@154",
-      "evidence": "compiler temporary; mwcc numbers it @681 per TU and ov070 daKrpa_c (this batch) also defines a global @681, so the scratch link collides"
+      "evidence": "compiler temporary; mwcc numbers it @681 per TU and ov070 daKrpa_c (this batch) also defines a global @681, so the scratch link collides Re-keyed from @765 to @711 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @711 to @748 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @748 to @760 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @760 to @765 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @763 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @763 to @761 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @759 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @761 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @760 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @760 to @754 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @754 to @752 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@696",
+      "from": "@753",
       "to": "@155",
-      "evidence": "compiler temporary; mwcc numbers it @682 per TU and ov070 daKrpa_c (this batch) also defines a global @682, so the scratch link collides"
+      "evidence": "compiler temporary; mwcc numbers it @682 per TU and ov070 daKrpa_c (this batch) also defines a global @682, so the scratch link collides Re-keyed from @766 to @712 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @712 to @749 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @749 to @761 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @766 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @766 to @764 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @764 to @762 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @762 to @760 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @760 to @762 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @761 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @761 to @755 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @755 to @753 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@697",
+      "from": "@754",
       "to": "@156",
-      "evidence": "compiler temporary; mwcc numbers it @683 per TU and ov070 daKrpa_c (this batch) also defines a global @683, so the scratch link collides"
+      "evidence": "compiler temporary; mwcc numbers it @683 per TU and ov070 daKrpa_c (this batch) also defines a global @683, so the scratch link collides Re-keyed from @767 to @713 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @713 to @750 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @750 to @762 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @762 to @767 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @765 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @765 to @763 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @761 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @763 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @762 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @762 to @756 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @756 to @754 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@698",
+      "from": "@755",
       "to": "@157",
-      "evidence": "compiler temporary; mwcc numbers it @684 per TU and ov070 daKrpa_c (this batch) also defines a global @684, so the scratch link collides"
+      "evidence": "compiler temporary; mwcc numbers it @684 per TU and ov070 daKrpa_c (this batch) also defines a global @684, so the scratch link collides Re-keyed from @768 to @714 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @714 to @751 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @751 to @763 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @768 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @768 to @766 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @766 to @764 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @764 to @762 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @762 to @764 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @763 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @763 to @757 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @757 to @755 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@757",
+      "to": "data_ov100_02148450",
+      "evidence": "Member-pointer constant for daFish_c::StateWaitForPlayer. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @770 to @768 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @768 to @766 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @766 to @764 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @764 to @766 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @765 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @765 to @759 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @759 to @757 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@758",
+      "to": "data_ov100_02148460",
+      "evidence": "Member-pointer constant for daFish_c::StateWaitPlayerAway. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @771 to @769 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @769 to @767 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @765 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @767 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @766 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @766 to @760 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @760 to @758 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@760",
+      "to": "data_ov100_02148448",
+      "evidence": "Member-pointer constant for daFish_c::StateWaitSchoolGone. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @773 to @771 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @771 to @769 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @767 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @769 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @768 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @768 to @762 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @762 to @760 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@762",
+      "to": "data_ov100_02148468",
+      "evidence": "Member-pointer constant for daFish_c::StateIdle. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @775 to @773 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @773 to @771 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @769 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @771 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @770 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @770 to @764 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @764 to @762 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@764",
+      "to": "data_ov100_02148458",
+      "evidence": "Member-pointer constant for daFish_c::StateFlee. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @777 to @775 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @775 to @773 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @771 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @773 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @772 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @772 to @766 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @766 to @764 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@766",
+      "to": "data_ov100_02148470",
+      "evidence": "Member-pointer constant for daFish_c::StateWander. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @779 to @777 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @777 to @775 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @773 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @775 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @774 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @774 to @768 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @768 to @766 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@768",
+      "to": "data_ov100_02148478",
+      "evidence": "Member-pointer constant for daFish_c::StateTurnAbout. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @781 to @779 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @779 to @777 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @777 to @775 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @777 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @776 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @776 to @770 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @770 to @768 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [
@@ -729,6 +860,48 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02148a10"
+    },
+    {
+      "symbol": "data_ov100_02148450",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
+    },
+    {
+      "symbol": "data_ov100_02148460",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
+    },
+    {
+      "symbol": "data_ov100_02148448",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
+    },
+    {
+      "symbol": "data_ov100_02148468",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
+    },
+    {
+      "symbol": "data_ov100_02148458",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
+    },
+    {
+      "symbol": "data_ov100_02148470",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
+    },
+    {
+      "symbol": "data_ov100_02148478",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     }
   ],
   "relocations": [
@@ -747,7 +920,7 @@
       "source": "0x02147bd0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -757,7 +930,7 @@
       "source": "0x02147be0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -767,7 +940,7 @@
       "source": "0x02147bec",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -777,7 +950,7 @@
       "source": "0x02147bfc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -787,7 +960,7 @@
       "source": "0x02147c08",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -797,7 +970,7 @@
       "source": "0x02147c18",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -807,7 +980,7 @@
       "source": "0x02147c24",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -817,7 +990,7 @@
       "source": "0x02147c34",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -827,7 +1000,7 @@
       "source": "0x02147c40",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -837,7 +1010,7 @@
       "source": "0x02147c50",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -847,7 +1020,7 @@
       "source": "0x02147c5c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -857,7 +1030,7 @@
       "source": "0x02147c6c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -867,7 +1040,7 @@
       "source": "0x02147d0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021489a4",
+      "symbol": "gFishModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021489a4"
@@ -877,7 +1050,7 @@
       "source": "0x02147d14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -897,7 +1070,7 @@
       "source": "0x02147d1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021489bc",
+      "symbol": "gFishAModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021489bc"
@@ -917,7 +1090,7 @@
       "source": "0x02147d28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021489b4",
+      "symbol": "gFishBModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021489b4"
@@ -937,7 +1110,7 @@
       "source": "0x02147d34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021489c4",
+      "symbol": "gFishSwimAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021489c4"
@@ -947,7 +1120,7 @@
       "source": "0x02147d3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -987,7 +1160,7 @@
       "source": "0x02147d50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021489ac",
+      "symbol": "gFishAbSwimAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021489ac"
@@ -1081,6 +1254,152 @@
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148478"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021473a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gFishModelFile",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021489a4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021473a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gFishAModelFile",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021489bc"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021473ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gFishBModelFile",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021489b4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021473b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gFishSwimAnimationFile",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021489c4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021473b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gFishAbSwimAnimationFile",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021489ac"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021473b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gFishAbSwimAnimationFile",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021489ac"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148448",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c19StateWaitSchoolGoneEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021467d4"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148450",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c18StateWaitForPlayerEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146828"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148458",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c9StateFleeEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021464f4"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148460",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c19StateWaitPlayerAwayEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021467e8"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148468",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146640"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148470",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c11StateWanderEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146468"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148478",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c14StateTurnAboutEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x021463b0"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov100_021473a4",
+      "address": "0x021473a4",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "model handles indexed by mModelIndex"
+    },
+    {
+      "symbol": "data_ov100_021473b0",
+      "address": "0x021473b0",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "animation handles indexed by mModelIndex"
     }
   ]
 }

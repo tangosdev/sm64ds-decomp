@@ -1,680 +1,1020 @@
 {
   "id": "ov006/unit020bfec0",
   "module": "ov006",
-  "source": "src/actors/unit020bfec0.cpp",
-  "promoted_source": "src/actors/unit020bfec0.cpp",
+  "source": "src/minigames/unit020bfec0.cpp",
+  "promoted_source": "src/minigames/unit020bfec0.cpp",
   "status": "promoted",
+  "production_mode": "intact-object",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "Lower edge 0x020bfec0 is the overlay .text base (the ov006 .text section starts there), so nothing precedes it.",
     "Upper edge 0x020c4048: the next linker unit begins there (tu_map), and its data starts at 0x0213af18, after this unit's last data word 0x0213aee8.",
     "93 functions, contiguous, every one a one-function shard that already byte-matched; no gaps inside 0x020bfec0..0x020c4048.",
     "Data windows are exclusive: all 45 distinct ov006 data targets referenced from the run lie in 0x0213ac48..0x0213aee8, 0x0213ad28, 0x0212b890, 0x0212b89c, 0x0212b8fc, 0x0212c9e4, and none is referenced from outside the run.",
-    "bss 0x021402e0..0x021402fc belongs to the one function-local static (guard word, destructor node, Vector3) in func_ov006_020c3754.",
-    "No RTTI, vtable or sinit record separates the run into smaller units, so interior boundaries are unproven and it is folded whole as the tu_map unit."
+    "bss 0x021402e0..0x021402fc belongs to the one function-local static (guard word, destructor node, Vector3) in FallingPetal_Spawn.",
+    "No RTTI, vtable or sinit record separates the run into smaller units, so interior boundaries are unproven and it is folded whole as the tu_map unit.",
+    "bss 0x021402e0..0x021402fc: the guard, registration node and storage of FallingPetal_Spawn's function-local static unit-Y Vector3. Only FallingPetal_Spawn refers to the three addresses; the overlay's .bss starts at 0x021402e0, and the next word (0x021402fc) is read by d_mg3d_heyho_obj_adapter."
   ],
   "sections": [
     {
       "name": ".text",
       "start": "0x020bfec0",
       "end": "0x020c4048"
+    },
+    {
+      "name": ".bss",
+      "start": "0x021402e0",
+      "end": "0x021402fc"
+    },
+    {
+      "name": ".data.pmf_Dealer",
+      "input_section": ".data",
+      "start": "0x0213ac48",
+      "end": "0x0213acc0"
+    },
+    {
+      "name": ".data.sMascotWalkerPaths",
+      "input_section": ".data",
+      "start": "0x0213acc0",
+      "end": "0x0213ace0"
+    },
+    {
+      "name": ".data.data_ov006_0213ace0",
+      "input_section": ".data",
+      "start": "0x0213ace0",
+      "end": "0x0213ad04"
+    },
+    {
+      "name": ".data.data_ov006_0213ad04",
+      "input_section": ".data",
+      "start": "0x0213ad04",
+      "end": "0x0213ad28"
+    },
+    {
+      "name": ".data.sDealerIdentityMtx",
+      "input_section": ".data",
+      "start": "0x0213ad28",
+      "end": "0x0213ad58"
+    },
+    {
+      "name": ".data.data_ov006_0213ad58",
+      "input_section": ".data",
+      "start": "0x0213ad58",
+      "end": "0x0213ad88"
+    },
+    {
+      "name": ".data.data_ov006_0213ad88",
+      "input_section": ".data",
+      "start": "0x0213ad88",
+      "end": "0x0213adb8"
+    },
+    {
+      "name": ".data.pmf_Presenter",
+      "input_section": ".data",
+      "start": "0x0213adb8",
+      "end": "0x0213add8"
+    },
+    {
+      "name": ".data.pmf_PresenterWin",
+      "input_section": ".data",
+      "start": "0x0213ade0",
+      "end": "0x0213ade8"
+    },
+    {
+      "name": ".data.pmf_PresenterMiss",
+      "input_section": ".data",
+      "start": "0x0213adf0",
+      "end": "0x0213ae00"
+    },
+    {
+      "name": ".data.pmf_FlowerFace",
+      "input_section": ".data",
+      "start": "0x0213aec0",
+      "end": "0x0213aee8"
+    },
+    {
+      "name": ".data.data_ov006_0213aee8",
+      "input_section": ".data",
+      "start": "0x0213aee8",
+      "end": "0x0213af18"
     }
   ],
   "functions": [
     {
-      "symbol": "func_ov006_020bfec0",
+      "symbol": "_Z24Camera_ProjectToScreen16P8MgCameraPvPs",
       "address": "0x020bfec0",
       "size": "0x00000138",
       "legacy_source": "src/func_ov006_020bfec0.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_ov006_020bfff8",
+      "symbol": "_Z22Camera_ProjectToScreenP8MgCameraPvPiS2_",
       "address": "0x020bfff8",
       "size": "0x0000013c",
       "legacy_source": "src/func_ov006_020bfff8.cpp",
       "ordinal": 1
     },
     {
-      "symbol": "Camera_UpdateMatrices",
+      "symbol": "_Z21Camera_UpdateMatricesP8MgCamera",
       "address": "0x020c0134",
       "size": "0x00000130",
       "legacy_source": "src/Camera_UpdateMatrices.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_ov006_020c0264",
+      "symbol": "_ZN12MascotWalker10StatePauseEv",
       "address": "0x020c0264",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov006_020c0264.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "func_ov006_020c0304",
+      "symbol": "_ZN12MascotWalker10StartPauseEv",
       "address": "0x020c0304",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_020c0304.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_ov006_020c0364",
+      "symbol": "_ZN12MascotWalker9StateWalkEv",
       "address": "0x020c0364",
       "size": "0x00000218",
       "legacy_source": "src/func_ov006_020c0364.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_ov006_020c057c",
+      "symbol": "_ZN12MascotWalker13StartNextPathEv",
       "address": "0x020c057c",
       "size": "0x00000160",
       "legacy_source": "src/func_ov006_020c057c.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov006_020c06dc",
+      "symbol": "_ZN12MascotWalker12UpdateMatrixEv",
       "address": "0x020c06dc",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov006_020c06dc.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "func_ov006_020c07a0",
+      "symbol": "_ZN12MascotWalker4DrawEv",
       "address": "0x020c07a0",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_020c07a0.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov006_020c07e8",
+      "symbol": "_ZN12MascotWalker6UpdateEv",
       "address": "0x020c07e8",
       "size": "0x00000144",
       "legacy_source": "src/func_ov006_020c07e8.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "func_ov006_020c092c",
+      "symbol": "_ZN12MascotWalker4LoadEv",
       "address": "0x020c092c",
       "size": "0x000000cc",
       "legacy_source": "src/func_ov006_020c092c.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "func_ov006_020c09f8",
+      "symbol": "_ZN12MascotWalkerD1Ev",
       "address": "0x020c09f8",
       "size": "0x00000050",
       "legacy_source": "src/func_ov006_020c09f8.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_ov006_020c0a48",
+      "symbol": "_ZN12MascotWalkerC1Ev",
       "address": "0x020c0a48",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_020c0a48.c",
       "ordinal": 12
     },
     {
-      "symbol": "func_ov006_020c0aa8",
+      "symbol": "_Z21Camera_InitDealerViewP8MgCamera",
       "address": "0x020c0aa8",
       "size": "0x00000050",
       "legacy_source": "src/func_ov006_020c0aa8.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_ov006_020c0af8",
+      "symbol": "_ZN6Dealer13ResetMatricesEv",
       "address": "0x020c0af8",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov006_020c0af8.c",
       "ordinal": 14
     },
     {
-      "symbol": "func_ov006_020c0b74",
+      "symbol": "_ZN6Dealer8StateWinEv",
       "address": "0x020c0b74",
       "size": "0x0000010c",
       "legacy_source": "src/func_ov006_020c0b74.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_ov006_020c0c80",
+      "symbol": "_ZN6Dealer7PlayWinEv",
       "address": "0x020c0c80",
       "size": "0x00000068",
       "legacy_source": "src/func_ov006_020c0c80.cpp",
       "ordinal": 16
     },
     {
-      "symbol": "func_ov006_020c0ce8",
+      "symbol": "_ZN6Dealer9StateLoseEv",
       "address": "0x020c0ce8",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_020c0ce8.c",
       "ordinal": 17
     },
     {
-      "symbol": "func_ov006_020c0d68",
+      "symbol": "_ZN6Dealer8PlayLoseEv",
       "address": "0x020c0d68",
       "size": "0x00000088",
       "legacy_source": "src/func_ov006_020c0d68.cpp",
       "ordinal": 18
     },
     {
-      "symbol": "func_ov006_020c0df0",
+      "symbol": "_ZN6Dealer9StateSwapEv",
       "address": "0x020c0df0",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov006_020c0df0.cpp",
       "ordinal": 19
     },
     {
-      "symbol": "func_ov006_020c0e8c",
+      "symbol": "_ZN6Dealer9StartSwapEv",
       "address": "0x020c0e8c",
       "size": "0x00000070",
       "legacy_source": "src/func_ov006_020c0e8c.c",
       "ordinal": 20
     },
     {
-      "symbol": "func_ov006_020c0efc",
+      "symbol": "_ZN6Dealer10IsAnimDoneEv",
       "address": "0x020c0efc",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_020c0efc.c",
       "ordinal": 21
     },
     {
-      "symbol": "func_ov006_020c0f0c",
+      "symbol": "_ZN6Dealer6IsBusyEv",
       "address": "0x020c0f0c",
       "size": "0x00000090",
       "legacy_source": "src/func_ov006_020c0f0c.c",
       "ordinal": 22
     },
     {
-      "symbol": "func_ov006_020c0f9c",
+      "symbol": "_ZN6Dealer11StateRevealEv",
       "address": "0x020c0f9c",
       "size": "0x000001c8",
       "legacy_source": "src/func_ov006_020c0f9c.cpp",
       "ordinal": 23
     },
     {
-      "symbol": "func_ov006_020c1164",
+      "symbol": "_ZN6Dealer11StartRevealEiPs",
       "address": "0x020c1164",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov006_020c1164.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_ov006_020c11c0",
+      "symbol": "_ZN6Dealer9StateDealEv",
       "address": "0x020c11c0",
       "size": "0x00000260",
       "legacy_source": "src/func_ov006_020c11c0.cpp",
       "ordinal": 25
     },
     {
-      "symbol": "func_ov006_020c1420",
+      "symbol": "_ZN6Dealer9StartDealEsPs",
       "address": "0x020c1420",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov006_020c1420.cpp",
       "ordinal": 26
     },
     {
-      "symbol": "func_ov006_020c14bc",
+      "symbol": "_ZN6Dealer12StateShuffleEv",
       "address": "0x020c14bc",
       "size": "0x00000148",
       "legacy_source": "src/func_ov006_020c14bc.cpp",
       "ordinal": 27
     },
     {
-      "symbol": "func_ov006_020c1604",
+      "symbol": "_ZN6Dealer12StartShuffleEisPs",
       "address": "0x020c1604",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov006_020c1604.c",
       "ordinal": 28
     },
     {
-      "symbol": "func_ov006_020c16b4",
+      "symbol": "_ZN6Dealer12IsIdleAtRestEv",
       "address": "0x020c16b4",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_020c16b4.c",
       "ordinal": 29
     },
     {
-      "symbol": "func_ov006_020c1718",
+      "symbol": "_ZN6Dealer6IsIdleEv",
       "address": "0x020c1718",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_020c1718.c",
       "ordinal": 30
     },
     {
-      "symbol": "func_ov006_020c1760",
+      "symbol": "_ZN6Dealer9StateIdleEv",
       "address": "0x020c1760",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_020c1760.c",
       "ordinal": 31
     },
     {
-      "symbol": "func_ov006_020c1764",
+      "symbol": "_ZN6Dealer8PlayIdleEv",
       "address": "0x020c1764",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov006_020c1764.cpp",
       "ordinal": 32
     },
     {
-      "symbol": "func_ov006_020c1804",
+      "symbol": "_ZN6Dealer4DrawEv",
       "address": "0x020c1804",
       "size": "0x000001cc",
       "legacy_source": "src/func_ov006_020c1804.cpp",
       "ordinal": 33
     },
     {
-      "symbol": "func_ov006_020c19d0",
+      "symbol": "_ZN6Dealer6UpdateEv",
       "address": "0x020c19d0",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov006_020c19d0.cpp",
       "ordinal": 34
     },
     {
-      "symbol": "func_ov006_020c1a88",
+      "symbol": "_ZN6Dealer4LoadEv",
       "address": "0x020c1a88",
       "size": "0x000001dc",
       "legacy_source": "src/func_ov006_020c1a88.c",
       "ordinal": 35
     },
     {
-      "symbol": "func_ov006_020c1c64",
+      "symbol": "_ZN6DealerD1Ev",
       "address": "0x020c1c64",
       "size": "0x0000011c",
       "legacy_source": "src/func_ov006_020c1c64.c",
       "ordinal": 36
     },
     {
-      "symbol": "func_ov006_020c1d80",
+      "symbol": "_ZN6DealerC1Ev",
       "address": "0x020c1d80",
       "size": "0x00000134",
       "legacy_source": "src/func_ov006_020c1d80.c",
       "ordinal": 37
     },
     {
-      "symbol": "func_ov006_020c1eb4",
+      "symbol": "_Z20Camera_InitSlotsViewP8MgCamera",
       "address": "0x020c1eb4",
       "size": "0x00000044",
       "legacy_source": "src/func_ov006_020c1eb4.c",
       "ordinal": 38
     },
     {
-      "symbol": "func_ov006_020c1ef8",
+      "symbol": "_ZN6Mascot11StopLookingEv",
       "address": "0x020c1ef8",
       "size": "0x0000000c",
       "legacy_source": "src/func_ov006_020c1ef8.c",
       "ordinal": 39
     },
     {
-      "symbol": "func_ov006_020c1f04",
+      "symbol": "_ZN6Mascot6LookAtEPi",
       "address": "0x020c1f04",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_020c1f04.c",
       "ordinal": 40
     },
     {
-      "symbol": "func_ov006_020c1f4c",
+      "symbol": "_ZN6Mascot12UpdateMatrixEv",
       "address": "0x020c1f4c",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov006_020c1f4c.cpp",
       "ordinal": 41
     },
     {
-      "symbol": "func_ov006_020c201c",
+      "symbol": "_ZN6Mascot4DrawEv",
       "address": "0x020c201c",
       "size": "0x00000128",
       "legacy_source": "src/func_ov006_020c201c.cpp",
       "ordinal": 42
     },
     {
-      "symbol": "func_ov006_020c2144",
+      "symbol": "_ZN6Mascot6UpdateEv",
       "address": "0x020c2144",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_020c2144.c",
       "ordinal": 43
     },
     {
-      "symbol": "func_ov006_020c2154",
+      "symbol": "_ZN6Mascot4LoadEv",
       "address": "0x020c2154",
       "size": "0x00000090",
       "legacy_source": "src/func_ov006_020c2154.c",
       "ordinal": 44
     },
     {
-      "symbol": "func_ov006_020c21e4",
+      "symbol": "_ZN6MascotD1Ev",
       "address": "0x020c21e4",
       "size": "0x00000038",
       "legacy_source": "src/func_ov006_020c21e4.c",
       "ordinal": 45
     },
     {
-      "symbol": "func_ov006_020c221c",
+      "symbol": "_ZN6MascotC1Ev",
       "address": "0x020c221c",
       "size": "0x00000040",
       "legacy_source": "src/func_ov006_020c221c.c",
       "ordinal": 46
     },
     {
-      "symbol": "func_ov006_020c225c",
+      "symbol": "_Z24Camera_InitPresenterViewP8MgCamera",
       "address": "0x020c225c",
       "size": "0x00000034",
       "legacy_source": "src/func_ov006_020c225c.c",
       "ordinal": 47
     },
     {
-      "symbol": "func_ov006_020c2290",
+      "symbol": "_ZN9Presenter12UpdateMatrixEv",
       "address": "0x020c2290",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_020c2290.c",
       "ordinal": 48
     },
     {
-      "symbol": "func_ov006_020c22d8",
+      "symbol": "_ZN9Presenter22StateSurprisedThenIdleEv",
       "address": "0x020c22d8",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_020c22d8.c",
       "ordinal": 49
     },
     {
-      "symbol": "func_ov006_020c2300",
+      "symbol": "_ZN9Presenter13PlayCheerLoopEv",
       "address": "0x020c2300",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov006_020c2300.c",
       "ordinal": 50
     },
     {
-      "symbol": "func_ov006_020c23a8",
+      "symbol": "_ZN9Presenter14StateLoseStartEv",
       "address": "0x020c23a8",
       "size": "0x00000098",
       "legacy_source": "src/func_ov006_020c23a8.cpp",
       "ordinal": 51
     },
     {
-      "symbol": "func_ov006_020c2440",
+      "symbol": "_ZN9Presenter8PlayLoseEv",
       "address": "0x020c2440",
       "size": "0x000000a4",
       "legacy_source": "src/func_ov006_020c2440.cpp",
       "ordinal": 52
     },
     {
-      "symbol": "func_ov006_020c24e4",
+      "symbol": "_ZN9Presenter23StateSurprisedThenSmileEv",
       "address": "0x020c24e4",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov006_020c24e4.cpp",
       "ordinal": 53
     },
     {
-      "symbol": "func_ov006_020c2594",
+      "symbol": "_ZN9Presenter9PlayCheerEv",
       "address": "0x020c2594",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov006_020c2594.c",
       "ordinal": 54
     },
     {
-      "symbol": "func_ov006_020c263c",
+      "symbol": "_ZN9Presenter12StateMistakeEv",
       "address": "0x020c263c",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_020c263c.c",
       "ordinal": 55
     },
     {
-      "symbol": "func_ov006_020c2664",
+      "symbol": "_ZN9Presenter8PlayMissEv",
       "address": "0x020c2664",
       "size": "0x00000090",
       "legacy_source": "src/func_ov006_020c2664.c",
       "ordinal": 56
     },
     {
-      "symbol": "func_ov006_020c26f4",
+      "symbol": "_ZN9Presenter8StateWinEv",
       "address": "0x020c26f4",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_020c26f4.c",
       "ordinal": 57
     },
     {
-      "symbol": "func_ov006_020c271c",
+      "symbol": "_ZN9Presenter9PlayMatchEv",
       "address": "0x020c271c",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov006_020c271c.c",
       "ordinal": 58
     },
     {
-      "symbol": "func_ov006_020c27c4",
+      "symbol": "_ZN9Presenter9StateIdleEv",
       "address": "0x020c27c4",
       "size": "0x00000084",
       "legacy_source": "src/func_ov006_020c27c4.cpp",
       "ordinal": 59
     },
     {
-      "symbol": "func_ov006_020c2848",
+      "symbol": "_ZN9Presenter8PlayIdleEv",
       "address": "0x020c2848",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov006_020c2848.cpp",
       "ordinal": 60
     },
     {
-      "symbol": "func_ov006_020c2924",
+      "symbol": "_ZN9Presenter9ResetPoseEv",
       "address": "0x020c2924",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_020c2924.cpp",
       "ordinal": 61
     },
     {
-      "symbol": "func_ov006_020c2984",
+      "symbol": "_ZN9Presenter10IsAnimDoneEv",
       "address": "0x020c2984",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_020c2984.c",
       "ordinal": 62
     },
     {
-      "symbol": "func_ov006_020c2994",
+      "symbol": "_ZN9Presenter6IsIdleEv",
       "address": "0x020c2994",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_020c2994.c",
       "ordinal": 63
     },
     {
-      "symbol": "func_ov006_020c29dc",
+      "symbol": "_ZN9Presenter4DrawEv",
       "address": "0x020c29dc",
       "size": "0x000001b0",
       "legacy_source": "src/func_ov006_020c29dc.cpp",
       "ordinal": 64
     },
     {
-      "symbol": "func_ov006_020c2b8c",
+      "symbol": "_ZN9Presenter6UpdateEv",
       "address": "0x020c2b8c",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov006_020c2b8c.cpp",
       "ordinal": 65
     },
     {
-      "symbol": "func_ov006_020c2be8",
+      "symbol": "_ZN9Presenter11TrackStylusEv",
       "address": "0x020c2be8",
       "size": "0x00000468",
       "legacy_source": "src/func_ov006_020c2be8.c",
       "ordinal": 66
     },
     {
-      "symbol": "func_ov006_020c3050",
+      "symbol": "_ZN9Presenter4LoadEv",
       "address": "0x020c3050",
       "size": "0x00000238",
       "legacy_source": "src/func_ov006_020c3050.c",
       "ordinal": 67
     },
     {
-      "symbol": "func_ov006_020c3288",
+      "symbol": "_ZN9PresenterD1Ev",
       "address": "0x020c3288",
       "size": "0x00000154",
       "legacy_source": "src/func_ov006_020c3288.c",
       "ordinal": 68
     },
     {
-      "symbol": "func_ov006_020c33dc",
+      "symbol": "_ZN9PresenterC1Ev",
       "address": "0x020c33dc",
       "size": "0x0000014c",
       "legacy_source": "src/func_ov006_020c33dc.c",
       "ordinal": 69
     },
     {
-      "symbol": "func_ov006_020c3528",
+      "symbol": "_ZN12FallingPetal12UpdateMatrixEv",
       "address": "0x020c3528",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_020c3528.cpp",
       "ordinal": 70
     },
     {
-      "symbol": "func_ov006_020c35a8",
+      "symbol": "_ZN12FallingPetal4DrawEv",
       "address": "0x020c35a8",
       "size": "0x00000040",
       "legacy_source": "src/func_ov006_020c35a8.cpp",
       "ordinal": 71
     },
     {
-      "symbol": "func_ov006_020c35e8",
+      "symbol": "_ZN12FallingPetal6UpdateEv",
       "address": "0x020c35e8",
       "size": "0x0000016c",
       "legacy_source": "src/func_ov006_020c35e8.c",
       "ordinal": 72
     },
     {
-      "symbol": "func_ov006_020c3754",
+      "symbol": "_ZN12FallingPetal5SpawnEPK7VecFx32S2_",
       "address": "0x020c3754",
       "size": "0x00000130",
       "legacy_source": "src/func_ov006_020c3754.c",
       "ordinal": 73
     },
     {
-      "symbol": "func_ov006_020c3884",
+      "symbol": "_ZN12FallingPetal8SetModelEP8BMD_File",
       "address": "0x020c3884",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_020c3884.c",
       "ordinal": 74
     },
     {
-      "symbol": "func_ov006_020c38ac",
+      "symbol": "_ZN10FlowerFace9StateHateEv",
       "address": "0x020c38ac",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_020c38ac.c",
       "ordinal": 75
     },
     {
-      "symbol": "func_ov006_020c38b0",
+      "symbol": "_ZN10FlowerFace8PlayHateEv",
       "address": "0x020c38b0",
       "size": "0x00000054",
       "legacy_source": "src/func_ov006_020c38b0.c",
       "ordinal": 76
     },
     {
-      "symbol": "func_ov006_020c3904",
+      "symbol": "_ZN10FlowerFace9StateLikeEv",
       "address": "0x020c3904",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_020c3904.c",
       "ordinal": 77
     },
     {
-      "symbol": "func_ov006_020c3908",
+      "symbol": "_ZN10FlowerFace8PlayLikeEv",
       "address": "0x020c3908",
       "size": "0x00000054",
       "legacy_source": "src/func_ov006_020c3908.c",
       "ordinal": 78
     },
     {
-      "symbol": "func_ov006_020c395c",
+      "symbol": "_ZN10FlowerFace9StatePickEv",
       "address": "0x020c395c",
       "size": "0x00000034",
       "legacy_source": "src/func_ov006_020c395c.c",
       "ordinal": 79
     },
     {
-      "symbol": "func_ov006_020c3990",
+      "symbol": "_ZN10FlowerFace15PlayPetalPulledEv",
       "address": "0x020c3990",
       "size": "0x00000148",
       "legacy_source": "src/func_ov006_020c3990.c",
       "ordinal": 80
     },
     {
-      "symbol": "func_ov006_020c3ad8",
+      "symbol": "_ZN10FlowerFace9StateIdleEv",
       "address": "0x020c3ad8",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_020c3ad8.c",
       "ordinal": 81
     },
     {
-      "symbol": "func_ov006_020c3adc",
+      "symbol": "_ZN10FlowerFace8PlayIdleEv",
       "address": "0x020c3adc",
       "size": "0x00000050",
       "legacy_source": "src/func_ov006_020c3adc.c",
       "ordinal": 82
     },
     {
-      "symbol": "func_ov006_020c3b2c",
+      "symbol": "_Z21Camera_InitFlowerViewP8MgCamera",
       "address": "0x020c3b2c",
       "size": "0x00000054",
       "legacy_source": "src/func_ov006_020c3b2c.c",
       "ordinal": 83
     },
     {
-      "symbol": "func_ov006_020c3b80",
+      "symbol": "_ZN10FlowerFace6IsIdleEv",
       "address": "0x020c3b80",
       "size": "0x00000048",
       "legacy_source": "src/func_ov006_020c3b80.c",
       "ordinal": 84
     },
     {
-      "symbol": "func_ov006_020c3bc8",
+      "symbol": "_ZN10FlowerFace5ResetEv",
       "address": "0x020c3bc8",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov006_020c3bc8.c",
       "ordinal": 85
     },
     {
-      "symbol": "func_ov006_020c3bf4",
+      "symbol": "_ZN10FlowerFace4DrawEv",
       "address": "0x020c3bf4",
       "size": "0x00000124",
       "legacy_source": "src/func_ov006_020c3bf4.cpp",
       "ordinal": 86
     },
     {
-      "symbol": "func_ov006_020c3d18",
+      "symbol": "_ZN10FlowerFace6UpdateEv",
       "address": "0x020c3d18",
       "size": "0x00000070",
       "legacy_source": "src/func_ov006_020c3d18.cpp",
       "ordinal": 87
     },
     {
-      "symbol": "func_ov006_020c3d88",
+      "symbol": "_ZN10FlowerFace4LoadEv",
       "address": "0x020c3d88",
       "size": "0x000000cc",
       "legacy_source": "src/func_ov006_020c3d88.cpp",
       "ordinal": 88
     },
     {
-      "symbol": "func_ov006_020c3e54",
+      "symbol": "_ZN12FallingPetalD1Ev",
       "address": "0x020c3e54",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov006_020c3e54.c",
       "ordinal": 89
     },
     {
-      "symbol": "func_ov006_020c3e70",
+      "symbol": "_ZN10FlowerFaceD1Ev",
       "address": "0x020c3e70",
       "size": "0x000000e4",
       "legacy_source": "src/func_ov006_020c3e70.cpp",
       "ordinal": 90
     },
     {
-      "symbol": "func_ov006_020c3f54",
+      "symbol": "_ZN10FlowerFaceC1Ev",
       "address": "0x020c3f54",
       "size": "0x000000d8",
       "legacy_source": "src/func_ov006_020c3f54.cpp",
       "ordinal": 91
     },
     {
-      "symbol": "func_ov006_020c402c",
+      "symbol": "_ZN12FallingPetalC1Ev",
       "address": "0x020c402c",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov006_020c402c.c",
       "ordinal": 92
     }
   ],
-  "data": [],
-  "bss": [],
+  "data": [
+    {
+      "symbol": "pmf_Dealer_StateDeal",
+      "address": "0x0213ac48",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateDeal (0x020c11c0), emitted by Dealer::StartDeal; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateIdle",
+      "address": "0x0213ac50",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateIdle (0x020c1760), emitted by Dealer::PlayIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateIdle_2",
+      "address": "0x0213ac58",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateIdle (0x020c1760), emitted by Dealer::IsIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateShuffle",
+      "address": "0x0213ac60",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateShuffle (0x020c14bc), emitted by Dealer::StartShuffle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StateWalk",
+      "address": "0x0213ac68",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &MascotWalker::StateWalk (0x020c0364), emitted by MascotWalker::StartNextPath; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StatePause",
+      "address": "0x0213ac70",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &MascotWalker::StatePause (0x020c0264), emitted by MascotWalker::StartPause; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StateWalk_2",
+      "address": "0x0213ac78",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &MascotWalker::StateWalk (0x020c0364), emitted by MascotWalker::Update; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateWin",
+      "address": "0x0213ac80",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateWin (0x020c0b74), emitted by Dealer::PlayWin; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StateWalk_3",
+      "address": "0x0213ac88",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &MascotWalker::StateWalk (0x020c0364), emitted by MascotWalker::StatePause; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateIdle_3",
+      "address": "0x0213ac90",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateIdle (0x020c1760), emitted by Dealer::IsIdleAtRest; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateLose",
+      "address": "0x0213ac98",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateLose (0x020c0ce8), emitted by Dealer::PlayLose; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateSwap",
+      "address": "0x0213aca0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateSwap (0x020c0df0), emitted by Dealer::StartSwap; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateReveal",
+      "address": "0x0213aca8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateReveal (0x020c0f9c), emitted by Dealer::IsBusy; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateDeal_2",
+      "address": "0x0213acb0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateDeal (0x020c11c0), emitted by Dealer::IsBusy; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Dealer_StateReveal_2",
+      "address": "0x0213acb8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Dealer::StateReveal (0x020c0f9c), emitted by Dealer::StartReveal; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sMascotWalkerPaths",
+      "address": "0x0213acc0",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_0213ace0",
+      "address": "0x0213ace0",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "first walk path's point list (three VecFx32 positions, 20.12): the straight run"
+    },
+    {
+      "symbol": "data_ov006_0213ad04",
+      "address": "0x0213ad04",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "second walk path's point list (three VecFx32 positions, 20.12): the reverse run"
+    },
+    {
+      "symbol": "sDealerIdentityMtx",
+      "address": "0x0213ad28",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_0213ad58",
+      "address": "0x0213ad58",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "third walk path's point list (four VecFx32 positions, 20.12): the long tour"
+    },
+    {
+      "symbol": "data_ov006_0213ad88",
+      "address": "0x0213ad88",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "fourth walk path's point list (four VecFx32 positions, 20.12): the reverse tour"
+    },
+    {
+      "symbol": "pmf_Presenter_StateIdle",
+      "address": "0x0213adb8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateIdle (0x020c27c4), emitted by Presenter::IsIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Presenter_StateSurprisedThenSmile",
+      "address": "0x0213adc0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateSurprisedThenSmile (0x020c24e4), emitted by Presenter::PlayCheer; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Presenter_StateIdle_2",
+      "address": "0x0213adc8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateIdle (0x020c27c4), emitted by Presenter::PlayIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Presenter_StateSurprisedThenIdle",
+      "address": "0x0213add0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateSurprisedThenIdle (0x020c22d8), emitted by Presenter::PlayCheerLoop; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Presenter_StateWin",
+      "address": "0x0213ade0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateWin (0x020c26f4), emitted by Presenter::PlayMatch; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Presenter_StateMistake",
+      "address": "0x0213adf0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateMistake (0x020c263c), emitted by Presenter::PlayMiss; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_Presenter_StateLoseStart",
+      "address": "0x0213adf8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &Presenter::StateLoseStart (0x020c23a8), emitted by Presenter::PlayLose; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateIdle",
+      "address": "0x0213aec0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &FlowerFace::StateIdle (0x020c3ad8), emitted by FlowerFace::PlayIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StatePick",
+      "address": "0x0213aec8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &FlowerFace::StatePick (0x020c395c), emitted by FlowerFace::PlayPetalPulled; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateHate",
+      "address": "0x0213aed0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &FlowerFace::StateHate (0x020c38ac), emitted by FlowerFace::PlayHate; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateLike",
+      "address": "0x0213aed8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &FlowerFace::StateLike (0x020c3904), emitted by FlowerFace::PlayLike; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateIdle_2",
+      "address": "0x0213aee0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &FlowerFace::StateIdle (0x020c3ad8), emitted by FlowerFace::IsIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "data_ov006_0213aee8",
+      "address": "0x0213aee8",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    }
+  ],
+  "bss": [
+    {
+      "symbol": "_ZGVsAxis$543",
+      "address": "0x021402e0",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "guard word of FallingPetal_Spawn's function-local static sAxis; the function tests and sets bit 0 exactly as retail"
+    },
+    {
+      "symbol": "@546",
+      "address": "0x021402e4",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler-generated destructor-registration node for sAxis; FallingPetal_Spawn passes it as the third __register_global_object argument exactly as retail"
+    },
+    {
+      "symbol": "sAxis$543",
+      "address": "0x021402f0",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "FallingPetal_Spawn's function-local static Vector3(0, 0x1000, 0); retail stores the three words under the guard and registers ~Vector3() for it"
+    }
+  ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
@@ -685,16 +1025,65 @@
     "functions_declared": 93,
     "compilerOnlyOutput": {
       "requested": [
-        "_ZN7Vector3D1Ev"
+        "_ZN7Vector3D1Ev",
+        "_ZN12MascotWalkerC2Ev",
+        "_ZN12MascotWalkerD2Ev",
+        "_ZN6DealerC2Ev",
+        "_ZN6DealerD2Ev",
+        "_ZN12FallingPetalC2Ev",
+        "_ZN12FallingPetalD2Ev",
+        "_ZN10FlowerFaceC2Ev",
+        "_ZN10FlowerFaceD2Ev",
+        "_ZN9PresenterC2Ev",
+        "_ZN9PresenterD2Ev",
+        "_ZN6MascotC2Ev",
+        "_ZN6MascotD2Ev"
       ],
       "deadstripped": [
-        "_ZN7Vector3D1Ev"
+        "_ZN10FlowerFaceC2Ev",
+        "_ZN10FlowerFaceD2Ev",
+        "_ZN12FallingPetalC2Ev",
+        "_ZN12FallingPetalD2Ev",
+        "_ZN12MascotWalkerC2Ev",
+        "_ZN12MascotWalkerD2Ev",
+        "_ZN6DealerC2Ev",
+        "_ZN6DealerD2Ev",
+        "_ZN6MascotC2Ev",
+        "_ZN6MascotD2Ev",
+        "_ZN7Vector3D1Ev",
+        "_ZN9PresenterC2Ev",
+        "_ZN9PresenterD2Ev"
       ],
       "droppedSections": [
-        11
+        76,
+        93,
+        94,
+        99,
+        100,
+        146,
+        147,
+        152,
+        153,
+        166,
+        167,
+        172,
+        173,
+        216,
+        217,
+        222,
+        223,
+        259,
+        260,
+        263,
+        264,
+        269,
+        270,
+        273,
+        274
       ],
       "data": [],
-      "dataExternalized": []
+      "dataExternalized": [],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -702,11 +1091,756 @@
       "declared_function_set_equals_defined_function_set": "PASS",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
+    },
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/ov006-unit020bfec0/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": true,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x020bfec0",
+        "end": "0x020c4048",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x020bfec0",
+          "end": "0x020c4048",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x021402e0",
+          "end": "0x021402fc",
+          "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data.pmf_Dealer",
+          "start": "0x0213ac48",
+          "end": "0x0213acc0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sMascotWalkerPaths",
+          "start": "0x0213acc0",
+          "end": "0x0213ace0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213ace0",
+          "start": "0x0213ace0",
+          "end": "0x0213ad04",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213ad04",
+          "start": "0x0213ad04",
+          "end": "0x0213ad28",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sDealerIdentityMtx",
+          "start": "0x0213ad28",
+          "end": "0x0213ad58",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213ad58",
+          "start": "0x0213ad58",
+          "end": "0x0213ad88",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213ad88",
+          "start": "0x0213ad88",
+          "end": "0x0213adb8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_Presenter",
+          "start": "0x0213adb8",
+          "end": "0x0213add8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_PresenterWin",
+          "start": "0x0213ade0",
+          "end": "0x0213ade8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_PresenterMiss",
+          "start": "0x0213adf0",
+          "end": "0x0213ae00",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.pmf_FlowerFace",
+          "start": "0x0213aec0",
+          "end": "0x0213aee8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213aee8",
+          "start": "0x0213aee8",
+          "end": "0x0213af18",
+          "differingBytes": 0,
+          "firstDiff": null
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 130
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              60,
+              61
+            ],
+            "desired": [
+              5,
+              60,
+              61
+            ]
+          },
+          {
+            "section": ".data.pmf_Dealer",
+            "original": [
+              8,
+              10,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              36,
+              46,
+              48,
+              50
+            ],
+            "desired": [
+              46,
+              50,
+              28,
+              48,
+              14,
+              8,
+              16,
+              22,
+              36,
+              26,
+              24,
+              30,
+              10,
+              18,
+              20
+            ]
+          },
+          {
+            "section": ".data.sMascotWalkerPaths",
+            "original": [
+              62
+            ],
+            "desired": [
+              62
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213ace0",
+            "original": [
+              64
+            ],
+            "desired": [
+              64
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213ad04",
+            "original": [
+              65
+            ],
+            "desired": [
+              65
+            ]
+          },
+          {
+            "section": ".data.sDealerIdentityMtx",
+            "original": [
+              67
+            ],
+            "desired": [
+              67
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213ad58",
+            "original": [
+              68
+            ],
+            "desired": [
+              68
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213ad88",
+            "original": [
+              69
+            ],
+            "desired": [
+              69
+            ]
+          },
+          {
+            "section": ".data.pmf_Presenter",
+            "original": [
+              12,
+              34,
+              42,
+              44
+            ],
+            "desired": [
+              44,
+              34,
+              42,
+              12
+            ]
+          },
+          {
+            "section": ".data.pmf_PresenterWin",
+            "original": [
+              40
+            ],
+            "desired": [
+              40
+            ]
+          },
+          {
+            "section": ".data.pmf_PresenterMiss",
+            "original": [
+              32,
+              38
+            ],
+            "desired": [
+              38,
+              32
+            ]
+          },
+          {
+            "section": ".data.pmf_FlowerFace",
+            "original": [
+              6,
+              52,
+              54,
+              56,
+              58
+            ],
+            "desired": [
+              58,
+              56,
+              52,
+              54,
+              6
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213aee8",
+            "original": [
+              66
+            ],
+            "desired": [
+              66
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data.pmf_Dealer",
+              "original": [
+                8,
+                10,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28,
+                30,
+                36,
+                46,
+                48,
+                50
+              ],
+              "desired": [
+                46,
+                50,
+                28,
+                48,
+                14,
+                8,
+                16,
+                22,
+                36,
+                26,
+                24,
+                30,
+                10,
+                18,
+                20
+              ],
+              "slots": [
+                8,
+                10,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28,
+                30,
+                36,
+                46,
+                48,
+                50
+              ]
+            },
+            {
+              "section": ".data.pmf_Presenter",
+              "original": [
+                12,
+                34,
+                42,
+                44
+              ],
+              "desired": [
+                44,
+                34,
+                42,
+                12
+              ],
+              "slots": [
+                12,
+                34,
+                42,
+                44
+              ]
+            },
+            {
+              "section": ".data.pmf_PresenterMiss",
+              "original": [
+                32,
+                38
+              ],
+              "desired": [
+                38,
+                32
+              ],
+              "slots": [
+                32,
+                38
+              ]
+            },
+            {
+              "section": ".data.pmf_FlowerFace",
+              "original": [
+                6,
+                52,
+                54,
+                56,
+                58
+              ],
+              "desired": [
+                58,
+                56,
+                52,
+                54,
+                6
+              ],
+              "slots": [
+                6,
+                52,
+                54,
+                56,
+                58
+              ]
+            }
+          ],
+          "symbolIndices": 26,
+          "sectionLinks": 0,
+          "sectionInfos": 26,
+          "error": null
+        },
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
     }
   },
+  "relocations": [
+    {
+      "section": ".data.sMascotWalkerPaths",
+      "source": "0x0213acdc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ace0",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ace0"
+    },
+    {
+      "section": ".data.sMascotWalkerPaths",
+      "source": "0x0213acd4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ad04",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ad04"
+    },
+    {
+      "section": ".data.sMascotWalkerPaths",
+      "source": "0x0213accc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ad88",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ad88"
+    },
+    {
+      "section": ".data.sMascotWalkerPaths",
+      "source": "0x0213acc4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ad58",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ad58"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateDealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c11c0"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c1760"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c1760"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer12StateShuffleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c14bc"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12MascotWalker9StateWalkEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0364"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12MascotWalker10StatePauseEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0264"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12MascotWalker9StateWalkEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0364"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer8StateWinEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0b74"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12MascotWalker9StateWalkEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0364"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c1760"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213ac98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateLoseEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0ce8"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213aca0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateSwapEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0df0"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213aca8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer11StateRevealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0f9c"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213acb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer9StateDealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c11c0"
+    },
+    {
+      "section": ".data.pmf_Dealer",
+      "source": "0x0213acb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6Dealer11StateRevealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c0f9c"
+    },
+    {
+      "section": ".data.pmf_Presenter",
+      "source": "0x0213adb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c27c4"
+    },
+    {
+      "section": ".data.pmf_Presenter",
+      "source": "0x0213adc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter23StateSurprisedThenSmileEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c24e4"
+    },
+    {
+      "section": ".data.pmf_Presenter",
+      "source": "0x0213adc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c27c4"
+    },
+    {
+      "section": ".data.pmf_Presenter",
+      "source": "0x0213add0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter22StateSurprisedThenIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c22d8"
+    },
+    {
+      "section": ".data.pmf_PresenterWin",
+      "source": "0x0213ade0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter8StateWinEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c26f4"
+    },
+    {
+      "section": ".data.pmf_PresenterMiss",
+      "source": "0x0213adf0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter12StateMistakeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c263c"
+    },
+    {
+      "section": ".data.pmf_PresenterMiss",
+      "source": "0x0213adf8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9Presenter14StateLoseStartEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c23a8"
+    },
+    {
+      "section": ".data.pmf_FlowerFace",
+      "source": "0x0213aec0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10FlowerFace9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c3ad8"
+    },
+    {
+      "section": ".data.pmf_FlowerFace",
+      "source": "0x0213aec8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10FlowerFace9StatePickEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c395c"
+    },
+    {
+      "section": ".data.pmf_FlowerFace",
+      "source": "0x0213aed0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10FlowerFace9StateHateEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c38ac"
+    },
+    {
+      "section": ".data.pmf_FlowerFace",
+      "source": "0x0213aed8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10FlowerFace9StateLikeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c3904"
+    },
+    {
+      "section": ".data.pmf_FlowerFace",
+      "source": "0x0213aee0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10FlowerFace9StateIdleEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020c3ad8"
+    }
+  ],
   "notes": [
     "Text-only fold; data and bss stay in the ROM image. The unit is probably more than one original TU (by data use, three groups), but nothing in the ROM can cut it.",
-    "include/types.h gives Vector3 an empty inline destructor, so this TU emits _ZN7Vector3D1Ev; it is licensed as a deadstrip duplicate of the arm9 copy."
+    "include/types.h gives Vector3 an empty inline destructor, so this TU emits _ZN7Vector3D1Ev; it is licensed as a deadstrip duplicate of the arm9 copy.",
+    "Function-local static folded: FallingPetal_Spawn's spin axis is now `static Vector3 sAxis(0, 0x1000, 0);`, replacing the externs sFallingPetal_Spawn_UnitYGuard/DtorRec and sFallingPetalAxis and the handwritten guard block that called func_020731dc with _ZN7Vector3D1Ev. mwcc emits the guard test, stores and registration itself, byte- and relocation-identical; the TU becomes intact-object to own the three .bss objects.",
+    "2026-11-17 (#821): MascotWalker, Dealer, Presenter and FlowerFace hold their state as a real member pointer (StateFn mState, each class's own void (C::*)() type), and the 27 pmf_* records are declared as those types. The StateSlot / VolatileStateSlot views, the per-class state typedefs and the launders around them (volatile word reads, the u64 identity mask, the long long stateRecord pointer, the no-op ternary, the hand-expanded {fn, adj} comparisons) are gone: the setters assign, the dispatches call (this->*mState)(), and the IsIdle, IsIdleAtRest and IsBusy tests return their comparisons directly (the 0/1 flag shapes were not load-bearing either). The records stay extern: they sit in .data between the walker's paths, the dealer's matrices and the presenter's BTA records, whose types are not established. sAxis$691 / _ZGVsAxis$691 / @694 re-keyed to $687 / @690. tubuild verify 93/93 TEXT-VERIFIED (base 93/93); linkcheck SCRATCH-DATA-VERIFIED.",
+    "2026-11-17 (#821): the 27 pmf_* externs are gone. Each state assignment and IsIdle / IsIdleAtRest / IsBusy compare names &Class::State, and mwcc emits each use as its own 8-byte {fn, 0} .data literal (@NNN), so the same handler used in two functions is two records (the _2 / _3 names). The unit owns them through five named .data routes: .data.pmf_Dealer 0x0213ac48..0x0213acc0 (dealer and walker), .data.pmf_Presenter 0x0213adb8..0x0213add8, .data.pmf_PresenterWin 0x0213ade0..0x0213ade8, .data.pmf_PresenterMiss 0x0213adf0..0x0213ae00 and .data.pmf_FlowerFace 0x0213aec0..0x0213aee8. Each literal is renamed from its compiler number by object pairing (the consumer relocation in the ROM and the literal's own handler relocation agree) with a LOCAL->GLOBAL binding rewrite. The words between the routes stay ROM bytes: data_ov006_0213add8 / 0213ade8 are the \"m_eye_r\" / \"m_eye_l\" strings the .rodata BTA material records at 0x0212b908.. point at, and 0x0213ae00..0x0213aec0 are the eight presenter BTA headers that point into that same unclaimed .rodata. sAxis$687 / _ZGVsAxis$687 / @690 re-keyed to $696 / @699 (paired by section offset, size, type and name)."
   ],
   "compiler_only_output": [
     {
@@ -714,7 +1848,402 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so this TU re-emits it with vague linkage for the Vector3 temporary in func_ov006_020c3bf4. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by the enrolled `complete` source src/_ZN7Vector3D1Ev.cpp. This object's copy is the identical 4-byte `bx lr` body (1e ff 2f e1) with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
+      "reason": "include/types.h gives Vector3 an empty inline destructor, so this TU re-emits it with vague linkage for the Vector3 temporary in FlowerFace_Draw. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by the enrolled `complete` source src/_ZN7Vector3D1Ev.cpp. This object's copy is the identical 4-byte `bx lr` body (1e ff 2f e1) with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
+    },
+    {
+      "symbol": "_ZN12MascotWalkerC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line MascotWalker::MascotWalker(). The cartridge carries only C1 at 0x020c0a48 (size 0x60), and MascotWalker is only ever constructed as a complete member of Dealer, so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN12MascotWalkerD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line MascotWalker::~MascotWalker(). The cartridge carries only D1 at 0x020c09f8 (size 0x50), followed directly by C1 at 0x020c0a48, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN6DealerC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line Dealer::Dealer(). The cartridge carries only C1 at 0x020c1d80 (size 0x134), the scenes construct Dealer only as a complete member, so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN6DealerD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line Dealer::~Dealer(). The cartridge carries only D1 at 0x020c1c64 (size 0x11c), followed directly by C1 at 0x020c1d80, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN12FallingPetalC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line FallingPetal::FallingPetal(). The cartridge carries only C1 at 0x020c402c (size 0x1c), the last function of the unit, and FallingPetal is only ever constructed as an element of FlowerFace::mPetals (through __cxa_vec_ctor, which takes C1), so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN12FallingPetalD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line FallingPetal::~FallingPetal(). The cartridge carries only D1 at 0x020c3e54 (size 0x1c), followed directly by FlowerFace's D1 at 0x020c3e70, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN10FlowerFaceC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line FlowerFace::FlowerFace(). The cartridge carries only C1 at 0x020c3f54 (size 0xd8), followed directly by FallingPetal's C1 at 0x020c402c, and the flower scene constructs FlowerFace only as a complete member, so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN10FlowerFaceD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line FlowerFace::~FlowerFace(). The cartridge carries only D1 at 0x020c3e70 (size 0xe4), followed directly by C1 at 0x020c3f54, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN9PresenterC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line Presenter::Presenter(). The cartridge carries only C1 at 0x020c33dc (size 0x14c), followed directly by FallingPetal_UpdateMatrix at 0x020c3528, and the cup and sound scenes construct Presenter only as a complete member, so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN9PresenterD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line Presenter::~Presenter(). The cartridge carries only D1 at 0x020c3288 (size 0x154), followed directly by C1 at 0x020c33dc, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN6MascotC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line Mascot::Mascot(). The cartridge carries only C1 at 0x020c221c (size 0x40), followed directly by Camera_InitPresenterView at 0x020c225c, and the slot scene constructs Mascot only as a complete member, so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN6MascotD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line Mascot::~Mascot(). The cartridge carries only D1 at 0x020c21e4 (size 0x38), followed directly by C1 at 0x020c221c, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    }
+  ],
+  "undefined_symbol_aliases": [],
+  "symbol_binding_rewrites": [
+    {
+      "symbol": "_ZGVsAxis$543",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "function-local static guard; DSD requires a configured global symbol at 0x021402e0, and changing the ELF binding preserves storage, relocations and bytes"
+    },
+    {
+      "symbol": "@546",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local destructor-registration node; DSD requires a configured global symbol at 0x021402e4"
+    },
+    {
+      "symbol": "sAxis$543",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "function-local static Vector3; DSD requires a configured global symbol at 0x021402f0, and changing the ELF binding preserves its function-local lifetime, storage, relocations and bytes"
+    },
+    {
+      "symbol": "pmf_Dealer_StateDeal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateIdle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateIdle_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateShuffle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StateWalk",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StatePause",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StateWalk_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateWin",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_MascotWalker_StateWalk_3",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateIdle_3",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateLose",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateSwap",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateReveal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateDeal_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Dealer_StateReveal_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateIdle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateSurprisedThenSmile",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateIdle_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateSurprisedThenIdle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateWin",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateMistake",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_Presenter_StateLoseStart",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateIdle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StatePick",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateHate",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateLike",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_FlowerFace_StateIdle_2",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "sAxis$590",
+      "to": "sAxis$543",
+      "evidence": "compiler-local numbering; including dScMgBase_c.h (for gMgScene's real type, replacing the TU-local vtable-slot view V) advances this TU's per-TU uniquifier by 115; same section, size and FallingPetal_Spawn relocation, licensed under the existing pin. Re-keyed from sAxis$658 to sAxis$657 when two namespace-local anonymous POD vector typedefs were retired for VecFx32 (#4570). Re-keyed from sAxis$657 to sAxis$649 (same symtab index 194, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from sAxis$649 to sAxis$657 when the camera and petal code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from sAxis$657 to sAxis$653 when FlowerFace_Update's hand-decoded member-pointer call became a real ->* call, MascotWalker_Update's padded offset view gave way to MascotWalker and its walk-path byte offsets to a WalkPath view, and unused local typedefs were dropped (#821 batch 52); paired by symtab index 194, whose section, offset, size, type and binding agree with the base object. Re-keyed from sAxis$653 to sAxis$656 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from sAxis$653 to sAxis$648 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from sAxis$653 to sAxis$621 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from sAxis$619 to sAxis$622 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from sAxis$622 to sAxis$635 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed onto the batch-4 cleanup after the merge with main: the per-function namespaces are gone, the state records are typed, the record parameters are retyped, and the TU takes NitroSDK G3_LightVector/G3_LightColor and math/CalcLib.h + math/MtxStack.h (measured from the compiled object). Re-keyed from sAxis$701 / _ZGVsAxis$701 / @704 to sAxis$629 / _ZGVsAxis$629 / @632 when the six record classes stopped being free functions and became real methods: the method declarations in the class headers move this TU's file-local type numbering. Re-keyed from sAxis$629 to sAxis$666 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sAxis$666 to sAxis$678 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sAxis$678 to sAxis$691 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sAxis$691 to sAxis$687 when the four records' mState became real member pointers, the StateSlot/VolatileStateSlot views and the launders around them were retired, and the three IsIdle tests returned their comparison directly (paired by consumer relocation). Re-keyed from sAxis$687 to sAxis$696 when the 27 state constants became &Class::State member-pointer literals of this unit (measured from the compiled object). Re-keyed to sAxis$698 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from sAxis$698 to sAxis$590 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "_ZGVsAxis$590",
+      "to": "_ZGVsAxis$543",
+      "evidence": "compiler-local numbering; including dScMgBase_c.h (for gMgScene's real type, replacing the TU-local vtable-slot view V) advances this TU's per-TU uniquifier by 115; same section, size and FallingPetal_Spawn relocation, licensed under the existing pin. Re-keyed from _ZGVsAxis$658 to _ZGVsAxis$657 when two namespace-local anonymous POD vector typedefs were retired for VecFx32 (#4570). Re-keyed from _ZGVsAxis$657 to _ZGVsAxis$649 (same symtab index 192, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from _ZGVsAxis$649 to _ZGVsAxis$657 when the camera and petal code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from _ZGVsAxis$657 to _ZGVsAxis$653 when FlowerFace_Update's hand-decoded member-pointer call became a real ->* call, MascotWalker_Update's padded offset view gave way to MascotWalker and its walk-path byte offsets to a WalkPath view, and unused local typedefs were dropped (#821 batch 52); paired by symtab index 192, whose section, offset, size, type and binding agree with the base object. Re-keyed from _ZGVsAxis$653 to _ZGVsAxis$656 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from _ZGVsAxis$653 to _ZGVsAxis$648 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from _ZGVsAxis$653 to _ZGVsAxis$621 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from _ZGVsAxis$619 to _ZGVsAxis$622 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from _ZGVsAxis$622 to _ZGVsAxis$635 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed onto the batch-4 cleanup after the merge with main: the per-function namespaces are gone, the state records are typed, the record parameters are retyped, and the TU takes NitroSDK G3_LightVector/G3_LightColor and math/CalcLib.h + math/MtxStack.h (measured from the compiled object). Re-keyed from sAxis$701 / _ZGVsAxis$701 / @704 to sAxis$629 / _ZGVsAxis$629 / @632 when the six record classes stopped being free functions and became real methods: the method declarations in the class headers move this TU's file-local type numbering. Re-keyed from _ZGVsAxis$629 to _ZGVsAxis$666 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsAxis$666 to _ZGVsAxis$678 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsAxis$678 to _ZGVsAxis$691 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsAxis$691 to _ZGVsAxis$687 when the four records' mState became real member pointers, the StateSlot/VolatileStateSlot views and the launders around them were retired, and the three IsIdle tests returned their comparison directly (paired by consumer relocation). Re-keyed from _ZGVsAxis$687 to _ZGVsAxis$696 when the 27 state constants became &Class::State member-pointer literals of this unit (measured from the compiled object). Re-keyed to _ZGVsAxis$698 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from _ZGVsAxis$698 to _ZGVsAxis$590 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@593",
+      "to": "@546",
+      "evidence": "compiler-local numbering; including dScMgBase_c.h (for gMgScene's real type, replacing the TU-local vtable-slot view V) advances this TU's per-TU uniquifier by 115; same section, size and FallingPetal_Spawn relocation, licensed under the existing pin. Re-keyed from @661 to @660 when two namespace-local anonymous POD vector typedefs were retired for VecFx32 (#4570). Re-keyed from @660 to @652 (same symtab index 193, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @652 to @660 when the camera and petal code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @660 to @656 when FlowerFace_Update's hand-decoded member-pointer call became a real ->* call, MascotWalker_Update's padded offset view gave way to MascotWalker and its walk-path byte offsets to a WalkPath view, and unused local typedefs were dropped (#821 batch 52); paired by symtab index 193, whose section, offset, size, type and binding agree with the base object. Re-keyed from @656 to @659 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @656 to @651 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @656 to @624 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @622 to @625 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @625 to @638 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed onto the batch-4 cleanup after the merge with main: the per-function namespaces are gone, the state records are typed, the record parameters are retyped, and the TU takes NitroSDK G3_LightVector/G3_LightColor and math/CalcLib.h + math/MtxStack.h (measured from the compiled object). Re-keyed from sAxis$701 / _ZGVsAxis$701 / @704 to sAxis$629 / _ZGVsAxis$629 / @632 when the six record classes stopped being free functions and became real methods: the method declarations in the class headers move this TU's file-local type numbering. Re-keyed from @632 to @669 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @669 to @681 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @681 to @694 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @694 to @690 when the four records' mState became real member pointers, the StateSlot/VolatileStateSlot views and the launders around them were retired, and the three IsIdle tests returned their comparison directly (paired by consumer relocation). Re-keyed from @690 to @699 when the 27 state constants became &Class::State member-pointer literals of this unit (measured from the compiled object). Re-keyed to @701 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @701 to @593 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1031",
+      "to": "pmf_Dealer_StateDeal",
+      "evidence": "Compiler PMF literal: Dealer::StartDeal uses &Dealer::StateDeal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::StartDeal+0x98 loads 0x0213ac48 in the ROM) and by its own relocation target (Dealer::StateDeal at 0x020c11c0). Re-keyed from @1139 to @1137 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1139 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1139 to @1031 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@958",
+      "to": "pmf_Dealer_StateIdle",
+      "evidence": "Compiler PMF literal: Dealer::PlayIdle uses &Dealer::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::PlayIdle+0x9c loads 0x0213ac50 in the ROM) and by its own relocation target (Dealer::StateIdle at 0x020c1760). Re-keyed from @1066 to @1064 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1066 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1066 to @958 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@967",
+      "to": "pmf_Dealer_StateIdle_2",
+      "evidence": "Compiler PMF literal: Dealer::IsIdle uses &Dealer::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::IsIdle+0x44 loads 0x0213ac58 in the ROM) and by its own relocation target (Dealer::StateIdle at 0x020c1760). Re-keyed from @1075 to @1073 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1075 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1075 to @967 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@998",
+      "to": "pmf_Dealer_StateShuffle",
+      "evidence": "Compiler PMF literal: Dealer::StartShuffle uses &Dealer::StateShuffle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::StartShuffle+0xac loads 0x0213ac60 in the ROM) and by its own relocation target (Dealer::StateShuffle at 0x020c14bc). Re-keyed from @1106 to @1104 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1106 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1106 to @998 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1263",
+      "to": "pmf_MascotWalker_StateWalk",
+      "evidence": "Compiler PMF literal: MascotWalker::StartNextPath uses &MascotWalker::StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (MascotWalker::StartNextPath+0x15c loads 0x0213ac68 in the ROM) and by its own relocation target (MascotWalker::StateWalk at 0x020c0364). Re-keyed from @1373 to @1371 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1373 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1373 to @1371 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1371 to @1263 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1297",
+      "to": "pmf_MascotWalker_StatePause",
+      "evidence": "Compiler PMF literal: MascotWalker::StartPause uses &MascotWalker::StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (MascotWalker::StartPause+0x5c loads 0x0213ac70 in the ROM) and by its own relocation target (MascotWalker::StatePause at 0x020c0264). Re-keyed from @1407 to @1405 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1407 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1407 to @1405 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1405 to @1297 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1225",
+      "to": "pmf_MascotWalker_StateWalk_2",
+      "evidence": "Compiler PMF literal: MascotWalker::Update uses &MascotWalker::StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (MascotWalker::Update+0x140 loads 0x0213ac78 in the ROM) and by its own relocation target (MascotWalker::StateWalk at 0x020c0364). Re-keyed from @1335 to @1333 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1335 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1335 to @1333 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1333 to @1225 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1169",
+      "to": "pmf_Dealer_StateWin",
+      "evidence": "Compiler PMF literal: Dealer::PlayWin uses &Dealer::StateWin, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::PlayWin+0x64 loads 0x0213ac80 in the ROM) and by its own relocation target (Dealer::StateWin at 0x020c0b74). Re-keyed from @1279 to @1277 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1279 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1279 to @1277 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1277 to @1169 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1305",
+      "to": "pmf_MascotWalker_StateWalk_3",
+      "evidence": "Compiler PMF literal: MascotWalker::StatePause uses &MascotWalker::StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (MascotWalker::StatePause+0x9c loads 0x0213ac88 in the ROM) and by its own relocation target (MascotWalker::StateWalk at 0x020c0364). Re-keyed from @1415 to @1413 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1415 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1415 to @1413 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1413 to @1305 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@978",
+      "to": "pmf_Dealer_StateIdle_3",
+      "evidence": "Compiler PMF literal: Dealer::IsIdleAtRest uses &Dealer::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::IsIdleAtRest+0x60 loads 0x0213ac90 in the ROM) and by its own relocation target (Dealer::StateIdle at 0x020c1760). Re-keyed from @1086 to @1084 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1086 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1086 to @978 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1155",
+      "to": "pmf_Dealer_StateLose",
+      "evidence": "Compiler PMF literal: Dealer::PlayLose uses &Dealer::StateLose, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::PlayLose+0x84 loads 0x0213ac98 in the ROM) and by its own relocation target (Dealer::StateLose at 0x020c0ce8). Re-keyed from @1265 to @1263 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1265 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1265 to @1263 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1263 to @1155 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1135",
+      "to": "pmf_Dealer_StateSwap",
+      "evidence": "Compiler PMF literal: Dealer::StartSwap uses &Dealer::StateSwap, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::StartSwap+0x6c loads 0x0213aca0 in the ROM) and by its own relocation target (Dealer::StateSwap at 0x020c0df0). Re-keyed from @1245 to @1243 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1245 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1245 to @1243 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1243 to @1135 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1115",
+      "to": "pmf_Dealer_StateReveal",
+      "evidence": "Compiler PMF literal: Dealer::IsBusy uses &Dealer::StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::IsBusy+0x8c loads 0x0213aca8 in the ROM) and by its own relocation target (Dealer::StateReveal at 0x020c0f9c). Re-keyed from @1225 to @1223 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1225 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1225 to @1223 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1223 to @1115 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1112",
+      "to": "pmf_Dealer_StateDeal_2",
+      "evidence": "Compiler PMF literal: Dealer::IsBusy uses &Dealer::StateDeal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::IsBusy+0x88 loads 0x0213acb0 in the ROM) and by its own relocation target (Dealer::StateDeal at 0x020c11c0). Re-keyed from @1222 to @1220 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1222 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1222 to @1220 after #821 r94 (Dealer::StateReveal's goto other became an if around the deal-animation branch) (measured from the compiled object). Re-keyed from @1220 to @1112 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1078",
+      "to": "pmf_Dealer_StateReveal_2",
+      "evidence": "Compiler PMF literal: Dealer::StartReveal uses &Dealer::StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Dealer::StartReveal+0x58 loads 0x0213acb8 in the ROM) and by its own relocation target (Dealer::StateReveal at 0x020c0f9c). Re-keyed from @1186 to @1184 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @1186 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1186 to @1078 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@710",
+      "to": "pmf_Presenter_StateIdle",
+      "evidence": "Compiler PMF literal: Presenter::IsIdle uses &Presenter::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::IsIdle+0x44 loads 0x0213adb8 in the ROM) and by its own relocation target (Presenter::StateIdle at 0x020c27c4). Re-keyed from @818 to @816 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @818 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @818 to @710 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@782",
+      "to": "pmf_Presenter_StateSurprisedThenSmile",
+      "evidence": "Compiler PMF literal: Presenter::PlayCheer uses &Presenter::StateSurprisedThenSmile, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::PlayCheer+0xa4 loads 0x0213adc0 in the ROM) and by its own relocation target (Presenter::StateSurprisedThenSmile at 0x020c24e4). Re-keyed from @890 to @888 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @890 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @890 to @782 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@740",
+      "to": "pmf_Presenter_StateIdle_2",
+      "evidence": "Compiler PMF literal: Presenter::PlayIdle uses &Presenter::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::PlayIdle+0xd8 loads 0x0213adc8 in the ROM) and by its own relocation target (Presenter::StateIdle at 0x020c27c4). Re-keyed from @848 to @846 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @848 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @848 to @740 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@816",
+      "to": "pmf_Presenter_StateSurprisedThenIdle",
+      "evidence": "Compiler PMF literal: Presenter::PlayCheerLoop uses &Presenter::StateSurprisedThenIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::PlayCheerLoop+0xa4 loads 0x0213add0 in the ROM) and by its own relocation target (Presenter::StateSurprisedThenIdle at 0x020c22d8). Re-keyed from @924 to @922 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @924 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @924 to @816 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@754",
+      "to": "pmf_Presenter_StateWin",
+      "evidence": "Compiler PMF literal: Presenter::PlayMatch uses &Presenter::StateWin, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::PlayMatch+0xa4 loads 0x0213ade0 in the ROM) and by its own relocation target (Presenter::StateWin at 0x020c26f4). Re-keyed from @862 to @860 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @862 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @862 to @754 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@767",
+      "to": "pmf_Presenter_StateMistake",
+      "evidence": "Compiler PMF literal: Presenter::PlayMiss uses &Presenter::StateMistake, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::PlayMiss+0x8c loads 0x0213adf0 in the ROM) and by its own relocation target (Presenter::StateMistake at 0x020c263c). Re-keyed from @875 to @873 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @875 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @875 to @767 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@800",
+      "to": "pmf_Presenter_StateLoseStart",
+      "evidence": "Compiler PMF literal: Presenter::PlayLose uses &Presenter::StateLoseStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (Presenter::PlayLose+0xa0 loads 0x0213adf8 in the ROM) and by its own relocation target (Presenter::StateLoseStart at 0x020c23a8). Re-keyed from @908 to @906 after the r72 QuaternionBlock to Quaternion retype (measured from the compiled object). Re-keyed to @908 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @908 to @800 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@532",
+      "to": "pmf_FlowerFace_StateIdle",
+      "evidence": "Compiler PMF literal: FlowerFace::PlayIdle uses &FlowerFace::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (FlowerFace::PlayIdle+0x4c loads 0x0213aec0 in the ROM) and by its own relocation target (FlowerFace::StateIdle at 0x020c3ad8). Re-keyed to @640 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @640 to @532 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@552",
+      "to": "pmf_FlowerFace_StatePick",
+      "evidence": "Compiler PMF literal: FlowerFace::PlayPetalPulled uses &FlowerFace::StatePick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (FlowerFace::PlayPetalPulled+0x144 loads 0x0213aec8 in the ROM) and by its own relocation target (FlowerFace::StatePick at 0x020c395c). Re-keyed to @660 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @660 to @552 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@574",
+      "to": "pmf_FlowerFace_StateHate",
+      "evidence": "Compiler PMF literal: FlowerFace::PlayHate uses &FlowerFace::StateHate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (FlowerFace::PlayHate+0x50 loads 0x0213aed0 in the ROM) and by its own relocation target (FlowerFace::StateHate at 0x020c38ac). Re-keyed to @682 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @682 to @574 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@564",
+      "to": "pmf_FlowerFace_StateLike",
+      "evidence": "Compiler PMF literal: FlowerFace::PlayLike uses &FlowerFace::StateLike, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (FlowerFace::PlayLike+0x50 loads 0x0213aed8 in the ROM) and by its own relocation target (FlowerFace::StateLike at 0x020c3904). Re-keyed to @672 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @672 to @564 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@516",
+      "to": "pmf_FlowerFace_StateIdle_2",
+      "evidence": "Compiler PMF literal: FlowerFace::IsIdle uses &FlowerFace::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (FlowerFace::IsIdle+0x44 loads 0x0213aee0 in the ROM) and by its own relocation target (FlowerFace::StateIdle at 0x020c3ad8). Re-keyed to @624 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @624 to @516 when the minigame file handles became the shared ModelFile/AnimFile/TexSeqFile classes and their nine inline wrapper constructor/destructor definitions were retired (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

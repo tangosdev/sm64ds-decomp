@@ -1,23 +1,22 @@
+/* Rebuild the four per-player touch records described in PlayerInput.h from
+ * the sample func_0203dabc returns for each player: held, edge (old held ^ new
+ * held), x and y, each truncated to a byte. */
 #include "types.h"
 #include "PlayerInput.h"
-struct R {
-    u16 field_0;   /* 0x0 */
-    u16 field_2;   /* 0x2 */
-    u16 field_4;   /* 0x4 */
-};
+#include "nitro/spi/tp.h"
 
-extern struct R *func_0203dabc(int idx);
+extern TPData *func_0203dabc(int idx);
 
 void func_0203bb60(void)
 {
-    u8 *p = gTouchHeld;
+    TouchInfo *p = gTouchInfo;
     int i;
     for (i = 0; i < 4; i++) {
-        struct R *r = func_0203dabc(i);
-        p[1] = (u8)(r->field_4 ^ p[0]);
-        p[0] = (u8)r->field_4;
-        p[2] = (u8)r->field_0;
-        p[3] = (u8)r->field_2;
-        p += 4;
+        TPData *s = func_0203dabc(i);
+        p->edge = (u8)(s->touch ^ p->held);
+        p->held = (u8)s->touch;
+        p->x = (u8)s->x;
+        p->y = (u8)s->y;
+        p++;
     }
 }

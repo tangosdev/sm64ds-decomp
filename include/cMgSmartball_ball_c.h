@@ -26,32 +26,38 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     virtual void SaveSnapshot();   /* slot 0 */
     virtual void Update();         /* slot 1 */
     virtual void RestoreInitial(); /* slot 2 */
+    cMgSmartball_ball_c(dScMgSmartball_c *manager, int index, Vector2 pos);
+    ~cMgSmartball_ball_c() {}
 
     /* Recovered helpers. The state/query set gates the physics step: HasHit
-       reads the base's unk_031 (the ball collided this frame), IsOut the
+       reads anyHit (0xcc -- UpdatePhysics raises it when a
+       probe on the ball's rim hits a wall, exit or obstacle this frame;
+       dScMgSmartball_c::ResolveBallPair
+       zeroes such a ball's velocity instead of exchanging it), IsOut the
        off-field flag, IsFinished the settled/dead end state, ArmExpire the
-       expiry countdown Freeze arms, PutInPlay the respawn, Burst the score
-       pop. The Hit* sweep set walks one manager table each and returns the
-       first solid contact. */
-    void PlayHitSound(int a1, int *vel);
-    void Freeze();                 /* stop velocity, arm unk_038 expiry */
-    int  HasHit();                 /* unk_031 */
+       mExpireTimer countdown, Freeze the pin at mFrozenPos, PutInPlay the
+       respawn, Burst the score pop. The Hit* sweep set walks one manager
+       table each and returns the first solid contact. */
+    void PlayHitSound(int a1, Vector2 *vel);
+    void Freeze();                 /* pin at mFrozenPos, raise mIsFrozen and state3b */
+    int HasHit();                  /* anyHit */
     int  IsOut();                  /* off-field flag */
     int  ArmExpire(int val);       /* expiry timer hits val */
     int  IsFinished();             /* end state reached */
     void Burst();                  /* score pop on the manager */
     void PutInPlay();              /* respawn this ball */
-    int  HitWing(int *src);
-    int  HitSwitches(int *arg);
-    int  HitPakkuns(int *arg);
-    int  HitDokans(int *arg);
-    int  HitPropellers(int *pos);
-    int  HitKinokos(int *pos);
-    int  CheckExits(int *pos);     /* dokan/ana drop-out test */
-    int  AtSpring(int *pos);
-    int  OnSlope(int *pos);        /* board incline under this ball */
-    int  NeedsRespawn(int *pos);   /* fell off the table */
+    int HitWing(Vector2 *src);
+    int HitSwitches(Vector2 *arg);
+    int HitPakkuns(Vector2 *arg);
+    int HitDokans(Vector2 *arg);
+    int HitPropellers(Vector2 *pos);
+    int HitKinokos(Vector2 *pos);
+    int CheckExits(Vector2 *pos); /* dokan/ana drop-out test */
+    int AtSpring(Vector2 *pos);
+    int OnSlope(Vector2 *pos);      /* board incline under this ball */
+    int NeedsRespawn(Vector2 *pos); /* fell off the table */
     void QueueBehind();
+    void UpdatePhysics();
     void DrawMarker();
 
     s32 mZoneCooldown;   /* 0x034 -- countdown; SaveSnapshot decrements it while
@@ -68,10 +74,11 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     u8  unk_039;      /* 0x039 -- cleared alongside mUpperWallSolid and by
                           RestoreInitial; NOTHING IN THE TREE READS IT. No
                           evidence, so no name. */
-    u8  state3a;      /* 0x03a -- name from func_ov006_02112ad8.c's own
-                          Obj cast of this same class; gates most of that
-                          function's per-frame collision work */
-    u8  state3b;      /* 0x03b -- ditto; set once mZoneDwell maxes out */
+    u8 state3a;       /* 0x03a -- name carried over from the Obj view that
+                          UpdatePhysics used to cast this class
+                          to; gates most of that function's per-frame
+                          collision work */
+    u8 state3b;       /* 0x03b -- ditto; set once mZoneDwell maxes out, and by Freeze */
     s32 mZoneDwell;      /* 0x03c -- frames spent inside the box x [0x8000,
                              0xd8000) z [0x74000,0x7c000); counts up, sets
                              state3b past 0x1e, saturates at 0x12c, and resets
@@ -82,9 +89,12 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
                              base's mIsActive -- after which every SaveSnapshot
                              and Update returns immediately. */
 
-    /* hitX/hitZ per func_ov006_02112ad8, but nothing in this class reads
-       them -- unmodelled, not unread. */
-    u8  pad_044[0x8]; /* 0x044-0x04b */
+    /* Where the ball was swallowed: UpdatePhysics (whose old Obj
+       view called them hitX/hitZ) copies the position of the ana it falls into,
+       right before that ana's Swallow(). While state3a is 1, NeedsRespawn
+       measures the ball's distance from this point. */
+    s32 mSwallowX; /* 0x044 */
+    s32 mSwallowZ; /* 0x048 */
 
     u8  hit[0x20];      /* 0x04c */
     u8  hitA[0x20];     /* 0x06c */
@@ -110,13 +120,12 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     u8  mIsWaiting;      /* 0x100 -- 1 while this ball is still queued behind the
                              one in play. RestoreInitial sets it; SaveSnapshot
                              clears it once the base's mIndex (this ball's own
-                             slot index) equals the manager's current index at
-                             mgr+0x4664 and mInPlay is up. While set,
+                             slot index) equals the manager's mServeIndex and mInPlay is up. While set,
                              SaveSnapshot runs QueueBehind, which lines
                              the ball up behind its predecessor in the
-                             manager's 13-entry table at mgr+0x4688; once clear
+                             manager's 13-entry mpBalls table; once clear
                              it runs the live physics path
-                             func_ov006_02112ad8 instead. */
+                             UpdatePhysics instead. */
     u8  pad_101[0x3]; /* 0x101-0x103 -- alignment */
     s32 mQueueGap;       /* 0x104 -- (this ball's slot index - the manager's
                              current index) * 0xf, written twice by
@@ -134,11 +143,10 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
                              Raised by Freeze (which also sets
                              state3b); only RestoreInitial ever clears it. */
     u8  pad_111[0x3]; /* 0x111-0x113 -- alignment */
-    s32 mLastPos0;       /* 0x114 -- the last position at which the ball counted
-                             as moving. SaveSnapshot refreshes the pair from
+    Vector2 mLastPos; /* 0x114 -- the last position at which the ball counted
+                             as moving. SaveSnapshot refreshes it from
                              mCurrent whenever the ball is in bounds and has
                              travelled 0x8000 or more from it. */
-    s32 mLastPos1;       /* 0x118 -- the z half. */
     s32 mStuckFrames;    /* 0x11c -- frames since that refresh: incremented when
                              the ball is out of bounds or has not moved 0x8000,
                              reset to 0 on a refresh, zeroed by RestoreInitial.
@@ -174,9 +182,6 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     u8  pad_12a[0x2]; /* 0x12a-0x12b -- alignment */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char cMgSmartball_ball_c_size_must_be_0x12c[sizeof(cMgSmartball_ball_c) == 0x12c ? 1 : -1];
-#endif
 
 #endif

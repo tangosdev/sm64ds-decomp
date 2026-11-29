@@ -46,36 +46,16 @@
    "ref": "src/_ZN8PlatformD0Ev.cpp"
   },
   {
-   "file": "notes/agents/handoffs/draft-verdict-repair-0918.md",
-   "ref": "src/_ZN11dScMgJump_c13OnYoshiTryEatEi.cpp"
+   "file": "notes/agents/handoffs/brq-sinit1015.md",
+   "ref": "tools/tiers_ratchet.py"
   },
   {
-   "file": "notes/agents/handoffs/five-cpp-cleanups-0919.md",
-   "ref": "tools/check_src_tu_compiles.py"
+   "file": "notes/agents/handoffs/daYurei_Mucho_c-ov065.md",
+   "ref": "tools/tiers_ratchet.py"
   },
   {
-   "file": "notes/agents/handoffs/fold-arm9-actor-1010.md",
-   "ref": "src_tu/actors/Actor.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/fold-arm9-clpsblockref-1020.md",
-   "ref": "src/engine/collision/CLPS_BlockRef.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/fold-arm9-dbgpc-1020.md",
-   "ref": "src/engine/collision/dBgPc.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/fold-ov006-curling2-1005.md",
-   "ref": "config/tu_manifest.d/ov006/dScMgCurling2_c_upper.json"
-  },
-  {
-   "file": "notes/agents/handoffs/fold-ov006-curling2-1005.md",
-   "ref": "src/actors/dScMgCurling2_c_upper.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/fold-ov009-sbird-1008.md",
-   "ref": "src/unnamed/ov009/func_ov009_0211145c.c"
+   "file": "notes/agents/handoffs/issue-2410-daMky_c.md",
+   "ref": "config/converted-baseline.json"
   },
   {
    "file": "notes/agents/handoffs/issue-2410-humanizer-2.md",
@@ -83,7 +63,7 @@
   },
   {
    "file": "notes/agents/handoffs/issue-2411-humanizer-2.md",
-   "ref": "src/_ZN5Crate13OnTurnIntoEggER6Player.cpp"
+   "ref": "src/_ZN5Crate13OnTurnIntoEggER7daPly_c.cpp"
   },
   {
    "file": "notes/agents/handoffs/issue-2411-humanizer-2.md",
@@ -99,375 +79,31 @@
   },
   {
    "file": "notes/agents/handoffs/issue-2411.md",
+   "ref": "config/converted-backslide-exceptions.jsonl"
+  },
+  {
+   "file": "notes/agents/handoffs/issue-2411.md",
+   "ref": "config/converted-baseline.json"
+  },
+  {
+   "file": "notes/agents/handoffs/issue-2411.md",
    "ref": "tools/check_src_tu.py"
+  },
+  {
+   "file": "notes/agents/handoffs/issue-2411.md",
+   "ref": "tools/tiers_ratchet.py"
   },
   {
    "file": "notes/agents/handoffs/issue-2412-humanizer-2.md",
    "ref": "src/func_ov006_020cb030.cpp"
   },
   {
-   "file": "notes/agents/handoffs/issue-2413.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-cpp-rename-0926.md",
-   "ref": "src/d_s_mg_curling2.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-cpp-rename-0926.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_c13InitResourcesEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_c13OnYoshiTryEatEi.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_c16CleanupResourcesEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_c6RenderEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_c8BehaviorEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_c9Virtual50Ev.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_cD0Ev.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "src/_ZN12dScMg3DEsp_cD1Ev.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-3desp-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/d_s_mg_bomroom.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/d_s_mg_curling.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/d_s_mg_curling2.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/d_s_mg_pachinko.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/d_s_mg_panel.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/d_s_mg_teresa.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "src/minigames/d_s_mg_slot1.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-factories-0926.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-s3dbase-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/_ZN16dScMgPachinko2_c13InitResourcesEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/_ZN16dScMgPachinko2_c13OnYoshiTryEatEi.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/_ZN16dScMgPachinko2_c6RenderEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/_ZN16dScMgPachinko2_c8BehaviorEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/_ZN16dScMgPachinko2_cD0Ev.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/_ZN16dScMgPachinko2_cD1Ev.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "src/d_s_mg_pachinko2.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-p1-tamaire-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-tool-ztv-single-0925.md",
-   "ref": "src/d_s_mg_pachinko2.c"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-tool-ztv-single-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/mg-tu-tamaire-0926.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/minigame-esp-state-readable-0922.md",
-   "ref": "src/func_ov006_020e7f5c.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/pr-2708-source-review-fixes.md",
-   "ref": "src/func_0201267c.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/pr2231-rescue-ov002-batch1.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/pr2231-rescue-ov022-ov013-batch2.md",
-   "ref": "src_tu/actors/daObj_volcanoCannon_c.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/pr2231-rescue-ov022-ov013-batch2.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/pr2868-source-repair-0920.md",
-   "ref": "include/BookShot.h"
-  },
-  {
-   "file": "notes/agents/handoffs/prod-dossunbar-0907-daObjBk_Dossunbar_c.md",
-   "ref": "tools/check_src_tu_compiles.py"
+   "file": "notes/agents/handoffs/pr-2445-source-review-fixes.md",
+   "ref": "src/_ZN8dActor_cC2Ev.cpp"
   },
   {
    "file": "notes/agents/handoffs/prod-snmbdy-0907.md",
-   "ref": "src/game/actors/d_a_bg_snwmn.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov021-newslift-0923.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov025-dpbrock-0924.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov055-luigi-0923.md",
-   "ref": "src/d_a_luigi.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov055-luigi-0923.md",
-   "ref": "src/unnamed/ov055/__sinit_ov055_021118d4.c"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov071-casket-0924.md",
-   "ref": "src/unnamed/ov071/__sinit_ov071_02122a64.c"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov071-casket-0924.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov095-udlift-0923.md",
-   "ref": "src/d_a_udlift_rc_rift02.c"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov095-udlift-0923.md",
-   "ref": "src/d_a_udlift_udlift.c"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov095-udlift-0923.md",
-   "ref": "src/d_a_udlift_udlift_teresa.c"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov095-udlift-0923.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/promote-ov098-wbm-0924.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov021-newslift-0925.md",
-   "ref": "src/func_020393c4.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov021-newslift-0925.md",
-   "ref": "src/func_020393d4.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov021-newslift-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov025-dpbrock-0925.md",
-   "ref": "src/func_020393d4.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov025-dpbrock-0925.md",
-   "ref": "src/unnamed/ov025/__sinit_ov025_02112a44.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov025-dpbrock-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov034-hanachan-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov055-luigi-0925.md",
-   "ref": "src/d_a_luigi.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov055-luigi-0925.md",
-   "ref": "src/unnamed/ov055/__sinit_ov055_021118d4.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov055-luigi-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov065-basabasa-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov071-casket-0925.md",
-   "ref": "src/func_020393d4.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov071-casket-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov071-eykn-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov084-fpkn-0925b.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov084-pkn-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov089-objkey-0925.md",
-   "ref": "src/func_02012694.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov089-objkey-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov092-onms-0925b.md",
-   "ref": "src/_ZN8dActor_c10EarthquakeERK7Vector35Fix12IiE.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov092-onms-0925b.md",
-   "ref": "src/dBgCh_Actr_UpdateContinuous_Veneer.c"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov092-onms-0925b.md",
-   "ref": "src/d_a_onms.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov092-onms-0925b.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov095-udlift-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/readable-ov098-wbm-0925.md",
-   "ref": "tools/check_src_tu_compiles.py"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/_Z14ApproachLinearRsss.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/_ZN8BookShot13InitResourcesEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/_ZN8BookShot8BehaviorEv.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/func_ov020_02111418.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/func_ov020_02111b28.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/func_ov020_02111ee0.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/func_ov020_02111fc4.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/func_ov020_02112110.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-bookshot-0920.md",
-   "ref": "src/func_ov020_0211216c.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-kinopio-0920.md",
-   "ref": "src/_Z14ApproachLinearRsss.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/shadowback-spiny-0920.md",
-   "ref": "src/_Z14ApproachLinearRsss.cpp"
-  },
-  {
-   "file": "notes/agents/handoffs/src-tu-inventory-test-repair-0926.md",
-   "ref": "tools/check_src_tu.py"
-  },
-  {
-   "file": "notes/agents/handoffs/src-tu-inventory-test-repair-0926.md",
-   "ref": "tools/test_check_src_tu.py"
-  },
-  {
-   "file": "notes/agents/handoffs/tu-ov063-trs-0927.md",
-   "ref": "src/unnamed/ov063"
-  },
-  {
-   "file": "notes/agents/handoffs/tu-ov063-trs-0927.md",
-   "ref": "tools/check_src_tu.py"
-  },
-  {
-   "file": "notes/agents/handoffs/tu-ov063-trs-0927.md",
-   "ref": "tools/check_src_tu_compiles.py"
+   "ref": "config/converted-baseline.json"
   },
   {
    "file": "notes/agents/references/builder-v1.md",
@@ -480,6 +116,34 @@
   {
    "file": "notes/archive/func_02059d8c-asm-origin.md",
    "ref": "src/dst"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "docs/_private/CodeWarrior/mwccarm.help.txt"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "include/math/Fix12.h"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/MTX_Copy33To44_.c"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/MTX_Inverse43.cpp"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/MTX_RotY33_.c"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/dst"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "tools/wallcrack.py"
   },
   {
    "file": "notes/archive/n64-decomp-cross-reference.md",
@@ -496,10 +160,6 @@
   {
    "file": "notes/archive/n64-decomp-cross-reference.md",
    "ref": "src/d_a_book_killer_book.c"
-  },
-  {
-   "file": "notes/archive/n64-decomp-cross-reference.md",
-   "ref": "src/func_02037e38.c"
   },
   {
    "file": "notes/archive/n64-decomp-cross-reference.md",
@@ -527,6 +187,10 @@
   },
   {
    "file": "notes/archive/plan-scalar-markers.md",
+   "ref": "include/G2x.h"
+  },
+  {
+   "file": "notes/archive/plan-scalar-markers.md",
    "ref": "src/_ZN20SwitchActivatedPlank8BehaviorEv.cpp"
   },
   {
@@ -551,11 +215,11 @@
   },
   {
    "file": "notes/bgobject-provenance.md",
-   "ref": "src/_ZN6Eyerok13InitResourcesEv.cpp"
+   "ref": "src/_ZN10daIwante_c13InitResourcesEv.cpp"
   },
   {
    "file": "notes/bgobject-provenance.md",
-   "ref": "src/_ZN6Eyerok16OnAimedAtWithEggEv.cpp"
+   "ref": "src/_ZN10daIwante_c16OnAimedAtWithEggEv.cpp"
   },
   {
    "file": "notes/bgobject-provenance.md",
@@ -591,10 +255,6 @@
   },
   {
    "file": "notes/collision-system.md",
-   "ref": "port/unmatched/MeshCollider_DetectClsn_Sphere.cpp"
-  },
-  {
-   "file": "notes/collision-system.md",
    "ref": "src/_ZN7dBgW_Kc10DetectClsnER12dBgCh_SphCrr.cpp"
   },
   {
@@ -611,7 +271,7 @@
   },
   {
    "file": "notes/ctor-migration.md",
-   "ref": "src/_ZN5ModelC1Ev.cpp"
+   "ref": "src/_ZN17dExtSimpleModel_cC1Ev.cpp"
   },
   {
    "file": "notes/ctor-migration.md",
@@ -631,51 +291,83 @@
   },
   {
    "file": "notes/dtor-migration.md",
-   "ref": "src/_ZN5EnemyD0Ev.c"
+   "ref": "src/_ZN17dExtSimpleModel_cD1Ev.cpp"
   },
   {
    "file": "notes/dtor-migration.md",
-   "ref": "src/_ZN5ModelD1Ev.cpp"
+   "ref": "src/_ZN5EnemyD0Ev.c"
   },
   {
    "file": "notes/emu-trace-build.md",
    "ref": "nearmiss/ledger"
   },
   {
-   "file": "notes/experiments/batch3-2707-tree-clipper-6az.md",
-   "ref": "include/Clipper.h"
+   "file": "notes/experiments/gameover-2711-bg1scrptr-u16.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-advance-thunk.md",
-   "ref": "src/game/actors/daTrs_c/_ZN7daTrs_c8BehaviorEv.cpp"
+   "file": "notes/experiments/gameover-2711-case1-gooff-spelling.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-ccacpos-raw.md",
-   "ref": "src/game/actors/daTrs_c/_ZN7daTrs_c13InitResourcesEv.cpp"
+   "file": "notes/experiments/gameover-2711-glyph-loop-skeleton.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-factory-vtable.md",
-   "ref": "src/game/actors/daTrs_c/d_a_trs_factories.cpp"
+   "file": "notes/experiments/gameover-2711-oam-render-fix12.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-flags-shift.md",
-   "ref": "src/game/actors/daTrs_c/_ZN7daTrs_c8BehaviorEv.cpp"
+   "file": "notes/experiments/gameover-2711-scenegate-virtual-call.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-flags16.md",
-   "ref": "src/game/actors/daTrs_c/_ZN7daTrs_c13InitResourcesEv.cpp"
+   "file": "notes/experiments/gameover-2711-strength-pragma-bracket.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-render-shadow.md",
-   "ref": "src/game/actors/daTrs_c/d_a_trs_cleanup_render.cpp"
+   "file": "notes/experiments/gameover-2711-strength-reduction-off.md",
+   "ref": "src/actors/dScGameOver_c.cpp"
   },
   {
-   "file": "notes/experiments/boo-2710-setanim-6az.md",
-   "ref": "src/game/actors/daTrs_c/_ZN7daTrs_c13InitResourcesEv.cpp"
+   "file": "notes/experiments/jump3d-2711-87d0-int-temp.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
   },
   {
-   "file": "notes/experiments/piano-2712-sinit-split.md",
-   "ref": "src/game/actors/daPiano_c/__sinit_ov063_0211e5fc.c"
+   "file": "notes/experiments/jump3d-2711-common-first-matrix.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-enterhit-pmf-assign.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-members-vector3.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-mtx-intptr-zeroing.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-scratch-vector3.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-setanim-member-form.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-statehold-flag-reuse.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/jump3d-2711-statemove-volatile-store.md",
+   "ref": "src/actors/dMgJump3DMario_c.cpp"
+  },
+  {
+   "file": "notes/experiments/piano-2712-dtor-split.md",
+   "ref": "src/game/actors/daPiano_c/d_a_piano.cpp"
   },
   {
    "file": "notes/ghidra-dsd-landscape.md",
@@ -714,10 +406,6 @@
    "ref": "docs/class-reference-confidence"
   },
   {
-   "file": "notes/handoff-issue-2422.md",
-   "ref": "tools/check_src_tu.py"
-  },
-  {
    "file": "notes/handoff-marker-typing.md",
    "ref": "src/_ZN10FlameChomp13InitResourcesEv.cpp"
   },
@@ -734,20 +422,12 @@
    "ref": "src/_ZN7dBgW_Kc10DetectClsnER12dBgCh_SphCrr.cpp"
   },
   {
-   "file": "notes/handoff-validator-and-tests.md",
-   "ref": "tools/test_"
+   "file": "notes/libspl-tu-structure.md",
+   "ref": "lib/spl/meson.build"
   },
   {
-   "file": "notes/handoff-validator-and-tests.md",
-   "ref": "tools/test_check_src_tu.py"
-  },
-  {
-   "file": "notes/match-attempts.md",
-   "ref": "notes/adopting-match-conventions.md"
-  },
-  {
-   "file": "notes/match-provenance.md",
-   "ref": "src/NAME.c"
+   "file": "notes/libspl-tu-structure.md",
+   "ref": "src/cstd.cpp"
   },
   {
    "file": "notes/matching-style.md",
@@ -756,18 +436,6 @@
   {
    "file": "notes/matching-style.md",
    "ref": "src/func_ov006_02110a20.c"
-  },
-  {
-   "file": "notes/minigames/themes.md",
-   "ref": "src/d_s_mg_curling2.cpp"
-  },
-  {
-   "file": "notes/mwccarm-codegen.md",
-   "ref": "docs/_private/CodeWarrior/mwccarm.help.txt"
-  },
-  {
-   "file": "notes/mwccarm-codegen.md",
-   "ref": "src/dst"
   },
   {
    "file": "notes/overlay-residency.md",
@@ -802,18 +470,6 @@
    "ref": "src_tu/actors"
   },
   {
-   "file": "notes/port-selftest-bmp-gate.md",
-   "ref": "port/hal/host_settings.cpp"
-  },
-  {
-   "file": "notes/port-selftest-bmp-gate.md",
-   "ref": "port/ov009_syms.txt"
-  },
-  {
-   "file": "notes/port-selftest-bmp-gate.md",
-   "ref": "port/tools/battery.py"
-  },
-  {
    "file": "notes/research-matching-levers.md",
    "ref": "src/randomizer.py"
   },
@@ -846,32 +502,12 @@
    "ref": "src/unnamed/ov002/__sinit_ov002_02100938.c"
   },
   {
-   "file": "notes/sinit-ownership-wave-edges.md",
-   "ref": "src/unnamed/ov002/__sinit_ov002_02107304.c"
-  },
-  {
-   "file": "notes/sinit-ownership-wave-resource-handles.md",
-   "ref": "src/unnamed/ov009/__sinit_ov009_02112458.c"
-  },
-  {
-   "file": "notes/sinit-ownership-wave-resource-handles.md",
-   "ref": "tools/tu_config.py"
-  },
-  {
    "file": "notes/sinit-wave-a-ownership.md",
-   "ref": "src/game/actors/daPiano_c/__sinit_ov063_0211e5fc.c"
+   "ref": "src/unnamed/ov002/__sinit_ov002_02100f84.c"
   },
   {
    "file": "notes/smartball-provenance.md",
    "ref": "include/cMgSmartball_"
-  },
-  {
-   "file": "notes/src-domain-buckets.md",
-   "ref": "src/runtime/graphics/fader"
-  },
-  {
-   "file": "notes/src-domain-buckets.md",
-   "ref": "src/ui/messages"
   },
   {
    "file": "notes/src-domain-buckets.md",
@@ -880,34 +516,6 @@
   {
    "file": "notes/tu-cpp-census-2026-08.md",
    "ref": "src/_ZN7dWipe_c15SetBackwardTimeEj.c"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/ChainChomp_Spawn.cpp"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/__sinit_ov020_02113674.c"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/d_s_mg_curling2.cpp"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/func_ov005_020c21ec.c"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/func_ov006_020e0574.cpp"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/unnamed/ov002/__sinit_ov002_02101968.c"
-  },
-  {
-   "file": "notes/tu-filename-reconstruction-pilot.md",
-   "ref": "src/unnamed/ov006/__sinit_ov006_021304ac.c"
   },
   {
    "file": "notes/tu-reconstruction-pilot-2-report.md",
@@ -927,71 +535,15 @@
   },
   {
    "file": "notes/tu-reconstruction-pilot-report.md",
+   "ref": "include/Model.h"
+  },
+  {
+   "file": "notes/tu-reconstruction-pilot-report.md",
    "ref": "include/Platform.h"
   },
   {
    "file": "notes/tu-reconstruction-pilot-report.md",
    "ref": "src/unnamed/ov045/__sinit_ov045_02112214.c"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "port/salvage-port-repo-tools"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "port/tools/mmio_inventory.py"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "src/_ZN4cstd11fdiv_resultEv.c"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "src/_ZN4cstd11ldiv_resultEv.c"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "src/_ZN4cstd3divEii.c"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "src/_ZN4cstd3modEii.c"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "src/_ZN4cstd4ldivEii.c"
-  },
-  {
-   "file": "port/docs/mmio-inventory.md",
-   "ref": "src/_ZN4cstd4sqrtEy.c"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "include/nitro/gx/g3imm.h"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "include/nitro/hw/X86/ioreg_G3.h"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "include/nitro/hw/X86/mmap_global.h"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "port/salvage-port-repo-tools"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "port/tools/mmio_inventory.py"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "src/func_02034da4.c"
-  },
-  {
-   "file": "port/docs/opie-assessment.md",
-   "ref": "src/port"
   },
   {
    "file": "tools/build_pin.py",
@@ -1086,10 +638,6 @@
    "ref": "src/b.cpp"
   },
   {
-   "file": "tools/port_refcheck.py",
-   "ref": "port/slice_gate"
-  },
-  {
    "file": "tools/pr_linkcheck.py",
    "ref": "src/a.c"
   },
@@ -1114,20 +662,16 @@
    "ref": "tools/rebuild_ledger"
   },
   {
-   "file": "tools/residue_reaudit.py",
-   "ref": "src/_ZN"
-  },
-  {
-   "file": "tools/restack_tu_pr.py",
-   "ref": "config/tu_manifest.json"
-  },
-  {
    "file": "tools/romdata_check.py",
    "ref": "src/a.cpp"
   },
   {
    "file": "tools/rtti_vtables.py",
    "ref": "src/_ZN12CylinderClsn7ProcessEv.cpp"
+  },
+  {
+   "file": "tools/srcpath.py",
+   "ref": "src/unnamed/ov006"
   },
   {
    "file": "tools/stamp_provenance.py",
@@ -1152,6 +696,10 @@
   {
    "file": "tools/test_srcpath.py",
    "ref": "mods/X.c"
+  },
+  {
+   "file": "tools/test_srcpath.py",
+   "ref": "src/unnamed/ov006"
   },
   {
    "file": "tools/test_validate_merge.py",

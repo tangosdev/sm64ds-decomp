@@ -1,8 +1,8 @@
 {
   "id": "ov024/daObjDlPyramidDummy_c+daObjDlPyramid_c",
   "module": "ov024",
-  "source": "src/actors/daObjDlPyramid_c.cpp",
-  "promoted_source": "src/actors/daObjDlPyramid_c.cpp",
+  "source": "src/game/actors/d_a_obj_dl_pyramid.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_dl_pyramid.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x021111a0..0x021118ac, 16 function(s). Extended over the two zero-gap classInit factories at 0x0211183c and 0x02111874, which tu_map labels as their own unattributed unit because it cuts on symbol NAME; each is named <Class>_classInit for a class this entry already owns, and the next run starts exactly at 0x021118ac.",
     "class label(s): daObjDlPyramidDummy_c, daObjDlPyramid_c",
     "module sinit corroboration: 1 sinit(s) / 1 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "the compiler-generated __sinit_daObjDlPyramid_c.cpp is byte-identical to retail __sinit_ov024_02112808 (0x6c). It constructs the model handle (1501) then the collision handle (1502) and registers their destructors. The ctor word at 0x02112874 points at that initializer."
+    "the compiler-generated __sinit_d_a_obj_dl_pyramid.cpp is byte-identical to retail __sinit_ov024_02112808 (0x6c). It constructs the model handle (1501) then the collision handle (1502) and registers their destructors. The ctor word at 0x02112874 points at that initializer."
   ],
   "sections": [
     {
@@ -64,28 +64,28 @@
       "ordinal": 3
     },
     {
-      "symbol": "func_ov024_021112c0",
+      "symbol": "_ZN16daObjDlPyramid_c13FinishDescentEv",
       "address": "0x021112c0",
       "size": "0x00000090",
       "legacy_source": "src/func_ov024_021112c0.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_ov024_02111350",
+      "symbol": "_ZN16daObjDlPyramid_c7DescendEv",
       "address": "0x02111350",
       "size": "0x00000130",
       "legacy_source": "src/func_ov024_02111350.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_ov024_02111480",
+      "symbol": "_ZN16daObjDlPyramid_c16UpdateClsnMatrixEv",
       "address": "0x02111480",
       "size": "0x00000044",
       "legacy_source": "src/func_ov024_02111480.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov024_021114c4",
+      "symbol": "_ZN16daObjDlPyramid_c17UpdateModelMatrixEv",
       "address": "0x021114c4",
       "size": "0x00000040",
       "legacy_source": "src/func_ov024_021114c4.c",
@@ -134,14 +134,14 @@
       "ordinal": 13
     },
     {
-      "symbol": "daObjDlPyramidDummy_c_classInit",
+      "symbol": "_Z31daObjDlPyramidDummy_c_classInitv",
       "address": "0x0211183c",
       "size": "0x00000038",
       "legacy_source": "src/d_a_obj_dl_pyramid_dummy.c",
       "ordinal": 14
     },
     {
-      "symbol": "daObjDlPyramid_c_classInit",
+      "symbol": "_Z26daObjDlPyramid_c_classInitv",
       "address": "0x02111874",
       "size": "0x00000038",
       "legacy_source": "src/d_a_obj_dl_pyramid.c",
@@ -150,7 +150,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_daObjDlPyramid_c.cpp",
+      "symbol": "__sinit_d_a_obj_dl_pyramid.cpp",
       "address": "0x02112808",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -159,7 +159,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjDlPyramid_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_dl_pyramid.cpp",
       "address": "0x02112874",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -169,13 +169,13 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov024_02113960",
+      "symbol": "gDlPyramidCollisionFile",
       "address": "0x02113960",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1502"
     },
     {
-      "symbol": "data_ov024_02113968",
+      "symbol": "gDlPyramidModelFile",
       "address": "0x02113968",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1501"
@@ -195,52 +195,15 @@
       "evidence": "compiler-generated collision resource destructor-registration node"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN21DlPyramidModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21DlPyramidModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN25DlPyramidCollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN25DlPyramidCollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision SharedFilePtr family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the two direct retail references in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjDlPyramid_c.cpp",
+      "symbol": "__sinit_d_a_obj_dl_pyramid.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daObjDlPyramid_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_dl_pyramid.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -264,7 +227,7 @@
       "source": "0x02112818",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -274,7 +237,7 @@
       "source": "0x02112828",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -284,7 +247,7 @@
       "source": "0x02112834",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -294,7 +257,7 @@
       "source": "0x02112844",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -304,7 +267,7 @@
       "source": "0x02112854",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov024_02113968",
+      "symbol": "gDlPyramidModelFile",
       "addend": 0,
       "target_module": "ov024",
       "target_address": "0x02113968"
@@ -314,7 +277,7 @@
       "source": "0x0211285c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -334,7 +297,7 @@
       "source": "0x02112864",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov024_02113960",
+      "symbol": "gDlPyramidCollisionFile",
       "addend": 0,
       "target_module": "ov024",
       "target_address": "0x02113960"
@@ -344,7 +307,7 @@
       "source": "0x0211286c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -364,7 +327,7 @@
       "source": "0x02112874",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjDlPyramid_c.cpp",
+      "symbol": "__sinit_d_a_obj_dl_pyramid.cpp",
       "addend": 0,
       "target_module": "ov024",
       "target_address": "0x02112808"
@@ -373,7 +336,7 @@
   "notes": [
     "Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
     "tubuild create warning: RAW: src/func_ov024_02111480.cpp (func_ov024_02111480) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "This file defines the resource handles data_ov024_02113968 (model, 1501) and data_ov024_02113960 (collision, 1502). mwcc emits __sinit_daObjDlPyramid_c.cpp, the ctor word, and the two registration nodes @593/@594. Class RTTI/vtable and the CLPS block stay externalized. The handwritten src/__sinit_ov024_02112808.c is retired."
+    "This file defines the resource handles gDlPyramidModelFile (model, 1501) and gDlPyramidCollisionFile (collision, 1502). mwcc emits __sinit_d_a_obj_dl_pyramid.cpp, the ctor word, and the two registration nodes @593/@594. Class RTTI/vtable and the CLPS block stay externalized. The handwritten src/__sinit_ov024_02112808.c is retired."
   ],
   "compiler_only_output": [
     {
@@ -495,11 +458,6 @@
       "symbol": "_ZN10dBgActor_cD2Ev",
       "disposition": "deadstrip",
       "reason": "Compiler-emitted base-object destructor helper; the ROM carries D1/D0 for this chain only."
-    },
-    {
-      "symbol": "_ZN9Matrix4x3D1Ev",
-      "disposition": "deadstrip",
-      "reason": "Compiler-emitted trivial destructor for an inline value member; no configured ROM symbol."
     }
   ],
   "verification": {
@@ -515,15 +473,13 @@
         "_ZN16daObjDlPyramid_cD2Ev",
         "_ZN21daObjDlPyramidDummy_cD2Ev",
         "_ZN7Vector3D1Ev",
-        "_ZN10dBgActor_cD2Ev",
-        "_ZN9Matrix4x3D1Ev"
+        "_ZN10dBgActor_cD2Ev"
       ],
       "deadstripped": [
         "_ZN10dBgActor_cD2Ev",
         "_ZN16daObjDlPyramid_cD2Ev",
         "_ZN21daObjDlPyramidDummy_cD2Ev",
-        "_ZN7Vector3D1Ev",
-        "_ZN9Matrix4x3D1Ev"
+        "_ZN7Vector3D1Ev"
       ],
       "droppedSections": [
         9,
@@ -533,7 +489,6 @@
         19,
         41,
         42,
-        43,
         48,
         49,
         50,
@@ -722,28 +677,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -755,14 +690,14 @@
   },
   "defined_symbol_renames": [
     {
-      "from": "@613",
+      "from": "@686",
       "to": "@593",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @702 to @669 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @669 to @686 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @686 to @698 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @698 to @703 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @703 to @707 when daObjDlPyramid_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @707 to @682 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @682 to @684 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @684 to @688 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @688 to @686 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@614",
+      "from": "@687",
       "to": "@594",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @703 to @670 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @670 to @687 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @687 to @699 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @699 to @704 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @704 to @708 when daObjDlPyramid_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @708 to @683 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @683 to @685 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @685 to @689 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @689 to @687 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

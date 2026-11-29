@@ -1,94 +1,199 @@
 //cpp
-/* engine/gx/G3X.cpp — G3X TU (arm9 0x020554bc..0x020556d0)
+/* engine/gx/G3X.cpp -- the 3D engine's setup and register writers (the Nitro
+ * SDK's gx_g3x.c), arm9 .text 0x02055454..0x02055998.
  *
- * G3X is the 3D engine's fog and clear-color register writer set. All three
- * members are static (no this); func_020555a4 is a helper that uploads a
- * 32-entry (0x40-byte) toon table from a caller-built buffer to the
- * TOON_TABLE register block at 0x4000380 and keeps its func_ name under
- * extern "C". The run's two free helpers bracket the members: func_020554bc
- * (fog DMA/table fill) below and func_02055624 (geometry-engine FIFO drain)
- * above. Written ROM-descending because mwccarm emits .text in
- * reverse source order under deferred codegen.
+ * mwccarm emits .text in reverse source order, so the file reads top-down
+ * from G3X_Init at the top of the run. Every function is the SDK's, under
+ * its SDK name with C linkage (include/nitro/gx/g3x.h; ntrtwl/NitroSDK
+ * libraries/gx/src/g3x.c). The file's last function, the asm FIFO flush
+ * GXi_NopClearFifo128_ (0x020553c0), is its own source: it is an asm primitive.
+ * G3X_GetBoxTestResult, G3X_GetVectorMtx, G3X_GetClipMtx,
+ * G3X_SetEdgeColorTable, G3X_SetDisp1DotDepth and the position/vector test
+ * getters are not in this ROM. pret/pokediamond's GX_g3x.c has no
+ * G3X_SetToonTable and calls G3X_Reset and G3X_ResetMtxStack
+ * "G3X_ResetMtxStack" and "G3X_ResetMtxStack_2".
+ *
+ * InitTable's split volatile zeroing (init for a, store for b) is as
+ * built: merging b into an init reschedules the body. GXi_DmaId is the
+ * shared render DMA channel (named at its GX.cpp use).
  */
-#include "G3X.h"
+#include "nitro/gx/g3x.h"
+#include "nitro/gx/g3imm.h"
+#include "nitro/gx/g3imm_cmd.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/hw/registers.h"
+#include "private/gxdma.h"
 
 extern "C" {
-void MultiCopyHalf(const void *src, void *dst, int size);
-void Copy32Bytes(void *src, void *dst);
-void func_020555a4(void *dst);
-extern int data_02099fd0;
-void func_0205a064(unsigned int ch, unsigned int src, unsigned int dst,
-                   unsigned int size, void (*cb)(unsigned int), unsigned int cbArg);
-void DMASyncFillTransfer(unsigned int channel, void *dst, unsigned int data,
-                         unsigned int size);
-void MultiStore_Int(int val, int *dst, int len);
-extern int func_02055490(int *out);
-extern int func_02055464(int *out);
+extern int GXi_DmaId;
+void GXi_NopClearFifo128_(unsigned addr);
 }
 
-// @symbol func_02055624
-extern "C" void func_02055624(void)
-{
-    int a;
-    int b;
-    *(volatile unsigned int *)0x4000600 |= 0x8000;
-    while (func_02055490(&a));
-    while (func_02055464(&b));
-    *(volatile unsigned int *)0x4000440 = 3;
-    *(volatile unsigned int *)0x4000454 = 0;
-    *(volatile unsigned int *)0x4000440 = 0;
-    if (b != 0) *(volatile unsigned int *)0x4000448 = b;
-    *(volatile unsigned int *)0x4000440 = 2;
-    *(volatile unsigned int *)0x4000448 = a;
-    *(volatile unsigned int *)0x4000454 = 0;
+
+/* The SDK's g3x.h inlines this file uses that the shared header leaves out
+ * (an inline body there renumbers its includers' @NNN symbols). */
+static inline bool G3X_IsGeometryBusy(void) {
+    return (REG_GXSTAT & REG_G3X_GXSTAT_B_MASK) != 0;
 }
 
-// @symbol _ZN3G3X6SetFogEbiii
-void G3X::SetFog(bool enable, int a, int b, int c) {
+static inline void G3X_SetFifoIntrCond(int cond) {
+    REG_GXSTAT = (REG_GXSTAT & ~REG_G3X_GXSTAT_FI_MASK) | (cond << REG_G3X_GXSTAT_FI_SHIFT);
+}
+
+/* POLYGON_ATTR's reset value: opaque (alpha 31), front faces drawn. */
+#define G3X_POLYGON_ATTR_DEFAULT 0x001f0080
+
+void G3X_Init(void) {
+    G3X_ClearFifo();
+    REG_END_VTXS = 0;
+    while (G3X_IsGeometryBusy())
+        ;
+    REG_DISP3DCNT = 0;
+    REG_GXSTAT = 0;
+    REG_BG0OFS = 0;
+    REG_DISP3DCNT |= REG_G3X_DISP3DCNT_GO_MASK;
+    REG_DISP3DCNT |= REG_G3X_DISP3DCNT_RO_MASK;
+    G3X_SetShading(GX_SHADING_TOON);
+    G3X_AntiAlias(true);
+    G3X_AlphaTest(false, 0);
+    REG_GXSTAT |= REG_G3X_GXSTAT_SE_MASK;
+    G3X_SetFifoIntrCond(GX_FIFOINTR_COND_EMPTY);
+    G3X_InitMtxStack();
+    REG_CLEAR_COLOR = 0;
+    REG_CLEAR_DEPTH = 0x7fff;
+    REG_CLRIMAGE_OFFSET = 0;
+    REG_FOG_COLOR = 0;
+    REG_FOG_OFFSET = 0;
+    G2_SetBG0Priority(0);
+    G3X_InitTable();
+    REG_POLYGON_ATTR = G3X_POLYGON_ATTR_DEFAULT;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_TEXPLTT_BASE = 0;
+}
+
+void G3X_Reset(void) {
+    while (G3X_IsGeometryBusy())
+        ;
+    REG_GXSTAT |= REG_G3X_GXSTAT_SE_MASK;
+    REG_DISP3DCNT |= REG_G3X_DISP3DCNT_GO_MASK;
+    REG_DISP3DCNT |= REG_G3X_DISP3DCNT_RO_MASK;
+    G3X_ResetMtxStack();
+    REG_POLYGON_ATTR = G3X_POLYGON_ATTR_DEFAULT;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_TEXPLTT_BASE = 0;
+}
+
+
+// Flushes the geometry FIFO, then waits until the engine is idle.
+void G3X_ClearFifo(void) {
+    GXi_NopClearFifo128_(0x4000400);
+    while (REG_GXSTAT & 0x8000000)
+        ;
+}
+
+
+void G3X_InitMtxStack(void) {
+    int PV_level, PJ_level;
+    REG_GXSTAT |= REG_G3X_GXSTAT_SE_MASK;
+    while (G3X_GetMtxStackLevelPV(&PV_level))
+        ;
+    while (G3X_GetMtxStackLevelPJ(&PJ_level))
+        ;
+    REG_MTX_MODE = GX_MTXMODE_TEXTURE;
+    REG_MTX_IDENTITY = 0;
+    REG_MTX_MODE = GX_MTXMODE_PROJECTION;
+    if (PJ_level != 0)
+        REG_MTX_POP = PJ_level;
+    REG_MTX_IDENTITY = 0;
+    REG_MTX_MODE = GX_MTXMODE_POSITION_VECTOR;
+    REG_MTX_POP = PV_level;
+    REG_MTX_IDENTITY = 0;
+}
+
+void G3X_ResetMtxStack(void) {
+    int PV_level;
+    int PJ_level;
+    REG_GXSTAT |= REG_G3X_GXSTAT_SE_MASK;
+    while (G3X_GetMtxStackLevelPV(&PV_level))
+        ;
+    while (G3X_GetMtxStackLevelPJ(&PJ_level))
+        ;
+    REG_MTX_MODE = GX_MTXMODE_TEXTURE;
+    REG_MTX_IDENTITY = 0;
+    REG_MTX_MODE = GX_MTXMODE_PROJECTION;
+    if (PJ_level != 0)
+        REG_MTX_POP = PJ_level;
+    REG_MTX_MODE = GX_MTXMODE_POSITION_VECTOR;
+    REG_MTX_POP = PV_level;
+    REG_MTX_IDENTITY = 0;
+}
+
+/* The Nitro SDK's G3X_SetFog(BOOL enable, GXFogBlend, GXFogSlope, int): the
+   flag is an int. The body tests it the same either way, and dScStage_c's
+   RenderFog passes the stage's fog byte with no 0/1 conversion, which a bool
+   parameter would insert. */
+void G3X_SetFog(int enable, int fogMode, int fogSlope, int fogOffset) {
     if (enable) {
-        *(volatile unsigned short *)0x400035c = (unsigned short)c;
-        *(volatile unsigned short *)0x4000060 =
-            (b << 8) | (a << 6) | 0x80 | (*(volatile unsigned short *)0x4000060 & ~0x3f40);
+        REG_FOG_OFFSET = (u16)fogOffset;
+        REG_DISP3DCNT =
+            (fogSlope << REG_G3X_DISP3DCNT_FOG_SHIFT_SHIFT) |
+            (fogMode << REG_G3X_DISP3DCNT_FMOD_SHIFT) | REG_G3X_DISP3DCNT_FME_MASK |
+            (REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_FOG_SHIFT_MASK | REG_G3X_DISP3DCNT_FMOD_MASK |
+                               REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK));
     } else {
-        *(volatile unsigned short *)0x4000060 = *(volatile unsigned short *)0x4000060 & 0xcf7f;
+        REG_DISP3DCNT =
+            REG_DISP3DCNT & (u16) ~(REG_G3X_DISP3DCNT_FME_MASK | REG_G3X_DISP3DCNT_RO_MASK |
+                                    REG_G3X_DISP3DCNT_GO_MASK);
     }
 }
 
-// 0x4000360 is FOG_TABLE: 32 bytes, the whole table, copied from the caller's
-// buffer in one go.
-// @symbol _ZN3G3X11SetFogTableEPv
-void G3X::SetFogTable(void *table) {
-    Copy32Bytes(table, (void *)0x4000360);
+void G3X_SetFogTable(void *fogTable) {
+    MI_Copy32B(fogTable, (void *)REG_FOG_TABLE_ADDR);
 }
 
-// @symbol func_020555a4
-extern "C" void func_020555a4(void *dst) {
-    MultiCopyHalf(dst, (void *)0x04000380, 0x40);
+void G3X_SetToonTable(void *toonTable) {
+    MI_CpuCopy16(toonTable, (void *)REG_TOON_TABLE_ADDR, 0x40);
 }
 
-// @symbol _ZN3G3X13SetClearColorEtiiib
-void G3X::SetClearColor(unsigned short a, int b, int c, int d, bool e) {
-    unsigned int v = (a | (b << 16)) | (d << 24);
-    // Reads the whole bool slot as an int: the byte-proven widening form.
-    if (*(int *)&e) v |= 0x8000;
-    *(volatile unsigned int *)0x4000350 = v;
-    *(volatile unsigned short *)0x4000354 = (unsigned short)c;
+void G3X_SetClearColor(unsigned short color, int alpha, int depth, int polygonID, int fog) {
+    unsigned int val = (color | (alpha << 16)) | (polygonID << 24);
+    if (fog)
+        val |= 0x8000;
+    REG_CLEAR_COLOR = val;
+    REG_CLEAR_DEPTH = (unsigned short)depth;
 }
 
-// @symbol func_020554bc
-extern "C" void func_020554bc(void)
-{
+void G3X_InitTable(void) {
     int i;
-    if ((&data_02099fd0)[0] != -1) {
-        func_0205a064((&data_02099fd0)[0], 0x4000330, 0, 0x10, 0, 0);
-        DMASyncFillTransfer((&data_02099fd0)[0], (void *)0x4000360, 0, 0x50);
+    if (GXi_DmaId != GX_DMA_NOT_USE) {
+        MI_DmaClear32Async(GXi_DmaId, (void *)REG_EDGE_COLOR_ADDR, 0x10, 0, 0);
+        MI_DmaClear32(GXi_DmaId, (void *)REG_FOG_TABLE_ADDR, 0x50);
     } else {
         volatile int a = 0;
         volatile int b;
-        MultiStore_Int(a, (int*)0x4000330, 0x10);
+        MI_CpuFill32((void *)REG_EDGE_COLOR_ADDR, a, 0x10);
         b = 0;
-        MultiStore_Int(b, (int*)0x4000360, 0x50);
+        MI_CpuFill32((void *)REG_FOG_TABLE_ADDR, b, 0x50);
     }
-    for (i = 0; i < 0x20; i++)
-        *(volatile int*)0x40004d0 = 0;
+    for (i = 0; i < 32; i++)
+        REG_SHININESS = 0;
+}
+
+int G3X_GetMtxStackLevelPV(int *level) {
+    if (REG_GXSTAT & REG_G3X_GXSTAT_SB_MASK)
+        return -1;
+    *level = (REG_GXSTAT & REG_G3X_GXSTAT_PV_MASK) >> REG_G3X_GXSTAT_PV_SHIFT;
+    return 0;
+}
+
+int G3X_GetMtxStackLevelPJ(int *level) {
+    if (REG_GXSTAT & REG_G3X_GXSTAT_SB_MASK)
+        return -1;
+    *level = (REG_GXSTAT & REG_G3X_GXSTAT_PJ_MASK) >> REG_G3X_GXSTAT_PJ_SHIFT;
+    return 0;
+}
+
+// The 3D layer's horizontal offset (BG0HOFS).
+void G3X_SetHOffset(int hOffset) {
+    REG_BG0OFS = hOffset;
 }

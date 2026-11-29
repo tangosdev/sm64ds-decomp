@@ -1,23 +1,21 @@
-typedef struct Mat3 { int m[9]; } Mat3;
+#include "Ov007Sprite.h"
+#include "math/Matrix.h"
+#include "nitro/gx/g3imm_cmd.h"
 
-extern void Matrix3x3_LoadIdentity(Mat3 *m);
-extern void func_ov007_020c3abc(Mat3 *out, int ax, int ay, int az);
-extern void func_0205532c(int *a, int *v);
+extern void MTX_Identity33_(Matrix3x3 *m);
+extern void func_ov007_020c3abc(Matrix3x3 *out, int ax, int ay, int az);
+extern void G3_MultTransMtx33(int *a, int *v);
 
-void func_ov007_020c42f8(char *self);
-void func_ov007_020c42f8(char *self) {
+/* Loads the sprite's transform: translate to pos + posOffset, rotate by
+ * rotX/rotY/rotZ, then scale by scaleX/scaleY (z stays 1.0). */
+void func_ov007_020c42f8(Ov007Sprite *sprite) {
     int vec[3];
-    Mat3 mtx;
-    int a, b;
-    vec[0] = *(int *)(self + 0x14) + *(int *)(self + 0x28);
-    vec[1] = *(int *)(self + 0x18) + *(int *)(self + 0x2c);
-    vec[2] = *(int *)(self + 0x1c) + *(int *)(self + 0x30);
-    Matrix3x3_LoadIdentity(&mtx);
-    func_ov007_020c3abc(&mtx, *(unsigned short *)(self + 0x34), *(unsigned short *)(self + 0x36), *(unsigned short *)(self + 0x38));
-    func_0205532c((int *)&mtx, vec);
-    a = *(int *)(self + 0x3c);
-    b = *(int *)(self + 0x40);
-    *(volatile int *)0x400046c = a;
-    *(volatile int *)0x400046c = b;
-    *(volatile int *)0x400046c = 0x1000;
+    Matrix3x3 mtx;
+    vec[0] = sprite->pos.x + sprite->posOffset.x;
+    vec[1] = sprite->pos.y + sprite->posOffset.y;
+    vec[2] = sprite->pos.z + sprite->posOffset.z;
+    MTX_Identity33_(&mtx);
+    func_ov007_020c3abc(&mtx, sprite->rotX, sprite->rotY, sprite->rotZ);
+    G3_MultTransMtx33((int *)&mtx, vec);
+    G3_Scale(sprite->scaleX, sprite->scaleY, 0x1000);
 }

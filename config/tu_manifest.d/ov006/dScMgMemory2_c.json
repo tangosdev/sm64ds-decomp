@@ -1,8 +1,8 @@
 {
   "id": "ov006/dScMgMemory2_c",
   "module": "ov006",
-  "source": "src/actors/dScMgMemory2_c.cpp",
-  "promoted_source": "src/actors/dScMgMemory2_c.cpp",
+  "source": "src/minigames/d_s_mg_memory2.cpp",
+  "promoted_source": "src/minigames/d_s_mg_memory2.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
@@ -28,9 +28,33 @@
       "end": "0x021335b8"
     },
     {
+      "name": ".data.gap58",
+      "input_section": ".data",
+      "start": "0x0213d248",
+      "end": "0x0213d338"
+    },
+    {
       "name": ".bss",
       "start": "0x021423a8",
-      "end": "0x021424ec"
+      "end": "0x0214250c"
+    },
+    {
+      "name": ".rodata.sMemory2Tables",
+      "start": "0x0212e8e8",
+      "end": "0x0212e954",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".data.data_ov006_0213d40c",
+      "input_section": ".data",
+      "start": "0x0213d40c",
+      "end": "0x0213d45c"
+    },
+    {
+      "name": ".data.sMemory2CardFrameSprites",
+      "input_section": ".data",
+      "start": "0x0213d45c",
+      "end": "0x0213d4cc"
     }
   ],
   "functions": [
@@ -350,21 +374,21 @@
       "ordinal": 44
     },
     {
-      "symbol": "_ZN14dScMgMemory2_c15OnGroundPoundedEv",
+      "symbol": "_ZN14dScMgMemory2_c10OnDealDoneEv",
       "address": "0x020f730c",
       "size": "0x00000014",
       "legacy_source": "src/_ZN14dScMgMemory2_c15OnGroundPoundedEv.cpp",
       "ordinal": 45
     },
     {
-      "symbol": "_ZN14dScMgMemory2_c13OnTurnIntoEggEi",
+      "symbol": "_ZN14dScMgMemory2_c11CanEndStateEi",
       "address": "0x020f7320",
       "size": "0x00000074",
       "legacy_source": "src/_ZN14dScMgMemory2_c13OnTurnIntoEggEi.cpp",
       "ordinal": 46
     },
     {
-      "symbol": "_ZN14dScMgMemory2_c13OnYoshiTryEatEi",
+      "symbol": "_ZN14dScMgMemory2_c10StartRoundEi",
       "address": "0x020f7394",
       "size": "0x00000060",
       "legacy_source": "src/_ZN14dScMgMemory2_c13OnYoshiTryEatEi.cpp",
@@ -392,56 +416,353 @@
       "ordinal": 50
     },
     {
-      "symbol": "dScMgMemory2_c_classInit",
+      "symbol": "_Z24dScMgMemory2_c_classInitv",
       "address": "0x020f75d4",
       "size": "0x00000060",
       "legacy_source": "src/dScMgMemory2_c_classInit.c",
       "ordinal": 51
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultWait",
+      "address": "0x0213d248",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StatePlay",
+      "address": "0x0213d250",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_PlayerDrop",
+      "address": "0x0213d258",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealHard",
+      "address": "0x0213d260",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateSetup",
+      "address": "0x0213d268",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardIdle",
+      "address": "0x0213d270",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateExit",
+      "address": "0x0213d278",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealFourth",
+      "address": "0x0213d280",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "g_profile_MG_MEMORY_J",
+      "address": "0x0213d288",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Eight-byte BaseSpawnInfo<void> record: factory pointer and two unsigned 16-bit priorities match retail."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealNormal",
+      "address": "0x0213d290",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundShowCards",
+      "address": "0x0213d298",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundReadyCards",
+      "address": "0x0213d2a0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundReveal",
+      "address": "0x0213d2a8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardSelect",
+      "address": "0x0213d2b0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_PlayerWait",
+      "address": "0x0213d2b8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateJudge",
+      "address": "0x0213d2c0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundStart",
+      "address": "0x0213d2c8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealEasy",
+      "address": "0x0213d2d0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardFlyAway",
+      "address": "0x0213d2d8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardFlipDown",
+      "address": "0x0213d2e0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardWait",
+      "address": "0x0213d2e8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardFlipUp",
+      "address": "0x0213d2f0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultFinish",
+      "address": "0x0213d2f8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateResult",
+      "address": "0x0213d300",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardMove",
+      "address": "0x0213d308",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundHideCards",
+      "address": "0x0213d310",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundWaitDeal",
+      "address": "0x0213d318",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultReward",
+      "address": "0x0213d320",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultTurnCards",
+      "address": "0x0213d328",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_PlayerMove",
+      "address": "0x0213d330",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native member-pointer literal: compiler emits exact eight-byte code-address/zero-adjustment representation; relocation destination matches configured method."
+    },
+    {
+      "symbol": "data_ov006_0213d40c",
+      "address": "0x0213d40c",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "the third difficulty's card resting positions, four rows of five x/y screen pairs; sMemory2CardPositionsPerDifficulty[2] points here from the unclaimed cartridge table; no relocations"
+    },
+    {
+      "symbol": "sMemory2CardFrameSprites",
+      "address": "0x0213d45c",
+      "size": "0x70",
+      "binding": "STB_GLOBAL",
+      "evidence": "sprite index by card value and flip frame, indexed value*5+frame; no relocations; the eight bytes at 0x0213d4cc are _ZTV14dScMgMemory2_c's ABI header and stay ROM"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov006_021423a8",
+      "symbol": "sMemory2PlayerTable",
       "address": "0x021423a8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
-      "evidence": "three player states, plain-copied from the ROM constants"
+      "evidence": "three player states, initialized from compiler-emitted native member-pointer literals"
     },
     {
-      "symbol": "data_ov006_021423c0",
+      "symbol": "sMemory2ResultTable",
       "address": "0x021423c0",
       "size": "0x20",
       "binding": "STB_GLOBAL",
-      "evidence": "four result states, plain-copied from the ROM constants"
+      "evidence": "four result states, initialized from compiler-emitted native member-pointer literals"
     },
     {
-      "symbol": "data_ov006_021423e0",
+      "symbol": "sMemory2StateTable",
       "address": "0x021423e0",
       "size": "0x28",
       "binding": "STB_GLOBAL",
-      "evidence": "five main states, plain-copied from the ROM constants"
+      "evidence": "five main states, initialized from compiler-emitted native member-pointer literals"
     },
     {
-      "symbol": "data_ov006_02142408",
+      "symbol": "sMemory2CardTable",
       "address": "0x02142408",
       "size": "0x38",
       "binding": "STB_GLOBAL",
-      "evidence": "seven card states, plain-copied from the ROM constants"
+      "evidence": "seven card states, initialized from compiler-emitted native member-pointer literals"
     },
     {
-      "symbol": "data_ov006_02142440",
+      "symbol": "sMemory2RoundTable",
       "address": "0x02142440",
       "size": "0x50",
       "binding": "STB_GLOBAL",
-      "evidence": "ten round states, plain-copied from the ROM constants"
+      "evidence": "ten round states, initialized from compiler-emitted native member-pointer literals"
     },
     {
-      "symbol": "data_ov006_02142490",
+      "symbol": "sMemory2CardSprites",
       "address": "0x02142490",
       "size": "0x5c",
       "binding": "STB_GLOBAL",
       "evidence": "23 permuted sprite pointers, plain-copied from the ROM constants"
+    },
+    {
+      "symbol": "sMCarloBoardDelay",
+      "address": "0x021424ec",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "board delay, then the card-list words through sMCarloSecondPick"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "sMemory2ResultRowsPerDifficulty",
+      "address": "0x0212e8e8",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2ResultColsPerDifficulty",
+      "address": "0x0212e8f4",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2PreviewCountPerDifficulty",
+      "address": "0x0212e900",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2PreviewTimePerDifficulty",
+      "address": "0x0212e90c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2EasyDealsPerDifficulty",
+      "address": "0x0212e918",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2NormalDealsPerDifficulty",
+      "address": "0x0212e924",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2FlyAwayLimitPerMode",
+      "address": "0x0212e930",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2HardDealsPerMode",
+      "address": "0x0212e93c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
+    },
+    {
+      "symbol": "sMemory2FourthDealsPerDifficulty",
+      "address": "0x0212e948",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three difficulty values read by index."
     }
   ],
   "notes": [
@@ -451,17 +772,18 @@
     "The scene factory now uses ordinary new dScMgMemory2_c. Declaring the existing Particle::SysTracker constructor and initializing the real shared-state member preserve both observed component calls and the exact96-byte factory under2004/b56. All52 licensed bodies and13 complete metadata records match; emission order is unchanged. Two additional,unreferenced compiler-emitted destructor bodies have exact-symbol deadstrip policies below. The earlier64-byte direct-new probe omitted component initialization and is retained only as a historical incomplete experiment,not as an equivalent-form compiler constraint. See notes/experiments/pr2875-integration-0920.json for the complete construction proof.",
     "FACTORY RELOCATION PROOF: native references to the dScMgMemory2_c and dScMgSingle3DBase_c vtables use the ABI two-word preamble (+8). Existing objisolate normalization resolves these to their canonical ROM slot-array targets. The former literal base-vtable view used addend0 against its external public-symbol convention. Fresh strict verification proves all52 licensed bodies and actual relocation destinations; complete raw object identity with the literal factory is not claimed.",
     "CURRENT NON-TEXT BOUNDARY: this promotion owns the complete contiguous .text run only. The PMF tables, resource/static data, compiler-generated RTTI/vtable, __sinit_ov006_021314e4 and 0x021423a8..0x02142490 BSS remain ROM-gap owned until their exact input-section order and initializers are reconstructed.",
-    "PROMOTED to src/actors/dScMgMemory2_c.cpp. The whole 52-function run moves as one unit -- no subset was taken: the cartridge orders D1 (0x020f5564) BELOW D0 (0x020f55b8), the reproducible direction, and delinks.txt carries no coverage hole across 0x020f5564..0x020f7634, so nothing forces a cut. Placement follows notes/agents/roles/writer.md's fixed convention (src/actors/<Class>.cpp) and the same-overlay pipeline precedent src/actors/dScMgD3DBase_c.cpp, superseding the pre-promotion plan's src/minigames/d_s_mg_memory2.cpp; the thirteen sibling d_s_mg_*.cpp files predate that convention.",
-    "COMPILER-ONLY OUTPUT:13 data policies and3 exact-symbol deadstrip function policies,16 rows total. The six-class chain dScMgMemory2_c -> dScMgSingle3DBase_c -> dScMgBase_c -> dScene_c -> dBase_c -> fBase_c gives2x6 typeinfo rows plus1 vtable. The function policies cover the existing dScMgMemory2_c D2 and the additional dMgMemory2SharedState_c D1 and dScMgSingle3DBase_c D2 emitted by ordinary construction. Each has no configured ROM home and no retained relocation references it. The queue row records the ancestry-derived minimum of13 compiler-only data records; it is not a total of all function policies.",
+    "PROMOTED to src/minigames/d_s_mg_memory2.cpp. The whole 52-function run moves as one unit -- no subset was taken: the cartridge orders D1 (0x020f5564) BELOW D0 (0x020f55b8), the reproducible direction, and delinks.txt carries no coverage hole across 0x020f5564..0x020f7634, so nothing forces a cut. Placement follows notes/agents/roles/writer.md's fixed convention (src/actors/<Class>.cpp) and the same-overlay pipeline precedent src/minigames/d_s_mg_d3d_base.cpp, superseding the pre-promotion plan's src/minigames/d_s_mg_memory2.cpp; the thirteen sibling d_s_mg_*.cpp files predate that convention.",
+    "COMPILER-ONLY OUTPUT:13 data policies and 2 exact-symbol deadstrip function policies, 15 rows total. The six-class chain dScMgMemory2_c -> dScMgSingle3DBase_c -> dScMgBase_c -> dScene_c -> dBase_c -> fBase_c gives 2x6 typeinfo rows plus 1 vtable. The function policies cover the existing dScMgMemory2_c D2 and the additional dScMgSingle3DBase_c D2 emitted by ordinary construction. The former dMgMemory2SharedState_c D1 policy went when that wrapper became a typed Dealer member: Dealer's constructor and destructor are declared only, and their ROM homes are in ov006/unit020bfec0. Each has no configured ROM home and no retained relocation references it. The queue row records the ancestry-derived minimum of13 compiler-only data records; it is not a total of all function policies.",
     "EMISSION ORDER WITHOUT REVERSING THE SOURCE. This TU is written ROM-ASCENDING and still emits ROM-ascending, because `#pragma defer_codegen off` (after the includes and the extern block) makes mwccarm 2004/b56 emit each definition as it is encountered instead of deferring and reversing. That is what keeps the two file-local optimisation pragmas -- opt_propagation off around DrawCards and opt_loop_invariants off around ResultFinish, each bracketed #pragma push/pop -- attached to the members that measured them, and it is why the out-of-line destructor here yields licensed D1-then-D0 rather than the D2/D0/D1 the deferred path gives.",
     "FOLD 2026-10-10. The handwritten src/unnamed/ov006/__sinit_ov006_021314e4.c initializer folded into this TU as the six retail-ordered table definitions at its end: the 23-entry sprite-pointer permutation and the five PMF state tables (5 main, 10 round, 4 result, 7 card, 3 player) defined through the existing dScMgMemory2_cState/dScMgMemory2_cCardState typedefs and plain-copied from the still-extern .data descriptor records. mwcc emits the same 0x3bc initializer into .init (36 literal-pool reloc sites matching retail), the same .ctor word, and per-table .bss sections covering 0x021423a8..0x021424ec; no @NNN temps are emitted. Same shape as sibling d_s_mg_memory.cpp (READY row 73).",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to its own stock control. The recorded verification.linkcheck.rom.sha256 is the fleet-canonical US-dump hash every intact entry shares, per #3691."
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to its own stock control. The recorded verification.linkcheck.rom.sha256 is the fleet-canonical US-dump hash every intact entry shares, per #3691.",
+    "DATA 2026-10-17: the five native member-pointer table initializers emit the 29 .data constants previously declared extern. Preserve header signatures; RoundWaitDeal returns void* and is explicitly converted to the preexisting void-return dispatch type. BaseSpawnInfo<void> supplies the interleaved eight-byte profile. Current ownership adds only .data 0x0213d248..0x0213d338; the shared sprite table and neighboring RTTI remain external. Prior FOLD verification below records the older extern-descriptor version and is historical until fresh production proof is appended."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov006-dScMgMemory2_c/dScMgMemory2_c.o (gitignored)",
+    "object": "build/tu/ov006-dScMgMemory2_c/d_s_mg_memory2.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 52,
     "functions_declared": 52,
@@ -483,26 +805,26 @@
         100,
         101,
         102,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115,
-        116,
-        117,
-        118,
-        119,
-        120,
-        121,
-        122,
-        123,
-        124,
-        125,
-        126,
-        127,
-        128
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -533,12 +855,13 @@
         "_ZTS7fBase_c",
         "_ZTS8dScene_c",
         "_ZTV14dScMgMemory2_c"
-      ]
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 24 unlicensed section/symbol(s), 1 compiler-only policy error(s)",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 1 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
     },
@@ -552,7 +875,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -584,15 +907,43 @@
           "firstDiff": null
         },
         {
+          "section": ".data.gap58",
+          "start": "0x0213d248",
+          "end": "0x0213d338",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x021423a8",
-          "end": "0x021424ec",
+          "end": "0x0214250c",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.sMemory2Tables",
+          "start": "0x0212e8e8",
+          "end": "0x0212e954",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213d40c",
+          "start": "0x0213d40c",
+          "end": "0x0213d45c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sMemory2CardFrameSprites",
+          "start": "0x0213d45c",
+          "end": "0x0213d4cc",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 60
+          "LICENSED": 101
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -603,102 +954,327 @@
           {
             "section": ".init",
             "original": [
-              131
+              200
             ],
             "desired": [
-              131
+              200
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              129
+              198
             ],
             "desired": [
-              129
+              198
+            ]
+          },
+          {
+            "section": ".data.gap58",
+            "original": [
+              112,
+              115,
+              117,
+              119,
+              121,
+              123,
+              126,
+              128,
+              130,
+              132,
+              134,
+              136,
+              138,
+              140,
+              142,
+              144,
+              147,
+              149,
+              151,
+              153,
+              156,
+              158,
+              160,
+              162,
+              164,
+              166,
+              168,
+              171,
+              173,
+              175
+            ],
+            "desired": [
+              147,
+              117,
+              171,
+              132,
+              115,
+              158,
+              123,
+              134,
+              112,
+              130,
+              136,
+              140,
+              144,
+              160,
+              175,
+              119,
+              126,
+              128,
+              168,
+              166,
+              164,
+              162,
+              153,
+              121,
+              156,
+              138,
+              142,
+              149,
+              151,
+              173
             ]
           },
           {
             "section": ".bss",
             "original": [
-              103,
-              104,
-              105,
-              106,
-              107,
-              108
+              114,
+              125,
+              146,
+              155,
+              170,
+              177
             ],
             "desired": [
-              108,
-              106,
-              104,
-              107,
-              105,
-              103
+              177,
+              155,
+              125,
+              170,
+              146,
+              114
+            ]
+          },
+          {
+            "section": ".rodata.sMemory2Tables",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "desired": [
+              11,
+              10,
+              5,
+              8,
+              6,
+              7,
+              12,
+              13,
+              9
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213d40c",
+            "original": [
+              14
+            ],
+            "desired": [
+              14
+            ]
+          },
+          {
+            "section": ".data.sMemory2CardFrameSprites",
+            "original": [
+              15
+            ],
+            "desired": [
+              15
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".data.gap58",
               "original": [
-                103,
-                104,
-                105,
-                106,
-                107,
-                108
+                112,
+                115,
+                117,
+                119,
+                121,
+                123,
+                126,
+                128,
+                130,
+                132,
+                134,
+                136,
+                138,
+                140,
+                142,
+                144,
+                147,
+                149,
+                151,
+                153,
+                156,
+                158,
+                160,
+                162,
+                164,
+                166,
+                168,
+                171,
+                173,
+                175
               ],
               "desired": [
-                108,
-                106,
-                104,
-                107,
-                105,
-                103
+                147,
+                117,
+                171,
+                132,
+                115,
+                158,
+                123,
+                134,
+                112,
+                130,
+                136,
+                140,
+                144,
+                160,
+                175,
+                119,
+                126,
+                128,
+                168,
+                166,
+                164,
+                162,
+                153,
+                121,
+                156,
+                138,
+                142,
+                149,
+                151,
+                173
               ],
               "slots": [
-                103,
-                104,
-                105,
-                106,
-                107,
-                108
+                112,
+                115,
+                117,
+                119,
+                121,
+                123,
+                126,
+                128,
+                130,
+                132,
+                134,
+                136,
+                138,
+                140,
+                142,
+                144,
+                147,
+                149,
+                151,
+                153,
+                156,
+                158,
+                160,
+                162,
+                164,
+                166,
+                168,
+                171,
+                173,
+                175
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                114,
+                125,
+                146,
+                155,
+                170,
+                177
+              ],
+              "desired": [
+                177,
+                155,
+                125,
+                170,
+                146,
+                114
+              ],
+              "slots": [
+                114,
+                125,
+                146,
+                155,
+                170,
+                177
+              ]
+            },
+            {
+              "section": ".rodata.sMemory2Tables",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "desired": [
+                11,
+                10,
+                5,
+                8,
+                6,
+                7,
+                12,
+                13,
+                9
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
               ]
             }
           ],
-          "symbolIndices": 6,
+          "symbolIndices": 45,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 30,
           "error": null
         },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -806,11 +1382,6 @@
       "reason": "this class vtable; the canonical cartridge copy remains ROM-gap owned"
     },
     {
-      "symbol": "_ZN23dMgMemory2SharedState_cD1Ev",
-      "disposition": "deadstrip",
-      "reason": "Compiler-emitted lifecycle body from ordinary scene construction; no configured ROM home and no surviving relocation references it."
-    },
-    {
       "symbol": "_ZN19dScMgSingle3DBase_cD2Ev",
       "disposition": "deadstrip",
       "reason": "Compiler-emitted lifecycle body from ordinary scene construction; no configured ROM home and no surviving relocation references it."
@@ -818,7 +1389,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_dScMgMemory2_c.cpp",
+      "symbol": "__sinit_d_s_mg_memory2.cpp",
       "address": "0x021314e4",
       "size": "0x3bc",
       "binding": "STB_GLOBAL",
@@ -827,7 +1398,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_dScMgMemory2_c.cpp",
+      "symbol": ".p__sinit_d_s_mg_memory2.cpp",
       "address": "0x021335b4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -836,16 +1407,190 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_dScMgMemory2_c.cpp",
+      "symbol": "__sinit_d_s_mg_memory2.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_dScMgMemory2_c.cpp",
+      "symbol": ".p__sinit_d_s_mg_memory2.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot emit a reloc to a local"
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultWait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StatePlay",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_PlayerDrop",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealHard",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateSetup",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardIdle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateExit",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealFourth",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealNormal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundShowCards",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundReadyCards",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundReveal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardSelect",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_PlayerWait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateJudge",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundStart",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundDealEasy",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardFlyAway",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardFlipDown",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardWait",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardFlipUp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultFinish",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_StateResult",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_CardMove",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundHideCards",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_RoundWaitDeal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultReward",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_ResultTurnCards",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
+    },
+    {
+      "symbol": "pmf_dScMgMemory2_c_PlayerMove",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local PMF literal is the configured .data symbol referenced by the native table initializer."
     }
   ],
   "relocations": [
@@ -854,7 +1599,7 @@
       "source": "0x021335b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_dScMgMemory2_c.cpp",
+      "symbol": "__sinit_d_s_mg_memory2.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021314e4"
@@ -864,7 +1609,7 @@
       "source": "0x2131810",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133810",
+      "symbol": "sMgCardSprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133810"
@@ -874,7 +1619,7 @@
       "source": "0x2131814",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142490",
+      "symbol": "sMemory2CardSprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2142490"
@@ -884,7 +1629,7 @@
       "source": "0x2131818",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d268",
+      "symbol": "pmf_dScMgMemory2_c_StateSetup",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d268"
@@ -894,7 +1639,7 @@
       "source": "0x213181c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021423e0",
+      "symbol": "sMemory2StateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x21423e0"
@@ -904,7 +1649,7 @@
       "source": "0x2131820",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2c8",
+      "symbol": "pmf_dScMgMemory2_c_RoundStart",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2c8"
@@ -914,7 +1659,7 @@
       "source": "0x2131824",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d250",
+      "symbol": "pmf_dScMgMemory2_c_StatePlay",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d250"
@@ -924,7 +1669,7 @@
       "source": "0x2131828",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2c0",
+      "symbol": "pmf_dScMgMemory2_c_StateJudge",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2c0"
@@ -934,7 +1679,7 @@
       "source": "0x213182c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d300",
+      "symbol": "pmf_dScMgMemory2_c_StateResult",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d300"
@@ -944,7 +1689,7 @@
       "source": "0x2131830",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d278",
+      "symbol": "pmf_dScMgMemory2_c_StateExit",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d278"
@@ -954,7 +1699,7 @@
       "source": "0x2131834",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2d0",
+      "symbol": "pmf_dScMgMemory2_c_RoundDealEasy",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2d0"
@@ -964,7 +1709,7 @@
       "source": "0x2131838",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142440",
+      "symbol": "sMemory2RoundTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2142440"
@@ -974,7 +1719,7 @@
       "source": "0x213183c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d290",
+      "symbol": "pmf_dScMgMemory2_c_RoundDealNormal",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d290"
@@ -984,7 +1729,7 @@
       "source": "0x2131840",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d260",
+      "symbol": "pmf_dScMgMemory2_c_RoundDealHard",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d260"
@@ -994,7 +1739,7 @@
       "source": "0x2131844",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d280",
+      "symbol": "pmf_dScMgMemory2_c_RoundDealFourth",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d280"
@@ -1004,7 +1749,7 @@
       "source": "0x2131848",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d298",
+      "symbol": "pmf_dScMgMemory2_c_RoundShowCards",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d298"
@@ -1014,7 +1759,7 @@
       "source": "0x213184c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d310",
+      "symbol": "pmf_dScMgMemory2_c_RoundHideCards",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d310"
@@ -1024,7 +1769,7 @@
       "source": "0x2131850",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d318",
+      "symbol": "pmf_dScMgMemory2_c_RoundWaitDeal",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d318"
@@ -1034,7 +1779,7 @@
       "source": "0x2131854",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2a0",
+      "symbol": "pmf_dScMgMemory2_c_RoundReadyCards",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2a0"
@@ -1044,7 +1789,7 @@
       "source": "0x2131858",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2a8",
+      "symbol": "pmf_dScMgMemory2_c_RoundReveal",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2a8"
@@ -1054,7 +1799,7 @@
       "source": "0x213185c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d248",
+      "symbol": "pmf_dScMgMemory2_c_ResultWait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d248"
@@ -1064,7 +1809,7 @@
       "source": "0x2131860",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d320",
+      "symbol": "pmf_dScMgMemory2_c_ResultReward",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d320"
@@ -1074,7 +1819,7 @@
       "source": "0x2131864",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021423c0",
+      "symbol": "sMemory2ResultTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x21423c0"
@@ -1084,7 +1829,7 @@
       "source": "0x2131868",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2f8",
+      "symbol": "pmf_dScMgMemory2_c_ResultFinish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2f8"
@@ -1094,7 +1839,7 @@
       "source": "0x213186c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d328",
+      "symbol": "pmf_dScMgMemory2_c_ResultTurnCards",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d328"
@@ -1104,7 +1849,7 @@
       "source": "0x2131870",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d308",
+      "symbol": "pmf_dScMgMemory2_c_CardMove",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d308"
@@ -1114,7 +1859,7 @@
       "source": "0x2131874",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2b0",
+      "symbol": "pmf_dScMgMemory2_c_CardSelect",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2b0"
@@ -1124,7 +1869,7 @@
       "source": "0x2131878",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2f0",
+      "symbol": "pmf_dScMgMemory2_c_CardFlipUp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2f0"
@@ -1134,7 +1879,7 @@
       "source": "0x213187c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142408",
+      "symbol": "sMemory2CardTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2142408"
@@ -1144,7 +1889,7 @@
       "source": "0x2131880",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d270",
+      "symbol": "pmf_dScMgMemory2_c_CardIdle",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d270"
@@ -1154,7 +1899,7 @@
       "source": "0x2131884",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2e8",
+      "symbol": "pmf_dScMgMemory2_c_CardWait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2e8"
@@ -1164,7 +1909,7 @@
       "source": "0x2131888",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2e0",
+      "symbol": "pmf_dScMgMemory2_c_CardFlipDown",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2e0"
@@ -1174,7 +1919,7 @@
       "source": "0x213188c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2d8",
+      "symbol": "pmf_dScMgMemory2_c_CardFlyAway",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2d8"
@@ -1184,7 +1929,7 @@
       "source": "0x2131890",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d258",
+      "symbol": "pmf_dScMgMemory2_c_PlayerDrop",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d258"
@@ -1194,7 +1939,7 @@
       "source": "0x2131894",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d330",
+      "symbol": "pmf_dScMgMemory2_c_PlayerMove",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d330"
@@ -1204,7 +1949,7 @@
       "source": "0x2131898",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021423a8",
+      "symbol": "sMemory2PlayerTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x21423a8"
@@ -1214,10 +1959,457 @@
       "source": "0x213189c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d2b8",
+      "symbol": "pmf_dScMgMemory2_c_PlayerWait",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213d2b8"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d248",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10ResultWaitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6538"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d250",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c9StatePlayEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f7234"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d258",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10PlayerDropEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f58d0"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d260",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c13RoundDealHardEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6a78"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d268",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10StateSetupEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f7280"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d270",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c8CardIdleEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6084"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d278",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c9StateExitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f7190"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d280",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c15RoundDealFourthEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6a00"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d288",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z24dScMgMemory2_c_classInitv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f75d4"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d290",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c15RoundDealNormalEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6b00"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d298",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c14RoundShowCardsEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6904"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c15RoundReadyCardsEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f67a0"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c11RoundRevealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6678"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10CardSelectEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5f0c"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10PlayerWaitEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5740"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10StateJudgeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f7210"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10RoundStartEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6bf0"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c13RoundDealEasyEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6b78"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c11CardFlyAwayEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5cb4"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c12CardFlipDownEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5de0"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c8CardWaitEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5e70"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10CardFlipUpEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5e74"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d2f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c12ResultFinishEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6230"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d300",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c11StateResultEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f71c8"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d308",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c8CardMoveEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6088"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d310",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c14RoundHideCardsEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6830"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d318",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c13RoundWaitDealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f670c"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d320",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c12ResultRewardEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f6488"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d328",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c15ResultTurnCardsEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f639c"
+    },
+    {
+      "section": ".data.gap58",
+      "source": "0x0213d330",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgMemory2_c10PlayerMoveEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020f5744"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@1741",
+      "to": "pmf_dScMgMemory2_c_ResultWait",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1688) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1688 to @1676 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1676 to @1681 (same symtab index 113, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1681 to @1709 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1709 to @1687 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1687 to @1693 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1693 to @1713 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1713 to @1712 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1712 to @1708 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1708 to @1707 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1707 to @1705 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1705 to @1742 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1742 to @1755 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1755 to @1747 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1697 to @1691 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1691 to @1690 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1690 to @1689 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1689 to @1696 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1746 to @1739 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1739 to @1741 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1742 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1742 to @1745 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1745 to @1741 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1713",
+      "to": "pmf_dScMgMemory2_c_StatePlay",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1661) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1661 to @1649 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1649 to @1654 (same symtab index 99, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1654 to @1681 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1681 to @1659 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1659 to @1665 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1665 to @1685 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1685 to @1684 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1684 to @1680 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1680 to @1679 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1679 to @1677 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1677 to @1714 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1714 to @1727 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1727 to @1719 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1669 to @1663 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1663 to @1662 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1662 to @1661 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1661 to @1668 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1718 to @1711 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1711 to @1713 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1714 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1714 to @1717 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1717 to @1713 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1763",
+      "to": "pmf_dScMgMemory2_c_PlayerDrop",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1710) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1710 to @1698 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1698 to @1703 (same symtab index 124, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1703 to @1731 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1731 to @1709 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1709 to @1715 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1715 to @1735 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1735 to @1734 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1734 to @1730 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1730 to @1729 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1729 to @1727 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1727 to @1764 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1764 to @1777 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1777 to @1769 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1719 to @1713 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1713 to @1712 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1712 to @1711 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1711 to @1718 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1768 to @1761 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1761 to @1763 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1764 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1764 to @1767 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1767 to @1763 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1727",
+      "to": "pmf_dScMgMemory2_c_RoundDealHard",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1675) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1675 to @1663 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1663 to @1668 (same symtab index 106, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1668 to @1695 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1695 to @1673 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1673 to @1679 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1679 to @1699 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1699 to @1698 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1698 to @1694 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1694 to @1693 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1693 to @1691 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1691 to @1728 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1728 to @1741 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1741 to @1733 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1683 to @1677 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1677 to @1676 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1676 to @1675 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1675 to @1682 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1732 to @1725 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1725 to @1727 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1728 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1728 to @1731 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1731 to @1727 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1711",
+      "to": "pmf_dScMgMemory2_c_StateSetup",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1659) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1659 to @1647 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1647 to @1652 (same symtab index 98, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1652 to @1679 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1679 to @1657 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1657 to @1663 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1663 to @1683 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1683 to @1682 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1682 to @1678 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1678 to @1677 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1677 to @1675 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1675 to @1712 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1712 to @1725 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1725 to @1717 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1667 to @1661 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1661 to @1660 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1660 to @1659 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1659 to @1666 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1716 to @1709 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1709 to @1711 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1712 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1712 to @1715 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1715 to @1711 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1751",
+      "to": "pmf_dScMgMemory2_c_CardIdle",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1698) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1698 to @1686 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1686 to @1691 (same symtab index 118, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1691 to @1719 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1719 to @1697 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1697 to @1703 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1703 to @1723 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1723 to @1722 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1722 to @1718 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1718 to @1717 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1717 to @1715 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1715 to @1752 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1752 to @1765 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1765 to @1757 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1707 to @1701 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1701 to @1700 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1700 to @1699 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1699 to @1706 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1756 to @1749 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1749 to @1751 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1752 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1752 to @1755 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1755 to @1751 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1719",
+      "to": "pmf_dScMgMemory2_c_StateExit",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1667) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1667 to @1655 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1655 to @1660 (same symtab index 102, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1660 to @1687 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1687 to @1665 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1665 to @1671 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1671 to @1691 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1691 to @1690 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1690 to @1686 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1686 to @1685 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1685 to @1683 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1683 to @1720 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1720 to @1733 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1733 to @1725 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1675 to @1669 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1669 to @1668 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1668 to @1667 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1667 to @1674 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1724 to @1717 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1717 to @1719 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1720 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1720 to @1723 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1723 to @1719 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1729",
+      "to": "pmf_dScMgMemory2_c_RoundDealFourth",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1677) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1677 to @1665 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1665 to @1670 (same symtab index 107, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1670 to @1697 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1697 to @1675 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1675 to @1681 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1681 to @1701 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1701 to @1700 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1700 to @1696 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1696 to @1695 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1695 to @1693 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1693 to @1730 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1730 to @1743 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1743 to @1735 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1685 to @1679 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1679 to @1678 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1678 to @1677 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1677 to @1684 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1734 to @1727 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1727 to @1729 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1730 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1730 to @1733 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1733 to @1729 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1725",
+      "to": "pmf_dScMgMemory2_c_RoundDealNormal",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1673) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1673 to @1661 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1661 to @1666 (same symtab index 105, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1666 to @1693 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1693 to @1671 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1671 to @1677 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1677 to @1697 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1697 to @1696 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1696 to @1692 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1692 to @1691 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1691 to @1689 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1689 to @1726 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1726 to @1739 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1739 to @1731 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1681 to @1675 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1675 to @1674 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1674 to @1673 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1673 to @1680 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1730 to @1723 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1723 to @1725 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1726 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1726 to @1729 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1729 to @1725 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1731",
+      "to": "pmf_dScMgMemory2_c_RoundShowCards",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1679) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1679 to @1667 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1667 to @1672 (same symtab index 108, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1672 to @1699 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1699 to @1677 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1677 to @1683 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1683 to @1703 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1703 to @1702 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1702 to @1698 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1698 to @1697 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1697 to @1695 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1695 to @1732 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1732 to @1745 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1745 to @1737 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1687 to @1681 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1681 to @1680 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1680 to @1679 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1679 to @1686 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1736 to @1729 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1729 to @1731 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1732 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1732 to @1735 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1735 to @1731 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1735",
+      "to": "pmf_dScMgMemory2_c_RoundReadyCards",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1683) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1683 to @1671 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1671 to @1676 (same symtab index 110, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1676 to @1703 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1703 to @1681 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1681 to @1687 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1687 to @1707 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1707 to @1706 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1706 to @1702 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1702 to @1701 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1701 to @1699 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1699 to @1736 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1736 to @1749 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1749 to @1741 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1691 to @1685 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1685 to @1684 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1684 to @1683 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1683 to @1690 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1740 to @1733 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1733 to @1735 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1736 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1736 to @1739 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1739 to @1735 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1739",
+      "to": "pmf_dScMgMemory2_c_RoundReveal",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1686) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1686 to @1674 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1674 to @1679 (same symtab index 112, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1679 to @1707 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1707 to @1685 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1685 to @1691 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1691 to @1711 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1711 to @1710 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1710 to @1706 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1706 to @1705 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1705 to @1703 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1703 to @1740 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1740 to @1753 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1753 to @1745 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1695 to @1689 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1689 to @1688 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1688 to @1687 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1687 to @1694 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1744 to @1737 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1737 to @1739 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1740 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1740 to @1743 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1743 to @1739 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1753",
+      "to": "pmf_dScMgMemory2_c_CardSelect",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1700) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1700 to @1688 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1688 to @1693 (same symtab index 119, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1693 to @1721 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1721 to @1699 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1699 to @1705 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1705 to @1725 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1725 to @1724 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1724 to @1720 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1720 to @1719 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1719 to @1717 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1717 to @1754 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1754 to @1767 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1767 to @1759 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1709 to @1703 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1703 to @1702 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1702 to @1701 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1701 to @1708 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1758 to @1751 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1751 to @1753 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1754 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1754 to @1757 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1757 to @1753 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1767",
+      "to": "pmf_dScMgMemory2_c_PlayerWait",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1714) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1714 to @1702 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1702 to @1707 (same symtab index 126, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1707 to @1735 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1735 to @1713 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1713 to @1719 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1719 to @1739 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1739 to @1738 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1738 to @1734 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1734 to @1733 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1733 to @1731 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1731 to @1768 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1768 to @1781 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1781 to @1773 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1723 to @1717 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1717 to @1716 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1716 to @1715 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1715 to @1722 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1772 to @1765 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1765 to @1767 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1768 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1768 to @1771 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1771 to @1767 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1715",
+      "to": "pmf_dScMgMemory2_c_StateJudge",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1663) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1663 to @1651 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1651 to @1656 (same symtab index 100, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1656 to @1683 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1683 to @1661 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1661 to @1667 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1667 to @1687 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1687 to @1686 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1686 to @1682 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1682 to @1681 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1681 to @1679 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1679 to @1716 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1716 to @1729 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1729 to @1721 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1671 to @1665 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1665 to @1664 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1664 to @1663 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1663 to @1670 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1720 to @1713 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1713 to @1715 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1716 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1716 to @1719 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1719 to @1715 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1721",
+      "to": "pmf_dScMgMemory2_c_RoundStart",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1669) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1669 to @1657 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1657 to @1662 (same symtab index 103, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1662 to @1689 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1689 to @1667 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1667 to @1673 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1673 to @1693 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1693 to @1692 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1692 to @1688 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1688 to @1687 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1687 to @1685 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1685 to @1722 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1722 to @1735 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1735 to @1727 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1677 to @1671 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1671 to @1670 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1670 to @1669 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1669 to @1676 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1726 to @1719 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1719 to @1721 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1722 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1722 to @1725 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1725 to @1721 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1723",
+      "to": "pmf_dScMgMemory2_c_RoundDealEasy",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1671) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1671 to @1659 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1659 to @1664 (same symtab index 104, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1664 to @1691 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1691 to @1669 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1669 to @1675 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1675 to @1695 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1695 to @1694 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1694 to @1690 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1690 to @1689 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1689 to @1687 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1687 to @1724 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1724 to @1737 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1737 to @1729 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1679 to @1673 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1673 to @1672 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1672 to @1671 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1671 to @1678 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1728 to @1721 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1721 to @1723 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1724 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1724 to @1727 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1727 to @1723 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1761",
+      "to": "pmf_dScMgMemory2_c_CardFlyAway",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1708) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1708 to @1696 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1696 to @1701 (same symtab index 123, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1701 to @1729 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1729 to @1707 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1707 to @1713 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1713 to @1733 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1733 to @1732 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1732 to @1728 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1728 to @1727 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1727 to @1725 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1725 to @1762 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1762 to @1775 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1775 to @1767 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1717 to @1711 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1711 to @1710 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1710 to @1709 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1709 to @1716 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1766 to @1759 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1759 to @1761 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1762 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1762 to @1765 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1765 to @1761 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1759",
+      "to": "pmf_dScMgMemory2_c_CardFlipDown",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1706) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1706 to @1694 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1694 to @1699 (same symtab index 122, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1699 to @1727 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1727 to @1705 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1705 to @1711 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1711 to @1731 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1731 to @1730 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1730 to @1726 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1726 to @1725 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1725 to @1723 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1723 to @1760 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1760 to @1773 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1773 to @1765 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1715 to @1709 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1709 to @1708 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1708 to @1707 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1707 to @1714 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1764 to @1757 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1757 to @1759 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1760 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1760 to @1763 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1763 to @1759 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1757",
+      "to": "pmf_dScMgMemory2_c_CardWait",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1704) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1704 to @1692 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1692 to @1697 (same symtab index 121, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1697 to @1725 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1725 to @1703 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1703 to @1709 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1709 to @1729 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1729 to @1728 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1728 to @1724 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1724 to @1723 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1723 to @1721 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1721 to @1758 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1758 to @1771 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1771 to @1763 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1713 to @1707 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1707 to @1706 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1706 to @1705 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1705 to @1712 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1762 to @1755 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1755 to @1757 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1758 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1758 to @1761 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1761 to @1757 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1755",
+      "to": "pmf_dScMgMemory2_c_CardFlipUp",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1702) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1702 to @1690 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1690 to @1695 (same symtab index 120, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1695 to @1723 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1723 to @1701 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1701 to @1707 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1707 to @1727 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1727 to @1726 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1726 to @1722 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1722 to @1721 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1721 to @1719 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1719 to @1756 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1756 to @1769 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1769 to @1761 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1711 to @1705 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1705 to @1704 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1704 to @1703 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1703 to @1710 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1760 to @1753 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1753 to @1755 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1756 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1756 to @1759 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1759 to @1755 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1747",
+      "to": "pmf_dScMgMemory2_c_ResultFinish",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1694) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1694 to @1682 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1682 to @1687 (same symtab index 116, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1687 to @1715 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1715 to @1693 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1693 to @1699 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1699 to @1719 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1719 to @1718 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1718 to @1714 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1714 to @1713 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1713 to @1711 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1711 to @1748 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1748 to @1761 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1761 to @1753 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1703 to @1697 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1697 to @1696 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1696 to @1695 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1695 to @1702 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1752 to @1745 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1745 to @1747 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1748 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1748 to @1751 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1751 to @1747 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1717",
+      "to": "pmf_dScMgMemory2_c_StateResult",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1665) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1665 to @1653 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1653 to @1658 (same symtab index 101, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1658 to @1685 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1685 to @1663 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1663 to @1669 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1669 to @1689 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1689 to @1688 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1688 to @1684 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1684 to @1683 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1683 to @1681 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1681 to @1718 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1718 to @1731 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1731 to @1723 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1673 to @1667 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1667 to @1666 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1666 to @1665 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1665 to @1672 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1722 to @1715 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1715 to @1717 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1718 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1718 to @1721 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1721 to @1717 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1749",
+      "to": "pmf_dScMgMemory2_c_CardMove",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1696) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1696 to @1684 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1684 to @1689 (same symtab index 117, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1689 to @1717 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1717 to @1695 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1695 to @1701 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1701 to @1721 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1721 to @1720 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1720 to @1716 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1716 to @1715 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1715 to @1713 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1713 to @1750 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1750 to @1763 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1763 to @1755 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1705 to @1699 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1699 to @1698 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1698 to @1697 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1697 to @1704 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1754 to @1747 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1747 to @1749 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1750 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1750 to @1753 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1753 to @1749 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1733",
+      "to": "pmf_dScMgMemory2_c_RoundHideCards",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1681) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1681 to @1669 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1669 to @1674 (same symtab index 109, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1674 to @1701 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1701 to @1679 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1679 to @1685 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1685 to @1705 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1705 to @1704 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1704 to @1700 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1700 to @1699 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1699 to @1697 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1697 to @1734 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1734 to @1747 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1747 to @1739 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1689 to @1683 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1683 to @1682 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1682 to @1681 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1681 to @1688 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1738 to @1731 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1731 to @1733 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1734 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1734 to @1737 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1737 to @1733 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1737",
+      "to": "pmf_dScMgMemory2_c_RoundWaitDeal",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1684) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1684 to @1672 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1672 to @1677 (same symtab index 111, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1677 to @1705 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1705 to @1683 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1683 to @1689 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1689 to @1709 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1709 to @1708 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1708 to @1704 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1704 to @1703 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1703 to @1701 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1701 to @1738 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1738 to @1751 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1751 to @1743 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1693 to @1687 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1687 to @1686 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1686 to @1685 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1685 to @1692 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1742 to @1735 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1735 to @1737 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1738 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1738 to @1741 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1741 to @1737 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1743",
+      "to": "pmf_dScMgMemory2_c_ResultReward",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1690) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1690 to @1678 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1678 to @1683 (same symtab index 114, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1683 to @1711 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1711 to @1689 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1689 to @1695 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1695 to @1715 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1715 to @1714 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1714 to @1710 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1710 to @1709 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1709 to @1707 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1707 to @1744 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1744 to @1757 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1757 to @1749 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1699 to @1693 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1693 to @1692 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1692 to @1691 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1691 to @1698 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1748 to @1741 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1741 to @1743 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1744 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1744 to @1747 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1747 to @1743 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1745",
+      "to": "pmf_dScMgMemory2_c_ResultTurnCards",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1692) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1692 to @1680 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1680 to @1685 (same symtab index 115, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1685 to @1713 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1713 to @1691 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1691 to @1697 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1697 to @1717 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1717 to @1716 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1716 to @1712 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1712 to @1711 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1711 to @1709 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1709 to @1746 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1746 to @1759 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1759 to @1751 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1701 to @1695 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1695 to @1694 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1694 to @1693 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1693 to @1700 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1750 to @1743 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1743 to @1745 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1746 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1746 to @1749 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1749 to @1745 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1765",
+      "to": "pmf_dScMgMemory2_c_PlayerMove",
+      "evidence": "Unique eight-byte native member-pointer constant identified by exact method relocation destination and zero adjustment; source retains correctly typed header method. Re-keyed +6 (from @1712) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed from @1712 to @1700 when ResultFinish's opt pragma was removed (#821). Re-keyed from @1700 to @1705 (same symtab index 125, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1705 to @1733 when d_s_mg_memory2.cpp's this-offset card and player loops became member access (measured numbering). Re-keyed from @1733 to @1711 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1711 to @1717 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1717 to @1737 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1737 to @1736 when Re-keyed when the hand-expanded RNG became the shared MG_RAND macro (#5214; measured from the compiled object: same section, size and order). (measured from the compiled object: same section, size and order). Re-keyed from @1736 to @1732 when the record classes' helpers became real methods: the added method declarations in the class headers move this TU's compiler-local numbering. Re-keyed from @1732 to @1731 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1731 to @1729 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1729 to @1766 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1766 to @1779 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1779 to @1771 when #5501's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1721 to @1715 after CheckFinished dropped three of its inline_fn reads (measured from the compiled object). Re-keyed from @1715 to @1714 when CardFlyAway's FlyAwaySceneView view of the scene gave way to mCards[cardIndex] and mDifficulty (#821) (measured from the compiled object). Re-keyed from @1714 to @1713 when RoundDealHard's DealSceneView view of the scene gave way to its members (#821) (measured from the compiled object). Re-keyed from @1713 to @1720 when ResultWait's ScoreView cast of gMgScene gave way to a dScMgBase_c pointer (#821) (measured from the compiled object). Re-keyed from @1770 to @1763 when the scene helpers became dScMgBase_c members (#821, composed onto the 1116b batch) (measured from the compiled object). Re-keyed from @1763 to @1765 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1766 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1766 to @1769 after #821 r94 (ShuffleCards' three check gotos became for (;;) retry loops) (measured from the compiled object). Re-keyed from @1769 to @1765 when the minigame file handles (Dealer, MascotWalker, FlowerFace, Presenter) became the shared ModelFile/AnimFile/TexSeqFile classes and their nine wrapper declarations left the included headers (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

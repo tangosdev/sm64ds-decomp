@@ -1,8 +1,8 @@
 {
   "id": "ov003/dScTitle_c",
   "module": "ov003",
-  "source": "src/actors/dScTitle_c.cpp",
-  "promoted_source": "src/actors/dScTitle_c.cpp",
+  "source": "src/game/stages/d_s_title.cpp",
+  "promoted_source": "src/game/stages/d_s_title.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -10,13 +10,25 @@
     "class label(s): dScTitle_c",
     "module sinit corroboration: 0 sinit(s) / 0 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "HISTORY: BOUNDARY, right edge: the factory abuts InitResources at 0x020adc10 and is the last function the cartridge places before func_ov003_020adc74, which is NOT this class's -- it is the caption/dMeter_c helper pair (0x020adc74, 0x020adcbc) that func_ov003_020ad6ec calls out to and that the dScStarSel_c run below 0x020addfc also uses. Those two stay separately enrolled, so this TU's licensed .text ends at 0x020adc74. Left edge is the ov003 .text start (0x020ad660).",
-    "CLASSINIT TAIL FOLD (2026-10-10): the two helpers above the factory, func_ov003_020adc74 (0x020adc74, size 0x48) and func_ov003_020adcbc (0x020adcbc, size 0x140), formerly src/unnamed/ov003/func_ov003_020adc74.cpp and func_ov003_020adcbc.cpp, are folded in, so the TU is 11 functions over .text 0x020ad660..0x020addfc, ROM ordinals 0..10, and abuts dScStarSel_c at 0x020addfc. Source order is the reverse of the ROM's, so the two sit above dScTitle_c_classInit. Membership: each has exactly one caller in the image, func_ov003_020ad6ec in this TU (bl at 0x020ad764 to 020adcbc, at 0x020ad784 to 020adc74), and dScStarSel_c's own manifest measured zero references to either from its run. The 44 ov006 calls a census once credited to 0x020adc74 resolve to func_ov004_020adc74, a different function at the same address in ov004 (which shares ov003's load address and is the overlay ov006 runs beside, as dScMgBase_c's home): ov006 uses its return value as a loaded-file pointer, while the ov003 function returns nothing and writes a string into the BG0 screen map. The earlier claim that dScStarSel_c shares them is therefore superseded."
+    "CLASSINIT TAIL FOLD (2026-10-10): the two helpers above the factory, func_ov003_020adc74 (0x020adc74, size 0x48) and func_ov003_020adcbc (0x020adcbc, size 0x140), formerly src/unnamed/ov003/func_ov003_020adc74.cpp and func_ov003_020adcbc.cpp, are folded in, so the TU is 11 functions over .text 0x020ad660..0x020addfc, ROM ordinals 0..10, and abuts dScStarSel_c at 0x020addfc. Source order is the reverse of the ROM's, so the two sit above dScTitle_c_classInit. Membership: each has exactly one caller in the image, func_ov003_020ad6ec in this TU (bl at 0x020ad764 to 020adcbc, at 0x020ad784 to 020adc74), and dScStarSel_c's own manifest measured zero references to either from its run. The 44 ov006 calls a census once credited to 0x020adc74 resolve to Ov004_LoadFileByPath, a different function at the same address in ov004 (which shares ov003's load address and is the overlay ov006 runs beside, as dScMgBase_c's home): ov006 uses its return value as a loaded-file pointer, while the ov003 function returns nothing and writes a string into the BG0 screen map. The earlier claim that dScStarSel_c shares them is therefore superseded.",
+    "CURRENT DATA OWNERSHIP: the complete 54-row level-selection table (432 bytes) and 54 native string literals plus profile/own RTTI/name/vtable (824 bytes) are compiled by the current reconstructed TU. Consumer relationships and native order/bytes support this assignment; no original TU filename/boundary is claimed. Three configured aliases remain zero-storage identities.",
+    "Native string literals retain STB_LOCAL binding. The 54 numeric labels are marked local in symbols.txt, matching dsd apply on the genuine final ELF. The module-qualified incoming-reference census finds exactly one own-table reference per literal and no external consumers. This is current compiler identity, not a claim that original source identifiers were recovered."
   ],
   "sections": [
     {
       "name": ".text",
       "start": "0x020ad660",
       "end": "0x020addfc"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x020b117c",
+      "end": "0x020b132c"
+    },
+    {
+      "name": ".data",
+      "start": "0x020b1360",
+      "end": "0x020b1698"
     }
   ],
   "functions": [
@@ -35,7 +47,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov003_020ad6ec",
+      "symbol": "_ZN10dScTitle_c20TitleScrollLevelListEv",
       "address": "0x020ad6ec",
       "size": "0x000000b4",
       "legacy_source": "src/func_ov003_020ad6ec.c",
@@ -77,43 +89,453 @@
       "ordinal": 7
     },
     {
-      "symbol": "dScTitle_c_classInit",
+      "symbol": "_Z20dScTitle_c_classInitv",
       "address": "0x020adc10",
       "size": "0x00000064",
       "legacy_source": "src/d_s_title.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov003_020adc74",
+      "symbol": "_Z16TitlePrintStringPaii",
       "address": "0x020adc74",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/ov003/func_ov003_020adc74.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "func_ov003_020adcbc",
+      "symbol": "_Z18TitlePrintLevelRowiii",
       "address": "0x020adcbc",
       "size": "0x00000140",
       "legacy_source": "src/unnamed/ov003/func_ov003_020adcbc.cpp",
       "ordinal": 10
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov003_020b1360",
+      "address": "0x020b1360",
+      "size": "0x5",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1368",
+      "address": "0x020b1368",
+      "size": "0x7",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1370",
+      "address": "0x020b1370",
+      "size": "0x8",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1378",
+      "address": "0x020b1378",
+      "size": "0x8",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "g_profile_TITLE",
+      "address": "0x020b1380",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1388",
+      "address": "0x020b1388",
+      "size": "0x8",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1390",
+      "address": "0x020b1390",
+      "size": "0x9",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b139c",
+      "address": "0x020b139c",
+      "size": "0x9",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13a8",
+      "address": "0x020b13a8",
+      "size": "0x9",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13b4",
+      "address": "0x020b13b4",
+      "size": "0x9",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13c0",
+      "address": "0x020b13c0",
+      "size": "0x9",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13cc",
+      "address": "0x020b13cc",
+      "size": "0x9",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13d8",
+      "address": "0x020b13d8",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13e4",
+      "address": "0x020b13e4",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13f0",
+      "address": "0x020b13f0",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b13fc",
+      "address": "0x020b13fc",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1408",
+      "address": "0x020b1408",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1414",
+      "address": "0x020b1414",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1420",
+      "address": "0x020b1420",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b142c",
+      "address": "0x020b142c",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1438",
+      "address": "0x020b1438",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1444",
+      "address": "0x020b1444",
+      "size": "0xa",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1450",
+      "address": "0x020b1450",
+      "size": "0xb",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b145c",
+      "address": "0x020b145c",
+      "size": "0xb",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1468",
+      "address": "0x020b1468",
+      "size": "0xb",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1474",
+      "address": "0x020b1474",
+      "size": "0xb",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1480",
+      "address": "0x020b1480",
+      "size": "0xb",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b148c",
+      "address": "0x020b148c",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "_ZTI10dScTitle_c",
+      "address": "0x020b1498",
+      "size": "0xc",
+      "binding": "STB_LOPROC",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14a4",
+      "address": "0x020b14a4",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14b0",
+      "address": "0x020b14b0",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14bc",
+      "address": "0x020b14bc",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14c8",
+      "address": "0x020b14c8",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14d4",
+      "address": "0x020b14d4",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14e0",
+      "address": "0x020b14e0",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14ec",
+      "address": "0x020b14ec",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b14f8",
+      "address": "0x020b14f8",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1504",
+      "address": "0x020b1504",
+      "size": "0xc",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1510",
+      "address": "0x020b1510",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1520",
+      "address": "0x020b1520",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1530",
+      "address": "0x020b1530",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1540",
+      "address": "0x020b1540",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1550",
+      "address": "0x020b1550",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1560",
+      "address": "0x020b1560",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1570",
+      "address": "0x020b1570",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1580",
+      "address": "0x020b1580",
+      "size": "0xd",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "_ZTS10dScTitle_c",
+      "address": "0x020b1590",
+      "size": "0xd",
+      "binding": "STB_LOPROC",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b15a0",
+      "address": "0x020b15a0",
+      "size": "0xe",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b15b0",
+      "address": "0x020b15b0",
+      "size": "0xe",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b15c0",
+      "address": "0x020b15c0",
+      "size": "0xe",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b15d0",
+      "address": "0x020b15d0",
+      "size": "0xe",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b15e0",
+      "address": "0x020b15e0",
+      "size": "0xf",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b15f0",
+      "address": "0x020b15f0",
+      "size": "0x10",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1600",
+      "address": "0x020b1600",
+      "size": "0x10",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1610",
+      "address": "0x020b1610",
+      "size": "0x10",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1620",
+      "address": "0x020b1620",
+      "size": "0x11",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "data_ov003_020b1634",
+      "address": "0x020b1634",
+      "size": "0x11",
+      "binding": "STB_LOCAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    },
+    {
+      "symbol": "_ZTV10dScTitle_c",
+      "address": "0x020b1650",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json.",
+      "emitted_storage_address": "0x020b1648",
+      "address_point_bias": "0x8"
+    }
+  ],
   "bss": [],
   "notes": [
-    "Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209b2f4' differs between the legacy file that used to hold _ZN10dScTitle_c6RenderEv and the one that held _ZN10dScTitle_c8BehaviorEv; kept the first, the other is commented out for review. RESOLVED: three spellings actually arrived, not two -- `int[]` (func_ov003_020ad6ec), `int` (Render) and `u32` (Behavior) -- and `u32` is the one the bytes need, because Behavior reduces the cursor index with `% 0x36` and an unsigned reduction is not the signed one. The array spelling was only ever read at [0], so it collapses to the same scalar. verify reports 9/9 MATCH with the single `extern u32` spelling.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov003_020ad6ec' differs between the legacy file that used to hold _ZN10dScTitle_c8BehaviorEv and the one that held _ZN10dScTitle_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the two call sites spelt the parameter `char *` and `int` while the definition took `(void)` -- legal across three separate objects, an overload error once merged. The body ignores the argument, but both call sites do load the receiver into r0 in the cartridge, so the parameter is kept and spelled `void *`, the one spelling neither call site has to cast away from. The definition takes an unnamed `void *` and byte-matches at 0xb4 unchanged.",
-    "RECONCILED BY HAND, not reported by tubuild's conflict detector, which compares declaration spellings within the merged set rather than against the headers the merged file now includes. (1) The legacy InitResources source carried a shadow `namespace G2 { unsigned short *GetBG0ScrPtr(); }` and did not include decl_common.h. The merged TU does include it, and include/decl_common.h:395 declares a real ROM symbol `extern int G2[];` -- a variable-hides-a-tag lookup, so mwccarm reports `illegal namespace` on the namespace and `undefined identifier 'G2'` at the call. The namespace is dropped and the function is spelt by its final mangled name, `_ZN2G212GetBG0ScrPtrEv`, returning `void *`: that is the tree's plurality spelling (the symbol is declared five different ways across five files) and the one cast at the single call site is free. The sibling `namespace GX` has no such collision and is carried unchanged. (2) data_0209b2f8 arrived as `extern int data_0209b2f8[]` from func_ov003_020ad6ec, against include/decl_common.h:814's `extern int data_0209b2f8;` -- an array against a scalar. The header won; the four `[0]` subscripts became scalar accesses.",
-    "Genuine lifecycle source form: include/dScTitle_c.h now defines the virtual destructor inline and this TU defines InitResources as the key function. The destructor was previously DECLARED in the header and hand-written twice, once per D1/D0 shard, which is only legal while the two live in separate objects; out of line in one TU mwccarm emits D2, D0, D1, which is not the cartridge's order (D1 0x020ad660 below D0 0x020ad69c). Inline-in-class moves the key function to the first DECLARED non-inline virtual, InitResources, and the vtable's slots 16/17 then odr-use D1 then D0 in ROM order with no D2 emitted. The empty body still reproduces all 0x8c bytes of the pair. The brace is on the signature line deliberately: tools/check_header_offsets.py only recognises an inline body when the signature line itself carries the `{`. include/dScTitle_c.h has no includer outside this TU, so the change has no reverse-include fan-out.",
-    "HISTORY: Leftover cleanup folded dScTitle_c_classInit as `return new dScTitle_c();`; fBase_c::operator new(unsigned long) forwards _ZN7fBase_cnwEj and the 0x54 literal is the class's own size. The factory abuts InitResources at 0x020adc10 and this TU's licensed .text ends at 0x020adc74. The hand-written shard reached the class vtable through the alias data_ov003_020b1650; `new` reaches it through _ZTV10dScTitle_c at the same address, and reloc_audit check_destinations() confirms the destination identity. `return new` also emits homeless _ZN8dScene_cD2Ev / _ZN7dBase_cD2Ev after classInit -- neither has a configured ROM symbol or an inbound relocation once the licensed leaf D1/D0 pair is retained, and both are explicitly deadstripped. The two abutting helpers above the factory, func_ov003_020adc74 and func_ov003_020adcbc, are NOT claimed here: func_ov003_020ad6ec calls out to them and so does the dScStarSel_c run below 0x020addfc, so they stay separately enrolled and the boundary sits at 0x020adc74.",
-    "Text-only: the emitted _ZTV/_ZTI/_ZTS are licensed deadstrip-data (data objects cannot use deadstrip-duplicate); data: []. MEASURED SEPARATELY rather than argued: `python tools/romdata_check.py --files src/actors/dScTitle_c.cpp` reports 9 symbols, 5 VERIFIED (116 bytes equal), 4 PARTIAL (36 bytes equal), 0 DIFFERS. The CLI prints only bucket totals, so the per-symbol verdicts were recovered by calling tools/romdata_check.py check_object() directly: _ZTV10dScTitle_c is VERIFIED at 72 bytes -- the full 18 slots -- and so are _ZTI10dScTitle_c and all three ancestor typeinfo RECORDS (_ZTI7fBase_c, _ZTI7dBase_c, _ZTI8dScene_c). The 4 PARTIAL are the typeinfo NAME strings (_ZTS10dScTitle_c, _ZTS7fBase_c, _ZTS7dBase_c, _ZTS8dScene_c), whose symbols.txt extents run past the bytes the string itself occupies; none of them is the vtable. Nothing this TU emits disagrees with the cartridge."
+    "HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership): Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gTitleCursor' differs between the legacy file that used to hold _ZN10dScTitle_c6RenderEv and the one that held _ZN10dScTitle_c8BehaviorEv; kept the first, the other is commented out for review. RESOLVED: three spellings actually arrived, not two -- `int[]` (func_ov003_020ad6ec), `int` (Render) and `u32` (Behavior) -- and `u32` is the one the bytes need, because Behavior reduces the cursor index with `% 0x36` and an unsigned reduction is not the signed one. The array spelling was only ever read at [0], so it collapses to the same scalar. verify reports 9/9 MATCH with the single `extern u32` spelling. HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership).",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov003_020ad6ec' differs between the legacy file that used to hold _ZN10dScTitle_c8BehaviorEv and the one that held _ZN10dScTitle_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the two call sites spelt the parameter `char *` and `int` while the definition took `(void)` -- legal across three separate objects, an overload error once merged. The body ignores the argument, but both call sites do load the receiver into r0 in the cartridge, so the parameter is kept and spelled `void *`, the one spelling neither call site has to cast away from. The definition takes an unnamed `void *` and byte-matches at 0xb4 unchanged. HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership).",
+    "HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership): RECONCILED BY HAND, not reported by tubuild's conflict detector, which compares declaration spellings within the merged set rather than against the headers the merged file now includes. (1) The legacy InitResources source carried a shadow `namespace G2 { unsigned short *GetBG0ScrPtr(); }` and did not include decl_common.h. The merged TU does include it, and include/decl_common.h:395 declares a real ROM symbol `extern int G2[];` -- a variable-hides-a-tag lookup, so mwccarm reports `illegal namespace` on the namespace and `undefined identifier 'G2'` at the call. The namespace is dropped and the function is spelt by its final mangled name, `G2_GetBG0ScrPtr`, returning `void *`: that is the tree's plurality spelling (the symbol is declared five different ways across five files) and the one cast at the single call site is free. The sibling `namespace GX` has no such collision and is carried unchanged. (2) gTitleListTop arrived as `extern int gTitleListTop[]` from func_ov003_020ad6ec, against include/decl_common.h:814's `extern int gTitleListTop;` -- an array against a scalar. The header won; the four `[0]` subscripts became scalar accesses.",
+    "HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership): Genuine lifecycle source form: include/dScTitle_c.h now defines the virtual destructor inline and this TU defines InitResources as the key function. The destructor was previously DECLARED in the header and hand-written twice, once per D1/D0 shard, which is only legal while the two live in separate objects; out of line in one TU mwccarm emits D2, D0, D1, which is not the cartridge's order (D1 0x020ad660 below D0 0x020ad69c). Inline-in-class moves the key function to the first DECLARED non-inline virtual, InitResources, and the vtable's slots 16/17 then odr-use D1 then D0 in ROM order with no D2 emitted. The empty body still reproduces all 0x8c bytes of the pair. The brace is on the signature line deliberately: tools/check_header_offsets.py only recognises an inline body when the signature line itself carries the `{`. include/dScTitle_c.h has no includer outside this TU, so the change has no reverse-include fan-out.",
+    "HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership): HISTORY: Leftover cleanup folded dScTitle_c_classInit as `return new dScTitle_c();`; fBase_c::operator new(unsigned long) forwards _ZN7fBase_cnwEj and the 0x54 literal is the class's own size. The factory abuts InitResources at 0x020adc10 and this TU's licensed .text ends at 0x020adc74. The hand-written shard reached the class vtable through the alias data_ov003_020b1650; `new` reaches it through _ZTV10dScTitle_c at the same address, and reloc_audit check_destinations() confirms the destination identity. `return new` also emits homeless _ZN8dScene_cD2Ev / _ZN7dBase_cD2Ev after classInit -- neither has a configured ROM symbol or an inbound relocation once the licensed leaf D1/D0 pair is retained, and both are explicitly deadstripped. The two abutting helpers above the factory, func_ov003_020adc74 and func_ov003_020adcbc, are NOT claimed here: func_ov003_020ad6ec calls out to them and so does the dScStarSel_c run below 0x020addfc, so they stay separately enrolled and the boundary sits at 0x020adc74.",
+    "HISTORY (original nine-function/text-only promotion, superseded by the helper fold and current data ownership): Text-only: the emitted _ZTV/_ZTI/_ZTS are licensed deadstrip-data (data objects cannot use deadstrip-duplicate); data: []. MEASURED SEPARATELY rather than argued: `python tools/romdata_check.py --files src/game/stages/d_s_title.cpp` reports 9 symbols, 5 VERIFIED (116 bytes equal), 4 PARTIAL (36 bytes equal), 0 DIFFERS. The CLI prints only bucket totals, so the per-symbol verdicts were recovered by calling tools/romdata_check.py check_object() directly: _ZTV10dScTitle_c is VERIFIED at 72 bytes -- the full 18 slots -- and so are _ZTI10dScTitle_c and all three ancestor typeinfo RECORDS (_ZTI7fBase_c, _ZTI7dBase_c, _ZTI8dScene_c). The 4 PARTIAL are the typeinfo NAME strings (_ZTS10dScTitle_c, _ZTS7fBase_c, _ZTS7dBase_c, _ZTS8dScene_c), whose symbols.txt extents run past the bytes the string itself occupies; none of them is the vtable. Nothing this TU emits disagrees with the cartridge.",
+    "Data continuation: notes/agents/handoffs/data-title-native1017.md. Strings and scalar row values are native C++ initializers, never copied ROM payloads; two unknown row bytes remain natural padding. Existing ABI/raw-layout debt is recorded under issue4052."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov003-dScTitle_c/dScTitle_c.o (gitignored)",
+    "object": "build/tu/ov003-dScTitle_c/d_s_title.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 11,
     "functions_declared": 11,
@@ -127,24 +549,19 @@
         "_ZN8dScene_cD2Ev"
       ],
       "droppedSections": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
         12,
         13,
-        14,
         15,
-        16,
         17,
-        18,
-        36,
-        37,
-        38,
-        39
+        25,
+        42,
+        43,
+        46,
+        47,
+        94,
+        95,
+        96,
+        97
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -152,22 +569,17 @@
         "_ZTS7dBase_c",
         "_ZTS8dScene_c",
         "_ZTI7dBase_c",
-        "_ZTI8dScene_c",
-        "_ZTI10dScTitle_c",
-        "_ZTS10dScTitle_c",
-        "_ZTV10dScTitle_c"
+        "_ZTI8dScene_c"
       ],
       "dataExternalized": [
-        "_ZTI10dScTitle_c",
         "_ZTI7dBase_c",
         "_ZTI7fBase_c",
         "_ZTI8dScene_c",
-        "_ZTS10dScTitle_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
-        "_ZTS8dScene_c",
-        "_ZTV10dScTitle_c"
-      ]
+        "_ZTS8dScene_c"
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -178,7 +590,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/ov003-dScTitle_c/link (gitignored)",
       "phases": {
         "delink": true,
@@ -191,7 +603,7 @@
       },
       "tuRange": {
         "start": "0x020ad660",
-        "end": "0x020adc74",
+        "end": "0x020addfc",
         "differingBytes": 0,
         "firstDiff": null
       },
@@ -199,48 +611,175 @@
         {
           "section": ".text",
           "start": "0x020ad660",
-          "end": "0x020adc74",
+          "end": "0x020addfc",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata",
+          "start": "0x020b117c",
+          "end": "0x020b132c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x020b1360",
+          "end": "0x020b1698",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 9
+          "LICENSED": 70
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
+        "groups": [
+          {
+            "section": ".rodata",
+            "original": [
+              75
+            ],
+            "desired": [
+              75
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              11,
+              14,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              41,
+              44,
+              45,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73
+            ],
+            "desired": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              11,
+              14,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              41,
+              44,
+              45,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73
+            ]
+          }
+        ],
         "objisolate": null,
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -264,65 +803,1098 @@
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits the whole inheritance chain's typeinfo record as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086d70, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor ABI output remains outside this reconstructed TU: its canonical ARM9 provider is retained. Native emission remains byte-audited before isolation; current title data ownership covers only its own RTTI/name/vtable, profile, level table and strings.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086d70"
     },
     {
       "symbol": "_ZTS7fBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits the whole inheritance chain's typeinfo name as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e60, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor ABI output remains outside this reconstructed TU: its canonical ARM9 provider is retained. Native emission remains byte-audited before isolation; current title data ownership covers only its own RTTI/name/vtable, profile, level table and strings.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
     },
     {
       "symbol": "_ZTS7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits the whole inheritance chain's typeinfo name as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e54, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor ABI output remains outside this reconstructed TU: its canonical ARM9 provider is retained. Native emission remains byte-audited before isolation; current title data ownership covers only its own RTTI/name/vtable, profile, level table and strings.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e54"
     },
     {
       "symbol": "_ZTS8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits the whole inheritance chain's typeinfo name as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914b0, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor ABI output remains outside this reconstructed TU: its canonical ARM9 provider is retained. Native emission remains byte-audited before isolation; current title data ownership covers only its own RTTI/name/vtable, profile, level table and strings.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914b0"
     },
     {
       "symbol": "_ZTI7dBase_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits the whole inheritance chain's typeinfo record as vague linkage. The cartridge keeps its canonical copy at arm9:0x02086e78, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor ABI output remains outside this reconstructed TU: its canonical ARM9 provider is retained. Native emission remains byte-audited before isolation; current title data ownership covers only its own RTTI/name/vtable, profile, level table and strings.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78"
     },
     {
       "symbol": "_ZTI8dScene_c",
       "disposition": "deadstrip-data",
-      "reason": "Ancestor passenger. This TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits the whole inheritance chain's typeinfo record as vague linkage. The cartridge keeps its canonical copy at arm9:0x020914d4, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
+      "reason": "Ancestor ABI output remains outside this reconstructed TU: its canonical ARM9 provider is retained. Native emission remains byte-audited before isolation; current title data ownership covers only its own RTTI/name/vtable, profile, level table and strings.",
       "canonical_module": "arm9",
       "canonical_address": "0x020914d4"
+    }
+  ],
+  "production_mode": "intact-object",
+  "rodata": [
+    {
+      "symbol": "sTitleLevelEntries",
+      "address": "0x020b117c",
+      "size": "0x1b0",
+      "binding": "STB_GLOBAL",
+      "evidence": "Native C++ object and all module-qualified relocated bytes match retail; see notes/experiments/data-title-native1017.json."
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".rodata",
+      "source": "0x020b117c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13a8",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13a8"
     },
     {
-      "symbol": "_ZTI10dScTitle_c",
-      "disposition": "deadstrip-data",
-      "reason": "This class's own typeinfo record, emitted here because this TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits it as vague linkage -- which is the point: the emission is real, compiler-generated, and byte-compared against retail. The cartridge keeps its canonical copy at ov003:0x020b1498, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov003",
-      "canonical_address": "0x020b1498"
+      "section": ".rodata",
+      "source": "0x020b1184",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1610",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1610"
     },
     {
+      "section": ".rodata",
+      "source": "0x020b118c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1414",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1414"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1194",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b15f0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b15f0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b119c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13d8",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13d8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1408",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1408"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14ec",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14ec"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1600",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1600"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1510",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1510"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1520",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1520"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1370",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1370"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1504",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1504"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1530",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1530"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1360",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1360"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13f0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13f0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1388",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1388"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b11fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14bc",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14bc"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1204",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13e4",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13e4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b120c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1468",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1468"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1214",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13fc",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13fc"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b121c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b142c",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b142c"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1224",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1474",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1474"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b122c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b139c",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b139c"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1234",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14c8",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14c8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b123c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14d4",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14d4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1244",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14e0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14e0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b124c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1550",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1550"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1254",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14f8",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14f8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b125c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b15e0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b15e0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1264",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1634",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1634"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b126c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1368",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1368"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1274",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13b4",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13b4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b127c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13cc",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13cc"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1284",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1580",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1580"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b128c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b15a0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b15a0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1294",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1450",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1450"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b129c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b148c",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b148c"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1480",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1480"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14a4",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14a4"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b145c",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b145c"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b14b0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b14b0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1620",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1620"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1390",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1390"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1444",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1444"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1540",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1540"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b15b0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b15b0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1560",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1560"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b15c0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b15c0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b12fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1570",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1570"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1304",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b15d0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b15d0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b130c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1438",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1438"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1314",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1378",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1378"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b131c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b13c0",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b13c0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x020b1324",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov003_020b1420",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1420"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1380",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z20dScTitle_c_classInitv",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020adc10"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1498",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "main",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b149c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
       "symbol": "_ZTS10dScTitle_c",
-      "disposition": "deadstrip-data",
-      "reason": "This class's own typeinfo name, emitted here because this TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits it as vague linkage -- which is the point: the emission is real, compiler-generated, and byte-compared against retail. The cartridge keeps its canonical copy at ov003:0x020b1590, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov003",
-      "canonical_address": "0x020b1590"
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1590"
     },
     {
-      "symbol": "_ZTV10dScTitle_c",
-      "disposition": "deadstrip-data",
-      "reason": "This class's own vtable, emitted here because this TU defines dScTitle_c's key function (InitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function), so mwcc emits it as vague linkage -- which is the point: the emission is real, compiler-generated, and byte-compared against retail. The cartridge keeps its canonical copy at ov003:0x020b1650, outside this TU's only licensed range (.text 0x020ad660-0x020adc74), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. THE EXTENT IS PROVEN, not inferred. mwcc emits 0x50 bytes here. ov003's symbols.txt places _ZTV10dScTitle_c at the ADDRESS POINT 0x020b1650 and starts the next data symbol data_ov003_020b1698 0x48 above it -- that 0x48 is the 18 slots without the two header words (offset-to-top, then the _ZTI10dScTitle_c pointer), so the emitted section runs 0x020b1648..0x020b1698 and the emitted table is the WHOLE table, not a prefix. Do not read the tool's romExtent of 0x48 as the emitted section's size. 18 slots is also dScene_c's own count: dScTitle_c adds no new virtual and overrides seven of them (0, 3, 6, 9, 12, 16, 17), per tools/rtti_vtables.py --own dScTitle_c. Note the ROM's _ZTV symbol IS the address point, so the canonical address above is 8 bytes above the emitted section's start, and the symbols.txt address point 0x020b1650 is unchanged.",
-      "canonical_module": "ov003",
-      "canonical_address": "0x020b1650"
+      "section": ".data",
+      "source": "0x020b14a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dScene_c",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x020914d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b164c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dScTitle_c",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020b1498"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1650",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ada9c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1654",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e638"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1658",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e62c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b165c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ada80"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1660",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e5f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1664",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e5d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1668",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ad814"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b166c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e3d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1670",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e3c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1674",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_c6RenderEv",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ad7a4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1678",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e3a4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b167c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0202e398"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1680",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ad7a0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1684",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1688",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b168c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "main",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1690",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_cD1Ev",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ad660"
+    },
+    {
+      "section": ".data",
+      "source": "0x020b1694",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dScTitle_cD0Ev",
+      "addend": 0,
+      "target_module": "overlay(3)",
+      "target_address": "0x020ad69c"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@244",
+      "to": "data_ov003_020b1360",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @200 to @203 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @200 to @193 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @196 to @199 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @199 to @196 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @196 to @195 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @195 to @199 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @199 to @205 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @205 to @242 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @242 to @244 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@261",
+      "to": "data_ov003_020b1368",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @217 to @220 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @217 to @210 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @213 to @216 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @216 to @213 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @213 to @212 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @212 to @216 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @216 to @222 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @222 to @259 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @259 to @261 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@241",
+      "to": "data_ov003_020b1370",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @197 to @200 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @197 to @190 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @193 to @196 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @196 to @193 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @193 to @192 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @192 to @196 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @196 to @202 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @202 to @239 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @239 to @241 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@282",
+      "to": "data_ov003_020b1378",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @238 to @241 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @238 to @231 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @234 to @237 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @237 to @234 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @234 to @233 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @233 to @237 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @237 to @243 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @243 to @280 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @280 to @282 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@246",
+      "to": "data_ov003_020b1388",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @202 to @205 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @202 to @195 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @198 to @201 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @201 to @198 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @198 to @197 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @197 to @201 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @201 to @207 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @207 to @244 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @244 to @246 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@273",
+      "to": "data_ov003_020b1390",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @229 to @232 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @229 to @222 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @225 to @228 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @228 to @225 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @225 to @224 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @224 to @228 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @228 to @234 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @234 to @271 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @271 to @273 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@253",
+      "to": "data_ov003_020b139c",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @209 to @212 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @209 to @202 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @205 to @208 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @208 to @205 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @205 to @204 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @204 to @208 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @208 to @214 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @214 to @251 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @251 to @253 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@231",
+      "to": "data_ov003_020b13a8",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @187 to @190 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @187 to @180 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @183 to @186 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @186 to @183 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @183 to @182 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @182 to @186 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @186 to @192 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @192 to @229 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @229 to @231 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@262",
+      "to": "data_ov003_020b13b4",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @218 to @221 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @218 to @211 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @214 to @217 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @217 to @214 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @214 to @213 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @213 to @217 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @217 to @223 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @223 to @260 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @260 to @262 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@283",
+      "to": "data_ov003_020b13c0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @239 to @242 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @239 to @232 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @235 to @238 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @238 to @235 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @235 to @234 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @234 to @238 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @238 to @244 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @244 to @281 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @281 to @283 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@263",
+      "to": "data_ov003_020b13cc",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @219 to @222 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @219 to @212 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @215 to @218 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @218 to @215 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @215 to @214 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @214 to @218 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @218 to @224 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @224 to @261 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @261 to @263 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@235",
+      "to": "data_ov003_020b13d8",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @191 to @194 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @191 to @184 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @187 to @190 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @190 to @187 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @187 to @186 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @186 to @190 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @190 to @196 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @196 to @233 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @233 to @235 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@248",
+      "to": "data_ov003_020b13e4",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @204 to @207 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @204 to @197 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @200 to @203 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @203 to @200 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @200 to @199 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @199 to @203 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @203 to @209 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @209 to @246 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @246 to @248 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@245",
+      "to": "data_ov003_020b13f0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @201 to @204 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @201 to @194 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @197 to @200 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @200 to @197 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @197 to @196 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @196 to @200 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @200 to @206 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @206 to @243 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @243 to @245 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@250",
+      "to": "data_ov003_020b13fc",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @206 to @209 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @206 to @199 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @202 to @205 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @205 to @202 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @202 to @201 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @201 to @205 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @205 to @211 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @211 to @248 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @248 to @250 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@236",
+      "to": "data_ov003_020b1408",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @192 to @195 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @192 to @185 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @188 to @191 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @191 to @188 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @188 to @187 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @187 to @191 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @191 to @197 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @197 to @234 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @234 to @236 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@233",
+      "to": "data_ov003_020b1414",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @189 to @192 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @189 to @182 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @185 to @188 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @188 to @185 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @185 to @184 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @184 to @188 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @188 to @194 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @194 to @231 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @231 to @233 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@284",
+      "to": "data_ov003_020b1420",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @240 to @243 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @240 to @233 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @236 to @239 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @239 to @236 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @236 to @235 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @235 to @239 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @239 to @245 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @245 to @282 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @282 to @284 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@251",
+      "to": "data_ov003_020b142c",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @207 to @210 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @207 to @200 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @203 to @206 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @206 to @203 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @203 to @202 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @202 to @206 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @206 to @212 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @212 to @249 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @249 to @251 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@281",
+      "to": "data_ov003_020b1438",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @237 to @240 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @237 to @230 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @233 to @236 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @236 to @233 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @233 to @232 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @232 to @236 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @236 to @242 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @242 to @279 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @279 to @281 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@274",
+      "to": "data_ov003_020b1444",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @230 to @233 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @230 to @223 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @226 to @229 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @229 to @226 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @226 to @225 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @225 to @229 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @229 to @235 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @235 to @272 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @272 to @274 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@266",
+      "to": "data_ov003_020b1450",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @222 to @225 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @222 to @215 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @218 to @221 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @221 to @218 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @218 to @217 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @217 to @221 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @221 to @227 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @227 to @264 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @264 to @266 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@270",
+      "to": "data_ov003_020b145c",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @226 to @229 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @226 to @219 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @222 to @225 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @225 to @222 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @222 to @221 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @221 to @225 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @225 to @231 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @231 to @268 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @268 to @270 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@249",
+      "to": "data_ov003_020b1468",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @205 to @208 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @205 to @198 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @201 to @204 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @204 to @201 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @201 to @200 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @200 to @204 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @204 to @210 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @210 to @247 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @247 to @249 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@252",
+      "to": "data_ov003_020b1474",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @208 to @211 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @208 to @201 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @204 to @207 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @207 to @204 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @204 to @203 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @203 to @207 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @207 to @213 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @213 to @250 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @250 to @252 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@268",
+      "to": "data_ov003_020b1480",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @224 to @227 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @224 to @217 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @220 to @223 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @223 to @220 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @220 to @219 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @219 to @223 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @223 to @229 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @229 to @266 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @266 to @268 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@267",
+      "to": "data_ov003_020b148c",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @223 to @226 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @223 to @216 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @219 to @222 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @222 to @219 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @219 to @218 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @218 to @222 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @222 to @228 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @228 to @265 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @265 to @267 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@269",
+      "to": "data_ov003_020b14a4",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @225 to @228 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @225 to @218 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @221 to @224 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @224 to @221 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @221 to @220 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @220 to @224 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @224 to @230 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @230 to @267 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @267 to @269 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@271",
+      "to": "data_ov003_020b14b0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @227 to @230 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @227 to @220 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @223 to @226 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @226 to @223 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @223 to @222 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @222 to @226 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @226 to @232 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @232 to @269 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @269 to @271 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@247",
+      "to": "data_ov003_020b14bc",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @203 to @206 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @203 to @196 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @199 to @202 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @202 to @199 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @199 to @198 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @198 to @202 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @202 to @208 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @208 to @245 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @245 to @247 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@254",
+      "to": "data_ov003_020b14c8",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @210 to @213 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @210 to @203 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @206 to @209 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @209 to @206 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @206 to @205 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @205 to @209 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @209 to @215 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @215 to @252 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @252 to @254 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@255",
+      "to": "data_ov003_020b14d4",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @211 to @214 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @211 to @204 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @207 to @210 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @210 to @207 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @207 to @206 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @206 to @210 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @210 to @216 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @216 to @253 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @253 to @255 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@256",
+      "to": "data_ov003_020b14e0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @212 to @215 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @212 to @205 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @208 to @211 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @211 to @208 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @208 to @207 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @207 to @211 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @211 to @217 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @217 to @254 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @254 to @256 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@237",
+      "to": "data_ov003_020b14ec",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @193 to @196 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @193 to @186 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @189 to @192 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @192 to @189 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @189 to @188 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @188 to @192 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @192 to @198 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @198 to @235 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @235 to @237 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@258",
+      "to": "data_ov003_020b14f8",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @214 to @217 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @214 to @207 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @210 to @213 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @213 to @210 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @210 to @209 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @209 to @213 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @213 to @219 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @219 to @256 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @256 to @258 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@242",
+      "to": "data_ov003_020b1504",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @198 to @201 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @198 to @191 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @194 to @197 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @197 to @194 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @194 to @193 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @193 to @197 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @197 to @203 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @203 to @240 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @240 to @242 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@239",
+      "to": "data_ov003_020b1510",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @195 to @198 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @195 to @188 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @191 to @194 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @194 to @191 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @191 to @190 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @190 to @194 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @194 to @200 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @200 to @237 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @237 to @239 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@240",
+      "to": "data_ov003_020b1520",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @196 to @199 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @196 to @189 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @192 to @195 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @195 to @192 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @192 to @191 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @191 to @195 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @195 to @201 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @201 to @238 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @238 to @240 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@243",
+      "to": "data_ov003_020b1530",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @199 to @202 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @199 to @192 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @195 to @198 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @198 to @195 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @195 to @194 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @194 to @198 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @198 to @204 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @204 to @241 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @241 to @243 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@275",
+      "to": "data_ov003_020b1540",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @231 to @234 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @231 to @224 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @227 to @230 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @230 to @227 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @227 to @226 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @226 to @230 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @230 to @236 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @236 to @273 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @273 to @275 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@257",
+      "to": "data_ov003_020b1550",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @213 to @216 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @213 to @206 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @209 to @212 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @212 to @209 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @209 to @208 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @208 to @212 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @212 to @218 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @218 to @255 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @255 to @257 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@277",
+      "to": "data_ov003_020b1560",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @233 to @236 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @233 to @226 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @229 to @232 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @232 to @229 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @229 to @228 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @228 to @232 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @232 to @238 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @238 to @275 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @275 to @277 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@279",
+      "to": "data_ov003_020b1570",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @235 to @238 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @235 to @228 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @231 to @234 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @234 to @231 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @231 to @230 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @230 to @234 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @234 to @240 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @240 to @277 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @277 to @279 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@264",
+      "to": "data_ov003_020b1580",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @220 to @223 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @220 to @213 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @216 to @219 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @219 to @216 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @216 to @215 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @215 to @219 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @219 to @225 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @225 to @262 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @262 to @264 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@265",
+      "to": "data_ov003_020b15a0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @221 to @224 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @221 to @214 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @217 to @220 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @220 to @217 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @217 to @216 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @216 to @220 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @220 to @226 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @226 to @263 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @263 to @265 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@276",
+      "to": "data_ov003_020b15b0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @232 to @235 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @232 to @225 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @228 to @231 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @231 to @228 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @228 to @227 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @227 to @231 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @231 to @237 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @237 to @274 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @274 to @276 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@278",
+      "to": "data_ov003_020b15c0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @234 to @237 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @234 to @227 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @230 to @233 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @233 to @230 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @230 to @229 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @229 to @233 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @233 to @239 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @239 to @276 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @276 to @278 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@280",
+      "to": "data_ov003_020b15d0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @236 to @239 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @236 to @229 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @232 to @235 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @235 to @232 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @232 to @231 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @231 to @235 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @235 to @241 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @241 to @278 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @278 to @280 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@259",
+      "to": "data_ov003_020b15e0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @215 to @218 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @215 to @208 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @211 to @214 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @214 to @211 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @211 to @210 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @210 to @214 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @214 to @220 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @220 to @257 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @257 to @259 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@234",
+      "to": "data_ov003_020b15f0",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @190 to @193 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @190 to @183 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @186 to @189 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @189 to @186 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @186 to @185 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @185 to @189 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @189 to @195 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @195 to @232 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @232 to @234 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@238",
+      "to": "data_ov003_020b1600",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @194 to @197 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @194 to @187 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @190 to @193 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @193 to @190 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @190 to @189 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @189 to @193 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @193 to @199 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @199 to @236 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @236 to @238 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@232",
+      "to": "data_ov003_020b1610",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @188 to @191 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @188 to @181 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @184 to @187 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @187 to @184 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @184 to @183 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @183 to @187 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @187 to @193 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @193 to @230 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @230 to @232 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@272",
+      "to": "data_ov003_020b1620",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @228 to @231 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @228 to @221 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @224 to @227 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @227 to @224 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @224 to @223 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @223 to @227 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @227 to @233 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @233 to @270 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @270 to @272 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@260",
+      "to": "data_ov003_020b1634",
+      "evidence": "Native string literal uniquely identified by exact NUL-terminated text, sole table-row relocation, emitted section order and retail bytes. Address label retained; no recovered original identifier claimed. 2026-10-23: removed named-param local StopLoadedMusic_Layer1 extern (now Sound.h member); from-names re-pointed by symbol-index order (uniform -1, indices identical pre/post). Re-keyed from @216 to @219 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @216 to @209 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @212 to @215 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @215 to @212 when nitro/mi/memory.h replaced a named-parameter local MIi_CpuClear16 declaration (measured from the compiled object, same symtab index). Re-keyed from @212 to @211 when d_s_title dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @211 to @215 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @215 to @221 when the local class views gave way to the classes' own headers (measured from the compiled object). Re-keyed from @221 to @258 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @258 to @260 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
     }
   ]
 }

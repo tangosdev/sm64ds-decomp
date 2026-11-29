@@ -1,19 +1,19 @@
 {
   "id": "ov006/dScMgTeresa_c",
   "module": "ov006",
-  "source": "src/actors/dScMgTeresa_c.cpp",
-  "promoted_source": "src/actors/dScMgTeresa_c.cpp",
+  "source": "src/minigames/d_s_mg_teresa.cpp",
+  "promoted_source": "src/minigames/d_s_mg_teresa.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "HISTORY: WHOLE UNIT. tu_map calls 0x0211cbd0..0x021207a8 one contiguous linker run of 81 functions (build/tu_map.json, tools/tu_map.py). This TU licenses all 81, ROM ordinals 0..80, as one .text claim. Below it is src/actors/dScMgSound_c.cpp (ends 0x0211cbd0); above it is dScMgTeresa_c_classInit in src/d_s_mg_teresa.cpp (0x021207a8..0x021207dc), which tu_map does not put in this unit and which stays its own file.",
+    "HISTORY: WHOLE UNIT. tu_map calls 0x0211cbd0..0x021207a8 one contiguous linker run of 81 functions (build/tu_map.json, tools/tu_map.py). This TU licenses all 81, ROM ordinals 0..80, as one .text claim. Below it is src/minigames/d_s_mg_sound.cpp (ends 0x0211cbd0); above it is dScMgTeresa_c_classInit in src/d_s_mg_teresa.cpp (0x021207a8..0x021207dc), which tu_map does not put in this unit and which stays its own file.",
     "class label(s): dScMgTeresa_c",
-    "WIDENED from the earlier 48-function claim 0x0211cbd0..0x0211e72c. The one function that bounded it, func_ov006_0211e72c (0x0211e72c, size 0xac), had no matching source and no delinks entry; it was byte-matched and enrolled in its own file first, and with it the run is one piece. 33 files were folded: that function and the 32 above it, func_ov006_0211e7d8 through InitResources, including the six own overrides Virtual88, Virtual50, OnYoshiTryEat, Render, Behavior and InitResources.",
-    "PRAGMA BRACKETS. Seven folded files carried a file-global pragma, and each now sits in a #pragma push/pop bracket around its one function: func_ov006_0211d924, 0211db7c, 0211ea70 and 0211f9fc (opt_common_subs off), func_ov006_0211e220 and 0211fbf8 (opt_strength_reduction off), and Virtual88 (opt_loop_invariants off). Every one is load-bearing. Deleting the first three gives 45/48 with exactly those three DIFF; deleting the four added by the widen gives 77/81 with exactly those four DIFF. The brackets bind only while #pragma defer_codegen off is in force: keeping them but dropping that pragma gave the same DIFFs and inverted the emission order.",
+    "WIDENED from the earlier 48-function claim 0x0211cbd0..0x0211e72c. The one function that bounded it, DrawBoos (0x0211e72c, size 0xac), had no matching source and no delinks entry; it was byte-matched and enrolled in its own file first, and with it the run is one piece. 33 files were folded: that function and the 32 above it, AreBoosSettled through InitResources, including the six own overrides Virtual88, Virtual50, OnYoshiTryEat, Render, Behavior and InitResources.",
+    "PRAGMA BRACKETS. Seven folded files carried a file-global pragma, and each now sits in a #pragma push/pop bracket around its one function: Reveal_StateDipAndRise, 0211db7c, 0211ea70 and 0211f9fc (opt_common_subs off), FoundMark_Spawn and 0211fbf8 (opt_strength_reduction off), and Virtual88 (opt_loop_invariants off). Every one is load-bearing. Deleting the first three gives 45/48 with exactly those three DIFF; deleting the four added by the widen gives 77/81 with exactly those four DIFF. The brackets bind only while #pragma defer_codegen off is in force: keeping them but dropping that pragma gave the same DIFFs and inverted the emission order. Superseded (#821): the opt_strength_reduction off bracket on 0211fbf8 (ResetRound) has since been removed; its three clearing loops are written as indexed for loops over mBoos, mExclaims and mVanishPuffs.",
     "DESTRUCTOR ORDER. The cartridge has D1 at 0x0211cbd0 below D0 at 0x0211cbf4 and no D2 home. One out-of-line ~dScMgTeresa_c() under #pragma defer_codegen off emits D1, D0, D2 in that order (deferred codegen gives D2, D0, D1, measured with the pinned 2004/b56); the D2 is a compiler_only_output deadstrip row. include/dScMgTeresa_c.h is unchanged.",
     "KEY FUNCTION. The out-of-line destructor is the class's key function, so this TU emits _ZTV/_ZTI/_ZTS13dScMgTeresa_c and the ancestor RTTI chain (fBase_c, dBase_c, dScene_c, dScMgBase_c). Each is a deadstrip-data row with its canonical symbols.txt home; ov006 .data stays ROM-owned, so the TU stays text-only. The widen did not change this.",
     "HISTORY: SOURCE ORDER IS ROM-ASCENDING, lowest address first, under #pragma defer_codegen off; tubuild verify reports all 81 in ROM-ascending emission order.",
-    "OUTPUT PATH: src/actors/dScMgTeresa_c.cpp, unchanged.",
+    "OUTPUT PATH: src/minigames/d_s_mg_teresa.cpp, unchanged.",
     "module sinit corroboration: 31 sinit(s) / 31 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "CLASSINIT TAIL FOLD (2026-10-10): dScMgTeresa_c_classInit (0x021207a8, size 0x34), formerly src/d_s_mg_teresa.cpp, is folded in as the last function, so the TU is 82 functions over .text 0x0211cbd0..0x021207dc, ROM ordinals 0..81, ROM-ascending under #pragma defer_codegen off. Membership: the factory calls fBase_c::operator new(0x4c28) == sizeof(dScMgTeresa_c), runs dScMgBase_c C2 and stores _ZTV13dScMgTeresa_c (0x0213fa0c), the vtable this TU owns through its key function."
   ],
@@ -37,6 +37,299 @@
       "name": ".bss",
       "start": "0x02142e88",
       "end": "0x02142f60"
+    },
+    {
+      "name": ".data",
+      "start": "0x0213f8d4",
+      "end": "0x0213fa04"
+    },
+    {
+      "name": ".data.sTeresaExclaimSprites",
+      "input_section": ".data",
+      "start": "0x02133a5c",
+      "end": "0x02133a60"
+    },
+    {
+      "name": ".data.sTeresaVanishPuffSprites",
+      "input_section": ".data",
+      "start": "0x02134210",
+      "end": "0x02134218"
+    },
+    {
+      "name": ".data.sTeresaBigBooSprites",
+      "input_section": ".data",
+      "start": "0x021350fc",
+      "end": "0x02135128"
+    },
+    {
+      "name": ".data.sTeresaBigBooHoverSprites",
+      "input_section": ".data",
+      "start": "0x02135fc8",
+      "end": "0x02135fe4"
+    },
+    {
+      "name": ".data.sTeresaMarkerSprites",
+      "input_section": ".data",
+      "start": "0x0213a5f4",
+      "end": "0x0213a5f8"
+    },
+    {
+      "name": ".data.sTeresaRevealSprites",
+      "input_section": ".data",
+      "start": "0x0213a628",
+      "end": "0x0213a63c"
+    },
+    {
+      "name": ".data.sTeresaBooFrameSprites",
+      "input_section": ".data",
+      "start": "0x0213a964",
+      "end": "0x0213a99c"
+    },
+    {
+      "name": ".data.data_ov006_02133a60",
+      "input_section": ".data",
+      "start": "0x02133a60",
+      "end": "0x02133a70"
+    },
+    {
+      "name": ".data.data_ov006_021341f8",
+      "input_section": ".data",
+      "start": "0x021341f8",
+      "end": "0x02134200"
+    },
+    {
+      "name": ".data.data_ov006_0213424c",
+      "input_section": ".data",
+      "start": "0x0213424c",
+      "end": "0x02134274"
+    },
+    {
+      "name": ".data.data_ov006_02135128",
+      "input_section": ".data",
+      "start": "0x02135128",
+      "end": "0x02135268"
+    },
+    {
+      "name": ".data.data_ov006_02135268",
+      "input_section": ".data",
+      "start": "0x02135268",
+      "end": "0x021353a8"
+    },
+    {
+      "name": ".data.data_ov006_021353a8",
+      "input_section": ".data",
+      "start": "0x021353a8",
+      "end": "0x021354f8"
+    },
+    {
+      "name": ".data.data_ov006_021354f8",
+      "input_section": ".data",
+      "start": "0x021354f8",
+      "end": "0x02135648"
+    },
+    {
+      "name": ".data.data_ov006_02135648",
+      "input_section": ".data",
+      "start": "0x02135648",
+      "end": "0x02135798"
+    },
+    {
+      "name": ".data.data_ov006_02135798",
+      "input_section": ".data",
+      "start": "0x02135798",
+      "end": "0x021358e8"
+    },
+    {
+      "name": ".data.data_ov006_021358e8",
+      "input_section": ".data",
+      "start": "0x021358e8",
+      "end": "0x02135a48"
+    },
+    {
+      "name": ".data.data_ov006_02135a48",
+      "input_section": ".data",
+      "start": "0x02135a48",
+      "end": "0x02135ba8"
+    },
+    {
+      "name": ".data.data_ov006_02135ba8",
+      "input_section": ".data",
+      "start": "0x02135ba8",
+      "end": "0x02135d08"
+    },
+    {
+      "name": ".data.data_ov006_02135d08",
+      "input_section": ".data",
+      "start": "0x02135d08",
+      "end": "0x02135e68"
+    },
+    {
+      "name": ".data.data_ov006_02135e68",
+      "input_section": ".data",
+      "start": "0x02135e68",
+      "end": "0x02135fc8"
+    },
+    {
+      "name": ".data.data_ov006_02135fe4",
+      "input_section": ".data",
+      "start": "0x02135fe4",
+      "end": "0x0213609c"
+    },
+    {
+      "name": ".data.data_ov006_0213609c",
+      "input_section": ".data",
+      "start": "0x0213609c",
+      "end": "0x02136154"
+    },
+    {
+      "name": ".data.data_ov006_02136154",
+      "input_section": ".data",
+      "start": "0x02136154",
+      "end": "0x0213620c"
+    },
+    {
+      "name": ".data.data_ov006_0213620c",
+      "input_section": ".data",
+      "start": "0x0213620c",
+      "end": "0x0213635c"
+    },
+    {
+      "name": ".data.data_ov006_0213635c",
+      "input_section": ".data",
+      "start": "0x0213635c",
+      "end": "0x02136524"
+    },
+    {
+      "name": ".data.data_ov006_02136524",
+      "input_section": ".data",
+      "start": "0x02136524",
+      "end": "0x0213672c"
+    },
+    {
+      "name": ".data.data_ov006_0213672c",
+      "input_section": ".data",
+      "start": "0x0213672c",
+      "end": "0x02136974"
+    },
+    {
+      "name": ".data.data_ov006_0213a5f8",
+      "input_section": ".data",
+      "start": "0x0213a5f8",
+      "end": "0x0213a628"
+    },
+    {
+      "name": ".data.data_ov006_0213a63c",
+      "input_section": ".data",
+      "start": "0x0213a63c",
+      "end": "0x0213a694"
+    },
+    {
+      "name": ".data.data_ov006_0213a694",
+      "input_section": ".data",
+      "start": "0x0213a694",
+      "end": "0x0213a6ec"
+    },
+    {
+      "name": ".data.data_ov006_0213a6ec",
+      "input_section": ".data",
+      "start": "0x0213a6ec",
+      "end": "0x0213a744"
+    },
+    {
+      "name": ".data.data_ov006_0213a744",
+      "input_section": ".data",
+      "start": "0x0213a744",
+      "end": "0x0213a79c"
+    },
+    {
+      "name": ".data.data_ov006_0213a79c",
+      "input_section": ".data",
+      "start": "0x0213a79c",
+      "end": "0x0213a7f4"
+    },
+    {
+      "name": ".data.data_ov006_0213a7f4",
+      "input_section": ".data",
+      "start": "0x0213a7f4",
+      "end": "0x0213a804"
+    },
+    {
+      "name": ".data.data_ov006_0213a804",
+      "input_section": ".data",
+      "start": "0x0213a804",
+      "end": "0x0213a814"
+    },
+    {
+      "name": ".data.data_ov006_0213a814",
+      "input_section": ".data",
+      "start": "0x0213a814",
+      "end": "0x0213a82c"
+    },
+    {
+      "name": ".data.data_ov006_0213a82c",
+      "input_section": ".data",
+      "start": "0x0213a82c",
+      "end": "0x0213a844"
+    },
+    {
+      "name": ".data.data_ov006_0213a844",
+      "input_section": ".data",
+      "start": "0x0213a844",
+      "end": "0x0213a85c"
+    },
+    {
+      "name": ".data.data_ov006_0213a85c",
+      "input_section": ".data",
+      "start": "0x0213a85c",
+      "end": "0x0213a874"
+    },
+    {
+      "name": ".data.data_ov006_0213a874",
+      "input_section": ".data",
+      "start": "0x0213a874",
+      "end": "0x0213a88c"
+    },
+    {
+      "name": ".data.data_ov006_0213a88c",
+      "input_section": ".data",
+      "start": "0x0213a88c",
+      "end": "0x0213a8a4"
+    },
+    {
+      "name": ".data.data_ov006_0213a8a4",
+      "input_section": ".data",
+      "start": "0x0213a8a4",
+      "end": "0x0213a8c4"
+    },
+    {
+      "name": ".data.data_ov006_0213a8c4",
+      "input_section": ".data",
+      "start": "0x0213a8c4",
+      "end": "0x0213a8e4"
+    },
+    {
+      "name": ".data.data_ov006_0213a8e4",
+      "input_section": ".data",
+      "start": "0x0213a8e4",
+      "end": "0x0213a904"
+    },
+    {
+      "name": ".data.data_ov006_0213a904",
+      "input_section": ".data",
+      "start": "0x0213a904",
+      "end": "0x0213a924"
+    },
+    {
+      "name": ".data.data_ov006_0213a924",
+      "input_section": ".data",
+      "start": "0x0213a924",
+      "end": "0x0213a944"
+    },
+    {
+      "name": ".data.data_ov006_0213a944",
+      "input_section": ".data",
+      "start": "0x0213a944",
+      "end": "0x0213a964"
     }
   ],
   "functions": [
@@ -55,532 +348,532 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211cc2cEv",
+      "symbol": "_ZN13dScMgTeresa_c17BigBoo_ShowResultEv",
       "address": "0x0211cc2c",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_0211cc2c.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211cc90Ev",
+      "symbol": "_ZN13dScMgTeresa_c14BigBoo_SetDoneEv",
       "address": "0x0211cc90",
       "size": "0x00000018",
       "legacy_source": "src/func_ov006_0211cc90.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211cca8Ev",
+      "symbol": "_ZN13dScMgTeresa_c11BigBoo_DrawEv",
       "address": "0x0211cca8",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov006_0211cca8.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211cd24Ei",
+      "symbol": "_ZN13dScMgTeresa_c18BigBoo_StateResultEi",
       "address": "0x0211cd24",
       "size": "0x0000016c",
       "legacy_source": "src/func_ov006_0211cd24.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ce90Ev",
+      "symbol": "_ZN13dScMgTeresa_c16BigBoo_StateGoneEi",
       "address": "0x0211ce90",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_0211ce90.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ce94Ei",
+      "symbol": "_ZN13dScMgTeresa_c18BigBoo_StateRemoveEi",
       "address": "0x0211ce94",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_0211ce94.c",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211cef4Ei",
+      "symbol": "_ZN13dScMgTeresa_c16BigBoo_StateExitEi",
       "address": "0x0211cef4",
       "size": "0x00000124",
       "legacy_source": "src/func_ov006_0211cef4.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d018Ei",
+      "symbol": "_ZN13dScMgTeresa_c21BigBoo_StateOffscreenEi",
       "address": "0x0211d018",
       "size": "0x000000e0",
       "legacy_source": "src/func_ov006_0211d018.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d0f8Ei",
+      "symbol": "_ZN13dScMgTeresa_c20BigBoo_StateFlyRightEi",
       "address": "0x0211d0f8",
       "size": "0x0000012c",
       "legacy_source": "src/func_ov006_0211d0f8.c",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d224Ei",
+      "symbol": "_ZN13dScMgTeresa_c19BigBoo_StateFlyLeftEi",
       "address": "0x0211d224",
       "size": "0x00000144",
       "legacy_source": "src/func_ov006_0211d224.c",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d368Ei",
+      "symbol": "_ZN13dScMgTeresa_c17BigBoo_StateHoverEi",
       "address": "0x0211d368",
       "size": "0x00000180",
       "legacy_source": "src/func_ov006_0211d368.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d4e8Ei",
+      "symbol": "_ZN13dScMgTeresa_c18BigBoo_StateDropInEi",
       "address": "0x0211d4e8",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov006_0211d4e8.c",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d5a8Ev",
+      "symbol": "_ZN13dScMgTeresa_c13BigBoo_UpdateEv",
       "address": "0x0211d5a8",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_0211d5a8.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d608Ev",
+      "symbol": "_ZN13dScMgTeresa_c12BigBoo_StartEv",
       "address": "0x0211d608",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211d608.c",
       "ordinal": 15
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d688Ev",
+      "symbol": "_ZN13dScMgTeresa_c11BigBoo_HideEv",
       "address": "0x0211d688",
       "size": "0x00000014",
       "legacy_source": "src/func_ov006_0211d688.c",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d69cEv",
+      "symbol": "_ZN13dScMgTeresa_c13StepBg3ScrollEv",
       "address": "0x0211d69c",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov006_0211d69c.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d75cEv",
+      "symbol": "_ZN13dScMgTeresa_c11Marker_DrawEv",
       "address": "0x0211d75c",
       "size": "0x00000054",
       "legacy_source": "src/func_ov006_0211d75c.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d7b0Ev",
+      "symbol": "_ZN13dScMgTeresa_c13Marker_UpdateEv",
       "address": "0x0211d7b0",
       "size": "0x00000004",
       "legacy_source": "src/func_ov006_0211d7b0.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d7b4Ev",
+      "symbol": "_ZN13dScMgTeresa_c11Marker_ShowEv",
       "address": "0x0211d7b4",
       "size": "0x00000024",
       "legacy_source": "src/func_ov006_0211d7b4.c",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d7d8Ev",
+      "symbol": "_ZN13dScMgTeresa_c11Marker_HideEv",
       "address": "0x0211d7d8",
       "size": "0x00000014",
       "legacy_source": "src/func_ov006_0211d7d8.c",
       "ordinal": 21
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d7ecEv",
+      "symbol": "_ZN13dScMgTeresa_c11Reveal_DrawEv",
       "address": "0x0211d7ec",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211d7ec.c",
       "ordinal": 22
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d86cEi",
+      "symbol": "_ZN13dScMgTeresa_c18Reveal_StateFinishEi",
       "address": "0x0211d86c",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov006_0211d86c.cpp",
       "ordinal": 23
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211d924Ei",
+      "symbol": "_ZN13dScMgTeresa_c22Reveal_StateDipAndRiseEi",
       "address": "0x0211d924",
       "size": "0x000001ac",
       "legacy_source": "src/func_ov006_0211d924.c",
       "ordinal": 24
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211dad0Ei",
+      "symbol": "_ZN13dScMgTeresa_c19Reveal_StateAnimateEi",
       "address": "0x0211dad0",
       "size": "0x000000ac",
       "legacy_source": "src/func_ov006_0211dad0.c",
       "ordinal": 25
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211db7cEi",
+      "symbol": "_ZN13dScMgTeresa_c19Reveal_StateSlideInEi",
       "address": "0x0211db7c",
       "size": "0x00000164",
       "legacy_source": "src/func_ov006_0211db7c.c",
       "ordinal": 26
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211dce0Ei",
+      "symbol": "_ZN13dScMgTeresa_c17Reveal_StateStartEi",
       "address": "0x0211dce0",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov006_0211dce0.c",
       "ordinal": 27
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211dd0cEv",
+      "symbol": "_ZN13dScMgTeresa_c13Reveal_UpdateEv",
       "address": "0x0211dd0c",
       "size": "0x00000060",
       "legacy_source": "src/func_ov006_0211dd0c.cpp",
       "ordinal": 28
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211dd6cEv",
+      "symbol": "_ZN13dScMgTeresa_c12Reveal_StartEv",
       "address": "0x0211dd6c",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov006_0211dd6c.c",
       "ordinal": 29
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ddb8Ev",
+      "symbol": "_ZN13dScMgTeresa_c11Reveal_HideEv",
       "address": "0x0211ddb8",
       "size": "0x00000014",
       "legacy_source": "src/func_ov006_0211ddb8.c",
       "ordinal": 30
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ddccEv",
+      "symbol": "_ZN13dScMgTeresa_c19FoundNumber_DrawAllEv",
       "address": "0x0211ddcc",
       "size": "0x00000088",
       "legacy_source": "src/func_ov006_0211ddcc.c",
       "ordinal": 31
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211de54Ev",
+      "symbol": "_ZN13dScMgTeresa_c20FoundNumber_ClearAllEv",
       "address": "0x0211de54",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_0211de54.c",
       "ordinal": 32
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211de7cEv",
+      "symbol": "_ZN13dScMgTeresa_c21FoundNumber_CountBusyEv",
       "address": "0x0211de7c",
       "size": "0x00000044",
       "legacy_source": "src/func_ov006_0211de7c.c",
       "ordinal": 33
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211dec0Ev",
+      "symbol": "_ZN13dScMgTeresa_c21FoundNumber_UpdateAllEv",
       "address": "0x0211dec0",
       "size": "0x00000160",
       "legacy_source": "src/func_ov006_0211dec0.c",
       "ordinal": 34
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e020Ei",
+      "symbol": "_ZN13dScMgTeresa_c17FoundNumber_SpawnEi",
       "address": "0x0211e020",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov006_0211e020.c",
       "ordinal": 35
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e0c8Ev",
+      "symbol": "_ZN13dScMgTeresa_c25FoundNumber_SpawnForFoundEv",
       "address": "0x0211e0c8",
       "size": "0x00000050",
       "legacy_source": "src/func_ov006_0211e0c8.cpp",
       "ordinal": 36
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e118Ev",
+      "symbol": "_ZN13dScMgTeresa_c18VanishPuff_DrawAllEv",
       "address": "0x0211e118",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_0211e118.c",
       "ordinal": 37
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e184Ev",
+      "symbol": "_ZN13dScMgTeresa_c20VanishPuff_UpdateAllEv",
       "address": "0x0211e184",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov006_0211e184.c",
       "ordinal": 38
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e220Ei",
+      "symbol": "_ZN13dScMgTeresa_c16VanishPuff_SpawnEi",
       "address": "0x0211e220",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov006_0211e220.c",
       "ordinal": 39
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e29cEv",
+      "symbol": "_ZN13dScMgTeresa_c13DrawCountdownEv",
       "address": "0x0211e29c",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov006_0211e29c.c",
       "ordinal": 40
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e318Ev",
+      "symbol": "_ZN13dScMgTeresa_c15UpdateCountdownEv",
       "address": "0x0211e318",
       "size": "0x000000c8",
       "legacy_source": "src/func_ov006_0211e318.c",
       "ordinal": 41
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e3e0Ev",
+      "symbol": "_ZN13dScMgTeresa_c14StartCountdownEv",
       "address": "0x0211e3e0",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211e3e0.c",
       "ordinal": 42
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e460Ev",
+      "symbol": "_ZN13dScMgTeresa_c15Exclaim_DrawAllEv",
       "address": "0x0211e460",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211e460.c",
       "ordinal": 43
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e4e0Ev",
+      "symbol": "_ZN13dScMgTeresa_c17Exclaim_UpdateAllEv",
       "address": "0x0211e4e0",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov006_0211e4e0.c",
       "ordinal": 44
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e55cEi",
+      "symbol": "_ZN13dScMgTeresa_c13Exclaim_SpawnEi",
       "address": "0x0211e55c",
       "size": "0x00000070",
       "legacy_source": "src/func_ov006_0211e55c.c",
       "ordinal": 45
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e5ccEv",
+      "symbol": "_ZN13dScMgTeresa_c15CheckRevealDoneEv",
       "address": "0x0211e5cc",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov006_0211e5cc.c",
       "ordinal": 46
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e658Ev",
+      "symbol": "_ZN13dScMgTeresa_c13CheckRoundEndEv",
       "address": "0x0211e658",
       "size": "0x000000d4",
       "legacy_source": "src/func_ov006_0211e658.c",
       "ordinal": 47
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e72cEv",
+      "symbol": "_ZN13dScMgTeresa_c8DrawBoosEv",
       "address": "0x0211e72c",
       "size": "0x000000ac",
       "legacy_source": "src/func_ov006_0211e72c.c",
       "ordinal": 48
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e7d8Ev",
+      "symbol": "_ZN13dScMgTeresa_c14AreBoosSettledEv",
       "address": "0x0211e7d8",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov006_0211e7d8.c",
       "ordinal": 49
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211e8a8Ei",
+      "symbol": "_ZN13dScMgTeresa_c12TouchTestBooEi",
       "address": "0x0211e8a8",
       "size": "0x000001c8",
       "legacy_source": "src/func_ov006_0211e8a8.c",
       "ordinal": 50
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ea70Ei",
+      "symbol": "_ZN13dScMgTeresa_c16CountRubbedTilesEi",
       "address": "0x0211ea70",
       "size": "0x00000120",
       "legacy_source": "src/func_ov006_0211ea70.c",
       "ordinal": 51
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211eb90Ei",
+      "symbol": "_ZN13dScMgTeresa_c7MoveBooEi",
       "address": "0x0211eb90",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov006_0211eb90.c",
       "ordinal": 52
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ebdcEi",
+      "symbol": "_ZN13dScMgTeresa_c17Boo_StateFadeAwayEi",
       "address": "0x0211ebdc",
       "size": "0x00000258",
       "legacy_source": "src/func_ov006_0211ebdc.c",
       "ordinal": 53
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211ee34Ei",
+      "symbol": "_ZN13dScMgTeresa_c15Boo_StateFadeInEi",
       "address": "0x0211ee34",
       "size": "0x0000020c",
       "legacy_source": "src/func_ov006_0211ee34.c",
       "ordinal": 54
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f040Ei",
+      "symbol": "_ZN13dScMgTeresa_c14Boo_StateFoundEi",
       "address": "0x0211f040",
       "size": "0x00000090",
       "legacy_source": "src/func_ov006_0211f040.cpp",
       "ordinal": 55
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f0d0Ei",
+      "symbol": "_ZN13dScMgTeresa_c20Boo_StateHiddenTimedEi",
       "address": "0x0211f0d0",
       "size": "0x000000d4",
       "legacy_source": "src/func_ov006_0211f0d0.c",
       "ordinal": 56
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f1a4Ei",
+      "symbol": "_ZN13dScMgTeresa_c15Boo_StateHiddenEi",
       "address": "0x0211f1a4",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211f1a4.c",
       "ordinal": 57
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f224Ei",
+      "symbol": "_ZN13dScMgTeresa_c16Boo_StateFadeOutEi",
       "address": "0x0211f224",
       "size": "0x00000128",
       "legacy_source": "src/func_ov006_0211f224.c",
       "ordinal": 58
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f34cEi",
+      "symbol": "_ZN13dScMgTeresa_c17BounceBooOffWallsEi",
       "address": "0x0211f34c",
       "size": "0x00000108",
       "legacy_source": "src/func_ov006_0211f34c.c",
       "ordinal": 59
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f454Ei",
+      "symbol": "_ZN13dScMgTeresa_c7StepBooEi",
       "address": "0x0211f454",
       "size": "0x000000c8",
       "legacy_source": "src/func_ov006_0211f454.c",
       "ordinal": 60
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f51cEv",
+      "symbol": "_ZN13dScMgTeresa_c15StartBoosHidingEv",
       "address": "0x0211f51c",
       "size": "0x00000038",
       "legacy_source": "src/func_ov006_0211f51c.c",
       "ordinal": 61
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f554Ei",
+      "symbol": "_ZN13dScMgTeresa_c12Boo_StateFlyEi",
       "address": "0x0211f554",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211f554.c",
       "ordinal": 62
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f5d4Ei",
+      "symbol": "_ZN13dScMgTeresa_c15Boo_StateAppearEi",
       "address": "0x0211f5d4",
       "size": "0x00000090",
       "legacy_source": "src/func_ov006_0211f5d4.c",
       "ordinal": 63
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f664Ei",
+      "symbol": "_ZN13dScMgTeresa_c10AnimateBooEi",
       "address": "0x0211f664",
       "size": "0x00000098",
       "legacy_source": "src/func_ov006_0211f664.c",
       "ordinal": 64
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f6fcEv",
+      "symbol": "_ZN13dScMgTeresa_c10UpdateBoosEv",
       "address": "0x0211f6fc",
       "size": "0x00000080",
       "legacy_source": "src/func_ov006_0211f6fc.cpp",
       "ordinal": 65
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f77cEv",
+      "symbol": "_ZN13dScMgTeresa_c9SpawnBoosEv",
       "address": "0x0211f77c",
       "size": "0x00000280",
       "legacy_source": "src/func_ov006_0211f77c.c",
       "ordinal": 66
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211f9fcEv",
+      "symbol": "_ZN13dScMgTeresa_c13UpdateRubbingEv",
       "address": "0x0211f9fc",
       "size": "0x00000120",
       "legacy_source": "src/func_ov006_0211f9fc.c",
       "ordinal": 67
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211fb1cEv",
+      "symbol": "_ZN13dScMgTeresa_c12ReadRubTouchEv",
       "address": "0x0211fb1c",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov006_0211fb1c.c",
       "ordinal": 68
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211fbf8Ev",
+      "symbol": "_ZN13dScMgTeresa_c10ResetRoundEv",
       "address": "0x0211fbf8",
       "size": "0x0000014c",
       "legacy_source": "src/func_ov006_0211fbf8.c",
       "ordinal": 69
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211fd44Ev",
+      "symbol": "_ZN13dScMgTeresa_c17Scene_StateResultEv",
       "address": "0x0211fd44",
       "size": "0x00000134",
       "legacy_source": "src/func_ov006_0211fd44.c",
       "ordinal": 70
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_0211fe78Ev",
+      "symbol": "_ZN13dScMgTeresa_c19Scene_StateRoundEndEv",
       "address": "0x0211fe78",
       "size": "0x00000190",
       "legacy_source": "src/func_ov006_0211fe78.c",
       "ordinal": 71
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_02120008Ev",
+      "symbol": "_ZN13dScMgTeresa_c15Scene_StatePlayEv",
       "address": "0x02120008",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov006_02120008.c",
       "ordinal": 72
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_021200a8Ev",
+      "symbol": "_ZN13dScMgTeresa_c17Scene_StateRevealEv",
       "address": "0x021200a8",
       "size": "0x00000024",
       "legacy_source": "src/func_ov006_021200a8.c",
       "ordinal": 73
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c19func_ov006_021200ccEv",
+      "symbol": "_ZN13dScMgTeresa_c15Scene_StateInitEv",
       "address": "0x021200cc",
       "size": "0x00000010",
       "legacy_source": "src/func_ov006_021200cc.c",
       "ordinal": 74
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c9Virtual88Eiiii",
+      "symbol": "_ZN13dScMgTeresa_c11PaintSquareEiiii",
       "address": "0x021200dc",
       "size": "0x0000015c",
       "legacy_source": "src/_ZN13dScMgTeresa_c9Virtual88Eiiii.cpp",
       "ordinal": 75
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c9Virtual50Ev",
+      "symbol": "_ZN13dScMgTeresa_c11OnNewRecordEv",
       "address": "0x02120238",
       "size": "0x00000010",
       "legacy_source": "src/_ZN13dScMgTeresa_c9Virtual50Ev.cpp",
       "ordinal": 76
     },
     {
-      "symbol": "_ZN13dScMgTeresa_c13OnYoshiTryEatEi",
+      "symbol": "_ZN13dScMgTeresa_c10StartRoundEi",
       "address": "0x02120248",
       "size": "0x00000100",
       "legacy_source": "src/_ZN13dScMgTeresa_c13OnYoshiTryEatEi.cpp",
@@ -608,38 +901,597 @@
       "ordinal": 80
     },
     {
-      "symbol": "dScMgTeresa_c_classInit",
+      "symbol": "_Z23dScMgTeresa_c_classInitv",
       "address": "0x021207a8",
       "size": "0x00000034",
       "legacy_source": "src/d_s_mg_teresa.cpp",
       "ordinal": 81
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "sTeresaExclaimSprites",
+      "address": "0x02133a5c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02133a60",
+      "address": "0x02133a60",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_021341f8",
+      "address": "0x021341f8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "sTeresaVanishPuffSprites",
+      "address": "0x02134210",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_0213424c",
+      "address": "0x0213424c",
+      "size": "0x28",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "sTeresaBigBooSprites",
+      "address": "0x021350fc",
+      "size": "0x2c",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02135128",
+      "address": "0x02135128",
+      "size": "0x140",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135268",
+      "address": "0x02135268",
+      "size": "0x140",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_021353a8",
+      "address": "0x021353a8",
+      "size": "0x150",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_021354f8",
+      "address": "0x021354f8",
+      "size": "0x150",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135648",
+      "address": "0x02135648",
+      "size": "0x150",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135798",
+      "address": "0x02135798",
+      "size": "0x150",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_021358e8",
+      "address": "0x021358e8",
+      "size": "0x160",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135a48",
+      "address": "0x02135a48",
+      "size": "0x160",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135ba8",
+      "address": "0x02135ba8",
+      "size": "0x160",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135d08",
+      "address": "0x02135d08",
+      "size": "0x160",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02135e68",
+      "address": "0x02135e68",
+      "size": "0x160",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "sTeresaBigBooHoverSprites",
+      "address": "0x02135fc8",
+      "size": "0x1c",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_02135fe4",
+      "address": "0x02135fe4",
+      "size": "0xb8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213609c",
+      "address": "0x0213609c",
+      "size": "0xb8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02136154",
+      "address": "0x02136154",
+      "size": "0xb8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213620c",
+      "address": "0x0213620c",
+      "size": "0x150",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213635c",
+      "address": "0x0213635c",
+      "size": "0x1c8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_02136524",
+      "address": "0x02136524",
+      "size": "0x208",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213672c",
+      "address": "0x0213672c",
+      "size": "0x248",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "sTeresaMarkerSprites",
+      "address": "0x0213a5f4",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_0213a5f8",
+      "address": "0x0213a5f8",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "sTeresaRevealSprites",
+      "address": "0x0213a628",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "data_ov006_0213a63c",
+      "address": "0x0213a63c",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a694",
+      "address": "0x0213a694",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a6ec",
+      "address": "0x0213a6ec",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a744",
+      "address": "0x0213a744",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a79c",
+      "address": "0x0213a79c",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a7f4",
+      "address": "0x0213a7f4",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a804",
+      "address": "0x0213a804",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a814",
+      "address": "0x0213a814",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a82c",
+      "address": "0x0213a82c",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a844",
+      "address": "0x0213a844",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a85c",
+      "address": "0x0213a85c",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a874",
+      "address": "0x0213a874",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a88c",
+      "address": "0x0213a88c",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a8a4",
+      "address": "0x0213a8a4",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a8c4",
+      "address": "0x0213a8c4",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a8e4",
+      "address": "0x0213a8e4",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a904",
+      "address": "0x0213a904",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a924",
+      "address": "0x0213a924",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "data_ov006_0213a944",
+      "address": "0x0213a944",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OAM list ending at attr3 0xffff"
+    },
+    {
+      "symbol": "sTeresaBooFrameSprites",
+      "address": "0x0213a964",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFound",
+      "address": "0x0213f8d4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFound (0x0211f040), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFly",
+      "address": "0x0213f8dc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFly (0x0211f554), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
+      "address": "0x0213f8e4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateHiddenTimed (0x0211f0d0), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateHidden",
+      "address": "0x0213f8ec",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateHidden (0x0211f1a4), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateExit",
+      "address": "0x0213f8f4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateExit (0x0211cef4), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
+      "address": "0x0213f8fc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateFlyRight (0x0211d0f8), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateInit",
+      "address": "0x0213f904",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateInit (0x021200cc), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
+      "address": "0x0213f90c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateDropIn (0x0211d4e8), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateResult",
+      "address": "0x0213f914",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateResult (0x0211fd44), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
+      "address": "0x0213f91c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateFlyLeft (0x0211d224), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateResult",
+      "address": "0x0213f924",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateResult (0x0211cd24), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateReveal",
+      "address": "0x0213f92c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateReveal (0x021200a8), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateAppear",
+      "address": "0x0213f934",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateAppear (0x0211f5d4), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
+      "address": "0x0213f93c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeIn (0x0211ee34), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
+      "address": "0x0213f944",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateOffscreen (0x0211d018), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
+      "address": "0x0213f94c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeOut (0x0211f224), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StatePlay",
+      "address": "0x0213f954",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StatePlay (0x02120008), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateHover",
+      "address": "0x0213f95c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateHover (0x0211d368), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
+      "address": "0x0213f964",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Scene_StateRoundEnd (0x0211fe78), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
+      "address": "0x0213f96c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Boo_StateFadeAway (0x0211ebdc), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "g_profile_MG_TERESA",
+      "address": "0x0213f974",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "base scene profile (BaseSpawnInfo): word 0 relocates to dScMgTeresa_c_classInit (0x021207a8); both priority halfwords are 0x183, compared to retail"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateFinish",
+      "address": "0x0213f97c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateFinish (0x0211d86c), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
+      "address": "0x0213f984",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateDipAndRise (0x0211d924), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
+      "address": "0x0213f98c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateAnimate (0x0211dad0), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
+      "address": "0x0213f994",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateSlideIn (0x0211db7c), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateStart",
+      "address": "0x0213f99c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::Reveal_StateStart (0x0211dce0), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateGone",
+      "address": "0x0213f9a4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateGone (0x0211ce90), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
+      "address": "0x0213f9ac",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler PMF literal for &dScMgTeresa_c::BigBoo_StateRemove (0x0211ce94), emitted by __sinit_d_s_mg_teresa.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "_ZTI13dScMgTeresa_c",
+      "address": "0x0213f9b4",
+      "size": "0xc",
+      "evidence": "own class typeinfo: __si_class_type_info vtable+8 (0x0209a764), its own _ZTS, then base _ZTI11dScMgBase_c at ov004:0x020bbf6c; it sits between the PMF-literal run and sTeresaCountdownSprites, so the one .data claim runs through it"
+    },
+    {
+      "symbol": "_ZTS13dScMgTeresa_c",
+      "address": "0x0213f9c0",
+      "size": "0x10",
+      "evidence": "ROM type-name string '13dScMgTeresa_c': 15 chars + NUL = 0x10 emitted bytes, directly before sTeresaCountdownSprites"
+    },
+    {
+      "symbol": "sTeresaCountdownSprites",
+      "address": "0x0213f9d0",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "sTeresaPaintMask",
+      "address": "0x0213f9e4",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "PaintSquare's eight-row stipple mask, one nibble per column; no relocations; the eight bytes at 0x0213fa04 are _ZTV13dScMgTeresa_c's ABI header and stay ROM"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov006_02142e88",
+      "symbol": "sTeresaRevealStateTable",
       "address": "0x02142e88",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "reveal-pair PMF table (5 states by SlotElem::state), plain-copied from the ROM PMF constants"
     },
     {
-      "symbol": "data_ov006_02142eb0",
+      "symbol": "sTeresaSceneStateTable",
       "address": "0x02142eb0",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "scene PmfEntry table (5 states by unk_4be8), plain-copied from the ROM PMF constants"
     },
     {
-      "symbol": "data_ov006_02142ed8",
+      "symbol": "sTeresaBooStateTable",
       "address": "0x02142ed8",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "per-Boo PMF table (8 states, one call per live row), plain-copied from the ROM PMF constants"
     },
     {
-      "symbol": "data_ov006_02142f18",
+      "symbol": "sTeresaBigBooStateTable",
       "address": "0x02142f18",
       "size": "0x48",
       "binding": "STB_GLOBAL",
@@ -647,20 +1499,6 @@
     }
   ],
   "compiler_only_output": [
-    {
-      "symbol": "_ZTI13dScMgTeresa_c",
-      "disposition": "deadstrip-data",
-      "reason": "Own record. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo records as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213f9b4, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213f9b4"
-    },
-    {
-      "symbol": "_ZTS13dScMgTeresa_c",
-      "disposition": "deadstrip-data",
-      "reason": "Own record. This TU defines dScMgTeresa_c's key function -- the destructor, which include/dScMgTeresa_c.h declares out of line -- so mwcc emits the whole inheritance chain's typeinfo names as vague linkage. The cartridge keeps its canonical copy at ov006:0x0213f9c0, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213f9c0"
-    },
     {
       "symbol": "_ZTI11dScMgBase_c",
       "disposition": "deadstrip-data",
@@ -720,7 +1558,7 @@
     {
       "symbol": "_ZTV13dScMgTeresa_c",
       "disposition": "deadstrip-data",
-      "reason": "The class's own vtable, emitted because this TU owns the key function. Extent corroborated three ways, per notes/agents/roles/writer.md: (a) the relocated run in config/arm9/overlays/ov006/relocs.txt is unbroken from 0x0213fa08 (the typeinfo word of the 8-byte offset-to-top/typeinfo preamble) through 0x0213fa98, with the first gap at 0x0213fa9c and the next relocation at 0x0213faa0 belonging to the 8-stride pointer-to-member table that follows; (b) tools/rtti_vtables.py --own dScMgTeresa_c reports 36 slots; (c) the next symbols.txt row after the address point is data_ov006_0213fa9c at 0x0213fa9c. All three give symbol extent 0x0213fa0c..0x0213fa9c = 0x90 = 36 slots, and STORAGE 0x0213fa04..0x0213fa9c = 0x98, which is exactly the size of the .data section this TU emits for it. (The naive next-symbol read happens to be RIGHT here: this table's phantom interior symbol, data_ov006_0213fa0c, sits ON the address point rather than inside the table.) The cartridge keeps its canonical copy at ov006:0x0213fa0c, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte.",
+      "reason": "The class's own vtable, emitted because this TU owns the key function. Extent corroborated three ways, per notes/agents/roles/writer.md: (a) the relocated run in config/arm9/overlays/ov006/relocs.txt is unbroken from 0x0213fa08 (the typeinfo word of the 8-byte offset-to-top/typeinfo preamble) through 0x0213fa98, with the first gap at 0x0213fa9c and the next relocation at 0x0213faa0 belonging to the 8-stride pointer-to-member table that follows; (b) tools/rtti_vtables.py --own dScMgTeresa_c reports 36 slots; (c) the next symbols.txt row after the address point is sTrmpTouchBlocked at 0x0213fa9c. All three give symbol extent 0x0213fa0c..0x0213fa9c = 0x90 = 36 slots, and STORAGE 0x0213fa04..0x0213fa9c = 0x98, which is exactly the size of the .data section this TU emits for it. (The naive next-symbol read happens to be RIGHT here: this table's phantom interior symbol, data_ov006_0213fa0c, sits ON the address point rather than inside the table.) The cartridge keeps its canonical copy at ov006:0x0213fa0c, outside this TU's only licensed range (.text 0x0211cbd0-0x021207a8), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213fa0c"
     },
@@ -732,18 +1570,18 @@
   ],
   "externalized_output": [],
   "notes": [
-    "Hand-assembled: tools/tubuild.py create ov006/dScMgTeresa_c CANNOT run on this TU. cmd_create handles a sourceless member when it assembles the SOURCE (it writes a banner and warns SOURCELESS), but build_manifest_entry (tubuild.py:959) still calls SP.path_for(name).relative_to(REPO) unguarded, so the run writes src_tu/actors/dScMgTeresa_c.cpp and then dies with \"AttributeError: 'NoneType' object has no attribute 'relative_to'\" before any manifest entry is written. The generated source was used as a parts list and this manifest was written by hand. The 33 functions from 0x0211e72c up were folded in by hand later, for the whole-unit widen.",
-    "Declaration conflicts between the folded files are resolved the same way throughout: one extern \"C\" declaration per symbol at file scope, and a cast at the call where a file had spelled the parameter differently. Local struct tags are renamed per view rather than merged, because merging changes mwccarm pointer-to-member and struct-copy codegen: the four files that each said 'struct C' became TeresaPmfA (+0x4be0/+0x4be1), TeresaPmfB (+0x4bba/+0x4bbc), RowArray (a 0x24-stride row walk) and TeresaPmfC (func_ov006_0211f6fc's per-Boo handler table); Behavior's 'struct C'/'Entry' became TeresaPmfD/TeresaPmfDEntry; func_ov006_0211fd44's 'struct B' became ScoreView; and 'struct Elem' is split into SlotElem and HudElem. tubuild's conflict detector raised the first four on the generated source.",
-    "decl_common.h is included and matched. It already declares nine of this TU's own members -- func_ov006_0211cca8, 0211d75c, 0211d7b4, 0211d7ec, 0211dd6c, 0211ddcc, 0211e118, 0211e29c, 0211e460 -- seven of them as void* where the legacy file used char*, unsigned char* or a shadow struct. Those seven definitions are spelled to match the header and take a one-line cast alias in the body, per writer.md's fix pattern; the two already-char* ones are unchanged. decl_common.h also types func_ov004_020af948 as (void*, int, int, void*) where the legacy file said (int, int, int, int), so func_ov006_0211ddcc's call site carries two casts. The widen added three more that decl_common.h already declares: func_ov006_0211e72c is defined with its void * and an alias in the body, and func_ov006_0211f77c and 0211fbf8 were already char *. data_ov004_020beb68 is void * in dScMgBase_c.h, so func_ov006_0211fd44 casts it to its ScoreView.",
-    "Spellings the widen had to keep. G2's functions are called by their mangled names, because decl_common.h declares `int G2[]` and a G2 namespace would collide with it; G2S, GX and GXS are namespaces as in dScMgHanachan_c. func_ov006_0211ebdc and 0211f224 call SetBlendAlpha through the mangled extern with int parameters: G2x.h's unsigned short parameters narrow `0x10 - alpha` at the call, and the cartridge does not (both DIFF through G2x::SetBlendAlpha). func_ov006_0211f9fc's distance pair is a local POD struct, not Vector3: Vector3's C++ destructor changes that frame and emits _ZN7Vector3D1Ev (measured DIFF). func_ov006_0211d7b0 is empty and now takes the unused object pointer that func_ov006_021200a8 passes it; its bytes are unchanged.",
-    "Static initializer folded: the four PMF state tables (reveal-pair, scene, per-Boo, big-Boo flight) make mwcc emit __sinit_dScMgTeresa_c.cpp itself (0x2c4, raw-byte-identical to retail __sinit_ov006_02132f68 with the same instruction sequence and relocation sites); the handwritten shard is retired. No handles, no compiler temporaries, no renames. This fold does NOT license the .data PMF descriptors or any other .data.",
+    "Hand-assembled: tools/tubuild.py create ov006/dScMgTeresa_c CANNOT run on this TU. cmd_create handles a sourceless member when it assembles the SOURCE (it writes a banner and warns SOURCELESS), but build_manifest_entry (tubuild.py:959) still calls SP.path_for(name).relative_to(REPO) unguarded, so the run writes src_tu/actors/d_s_mg_teresa.cpp and then dies with \"AttributeError: 'NoneType' object has no attribute 'relative_to'\" before any manifest entry is written. The generated source was used as a parts list and this manifest was written by hand. The 33 functions from 0x0211e72c up were folded in by hand later, for the whole-unit widen.",
+    "Declaration conflicts between the folded files are resolved the same way throughout: one extern \"C\" declaration per symbol at file scope, and a cast at the call where a file had spelled the parameter differently. Local struct tags are renamed per view rather than merged, because merging changes mwccarm pointer-to-member and struct-copy codegen: the four files that each said 'struct C' became TeresaPmfA (+0x4be0/+0x4be1), TeresaPmfB (+0x4bba/+0x4bbc), RowArray (a 0x24-stride row walk) and TeresaPmfC (UpdateBoos's per-Boo handler table); Behavior's 'struct C'/'Entry' became TeresaPmfD/TeresaPmfDEntry; Scene_StateResult's 'struct B' became ScoreView; and 'struct Elem' is split into SlotElem and HudElem. tubuild's conflict detector raised the first four on the generated source.",
+    "decl_common.h is included and matched. It already declares nine of this TU's own members -- BigBoo_Draw, 0211d75c, 0211d7b4, 0211d7ec, 0211dd6c, 0211ddcc, 0211e118, 0211e29c, 0211e460 -- seven of them as void* where the legacy file used char*, unsigned char* or a shadow struct. Those seven definitions are spelled to match the header and take a one-line cast alias in the body, per writer.md's fix pattern; the two already-char* ones are unchanged. decl_common.h also types Mg_RenderSubSpriteMtx as (void*, int, int, void*) where the legacy file said (int, int, int, int), so RisingIcon_DrawAll's call site carries two casts. The widen added three more that decl_common.h already declares: DrawBoos is defined with its void * and an alias in the body, and SpawnBoos and 0211fbf8 were already char *. gMgScene is void * in dScMgBase_c.h, so Scene_StateResult casts it to its ScoreView.",
+    "Spellings the widen had to keep. G2's functions are called by their mangled names, because decl_common.h declares `int G2[]` and a G2 namespace would collide with it; G2S, GX and GXS are namespaces as in dScMgHanachan_c. Boo_StateFadeAway and 0211f224 call SetBlendAlpha through the mangled extern with int parameters: G2x.h's unsigned short parameters narrow `0x10 - alpha` at the call, and the cartridge does not (both DIFF through G2x::SetBlendAlpha). UpdateRubbing's distance pair is a local POD struct, not Vector3: Vector3's C++ destructor changes that frame and emits _ZN7Vector3D1Ev (measured DIFF). Marker_Update is empty and now takes the unused object pointer that Scene_StateReveal passes it; its bytes are unchanged.",
+    "Static initializer folded: the four PMF state tables (reveal-pair, scene, per-Boo, big-Boo flight) make mwcc emit __sinit_d_s_mg_teresa.cpp itself (0x2c4, raw-byte-identical to retail __sinit_ov006_02132f68 with the same instruction sequence and relocation sites); the handwritten shard is retired. No handles, no compiler temporaries, no renames. This fold does NOT license the .data PMF descriptors or any other .data.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov006-dScMgTeresa_c/dScMgTeresa_c.o (gitignored)",
+    "object": "build/tu/ov006-dScMgTeresa_c/d_s_mg_teresa.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 82,
     "functions_declared": 82,
@@ -755,25 +1593,25 @@
         "_ZN13dScMgTeresa_cD2Ev"
       ],
       "droppedSections": [
-        9,
-        10,
-        146,
-        147,
-        148,
-        149,
-        150,
-        151,
-        152,
-        153,
-        154,
-        155,
-        156,
-        157,
-        158,
-        159,
-        160,
-        161,
-        162
+        66,
+        67,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
       ],
       "data": [
         "_ZTI13dScMgTeresa_c",
@@ -800,7 +1638,8 @@
         "_ZTS7fBase_c",
         "_ZTS8dScene_c",
         "_ZTV13dScMgTeresa_c"
-      ]
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -819,7 +1658,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -855,11 +1694,354 @@
           "start": "0x02142e88",
           "end": "0x02142f60",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x0213f8d4",
+          "end": "0x0213fa04",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaExclaimSprites",
+          "start": "0x02133a5c",
+          "end": "0x02133a60",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaVanishPuffSprites",
+          "start": "0x02134210",
+          "end": "0x02134218",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaBigBooSprites",
+          "start": "0x021350fc",
+          "end": "0x02135128",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaBigBooHoverSprites",
+          "start": "0x02135fc8",
+          "end": "0x02135fe4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaMarkerSprites",
+          "start": "0x0213a5f4",
+          "end": "0x0213a5f8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaRevealSprites",
+          "start": "0x0213a628",
+          "end": "0x0213a63c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTeresaBooFrameSprites",
+          "start": "0x0213a964",
+          "end": "0x0213a99c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02133a60",
+          "start": "0x02133a60",
+          "end": "0x02133a70",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_021341f8",
+          "start": "0x021341f8",
+          "end": "0x02134200",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213424c",
+          "start": "0x0213424c",
+          "end": "0x02134274",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135128",
+          "start": "0x02135128",
+          "end": "0x02135268",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135268",
+          "start": "0x02135268",
+          "end": "0x021353a8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_021353a8",
+          "start": "0x021353a8",
+          "end": "0x021354f8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_021354f8",
+          "start": "0x021354f8",
+          "end": "0x02135648",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135648",
+          "start": "0x02135648",
+          "end": "0x02135798",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135798",
+          "start": "0x02135798",
+          "end": "0x021358e8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_021358e8",
+          "start": "0x021358e8",
+          "end": "0x02135a48",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135a48",
+          "start": "0x02135a48",
+          "end": "0x02135ba8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135ba8",
+          "start": "0x02135ba8",
+          "end": "0x02135d08",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135d08",
+          "start": "0x02135d08",
+          "end": "0x02135e68",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135e68",
+          "start": "0x02135e68",
+          "end": "0x02135fc8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02135fe4",
+          "start": "0x02135fe4",
+          "end": "0x0213609c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213609c",
+          "start": "0x0213609c",
+          "end": "0x02136154",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02136154",
+          "start": "0x02136154",
+          "end": "0x0213620c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213620c",
+          "start": "0x0213620c",
+          "end": "0x0213635c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213635c",
+          "start": "0x0213635c",
+          "end": "0x02136524",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_02136524",
+          "start": "0x02136524",
+          "end": "0x0213672c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213672c",
+          "start": "0x0213672c",
+          "end": "0x02136974",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a5f8",
+          "start": "0x0213a5f8",
+          "end": "0x0213a628",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a63c",
+          "start": "0x0213a63c",
+          "end": "0x0213a694",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a694",
+          "start": "0x0213a694",
+          "end": "0x0213a6ec",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a6ec",
+          "start": "0x0213a6ec",
+          "end": "0x0213a744",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a744",
+          "start": "0x0213a744",
+          "end": "0x0213a79c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a79c",
+          "start": "0x0213a79c",
+          "end": "0x0213a7f4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a7f4",
+          "start": "0x0213a7f4",
+          "end": "0x0213a804",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a804",
+          "start": "0x0213a804",
+          "end": "0x0213a814",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a814",
+          "start": "0x0213a814",
+          "end": "0x0213a82c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a82c",
+          "start": "0x0213a82c",
+          "end": "0x0213a844",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a844",
+          "start": "0x0213a844",
+          "end": "0x0213a85c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a85c",
+          "start": "0x0213a85c",
+          "end": "0x0213a874",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a874",
+          "start": "0x0213a874",
+          "end": "0x0213a88c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a88c",
+          "start": "0x0213a88c",
+          "end": "0x0213a8a4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a8a4",
+          "start": "0x0213a8a4",
+          "end": "0x0213a8c4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a8c4",
+          "start": "0x0213a8c4",
+          "end": "0x0213a8e4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a8e4",
+          "start": "0x0213a8e4",
+          "end": "0x0213a904",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a904",
+          "start": "0x0213a904",
+          "end": "0x0213a924",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a924",
+          "start": "0x0213a924",
+          "end": "0x0213a944",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov006_0213a944",
+          "start": "0x0213a944",
+          "end": "0x0213a964",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 88
+          "LICENSED": 168
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -870,34 +2052,537 @@
           {
             "section": ".init",
             "original": [
-              165
+              279
             ],
             "desired": [
-              165
+              279
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              163
+              277
             ],
             "desired": [
-              163
+              277
             ]
           },
           {
             "section": ".bss",
             "original": [
-              142,
-              143,
-              144,
-              145
+              212,
+              229,
+              240,
+              259
             ],
             "desired": [
-              144,
-              142,
-              143,
-              145
+              240,
+              212,
+              229,
+              259
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              17,
+              31,
+              200,
+              202,
+              204,
+              206,
+              208,
+              210,
+              213,
+              215,
+              217,
+              219,
+              221,
+              223,
+              225,
+              227,
+              230,
+              232,
+              234,
+              236,
+              238,
+              241,
+              243,
+              245,
+              247,
+              249,
+              251,
+              253,
+              255,
+              257,
+              262,
+              263
+            ],
+            "desired": [
+              223,
+              215,
+              221,
+              219,
+              251,
+              247,
+              202,
+              241,
+              210,
+              245,
+              257,
+              204,
+              213,
+              225,
+              249,
+              217,
+              206,
+              243,
+              208,
+              227,
+              200,
+              238,
+              236,
+              234,
+              232,
+              230,
+              255,
+              253,
+              263,
+              262,
+              17,
+              31
+            ]
+          },
+          {
+            "section": ".data.sTeresaExclaimSprites",
+            "original": [
+              7
+            ],
+            "desired": [
+              7
+            ]
+          },
+          {
+            "section": ".data.sTeresaVanishPuffSprites",
+            "original": [
+              10
+            ],
+            "desired": [
+              10
+            ]
+          },
+          {
+            "section": ".data.sTeresaBigBooSprites",
+            "original": [
+              35
+            ],
+            "desired": [
+              35
+            ]
+          },
+          {
+            "section": ".data.sTeresaBigBooHoverSprites",
+            "original": [
+              25
+            ],
+            "desired": [
+              25
+            ]
+          },
+          {
+            "section": ".data.sTeresaMarkerSprites",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          },
+          {
+            "section": ".data.sTeresaRevealSprites",
+            "original": [
+              15
+            ],
+            "desired": [
+              15
+            ]
+          },
+          {
+            "section": ".data.sTeresaBooFrameSprites",
+            "original": [
+              38
+            ],
+            "desired": [
+              38
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02133a60",
+            "original": [
+              13
+            ],
+            "desired": [
+              13
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021341f8",
+            "original": [
+              9
+            ],
+            "desired": [
+              9
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213424c",
+            "original": [
+              34
+            ],
+            "desired": [
+              34
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135128",
+            "original": [
+              49
+            ],
+            "desired": [
+              49
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135268",
+            "original": [
+              48
+            ],
+            "desired": [
+              48
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021353a8",
+            "original": [
+              54
+            ],
+            "desired": [
+              54
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021354f8",
+            "original": [
+              51
+            ],
+            "desired": [
+              51
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135648",
+            "original": [
+              53
+            ],
+            "desired": [
+              53
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135798",
+            "original": [
+              52
+            ],
+            "desired": [
+              52
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021358e8",
+            "original": [
+              58
+            ],
+            "desired": [
+              58
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135a48",
+            "original": [
+              56
+            ],
+            "desired": [
+              56
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135ba8",
+            "original": [
+              55
+            ],
+            "desired": [
+              55
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135d08",
+            "original": [
+              57
+            ],
+            "desired": [
+              57
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135e68",
+            "original": [
+              59
+            ],
+            "desired": [
+              59
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02135fe4",
+            "original": [
+              45
+            ],
+            "desired": [
+              45
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213609c",
+            "original": [
+              47
+            ],
+            "desired": [
+              47
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02136154",
+            "original": [
+              46
+            ],
+            "desired": [
+              46
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213620c",
+            "original": [
+              50
+            ],
+            "desired": [
+              50
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213635c",
+            "original": [
+              60
+            ],
+            "desired": [
+              60
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02136524",
+            "original": [
+              61
+            ],
+            "desired": [
+              61
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213672c",
+            "original": [
+              62
+            ],
+            "desired": [
+              62
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a5f8",
+            "original": [
+              37
+            ],
+            "desired": [
+              37
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a63c",
+            "original": [
+              42
+            ],
+            "desired": [
+              42
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a694",
+            "original": [
+              41
+            ],
+            "desired": [
+              41
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a6ec",
+            "original": [
+              40
+            ],
+            "desired": [
+              40
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a744",
+            "original": [
+              43
+            ],
+            "desired": [
+              43
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a79c",
+            "original": [
+              44
+            ],
+            "desired": [
+              44
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a7f4",
+            "original": [
+              14
+            ],
+            "desired": [
+              14
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a804",
+            "original": [
+              12
+            ],
+            "desired": [
+              12
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a814",
+            "original": [
+              22
+            ],
+            "desired": [
+              22
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a82c",
+            "original": [
+              20
+            ],
+            "desired": [
+              20
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a844",
+            "original": [
+              21
+            ],
+            "desired": [
+              21
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a85c",
+            "original": [
+              23
+            ],
+            "desired": [
+              23
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a874",
+            "original": [
+              24
+            ],
+            "desired": [
+              24
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a88c",
+            "original": [
+              19
+            ],
+            "desired": [
+              19
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a8a4",
+            "original": [
+              27
+            ],
+            "desired": [
+              27
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a8c4",
+            "original": [
+              33
+            ],
+            "desired": [
+              33
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a8e4",
+            "original": [
+              29
+            ],
+            "desired": [
+              29
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a904",
+            "original": [
+              32
+            ],
+            "desired": [
+              32
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a924",
+            "original": [
+              28
+            ],
+            "desired": [
+              28
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213a944",
+            "original": [
+              30
+            ],
+            "desired": [
+              30
             ]
           }
         ],
@@ -906,56 +2591,141 @@
             {
               "section": ".bss",
               "original": [
-                142,
-                143,
-                144,
-                145
+                212,
+                229,
+                240,
+                259
               ],
               "desired": [
-                144,
-                142,
-                143,
-                145
+                240,
+                212,
+                229,
+                259
               ],
               "slots": [
-                142,
-                143,
-                144,
-                145
+                212,
+                229,
+                240,
+                259
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                17,
+                31,
+                200,
+                202,
+                204,
+                206,
+                208,
+                210,
+                213,
+                215,
+                217,
+                219,
+                221,
+                223,
+                225,
+                227,
+                230,
+                232,
+                234,
+                236,
+                238,
+                241,
+                243,
+                245,
+                247,
+                249,
+                251,
+                253,
+                255,
+                257,
+                262,
+                263
+              ],
+              "desired": [
+                223,
+                215,
+                221,
+                219,
+                251,
+                247,
+                202,
+                241,
+                210,
+                245,
+                257,
+                204,
+                213,
+                225,
+                249,
+                217,
+                206,
+                243,
+                208,
+                227,
+                200,
+                238,
+                236,
+                234,
+                232,
+                230,
+                255,
+                253,
+                263,
+                262,
+                17,
+                31
+              ],
+              "slots": [
+                17,
+                31,
+                200,
+                202,
+                204,
+                206,
+                208,
+                210,
+                213,
+                215,
+                217,
+                219,
+                221,
+                223,
+                225,
+                227,
+                230,
+                232,
+                234,
+                236,
+                238,
+                241,
+                243,
+                245,
+                247,
+                249,
+                251,
+                253,
+                255,
+                257,
+                262,
+                263
               ]
             }
           ],
-          "symbolIndices": 4,
+          "symbolIndices": 36,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 30,
           "error": null
         },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -967,7 +2737,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_dScMgTeresa_c.cpp",
+      "symbol": "__sinit_d_s_mg_teresa.cpp",
       "address": "0x02132f68",
       "size": "0x2c4",
       "binding": "STB_GLOBAL",
@@ -976,7 +2746,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_dScMgTeresa_c.cpp",
+      "symbol": ".p__sinit_d_s_mg_teresa.cpp",
       "address": "0x021335d8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -985,35 +2755,187 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_dScMgTeresa_c.cpp",
+      "symbol": "__sinit_d_s_mg_teresa.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_dScMgTeresa_c.cpp",
+      "symbol": ".p__sinit_d_s_mg_teresa.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFound",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFly",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateHidden",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateExit",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateInit",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateResult",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateResult",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateReveal",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateAppear",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StatePlay",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateHover",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateFinish",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateStart",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateGone",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     }
   ],
   "relocations": [
-    {
-      "section": ".ctor",
-      "source": "0x021335d8",
-      "type": "R_ARM_ABS32",
-      "kind": "load",
-      "symbol": "__sinit_dScMgTeresa_c.cpp",
-      "addend": 0,
-      "target_module": "ov006",
-      "target_address": "0x02132f68"
-    },
     {
       "section": ".init",
       "source": "0x021331b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f904",
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateInit",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f904"
@@ -1023,7 +2945,7 @@
       "source": "0x021331b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f92c",
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateReveal",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f92c"
@@ -1033,7 +2955,7 @@
       "source": "0x021331b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142eb0",
+      "symbol": "sTeresaSceneStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142eb0"
@@ -1043,7 +2965,7 @@
       "source": "0x021331bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f954",
+      "symbol": "pmf_dScMgTeresa_c_Scene_StatePlay",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f954"
@@ -1053,7 +2975,7 @@
       "source": "0x021331c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f964",
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f964"
@@ -1063,7 +2985,7 @@
       "source": "0x021331c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f914",
+      "symbol": "pmf_dScMgTeresa_c_Scene_StateResult",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f914"
@@ -1073,7 +2995,7 @@
       "source": "0x021331c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f934",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateAppear",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f934"
@@ -1083,7 +3005,7 @@
       "source": "0x021331cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f8dc",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFly",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f8dc"
@@ -1093,7 +3015,7 @@
       "source": "0x021331d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142ed8",
+      "symbol": "sTeresaBooStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142ed8"
@@ -1103,7 +3025,7 @@
       "source": "0x021331d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f94c",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f94c"
@@ -1113,7 +3035,7 @@
       "source": "0x021331d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f8ec",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateHidden",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f8ec"
@@ -1123,7 +3045,7 @@
       "source": "0x021331dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f99c",
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateStart",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f99c"
@@ -1133,7 +3055,7 @@
       "source": "0x021331e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f8e4",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f8e4"
@@ -1143,7 +3065,7 @@
       "source": "0x021331e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f8d4",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFound",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f8d4"
@@ -1153,7 +3075,7 @@
       "source": "0x021331e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f93c",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f93c"
@@ -1163,7 +3085,7 @@
       "source": "0x021331ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f96c",
+      "symbol": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f96c"
@@ -1173,7 +3095,7 @@
       "source": "0x021331f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f994",
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f994"
@@ -1183,7 +3105,7 @@
       "source": "0x021331f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142e88",
+      "symbol": "sTeresaRevealStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142e88"
@@ -1193,7 +3115,7 @@
       "source": "0x021331f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f984",
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f984"
@@ -1203,7 +3125,7 @@
       "source": "0x021331fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f98c",
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f98c"
@@ -1213,7 +3135,7 @@
       "source": "0x02133200",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f97c",
+      "symbol": "pmf_dScMgTeresa_c_Reveal_StateFinish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f97c"
@@ -1223,7 +3145,7 @@
       "source": "0x02133204",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f90c",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f90c"
@@ -1233,7 +3155,7 @@
       "source": "0x02133208",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142f18",
+      "symbol": "sTeresaBigBooStateTable",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142f18"
@@ -1243,7 +3165,7 @@
       "source": "0x0213320c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f95c",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateHover",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f95c"
@@ -1253,7 +3175,7 @@
       "source": "0x02133210",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f91c",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f91c"
@@ -1263,7 +3185,7 @@
       "source": "0x02133214",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f8fc",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f8fc"
@@ -1273,7 +3195,7 @@
       "source": "0x02133218",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f944",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f944"
@@ -1283,7 +3205,7 @@
       "source": "0x0213321c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f8f4",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateExit",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f8f4"
@@ -1293,7 +3215,7 @@
       "source": "0x02133220",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f9ac",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f9ac"
@@ -1303,7 +3225,7 @@
       "source": "0x02133224",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f9a4",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateGone",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f9a4"
@@ -1313,11 +3235,928 @@
       "source": "0x02133228",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f924",
+      "symbol": "pmf_dScMgTeresa_c_BigBoo_StateResult",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213f924"
+    },
+    {
+      "section": ".ctor",
+      "source": "0x021335d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "__sinit_d_s_mg_teresa.cpp",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02132f68"
+    },
+    {
+      "section": ".data.sTeresaExclaimSprites",
+      "source": "0x02133a5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02133a60",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02133a60"
+    },
+    {
+      "section": ".data.sTeresaVanishPuffSprites",
+      "source": "0x02134210",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021341f8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021341f8"
+    },
+    {
+      "section": ".data.sTeresaVanishPuffSprites",
+      "source": "0x02134214",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213424c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213424c"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x021350fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135268",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135268"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135100",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021354f8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021354f8"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135104",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135798",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135798"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135108",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135ba8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135ba8"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x0213510c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135128",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135128"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135110",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135648",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135648"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135114",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021353a8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021353a8"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135118",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135a48",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135a48"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x0213511c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135d08",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135d08"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135120",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021358e8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021358e8"
+    },
+    {
+      "section": ".data.sTeresaBigBooSprites",
+      "source": "0x02135124",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135e68",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135e68"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213635c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213635c"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fcc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02136524",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02136524"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213672c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213672c"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fd4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213620c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213620c"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fd8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135fe4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135fe4"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fdc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02136154",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02136154"
+    },
+    {
+      "section": ".data.sTeresaBigBooHoverSprites",
+      "source": "0x02135fe0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213609c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213609c"
+    },
+    {
+      "section": ".data.sTeresaMarkerSprites",
+      "source": "0x0213a5f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a5f8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a5f8"
+    },
+    {
+      "section": ".data.sTeresaRevealSprites",
+      "source": "0x0213a628",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a744",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a744"
+    },
+    {
+      "section": ".data.sTeresaRevealSprites",
+      "source": "0x0213a62c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a6ec",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a6ec"
+    },
+    {
+      "section": ".data.sTeresaRevealSprites",
+      "source": "0x0213a630",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a694",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a694"
+    },
+    {
+      "section": ".data.sTeresaRevealSprites",
+      "source": "0x0213a634",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a63c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a63c"
+    },
+    {
+      "section": ".data.sTeresaRevealSprites",
+      "source": "0x0213a638",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a79c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a79c"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a964",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a814",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a814"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a968",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a844",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a844"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a96c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a82c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a82c"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a970",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a8a4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a8a4"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a974",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a8e4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a8e4"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a978",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a904",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a904"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a97c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a804",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a804"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a980",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a874",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a874"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a984",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a85c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a85c"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a988",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a88c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a88c"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a98c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a924",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a924"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a990",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a944",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a944"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a994",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a8c4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a8c4"
+    },
+    {
+      "section": ".data.sTeresaBooFrameSprites",
+      "source": "0x0213a998",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213a7f4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213a7f4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesEnglish",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021373a4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesSpanish",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021373fc"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesFrench",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213734c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesGerman",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021372f4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesItalian",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02137454"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f8d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c14Boo_StateFoundEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211f040"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f8dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c12Boo_StateFlyEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211f554"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f8e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c20Boo_StateHiddenTimedEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211f0d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f8ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c15Boo_StateHiddenEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211f1a4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f8f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c16BigBoo_StateExitEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211cef4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f8fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c20BigBoo_StateFlyRightEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d0f8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f904",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c15Scene_StateInitEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021200cc"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f90c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c18BigBoo_StateDropInEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d4e8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f914",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c17Scene_StateResultEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211fd44"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f91c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c19BigBoo_StateFlyLeftEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d224"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f924",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c18BigBoo_StateResultEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211cd24"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f92c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c17Scene_StateRevealEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021200a8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f934",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c15Boo_StateAppearEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211f5d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f93c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c15Boo_StateFadeInEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211ee34"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f944",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c21BigBoo_StateOffscreenEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d018"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f94c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c16Boo_StateFadeOutEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211f224"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f954",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c15Scene_StatePlayEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02120008"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f95c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c17BigBoo_StateHoverEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d368"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f964",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c19Scene_StateRoundEndEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211fe78"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f96c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c17Boo_StateFadeAwayEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211ebdc"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f974",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z23dScMgTeresa_c_classInitv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021207a8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f97c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c18Reveal_StateFinishEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d86c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f984",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c22Reveal_StateDipAndRiseEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211d924"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f98c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c19Reveal_StateAnimateEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211dad0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f994",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c19Reveal_StateSlideInEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211db7c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f99c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c17Reveal_StateStartEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211dce0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c16BigBoo_StateGoneEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211ce90"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13dScMgTeresa_c18BigBoo_StateRemoveEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0211ce94"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS13dScMgTeresa_c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213f9c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213f9bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI11dScMgBase_c",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020bbf6c"
     }
   ],
-  "production_mode": "intact-object"
+  "production_mode": "intact-object",
+  "defined_symbol_renames": [
+    {
+      "from": "@2457",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFound",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x27c loads 0x0213f8d4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFound at 0x0211f040). Re-keyed from @2455 to @2457 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2449",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFly",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFly, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x264 loads 0x0213f8dc in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFly at 0x0211f554). Re-keyed from @2447 to @2449 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2455",
+      "to": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHiddenTimed, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x278 loads 0x0213f8e4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHiddenTimed at 0x0211f0d0). Re-keyed from @2453 to @2455 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2453",
+      "to": "pmf_dScMgTeresa_c_Boo_StateHidden",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x270 loads 0x0213f8ec in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHidden at 0x0211f1a4). Re-keyed from @2451 to @2453 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2483",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateExit",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateExit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b4 loads 0x0213f8f4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateExit at 0x0211cef4). Re-keyed from @2481 to @2483 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2479",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2ac loads 0x0213f8fc in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyRight at 0x0211d0f8). Re-keyed from @2477 to @2479 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2437",
+      "to": "pmf_dScMgTeresa_c_Scene_StateInit",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x248 loads 0x0213f904 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateInit at 0x021200cc). Re-keyed from @2435 to @2437 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2473",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateDropIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x29c loads 0x0213f90c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateDropIn at 0x0211d4e8). Re-keyed from @2471 to @2473 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2445",
+      "to": "pmf_dScMgTeresa_c_Scene_StateResult",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x25c loads 0x0213f914 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateResult at 0x0211fd44). Re-keyed from @2443 to @2445 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2477",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a8 loads 0x0213f91c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyLeft at 0x0211d224). Re-keyed from @2475 to @2477 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2489",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateResult",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2c0 loads 0x0213f924 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateResult at 0x0211cd24). Re-keyed from @2487 to @2489 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2439",
+      "to": "pmf_dScMgTeresa_c_Scene_StateReveal",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x24c loads 0x0213f92c in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateReveal at 0x021200a8). Re-keyed from @2437 to @2439 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2447",
+      "to": "pmf_dScMgTeresa_c_Boo_StateAppear",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateAppear, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x260 loads 0x0213f934 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateAppear at 0x0211f5d4). Re-keyed from @2445 to @2447 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2459",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x280 loads 0x0213f93c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeIn at 0x0211ee34). Re-keyed from @2457 to @2459 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2481",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateOffscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b0 loads 0x0213f944 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateOffscreen at 0x0211d018). Re-keyed from @2479 to @2481 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2451",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x26c loads 0x0213f94c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeOut at 0x0211f224). Re-keyed from @2449 to @2451 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2441",
+      "to": "pmf_dScMgTeresa_c_Scene_StatePlay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x254 loads 0x0213f954 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StatePlay at 0x02120008). Re-keyed from @2439 to @2441 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2475",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateHover",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateHover, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a4 loads 0x0213f95c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateHover at 0x0211d368). Re-keyed from @2473 to @2475 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2443",
+      "to": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateRoundEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x258 loads 0x0213f964 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateRoundEnd at 0x0211fe78). Re-keyed from @2441 to @2443 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2461",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x284 loads 0x0213f96c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeAway at 0x0211ebdc). Re-keyed from @2459 to @2461 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2471",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateFinish",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateFinish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x298 loads 0x0213f97c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateFinish at 0x0211d86c). Re-keyed from @2469 to @2471 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2469",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateDipAndRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x290 loads 0x0213f984 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateDipAndRise at 0x0211d924). Re-keyed from @2467 to @2469 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2467",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x294 loads 0x0213f98c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateAnimate at 0x0211dad0). Re-keyed from @2465 to @2467 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2465",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateSlideIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x288 loads 0x0213f994 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateSlideIn at 0x0211db7c). Re-keyed from @2463 to @2465 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2463",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateStart",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x274 loads 0x0213f99c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateStart at 0x0211dce0). Re-keyed from @2461 to @2463 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2487",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateGone",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateGone, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2bc loads 0x0213f9a4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateGone at 0x0211ce90). Re-keyed from @2485 to @2487 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    },
+    {
+      "from": "@2485",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b8 loads 0x0213f9ac in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateRemove at 0x0211ce94). Re-keyed from @2483 to @2485 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    }
+  ]
 }

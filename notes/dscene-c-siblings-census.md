@@ -262,8 +262,8 @@ far it spread. Both are answered.
 
 Minting: there is no generator. No script in this tree, in any branch, writes
 either the `// recovered name:` slot names or the `recovered from vtable slot
-identity` tag; `tools/reconcile_names.py` only copies a pre-existing `@emits`
-line into a comment, and derives nothing. The shift came from reading a slot
+identity` tag; the reconcile_names pass (#944, since retired) only copied a pre-existing `@emits`
+line into a comment, and derived nothing. The shift came from reading a slot
 table that numbers `virtual` DECLARATIONS instead of vtable WORDS. A class
 declares its destructor once and mwcc emits two words for it (D1 at 16, D0 at
 17), so declaration index equals slot index up to the destructor and is one
@@ -294,7 +294,7 @@ each one settled by reading the body. Two still carry that reasoning in their ow
 headers: the deleting destructor of `daIDonketu_c`, whose seven per-function
 sources have since been folded into the source-owned `actors/d_a_i_donketu.cpp`
 (the destructor pair is inline in `include/daIDonketu_c.h` now, and the TU's
-closing comment says why), and `src/actors/daObjFl_Seesaw_c.cpp`. All 31
+closing comment says why), and `src/game/actors/d_a_obj_fl_seesaw.cpp`. All 31
 remaining `OnYoshiTryEat` claims sit on genuine slot-18 bodies. The standing
 advice is still right and still cheap: don't trust a slot-17 "recovered name"
 without checking the body.

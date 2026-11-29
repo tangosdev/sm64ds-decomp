@@ -1,0 +1,1701 @@
+{
+  "schema": 1,
+  "exceptions": [
+    {
+      "path": "src/game/stages/d_s_star_sel_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "dScStarSel_c_classInit is the profile factory, moved verbatim from the retired src/game/stages/d_s_star_sel.cpp, which spells these names on main. dExtSimpleModel_c's C1/D1 are passed by address to __cxa_vec_ctor, and C++ cannot take a constructor's or destructor's address. fBase_c's operator new and C2 are the inlined steps of a `new dScStarSel_c` expression. Follow-up: rewrite the factory as `new dScStarSel_c` once dScStarSel_c's constructor is reconstructed, which retires all four.",
+      "evidence": "src/game/stages/d_s_star_sel.cpp on main (7 occurrences of these four names); ROM ov003 0x020b04f0 size 0x90; ov003/dScStarSel_c 15/15 TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/stages/d_s_star_sel_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cD1Ev",
+      "count": 2,
+      "reason": "dScStarSel_c_classInit is the profile factory, moved verbatim from the retired src/game/stages/d_s_star_sel.cpp, which spells these names on main. dExtSimpleModel_c's C1/D1 are passed by address to __cxa_vec_ctor, and C++ cannot take a constructor's or destructor's address. fBase_c's operator new and C2 are the inlined steps of a `new dScStarSel_c` expression. Follow-up: rewrite the factory as `new dScStarSel_c` once dScStarSel_c's constructor is reconstructed, which retires all four.",
+      "evidence": "src/game/stages/d_s_star_sel.cpp on main (7 occurrences of these four names); ROM ov003 0x020b04f0 size 0x90; ov003/dScStarSel_c 15/15 TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/stages/d_s_star_sel_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7fBase_cC2Ev",
+      "count": 2,
+      "reason": "dScStarSel_c_classInit is the profile factory, moved verbatim from the retired src/game/stages/d_s_star_sel.cpp, which spells these names on main. dExtSimpleModel_c's C1/D1 are passed by address to __cxa_vec_ctor, and C++ cannot take a constructor's or destructor's address. fBase_c's operator new and C2 are the inlined steps of a `new dScStarSel_c` expression. Follow-up: rewrite the factory as `new dScStarSel_c` once dScStarSel_c's constructor is reconstructed, which retires all four.",
+      "evidence": "src/game/stages/d_s_star_sel.cpp on main (7 occurrences of these four names); ROM ov003 0x020b04f0 size 0x90; ov003/dScStarSel_c 15/15 TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3OAM20VS_NEW_STAR_APPEAREDE",
+      "count": 2,
+      "reason": "OAM::VS_NEW_STAR_APPEARED: OAM.h declares no static sprite-record data, so the OamAttr record keeps its mangled data name as an extern. Follow-up: declare the OAM sprite records as static members in OAM.h (one shared header change, every consumer).",
+      "evidence": "include/OAM.h (no static data members); arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3OAM4COINE",
+      "count": 4,
+      "reason": "OAM::COIN: OAM.h declares no static sprite-record data, so the OamAttr record keeps its mangled data name as an extern. Follow-up: declare the OAM sprite records as static members in OAM.h (one shared header change, every consumer).",
+      "evidence": "include/OAM.h (no static data members); arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3OAM5TIMESE",
+      "count": 6,
+      "reason": "OAM::TIMES: OAM.h declares no static sprite-record data, so the OamAttr record keeps its mangled data name as an extern. Follow-up: declare the OAM sprite records as static members in OAM.h (one shared header change, every consumer).",
+      "evidence": "include/OAM.h (no static data members); arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN10dScStage_c14LoadGraphics2DEbi",
+      "count": 2,
+      "reason": "InitResources passes a raw int as the bool parameter; through the header's `bool e3d` InitResources stops matching (measured: dScStage_c::LoadGraphics2D(v0_6, gCurrentSublevel) DIFFs), so the call keeps the mangled spelling (the member definition itself is a real dScStage_c::LoadGraphics2D).",
+      "evidence": "include/dScStage_c.h:107; arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3Fog4InitEt5Fix12IiES1_",
+      "count": 3,
+      "reason": "Fog::Init: it takes Fix12<int> by value, which this tree cannot declare without changing the call ABI (the Fix12 wall); the C++ name is spelled as the mangled symbol so the by-value word is passed as a plain int, exactly as the absorbed shard did. Its definition stays an extern \"C\" function under the mangled name for the same reason.",
+      "evidence": "include/Fog.h; Fog::Init 0x0202c830; arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN4cstd5atan2E5Fix12IiES1_",
+      "count": 2,
+      "reason": "cstd::atan2: it takes Fix12<int> by value, which this tree cannot declare without changing the call ABI (the Fix12 wall); the C++ name is spelled as the mangled symbol so the by-value word is passed as a plain int, exactly as the absorbed shard did.",
+      "evidence": "arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN9dFdWipe_cD1Ev",
+      "count": 3,
+      "reason": "The fader-array helpers pass dFdWipe_c's destructor by address to the array new/delete helpers (__cxa_vec_delete/__cxa_vec_new); C++ cannot take a destructor's address, so the symbol is declared by its mangled name (local extern).",
+      "evidence": "CleanupResources and InitResources array helpers; arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN9dFdWipe_cC1Ev",
+      "count": 2,
+      "reason": "InitResources passes dFdWipe_c's constructor by address to the array-construct helper __cxa_vec_new; C++ cannot take a constructor's address, so the symbol is declared by its mangled name (local extern).",
+      "evidence": "InitResources; arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(u8*)(p+0x711",
+      "count": 1,
+      "reason": "daPly_c.h names the byte at 0x711 only `pad_711`; its role is not recovered, so the read keeps the offset rather than inventing a field name. Follow-up: name daPly_c 0x711 once its role is proved.",
+      "evidence": "include/daPly_c.h:392 `u8 pad_711[0x1];`; arm9/dScStage_c 123/123 TEXT-VERIFIED (tubuild verify); carried from the standalone shards this fold absorbs (0x02029408..0x0202e118)"
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "unknown-field",
+      "match": "unk_287",
+      "count": 1,
+      "reason": "dScEntry_c::InitResources clears byte 0x287, moved verbatim from the retired src/_ZN10dScEntry_c13InitResourcesEv.cpp (`self->unk_287 = 0` on main). include/dScEntry_c.h names the field unk_287. Its other users are in the same unit (UpdateRematchSync and EnterRematchPrompt store 0 and 0xe; func_ov075_02119dc4 clears it as a bit mask out of gMainScreenLayers), and gMainScreenLayers's role is itself unproven, so no name is invented. Follow-up: rename the header field when those helpers fold into this class and gMainScreenLayers is identified.",
+      "evidence": "src/_ZN10dScEntry_c13InitResourcesEv.cpp on main line 95; include/dScEntry_c.h line 33 (`u8 unk_287; /* 0x287 */`); ROM ov075 dScEntry_c::InitResources TEXT-VERIFIED in ov075/d_s_entry_methods"
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(data_0209ee90+0x1d4",
+      "count": 1,
+      "reason": "dScEntry_c::RenderWinCounts, folded from src/unnamed/ov075/func_ov075_02117fe4.cpp, reads the base score at data_0209ee90+0x1d4 then adds the player's win count, the same access d_s_entry.cpp's 0211621c helper carries an exception for. The arm9 global's layout is not reconstructed. Follow-up: recover its owning arm9 type and verify all consumers before substituting a shared field.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021165b0..0x0211a854. 67/67 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked (tools/tubuild.py verify ov075/d_s_entry_methods); rombuild 106/106 exact."
+    },
+    {
+      "path": "src/game/stages/d_s_entry.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi",
+      "count": 5,
+      "reason": "Inherited OAM Render binding from absorbed helper 0211621c. The Fix12-by-value overload is intentionally absent from OAM.h because its class ABI changes calls (wall 6az). Follow-up: resolve that ABI with consumer byte proof before replacing the word arguments.",
+      "evidence": "Original helpers at main 67bf07b, ov075 02116128..021165b0; retained 15-function entry TU strictly verified in 6f196502, full 106/106 module proof. Formatting preserves complete raw ELF; follow-up scope recorded in overlay-functions1016 handoff."
+    },
+    {
+      "path": "src/game/stages/d_s_entry.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(data_0209ee90+0x1d4",
+      "count": 1,
+      "reason": "Inherited score field access in absorbed helper 0211621c; ROM loads the base score at offset 0x1d4 then adds the per-player delta. The cross-overlay global layout is not yet reconstructed. Follow-up: recover its owning arm9 type and verify all consumers before substituting a shared field.",
+      "evidence": "Original helpers at main 67bf07b, ov075 02116128..021165b0; retained 15-function entry TU strictly verified in 6f196502, full 106/106 module proof. Formatting preserves complete raw ELF; follow-up scope recorded in overlay-functions1016 handoff."
+    },
+    {
+      "path": "src/engine/collision/d_bg_w.cpp",
+      "rule": "unknown-field",
+      "match": "unk_44",
+      "count": 1,
+      "reason": "Use the existing dBgW_Kc member instead of raw int index17; its s32/Fix12i width and +0x44 address are unchanged. The shared header name remains intentionally unknown pending collision ownership handoff.",
+      "evidence": "df88a655 func_020396d0; include/dBgW_Kc.h +0x44; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/engine/collision/d_bg_w.cpp",
+      "rule": "unknown-field",
+      "match": "unk_48",
+      "count": 1,
+      "reason": "Use the existing dBgW_Kc member instead of raw +0x48 store; the s32 width and zero clamp are unchanged. The shared header name remains intentionally unknown pending collision ownership handoff.",
+      "evidence": "df88a655 func_020396c0; include/dBgW_Kc.h +0x48; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/game/stages/d_s_entry.cpp",
+      "rule": "unknown-field",
+      "match": "unk_01c",
+      "count": 5,
+      "reason": "Use the existing icon base member instead of raw +0x1c s32 accesses. Do not invent a shared field identity from this entry-screen reader; retain the documented partial header until all consumers agree.",
+      "evidence": "df88a655 func_ov075_02115e8c; include/dThIcon_c.h s32 unk_01c; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/game/stages/d_s_entry.cpp",
+      "rule": "unknown-field",
+      "match": "unk_020",
+      "count": 6,
+      "reason": "Use the existing icon base member instead of raw +0x20 s32 store. The shared field remains unnamed pending agreement across icon consumers.",
+      "evidence": "df88a655 func_ov075_02115e8c; include/dThIcon_c.h s32 unk_020; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/d_s_mg_pachinko2.cpp",
+      "rule": "unknown-field",
+      "match": "unk_0c",
+      "count": 2,
+      "reason": "The recovered 0x18-byte score popup record retains an unnamed s32 at +0x0c. This replaces the original s32 store at scene+0x54ac+i*0x18 without guessing its meaning; name it only after its readers establish a role.",
+      "evidence": "df88a655 score-popup initialization; include/dScMgPachinko2_c.h mScorePops at0x54a0 and s32 unk_0c; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)bone+0x30",
+      "count": 3,
+      "reason": "Real BMD_Bone and BMD_Material access replaces local shadow records. The material count remains a u16 at bone+0x30, inside BMD_Bone padding; the old local Inner record read the same u16 count. Retire this offset when the shared file-format header names that member.",
+      "evidence": "df88a655 RenderModel/RenderModelTransparent local Inner::count; include/BMD_File.h BMD_Bone pad_08 spans0x08..0x33; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/d_s_mg_roulette_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(RouletteSliderView*)(c+0x530c",
+      "count": 1,
+      "reason": "RouletteSliderView replaces the opaque local C type at the same scene+0x530c address. It is a partial view, not a complete enclosing scene layout; retire the offset when the scene member is reconstructed.",
+      "evidence": "df88a655 Behavior RouletteBoard_Update((C*)(c+0x530c)); recovered local RouletteSliderView; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/unit020cd744.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtAnmTexSRT_c*)(self+0x194",
+      "count": 1,
+      "reason": "Call the real dExtAnmTexSRT_c API on the existing embedded object at item+0x194. Main already used the same embedded-object address through receiver c; this change uses the real typed API and model update migration uses self. Retire the raw expression when the containing item lifecycle/layout can name this member.",
+      "evidence": "df88a655 TrmpItem_UpdateMatrix handspelled dExtAnmTexSRT_c::Update at c+0x194; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/unit020cd744.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtAnmTexSRT_c*)(item+0x194",
+      "count": 1,
+      "reason": "Call the real dExtAnmTexSRT_c API on the existing embedded object at item+0x194. Main already used the same embedded-object address through receiver c; this change uses the real typed API and the native update uses item. Retire the raw expression when the containing item lifecycle/layout can name this member.",
+      "evidence": "df88a655 TrmpItem_Update handspelled dExtFrameCtrl_c::Advance at c+0x194; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/d_s_mg_roulette_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtSimpleModel_c*)(slider+0x10",
+      "count": 1,
+      "reason": "Use real dExtSimpleModel_c calls for the embedded model at slider+0x10; main already used dExtModel_c/Sub views at the same address. The containing slider remains partial; name the model member only once lifecycle and complete layout are established.",
+      "evidence": "df88a655 Roulette slider render dExtModel_c/Sub at+0x10; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/d_s_mg_roulette_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtSimpleModel_c*)(slider+0x60",
+      "count": 1,
+      "reason": "Use real dExtSimpleModel_c calls for the embedded model at slider+0x60; main already used dExtModel_c/Sub views at the same address. The containing slider remains partial; name the model member only once lifecycle and complete layout are established.",
+      "evidence": "df88a655 Roulette slider render dExtModel_c/Sub at+0x60; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
+    },
+    {
+      "path": "src/minigames/d_s_mg_roulette_methods.cpp",
+      "rule": "unknown-field",
+      "match": "unk_53f4",
+      "count": 1,
+      "reason": "Behavior's phase 3 clears scene+0x53f4 through the existing dScMgRoulette_c member instead of the retired raw-offset H(0x53f4) macro. This store is the only access to the field anywhere in the tree, so it has no reader to name it from; include/dScMgRoulette_c.h keeps it unk_53f4 ('cleared when the payout is posted'). Rename it if a reader turns up.",
+      "evidence": "main d_s_mg_roulette_methods.cpp Behavior `H(0x53f4) = 0`; include/dScMgRoulette_c.h line 141 `s16 unk_53f4; /* 0x53f4 */`; tubuild verify ov006/dScMgRoulette_c 40/40 TEXT-VERIFIED and rombuild 106/106 on fakematch/821-batch55-roulette-1108."
+    },
+    {
+      "path": "include/cMgSmartball_wing_c.h",
+      "rule": "unknown-field",
+      "match": "unk_032",
+      "count": 1,
+      "reason": "The wing-only GetAngle accessor reads the existing byte pair at base+0x32 as s16. The base deliberately stores u8 bytes because ana, board, wing and propeller require different views; renaming this shared byte as a signed angle would misstate those readers. Keep this one explicit boundary until a shared representation justified by every consumer exists.",
+      "evidence": "include/cMgSmartball_object_c.h documents per-reader signedness across0x031..0x033; cMgSmartball_wing_c::GetAngle casts the named byte storage. Fresh b56 compile preserves the entire production-prepared Smartball object byte-for-byte versus a317608eec;132/132 owned strict function checks VERIFIED; build/review3955-smartball-proof/proof.json."
+    },
+    {
+      "path": "src/_ZN10dScEntry_c17RenderWaitingTextEv.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi",
+      "count": 2,
+      "reason": "Retained scalar ABI bridge for the Fix12-by-value OAM overload, carried from the old waiting renderer. OAM.h deliberately excludes this overload; RenderSub uses the shared header. Follow-up: replace the bridge when the Fix12 interface is reconstructed with matching call ABI.",
+      "evidence": "include/OAM.h; notes/mwccarm-codegen.md section 6az; notes/agents/handoffs/entry-sync1018.md; ov075 0x021194e4 size0x15c links exactly with all six destinations verified."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_000",
+      "count": 2,
+      "reason": "AddSystem already stores through Particle::System::Flags. The 6-bit field is the loan of Manager::unk_02c, then copied into unk_00c. include/Particle__System.h and Particle_SysTracker_Contents.cpp keep the placeholder; no reader names it. Follow-up: rename the bitfield once a consumer establishes its role.",
+      "evidence": "include/Particle__System.h Flags unk_000:6 at +0x74; Particle_SysTracker_Contents.cpp Entry::Initialise reads the same field. Typed member access, not a raw offset. mwccarm 2004/b56 match.py: _ZN8Particle7Manager9AddSystemEiR7Vector3 at 0x02049e0c size 0xdc MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_006",
+      "count": 1,
+      "reason": "AddSystem stores Manager::unk_02e through the existing 6-bit Flags member. The shared header name stays unknown; dPa_c::level_c::emitter_c::entry compares the same field. Follow-up: rename it together with unk_000 and unk_00c.",
+      "evidence": "include/Particle__System.h Flags unk_006:6; src/engine/particle/Particle_SysTracker_Contents.cpp. mwccarm 2004/b56 match.py: AddSystem at 0x02049e0c size 0xdc MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_00c",
+      "count": 1,
+      "reason": "AddSystem copies flags.unk_000 into the existing 6-bit Flags member. The shared header name stays unknown. Follow-up: rename it together with unk_000 and unk_006.",
+      "evidence": "include/Particle__System.h Flags unk_00c:6; dPa_c::level_c::emitter_c::entry writes the same field. mwccarm 2004/b56 match.py: AddSystem at 0x02049e0c size 0xdc MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_02c",
+      "count": 2,
+      "reason": "SPLManager_New's (short*)(p+0x2c) store and AddSystem's read are the existing Manager member. The constructor's third argument is loaned into each system's flags.unk_000; no consumer names the value. Follow-up: name Manager+0x2c with that flag field.",
+      "evidence": "include/Particle__Manager.h u16 unk_02c at +0x2c. Replaces (short*)(p+0x2c). mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH; AddSystem at 0x02049e0c size 0xdc MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_02e",
+      "count": 2,
+      "reason": "SPLManager_New's (short*)(p+0x2e) store and AddSystem's read are the existing Manager member. The constructor's fourth argument is loaned into flags.unk_006; no consumer names the value. Follow-up: name Manager+0x2e with that flag field.",
+      "evidence": "include/Particle__Manager.h u16 unk_02e at +0x2e. Replaces (short*)(p+0x2e). mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH; AddSystem at 0x02049e0c size 0xdc MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_028",
+      "count": 1,
+      "reason": "SPLManager_New's (short*)(p+0x28) store is the existing Manager member, the constructor's first argument. Nothing else in this TU reads it, so the header name stays unknown. Follow-up: name Manager+0x28 when a reader establishes its role.",
+      "evidence": "include/Particle__Manager.h u16 unk_028 at +0x28. Replaces (short*)(p+0x28). mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_02a",
+      "count": 1,
+      "reason": "SPLManager_New's (short*)(p+0x2a) store is the existing Manager member, the constructor's second argument. Nothing else in this TU reads it, so the header name stays unknown. Follow-up: name Manager+0x2a when a reader establishes its role.",
+      "evidence": "include/Particle__Manager.h u16 unk_02a at +0x2a. Replaces (short*)(p+0x2a). mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_020",
+      "count": 1,
+      "reason": "SPLManager_New's (int*)(p+0x20) clear is the existing Manager member. SPLManager_LoadResources then fills the same slot as the second resource table through the file-local EData view. The shared header name stays unknown. Follow-up: name Manager+0x20 once that table is shared outside this TU.",
+      "evidence": "include/Particle__Manager.h void *unk_020 at +0x20. Replaces (int*)(p+0x20). mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_024",
+      "count": 1,
+      "reason": "SPLManager_New's (short*)(p+0x24) store is the existing Manager member. The same halfword is EData::numA, the first resource-table count SPLManager_LoadResources writes. The shared header name stays unknown. Follow-up: name Manager+0x24 with that count once both views share one record.",
+      "evidence": "include/Particle__Manager.h u16 unk_024 at +0x24. Replaces (short*)(p+0x24) and the following unsigned load of unk_026. mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH."
+    },
+    {
+      "path": "src/engine/particle/Particle_Manager.cpp",
+      "rule": "unknown-field",
+      "match": "unk_026",
+      "count": 2,
+      "reason": "SPLManager_New's (unsigned short*)(p+0x26) clear and the reload into unk_024 are the existing Manager member. The same halfword is EData::numB. The shared header name stays unknown. Follow-up: name Manager+0x26 with that count once both views share one record.",
+      "evidence": "include/Particle__Manager.h u16 unk_026 at +0x26. Replaces both (unsigned short*)(p+0x26) occurrences. mwccarm 2004/b56 match.py: SPLManager_New at 0x0204a4c8 size 0xf4 MATCH."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3OAM6RenderEbP7OamAttriiii5Fix12IiEi",
+      "count": 3,
+      "reason": "Scalar ABI bridge for the Fix12-by-value OAM overload. include/OAM.h excludes it because a by-value Fix12 parameter homes r0-r3 to the stack. Carried from RenderWaitingText and RenderRecruitText. Follow-up: retire the bridge when a Fix12 spelling that passes in registers exists.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN9dEntObj_c19func_ov075_0211505cEv",
+      "count": 2,
+      "reason": "Folded helpers call dEntObj_c::func_ov075_02115134, func_ov075_02115098 and func_ov075_0211505c through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN9dEntObj_c19func_ov075_02115098Ei",
+      "count": 5,
+      "reason": "Folded helpers call dEntObj_c::func_ov075_02115134, func_ov075_02115098 and func_ov075_0211505c through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN9dEntObj_c19func_ov075_02115134Ev",
+      "count": 4,
+      "reason": "Folded helpers call dEntObj_c::func_ov075_02115134, func_ov075_02115098 and func_ov075_0211505c through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)(c+0x70",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)(c+0x94",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(c+0x26c",
+      "count": 5,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(c+0x270",
+      "count": 5,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(c+0x278",
+      "count": 2,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(r4+0x278",
+      "count": 2,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(u8*)(c+0x280",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(u8*)(c+0x281",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(u8*)(c+0x282",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedchar*)(c+0x280",
+      "count": 2,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedchar*)(c+0x281",
+      "count": 2,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedchar*)(c+0x282",
+      "count": 5,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedchar*)(c+0x80",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedchar*)(c+0xa4",
+      "count": 1,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/stages/d_s_entry_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedchar*)(r4+0x282",
+      "count": 2,
+      "reason": "These helpers still address the scene through the offset casts their shards matched. include/dScEntry_c.h names most of the bytes, but retyping the casts changes instruction selection; this fold measured that on the step-word save and the data_02086b58 copy. Follow-up: name the accesses when the remaining hole 0x021165b0..0x021190a4 is folded.",
+      "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
+    },
+    {
+      "path": "src/game/actors/d_a_ots.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN14dExtAnmModel_c7SetAnimEP8BCA_Fileiit",
+      "count": 2,
+      "reason": "func_ov064_02116560 tail-forwards SetAnim's r0 as its own int result. A return on the void member does not compile, and splitting it into call-then-return loses the tail call. The two occurrences are the int-returning local extern and its single call.",
+      "evidence": "src/engine/model/d_ext_anm_model.cpp: void dExtAnmModel_c::SetAnim(BCA_File *, int, Fix12i, u16) at 0x02016748 size 0x5c MATCH under 2004/b56; func_ov064_02116560 byte-matched with the int-returning spelling; the local extern carries a 'local extern:' reason at d_a_ots.cpp:230."
+    },
+    {
+      "path": "include/dScMgJump2_c.h",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cD1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: include/dScMgJump2_c.h on main carries the same 2 occurrence(s) as _ZN5ModelD1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:include/dScMgJump2_c.h 2x _ZN5ModelD1Ev; head 2x _ZN17dExtSimpleModel_cD1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "include/dScMgRoulette_c.h",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cD1Ev",
+      "count": 3,
+      "reason": "Respelled by the Model-family RTTI rename: include/dScMgRoulette_c.h on main carries the same 3 occurrence(s) as _ZN5ModelD1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:include/dScMgRoulette_c.h 3x _ZN5ModelD1Ev; head 3x _ZN17dExtSimpleModel_cD1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_dp_lift.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_dp_lift.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_dp_lift.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_path_lift.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_path_lift.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_path_lift.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_path_lift.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cD1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_path_lift.cpp on main carries the same 2 occurrence(s) as _ZN5ModelD1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_path_lift.cpp 2x _ZN5ModelD1Ev; head 2x _ZN17dExtSimpleModel_cD1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_rc_carpet.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN14dExtAnmModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_rc_carpet.cpp on main carries the same 2 occurrence(s) as _ZN9ModelAnimC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_rc_carpet.cpp 2x _ZN9ModelAnimC1Ev; head 2x _ZN14dExtAnmModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_rc_carpet.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_rc_carpet.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_rc_carpet.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_rc_carpet.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cD1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_rc_carpet.cpp on main carries the same 2 occurrence(s) as _ZN5ModelD1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_rc_carpet.cpp 2x _ZN5ModelD1Ev; head 2x _ZN17dExtSimpleModel_cD1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_sm_lift.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtModel_c*)(c+0xd4",
+      "count": 1,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_sm_lift.cpp on main carries the same 1 occurrence(s) as (ModelBase*)(c+0xd4. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_sm_lift.cpp 1x (ModelBase*)(c+0xd4; head 1x (dExtModel_c*)(c+0xd4; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_wl_polelift.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_obj_wl_polelift.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_obj_wl_polelift.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/actors/d_a_spd.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN14dExtAnmModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/actors/d_a_spd.cpp on main carries the same 2 occurrence(s) as _ZN9ModelAnimC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/actors/d_a_spd.cpp 2x _ZN9ModelAnimC1Ev; head 2x _ZN14dExtAnmModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/stages/d_ent_obj.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN14dExtAnmModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/stages/d_ent_obj.cpp on main carries the same 2 occurrence(s) as _ZN9ModelAnimC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/stages/d_ent_obj.cpp 2x _ZN9ModelAnimC1Ev; head 2x _ZN14dExtAnmModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/game/stages/d_ent_obj.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/game/stages/d_ent_obj.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/game/stages/d_ent_obj.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_mg3d_esp_anim_set.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 3,
+      "reason": "Respelled by the Model-family RTTI rename: src/minigames/d_mg3d_esp_anim_set.cpp on main carries the same 3 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/minigames/d_mg3d_esp_anim_set.cpp 3x _ZN5ModelC1Ev; head 3x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_mg3d_esp_anim_set.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtFrameCtrl_c*)(c+0x5034",
+      "count": 1,
+      "reason": "FlashSync reads mEspModel's mAnmModel frame control (0x4fd8 + 0xc + 0x50). The ROM pool-loads 0x5034 as one constant, and spelling it as that member grows FlashSync from 0xb4 to 0xb8 bytes (the comment at the call says so). The offset was already the untyped this of a hand-spelled _ZNK15dExtFrameCtrl_c12WillHitFrameEi call; this change only turns that call into a member call. Follow-up: drop the offset if a member spelling that keeps the single pooled constant is found.",
+      "evidence": "ov006/dMg3DEspAnimSet_c 68/68 TEXT-VERIFIED (tubuild verify --no-write); the base spelling was _ZNK15dExtFrameCtrl_c12WillHitFrameEi(c + 0x5034, 0)"
+    },
+    {
+      "path": "src/minigames/d_mg3d_heyho_obj_adapter.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN14dExtAnmModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/minigames/d_mg3d_heyho_obj_adapter.cpp on main carries the same 2 occurrence(s) as _ZN9ModelAnimC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/minigames/d_mg3d_heyho_obj_adapter.cpp 2x _ZN9ModelAnimC1Ev; head 2x _ZN14dExtAnmModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_s_mg_jump.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/minigames/d_s_mg_jump.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/minigames/d_s_mg_jump.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_s_mg_jump2.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/minigames/d_s_mg_jump2.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/minigames/d_s_mg_jump2.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_s_mg_roulette.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 3,
+      "reason": "Respelled by the Model-family RTTI rename: src/minigames/d_s_mg_roulette.cpp on main carries the same 3 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/minigames/d_s_mg_roulette.cpp 3x _ZN5ModelC1Ev; head 3x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN17dExtSimpleModel_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the Model-family RTTI rename: src/minigames/d_s_mg_snowball.cpp on main carries the same 2 occurrence(s) as _ZN5ModelC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/main:src/minigames/d_s_mg_snowball.cpp 2x _ZN5ModelC1Ev; head 2x _ZN17dExtSimpleModel_cC1Ev; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_mg3d_esp_anim_set.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN15dExtAnmTexSRT_cC1Ev",
+      "count": 2,
+      "reason": "Respelled by the texture-animation RTTI rename: src/minigames/d_mg3d_esp_anim_set.cpp on cpp/model-family-rom-names carries the same 2 occurrence(s) as _ZN18TextureTransformerC1Ev. No new hand-spelled binding is added. Follow-up: convert to a real member call with the rest of this file's bindings.",
+      "evidence": "origin/cpp/model-family-rom-names:src/minigames/d_mg3d_esp_anim_set.cpp 2x _ZN18TextureTransformerC1Ev; head 2x _ZN15dExtAnmTexSRT_cC1Ev; tools/source_style.py --base origin/cpp/model-family-rom-names"
+    },
+    {
+      "path": "src/game/actors/d_a_sound_obj.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN5Sound7PlaySubEjjjib",
+      "count": 3,
+      "reason": "func_ov002_020f9468 passes the u8 mLoop as Sound::PlaySub's last argument. Calling the member converts it to bool and grows the function from 0x94 to 0xac, so this one extern \"C\" callback keeps a declaration under the linker spelling with an int last parameter. The three occurrences are that declaration and the two calls in func_ov002_020f9468; InitResources and Behavior call Sound::PlaySub by name.",
+      "evidence": "The file's banner Leftover note and the comment on the declaration (#4326). Before #4326 the same calls spelled _ZN5Sound7PlaySubEjjj5Fix12IiEb, which the Fix12-by-value exemption covered."
+    },
+    {
+      "path": "src/unnamed/arm9/0201/func_02018c00.c",
+      "rule": "raw-offset",
+      "match": "(int*)(self+0x20",
+      "count": 1,
+      "reason": "func_02018cbc moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/arm9/0201/func_02018cbc.c; folded into src/unnamed/arm9/0201/func_02018c00.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)obj+0x24",
+      "count": 1,
+      "reason": "func_ov002_020e6b74 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov002/func_ov002_020e6b74.c; folded into src/unnamed/ov002/func_ov002_020e6a78.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)p+0x40",
+      "count": 1,
+      "reason": "func_ov002_020e6ad4 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov002/func_ov002_020e6ad4.c; folded into src/unnamed/ov002/func_ov002_020e6a78.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(dst+0x1c",
+      "count": 1,
+      "reason": "func_ov002_020e6b74 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov002/func_ov002_020e6b74.c; folded into src/unnamed/ov002/func_ov002_020e6a78.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(src+0x1c",
+      "count": 1,
+      "reason": "func_ov002_020e6bb0 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov002/func_ov002_020e6bb0.c; folded into src/unnamed/ov002/func_ov002_020e6a78.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
+      "rule": "raw-offset",
+      "match": "(unsignedint*)(base+0x24",
+      "count": 1,
+      "reason": "func_ov002_020e6bb0 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov002/func_ov002_020e6bb0.c; folded into src/unnamed/ov002/func_ov002_020e6a78.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov007/func_ov007_020c0a44.c",
+      "rule": "raw-offset",
+      "match": "(char*)o+0x1c",
+      "count": 1,
+      "reason": "func_ov007_020c0aa8 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov007/func_ov007_020c0aa8.c; folded into src/unnamed/ov007/func_ov007_020c0a44.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "src/unnamed/ov007/func_ov007_020c0a44.c",
+      "rule": "raw-offset",
+      "match": "(char*)o+0x1e",
+      "count": 1,
+      "reason": "func_ov007_020c0aa8 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/ov007/func_ov007_020c0aa8.c; folded into src/unnamed/ov007/func_ov007_020c0a44.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+    },
+    {
+      "path": "include/decl_ActorBase.h",
+      "rule": "handspelled-member",
+      "match": "_ZN7fBase_cnwEm",
+      "count": 1,
+      "reason": "The extern \"C\" declaration the three C star factories call fBase_c::operator new through; C cannot name the member. The name changed only from the GCC size_t spelling (_ZN7fBase_cnwEj) to mwccarm's (_ZN7fBase_cnwEm). Follow-up: retires with the last C caller.",
+      "evidence": "spelled _ZN7fBase_cnwEj on origin/main; renamed with the symbol (arm9 0x02043444, size 0x50); every src file recompiled at base and head, bytes and relocation destinations identical"
+    },
+    {
+      "path": "src/engine/gx/G3i.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3G3i13PerspectiveW_EiiiiiibP9Matrix4x3",
+      "count": 1,
+      "reason": "The definition of G3i::PerspectiveW_ stays a C-linkage body under `#pragma cplusplus off` because a real C++ method does not reproduce the ROM body (the G3i.json note), so it spells the mangled name once at the definition. Follow-up: retire once a method form of the body matches.",
+      "evidence": "Symbol renamed from the Fix12<int> mangling to the Fix12i (plain int) one in config/arm9/symbols.txt and config/tu_manifest.d/arm9/G3i.json; arm9 0x02055bfc and the callers still byte-match (rombuild 106/106 exact)."
+    },
+    {
+      "path": "src/game/actors/d_a_grock.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x3iih",
+      "count": 2,
+      "reason": "Kept on purpose: this caller is int-returning and ends in a tail call, `return <callee>(...)`, so the callee's r0 flows out as its result. dActor_c::DropShadowRadHeight is void, so the member form cannot express that without inventing a return value, which changes the bytes. The local extern therefore declares an int return. Every other site of this symbol is a real member call (notes/mwccarm-codegen.md 6az, batch 5). Follow-up: retire when this caller's own return type is settled.",
+      "evidence": "src/game/actors/d_a_grock.cpp: `return _ZN8dActor_c19DropShadowRadHeightER17dEx...(...)` in an int-returning caller; tubuild verify TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_ct_mecha11.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c18DropShadowScaleXYZER17dExtShadowModel_cR9Matrix4x3iiih",
+      "count": 2,
+      "reason": "Kept on purpose: this caller is int-returning and ends in a tail call, `return <callee>(...)`, so the callee's r0 flows out as its result. dActor_c::DropShadowScaleXYZ is void, so the member form cannot express that without inventing a return value, which changes the bytes. The local extern therefore declares an int return. Every other site of this symbol is a real member call (notes/mwccarm-codegen.md 6az, batch 5). Follow-up: retire when this caller's own return type is settled.",
+      "evidence": "src/game/actors/d_a_obj_ct_mecha11.cpp: `return _ZN8dActor_c18DropShadowScaleXYZER17dExt...(...)` in an int-returning caller; tubuild verify TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_ct_rotate_block.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c18DropShadowScaleXYZER17dExtShadowModel_cR9Matrix4x3iiih",
+      "count": 2,
+      "reason": "Kept on purpose: this caller is int-returning and ends in a tail call, `return <callee>(...)`, so the callee's r0 flows out as its result. dActor_c::DropShadowScaleXYZ is void, so the member form cannot express that without inventing a return value, which changes the bytes. The local extern therefore declares an int return. Every other site of this symbol is a real member call (notes/mwccarm-codegen.md 6az, batch 5). Follow-up: retire when this caller's own return type is settled.",
+      "evidence": "src/game/actors/d_a_obj_ct_rotate_block.cpp: `return _ZN8dActor_c18DropShadowScaleXYZER17dExt...(...)` in an int-returning caller; tubuild verify TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_fm_battan.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c18DropShadowScaleXYZER17dExtShadowModel_cR9Matrix4x3iiih",
+      "count": 2,
+      "reason": "Kept on purpose: this caller is int-returning and ends in a tail call, `return <callee>(...)`, so the callee's r0 flows out as its result. dActor_c::DropShadowScaleXYZ is void, so the member form cannot express that without inventing a return value, which changes the bytes. The local extern therefore declares an int return. Every other site of this symbol is a real member call (notes/mwccarm-codegen.md 6az, batch 5). Follow-up: retire when this caller's own return type is settled.",
+      "evidence": "src/game/actors/d_a_obj_fm_battan.cpp: `return _ZN8dActor_c18DropShadowScaleXYZER17dExt...(...)` in an int-returning caller; tubuild verify TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_pile.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c10SpawnCoinsERK7Vector3iis",
+      "count": 3,
+      "reason": "Kept on purpose: daObjPile_c calls SpawnCoins once through a function-pointer cast and passes its position as a by-value V3 (r1-r3), which the member's const Vector3 & cannot express byte-identically. Follow-up: retire with daObjPile_c's position layout.",
+      "evidence": "tools/tubuild.py verify ov091/daObjPile_c TEXT-VERIFIED with the extern kept"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_power_up_item.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x3iih",
+      "count": 2,
+      "reason": "Kept on purpose: this caller is int-returning and ends in a tail call, `return <callee>(...)`, so the callee's r0 flows out as its result. dActor_c::DropShadowRadHeight is void, so the member form cannot express that without inventing a return value, which changes the bytes. The local extern therefore declares an int return. Every other site of this symbol is a real member call (notes/mwccarm-codegen.md 6az, batch 5). Follow-up: retire when this caller's own return type is settled.",
+      "evidence": "src/game/actors/d_a_obj_power_up_item.cpp: `return _ZN8dActor_c19DropShadowRadHeightER17dEx...(...)` in an int-returning caller; tubuild verify TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/actors/d_a_obj_rotate_updown_lift.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dActor_c18DropShadowScaleXYZER17dExtShadowModel_cR9Matrix4x3iiih",
+      "count": 2,
+      "reason": "Kept on purpose: this caller is int-returning and ends in a tail call, `return <callee>(...)`, so the callee's r0 flows out as its result. dActor_c::DropShadowScaleXYZ is void, so the member form cannot express that without inventing a return value, which changes the bytes. The local extern therefore declares an int return. Every other site of this symbol is a real member call (notes/mwccarm-codegen.md 6az, batch 5). Follow-up: retire when this caller's own return type is settled.",
+      "evidence": "src/game/actors/d_a_obj_rotate_updown_lift.cpp: `return _ZN8dActor_c18DropShadowScaleXYZER17dExt...(...)` in an int-returning caller; tubuild verify TEXT-VERIFIED"
+    },
+    {
+      "path": "src/game/player/d_a_ply_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(Matrix4x3*)(c+0x5bc",
+      "count": 1,
+      "reason": "func_ov002_020e444c is still a char *c offset-view function, and daPly_c declares no member at 0x5bc (the drop-shadow matrix). The member call needs a Matrix4x3 &, so the view is cast at the call; the offset was already spelled `c + 0x5bc` on main. Follow-up: name the Matrix4x3 at daPly_c+0x5bc in the layout pass, then this becomes `player->DropShadowRadHeight(player->mShadowModel, player->m<name>, ...)`.",
+      "evidence": "origin/main:src/game/player/d_a_ply_methods.cpp passes `c + 0x5bc` to the mangled extern; batch 5 member call"
+    },
+    {
+      "path": "src/game/player/d_a_ply_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)b+0xd0",
+      "count": 1,
+      "reason": "daPly_c::func_ov002_020d7030 takes the object Yoshi swallows. Its callers pass that object as void *, so the member takes void *; the free function had taken char * and wrote `b + 0xd0`. 0xd0 is the first word past dActor_c (sizeof 0xd0), a field of the derived class that points back at the eater (St_DeadPit_Init clears the same word through mObjInMouth). No shared type declares it. Follow-up: name the field once the swallowable classes share a base or an interface.",
+      "evidence": "origin/main:src/game/player/d_a_ply_methods.cpp spelled `*(void **)(b + 0xd0) = a;` with `char *b`; tubuild verify ov002/daPly_c 624/624 MATCH with the cast"
+    },
+    {
+      "path": "src/game/actors/d_a_kinopio.cpp",
+      "rule": "raw-offset",
+      "match": "(dExtShadowModel_c*)(c+0x16c",
+      "count": 1,
+      "reason": "daKinopio_c::UpdateModelPose addresses its shadow model (0x16c) and shadow transform (0x1c4) through `char *c = (char *)this`, as the file header records the ROM reading this block with ldm/stm. Spelling the member call with the declared members mShadowModel/mShadowTransform was measured: UpdateModelPose stops matching (tubuild verify ov085/daKinopio_c 14/15). So the call casts the same offsets the old extern call passed as `c + 0x16c`/`c + 0x1c4`. Follow-up: retire with the rest of this function's offset view.",
+      "evidence": "tools/tubuild.py verify ov085/daKinopio_c: cast form TEXT-VERIFIED, member-name form 14/15"
+    },
+    {
+      "path": "src/game/actors/d_a_kinopio.cpp",
+      "rule": "raw-offset",
+      "match": "(Matrix4x3*)(c+0x1c4",
+      "count": 1,
+      "reason": "daKinopio_c::UpdateModelPose addresses its shadow model (0x16c) and shadow transform (0x1c4) through `char *c = (char *)this`, as the file header records the ROM reading this block with ldm/stm. Spelling the member call with the declared members mShadowModel/mShadowTransform was measured: UpdateModelPose stops matching (tubuild verify ov085/daKinopio_c 14/15). So the call casts the same offsets the old extern call passed as `c + 0x16c`/`c + 0x1c4`. Follow-up: retire with the rest of this function's offset view.",
+      "evidence": "tools/tubuild.py verify ov085/daKinopio_c: cast form TEXT-VERIFIED, member-name form 14/15"
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200af20.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8dClipper13Func_020156DCEisii",
+      "count": 2,
+      "reason": "Respelled by the dClipper::Func_020156DC parameter correction (u16 -> s16 fov angle; both ROM callers pass a short angle loaded with ldrsh and unconverted): src/unnamed/arm9/0200/func_0200af20.c on main carried the same 2 occurrence(s) as _ZN8dClipper13Func_020156DCEitii. The shard is C++ now, but the member takes a by-value Fix12<int> (the Fix12 wall), so the call keeps the scalar mangled spelling; see the file's local extern note.",
+      "evidence": "origin/main:src/unnamed/arm9/0200/func_0200af20.c 2x _ZN8dClipper13Func_020156DCEitii; head 2x _ZN8dClipper13Func_020156DCEisii; tools/source_style.py --base origin/main"
+    },
+    {
+      "path": "src/minigames/d_s_mg_m_carlo2.cpp",
+      "rule": "raw-offset",
+      "match": "(Dealer*)(raw+0x4f38",
+      "count": 1,
+      "reason": "Dealer_Update now takes Dealer *. The dealer object in this scene is still the byte at raw+0x4f38. The previous line was the same offset cast to char *, which the checker already treated as old debt. The type of the cast changed with the parameter.",
+      "evidence": "ov006 callers of Dealer_Update matched after the Dealer * change. The offset itself was already in the function."
+    },
+    {
+      "path": "src/minigames/d_s_mg_teresa.cpp",
+      "rule": "unknown-field",
+      "match": "unk_1b",
+      "count": 1,
+      "reason": "Reveal_Start clears byte 0x1b of dScMgTeresa_c::Reveal and nothing in this TU reads it. This PR replaces the raw `*(char *)(raw + 0x4bbb)` store off a `(char *)this` alias with the header's existing member name; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgTeresa_c.h line 113 (`u8 unk_1b; /* 0x1b */`); objsnap of d_s_mg_teresa.cpp IDENTICAL to main; ov006 teresa TU tubuild verify"
+    },
+    {
+      "path": "src/engine/mb/MB_WmBase.c",
+      "rule": "raw-offset",
+      "match": "(char*)((a0+0x1f",
+      "count": 1,
+      "reason": "Not a field access: MB_Init rounds the caller's buffer address up to 32 bytes ((a0 + 0x1f) & ~0x1f) before carving the WmWork out of it. No follow-up.",
+      "evidence": "arm9/MB_WmBase 23/23 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from the standalone shards this fold absorbs (0x0206879c..0x0206a318), with the comment beside each access that says why it stays raw"
+    },
+    {
+      "path": "src/engine/mb/MB_WmBase.c",
+      "rule": "raw-offset",
+      "match": "(u16*)(base1+0x1e30",
+      "count": 1,
+      "reason": "MB_Init's user-name copy into a halfword in WmWork's pad_1e2e region that nothing in this file reads back, so no field is placed there. It overlaps the 0x1e38 copy. Follow-up: place both copies in WmWork once a reader shows the layout.",
+      "evidence": "arm9/MB_WmBase 23/23 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from the standalone shards this fold absorbs (0x0206879c..0x0206a318), with the comment beside each access that says why it stays raw"
+    },
+    {
+      "path": "src/engine/mb/MB_WmBase.c",
+      "rule": "raw-offset",
+      "match": "(u16*)(base1+0x1e38",
+      "count": 1,
+      "reason": "MB_Init's parent-name copy into a halfword in WmWork's pad_1e2e region that nothing in this file reads back, so no field is placed there. It overlaps the 0x1e30 copy. Follow-up: place both copies in WmWork once a reader shows the layout.",
+      "evidence": "arm9/MB_WmBase 23/23 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from the standalone shards this fold absorbs (0x0206879c..0x0206a318), with the comment beside each access that says why it stays raw"
+    },
+    {
+      "path": "src/engine/isd/isdoverlay.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3IRQ11SetFIQStateEb",
+      "count": 2,
+      "reason": "IRQ::SetFIQState(bool) and IRQ::SetIRQState(bool) are entry labels inside the hand-written func_0206d9cc and func_0206da18, and func_0206d868 passes them the saved word unnormalised. Declared in namespace IRQ with their bool parameter, the call adds the `!= 0` the ROM lacks; declared with int, the name mangles to a symbol the ROM does not have. The SDK primitives that shared the IRQ namespace now carry their NitroSDK names in nitro/os/system.h and nitro/os/interrupt.h; these two labels have no SDK counterpart, so no header declares them. Follow-up: give them a header once their primitives are reconstructed as C++.",
+      "evidence": "arm9/isdoverlay 6/6 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from src/unnamed/arm9/0206/func_0206d868.cpp on main, which this fold absorbs, with its `local extern:` note"
+    },
+    {
+      "path": "src/engine/isd/isdoverlay.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN3IRQ11SetIRQStateEb",
+      "count": 2,
+      "reason": "IRQ::SetFIQState(bool) and IRQ::SetIRQState(bool) are entry labels inside the hand-written func_0206d9cc and func_0206da18, and func_0206d868 passes them the saved word unnormalised. Declared in namespace IRQ with their bool parameter, the call adds the `!= 0` the ROM lacks; declared with int, the name mangles to a symbol the ROM does not have. The SDK primitives that shared the IRQ namespace now carry their NitroSDK names in nitro/os/system.h and nitro/os/interrupt.h; these two labels have no SDK counterpart, so no header declares them. Follow-up: give them a header once their primitives are reconstructed as C++.",
+      "evidence": "arm9/isdoverlay 6/6 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from src/unnamed/arm9/0206/func_0206d868.cpp on main, which this fold absorbs, with its `local extern:` note"
+    },
+    {
+      "path": "src/minigames/d_s_mg_memory2.cpp",
+      "rule": "unknown-field",
+      "match": "unk_11",
+      "count": 3,
+      "reason": "Byte 0x11 of dMgMemory2Card_c and dMgMemory2Player_c is write-only in the ROM: PlayerDrop stores 1 to the player's (already on main as `mPlayers[player].unk_11 = 1`) and ResetGame clears both. This PR replaces ResetGame's raw stepped-pointer stores `*(char *)(p + 0x51b9)` / `(p + 0x5399)` with the header's existing member names. Nothing reads either byte, so there is no evidence for a name and none is invented; the sibling include/dScMgMemory_c.h documents the same fields as write-only unk_11. Follow-up: name them if a reader is found (e.g. in a shared memory-minigame helper).",
+      "evidence": "include/dScMgMemory2_c.h lines 28 and 46 (`u8 unk_11;`); include/dScMgMemory_c.h lines 34 and 50 (write-only notes); ov006/dScMgMemory2_c tubuild verify 52/52 relocs ok order ok"
+    },
+    {
+      "path": "src/minigames/d_s_mg_memory2.cpp",
+      "rule": "unknown-field",
+      "match": "unk_5407",
+      "count": 1,
+      "reason": "ResetGame clears byte 0x5407 of the scene and nothing in the ROM reads it. This PR replaces the raw `(p + 0x407)` store off `this + 0x5000` with the header's existing member name; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgMemory2_c.h line 183 (`u8 unk_5407; /* 0x5407 */`); ov006/dScMgMemory2_c tubuild verify 52/52 relocs ok order ok"
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG1CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG1CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG1ScrPtr()+0x42",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG1ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG1CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG1CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG1ScrPtr()+0x200",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG1ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG1ScrPtr()+0x24e",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG1ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3CharPtr()+0x4000",
+      "count": 2,
+      "reason": "Not an object view: G2_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x180",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x240",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x400",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x42",
+      "count": 3,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x4c0",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message3.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG0CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG0CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message3.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x1040",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message3.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x40",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message3.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x840",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message3.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/Message3.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x40",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/game/stages/d_s_boot_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG1ScrPtr()+0x800",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG1ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x1800",
+      "count": 3,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/game/stages/d_s_stage_methods.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x2800",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_mg_ps_opt.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG1ScrPtr()+0x19e",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG1ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_amida.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG0CharPtr()+0x6000",
+      "count": 2,
+      "reason": "Not an object view: G2S_GetBG0CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_amida.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG0CharPtr()+0xc000",
+      "count": 2,
+      "reason": "Not an object view: G2_GetBG0CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_bomroom.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG3CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_coin.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG3CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_cup.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_luigi.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_luigi.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG3ScrPtr()+0x1d8",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG3ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_panel.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG3CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_slots.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG0CharPtr()+0x7800",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG0CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_slots.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG1ScrPtr()+0x800",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG1ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_slots.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2CharPtr()+0x7800",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2ScrPtr()+0x800",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2ScrPtr()+0x802",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2ScrPtr()+0x840",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x800",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x802",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_snowball.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x840",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_trampoline.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mg_trampoline2.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2CharPtr()+0x4000",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/minigames/d_s_mini_gm.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG0CharPtr()+0x8000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG0CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2ScrPtr()+0x2000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2ScrPtr()+0x2800",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG2ScrPtr()+0x800",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG3CharPtr()+0x3000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2S_GetBG3CharPtr()+0x6000",
+      "count": 1,
+      "reason": "Not an object view: G2S_GetBG3CharPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x1000",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "rule": "raw-offset",
+      "match": "(char*)G2_GetBG2ScrPtr()+0x800",
+      "count": 1,
+      "reason": "Not an object view: G2_GetBG2ScrPtr() is the Nitro SDK's BG base-address getter (nitro/gx/gx_bgcnt.h), and the constant is a byte offset into that layer's VRAM (a character-tile or screen-map position). The line predates this change; it was spelled through the coined G2::/G2S:: namespace (or an address name), which the rule's pattern did not reach through `::`. Follow-up: none needed unless the rule learns to tell VRAM address arithmetic from object views.",
+      "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
+    },
+    {
+      "path": "include/nitro/ctrdg/ctrdg_common.h",
+      "rule": "raw-offset",
+      "match": "(u16*)(HW_CTRDG_ROM+0x0001fffe",
+      "count": 1,
+      "reason": "NitroSDK's own CTRDGi_GetModuleIDImageAddr macro, verbatim: the module-ID halfword a non-ROM-code cartridge keeps at a fixed address in the GBA slot. A memory-mapped bus address, not an object view.",
+      "evidence": "ntrtwl/NitroSDK include/nitro/ctrdg/common/ctrdg_common.h:186; CTRDG_IsExisting reads it, arm9/CTRDG_Common 7/7 TEXT-VERIFIED"
+    },
+    {
+      "path": "src/engine/card/CARD_Rom.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_ROM_HEADER_BUF+0x60",
+      "count": 1,
+      "reason": "The ROM-control word of the boot code's copy of the cartridge header, read by the file-local CARDi_GetRomFlag inline as NitroSDK's card_rom.h reads it (cardi_rom_header_addr + 0x60 there). The ROM loads the absolute literal 0x027ffe60, so this older SDK used HW_ROM_HEADER_BUF directly.",
+      "evidence": "ntrtwl/NitroSDK libraries/card/include/card_rom.h CARDi_GetRomFlag; ROM arm9 0x02060b64 size 0x148 (CARDi_TryReadCardDma), arm9/CARD_Rom 11/11 TEXT-VERIFIED"
+    },
+    {
+      "path": "src/OSReadROMArea.c",
+      "rule": "raw-offset",
+      "match": "(vu8*)(HW_REG_BASE+0x1a1",
+      "count": 1,
+      "reason": "The card registers and the header word, spelled as the SDK's os_reset.c spells them: volatile MMIO pointers and the boot loader's control word in the cartridge header copy, not an object view.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReadCardRom32 declares these five pointers with these offsets; ROM itcm 0x01ffdbd8 size 0x130 matches 2004/b56"
+    },
+    {
+      "path": "src/OSReadROMArea.c",
+      "rule": "raw-offset",
+      "match": "(vu8*)(HW_REG_BASE+0x1a8",
+      "count": 1,
+      "reason": "The card registers and the header word, spelled as the SDK's os_reset.c spells them: volatile MMIO pointers and the boot loader's control word in the cartridge header copy, not an object view.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReadCardRom32 declares these five pointers with these offsets; ROM itcm 0x01ffdbd8 size 0x130 matches 2004/b56"
+    },
+    {
+      "path": "src/OSReadROMArea.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_REG_BASE+0x1a4",
+      "count": 1,
+      "reason": "The card registers and the header word, spelled as the SDK's os_reset.c spells them: volatile MMIO pointers and the boot loader's control word in the cartridge header copy, not an object view.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReadCardRom32 declares these five pointers with these offsets; ROM itcm 0x01ffdbd8 size 0x130 matches 2004/b56"
+    },
+    {
+      "path": "src/OSReadROMArea.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_REG_BASE+0x100010",
+      "count": 1,
+      "reason": "The card registers and the header word, spelled as the SDK's os_reset.c spells them: volatile MMIO pointers and the boot loader's control word in the cartridge header copy, not an object view.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReadCardRom32 declares these five pointers with these offsets; ROM itcm 0x01ffdbd8 size 0x130 matches 2004/b56"
+    },
+    {
+      "path": "src/OSReadROMArea.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_ROM_HEADER_BUF+0x60",
+      "count": 1,
+      "reason": "The card registers and the header word, spelled as the SDK's os_reset.c spells them: volatile MMIO pointers and the boot loader's control word in the cartridge header copy, not an object view.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReadCardRom32 declares these five pointers with these offsets; ROM itcm 0x01ffdbd8 size 0x130 matches 2004/b56"
+    },
+    {
+      "path": "src/OSi_ReloadRomData.c",
+      "rule": "raw-offset",
+      "match": "(u32*)(p+0x20",
+      "count": 1,
+      "reason": "The cartridge header copy's ARM9/ARM7 rom offset, ram address and size, read as the SDK's os_reset.c reads them. No shared header declares a ROM-header struct, and adding one would be a speculative type.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReloadRomData reads these six header fields through p = HW_ROM_HEADER_BUF at these offsets; ROM itcm 0x01ffdd08 size 0x90 matches 2004/b56"
+    },
+    {
+      "path": "src/OSi_ReloadRomData.c",
+      "rule": "raw-offset",
+      "match": "(u32*)(p+0x28",
+      "count": 1,
+      "reason": "The cartridge header copy's ARM9/ARM7 rom offset, ram address and size, read as the SDK's os_reset.c reads them. No shared header declares a ROM-header struct, and adding one would be a speculative type.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReloadRomData reads these six header fields through p = HW_ROM_HEADER_BUF at these offsets; ROM itcm 0x01ffdd08 size 0x90 matches 2004/b56"
+    },
+    {
+      "path": "src/OSi_ReloadRomData.c",
+      "rule": "raw-offset",
+      "match": "(u32*)(p+0x2c",
+      "count": 1,
+      "reason": "The cartridge header copy's ARM9/ARM7 rom offset, ram address and size, read as the SDK's os_reset.c reads them. No shared header declares a ROM-header struct, and adding one would be a speculative type.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReloadRomData reads these six header fields through p = HW_ROM_HEADER_BUF at these offsets; ROM itcm 0x01ffdd08 size 0x90 matches 2004/b56"
+    },
+    {
+      "path": "src/OSi_ReloadRomData.c",
+      "rule": "raw-offset",
+      "match": "(u32*)(p+0x30",
+      "count": 1,
+      "reason": "The cartridge header copy's ARM9/ARM7 rom offset, ram address and size, read as the SDK's os_reset.c reads them. No shared header declares a ROM-header struct, and adding one would be a speculative type.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReloadRomData reads these six header fields through p = HW_ROM_HEADER_BUF at these offsets; ROM itcm 0x01ffdd08 size 0x90 matches 2004/b56"
+    },
+    {
+      "path": "src/OSi_ReloadRomData.c",
+      "rule": "raw-offset",
+      "match": "(u32*)(p+0x38",
+      "count": 1,
+      "reason": "The cartridge header copy's ARM9/ARM7 rom offset, ram address and size, read as the SDK's os_reset.c reads them. No shared header declares a ROM-header struct, and adding one would be a speculative type.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReloadRomData reads these six header fields through p = HW_ROM_HEADER_BUF at these offsets; ROM itcm 0x01ffdd08 size 0x90 matches 2004/b56"
+    },
+    {
+      "path": "src/OSi_ReloadRomData.c",
+      "rule": "raw-offset",
+      "match": "(u32*)(p+0x3c",
+      "count": 1,
+      "reason": "The cartridge header copy's ARM9/ARM7 rom offset, ram address and size, read as the SDK's os_reset.c reads them. No shared header declares a ROM-header struct, and adding one would be a speculative type.",
+      "evidence": "NitroSDK libraries/os/common/src/os_reset.c OSi_ReloadRomData reads these six header fields through p = HW_ROM_HEADER_BUF at these offsets; ROM itcm 0x01ffdd08 size 0x90 matches 2004/b56"
+    },
+    {
+      "path": "src/minigames/d_s_mg_base.cpp",
+      "rule": "unknown-field",
+      "match": "unk_0b0",
+      "count": 1,
+      "reason": "BeforeInitResources clears gMgScene+0xb0 through the new dScMgBase_c member instead of a raw `*(s32 *)((char *)gMgScene + 0xb0)` store. It is the only access to the field anywhere in the tree; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgBase_c.h `s32 unk_0b0; /* 0x0b0 */` (was pad_0b0[0x4]); check_header_offsets 0 mismatched; match.py dScMgBase_c::BeforeInitResources 2004/b56 on src/raw-offsets-game"
+    },
+    {
+      "path": "include/dScMgBase_c.h",
+      "rule": "unknown-field",
+      "match": "unk_0b0",
+      "count": 1,
+      "reason": "Declares the write-only s32 at 0x0b0 that BeforeInitResources clears, replacing pad_0b0[0x4] at the same offset and size; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "src/minigames/d_s_mg_base.cpp BeforeInitResources is the only access; check_header_offsets include/dScMgBase_c.h 0 mismatched"
+    },
+    {
+      "path": "src/minigames/d_s_mg_amida.cpp",
+      "rule": "unknown-field",
+      "match": "unk_5370",
+      "count": 1,
+      "reason": "SetupRound stores 1 to scene+0x5370 through the new dScMgAmida_c member instead of `*(s32 *)(raw + 0x5370)` off a `(char *)this` alias. It is the only access to the field anywhere in the tree; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgAmida_c.h `s32 unk_5370; /* 0x5370 */` (was pad_5370[0x4]); check_header_offsets 0 mismatched; match.py _ZN12dScMgAmida_c10SetupRoundEv ov006 0x020d3ba0 2004/b56"
+    },
+    {
+      "path": "include/dScMgAmida_c.h",
+      "rule": "unknown-field",
+      "match": "unk_5370",
+      "count": 1,
+      "reason": "Declares the write-only s32 at 0x5370 that SetupRound sets to 1, replacing pad_5370[0x4] at the same offset and size; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "src/minigames/d_s_mg_amida.cpp SetupRound is the only access; check_header_offsets include/dScMgAmida_c.h 0 mismatched"
+    },
+    {
+      "path": "src/minigames/d_s_mg_panel.cpp",
+      "rule": "unknown-field",
+      "match": "unk_466c",
+      "count": 1,
+      "reason": "ResetRound clears scene+0x466c through the new dScMgPanel_c member instead of a raw store off a `char *scene` alias. It is the only access to the field anywhere in the tree; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgPanel_c.h `s32 unk_466c; /* 0x466c */`; check_header_offsets 0 mismatched; match.py dScMgPanel_c::ResetRound 2004/b56"
+    },
+    {
+      "path": "src/minigames/d_s_mg_panel.cpp",
+      "rule": "unknown-field",
+      "match": "unk_4ec2",
+      "count": 1,
+      "reason": "ResetRound clears scene+0x4ec2 through the new dScMgPanel_c member instead of a raw store off a `char *scene` alias. It is the only access to the field anywhere in the tree; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgPanel_c.h `s16 unk_4ec2; /* 0x4ec2 */`; check_header_offsets 0 mismatched; match.py dScMgPanel_c::ResetRound 2004/b56"
+    },
+    {
+      "path": "include/dScMgPanel_c.h",
+      "rule": "unknown-field",
+      "match": "unk_466c",
+      "count": 1,
+      "reason": "Declares the write-only s32 at 0x466c that ResetRound clears, at the offset and size of the pad it replaces; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "src/minigames/d_s_mg_panel.cpp ResetRound is the only access; check_header_offsets include/dScMgPanel_c.h 0 mismatched"
+    },
+    {
+      "path": "include/dScMgPanel_c.h",
+      "rule": "unknown-field",
+      "match": "unk_4ec2",
+      "count": 1,
+      "reason": "Declares the write-only s16 at 0x4ec2 that ResetRound clears, at the offset and size of the pad it replaces; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "src/minigames/d_s_mg_panel.cpp ResetRound is the only access; check_header_offsets include/dScMgPanel_c.h 0 mismatched"
+    },
+    {
+      "path": "src/minigames/d_s_mg_slots.cpp",
+      "rule": "unknown-field",
+      "match": "unk_4707",
+      "count": 1,
+      "reason": "Slot1_InitHud stores 1 to scene+0x4707 through the new dScMgSlot1_c member instead of a raw byte store off the void * scene. It is the only access to the field anywhere in the tree; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgSlot1_c.h `u8 unk_4707; /* 0x4707 */` (was pad_4707[0x1]); check_header_offsets 0 mismatched; match.py _Z13Slot1_InitHudPv ov006 0x0210c638 2004/b56"
+    },
+    {
+      "path": "include/dScMgSlot1_c.h",
+      "rule": "unknown-field",
+      "match": "unk_4707",
+      "count": 1,
+      "reason": "Declares the write-only byte at 0x4707 that Slot1_InitHud sets to 1, replacing pad_4707[0x1] at the same offset and size; with no reader there is no evidence for a name, so none is invented. Follow-up: name it if a reader is found.",
+      "evidence": "src/minigames/d_s_mg_slots.cpp Slot1_InitHud is the only access; check_header_offsets include/dScMgSlot1_c.h 0 mismatched"
+    },
+    {
+      "path": "src/game/actors/d_a_propeller_heyho_fire.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN24daPropeller_Heyho_Fire_c6State0Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address of State0 as an int. &daPropeller_Heyho_Fire_c::State0 is a pointer-to-member, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int; ov002/daPropeller_Heyho_Fire_c SCRATCH-DATA-VERIFIED, .data 0x0210d5f8..0x0210d608 16 bytes IDENTICAL"
+    },
+    {
+      "path": "src/game/actors/d_a_propeller_heyho_fire.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN24daPropeller_Heyho_Fire_c10InitState0Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address of InitState0 as an int. &daPropeller_Heyho_Fire_c::InitState0 is a pointer-to-member, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int; ov002/daPropeller_Heyho_Fire_c SCRATCH-DATA-VERIFIED, .data 0x0210d5f8..0x0210d608 16 bytes IDENTICAL"
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_02124530Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_02124638Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_021246d8Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_021246dcEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_021249f0Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_02124b08Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_02125240Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_0212538cEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_021254b4Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_021256d4Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_021258fcEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_btn.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN7daBtn_c19func_ov079_02125b44Ev",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c11StateWanderEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c14StateTurnAboutEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c18StateWaitForPlayerEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c19StateWaitPlayerAwayEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c19StateWaitSchoolGoneEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c9StateFleeEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/game/actors/d_a_fish.cpp",
+      "rule": "handspelled-member",
+      "match": "_ZN8daFish_c9StateIdleEv",
+      "count": 2,
+      "reason": "The state pair stores the code address as an int. A pointer-to-member does not fit that slot, and mwccarm rejects the cast to int. Follow-up: a member-pointer type whose copy still loads both words before either store.",
+      "evidence": "mwccarm: illegal explicit conversion from pointer-to-member to int. The pair is the two-word image the retail copy loads before either store."
+    },
+    {
+      "path": "src/minigames/d_s_mg_curling2.cpp",
+      "rule": "unknown-field",
+      "match": "unk_55b0",
+      "count": 1,
+      "reason": "dScMgCurling2_c::ResetGame clears 0x55b0 through the existing header member instead of a raw `*((short *)(c + 0x55b0))` store off a `char *c = (char *)this` alias (#821). It is the only access to the field anywhere in the tree; with no reader there is no evidence for a name, so none is invented. Same shape as the file's unk_55a0 and unk_55c0 stores. Follow-up: name it if a reader is found.",
+      "evidence": "include/dScMgCurling2_c.h `u16 unk_55b0; /* 0x55b0, write-only: ResetGame zeroes it */`; fdiff _ZN15dScMgCurling2_c9ResetGameEv ov006 58/58 2004/b56"
+    },
+    {
+      "path": "src/unnamed/arm9/0201/func_02019dfc.cpp",
+      "rule": "raw-offset",
+      "match": "(int*)(data_0209ee90+0x108",
+      "count": 1,
+      "reason": "Carried verbatim from the absorbed func_020197b8.cpp main loop. The folded TU is byte-identical; no field name or owner type is established by the tree, so the fold preserves the existing access rather than inventing one.",
+      "evidence": "present verbatim in pre-fold src/unnamed/arm9/0201/func_020197b8.cpp; arm9/func_02019dfc linkcheck DATA-VERIFIED, full ROM identical"
+    },
+    {
+      "path": "src/OSi_DoBoot.c",
+      "rule": "raw-offset",
+      "match": "(vu8*)(HW_REG_BASE+0x1a1",
+      "count": 1,
+      "reason": "Carried verbatim from the absorbed OSReadROMArea.c ROM-header read path. The folded TU is byte-identical and the hardware/header layouts have no established owner struct in the tree, so the fold preserves the existing accesses rather than inventing field names.",
+      "evidence": "present verbatim in pre-fold src/OSReadROMArea.c; production tuverify2 PASS 2/2 for the folded OSi_DoBoot range"
+    },
+    {
+      "path": "src/OSi_DoBoot.c",
+      "rule": "raw-offset",
+      "match": "(vu8*)(HW_REG_BASE+0x1a8",
+      "count": 1,
+      "reason": "Carried verbatim from the absorbed OSReadROMArea.c ROM-header read path. The folded TU is byte-identical and the hardware/header layouts have no established owner struct in the tree, so the fold preserves the existing accesses rather than inventing field names.",
+      "evidence": "present verbatim in pre-fold src/OSReadROMArea.c; production tuverify2 PASS 2/2 for the folded OSi_DoBoot range"
+    },
+    {
+      "path": "src/OSi_DoBoot.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_REG_BASE+0x1a4",
+      "count": 1,
+      "reason": "Carried verbatim from the absorbed OSReadROMArea.c ROM-header read path. The folded TU is byte-identical and the hardware/header layouts have no established owner struct in the tree, so the fold preserves the existing accesses rather than inventing field names.",
+      "evidence": "present verbatim in pre-fold src/OSReadROMArea.c; production tuverify2 PASS 2/2 for the folded OSi_DoBoot range"
+    },
+    {
+      "path": "src/OSi_DoBoot.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_REG_BASE+0x100010",
+      "count": 1,
+      "reason": "Carried verbatim from the absorbed OSReadROMArea.c ROM-header read path. The folded TU is byte-identical and the hardware/header layouts have no established owner struct in the tree, so the fold preserves the existing accesses rather than inventing field names.",
+      "evidence": "present verbatim in pre-fold src/OSReadROMArea.c; production tuverify2 PASS 2/2 for the folded OSi_DoBoot range"
+    },
+    {
+      "path": "src/OSi_DoBoot.c",
+      "rule": "raw-offset",
+      "match": "(vu32*)(HW_ROM_HEADER_BUF+0x60",
+      "count": 1,
+      "reason": "Carried verbatim from the absorbed OSReadROMArea.c ROM-header read path. The folded TU is byte-identical and the hardware/header layouts have no established owner struct in the tree, so the fold preserves the existing accesses rather than inventing field names.",
+      "evidence": "present verbatim in pre-fold src/OSReadROMArea.c; production tuverify2 PASS 2/2 for the folded OSi_DoBoot range"
+    }
+  ]
+}

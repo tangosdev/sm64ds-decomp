@@ -5,32 +5,26 @@
  * One of eleven direct children of cMgSmartball_object_c -- see that header
  * for the family's shape (a root, three slots, no virtual destructor).
  *
- * SIZE 0x38, from _Znwj(0x38) in dScMgSmartball_c::SpawnObjects. Base ends at
- * 0x34, so this class adds exactly one field: a 4-byte countdown at 0x34.
+ * SIZE 0x38, from operator new(0x38) in dScMgSmartball_c::SpawnObjects. The
+ * base's data ends at 0x31, so this class adds a pressed flag in the base's
+ * tail padding (0x31) and a 4-byte countdown at 0x34.
  *
  * mReleaseDelay is how long the switch stays down once nothing is holding it.
  * CheckBall -- the ball-vs-switch proximity test -- is what presses
- * the switch: it sets the base's unk_031, arms this field with 0xa, starts the
+ * the switch: it sets mTriggered, arms this field with 0xa, starts the
  * slot machine (StartSpin on mgr+0x4778) and plays sound 0x1a4.
- * SaveSnapshot then decrements it while positive and, only while unk_031 is
+ * SaveSnapshot then decrements it while positive and, only while mTriggered is
  * set, calls BallsClear, which returns 1 exactly when NO active ball
- * is within 0x12000 of the switch. Clear and drained to zero -> unk_031 is
+ * is within 0x12000 of the switch. Clear and drained to zero -> mTriggered is
  * cleared and the switch pops back out; a ball still near -> the field is
  * reloaded to 0xa, so the ten frames are counted from the last frame a ball
  * was on it, not from the press. RestoreInitial zeroes it, read exhaustively,
  * and says nothing more.
  *
- * THIS CLASS ALSO TOUCHES THE BASE'S 0x31 BYTE, and does so through the
- * base's own member name in every access: SaveSnapshot/RestoreInitial read
- * and write it as a plain byte, and Update reads it as an ARRAY INDEX
- * (data_ov006_02137a9c[unk_031]) -- still a single-byte load, so the access
- * width matches the base's declared u8 and the name states exactly what the
- * ROM does. No raw cast is needed here (unlike wing_c/ana_c's 0x32).
- *
- * CONSTRUCTED BY func_ov006_0210e480, left a free function per the recipe
- * (this tree has migrated zero constructors), with only its vtable-symbol
- * reference renamed. It calls the base constructor, stores this vtable, and
- * sets the base's mRadius to 0x8000 -- the per-child constant every sibling
+ * CONSTRUCTED BY the real cMgSmartball_pushswitch_c(dScMgSmartball_c *, int, Vector2)
+ * constructor; the cartridge keeps its C1, the C2 is deadstripped. It calls
+ * the base constructor, stores this vtable, and sets the base's mRadius to
+ * 0x8000 -- the per-child constant every sibling
  * constructor also writes, each with its own value. It does not touch
  * mReleaseDelay; the field carries whatever the allocator left there until the
  * first RestoreInitial call. */
@@ -43,6 +37,8 @@ struct cMgSmartball_pushswitch_c : cMgSmartball_object_c {
     virtual void SaveSnapshot();   /* slot 0 */
     virtual void Update();         /* slot 1 */
     virtual void RestoreInitial(); /* slot 2 */
+    cMgSmartball_pushswitch_c(dScMgSmartball_c *manager, int index, Vector2 pos);
+    ~cMgSmartball_pushswitch_c() {}
 
     /* Recovered helpers: BallsClear is the release check SaveSnapshot runs
        (1 when no active ball is within 0x12000); CheckBall is the
@@ -51,13 +47,12 @@ struct cMgSmartball_pushswitch_c : cMgSmartball_object_c {
     int  BallsClear();
     int  CheckBall(int *pos);
 
+    u8 mTriggered;     /* 0x031 -- the switch is pressed; Update draws the
+                          pressed sprite while it is set */
     s32 mReleaseDelay; /* 0x034 -- how long the switch stays down after the
                            last ball leaves it; see the header comment */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char cMgSmartball_pushswitch_c_size_must_be_0x38[sizeof(cMgSmartball_pushswitch_c) == 0x38 ? 1 : -1];
-#endif
 
 #endif

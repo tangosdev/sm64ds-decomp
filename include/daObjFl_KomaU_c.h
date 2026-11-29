@@ -13,7 +13,7 @@
  * __cxa_vec_cleanup(this + 0x360, 8, 0x3c, _ZN8dCcPos_cD1Ev): 0x3c is
  * sizeof(dCcPos_c) and the element destructor is a name the tree
  * already had. The destructor also calls _ZN10dBgW_KcMbgD1Ev at +0x124 and
- * _ZN5ModelD1Ev at +0xd4 (the inherited mMeshCollider and mModel), D1 and not
+ * _ZN17dExtSimpleModel_cD1Ev at +0xd4 (the inherited mMeshCollider and mModel), D1 and not
  * D2, so they are members and not inlined bases.
  *
  * BASE: dBgActor_c, direct. The __si_class_type_info record _ZTI15daObjFl_KomaU_c
@@ -35,7 +35,7 @@ struct daObjFl_KomaU_c : dBgActor_c {
     u32 mParticleID[2][8]; /* 0x320, 0x340 */
     dCcPos_c mColliders[8]; /* 0x360 */
 
-    /* Out of line in daObjFl_KomaU_c.cpp: the key function, so that TU emits
+    /* Out of line in d_a_obj_fl_koma_u.cpp: the key function, so that TU emits
      * _ZTV/_ZTI/_ZTS15daObjFl_KomaU_c. */
     virtual ~daObjFl_KomaU_c();
 
@@ -46,10 +46,7 @@ struct daObjFl_KomaU_c : dBgActor_c {
     virtual s32 Render();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjFl_KomaU_c_size_must_be_0x540[sizeof(daObjFl_KomaU_c) == 0x540 ? 1 : -1];
-#endif
 
 #endif /* __cplusplus */
 

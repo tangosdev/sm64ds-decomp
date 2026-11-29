@@ -2465,6 +2465,42 @@ def test_record_linkcheck_preserves_all_owned_ranges():
         "errors": None,
     }
 
+
+def test_a_no_rom_linkcheck_leaves_the_stored_rom_proof_alone():
+    """PR #4879: `linkcheck --no-rom` on an intact TU replaced its stored full-ROM proof
+    with one that has no ROM phase and no SHA-256, and rombuild.intact_tu_policies --
+    which every later `tubuild linkcheck` runs over every other intact entry -- then
+    refused it, so the next TU's linkcheck aborted. A --no-rom run records nothing."""
+    import copy
+    proof = {"result": "data-verified", "phases": {"rom": True},
+             "rom": {"sha256": "a" * 64, "matchesStockRom": True}}
+    entry = {"id": "arm9/T", "status": "data-verified",
+             "verification": {"linkcheck": copy.deepcopy(proof)}}
+    before = copy.deepcopy(entry)
+    no_rom = {"result": "module-data-verified", "noRom": True, "scratch": "build/tu/T/link",
+              "phases": {"link": {"ok": True}}, "objectAudit": {}, "rom": None}
+    saves = []
+    original = tubuild.save_manifest
+    try:
+        tubuild.save_manifest = saves.append
+        tubuild._record_linkcheck({"entries": [entry]}, entry, no_rom, False)
+        tubuild._record_partitioned({"entries": [entry]}, entry, no_rom)
+    finally:
+        tubuild.save_manifest = original
+    assert entry == before
+    assert saves == []
+
+    # ...and a full run still records, so the skip is keyed on --no-rom alone.
+    full = dict(no_rom, noRom=False, result="data-verified",
+                rom={"sha256": "b" * 64, "matchesStockRom": True})
+    try:
+        tubuild.save_manifest = saves.append
+        tubuild._record_linkcheck({"entries": [entry]}, entry, full, False)
+    finally:
+        tubuild.save_manifest = original
+    assert entry["verification"]["linkcheck"]["rom"]["sha256"] == "b" * 64
+    assert len(saves) == 1
+
 # ---------------------------------------------------------------- create repairs
 # The three assemble_shadow_source behaviors proven by six modules of
 # hand-assembly (222 byte-verified functions) before being folded into the
@@ -2621,7 +2657,7 @@ def test_bare_brace_where_a_signature_belongs_is_refused_not_emitted():
 
 def test_elaborated_return_type_is_not_a_shadow_declaration():
     """Real inputs: dCapEnemy_c::RespawnIfHasCap and
-    src/unnamed/arm9/0204/func_02041b60.c. Both open on the word `struct`, but as an elaborated
+    func_02041a94 (WFSi_FromBusyToFree), now in src/engine/link/unit0203d7b8.cpp (flat C when this was written). Both open on the word `struct`, but as an elaborated
     type specifier on the RETURN type -- the flat-C sources spell it that way
     constantly. Filing the line as a declaration put the function's own
     signature under `shadow struct dActor_c` and left its body headless below;
@@ -2669,7 +2705,7 @@ def test_definition_inside_a_namespace_or_extern_c_block_names_the_block():
     fixture keeps the Allman `namespace Memory` those wrappers used) and
     func_ov006_021063a0, whose shard put the
     definition inside `extern "C" {` -- that one is now ROM ordinal 50 of
-    src/actors/dScMgPanel_c.cpp, absorbed by the ov006/dScMgPanel_c promotion.
+    src/minigames/d_s_mg_panel.cpp, absorbed by the ov006/dScMgPanel_c promotion.
     tubuild has nowhere to put a block-scoped member, so
     it must refuse -- but the refusal has to name the block, or the message
     reads as "your file has no function in it" and sends a reader hunting."""

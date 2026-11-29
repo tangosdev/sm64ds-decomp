@@ -1,0 +1,1401 @@
+{
+  "task": "data-hatena-metadata1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4076",
+  "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+  "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial",
+  "new_native_bytes": 676,
+  "predecessor_commits": {
+    "asset-readability1014": "1f7db6acddd5d500a402dac57cf7954bcd0a3e25",
+    "asset-composition-independent1014": "2e36fcdc626363018fda327bda255f63fef719a6",
+    "tools-linker-align1017": "1b98141e598440a0432317b58678f3c5c088d558",
+    "tools-raw-data-locals1017": "6c980ebe71581286d7f576b0e33810dbdbb013f4"
+  },
+  "native_proof": {
+    "status": "production-candidate-pending-independent-acceptance",
+    "candidate_sha256": "942404ad08c288b139017e0ca31fd009b2a354219deb88b9a7dd9a041958aa6f",
+    "prior_definitions": 82,
+    "differences": {
+      "__sinit_d_a_obj_hatena_block.cpp": [
+        "relocations"
+      ]
+    },
+    "descriptors": [
+      {
+        "canonical": "data_ov102_0214e278",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149d80Ev",
+        "address": "0x214e278"
+      },
+      {
+        "canonical": "data_ov102_0214e260",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149cccEv",
+        "address": "0x214e260"
+      },
+      {
+        "canonical": "data_ov102_0214e268",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149c78Ev",
+        "address": "0x214e268"
+      },
+      {
+        "canonical": "data_ov102_0214e258",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021498e0Ev",
+        "address": "0x214e258"
+      },
+      {
+        "canonical": "data_ov102_0214e3a0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021498c4Ev",
+        "address": "0x214e3a0"
+      },
+      {
+        "canonical": "data_ov102_0214e398",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149878Ev",
+        "address": "0x214e398"
+      },
+      {
+        "canonical": "data_ov102_0214e388",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+        "address": "0x214e388"
+      },
+      {
+        "canonical": "data_ov102_0214e380",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+        "address": "0x214e380"
+      },
+      {
+        "canonical": "data_ov102_0214e378",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+        "address": "0x214e378"
+      },
+      {
+        "canonical": "data_ov102_0214e370",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+        "address": "0x214e370"
+      },
+      {
+        "canonical": "data_ov102_0214e368",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+        "address": "0x214e368"
+      },
+      {
+        "canonical": "data_ov102_0214e360",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+        "address": "0x214e360"
+      },
+      {
+        "canonical": "data_ov102_0214e358",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+        "address": "0x214e358"
+      },
+      {
+        "canonical": "data_ov102_0214e350",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+        "address": "0x214e350"
+      },
+      {
+        "canonical": "data_ov102_0214e348",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+        "address": "0x214e348"
+      },
+      {
+        "canonical": "data_ov102_0214e340",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+        "address": "0x214e340"
+      },
+      {
+        "canonical": "data_ov102_0214e320",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+        "address": "0x214e320"
+      },
+      {
+        "canonical": "data_ov102_0214e288",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+        "address": "0x214e288"
+      },
+      {
+        "canonical": "data_ov102_0214e338",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+        "address": "0x214e338"
+      },
+      {
+        "canonical": "data_ov102_0214e330",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+        "address": "0x214e330"
+      },
+      {
+        "canonical": "data_ov102_0214e280",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+        "address": "0x214e280"
+      },
+      {
+        "canonical": "data_ov102_0214e318",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+        "address": "0x214e318"
+      },
+      {
+        "canonical": "data_ov102_0214e2a8",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+        "address": "0x214e2a8"
+      },
+      {
+        "canonical": "data_ov102_0214e2b0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+        "address": "0x214e2b0"
+      },
+      {
+        "canonical": "data_ov102_0214e270",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+        "address": "0x214e270"
+      },
+      {
+        "canonical": "data_ov102_0214e298",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+        "address": "0x214e298"
+      },
+      {
+        "canonical": "data_ov102_0214e2a0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+        "address": "0x214e2a0"
+      },
+      {
+        "canonical": "data_ov102_0214e2f8",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2f8"
+      },
+      {
+        "canonical": "data_ov102_0214e2f0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2f0"
+      },
+      {
+        "canonical": "data_ov102_0214e2e8",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2e8"
+      },
+      {
+        "canonical": "data_ov102_0214e390",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e390"
+      },
+      {
+        "canonical": "data_ov102_0214e2d8",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2d8"
+      },
+      {
+        "canonical": "data_ov102_0214e2d0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2d0"
+      },
+      {
+        "canonical": "data_ov102_0214e2c8",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2c8"
+      },
+      {
+        "canonical": "data_ov102_0214e2c0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149220Ev",
+        "address": "0x214e2c0"
+      },
+      {
+        "canonical": "data_ov102_0214e2b8",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2b8"
+      },
+      {
+        "canonical": "data_ov102_0214e2e0",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e2e0"
+      },
+      {
+        "canonical": "data_ov102_0214e328",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+        "address": "0x214e328"
+      },
+      {
+        "canonical": "data_ov102_0214e310",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+        "address": "0x214e310"
+      },
+      {
+        "canonical": "data_ov102_0214e308",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+        "address": "0x214e308"
+      },
+      {
+        "canonical": "data_ov102_0214e300",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+        "address": "0x214e300"
+      },
+      {
+        "canonical": "data_ov102_0214e290",
+        "target": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+        "address": "0x214e290"
+      }
+    ],
+    "normalized_prior_definitions_unchanged": 82,
+    "native_descriptor_mapping": {
+      "@737": "data_ov102_0214e278",
+      "@739": "data_ov102_0214e260",
+      "@741": "data_ov102_0214e268",
+      "@743": "data_ov102_0214e258",
+      "@745": "data_ov102_0214e3a0",
+      "@747": "data_ov102_0214e398",
+      "@749": "data_ov102_0214e388",
+      "@751": "data_ov102_0214e380",
+      "@753": "data_ov102_0214e378",
+      "@755": "data_ov102_0214e370",
+      "@757": "data_ov102_0214e368",
+      "@759": "data_ov102_0214e360",
+      "@761": "data_ov102_0214e358",
+      "@763": "data_ov102_0214e350",
+      "@765": "data_ov102_0214e348",
+      "@767": "data_ov102_0214e340",
+      "@769": "data_ov102_0214e320",
+      "@771": "data_ov102_0214e288",
+      "@773": "data_ov102_0214e338",
+      "@775": "data_ov102_0214e330",
+      "@777": "data_ov102_0214e280",
+      "@779": "data_ov102_0214e318",
+      "@781": "data_ov102_0214e2a8",
+      "@783": "data_ov102_0214e2b0",
+      "@785": "data_ov102_0214e270",
+      "@787": "data_ov102_0214e298",
+      "@789": "data_ov102_0214e2a0",
+      "@791": "data_ov102_0214e2f8",
+      "@793": "data_ov102_0214e2f0",
+      "@795": "data_ov102_0214e2e8",
+      "@797": "data_ov102_0214e390",
+      "@799": "data_ov102_0214e2d8",
+      "@801": "data_ov102_0214e2d0",
+      "@803": "data_ov102_0214e2c8",
+      "@805": "data_ov102_0214e2c0",
+      "@807": "data_ov102_0214e2b8",
+      "@809": "data_ov102_0214e2e0",
+      "@811": "data_ov102_0214e328",
+      "@813": "data_ov102_0214e310",
+      "@815": "data_ov102_0214e308",
+      "@817": "data_ov102_0214e300",
+      "@819": "data_ov102_0214e290"
+    },
+    "return_contract_recovery": {
+      "methods": [
+        "func_ov102_02149220",
+        "func_ov102_02149384",
+        "func_ov102_02149878"
+      ],
+      "contract": "void()",
+      "evidence": "Both state dispatch and prize dispatch discard return values; all direct calls also discard them. Three inferred return types corrected in private header/source; all existing emitted function bytes and relocations remain exact. No symbol renames or casts between PMF types."
+    },
+    "complete_data": {
+      "bytes": 676,
+      "object_bytes": 673,
+      "natural_alignment_bytes": 3,
+      "objects": 51,
+      "relocations": [
+        {
+          "offset": 288,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+          "addend": 0,
+          "targetSection": 160,
+          "module": "ov102",
+          "address": "0x21494cc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 304,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+          "addend": 0,
+          "targetSection": 160,
+          "module": "ov102",
+          "address": "0x21494cc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 328,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021498c4Ev",
+          "addend": 0,
+          "targetSection": 180,
+          "module": "ov102",
+          "address": "0x21498c4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 296,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+          "addend": 0,
+          "targetSection": 160,
+          "module": "ov102",
+          "address": "0x21494cc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 112,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 320,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149878Ev",
+          "addend": 0,
+          "targetSection": 178,
+          "module": "ov102",
+          "address": "0x2149878",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 152,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 16,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149c78Ev",
+          "addend": 0,
+          "targetSection": 183,
+          "module": "ov102",
+          "address": "0x2149c78",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 0,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021498e0Ev",
+          "addend": 0,
+          "targetSection": 181,
+          "module": "ov102",
+          "address": "0x21498e0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 72,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+          "addend": 0,
+          "targetSection": 150,
+          "module": "ov102",
+          "address": "0x21492d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 64,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+          "addend": 0,
+          "targetSection": 154,
+          "module": "ov102",
+          "address": "0x21493dc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 8,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149cccEv",
+          "addend": 0,
+          "targetSection": 185,
+          "module": "ov102",
+          "address": "0x2149ccc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 32,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149d80Ev",
+          "addend": 0,
+          "targetSection": 187,
+          "module": "ov102",
+          "address": "0x2149d80",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 168,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+          "addend": 0,
+          "targetSection": 150,
+          "module": "ov102",
+          "address": "0x21492d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 176,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+          "addend": 0,
+          "targetSection": 150,
+          "module": "ov102",
+          "address": "0x21492d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 184,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+          "addend": 0,
+          "targetSection": 150,
+          "module": "ov102",
+          "address": "0x21492d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 24,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+          "addend": 0,
+          "targetSection": 154,
+          "module": "ov102",
+          "address": "0x21493dc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 208,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 136,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 96,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 104,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149220Ev",
+          "addend": 0,
+          "targetSection": 145,
+          "module": "ov102",
+          "address": "0x2149220",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 120,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 128,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 312,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 88,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+          "addend": 0,
+          "targetSection": 154,
+          "module": "ov102",
+          "address": "0x21493dc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 80,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021493dcEv",
+          "addend": 0,
+          "targetSection": 154,
+          "module": "ov102",
+          "address": "0x21493dc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 160,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 144,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149288Ev",
+          "addend": 0,
+          "targetSection": 148,
+          "module": "ov102",
+          "address": "0x2149288",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 56,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021492d4Ev",
+          "addend": 0,
+          "targetSection": 150,
+          "module": "ov102",
+          "address": "0x21492d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 192,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+          "addend": 0,
+          "targetSection": 152,
+          "module": "ov102",
+          "address": "0x2149384",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 40,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+          "addend": 0,
+          "targetSection": 152,
+          "module": "ov102",
+          "address": "0x2149384",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 216,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+          "addend": 0,
+          "targetSection": 152,
+          "module": "ov102",
+          "address": "0x2149384",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 224,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149384Ev",
+          "addend": 0,
+          "targetSection": 152,
+          "module": "ov102",
+          "address": "0x2149384",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 48,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+          "addend": 0,
+          "targetSection": 156,
+          "module": "ov102",
+          "address": "0x2149428",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 200,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+          "addend": 0,
+          "targetSection": 156,
+          "module": "ov102",
+          "address": "0x2149428",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 232,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+          "addend": 0,
+          "targetSection": 156,
+          "module": "ov102",
+          "address": "0x2149428",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 240,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149428Ev",
+          "addend": 0,
+          "targetSection": 156,
+          "module": "ov102",
+          "address": "0x2149428",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 248,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+          "addend": 0,
+          "targetSection": 158,
+          "module": "ov102",
+          "address": "0x2149478",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 256,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+          "addend": 0,
+          "targetSection": 158,
+          "module": "ov102",
+          "address": "0x2149478",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 264,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+          "addend": 0,
+          "targetSection": 158,
+          "module": "ov102",
+          "address": "0x2149478",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 272,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_02149478Ev",
+          "addend": 0,
+          "targetSection": 158,
+          "module": "ov102",
+          "address": "0x2149478",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 280,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19func_ov102_021494ccEv",
+          "addend": 0,
+          "targetSection": 160,
+          "module": "ov102",
+          "address": "0x21494cc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 340,
+          "type": 2,
+          "symbol": "_ZTS18daObjHatenaBlock_c",
+          "addend": 0,
+          "targetSection": 119,
+          "module": "ov102",
+          "address": "0x214e3b4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 344,
+          "type": 2,
+          "symbol": "_ZTI10dBgActor_c",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "ov002",
+          "address": "0x21089ec",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 336,
+          "type": 2,
+          "symbol": "_ZTVN3abi20__si_class_type_infoE",
+          "addend": 8,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x209a764",
+          "verified_public_address_point_bias": 8
+        },
+        {
+          "offset": 428,
+          "type": 2,
+          "symbol": "daObjHatenaBlock_c_classInit_ITEM_BLOCK",
+          "addend": 0,
+          "targetSection": 214,
+          "module": "ov102",
+          "address": "0x214a8ac",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 456,
+          "type": 2,
+          "symbol": "daObjHatenaBlock_c_classInit_CAP_BLOCK_M",
+          "addend": 0,
+          "targetSection": 212,
+          "module": "ov102",
+          "address": "0x214a86c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 484,
+          "type": 2,
+          "symbol": "daObjHatenaBlock_c_classInit_CAP_BLOCK_L",
+          "addend": 0,
+          "targetSection": 210,
+          "module": "ov102",
+          "address": "0x214a82c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 512,
+          "type": 2,
+          "symbol": "daObjHatenaBlock_c_classInit_CAP_BLOCK_W",
+          "addend": 0,
+          "targetSection": 206,
+          "module": "ov102",
+          "address": "0x214a7ec",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 372,
+          "type": 2,
+          "symbol": "daObjHatenaBlock_c_classInit_VS_ITEM_BLOCK",
+          "addend": 0,
+          "targetSection": 218,
+          "module": "ov102",
+          "address": "0x214a92c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 400,
+          "type": 2,
+          "symbol": "daObjHatenaBlock_c_classInit_HATENA_BLOCK",
+          "addend": 0,
+          "targetSection": 216,
+          "module": "ov102",
+          "address": "0x214a8ec",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 544,
+          "type": 2,
+          "symbol": "_ZTI18daObjHatenaBlock_c",
+          "addend": 0,
+          "targetSection": 112,
+          "module": "ov102",
+          "address": "0x214e3a8",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 608,
+          "type": 2,
+          "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2043494",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 604,
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual38Ejj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x204349c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 600,
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual34Ejj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x204357c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 596,
+          "type": 2,
+          "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2043ac0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 668,
+          "type": 2,
+          "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x20100dc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 664,
+          "type": 2,
+          "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010124",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 652,
+          "type": 2,
+          "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010134",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 648,
+          "type": 2,
+          "symbol": "_ZN8dActor_c8OnPushedERS_",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010138",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 640,
+          "type": 2,
+          "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010140",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 628,
+          "type": 2,
+          "symbol": "_ZN8dActor_c9Virtual50Ev",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x201014c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 624,
+          "type": 2,
+          "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010154",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 620,
+          "type": 2,
+          "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010160",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 592,
+          "type": 2,
+          "symbol": "_ZN8dActor_c11AfterRenderEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010f6c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 588,
+          "type": 2,
+          "symbol": "_ZN8dActor_c12BeforeRenderEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010f78",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 580,
+          "type": 2,
+          "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010fc8",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 576,
+          "type": 2,
+          "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2010fd4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 568,
+          "type": 2,
+          "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2011214",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 564,
+          "type": 2,
+          "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2011220",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 556,
+          "type": 2,
+          "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2011244",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 552,
+          "type": 2,
+          "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2011268",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 672,
+          "type": 2,
+          "symbol": "_ZN10dBgActor_c4KillEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "ov002",
+          "address": "0x20ee55c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 616,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_cD0Ev",
+          "addend": 0,
+          "targetSection": 139,
+          "module": "ov102",
+          "address": "0x2149010",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 660,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c19OnHitFromUnderneathER8dActor_c",
+          "addend": 0,
+          "targetSection": 168,
+          "module": "ov102",
+          "address": "0x21496a4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 656,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c15OnHitByMegaCharER7daPly_c",
+          "addend": 0,
+          "targetSection": 170,
+          "module": "ov102",
+          "address": "0x2149710",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 644,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c8OnKickedER8dActor_c",
+          "addend": 0,
+          "targetSection": 172,
+          "module": "ov102",
+          "address": "0x2149770",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 636,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c11OnAttacked1ER8dActor_c",
+          "addend": 0,
+          "targetSection": 174,
+          "module": "ov102",
+          "address": "0x21497c8",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 632,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c15OnGroundPoundedER8dActor_c",
+          "addend": 0,
+          "targetSection": 176,
+          "module": "ov102",
+          "address": "0x2149820",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 584,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c6RenderEv",
+          "addend": 0,
+          "targetSection": 200,
+          "module": "ov102",
+          "address": "0x214a2ac",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 548,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c13InitResourcesEv",
+          "addend": 0,
+          "targetSection": 204,
+          "module": "ov102",
+          "address": "0x214a4a4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 560,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c16CleanupResourcesEv",
+          "addend": 0,
+          "targetSection": 198,
+          "module": "ov102",
+          "address": "0x214a08c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 572,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_c8BehaviorEv",
+          "addend": 0,
+          "targetSection": 202,
+          "module": "ov102",
+          "address": "0x214a32c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 612,
+          "type": 2,
+          "symbol": "_ZN18daObjHatenaBlock_cD1Ev",
+          "addend": 0,
+          "targetSection": 137,
+          "module": "ov102",
+          "address": "0x2148fbc",
+          "verified_public_address_point_bias": 0
+        }
+      ],
+      "range": [
+        "0x0214e258",
+        "0x0214e4fc"
+      ],
+      "retail_exact": true,
+      "prepared_sha256": "566f79ce5a1eae60379f7c96842ab1ca6e0324a317ffef98d5a9c8a8d0632d21"
+    },
+    "comparison_input": "The 82-definition metadata-only private candidate: all 76 base definitions plus six native profiles. The subsequent full candidate adds 42 local descriptors and preserves those 82 definitions after exact initializer target-name normalization.",
+    "base_definition_count": 76,
+    "candidate_definition_count": 124
+  },
+  "header_consumer": {
+    "source": "src\\game\\actors\\d_a_s_coin.cpp",
+    "complete_raw_identical": true,
+    "sha256": "c4c821a15dc5e958af8782dfd46bb53ab3a2a70940ce1fc1391be233a9726cf1",
+    "bytes": 8064
+  },
+  "findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-model-001",
+      "kind": "correctness",
+      "location": "tools/tubuild.py section_contribution and prepare_owned_nontext_section_order",
+      "summary": "Prior model ignored actual generated ALIGNALL4 minimum; native linker experiment establishes correction."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-policy-001",
+      "kind": "correctness",
+      "location": "tools/linker_alignment.py and production/scratch callers",
+      "summary": "Generated LCF policy is checked before compilation and bound into control contenthash; existing constant alias insertion occurs afterward and does not alter alignment."
+    },
+    {
+      "disposition": "fixed",
+      "id": "title-raw-local-resolution-001",
+      "kind": "correctness",
+      "location": "tools/romdata_check.py:check_object",
+      "reason": "Real unchanged Title object becomes432VERIFIED/zero blind; all otherTitle records and exact-base corpus summary preserved.",
+      "summary": "Raw scanner applies validated source-local definition identities before relocation measurement."
+    },
+    {
+      "disposition": "fixed",
+      "id": "raw-data-owned-local-001",
+      "kind": "correctness",
+      "location": "tools/romdata_check.py:_measurement_object",
+      "reason": "Rejected fullprobe lost two60-byte tables; corrected exact ownership/address/size admission restores both and adds negative tests.",
+      "summary": "Initial probe masked named local strings that the manifest already owns."
+    },
+    {
+      "disposition": "fixed",
+      "id": "raw-data-handoff-lf-001",
+      "kind": "correctness",
+      "location": "notes/agents/handoffs/raw-data-locals1017.md:1",
+      "reason": "Exact byte-normalization comparison and committed base-to-final whitespace check pass; every other tracked blob remains identical to independently tested 5c67.",
+      "summary": "Handoff normalized to UTF-8 LF without content changes."
+    },
+    {
+      "id": "HATENA-NATIVE-DATA-01",
+      "kind": "reconstruction",
+      "location": "src/game/actors/d_a_obj_hatena_block.cpp; config/arm9/overlays/ov102/delinks.txt",
+      "summary": "Native descriptors, metadata and six profiles previously used ROM fallback.",
+      "disposition": "fixed",
+      "reason": "The complete 676-byte range is enrolled with 51 native objects,84 explicit relocations and three natural alignment bytes. Actual 70-provider/full-ROM evidence is recorded separately before immutable publication."
+    },
+    {
+      "id": "HATENA-PMF-RECEIVER-01",
+      "kind": "correctness",
+      "location": "src/game/actors/d_a_obj_hatena_block.cpp",
+      "summary": "State and prize dispatch used an unrelated C receiver and imported descriptors.",
+      "disposition": "fixed",
+      "reason": "Native daObjHatenaBlock_c member pointers replace the stand-in. All 42 anonymous descriptors are mapped by exact initializer sites and method destinations, with local ELF bindings preserved; all 45 emitted functions remain unchanged."
+    },
+    {
+      "id": "HATENA-RETURN-CONTRACT-01",
+      "kind": "correctness",
+      "location": "include/daObjHatenaBlock_c.h; src/game/actors/d_a_obj_hatena_block.cpp",
+      "summary": "Three inferred handler return types disagree with the void dispatch contract.",
+      "disposition": "fixed",
+      "reason": "All observed direct and indirect callers discard results. The three consistent void contracts preserve full function bytes/relocations and symbol names. Original return spelling is not claimed."
+    },
+    {
+      "id": "HATENA-HEADER-CONSUMERS-01",
+      "kind": "correctness",
+      "location": "include/daObjHatenaBlock_c.h; src/game/actors/d_a_s_coin.cpp",
+      "summary": "A shared class-header change needs consumer proof.",
+      "disposition": "fixed",
+      "reason": "Both consumers checked: Hatena retains all function bytes; the complete 8064-byte SecretCoin object is identical. Strict combined checking reports 50 VERIFIED, one Hatena initializer BLIND-19, zero blocking; declarations have zero new disagreements."
+    },
+    {
+      "id": "HATENA-MODULE-LICENSE-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov102/daObjHatenaBlock_c.json",
+      "summary": "Preliminary manifests omitted data licenses, then narrowed KillEv overlays(2,7) to ov002.",
+      "disposition": "fixed",
+      "reason": "Both rejected attempts are preserved. All 84 final licenses use the exact configured target module sets; the independently resolved unique symbol home remains separate evidence. No checks were weakened."
+    },
+    {
+      "id": "HATENA-DESCRIPTOR-LINKAGE-01",
+      "kind": "correctness",
+      "location": "config/arm9/overlays/ov102/symbols.txt",
+      "summary": "Configured global labels disagreed with the 42 native local descriptor definitions.",
+      "disposition": "fixed",
+      "reason": "Marked the labels local after independent source, configured-relocation and all 2713 linked-object reference audits found no foreign consumer. All 42 incoming relocations lie inside the owned initializer. The rejected scratch run is retained; native local ELF bindings are unchanged. Original source linkage remains unproven."
+    },
+    {
+      "id": "HATENA-STANDALONE-01",
+      "kind": "provenance",
+      "location": "notes/agents/data-hatena-metadata1018.md",
+      "summary": "Standalone and focused diagnostics do not establish an unconditional whole-TU pass.",
+      "disposition": "fixed",
+      "reason": "Report 41/41 standalone MATCH plus separately licensed initializer refusal, and 50 strict VERIFIED plus BLIND-19. Complete native initializer 1384 bytes/80 relocations and all owned ranges receive separate production proof."
+    },
+    {
+      "id": "HATENA-STALE-OWNERSHIP-01",
+      "kind": "provenance",
+      "location": "src/game/actors/d_a_obj_hatena_block.cpp",
+      "summary": "Comments described owned BSS and native descriptors as external or unclaimed.",
+      "disposition": "fixed",
+      "reason": "Current comments describe native storage and the correct half-open descriptor range 0214e258..0214e3a8. The false virtual-class pointer-width rationale is removed; raw native records are eight bytes."
+    },
+    {
+      "id": "HATENA-NAMES-GROUPING-01",
+      "kind": "reconstruction",
+      "location": "src/game/actors/d_a_obj_hatena_block.cpp",
+      "summary": "Numeric helper/table/handle names and original TU grouping remain unrecovered.",
+      "disposition": "deferred",
+      "reason": "Existing class/profile names are retained; configured descriptor labels identify addresses rather than recovered source names. Emission and ownership prove this production TU, not one unique original declaration grouping.",
+      "owner": "Next claimed Hatena reconstruction producer",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4076"
+    },
+    {
+      "id": "HATENA-CLASS-LIFECYCLE-01",
+      "kind": "reconstruction",
+      "location": "src/game/actors/d_a_obj_hatena_block.cpp; include/daObjHatenaBlock_c.h",
+      "summary": "Raw resource wrappers, existing lifecycle/API bridges and other class reconstruction remain partial.",
+      "disposition": "deferred",
+      "reason": "The native data work does not claim complete class reconstruction. Existing fixed-point ABI bridges, wrapper storage and unrelated offset views require separately measured continuation.",
+      "owner": "Next claimed Hatena reconstruction producer",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4076"
+    },
+    {
+      "id": "HATENA-HISTORICAL-BINDING-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov102/daObjHatenaBlock_c.json symbol_binding_rewrites initializer/ctor evidence",
+      "summary": "Inherited rewrite rationale incorrectly states DSD cannot encode local symbols and generically requires global initializer linkage.",
+      "disposition": "fixed",
+      "reason": "Replaced both inherited rationale strings with the bounded configured-identity compatibility reason. All actual binding rewrites, source, headers, addresses and relocation licenses are unchanged. The rejected wording and accepted f8 byte proofs remain historical evidence."
+    }
+  ],
+  "production": {
+    "result": "pass",
+    "head": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+    "clean": false,
+    "providers": 70,
+    "native_initialized_objects": 51,
+    "new_initialized_bytes": 676,
+    "natural_alignment_bytes": 3,
+    "bss_objects": 19,
+    "bss_bytes": 496,
+    "full_vtable_bytes": 136,
+    "initializer_bytes": 1384,
+    "initializer_relocations": 80,
+    "ctor_bytes": 4,
+    "rom": {
+      "path": "C:\\tmp\\sm64ds-hatena-data1018\\build\\sm64ds.nds",
+      "bytes": 16777216,
+      "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8"
+    },
+    "repository": {
+      "head": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+      "dirty": true,
+      "changes": [
+        " M config/arm9/overlays/ov102/delinks.txt",
+        " M config/arm9/overlays/ov102/symbols.txt",
+        " M config/tu_manifest.d/ov102/daObjHatenaBlock_c.json",
+        " M include/daObjHatenaBlock_c.h",
+        " M src/game/actors/d_a_obj_hatena_block.cpp",
+        "?? notes/agents/data-hatena-metadata1018.md",
+        "?? notes/experiments/data-hatena-metadata1018.json"
+      ]
+    },
+    "bound_input_counts": {
+      "input_sha256": 2724,
+      "build_input_sha256": 4448,
+      "artifact_sha256": 3
+    },
+    "committed_blobs_verified": null
+  },
+  "runtime_gates": [
+    {
+      "name": "baseline",
+      "command": [
+        "tools/tubuild.py",
+        "linkcheck",
+        "--baseline",
+        "--module",
+        "ov102",
+        "-j16"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "scratch",
+      "command": [
+        "tools/tubuild.py",
+        "linkcheck",
+        "ov102/daObjHatenaBlock_c",
+        "-j16"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "production",
+      "command": [
+        "tools/rombuild.py",
+        "-j16",
+        "--data-provenance-requests",
+        "build/hatena-full-provider-requests.json",
+        "--report-json",
+        "build/hatena-full-production.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "binding_rationale_revision": {
+    "parent": "f8a18bda97d627cbd7bd7d9abf76d791cd0f43e6",
+    "changes": [
+      {
+        "symbol": "__sinit_d_a_obj_hatena_block.cpp",
+        "before": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address",
+        "after": "The compiler emits the initializer with local binding. Retain its existing global binding for compatibility with this configuration's global initializer identity and relocation consumers. DSD supports local labels; this rewrite is a compatibility choice, not a format limitation."
+      },
+      {
+        "symbol": ".p__sinit_d_a_obj_hatena_block.cpp",
+        "before": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry",
+        "after": "The compiler emits the constructor-table object with local binding. Retain its existing global binding for compatibility with this configuration's global constructor-table identity. DSD supports local labels, as the 42 native descriptors demonstrate; this rewrite is not required by the symbol-file format."
+      }
+    ],
+    "all_binding_rules_unchanged": true,
+    "source_and_header_unchanged": true
+  }
+}

@@ -1,8 +1,8 @@
-typedef long long s64;
+#include "nitro/fx/fx.h"
+#include "types.h"
 
-void Vec3_MulScalarInPlace(int *v, int s)
-{
-    v[0] = (int)(((s64)v[0] * s + 0x800) >> 12);
-    v[1] = (int)(((s64)v[1] * s + 0x800) >> 12);
-    v[2] = (int)(((s64)v[2] * s + 0x800) >> 12);
+void Vec3_MulScalarInPlace(Vector3 *v, int s) {
+    v->x = FX_MUL(v->x, s);
+    v->y = FX_MUL(v->y, s);
+    v->z = FX_MUL(v->z, s);
 }

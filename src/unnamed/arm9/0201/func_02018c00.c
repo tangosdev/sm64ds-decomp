@@ -1,23 +1,64 @@
-extern int data_020a8064[2];
-extern int data_020a806c[2];
-extern int data_020a8074;
-extern void CpuCopy8(void *dst, void *src, int n);
-extern int func_02018cbc(char *self, int flag, int shift, int a3, int a5, int a6, int a7, int a8);
+#include "nitro/card/card_rom.h"
+#include "nitro/fs/overlay.h"
+#include "nitro/mi/memory.h"
+#include "nitro/fs/file.h"
+#include "private/fs_rom.h"
 
-int func_02018c00(int *thiz, int flag, int index)
-{
-    int *base = (flag == 0) ? data_020a8064 : data_020a806c;
-    int ptr = base[0];
+extern int myFS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 image_bottom,
+                               u32 file_index);
+extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
+
+/* The card half of func_02018c00: read overlay table entry index (0x20
+   bytes) straight out of archive's ROM, the table offset and length coming
+   from the cartridge header (ovt9Offset/ovt9Size or ovt7Offset/ovt7Size,
+   header +0x50..+0x5c).
+   0 past the end. */
+int func_02018cbc(FSOverlayInfo *info, int flag, int index, FSArchive *archive, u32 ovt9Offset,
+                  u32 ovt9Size, u32 ovt7Offset, u32 ovt7Size) {
+    FSFile file;
+    u32 off;
+    u32 base;
+    u32 size;
+    if (flag == 0) {
+        size = ovt9Size;
+        base = ovt9Offset;
+    } else {
+        size = ovt7Size;
+        base = ovt7Offset;
+    }
+    off = index << 5;
+    if (off >= size)
+        return 0;
+    FS_InitFile(&file);
+    myFS_OpenFileDirect(&file, archive, base + off, base + size, -1);
+    myFS_ReadFile(&file, &info->header, 0x20);
+    FS_CloseFile(&file);
+    info->target = flag;
+    return 1;
+}
+
+/* The game's copy of NitroSDK FS_LoadOverlayInfo(info, target, id), which
+   LoadOverlay, UnloadOverlay, func_02017e94 and FS_LoadOverlay call: fill
+   the 0x24-byte FSOverlayInfo with overlay `index`'s 0x20-byte table entry,
+   then the target processor (0 ARM9, 1 ARM7) at +0x20. The entry comes from the
+   in-memory table if there is one, else from the card, with the table's ROM
+   offset and length from the ROM header's overlay table regions. 0 if index is
+   past the table. */
+int func_02018c00(FSOverlayInfo *info, int flag, int index) {
+    struct CARDRomRegion *base = (flag == 0) ? &fsi_ovt9 : &fsi_ovt7;
+    u32 ptr = base->offset;
     if (ptr != 0) {
-        int off = index << 5;
-        if ((unsigned int)off >= (unsigned int)base[1]) return 0;
-        CpuCopy8((void*)(ptr + off), thiz, 0x20);
-        thiz[8] = flag;
+        u32 off = index << 5;
+        if (off >= base->length)
+            return 0;
+        MI_CpuCopy8((void *)(ptr + off), &info->header, 0x20);
+        info->target = flag;
         return 1;
     }
     {
-        int *m = (int*)0x27ffe50;
-        int *n = (int*)0x27ffe58;
-        return func_02018cbc((char*)thiz, flag, index, (int)&data_020a8074, m[0], m[1], n[0], n[1]);
+        const CARDRomRegion *const p_ovt9 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM9);
+        const CARDRomRegion *const p_ovt7 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM7);
+        return func_02018cbc(info, flag, index, &fsi_arc_rom, p_ovt9->offset, p_ovt9->length,
+                             p_ovt7->offset, p_ovt7->length);
     }
 }

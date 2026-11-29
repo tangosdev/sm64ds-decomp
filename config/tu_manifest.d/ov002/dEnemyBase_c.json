@@ -1,21 +1,21 @@
 {
   "id": "ov002/dEnemyBase_c",
   "module": "ov002",
-  "source": "src/actors/dEnemyBase_c.cpp",
-  "promoted_source": "src/actors/dEnemyBase_c.cpp",
+  "source": "src/runtime/actor/d_enemy_base.cpp",
+  "promoted_source": "src/runtime/actor/d_enemy_base.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "contiguous linker run: 0x20ad660..0x20aedbc, 32 function(s), from build/tu_map.json (tools/tu_map.py)",
+    "contiguous linker run: 0x020ad838..0x020aedbc, 31 function(s). func_ov002_020ad660, the previous first function, is the .text of ov002/ov002_handles",
     "class label(s): dEnemyBase_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "the compiler-generated __sinit_dEnemyBase_c.cpp is raw-byte-identical to retail __sinit_ov002_02100938 (0x1a4, eighteen ABS32 relocations). It copies sixteen pointer-to-member descriptors at 0x02108140..0x021081bf into the two PMF tables at 0x0210db80 and 0x0210dbc0. The ctor word at 0x021080d4 points at that initializer. See notes/sinit-ownership-pilot-ov002.md for the ownership proof."
+    "the compiler-generated __sinit_d_enemy_base.cpp is raw-byte-identical to retail __sinit_ov002_02100938 (0x1a4, eighteen ABS32 relocations). It copies sixteen pointer-to-member descriptors at 0x02108140..0x021081bf into the two PMF tables at 0x0210db80 and 0x0210dbc0. The ctor word at 0x021080d4 points at that initializer. See notes/sinit-ownership-pilot-ov002.md for the ownership proof."
   ],
   "sections": [
     {
       "name": ".text",
-      "start": "0x020ad660",
+      "start": "0x020ad838",
       "end": "0x020aedbc"
     },
     {
@@ -37,28 +37,26 @@
       "name": ".bss",
       "start": "0x0210db80",
       "end": "0x0210dc00"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x020ff014",
+      "end": "0x020ff028"
     }
   ],
   "functions": [
     {
-      "symbol": "func_ov002_020ad660",
-      "address": "0x020ad660",
-      "size": "0x000001d8",
-      "legacy_source": "src/func_ov002_020ad660.cpp",
-      "ordinal": 0
-    },
-    {
-      "symbol": "_ZN12dEnemyBase_c26UpdateKillByInvincibleCharER10dBgCh_ActrR9ModelAnimj",
+      "symbol": "_ZN12dEnemyBase_c26UpdateKillByInvincibleCharER10dBgCh_ActrR14dExtAnmModel_cj",
       "address": "0x020ad838",
       "size": "0x00000208",
-      "legacy_source": "src/_ZN12dEnemyBase_c26UpdateKillByInvincibleCharER10dBgCh_ActrR9ModelAnimj.cpp",
+      "legacy_source": "src/_ZN12dEnemyBase_c26UpdateKillByInvincibleCharER10dBgCh_ActrR14dExtAnmModel_cj.cpp",
       "ordinal": 1
     },
     {
-      "symbol": "_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player5Fix12IiE",
+      "symbol": "_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R7daPly_ci",
       "address": "0x020ada40",
       "size": "0x00000100",
-      "legacy_source": "src/_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player5Fix12IiE.cpp",
+      "legacy_source": "src/_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R7daPly_c5Fix12IiE.cpp",
       "ordinal": 2
     },
     {
@@ -97,35 +95,35 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae454ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae454ER10dBgCh_Actr",
       "address": "0x020ae454",
       "size": "0x00000078",
       "legacy_source": "src/func_ov002_020ae454.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae4ccER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae4ccER10dBgCh_Actr",
       "address": "0x020ae4cc",
       "size": "0x000000fc",
       "legacy_source": "src/func_ov002_020ae4cc.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "func_ov002_020ae5c8",
+      "symbol": "_ZN12dEnemyBase_c16FinishStompDeathEi",
       "address": "0x020ae5c8",
       "size": "0x00000040",
       "legacy_source": "src/func_ov002_020ae5c8.c",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae608ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c20UpdateKnockbackDeathER10dBgCh_Actr",
       "address": "0x020ae608",
       "size": "0x00000044",
       "legacy_source": "src/func_ov002_020ae608.c",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae64cER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c16UpdateStompDeathER10dBgCh_Actr",
       "address": "0x020ae64c",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov002_020ae64c.c",
@@ -139,84 +137,84 @@
       "ordinal": 13
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae73c",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov002_020ae73c.c",
       "ordinal": 14
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae80cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19StartExplosionDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae80c",
       "size": "0x00000038",
       "legacy_source": "src/func_ov002_020ae80c.c",
       "ordinal": 15
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae844EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c14StartDiveDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae844",
       "size": "0x00000038",
       "legacy_source": "src/func_ov002_020ae844.c",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae87c",
       "size": "0x00000014",
       "legacy_source": "src/func_ov002_020ae87c.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae890EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c14StartKickDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae890",
       "size": "0x00000028",
       "legacy_source": "src/func_ov002_020ae890.c",
       "ordinal": 18
     },
     {
-      "symbol": "func_ov002_020ae8b8",
+      "symbol": "_ZN12dEnemyBase_c16SetHighKnockbackEP8dActor_c",
       "address": "0x020ae8b8",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov002_020ae8b8.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae954EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c15StartPunchDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae954",
       "size": "0x00000014",
       "legacy_source": "src/func_ov002_020ae954.c",
       "ordinal": 20
     },
     {
-      "symbol": "func_ov002_020ae968",
+      "symbol": "_ZN12dEnemyBase_c15SetLowKnockbackEP8dActor_c",
       "address": "0x020ae968",
       "size": "0x00000090",
       "legacy_source": "src/func_ov002_020ae968.c",
       "ordinal": 21
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020ae9f8EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c15StartStompDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae9f8",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov002_020ae9f8.c",
       "ordinal": 22
     },
     {
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020aea24ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020aea24ER10dBgCh_Actr",
       "address": "0x020aea24",
       "size": "0x00000008",
       "legacy_source": "src/func_ov002_020aea24.c",
       "ordinal": 23
     },
     {
-      "symbol": "_ZN6Aea30C19func_ov002_020aea2cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020aea2cEP8dActor_cP10dBgCh_Actr",
       "address": "0x020aea2c",
       "size": "0x00000004",
       "legacy_source": "src/func_ov002_020aea2c.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_ov002_020aea30",
+      "symbol": "_ZN12dEnemyBase_c12KillByAttackEP8dActor_cP10dBgCh_Actr",
       "address": "0x020aea30",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov002_020aea30.cpp",
@@ -344,7 +342,7 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN11EnemyDeathC19func_ov002_020ae608ER10dBgCh_Actr"
     },
     {
-      "symbol": "@984",
+      "symbol": "@262",
       "address": "0x02108198",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -372,7 +370,7 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN11EnemyDeathC19func_ov002_020ae64cER10dBgCh_Actr"
     },
     {
-      "symbol": "@962",
+      "symbol": "@266",
       "address": "0x021081b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -381,14 +379,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210db80",
+      "symbol": "sEnemyDeathStartFuncs",
       "address": "0x0210db80",
       "size": "0x40",
       "binding": "STB_GLOBAL",
-      "evidence": "the eight-entry action table func_ov002_020aea30 dispatches on index f10c-1; the initializer copies the first eight descriptors into it"
+      "evidence": "the eight-entry action table dEnemyBase_c::KillByAttack dispatches on index f10c-1; the initializer copies the first eight descriptors into it"
     },
     {
-      "symbol": "data_ov002_0210dbc0",
+      "symbol": "sEnemyDeathFuncs",
       "address": "0x0210dbc0",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -397,84 +395,84 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@991",
-      "to": "@962",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
-    },
-    {
-      "from": "@993",
+      "from": "@1041",
       "to": "@960",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x160, preserving the configured retail destination Re-keyed from @995 to @994 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @994 to @993 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @995 to @941 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @941 to @947 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @947 to @939 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @939 to @1005 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1005 to @1009 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1009 to @996 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @996 to @994 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @994 to @989 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @989 to @1026 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1026 to @1038 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1038 to @1043 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1043 to @1041 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1044 to @1042 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1042 to @1040 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1040 to @1042 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1042 to @1046 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1046 to @1043 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1043 to @1041 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@995",
+      "from": "@1043",
       "to": "@958",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x168, preserving the configured retail destination Re-keyed from @997 to @996 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @996 to @995 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @997 to @943 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @943 to @949 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @949 to @941 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @941 to @1007 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1007 to @1011 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1011 to @998 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @998 to @996 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @996 to @991 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @991 to @1028 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1028 to @1040 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1040 to @1045 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1045 to @1043 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1046 to @1044 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1042 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1042 to @1044 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1048 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1048 to @1045 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1045 to @1043 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@997",
+      "from": "@1045",
       "to": "@218",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it; the 0x02108160 pin is spelled @218 because daObjSwitch_c already pins @91 in ov002"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it; the 0x02108160 pin is spelled @218 because daObjSwitch_c already pins @91 in ov002 | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x16c, preserving the configured retail destination Re-keyed from @999 to @998 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @998 to @997 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @999 to @945 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @945 to @951 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @951 to @943 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @943 to @1009 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1009 to @1013 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1013 to @1000 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1000 to @998 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @998 to @993 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @993 to @1030 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1030 to @1042 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1042 to @1047 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1047 to @1045 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1048 to @1046 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1046 to @1044 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1046 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1046 to @1050 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1050 to @1047 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1047 to @1045 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@999",
+      "from": "@1047",
       "to": "@985",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x170, preserving the configured retail destination Re-keyed from @1001 to @1000 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1000 to @999 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1001 to @947 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @947 to @953 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @953 to @945 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @945 to @1011 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1011 to @1015 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1015 to @1002 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1002 to @1000 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1000 to @995 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @995 to @1032 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1032 to @1044 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1049 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1049 to @1047 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1050 to @1048 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1048 to @1046 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1046 to @1048 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1048 to @1052 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1052 to @1049 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1049 to @1047 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1001",
+      "from": "@1049",
       "to": "@987",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x174, preserving the configured retail destination Re-keyed from @1003 to @1002 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1002 to @1001 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1003 to @949 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @949 to @955 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @955 to @947 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @947 to @1013 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1013 to @1017 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1017 to @1004 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1004 to @1002 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1002 to @997 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @997 to @1034 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1034 to @1046 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1046 to @1051 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1051 to @1049 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1052 to @1050 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1050 to @1048 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1048 to @1050 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1050 to @1054 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1054 to @1051 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1051 to @1049 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1003",
+      "from": "@1051",
       "to": "@956",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x178, preserving the configured retail destination Re-keyed from @1005 to @1004 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1004 to @1003 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1005 to @951 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @951 to @957 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @957 to @949 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @949 to @1015 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1015 to @1019 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1019 to @1006 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1006 to @1004 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1004 to @999 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @999 to @1036 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1036 to @1048 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1048 to @1053 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1053 to @1051 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1054 to @1052 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1052 to @1050 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1050 to @1052 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1052 to @1056 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1056 to @1053 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1053 to @1051 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1005",
-      "to": "@954",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
-    },
-    {
-      "from": "@1007",
+      "from": "@1055",
       "to": "@952",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x180, preserving the configured retail destination Re-keyed from @1009 to @1008 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1008 to @1007 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1009 to @955 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @955 to @961 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @961 to @953 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @953 to @1019 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1019 to @1023 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1023 to @1010 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1010 to @1008 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1008 to @1003 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1003 to @1040 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1040 to @1052 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1052 to @1057 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1057 to @1055 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1058 to @1056 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1056 to @1054 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1054 to @1056 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1056 to @1060 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1060 to @1057 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1057 to @1055 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1009",
+      "from": "@1057",
       "to": "@950",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x184, preserving the configured retail destination Re-keyed from @1011 to @1010 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1010 to @1009 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1011 to @957 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @957 to @963 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @963 to @955 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @955 to @1021 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1021 to @1025 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1025 to @1012 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1012 to @1010 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1010 to @1005 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1005 to @1042 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1042 to @1054 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1054 to @1059 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1059 to @1057 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1060 to @1058 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1058 to @1056 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1056 to @1058 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1058 to @1062 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1062 to @1059 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1059 to @1057 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1011",
+      "from": "@1059",
       "to": "@986",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x188, preserving the configured retail destination Re-keyed from @1013 to @1012 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1012 to @1011 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1013 to @959 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @959 to @965 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @965 to @957 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @957 to @1023 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1023 to @1027 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1027 to @1014 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1014 to @1012 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1012 to @1007 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1007 to @1044 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1044 to @1056 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1056 to @1061 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1061 to @1059 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1062 to @1060 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1060 to @1058 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1058 to @1060 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1060 to @1064 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1064 to @1061 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1061 to @1059 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1013",
-      "to": "@984",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
-    },
-    {
-      "from": "@1015",
+      "from": "@1063",
       "to": "@944",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x18c, preserving the configured retail destination Re-keyed from @1017 to @1016 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1016 to @1015 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1017 to @963 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @963 to @969 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @969 to @961 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @961 to @1027 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1027 to @1031 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1031 to @1018 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1018 to @1016 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1016 to @1011 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1011 to @1048 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1048 to @1060 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1060 to @1065 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1065 to @1063 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1066 to @1064 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1064 to @1062 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1062 to @1064 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1064 to @1068 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1068 to @1065 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1065 to @1063 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1017",
+      "from": "@1065",
       "to": "@942",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x190, preserving the configured retail destination Re-keyed from @1019 to @1018 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1018 to @1017 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1019 to @965 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @965 to @971 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @971 to @963 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @963 to @1029 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1029 to @1033 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1033 to @1020 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1020 to @1018 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1018 to @1013 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1013 to @1050 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1050 to @1062 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1062 to @1067 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1067 to @1065 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1068 to @1066 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1066 to @1064 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1064 to @1066 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1066 to @1070 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1070 to @1067 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1067 to @1065 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1019",
+      "from": "@1067",
       "to": "@948",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x194, preserving the configured retail destination Re-keyed from @1021 to @1020 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1020 to @1019 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1021 to @967 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @967 to @973 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @973 to @965 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @965 to @1031 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1031 to @1035 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1035 to @1022 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1022 to @1020 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1020 to @1015 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1015 to @1052 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1052 to @1064 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1064 to @1069 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1069 to @1067 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1070 to @1068 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1068 to @1066 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1066 to @1068 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1068 to @1072 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1072 to @1069 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1069 to @1067 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     },
     {
-      "from": "@1021",
+      "from": "@1039",
+      "to": "@266",
+      "evidence": "the compiler emits @967, which ov077 daJgm_c already defines as a global, so the pin is the unused @266; removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x15c, preserving the configured retail destination Re-keyed from @993 to @992 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @992 to @991 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @993 to @939 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @939 to @945 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @945 to @937 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @937 to @1003 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1003 to @1007 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1007 to @994 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @994 to @992 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @992 to @987 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @987 to @1024 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1024 to @1036 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1036 to @1041 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1041 to @1039 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1042 to @1040 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1040 to @1038 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1038 to @1040 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1040 to @1044 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1044 to @1041 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1041 to @1039 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+    },
+    {
+      "from": "@1061",
+      "to": "@262",
+      "evidence": "the compiler emits @989, which ov074 daKuriKing_c already defines as a global, so the pin is the unused @262; removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x1a0, preserving the configured retail destination Re-keyed from @1015 to @1014 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1014 to @1013 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1015 to @961 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @961 to @967 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @967 to @959 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @959 to @1025 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1025 to @1029 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1029 to @1016 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1016 to @1014 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1014 to @1009 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1009 to @1046 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1046 to @1058 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1058 to @1063 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1063 to @1061 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1064 to @1062 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1062 to @1060 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1060 to @1062 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1062 to @1066 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1066 to @1063 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1063 to @1061 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+    },
+    {
+      "from": "@1069",
       "to": "@946",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name; paired to its pin by the relocation sites that reference it"
+      "evidence": "compiler temp; mwcc's per-TU @NNN uniquifier also counts this TU's named locals, so it emits the temp under this name; paired to its pin by the relocation sites that reference it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x198, preserving the configured retail destination Re-keyed from @1023 to @1022 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1022 to @1021 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1023 to @969 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @969 to @975 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @975 to @967 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @967 to @1033 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1033 to @1037 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1037 to @1024 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1024 to @1022 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1022 to @1017 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1017 to @1054 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1054 to @1066 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1066 to @1071 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1071 to @1069 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1072 to @1070 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1070 to @1068 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1068 to @1070 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1070 to @1074 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1074 to @1071 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1071 to @1069 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+    },
+    {
+      "from": "@1053",
+      "to": "@954",
+      "evidence": "compiler temp; including Particle__System.h shifts the per-TU uniquifier, so mwcc emits it under this name now; licensed under the existing pin; removing the unused SystemHold declaration shifts this local number; baseline and candidate .rela.init both target it at +0x17c, preserving the configured retail destination Re-keyed from @1007 to @1006 (#4570): retiring the local twelve-word M12 record shifts this local number. Re-keyed from @1006 to @1005 when KillByInvincibleChar lifts a Vector3 copy of mPos instead of a volatile int[3]; the dropped staging locals free one compiler number. Re-keyed +2 when the cliff, Yoshi-spit and mega-char particle code read the angle table through nitro/fx/fx_trig.h (#821). Re-keyed from @1007 to @953 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @953 to @959 when its int[3]/VecFx32 scratch locals that were cast to Vector3* became real Vector3 locals (measured from the compiled object: same section, size and order). Re-keyed from @959 to @951 when d_enemy_base dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @951 to @1017 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @1017 to @1021 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @1021 to @1008 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1008 to @1006 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1006 to @1001 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1001 to @1038 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1038 to @1050 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1050 to @1055 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1055 to @1053 when func_ov002_020ae968, 020ae8b8 and 020ae5c8 became dEnemyBase_c members and the named-parameter forward declaration of 020ae5c8 left the TU (measured from the compiled object). Re-keyed from @1056 to @1054 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1054 to @1052 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1052 to @1054 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1054 to @1058 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1058 to @1055 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1055 to @1053 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
     }
   ],
   "notes": [
@@ -483,9 +481,10 @@
     "Genuine lifecycle source form: dEnemyBase_c declares ~dEnemyBase_c as its first non-inline virtual and this TU defines it, so this TU owns the class's key function and the compiler emits the whole chain's vtable and typeinfo as vague-linkage passengers. One `~dEnemyBase_c()` definition emits D2, D0 and D1 -- ordinals 27, 28 and 29 -- in the cartridge's own order.",
     "_ZN12dEnemyBase_cC2Ev (ordinal 30) is written as a real constructor body, which is the form its legacy shard recovered and byte-matched. dEnemyBase_c.h DECLARES dEnemyBase_c() without defining it, so the base construction stays an out-of-line `bl` instead of being synthesised and inlined into the subclasses. One definition emits C1 and C2; the ROM keeps only C2, and the C1 this TU emits is licensed below as compiler-only output.",
     "Members are spelled over the real classes wherever the cartridge bytes allow it, and each claim below was measured, not assumed: ordinal 6 (_ZN12dEnemyBase_c15IsGoingOffCliffER10dBgCh_Actrisbbi) is a real dEnemyBase_c::IsGoingOffCliff method taking its two by-value Fix12i parameters as themselves over real dBgCh_Lin/dBgPi locals; ordinals 2 and 4 use types.h's Vector3 rather than a POD shadow of it; and ordinal 26 uses the real 0x14-byte SurfaceInfo from include/SurfaceInfo.h. All 31 functions still reproduce byte-for-byte with objisolate and reloc-destination checks clean.",
-    "The file-scope PMF tables data_ov002_0210db80 and data_ov002_0210dbc0 are defined in this TU as non-const arrays, so mwcc emits __sinit_dEnemyBase_c.cpp, the ctor word, and the sixteen anonymous pointer-to-member descriptors. The thirteen PMF targets became real member definitions: eight on the TU-local dispatch receiver struct Aea30C (the type the first table's PMF representation was already formed on, kept so the (c->*pmf) call codegen is unchanged) and five on dEnemyBase_c for the UpdateDeath table. The handwritten src/__sinit_ov002_02100938.c is retired.",
+    "The file-scope PMF tables data_ov002_0210db80 and sEnemyDeathFuncs are defined in this TU as non-const arrays, so mwcc emits __sinit_d_enemy_base.cpp, the ctor word, and the sixteen anonymous pointer-to-member descriptors. The thirteen PMF targets, and KillByAttack that dispatches the first table, are dEnemyBase_c members declared in dEnemyBase_c.h. They were first defined on two TU-local derived receivers, Aea30C and EnemyDeathC; moving them onto dEnemyBase_c is byte-identical, PMF calls and __sinit included. The handwritten src/__sinit_ov002_02100938.c is retired.",
     "Local scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to this machine's stock control (EU ASMP dump; the divergent bytes are NDS container/packaging fields outside every module range). The recorded rom.sha256 is the fleet SHA every other intact entry shares. Module set (f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b), symbol inventory, and the five owned ranges matched.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, 106/106 modules, symbol inventory and the five owned ranges all equal the canonical records)."
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, 106/106 modules, symbol inventory and the five owned ranges all equal the canonical records).",
+    "Collision property member calls replace local helper declarations. Reconciled 16 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (63 sections, 214 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "compiler_only_output": [
     {
@@ -568,10 +567,10 @@
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/ov002-dEnemyBase_c/dEnemyBase_c.o (gitignored)",
+    "object": "build/tu/ov002-dEnemyBase_c/d_enemy_base.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
-    "functions_matched": 32,
-    "functions_declared": 32,
+    "functions_matched": 31,
+    "functions_declared": 31,
     "compilerOnlyOutput": {
       "requested": [
         "_ZN12dEnemyBase_cC1Ev",
@@ -596,9 +595,9 @@
         48,
         51,
         52,
-        61,
-        113,
-        114
+        57,
+        111,
+        112
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -621,7 +620,8 @@
         "_ZTS7fBase_c",
         "_ZTS8dActor_c",
         "_ZTV12dEnemyBase_c"
-      ]
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -640,11 +640,11 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
-        "start": "0x020ad660",
+        "start": "0x020ad838",
         "end": "0x020aedbc",
         "differingBytes": 0,
         "firstDiff": null
@@ -652,7 +652,7 @@
       "tuRanges": [
         {
           "section": ".text",
-          "start": "0x020ad660",
+          "start": "0x020ad838",
           "end": "0x020aedbc",
           "differingBytes": 0,
           "firstDiff": null
@@ -683,11 +683,18 @@
           "start": "0x0210db80",
           "end": "0x0210dc00",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x020ff014",
+          "end": "0x020ff028",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 52
+          "LICENSED": 51
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -698,19 +705,19 @@
           {
             "section": ".init",
             "original": [
-              119
+              117
             ],
             "desired": [
-              119
+              117
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              117
+              115
             ],
             "desired": [
-              117
+              115
             ]
           },
           {
@@ -848,28 +855,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -881,7 +868,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_dEnemyBase_c.cpp",
+      "symbol": "__sinit_d_enemy_base.cpp",
       "address": "0x02100938",
       "size": "0x1a4",
       "binding": "STB_GLOBAL",
@@ -890,7 +877,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_dEnemyBase_c.cpp",
+      "symbol": ".p__sinit_d_enemy_base.cpp",
       "address": "0x021080d4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -899,13 +886,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_dEnemyBase_c.cpp",
+      "symbol": "__sinit_d_enemy_base.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_dEnemyBase_c.cpp",
+      "symbol": ".p__sinit_d_enemy_base.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -977,7 +964,7 @@
       "evidence": "compiler-local PMF descriptor is a configured initializer relocation destination at 0x02108190"
     },
     {
-      "symbol": "@984",
+      "symbol": "@262",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF descriptor is a configured initializer relocation destination at 0x02108198"
@@ -1001,7 +988,7 @@
       "evidence": "compiler-local PMF descriptor is a configured initializer relocation destination at 0x021081b0"
     },
     {
-      "symbol": "@962",
+      "symbol": "@266",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF descriptor is a configured initializer relocation destination at 0x021081b8"
@@ -1013,7 +1000,7 @@
       "source": "0x02100a94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "@962",
+      "symbol": "@266",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x021081b8"
@@ -1033,7 +1020,7 @@
       "source": "0x02100a9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210db80",
+      "symbol": "sEnemyDeathStartFuncs",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210db80"
@@ -1173,7 +1160,7 @@
       "source": "0x02100ad4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dbc0",
+      "symbol": "sEnemyDeathFuncs",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dbc0"
@@ -1183,7 +1170,7 @@
       "source": "0x02100ad8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "@984",
+      "symbol": "@262",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02108198"
@@ -1193,7 +1180,7 @@
       "source": "0x021080d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_dEnemyBase_c.cpp",
+      "symbol": "__sinit_d_enemy_base.cpp",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02100938"
@@ -1203,7 +1190,7 @@
       "source": "0x02108140",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae73c"
@@ -1213,7 +1200,7 @@
       "source": "0x02108148",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae608ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c20UpdateKnockbackDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae608"
@@ -1223,7 +1210,7 @@
       "source": "0x02108150",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae954EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c15StartPunchDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae954"
@@ -1233,7 +1220,7 @@
       "source": "0x02108158",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae844EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c14StartDiveDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae844"
@@ -1243,7 +1230,7 @@
       "source": "0x02108160",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae87c"
@@ -1253,7 +1240,7 @@
       "source": "0x02108168",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae890EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c14StartKickDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae890"
@@ -1263,7 +1250,7 @@
       "source": "0x02108170",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae80cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19StartExplosionDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae80c"
@@ -1273,7 +1260,7 @@
       "source": "0x02108178",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020aea24ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020aea24ER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020aea24"
@@ -1283,7 +1270,7 @@
       "source": "0x02108180",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae454ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae454ER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae454"
@@ -1293,7 +1280,7 @@
       "source": "0x02108188",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae608ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c20UpdateKnockbackDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae608"
@@ -1303,7 +1290,7 @@
       "source": "0x02108190",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae608ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c20UpdateKnockbackDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae608"
@@ -1313,7 +1300,7 @@
       "source": "0x02108198",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae4ccER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae4ccER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae4cc"
@@ -1323,7 +1310,7 @@
       "source": "0x021081a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020aea2cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c19func_ov002_020aea2cEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020aea2c"
@@ -1333,7 +1320,7 @@
       "source": "0x021081a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae608ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c20UpdateKnockbackDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae608"
@@ -1343,7 +1330,7 @@
       "source": "0x021081b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11EnemyDeathC19func_ov002_020ae64cER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c16UpdateStompDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae64c"
@@ -1353,10 +1340,22 @@
       "source": "0x021081b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN6Aea30C19func_ov002_020ae9f8EP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c15StartStompDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae9f8"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov002_020ff014",
+      "address": "0x020ff014",
+      "size": "0x8"
+    },
+    {
+      "symbol": "sPlayerKnockbackStrength",
+      "address": "0x020ff01c",
+      "size": "0xc"
     }
   ]
 }

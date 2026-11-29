@@ -1,241 +1,387 @@
 {
   "id": "arm9/ActorBase",
   "module": "arm9",
-  "source": "src/actors/ActorBase.cpp",
-  "promoted_source": "src/actors/ActorBase.cpp",
+  "source": "src/runtime/actor/ActorBase.cpp",
+  "promoted_source": "src/runtime/actor/ActorBase.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports the arm9 `main` module as UNDER-SEGMENTED: one unit 0x20049f0..0x20707a4 with 2984 functions and 73 class labels, because the module's class address-spans interleave and cluster() unions them all. There is no tu_map boundary here and no `tubuild.py create` candidate id; every line below is hand-derived and independently checkable.",
-    "THE CLASS'S FULL CONTIGUOUS RUN IS 0x020433b8..0x020440e8, 30 functions, and it tiles that span exactly with no hole and no overlap (recomputed from config/arm9/symbols.txt). The lower bound is func_020433b8 at 0x020433b8; the byte before it, 0x020433b7, is the last byte of func_0204335c, the expected stop. The upper bound is 0x020440e8, which is the first byte of _ZN11fLiNdBaPr_cD1Ev, another class's leftover. So the run is bracketed by stops on both sides.",
-    "no foreign symbol inside the run: config/arm9/symbols.txt lists exactly 30 function symbols in [0x020433b8,0x020440e8) -- 23 with the _ZN7fBase_c prefix plus func_02043810, func_02043880, func_020433b8, func_02043f4c, func_02043f98, func_02043fdc and func_0204405c -- and nothing else. Both func_02043810 and func_02043880 are ENCLOSED by named members (func_02043810 sits between Virtual34 and MarkForDestruction, func_02043880 between MarkForDestruction and OnPendingDestroy), so no cut can exclude either without splitting the class's own run. Both also read the ActorBase layout directly: func_02043810 follows sceneNode (+0x14) to the owner back-pointer the constructor writes at its +0x10, and func_02043880 touches aliveState (0x0e), shouldBeKilled (0x0f), the flag byte (0x13) and both ProcessingListNodes (0x28, 0x38).",
+    "THE TU'S CONTIGUOUS RUN IS 0x02042fe4..0x020440e8, 41 functions, tiling that span exactly with no hole and no overlap (recomputed from config/arm9/symbols.txt). The class's named run starts at func_020433b8 (0x020433b8). The eleven functions below it were folded in 2026-10-28 (next line). The lower bound is func_02042fe4. Below it, func_02042f68 (0x02042f68..0x02042fe4) copies an eight-byte name after a func_0203da3c mode check and touches no fBase_c state; SaveData::SaveDataToCart ends at 0x02042f68. The upper bound is 0x020440e8, which is the first byte of _ZN11fLiNdBaPr_cD1Ev, another class.",
+    "no foreign code inside the run: config/arm9/symbols.txt lists exactly 41 function symbols in [0x02042fe4,0x020440e8) -- 35 with the _ZN7fBase_c prefix plus six func_ names (23 and eighteen before eight address-named helpers became fBase_c members, 31 and ten before setTmpCtData, fBase_make, createChild and createRoot did). The eleven below func_020433b8 are fBase_c's creation and processing glue, tied to this TU by data and calls. func_02043180 stores the four globals data_020a4b60/b54/b48/b64 that fBase_c::fBase_c reads as param1, actorID, mGroupType and the parent scene node. func_02043098, the create entry, stages them, calls the profile factory through data_020a4bb8 (the table fBase_c::fBase_c reads priorities from) and then func_020433b8. func_02042fe4 and func_02042ffc create at the root and under a parent's manager.sceneNode; ActorDerived.cpp calls both. func_0204302c and func_02043060 run the scene's create hooks. func_020431c4 walks manager.sceneNode's subtree for an uncreated child, which d_scene.cpp polls. func_0204322c, func_02043288, func_020432e4 and func_0204335c each run the nonvirtual fBase_c::Process (0x02043c88, in this TU) with a triple of fBase_c member-function pointers, and func_020433b8 calls func_0204335c. That is the layout of NSMBW's f_base.cpp: fBase_make, createChild/createRoot, commonPack and its four create/execute/delete/draw wrappers, and checkChildProcessCreateState. Both func_02043810 and func_02043880 are ENCLOSED by named members.",
     "the run is the class's WHOLE run, bar one nested-class outlier: grep of every config/**/symbols.txt in the image finds 25 _ZN7fBase_c* function symbols, 23 of them here and 2 elsewhere -- _ZN7fBase_c9SceneNode5ResetEv (0x0203b4ac) and _ZN7fBase_c9SceneNodeC1Ev (0x0203b4c4). Those two are the NESTED class ActorBase::SceneNode, not ActorBase, they are 0x8000 bytes away, and they sit immediately below _ZN4cstd5atan2E5Fix12IiES1_ inside the 0x0203b2xx-0x0203b4xx stretch that holds the very list primitives this run calls (func_0203b20c, func_0203b244, func_0203b27c, func_0203b3c0). They are a different TU and are deliberately NOT claimed here; see notes.",
     "DESTRUCTOR-VARIANT ORDER CORROBORATES THE SOURCE FORM. mwcc emits an out-of-line destructor definition as the fixed group D2,D0,D1 (notes/tu-reconstruction-pilot-report.md sec 3). This class has exactly that in the ROM -- 0x02043d48 D2, 0x02043d78 D0, 0x02043dbc D1, contiguous -- so the three were emitted together from one object, which is only possible if they shared a TU. Contrast ActorDerived, whose destructor is defined INLINE in the header: its vague-linkage copies come out D1-then-D0 with no D2 (0x02013e80, 0x02013ea4). Two classes, two source forms, both readable straight off the cartridge.",
-    "KEY-FUNCTION CONSISTENCY, and it is a NEGATIVE that had to hold: ActorBase's first declared virtual is InitResources (slot 0), so any TU defining it as a real method emits _ZTV7fBase_c and collides with the gap object's copy of the ROM vtable. This TU keeps it an extern \"C\" free function, and the compiled object emits NO .data section at all -- no _ZTV, no _ZTI, no _ZTS. That is the check that the 23 other members can be real C++ methods in one TU without the vtable following them.",
-    "VPTR ADDEND, from the cartridge: the literal pools of all three destructor variants hold exactly 0x02099edc (0x02043d74 -> 0x02099edc, 0x02043db4 -> 0x02099edc, 0x02043de8 -> 0x02099edc), which is config's `_ZTV7fBase_c`, i.e. the SLOT ARRAY. A real C++ ~ActorBase() would store mwcc's own _ZTV7fBase_c + 8 (that symbol names the vtable OBJECT, two words of Itanium preamble earlier) and, with the vtable external because of the line above, would land eight bytes high. This is why the three variants are spelled as extern \"C\" free functions here and not as one method.",
+    "Native InitResources is the key function. Its exact emitted RTTI, type name and complete vtable are verified and externalized through three standard deadstrip-data policies to existing canonical ROM storage; no new owned data or enrollment.",
+    "VPTR ADDEND. Native destructor and constructor raw references point eight bytes into complete emitted vtable storage. The ordinary compiler-only preparation externalizes the verified metadata and rebiases these references to the configured slot-array address 0x02099edc. All 30 retained function bodies and all 98 retained relocation records equal the native-destructor control. Raw and prepared ELF containers differ because key-function metadata and symbol entries are emitted; container identity is not claimed.",
     "static-initialiser attribution: NO HELP, stated rather than skipped. build/tu_map.json gives main 23 sinits / 23 .ctor entries with sinit_vs_tu 'ok' but corroborated=false, and nothing in this run touches dynamically-initialised static storage -- the object emits no .init and no .bss. This boundary rests on the contiguity, enclosure and destructor-group lines above, not on sinit counting."
   ],
   "sections": [
     {
       "name": ".text",
-      "start": "0x020433b8",
+      "start": "0x02042fe4",
       "end": "0x020440e8"
+    },
+    {
+      "name": ".bss",
+      "start": "0x020a4b48",
+      "end": "0x020a4b6c"
     }
   ],
   "functions": [
     {
-      "symbol": "func_020433b8",
-      "address": "0x020433b8",
-      "size": "0x0000008c",
-      "legacy_source": "src/unnamed/arm9/0204/func_020433b8.c",
+      "symbol": "_ZN7fBase_c10createRootEiji",
+      "address": "0x02042fe4",
+      "size": "0x00000018",
+      "legacy_source": "src/unnamed/arm9/0204/func_02042fe4.c",
       "ordinal": 0
     },
     {
-      "symbol": "_ZN7fBase_cnwEj",
+      "symbol": "_ZN7fBase_c11createChildEjPS_ji",
+      "address": "0x02042ffc",
+      "size": "0x00000030",
+      "legacy_source": "src/unnamed/arm9/0204/func_02042ffc.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "_Z13func_0204302ci",
+      "address": "0x0204302c",
+      "size": "0x00000034",
+      "legacy_source": "src/unnamed/arm9/0204/func_0204302c.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "_Z13func_02043060i",
+      "address": "0x02043060",
+      "size": "0x00000038",
+      "legacy_source": "src/unnamed/arm9/0204/func_02043060.c",
+      "ordinal": 3
+    },
+    {
+      "symbol": "_ZN7fBase_c10fBase_makeEiPvji",
+      "address": "0x02043098",
+      "size": "0x000000e8",
+      "legacy_source": "src/unnamed/arm9/0204/func_02043098.c",
+      "ordinal": 4
+    },
+    {
+      "symbol": "_ZN7fBase_c12setTmpCtDataEiPvji",
+      "address": "0x02043180",
+      "size": "0x00000044",
+      "legacy_source": "src/unnamed/arm9/0204/func_02043180.c",
+      "ordinal": 5
+    },
+    {
+      "symbol": "_ZN7fBase_c28checkChildProcessCreateStateEv",
+      "address": "0x020431c4",
+      "size": "0x00000068",
+      "legacy_source": "src/unnamed/arm9/0204/func_020431c4.c",
+      "ordinal": 6
+    },
+    {
+      "symbol": "_ZN7fBase_c8drawPackEv",
+      "address": "0x0204322c",
+      "size": "0x0000005c",
+      "legacy_source": "src/unnamed/arm9/0204/func_0204322c.cpp",
+      "ordinal": 7
+    },
+    {
+      "symbol": "_ZN7fBase_c11executePackEv",
+      "address": "0x02043288",
+      "size": "0x0000005c",
+      "legacy_source": "src/unnamed/arm9/0204/func_02043288.cpp",
+      "ordinal": 8
+    },
+    {
+      "symbol": "_ZN7fBase_c10deletePackEv",
+      "address": "0x020432e4",
+      "size": "0x00000078",
+      "legacy_source": "src/unnamed/arm9/0204/func_020432e4.cpp",
+      "ordinal": 9
+    },
+    {
+      "symbol": "_ZN7fBase_c10createPackEv",
+      "address": "0x0204335c",
+      "size": "0x0000005c",
+      "legacy_source": "src/unnamed/arm9/0204/func_0204335c.cpp",
+      "ordinal": 10
+    },
+    {
+      "symbol": "_ZN7fBase_c9runCreateEv",
+      "address": "0x020433b8",
+      "size": "0x0000008c",
+      "legacy_source": "src/unnamed/arm9/0204/func_020433b8.c",
+      "ordinal": 11
+    },
+    {
+      "symbol": "_ZN7fBase_cnwEm",
       "address": "0x02043444",
       "size": "0x00000050",
       "legacy_source": "src/_ZN7fBase_cnwEj.cpp",
-      "ordinal": 1
+      "ordinal": 12
     },
     {
       "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
       "address": "0x02043494",
       "size": "0x00000008",
       "legacy_source": "src/_ZN7fBase_c13OnHeapCreatedEv.cpp",
-      "ordinal": 2
+      "ordinal": 13
     },
     {
       "symbol": "_ZN7fBase_c9Virtual38Ejj",
       "address": "0x0204349c",
       "size": "0x000000e0",
       "legacy_source": "src/_ZN7fBase_c9Virtual38Ejj.cpp",
-      "ordinal": 3
+      "ordinal": 14
     },
     {
       "symbol": "_ZN7fBase_c9Virtual34Ejj",
       "address": "0x0204357c",
       "size": "0x00000294",
       "legacy_source": "src/_ZN7fBase_c9Virtual34Ejj.cpp",
-      "ordinal": 4
+      "ordinal": 15
     },
     {
-      "symbol": "func_02043810",
+      "symbol": "_ZN7fBase_c16getConnectParentEv",
       "address": "0x02043810",
       "size": "0x00000014",
       "legacy_source": "src/func_02043810.c",
-      "ordinal": 5
+      "ordinal": 16
     },
     {
       "symbol": "_ZN7fBase_c18MarkForDestructionEv",
       "address": "0x02043824",
       "size": "0x0000005c",
       "legacy_source": "src/_ZN7fBase_c18MarkForDestructionEv.cpp",
-      "ordinal": 6
+      "ordinal": 17
     },
     {
-      "symbol": "func_02043880",
+      "symbol": "_ZN7fBase_c11connectProcEv",
       "address": "0x02043880",
       "size": "0x00000240",
       "legacy_source": "src/func_02043880.c",
-      "ordinal": 7
+      "ordinal": 18
     },
     {
       "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
       "address": "0x02043ac0",
       "size": "0x00000004",
       "legacy_source": "src/_ZN7fBase_c16OnPendingDestroyEv.cpp",
-      "ordinal": 8
+      "ordinal": 19
     },
     {
       "symbol": "_ZN7fBase_c11AfterRenderEj",
       "address": "0x02043ac4",
       "size": "0x00000004",
       "legacy_source": "src/_ZN7fBase_c11AfterRenderEj.cpp",
-      "ordinal": 9
+      "ordinal": 20
     },
     {
       "symbol": "_ZN7fBase_c12BeforeRenderEv",
       "address": "0x02043ac8",
       "size": "0x00000028",
       "legacy_source": "src/_ZN7fBase_c12BeforeRenderEv.cpp",
-      "ordinal": 10
+      "ordinal": 21
     },
     {
       "symbol": "_ZN7fBase_c6RenderEv",
       "address": "0x02043af0",
       "size": "0x00000008",
       "legacy_source": "src/_ZN7fBase_c6RenderEv.cpp",
-      "ordinal": 11
+      "ordinal": 22
     },
     {
       "symbol": "_ZN7fBase_c13AfterBehaviorEj",
       "address": "0x02043af8",
       "size": "0x00000004",
       "legacy_source": "src/_ZN7fBase_c13AfterBehaviorEj.cpp",
-      "ordinal": 12
+      "ordinal": 23
     },
     {
       "symbol": "_ZN7fBase_c14BeforeBehaviorEv",
       "address": "0x02043afc",
       "size": "0x00000028",
       "legacy_source": "src/_ZN7fBase_c14BeforeBehaviorEv.cpp",
-      "ordinal": 13
+      "ordinal": 24
     },
     {
       "symbol": "_ZN7fBase_c8BehaviorEv",
       "address": "0x02043b24",
       "size": "0x00000008",
       "legacy_source": "src/_ZN7fBase_c8BehaviorEv.cpp",
-      "ordinal": 14
+      "ordinal": 25
     },
     {
       "symbol": "_ZN7fBase_c21AfterCleanupResourcesEj",
       "address": "0x02043b2c",
       "size": "0x00000080",
       "legacy_source": "src/_ZN7fBase_c21AfterCleanupResourcesEj.cpp",
-      "ordinal": 15
+      "ordinal": 26
     },
     {
       "symbol": "_ZN7fBase_c22BeforeCleanupResourcesEv",
       "address": "0x02043bac",
       "size": "0x00000044",
       "legacy_source": "src/_ZN7fBase_c22BeforeCleanupResourcesEv.cpp",
-      "ordinal": 16
+      "ordinal": 27
     },
     {
       "symbol": "_ZN7fBase_c16CleanupResourcesEv",
       "address": "0x02043bf0",
       "size": "0x00000008",
       "legacy_source": "src/_ZN7fBase_c16CleanupResourcesEv.cpp",
-      "ordinal": 17
+      "ordinal": 28
     },
     {
       "symbol": "_ZN7fBase_c18AfterInitResourcesEj",
       "address": "0x02043bf8",
       "size": "0x00000080",
       "legacy_source": "src/_ZN7fBase_c18AfterInitResourcesEj.cpp",
-      "ordinal": 18
+      "ordinal": 29
     },
     {
       "symbol": "_ZN7fBase_c19BeforeInitResourcesEv",
       "address": "0x02043c78",
       "size": "0x00000008",
       "legacy_source": "src/_ZN7fBase_c19BeforeInitResourcesEv.cpp",
-      "ordinal": 19
+      "ordinal": 30
     },
     {
       "symbol": "_ZN7fBase_c13InitResourcesEv",
       "address": "0x02043c80",
       "size": "0x00000008",
       "legacy_source": "src/_ZN7fBase_c13InitResourcesEv.cpp",
-      "ordinal": 20
+      "ordinal": 31
     },
     {
       "symbol": "_ZN7fBase_c7ProcessEMS_FivEMS_FbvEMS_FvjE",
       "address": "0x02043c88",
       "size": "0x000000c0",
       "legacy_source": "src/_ZN7fBase_c7ProcessEMS_FivEMS_FbvEMS_FvjE.cpp",
-      "ordinal": 21
+      "ordinal": 32
     },
     {
       "symbol": "_ZN7fBase_cD2Ev",
       "address": "0x02043d48",
       "size": "0x00000030",
       "legacy_source": "src/_ZN7fBase_cD2Ev.cpp",
-      "ordinal": 22
+      "ordinal": 33
     },
     {
       "symbol": "_ZN7fBase_cD0Ev",
       "address": "0x02043d78",
       "size": "0x00000044",
       "legacy_source": "src/_ZN7fBase_cD0Ev.cpp",
-      "ordinal": 23
+      "ordinal": 34
     },
     {
       "symbol": "_ZN7fBase_cD1Ev",
       "address": "0x02043dbc",
       "size": "0x00000030",
       "legacy_source": "src/_ZN7fBase_cD1Ev.cpp",
-      "ordinal": 24
+      "ordinal": 35
     },
     {
       "symbol": "_ZN7fBase_cC2Ev",
       "address": "0x02043dec",
       "size": "0x00000160",
       "legacy_source": "src/_ZN7fBase_cC2Ev.cpp",
-      "ordinal": 25
+      "ordinal": 36
     },
     {
-      "symbol": "func_02043f4c",
+      "symbol": "_ZN9ActorList13func_02043f4cEjP9fLiNdBa_c",
       "address": "0x02043f4c",
       "size": "0x0000004c",
       "legacy_source": "src/unnamed/arm9/0204/func_02043f4c.c",
-      "ordinal": 26
+      "ordinal": 37
     },
     {
-      "symbol": "func_02043f98",
+      "symbol": "_ZN9ActorList13func_02043f98Ej",
       "address": "0x02043f98",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/arm9/0204/func_02043f98.c",
-      "ordinal": 27
+      "ordinal": 38
     },
     {
-      "symbol": "func_02043fdc",
+      "symbol": "_ZN14Absorb02043fdc21ProcessListDescriptor13func_02043fdcEv",
       "address": "0x02043fdc",
       "size": "0x00000080",
       "legacy_source": "src/unnamed/arm9/0204/func_02043fdc.cpp",
-      "ordinal": 28
+      "ordinal": 39
     },
     {
-      "symbol": "func_0204405c",
+      "symbol": "_ZN14Absorb0204405c1L13func_0204405cEPv",
       "address": "0x0204405c",
       "size": "0x0000008c",
       "legacy_source": "src/func_0204405c.c",
-      "ordinal": 29
+      "ordinal": 40
     }
   ],
   "data": [],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "_ZN7fBase_c16m_tmpCtGroupTypeE",
+      "address": "0x020a4b48",
+      "size": "0x1",
+      "binding": "STB_GLOBAL",
+      "evidence": "fBase_c's temp-ctor group-type static; stashed before classInit and reloaded in the ctor"
+    },
+    {
+      "symbol": "gBaseCreationState",
+      "address": "0x020a4b4c",
+      "size": "0x1",
+      "binding": "STB_GLOBAL",
+      "evidence": "the create entry's progress; steps 2..5 through fBase_make"
+    },
+    {
+      "symbol": "gCurrentSpawnID",
+      "address": "0x020a4b50",
+      "size": "0x2",
+      "binding": "STB_GLOBAL",
+      "evidence": "the profile id being created (0xffff when idle)"
+    },
+    {
+      "symbol": "_ZN7fBase_c15m_tmpCtProfNameE",
+      "address": "0x020a4b54",
+      "size": "0x2",
+      "binding": "STB_GLOBAL",
+      "evidence": "fBase_c's temp-ctor profile-name static"
+    },
+    {
+      "symbol": "data_020a4b58",
+      "address": "0x020a4b58",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "scene-installed create hook, int(*)(int actorID)"
+    },
+    {
+      "symbol": "data_020a4b5c",
+      "address": "0x020a4b5c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "scene-installed create hook, void(*)(int actorID)"
+    },
+    {
+      "symbol": "_ZN7fBase_c12m_tmpCtParamE",
+      "address": "0x020a4b60",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "fBase_c's temp-ctor param1 static"
+    },
+    {
+      "symbol": "_ZN7fBase_c20m_tmpCtConnectParentE",
+      "address": "0x020a4b64",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "fBase_c's temp-ctor connect-parent static"
+    },
+    {
+      "symbol": "data_020a4b68",
+      "address": "0x020a4b68",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "the executing process node (fLiNdBaPr_c*); fListNode's destructors and ShowCrashScreen read it"
+    }
+  ],
   "compiler_only_output": [
     {
       "symbol": "_ZN7fBase_cC1Ev",
@@ -246,16 +392,39 @@
       "symbol": "_ZN7fBase_c7ManagerD1Ev",
       "disposition": "deadstrip",
       "reason": "mwccarm emits the inline Manager cleanup helper while lowering fBase_c's constructor; it has no configured ROM home and no surviving reference"
+    },
+    {
+      "symbol": "_ZTI7fBase_c",
+      "disposition": "deadstrip-data",
+      "reason": "Native InitResources key-function emission: complete emitted metadata including vtable preamble and canonical references matches retail. Verify before externalizing to unchanged ROM storage outside this TU owned text.",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02086d70"
+    },
+    {
+      "symbol": "_ZTS7fBase_c",
+      "disposition": "deadstrip-data",
+      "reason": "Native InitResources key-function emission: complete emitted metadata including vtable preamble and canonical references matches retail. Verify before externalizing to unchanged ROM storage outside this TU owned text.",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02086e60"
+    },
+    {
+      "symbol": "_ZTV7fBase_c",
+      "disposition": "deadstrip-data",
+      "reason": "Native InitResources key-function emission: complete emitted metadata including vtable preamble and canonical references matches retail. Verify before externalizing to unchanged ROM storage outside this TU owned text.",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02099edc"
     }
   ],
   "notes": [
     "Hand-assembled, not generated by `tubuild.py create`: tu_map cannot segment arm9/main (see boundary_evidence line 1), so there was no candidate id to create from. The manifest entry was still built through tubuild.build_manifest_entry so the schema is the tool's own; boundary_confidence and boundary_evidence were then replaced with hand-derived values.",
-    "LICENSED SPAN IS 0x020433b8..0x020440e8, all 30 functions in the class's contiguous run. _ZN7fBase_cC2Ev (0x02043dec, size 0x160) is now a real fBase_c constructor: mwccarm owns the vptr, SceneNode call, Manager subobject initialization, C1/C2 variants, and paired process-priority writes. Direct match and linkcheck both pass with blind: 0.",
-    "include/ActorBase.h's banner used to describe the class as 0x02043494..0x02043e04. Both ends were wrong and have been corrected to 0x02043444..0x02043f4c: the old start excluded _ZN7fBase_cnwEj (0x02043444, 0x50, the class's own operator new), and the old end, 0x02043e04, is not a function boundary at all -- it falls 0x18 bytes inside _ZN7fBase_cC2Ev (0x02043dec..0x02043f4c), cutting the constructor in half.",
+    "LICENSED SPAN IS 0x02042fe4..0x020440e8, 41 functions: the class's named run plus the eleven creation and Process functions below it. _ZN7fBase_cC2Ev (0x02043dec, size 0x160) is now a real fBase_c constructor: mwccarm owns the vptr, SceneNode call, Manager subobject initialization, C1/C2 variants, and paired process-priority writes. Direct match and linkcheck both pass with blind: 0.",
+    "include/ActorBase.h's banner used to describe the class as 0x02043494..0x02043e04. Both ends were wrong and have been corrected to 0x02043444..0x02043f4c: the old start excluded _ZN7fBase_cnwEm (0x02043444, 0x50, the class's own operator new), and the old end, 0x02043e04, is not a function boundary at all -- it falls 0x18 bytes inside _ZN7fBase_cC2Ev (0x02043dec..0x02043f4c), cutting the constructor in half.",
     "_ZN7fBase_c9SceneNode5ResetEv (0x0203b4ac) and _ZN7fBase_c9SceneNodeC1Ev (0x0203b4c4) are the nested class ActorBase::SceneNode and are a SEPARATE TU, 0x8000 bytes away in the list-primitive stretch this run calls into. Not claimed by this entry. They are contiguous with each other (0x0203b4ac..0x0203b4dc, 0x30 total) and bracketed by func_0203b438 below and _ZN4cstd5atan2E5Fix12IiES1_ above, so they are a defensible 2-function run of their own -- but a 2-function TU whose neighbours are an unnamed function and a cstd math routine is a weaker boundary claim than this one, and merging them into ActorBase's TU would require the linker to have placed one TU's text in two places 0x8000 apart, which it does not do.",
     "include/decl_common.h is deliberately NOT included. It declares func_0203b27c as (int, int) and data_020a4b6c as `int` where this class's own sources pass two pointers and take the address of a list head; from one TU those are two incompatible extern \"C\" declarations of one name, which mwcc rejects as 'illegal function overloading'. The few lines it supplied are restated in the file's own reconciled extern \"C\" block, keeping the most complete observation of each.",
-    "All 30 functions, including _ZN7fBase_c21AfterCleanupResourcesEj, are production-enrolled by the complete .text range 0x020433b8..0x020440e8 in config/arm9/delinks.txt. The retired per-function enrollment no longer describes this build.",
-    "Process is a real nonvirtual fBase_c method using the configured int/bool/u32 member-function callback signature. The complete emitted object is unchanged from the prior bridge. Three guard families still declare int returns and their four raw-PMF callers remain unchanged; reconciling those interfaces is tracked by issue #3012. No original bool contract or completed caller migration is claimed."
+    "All 41 functions, including _ZN7fBase_c21AfterCleanupResourcesEj, are production-enrolled by the complete .text range 0x02042fe4..0x020440e8 in config/arm9/delinks.txt. The retired per-function enrollment no longer describes this build.",
+    "Process is a real nonvirtual fBase_c method using the configured int/bool/u32 member-function callback signature. The complete emitted object is unchanged from the prior bridge. Three guard families still declare int returns and their four raw-PMF callers remain unchanged; reconciling those interfaces is tracked by issue #3012. No original bool contract or completed caller migration is claimed.",
+    "Folded 2026-10-28: func_02042fe4..func_0204335c (0x02042fe4..0x020433b8, eleven functions) from their one-function sources under src/unnamed/arm9/0204/. They keep their linker names under C linkage; ActorDerived.cpp and d_scene.cpp call them by those names. The bodies use fBase_c's real manager.sceneNode and the existing global spellings; the local fBaseActorInfo's first word is now classInit, as include/SpawnInfo.h names it. The member-pointer triples and hook pointers stay ROM-owned and are reached by extern.",
+    "LOCAL WORKER NOTE: this machine builds the EU-dump control ROM ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to its strict stock control; verification.linkcheck.rom.sha256 is normalized to the fleet-canonical hash per #3691."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -263,8 +432,8 @@
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
     "object": "build/tu/arm9-ActorBase/ActorBase.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
-    "functions_matched": 30,
-    "functions_declared": 30,
+    "functions_matched": 41,
+    "functions_declared": 41,
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
@@ -282,17 +451,31 @@
         "_ZN7fBase_cC1Ev"
       ],
       "droppedSections": [
-        41,
-        42,
-        43,
-        44
+        5,
+        6,
+        7,
+        8,
+        9,
+        68,
+        69,
+        70,
+        71
       ],
-      "data": [],
-      "dataExternalized": []
+      "data": [
+        "_ZTI7fBase_c",
+        "_ZTS7fBase_c",
+        "_ZTV7fBase_c"
+      ],
+      "dataExternalized": [
+        "_ZTI7fBase_c",
+        "_ZTS7fBase_c",
+        "_ZTV7fBase_c"
+      ],
+      "canonicalDuplicates": []
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/arm9-ActorBase/link (gitignored)",
       "phases": {
         "delink": true,
@@ -300,61 +483,116 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
-        "start": "0x02043444",
-        "end": "0x02043f4c",
+        "start": "0x02042fe4",
+        "end": "0x020440e8",
         "differingBytes": 0,
         "firstDiff": null
       },
       "tuRanges": [
         {
           "section": ".text",
-          "start": "0x02043444",
-          "end": "0x02043f4c",
+          "start": "0x02042fe4",
+          "end": "0x020440e8",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x020a4b48",
+          "end": "0x020a4b6c",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 25
+          "LICENSED": 50
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
-        "objisolate": null,
+        "groups": [
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "desired": [
+              6,
+              5,
+              8,
+              7,
+              10,
+              9,
+              11,
+              12,
+              13
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".bss",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "desired": [
+                6,
+                5,
+                8,
+                7,
+                10,
+                9,
+                11,
+                12,
+                13
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          ],
+          "symbolIndices": 9,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -363,5 +601,6 @@
       },
       "linkerOutput": null
     }
-  }
+  },
+  "production_mode": "intact-object"
 }

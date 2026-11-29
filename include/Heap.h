@@ -5,23 +5,26 @@
  * class Heap: 21 matched functions, 5 fields, 16 vtable slots.
  *
  * THE __cplusplus BLOCK BELOW HAD NEVER BEEN COMPILED, and carried the same
- * generator defect as ExpandingHeapAllocator.h and SolidHeapAllocator.h: it
+ * generator defect as the retired allocator class headers: it
  * emitted `struct a; struct a_; struct b;' as forward declarations -- parameter
  * names mistaken for type names. No source file ever referenced them; dropped.
  *
- * THE ROM'S NAME FOR THIS CLASS IS `mHeap::Heap_t'. Its RTTI record at
+ * THE CLASS IS `mHeap::Heap_t', THE ROM'S OWN NAME. Its RTTI record at
  * arm9:0x02099ce4 spells `N5mHeap6Heap_tE', and its two subclasses are
- * `mHeap::SolidHeap_t' (0x02099cf8) and `mHeap::ExpHeap_t' (0x02099cec). The
- * tree calls them Heap / SolidHeap / ExpandingHeap, and every symbol in
- * the config symbols.txt files is spelled that way, so renaming is a whole-tree
- * change and is deliberately NOT done here. Recorded so the next reader does
- * not rediscover it.
+ * `mHeap::SolidHeap_t' (0x02099cf8) and `mHeap::ExpHeap_t' (0x02099cec). Every
+ * member symbol is mangled against those names. `Heap', `SolidHeap' and
+ * `ExpandingHeap' survive only as typedefs, the tree's older spelling, so the
+ * C++ callers that say `Heap*' did not have to change with the rename.
+ *
+ * The namespace is not cosmetic: mwccarm writes the qualified name into the
+ * class's type_info string, and a TU that emits this class's RTTI (the one that
+ * defines ~Heap_t, its key function) must produce the cartridge's bytes.
  *
  * ==== LAYOUT: 0x14 bytes, and the evidence for each field ====
  *
  * Offsets/widths are observed (evidence_history + evidence_rom, both passes
  * agreeing on 4-byte accesses at 0x00/0x04/0x08/0x0c/0x10). Names come from the
- * constructor's own body, not from a guess: _ZN4HeapC2EPvjPS_ writes start,
+ * constructor's own body, not from a guess: _ZN5mHeap6Heap_tC2EPvjPS0_ writes start,
  * size and root into 0x04/0x08/0x0c in that order and then zeroes 0x10.
  *
  * TWO CORRECTIONS TO THE SKELETON THIS REPLACES:
@@ -65,12 +68,12 @@
  * Return types are taken from the DEFINITIONS (the ExpandingHeap and SolidHeap
  * overrides, which are migrated and byte-gated), never from a caller -- callers
  * disagree 27% of the time and most of these discard the result. Note that
- * slot 3 is spelled `VAllocate(u32, int)': _ZN13ExpandingHeap9VAllocateEji.
+ * slot 3 is spelled `VAllocate(u32, int)': _ZN5mHeap9ExpHeap_t9VAllocateEji.
  * _ZN9SolidHeap9VAllocateEjj used to claim (u32, u32) for the SAME SLOT, so one
  * of the two imported names was wrong -- and every sibling in the family
- * (Heap::Allocate, SolidHeapAllocator::Allocate,
- * ExpandingHeapAllocator::Allocate) spells `Eji'. The ROM settles it directly:
- * SolidHeapAllocator::Allocate (0x0204eb70) does `cmp r2,#0' then `blt', a
+ * (Heap::Allocate, NNS_FndAllocFromFrmHeapEx, NNS_FndAllocFromExpHeapEx)
+ * takes an int alignment. The ROM settles it directly:
+ * NNS_FndAllocFromFrmHeapEx (0x0204eb70) does `cmp r2,#0' then `blt', a
  * SIGNED branch, and negates with `rsb' to allocate backwards -- a u32 would
  * compile to bcc/blo and make that path unreachable. Both VAllocates are
  * four-instruction thunks that forward r1/r2 untouched into it. The SolidHeap
@@ -85,13 +88,13 @@
  * on one of the two the ROM says the other side was right:
  *
  *   slot 13  VSetNodeID  -> u32, NOT void. What the bytes observe is
- *            NON-VOIDNESS, and only that: _ZN9SolidHeap10VSetNodeIDEj
+ *            NON-VOIDNESS, and only that: _ZN5mHeap11SolidHeap_t10VSetNodeIDEj
  *            (0x0203c3f0) is eight bytes -- `mov r0,#0 / bx lr' -- so it
  *            materializes a return value that no void body can emit (measured:
  *            `void f(u32 id){id=0;}' loses the store to dead-code elimination
  *            at -O4,p and emits `bx lr' alone). `bool' and `int' produce the
  *            same eight bytes, so the bytes do not pick u32 over them; the
- *            width comes from ExpandingHeapAllocator::SetNodeID (0x0204e0e8),
+ *            width comes from NNS_FndSetGroupIDForExpHeap (0x0204e0e8),
  *            which loads and returns the old id with `ldrh' -- zero-extended,
  *            hence unsigned. ExpandingHeap's override is a pure forward and
  *            matches under any of them.
@@ -129,18 +132,9 @@
  * FIELD MEANINGS ARE DOCUMENTED ON THE C++ SPELLING BELOW. They are kept off
  * these lines because that gate parses a trailing `/* 0xNN *[/]' and a comment
  * running onto the next line makes the field unparsed. */
-#ifndef __cplusplus
-struct Heap {
-    void* vtable;                   /* 0x00 */
-    void* heapStart;                /* 0x04 */
-    u32   heapSize;                 /* 0x08 */
-    struct Heap* parentHeap;        /* 0x0c */
-    u32   flags;                    /* 0x10 */
-};
-#else
-extern "C" void _ZN6Memory16operator_delete2EPv(void *);
+namespace mHeap {
 
-struct Heap {
+struct Heap_t {
     void* heapStart;                /* 0x04 -- first byte of the arena this heap
                                        hands out; for a root heap it is the heap
                                        object's own end, `this + 0x18'. */
@@ -148,19 +142,19 @@ struct Heap {
                                        address. Heap::CreateRootHeap's local
                                        shadow calls it `heapEnd' and types its
                                        own parameter `void* end', but its
-                                       mangled name is _ZN4Heap14CreateRootHeapEPvj
+                                       mangled name is _ZN5mHeap6Heap_t14CreateRootHeapEPvj
                                        -- `j', a u32 -- and it passes
                                        `size - 0x18' onward as a size. Three of
                                        the four hand-written shadows in the tree
                                        already agreed on heapSize; that fourth
                                        one is the outlier. */
-    struct Heap* parentHeap;        /* 0x0c -- heap this one was carved out of;
+    Heap_t* parentHeap;             /* 0x0c -- heap this one was carved out of;
                                        NULL for the root. Heap::Destroy releases
                                        the block back through it. */
-    u32   flags;                    /* 0x10 -- bit 0x4000 = fail-fast: when set,
+    u32 flags;                      /* 0x10 -- bit 0x4000 = fail-fast: when set,
                                        an allocation that returns NULL, a Sizeof
                                        that returns -1, or a ResizeToFit that
-                                       returns 0 calls Crash() instead of
+                                       returns 0 calls OS_Terminate() instead of
                                        reporting failure to the caller. The
                                        constructor sets it, so every heap is
                                        fail-fast unless something clears it. */
@@ -168,9 +162,9 @@ struct Heap {
     /* The constructor and destructor are real compiler-spelled methods. Their
        one-function objects also carry compiler-emitted vtable/RTTI passengers;
        strict object isolation retains only the licensed function section while
-       rebinding _ZTV4Heap to the ROM's existing address-point symbol. */
-    Heap(void* start, u32 size, Heap* root);
-    virtual ~Heap();
+       rebinding the vtable to the ROM's existing address-point symbol. */
+    Heap_t(void* start, u32 size, Heap_t* root);
+    virtual ~Heap_t();
 
     /* Pure, because the ROM says so: Heap's own sixteen slots hold code only at
        0 and 1, and NULL at 2..15. Every one of these is implemented by
@@ -198,17 +192,17 @@ struct Heap {
        the rest arrive with their own migrations, where a wrong signature stops
        being unfalsifiable. */
     void* Allocate(u32 size);                /* forwards with align = 4 */
-    void* Allocate(u32 size, int align);     /* slot  3, Crash() on NULL */
+    void *Allocate(u32 size, int align);     /* slot  3, OS_Terminate() on NULL */
     void  Deallocate(void* ptr);             /* slot  4 */
     u32   Reallocate(void* ptr, u32 size);   /* slot  8, the new size or 0 */
-    int   Sizeof(void* ptr);                 /* slot  9, Crash() on -1 */
+    int Sizeof(void *ptr);                   /* slot  9, OS_Terminate() on -1 */
     void  Destroy();                         /* slot  2, then releases 0x0c */
     bool  Intact();                          /* slot  6 */
     void  Rescue();                          /* slot  7 */
     u32   MaxAllocationUnitSize();           /* slot 10 */
     void  SetNodeID(u32 id);                 /* slot 13 */
-    u32   ResizeToFit();                     /* slot 15, Rescue+Crash on 0 */
-    Heap* SetDefault();                      /* installs this as the default
+    u32 ResizeToFit();                       /* slot 15, Rescue+OS_Terminate on 0 */
+    Heap_t* SetDefault();                    /* installs this as the default
                                                 heap, returns the previous one */
 
     /* Tail-call veneers. Each is a three-word thunk in the ROM --
@@ -229,42 +223,28 @@ struct Heap {
     /* STATIC -- and that is read off the argument count, not off the mangled
        name. The Itanium ABI does not encode `this' in the parameter list, so a
        static and a non-static member with the same declared parameters mangle
-       identically; include/SolidHeapAllocator.h states the same rule. Each of
-       these declares exactly as many parameters as its ROM body takes
-       arguments, leaving no room for a leading `this'. The one instance method
+       identically. Each of these declares exactly as many parameters as its
+       ROM body takes arguments, leaving no room for a leading `this'. The one instance method
        among them, ResizeToFit, is declared above and does use `this'. */
-    static Heap* SetupRootHeap();
-    static void  InitializeRootHeap();
-    static Heap* CreateRootHeap(void* mem, u32 size);
-    static Heap* CreateSolidHeap(u32 size, Heap* root, int align);
-    static Heap* CreateExpandingHeap(u32 size, Heap* root, int align);
-    static void  InitializeGameHeap(u32 size, Heap* root);
-    static void* SetupSolidHeapAsDefault(u32 size, Heap* root, int align);
-    static void* InitializeSolidHeapAsDefault(u32 size, Heap* root, int align);
+    static Heap_t* SetupRootHeap();
+    static void    InitializeRootHeap();
+    static Heap_t* CreateRootHeap(void* mem, u32 size);
+    static Heap_t* CreateSolidHeap(u32 size, Heap_t* root, int align);
+    static Heap_t* CreateExpandingHeap(u32 size, Heap_t* root, int align);
+    static void    InitializeGameHeap(u32 size, Heap_t* root);
+    static void*   SetupSolidHeapAsDefault(u32 size, Heap_t* root, int align);
+    static void*   InitializeSolidHeapAsDefault(u32 size, Heap_t* root, int align);
                                              /* veneer -> SetupSolidHeapAsDefault */
     static void  RestoreFromTemporary();
 
-    /* The two allocator factories. `flags' is the node id the allocator stamps
-       on the blocks it hands out; every caller passes 3. Returns NULL when the
-       aligned span is too small to hold the allocator's own bookkeeping --
-       0x30 bytes for the solid one, 0x4c for the expanding one. */
-    static struct SolidHeapAllocator*     CreateSolidHeapAllocator(void* address, u32 size, u32 flags);
-    static struct ExpandingHeapAllocator* CreateExpandingHeapAllocator(void* address, u32 size, u32 flags);
-
-    /* WHAT LETS A REAL `~Class()` REPRODUCE THE ROM'S DELETING DESTRUCTOR.
-       Without it the compiler emits the global `_ZdlPv`, which exists nowhere
-       in this image, and D0 comes out one relocated word different from the
-       ROM -- a difference build_pin.verify CANNOT SEE, because it wildcards
-       relocated words. Only the link catches it.
-
-       This family deallocates through Memory::operator_delete2; dActor_c's copy of
-       this member calls Memory::Deallocate instead, which is why each family
-       needs its own. Inline and in the IMMEDIATE base: mwcc inlines it only
-       when it finds it in the class or one level up (see include/dActor_c.h).
-       No layout effect. */
-    void operator delete(void *ptr) { _ZN6Memory16operator_delete2EPv(ptr); }
-
 };
-#endif
+
+} /* namespace mHeap */
+
+typedef mHeap::Heap_t Heap;
+
+/* The root heap func_0201a458 builds over the overlay gap 0x0211d9c0..0x02140d80
+   (0 while there is none); dScDSMT_c destroys it through func_0201a428. */
+extern "C" mHeap::Heap_t *data_0209d524;
 
 #endif

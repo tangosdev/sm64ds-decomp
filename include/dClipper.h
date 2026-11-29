@@ -5,77 +5,57 @@
 #ifndef DCLIPPER_H
 #define DCLIPPER_H
 #include "types.h"
+#include "nitro/fx/fx.h"
 
-#ifdef __cplusplus
-struct Matrix4x3;
-#include "math/Fix12.h"
-extern "C" void _ZN6Memory16operator_delete2EPv(void *);
-#endif
-
-/* Same 0xc coordinate layout as Vector3, but deliberately POD. A Vector3[4]
- * member makes mwccarm emit __cxa_vec_cleanup in dClipper's D1/D0; the cartridge's
- * trivial destructors prove these plane records have no element destructor. */
-struct ClipperPlane {
-    Fix12i x, y, z;
-};
+union Matrix4x3;
 
 struct dClipper {
-#ifdef __cplusplus
     /* 0x00 is the vptr, placed implicitly by the first virtual declaration.
        Vtable _ZTV8dClipper lives at 0x0208e730 (named in symbols.txt). The lone
-       instance, data_0209f43c in bss, is constructed explicitly by
-       __sinit_02074e84 -- which carries its own extern declaration of the
-       constructor and never includes this header, so promoting the class does
-       not touch that translation unit. */
-#else
-    u8  pad_000[0x4];       /* 0x00 - the vtable, written out for C */
-#endif
-    /* The four clip-plane normals, written as a run by Func_0201559C: it builds
+       instance, gClipper in bss, is a file-scope object of
+       d_s_stage_methods.cpp; this header stays POD-planed and adds no method. */
+    /* The four clip-plane normals, written as a run by UpdateFrustumPlanes: it builds
        the frustum's four corner vectors on the stack, cross-multiplies adjacent
        pairs into 0x004/0x010/0x01c/0x028 and normalises each in place. Four
        consecutive 0xc coordinate records are the only shape those calls can
-       be; the lifecycle evidence above decides their POD spelling. */
-    ClipperPlane mPlaneNormals[4];   /* 0x004 */
+       be. They are the SDK's POD VecFx32, not Vector3: a Vector3[4] member
+       makes mwccarm emit __cxa_vec_cleanup in dClipper's D1/D0, and the
+       cartridge's trivial destructors prove these records have no element
+       destructor. */
+    VecFx32 mPlaneNormals[4]; /* 0x004 */
     u8  pad_034[0x18];
-    /* SIGNED. Func_0201559C sign-extends it into a 64-bit multiply, which a u32
+    /* SIGNED. UpdateFrustumPlanes sign-extends it into a 64-bit multiply, which a u32
        cannot do; the only other user just stores to it, so nothing disagrees. */
     s32 mAspectRatio;            /* 0x04c */
     s32 mNearZ;            /* 0x050 */
     s32 mFarZ;            /* 0x054 */
     u16 mFovAngle;            /* 0x058 */
-#ifdef __cplusplus
     /* methods */
 
-    /* Inline, as the cartridge's D0-below-D1 order requires: dClipper.cpp
+    /* Inline, as the cartridge's D0-below-D1 order requires: d_clipper.cpp
        pulls the two variants out in that order. D1 restores this vptr; D0
        also takes the class-specific delete path below. No D2 in the image,
        since nothing derives from dClipper. */
     virtual ~dClipper() {}     /* slots 0 (D1), 1 (D0) */
 
-    /* Defined in src/engine/collision/dClipper.cpp. */
+    /* Defined in src/engine/collision/d_clipper.cpp. */
     dClipper();
 
-    void Func_0201559C();
+    /* Name inferred from the body: rebuild mPlaneNormals from mFovAngle,
+       mNearZ and mAspectRatio. No original name is known. */
+    void UpdateFrustumPlanes();
     /* All five callers pass these four scalar arguments, and the body reads
        them from r1/r2/r3/[sp]. The old address-derived `...Ev` symbol was
        therefore impossible; this declaration lets CodeWarrior generate the
        truthful signature and the exact ROM body. */
-    void Func_020156DC(Fix12i aspectRatio, u16 fovAngle,
-                       Fix12i nearZ, Fix12i farZ);
+    void Func_020156DC(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 farZ);
 
-    /* Methods whose mangled names carry a by-value class parameter (5Fix12IiE)
-       are deliberately NOT definable as real methods -- see
-       notes/mwccarm-codegen.md 6az. CW homes class-typed by-value parameters
-       to the stack, costing +0x14, so these keep extern "C" definitions with
-       scalar args. A true-signature declaration for callers is fine and is
-       tracked separately. */
-    int  Func_020150E8(Vector3 &v, Fix12<int> clip, u8 *hint);
-    int Func_02015560(Matrix4x3 &mat, Vector3 &srcVec, Fix12<int> scale, Vector3 &dstVec);
-
-    /* D0 calls 0x0203cbcc, Memory::operator_delete2, rather than the global
-       delete at 0x0203cbf0. Inline class lookup makes that choice exactly. */
-    void operator delete(void *ptr) { _ZN6Memory16operator_delete2EPv(ptr); }
-#endif
+    /* Name inferred from the frustum-plane tests; no original name is known.
+       hint optionally caches the rejecting side plane. */
+    int ClipSphere(Vector3 &v, fx32 radius, u8 *hint);
+    /* Name inferred from use: transform the position, then test the frustum
+       with a scalar fixed-point sphere radius. No original name is known. */
+    int TransformAndClip(Matrix4x3 &mat, Vector3 &srcVec, fx32 radius, Vector3 &dstVec);
 };
 
 #endif

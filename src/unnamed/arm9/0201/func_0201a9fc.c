@@ -1,5 +1,8 @@
-typedef long long s64;
-extern s64 func_02059650(void);
-void func_0201a9fc(char *c){
-  *(s64*)(c + 0x38) = func_02059650();
+#include "private/watchdog_alarm.h"
+
+/* Reset the watchdog's base to the current tick. */
+extern s64 OS_GetTick(void);
+
+void func_0201a9fc(WatchdogAlarm *w) {
+    w->base = OS_GetTick();
 }

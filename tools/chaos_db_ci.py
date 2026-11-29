@@ -13,6 +13,11 @@ Derived the same way as progress.py --write-readme:
   author     function-authors.json, keyed by module and address. That file is the
              only credit record. Git history is not consulted.
   project    tools/chaosviewer.config.json (committed branding/prompt config)
+  tiers      ``class`` (demangled owner) and ``tuId`` / ``tuState`` (TU manifest).
+             Both are OPTIONAL and SPARSE: a record carries one only when it is
+             known, exactly like ``verified``, and a reader treats an absent key
+             as "no". LINKED needs no per-function flag: it is the ``verified``
+             count, enrolled and byte-compared, over all records.
 
 Not derivable without the ROM (left to local regens): disasm/callee detail
 chunks, coddog sim/sibling. The details/ directory on the chaos-data branch is
@@ -37,20 +42,26 @@ import srcpath as SP  # noqa: E402
 import relocs as RL  # noqa: E402
 import rombuild_check as RBC  # noqa: E402
 import layout_check as LYC  # noqa: E402
-import tiers as TIERS  # noqa: E402
 import bytegate as BG  # noqa: E402
+import demangle as DM  # noqa: E402
+import tu_manifest as TUM  # noqa: E402
 
 
 def enrolled_addresses():
-    """{(module, addr)} for every range a delinks.txt marks ``complete``.
+    """{(module, addr)} for every function a delinks.txt marks ``complete``.
 
     This is the set the ROM build actually compiles and byte-compares against the
     cartridge.  ``matched`` below is a different and much weaker test -- a source
     resolved through enrollment/filename fallback, with no ``NONMATCHING`` banner or
     ``dcd`` blob and no byte-gate exclusion --
-    and the two differ by several hundred functions, because a file can sit in the
+    and the two differ by the functions below, because a file can sit in the
     tree, be counted, and be compiled by nothing.  The published percentage was the
     weaker number alone, so both now ride along and the site can say which is which.
+
+    Function-granular: every member of a multi-function TU counts, not just the
+    range start -- one complete .text/.init range enrolls every function whose
+    address falls inside it. (A range-start-only reading made sense when every
+    source owned exactly one function; promoted TUs own dozens per range.)
 
     Reads only committed config, so it stays CI-safe: no ROM, no compiler.
     """
@@ -59,8 +70,21 @@ def enrolled_addresses():
         delinks = sym.parent / "delinks.txt"
         if not delinks.is_file():
             continue
-        for rel, addr, _end in RBC.complete_entries(delinks):
-            if not rel.startswith("mods/"):
+        ranges = [(start, end)
+                  for rel, start, end in RBC.complete_entries(delinks)
+                  if not rel.startswith("mods/")]
+        if not ranges:
+            continue
+        try:
+            lines = sym.read_text(encoding="utf-8", errors="ignore").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            m = FUNC_RE.match(line)
+            if not m:
+                continue
+            addr = int(m.group(3), 16)
+            if any(start <= addr < end for start, end in ranges):
                 out.add((label, addr))
     return out
 
@@ -139,41 +163,68 @@ def enrollment_of(label, addr, src_path, enrolled, blocks):
     return "unenrolled" if src_path and src_path in blocks else "no_block"
 
 
-def tier_stats():
-    """The CONVERTED and LINKED tiers, flattened for the stats block.
+def tier_stats(linked_n=None, total=None):
+    """The LINKED tier, flattened for the stats block.
 
     Flat rather than nested because the two consumers downstream are a shell
-    script's python one-liner and a C# record, and neither gains anything from
+    python one-liner and a C# record, and neither gains anything from
     nesting. MATCHED is not repeated here; it is already the block above.
 
-    Never raises. This runs inside the generator whose output pays the coin
-    ledger, and a readability scan is not worth killing a refresh over -- a run
-    that dies here would leave contributions.json unmoved and every match landed
-    since the last refresh uncredited. On failure the key is simply absent, and
-    the site falls back to showing MATCHED alone.
+    LINKED counts ROM-enrolled functions: ``linked_n`` verified records out of
+    ``total`` records, so both share one denominator.
     """
-    try:
-        c = TIERS.converted()
-        k = TIERS.linked()
-    except Exception as e:  # noqa: BLE001 - see docstring
-        print(f"  tiers: SKIPPED ({e})")
-        return None
-    out = {
-        "converted": c["converted"],
-        "convertedOf": c["functions"],
-        "convertedSourceFiles": c["source_files"],
-        "convertedPct": c["pct"],
+    if linked_n is None or not total:
+        return {}
+    return {
+        "linked": linked_n,
+        "linkedOf": total,
+        "linkedPct": round(100.0 * linked_n / total, 2),
     }
-    if k:
-        out.update({
-            "linked": k["linked"],
-            "linkedOf": k["matchedTus"],
-            "linkedPct": k["pct"],
-            "linkedMeasuredAt": k["measuredAt"],
-            "linkedBranch": k["branch"],
-            "linkedCommit": k["commit"],
-        })
+
+
+def class_of(name):
+    """The class or namespace a mangled method symbol belongs to, else None.
+
+    Taken from the demangled qualified name with the method stripped off, so a nested
+    owner keeps its outer scope (``Sound::Player``, not the ``Player`` that
+    demangle.demangle()["class"] alone gives). Placeholders (``func_02011654``), plain
+    C names and vague-linkage data symbols have no owner and return None."""
+    d = DM.demangle(name) if name.startswith("_Z") else None
+    if not d or not d.get("class"):
+        return None
+    q, m = d.get("qualified") or "", d.get("method") or ""
+    if m and q.endswith("::" + m):
+        return q[: -len(m) - 2] or None
+    return d["class"]
+
+
+def unit_index():
+    """``{(module, addr): (tuId, tuState)}`` for every function a TU manifest entry owns.
+
+    The manifest (config/tu_manifest.d) is the committed record of which functions the
+    original translation units held and how far each reconstruction has got
+    (``text-verified``, ``promoted``, ...). A function in no entry is a plain
+    one-function file and has no tuId; readers group those by ``srcPath``.
+
+    Never raises, and reads the manifest under this module's REPO so the fake trees the
+    tests build get an empty one."""
+    out = {}
+    try:
+        data = TUM.load(REPO / "config" / "tu_manifest.d")
+    except Exception as e:  # noqa: BLE001
+        print(f"  tu manifest: SKIPPED ({e})")
+        return out
+    for entry in data.get("entries", []):
+        tid, state, module = entry.get("id"), entry.get("status"), entry.get("module")
+        if not (tid and state and module):
+            continue
+        for fn in entry.get("functions", []):
+            try:
+                out[(module, int(str(fn.get("address")), 0))] = (tid, state)
+            except (TypeError, ValueError):
+                continue
     return out
+
 
 FUNC_RE = re.compile(
     r"^(\S+)\s+kind:function\((?:arm|thumb),size=0x([0-9a-fA-F]+)\).*?addr:0x([0-9a-fA-F]+)")
@@ -306,6 +357,9 @@ def main():
     # committed config, in one pass, for the same reason the set above is.
     alias_srcnames = BG.alias_names(RL.module_universe)
     wont_build = BG.excluded_paths()
+    # Read the remaining per-function metadata once.
+    units = unit_index()
+    tier_n = collections.Counter()
     bytegate_n = collections.Counter()
     enrollment_n = collections.Counter()
     alias_dropped = 0
@@ -348,7 +402,8 @@ def main():
             # fixed byte window.
             head = asm_policy.header_region(text)
             cls = asm_policy.classify(text) if src_path else None
-            # Policy D (Tango's ruling on audit/enrollment_report.md section 6): a file
+            # Policy D (Tango's ruling on the 2026-08 enrollment audit, section 6;
+            # retired, in git history): a file
             # that exists is not evidence if the byte gate cannot get a verdict out of
             # it. linkcheck reports 22 of the 251 matched-but-unverified functions as
             # NO-SYM -- 18 that no compiler in the sweep will build and 4 zero-size alias
@@ -424,6 +479,16 @@ def main():
             # annotation reports the tree, it does not redefine the count.
             rec["enrollment"] = enrollment_of(label, addr, src_path, enrolled, blocks)
             enrollment_n[(rec["enrollment"], matched)] += 1
+            # Tier columns, appended after `enrollment` for the same reason: no existing
+            # key moves. Sparse like `verified`: present only when known.
+            cls = class_of(name)
+            if cls:
+                rec["class"] = cls
+                tier_n["class"] += 1
+            tu = units.get((label, addr))
+            if tu:
+                rec["tuId"], rec["tuState"] = tu
+                tier_n["tu"] += 1
             functions.append(rec)
 
     if transcribed_files:
@@ -464,13 +529,13 @@ def main():
             "handAsmFunctions": handasm_n,
             "handAsmBytes": handasm_b,
             "moduleCount": len({f["module"] for f in functions}),
-            # The other two tiers ride along here so every consumer reads ONE file.
+            # The LINKED tier rides along here so every consumer reads ONE file.
             # romstats-sync.sh on the VPS fetches this db and nothing else, and the
             # backend stores what it is told rather than walking any repository, so a
-            # tier that is not in this block does not reach the site at all. Both are
-            # computed from committed source with no ROM and no build, which is what
+            # tier that is not in this block does not reach the site at all. It is
+            # read from committed provenance with no ROM and no build, which is what
             # keeps this generator CI-safe.
-            "tiers": tier_stats(),
+            "tiers": tier_stats(verified_n, len(functions)),
         },
         "functions": functions,
     }
@@ -494,10 +559,14 @@ def main():
     # matched/unenrolled function has a delinks entry waiting for a `complete`; a
     # matched/no_block one is almost always deliberate (thumb, alias, exclude list) and
     # promoting it is not on the table. Printed so the split lands in the CI log next to
-    # the number it explains. See audit/enrollment_report.md.
+    # the number it explains. The retired 2026-08 enrollment audit has the original
+    # breakdown (in git history).
     print("  enrollment: " + ", ".join(
         f"{k[0]}{'/matched' if k[1] else ''}={n}"
         for k, n in sorted(enrollment_n.items(), key=lambda kv: (kv[0][0], not kv[0][1]))))
+    # Report the remaining optional columns alongside the headline.
+    print(f"  tiers per function: class={tier_n['class']}, "
+          f"in a TU manifest entry={tier_n['tu']}")
     # The policy-D subtraction, in the log next to the number it explains. A silent
     # exclusion is the same mistake the enrollment split was added to fix.
     print("  byte-gate failures (NOT counted matched): " + (", ".join(

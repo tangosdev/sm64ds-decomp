@@ -1,23 +1,26 @@
-extern void* func_ov007_020c3df4(int a, int b);
-struct M52 { int w[13]; };
-void* func_ov007_020cbf8c(void* src)
-{
-    char *p = (char*)func_ov007_020c3df4(0, 0x34);
+#include "types.h"
+#include "Ov007Mesh.h"
+#include "Ov007MenuMem.h"
+
+/* Allocates a material, copied from src when given, else the defaults:
+ * opaque, white diffuse, no texture. */
+Ov007MeshMaterial *func_ov007_020cbf8c(Ov007MeshMaterial *src) {
+    Ov007MeshMaterial *mat = func_ov007_020c3df4(0, sizeof(Ov007MeshMaterial));
     if (src != 0) {
-        *(struct M52*)p = *(struct M52*)src;
+        *mat = *src;
     } else {
-        *(int*)(p) = 0;
-        *(int*)(p + 8) = 0;
-        *(int*)(p + 4) = *(int*)(p + 8);
-        *(int*)(p + 0x10) = 0;
-        *(int*)(p + 0xc) = *(int*)(p + 0x10);
-        *(int*)(p + 0x24) = 0x1f;
-        *(short*)(p + 0x28) = 0x7fff;
-        *(short*)(p + 0x2a) = 0;
-        *(int*)(p + 0x2c) = 0;
-        *(int*)(p + 0x30) = 0;
-        *(int*)(p + 0x1c) = 0;
-        *(int*)(p + 0x20) = 0;
+        mat->texture = 0;
+        mat->texT = 0;
+        mat->texS = mat->texT;
+        mat->warpT = 0;
+        mat->warpS = mat->warpT;
+        mat->alpha = 0x1f;
+        mat->diffuse = 0x7fff;
+        mat->ambient = 0;
+        mat->polygonMode = 0;
+        mat->polygonId = 0;
+        mat->texRepeat = 0;
+        mat->texColor0 = 0;
     }
-    return p;
+    return mat;
 }

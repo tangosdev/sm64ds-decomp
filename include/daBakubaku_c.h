@@ -4,21 +4,17 @@
 #include "common.h"
 #include "types.h"
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAcPos_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
 
 /**
  * Jolly Roger Bay Bubba (`BAKUBAKU` 228).
- *
- * common.h is first so Matrix4x3 is the flat 12-word spelling. Model.h's
- * nested { Matrix3x3 r; Vector3 t } scalarizes mShadowMat, and Vector3's
- * destructor would then run from this class's inline D1.
  */
 struct daBakubaku_c : dEnemyBase_c {
     /* The { enter, main } record the state machine runs; the five tables
-     * live in ov032 .bss, filled by __sinit_daBakubaku_c.cpp from the PMF
+     * live in ov032 .bss, filled by __sinit_d_a_bakubaku.cpp from the PMF
      * constants at 0x0211377c..0x021137c4. Both slots take the address
      * of int-returning members. */
     typedef int (daBakubaku_c::*StateFn)();
@@ -30,16 +26,12 @@ struct daBakubaku_c : dEnemyBase_c {
     dCcAcPos_c  mBodyClsn;       /* 0x110 */
     dCcAcPos_c  mHeadClsn;       /* 0x150 */
     dBgCh_Actr  mWithMeshClsn;   /* 0x190 */
-    ModelAnim   mModelAnim;      /* 0x34c */
+    dExtAnmModel_c mAnmModel;    /* 0x34c */
     State      *mState;          /* 0x3b0 -- the table this fish is running */
     dExtShadowModel_c mShadowModel;    /* 0x3b4 */
     Matrix4x3   mShadowMat;      /* 0x3dc -- DropShadowRadHeight source */
-    s32         mSpawnPosX;      /* 0x40c */
-    s32         mSpawnPosY;      /* 0x410 */
-    s32         mSpawnPosZ;      /* 0x414 */
-    s32         mTargetPosX;     /* 0x418 */
-    s32         mTargetPosY;     /* 0x41c */
-    s32         mTargetPosZ;     /* 0x420 */
+    Vector3 mSpawnPos;           /* 0x40c */
+    Vector3 mTargetPos;          /* 0x418 */
     s32         mLungePhase;     /* 0x424 */
     u8          mMouthOpen;      /* 0x428 */
     u8          unk_429;         /* 0x429 -- only cleared */
@@ -62,30 +54,28 @@ struct daBakubaku_c : dEnemyBase_c {
     /* Inline empty dtor: mwccarm emits D1 then D0, no D2. */
     virtual ~daBakubaku_c() {}
 
-    int func_ov032_02111ff4(void *state);
+    int SetState(void *state);
 
     /* The state hooks and helpers. The ROM records no English names; the
      * pointer-to-member constants at 0x0211377c..0x021137c4 prove ten of
-     * them are members, so they keep their address labels as method names. */
-    int  func_ov032_02111f9c(); /* wander enter */
-    int  func_ov032_02111e24(); /* wander main */
-    int  func_ov032_02111dd8(); /* pause enter */
-    int  func_ov032_02111d7c(); /* pause main */
-    int  func_ov032_02111d58(); /* chase enter */
-    int  func_ov032_02111b9c(); /* chase main */
-    int  func_ov032_02111814(); /* surface enter */
-    int  func_ov032_02111620(); /* surface main */
-    int  func_ov032_02111b50(); /* dive enter */
-    int  func_ov032_02111830(); /* dive main */
-    int  func_ov032_02111350(); /* abort test: player gone, wall, too far */
-    int  func_ov032_02111254(); /* chase-target test: stores player pos */
-    void func_ov032_021113fc(); /* cylinder collision: bite / mega-kill */
-    void func_ov032_02112044(); /* model + shadow matrices */
+     * them are members. The hooks take the EnterX/ExecuteX spelling of
+     * daBasabasa_c and daBbl_c, which use the same { enter, main } record. */
+    int EnterWander();        /* wander enter */
+    int ExecuteWander();      /* wander main */
+    int EnterPause();         /* pause enter */
+    int ExecutePause();       /* pause main */
+    int EnterChase();         /* chase enter */
+    int ExecuteChase();       /* chase main */
+    int EnterSurface();       /* surface enter */
+    int ExecuteSurface();     /* surface main */
+    int EnterDive();          /* dive enter */
+    int ExecuteDive();        /* dive main */
+    int ShouldReturnHome();   /* abort test: player gone, wall, too far */
+    int FindChaseTarget();    /* chase-target test: stores player pos */
+    void HandleCylinderHit(); /* cylinder collision: bite / mega-kill */
+    void UpdateModelMatrix(); /* model + shadow matrices */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daBakubaku_c_size_must_be_0x438[sizeof(daBakubaku_c) == 0x438 ? 1 : -1];
-#endif
 
 #endif /* DABAKUBAKU_C_H */

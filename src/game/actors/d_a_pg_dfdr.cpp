@@ -1,0 +1,315 @@
+//cpp
+/* daPgDfdr_c -- Penguin Defender (PENGUIN_DEFENDER 258), ov027.
+ *
+ * A solid penguin (it carries a KCL mesh) placed at a fixed spot that ignores
+ * its spawn position. InitResources drops it onto the ground at
+ * (0x6c4000, 0xcb2000, 0x182bb8) facing 0xdd30. It then patrols nine steps
+ * from the stride-0xc table at data_ov027_02113a1c (distance, speed, start
+ * heading, end heading). State 1 walks the current step; when the distance
+ * is spent it advances the step and enters state 0, which waits 20 frames
+ * and turns onto that step's end heading. Equal headings play the straight
+ * walk clip (rate follows the step speed); a heading change plays the turn
+ * clip. Footsteps are sound 0xf3.
+ *
+ * ov027 is mixed (sliding ice / chill bully / Bubba / snowman breath).
+ * RTTI names this class daPgDfdr_c; the debug table names PENGUIN_DEFENDER.
+ *
+ * What stays:
+ * - Sound::Play(3, 0xf3, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
+ *   The ROM calls func_0201267c.
+ * - Assigning mMeshCollider.beforeClsnCallback is -4 bytes in
+ *   InitResources (0x1c8 -> 0x1c4). The ROM calls dBgW::SetBeforeClsnCallback.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daPgDfdr_c_AssetId {
+    ASSET_PENGUIN_BMD = 0x03fb,
+    ASSET_PENGUIN_KCL = 0x03fc,
+    ASSET_PENGUIN_BACK_BCA = 0x03fe,
+    ASSET_PENGUIN_WAIT1_BCA = 0x0406,
+    ASSET_PENGUIN_WAIT1_BTP = 0x0407,
+    ASSET_PENGUIN_WALK2_BCA = 0x0409
+};
+
+#include "CLPS.h"
+#include "common.h"
+#include "daPgDfdr_c.h"
+#include "daPly_c.h"
+#include "decl_common.h"
+#include "SharedFilePtr.h"
+#include "dExtAnmTexPat_c.h"
+#include "dBgCh_Gnd.h"
+#include "nitro/fx/fx.h"
+#include "Sound.h"
+#include "math/Approach.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+
+struct BMD_File;
+struct BTP_File;
+
+/* Stage collision-property blocks are defined by d_s_map_ov027.c. */
+
+extern CLPS_Block data_ov027_021130e8;
+
+enum {
+    kStateTurn = 0,
+    kStateWalk = 1,
+    kStepCount = 9,
+    /* dActor_c::mFlags 0x2: with the clip test, skip Render. */
+    kSkipRender = 2
+};
+
+typedef daPgDfdr_c::StateFunc DfdrStateFunc;
+typedef daPgDfdr_c::State DfdrStateTable;
+
+extern ClsnFile data_ov027_02113c6c;
+extern ModelFile data_ov027_02113c7c;
+extern TexSeqFile data_ov027_02113c94;
+extern AnimFile data_ov027_02113c84;
+extern AnimFile data_ov027_02113c74;
+extern AnimFile data_ov027_02113c8c;
+/* The three animation handles InitResources loads, in order; const, so the
+   table lands in .rodata as the cartridge has it. */
+extern SharedFilePtr *const data_ov027_02112ca4[3] = {
+    &data_ov027_02113c84,
+    &data_ov027_02113c74,
+    &data_ov027_02113c8c,
+};
+extern DfdrStateTable data_ov027_02113ce4[2];
+struct PatrolStep {
+    s32 distance;
+    s32 speed;
+    s16 startHeading;
+    s16 endHeading;
+};
+extern PatrolStep data_ov027_02113a1c[];
+
+daPgDfdr_c *daPgDfdr_c_classInit() {
+    return new daPgDfdr_c();
+}
+
+s32 daPgDfdr_c::InitResources() {
+    int i;
+    void *file;
+    Vector3 pos;
+
+    file = dExtSimpleModel_c::LoadFile(data_ov027_02113c7c);
+    mAnmModel.SetFile((BMD_File *)file, 1, -1);
+
+    for (i = 0; i < 3; i++) {
+        SharedFilePtr *anim = data_ov027_02112ca4[i];
+        dExtFrameCtrl_c::LoadFile(*anim);
+    }
+
+    dExtAnmTexPat_c::LoadFile(data_ov027_02113c94);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov027_02113c7c.filePtr,
+                             *(BTP_File *)data_ov027_02113c94.filePtr);
+    mTextureSequence.SetFile(*(BTP_File *)data_ov027_02113c94.filePtr, 0, 0x1000, 0);
+
+    mAngle.y = 0xdd30;
+    mPrevAngle.y = mAngle.y;
+    mPos.x = 0x6c4000;
+    mPos.y = 0xcb2000;
+    mPos.z = 0x182bb8;
+    UpdateModelMatrix();
+
+    file = dBgW_Kc::LoadFile(data_ov027_02113c6c);
+    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, 0x199, mAngle.y, data_ov027_021130e8);
+    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
+
+    mVertAccel = 0;
+    mTerminalVelocity = 0;
+    mdCcAc_c.Init(this, 0x82000, 0xc8000, 0x800004, 0);
+    SetState(kStateWalk);
+
+    pos.x = mPos.x;
+    pos.y = mPos.y;
+    pos.z = mPos.z;
+    pos.y += 0x14000;
+    dBgCh_Gnd ground;
+    ground.SetObjAndPos(pos, 0);
+    if (ground.DetectClsn())
+        mPos.y = ground.clsnY;
+    else
+        mPos.y = pos.y;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    return 1;
+}
+
+s32 daPgDfdr_c::Behavior() {
+    IsClsnInRangeOnScreen(0, 0);
+    CallStateBehavior();
+    if (ClosestPlayer()->IsInsideOfCannon()) {
+        mFlags &= ~kSkipRender;
+    } else {
+        mFlags |= kSkipRender;
+    }
+    mAnmModel.Advance();
+    mTextureSequence.Advance();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    UpdateModelMatrix();
+    return 1;
+}
+
+s32 daPgDfdr_c::Render() {
+    mTextureSequence.Update(mAnmModel.data);
+    mAnmModel.Render(0);
+    return 1;
+}
+
+void daPgDfdr_c::OnPendingDestroy() {}
+
+s32 daPgDfdr_c::CleanupResources() {
+    int i;
+    data_ov027_02113c7c.Release();
+    for (i = 0; i < 3; i++) {
+        data_ov027_02112ca4[i]->Release();
+    }
+    data_ov027_02113c94.Release();
+    if (mMeshCollider.IsEnabled()) {
+        mMeshCollider.Disable();
+    }
+    data_ov027_02113c6c.Release();
+    return 1;
+}
+
+/* Select state idx and run its enter function. */
+void daPgDfdr_c::SetState(int idx) {
+    mStateTable = &data_ov027_02113ce4[idx];
+    CallStateInit();
+}
+
+void daPgDfdr_c::CallStateInit() {
+    DfdrStateFunc *fn = &mStateTable->init;
+    (this->**fn)();
+}
+
+void daPgDfdr_c::CallStateBehavior() {
+    DfdrStateFunc *fn = &mStateTable->behavior;
+    (this->**fn)();
+}
+
+/* State 0 enter: pause-and-turn clip, 20 frames, mIsWalking = 0. */
+int daPgDfdr_c::InitStateTurn() {
+    mAnmModel.SetAnim((BCA_File *)data_ov027_02113c84.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x1000;
+    mTimer = 20;
+    mIsWalking = 0;
+    return 1;
+}
+
+/* State 0 tick: after the pause, turn mAngle.y toward this step's end heading. */
+int daPgDfdr_c::StateTurn() {
+    if (DecIfAbove0_Byte(&mTimer) == 0) {
+        unsigned char step = mStepIndex;
+        short endHeading = data_ov027_02113a1c[step].endHeading;
+        if (ApproachLinear(mAngle.y, endHeading, 0x514) != 0) {
+            SetState(kStateWalk);
+        }
+    }
+    return 1;
+}
+
+/* State 1 enter: distance, speed and start heading of this step, then the
+   straight-walk clip when the headings match and the turn clip when they do not. */
+void daPgDfdr_c::InitStateWalk() {
+    mDistanceLeft = data_ov027_02113a1c[mStepIndex].distance;
+    mHorzSpeed = data_ov027_02113a1c[mStepIndex].speed;
+    mPrevAngle.y = data_ov027_02113a1c[mStepIndex].startHeading;
+    if (data_ov027_02113a1c[mStepIndex].startHeading !=
+        data_ov027_02113a1c[mStepIndex].endHeading) {
+        mAnmModel.SetAnim((BCA_File *)data_ov027_02113c8c.filePtr, 0, 0x1000, 0);
+        mAnmModel.speed = 0x1000;
+    } else {
+        mAnmModel.SetAnim((BCA_File *)data_ov027_02113c74.filePtr, 0, 0x1000, 0);
+        mAnmModel.speed = FX_MUL(data_ov027_02113a1c[mStepIndex].speed, 0x5000);
+    }
+    mIsWalking = 1;
+}
+
+/* State 1 tick: spend mDistanceLeft. At zero, wrap the step and enter the turn.
+   Otherwise update position and play 0xf3 on the walk clip's footstep frames. */
+int daPgDfdr_c::StateWalk() {
+    int distLeft = mDistanceLeft;
+    if (distLeft == 0) {
+        /* `mStepIndex = mStepIndex + 1` folds into ldrb [this, #0x3d9] and
+           drops the pooled add (0x104 -> 0xf8); the increment does not. */
+        mStepIndex++;
+        if (mStepIndex >= kStepCount)
+            mStepIndex = 0;
+        SetState(kStateTurn);
+        return 1;
+    }
+    {
+        int speed = mHorzSpeed;
+        if (distLeft < speed) {
+            mHorzSpeed = distLeft;
+            mDistanceLeft = 0;
+        } else {
+            mDistanceLeft -= speed;
+        }
+    }
+    UpdatePos(&mdCcAc_c);
+    {
+        unsigned short frame = (unsigned short)(mAnmModel.currFrame >> 12);
+        if (mAnmModel.file == (BCA_File *)data_ov027_02113c74.filePtr) {
+            if (frame == 10 || frame == 22) {
+                func_0201267c(0xf3, &mCamSpacePos);
+            }
+        } else if (mAnmModel.file == (BCA_File *)data_ov027_02113c8c.filePtr) {
+            if (frame == 9 || frame == 22) {
+                func_0201267c(0xf3, &mCamSpacePos);
+            }
+        }
+    }
+    return 1;
+}
+
+/* dExtSimpleModel_c matrix from mAngle.y plus position >> 3; collider copy keeps the
+   full position. */
+void daPgDfdr_c::UpdateModelMatrix() {
+    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+    mClsnMat = mAnmModel.mat4x3;
+    mClsnMat.t.x = mPos.x;
+    mClsnMat.t.y = mPos.y;
+    mClsnMat.t.z = mPos.z;
+    mMeshCollider.Transform(mClsnMat, mAngle.y);
+}
+/* -------------------------------------------------------------------------- */
+/* ROM ordinals 0 and 1 -- _ZN10daPgDfdr_cD1Ev 0x021118c8 size 0x5c and        */
+/* _ZN10daPgDfdr_cD0Ev 0x02111924 size 0x70 -- are NOT written here.           */
+/*                                                                            */
+/* The destructor is defined INLINE in include/daPgDfdr_c.h; see change (1) in */
+/* this file's header for why. One vtable store and three member teardowns     */
+/* come out of that one empty body: its own vptr, then -- in reverse           */
+/* declaration order -- dCcAc_c at +0x398, dExtAnmTexPat_c at +0x384 and       */
+/* dExtAnmModel_c at +0x320, then dBgActor_c's own teardown inlined (its destructor */
+/* is defined in its class body too), which is dBgW_KcMbg at +0x124 and dExtSimpleModel_c  */
+/* at +0x0d4, then dActor_c. D0 is that plus the inherited inline `operator    */
+/* delete` found by ordinary lookup on dActor_c two levels up; slot 17 is the  */
+/* deleting variant.                                                          */
+/* -------------------------------------------------------------------------- */
+
+/* Static-init globals (was the handwritten __sinit_ov027_02112df8 shard).
+ * Definition order is the retail initializer's construction order: the model
+ * handle (file 0x3fb), the three animation handles (files 0x406, 0x409,
+ * 0x3fe), the texture-sequence handle (file 0x407), the collision handle
+ * (file 0x3fc), then the four state words copied into the state table. */
+ModelFile data_ov027_02113c7c(ASSET_PENGUIN_BMD);
+AnimFile data_ov027_02113c84(ASSET_PENGUIN_WAIT1_BCA);
+AnimFile data_ov027_02113c74(ASSET_PENGUIN_WALK2_BCA);
+AnimFile data_ov027_02113c8c(ASSET_PENGUIN_BACK_BCA);
+TexSeqFile data_ov027_02113c94(ASSET_PENGUIN_WAIT1_BTP);
+ClsnFile data_ov027_02113c6c(ASSET_PENGUIN_KCL);
+/* turn-enter, turn, walk-enter, walk; mwcc writes the four member images
+   this initializer copies as the .data words at 0x021139c4..0x021139dc. */
+DfdrStateTable data_ov027_02113ce4[2] = {
+    (DfdrStateFunc)&daPgDfdr_c::InitStateTurn, (DfdrStateFunc)&daPgDfdr_c::StateTurn,
+    (DfdrStateFunc)&daPgDfdr_c::InitStateWalk, (DfdrStateFunc)&daPgDfdr_c::StateWalk};

@@ -1,0 +1,164 @@
+//cpp
+/* daObj1UpLogo_c -- 1-Up logo popup (OBJ_1UPLOGO 331).
+ *
+ * _ZTS14daObj1UpLogo_c at ov002 0x0210b174, _ZTI at 0x0210b168 (base
+ * _ZTI8dActor_c). The tree used to call this class OneUpLogo. The
+ * out-of-line destructor is the key function: D1 at 0x020f0dd0, D0 at
+ * 0x020f0e08, then a D2 the cartridge does not keep. defer_codegen off
+ * lays this file down in ROM order.
+ *
+ * Notes:
+ * - Behavior keeps a volatile read of mPos.y and of pos.z. A plain
+ *   read is folded into the add and the stores above it.
+ * - The follow target's position is read through &mPos. Naming that
+ *   actor's mPos.x/.y/.z DIFFs.
+ * - SetFollowTarget is daPly_c::IncMegaKillCount's attach helper; that
+ *   caller passes a null owner.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObj1UpLogo_c_AssetId {
+    ASSET_BIG_1UP_NUMBER_BMD = 0x0436,
+    ASSET_BIG_1UP_NUMBER_BTP = 0x0437
+};
+
+#include "common.h"
+#include "decl_common.h"
+#include "daObj1UpLogo_c.h"
+#include "SharedFilePtr.h"
+#include "Particle__System.h"
+#include "math/MtxStack.h"
+
+/* 20.12 launch. Same numbers as daObjNumber_c's score popup. */
+enum {
+    kRiseSpeed = 0x14000,      /* 20.0 */
+    kGravity = -0x2000,        /* -0.5 */
+    kTerminalSpeed = -0x32000, /* -50.0 */
+    kBounceSpeed = 0xf000,     /* 15.0 */
+    kPopParticle = 0xd2,
+    kBtpFlags = 0x40000000,
+    kFrameCountCap = 8,
+    kLastFrame = 7
+};
+
+/* File-scope objects at the end of this file construct the two resource
+ * handles (model file 0x436, texture-sequence file 0x437). mwcc emits
+ * __sinit_d_a_obj1up_logo.cpp from those definitions. */
+extern ModelFile data_ov002_02110aa4;  /* BMD */
+extern TexSeqFile data_ov002_02110a9c; /* BTP */
+
+/* Emission order is ROM order. Do not reorder. */
+#pragma defer_codegen off
+
+daObj1UpLogo_c::~daObj1UpLogo_c() {}
+
+/* daPly_c::IncMegaKillCount's attach helper. Not a vtable slot. The only
+ * caller passes a null owner. */
+void daObj1UpLogo_c::SetFollowTarget(dActor_c *owner) {
+    if (owner == 0)
+        return;
+    mOwnerUniqueID = owner->uniqueID;
+    mFollowOffsetY = mPos.y - owner->mPos.y;
+}
+
+s32 daObj1UpLogo_c::CleanupResources() {
+    data_ov002_02110aa4.Release();
+    data_ov002_02110a9c.Release();
+    return 1;
+}
+
+s32 daObj1UpLogo_c::Render() {
+    if (mDelay != 0) {
+        mDelay--;
+        return 1;
+    }
+    mTextureSequence.Update(mModel.data);
+    mModel.Render(0);
+    return 1;
+}
+
+/* Takes the position by reference, so the call re-reads mPos.y from memory
+ * instead of reusing the value Behavior() just added into it. */
+static inline void SpawnPopParticle(const Vector3 &pos) {
+    Particle::System::NewSimple(kPopParticle, pos.x, pos.y, pos.z);
+}
+
+s32 daObj1UpLogo_c::Behavior() {
+    Vector3 pos;
+
+    if (mDelay != 0)
+        return 1;
+
+    mSpeed.y += mVertAccel;
+    if (mSpeed.y < mTerminalVelocity)
+        mSpeed.y = mTerminalVelocity;
+    mPos.y += mSpeed.y;
+
+    switch (mState) {
+    case 0:
+        if (mPos.y < mStartPos.y) {
+            mPos.y = mStartPos.y;
+            mSpeed.y = kBounceSpeed;
+            mState++;
+        }
+        break;
+    case 1:
+        if (mPos.y < mStartPos.y) {
+            SpawnPopParticle(mPos);
+            MarkForDestruction();
+        }
+        break;
+    }
+
+    pos.x = mPos.x;
+    pos.y = mPos.y;
+    pos.z = mPos.z;
+    if (mOwnerUniqueID != 0) {
+        dActor_c *other = FindWithID(mOwnerUniqueID);
+        if (other != 0) {
+            /* Naming other's three position scalars DIFFs. */
+            Vector3 *otherPos = &other->mPos;
+            s32 otherY;
+            pos.x = otherPos->x;
+            pos.y = otherY = otherPos->y;
+            pos.z = otherPos->z;
+            pos.y = otherY + (mFollowOffsetY + (mPos.y - mStartPos.y));
+        }
+    }
+    Matrix4x3_FromTranslation(&mModel.mat4x3, pos.x >> 3, pos.y >> 3, pos.z >> 3);
+    return 1;
+}
+
+s32 daObj1UpLogo_c::InitResources() {
+    unsigned int count = param1;
+    unsigned short frame = (unsigned short)(count > kFrameCountCap ? kLastFrame : (count - 1));
+    dExtAnmTexPat_c::LoadFile(data_ov002_02110a9c);
+    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_02110aa4), 1, -1) == 0)
+        return 0;
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_02110aa4.filePtr,
+                             *(BTP_File *)data_ov002_02110a9c.filePtr);
+    mTextureSequence.SetFile(*(BTP_File *)data_ov002_02110a9c.filePtr, kBtpFlags, 0, frame);
+    mState = 0;
+    mStartPos.x = mPos.x;
+    mStartPos.y = mPos.y;
+    mStartPos.z = mPos.z;
+    mSpeed.y = kRiseSpeed;
+    mVertAccel = kGravity;
+    mTerminalVelocity = kTerminalSpeed;
+    mDelay = 0;
+    mOwnerUniqueID = 0;
+    mFollowOffsetY = 0;
+    return 1;
+}
+
+/* Historical alias OneUpLogo_Spawn. */
+daObj1UpLogo_c *daObj1UpLogo_c_classInit() {
+    return new daObj1UpLogo_c();
+}
+
+/* Static-init globals (was the handwritten __sinit_ov002_02107298 shard).
+ * Definition order is the retail initializer's construction order: the
+ * model handle (file 0x436), then the texture-sequence handle
+ * (file 0x437). */
+ModelFile data_ov002_02110aa4(ASSET_BIG_1UP_NUMBER_BMD);
+TexSeqFile data_ov002_02110a9c(ASSET_BIG_1UP_NUMBER_BTP);

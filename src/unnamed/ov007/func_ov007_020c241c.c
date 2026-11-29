@@ -1,29 +1,22 @@
-typedef struct Vec3 { int x, y, z; } Vec3;
+#include "types.h"
+#include "Ov007Light.h"
+#include "Ov007MenuMem.h"
 
-extern Vec3 data_ov007_020d7dac;
-extern void *func_ov007_020c3df4(int a, int b);
-extern void func_ov007_020c2390(char *t);
+extern VecFx32 data_ov007_020d7dac;
+extern void func_ov007_020c2390(Ov007Light *light);
 
-typedef struct Obj {
-    void *f00;      // 0x00
-    Vec3 v04;       // 0x04
-    Vec3 v10;       // 0x10
-    int f1c;        // 0x1c
-    short f20;      // 0x20
-    short f22;      // 0x22
-    int f24;        // 0x24
-} Obj;
-
-Obj *func_ov007_020c241c(void *a) {
-    Obj *o = (Obj *)func_ov007_020c3df4(0, 0x28);
-    o->f00 = a;
-    o->v10 = data_ov007_020d7dac;
+/* Builds hardware light `id`: white, enabled, shining from
+ * data_ov007_020d7dac towards the origin. */
+Ov007Light *func_ov007_020c241c(int id) {
+    Ov007Light *light = func_ov007_020c3df4(0, sizeof(Ov007Light));
+    light->id = id;
+    light->source = data_ov007_020d7dac;
     {
-        Vec3 zero = {0, 0, 0};
-        o->v04 = zero;
+        VecFx32 zero = {0, 0, 0};
+        light->target = zero;
     }
-    o->f22 = 0x7fff;
-    o->f24 = 1;
-    func_ov007_020c2390((char *)o);
-    return o;
+    light->color = 0x7fff;
+    light->enabled = 1;
+    func_ov007_020c2390(light);
+    return light;
 }

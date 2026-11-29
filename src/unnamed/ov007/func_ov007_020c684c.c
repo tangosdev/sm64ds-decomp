@@ -1,30 +1,33 @@
-typedef struct { int a, b, c; } Vec3;
+#include "Ov007Picker.h"
 
+/* Resets the picker to drag mode at the origin: pos, restPos, anchorPos and
+ * posOffset zero, an empty bounds rectangle, no hit and no limit. */
 void func_ov007_020c684c(char *o)
 {
-    Vec3 tmp;
-    Vec3 *tp;
-    *(int *)(o + 4) = 1;
-    *(int *)(o) = 0;
-    *(int *)(o + 0x78) = 0;
-    *(int *)(o + 0x74) = *(int *)(o + 0x78);
-    *(int *)(o + 0x70) = *(int *)(o + 0x74);
-    *(int *)(o + 0x90) = 0;
-    *(int *)(o + 0x8c) = *(int *)(o + 0x90);
-    *(int *)(o + 0x88) = *(int *)(o + 0x8c);
-    *(Vec3 *)(o + 0x7c) = *(Vec3 *)(o + 0x70);
-    *(Vec3 *)(o + 0x98) = *(Vec3 *)(o + 0x70);
-    tp = (Vec3 *)(&tmp);
-    tp->a = 0;
-    tp->b = 0;
-    tp->c = 0;
-    *(Vec3 *)(o + 0xc4) = *tp;
-    *(Vec3 *)(o + 0xb8) = *(Vec3 *)(o + 0xc4);
-    *(int *)(o + 0x5c) = -1;
-    *(int *)(o + 0x58) = *(int *)(o + 0x5c);
-    *(int *)(o + 0x68) = 0;
-    *(int *)(o + 0x64) = *(int *)(o + 0x68);
-    *(int *)(o + 0x60) = *(int *)(o + 0x64);
-    *(int *)(o + 0xac) = 0;
-    *(int *)(o + 0xb0) = 0;
+    Ov007Picker *p = (Ov007Picker *)o;
+    VecFx32 zero;
+    VecFx32 *tp;
+    p->mode = 1;
+    p->word00 = 0;
+    p->pos.z = 0;
+    p->pos.y = p->pos.z;
+    p->pos.x = p->pos.y;
+    p->posOffset.z = 0;
+    p->posOffset.y = p->posOffset.z;
+    p->posOffset.x = p->posOffset.y;
+    p->restPos = p->pos;
+    p->anchorPos = p->pos;
+    tp = (VecFx32 *)(&zero);
+    tp->x = 0;
+    tp->y = 0;
+    tp->z = 0;
+    p->boundsMax = *tp;
+    p->boundsMin = p->boundsMax;
+    p->hitIndex = -1;
+    p->hitGroup = p->hitIndex;
+    p->hitOffset.z = 0;
+    p->hitOffset.y = p->hitOffset.z;
+    p->hitOffset.x = p->hitOffset.y;
+    p->limitGroup = 0;
+    p->limitIndex = 0;
 }

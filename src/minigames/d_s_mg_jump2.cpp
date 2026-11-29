@@ -1,564 +1,410 @@
 //cpp
 /* ov006/dScMgJump2_c -- the second jump minigame, 30 functions
  * (.text 0x020eebe8..0x020efc0c), ending with the factory
- * dScMgJump2_c_classInit and the element constructor func_ov006_020efc08
- * it registers.
+ * dScMgJump2_c_classInit and the Jump2Popup constructor it registers.
  *
  * Functions run in REVERSE of ROM order (highest address first); do not
- * reorder. The legacy file for func_ov006_020ef5ac had
+ * reorder. The legacy file for State_Play had
  * `#pragma opt_propagation off`; it is not needed, and carried here it
  * would apply to every function in the file.
  *
  * leftovers:
- *   - func_ov006_020ef0d4, ..ef05c, ..eeff0, ..eef90, ..eef58 and ..ef2b8
+ *   - Jump2Popup_InitPool, ..ef05c, ..eeff0, ..eef90, ..eef58 and ..ef2b8
  *     stay free: none takes the object (they walk the element list globals
  *     or program the light registers), so a receiver exists only to be
- *     passed, not used. func_ov006_020eed64 and func_ov006_020efc08 are
- *     the shared empty element destructor and constructor --
- *     dScMgTrampoline2_c's factory and array cleanup use them too -- and
- *     are registered through the C __cxa_vec_ctor boundary.
- *   - pad_5004 stays bytes: the state functions copy the whole eight-byte
- *     PMF record into it with a struct assign, and Behavior calls through
- *     it. See the header's state-machine note.
+ *     passed, not used. Jump2Popup's empty constructor and destructor
+ *     are also dScMgTrampoline2_c's: its hand-built factory and array
+ *     cleanup register them by their mangled names.
  *   - The func_ov006_020cNNN and func_ov004_* externs are foreign callees
  *     (the board objects' TUs and the minigame base), not this TU's own.
  */
 
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_s_mg_jump2_AssetId {
+    ASSET_D_2D_MG_JUMP_NCL_BIN = 0x00d1,
+    ASSET_JUMP_BACK01_BMD = 0x0203,
+    ASSET_JUMP_BACK02_BMD = 0x0204
+};
+
 #include "dScMgJump2_c.h"
-#include "Model.h"
+#include "nitro/hw/registers.h"
+#include "nitro/gx/g3imm_cmd.h"
+#include "nitro/gx/g3imm_light.h"
+#include "dExtSimpleModel_c.h"
 #include "SharedFilePtr.h"
 #include "types.h"
 #include "decl_common.h"
+#include "Vector2Math.h"
 #include "Particle__System.h"
+#include "math/Approach.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/gx/g3x.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "SpawnInfo.h"
 
-/* The list link at the head of each Elem. Its two methods link `this` into
- * and back out of the live list at data_ov006_021421c0. */
-struct Node {
-    struct Node* next;
-    void func_ov006_020eef40();   /* push */
-    void func_ov006_020eeef4();   /* remove */
-};
-
-/* The 0x24-byte entries of mArray3, read back from what the functions below
- * do with them. Local because nothing names the type yet. */
-struct Elem {
-    struct Elem *next;      /* 0x00 -- the live list */
-    int   x, y;             /* 0x04 -- 20.12 position */
-    int   targetX, targetY; /* 0x0c */
-    int   speedX, speedY;   /* 0x14 */
-    short life;             /* 0x1c -- frames left */
-    short sprite;           /* 0x1e */
-    short active;           /* 0x20 */
-    short _22;
-
-    void func_ov006_020eee3c(int startX, int startY, int spriteId);  /* spawn */
-    void func_ov006_020eedc8();                                      /* update */
-    void func_ov006_020eed68();                                      /* draw   */
-};
-
-/* Whole-matrix copies go through this so they stay one block move. */
-struct M48 { int w[12]; };
-
-/* Three words as an array, not three ints: as separate members the copy
- * in Render is scalarised and grows by 12 bytes. */
-struct S3 { int w[3]; };
-
-struct Vector3_16f;
-
-/* The state callback stored at 0x5004 (pad_5004 in the header). */
 typedef void (dScMgJump2_c::*dScMgJump2_cState)();
-
-/* The same eight bytes as a plain pair: the state functions copy the next
- * state into 0x5004 whole. */
-struct G2 { int w[2]; };
-
-/* Vtable shim for InitResources' last call, a virtual dispatch through slot
- * 18 of this class's own table. Calling OnYoshiTryEat by name would compile
- * to a direct branch instead. */
-struct Base {
-    virtual void m00();
-    virtual void m04();
-    virtual void m08();
-    virtual void m0c();
-    virtual void m10();
-    virtual void m14();
-    virtual void m18();
-    virtual void m1c();
-    virtual void m20();
-    virtual void m24();
-    virtual void m28();
-    virtual void m2c();
-    virtual void m30();
-    virtual void m34();
-    virtual void m38();
-    virtual void m3c();
-    virtual void m40();
-    virtual void m44();
-    virtual void m48(int x);
-};
 
 /* File-scope objects at the end of this file construct the two model
  * handles (files 0x203 and 0x204). mwcc emits __sinit_d_s_mg_jump2.cpp
- * from those definitions. The wrapper name is local; the handle
- * constructor and destructor are the ROM resource-family functions,
- * aliased in the manifest. */
-struct Jump2ModelFile : SharedFilePtr {
-    u32 words[2];
+ * from those definitions. */
 
-    Jump2ModelFile(u32 fileID);
-    ~Jump2ModelFile();
-};
-
-extern Jump2ModelFile data_ov006_021421cc; /* model file 0x203 */
-extern Jump2ModelFile data_ov006_021421c4; /* model file 0x204 */
+extern ModelFile gOV006JumpBack01ModelFile; /* model file 0x203 */
+extern ModelFile sJump2Back02ModelFile;     /* model file 0x204 */
 
 extern "C" {
-extern void func_0203d630(int* p, int m);
-extern struct Node* data_ov006_021421c0;
-extern int data_ov006_021421bc;
-extern struct Elem *data_ov006_021421b0;
-extern void *data_ov006_021421b8;
-void func_ov004_020ad90c(void);
-void Matrix4x3_FromTranslation(void *m, int x, int y, int z);
+extern struct Jump2PopupLink *sJump2PopupList;
+extern int sJump2PopupCount;
+extern struct Jump2Popup *sJump2Popups;
+extern SharedFilePtr *sJump2BackFile;
+void Mg_CommitRecords(void);
 int GetGameLanguage(void);
-void DrawOamSprite(void *a0, void *a1, int a2, void *a3);
-void RenderOamMainScreen(int a0, int a1, int a2, int a3, int a4);
-extern int data_020a0e68;
-unsigned int _ZN8Particle6System17NewUnkCallback818Ejj5Fix12IiES2_S2_PK11Vector3_16f(
-unsigned int a, unsigned int b, int c, int d, int e, const Vector3_16f *f);
-void func_ov006_020eef90(void);
-extern void* func_ov006_020c7300(void*);
-extern void* func_ov006_020c4060(void*);
-extern void func_ov004_020adb1c(int);
-extern void func_ov004_020b0a54(int);
-extern void func_ov006_020c42bc(void);
-extern void func_ov006_020c712c(void);
-extern int data_ov006_02140308;
-extern struct G2 data_ov006_0213cc74;
-extern struct G2 data_ov006_0213cc9c;
-extern void func_ov006_020c4148(void);
-extern void func_ov006_020c6f8c(int a);
-extern int data_ov006_02140304;
-extern int data_ov006_02140328;
-extern int data_ov006_02140428;
-extern struct G2 data_ov006_0213cc84;
-extern void func_ov006_020c7490(void);
-extern struct G2 data_ov006_0213cc8c;
-extern struct G2 data_ov006_0213cc94;
-extern int LoadFile(int handle);
-extern void DecompressLZ16(int src, int dst);
-extern void Camera_UpdateMatrices(void *cam);
-extern void func_ov006_020c7388(void);
-extern void func_ov006_020c40e8(void);
-extern int func_ov004_020b04c0(void);
-extern int func_ov006_020c4684(void *ptr, int n);
-extern int func_ov006_020c7574(void *base, int count);
-extern u8 data_0209d45c;
-extern s16 data_02082614;
+struct OamAttr;
+struct Matrix2x2;
+void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern void Mg_SubmitScore(int);
+extern void Mg_SetSharedState(int);
+extern int sJumpComboCount;
+extern int sHeyhoUnsettledCount;
+extern int sHeyhoCount;
+extern int sJump3DMariosLeft;
+extern void *LoadFile(int handle);
+extern void DecompressLZ16(void *src, void *dst);
+
+/* Per-language NCG handles, in GetGameLanguage order. */
+int sJump2NcgByLanguage[5] = {208, 210, 205, 206, 207};
+extern int Mg_GetTopScreenYOffset(void);
+extern int Jump3D_InitPool(void *base, int count);
+extern u8 gMainScreenLayers;
+extern s16 data_02082614[];
 }
+void Jump2Popup_UpdateAll(void);
+extern int Jump3D_AllIdle(void);
+extern int Heyho_AllIdle(void);
+extern void Heyho_SeparateAll(void);
+extern void Jump3D_UpdateAll(void);
+extern void Heyho_SettleAll(void);
+extern void Jump3D_SetTuning(int a);
+extern void Jump3D_StartRoundLayout(void);
+extern void Jump3D_SetLowGravity(void);
+extern void Heyho_ReactAll(void);
+extern int Heyho_InitPool(Heyho *ptr, int n);
 
-namespace GX   { void LoadOBJPltt(const void *src, unsigned int offset, unsigned int size); }
-namespace G3X  { void SetFog(bool enable, int mode, int slope, int offset); }
-namespace cstd { s32 fdiv(s32 a, s32 b); }
-short ApproachLinear2(short &value, short target, short step);
-int   ApproachLinear(int &value, int target, int step);
+/* Empty and out of line: mPopups' element constructor, which the factory
+ * below registers with __cxa_vec_ctor (dScMgTrampoline2_c's factory reuses
+ * it). Written above the factory because this TU emits .text in reverse
+ * source order, and the ROM has it directly after the factory. */
+Jump2Popup::Jump2Popup() {}
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void *_ZN11dScMgBase_cC2Ev(void *p);
-void __cxa_vec_ctor(void *base, unsigned int count, unsigned int stride,
-                    void (*ctor)(void *), void (*dtor)(void *));
-void _ZN8Particle10SysTrackerC1Ev(void *p);
-void *_ZN5ModelC1Ev(void *p);
-extern char _ZTV14dScMgD3DBase_c[];
-dMgJump3DMario_c *_ZN16dMgJump3DMario_cD1Ev(dMgJump3DMario_c *object);
-dMgJump3DMario_c *_ZN16dMgJump3DMario_cC1Ev(dMgJump3DMario_c *object);
-int func_ov006_020c6f70(char *object);
-
-// @symbol func_ov006_020efc08
-/* The empty constructor of mArray3's 0x24-byte elements, the partner of
- * the shared empty destructor func_ov006_020eed64. The factory below hands
- * the pair to __cxa_vec_ctor; dScMgTrampoline2_c's factory reuses both.
- * Written above the factory because this TU emits .text in reverse source
- * order, and the ROM has it directly after the factory. */
-void func_ov006_020efc08(void *object)
-{
-}
-
-/* The array runtime passes each element address and ignores callback results.
- * The casts below adapt the existing lifecycle entries at that ABI boundary. */
-// @symbol dScMgJump2_c_classInit
-/* Builds the scene by hand (operator new, base constructor, vtables, member
- * construction) because the class has no constructor declared yet. The empty
- * loop steps over the two 0xbc-byte cameras, which have no constructor.
+/* Reconstructed source-style name. `new dScMgJump2_c` reproduces it: the
+ * inline dScMgD3DBase_c constructor (dScMgBase_c's C2, its vtable,
+ * mDrawSubScreen, the empty loop over the two cameras, mParticle), then
+ * this class's vtable and mPlayers, mHeyhos, mPopups and mModel.
  * Historical alias: dScMgJump2_c_Spawn. */
-void *dScMgJump2_c_classInit()
-{
-    char *raw = (char *)_ZN7fBase_cnwEj(0x5a78);
-    if (raw) {
-        char *e;
-        char *end;
-        _ZN11dScMgBase_cC2Ev(raw);
-        *(char **)raw = _ZTV14dScMgD3DBase_c;
-        *(u16 *)(raw + 0x4664) = 0;
-        e = raw + 0x466c;
-        end = raw;
-        end = end + 0x47e4;
-        do {
-            e += 0xbc;
-        } while (e != end);
-        _ZN8Particle10SysTrackerC1Ev(raw + 0x47e4);
-        *(char **)raw = (char *)&_ZTV12dScMgJump2_c[2];
-        __cxa_vec_ctor(raw + 0x500c, 3, 0xb8, (void (*)(void *))_ZN16dMgJump3DMario_cC1Ev, (void (*)(void *))_ZN16dMgJump3DMario_cD1Ev);
-        __cxa_vec_ctor(raw + 0x5234, 6, 0xf0, (void (*)(void *))func_ov006_020c6f70, (void (*)(void *))func_ov006_020c6f3c);
-        __cxa_vec_ctor(raw + 0x57d4, 0x10, 0x24, func_ov006_020efc08, func_ov006_020eed64);
-        _ZN5ModelC1Ev(raw + 0x5a14);
-    }
-    return raw;
-}
+dScMgJump2_c *dScMgJump2_c_classInit() {
+    return new dScMgJump2_c;
 }
 
-// @symbol _ZN12dScMgJump2_c13OnYoshiTryEatEi
+/* The MG_JUMP2 profile. It shares one .data run (0x0213cc74..0x0213cca4)
+ * with the {fn, 0} member-pointer constants the state functions below emit
+ * for each `mState = &dScMgJump2_c::State_*`. */
+BaseSpawnInfo<dScMgJump2_c> g_profile_MG_JUMP2 = {
+    dScMgJump2_c_classInit,
+    0x175,
+    0x175,
+};
+
 /* Slot 18: resets the round and arms the start countdown. */
-void dScMgJump2_c::OnYoshiTryEat(int /* arg */)
-{
-  func_ov006_020c72b4();
-  func_ov006_020c719c(0, 0);
-  data_ov006_02140328 = 3;
-  func_ov006_020c44b4(0, 0);
-  func_ov006_020eeff0();
-  func_ov006_020ef7f8();
+void dScMgJump2_c::StartRound(int /* arg */) {
+    Jump3D_DisableInput();
+    Jump3D_Arrange(0, 0);
+    sHeyhoCount = 3;
+    Heyho_SpawnAll(0, 0);
+    Jump2Popup_ClearAll();
+    BeginIntro();
 }
 
-// @symbol _ZN12dScMgJump2_c13OnTurnIntoEggEi
 /* Slot 19. */
-int dScMgJump2_c::OnTurnIntoEgg(int /* mode */)
-{
-    func_ov006_020c8a9c(0, 0);
+int dScMgJump2_c::CanEndState(int /* mode */) {
+    Puff_ClearAll(0, 0);
     return 1;
 }
 
-// @symbol _ZN12dScMgJump2_c13InitResourcesEv
-/* Slot 0. The two camera blocks at 0x466c and 0x4728 are untyped padding
- * in dScMgD3DBase_c.h, so they are still passed by offset. */
-s32 dScMgJump2_c::InitResources()
-{
-    char *base = (char *)this;
-    int tiles, palette;
+/* Slot 0. */
+s32 dScMgJump2_c::InitResources() {
+    void *tiles, *palette;
     s32 fov;
     void *bmdFile;
 
-    tiles = LoadFile(data_ov006_0213cce0[GetGameLanguage()]);
-    palette = LoadFile(0xd1);
-    DecompressLZ16(tiles, 0x6400000);
-    GX::LoadOBJPltt((const void *)palette, 0, 0x80);
-    Deallocate((void *)tiles);
-    Deallocate((void *)palette);
+    tiles = LoadFile(sJump2NcgByLanguage[GetGameLanguage()]);
+    palette = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
+    DecompressLZ16(tiles, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(palette, 0, 0x80);
+    Deallocate(tiles);
+    Deallocate(palette);
 
-    data_0209d45c = 0x11;
-    G3X::SetFog(false, 0, 2, 0x1000);
+    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+    G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
-    *(u16 *)0x4000008 = (*(u16 *)0x4000008 & ~3) | 1;
-    fov = cstd::fdiv(0xc0000, (s32)data_02082614);
+    G2_SetBG0Priority(1);
+    fov = FX_Div(0xc0000, data_02082614[0]);
 
-    this->mCamera0EyeX = 0;
-    this->mCamera0EyeY = -0x64000;
-    this->mCamera0EyeZ = 0;
-    this->mCamera0TargetX = 0;
-    this->mCamera0TargetY = 0;
-    this->mCamera0TargetZ = fov;
-    this->mCamera0Angle = 0x800;
-    Camera_UpdateMatrices(base + 0x466c);
+    this->mCameras[0].mLookAt.x = 0;
+    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.z = 0;
+    this->mCameras[0].mPos.x = 0;
+    this->mCameras[0].mPos.y = 0;
+    this->mCameras[0].mPos.z = fov;
+    this->mCameras[0].mFovAngle = 0x800;
+    Camera_UpdateMatrices(&mCameras[0]);
 
-    this->mCamera1EyeX = 0;
-    this->mCamera1EyeY = 0x82000;
-    this->mCamera1EyeZ = 0;
-    this->mCamera1TargetX = 0;
-    this->mCamera1TargetY = 0;
-    this->mCamera1TargetZ = fov;
-    this->mCamera1Angle = 0x800;
-    Camera_UpdateMatrices(base + 0x4728);
+    this->mCameras[1].mLookAt.x = 0;
+    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.z = 0;
+    this->mCameras[1].mPos.x = 0;
+    this->mCameras[1].mPos.y = 0;
+    this->mCameras[1].mPos.z = fov;
+    this->mCameras[1].mFovAngle = 0x800;
+    Camera_UpdateMatrices(&mCameras[1]);
 
-    if (func_ov006_020c4684(mArray2, 6) == 0)
+    if (Heyho_InitPool(mHeyhos, 6) == 0)
         return 0;
 
-    func_ov006_020ef0d4((int)mArray3, 0x10);
+    Jump2Popup_InitPool((int)mPopups, 0x10);
 
-    data_ov006_02140314 = 1;
-    if (func_ov006_020c7574(mPlayers, 3) == 0)
+    sHeyhoScorePopups = 1;
+    if (Jump3D_InitPool(mPlayers, 3) == 0)
         return 0;
 
-    data_ov006_021421b8 = &data_ov006_021421c4;
-    bmdFile = Model::LoadFile(*(SharedFilePtr *)&data_ov006_021421c4);
+    sJump2BackFile = &sJump2Back02ModelFile;
+    bmdFile = dExtSimpleModel_c::LoadFile(sJump2Back02ModelFile);
 
-    if (((Model *)mModel)->SetFile((BMD_File *)bmdFile, 1, -1) == 0) {
-        Matrix4x3_FromTranslation(&data_020a0e68, 0, 0, 0);
-        *(struct M48 *)&((Model *)mModel)->mat4x3 = *(struct M48 *)&data_020a0e68;
+    if (mModel.SetFile((BMD_File *)bmdFile, 1, -1) == 0) {
+        Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, 0);
+        mModel.mat4x3 = gScratchMtx;
         return 0;
     }
 
-    func_ov004_020b04d0(0x10);
-    ((Base *)this)->m48(-1);
+    Mg_SetTopScreenYOffset(0x10);
+    StartRound(-1);
     return 1;
 }
 
-/* The state functions: five are the exec targets the PMF records at
- * data_ov006_0213cc74..9c point into (see the header's state-machine note);
- * the other three are the transitions that install a record and arm
- * unk_5a74. unk_5a64 accumulates unk_5a68 >> 12 each tick and wraps at
- * 0x1000.
+/* The state functions: five run through mState (see the header's
+ * state-machine note); the other three are the transitions that install
+ * one and arm mStateTimer. mTextureOffsetT accumulates
+ * mTextureScrollRate >> 12 each tick and wraps at 0x1000.
  *
  * This one arms the countdown and installs the next state. */
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef7f8Ev
-void dScMgJump2_c::func_ov006_020ef7f8(){
-  unk_5a74 = 0x78;
-  unk_5a64 = 0;
-  unk_5a68 = 0x4000;
-  *(struct G2*)pad_5004 = data_ov006_0213cc94;
+void dScMgJump2_c::BeginIntro() {
+    mStateTimer = 120;
+    mTextureOffsetT = 0;
+    mTextureScrollRate = 0x4000;
+    mState = &dScMgJump2_c::State_Intro;
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef794Ev
-void dScMgJump2_c::func_ov006_020ef794()
-{
-    s16 *countdown = &unk_5a74;
-    *countdown = *countdown - 1;
-    if (unk_5a74 == 0) {
+void dScMgJump2_c::State_Intro() {
+    mStateTimer--;
+    if (mStateTimer == 0) {
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
             mPromptBlinkTimer = 0;
         }
-        func_ov006_020c7490();
-        func_ov006_020ef768();
+        Jump3D_StartRoundLayout();
+        BeginPlay();
     }
-    func_ov006_020c42bc();
+    Heyho_SeparateAll();
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef768Ev
-void dScMgJump2_c::func_ov006_020ef768()
-{
-    unk_5a74 = 0xf0;
-    *(struct G2 *)pad_5004 = data_ov006_0213cc84;
+void dScMgJump2_c::BeginPlay() {
+    mStateTimer = 240;
+    mState = &dScMgJump2_c::State_Play;
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef5acEv
-void dScMgJump2_c::func_ov006_020ef5ac()
-{
+void dScMgJump2_c::State_Play() {
     s16 done;
-    int prevScore = data_ov006_02140308;
-    int *acc = &unk_5a64;
+    int prevScore = sJumpComboCount;
     int mode;
 
-    *acc += unk_5a68 >> 12;
-    if (unk_5a64 > 0x1000)
-        *acc -= 0x1000;
+    mTextureOffsetT += mTextureScrollRate >> 12;
+    if (mTextureOffsetT > 0x1000)
+        mTextureOffsetT -= 0x1000;
 
     done = 0;
-    mode = data_ov006_02140304;
+    mode = sHeyhoUnsettledCount;
     switch (mode) {
     case 0:
         done = 1;
         break;
     case 1:
-        {
-            int rc = ApproachLinear2(unk_5a74, done, 2);
-            if (rc)
-                done = 1;
-        }
+        if (ApproachLinear2(mStateTimer, 0, 2))
+            done = 1;
         break;
     default:
-        {
-            int rc = ApproachLinear2(unk_5a74, done, 1);
-            if (rc)
-                done = 1;
-        }
+        if (ApproachLinear2(mStateTimer, 0, 1))
+            done = 1;
         break;
     }
 
-    if (done != 0 && data_ov006_02140304 < data_ov006_02140328) {
+    if (done != 0 && sHeyhoUnsettledCount < sHeyhoCount) {
         int value;
         s16 countdown;
-        func_ov006_020c4148();
-        unk_5a74 = 0xf0 - data_ov006_02140308 * 6;
-        countdown = unk_5a74;
+        Heyho_SettleAll();
+        mStateTimer = 240 - sJumpComboCount * 6;
+        countdown = mStateTimer;
         if (countdown < 0x3c)
             countdown = 0x3c;
-        unk_5a74 = countdown;
-        value = (data_ov006_02140308 << 4) + 0x1600;
+        mStateTimer = countdown;
+        value = (sJumpComboCount << 4) + 0x1600;
         if (value > 0x2200)
             value = 0x2200;
-        func_ov006_020c6f8c(value);
+        Jump3D_SetTuning(value);
     }
 
-    func_ov006_020c42bc();
-    func_ov006_020c712c();
+    Heyho_SeparateAll();
+    Jump3D_UpdateAll();
 
-    if (prevScore != data_ov006_02140308) {
-        switch (data_ov006_02140308) {
+    if (prevScore != sJumpComboCount) {
+        switch (sJumpComboCount) {
         case 3:
-            data_ov006_02140328 = 4;
+            sHeyhoCount = 4;
             mPromptEnabled = 0;
             break;
         case 0xa:
-            data_ov006_02140328 = 5;
+            sHeyhoCount = 5;
             break;
         case 0x14:
-            data_ov006_02140328 = 6;
+            sHeyhoCount = 6;
             break;
         }
-        func_ov004_020adb1c(data_ov006_02140308);
+        Mg_SubmitScore(sJumpComboCount);
     }
 
-    if (data_ov006_02140428 != 0)
+    if (sJump3DMariosLeft != 0)
         return;
-    func_ov006_020ef580();
+    BeginEnd();
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef580Ev
-void dScMgJump2_c::func_ov006_020ef580()
-{
-    unk_5a74 = 0x20;
-    *(struct G2 *)pad_5004 = data_ov006_0213cc9c;
+void dScMgJump2_c::BeginEnd() {
+    mStateTimer = 32;
+    mState = &dScMgJump2_c::State_End;
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef4ecEv
-void dScMgJump2_c::func_ov006_020ef4ec()
-{
-  int *acc = &unk_5a64;
-  *acc += unk_5a68 >> 12;
-  if (unk_5a64 > 0x1000)
-  {
-    *acc -= 0x1000;
-  }
-  func_ov006_020c42bc();
-  func_ov006_020c712c();
-  if (ApproachLinear2(unk_5a74, 0, 1) == 0)
-  {
-    return;
-  }
-  func_ov006_020c7388();
-  func_ov006_020c40e8();
-  *(struct G2 *)pad_5004 = data_ov006_0213cc8c;
+void dScMgJump2_c::State_End() {
+    mTextureOffsetT += mTextureScrollRate >> 12;
+    if (mTextureOffsetT > 0x1000)
+        mTextureOffsetT -= 0x1000;
+    Heyho_SeparateAll();
+    Jump3D_UpdateAll();
+    if (ApproachLinear2(mStateTimer, 0, 1) == 0) {
+        return;
+    }
+    Jump3D_SetLowGravity();
+    Heyho_ReactAll();
+    mState = &dScMgJump2_c::State_Result;
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef480Ev
-void dScMgJump2_c::func_ov006_020ef480(){
-    void *obj = func_ov006_020c7300(this);
-    if(obj){
-        obj = func_ov006_020c4060(obj);
-        if(obj){
-            func_ov004_020adb1c(data_ov006_02140308);
-            func_ov004_020b0a54(0x12);
+void dScMgJump2_c::State_Result() {
+    if (Jump3D_AllIdle()) {
+        if (Heyho_AllIdle()) {
+            Mg_SubmitScore(sJumpComboCount);
+            Mg_SetSharedState(MG_STATE_GAME_OVER);
             mPromptEnabled = 0;
-            *(struct G2 *)pad_5004 = data_ov006_0213cc74;
+            mState = &dScMgJump2_c::State_Idle;
         }
     }
-    func_ov006_020c42bc();
-    func_ov006_020c712c();
+    Heyho_SeparateAll();
+    Jump3D_UpdateAll();
 }
 
-// @symbol _ZN12dScMgJump2_c19func_ov006_020ef47cEv
-void dScMgJump2_c::func_ov006_020ef47c()
-{
-}
+void dScMgJump2_c::State_Idle() {}
 
-// @symbol _ZN12dScMgJump2_c8BehaviorEv
-/* Slot 6. unk_5a6c is a particle system's unique ID, handed to
- * NewUnkCallback818 and back each frame. The object FromUniqueID returns is
- * untyped, so its fields at 0x50 and 0x58 stay raw. Both Particle::System
- * calls keep their mangled spellings: declaring the real Fix12<int>
- * parameters changes how the call passes them. */
-s32 dScMgJump2_c::Behavior()
-{
-    unk_5a6c = _ZN8Particle6System17NewUnkCallback818Ejj5Fix12IiES2_S2_PK11Vector3_16f(
-        unk_5a6c, 0xf0, 0x400000, 0x800000, -0x480000, 0);
-    void *system = Particle::System::FromUniqueID(unk_5a6c);
+/* Slot 6. mParticleID is a particle system's unique ID, handed to
+ * NewCleanParticle and back each frame. The object FromUniqueID returns is
+ * a Particle::System. */
+s32 dScMgJump2_c::Behavior() {
+    mParticleID =
+        Particle::System::NewCleanParticle(mParticleID, 0xf0, 0x400000, 0x800000, -0x480000, 0);
+    Particle::System *system = Particle::System::FromUniqueID(mParticleID);
     if (system != 0) {
-        *(int *)((char *)system + 0x50) = 0x4000;
-        *(unsigned char *)((char *)system + 0x58) = 0x2c;
+        system->callbackScale = 0x4000;
+        system->emitInterval = 0x2c;
     }
-    func_ov006_020eef90();
-    {
-        dScMgJump2_cState *pp = (dScMgJump2_cState *)pad_5004;
-        (this->**pp)();
-    }
+    Jump2Popup_UpdateAll();
+    (this->*mState)();
     return 1;
 }
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_0203cd80(int* m, int x);
 
-void func_ov006_020ef2b8(void) {
-    int light0[3];
-    int light1[3];
-    *(volatile int*)0x40004cc = 0x7fff;
-    *(volatile int*)0x40004cc = 0x40007fff;
-    light0[0] = 0;
-    light0[1] = 0;
-    light0[2] = 0xfffff008;
-    func_0203cd80(light0, 0x2000);
-    func_0203ccd4((struct Vector3 *)light0, 0);
-    *(volatile int*)0x40004c8 =
-        (((short)light0[0] >> 3) & 0x3ff) |
-        ((((short)light0[1] >> 3) & 0x3ff) << 10) |
-        ((((short)light0[2] >> 3) & 0x3ff) << 20);
-    light1[2] = 0xfffff008;
-    light1[0] = 0;
-    light1[1] = 0;
-    *(volatile int*)0x4000440 = 2;
-    *(volatile int*)0x4000454 = 0;
-    func_0203cd80(light1, 0x2000);
-    func_0203ccd4((struct Vector3 *)light1, 0);
-    *(volatile int*)0x40004c8 =
-        ((((short)light1[0] >> 3) & 0x3ff) |
-        ((((short)light1[1] >> 3) & 0x3ff) << 10) |
-        ((((short)light1[2] >> 3) & 0x3ff) << 20)) | 0x40000000;
-}
+void Jump2_SetLights(void) {
+    Vector3 light0;
+    Vector3 light1;
+    G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
+    G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
+    light0.x = 0;
+    light0.y = 0;
+    light0.z = -0xff8;
+    func_0203cd80(&light0, 0x2000);
+    func_0203ccd4(&light0, 0);
+    G3_LightVector(GX_LIGHTID_0, light0.x, light0.y, light0.z);
+    light1.z = -0xff8;
+    light1.x = 0;
+    light1.y = 0;
+    G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
+    G3_Identity();
+    func_0203cd80(&light1, 0x2000);
+    func_0203ccd4(&light1, 0);
+    G3_LightVector(GX_LIGHTID_1, light1.x, light1.y, light1.z);
 }
 
-// @symbol _ZN12dScMgJump2_c6RenderEv
-/* Slot 9. mModel is raw bytes in the header (the destructor has to destroy
- * it before the arrays), so it is cast to Model here. The component block
- * at mModel + 8 is reached by offset: naming it through Model changes the
- * code. */
-s32 dScMgJump2_c::Render()
-{
-    struct S3 scale;
-    void *anim;
+/* Slot 9. */
+// Consumed runtime-material prefix; this is not the BMD file record.
+struct MaterialScrollView {
+    u8 prefix[0x18];
+    s32 textureOffsetT;
+};
+
+s32 dScMgJump2_c::Render() {
+    MaterialScrollView *material;
     int count;
     int x;
     int i;
 
-    func_ov004_020b1a5c(data_ov006_02140308, 4);
-    func_ov006_020eef58();
-    func_ov006_020ef2b8();
-    Matrix4x3_FromTranslation(&data_020a0e68, 0, 0xffead000, -0xa0000);
-    *(struct M48 *)&((Model *)mModel)->mat4x3 = *(struct M48 *)&data_020a0e68;
+    Mg_DrawTopRightCounter(sJumpComboCount, 4);
+    Jump2Popup_DrawAll();
+    Jump2_SetLights();
+    Matrix4x3_FromTranslation(&gScratchMtx, 0, 0xffead000, -0xa0000);
+    mModel.mat4x3 = gScratchMtx;
 
-    scale = *(struct S3 *)&data_ov006_0213ccb0;
+    /* Kept (#821 r77): the ROM copy-initializes the scale with one ldm/stm
+       block move, which only a POD VecFx32 gives (a Vector3 copy is
+       memberwise); Render takes the game's Vector3, so it casts there. */
+    VecFx32 scale = sJump2RenderScale;
 
     {
-        int *obj = (int *)(mModel + 8);
-        anim = (void *)obj[1];
-        func_02045e44((void *)obj, 1, 0);
+        ModelComponents *components = &mModel.data;
+        material = (MaterialScrollView *)components->materials;
+        components->func_02045e44(1, 0);
     }
-    *(int *)((char *)anim + 0x18) = unk_5a64;
-    {
-        Model *model = (Model *)mModel;
-        model->Render((Vector3 *)&scale);
-    }
+    material->textureOffsetT = mTextureOffsetT;
+    mModel.Render((Vector3 *)&scale);
 
-    func_ov006_020c70d0();
-    func_ov006_020c425c();
+    Jump3D_DrawAll();
+    Heyho_DrawAll();
 
-    if (unk_4664 == 1) {
+    if (mDrawSubScreen == 1) {
         x = 0x6e;
-        count = data_ov006_02140428;
+        count = sJump3DMariosLeft;
         for (i = 0; i < 3; i++) {
             if (i >= count) {
                 int idx = GetGameLanguage();
-                DrawOamSprite((void *)data_ov006_0213cccc[idx][1], (void *)x, 0xc, (void *)0);
+                DrawOamSprite(sJump2TextSpritesByLanguage[idx][1], x, 12, 0);
             } else {
-                RenderOamMainScreen(data_ov006_02134cf8, x, 0xc, -1, -1);
+                RenderOamMainScreen(sJumpLifeIconSprite, x, 12, -1, -1);
             }
             x += 0x12;
         }
@@ -567,88 +413,64 @@ s32 dScMgJump2_c::Render()
     return 1;
 }
 
-// @symbol _ZN12dScMgJump2_c16CleanupResourcesEv
-/* Slot 3. data_ov006_021421b8 points at the model's file handle; it is
+/* Slot 3. sJump2BackFile points at the model's file handle; it is
  * released and cleared. */
-s32 dScMgJump2_c::CleanupResources()
-{
-    ((SharedFilePtr *)data_ov006_021421b8)->Release();
-    data_ov006_021421b8 = 0;
-    func_ov004_020ad90c();
+s32 dScMgJump2_c::CleanupResources() {
+    sJump2BackFile->Release();
+    sJump2BackFile = 0;
+    Mg_CommitRecords();
     return 1;
 }
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_020ef0d4(int table, int count){
-  data_ov006_021421b0 = (struct Elem *)table;
-  data_ov006_021421bc = count;
-  data_ov006_021421b4 = 0;
-}
+void Jump2Popup_InitPool(int table, int count) {
+    sJump2Popups = (struct Jump2Popup *)table;
+    sJump2PopupCount = count;
+    data_ov006_021421b4 = 0;
 }
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_020ef05c(int x, int y, int sprite)
-{
+void Jump2Popup_Spawn(int x, int y, int number) {
     int i;
-    for (i = data_ov006_021421bc - 1; i >= 0; i--) {
-        if (data_ov006_021421b0[i].active == 0) {
-            data_ov006_021421b0[i].func_ov006_020eee3c(x, y, sprite);
+    for (i = sJump2PopupCount - 1; i >= 0; i--) {
+        if (sJump2Popups[i].active == 0) {
+            sJump2Popups[i].Spawn(x, y, number);
             return;
         }
     }
 }
-}
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_020eeff0(void){
+void Jump2Popup_ClearAll(void) {
     int i;
-    for(i=0;i<data_ov006_021421bc;i++){
-        data_ov006_021421b0[i].active = 0;
+    for (i = 0; i < sJump2PopupCount; i++) {
+        sJump2Popups[i].active = 0;
     }
-    data_ov006_021421c0=0;
-}
+    sJump2PopupList = 0;
 }
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_020eef90(void)
-{
-    int i = 0;
-    if (i < data_ov006_021421bc) {
-        int offset = 0;
-        do {
-            ((Elem *)((char *)data_ov006_021421b0 + offset))->func_ov006_020eedc8();
-            i++;
-            offset += 0x24;
-        } while (i < data_ov006_021421bc);
+void Jump2Popup_UpdateAll(void) {
+    int i;
+    for (i = 0; i < sJump2PopupCount; i++) {
+        sJump2Popups[i].Tick();
     }
 }
+
+void Jump2Popup_DrawAll(void) {
+    Jump2PopupLink *node;
+    for (node = sJump2PopupList; node != 0; node = node->next)
+        ((Jump2Popup *)node)->DrawNumber();
 }
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_020eef58(void) {
-    void *node = data_ov006_021421c0;
-    if (node == 0) return;
-    do {
-        ((Elem *)node)->func_ov006_020eed68();
-        node = *(void **)node;
-    } while (node != 0);
-}
+void Jump2PopupLink::Link() {
+    next = sJump2PopupList;
+    sJump2PopupList = this;
 }
 
-// @symbol _ZN4Node19func_ov006_020eef40Ev
-void Node::func_ov006_020eef40(){
-  *(void**)this = data_ov006_021421c0;
-  data_ov006_021421c0 = this;
-}
-
-// @symbol _ZN4Node19func_ov006_020eeef4Ev
-void Node::func_ov006_020eeef4() {
-    struct Node* prev = data_ov006_021421c0;
+void Jump2PopupLink::Unlink() {
+    struct Jump2PopupLink *prev = sJump2PopupList;
     if (prev == this) {
-        data_ov006_021421c0 = this->next;
+        sJump2PopupList = this->next;
         return;
     }
-    struct Node* cur = prev->next;
+    struct Jump2PopupLink *cur = prev->next;
     while (cur) {
         if (cur == this) {
             prev->next = this->next;
@@ -659,67 +481,51 @@ void Node::func_ov006_020eeef4() {
     }
 }
 
-// @symbol _ZN4Elem19func_ov006_020eee3cEiii
-void Elem::func_ov006_020eee3c(int startX, int startY, int spriteId)
-{
+void Jump2Popup ::Spawn(int startX, int startY, int value) {
     x = startX;
     y = startY;
-    speedX = 0;
-    speedY = 0x4000;
+    speed.x = 0;
+    speed.y = 0x4000;
     targetX = startX;
     targetY = startY - 0x40000;
-    if (targetY < 0x8000) {
-        int limit = func_ov004_020b04c0() << 12;
-        if (targetY > -limit) {
-            targetY = 0x8000;
-            goto done;
-        }
-    }
-    if (targetY >= -0xb8000 - (func_ov004_020b04c0() << 12))
-        goto done;
-    targetY = -0xb8000 - (func_ov004_020b04c0() << 12);
-done:
+    if (targetY < 0x8000 && targetY > -(Mg_GetTopScreenYOffset() << 12))
+        targetY = 0x8000;
+    else if (targetY < -0xb8000 - (Mg_GetTopScreenYOffset() << 12))
+        targetY = -0xb8000 - (Mg_GetTopScreenYOffset() << 12);
     life = 0x80;
     active = 1;
-    sprite = (short)spriteId;
-    ((Node *)this)->func_ov006_020eef40();
+    number = (short)value;
+    Link();
 }
 
-// @symbol _ZN4Elem19func_ov006_020eedc8Ev
-void Elem::func_ov006_020eedc8() {
-    if (active == 0) return;
+void Jump2Popup::Tick() {
+    if (active == 0)
+        return;
     if (ApproachLinear2(life, 0, 1) != 0) {
-        ((Node *)this)->func_ov006_020eeef4();
+        Unlink();
         active = 0;
     }
-    ApproachLinear(x, targetX, speedX);
-    ApproachLinear(y, targetY, speedY);
-    func_0203d630(&speedX, 0xf00);
+    ApproachLinear(x, targetX, speed.x);
+    ApproachLinear(y, targetY, speed.y);
+    func_0203d630(&speed, 0xf00);
 }
 
-// @symbol _ZN4Elem19func_ov006_020eed68Ev
-void Elem::func_ov006_020eed68()
-{
-    if (active == 0) return;
-    func_ov004_020b2444(x >> 12, y >> 12,
-                        sprite, -1, -1, 0, data_ov006_021421b4);
+void Jump2Popup::DrawNumber() {
+    if (active == 0)
+        return;
+    Mg_DrawBigNumber(x >> 12, y >> 12, number, -1, -1, 0, data_ov006_021421b4);
 }
 
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_020eed64(void *object)
-{
-}
-}
+/* Empty and out of line, the partner of the constructor above. */
+Jump2Popup::~Jump2Popup() {}
 
-// @symbol _ZN12dScMgJump2_cD0Ev
 /* Generated from the destructor below. */
 
-// @symbol _ZN12dScMgJump2_cD1Ev
 /* Defined in the class body in include/dScMgJump2_c.h, which explains why.
    mwccarm emits D1 and D0 from it, in this order. */
 
 /* Static-init globals (was the handwritten __sinit_ov006_02130f00 shard).
  * Definition order is the retail initializer's construction order: the
  * 0x203 model handle, then the 0x204 model handle. */
-Jump2ModelFile data_ov006_021421cc(0x203);
-Jump2ModelFile data_ov006_021421c4(0x204);
+ModelFile gOV006JumpBack01ModelFile(ASSET_JUMP_BACK01_BMD);
+ModelFile sJump2Back02ModelFile(ASSET_JUMP_BACK02_BMD);

@@ -1,0 +1,89 @@
+{
+  "id": "arm9/CTRDG_Proc",
+  "module": "arm9",
+  "source": "src/engine/ctrdg/CTRDG_Proc.cpp",
+  "promoted_source": "src/engine/ctrdg/CTRDG_Proc.cpp",
+  "status": "promoted",
+  "boundary_confidence": "high",
+  "boundary_evidence": [
+    "contiguous linker run: 0x0206a600..0x0206a928, 5 functions, gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
+    "REFERENCE ORDER: pret's pokediamond has the Nitro SDK's ctrdg_proc.c as CTRDG_proc.s, whose functions run, by address, CTRDGi_CallbackForSetPhi, CTRDG_TerminateForPulledOut, CTRDGi_PulledOutCallback, CTRDGi_CallbackForInitModuleInfo, CTRDGi_InitModuleInfo, CTRDG_Init. This run is the same list in the same order without CTRDGi_CallbackForSetPhi; each member has its counterpart's body shape, and CTRDGi_CallbackForInitModuleInfo and CTRDG_Init match theirs statement for statement.",
+    "DATA: that file's .bss in pret runs InitModuleInfo's flag, CallbackForSetPhi's flag, CTRDG_Init's flag, isOnTerminate, the pulled-out hook, then the header copy. Here, with the two words only the newer code uses gone, it is data_020a9de4 (the flag func_0206a6d0 sets), data_020a9de8 (CTRDG_Init's), data_020a9dec (the hook func_0206a634 calls and CTRDG_Init clears) and data_020a9e00 (the header copy func_0206a6d0 fills).",
+    "BOTTOM EDGE: CTRDGi_InitCommon (0x0206a5c0..0x0206a600) is the top of ctrdg_common.c (arm9/CTRDG_Common).",
+    "TOP EDGE: func_0206a928 (0x0206a928, 0x1360 bytes) is a formatted-output routine, not cartridge code."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0206a600",
+      "end": "0x0206a928"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "CTRDG_TerminateForPulledOut",
+      "address": "0x0206a600",
+      "size": "0x00000034",
+      "legacy_source": "src/unnamed/arm9/0206/func_0206a600.c",
+      "ordinal": 0
+    },
+    {
+      "symbol": "CTRDGi_PulledOutCallback",
+      "address": "0x0206a634",
+      "size": "0x00000060",
+      "legacy_source": "src/unnamed/arm9/0206/func_0206a600.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "CTRDGi_CallbackForInitModuleInfo",
+      "address": "0x0206a694",
+      "size": "0x0000003c",
+      "legacy_source": "src/unnamed/arm9/0206/func_0206a694.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "CTRDGi_InitModuleInfo",
+      "address": "0x0206a6d0",
+      "size": "0x000001bc",
+      "legacy_source": "src/unnamed/arm9/0206/func_0206a6d0.cpp",
+      "ordinal": 3
+    },
+    {
+      "symbol": "CTRDG_Init",
+      "address": "0x0206a88c",
+      "size": "0x0000009c",
+      "legacy_source": "src/CTRDG_Init.c",
+      "ordinal": 4
+    }
+  ],
+  "data": [],
+  "bss": [],
+  "relocations": [],
+  "compiler_only_output": [],
+  "notes": [
+    "CTRDG_TerminateForPulledOut, CTRDGi_PulledOutCallback and CTRDGi_InitModuleInfo are older versions of pret's functions of those names, at the same places in the file's order; each comment says what differs.",
+    "`#pragma opt_strength_reduction off` (func_0206a6d0's, from its shard) is set for the whole file: mwccarm generates code only after reading the whole file, so the pragma scoped with push/pop around func_0206a6d0 changes nothing, and the other four functions compile the same with it on."
+  ],
+  "verification": {
+    "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "object": "build/tu/arm9-CTRDG_Proc/CTRDG_Proc.o (gitignored)",
+    "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
+    "functions_matched": 5,
+    "functions_declared": 5,
+    "compilerOnlyOutput": {
+      "requested": [],
+      "deadstripped": [],
+      "data": [],
+      "dataExternalized": []
+    },
+    "criteria": {
+      "every_declared_function_defined": "PASS",
+      "every_declared_function_bytes_match": "PASS",
+      "declared_function_set_equals_defined_function_set": "PASS",
+      "functions_occur_in_expected_order": "PASS",
+      "relocation_destinations_verified": "PASS"
+    }
+  }
+}

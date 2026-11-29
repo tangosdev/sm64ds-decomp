@@ -1,45 +1,45 @@
 _ZN9daMoray_cD1Ev kind:function(arm,size=0x68) addr:0x021111a0
 _ZN9daMoray_cD0Ev kind:function(arm,size=0x7c) addr:0x02111208
-_ZN9daMoray_c19func_ov016_02111284Ev kind:function(arm,size=0x2b0) addr:0x02111284
-_ZN9daMoray_c19func_ov016_02111534Ev kind:function(arm,size=0x70) addr:0x02111534
-_ZN9daMoray_c16BookSwitch_SpawnEv kind:function(arm,size=0x1c) addr:0x021115a4
-_ZN9daMoray_c19func_ov016_021115c0Ev kind:function(arm,size=0x158) addr:0x021115c0
-_ZN9daMoray_c19func_ov016_02111718Ev kind:function(arm,size=0x40) addr:0x02111718
-_ZN9daMoray_c19func_ov016_02111758Ev kind:function(arm,size=0x108) addr:0x02111758
-_ZN9daMoray_c19func_ov016_02111860Ev kind:function(arm,size=0x54) addr:0x02111860
-_ZN9daMoray_c19func_ov016_021118b4Ev kind:function(arm,size=0xe0) addr:0x021118b4
-_ZN9daMoray_c19func_ov016_02111994Ev kind:function(arm,size=0x58) addr:0x02111994
-_ZN9daMoray_c19func_ov016_021119ecEv kind:function(arm,size=0x1c0) addr:0x021119ec
-_ZN9daMoray_c19func_ov016_02111bacEv kind:function(arm,size=0x44) addr:0x02111bac
-_ZN9daMoray_c19func_ov016_02111bf0EPNS_5StateE kind:function(arm,size=0x50) addr:0x02111bf0
-_ZN9daMoray_c19func_ov016_02111c40Ev kind:function(arm,size=0x2f8) addr:0x02111c40
+_ZN9daMoray_c18UpdateHitCylindersEv kind:function(arm,size=0x2b0) addr:0x02111284
+_ZN9daMoray_c16StateRetreatMainEv kind:function(arm,size=0x70) addr:0x02111534
+_ZN9daMoray_c16StateRetreatInitEv kind:function(arm,size=0x1c) addr:0x021115a4
+_ZN9daMoray_c17StatePathSwimMainEv kind:function(arm,size=0x158) addr:0x021115c0
+_ZN9daMoray_c17StatePathSwimInitEv kind:function(arm,size=0x40) addr:0x02111718
+_ZN9daMoray_c14StateLungeMainEv kind:function(arm,size=0x108) addr:0x02111758
+_ZN9daMoray_c14StateLungeInitEv kind:function(arm,size=0x54) addr:0x02111860
+_ZN9daMoray_c16StateSwimOutMainEv kind:function(arm,size=0xe0) addr:0x021118b4
+_ZN9daMoray_c16StateSwimOutInitEv kind:function(arm,size=0x58) addr:0x02111994
+_ZN9daMoray_c16StateDenWaitMainEv kind:function(arm,size=0x1c0) addr:0x021119ec
+_ZN9daMoray_c16StateDenWaitInitEv kind:function(arm,size=0x44) addr:0x02111bac
+_ZN9daMoray_c8SetStateEPNS_5StateE kind:function(arm,size=0x50) addr:0x02111bf0
+_ZN9daMoray_c10UpdatePoseEv kind:function(arm,size=0x2f8) addr:0x02111c40
 _ZN9daMoray_c16CleanupResourcesEv kind:function(arm,size=0x48) addr:0x02111f38
 _ZN9daMoray_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x02111f80
 _ZN9daMoray_c6RenderEv kind:function(arm,size=0x8c) addr:0x02111f84
 _ZN9daMoray_c8BehaviorEv kind:function(arm,size=0x1b0) addr:0x02112010
 _ZN9daMoray_c13InitResourcesEv kind:function(arm,size=0x3c8) addr:0x021121c0
-daMoray_c_classInit kind:function(arm,size=0x84) addr:0x02112588
+_Z19daMoray_c_classInitv kind:function(arm,size=0x84) addr:0x02112588
 _ZN14daObjKi_Fune_cD1Ev kind:function(arm,size=0x44) addr:0x0211260c
 _ZN14daObjKi_Fune_cD0Ev kind:function(arm,size=0x58) addr:0x02112650
-_ZN14daObjKi_Fune_c19func_ov016_021126a8Ev kind:function(arm,size=0x48) addr:0x021126a8
+_ZN14daObjKi_Fune_c17UpdateModelMatrixEv kind:function(arm,size=0x48) addr:0x021126a8
 _ZN14daObjKi_Fune_c16CleanupResourcesEv kind:function(arm,size=0x54) addr:0x021126f0
 _ZN14daObjKi_Fune_c6RenderEv kind:function(arm,size=0x28) addr:0x02112744
 _ZN14daObjKi_Fune_c8BehaviorEv kind:function(arm,size=0xd0) addr:0x0211276c
 _ZN14daObjKi_Fune_c13InitResourcesEv kind:function(arm,size=0x164) addr:0x0211283c
-daObjKi_Fune_c_classInit_KI_FUNE_UP kind:function(arm,size=0x30) addr:0x021129a0
-daObjKi_Fune_c_classInit_KI_FUNE kind:function(arm,size=0x30) addr:0x021129d0
+_Z35daObjKi_Fune_c_classInit_KI_FUNE_UPv kind:function(arm,size=0x30) addr:0x021129a0
+_Z32daObjKi_Fune_c_classInit_KI_FUNEv kind:function(arm,size=0x30) addr:0x021129d0
 _ZN16daObjKi_Hasira_cD1Ev kind:function(arm,size=0x44) addr:0x02112a00
 _ZN16daObjKi_Hasira_cD0Ev kind:function(arm,size=0x58) addr:0x02112a44
-_ZN16daObjKi_Hasira_c19func_ov016_02112a9cEv kind:function(arm,size=0x48) addr:0x02112a9c
+_ZN16daObjKi_Hasira_c17UpdateModelMatrixEv kind:function(arm,size=0x48) addr:0x02112a9c
 _ZN16daObjKi_Hasira_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02112ae4
 _ZN16daObjKi_Hasira_c6RenderEv kind:function(arm,size=0x28) addr:0x02112b28
 _ZN16daObjKi_Hasira_c8BehaviorEv kind:function(arm,size=0x2cc) addr:0x02112b50
 _ZN16daObjKi_Hasira_c13InitResourcesEv kind:function(arm,size=0xa8) addr:0x02112e1c
-daObjKi_Hasira_c_classInit kind:function(arm,size=0x30) addr:0x02112ec4
+_Z26daObjKi_Hasira_c_classInitv kind:function(arm,size=0x30) addr:0x02112ec4
 _ZN13daObjKi_Ita_cD1Ev kind:function(arm,size=0x50) addr:0x02112ef4
 _ZN13daObjKi_Ita_cD0Ev kind:function(arm,size=0x64) addr:0x02112f44
 _ZN13daObjKi_Ita_c13InitResourcesEv kind:function(arm,size=0x14) addr:0x02112fa8
-daObjKi_Ita_c_classInit kind:function(arm,size=0x3c) addr:0x02112fbc
+_Z23daObjKi_Ita_c_classInitv kind:function(arm,size=0x3c) addr:0x02112fbc
 _ZN13daSlide_Box_cD1Ev kind:function(arm,size=0x4c) addr:0x02112ff8
 _ZN13daSlide_Box_cD0Ev kind:function(arm,size=0x60) addr:0x02113044
 _ZN13daSlide_Box_c11UpdateModelEv kind:function(arm,size=0x48) addr:0x021130a4
@@ -47,7 +47,7 @@ _ZN13daSlide_Box_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02113
 _ZN13daSlide_Box_c6RenderEv kind:function(arm,size=0x28) addr:0x02113130
 _ZN13daSlide_Box_c8BehaviorEv kind:function(arm,size=0x2dc) addr:0x02113158
 _ZN13daSlide_Box_c13InitResourcesEv kind:function(arm,size=0xdc) addr:0x02113434
-daSlide_Box_c_classInit kind:function(arm,size=0x3c) addr:0x02113510
+_Z23daSlide_Box_c_classInitv kind:function(arm,size=0x3c) addr:0x02113510
 data_ov016_0211354c kind:data(any) addr:0x0211354c
 data_ov016_02113550 kind:data(any) addr:0x02113550
 data_ov016_02113554 kind:data(any) addr:0x02113554
@@ -57,16 +57,16 @@ data_ov016_021135f4 kind:data(any) addr:0x021135f4 ambiguous
 data_ov016_021136d4 kind:data(any) addr:0x021136d4 ambiguous
 data_ov016_021136dc kind:data(any) addr:0x021136dc
 data_ov016_021136e4 kind:data(any) addr:0x021136e4
-__sinit_daMoray_c.cpp kind:function(arm,size=0x1d0) addr:0x021136ec
+__sinit_d_a_moray.cpp kind:function(arm,size=0x1d0) addr:0x021136ec
 __sinit_d_a_obj_ki_fune.cpp kind:function(arm,size=0xbc) addr:0x021138bc
-__sinit_daObjKi_Hasira_c.cpp kind:function(arm,size=0x6c) addr:0x02113978
+__sinit_d_a_obj_ki_hasira.cpp kind:function(arm,size=0x6c) addr:0x02113978
 __sinit_d_a_obj_ki_ita.cpp kind:function(arm,size=0x6c) addr:0x021139e4
-__sinit_daSlide_Box_c.cpp kind:function(arm,size=0x6c) addr:0x02113a50
-.p__sinit_daMoray_c.cpp kind:data(word) addr:0x02113abc
+__sinit_d_a_slide_box.cpp kind:function(arm,size=0x6c) addr:0x02113a50
+.p__sinit_d_a_moray.cpp kind:data(word) addr:0x02113abc
 .p__sinit_d_a_obj_ki_fune.cpp kind:data(word) addr:0x02113ac0
-.p__sinit_daObjKi_Hasira_c.cpp kind:data(word) addr:0x02113ac4
+.p__sinit_d_a_obj_ki_hasira.cpp kind:data(word) addr:0x02113ac4
 .p__sinit_d_a_obj_ki_ita.cpp kind:data(word) addr:0x02113ac8
-.p__sinit_daSlide_Box_c.cpp kind:data(word) addr:0x02113acc
+.p__sinit_d_a_slide_box.cpp kind:data(word) addr:0x02113acc
 data_ov016_02113ae0 kind:data(any) addr:0x02113ae0
 data_ov016_02113ae4 kind:data(any) addr:0x02113ae4
 data_ov016_02113ae8 kind:data(any) addr:0x02113ae8
@@ -146,7 +146,6 @@ data_ov016_0211462c kind:data(any) addr:0x0211462c ambiguous
 data_ov016_021146f0 kind:data(any) addr:0x021146f0 ambiguous
 data_ov016_02114750 kind:data(any) addr:0x02114750 ambiguous
 data_ov016_02114768 kind:data(any) addr:0x02114768 ambiguous
-data_ov016_021147c4 kind:data(any) addr:0x021147c4 ambiguous
 data_ov016_02114824 kind:data(any) addr:0x02114824 ambiguous
 data_ov016_02114860 kind:data(any) addr:0x02114860 ambiguous
 data_ov016_02114874 kind:data(any) addr:0x02114874 ambiguous
@@ -164,6 +163,7 @@ _ZTS9daMoray_c kind:data(any) addr:0x021148c8
 _ZTI9daMoray_c kind:data(any) addr:0x021148d4
 g_profile_MORAY kind:data(any) addr:0x021148e0 ambiguous
 data_ov016_021148f0 kind:data(any) addr:0x021148f0 ambiguous
+data_ov016_021148fc kind:data(word[3]) addr:0x021148fc
 data_ov016_02114908 kind:data(any) addr:0x02114908
 _ZTV9daMoray_c kind:data(any) addr:0x02114958
 data_ov016_021149d4 kind:data(any) addr:0x021149d4
@@ -200,10 +200,10 @@ data_ov016_02114d8c kind:bss addr:0x02114d8c
 data_ov016_02114d9c kind:bss addr:0x02114d9c
 data_ov016_02114dac kind:bss addr:0x02114dac
 data_ov016_02114dbc kind:bss addr:0x02114dbc
-data_ov016_02114dcc kind:bss addr:0x02114dcc
-data_ov016_02114dd4 kind:bss addr:0x02114dd4
-data_ov016_02114ddc kind:bss addr:0x02114ddc
-data_ov016_02114de4 kind:bss addr:0x02114de4
+gKiFuneDownACollisionFile kind:bss addr:0x02114dcc
+gKiFuneUpModelFile kind:bss addr:0x02114dd4
+gKiFuneUpCollisionFile kind:bss addr:0x02114ddc
+gKiFuneDownAModelFile kind:bss addr:0x02114de4
 @820 kind:bss addr:0x02114dec
 @605 kind:bss addr:0x02114df8
 @604 kind:bss addr:0x02114e04
@@ -216,8 +216,8 @@ data_ov016_02114e44 kind:bss addr:0x02114e44
 data_ov016_02114e4c kind:bss addr:0x02114e4c
 @356 kind:bss addr:0x02114e54
 @612 kind:bss addr:0x02114e60
-data_ov016_02114e6c kind:bss addr:0x02114e6c
-data_ov016_02114e74 kind:bss addr:0x02114e74
+gKiSlideBoxCollisionFile kind:bss addr:0x02114e6c
+gKiSlideBoxModelFile kind:bss addr:0x02114e74
 @580 kind:bss addr:0x02114e7c
 @579 kind:bss addr:0x02114e88
 data_ov016_02114e94 kind:bss addr:0x02114e94

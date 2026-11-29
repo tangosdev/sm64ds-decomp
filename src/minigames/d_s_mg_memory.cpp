@@ -4,21 +4,40 @@
  *
  * leftovers:
  *   - func_ and data_ helpers are still the linker names.
- *   - CheckFinished reads unk_0a8 through WordAt. As a plain member the
+ *   - CheckFinished reads mCredits through WordAt. As a plain member the
  *     multiply-add takes its registers the other way round.
- *   - ShuffleCards: mValueCounts[slot] hoists the base; adding the slot
- *     to 0x5330 matches.
- *   - cstd::atan2 stays the mangled symbol (Fix12<int> by value).
- *   - the factory builds the object by hand because the class has no
- *     constructor declared yet.
+ *   - DrawCards still steps a `char *` cursor over the cards; mCards[i]
+ *     does not match there (measured; see the function).
  */
 
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_s_mg_memory_AssetId {
+    ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb,
+    ASSET_D_2D_MG_CARD_NCG_BIN = 0x00ba,
+    ASSET_D_2D_MG_CARD_S_NCG_BIN = 0x00bc,
+    ASSET_D_2D_MG_CARD_F_NCG_BIN = 0x00b7,
+    ASSET_D_2D_MG_CARD_G_NCG_BIN = 0x00b8,
+    ASSET_D_2D_MG_CARD_I_NCG_BIN = 0x00b9
+};
+
 #include "dScMgMemory_c.h"
+#include "nitro/hw/registers.h"
 #include "common.h"
 #include "types.h"
 #include "PlayerInput.h"
 #include "decl_common.h"
+#include "LevelRng.h"
+#include "math/CalcLib.h"
 #include "Sound.h"
+#include "SpawnInfo.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/gx/gx_bgcnt.h"
+
+namespace cstd {
+s16 atan2(s32, s32);
+}
 
 /* State numbers follow the card PMF table initialized by
  * __sinit_ov006_021311c8. These descriptive names are reconstructed. */
@@ -34,259 +53,216 @@ enum MemoryCardState {
 
 typedef void (dScMgMemory_c::*dScMgMemory_cState)();
 typedef void (dScMgMemory_c::*dScMgMemory_cCardState)(int);
-extern "C" dScMgMemory_cState data_ov006_021422bc[];
-extern "C" dScMgMemory_cState data_ov006_021422dc[];
-extern dScMgMemory_cState data_ov006_02142304[];
-extern dScMgMemory_cCardState data_ov006_02142334[];
-/* The player-state table filled by the same initializer; no enrolled
- * consumer names it yet, so it keeps the shard's grouping with the
- * no-arg tables. */
-extern "C" dScMgMemory_cState data_ov006_021422a4[];
-
-/* A walk that advances the scene pointer. The card sits at 0x51a8 so the
- * address stays add #0x5000 plus the field. mCards[i] did not match in
- * DrawCards, RoundWaitDeal, or ShuffleCards. */
-struct dMgMemoryCardCur {
-    char pad[0x51a8];
-    dMgMemoryCard_c card;
-};
-
-namespace GX { void LoadOBJPltt(void const *, unsigned int, unsigned int); }
-
-namespace GXS { void LoadOBJPltt(void const *, unsigned int, unsigned int); }
+typedef void (dScMgMemory_c::*dScMgMemory_cPlayerState)(int);
+extern "C" dScMgMemory_cState sMemoryResultTable[];
+extern "C" dScMgMemory_cState sMemoryStateTable[];
+extern dScMgMemory_cState sMemoryRoundTable[];
+extern dScMgMemory_cCardState sMemoryCardTable[];
+/* daPly_c markers use the int-argument handlers, like the card handlers. */
+extern "C" dScMgMemory_cPlayerState sMemoryPlayerTable[];
 
 extern "C" {
-extern void func_ov004_020b1e34(void* c, int a, int b, int d);
-extern void func_ov004_020b0d8c(void *c, int arg1, int arg2);
-/* cstd::atan2 takes Fix12<int> by value, which mwccarm passes differently
- * from these plain ints, so it keeps its mangled name. */
-extern short _ZN4cstd5atan2E5Fix12IiES1_(int y, int x);
-extern short data_02082214[];
-void func_02012790(int a);
-void func_ov004_020b5dd4(void);
-extern void Hud_RenderSprite(void *a0, int a1, int a2, int a3, int a4);
-extern u16 data_ov006_0213d168[];
-extern void *data_ov006_0214236c[];
-extern unsigned short data_ov006_0213d0a8[];
-extern void func_ov004_020ad79c(int a, int b);
-extern s16 data_02082214[];
-extern u16* data_ov006_0213d09c[];
-extern int func_ov004_020b56c8(int);
-extern short data_ov004_020bf9e4;
-extern void func_ov004_020b67f8(void);
-extern void func_ov004_020b0a54(int c);
-extern void func_ov004_020adb1c(int self);
-extern void func_ov006_020c0c80(void *c);
-extern void func_ov006_020c1604(char *c, int unused, short count, int ready);
-extern int data_0209d4b8;
-extern int RandomIntInternal(int *seed);
+extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern u16 sMemoryCardFrameSprites[];
+extern OamAttr *sMemoryCardSprites[];
+extern unsigned short sMemoryFlipFrameTimes[];
+extern void Mg_SaveRecordPair(int a, int b);
+extern u16 *sMemoryCardPositionsPerDifficulty[];
+extern short gMgCoinsStatus;
+extern void Mg_SetSharedState(int c);
+extern void Mg_SubmitScore(int self);
 extern void FreeGfxSlotsById(int x);
-void func_ov006_020c0aa8(char *p);
-void func_ov004_020b1bc8(char *c, int a, int b, int d);
-void func_ov006_020c1804(char *p);
-void func_ov004_020b65e4(void);
-int func_ov006_020c19d0(void *p);
-void func_ov006_0210a534(void);
 s32 GetGameLanguage(void);
 void *LoadFile(int handle);
 void DecompressLZ16(void *src, void *dst);
 void Deallocate(void *ptr);
-int func_ov006_020c1a88(void *c);
-int func_ov004_020ad8b8(void);
-int func_ov004_020ad878(void);
-void func_ov004_020b66d4(void);
-int func_ov006_020c1718(int *p);
-void func_ov004_020b04d0(int v);
-void func_ov004_020b682c(void);
-extern u8 data_0209d45c;
-extern u8 data_0209d454;
-void *_ZN11dScMgBase_cC2Ev(void *scene);
-void _ZN8Particle10SysTrackerC1Ev(void *tracker);
-/* local extern: only sibling scene headers (dScMgCard_c.h, dScMgMemory2_c.h)
-   declare it; this TU includes neither */
-void func_ov006_020c1d80(void *sharedState);
-extern void *_ZTV19dScMgSingle3DBase_c[];
+int Mg_GetSavedRecord0(void);
+int Mg_GetSavedRecord1(void);
+void Mg_SetTopScreenYOffset(int v);
+extern u8 gMainScreenLayers;
+extern u8 gSubScreenLayers;
 }
+void MgCoins_StartLoseOneMore(void);
+extern void MgCoins_StartPayout(int);
+extern void Mg_SetPerfectBanner(void);
+void MgCoins_Update(void);
+void LoadCard2SubBg3(void *);
+void MgCoins_Reset(void);
+void Mg_PlaceBannersOnTopScreen(void);
 
-/* Load-bearing: source order, and the opt pragmas on DrawCards and
- * CardFlyAway. Under deferred emission the last pragma setting wins for the
- * whole file; defer_codegen off lets push/pop scope them to one function. */
+/* Load-bearing: source order, and the opt pragma on DrawCards. Under
+ * deferred emission the last pragma setting wins for the whole file;
+ * defer_codegen off lets push/pop scope it to one function. */
 #pragma defer_codegen off
 
-// @symbol _ZN13dScMgMemory_cD1Ev
-// @symbol _ZN13dScMgMemory_cD0Ev
 /* Both D1 and D0 come from this one definition. */
-dScMgMemory_c::~dScMgMemory_c()
-{
-    /* mShared is destroyed automatically before the inherited scene. */
+dScMgMemory_c::~dScMgMemory_c() {
+    /* mDealer is destroyed automatically before the inherited scene. */
 }
 
-void dScMgMemory_c::DrawMessage(){
-  if (mMessageVisible == 0) return;
-  func_ov004_020b1e34(this, 0xe0, 0x14, 1);
+void dScMgMemory_c::DrawMessage() {
+    if (mMessageVisible == 0)
+        return;
+    DrawScoreTally(0xe0, 0x14, 1);
 }
 
 void dScMgMemory_c::DrawCursor() {
-    if (mCursor.enabled == 0) return;
-    func_ov004_020b0d8c(this, 0xe0, 0xa0);
+    if (mCursor.enabled == 0)
+        return;
+    DrawBlinkSprite(0xe0, 0xa0);
 }
 
-void dScMgMemory_c::UpdateCursor()
-{
+void dScMgMemory_c::UpdateCursor() {
     if (mCursor.visible == 0)
         return;
 
     {
-        unsigned short* e = (unsigned short*)&mCursor.angle;
-        *e = *e + 1;
-        if (*e < 0x14)
+        /* Kept (#821 r83): blinkTimer++, += 1 and `++blinkTimer < 20` on the
+           member all lose the ROM's register-held timer address. */
+        unsigned short *timer = &mCursor.blinkTimer;
+        *timer = *timer + 1;
+        if (*timer < 20)
             return;
-        *e = 0;
+        *timer = 0;
     }
-    {
-        unsigned char* p = &mCursor.frame;
-        *p = *p + 1;
-        *p = *p & 1;
-    }
+    mCursor.frame++;
+    mCursor.frame &= 1;
 }
 
-void dScMgMemory_c::ShowCursor()
-{
+void dScMgMemory_c::ShowCursor() {
     mCursor.visible = 1;
     mCursor.enabled = 1;
     mCursor.x = 0x80000;
     mCursor.y = 0xa8000;
-    mCursor.angle = 0;
+    mCursor.blinkTimer = 0;
     mCursor.frame = 0;
 }
 
-void dScMgMemory_c::HideCursor()
-{
+void dScMgMemory_c::HideCursor() {
     mCursor.visible = 0;
     mCursor.enabled = 0;
 }
 
-void dScMgMemory_c::PlayerWait(int /* player */)
-{
-}
+void dScMgMemory_c::PlayerWait(int /* player */) {}
 
-void dScMgMemory_c::PlayerMove(int player)
-{
+void dScMgMemory_c::PlayerMove(int player) {
     int targetX = player * 16 + 12;
-    int dx, dy, angleIndex;
+    int dx, dy;
 
     dx = targetX - (mPlayers[player].x >> 12);
     dy = -44 - (mPlayers[player].y >> 12);
 
-    mPlayers[player].angle = _ZN4cstd5atan2E5Fix12IiES1_(dy, dx);
+    mPlayers[player].angle = cstd::atan2(dy, dx);
 
     mPlayers[player].speed += 0x200;
 
-    angleIndex = (u16)mPlayers[player].angle >> 4;
     {
-        short trigValue = data_02082214[angleIndex * 2 + 1];
-        int speed = mPlayers[player].speed;
-        mPlayers[player].x += (int)(((long long)trigValue * speed + 0x800) >> 12);
+        fx16 c = FX_CosIdx((u16)mPlayers[player].angle >> 4);
+        mPlayers[player].x += FX_MUL(c, mPlayers[player].speed);
     }
-
-    angleIndex = (u16)mPlayers[player].angle >> 4;
     {
-        short trigValue = data_02082214[angleIndex * 2];
-        int speed = mPlayers[player].speed;
-        mPlayers[player].y += (int)(((long long)trigValue * speed + 0x800) >> 12);
+        fx16 s = FX_SinIdx((u16)mPlayers[player].angle >> 4);
+        mPlayers[player].y += FX_MUL(s, mPlayers[player].speed);
     }
 
     dx = targetX - (mPlayers[player].x >> 12);
     dy = -44 - (mPlayers[player].y >> 12);
 
-    if (dx < -3) return;
-    if (dx > 3) return;
-    if (dy < -3) return;
-    if (dy > 3) return;
+    if (dx < -3)
+        return;
+    if (dx > 3)
+        return;
+    if (dy < -3)
+        return;
+    if (dy > 3)
+        return;
 
     mPlayers[player].x = targetX << 12;
     mPlayers[player].y = -0x2c000;
-    mPlayers[player].state = 2;
+    mPlayers[player].state = PLAYER_WAIT;
 }
 
-void dScMgMemory_c::PlayerDrop(int i){
-    short *e = &mPlayers[i].delay;
-    if(*(unsigned short*)e != 0){
-        *e = *(unsigned short*)e - 1;
-        if(*e < 0) *e = 0;
+void dScMgMemory_c::PlayerDrop(int player) {
+    short *delay = &mPlayers[player].delay;
+    if (*(unsigned short *)delay != 0) {
+        *delay = *(unsigned short *)delay - 1;
+        if (*delay < 0)
+            *delay = 0;
         return;
     }
-    mPlayers[i].x = 0xc000;
-    mPlayers[i].y = 0xc000;
-    mPlayers[i].unk_11 = 1;
-    mPlayers[i].state = 1;
-    mPlayers[i].speed = 0xc00;
+    mPlayers[player].x = 0xc000;
+    mPlayers[player].y = 0xc000;
+    mPlayers[player].unk_11 = 1;
+    mPlayers[player].state = PLAYER_MOVE;
+    mPlayers[player].speed = 0xc00;
 }
 
-void dScMgMemory_c::InitPlayers()
-{
-    int count;
-    int i;
+void dScMgMemory_c::InitPlayers() {
+    int markerCount;
+    int playerIndex;
     int stagger;
 
-    if (data_ov004_020beb68 != 0)
-        count = *(int *)((char *)data_ov004_020beb68 + 0xa8);
+    if (gMgScene != 0)
+        markerCount = gMgScene->mCredits;
     else
-        count = 0;
-    if (count >= 3)
-        count = 3;
+        markerCount = 0;
+    if (markerCount >= 3)
+        markerCount = 3;
 
-    i = 0;
-    mMaxMisses = (unsigned char)count;
-    if (count <= 0)
+    playerIndex = 0;
+    mMaxMisses = (unsigned char)markerCount;
+    if (markerCount <= 0)
         return;
 
     stagger = 0;
     do {
-        mPlayers[i].active = 1;
-        mPlayers[i].state = 0;
-        mPlayers[i].delay = stagger;
-        i++;
+        mPlayers[playerIndex].active = 1;
+        mPlayers[playerIndex].state = PLAYER_DROP;
+        mPlayers[playerIndex].delay = stagger;
+        playerIndex++;
         stagger += 0x10;
-    } while (i < count);
+    } while (playerIndex < markerCount);
 }
 
-inline int *WordAt(char *p)
-{
-  return (int *)p;
+inline int *WordAt(char *p) {
+    return (int *)p;
 }
 
-void dScMgMemory_c::CheckFinished()
-{
-  if (mPairsFound >= mTargetPairs)
-  {
-    mResultTimer = 0x40;
-    mState = 3;
-    mSubstate = 0;
-    /* Read unk_0a8 through WordAt: as a plain member the multiply-add takes
-       its registers the other way round. */
-    func_ov004_020ad79c(*WordAt((char *)&unk_0a8) + (3 - mMisses) * 6, mHudScore + 1);
-  }
-  if (mMisses >= mMaxMisses)
-  {
-    mResultTimer = 0x40;
-    mState = 3;
-    mSubstate = 0;
-    func_ov004_020ad79c(unk_0a8, mHudScore - 1);
-  }
+void dScMgMemory_c::CheckFinished() {
+    if (mPairsFound >= mTargetPairs) {
+        mResultTimer = 64;
+        mState = STATE_RESULT;
+        mSubstate = RESULT_WAIT;
+        /* Read mCredits through WordAt: as a plain member the multiply-add
+           takes its registers the other way round (4 of 41 words, measured
+           2026-11-16). The same 4 words with the operands swapped, `6 * (3 -
+           mMisses)`, `(int)mMisses`, this->mCredits, a named bonus / credits
+           / score / left / misses (s32 or u8) local, `int *credits =
+           &mCredits`, `*&mCredits` and `*(int *)(char *)&mCredits`; only the
+           inline call moves the load. */
+        Mg_SaveRecordPair(*WordAt((char *)&mCredits) + (3 - mMisses) * 6, mHudScore + 1);
+    }
+    if (mMisses >= mMaxMisses) {
+        mResultTimer = 64;
+        mState = STATE_RESULT;
+        mSubstate = RESULT_WAIT;
+        Mg_SaveRecordPair(mCredits, mHudScore - 1);
+    }
 }
 
-void dScMgMemory_c::JudgePair()
-{
+void dScMgMemory_c::JudgePair() {
     int first, second;
     unsigned char *firstState, *secondState;
-    if (mSelectedCount < 2) return;
+    if (mSelectedCount < 2)
+        return;
     first = mSelectedCards[0];
     second = mSelectedCards[1];
     firstState = &mCards[first].state;
-    if (*firstState != CARD_WAITING) return;
+    if (*firstState != CARD_WAITING)
+        return;
     secondState = &mCards[second].state;
-    if (*secondState != CARD_WAITING) return;
+    if (*secondState != CARD_WAITING)
+        return;
     if (mCards[first].value == mCards[second].value) {
         mCards[first].active = 0;
         mCards[first].visible = 0;
@@ -299,7 +275,7 @@ void dScMgMemory_c::JudgePair()
     } else {
         func_02012790(0xe);
         mMisses++;
-        func_ov004_020b5dd4();
+        MgCoins_StartLoseOneMore();
         Sound::PlayBank2_2D(0x13e);
         if (mMisses < mMaxMisses) {
             *firstState = CARD_FLIPPING_DOWN;
@@ -310,128 +286,112 @@ void dScMgMemory_c::JudgePair()
 }
 
 #pragma push
+/* Kept: without it, mCards[i] is 26-27 of 42 words off in every loop form
+ * tried (for, do, while, goto), in any declaration order or flag type. The
+ * card counter is ranked first and takes sl; the ROM ranks it after the
+ * hoisted constants, in r4 (colour only). A card pointer or reference is 36
+ * off. With the pragma, mCards[i] gets the right colours but starts the walk
+ * with an mla (one word more), which is why the `raw` cursor stays.
+ * memory2's DrawCards keeps the same pragma. */
 #pragma opt_propagation off
-void dScMgMemory_c::DrawCards()
-{
+void dScMgMemory_c::DrawCards() {
+    /* Kept (#821 r73): mCards[cardIndex] at every use is 0xac of 0xa8 (40
+       words off) with the pragma, 0xa8 but 27 off without it.
+       r96: the same with a block-scoped `for (int cardIndex ...)` and
+       spriteIndex/dimmed declared at first use: unchanged (0xbc of 0xa8
+       with the pragma, 27 words off without). */
     char *raw = (char *)this;
-    int i;
-    int spriteIndex, dim;
-    char *p;
+    int cardIndex;
+    int spriteIndex, dimmed;
+    char *cardBase;
 
-    /* data_ov006_0213d168 is indexed as [value][frame], five frames per value. */
-    p = raw;
-    i = 0;
+    /* sMemoryCardFrameSprites is indexed as [value][frame], five frames per value. */
+    cardBase = raw;
+    cardIndex = 0;
     do {
-        dMgMemoryCardCur *card = (dMgMemoryCardCur *)p;
-        if (card->card.visible != 0) {
-            dim = 0;
-            if (mState != 2)
-                dim = 1;
-            spriteIndex = data_ov006_0213d168[card->card.value * 5 + card->card.frame];
-            Hud_RenderSprite(data_ov006_0214236c[spriteIndex],
-                             card->card.x >> 12,
-                             card->card.y >> 12, -1, dim);
+        dScMgMemory_c *card = (dScMgMemory_c *)cardBase;
+        if (card->mCards[0].visible != 0) {
+            dimmed = 0;
+            if (mState != STATE_JUDGE_PAIRS)
+                dimmed = 1;
+            spriteIndex =
+                sMemoryCardFrameSprites[card->mCards[0].value * 5 + card->mCards[0].frame];
+            Hud_RenderSprite(sMemoryCardSprites[spriteIndex], card->mCards[0].x >> 12,
+                             card->mCards[0].y >> 12, -1, dimmed);
         }
-        i += 1;
-        p += 0x18;
-    } while (i < 12);
+        cardIndex += 1;
+        cardBase += 0x18;
+    } while (cardIndex < CARD_NUM);
 }
 
 #pragma pop
 
-void dScMgMemory_c::UpdateCards()
-{
-    for (int i = 0; i < 12; i++) {
-        if (mCards[i].active)
-            (this->*data_ov006_02142334[mCards[i].state])(i);
+void dScMgMemory_c::UpdateCards() {
+    for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+        if (mCards[cardIndex].active)
+            (this->*sMemoryCardTable[mCards[cardIndex].state])(cardIndex);
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
-void dScMgMemory_c::CardFlyAway(int i)
-{
-    int j;
-    int n;
-    unsigned char *started;
-    int *cardX;
-
-    cardX = &mCards[i].x;
-    started = &mCards[i].flyAwayStarted;
-    *cardX -= 0x10000;
-    if (*started == 0)
-    {
-        if (mDifficulty == 1)
-        {
-            if (i == 6 || i == 0xb)
-            {
-                *started = 1;
+/* Each branch declares its own row length and counter; declared once at
+ * function scope they take other registers. */
+void dScMgMemory_c::CardFlyAway(int cardIndex) {
+    mCards[cardIndex].x -= 0x10000;
+    if (mCards[cardIndex].flyAwayStarted == 0) {
+        if (mDifficulty == 1) {
+            if (cardIndex == 6 || cardIndex == 0xb) {
+                mCards[cardIndex].flyAwayStarted = 1;
             }
-            n = (i >= 7) ? 0xc - i : 7 - i;
-            for (j = 1; j < n; j++)
-            {
-                if (mCards[i + j].active != 0)
-                {
-                    if (((mCards[i].x - mCards[i + j].x) >> 12) <= 4)
-                    {
-                        *started = 1;
-                        mCards[i + j].state = CARD_FLYING_AWAY;
+            int remaining = (cardIndex >= 7) ? 0xc - cardIndex : 7 - cardIndex;
+            for (int i = 1; i < remaining; i++) {
+                if (mCards[cardIndex + i].active != 0) {
+                    if (((mCards[cardIndex].x - mCards[cardIndex + i].x) >> 12) <= 4) {
+                        mCards[cardIndex].flyAwayStarted = 1;
+                        mCards[cardIndex + i].state = CARD_FLYING_AWAY;
                         break;
                     }
                 }
             }
-        }
-        else
-        {
-            if ((i & 3) == 3)
-            {
-                *started = 1;
+        } else {
+            if ((cardIndex & 3) == 3) {
+                mCards[cardIndex].flyAwayStarted = 1;
             }
-            j = 4 - (i & 3);
-            for (n = 1; n < j; n++)
-            {
-                if (mCards[i + n].active != 0)
-                {
-                    if (((mCards[i].x - mCards[i + n].x) >> 12) <= 4)
-                    {
-                        *started = 1;
-                        mCards[i + n].state = CARD_FLYING_AWAY;
+            int remaining = 4 - (cardIndex & 3);
+            for (int i = 1; i < remaining; i++) {
+                if (mCards[cardIndex + i].active != 0) {
+                    if (((mCards[cardIndex].x - mCards[cardIndex + i].x) >> 12) <= 4) {
+                        mCards[cardIndex].flyAwayStarted = 1;
+                        mCards[cardIndex + i].state = CARD_FLYING_AWAY;
                         break;
                     }
                 }
             }
         }
     }
-    if ((*cardX >> 12) > -0x18)
-    {
+    if ((mCards[cardIndex].x >> 12) > -0x18) {
         return;
     }
-    mCards[i].active = 0;
-    mCards[i].visible = 0;
+    mCards[cardIndex].active = 0;
+    mCards[cardIndex].visible = 0;
 }
 
-#pragma pop
-
-void dScMgMemory_c::CardFlipDown(int i){
+void dScMgMemory_c::CardFlipDown(int cardIndex) {
     unsigned short timer;
-    mCards[i].animTimer += 1;
-    timer = mCards[i].animTimer;
-    if (timer < (data_ov006_0213d0a8[mCards[i].frame] & 0xff))
+    mCards[cardIndex].animTimer += 1;
+    timer = mCards[cardIndex].animTimer;
+    if (timer < (sMemoryFlipFrameTimes[mCards[cardIndex].frame] & 0xff))
         return;
-    mCards[i].animTimer = 0;
-    mCards[i].frame -= 1;
-    if (mCards[i].frame == 0)
-        mCards[i].state = CARD_SELECTABLE;
+    mCards[cardIndex].animTimer = 0;
+    mCards[cardIndex].frame -= 1;
+    if (mCards[cardIndex].frame == 0)
+        mCards[cardIndex].state = CARD_SELECTABLE;
 }
 
-void dScMgMemory_c::CardWait(int /* card */)
-{
-}
+void dScMgMemory_c::CardWait(int /* card */) {}
 
-void dScMgMemory_c::CardFlipUp(int card)
-{
+void dScMgMemory_c::CardFlipUp(int card) {
     ++mCards[card].animTimer;
-    if (mCards[card].animTimer < (data_ov006_0213d0a8[mCards[card].frame] & 0xff))
+    if (mCards[card].animTimer < (sMemoryFlipFrameTimes[mCards[card].frame] & 0xff))
         return;
     mCards[card].animTimer = 0;
     ++mCards[card].frame;
@@ -441,84 +401,71 @@ void dScMgMemory_c::CardFlipUp(int card)
     }
 }
 
-void dScMgMemory_c::CardSelect(int card)
-{
-    unsigned int count = mSelectedCount;
-    unsigned int touchSample;
-    int touchActive;
+void dScMgMemory_c::CardSelect(int card) {
+    unsigned int selectionIndex = mSelectedCount;
+    unsigned int playerSlot;
+    int touchPressed;
     int touchDeltaX;
     int touchDeltaY;
-    if (count >= 2)
-    {
+    if (selectionIndex >= 2) {
         return;
     }
-    touchSample = gActivePlayerSlot;
-    touchActive = 0;
-    if (gTouchHeld[gActivePlayerSlot * 4] != 0)
-    {
-        if (gTouchEdge[gActivePlayerSlot * 4] != 0)
-        {
-            touchActive = 1;
+    playerSlot = gActivePlayerSlot;
+    touchPressed = 0;
+    if (gTouchInfo[gActivePlayerSlot].held != 0) {
+        if (gTouchInfo[gActivePlayerSlot].edge != 0) {
+            touchPressed = 1;
         }
     }
-    if (touchActive == 0)
-    {
+    if (touchPressed == 0) {
         return;
     }
-    touchDeltaX = gTouchX[touchSample * 4] - (mCards[card].x >> 12);
-    touchDeltaY = gTouchY[touchSample * 4] - (mCards[card].y >> 12);
-    if (touchDeltaX < (-0x10))
-    {
+    touchDeltaX = gTouchInfo[playerSlot].x - (mCards[card].x >> 12);
+    touchDeltaY = gTouchInfo[playerSlot].y - (mCards[card].y >> 12);
+    if (touchDeltaX < (-0x10)) {
         return;
     }
-    if (touchDeltaX > 0x10)
-    {
+    if (touchDeltaX > 0x10) {
         return;
     }
-    if (touchDeltaY < (-0x16))
-    {
+    if (touchDeltaY < (-0x16)) {
         return;
     }
-    if (touchDeltaY > 0x16)
-    {
+    if (touchDeltaY > 0x16) {
         return;
     }
-    mSelectedValues[count] = mCards[card].value;
-    mSelectedCards[mSelectedCount] = (u8) card;
+    mSelectedValues[selectionIndex] = mCards[card].value;
+    mSelectedCards[mSelectedCount] = (u8)card;
     ++mSelectedCount;
     mCards[card].state = CARD_FLIPPING_UP;
     func_02012718(0x143, mCards[card].x);
-    if (mInputSeen != 0)
-    {
+    if (mInputSeen != 0) {
         return;
     }
     ++mInputSeen;
-    func_ov004_020ad79c(unk_0a8, mHudScore);
+    Mg_SaveRecordPair(mCredits, mHudScore);
 }
 
-void dScMgMemory_c::CardIdle(int /* card */)
-{
-}
+void dScMgMemory_c::CardIdle(int /* card */) {}
 
-void dScMgMemory_c::CardMove(int card)
-{
+void dScMgMemory_c::CardMove(int card) {
     int positionIndex = card * 2;
-    u16* positions = data_ov006_0213d09c[mDifficulty];
+    u16 *positions = sMemoryCardPositionsPerDifficulty[mDifficulty];
     int dx, dy, targetX, targetY;
     targetX = positions[positionIndex];
     dx = targetX - (mCards[card].x >> 12);
     targetY = positions[positionIndex + 1];
     dy = targetY - (mCards[card].y >> 12);
 
-    mCards[card].angle = (u16)_ZN4cstd5atan2E5Fix12IiES1_(dy, dx);
+    mCards[card].angle = (u16)cstd::atan2(dy, dx);
 
     {
-        s16 trigValue = data_02082214[(((u16)mCards[card].angle >> 4) << 1) + 1];
-        mCards[card].x += (int)(((s64)trigValue * mCards[card].speed + 0x800) >> 0xc);
+        fx16 c = FX_CosIdx((u16)mCards[card].angle >> 4);
+        mCards[card].x += FX_MUL(c, mCards[card].speed);
     }
     {
-        s16 trigValue = data_02082214[((u16)mCards[card].angle >> 4) << 1];
-        mCards[card].y += (int)(((s64)trigValue * mCards[card].speed + 0x800) >> 0xc);
+        fx16 s = FX_SinIdx((u16)mCards[card].angle >> 4);
+        mCards[card].y += FX_MUL(s, mCards[card].speed);
     }
 
     if (dx < -6)
@@ -535,67 +482,52 @@ void dScMgMemory_c::CardMove(int card)
     mCards[card].state = CARD_IDLE;
 }
 
-void dScMgMemory_c::ResultFinish()
-{
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 j2;
-    s32 k2;
-    s32 touched;
-    u16 *p;
+void dScMgMemory_c::ResultFinish() {
+    s32 playerSlot;
+    s32 fiveCardRow;
+    s32 fiveCardColumn;
+    s32 fourCardRow;
+    s32 fourCardColumn;
+    s32 touchPressed;
+    u16 *timer;
 
     UpdateCards();
     UpdateCursor();
 
-    if (mCardTimer != 0)
-    {
-        p = &mCardTimer;
-        *p = (u16)(*p - 1);
+    if (mCardTimer != 0) {
+        timer = &mCardTimer;
+        *timer = (u16)(*timer - 1);
         return;
     }
 
-    i = gActivePlayerSlot;
-    touched = 0;
-    if (gTouchHeld[i * 4] != 0)
-    {
-        if (gTouchEdge[i * 4] != 0)
-        {
-            touched = 1;
+    playerSlot = gActivePlayerSlot;
+    touchPressed = 0;
+    if (gTouchInfo[playerSlot].held != 0) {
+        if (gTouchInfo[playerSlot].edge != 0) {
+            touchPressed = 1;
         }
     }
-    if (touched == 0)
-    {
+    if (touchPressed == 0) {
         return;
     }
 
     func_02012790(0x62);
 
-    if (unk_0a8 == 0)
-    {
-        if (mDifficulty == 1)
-        {
-            for (j = 0; j < 2; j++)
-            {
-                for (k = 0; k < 5; k++)
-                {
-                    if (mCards[j * 5 + k + 2].active != 0)
-                    {
-                        mCards[j * 5 + k + 2].state = CARD_FLYING_AWAY;
+    if (mCredits == 0) {
+        if (mDifficulty == 1) {
+            for (fiveCardRow = 0; fiveCardRow < 2; fiveCardRow++) {
+                for (fiveCardColumn = 0; fiveCardColumn < 5; fiveCardColumn++) {
+                    if (mCards[fiveCardRow * 5 + fiveCardColumn + 2].active != 0) {
+                        mCards[fiveCardRow * 5 + fiveCardColumn + 2].state = CARD_FLYING_AWAY;
                         break;
                     }
                 }
             }
-        }
-        else
-        {
-            for (j2 = 0; j2 < 3; j2++)
-            {
-                for (k2 = 0; k2 < 4; k2++)
-                {
-                    if (mCards[j2 * 4 + k2].active != 0)
-                    {
-                        mCards[j2 * 4 + k2].state = CARD_FLYING_AWAY;
+        } else {
+            for (fourCardRow = 0; fourCardRow < 3; fourCardRow++) {
+                for (fourCardColumn = 0; fourCardColumn < 4; fourCardColumn++) {
+                    if (mCards[fourCardRow * 4 + fourCardColumn].active != 0) {
+                        mCards[fourCardRow * 4 + fourCardColumn].state = CARD_FLYING_AWAY;
                         break;
                     }
                 }
@@ -605,28 +537,26 @@ void dScMgMemory_c::ResultFinish()
     }
 
     HideCursor();
-    mState = 4;
+    mState = STATE_EXIT;
 }
 
-void dScMgMemory_c::ResultTurnCards()
-{
+void dScMgMemory_c::ResultTurnCards() {
     int flipped;
-    int i;
+    int cardIndex;
     if (mCardTimer != 0) {
-        unsigned short *q = &mCardTimer;
-        *q = *q - 1;
+        mCardTimer--;
         return;
     }
     if (mPairsFound >= mTargetPairs) {
-        mState = 4;
+        mState = STATE_EXIT;
         mCardTimer = 0;
         return;
     }
     flipped = 0;
-    for (i = 0; i < 0xc; i++) {
-        if (mCards[i].active != 0) {
-            if (mCards[i].state == CARD_SELECTABLE) {
-                mCards[i].state = CARD_FLIPPING_UP;
+    for (cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+        if (mCards[cardIndex].active != 0) {
+            if (mCards[cardIndex].state == CARD_SELECTABLE) {
+                mCards[cardIndex].state = CARD_FLIPPING_UP;
                 flipped++;
             }
         }
@@ -635,170 +565,149 @@ void dScMgMemory_c::ResultTurnCards()
         Sound::PlayBank2_2D(0x145);
     else
         Sound::PlayBank2_2D(0x146);
-    mSubstate = 3;
+    mSubstate = RESULT_FINISH;
     ShowCursor();
-    mCardTimer = 0x20;
+    mCardTimer = 32;
 }
 
-void dScMgMemory_c::ResultReward()
-{
+void dScMgMemory_c::ResultReward() {
     if (mCardTimer != 0) {
         --mCardTimer;
         if (mCardTimer != 0)
             return;
         if (mPairsFound < mTargetPairs)
             return;
-        func_ov004_020b56c8(6 * (3 - mMisses));
+        MgCoins_StartPayout(6 * (3 - mMisses));
         return;
     }
-    if (data_ov004_020bf9e4 == 1) {
+    if (gMgCoinsStatus == 1) {
         mCardTimer = 0;
-        mSubstate = 2;
+        mSubstate = RESULT_TURN_CARDS;
     }
 }
 
-void dScMgMemory_c::ResultWait()
-{
+void dScMgMemory_c::ResultWait() {
     if (mResultTimer != 0) {
         mResultTimer -= 1;
         if ((short)mResultTimer <= 0) {
             mResultTimer = 0;
             if (mPairsFound >= mTargetPairs) {
                 if (mMisses == 0)
-                    func_ov004_020b67f8();
-                func_ov004_020b0a54(4);
+                    Mg_SetPerfectBanner();
+                Mg_SetSharedState(MG_STATE_WIN);
                 if (mHudScore < 0x270f) {
-                    int *score = &mHudScore;
-                    *score += 1;
+                    mHudScore++;
                 }
-                if (mHudScore > unk_0b8)
-                    unk_0b8 = mHudScore;
-                func_ov004_020adb1c(data_ov004_020beb68 ? *(int *)((char *)data_ov004_020beb68 + 0xb4) : 0);
-                func_ov006_020c0c80(&mShared);
+                if (mHudScore > mBestHudScore)
+                    mBestHudScore = mHudScore;
+                Mg_SubmitScore(gMgScene ? gMgScene->mHudScore : 0);
+                mDealer.PlayWin();
             } else {
-                func_ov004_020b0a54(5);
+                Mg_SetSharedState(MG_STATE_LOSE);
                 if (mHudScore > 0) {
-                    int *score = &mHudScore;
-                    *score -= 1;
+                    mHudScore--;
                 }
-                func_ov006_020c0d68(&mShared);
+                mDealer.PlayLose();
             }
         }
     } else {
         mPromptEnabled = 0;
-        mCardTimer = 0x10;
+        mCardTimer = 16;
     }
 }
 
-void dScMgMemory_c::RoundReveal()
-{
-    int i;
-    unsigned short *t;
+void dScMgMemory_c::RoundReveal() {
+    int cardIndex;
+    unsigned short *timer;
     if (mCardTimer != 0) {
-        t = &mCardTimer;
-        *t = *t - 1;
+        timer = &mCardTimer;
+        *timer = *timer - 1;
         if ((short)mCardTimer > 0)
             return;
         InitPlayers();
         return;
     }
-    for (i = 0; i < 0xc; i++) {
-        mCards[i].state = CARD_SELECTABLE;
+    for (cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+        mCards[cardIndex].state = CARD_SELECTABLE;
     }
-    mSubstate = 0;
-    mState = 2;
+    mSubstate = ROUND_START;
+    mState = STATE_JUDGE_PAIRS;
 }
 
-/* Nothing reads the result. The void* return leaves this + 0x5000 in r0. */
-void* dScMgMemory_c::RoundWaitDeal(){
-  char* raw = (char*)this;
-  int waiting = 0;
-  int i = 0;
-  char* p = raw;
-  for (; i < 0xc; ) {
-    dMgMemoryCardCur *card = (dMgMemoryCardCur *)p;
-    if (card->card.active != 0) {
-      if (card->card.state != CARD_IDLE) {
-        waiting++;
-        break;
-      }
+/* Round dispatch ignores the result. A void return matches its native PMF
+ * contract and preserves the complete emitted body; the historical return
+ * type cannot be recovered from the unused value left in r0. */
+void dScMgMemory_c::RoundWaitDeal() {
+    int waiting = 0;
+    for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+        if (mCards[cardIndex].active != 0) {
+            if (mCards[cardIndex].state != CARD_IDLE) {
+                waiting++;
+                break;
+            }
+        }
     }
-    i++;
-    p += 0x18;
-  }
-  if (waiting != 0) return raw;
-  p = raw;
-  i = 0;
-  {
-    unsigned char v = CARD_SELECTABLE;
-    for (; i < 0xc; ) {
-      ((dMgMemoryCardCur *)p)->card.state = v;
-      i++;
-      p += 0x18;
+    if (waiting != 0)
+        return;
+    for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+        mCards[cardIndex].state = CARD_SELECTABLE;
     }
-  }
-  {
-    mSubstate = 0;
-    mState = 2;
-    return raw + 0x5000;
-  }
+    mSubstate = ROUND_START;
+    mState = STATE_JUDGE_PAIRS;
 }
 
-void dScMgMemory_c::RoundDealHard()
-{
-    if (mReadyCount < 3)
+void dScMgMemory_c::RoundDealHard() {
+    if (mDealSignals < 3)
         return;
-    mCards[11 - mDealCount].active = 1;
-    ++mDealCount;
-    if (mDealCount >= 12)
-        mSubstate = 4;
+    mCards[11 - mCardsDealt].active = 1;
+    ++mCardsDealt;
+    if (mCardsDealt >= 12)
+        mSubstate = ROUND_WAIT_DEAL;
 }
 
-void dScMgMemory_c::RoundDealNormal()
-{
-    u8 mode;
-    if (mReadyCount < 2)
+void dScMgMemory_c::RoundDealNormal() {
+    u8 difficulty;
+    if (mDealSignals < 2)
         return;
-    mCards[0xb - mDealCount].active = 1;
-    mDealCount++;
-    mode = mDifficulty;
-    if (mode == 1) {
-        if (mDealCount >= 10)
-            mSubstate = 4;
+    mCards[0xb - mCardsDealt].active = 1;
+    mCardsDealt++;
+    difficulty = mDifficulty;
+    if (difficulty == 1) {
+        if (mCardsDealt >= 10)
+            mSubstate = ROUND_WAIT_DEAL;
         return;
     }
-    if (mDealCount < 8)
+    if (mCardsDealt < 8)
         return;
-    if (mode != 0)
-        mSubstate = 3;
+    if (difficulty != 0)
+        mSubstate = ROUND_DEAL_HARD;
     else
-        mSubstate = 4;
+        mSubstate = ROUND_WAIT_DEAL;
 }
 
-void dScMgMemory_c::RoundDealEasy()
-{
-    if (mReadyCount < 1)
+void dScMgMemory_c::RoundDealEasy() {
+    if (mDealSignals < 1)
         return;
-    mCards[11 - mDealCount].active = 1;
-    ++mDealCount;
+    mCards[11 - mCardsDealt].active = 1;
+    ++mCardsDealt;
     if (mDifficulty == 1) {
-        if (mDealCount >= 5)
-            mSubstate = 2;
+        if (mCardsDealt >= 5)
+            mSubstate = ROUND_DEAL_NORMAL;
     } else {
-        if (mDealCount >= 4)
-            mSubstate = 2;
+        if (mCardsDealt >= 4)
+            mSubstate = ROUND_DEAL_NORMAL;
     }
 }
 
-void dScMgMemory_c::RoundStart(){
-    mReadyCount = 0;
-    mDealCount = 0;
+void dScMgMemory_c::RoundStart() {
+    mDealSignals = 0;
+    mCardsDealt = 0;
     if (mDifficulty >= 2)
-        func_ov006_020c1604((char *)&mShared, 4, 3, (int)&mReadyCount);
+        mDealer.StartShuffle(4, 3, &mDealSignals);
     else
-        func_ov006_020c1604((char *)&mShared, 4, 2, (int)&mReadyCount);
-    mShared.ready = 1;
-    mSubstate = 1;
+        mDealer.StartShuffle(4, 2, &mDealSignals);
+    mDealer.mReserved = 1;
+    mSubstate = ROUND_DEAL_EASY;
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -806,96 +715,73 @@ void dScMgMemory_c::RoundStart(){
     }
 }
 
-void dScMgMemory_c::ShuffleCards()
-{
-    char *raw = (char *)this;
-    int slot;
-    int k;
-    u8 *count;
-    int i;
-    char *p;
+void dScMgMemory_c::ShuffleCards() {
+    int cardValue;
 
-    for (i = 0; i < 7; i++)
+    for (int i = 0; i < VALUE_NUM; i++)
         mValueCounts[i] = 0;
 
     if (mDifficulty == 0) {
-        p = raw + 0x60;
-        for (k = 4; k < 12; k++) {
-            slot = (int)((((u32)RandomIntInternal(&data_0209d4b8) >> 16) & 0x7fff) * 4 >> 15) + 1;
+        for (int cardIndex = 4; cardIndex < CARD_NUM; cardIndex++) {
+            cardValue = MG_RAND(4) + 1;
             for (;;) {
-                /* mValueCounts[slot] hoists the base. Same spelling below. */
-                count = (u8 *)(raw + slot + 0x5330);
-                if (*count < 2) {
-                    ((dMgMemoryCardCur *)p)->card.value = slot;
-                    *count += 1;
+                if (mValueCounts[cardValue] < 2) {
+                    mCards[cardIndex].value = cardValue;
+                    mValueCounts[cardValue]++;
                     break;
                 }
-                slot = (int)((((u32)RandomIntInternal(&data_0209d4b8) >> 16) & 0x7fff) * 4 >> 15) + 1;
+                cardValue = MG_RAND(4) + 1;
             }
-            p += 0x18;
         }
-        p = raw + 0x60;
-        for (i = 4; i < 12; i++) {
-            ((dMgMemoryCardCur *)p)->card.x = 0x80000;
-            ((dMgMemoryCardCur *)p)->card.y = -0x80000;
-            ((dMgMemoryCardCur *)p)->card.speed = 0x8000;
-            ((dMgMemoryCardCur *)p)->card.visible = 1;
-            ((dMgMemoryCardCur *)p)->card.state = CARD_MOVING;
-            p += 0x18;
+        for (int cardIndex = 4; cardIndex < CARD_NUM; cardIndex++) {
+            mCards[cardIndex].x = 0x80000;
+            mCards[cardIndex].y = -0x80000;
+            mCards[cardIndex].speed = 0x8000;
+            mCards[cardIndex].visible = 1;
+            mCards[cardIndex].state = CARD_MOVING;
         }
     } else if (mDifficulty == 1) {
-        p = raw + 0x30;
-        for (i = 2; i < 12; i++) {
-            slot = (int)((((u32)RandomIntInternal(&data_0209d4b8) >> 16) & 0x7fff) * 5 >> 15) + 1;
+        for (int cardIndex = 2; cardIndex < CARD_NUM; cardIndex++) {
+            cardValue = MG_RAND(5) + 1;
             for (;;) {
-                count = (u8 *)(raw + slot + 0x5330);
-                if (*count < 2) {
-                    ((dMgMemoryCardCur *)p)->card.value = slot;
-                    *count += 1;
+                if (mValueCounts[cardValue] < 2) {
+                    mCards[cardIndex].value = cardValue;
+                    mValueCounts[cardValue]++;
                     break;
                 }
-                slot = (int)((((u32)RandomIntInternal(&data_0209d4b8) >> 16) & 0x7fff) * 5 >> 15) + 1;
+                cardValue = MG_RAND(5) + 1;
             }
-            p += 0x18;
         }
-        p = raw + 0x30;
-        for (i = 2; i < 12; i++) {
-            ((dMgMemoryCardCur *)p)->card.x = 0x80000;
-            ((dMgMemoryCardCur *)p)->card.y = -0x80000;
-            ((dMgMemoryCardCur *)p)->card.speed = 0x8000;
-            ((dMgMemoryCardCur *)p)->card.visible = 1;
-            ((dMgMemoryCardCur *)p)->card.state = CARD_MOVING;
-            p += 0x18;
+        for (int cardIndex = 2; cardIndex < CARD_NUM; cardIndex++) {
+            mCards[cardIndex].x = 0x80000;
+            mCards[cardIndex].y = -0x80000;
+            mCards[cardIndex].speed = 0x8000;
+            mCards[cardIndex].visible = 1;
+            mCards[cardIndex].state = CARD_MOVING;
         }
     } else {
-        p = raw;
-        for (i = 0; i < 12; i++) {
-            slot = (int)((((u32)RandomIntInternal(&data_0209d4b8) >> 16) & 0x7fff) * 6 >> 15) + 1;
+        for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+            cardValue = MG_RAND(6) + 1;
             for (;;) {
-                count = (u8 *)(raw + slot + 0x5330);
-                if (*count < 2) {
-                    ((dMgMemoryCardCur *)p)->card.value = slot;
-                    *count += 1;
+                if (mValueCounts[cardValue] < 2) {
+                    mCards[cardIndex].value = cardValue;
+                    mValueCounts[cardValue]++;
                     break;
                 }
-                slot = (int)((((u32)RandomIntInternal(&data_0209d4b8) >> 16) & 0x7fff) * 6 >> 15) + 1;
+                cardValue = MG_RAND(6) + 1;
             }
-            p += 0x18;
         }
-        p = raw;
-        for (i = 0; i < 12; i++) {
-            ((dMgMemoryCardCur *)p)->card.x = 0x80000;
-            ((dMgMemoryCardCur *)p)->card.y = -0x80000;
-            ((dMgMemoryCardCur *)p)->card.speed = 0x8000;
-            ((dMgMemoryCardCur *)p)->card.visible = 1;
-            ((dMgMemoryCardCur *)p)->card.state = CARD_MOVING;
-            p += 0x18;
+        for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
+            mCards[cardIndex].x = 0x80000;
+            mCards[cardIndex].y = -0x80000;
+            mCards[cardIndex].speed = 0x8000;
+            mCards[cardIndex].visible = 1;
+            mCards[cardIndex].state = CARD_MOVING;
         }
     }
 }
 
-void dScMgMemory_c::ResetGame()
-{
+void dScMgMemory_c::ResetGame() {
     int i;
     int j;
     i = 0;
@@ -913,7 +799,7 @@ void dScMgMemory_c::ResetGame()
         mCards[i].frame = 0;
         mCards[i].flyAwayStarted = 0;
         i++;
-    } while (i < 12);
+    } while (i < CARD_NUM);
     j = 0;
     do {
         mPlayers[j].x = 0;
@@ -923,14 +809,14 @@ void dScMgMemory_c::ResetGame()
         mPlayers[j].angle = 0;
         mPlayers[j].active = 0;
         mPlayers[j].unk_11 = 0;
-        mPlayers[j].state = 0;
+        mPlayers[j].state = PLAYER_DROP;
         j++;
     } while (j < 3);
     mCursor.visible = 0;
     mCursor.enabled = 0;
     mCursor.frame = 0;
-    mState = 0;
-    mSubstate = 0;
+    mState = STATE_SETUP;
+    mSubstate = ROUND_START;
     mRoundTimer = 0;
     mCardTimer = 0;
     mResultTimer = 0;
@@ -948,20 +834,19 @@ void dScMgMemory_c::ResetGame()
     do {
         mValueCounts[j] = 0;
         j++;
-    } while (j < 7);
+    } while (j < VALUE_NUM);
     mMessageVisible = 1;
     mInputSeen = 0;
 }
 
-void dScMgMemory_c::StateExit()
-{
+void dScMgMemory_c::StateExit() {
     UpdateCards();
     if (mCardTimer)
         mCardTimer -= 1;
 }
 
-void dScMgMemory_c::StateResult(){
-  (this->*data_ov006_021422bc[mSubstate])();
+void dScMgMemory_c::StateResult() {
+    (this->*sMemoryResultTable[mSubstate])();
 }
 
 void dScMgMemory_c::StateJudge() {
@@ -971,16 +856,16 @@ void dScMgMemory_c::StateJudge() {
 }
 
 void dScMgMemory_c::StatePlay() {
-    (this->*data_ov006_02142304[mSubstate])();
+    (this->*sMemoryRoundTable[mSubstate])();
     UpdateCards();
 }
 
-void dScMgMemory_c::StateSetup(){
+void dScMgMemory_c::StateSetup() {
     SetupDifficulty();
     ShuffleCards();
     FreeGfxSlotsById(0x1d);
-    func_ov006_020c1764((char *)&mShared);
-    mState = 1;
+    mDealer.PlayIdle();
+    mState = STATE_PLAY;
 }
 
 void dScMgMemory_c::SetupDifficulty() {
@@ -998,196 +883,154 @@ void dScMgMemory_c::SetupDifficulty() {
     }
 }
 
-// @symbol _ZN13dScMgMemory_c15OnGroundPoundedEv
-void dScMgMemory_c::OnGroundPounded()
-{
-    func_ov004_020b63a0(mMaxMisses);
+void dScMgMemory_c::OnDealDone() {
+    MgCoins_PlaceBet(mMaxMisses);
 }
 
-// @symbol _ZN13dScMgMemory_c13OnTurnIntoEggEi
-int dScMgMemory_c::OnTurnIntoEgg(int /* mode */)
-{
-    if (mState == 3 && mSubstate == 0) {
-        if (func_ov006_020c1718((int*)&mShared) == 0) return 0;
-        mSubstate = 1;
+int dScMgMemory_c::CanEndState(int /* mode */) {
+    if (mState == STATE_RESULT && mSubstate == RESULT_WAIT) {
+        if (mDealer.IsIdle() == 0)
+            return 0;
+        mSubstate = RESULT_REWARD;
         FreeGfxSlotsById(0x1d);
     }
-    return mState == 4;
+    return mState == STATE_EXIT;
 }
 
-// @symbol _ZN13dScMgMemory_c13OnYoshiTryEatEi
 /* Slot 18: restarts the game, with up to three misses allowed from the meter. */
 
-void dScMgMemory_c::OnYoshiTryEat(int /* arg */)
-{
-    char *meter;
-    int lives;
+void dScMgMemory_c::StartRound(int /* arg */) {
+    dScMgBase_c *scene;
+    int missLimit;
     ResetGame();
-    mState = 0;
-    meter = (char *)data_ov004_020beb68;
-    lives = 0;
-    if (meter != 0) lives = *(int *)(meter + 0xa8);
-    if (lives >= 3) lives = 3;
-    ((void (*)(void *))func_ov004_020b66d4)(meter);
-    data_ov004_020bc7d4 = 1;
-    mMaxMisses = (unsigned char)lives;
+    mState = STATE_SETUP;
+    scene = gMgScene;
+    missLimit = 0;
+    if (scene != 0)
+        missLimit = scene->mCredits;
+    if (missLimit >= 3)
+        missLimit = 3;
+    ((void (*)(void *))MgCoins_Reset)(scene);
+    gMgCoinsShowDelta = 1;
+    mMaxMisses = (unsigned char)missLimit;
 }
 
-// @symbol _ZN13dScMgMemory_c6RenderEv
 /* Slot 9. */
-s32 dScMgMemory_c::Render()
-{
-    func_ov006_020c0aa8((char *)pad_4660);
-    func_ov004_020b1bc8((char *)this, 0xc, 0xc, 0);
-    func_ov004_020b6430();
+s32 dScMgMemory_c::Render() {
+    Camera_InitDealerView(&mCamera);
+    DrawCredits(0xc, 0xc, 0);
+    MgCoins_Draw();
     DrawMessage();
     DrawCursor();
     DrawCards();
-    func_ov006_020c1804((char *)&mShared);
+    mDealer.Draw();
     return 1;
 }
 
-// @symbol _ZN13dScMgMemory_c8BehaviorEv
 /* Slot 6: runs the current state from the table, indexed by mState. */
-s32 dScMgMemory_c::Behavior()
-{
-    (this->*data_ov006_021422dc[mState])();
-    func_ov004_020b65e4();
-    func_ov006_020c19d0(&mShared);
+s32 dScMgMemory_c::Behavior() {
+    (this->*sMemoryStateTable[mState])();
+    MgCoins_Update();
+    mDealer.Update();
     return 1;
 }
 
-// @symbol _ZN13dScMgMemory_c13InitResourcesEv
 /* Slot 0. */
-s32 dScMgMemory_c::InitResources()
-{
+s32 dScMgMemory_c::InitResources() {
     void *tiles;
     void *palette;
 
-    data_0209d45c = 0x11;
-    func_ov006_0210a534();
-    tiles = LoadFile(data_ov006_0213d0c4[GetGameLanguage()]);
-    palette = LoadFile(0xbb);
-    DecompressLZ16(tiles, (void *)0x6400000);
-    GX::LoadOBJPltt(palette, 0, 0x100);
-    DecompressLZ16(tiles, (void *)0x6600000);
-    GXS::LoadOBJPltt(palette, 0, 0x100);
+    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+    LoadCard2SubBg3(this);
+    tiles = LoadFile(sMemoryCardNcgByLanguage[GetGameLanguage()]);
+    palette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
+    DecompressLZ16(tiles, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(palette, 0, 0x100);
+    DecompressLZ16(tiles, G2S_GetOBJCharPtr());
+    GXS_LoadOBJPltt(palette, 0, 0x100);
     Deallocate(tiles);
     Deallocate(palette);
-    data_0209d454 = 0x18;
+    gSubScreenLayers = 0x18;
     ResetGame();
-    func_ov006_020c0aa8((char *)pad_4660);
-    if (func_ov006_020c1a88(&mShared) == 0)
+    Camera_InitDealerView(&mCamera);
+    if (mDealer.Load() == 0)
         return 0;
-    unk_0a8 = func_ov004_020ad8b8();
-    unk_0ac = unk_0a8;
-    mHudScore = func_ov004_020ad878();
-    func_ov004_020b66d4();
-    data_ov004_020bc7d4 = 1;
+    mCredits = Mg_GetSavedRecord0();
+    mCreditsShown = mCredits;
+    mHudScore = Mg_GetSavedRecord1();
+    MgCoins_Reset();
+    gMgCoinsShowDelta = 1;
     mMaxMisses = 3;
-    func_ov004_020b04d0(0x20);
-    func_ov004_020b682c();
+    Mg_SetTopScreenYOffset(0x20);
+    Mg_PlaceBannersOnTopScreen();
     return 1;
 }
 
-// @symbol dScMgMemory_c_classInit
-/* Builds the scene by hand (operator new, base constructor, vtables,
- * mShared) because the class has no constructor declared yet. */
-extern "C" void *dScMgMemory_c_classInit()
-{
-    char *scene = (char *)fBase_c::operator new(sizeof(dScMgMemory_c));
-    if (scene) {
-        _ZN11dScMgBase_cC2Ev(scene);
-        *(void **)scene = _ZTV19dScMgSingle3DBase_c;
-        _ZN8Particle10SysTrackerC1Ev(scene + 0x471c);
-        *(void **)scene = &_ZTV13dScMgMemory_c[2];
-        func_ov006_020c1d80(scene + 0x4f38);
-    }
-    return scene;
+/* `new` inlines the implicit constructor: the base chain, this class's
+   vptr, then mDealer. */
+dScMgMemory_c *dScMgMemory_c_classInit() {
+    return new dScMgMemory_c;
 }
 
 /* Static-init globals (was the handwritten __sinit_ov006_021311c8 shard).
  * The sprite-pointer table plus the five PMF state tables plain-copied
- * from the ROM constants, in retail copy order: the permuted sprite
+ * from native member-pointer constants, in retail copy order: the permuted sprite
  * pointers, the five main states, the six round states, the four result
  * states, the seven card states, then the three player states. */
-extern "C" int data_ov006_02133810[];
-extern "C" dScMgMemory_cState data_ov006_0213cfd0;
-extern "C" dScMgMemory_cState data_ov006_0213cfc0;
-extern "C" dScMgMemory_cState data_ov006_0213d088;
-extern "C" dScMgMemory_cState data_ov006_0213d080;
-extern "C" dScMgMemory_cState data_ov006_0213d078;
-extern "C" dScMgMemory_cState data_ov006_0213d068;
-extern "C" dScMgMemory_cState data_ov006_0213d060;
-extern "C" dScMgMemory_cState data_ov006_0213d058;
-extern "C" dScMgMemory_cState data_ov006_0213d050;
-extern "C" dScMgMemory_cState data_ov006_0213d000;
-extern "C" dScMgMemory_cState data_ov006_0213cfe0;
-extern "C" dScMgMemory_cState data_ov006_0213d038;
-extern "C" dScMgMemory_cState data_ov006_0213d020;
-extern "C" dScMgMemory_cState data_ov006_0213d030;
-extern "C" dScMgMemory_cState data_ov006_0213d028;
-extern "C" dScMgMemory_cCardState data_ov006_0213d018;
-extern "C" dScMgMemory_cCardState data_ov006_0213cff0;
-extern "C" dScMgMemory_cCardState data_ov006_0213cfe8;
-extern "C" dScMgMemory_cCardState data_ov006_0213cfc8;
-extern "C" dScMgMemory_cCardState data_ov006_0213d010;
-extern "C" dScMgMemory_cCardState data_ov006_0213d008;
-extern "C" dScMgMemory_cCardState data_ov006_0213d070;
-extern "C" dScMgMemory_cState data_ov006_0213cff8;
-extern "C" dScMgMemory_cState data_ov006_0213d048;
-extern "C" dScMgMemory_cState data_ov006_0213d040;
+extern "C" OamAttr *sMgCardSprites[];
 
-void *data_ov006_0214236c[15] = {
-    (void *)data_ov006_02133810[0],
-    (void *)data_ov006_02133810[1],
-    (void *)data_ov006_02133810[2],
-    (void *)data_ov006_02133810[11],
-    (void *)data_ov006_02133810[12],
-    (void *)data_ov006_02133810[13],
-    (void *)data_ov006_02133810[14],
-    (void *)data_ov006_02133810[3],
-    (void *)data_ov006_02133810[4],
-    (void *)data_ov006_02133810[5],
-    (void *)data_ov006_02133810[6],
-    (void *)data_ov006_02133810[9],
-    (void *)data_ov006_02133810[10],
-    (void *)data_ov006_02133810[7],
-    (void *)data_ov006_02133810[8],
+OamAttr *sMemoryCardSprites[15] = {
+    sMgCardSprites[0],  sMgCardSprites[1],  sMgCardSprites[2],  sMgCardSprites[11],
+    sMgCardSprites[12], sMgCardSprites[13], sMgCardSprites[14], sMgCardSprites[3],
+    sMgCardSprites[4],  sMgCardSprites[5],  sMgCardSprites[6],  sMgCardSprites[9],
+    sMgCardSprites[10], sMgCardSprites[7],  sMgCardSprites[8],
 };
-dScMgMemory_cState data_ov006_021422dc[5] = {
-    data_ov006_0213cfd0,
-    data_ov006_0213cfc0,
-    data_ov006_0213d088,
-    data_ov006_0213d080,
-    data_ov006_0213d078,
+dScMgMemory_cState sMemoryStateTable[5] = {
+    &dScMgMemory_c::StateSetup,  &dScMgMemory_c::StatePlay, &dScMgMemory_c::StateJudge,
+    &dScMgMemory_c::StateResult, &dScMgMemory_c::StateExit,
 };
-dScMgMemory_cState data_ov006_02142304[6] = {
-    data_ov006_0213d068,
-    data_ov006_0213d060,
-    data_ov006_0213d058,
-    data_ov006_0213d050,
-    data_ov006_0213d000,
-    data_ov006_0213cfe0,
+dScMgMemory_cState sMemoryRoundTable[6] = {
+    &dScMgMemory_c::RoundStart,    &dScMgMemory_c::RoundDealEasy, &dScMgMemory_c::RoundDealNormal,
+    &dScMgMemory_c::RoundDealHard, &dScMgMemory_c::RoundWaitDeal, &dScMgMemory_c::RoundReveal,
 };
-dScMgMemory_cState data_ov006_021422bc[4] = {
-    data_ov006_0213d038,
-    data_ov006_0213d020,
-    data_ov006_0213d030,
-    data_ov006_0213d028,
+dScMgMemory_cState sMemoryResultTable[4] = {
+    &dScMgMemory_c::ResultWait,
+    &dScMgMemory_c::ResultReward,
+    &dScMgMemory_c::ResultTurnCards,
+    &dScMgMemory_c::ResultFinish,
 };
-dScMgMemory_cCardState data_ov006_02142334[7] = {
-    data_ov006_0213d018,
-    data_ov006_0213cff0,
-    data_ov006_0213cfe8,
-    data_ov006_0213cfc8,
-    data_ov006_0213d010,
-    data_ov006_0213d008,
-    data_ov006_0213d070,
+dScMgMemory_cCardState sMemoryCardTable[7] = {
+    &dScMgMemory_c::CardMove,    &dScMgMemory_c::CardIdle, &dScMgMemory_c::CardSelect,
+    &dScMgMemory_c::CardFlipUp,  &dScMgMemory_c::CardWait, &dScMgMemory_c::CardFlipDown,
+    &dScMgMemory_c::CardFlyAway,
 };
-dScMgMemory_cState data_ov006_021422a4[3] = {
-    data_ov006_0213cff8,
-    data_ov006_0213d048,
-    data_ov006_0213d040,
+dScMgMemory_cPlayerState sMemoryPlayerTable[3] = {
+    &dScMgMemory_c::PlayerDrop,
+    &dScMgMemory_c::PlayerMove,
+    &dScMgMemory_c::PlayerWait,
 };
 
+extern "C" BaseSpawnInfo<dScMgMemory_c> g_profile_MG_MEMORY = {dScMgMemory_c_classInit, 0x016a,
+                                                               0x016a};
+
+/* Twelve interleaved screen x/y pairs per difficulty. The flat indexing
+ * in CardMove preserves the pinned compiler's measured address formation. */
+extern "C" {
+u16 sMemoryCardPositionsEasy[24] = {224, 160, 160, 160, 96,  160, 32,  160, 224, 136, 160, 136,
+                                    96,  136, 32,  136, 224, 64,  160, 64,  96,  64,  32,  64};
+u16 sMemoryCardPositionsNormal[24] = {200, 160, 136, 160, 224, 136, 176, 136, 128, 136, 80, 136,
+                                      32,  136, 224, 64,  176, 64,  128, 64,  80,  64,  32, 64};
+u16 sMemoryCardPositionsHard[24] = {209, 160, 155, 160, 101, 160, 47,  160, 209, 104, 155, 104,
+                                    101, 104, 47,  104, 209, 48,  155, 48,  101, 48,  47,  48};
+u16 *sMemoryCardPositionsPerDifficulty[3] = {sMemoryCardPositionsEasy, sMemoryCardPositionsNormal,
+                                             sMemoryCardPositionsHard};
+/* Frames0..4 are used by the flip handlers. The sixth stored value is
+ * also24; its original purpose is unknown. */
+u16 sMemoryFlipFrameTimes[6] = {8, 6, 4, 6, 24, 24};
+int sMemoryCardNcgByLanguage[5] = {ASSET_D_2D_MG_CARD_NCG_BIN, ASSET_D_2D_MG_CARD_S_NCG_BIN,
+                                   ASSET_D_2D_MG_CARD_F_NCG_BIN, ASSET_D_2D_MG_CARD_G_NCG_BIN,
+                                   ASSET_D_2D_MG_CARD_I_NCG_BIN};
+/* Seven card values, five flip frames each, indexed by value*5+frame. */
+u16 sMemoryCardFrameSprites[35] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1, 2,
+                                   8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13};
+}

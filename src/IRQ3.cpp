@@ -1,49 +1,23 @@
 //cpp
-/* IRQ CPSR primitives and the IRQ-state init helper (arm9
- * .text 0x02059cb4..0x02059d74).
+/* CPU-state primitives (SDK os_system.c), .text 0x02059d08..0x02059d8c.
+ * HAND-ASM PRIMITIVE: mrs/msr read and write CPSR state, and mcr p15 drives
+ * the coprocessor. No C construct compiles to either, so the asm blocks are
+ * the faithful source.
  *
- * HAND-ASM PRIMITIVE. IRQ::RestoreAll/DisableAll/Restore/Disable/Enable
- * are hand-asm primitives: `mrs`/`msr` read and write the CPSR and
- * no C construct compiles to them. Bit 0x80 is IRQ, 0x40 is FIQ -- the whole
- * difference between the plain and the `All` variants. Each returns
- * the OLD state of those bits so the caller can restore it. The name
- * is the tree class name plus the numeric suffix style already used
- * in the tree, per Juan 2026-10-11 (E13).
- *
- * `#pragma defer_codegen off` makes mwccarm emit .text in source
- * order: without it the hand-asm primitives emit eagerly while the C
- * helper flushes at the end of the TU, so no source order reproduces
- * the ROM order. With it the definitions run ROM-ascending and the
- * object matches the ROM. The address-named helper keeps C linkage
- * under its name at its address position. This TU builds under the
- * default 2004/b56 pin.
+ * The interrupt calls take pret/pokediamond's OS_system.c names
+ * (OS_EnableInterrupts .. OS_RestoreInterrupts_IrqAndFiq, declared in
+ * nitro/os/system.h): each sets or clears CPSR bit 0x80 (IRQ) or 0xc0 (IRQ
+ * and FIQ) and returns the previous state for restoration.
+ * OS_GetProcMode (pret OS_system.c) returns the CPSR mode field. OS_Halt
+ * (pret OS_terminate_proc.c, which a later SDK split out of os_system.c)
+ * halts the core until an interrupt arrives (c7,c0,4); the value written is
+ * ignored by the hardware.
+ * The preceding IRQ-state initializer has its own compiler input.
  */
-#include "types.h"
 
-#pragma defer_codegen off
+#include "nitro/os/system.h"
 
-// @symbol func_02059cb4
-extern "C" {
-extern unsigned int _ZN3IRQ11DisableIRQsEj(u32 mask);
-
-extern volatile u16 data_020a644c;    /* 0x020a644c */
-extern u32 data_020a6450[2];          /* 0x020a6450 */
-
-void func_02059cb4(void) {
-    if (data_020a644c != 0)
-        return;
-    u32 *data = data_020a6450;
-    data_020a644c = 1;
-    data[0] = 0;
-    data[1] = 0;
-    _ZN3IRQ11DisableIRQsEj(4);
-}
-}
-
-namespace IRQ {
-
-// @symbol _ZN3IRQ6EnableEv
-asm unsigned int Enable(void)
+asm OSIntrMode OS_EnableInterrupts(void)
 {
     mrs r0, cpsr
     bic r1, r0, #0x80
@@ -52,8 +26,7 @@ asm unsigned int Enable(void)
     bx lr
 }
 
-// @symbol _ZN3IRQ7DisableEv
-asm unsigned int Disable(void)
+asm OSIntrMode OS_DisableInterrupts(void)
 {
     mrs r0, cpsr
     orr r1, r0, #0x80
@@ -62,8 +35,7 @@ asm unsigned int Disable(void)
     bx lr
 }
 
-// @symbol _ZN3IRQ7RestoreEj
-asm unsigned int Restore(unsigned int state)
+asm OSIntrMode OS_RestoreInterrupts(OSIntrMode state)
 {
     mrs r1, cpsr
     bic r2, r1, #0x80
@@ -73,8 +45,7 @@ asm unsigned int Restore(unsigned int state)
     bx lr
 }
 
-// @symbol _ZN3IRQ10DisableAllEv
-asm unsigned int DisableAll(void)
+asm OSIntrMode OS_DisableInterrupts_IrqAndFiq(void)
 {
     mrs r0, cpsr
     orr r1, r0, #0xc0
@@ -83,8 +54,7 @@ asm unsigned int DisableAll(void)
     bx lr
 }
 
-// @symbol _ZN3IRQ10RestoreAllEj
-asm unsigned int RestoreAll(unsigned int state)
+asm OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state)
 {
     mrs r1, cpsr
     bic r2, r1, #0xc0
@@ -94,4 +64,16 @@ asm unsigned int RestoreAll(unsigned int state)
     bx lr
 }
 
+asm OSProcMode OS_GetProcMode(void)
+{
+    mrs r0, cpsr
+    and r0, r0, #0x1f
+    bx lr
+}
+
+asm void OS_Halt(void)
+{
+    mov r0, #0
+    mcr p15, 0, r0, c7, c0, 4
+    bx lr
 }

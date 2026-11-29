@@ -4,9 +4,18 @@
     .ctor       start:0x02112b64 end:0x02112b6c kind:rodata align:4
     .data       start:0x02112b80 end:0x02113460 kind:data align:32
     .bss        start:0x02113460 end:0x02113600 kind:bss align:32
+src/game/stages/d_s_map_ov019.c:
+    complete
+    .data start:0x02112b80 end:0x02113270
+
 src/game/actors/d_a_pg_rcer.cpp:
     complete
     .text start:0x021111a0 end:0x0211261c
+    .rodata start:0x0211277c end:0x021127a4
+    .init start:0x021127a4 end:0x02112b14
+    .ctor start:0x02112b64 end:0x02112b68
+    .data start:0x02113270 end:0x0211338c
+    .bss start:0x02113460 end:0x021135cc
 
 src/game/actors/d_a_sld_mng.cpp:
     complete
@@ -14,7 +23,3 @@ src/game/actors/d_a_sld_mng.cpp:
     .init start:0x02112b14 end:0x02112b64
     .ctor start:0x02112b68 end:0x02112b6c
     .bss start:0x021135cc end:0x021135e4
-
-src/unnamed/ov019/__sinit_ov019_021127a4.c:
-    complete
-    .init start:0x021127a4 end:0x02112b14

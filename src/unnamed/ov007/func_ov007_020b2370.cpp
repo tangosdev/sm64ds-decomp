@@ -1,35 +1,31 @@
 //cpp
-extern "C" {
-void func_ov007_020bc02c(void* a, void* b);
-void func_ov007_020be9ac(void* a, void* b, void* c);
-void func_ov007_020bbff0(void* c);
-}
-extern char* data_ov007_0210342c;
-#define LAUNDER(x) ((char*)(int)(x))
+#include "types.h"
+#include "Ov007Work.h"
+#include "Ov007Camera.h"
+#include "Ov007Model.h"
+#include "Ov007Figure.h"
 
-extern "C" void func_ov007_020b2370(void){
-  char* g = *(char**)&data_ov007_0210342c;
-  void* f4 = *(void**)(g + 0xf4);
-  void** arr = (void**)LAUNDER(g + 0x100);
-  func_ov007_020bc02c(f4, *(char**)(g + 0x30) + 0x44);
-  {
-    char* g2 = *(char**)&data_ov007_0210342c;
-    func_ov007_020be9ac(arr[0], *(void**)(g2 + 0xf4), *(char**)(g2 + 0x30) + 0x44);
-  }
-  {
-    char* g2 = *(char**)&data_ov007_0210342c;
-    func_ov007_020be9ac(arr[1], *(void**)(g2 + 0xf4), *(char**)(g2 + 0x30) + 0x44);
-  }
-  {
-    char* g2 = *(char**)&data_ov007_0210342c;
-    int t = *(int*)(g2 + 0xf8);
-    long long v = ((long long)(0x1000 - t) << 8) + ((long long)t << 12);
-    int res = (int)(v >> 12);
-    *(int*)((char*)f4 + 0x48) = res;
-    *(int*)((char*)f4 + 0x44) = *(int*)((char*)f4 + 0x48);
-    *(int*)((char*)f4 + 0x40) = *(int*)((char*)f4 + 0x44);
-  }
-  func_ov007_020bbff0(f4);
-  func_ov007_020bbff0(*(void**)((char*)arr[0] + 4));
-  func_ov007_020bbff0(*(void**)((char*)arr[1] + 4));
+void func_ov007_020bc02c(Ov007Model *a, void *b);
+void func_ov007_020bbff0(Ov007Model *c);
+
+/* Poses the manager model and both figures against camera 0's view matrix,
+ * scales the model by modelGrowth, then renders all three. */
+void func_ov007_020b2370(void) {
+    Ov007Work *g = gMenuWork;
+    Ov007Model *model = g->model;
+    Ov007Figure **figures = &g->figure; /* figure, altFigure */
+    func_ov007_020bc02c(model, &g->cameras[0]->viewMatrix);
+    figures[0]->func_ov007_020be9ac(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
+    figures[1]->func_ov007_020be9ac(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
+    {
+        int t = gMenuWork->modelGrowth;
+        long long v = ((long long)(0x1000 - t) << 8) + ((long long)t << 12);
+        int res = (v >> 12);
+        model->scale.z = res;
+        model->scale.y = model->scale.z;
+        model->scale.x = model->scale.y;
+    }
+    func_ov007_020bbff0(model);
+    func_ov007_020bbff0(figures[0]->model);
+    func_ov007_020bbff0(figures[1]->model);
 }

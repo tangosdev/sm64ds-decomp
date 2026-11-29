@@ -2,7 +2,9 @@
 #define DAPICGATE_C_H
 
 #include "types.h"
+#include "common.h"
 #include "dActor_c.h"
+#include "nitro/fx/fx.h"
 
 /* TWO WITNESSES, and they close on each other:
  *
@@ -23,20 +25,29 @@
  */
 struct daPicGate_c : dActor_c {
     /* One point of the picture's mesh. The grid in mCells is mCols x mRows of
-       these; mCorners holds the four corners of the flat frame. */
+       these; mCorners holds the four corners of the flat frame. pos is the
+       SDK's POD VecFx32, as in the entry menu's twin mesh (EntryMeshVertex):
+       UpdateCellDistances copy-initializes a local from it with one ldm/stm
+       block move, which a Vector3 copy (memberwise) does not give. */
     struct Vertex {
-        s32 x, y, z;             /* 0x00 -- z is the ripple height */
+        VecFx32 pos;             /* 0x00 -- z is the ripple height */
         s32 dist;                /* 0x0c -- ripple phase input */
-        u32 color;               /* 0x10 -- written straight to GXCOLOR */
+        u32 normal;              /* 0x10 -- packed 10-bit-per-axis normal: BuildNormals
+                                    packs it, and both strip writers store it to
+                                    G3_NORMAL (0x04000484) */
         u32 texCoord;            /* 0x14 -- written straight to GXTEXCOORD */
     };
 
-    /* One row of data_ov080_021277a8, 0x14 bytes. */
+    /* One row of data_ov080_021277a8, 0x14 bytes. RippleHeight
+       (RippleHeight) reads every field. */
     struct WaveParams {
-        s32 unk_00;
+        s32 amplitude;           /* 0x00 -- peak height; WaveAmplitude decays it
+                                    linearly to 0 over duration */
         s32 phaseStep;           /* 0x04 -- added to mWavePhase every frame */
-        s32 unk_08;
-        s32 unk_0c;
+        s32 wavelength;          /* 0x08 -- distance per cycle: WavePhase
+                                    turns distance into phase by 0xffff / wavelength */
+        s32 radius;              /* 0x0c -- the height falls off linearly with distance,
+                                    reaching 0 here */
         s32 duration;            /* 0x10 -- reloads mWaveTimer */
     };
 
@@ -48,16 +59,16 @@ struct daPicGate_c : dActor_c {
         StateFunc render;        /* 0x10 */
     };
 
-    u8  pad_0d0[4];              /* 0x0d0 */
-    s32 mMtx[12];                /* 0x0d4 -- model-to-world, Matrix4x3 */
-    s32 mInvMtx[12];             /* 0x104 -- its inverse */
-    s32 unk_134[3];              /* 0x134 */
+    Matrix4x3 mMtx;              /* 0x0d4 -- model-to-world */
+    Matrix4x3 mInvMtx;           /* 0x104 -- its inverse */
+    Vector3 mWaveOrigin;         /* 0x134 -- x, y, 0 in cell space: BeginWave sets it,
+                                    UpdateCellDistances measures each cell's dist from it */
     Vertex mCorners[4];          /* 0x140 */
-    Vertex *mCells;              /* 0x1a0 -- mNumCells, Memory::operator_new2'd */
+    Vertex *mCells;              /* 0x1a0 -- mNumCells, from operator new[] */
     State *mState;               /* 0x1a4 */
-    s32 mTexRecord;              /* 0x1a8 -- from func_ov080_02125630 */
+    s32 mTexRecord;              /* 0x1a8 -- from LoadTexture */
     const WaveParams *mWaveParams; /* 0x1ac */
-    s32 mClosedPosX;             /* 0x1b0 -- mPosX as spawned */
+    s32 mClosedPosX;               /* 0x1b0 -- mPos.x as spawned */
     s16 mWavePhase;              /* 0x1b4 */
     u16 mWaveTimer;              /* 0x1b6 */
     u16 mNumCells;               /* 0x1b8 */
@@ -73,38 +84,37 @@ struct daPicGate_c : dActor_c {
     virtual void  OnPendingDestroy();      /* slot 12 */
 
     /* Helpers: the picture-mesh machinery under InitResources' run, folded
-       into src/game/actors/d_a_pic_gate.cpp. The ROM address is the method
-       name. */
-    void  func_ov080_02125460();                      /* LoadMaterial */
-    void  func_ov080_0212555c();                      /* BuildGateMatrix */
-    u8   *func_ov080_02125630(s32 picture);           /* LoadTexture */
-    void  func_ov080_021256f8();                      /* HitTest */
-    void  func_ov080_02125940();                      /* BuildNormals */
-    void  func_ov080_02125af0();                      /* FlattenFrame */
-    s32   func_ov080_02125bb0(s32 dist);              /* RippleHeight */
-    s32   func_ov080_02125cd4(s32 n);
-    s32   func_ov080_02125d08(s32 frames);
-    void  func_ov080_02125de0(s32 x, s32 y, s32 front); /* BeginWave */
-    void  func_ov080_02125f00();
-    void  func_ov080_02125fd0();                      /* DrawFlat */
-    void  func_ov080_02126120();
-    void  func_ov080_02126124();                      /* PlaceCorners */
-    void  func_ov080_021261f4();                      /* wave-mesh render */
+       into src/game/actors/d_a_pic_gate.cpp. The N64 paintings.c function
+       each one stands in for is noted where there is one. */
+    void LoadMaterial();
+    void BuildGateMatrix();
+    u8 *LoadTexture(s32 picture);
+    void HitTest();             /* wall_painting_proximity_idle */
+    void BuildNormals();        /* painting_*_normals */
+    void FlattenFrame();        /* ripple_if_movable */
+    s32 RippleHeight(s32 dist); /* calculate_ripple_at_point */
+    s32 WaveAmplitude(s32 n);
+    s32 WavePhase(s32 frames);
+    void UpdateCellDistances();
+    void BeginWave(s32 x, s32 y, s32 front); /* painting_state */
+    void PlaceCornersMirrored();             /* state row 3 init */
+    void DrawFlat();                         /* display_painting_not_rippling */
+    void UpdateFlat();                       /* state rows 2/3 behavior */
+    void PlaceCorners();                     /* state row 2 init */
+    void DrawRippleEnvMapped();              /* painting_ripple_env_mapped */
 
-    /* The five state handlers, bound through the State rows in
-       data_ov080_02128628. Same address-label naming as the helpers. */
-    void  func_ov080_021264ec();                      /* state 1 behavior */
-    void  func_ov080_021265ec();                      /* state 1 init */
-    void  func_ov080_0212677c();                      /* state 0 render */
-    void  func_ov080_021269b8();                      /* state 0 behavior */
-    void  func_ov080_02126a54();                      /* state 0 init */
+    /* The rippling state handlers, bound through the State rows in
+       sStates. Row 0 is N64's proximity-triggered image
+       painting, row 1 its continuous, environment-mapped one. */
+    void UpdateContinuousRipple(); /* wall_painting_continuous_rippling */
+    void InitContinuousRipple();
+    void DrawRippleImage();       /* painting_ripple_image */
+    void UpdateProximityRipple(); /* wall_painting_proximity_rippling */
+    void InitProximityRipple();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daPicGate_Vertex_size_must_be_0x18[
     sizeof(daPicGate_c::Vertex) == 0x18 ? 1 : -1];
 typedef char daPicGate_c_size_must_be_0x1bc[sizeof(daPicGate_c) == 0x1bc ? 1 : -1];
-#endif
 
 #endif /* DAPICGATE_C_H */

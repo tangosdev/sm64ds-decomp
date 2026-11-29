@@ -2,9 +2,11 @@
 #define DADOSSYCAP_C_H
 
 #include "CapIcon.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dCcAc_c.h"
 #include "dActor_c.h"
+
+struct daDossy_c;
 
 /* daDossyCap_c is the ROM's own RTTI name for this class (this tree once
  * coined it DorrieCap): the typeinfo at ov065
@@ -30,7 +32,7 @@
  * The ROM's dCapIcon_c RTTI and vtable now identify its constructor and
  * destructor by their original class name. That declaration is what finally
  * lets the compiler reproduce this class's lifecycle: construction proceeds
- * base, dCapIcon_c, Model, dCcAc_c; destruction is the exact reverse.
+ * base, dCapIcon_c, dExtSimpleModel_c, dCcAc_c; destruction is the exact reverse.
  *
  * The header this replaces was deliberately flat -- a non-deriving struct
  * whose leading "fields" duplicated dActor_c's storage -- because giving a
@@ -43,21 +45,16 @@
  * registry profile.
  */
 struct daDossyCap_c : dActor_c {
-    /* Used both as a Player* (Behavior chases it through +0x360) and as a raw
-       word copied into the spawned cap actor's own 0xd0. Kept s32 as the flat
-       header had it; the pointer reads go through explicit casts. */
-    s32                mEatingPlayer;           /* 0x0d0 */
     dCapIcon_c         mCapIcon;                /* 0x0d4 */
-    Model              mModel;                  /* 0x0f0 */
+    dExtSimpleModel_c mModel;                   /* 0x0f0 */
     dCcAc_c mdCcAc_c;     /* 0x140 */
-    /* The actor this cap is riding, a pointer spelt s32. Behavior bails out
-       when it is null, and otherwise copies the cap position out of that actor
-       0x0d8 triple and its two angles out of the actor +0xe4 and
-       dActor_c::mAngleY (daDossyCap_c::Behavior, src/actors/daDossy_c.cpp). */
-    s32                mCarrier;                 /* 0x174 */
+    /* The Dorrie wearing this cap. Behavior bails out when it is null, and
+       otherwise copies the cap position out of her mCapPos triple and its two
+       angles out of mHeadRotX and mAngle.y. */
+    daDossy_c *mCarrier; /* 0x174 */
     u8                 pad_178[0xc];
 
-    /* Inline is load-bearing: src/actors/daDossy_c.cpp defines the key
+    /* Inline is load-bearing: src/game/actors/d_a_dossy.cpp defines the key
        function InitResources, so it emits D1 then D0 with no homeless D2. */
     virtual ~daDossyCap_c() {}
 
@@ -65,12 +62,24 @@ struct daDossyCap_c : dActor_c {
     virtual s32 Behavior();            /* slot 6 */
     virtual s32 Render();              /* slot 9 */
     virtual int OnYoshiTryEat();       /* slot 18 */
+
+    /* Behavior's per-frame hit test. When mdCcAc_c registers hitFlags
+       0x400000 (the player bit) from a grounded player who is not already in
+       daPly_c no-control state 5, it spawns the loose cap (actor 0x10d,
+       ACTOR_OBJ_MARIO_CAP) ahead of them, relinks mCapIcon with iconKind 0 so
+       the real bit clears and Render stops drawing, reloads the carrier's
+       mRideCooldown with 30, and returns 1. Returns 0 when nothing was
+       released. */
+    int ReleaseCapIfTouched();
+    void UpdateModelMatrix();
+    /* mCapIcon.mFlags bit 1 -- "this node's cap is the real one", documented
+       in include/CapIcon.h, where Dorrie's cap is the observed case: Render
+       draws only while it is set and tests that bit alone. daDossy_c's
+       UpdateHeadDown asks through mCap before letting a rider mount. */
+    int IsRealCap();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daDossyCap_c_size_must_be_0x184[
     sizeof(daDossyCap_c) == 0x184 ? 1 : -1];
-#endif
 
 #endif /* DADOSSYCAP_C_H */

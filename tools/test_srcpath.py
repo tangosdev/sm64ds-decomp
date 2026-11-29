@@ -151,9 +151,9 @@ class SrcPath(unittest.TestCase):
         self.assertEqual(SP.new_path_for("func_0205c410", "c"), SP.SRC / "func_0205c410.c")
 
     def test_unnamed_ignores_a_hand_placed_subsystem_directory(self):
-        """src/engine/message/ holds two arm9 func_* by deliberate choice. That must not
+        """A hand-placed subsystem directory holding arm9 func_* files must not
         drag every future arm9 function in after them."""
-        self.write("engine/message/func_0201cb2c.c")
+        self.write("ui/messages/func_0201cb2c.c")
         self.assertEqual(SP.new_path_for("func_02012345", "c"), SP.SRC / "func_02012345.c")
 
     def test_a_class_follows_its_siblings(self):
@@ -268,8 +268,8 @@ class SrcPath(unittest.TestCase):
     # --- the enrolment table: the answer the convention cannot give ---------
     def test_merged_tu_owns_both_of_its_symbols(self):
         """The case the whole index exists for. Neither symbol names the file."""
-        tu = self.write("actors/ActorBase_SceneNode.cpp")
-        self.enrol([("src/actors/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
+        tu = self.write("runtime/actor/ActorBase_SceneNode.cpp")
+        self.enrol([("src/runtime/actor/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
                    [("_ZN7fBase_c9SceneNode5ResetEv", 0x0203b4ac),
                     ("_ZN7fBase_c9SceneNodeC1Ev", 0x0203b4c4)])
         self.assertEqual(SP.path_for("_ZN7fBase_c9SceneNode5ResetEv"), tu)
@@ -277,11 +277,11 @@ class SrcPath(unittest.TestCase):
 
     def test_symbols_for_lists_a_tus_functions_in_rom_order(self):
         """Written high-address-first in the source; ROM order is what is reported."""
-        self.write("actors/ActorBase_SceneNode.cpp")
-        self.enrol([("src/actors/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
+        self.write("runtime/actor/ActorBase_SceneNode.cpp")
+        self.enrol([("src/runtime/actor/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
                    [("_ZN7fBase_c9SceneNodeC1Ev", 0x0203b4c4),
                     ("_ZN7fBase_c9SceneNode5ResetEv", 0x0203b4ac)])
-        self.assertEqual(SP.symbols_for("src/actors/ActorBase_SceneNode.cpp"),
+        self.assertEqual(SP.symbols_for("src/runtime/actor/ActorBase_SceneNode.cpp"),
                          ["_ZN7fBase_c9SceneNode5ResetEv", "_ZN7fBase_c9SceneNodeC1Ev"])
 
     def test_symbols_for_falls_back_to_the_filename(self):
@@ -290,34 +290,34 @@ class SrcPath(unittest.TestCase):
 
     def test_build_index_names_the_symbols_inside_a_merged_tu(self):
         """A stem-keyed index cannot see either function; the enrolment pass adds both."""
-        self.write("actors/ActorBase_SceneNode.cpp")
-        self.enrol([("src/actors/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
+        self.write("runtime/actor/ActorBase_SceneNode.cpp")
+        self.enrol([("src/runtime/actor/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
                    [("_ZN7fBase_c9SceneNode5ResetEv", 0x0203b4ac),
                     ("_ZN7fBase_c9SceneNodeC1Ev", 0x0203b4c4)])
         idx = SP.build_index()
         self.assertEqual(idx["_ZN7fBase_c9SceneNode5ResetEv"],
-                         "src/actors/ActorBase_SceneNode.cpp")
+                         "src/runtime/actor/ActorBase_SceneNode.cpp")
         self.assertEqual(idx["_ZN7fBase_c9SceneNodeC1Ev"],
-                         "src/actors/ActorBase_SceneNode.cpp")
+                         "src/runtime/actor/ActorBase_SceneNode.cpp")
 
     # --- owner_at: the nested-entry-point shape, by address instead of by name ---
     def test_owner_at_finds_a_consolidated_tus_interior_address(self):
         """A merged TU can own an address with no symbols.txt row of its own left --
         every symbol the merge kept is elsewhere in the range. path_for has nothing to
         key on there; owner_at answers off the delinks RANGE itself."""
-        self.write("actors/ActorBase_SceneNode.cpp")
-        self.enrol([("src/actors/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
+        self.write("runtime/actor/ActorBase_SceneNode.cpp")
+        self.enrol([("src/runtime/actor/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
                    [("_ZN7fBase_c9SceneNode5ResetEv", 0x0203b4ac)])
         # 0x0203b4c4 carries no symbols.txt row in this fixture, so a stale DB row
         # naming a placeholder there (func_0203b4c4) cannot be found by path_for --
         # this is exactly the shape a consolidated-TU ghost row would present.
         self.assertIsNone(SP.path_for("func_0203b4c4"))
         self.assertEqual(SP.owner_at("arm9", 0x0203b4c4),
-                         SP.SRC / "actors" / "ActorBase_SceneNode.cpp")
+                         SP.SRC / "runtime" / "actor" / "ActorBase_SceneNode.cpp")
 
     def test_owner_at_agrees_with_path_for_on_an_ordinary_symbol(self):
-        self.write("actors/ActorBase_SceneNode.cpp")
-        self.enrol([("src/actors/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
+        self.write("runtime/actor/ActorBase_SceneNode.cpp")
+        self.enrol([("src/runtime/actor/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
                    [("_ZN7fBase_c9SceneNode5ResetEv", 0x0203b4ac)])
         self.assertEqual(SP.owner_at("arm9", 0x0203b4ac), SP.path_for("_ZN7fBase_c9SceneNode5ResetEv"))
 
@@ -353,9 +353,9 @@ class SrcPath(unittest.TestCase):
     def test_enrolment_beats_a_stale_one_function_file(self):
         """A leftover src/<symbol>.c beside a promoted TU is a file nothing compiles.
         Answering with it would report a match the ROM build never made."""
-        tu = self.write("actors/ActorBase_SceneNode.cpp")
+        tu = self.write("runtime/actor/ActorBase_SceneNode.cpp")
         self.write("_ZN7fBase_c9SceneNodeC1Ev.c")
-        self.enrol([("src/actors/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
+        self.enrol([("src/runtime/actor/ActorBase_SceneNode.cpp", [(0x0203b4ac, 0x0203b4dc)])],
                    [("_ZN7fBase_c9SceneNodeC1Ev", 0x0203b4c4)])
         self.assertEqual(SP.path_for("_ZN7fBase_c9SceneNodeC1Ev"), tu)
         # ...and the duplicate stays visible to whoever looks for duplicates.
@@ -412,6 +412,87 @@ class SrcPath(unittest.TestCase):
         self.assertEqual(SP.path_for("func_0203b438"), SP.SRC / "func_0203b438.c")
 
 
+def _demangled_free_name(symbol):
+    """Unqualified identifier of a free-function Itanium name, or None.
+
+    ``_Z19func_ov007_020cb7c0P10Vector3_16iiPiss`` is ``func_ov007_020cb7c0``.
+    Nested names (``_ZN``) and typeinfo stay with ``_itanium_qualified_stem``.
+    A one-symbol source named for that identifier still round-trips when C++
+    linkage puts the signature on the symbol.
+    """
+    if not symbol.startswith("_Z") or symbol.startswith(("_ZN", "_ZNK", "_ZT")):
+        return None
+    i = 2
+    if i >= len(symbol) or not symbol[i].isdigit():
+        return None
+    j = i
+    while j < len(symbol) and symbol[j].isdigit():
+        j += 1
+    length = int(symbol[i:j])
+    name = symbol[j:j + length]
+    if len(name) != length:
+        return None
+    return name
+
+
+def _itanium_parts(symbol):
+    """Nested-name components of an Itanium ``_ZN`` symbol, or None."""
+    if not symbol.startswith("_ZN"):
+        return None
+    i = 3
+    parts = []
+    while i < len(symbol):
+        if symbol[i] == "E":
+            break
+        if not symbol[i].isdigit():
+            return None
+        j = i + 1
+        while j < len(symbol) and symbol[j].isdigit():
+            j += 1
+        length = int(symbol[i:j])
+        name = symbol[j:j + length]
+        if len(name) != length:
+            return None
+        parts.append(name)
+        i = j + length
+    else:
+        return None
+    return parts or None
+
+
+def _itanium_qualified_stem(symbol):
+    """``Outer_Inner_Method`` from an Itanium nested name, or None.
+
+    A one-symbol source may be named for the symbol, or for the qualified name
+    with the signature dropped. ``CP15::SystemSetup()`` is ``CP15_SystemSetup``.
+    A constructor, a destructor, or a substitution in the name does not match,
+    so those stay on the legacy ``stem == symbol`` rule.
+    """
+    if not symbol.startswith("_ZN"):
+        return None
+    i = 3
+    parts = []
+    while i < len(symbol):
+        if symbol[i] == "E":
+            break
+        if not symbol[i].isdigit():
+            return None
+        j = i + 1
+        while j < len(symbol) and symbol[j].isdigit():
+            j += 1
+        length = int(symbol[i:j])
+        name = symbol[j:j + length]
+        if len(name) != length:
+            return None
+        parts.append(name)
+        i = j + length
+    else:
+        return None
+    if len(parts) < 2:
+        return None
+    return "_".join(parts)
+
+
 def _reconstructed_stem(symbol):
     """The NSMBW-convention stem a `<Class>_classInit[_<PROFILE_ID>]` symbol must use.
 
@@ -435,8 +516,10 @@ def _reconstructed_stem(symbol):
 class EnrolmentMatchesTheTree(unittest.TestCase):
     """Against the REAL repository, not a fixture.
 
-    A one-symbol source is named after the thing it defines, but "named after" has two
-    spellings now.  Legacy sources use the symbol itself.  The actor/process profile
+    A one-symbol source is named after the thing it defines, but "named after" has three
+    spellings now.  Legacy sources use the symbol itself.  A nested Itanium name may
+    instead use ``Outer_Inner_Method`` (``_itanium_qualified_stem``), which is how
+    ``cstd::atan2`` lives in ``cstd_atan2.cpp``.  The actor/process profile
     reconstruction gave every recovered factory an NSMBW-convention filename instead --
     `daObjKm2_Ami_Bou_c_classInit` lives in `d_a_obj_km2_ami_bou.c` -- so `symbol_for`,
     which is `Path.stem` and nothing else, stops agreeing for those.
@@ -483,9 +566,13 @@ class EnrolmentMatchesTheTree(unittest.TestCase):
                     self.assertEqual(SP.path_for(symbol).resolve(), source.resolve())
                 if len(symbols) == 1:
                     stem = SP.symbol_for(source)
-                    if stem == symbols[0]:
+                    plain = _demangled_free_name(symbols[0]) or symbols[0]
+                    parts = _itanium_parts(symbols[0]) or []
+                    if (stem == symbols[0] or stem == plain
+                            or stem == _itanium_qualified_stem(symbols[0])
+                            or (parts and stem == parts[-1])):
                         continue
-                    want = _reconstructed_stem(symbols[0])
+                    want = _reconstructed_stem(plain)
                     self.assertIsNotNone(
                         want,
                         "a one-symbol source no longer follows the filename fallback, "
@@ -506,6 +593,15 @@ class EnrolmentMatchesTheTree(unittest.TestCase):
         self.assertIsNone(_reconstructed_stem("func_0203b438"))
         self.assertIsNone(_reconstructed_stem("_ZN8dActor_cD1Ev"))
         self.assertIsNone(_reconstructed_stem("Cloud_Spawn"))
+        self.assertEqual(_itanium_qualified_stem("_ZN4CP1511SystemSetupEv"),
+                         "CP15_SystemSetup")
+        self.assertEqual(_itanium_qualified_stem("_ZN4cstd5atan2E5Fix12IiES1_"),
+                         "cstd_atan2")
+        self.assertEqual(
+            _itanium_qualified_stem("_ZN15dExtFrameCtrl_c17UpdateFileOffsetsER8BCA_File"),
+            "dExtFrameCtrl_c_UpdateFileOffsets")
+        self.assertIsNone(_itanium_qualified_stem("func_0203b438"))
+        self.assertIsNone(_itanium_qualified_stem("_ZN8dActor_cD1Ev"))
 
     def test_the_derivation_is_a_function_but_not_injective(self):
         """Pinned so the limit is a recorded fact rather than a surprise later.

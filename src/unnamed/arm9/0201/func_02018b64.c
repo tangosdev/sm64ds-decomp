@@ -1,35 +1,36 @@
-typedef struct Pair { int a; int b; } Pair;
+#include "nitro/fs/overlay.h"
+#include "nitro/fs/file.h"
+#include "isdbglib.h"
+/* The game's copy of NitroSDK's FS_LoadOverlayImage, in an older SDK's
+ * shape: open the overlay's file by its file_id, clear the overlay's RAM
+ * image (FS_ClearOverlayImage), read the whole file to its address
+ * (myFS_ReadFile), then register the overlay with the IS-NITRO debugger
+ * (_ISDbgLib_RegistOverlayInfo) by its processor, address, ROM offset and
+ * image size. */
 
-extern void FS_InitFile(void *s);
-extern void func_0205e088(Pair *dst, void *src);
-extern int func_02018dc4(void *a, Pair bc);
-extern void func_0205e0b0(void *info);
-extern int func_02018d48(void *a, int b, int c);
-extern void func_0206d32c(int a, int b, int c, int d);
-extern int FS_CloseFile(void *self);
+extern int myFS_OpenFileFast(FSFile *p_file, FSFileID id);
+extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
 
-int func_02018b64(char *self)
-{
-    char local[0x48];
-    Pair v;
+/* NitroSDK nitro/fs/file.h: volatile const FSFile *. This header
+ * carries FS_GetLength but not this inline yet. */
+static inline u32 FS_GetFileImageTop(volatile const FSFile *p_file) {
+    return p_file->prop.file.top;
+}
 
-    FS_InitFile(local);
-    func_0205e088(&v, self);
-    if (func_02018dc4(local, v) == 0)
+int func_02018b64(FSOverlayInfo *p_ovi) {
+    FSFile p_file[1];
+    FS_InitFile(p_file);
+
+    if (!myFS_OpenFileFast(p_file, FS_GetOverlayFileID(p_ovi))) {
         return 0;
-
-    func_0205e0b0(self);
-    func_02018d48(local, *(int *)(self + 4),
-                  *(int *)(local + 0x24) - *(int *)(local + 0x20));
-
-    {
-        int d = *(int *)(self + 8);
-        int c = *(int *)(local + 0x20);
-        int b = *(int *)(self + 4);
-        int flag = (int)((*(int *)(self + 0x20) == 0) ? (char *)0 : (char *)1);
-        func_0206d32c(flag, b, c, d);
     }
 
-    FS_CloseFile(local);
+    FS_ClearOverlayImage(p_ovi);
+    myFS_ReadFile(p_file, FS_GetOverlayAddress(p_ovi), FS_GetLength(p_file));
+    _ISDbgLib_RegistOverlayInfo((p_ovi->target == MI_PROCESSOR_ARM9) ? OVERLAYPROC_ARM9
+                                                                     : OVERLAYPROC_ARM7,
+                                (u32)FS_GetOverlayAddress(p_ovi), FS_GetFileImageTop(p_file),
+                                FS_GetOverlayImageSize(p_ovi));
+    FS_CloseFile(p_file);
     return 1;
 }

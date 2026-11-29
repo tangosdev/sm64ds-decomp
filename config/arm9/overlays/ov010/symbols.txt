@@ -1,10 +1,10 @@
 _ZN14daObjC1_Trap_cD1Ev kind:function(arm,size=0x4c) addr:0x021111a0
 _ZN14daObjC1_Trap_cD0Ev kind:function(arm,size=0x60) addr:0x021111ec
-_ZN14daObjC1_Trap_c6State4Ev kind:function(arm,size=0x10) addr:0x0211124c
-_ZN14daObjC1_Trap_c6State3Ev kind:function(arm,size=0x28) addr:0x0211125c
-_ZN14daObjC1_Trap_c6State2Ev kind:function(arm,size=0x30) addr:0x02111284
-_ZN14daObjC1_Trap_c6State1Ev kind:function(arm,size=0x6c) addr:0x021112b4
-_ZN14daObjC1_Trap_c6State0Ev kind:function(arm,size=0x7c) addr:0x02111320
+_ZN14daObjC1_Trap_c13StateHeldOpenEv kind:function(arm,size=0x10) addr:0x0211124c
+_ZN14daObjC1_Trap_c12StateClosingEv kind:function(arm,size=0x28) addr:0x0211125c
+_ZN14daObjC1_Trap_c9StateOpenEv kind:function(arm,size=0x30) addr:0x02111284
+_ZN14daObjC1_Trap_c12StateOpeningEv kind:function(arm,size=0x6c) addr:0x021112b4
+_ZN14daObjC1_Trap_c11StateClosedEv kind:function(arm,size=0x7c) addr:0x02111320
 _ZN14daObjC1_Trap_c10GetSpawnerEv kind:function(arm,size=0x54) addr:0x0211139c
 _ZN14daObjC1_Trap_c24UpdateCollisionTransformEv kind:function(arm,size=0x7c) addr:0x021113f0
 _ZN14daObjC1_Trap_c20UpdateModelTransformEv kind:function(arm,size=0xe8) addr:0x0211146c
@@ -13,8 +13,8 @@ _ZN14daObjC1_Trap_c6RenderEv kind:function(arm,size=0x38) addr:0x021115a8
 _ZN14daObjC1_Trap_c8BehaviorEv kind:function(arm,size=0x74) addr:0x021115e0
 _ZN14daObjC1_Trap_c13InitResourcesEv kind:function(arm,size=0x1f8) addr:0x02111654
 _ZN14daObjC1_Trap_c11OnCollisionER8dActor_c kind:function(arm,size=0x138) addr:0x0211184c
-func_ov010_02111984 kind:function(arm,size=0x14) addr:0x02111984
-daObjC1_Trap_c_classInit kind:function(arm,size=0x38) addr:0x02111998
+_ZN14daObjC1_Trap_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02111984
+_Z24daObjC1_Trap_c_classInitv kind:function(arm,size=0x38) addr:0x02111998
 _ZN15daObjC1Hikari_cD1Ev kind:function(arm,size=0x38) addr:0x021119d0
 _ZN15daObjC1Hikari_cD0Ev kind:function(arm,size=0x4c) addr:0x02111a08
 _ZN15daObjC1Hikari_c20UpdateModelTransformEv kind:function(arm,size=0x40) addr:0x02111a54
@@ -22,7 +22,7 @@ _ZN15daObjC1Hikari_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x021
 _ZN15daObjC1Hikari_c6RenderEv kind:function(arm,size=0x28) addr:0x02111ab8
 _ZN15daObjC1Hikari_c8BehaviorEv kind:function(arm,size=0x240) addr:0x02111ae0
 _ZN15daObjC1Hikari_c13InitResourcesEv kind:function(arm,size=0xb0) addr:0x02111d20
-daObjC1Hikari_c_classInit kind:function(arm,size=0x40) addr:0x02111dd0
+_Z25daObjC1Hikari_c_classInitv kind:function(arm,size=0x40) addr:0x02111dd0
 _ZN14daObjC1Peach_cD1Ev kind:function(arm,size=0x30) addr:0x02111e10
 _ZN14daObjC1Peach_cD0Ev kind:function(arm,size=0x44) addr:0x02111e40
 _ZN14daObjC1Peach_c20UpdateModelTransformEv kind:function(arm,size=0x40) addr:0x02111e84
@@ -30,13 +30,13 @@ _ZN14daObjC1Peach_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x0211
 _ZN14daObjC1Peach_c6RenderEv kind:function(arm,size=0x40) addr:0x02111ee8
 _ZN14daObjC1Peach_c8BehaviorEv kind:function(arm,size=0x98) addr:0x02111f28
 _ZN14daObjC1Peach_c13InitResourcesEv kind:function(arm,size=0x44) addr:0x02111fc0
-daObjC1Peach_c_classInit kind:function(arm,size=0x38) addr:0x02112004
+_Z24daObjC1Peach_c_classInitv kind:function(arm,size=0x38) addr:0x02112004
 __sinit_d_a_obj_c1_trap.cpp kind:function(arm,size=0xe0) addr:0x0211203c
 __sinit_d_a_obj_c1_hikari.cpp kind:function(arm,size=0x40) addr:0x0211211c
-__sinit_daObjC1Peach_c.cpp kind:function(arm,size=0x40) addr:0x0211215c
+__sinit_d_a_obj_c1_peach.cpp kind:function(arm,size=0x40) addr:0x0211215c
 .p__sinit_d_a_obj_c1_trap.cpp kind:data(word) addr:0x0211219c
 .p__sinit_d_a_obj_c1_hikari.cpp kind:data(word) addr:0x021121a0
-.p__sinit_daObjC1Peach_c.cpp kind:data(word) addr:0x021121a4
+.p__sinit_d_a_obj_c1_peach.cpp kind:data(word) addr:0x021121a4
 data_ov010_021121c0 kind:data(any) addr:0x021121c0
 data_ov010_021121c4 kind:data(any) addr:0x021121c4
 data_ov010_021121cc kind:data(any) addr:0x021121cc
@@ -119,7 +119,6 @@ _ZTS14daObjC1_Trap_c kind:data(any) addr:0x02112aac
 g_profile_C1_TRAP kind:data(any) addr:0x02112ac0 ambiguous
 data_ov010_02112adc kind:data(any) addr:0x02112adc ambiguous
 _ZTV14daObjC1_Trap_c kind:data(any) addr:0x02112ae4
-data_ov010_02112b08 kind:data(any) addr:0x02112b08 ambiguous
 _ZTI15daObjC1Hikari_c kind:data(any) addr:0x02112b64
 _ZTS15daObjC1Hikari_c kind:data(any) addr:0x02112b70
 g_profile_C1_HIKARI kind:data(any) addr:0x02112b84 ambiguous
@@ -138,13 +137,14 @@ data_ov010_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 data_ov010_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 data_ov010_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
 data_ov010_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
+data_ov010_02112ce4 kind:data(any) addr:0x02112ce4
 data_ov010_02112d00 kind:bss addr:0x02112d00
 data_ov010_02112d08 kind:bss addr:0x02112d08
 @744 kind:bss addr:0x02112d10
 @993 kind:bss addr:0x02112d1c
 data_ov010_02112d28 kind:bss addr:0x02112d28
-data_ov010_02112d50 kind:bss addr:0x02112d50
+gC1HikariModelFile kind:bss addr:0x02112d50
 @555 kind:bss addr:0x02112d58
-data_ov010_02112d64 kind:bss addr:0x02112d64
+gC1PeachModelFile kind:bss addr:0x02112d64
 @264 kind:bss addr:0x02112d6c
 data_ov010_02112d78 kind:bss addr:0x02112d78

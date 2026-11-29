@@ -1,8 +1,8 @@
 {
   "id": "ov065/daObjCtMecha09_c",
   "module": "ov065",
-  "source": "src/actors/daObjCtMecha09_c.cpp",
-  "promoted_source": "src/actors/daObjCtMecha09_c.cpp",
+  "source": "src/game/actors/d_a_obj_ct_mecha09.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_ct_mecha09.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -29,7 +29,13 @@
     {
       "name": ".bss",
       "start": "0x0211d9cc",
-      "end": "0x0211d9f4"
+      "end": "0x0211da00"
+    },
+    {
+      "name": ".data.afterDossy",
+      "start": "0x0211d520",
+      "end": "0x0211d530",
+      "input_section": ".data"
     }
   ],
   "functions": [
@@ -48,7 +54,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN16daObjCtMecha09_c19func_ov065_0211bc88Ev",
+      "symbol": "_ZN16daObjCtMecha09_c12UpdateShadowEv",
       "address": "0x0211bc88",
       "size": "0x00000098",
       "legacy_source": "src/func_ov065_0211bc88.cpp",
@@ -83,14 +89,22 @@
       "ordinal": 6
     },
     {
-      "symbol": "daObjCtMecha09_c_classInit",
+      "symbol": "_Z26daObjCtMecha09_c_classInitv",
       "address": "0x0211c040",
       "size": "0x00000038",
       "legacy_source": "src/d_a_obj_ct_mecha09.c",
       "ordinal": 7
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "sTTCElevatorSpeeds",
+      "address": "0x0211d520",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "four fixed-point speeds"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov065_0211d9cc",
@@ -119,13 +133,21 @@
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node for the file-1485 collision handle"
+    },
+    {
+      "symbol": "data_ov065_0211d9f4",
+      "address": "0x0211d9f4",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "tail of this TU's bss"
     }
   ],
   "notes": [
     "Widened from the six-function run 0x0211bbdc..0x0211bf04 to the whole unit. The folded files were _ZN16daObjCtMecha09_c13InitResourcesEv.cpp and d_a_obj_ct_mecha09.c (daObjCtMecha09_c_classInit, now `return new daObjCtMecha09_c();`); attribution.json keeps each one's credit through a path#symbol override.",
     "InitResources was not complete before: its literal pool loads 0x02112118, which dsd marks overlays(12,13,24,33,35,43,45,47,52,53,56). tools/overlay_residency.py settles that set to ov035, the only candidate that can be resident beside ov065, so the source names data_ov035_02112118 (the old shard used the placeholder func_02112118, which nothing defines).",
     "One out-of-line destructor under #pragma defer_codegen off. Text-only: the vtable and RTTI the key function emits are compiler-only output.",
-    "FOLD. The handwritten src/unnamed/ov065/__sinit_ov065_0211ca74.c is retired. Two file-scope resource handles in daObjCtMecha09_c.cpp make mwcc emit __sinit_daObjCtMecha09_c.cpp (0x6c) and .p__sinit_daObjCtMecha09_c.cpp. mwcc numbers the destructor-registration nodes @536/@537 per TU; @536 collides with ov080's fleet temp, so defined_symbol_renames maps it to the fleet-free @539 while @537 keeps its emitted name. The handles keep their data_ov065_0211d9cc/0x0211d9d4 spellings -- those are the only names in the tree. The new symbols.txt row data_ov065_0211d9f4 is a gap-owned bound: @537 is the module's last bss symbol, so without it the delinked object would extend past the claim to section end 0x0211da00. Class RTTI and the vtable stay externalized."
+    "FOLD. The handwritten src/unnamed/ov065/__sinit_ov065_0211ca74.c is retired. Two file-scope resource handles in d_a_obj_ct_mecha09.cpp make mwcc emit __sinit_d_a_obj_ct_mecha09.cpp (0x6c) and .p__sinit_d_a_obj_ct_mecha09.cpp. mwcc numbers the destructor-registration nodes @536/@537 per TU; @536 collides with ov080's fleet temp, so defined_symbol_renames maps it to the fleet-free @539 while @537 keeps its emitted name. The handles keep their data_ov065_0211d9cc/0x0211d9d4 spellings -- those are the only names in the tree. The new symbols.txt row data_ov065_0211d9f4 is a gap-owned bound: @537 is the module's last bss symbol, so without it the delinked object would extend past the claim to section end 0x0211da00. Class RTTI and the vtable stay externalized.",
+    "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (29 sections, 118 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "compiler_only_output": [
     {
@@ -144,11 +166,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "InitResources declares a local Vector3 (the ground probe position), so this TU odr-uses inline ~Vector3 and re-emits it as vague linkage. The cartridge's copy lives at arm9:0x020072c0, already owned by another source; deadstrip-duplicate, same disposition as ov098/daObjBlockS_c."
-    },
-    {
-      "symbol": "_ZN9Matrix4x3D1Ev",
-      "disposition": "deadstrip",
-      "reason": "mwccarm emits Matrix4x3's vague-linkage D1 while lowering the synthesized constructor from `return new daObjCtMecha09_c()` over the Matrix4x3 member mShadowMat at 0x35c; no configured ROM symbol of that name exists in any module and no surviving reference reaches it. Same row as config/tu_manifest.d/ov063/daTrsTrap_c_classInit.json."
     },
     {
       "symbol": "_ZTV16daObjCtMecha09_c",
@@ -240,20 +257,17 @@
       "requested": [
         "_ZN16daObjCtMecha09_cD2Ev",
         "_ZN10dBgActor_cD2Ev",
-        "_ZN7Vector3D1Ev",
-        "_ZN9Matrix4x3D1Ev"
+        "_ZN7Vector3D1Ev"
       ],
       "deadstripped": [
         "_ZN10dBgActor_cD2Ev",
         "_ZN16daObjCtMecha09_cD2Ev",
-        "_ZN7Vector3D1Ev",
-        "_ZN9Matrix4x3D1Ev"
+        "_ZN7Vector3D1Ev"
       ],
       "droppedSections": [
-        9,
         10,
-        20,
-        23,
+        11,
+        21,
         24,
         25,
         30,
@@ -318,7 +332,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -352,13 +366,20 @@
         {
           "section": ".bss",
           "start": "0x0211d9cc",
-          "end": "0x0211d9f4",
+          "end": "0x0211da00",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data.afterDossy",
+          "start": "0x0211d520",
+          "end": "0x0211d530",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 14
+          "LICENSED": 15
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -398,6 +419,15 @@
               26,
               28
             ]
+          },
+          {
+            "section": ".data.afterDossy",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
           }
         ],
         "objisolate": {
@@ -433,28 +463,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -467,7 +477,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_daObjCtMecha09_c.cpp",
+      "symbol": "__sinit_d_a_obj_ct_mecha09.cpp",
       "address": "0x0211ca74",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -476,59 +486,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjCtMecha09_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_ct_mecha09.cpp",
       "address": "0x0211cb04",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN19Mecha09ModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor's PC24 relocation"
-    },
-    {
-      "symbol": "_ZN19Mecha09ModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor's ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN18Mecha09ClsnFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the collision wrapper constructor's PC24 relocation"
-    },
-    {
-      "symbol": "_ZN18Mecha09ClsnFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision SharedFilePtr family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the four retail references in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjCtMecha09_c.cpp",
+      "symbol": "__sinit_d_a_obj_ct_mecha09.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daObjCtMecha09_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_ct_mecha09.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -548,14 +521,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@556",
+      "from": "@602",
       "to": "@539",
-      "evidence": "mwcc numbers this node @536 per TU and the fleet already defines a global @536 in ov080, so the merged link would multiply-define it"
+      "evidence": "mwcc numbers this node @536 per TU and the fleet already defines a global @536 in ov080, so the merged link would multiply-define it | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | registration nodes renumber after the shared-header includes and the deleted named-parameter declarations; re-keyed by __sinit relocation site order Re-keyed from @612 to @575 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @575 to @587 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @587 to @592 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @592 to @567 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @567 to @569 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @604 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @604 to @602 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@557",
+      "from": "@603",
       "to": "@537",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @557 now; licensed under the existing pin @537"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @557 now; licensed under the existing pin @537 | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | registration nodes renumber after the shared-header includes and the deleted named-parameter declarations; re-keyed by __sinit relocation site order Re-keyed from @613 to @576 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @576 to @588 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @588 to @593 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @593 to @568 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @570 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @605 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @605 to @603 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -564,7 +537,7 @@
       "source": "0x0211ca84",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -574,7 +547,7 @@
       "source": "0x0211ca94",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -584,7 +557,7 @@
       "source": "0x0211caa0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -594,7 +567,7 @@
       "source": "0x0211cab0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -614,7 +587,7 @@
       "source": "0x0211cac8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -644,7 +617,7 @@
       "source": "0x0211cad8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -664,7 +637,7 @@
       "source": "0x0211cb04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjCtMecha09_c.cpp",
+      "symbol": "__sinit_d_a_obj_ct_mecha09.cpp",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211ca74"

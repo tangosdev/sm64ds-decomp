@@ -1,9 +1,9 @@
 path	tier	module	rtti_class	class_names	evidence	funcs_in_file	cpp_marker	has_header	extern_ZTV	blockers
-src/ARMMathLoadState.c	PURE-C	arm9				1		None		-
-src/ARMMathSaveState.c	PURE-C	arm9				1		None		-
+src/CPi_RestoreContext.c	PURE-C	arm9				1		None		-
+src/CP_SaveContext.c	PURE-C	arm9				1		None		-
 src/ARMProcessorMode.c	PURE-C	arm9				1		None		-
-src/ARMRestoreContext.c	PURE-C	arm9				1		None		-
-src/ARMSaveContext.c	PURE-C	arm9				1		None		-
+src/OS_LoadContext.c	PURE-C	arm9				1		None		-
+src/OS_SaveContext.c	PURE-C	arm9				1		None		-
 src/AddSpikeBomb.c	PURE-C	arm9				1		None		-
 src/AddVec3.c	PURE-C	arm9				1		None		-
 src/daSetSE_c_Spawn.c	WEAK-refs-only	ov002				1		None		-
@@ -76,8 +76,6 @@ src/d_a_coin_coin.c	WEAK-refs-only	ov002				1		None		-
 src/CollectStar.c	PURE-C	arm9				1		None		-
 src/CollectStarInCurLevel.c	PURE-C	arm9				1		None		-
 src/CollectStarInLevel.c	PURE-C	arm9				1		None		-
-src/Color_Interp.c	PURE-C	ov002				1		None		-
-src/ContinueKuppaScriptIfNecessary.c	WEAK-refs-only	arm9				1		None		-
 src/Copy32Bytes.c	PURE-C	arm9				1		None		-
 src/Copy36Bytes.c	PURE-C	arm9				1		None		-
 src/Copy48Bytes.c	PURE-C	arm9				1		None		-
@@ -93,9 +91,6 @@ src/CrossVec3.c	PURE-C	arm9				1		None		-
 src/d_a_demo.c	WEAK-refs-only	ov002				1		None		-
 src/DMAStartTransfer.c	WEAK-refs-only					0		None		not-in-delinks
 src/DMAStartTransferFB.c	WEAK-refs-only					0		None		not-in-delinks
-src/DMASyncFillTransfer.c	PURE-C	arm9				1		None		-
-src/DMASyncHalfTransfer.c	PURE-C	arm9				1		None		-
-src/DMASyncWordTransfer.c	PURE-C	arm9				1		None		-
 src/Deallocate.c	WEAK-refs-only	arm9				1		None		-
 src/DeathTable_ClearBit.c	PURE-C	arm9				1		None		-
 src/DeathTable_GetBit.c	PURE-C	arm9				1		None		-
@@ -114,7 +109,7 @@ src/Enable3dEngines.c	PURE-C	arm9				1		None		-
 src/d_a_e_create.c	WEAK-refs-only	ov002				1		None		-
 src/d_a_e_switch.c	WEAK-refs-only	ov002				1		None		-
 src/EnterBigBoosHaunt.c	PURE-C	arm9				1		None		-
-src/Entry.c	WEAK-refs-only	arm9				1		None		-
+src/_start.c	WEAK-refs-only	arm9				1		None		-
 src/d_a_obj_hatena_block_vs_item_block.c	WEAK-refs-only	ov102				1		None		-
 src/d_a_obj_hatena_block_item_block.c	WEAK-refs-only	ov102				1		None		-
 src/d_a_obj_switch_hanswitch.c	WEAK-refs-only	ov002				1		None		-
@@ -122,10 +117,7 @@ src/ExitLevel.c	PURE-C	arm9				1		None		-
 src/ExitMinigameMenu.c	WEAK-refs-only	arm9				1		None		-
 src/daChScene_c_Spawn.c	WEAK-refs-only	ov002				1		None		-
 src/d_a_obj_km2_nobiru.c	WEAK-refs-only	ov045				1		None		-
-src/FS_CloseFile.c	PURE-C	arm9				1		None		-
-src/FS_InitFile.c	PURE-C	arm9				1		None		-
 src/FS_LoadOverlay.c	PURE-C	arm9				1		None		-
-src/FS_ReadFile.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/FUN_02029a68.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/FUN_02029ab0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0202/FUN_0202a130.c	PURE-C	arm9				1		None		-
@@ -154,15 +146,12 @@ src/daObjBk_Kabe_c_classInit_BK_KABE01.c	WEAK-refs-only	ov079				1		None		-
 src/FreeGfxSlotsById.c	PURE-C	ov004				1		None		-
 src/d_a_hyuhyu.c	WEAK-refs-only	ov091				1		None		-
 src/Geometry_MatrixMultiply3x3.c	PURE-C	arm9				1		None		-
-src/GetAngleToCamera.c	PURE-C	arm9				1		None		-
 src/GetCRC16.c	PURE-C					0		None		not-in-delinks
 src/GetControllerMode.c	PURE-C	arm9				1		None		-
 src/GetGameLanguage.c	PURE-C	ov004				1		None		-
 src/GetLevelPart.c	PURE-C	arm9				1		None		-
 src/GetMinimapID.c	PURE-C	arm9				1		None		-
 src/GetMinimapScale.c	PURE-C	arm9				1		None		-
-src/GetOwnerLanguage.c	PURE-C	arm9				1		None		-
-src/GetPlayerFlagByte.c	PURE-C	arm9				1		None		-
 src/GetSceneOverlayID.c	PURE-C	arm9				1		None		-
 src/GetSoundGroupID.c	PURE-C	arm9				1		None		-
 src/GetSoundMode.c	PURE-C	arm9				1		None		-
@@ -334,7 +323,7 @@ src/d_a_obj_km2_ami_bou.c	WEAK-refs-only	ov045				1		None		-
 src/d_a_obj_lava.c	S1-stores-rom-vptr	ov002			stores _ZTV11daObjLava_c	1		None	_ZTV11daObjLava_c	-
 src/d_a_obj_power_up_item.c	WEAK-refs-only	ov002				1		None		-
 src/daSCre_c_Spawn.c	S1-stores-rom-vptr	ov018			stores _ZTV8daSCre_c	1		None	_ZTV8daSCre_c	-
-src/d_a_star_star.c	WEAK-refs-only	ov002				1		None		-
+src/game/actors/d_a_star_star.c	WEAK-refs-only	ov002				1		None		-
 src/PrepareVsMode.c	WEAK-refs-only	arm9				1		None		-
 src/d_a_peach.c	WEAK-refs-only	ov085				1		None		-
 src/d_a_obj_pushblock.cpp	S1-stores-rom-vptr	ov002			stores _ZTV16daObjPushblock_c	1		None	_ZTV16daObjPushblock_c	-
@@ -352,15 +341,10 @@ src/d_a_mip.c	WEAK-refs-only	ov085				1		None		-
 src/d_a_pg_rcer.c	WEAK-refs-only	ov019				1		None		-
 src/RandomIntInternal.c	PURE-C	arm9				1		None		-
 src/ReadSignedVarInt.c	PURE-C	arm9				1		None		-
-src/ReadUnalignedInt.c	PURE-C	arm9				1		None		-
-src/ReadUnalignedShort.c	PURE-C	arm9				1		None		-
-src/ReadUnalignedUshort.c	PURE-C	arm9				1		None		-
 src/d_a_coin_red_coin.c	WEAK-refs-only	ov002				1		None		-
 src/d_a_obj_fire_obj_red_fire.c	WEAK-refs-only	ov002				1		None		-
-src/RequestScreenFade.c	PURE-C	ov007				1		None		-
 src/ResetCrashScreen.c	WEAK-refs-only	arm9				1		None		-
 src/ResetInput.c	PURE-C	arm9				1		None		-
-src/ResetKuppaScript.c	PURE-C	arm9				1		None		-
 src/d_a_obj_km1_kurumajiku.c	S1-stores-rom-vptr	ov043			stores _ZTV11RickshawBdw	1		None	_ZTV11RickshawBdw/_ZTV17daObjKurumajiku_c	-
 src/game/actors/d_a_obj_km3_kurumajiku.cpp	S1-stores-rom-vptr	ov047			stores _ZTV17daObjKurumajiku_c	1		None	_ZTV17daObjKurumajiku_c/_ZTV21daObjKm3_Kurumajiku_c	-
 src/daObjKm1_Kuruma_c_classInit.c	S1-stores-rom-vptr	ov043			stores _ZTV13daObjKuruma_c	1		None	_ZTV13daObjKuruma_c/_ZTV17daObjKm1_Kuruma_c	-
@@ -378,7 +362,6 @@ src/d_a_obj_fl_koma_d.c	S1-stores-rom-vptr	ov022			stores _ZTV16daObjKaitendai_c
 src/game/actors/d_a_obj_wc_obj07.cpp	S1-stores-rom-vptr	ov029			stores _ZTV16daObjKaitendai_c	1		None	_ZTV16daObjKaitendai_c/_ZTV19RotatingPlatformWdw	-
 src/d_a_obj_rotate_updown_lift_hs_updown_lift.c	WEAK-refs-only	ov091				1		None		-
 src/d_a_obj_rotate_updown_lift_updown_lift.c	WEAK-refs-only	ov091				1		None		-
-src/RunKuppaScript.c	PURE-C	arm9				1		None		-
 src/Scuttlebug_SetState.c	PURE-C	ov071				1		None		-
 src/daSpd_c_classInit.c	WEAK-refs-only	ov071				1		None		-
 src/daObjWakame_c_Spawn.c	S1-stores-rom-vptr	ov002			stores _ZTV13daObjWakame_c	1		None	_ZTV13daObjWakame_c	-
@@ -418,7 +401,7 @@ src/ShowCrashScreen.c	WEAK-refs-only	arm9				1		None		-
 src/daObjBSwdoor_c_classInit.c	S1-stores-rom-vptr	ov014			stores _ZTV10ShutterBob	1		None	_ZTV10ShutterBob/_ZTV13daObjSwdoor_c	-
 src/d_a_obj_tatefuda.c	WEAK-refs-only	ov002				1		None		-
 src/d_a_obj_block_item_tag_blk_slvstar_tag.c	WEAK-refs-only	ov002				1		None		-
-src/d_a_star_silver_star.c	WEAK-refs-only	ov002				1		None		-
+src/game/actors/d_a_star_silver_star.c	WEAK-refs-only	ov002				1		None		-
 src/d_a_menbo.c	S1-stores-rom-vptr	ov090			stores _ZTV9daMenbo_c	1		None	_ZTV9daMenbo_c	-
 src/d_a_obj_sm_lift.c	S1-stores-rom-vptr	ov018			stores _ZTV7SkiLift	1		None	_ZTV7SkiLift	-
 src/d_a_obj_hs_billboard_hs_b_star.c	WEAK-refs-only	ov031				1		None		-
@@ -435,7 +418,6 @@ src/d_a_obj_simple_lift_km3_deru02.c	WEAK-refs-only	ov091				1		None		-
 src/d_a_obj_simple_lift_km3_deru01.c	WEAK-refs-only	ov091				1		None		-
 src/d_a_obj_simple_lift_rc_rift01.c	WEAK-refs-only	ov091				1		None		-
 src/d_a_obj_simple_lift_bk_transbar.c	WEAK-refs-only	ov091				1		None		-
-src/Snd_SendCommand.c	PURE-C	arm9				1		None		-
 src/d_a_snowball.c	WEAK-refs-only	ov081				1		None		-
 src/d_a_bg_snm_bdy.c	WEAK-refs-only	ov072				1		None		-
 src/d_a_bg_snm_hed.c	WEAK-refs-only	ov072				1		None		-
@@ -453,11 +435,10 @@ src/d_a_linelift2_km2_susumu.c	WEAK-refs-only	ov091				1		None		-
 src/d_a_obj_emm_yuka.c	WEAK-refs-only	ov052				1		None		-
 src/Squasher_Spawn.c	WEAK-refs-only	ov023				1		None		-
 src/d_a_star_gate.c	WEAK-refs-only	ov100				1		None		-
-src/d_a_star_base.c	WEAK-refs-only	ov002				1		None		-
+src/game/actors/d_a_star_base.c	WEAK-refs-only	ov002				1		None		-
 src/d_a_obj_switch_star_switch.c	WEAK-refs-only	ov002				1		None		-
 src/StartExitCharacterWipe.c	PURE-C	arm9				1		None		-
 src/StartFile.c	WEAK-refs-only	arm9				1		None		-
-src/StartIntroCutscene.c	WEAK-refs-only	arm9				1		None		-
 src/StartMinigameMenu.c	WEAK-refs-only	arm9				1		None		-
 src/StartWithFarCamera.c	PURE-C	arm9				1		None		-
 src/d_a_obj_simple_bg_ki_iwa.c	WEAK-refs-only	ov102				1		None		-
@@ -478,7 +459,6 @@ src/d_a_obj_tt_futa.c	S1-stores-rom-vptr	ov033			stores _ZTV13daObjTtFuta_c	1		N
 src/d_a_obj_tt_water.c	WEAK-refs-only	ov033				1		None		-
 src/d_a_kinopio.c	WEAK-refs-only	ov085				1		None		-
 src/d_a_tor.c	WEAK-refs-only	ov096				1		None		-
-src/TouchArea_Update.c	PURE-C	ov001				1		None		-
 src/d_a_obj_bk_lift.c	WEAK-refs-only	ov015				1		None		-
 src/Trap_Spawn.c	S1-stores-rom-vptr	ov010			stores _ZTV14daObjC1_Trap_c	1		None	_ZTV14daObjC1_Trap_c	-
 src/d_a_obj_tbox.c	WEAK-refs-only	ov064				1		None		-
@@ -549,7 +529,6 @@ src/d_a_btn_batanking.c	S1-stores-rom-vptr	ov079			stores _ZTV7daBtn_c	1		None	_
 src/d_a_btn_batan.c	S1-stores-rom-vptr	ov079			stores _ZTV7daBtn_c	1		None	_ZTV7daBtn_c	-
 src/d_a_hanachan.c	S1-stores-rom-vptr	ov034			stores _ZTV7Wiggler	1		None	_ZTV7Wiggler	-
 src/game/actors/daFeather_c/d_a_feather.c	WEAK-refs-only	ov002				1		None		-
-src/Wireless_Reset.c	PURE-C	arm9				1		None		-
 src/WithMeshClsn_UpdateContinuous_Veneer.c	WEAK-refs-only	arm9				1		None		-
 src/WithMeshClsn_UpdateDiscreteNoLava_veneer.c	WEAK-refs-only	arm9				1		None		-
 src/d_a_yegg.c	WEAK-refs-only	ov002				1		None		-
@@ -568,13 +547,13 @@ src/_ZN10FlameChomp16OnPendingDestroyEv.c	P1-vtable+mangled	ov070	daKrpa_c	Flame
 src/_ZN10FlameChompD0Ev.c	DTOR-ONLY	ov070	daKrpa_c	FlameChomp/daKrpa_c	_ZN10FlameChompD0Ev	1		True		-
 src/_ZN16daObjFl_London_cD0Ev.c	DTOR-ONLY	ov022	daObjFl_London_c	daObjFl_London_c/daObjFl_London_c	_ZN16daObjFl_London_cD0Ev	1		True	_ZTV16daObjFl_London_c/_ZTV10dBgActor_c	-
 src/_ZN10LavaSeesawD0Ev.c	DTOR-ONLY	ov022	daObjFl_Seesaw_c	LavaSeesaw/daObjFl_Seesaw_c	_ZN10LavaSeesawD0Ev	1		True	_ZTV10LavaSeesaw/_ZTV10dBgActor_c	-
-src/_ZN10ModelAnim213Func_020162C4Eji5Fix12IiEt.c	P3-mangled-method-only	arm9		ModelAnim2	_ZN10ModelAnim213Func_020162C4Eji5Fix12IiEt	1		True		by-value-class-param
-src/_ZN10ModelAnim2C1Ev.c	P3-mangled-method-only	arm9		ModelAnim2	_ZN10ModelAnim2C1Ev	1		True	_ZTV10ModelAnim2	-
+src/_ZN15dExtAnm2Model_c13Func_020162C4Eji5Fix12IiEt.c	P3-mangled-method-only	arm9		dExtAnm2Model_c	_ZN15dExtAnm2Model_c13Func_020162C4Eji5Fix12IiEt	1		True		by-value-class-param
+src/_ZN15dExtAnm2Model_cC1Ev.c	P3-mangled-method-only	arm9		dExtAnm2Model_c	_ZN15dExtAnm2Model_cC1Ev	1		True	_ZTV15dExtAnm2Model_c	-
 src/_ZN21daObjDlPyramidDummy_cD0Ev.c	DTOR-ONLY	ov024	daObjDlPyramidDummy_c	daObjDlPyramidDummy_c/daObjDlPyramidDummy_c	_ZN21daObjDlPyramidDummy_cD0Ev	1		True		-
 src/_ZN10RockPillarD0Ev.c	DTOR-ONLY	ov016	daObjKi_Hasira_c	RockPillar/daObjKi_Hasira_c	_ZN10RockPillarD0Ev	1		True	_ZTV10RockPillar/_ZTV10dBgActor_c	-
-src/_ZN10Scuttlebug16CleanupResourcesEv.c	P1-vtable+mangled	ov071	daSpd_c	Scuttlebug/daSpd_c	vtable daSpd_c slot 3 @0x2120308 | _ZN10Scuttlebug16CleanupResourcesEv	1		True		-
-src/_ZN10Scuttlebug16OnPendingDestroyEv.c	P1-vtable+mangled	ov071	daSpd_c	Scuttlebug/daSpd_c	vtable daSpd_c slot 12 @0x2120338 | _ZN10Scuttlebug16OnPendingDestroyEv	1		True		-
-src/_ZN10ScuttlebugD0Ev.c	DTOR-ONLY	ov071	daSpd_c	Scuttlebug/daSpd_c	_ZN10ScuttlebugD0Ev	1		True		-
+src/_ZN7daSpd_c16CleanupResourcesEv.c	P1-vtable+mangled	ov071	daSpd_c	daSpd_c/daSpd_c	vtable daSpd_c slot 3 @0x2120308 | _ZN7daSpd_c16CleanupResourcesEv	1		True		-
+src/_ZN7daSpd_c16OnPendingDestroyEv.c	P1-vtable+mangled	ov071	daSpd_c	daSpd_c/daSpd_c	vtable daSpd_c slot 12 @0x2120338 | _ZN7daSpd_c16OnPendingDestroyEv	1		True		-
+src/_ZN7daSpd_cD0Ev.c	DTOR-ONLY	ov071	daSpd_c	daSpd_c/daSpd_c	_ZN7daSpd_cD0Ev	1		True		-
 src/_ZN14daObjBSwdoor_cD0Ev.c	DTOR-ONLY	ov014	daObjBSwdoor_c	daObjBSwdoor_c/daObjBSwdoor_c	_ZN14daObjBSwdoor_cD0Ev	1		True	_ZTV14daObjBSwdoor_c/_ZTV10dBgActor_c/_ZTV13daObjSwdoor_c	-
 src/_ZN16daObjCvShutter_cD0Ev.c	DTOR-ONLY	ov021	daObjCvShutter_c	daObjCvShutter_c/daObjCvShutter_c	_ZN16daObjCvShutter_cD0Ev	1		True	_ZTV16daObjCvShutter_c/_ZTV10dBgActor_c/_ZTV13daObjSwdoor_c	-
 src/_ZN10SlidingBox8BehaviorEv.c	P1-vtable+mangled	ov016	daSlide_Box_c	SlidingBox/daSlide_Box_c	vtable daSlide_Box_c slot 6 @0x2113158 | _ZN10SlidingBox8BehaviorEv	1		True		-
@@ -585,7 +564,7 @@ src/_ZN10SphereClsn15SetObjAndSphereERK7Vector35Fix12IiEP8dActor_c.c	P3-mangled-
 src/_ZN10SphereClsnC1Ev.c	P3-mangled-method-only	arm9		SphereClsn	_ZN10SphereClsnC1Ev	1		True		-
 src/_ZN10SphereClsnD1Ev.c	DTOR-ONLY	arm9	dBgCh_SphCrr	SphereClsn/dBgCh_SphCrr	_ZN10SphereClsnD1Ev	1		True	_ZTV10SphereClsn	-
 src/_ZN12daStarBase_cD0Ev.c	DTOR-ONLY	ov002	daStarBase_c	daStarBase_c/daStarBase_c	_ZN12daStarBase_cD0Ev	1		True		-
-src/_ZN10dBgActor_c14KillByMegaCharER6Player.c	P3-mangled-method-only	ov002		dBgActor_c	_ZN10dBgActor_c14KillByMegaCharER6Player	1		True		-
+src/_ZN10dBgActor_c14KillByMegaCharER7daPly_c.c	P3-mangled-method-only	ov002		dBgActor_c	_ZN10dBgActor_c14KillByMegaCharER7daPly_c	1		True		-
 src/_ZN10dBgActor_cC2Ev.c	P3-mangled-method-only	ov002		dBgActor_c	_ZN10dBgActor_cC2Ev	1		True	_ZTV10dBgActor_c	-
 src/_ZN10dFdDummy_c11AdvanceFadeEv.c	P1-vtable+mangled	arm9	dFdDummy_c	dFdDummy_c	vtable dFdDummy_c slot 2 @0x201721c | _ZN10dFdDummy_c11AdvanceFadeEv	1		True		-
 src/_ZN10dFdDummy_cD0Ev.c	DTOR-ONLY	arm9	dFdDummy_c	dFdDummy_c	_ZN10dFdDummy_cD0Ev	1		True		-
@@ -680,7 +659,7 @@ src/_ZN12WithMeshClsnC1Ev.c	P3-mangled-method-only	arm9		WithMeshClsn	_ZN12WithM
 src/_ZN12WithMeshClsnD1Ev.c	DTOR-ONLY	arm9	dBgCh_Actr	WithMeshClsn/dBgCh_Actr	_ZN12WithMeshClsnD1Ev	1		True		-
 src/_ZN12WorkElevator8BehaviorEv.c	P3-mangled-method-only			WorkElevator	_ZN12WorkElevator8BehaviorEv	0		True		NONMATCHING-draft;not-in-delinks
 src/_ZN12WorkElevatorD0Ev.c	DTOR-ONLY	ov021	daObjCvNewsLift_c	WorkElevator/daObjCvNewsLift_c	_ZN12WorkElevatorD0Ev	1		True	_ZTV10dBgActor_c/_ZTV12WorkElevator	-
-src/_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player.c	P3-mangled-method-only	ov004		dEnemyBase_c	_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R6Player	1		True		-
+src/_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R7daPly_c.c	P3-mangled-method-only	ov004		dEnemyBase_c	_ZN12dEnemyBase_c20KillByInvincibleCharERK10Vector3_16R7daPly_c	1		True		-
 src/_ZN12dEnemyBase_cD2Ev.cpp	DTOR-ONLY	ov002		dEnemyBase_c	_ZN12dEnemyBase_cD2Ev	1		True		-
 src/_ZN12dScStarSel_c13InitResourcesEv.c	P3-mangled-method-only			dScStarSel_c	_ZN12dScStarSel_c13InitResourcesEv	0		True		NONMATCHING-draft;not-in-delinks
 src/_ZN12dScStarSel_c16OnPendingDestroyEv.c	P1-vtable+mangled	ov003	dScStarSel_c	dScStarSel_c	vtable dScStarSel_c slot 12 @0x20ae6f0 | _ZN12dScStarSel_c16OnPendingDestroyEv	1		True		-
@@ -690,8 +669,8 @@ src/_ZN12daObjAbuku_cD0Ev.c	DTOR-ONLY	ov002	daObjAbuku_c	daObjAbuku_c	_ZN12daObj
 src/_ZN12daObjAbuku_cD1Ev.c	DTOR-ONLY	ov002	daObjAbuku_c	daObjAbuku_c	_ZN12daObjAbuku_cD1Ev	1		True	_ZTV12daObjAbuku_c	-
 src/_ZN13daObjBlockL_c13InitResourcesEv.c	P1-vtable+mangled	ov002	daObjBlockL_c	daObjBlockL_c/daObjBlockL_c	vtable daObjBlockL_c slot 0 @0x20b3d78 | _ZN13daObjBlockL_c13InitResourcesEv	1		True		-
 src/_ZN21daObjWlKoopaShutter_cD0Ev.c	DTOR-ONLY	ov026	daObjWlKoopaShutter_c	daObjWlKoopaShutter_c/daObjWlKoopaShutter_c	_ZN21daObjWlKoopaShutter_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV21daObjWlKoopaShutter_c	-
-src/_ZN13ExpandingHeapC1EPvjP4HeapP22ExpandingHeapAllocator.c	P3-mangled-method-only	arm9		ExpandingHeap	_ZN13ExpandingHeapC1EPvjP4HeapP22ExpandingHeapAllocator	1		True	_ZTV13ExpandingHeap	-
-src/_ZN13ExpandingHeapD1Ev.cpp	DTOR-ONLY	arm9	mHeap::ExpHeap_t	ExpandingHeap/mHeap	_ZN13ExpandingHeapD1Ev	1		True	_ZTV13ExpandingHeap	-
+src/_ZN5mHeap9ExpHeap_tC1EPvjPNS_6Heap_tEP22ExpandingHeapAllocator.c	P3-mangled-method-only	arm9		ExpandingHeap	_ZN5mHeap9ExpHeap_tC1EPvjPNS_6Heap_tEP22ExpandingHeapAllocator	1		True	_ZTVN5mHeap9ExpHeap_tE	-
+src/_ZN5mHeap9ExpHeap_tD1Ev.cpp	DTOR-ONLY	arm9	mHeap::ExpHeap_t	ExpandingHeap/mHeap	_ZN5mHeap9ExpHeap_tD1Ev	1		True	_ZTVN5mHeap9ExpHeap_tE	-
 src/_ZN10daPgMthr_c16OnPendingDestroyEv.c	P1-vtable+mangled	ov018	daPgMthr_c	daPgMthr_c/daPgMthr_c	vtable daPgMthr_c slot 12 @0x2112450 | _ZN10daPgMthr_c16OnPendingDestroyEv	1		True		-
 src/_ZN10daPgMthr_cD0Ev.c	DTOR-ONLY	ov018	daPgMthr_c	daPgMthr_c/daPgMthr_c	_ZN10daPgMthr_cD0Ev	1		True		-
 src/_ZN13OneUpMushroomD0Ev.c	DTOR-ONLY	ov002	da1up_c	OneUpMushroom/da1up_c	_ZN13OneUpMushroomD0Ev	1		True		-
@@ -728,9 +707,9 @@ src/_ZN13daObjEmmLog_c16CleanupResourcesEv.c	P1-vtable+mangled	ov052	daObjEmmLog
 src/_ZN13daObjEmmLog_c8BehaviorEv.c	P1-vtable+mangled	ov052	daObjEmmLog_c	daObjEmmLog_c	vtable daObjEmmLog_c slot 6 @0x21112ac | _ZN13daObjEmmLog_c8BehaviorEv	1		True		-
 src/_ZN13daObjMaruta_cD0Ev.c	DTOR-ONLY	ov080	daPicGate_c	daObjMaruta_c/daPicGate_c	_ZN13daObjMaruta_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV13daObjMaruta_c	-
 src/_ZN13daObjMaruta_cD1Ev.c	DTOR-ONLY	ov080	daPicGate_c	daObjMaruta_c/daPicGate_c	_ZN13daObjMaruta_cD1Ev	1		True	_ZTV10dBgActor_c/_ZTV13daObjMaruta_c	-
-src/_ZN14BlendModelAnimC1Ev.c	P3-mangled-method-only	arm9		BlendModelAnim	_ZN14BlendModelAnimC1Ev	1		True	_ZTV14BlendModelAnim	-
-src/_ZN14BlendModelAnimD0Ev.c	DTOR-ONLY	arm9	dExtBlendAnmModel_c	BlendModelAnim/dExtBlendAnmModel_c	_ZN14BlendModelAnimD0Ev	1		True	_ZTV14BlendModelAnim	-
-src/_ZN14BlendModelAnimD1Ev.c	DTOR-ONLY			BlendModelAnim	_ZN14BlendModelAnimD1Ev	0		True	_ZTV14BlendModelAnim	not-in-delinks
+src/_ZN19dExtBlendAnmModel_cC1Ev.c	P3-mangled-method-only	arm9		dExtBlendAnmModel_c	_ZN19dExtBlendAnmModel_cC1Ev	1		True	_ZTV19dExtBlendAnmModel_c	-
+src/_ZN19dExtBlendAnmModel_cD0Ev.c	DTOR-ONLY	arm9	dExtBlendAnmModel_c	dExtBlendAnmModel_c/dExtBlendAnmModel_c	_ZN19dExtBlendAnmModel_cD0Ev	1		True	_ZTV19dExtBlendAnmModel_c	-
+src/_ZN19dExtBlendAnmModel_cD1Ev.c	DTOR-ONLY			dExtBlendAnmModel_c	_ZN19dExtBlendAnmModel_cD1Ev	0		True	_ZTV19dExtBlendAnmModel_c	not-in-delinks
 src/_ZN14CutsceneObject16OnPendingDestroyEv.c	P1-vtable+mangled	ov002	daDemo_c	CutsceneObject/daDemo_c	vtable daDemo_c slot 12 @0x20f80a8 | _ZN14CutsceneObject16OnPendingDestroyEv	1		True		-
 src/_ZN14CutsceneObjectD0Ev.cpp	DTOR-ONLY	ov002	daDemo_c	CutsceneObject/daDemo_c	_ZN14CutsceneObjectD0Ev	1		True	_ZTV14CutsceneObject	-
 src/_ZN14EnemySwitchTagD0Ev.c	DTOR-ONLY	ov002	daESwitch_c	EnemySwitchTag/daESwitch_c	_ZN14EnemySwitchTagD0Ev	1		True		-
@@ -746,15 +725,15 @@ src/_ZN9dEntObj_cD0Ev.c	DTOR-ONLY	ov075	dEntObj_c	dEntObj_c/dEntObj_c	_ZN9dEntOb
 src/_ZN15dFdBrightness_cD2Ev.c	DTOR-ONLY	arm9		dFdBrightness_c	_ZN15dFdBrightness_cD2Ev	1		True		-
 src/_ZN16daObjKm2_Agaru_cD0Ev.c	DTOR-ONLY	ov045	daObjKm2_Agaru_c	daObjKm2_Agaru_c/daObjKm2_Agaru_c	_ZN16daObjKm2_Agaru_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV16daObjKm2_Agaru_c	-
 src/_ZN15IceSlideManagerD0Ev.c	DTOR-ONLY	ov019	daSldMng_c	IceSlideManager/daSldMng_c	_ZN15IceSlideManagerD0Ev	1		True	_ZTV15IceSlideManager	-
-src/_ZN15MaterialChanger7SetFileER8BMA_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		MaterialChanger	_ZN15MaterialChanger7SetFileER8BMA_Filei5Fix12IiEj	1		True		by-value-class-param
-src/_ZN15MaterialChangerC1Ev.c	P3-mangled-method-only	arm9		MaterialChanger	_ZN15MaterialChangerC1Ev	1		True	_ZTV15MaterialChanger	-
+src/_ZN17dExtAnmMaterial_c7SetFileER8BMA_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		dExtAnmMaterial_c	_ZN17dExtAnmMaterial_c7SetFileER8BMA_Filei5Fix12IiEj	1		True		by-value-class-param
+src/_ZN17dExtAnmMaterial_cC1Ev.c	P3-mangled-method-only	arm9		dExtAnmMaterial_c	_ZN17dExtAnmMaterial_cC1Ev	1		True	_ZTV17dExtAnmMaterial_c	-
 src/_ZN15ModelComponents21UpdateVertsUsingBonesEv.c	P3-mangled-method-only	arm9		ModelComponents	_ZN15ModelComponents21UpdateVertsUsingBonesEv	1	active	False		no-header:ModelComponents
 src/_ZN8daSCre_cD0Ev.c	DTOR-ONLY	ov018	daSCre_c	PowerStarCreate/daSCre_c	_ZN8daSCre_cD0Ev	1		True	_ZTV8daSCre_c	-
 src/_ZN13daObjCloset_c13InitResourcesEv.c	P1-vtable+mangled	ov058	daObjCloset_c	daObjCloset_c/daObjCloset_c	vtable daObjCloset_c slot 0 @0x211161c | _ZN13daObjCloset_c13InitResourcesEv	1		False		no-header:daObjCloset_c/daObjCloset_c
 src/_ZN13daObjCloset_c16CleanupResourcesEv.c	P1-vtable+mangled	ov058	daObjCloset_c	daObjCloset_c/daObjCloset_c	vtable daObjCloset_c slot 3 @0x2111234 | _ZN13daObjCloset_c16CleanupResourcesEv	1		False		no-header:daObjCloset_c/daObjCloset_c
 src/_ZN15RotatingFirebarD0Ev.c	DTOR-ONLY	ov064	daObjFl_KomaU_c	RotatingFirebar/daObjFl_KomaU_c	_ZN15RotatingFirebarD0Ev	1		True	_ZTV10dBgActor_c/_ZTV15RotatingFirebar	-
-src/_ZN15TextureSequence7SetFileER8BTP_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		TextureSequence	_ZN15TextureSequence7SetFileER8BTP_Filei5Fix12IiEj	1		True		by-value-class-param
-src/_ZN15TextureSequenceC1Ev.c	P3-mangled-method-only	arm9		TextureSequence	_ZN15TextureSequenceC1Ev	1		True	_ZTV15TextureSequence	-
+src/_ZN15dExtAnmTexPat_c7SetFileER8BTP_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		dExtAnmTexPat_c	_ZN15dExtAnmTexPat_c7SetFileER8BTP_Filei5Fix12IiEj	1		True		by-value-class-param
+src/_ZN15dExtAnmTexPat_cC1Ev.c	P3-mangled-method-only	arm9		dExtAnmTexPat_c	_ZN15dExtAnmTexPat_cC1Ev	1		True	_ZTV15dExtAnmTexPat_c	-
 src/_ZN15TtcRotatingCubeD0Ev.c	DTOR-ONLY	ov065	daObjCtRotateBlock_c	TtcRotatingCube/daObjCtRotateBlock_c	_ZN15TtcRotatingCubeD0Ev	1		True	_ZTV10dBgActor_c	-
 src/_ZN15TtcRotatingCubeD1Ev.c	DTOR-ONLY	ov065	daObjCtRotateBlock_c	TtcRotatingCube/daObjCtRotateBlock_c	_ZN15TtcRotatingCubeD1Ev	1		True	_ZTV10dBgActor_c	-
 src/_ZN16daObjCtMecha08_c8BehaviorEv.c	P1-vtable+mangled	ov065	daObjCtMecha08_c	daObjCtMecha08_c/daObjCtMecha08_c	vtable daObjCtMecha08_c slot 6 @0x211b8f8 | _ZN16daObjCtMecha08_c8BehaviorEv	1		True		-
@@ -801,8 +780,8 @@ src/_ZN17daObjKm3_Dorifu_cD0Ev.c	DTOR-ONLY	ov047	daObjKm3_Dorifu_c	daObjKm3_Dori
 src/_ZN18RotatingPlatformRrD0Ev.c	DTOR-ONLY	ov036	daObjRc_Kaitendai_c	RotatingPlatformRr/daObjRc_Kaitendai_c	_ZN18RotatingPlatformRrD0Ev	1		True	_ZTV10dBgActor_c/_ZTV16daObjKaitendai_c/_ZTV18RotatingPlatformRr	-
 src/_ZN17daObjBk_Ukisima_cD0Ev.c	DTOR-ONLY	ov015	daObjBk_Ukisima_c	daObjBk_Ukisima_c/daObjBk_Ukisima_c	_ZN17daObjBk_Ukisima_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV16daObjKaitendai_c/_ZTV17daObjBk_Ukisima_c	-
 src/_ZN18SolidHeapAllocatorC1EPvj.c	P3-mangled-method-only	arm9		SolidHeapAllocator	_ZN18SolidHeapAllocatorC1EPvj	1		True		-
-src/_ZN18TextureTransformer7SetFileER8BTA_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		TextureTransformer	_ZN18TextureTransformer7SetFileER8BTA_Filei5Fix12IiEj	1		True		by-value-class-param
-src/_ZN18TextureTransformerC1Ev.c	P3-mangled-method-only	arm9		TextureTransformer	_ZN18TextureTransformerC1Ev	1		True	_ZTV18TextureTransformer	-
+src/_ZN15dExtAnmTexSRT_c7SetFileER8BTA_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		dExtAnmTexSRT_c	_ZN15dExtAnmTexSRT_c7SetFileER8BTA_Filei5Fix12IiEj	1		True		by-value-class-param
+src/_ZN15dExtAnmTexSRT_cC1Ev.c	P3-mangled-method-only	arm9		dExtAnmTexSRT_c	_ZN15dExtAnmTexSRT_cC1Ev	1		True	_ZTV15dExtAnmTexSRT_c	-
 src/_ZN18TiltingPlatformBfs13InitResourcesEv.c	P1-vtable+mangled	ov045	daObjKm2_Gura_c	TiltingPlatformBfs/daObjKm2_Gura_c	vtable daObjKm2_Gura_c slot 0 @0x2111cf8 | _ZN18TiltingPlatformBfs13InitResourcesEv	1		True		-
 src/_ZN18TiltingPlatformBfs16CleanupResourcesEv.c	P1-vtable+mangled	ov045	daObjKm2_Gura_c	TiltingPlatformBfs/daObjKm2_Gura_c	vtable daObjKm2_Gura_c slot 3 @0x2111ce4 | _ZN18TiltingPlatformBfs16CleanupResourcesEv	1		True		-
 src/_ZN18TiltingPlatformBfsD0Ev.c	DTOR-ONLY	ov045	daObjKm2_Gura_c	TiltingPlatformBfs/daObjKm2_Gura_c	_ZN18TiltingPlatformBfsD0Ev	1		True	_ZTV10dBgActor_c/_ZTV15daObjGuragura_c/_ZTV18TiltingPlatformBfs	-
@@ -889,9 +868,9 @@ src/_ZN8daFish_cD0Ev.cpp	DTOR-ONLY	ov100	daFish_c	daFish_c/daFish_c	_ZN8daFish_c
 src/_ZN10daMcFlag_c16CleanupResourcesEv.c	P1-vtable+mangled	ov009	daMcFlag_c	daMcFlag_c/daMcFlag_c	vtable daMcFlag_c slot 3 @0x21120ec | _ZN10daMcFlag_c16CleanupResourcesEv	1		True		-
 src/_ZN10daMcFlag_cD0Ev.c	DTOR-ONLY	ov009	daMcFlag_c	daMcFlag_c/daMcFlag_c	_ZN10daMcFlag_cD0Ev	1		True		-
 src/_ZN4HeapC1EPvjP4Heap.c	P3-mangled-method-only	arm9		Heap	_ZN4HeapC1EPvjP4Heap	1		True		-
-src/_ZN4HeapD0Ev.c	DTOR-ONLY	arm9	mHeap::Heap_t	Heap/mHeap	_ZN4HeapD0Ev	1		True		-
-src/_ZN4HeapD1Ev.c	DTOR-ONLY	arm9	mHeap::Heap_t	Heap/mHeap	_ZN4HeapD1Ev	1		True		-
-src/_ZN4HeapD2Ev.c	DTOR-ONLY	arm9		Heap	_ZN4HeapD2Ev	1		True		-
+src/_ZN5mHeap6Heap_tD0Ev.c	DTOR-ONLY	arm9	mHeap::Heap_t	Heap/mHeap	_ZN5mHeap6Heap_tD0Ev	1		True		-
+src/_ZN5mHeap6Heap_tD1Ev.c	DTOR-ONLY	arm9	mHeap::Heap_t	Heap/mHeap	_ZN5mHeap6Heap_tD1Ev	1		True		-
+src/_ZN5mHeap6Heap_tD2Ev.c	DTOR-ONLY	arm9		Heap	_ZN5mHeap6Heap_tD2Ev	1		True		-
 src/_ZN11daKinopio_cD0Ev.c	DTOR-ONLY	ov085	daKinopio_c	daKinopio_c/daKinopio_c	_ZN11daKinopio_cD0Ev	1		True		-
 src/_ZN14daObjC1_Trap_c13InitResourcesEv.c	P1-vtable+mangled	ov010	daObjC1_Trap_c	daObjC1_Trap_c/daObjC1_Trap_c	vtable daObjC1_Trap_c slot 0 @0x2111654 | _ZN14daObjC1_Trap_c13InitResourcesEv	1		True		-
 src/_ZN4Tree16OnPendingDestroyEv.c	P1-vtable+mangled	ov002	daTree_c	Tree/daTree_c	vtable daTree_c slot 12 @0x20ec0a0 | _ZN4Tree16OnPendingDestroyEv	1		True		-
@@ -901,18 +880,18 @@ src/_ZN4ViewD1Ev.cpp	DTOR-ONLY	arm9	dView_c	View/dView_c	_ZN4ViewD1Ev	1		False	_
 src/_ZN11daWarpkun_cD0Ev.c	DTOR-ONLY	ov002	daWarpkun_c	daWarpkun_c/daWarpkun_c	_ZN11daWarpkun_cD0Ev	1		True	_ZTV11daWarpkun_c	-
 src/_ZN4cstd10fdiv_asyncE5Fix12IiE5Fix12IiE.c	P3-mangled-method-only	arm9		cstd	_ZN4cstd10fdiv_asyncE5Fix12IiE5Fix12IiE	1		False		by-value-class-param;no-header:cstd
 src/_ZN4cstd16reciprocal_asyncE5Fix12IiE.c	P3-mangled-method-only	arm9		cstd	_ZN4cstd16reciprocal_asyncE5Fix12IiE	1		False		by-value-class-param;no-header:cstd
-src/_ZN4cstd5atan2E5Fix12IiES1_.c	P3-mangled-method-only	arm9		cstd	_ZN4cstd5atan2E5Fix12IiES1_	1		False		by-value-class-param;no-header:cstd
+src/cstd_atan2.c	P3-mangled-method-only	arm9		cstd	_ZN4cstd5atan2E5Fix12IiES1_	1		False		by-value-class-param;no-header:cstd
 src/_ZN11daDonketu_cD0Ev.c	DTOR-ONLY	ov064	daDonketu_c	daDonketu_c/daDonketu_c	_ZN11daDonketu_cD0Ev	1		True	_ZTV11daDonketu_c	-
 src/_ZN11daObjKumo_cD0Ev.c	DTOR-ONLY	ov039	daObjKumo_c	daObjKumo_c/daObjKumo_c	_ZN11daObjKumo_cD0Ev	1		True		-
-src/_ZN5Crate13OnTurnIntoEggER6Player.c	P1-vtable+mangled	ov098	daObjBlockS_c	Crate/daObjBlockS_c	vtable daObjBlockS_c slot 19 @0x2139e78 | _ZN5Crate13OnTurnIntoEggER6Player	1		True		-
+src/_ZN5Crate13OnTurnIntoEggER7daPly_c.c	P1-vtable+mangled	ov098	daObjBlockS_c	Crate/daObjBlockS_c	vtable daObjBlockS_c slot 19 @0x2139e78 | _ZN5Crate13OnTurnIntoEggER7daPly_c	1		True		-
 src/_ZN5Crate13OnYoshiTryEatEv.c	P1-vtable+mangled	ov098	daObjBlockS_c	Crate/daObjBlockS_c	vtable daObjBlockS_c slot 18 @0x2139e64 | _ZN5Crate13OnYoshiTryEatEv	1		True		-
 src/_ZN5Crate4KillEv.c	P1-vtable+mangled	ov098	daObjBlockS_c	Crate/daObjBlockS_c	vtable daObjBlockS_c slot 31 @0x2139070 | _ZN5Crate4KillEv	1		True		-
 src/_ZN8dFader_cD2Ev.c	DTOR-ONLY	arm9		dFader_c	_ZN8dFader_cD2Ev	1		True		-
-src/_ZN5ModelC1Ev.c	P3-mangled-method-only	arm9		Model	_ZN5ModelC1Ev	1		True	_ZTV5Model	-
-src/_ZN5ModelC2Ev.cpp	P3-mangled-method-only	arm9		Model	_ZN5ModelC2Ev	1		True	_ZTV5Model	-
-src/_ZN5ModelD0Ev.cpp	DTOR-ONLY	arm9	dExtSimpleModel_c	Model/dExtSimpleModel_c	_ZN5ModelD0Ev	1		True	_ZTV5Model	-
-src/_ZN5ModelD1Ev.cpp	DTOR-ONLY	arm9		Model	_ZN5ModelD1Ev	1		True	_ZTV5Model	-
-src/_ZN5ModelD2Ev.cpp	DTOR-ONLY	arm9		Model	_ZN5ModelD2Ev	1		True	_ZTV5Model	-
+src/_ZN17dExtSimpleModel_cC1Ev.c	P3-mangled-method-only	arm9		dExtSimpleModel_c	_ZN17dExtSimpleModel_cC1Ev	1		True	_ZTV17dExtSimpleModel_c	-
+src/_ZN17dExtSimpleModel_cC2Ev.cpp	P3-mangled-method-only	arm9		dExtSimpleModel_c	_ZN17dExtSimpleModel_cC2Ev	1		True	_ZTV17dExtSimpleModel_c	-
+src/_ZN17dExtSimpleModel_cD0Ev.cpp	DTOR-ONLY	arm9	dExtSimpleModel_c	dExtSimpleModel_c/dExtSimpleModel_c	_ZN17dExtSimpleModel_cD0Ev	1		True	_ZTV17dExtSimpleModel_c	-
+src/_ZN17dExtSimpleModel_cD1Ev.cpp	DTOR-ONLY	arm9		dExtSimpleModel_c	_ZN17dExtSimpleModel_cD1Ev	1		True	_ZTV17dExtSimpleModel_c	-
+src/_ZN17dExtSimpleModel_cD2Ev.cpp	DTOR-ONLY	arm9		dExtSimpleModel_c	_ZN17dExtSimpleModel_cD2Ev	1		True	_ZTV17dExtSimpleModel_c	-
 src/_ZN5PokeyD0Ev.c	DTOR-ONLY	ov096	daSanbo_c	Pokey/daSanbo_c	_ZN5PokeyD0Ev	1		True		-
 src/_ZN5Sound17ChangeMusicVolumeEj5Fix12IiE.c	P3-mangled-method-only	arm9		Sound	_ZN5Sound17ChangeMusicVolumeEj5Fix12IiE	1		True		by-value-class-param
 src/_ZN5Sound4PlayEjjRK7Vector3.c	P3-mangled-method-only	arm9		Sound	_ZN5Sound4PlayEjjRK7Vector3	1	active	True		-
@@ -931,14 +910,14 @@ src/_ZN7daCnn_c16CleanupResourcesEv.c	P1-vtable+mangled	ov098	daCnn_c	daCnn_c/da
 src/_ZN7daCnn_cD0Ev.cpp	DTOR-ONLY	ov098	daCnn_c	daCnn_c/daCnn_c	_ZN7daCnn_cD0Ev	1		True		-
 src/_ZN6CoffinD0Ev.c	DTOR-ONLY	ov071	daObjCasket_c	Coffin/daObjCasket_c	_ZN6CoffinD0Ev	1		True	_ZTV10dBgActor_c/_ZTV6Coffin	-
 src/_ZN6CoffinD1Ev.c	DTOR-ONLY	ov071	daObjCasket_c	Coffin/daObjCasket_c	_ZN6CoffinD1Ev	1		True	_ZTV10dBgActor_c/_ZTV6Coffin	-
-src/_ZN6Eyerok16OnPendingDestroyEv.c	P1-vtable+mangled	ov066	daIwante_c	Eyerok/daIwante_c	vtable daIwante_c slot 12 @0x21197a0 | _ZN6Eyerok16OnPendingDestroyEv	1		True		-
+src/_ZN10daIwante_c16OnPendingDestroyEv.c	P1-vtable+mangled	ov066	daIwante_c	daIwante_c/daIwante_c	vtable daIwante_c slot 12 @0x21197a0 | _ZN10daIwante_c16OnPendingDestroyEv	1		True		-
 src/_ZN6Goomba16OnPendingDestroyEv.c	P1-vtable+mangled	ov084	daKrb_c	Goomba/daKrb_c	vtable daKrb_c slot 12 @0x212b5b8 | _ZN6Goomba16OnPendingDestroyEv	1		True		-
 src/_ZN6GoombaD0Ev.c	DTOR-ONLY	ov084	daKrb_c	Goomba/daKrb_c	_ZN6GoombaD0Ev	1		True		-
 src/_ZN6GoombaD1Ev.c	DTOR-ONLY	ov084	daKrb_c	Goomba/daKrb_c	_ZN6GoombaD1Ev	1		True		-
 src/_ZN7daJgm_c16CleanupResourcesEv.c	P1-vtable+mangled	ov077	daJgm_c	daJgm_c/daJgm_c	vtable daJgm_c slot 3 @0x21247a8 | _ZN7daJgm_c16CleanupResourcesEv	1		True		-
 src/_ZN7daJgm_c16OnPendingDestroyEv.c	P1-vtable+mangled	ov077	daJgm_c	daJgm_c/daJgm_c	vtable daJgm_c slot 12 @0x2124824 | _ZN7daJgm_c16OnPendingDestroyEv	1		True		-
 src/_ZN7daJgm_cD0Ev.c	DTOR-ONLY	ov077	daJgm_c	daJgm_c/daJgm_c	_ZN7daJgm_cD0Ev	1		True		-
-src/_ZN6Memory8AllocateEjiP4Heap.c	P3-mangled-method-only	arm9		Memory	_ZN6Memory8AllocateEjiP4Heap	1	active	False		no-header:Memory
+src/_ZN6Memory8AllocateEjiPN5mHeap6Heap_tE.c	P3-mangled-method-only	arm9		Memory	_ZN6Memory8AllocateEjiPN5mHeap6Heap_tE	1	active	False		no-header:Memory
 src/_ZN13daObjNumber_cD0Ev.c	DTOR-ONLY	ov002	daObjNumber_c	daObjNumber_c/daObjNumber_c	_ZN13daObjNumber_cD0Ev	1		True		-
 src/_ZN14daObjKi_Fune_cD0Ev.cpp	DTOR-ONLY	ov016	daObjKi_Fune_c	daObjKi_Fune_c/daObjKi_Fune_c	_ZN14daObjKi_Fune_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV14daObjKi_Fune_c	-
 src/_ZN14daObjKi_Fune_cD1Ev.cpp	DTOR-ONLY	ov016	daObjKi_Fune_c	daObjKi_Fune_c/daObjKi_Fune_c	_ZN14daObjKi_Fune_cD1Ev	1		True	_ZTV10dBgActor_c/_ZTV14daObjKi_Fune_c	-
@@ -1043,23 +1022,23 @@ src/_ZN9daRFlag_c16CleanupResourcesEv.c	P1-vtable+mangled	ov062	daRFlag_c	daRFla
 src/_ZN9daRFlag_cD0Ev.c	DTOR-ONLY	ov062	daRFlag_c	daRFlag_c/daRFlag_c	_ZN9daRFlag_cD0Ev	1		True		-
 src/_ZN15daObjC1Hikari_c16CleanupResourcesEv.c	P1-vtable+mangled	ov010	daObjC1Hikari_c	daObjC1Hikari_c/daObjC1Hikari_c	vtable daObjC1Hikari_c slot 3 @0x2111a94 | _ZN15daObjC1Hikari_c16CleanupResourcesEv	1		True		-
 src/_ZN15daObjC1Hikari_cD0Ev.c	DTOR-ONLY	ov010	daObjC1Hikari_c	daObjC1Hikari_c/daObjC1Hikari_c	_ZN15daObjC1Hikari_cD0Ev	1		True		-
-src/_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		ModelAnim	_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj	1		True		by-value-class-param
-src/_ZN9ModelAnimC1Ev.c	P3-mangled-method-only	arm9		ModelAnim	_ZN9ModelAnimC1Ev	1		True	_ZTV9ModelAnim	-
-src/_ZN9ModelAnimC2Ev.c	P3-mangled-method-only	arm9		ModelAnim	_ZN9ModelAnimC2Ev	1		True	_ZTV9ModelAnim	-
-src/_ZN9ModelAnimD0Ev.c	DTOR-ONLY	arm9	dExtAnmModel_c	ModelAnim/dExtAnmModel_c	_ZN9ModelAnimD0Ev	1		True	_ZTV9ModelAnim	-
-src/_ZN9ModelAnimD2Ev.cpp	DTOR-ONLY	arm9		ModelAnim	_ZN9ModelAnimD2Ev	1		True	_ZTV9ModelAnim	-
-src/_ZN9ModelBaseC1Ev.c	P3-mangled-method-only	arm9		ModelBase	_ZN9ModelBaseC1Ev	1		True		-
-src/_ZN9ModelBaseD0Ev.cpp	DTOR-ONLY	arm9	dExtModel_c	ModelBase/dExtModel_c	_ZN9ModelBaseD0Ev	1		True		-
-src/_ZN9ModelBaseD1Ev.cpp	DTOR-ONLY	arm9	dExtModel_c	ModelBase/dExtModel_c	_ZN9ModelBaseD1Ev	1		True		-
-src/_ZN9ModelBaseD2Ev.cpp	DTOR-ONLY	arm9		ModelBase	_ZN9ModelBaseD2Ev	1		True		-
+src/_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj.c	P3-mangled-method-only	arm9		dExtAnmModel_c	_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj	1		True		by-value-class-param
+src/_ZN14dExtAnmModel_cC1Ev.c	P3-mangled-method-only	arm9		dExtAnmModel_c	_ZN14dExtAnmModel_cC1Ev	1		True	_ZTV14dExtAnmModel_c	-
+src/_ZN14dExtAnmModel_cC2Ev.c	P3-mangled-method-only	arm9		dExtAnmModel_c	_ZN14dExtAnmModel_cC2Ev	1		True	_ZTV14dExtAnmModel_c	-
+src/_ZN14dExtAnmModel_cD0Ev.c	DTOR-ONLY	arm9	dExtAnmModel_c	dExtAnmModel_c/dExtAnmModel_c	_ZN14dExtAnmModel_cD0Ev	1		True	_ZTV14dExtAnmModel_c	-
+src/_ZN14dExtAnmModel_cD2Ev.cpp	DTOR-ONLY	arm9		dExtAnmModel_c	_ZN14dExtAnmModel_cD2Ev	1		True	_ZTV14dExtAnmModel_c	-
+src/_ZN11dExtModel_cC1Ev.c	P3-mangled-method-only	arm9		dExtModel_c	_ZN11dExtModel_cC1Ev	1		True		-
+src/_ZN11dExtModel_cD0Ev.cpp	DTOR-ONLY	arm9	dExtModel_c	dExtModel_c/dExtModel_c	_ZN11dExtModel_cD0Ev	1		True		-
+src/_ZN11dExtModel_cD1Ev.cpp	DTOR-ONLY	arm9	dExtModel_c	dExtModel_c/dExtModel_c	_ZN11dExtModel_cD1Ev	1		True		-
+src/_ZN11dExtModel_cD2Ev.cpp	DTOR-ONLY	arm9		dExtModel_c	_ZN11dExtModel_cD2Ev	1		True		-
 src/_ZN11daChoropu_c16CleanupResourcesEv.c	P1-vtable+mangled	ov080	daChoropu_c	daChoropu_c/daChoropu_c	vtable daChoropu_c slot 3 @0x2124458 | _ZN11daChoropu_c16CleanupResourcesEv	1		True		-
 src/_ZN11daChoropu_cD0Ev.c	DTOR-ONLY	ov080	daChoropu_c	daChoropu_c/daChoropu_c	_ZN11daChoropu_cD0Ev	1		True		-
 src/_ZN16daObjPushblock_c16CleanupResourcesEv.c	P1-vtable+mangled	ov002	daObjPushblock_c	daObjPushblock_c/daObjPushblock_c	vtable daObjPushblock_c slot 3 @0x20b8d68 | _ZN16daObjPushblock_c16CleanupResourcesEv	1		True		-
 src/_ZN16daObjPushblock_c8BehaviorEv.c	P1-vtable+mangled	ov002	daObjPushblock_c	daObjPushblock_c/daObjPushblock_c	vtable daObjPushblock_c slot 6 @0x20b8dd4 | _ZN16daObjPushblock_c8BehaviorEv	1		True		-
 src/_ZN16daObjPushblock_c8OnPushedER8dActor_c.c	P1-vtable+mangled	ov002	daObjPushblock_c	daObjPushblock_c/daObjPushblock_c	vtable daObjPushblock_c slot 25 @0x20b8d3c | _ZN16daObjPushblock_c8OnPushedER8dActor_c	1		True		-
 src/_ZN14daObjKsWater_c13InitResourcesEv.c	P1-vtable+mangled	ov017	daObjKsWater_c	daObjKsWater_c/daObjKsWater_c	vtable daObjKsWater_c slot 0 @0x21113c0 | _ZN14daObjKsWater_c13InitResourcesEv	1		True		-
-src/_ZN9SolidHeapC1EPvjP4HeapP18SolidHeapAllocator.c	P3-mangled-method-only	arm9		SolidHeap	_ZN9SolidHeapC1EPvjP4HeapP18SolidHeapAllocator	1		True	_ZTV9SolidHeap	-
-src/_ZN9SolidHeapD1Ev.cpp	DTOR-ONLY	arm9	mHeap::SolidHeap_t	SolidHeap/mHeap	_ZN9SolidHeapD1Ev	1		True	_ZTV9SolidHeap	-
+src/_ZN5mHeap11SolidHeap_tC1EPvjPNS_6Heap_tEP18SolidHeapAllocator.c	P3-mangled-method-only	arm9		SolidHeap	_ZN5mHeap11SolidHeap_tC1EPvjPNS_6Heap_tEP18SolidHeapAllocator	1		True	_ZTVN5mHeap11SolidHeap_tE	-
+src/_ZN5mHeap11SolidHeap_tD1Ev.cpp	DTOR-ONLY	arm9	mHeap::SolidHeap_t	SolidHeap/mHeap	_ZN5mHeap11SolidHeap_tD1Ev	1		True	_ZTVN5mHeap11SolidHeap_tE	-
 src/_ZN9SpindriftD0Ev.c	DTOR-ONLY	ov081	daHuwa_c	Spindrift/daHuwa_c	_ZN9SpindriftD0Ev	1		True		-
 src/_ZN18daObjWlSubmarine_cD0Ev.c	DTOR-ONLY	ov026	daObjWlSubmarine_c	daObjWlSubmarine_c/daObjWlSubmarine_c	_ZN18daObjWlSubmarine_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV18daObjWlSubmarine_c	-
 src/_ZN13daObjTtFuta_cD0Ev.c	DTOR-ONLY	ov033	daObjTtFuta_c	daObjTtFuta_c/daObjTtFuta_c	_ZN13daObjTtFuta_cD0Ev	1		True	_ZTV10dBgActor_c/_ZTV13daObjTtFuta_c	-
@@ -1080,7 +1059,6 @@ src/_ZNK7PathPtr7GetNodeER7Vector3j.c	P3-mangled-method-only	arm9		PathPtr	_ZNK7
 src/_ZNK8Particle10SysTracker8Contents8FindDataEj.c	P3-mangled-method-only	arm9		Contents	_ZNK8Particle10SysTracker8Contents8FindDataEj	1		False		no-header:Contents
 src/__destroy_arr.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0207/__sinit_02073a24.c	PURE-C	arm9				0		None		extra-sections:init
-src/unnamed/arm9/0207/__sinit_02073e6c.c	WEAK-refs-only	arm9				0		None		extra-sections:init
 src/unnamed/arm9/0207/__sinit_02074d90.c	PURE-C	arm9				0		None		extra-sections:init
 src/unnamed/arm9/0207/__sinit_02074da8.c	PURE-C	arm9				0		None		extra-sections:init
 src/unnamed/arm9/0207/__sinit_02074dbc.c	PURE-C	arm9				0		None		extra-sections:init
@@ -1101,7 +1079,6 @@ src/unnamed/arm9/0207/__sinit_020750ec.c	PURE-C	arm9				0		None		extra-sections:
 src/unnamed/arm9/0207/__sinit_0207511c.c	WEAK-refs-only	arm9				0		None		extra-sections:init
 src/unnamed/arm9/0207/__sinit_02075150.c	PURE-C	arm9				0		None		extra-sections:init
 src/unnamed/arm9/0207/__sinit_02075154.c	PURE-C	arm9				0		None		extra-sections:init
-src/unnamed/ov002/__sinit_ov002_02100560.c	PURE-C	ov002				0		None		extra-sections:init
 src/unnamed/ov002/__sinit_ov002_02100938.c	PURE-C	ov002				0		None		extra-sections:init
 src/unnamed/ov002/__sinit_ov002_02100adc.c	PURE-C	ov002				0		None		extra-sections:init
 src/unnamed/ov002/__sinit_ov002_02100c50.c	PURE-C	ov002				0		None		extra-sections:init
@@ -1129,11 +1106,8 @@ src/unnamed/ov002/__sinit_ov002_0210804c.c	WEAK-refs-only	ov002				0		None		extr
 src/unnamed/ov002/__sinit_ov002_02108094.c	PURE-C	ov002				0		None		extra-sections:init
 src/unnamed/ov004/__sinit_ov004_020b948c.c	PURE-C	ov004				0		None		extra-sections:init
 src/unnamed/ov004/__sinit_ov004_020b955c.c	PURE-C	ov004				0		None		extra-sections:init
-src/unnamed/ov004/__sinit_ov004_020b9ad0.c	PURE-C	ov004				0		None		extra-sections:init
-src/unnamed/ov004/__sinit_ov004_020b9b24.c	PURE-C	ov004				0		None		extra-sections:init
 src/unnamed/ov006/__sinit_ov006_0212f4c4.c	WEAK-refs-only	ov006				0		None		extra-sections:init
 src/unnamed/ov006/__sinit_ov006_0212f52c.c	WEAK-refs-only	ov006				0		None		extra-sections:init
-src/unnamed/ov006/__sinit_ov006_0212f660.c	PURE-C	ov006				0		None		extra-sections:init
 src/unnamed/ov006/__sinit_ov006_0212f6b4.c	WEAK-refs-only	ov006				0		None		extra-sections:init
 src/unnamed/ov006/__sinit_ov006_0212fc7c.c	PURE-C	ov006				0		None		extra-sections:init
 src/unnamed/ov006/__sinit_ov006_0212fd48.c	PURE-C	ov006				0		None		extra-sections:init
@@ -1206,7 +1180,6 @@ src/unnamed/ov022/__sinit_ov022_02112e58.c	PURE-C	ov022				0		None		extra-sectio
 src/unnamed/ov022/__sinit_ov022_02112ec0.c	PURE-C	ov022				0		None		extra-sections:init
 src/unnamed/ov022/__sinit_ov022_02112f78.c	PURE-C	ov022				0		None		extra-sections:init
 src/unnamed/ov022/__sinit_ov022_02112fe4.c	PURE-C	ov022				0		None		extra-sections:init
-src/unnamed/ov022/__sinit_ov022_02113050.c	PURE-C	ov022				0		None		extra-sections:init
 src/unnamed/ov022/__sinit_ov022_021130bc.c	PURE-C	ov022				0		None		extra-sections:init
 src/unnamed/ov023/__sinit_ov023_02111aa8.c	PURE-C	ov023				0		None		extra-sections:init
 src/unnamed/ov024/__sinit_ov024_02112808.c	PURE-C	ov024				0		None		extra-sections:init
@@ -1406,115 +1379,46 @@ src/engine/fader/_ZN8dFader_cD1Ev.c	DTOR-ONLY	arm9	dFader_c	dFader_c/dFader_c	_Z
 src/engine/fader/_ZN9dFdWipe_cC1Ev.c	P3-mangled-method-only	arm9		dFdWipe_c	_ZN9dFdWipe_cC1Ev	1		True	_ZTV9dFdWipe_c	-
 src/engine/fader/_ZN9dFdWipe_cD0Ev.c	DTOR-ONLY	arm9	dFdWipe_c	dFdWipe_c/dFdWipe_c	_ZN9dFdWipe_cD0Ev	1		True	_ZTV9dFdWipe_c	-
 src/engine/fader/_ZN9dFdWipe_cD1Ev.c	DTOR-ONLY	arm9	dFdWipe_c	dFdWipe_c/dFdWipe_c	_ZN9dFdWipe_cD1Ev	1		True	_ZTV9dFdWipe_c	-
-src/engine/message/func_0201cb2c.c	PURE-C	arm9				1		None		-
-src/engine/message/func_0201fe08.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/01ff/func_01ff859c.c	PURE-C					0		None		not-in-delinks
+src/ui/messages/func_0201cb2c.c	PURE-C	arm9				1		None		-
+src/ui/messages/func_0201fe08.c	PURE-C	arm9				1		None		-
+src/_ll_ufrom_d.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ff97d8.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/01ff/func_01ffa344.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/01ff/func_01ffa4bc.c	PURE-C					0		None		not-in-delinks
+src/_ffix.c	PURE-C					0		None		not-in-delinks
+src/_fflt.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffafd4.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffb008.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffb030.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffd9d4.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/01ff/func_01ffdb28.c	PURE-C					0		None		not-in-delinks
+src/OSi_DoBoot.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffdd08.c	WEAK-refs-only					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffdd98.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/01ff/func_01ffde98.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/0200/func_020048d8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200497c.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0200/func_02005000.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02005060.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02005098.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020050dc.c	PURE-C	arm9				1		None		-
+src/MI_SendGXCommand.c	PURE-C					0		None		not-in-delinks
+src/MIi_UncompressBackward.c	PURE-C	arm9				1		None		-
+src/do_autoload.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/unnamed/arm9/0200/func_02005000.cpp	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0200/func_02005060.cpp	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0200/func_02005098.cpp	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0200/func_020050dc.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02005110.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_02005324.c	WEAK-refs-only	arm9				1		None		-
 src/func_02005348.c	WEAK-refs-only	arm9				1		None		-
 src/func_02005e28.c	WEAK-refs-only	arm9				1		None		-
 src/func_02005ed8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020070e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020071a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020071e0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_020072c4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_020073a0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007414.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007450.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02007484.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_020074e8.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200751c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007548.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020075b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200762c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007698.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007758.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020077f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007870.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020078c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007910.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020079ac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007a8c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007b0c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007b98.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007c14.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007c9c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007cec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007d0c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007d58.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007e5c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02007f14.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02007fcc.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008008.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008028.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008080.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020080b0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020080f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200814c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008200.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020082a0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_020082f8.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200840c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008450.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008474.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_020084b0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02008500.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200897c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020089d8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020089f8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008a70.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008abc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02008b08.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02008b4c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02008cb4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009138.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020091f8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200928c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_020092c4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009374.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020093d4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020093f4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009414.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020094a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020094c0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020094e4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02009540.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_020095c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020095e4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020097ec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200985c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200987c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020098b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020098e0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02009a8c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009aa8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009d30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009d70.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009d90.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009db0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009dd0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009df0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009e10.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009e30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02009e50.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200af0c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200af20.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200b0fc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200b590.c	WEAK-refs-only	arm9				1		None		-
@@ -1558,16 +1462,6 @@ src/func_0200d89c.c	PURE-C	arm9				1		None		-
 src/func_0200d8ac.c	PURE-C	arm9				1		None		-
 src/func_0200d8c8.c	WEAK-refs-only	arm9				1		None		-
 src/func_0200d954.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e494.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e4e4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e55c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e5ac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e5fc.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e6d8.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200e728.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200ee68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200ee8c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_0200eec8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200f0bc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200f220.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_0200f2cc.c	WEAK-refs-only	arm9				1		None		-
@@ -1644,12 +1538,6 @@ src/func_020133bc.c	WEAK-refs-only	arm9				1		None		-
 src/func_020134c8.c	PURE-C	arm9				1		None		-
 src/func_020134d8.c	PURE-C	arm9				1		None		-
 src/func_02013524.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02013568.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02013580.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02013598.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_020135d0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201361c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02013638.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02013868.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02013890.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_020138dc.c	PURE-C	arm9				1		None		-
@@ -1663,7 +1551,7 @@ src/func_02013e64.c	PURE-C	arm9				1		None		-
 src/func_02013edc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02013f28.c	PURE-C	arm9				1		None		-
 src/func_02013f4c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201473c.c	PURE-C	arm9				1		None		-
+src/nds_vprintf.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_020147bc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02014a20.c	P2-vtable-only	arm9	dCcAcPos_c	dCcAcPos_c	vtable dCcAcPos_c slot 3 @0x2014a20	1		False		no-header:dCcAcPos_c
 src/func_02014f44.c	PURE-C	arm9				1		None		-
@@ -1725,13 +1613,13 @@ src/unnamed/arm9/0201/func_02018ac4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018b64.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018c00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018cbc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018d48.c	PURE-C	arm9				1		None		-
+src/myFS_ReadFile.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018d98.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018dc4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e3c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018ec0.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0201/func_02018ec0.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018efc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019018.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019028.c	PURE-C	arm9				1		None		-
@@ -1739,8 +1627,7 @@ src/unnamed/arm9/0201/func_020190b8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019100.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019144.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019390.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0201/func_02019404.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02019440.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0201/func_02019404.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201964c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_020196cc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201973c.c	PURE-C	arm9				1		None		-
@@ -1766,8 +1653,6 @@ src/unnamed/arm9/0201/func_0201a3e4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a428.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a458.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a490.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a4bc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a4d0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a4e4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a5cc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a5f8.c	PURE-C	arm9				1		None		-
@@ -1807,24 +1692,24 @@ src/unnamed/arm9/0201/func_0201fb4c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201fc88.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201fec8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201ffcc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020028.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020078.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_020200b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_020200e0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020124.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020168.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020190.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_020201c0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_020201f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020214.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020254.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202027c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202029c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_020202dc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020304.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020334.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020364.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020388.c	PURE-C	arm9				1		None		-
+src/PostControllerMode.c	PURE-C	arm9				1		None		-
+src/SetCourseSelectAction.c	PURE-C	arm9				1		None		-
+src/GetCourseSelectAction.c	PURE-C	arm9				1		None		-
+src/ClearGoSignal.c	PURE-C	arm9				1		None		-
+src/RaiseGoSignal.c	PURE-C	arm9				1		None		-
+src/IsGoSignalRaised.c	PURE-C	arm9				1		None		-
+src/ClearLocalPlayerReadyForRematch.c	PURE-C	arm9				1		None		-
+src/SetLocalPlayerReadyForRematch.c	PURE-C	arm9				1		None		-
+src/IsPlayerReadyForRematch.c	PURE-C	arm9				1		None		-
+src/SetSessionPlayerMask.c	PURE-C	arm9				1		None		-
+src/GetSessionPlayerMask.c	PURE-C	arm9				1		None		-
+src/IsPlayerInSession.c	PURE-C	arm9				1		None		-
+src/SetParentCourseIndex.c	PURE-C	arm9				1		None		-
+src/GetParentCourseIndex.c	PURE-C	arm9				1		None		-
+src/ClearLocalPlayerReady.c	PURE-C	arm9				1		None		-
+src/SetLocalPlayerReady.c	PURE-C	arm9				1		None		-
+src/IsPlayerReady.c	PURE-C	arm9				1		None		-
+src/ClearPlayerWarp.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202043c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202044c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02020768.c	PURE-C	arm9				1		None		-
@@ -1856,7 +1741,7 @@ src/func_020233d4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_020233f0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_020233f4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023408.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202345c.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0202/func_0202345c.cpp	CPP	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023498.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023544.c	PURE-C	arm9				1		None		-
 src/d_s_boot.c	S1-stores-rom-vptr	arm9			stores _ZTV8dScene_c	1		None	_ZTV8dScene_c	-
@@ -1875,7 +1760,7 @@ src/unnamed/arm9/0202/func_0202b090.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202b0c4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202b0e0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202deac.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202e118.c	PURE-C	arm9				1		None		-
+src/GetStageDebugName.c	PURE-C	arm9				1		None		-
 src/func_0202ed14.c	PURE-C	arm9				1		None		-
 src/func_0202ed48.c	PURE-C	arm9				1		None		-
 src/func_0202ee94.c	WEAK-refs-only	arm9				1		None		-
@@ -1887,7 +1772,7 @@ src/func_0202f58c.c	PURE-C	arm9				1		None		-
 src/func_0202fb30.c	WEAK-refs-only	arm9				1		None		-
 src/func_0202fc40.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202fd2c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202ffec.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/Quaternion_Multiply.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0203/func_02030500.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0203/func_02030790.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0203/func_02030838.c	PURE-C	arm9				1		None		-
@@ -1906,15 +1791,6 @@ src/unnamed/arm9/0203/func_02030c38.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_02030ca0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_02030dac.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_02030e4c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_02030fa8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_02031028.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_02031154.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203128c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_020313d8.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0203/func_02031428.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_020316d8.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0203/func_020318a4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_020319fc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0203/func_02031b84.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0203/func_02031cd4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_02031e00.c	PURE-C	arm9				1		None		-
@@ -2106,8 +1982,6 @@ src/func_0203b20c.c	PURE-C	arm9				1		None		-
 src/func_0203b244.c	PURE-C	arm9				1		None		-
 src/func_0203b27c.c	PURE-C	arm9				1		None		-
 src/func_0203b2ec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203b358.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203b394.c	PURE-C	arm9				1		None		-
 src/func_0203b3c0.c	PURE-C	arm9				1		None		-
 src/func_0203b438.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203b684.c	PURE-C	arm9				1		None		-
@@ -2129,7 +2003,7 @@ src/unnamed/arm9/0203/func_0203ccd4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203cd80.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203ce80.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203cebc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203cf00.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0203/Vec3_Cross.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203cf94.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d024.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d384.c	PURE-C	arm9				1		None		-
@@ -2147,135 +2021,15 @@ src/unnamed/arm9/0203/func_0203d704.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d738.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d73c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d740.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d7b8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d7d4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d81c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d854.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d868.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d890.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d8a0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d8d4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d8e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d8fc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d918.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d930.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d950.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d974.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d9b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d9f4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203da2c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203da3c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203da4c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203da80.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203da9c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203daac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203dabc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203dad4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203dae4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203dafc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203db0c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203db3c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203db64.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203df40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203e0ac.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203e20c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203e978.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203e9a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203ea5c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f604.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f644.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f650.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f6a4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f6b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f6e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f714.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f818.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f8a4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f920.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203f9d4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fa50.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203faa8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fb5c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fb98.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fbc4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fc38.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fc74.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fcb0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fcec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fd28.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fd64.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fdac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203fec4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040014.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020401e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020402a0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040384.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040388.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040408.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040504.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020405b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040634.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040638.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204068c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020406b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040704.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040714.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040724.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040790.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040820.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020408b0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040a5c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040a84.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040a94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040aa4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040bb0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040c34.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02040f30.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041224.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_020412f0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204175c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_020417d0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020418f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041930.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041a00.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041a94.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02041ae8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02041b24.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02041b60.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02041bbc.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041c2c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041c64.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041ce0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041d28.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02041e14.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042160.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020421b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042200.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042254.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_020423c8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020423dc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020424c0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042668.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020426f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020426f8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204271c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042748.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042778.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042784.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020427c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020427f8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042f68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042fe4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02042ffc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204302c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02043060.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02043098.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02043180.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020431c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204322c.c	WEAK-refs-only	arm9				1	inert	None		-
-src/unnamed/arm9/0204/func_02043288.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_020432e4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204335c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0204/func_020433b8.c	PURE-C	arm9				1		None		-
 src/func_02043810.c	PURE-C	arm9				1		None		-
 src/func_02043880.c	WEAK-refs-only	arm9				1		None		-
@@ -2342,26 +2096,12 @@ src/func_020471ac.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0204/func_02047218.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02047910.c	PURE-C	arm9				1		None		-
 src/func_02048234.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048528.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020485f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048720.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048908.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048a18.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048a1c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048af4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048c30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048d80.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048e54.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048e74.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048e94.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048ed4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048ef4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048f04.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048f14.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048f24.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02048f34.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048fd4.c	PURE-C	arm9				1		None		-
-src/func_02049018.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204921c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_020494cc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02049764.c	PURE-C	arm9				1		None		-
@@ -2377,24 +2117,24 @@ src/unnamed/arm9/0204/func_02049f58.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204a028.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204a0dc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204a4c8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204a5bc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204a5c8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204a730.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204ae2c.c	PURE-C	arm9				1		None		-
+src/SPLEmitter_Emit.c	PURE-C	arm9				1		None		-
+src/SPLManager_DoDraw.c	PURE-C	arm9				1		None		-
+src/SPLEmitter_Update.c	PURE-C	arm9				1		None		-
+src/SPLEmitter_Init.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204af38.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204af3c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204b028.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204b244.c	PURE-C	arm9				1		None		-
+src/SPLUtil_SetTexture.c	PURE-C	arm9				1		None		-
+src/SPLDraw_Child_Polygon.c	PURE-C	arm9				1		None		-
+src/SPLDraw_Polygon.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204b460.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204b81c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204bbd8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204be40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204c0a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204c0e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204c194.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204c24c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204c304.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204c584.c	PURE-C	arm9				1		None		-
+src/SPLDraw_Child_Billboard.c	PURE-C	arm9				1		None		-
+src/SPLDraw_Billboard.c	PURE-C	arm9				1		None		-
+src/SPLUtil_RotateY.c	PURE-C	arm9				1		None		-
+src/SPLUtil_RotateXYZ.c	PURE-C	arm9				1		None		-
+src/SPLUtil_DrawXZPlane.c	PURE-C	arm9				1		None		-
+src/SPLUtil_DrawXYPlane.c	PURE-C	arm9				1		None		-
+src/SPLEmitter_EmitChildren.c	PURE-C	arm9				1		None		-
+src/SPLEmitter_EmitParticles.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204cd5c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204cebc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204d0b8.c	PURE-C	arm9				1		None		-
@@ -2403,9 +2143,9 @@ src/unnamed/arm9/0204/func_0204d150.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204d1b4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204d294.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204d440.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204d8e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204d958.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204d9a0.c	PURE-C	arm9				1		None		-
+src/SPLList_Erase.c	PURE-C	arm9				1		None		-
+src/SPLList_PopFront.c	PURE-C	arm9				1		None		-
+src/SPLList_PushFront.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204d9f0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204da4c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204dab4.c	WEAK-refs-only	arm9				1		None		-
@@ -2536,24 +2276,24 @@ src/func_02052438.c	PURE-C	arm9				1		None		-
 src/func_02052458.c	PURE-C	arm9				1		None		-
 src/func_02052494.c	PURE-C	arm9				1		None		-
 src/func_020524c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020524e4.c	PURE-C					0		None		not-in-delinks
+src/MTX_Rot22_.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0205/func_02052514.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_02052550.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/0205/func_0205256c.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/MTX_RotX33_.c	PURE-C					0		None		not-in-delinks
+src/MTX_RotY33_.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_020527e8.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_02052800.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_02052820.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_0205283c.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_02052ec8.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/MTX_Identity44_.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02052fdc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053008.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053130.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_020531a4.c	PURE-C	arm9				1		None		-
-src/func_02053200.c	WEAK-refs-only	arm9				1		None		-
+src/unnamed/arm9/0205/FX_Sqrt.c	PURE-C	arm9				1		None		-
+src/FX_Inv.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053274.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053320.c	PURE-C	arm9				1		None		-
 src/func_02053380.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053644.c	PURE-C	arm9				1		None		-
+src/VEC_Fx16Mag.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_020538b8.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053a8c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053a90.c	PURE-C	arm9				1		None		-
@@ -2561,46 +2301,46 @@ src/unnamed/arm9/0205/func_02053b98.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053be0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053c10.c	PURE-C	arm9				1		None		-
 src/func_02053c40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053d9c.c	PURE-C	arm9				1		None		-
+src/GX_InitGXState.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053e1c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053e34.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02053e4c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053ea0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053eb0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053ec0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053ed0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053ee0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f08.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f44.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f58.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f6c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f80.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053f94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053fa8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053fbc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02053fe0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054004.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054018.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020540f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054118.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054140.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054154.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054168.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205417c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054190.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020541a4.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_GetBankForSubOBJ.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_GetBankForSubBG.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_GetBankForTexPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_GetBankForTex.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForSubOBJExtPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForSubBGExtPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForSubOBJ.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForSubBG.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForLCDC.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForARM7.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForClearImage.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForTexPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForTex.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForOBJExtPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForBGExtPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForOBJ.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_DisableBankForBG.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForSubOBJExtPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForSubBGExtPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForSubOBJ.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForSubBG.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForTexPltt.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForTex.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForOBJ.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GX_ResetBankForBG.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_020541b8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02054430.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02054748.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054d88.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054ea8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02054efc.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/G2_GetBG3CharPtr.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/G2_GetBG1CharPtr.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/G2_GetBG0CharPtr.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_020551f0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205532c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02055388.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_020553a4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020553c0.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/GXi_NopClearFifo128_.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_02055454.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02055464.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02055490.c	PURE-C	arm9				1		None		-
@@ -2612,69 +2352,34 @@ src/func_02055780.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_020557b4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205583c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02055998.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02055fb4.c	WEAK-refs-only	arm9				1		None		-
+src/unnamed/arm9/0205/GXS_LoadBG3Char.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056014.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02056074.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_020560d4.c	WEAK-refs-only	arm9				1		None		-
+src/unnamed/arm9/0205/GXS_LoadBG2Char.c	WEAK-refs-only	arm9				1		None		-
+src/unnamed/arm9/0205/GX_LoadBG2Char.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_020562b4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056314.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056374.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_020563d4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056434.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02056494.c	WEAK-refs-only	arm9				1		None		-
+src/unnamed/arm9/0205/GX_LoadBG1Scr.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_020564f4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056554.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_020565b4.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0205/GXS_LoadOBJ.c	PURE-C	arm9				1		None		-
 src/func_02056674.c	PURE-C	arm9				1		None		-
 src/func_020566dc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056e4c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02056e98.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057000.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057014.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_02057020.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_02057078.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_020570a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020570b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020570c0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020570d8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020570f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205710c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057128.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057140.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057158.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057178.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057198.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057218.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057228.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_020572b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020572c8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057410.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057ce8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057d00.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057d30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057d94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057e00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057e30.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057e34.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057e48.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057e7c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02057e84.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057f38.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02057f54.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205801c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058048.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058158.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205816c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058200.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058308.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058488.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020584d0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058538.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058568.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_0205865c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058690.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058764.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020587dc.c	PURE-C	arm9				1		None		-
+src/OS_InitContext.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_020587e4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058894.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058940.c	PURE-C	arm9				1		None		-
@@ -2690,108 +2395,31 @@ src/unnamed/arm9/0205/func_02058c84.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058cd0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058d58.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058d6c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058df4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058ea0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058eb4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02058ec8.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02058f28.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059040.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_020590fc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059170.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205929c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059364.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205938c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_020593f4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059468.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_0205947c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205950c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059578.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059594.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059624.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059640.c	PURE-C	arm9				1		None		-
+src/OSi_SetTimerReserved.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059650.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059700.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059788.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059824.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_02059834.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059950.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059a60.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059ba0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059bb0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059bc0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059c18.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059cb4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059d8c.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0205/func_02059d98.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_02059dd4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059e04.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059e48.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059eb0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059f2c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059f48.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059f58.c	WEAK-refs-only	arm9				1		None		-
-src/func_02059fa8.c	PURE-C	arm9				1		None		-
-src/func_02059fd0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a064.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a21c.c	WEAK-refs-only	arm9				1		None		-
-src/func_0205a290.c	WEAK-refs-only	arm9				1		None		-
+src/MI_SetWramBank.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205a588.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0205/func_0205a74c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a82c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a8c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a8f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a924.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a958.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a98c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a9b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205a9e4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205aa10.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205aa68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205aa9c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205aac8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205aaf4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ab28.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ab6c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205abb8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ac28.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ac5c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ac84.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205acac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205acd4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205acfc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ad24.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ad3c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ad54.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ad6c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ad98.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205adc4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205adf8.c	PURE-C	arm9				1		None		-
-src/func_0205ae30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ae64.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205aed0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205af00.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205af20.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205af4c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205af78.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205afb4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205afe0.c	PURE-C	arm9				1		None		-
-src/func_0205b070.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b1a4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b1d8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b274.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b358.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b470.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b4d0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b504.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b524.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b554.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b5d4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b608.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b63c.c	PURE-C	arm9				1		None		-
+src/SND_Init.c	PURE-C	arm9				1		None		-
+src/SND_CalcChannelVolume.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205b6b0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205b6f4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205b78c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205b858.c	PURE-C	arm9				1		None		-
+src/PXI_Init.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205ba3c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205ba64.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205bad8.c	WEAK-refs-only	arm9				1		None		-
@@ -2806,134 +2434,61 @@ src/unnamed/arm9/0205/func_0205c410.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205c448.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205c480.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205c4e4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c5e4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c788.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c7c4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c7e4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c864.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c91c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205c9b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205caa8.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cb68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cbe4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cc80.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cd34.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cd5c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cf5c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205cfa4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d044.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d23c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d28c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d2b0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d2dc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d304.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d368.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d3e4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d3f4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d4a0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d518.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d568.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d5e8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d644.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205d688.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d714.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d89c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d8d8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d920.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d94c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205d96c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205da94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205db24.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205db2c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205db78.c	PURE-C	arm9				1		None		-
+src/FSi_AppendToList.c	PURE-C	arm9				1		None		-
+src/FSi_CutFromList.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205db88.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205dc0c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205dc60.c	PURE-C	arm9				1		None		-
+src/FS_UnloadOverlay.c	PURE-C	arm9				1		None		-
+src/FS_UnloadOverlayImage.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205dc7c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205dd9c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205de9c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205df40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205dffc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e088.c	PURE-C	arm9				1		None		-
+src/FS_StartOverlay.c	PURE-C	arm9				1		None		-
+src/FSi_CompareDigest.c	PURE-C	arm9				1		None		-
+src/FS_LoadOverlayInfo.c	PURE-C	arm9				1		None		-
+src/FSi_LoadOverlayInfoCore.c	PURE-C	arm9				1		None		-
+src/FS_GetOverlayFileID.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205e0b0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e0f4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e280.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e3d4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e6e4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e7e0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e89c.c	PURE-C	arm9				1		None		-
+src/DGT_Hash2CalcHmac.c	PURE-C	arm9				1		None		-
+src/SHA1PadMessage.c	PURE-C	arm9				1		None		-
+src/SHA1ProcessMessageBlock.c	PURE-C	arm9				1		None		-
+src/SHA1Input.c	PURE-C	arm9				1		None		-
+src/SHA1Result.c	PURE-C	arm9				1		None		-
+src/SHA1Reset.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205e904.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205e9fc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ea10.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ea28.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205eb58.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205edc8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205efc0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205efe0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205f040.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205f0e0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f1e4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f270.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f300.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f5c0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f5fc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f650.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f66c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f68c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f8b0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f8e0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f958.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f994.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f9ac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205f9e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fa78.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fab4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fb1c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fb58.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fbd0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fc44.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fcfc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205fde8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205feac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ff00.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ff08.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ff20.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ff70.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ff80.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ff90.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0205/func_0205ffb0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205ffd0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206002c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020600e0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060188.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060228.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060310.c	PURE-C	arm9				1		None		-
+src/CARDi_OnFifoRecv.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060364.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060398.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206045c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060470.c	PURE-C	arm9				1		None		-
+src/CARD_GetBackupTotalSize.c	PURE-C	arm9				1		None		-
+src/CARD_GetCurrentBackupType.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060484.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206071c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020607e8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206081c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060890.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206090c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060918.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060a30.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060a64.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060b64.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060cac.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060d1c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060d98.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02060e38.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02060ebc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020610fc.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0206/func_02061138.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206116c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02061188.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020614d0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206152c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02061674.c	PURE-C	arm9				1		None		-
+src/WM_Finish.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020616e8.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020618b8.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02061960.c	WEAK-refs-only	arm9				1		None		-
@@ -2945,27 +2500,16 @@ src/unnamed/arm9/0206/func_02061c88.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02061ce4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02061d30.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02061e38.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02061fdc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02062024.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020620b0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_020621b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02062200.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02062240.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020622a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020622f0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02062338.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02062380.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020623ec.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02062428.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206259c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020625fc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02062734.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02062778.c	PURE-C	arm9				1		None		-
+src/WM_GetSharedDataAddress.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020627e8.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02062990.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02062df0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020631dc.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_020634fc.c	PURE-C	arm9				1		None		-
+src/WM_MeasureChannel.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02063574.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020635d8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02063648.c	WEAK-refs-only	arm9				1		None		-
@@ -2997,10 +2541,10 @@ src/unnamed/arm9/0206/func_02064e18.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02064eac.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02064f54.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02064fe8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065050.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020650a0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020650d8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065138.c	PURE-C	arm9				1		None		-
+src/WBT_MpChildRecvHook.c	PURE-C	arm9				1		None		-
+src/WBT_MpChildSendHook.c	PURE-C	arm9				1		None		-
+src/WBT_MpParentRecvHook.c	PURE-C	arm9				1		None		-
+src/WBT_MpParentSendHook.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065170.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065234.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020652fc.c	WEAK-refs-only	arm9				1		None		-
@@ -3015,9 +2559,9 @@ src/unnamed/arm9/0206/func_020657d0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020657fc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020658c0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065970.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020659a0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020659f8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065a4c.c	PURE-C	arm9				1		None		-
+src/WBT_SetPacketSize.c	PURE-C	arm9				1		None		-
+src/WBT_CalcPacketbitmapSize.c	PURE-C	arm9				1		None		-
+src/WBT_AidbitmapToAid.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065a74.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065a84.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065a94.c	PURE-C	arm9				1		None		-
@@ -3033,31 +2577,12 @@ src/unnamed/arm9/0206/func_02065bd0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065be0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065bf4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065c1c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065c2c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065d5c.c	PURE-C	arm9				1		None		-
+src/MBi_SetRecvBufferFromChild.c	PURE-C	arm9				1		None		-
+src/MBi_MakeParentSendBuffer.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02065de4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065eb8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065edc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065ef8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065f08.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02065f78.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206610c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020662c0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02066470.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020664b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206655c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02066a94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02066fb0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02066fec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02067138.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02067194.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020671b4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02067250.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020672a4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_020672d0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206736c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02067480.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02067530.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02067604.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020676e0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_020678a4.c	PURE-C	arm9				1		None		-
@@ -3067,54 +2592,8 @@ src/unnamed/arm9/0206/func_02067bfc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_02067e70.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02067ee4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_02067f2c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02067f68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068188.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020681b8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206834c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068398.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0206/func_02068410.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068484.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020684a8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020684d0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068514.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206853c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020685cc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068680.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206879c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020687f8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206881c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068834.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068844.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020688b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020688cc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020688e4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020688fc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068a28.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068a54.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068a74.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068ae8.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068d08.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068dc8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068e44.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02068e4c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02069038.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_020690b0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_02069918.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_02069994.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a230.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a29c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a318.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206a37c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206a3a4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a424.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a458.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a4a0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a5c0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a600.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a634.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a694.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a6d0.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206a88c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206a928.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0206/func_0206bc8c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206bdb4.c	PURE-C	arm9				1		None		-
@@ -3135,12 +2614,6 @@ src/unnamed/arm9/0206/func_0206ce90.c	WEAK-refs-only					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206cec0.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206cee0.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206cf7c.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206cf98.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206d32c.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206d868.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206d890.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206d8c4.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206d940.c	WEAK-refs-only					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206d9cc.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206da18.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206da64.c	PURE-C	arm9				1		None		-
@@ -3173,29 +2646,29 @@ src/unnamed/arm9/0206/func_0206e330.c	PURE-C					0		None		NONMATCHING-draft;not-
 src/unnamed/arm9/0206/func_0206e3dc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206e450.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206e4a4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206ece0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206f338.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206f46c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206f820.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206fb08.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0206/func_0206fd6c.c	PURE-C	arm9				1		None		-
+src/float2str.c	PURE-C	arm9				1		None		-
+src/round_decimal.c	PURE-C	arm9				1		None		-
+src/double2hex.c	PURE-C	arm9				1		None		-
+src/longlong2str.c	PURE-C	arm9				1		None		-
+src/long2str.c	PURE-C	arm9				1		None		-
+src/parse_format.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02070348.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_0207037c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_020706b0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020707a4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020707cc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020707f4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020708b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02070b98.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02070c68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02070ec0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020712a0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071364.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071510.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020715e0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071644.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/copysign.c	PURE-C	arm9				1		None		-
+src/fabs.c	PURE-C	arm9				1		None		-
+src/frexp.c	PURE-C	arm9				1		None		-
+src/ldexp.c	PURE-C	arm9				1		None		-
+src/__num2dec.c	PURE-C	arm9				1		None		-
+src/__num2dec_internal.c	PURE-C	arm9				1		None		-
+src/__two_exp.c	PURE-C	arm9				1		None		-
+src/__str2dec.c	PURE-C	arm9				1		None		-
+src/__timesdec.c	PURE-C	arm9				1		None		-
+src/__ull2dec.c	PURE-C	arm9				1		None		-
+src/__rounddec.c	PURE-C	arm9				1		None		-
+src/__dorounddecup.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02071694.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071698.c	PURE-C	arm9				1		None		-
+src/__must_round.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071708.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071784.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071790.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
@@ -3207,35 +2680,33 @@ src/unnamed/arm9/0207/func_02071910.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071974.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071988.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_0207199c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020719ac.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020719b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020719ec.c	PURE-C	arm9				1		None		-
+src/__close_console.c	PURE-C	arm9				1		None		-
+src/__write_console.c	PURE-C	arm9				1		None		-
+src/__read_console.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071a50.c	PURE-C	arm9				1		None		-
 src/func_02071ba0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071be8.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0207/func_02071be8.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071ccc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071d3c.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0207/func_02071d3c.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071f1c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071f88.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072014.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072168.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0207/func_02072014.cpp	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0207/func_02072168.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_020729f4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02072d90.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02072dac.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02072ed0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072f3c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072f94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072fcc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020731dc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_020731fc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02073220.c	PURE-C	arm9				1		None		-
+src/__destroy_global_chain.c	PURE-C	arm9				1		None		-
+src/__call_static_initializers.c	PURE-C	arm9				1		None		-
+src/__throw_catch_compare.c	PURE-C	arm9				1		None		-
+src/__register_global_object.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_0207322c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02073238.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02073244.c	PURE-C	arm9				1		None		-
+src/__cxa_vec_delete.c	PURE-C	arm9				1		None		-
 src/func_020732e8.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02073300.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_0207335c.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/__cxa_vec_ctor.cpp	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/lib/runtime/__cxa_vec_ctor.cpp	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02073470.c	WEAK-refs-only					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02073534.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02073584.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
@@ -3249,7 +2720,7 @@ src/func_0207368c.c	P2-vtable-only	arm9	abi::__class_type_info	abi	vtable abi::_
 src/func_020736b0.c	PURE-C	arm9				1		None		-
 src/func_020736c0.c	P2-vtable-only	arm9	std::type_info	std	vtable std::type_info slot 1 @0x20736c0	1		False		no-header:std
 src/func_020736e4.c	P2-vtable-only	arm9	std::type_info	std	vtable std::type_info slot 0 @0x20736e4	1		False		no-header:std
-src/unnamed/ov000/func_ov000_020aa420.c	PURE-C	ov000				1		None		-
+src/runtime/filesystem/InitializeAssetHandleTable.c	PURE-C	ov000				1		None		-
 src/func_ov001_020aa420.c	WEAK-refs-only	ov001				1		None		-
 src/func_ov001_020aa6b0.c	PURE-C	ov001				1		None		-
 src/func_ov001_020aa6cc.c	PURE-C	ov001				1		None		-
@@ -3263,7 +2734,6 @@ src/func_ov001_020ab374.c	P2-vtable-only	ov001	dCapIcon_c	dCapIcon_c	vtable dCap
 src/func_ov001_020ab3a0.c	P2-vtable-only	ov001	dCapIcon_c	dCapIcon_c	vtable dCapIcon_c slot 0 @0x20ab3a0	1		False		no-header:dCapIcon_c
 src/func_ov001_020ab3c4.c	PURE-C	ov001				1		None		-
 src/unnamed/ov001/func_ov001_020ab3f0.c	PURE-C	ov001				1		None		-
-src/unnamed/ov001/func_ov001_020ab41c.c	PURE-C	ov001				1		None		-
 src/func_ov001_020ab54c.c	P2-vtable-only	ov001	dThIcon_c	dThIcon_c	vtable dThIcon_c slot 1 @0x20ab54c	1		False		no-header:dThIcon_c
 src/func_ov001_020ab550.c	P2-vtable-only	ov001	dThIcon_c	dThIcon_c	vtable dThIcon_c slot 0 @0x20ab550	1		False		no-header:dThIcon_c
 src/unnamed/ov001/func_ov001_020ab5b0.c	PURE-C	ov001				1		None		-
@@ -3624,11 +3094,6 @@ src/unnamed/ov002/func_ov002_020e63a4.c	WEAK-refs-only	ov002				1		None		-
 src/unnamed/ov002/func_ov002_020e640c.c	WEAK-refs-only	ov002				1		None		-
 src/unnamed/ov002/func_ov002_020e6780.c	PURE-C	ov002				1		None		-
 src/unnamed/ov002/func_ov002_020e69c0.c	PURE-C	ov002				1		None		-
-src/unnamed/ov002/func_ov002_020e6a78.c	PURE-C	ov002				1		None		-
-src/unnamed/ov002/func_ov002_020e6ad4.c	PURE-C	ov002				1		None		-
-src/unnamed/ov002/func_ov002_020e6b3c.c	PURE-C	ov002				1		None		-
-src/unnamed/ov002/func_ov002_020e6b74.c	PURE-C	ov002				1		None		-
-src/unnamed/ov002/func_ov002_020e6bb0.c	WEAK-refs-only	ov002				1		None		-
 src/func_ov002_020e6d88.c	WEAK-refs-only	ov002				1		None		-
 src/func_ov002_020e6edc.c	WEAK-refs-only	ov002				1		None		-
 src/func_ov002_020e700c.c	WEAK-refs-only	ov002				1		None		-
@@ -5383,12 +4848,12 @@ src/unnamed/ov007/func_ov007_020aebac.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020aec00.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020aec94.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020aef78.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020aef84.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020aef84.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020aefb4.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020af0e4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020af12c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020af1f4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020af260.c	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020af260.cpp	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020af34c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020af390.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020af434.c	PURE-C	ov007				1		None		-
@@ -5422,46 +4887,19 @@ src/unnamed/ov007/func_ov007_020b1b4c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b1b70.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b1b74.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b1cf0.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b1f2c.c	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020b1f2c.cpp	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b1fa4.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b20e8.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b2160.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b22e0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b2308.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020b2308.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b2454.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b257c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b2614.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b2728.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b2764.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b283c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b2998.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b2bd4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b2cdc.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b2cf0.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b2e64.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3050.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b30b0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3190.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3360.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3708.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3c54.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3e04.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3e84.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b3edc.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b3f20.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b40c0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b4100.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b413c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b42d8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b43dc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b4438.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b4464.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b44ec.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b45b0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b4b5c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b4c04.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b5068.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b50e8.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b58e4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b5bf0.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b5f64.c	PURE-C	ov007				1		None		-
@@ -5476,13 +4914,10 @@ src/unnamed/ov007/func_ov007_020b693c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b697c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b69c4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b6a84.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b6c54.c	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020b6c54.cpp	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b6cd0.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b6d40.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b6eb4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b6f4c.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7040.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7090.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b7138.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b72a0.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b72d8.c	PURE-C	ov007				1		None		-
@@ -5492,64 +4927,14 @@ src/unnamed/ov007/func_ov007_020b7364.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b7384.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b73b4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b7594.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7658.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7690.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b76a0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b76c4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7708.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b77ac.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b782c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b78d0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7914.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7948.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b797c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b79c8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b79e4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7a00.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7a34.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7a44.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7a78.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7d94.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b7eec.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8070.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b84e8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b84f4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8500.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b850c.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8548.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8690.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8714.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b883c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8860.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b88c0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8a78.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8b00.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8b80.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8cfc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8d48.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8ec0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8f50.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8f64.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8f78.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8f8c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8fa0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b8fb4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b8fd4.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b91b4.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b9640.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b9880.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b9ca8.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020b9f0c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020b9fc0.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020ba05c.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/ov007/func_ov007_020ba2e0.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ba368.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020ba9bc.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020baa10.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bad8c.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bb09c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bb4b0.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bbc08.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bbe60.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bbf98.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bbff0.c	WEAK-refs-only	ov007				1		None		-
@@ -5569,55 +4954,29 @@ src/unnamed/ov007/func_ov007_020bca40.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bcba8.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bcf90.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bd1c0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bd4a0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bd4e8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bd648.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bd960.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bd9e4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bda38.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020bd4a0.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020bd4e8.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020bd648.cpp	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020bd960.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bda8c.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bdbcc.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bde2c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bde70.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bdeb0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bdebc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bdf60.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be00c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be098.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020be0dc.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be47c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be50c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be684.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be7a8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be850.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020be8b8.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be964.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be980.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020be9ac.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020beaa0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020beb80.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bed60.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bee14.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020beeb0.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bf304.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bf428.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bf57c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bf630.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bf690.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bf790.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bfbdc.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bfc54.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bfcec.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bfe4c.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bff38.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bffb8.c	PURE-C	ov007				1		None		-
 src/func_ov007_020c0078.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c020c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c023c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c0288.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c02d8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c0308.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c0354.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c0288.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c02d8.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c0308.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c0354.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c0384.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c03b0.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c05e4.c	PURE-C	ov007				1		None		-
@@ -5632,7 +4991,7 @@ src/unnamed/ov007/func_ov007_020c0af4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c0b20.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c0b78.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c0d70.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c0eb0.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c0eb0.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c1048.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c105c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c1068.c	PURE-C	ov007				1		None		-
@@ -5643,23 +5002,13 @@ src/unnamed/ov007/func_ov007_020c121c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c12ac.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c13a4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c13f4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1404.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1448.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c14b8.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c14d4.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c1560.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c15ec.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c1620.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c162c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c16dc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c17f4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1804.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1814.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c184c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c19cc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1d78.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1d8c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c1da0.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c184c.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c19cc.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c1db0.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c2018.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c2024.c	PURE-C	ov007				1		None		-
@@ -5690,26 +5039,20 @@ src/unnamed/ov007/func_ov007_020c2c68.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c2d44.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c2dfc.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c2e90.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c2f14.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3054.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c30ac.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c31e0.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c2f14.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c3054.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c30ac.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c31e0.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c338c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c3398.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c3544.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c3550.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3598.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c39f8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3abc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3ba8.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3bc8.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3be0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3d40.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3e1c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3e2c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3e3c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3e4c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c3e64.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c3598.cpp	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c39f8.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c3abc.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c3ba8.cpp	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c3bc8.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c3be0.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c3ee8.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c3f00.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c3fe4.c	PURE-C	ov007				1		None		-
@@ -5720,7 +5063,7 @@ src/unnamed/ov007/func_ov007_020c421c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c42f8.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c44e4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c4684.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c49bc.c	WEAK-refs-only	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c49bc.cpp	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c4dfc.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c4e98.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c4f50.c	PURE-C	ov007				1		None		-
@@ -5802,36 +5145,30 @@ src/unnamed/ov007/func_ov007_020c9214.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c9268.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c92a0.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c92ac.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c92d0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c934c.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c92d0.cpp	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c934c.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c937c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c9388.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020c9388.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c93b4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c93c4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c940c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c9460.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c946c.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c94a0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c94e4.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c951c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c95fc.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c9988.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c99d8.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c9a2c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c9a84.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c9c24.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020c9d90.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020c9f10.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020ca010.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca1d4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca26c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca2a8.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca308.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca578.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca5f0.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020ca86c.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020ca86c.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020cb3dc.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020cb7c0.c	PURE-C	ov007				1		None		-
+src/unnamed/ov007/func_ov007_020cb7c0.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020cba78.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020cbbb0.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020cbf8c.c	PURE-C	ov007				1		None		-
@@ -5849,7 +5186,6 @@ src/func_ov007_020cca98.c	WEAK-refs-only	ov007				1		None		-
 src/func_ov007_020ccab4.c	WEAK-refs-only	ov007				1		None		-
 src/d_s_dsmt.c	S1-stores-rom-vptr	ov007			stores _ZTV8dScene_c	1		None	_ZTV8dScene_c	-
 src/func_ov009_02111224.c	PURE-C	ov009				1		None		-
-src/unnamed/ov009/func_ov009_0211145c.c	WEAK-refs-only					0		None		NONMATCHING-draft;not-in-delinks
 src/func_ov009_021115d8.c	WEAK-refs-only	ov009				1		None		-
 src/func_ov010_0211124c.c	PURE-C	ov010				1		None		-
 src/func_ov010_0211125c.c	PURE-C	ov010				1		None		-
@@ -6503,33 +5839,10 @@ src/func_ov075_02116028.c	PURE-C	ov075				1		None		-
 src/func_ov075_02116030.c	PURE-C	ov075				1		None		-
 src/func_ov075_02116040.c	P2-vtable-only	ov075	dScEntry_c::graphCallback_c	dScEntry_c	vtable dScEntry_c::graphCallback_c slot 2 @0x2116040	1		True		-
 src/func_ov075_021160b4.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_021165b0.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116818.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116ad4.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116c38.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_02116c8c.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116ce4.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_02116d40.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_02116d9c.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116e00.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116e44.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02116ebc.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211705c.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_021173a8.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211763c.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02117918.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02117ac4.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02117bc4.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02117c0c.c	PURE-C	ov075				1		None		-
 src/func_ov075_02117d80.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/ov075/func_ov075_02117e84.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02117f5c.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02117fe4.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02118248.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02118378.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211867c.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_021188b4.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_02118a78.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_02118a84.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_02118bf8.c	WEAK-refs-only	ov075				1		None		-
 src/unnamed/ov075/func_ov075_02118cd0.c	WEAK-refs-only	ov075				1		None		-
@@ -6556,18 +5869,9 @@ src/dScEntry_c_classInit_RESULT.c	S1-stores-rom-vptr	ov075			stores _ZTV8dScene_
 src/func_ov075_0211a834.c	PURE-C	ov075				1		None		-
 src/func_ov075_0211a838.c	PURE-C	ov075				1		None		-
 src/dScEntry_c_classInit_ENTRY.c	S1-stores-rom-vptr	ov075			stores _ZTV8dScene_c	1		None	_ZTV8dScene_c	-
-src/unnamed/ov075/func_ov075_0211aa00.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_0211aa94.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211ab38.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_0211abb0.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211ad60.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211aea4.c	PURE-C	ov075				1		None		-
 src/unnamed/ov075/func_ov075_0211aeb8.c	WEAK-refs-only	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211af0c.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211af84.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211b1cc.c	PURE-C	ov075				1	inert	None		-
-src/unnamed/ov075/func_ov075_0211b260.c	PURE-C	ov075				1		None		-
-src/unnamed/ov075/func_ov075_0211b3b8.c	PURE-C	ov075				1		None		-
 src/func_ov077_02123814.c	PURE-C	ov077				1		None		-
 src/func_ov077_02123880.c	WEAK-refs-only	ov077				1		None		-
 src/func_ov077_02123fcc.c	WEAK-refs-only	ov077				1		None		-

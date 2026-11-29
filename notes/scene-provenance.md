@@ -82,7 +82,7 @@ declared `virtual ~dScene_c();` cannot be inlined and emits `bl _ZN8dScene_cD2Ev
 the ROM has none (measured on a `dScStage_c` trial: 80 bytes with the call vs the ROM's 104
 with none).
 
-The production [Scene TU](../src/actors/dScene_c.cpp) defines the key function,
+The production [Scene TU](../src/game/stages/d_scene.cpp) defines the key function,
 `BeforeInitResources`. Its vtable references emit both out-of-line copies of the
 inline destructor in ROM order. The former per-function forcing calls are no
 longer needed. The emitted metadata is checked against its existing ROM homes
@@ -153,7 +153,7 @@ colliding with the copy the module's gap object supplies from ROM data. The dest
 is declared first, which is free for a derived class (an override takes its base's slot
 wherever it is written) and pins the role to `~dScStage_c`. `tools/objisolate.py` makes that
 TU eligible anyway, so `~dScStage_c` is a real method, defined identically —
-`dScStage_c::~dScStage_c() {}` — in both of its destructor variants in `src/actors/dScStage_c.cpp`.
+`dScStage_c::~dScStage_c() {}` — in both of its destructor variants in `src/game/stages/d_s_stage_methods.cpp`.
 Unlike `dScene_c`, `dScStage_c` does not need to define it inline in the class body: `dScStage_c`
 is a leaf, so nothing derives from it that would need to inline *its* destructor in
 turn.
@@ -166,7 +166,7 @@ not the same as the last field the object has. The trailing `pad_9c0[0x8]` and t
 `tools/check_header_offsets.py` walks them from `dScene_c`'s asserted 0x50.
 
 **`Particle::SysTracker`, embedded at `dScStage_c+0x50`.** Not its own header yet:
-`include/Particle.h` and `include/Particle__SysTracker.h` are two *separate*
+`Particle.h` (since retired, #4626) and `Particle__SysTracker.h` (since folded into `include/dPa_c.h`) were two *separate*
 `gen_header.py` shadows of this same class. `src/engine/particle/Particle.cpp` writes
 fields through `struct Particle *self` up to `unk_818`, while
 `src/engine/particle/Particle.cpp` and `6UpdateEv.c` read `mManager`/`mContents`
@@ -179,13 +179,13 @@ two real headers because neither `dScStage_c` source file includes them and a me
 own blast radius across every file that already casts through one shadow or the other.
 
 Its destructor is declared, never defined: `src/engine/particle/Particle.cpp`
-already supplies `_ZN8Particle10SysTrackerD1Ev` as an `extern "C"` free function; the
+already supplies `_ZN5dPa_cD1Ev` as an `extern "C"` free function; the
 declaration only lets `dScStage_c`'s implicit destructor find it by name. Not virtual —
 `dtor_variant_audit.py` established `Particle::SysTracker` has no RTTI record and no
 `_ZTV`, so it is not polymorphic and must not gain a vtable pointer.
 
 **`mSkyboxModel` at 0x9bc** is typed, not guessed, and evidenced from both ends:
-`LoadSkybox` `new`s 0x50 bytes, runs `Model::Model` on them and stores the result here;
+`LoadSkybox` `new`s 0x50 bytes, runs `dExtSimpleModel_c::dExtSimpleModel_c` on them and stores the result here;
 `CleanupResources` loads it back and destroys it through its vtable. The generated
 header called it `u8 unk_9bc`, so both files that use it had to cast a pointer out of a
 byte.
@@ -203,17 +203,15 @@ object and no other argument; `GraphCallback2` reads its fields (fixed-point mat
 `dScStage_c`; non-static because slot 2 needs `this`, non-virtual to keep their TUs from
 emitting a vtable the delink ranges do not own.
 
-**`PS_Init` is deliberately not declared in the header**, even though
-`src/_ZN10dScStage_c7PS_InitEv.cpp` defines `dScStage_c::PS_Init()` and is byte-verified and
-enrolled. It uses its own local shadow `class dScStage_c` (the same pattern
-`src/_ZN10dScStage_c8BehaviorEv.cpp` uses) on purpose: a real landmine lived at that exact
+**`PS_Init` is now declared in the header** (static, like the rest of the pause-screen
+family) and defined in `src/game/stages/d_s_stage_methods.cpp` with the rest of the class. Its old standalone
+shard used a local shadow `class dScStage_c` on purpose: a real landmine had lived at that
 filename — an untracked, un-enrolled second `.cpp` for the symbol whose private
 `struct G2x` declared `SetBlendBrightness`'s middle parameter as `int`, mangling to
 `_ZN3G2x18SetBlendBrightnessEPVtis`, which resolves to nothing and would silently *not*
-be what byte-matches. The surviving file never declares a `G2x` type at all — it calls
-the correctly-mangled `_ZN3G2x18SetBlendBrightnessEPVtts` symbol directly, as the `.c`
-file it replaced did — so the landmine cannot recur through it. Wiring `PS_Init` to the
-header is a separate, low-risk change.
+be what byte-matches. The TU still calls the correctly-mangled
+`_ZN3G2x18SetBlendBrightnessEPVtts` symbol directly (the ROM passes an unnarrowed int
+where `G2x.h` declares `unsigned short`), so the landmine cannot recur through it.
 
 ---
 
@@ -231,17 +229,17 @@ now lives at `include/dScBoot_c.h` and the generated stub is gone.
 **Derivation.** `dScBoot_c` at 0x020914c8, vtable 0x02091528, single base `dScene_c`. A
 leaf.
 
-**Vtable.** `data_02091528` is 18 slots and `dScBoot_c` overrides two functionally —
+**Vtable.** `_ZTV9dScBoot_c` is 18 slots and `dScBoot_c` overrides two functionally —
 slot 0 `InitResources` ([arm9](../config/arm9/symbols.txt) 0x02005a58) and slot 6 `Behavior` ([arm9](../config/arm9/symbols.txt) 0x02005418) — plus
 the destructor pair at 16/17. Confirmed against [config/arm9/relocs.txt](../config/arm9/relocs.txt)'s vtable words
 at 0x02091528 and 0x02091540.
 
 **Converted 2026-08-22.** Both overrides are now real `dScBoot_c::` methods
-(`src/actors/dScBoot_c.cpp`), both
+(`src/game/stages/d_s_boot_methods.cpp`), both
 byte-exact. A previous revision of
 the header said they were "NOT CONVERTED BY THIS PASS", which was later read as saying
 they *could not* be. The key function is the first non-inline virtual *declared*, which
-is `~dScBoot_c`, defined out of line in `src/d_s_boot.cpp`; where `InitResources`
+is `~dScBoot_c`, defined out of line in `src/game/stages/d_s_boot.cpp`; where `InitResources`
 is defined cannot move that. Bracketing `eligible.py` across the conversion returned a
 byte-identical name list, which is the gate that would show a `_ZTV` appearing.
 
@@ -250,7 +248,7 @@ byte-identical name list, which is the gate that would show a `_ZTV` appearing.
 at 0x056. Two corrections:
 
 1. 0x053 is **not** padding. `Behavior` both reads and writes it as a real 0/1 value,
-   and `func_02005348` — called from `Behavior` with the same `this` — compares it
+   and `UpdateButtonPalettes` (0x02005348) — called from `Behavior` with the same `this` — compares it
    against a loop index. Two independent readers agreeing on a live value rules out
    coincidence.
 2. There is a field at **0x056** the generated header never saw: `Behavior`'s case 4
@@ -283,8 +281,8 @@ inherited at 0x0c).
 [data_ov075_0211d304](../config/arm9/overlays/ov075/symbols.txt) (18 slots) against `_ZTV8dScene_c` slot for slot, `dScEntry_c`
 overrides exactly eight — 0, 1, 3, 6, 9, 12, 16, 17.
 
-**Construction.** Two real Spawn-style factories, [func_ov075_0211a740](../src/d_s_entry_result.cpp)(reconstructed names as `dScEntry_c_classInit_RESULT` in `d_s_entry_result.cpp`) and
-[func_ov075_0211a854](../src/d_s_entry_entry.cpp)(reconstructed name as `dScEntry_c_classInit_ENTRY` in `d_s_entry_entry.cpp`), both open with `_ZN7fBase_cnwEj(0x288)`, i.e.
+**Construction.** Two real Spawn-style factories, [func_ov075_0211a740](../src/game/stages/d_s_entry_methods.cpp)(reconstructed name as `dScEntry_c_classInit_RESULT` in `d_s_entry_methods.cpp`) and
+[func_ov075_0211a854](../src/game/stages/d_s_entry_entry.cpp)(reconstructed name as `dScEntry_c_classInit_ENTRY` in `d_s_entry_entry.cpp`), both open with `_ZN7fBase_cnwEj(0x288)`, i.e.
 `fBase_c::operator new(0x288)`. They are not C1/C2 variants: both allocate and return
 a new object. Size 0x288 is read directly off the allocator call, not inferred from
 field span.
@@ -309,7 +307,7 @@ member names are descriptive inferences, not ROM-authenticated source spellings.
 
 It does **not** hold `dScEntry_c::graphCallback_c`; equal 0x2c sizes had made that an
 attractive but false inference. The RTTI-proven graph callback is instead the separate
-0x2c-byte global at [ov075](../config/arm9/overlays/ov075/symbols.txt):0x0211d71c. [__sinit_ov075_0211bb00](../src/unnamed/ov075/__sinit_ov075_0211bb00.c) constructs it with
+0x2c-byte global at [ov075](../config/arm9/overlays/ov075/symbols.txt):0x0211d71c. [__sinit_d_s_entry.cpp](../src/game/stages/d_s_entry.cpp) constructs it with
 `_ZN10dScEntry_c15graphCallback_cC1Ev`, which writes the dGraph base and derived vptrs
 and clears its first two fields.
 
@@ -352,7 +350,7 @@ registered for atexit teardown via `func_020731dc(obj, D1, dso-handle)`. There i
 
 **Members.** `dFdColor_c`'s own dsize (vptr + currInterp + speed + color) is 0xe; its
 `sizeof` of 0x10 leaves a 2-byte tail-padding gap at 0xe..0xf that the Itanium ABI lets
-a derived class reuse, and `dWipe_c`'s constructor helper (`func_0202ed14`) does: it
+a derived class reuse, and `dWipe_c`'s constructor helper (`Reset`) does: it
 writes single bytes at both 0xe and 0xf before touching anything past 0x10. Real,
 newly-added storage starts at 0x10.
 
@@ -364,18 +362,11 @@ same slot. Two of the ten (`SetToEnd`, `SetToStart`) are pure tail-call veneers 
 `dFdBrightness_c`'s implementation; the rest branch on `type == 1` to the same
 `dFdBrightness_c`/`dFdColor_c` bodies and otherwise run the hardware-capture path.
 
-**`SetBackwardTime` stays plain C — measured, do not "fix".** The full record:
-`src/engine/fader/dWipe_c.cpp` takes a third parameter that arrives in r2 and is
-forwarded to the guard call with zero instructions, which keeps r2 live from entry to
-the call and forces the cached `type` into r3 as in the ROM. As a real method the
-mangled name fixes the arity at one (`Ej`), so the r2-holding parameter cannot exist,
-and the miss is exactly three words: `ldr r3,[r4,#0x14]` / `cmp r3,#1` / `cmp r3,#0`
-become r2. Measured 2026-08-22 over eleven spellings, all 3 words: declaration order
-(both ways), separate vs combined decls, init-at-decl, `int` vs `s32` vs `u32`, a third
-unused local, no `type` local at all, and reading `state` directly. `const s32 type`
-does not compile (assigned later). The rest of the function is byte-identical in every
-variant — only the colouring differs. Re-open only with a lever that makes r2 live at
-*entry* without emitting an instruction; source spelling alone does not reach it.
+**`SetBackwardTime` takes the forwarded second argument.** The wipe entry reads it
+in r2 and passes it to `dFdBrightness_c::SetBackwardTime`. The brightness body does
+not read it; callers pass 0. A one-argument method drops that register and misses
+three words (`ldr`/`cmp` of `type` at +0x0c, +0x10 and +0x054). The virtual is
+`(u32 frames, u32 extra)` on the whole slot, mangled `Ejj`.
 
 ---
 

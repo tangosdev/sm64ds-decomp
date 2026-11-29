@@ -36,8 +36,14 @@
     },
     {
       "name": ".bss",
-      "start": "0x02142f80",
+      "start": "0x02142f60",
       "end": "0x02142f94"
+    },
+    {
+      "name": ".rodata.after_sound",
+      "input_section": ".rodata",
+      "start": "0x0212f0f0",
+      "end": "0x0212f3ac"
     }
   ],
   "init": [
@@ -74,91 +80,91 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov006_021227c8",
+      "symbol": "_ZN8TrmpItemD1Ev",
       "address": "0x021227c8",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov006_021227c8.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "func_ov006_02122814",
+      "symbol": "_Z25Trmp2Spinner_UpdateMatrixPc",
       "address": "0x02122814",
       "size": "0x00000068",
       "legacy_source": "src/func_ov006_02122814.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "func_ov006_0212287c",
+      "symbol": "_Z19Trmp2Spinner_UpdatePc",
       "address": "0x0212287c",
       "size": "0x00000040",
       "legacy_source": "src/func_ov006_0212287c.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_ov006_021228bc",
+      "symbol": "_Z17Trmp2Spinner_InitPvi",
       "address": "0x021228bc",
       "size": "0x00000160",
       "legacy_source": "src/func_ov006_021228bc.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "func_ov006_02122a1c",
+      "symbol": "_Z21Trmp2Spinner_SetModelPv",
       "address": "0x02122a1c",
       "size": "0x00000030",
       "legacy_source": "src/func_ov006_02122a1c.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov006_02122a4c",
+      "symbol": "_Z30Trmp2Spinner_UpdateMatricesAllv",
       "address": "0x02122a4c",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_02122a4c.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_ov006_02122ab8",
+      "symbol": "_Z22Trmp2Spinner_UpdateAllv",
       "address": "0x02122ab8",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov006_02122ab8.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov006_02122b24",
+      "symbol": "_Z20Trmp2Spinner_HideAllv",
       "address": "0x02122b24",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_02122b24.c",
       "ordinal": 9
     },
     {
-      "symbol": "func_ov006_02122b88",
+      "symbol": "_Z20Trmp2Spinner_InitAlli",
       "address": "0x02122b88",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov006_02122b88.c",
       "ordinal": 10
     },
     {
-      "symbol": "func_ov006_02122c04",
+      "symbol": "_Z20Trmp2Spinner_LoadAllii",
       "address": "0x02122c04",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_02122c04.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_ov006_02122c68",
+      "symbol": "_ZN12Trmp2SpinnerD1Ev",
       "address": "0x02122c68",
       "size": "0x00000028",
       "legacy_source": "src/func_ov006_02122c68.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "func_ov006_02122c90",
+      "symbol": "_ZN12Trmp2SpinnerC1Ev",
       "address": "0x02122c90",
       "size": "0x00000020",
       "legacy_source": "src/func_ov006_02122c90.c",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN18dScMgTrampoline2_c9Virtual88Eiiii",
+      "symbol": "_ZN18dScMgTrampoline2_c11PaintSquareEiiii",
       "address": "0x02122cb0",
       "size": "0x00000170",
       "legacy_source": "src/_ZN18dScMgTrampoline2_c9Virtual88Eiiii.cpp",
@@ -172,21 +178,21 @@
       "ordinal": 15
     },
     {
-      "symbol": "_ZN18dScMgTrampoline2_c11OnAttacked2Ev",
+      "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback0Ev",
       "address": "0x02122f24",
       "size": "0x000001a0",
       "legacy_source": "src/_ZN18dScMgTrampoline2_c11OnAttacked2Ev.cpp",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN18dScMgTrampoline2_c8OnPushedEv",
+      "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback3Ev",
       "address": "0x021230c4",
       "size": "0x00000024",
       "legacy_source": "src/_ZN18dScMgTrampoline2_c8OnPushedEv.cpp",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN18dScMgTrampoline2_c8OnKickedEv",
+      "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback2Ev",
       "address": "0x021230e8",
       "size": "0x000000a4",
       "legacy_source": "src/_ZN18dScMgTrampoline2_c8OnKickedEv.cpp",
@@ -221,28 +227,28 @@
       "ordinal": 22
     },
     {
-      "symbol": "func_ov006_0212373c",
+      "symbol": "_Z15Trmp2_PickFaceBi",
       "address": "0x0212373c",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov006_0212373c.c",
       "ordinal": 23
     },
     {
-      "symbol": "func_ov006_021237c8",
+      "symbol": "_Z15Trmp2_PickFaceAi",
       "address": "0x021237c8",
       "size": "0x00000064",
       "legacy_source": "src/func_ov006_021237c8.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_ov006_0212382c",
+      "symbol": "_Z19Trmp2_OccupancyBitsii",
       "address": "0x0212382c",
       "size": "0x000000a4",
       "legacy_source": "src/func_ov006_0212382c.c",
       "ordinal": 25
     },
     {
-      "symbol": "func_ov006_021238d0",
+      "symbol": "_Z19Trmp2_ColumnForKindi",
       "address": "0x021238d0",
       "size": "0x00000068",
       "legacy_source": "src/func_ov006_021238d0.c",
@@ -312,14 +318,14 @@
       "ordinal": 35
     },
     {
-      "symbol": "_ZN18dScMgTrampoline2_c13OnTurnIntoEggEi",
+      "symbol": "_ZN18dScMgTrampoline2_c11CanEndStateEi",
       "address": "0x02124298",
       "size": "0x00000034",
       "legacy_source": "src/_ZN18dScMgTrampoline2_c13OnTurnIntoEggEi.cpp",
       "ordinal": 36
     },
     {
-      "symbol": "_ZN18dScMgTrampoline2_c13OnYoshiTryEatEi",
+      "symbol": "_ZN18dScMgTrampoline2_c10StartRoundEi",
       "address": "0x021242cc",
       "size": "0x00000120",
       "legacy_source": "src/_ZN18dScMgTrampoline2_c13OnYoshiTryEatEi.cpp",
@@ -340,14 +346,14 @@
       "ordinal": 39
     },
     {
-      "symbol": "dScMgTrampoline2_c_classInit",
+      "symbol": "_Z28dScMgTrampoline2_c_classInitv",
       "address": "0x0212471c",
       "size": "0x0000018c",
       "legacy_source": "src/actors/MgTrampolineTerror.cpp",
       "ordinal": 40
     },
     {
-      "symbol": "func_ov006_021248a8",
+      "symbol": "_ZN8TrmpItemC1Ev",
       "address": "0x021248a8",
       "size": "0x00000060",
       "legacy_source": "src/actors/MgTrampolineTerror.cpp",
@@ -356,7 +362,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov006_0213fbc4",
+      "symbol": "sTrmp2TouchBlocked",
       "address": "0x0213fbc4",
       "size": "0x4",
       "evidence": "TU-local initialized state; referenced only by dScMgTrampoline2_c text and begins exactly where the preceding dScMgTrampoline_c vtable storage ends"
@@ -368,37 +374,37 @@
       "evidence": "typed minigame profile with a relocation to dScMgTrampoline2_c_classInit and matching 0x181 behavior/render priorities"
     },
     {
-      "symbol": "data_ov006_0213fbd0",
+      "symbol": "pmf_dScMgTrampoline2_c_StateDone",
       "address": "0x0213fbd0",
       "size": "0x8",
-      "evidence": "eight-byte dScMgTrampoline2_c PMF descriptor targeting the byte-verified StateDone member"
+      "evidence": "compiler PMF literal {code address, 0} emitted for an &dScMgTrampoline2_c:: state assignment; placed by defined_symbol_renames"
     },
     {
-      "symbol": "data_ov006_0213fbd8",
+      "symbol": "pmf_dScMgTrampoline2_c_StateIntro",
       "address": "0x0213fbd8",
       "size": "0x8",
-      "evidence": "eight-byte dScMgTrampoline2_c PMF descriptor targeting the byte-verified StateIntro member"
+      "evidence": "compiler PMF literal {code address, 0} emitted for an &dScMgTrampoline2_c:: state assignment; placed by defined_symbol_renames"
     },
     {
-      "symbol": "data_ov006_0213fbe0",
+      "symbol": "pmf_dScMgTrampoline2_c_StateWaitExit",
       "address": "0x0213fbe0",
       "size": "0x8",
-      "evidence": "eight-byte dScMgTrampoline2_c PMF descriptor targeting the byte-verified StateWaitExit member"
+      "evidence": "compiler PMF literal {code address, 0} emitted for an &dScMgTrampoline2_c:: state assignment; placed by defined_symbol_renames"
     },
     {
-      "symbol": "data_ov006_0213fbe8",
+      "symbol": "pmf_dScMgTrampoline2_c_StatePlay",
       "address": "0x0213fbe8",
       "size": "0x8",
-      "evidence": "eight-byte dScMgTrampoline2_c PMF descriptor targeting the byte-verified StatePlay member"
+      "evidence": "compiler PMF literal {code address, 0} emitted for an &dScMgTrampoline2_c:: state assignment; placed by defined_symbol_renames"
     },
     {
-      "symbol": "data_ov006_0213fbf0",
+      "symbol": "pmf_dScMgTrampoline2_c_StateResults",
       "address": "0x0213fbf0",
       "size": "0x8",
-      "evidence": "eight-byte dScMgTrampoline2_c PMF descriptor targeting the byte-verified StateResults member"
+      "evidence": "compiler PMF literal {code address, 0} emitted for an &dScMgTrampoline2_c:: state assignment; placed by defined_symbol_renames"
     },
     {
-      "symbol": "data_ov006_0213fbf8",
+      "symbol": "sTrmp2SpinnerSpeeds",
       "address": "0x0213fbf8",
       "size": "0xc",
       "evidence": "three-word Trampoline Terror tuning table; all three constants match retail"
@@ -410,25 +416,25 @@
       "evidence": "compiler-emitted single-inheritance RTTI matches retail and points to the ROM-proven dScMgD3DBase_c type"
     },
     {
-      "symbol": "data_ov006_0213fc10",
+      "symbol": "sTrmp2ScoreGates",
       "address": "0x0213fc10",
       "size": "0x10",
       "evidence": "four-word score threshold table; all constants match retail"
     },
     {
-      "symbol": "data_ov006_0213fc20",
+      "symbol": "sTrmp2PuffXByLanguage",
       "address": "0x0213fc20",
       "size": "0x14",
       "evidence": "five-entry TU-local pointer table; every relocation destination matches the OV006 configuration"
     },
     {
-      "symbol": "data_ov006_0213fc34",
+      "symbol": "sTrmp2NcgByLanguage",
       "address": "0x0213fc34",
       "size": "0x14",
       "evidence": "five-word resource identifier table; all constants match retail"
     },
     {
-      "symbol": "data_ov006_0213fc48",
+      "symbol": "sTrmp2TextSpritesByLanguage",
       "address": "0x0213fc48",
       "size": "0x14",
       "evidence": "five-entry TU-local pointer table; every relocation destination matches the OV006 configuration"
@@ -658,7 +664,7 @@
       "source": "0x0213fbc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "dScMgTrampoline2_c_classInit",
+      "symbol": "_Z28dScMgTrampoline2_c_classInitv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212471c"
@@ -748,7 +754,7 @@
       "source": "0x0213fc20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d40",
+      "symbol": "sTrmpPuffEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d40"
@@ -758,7 +764,7 @@
       "source": "0x0213fc24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d4c",
+      "symbol": "sTrmpPuffSpanish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d4c"
@@ -768,7 +774,7 @@
       "source": "0x0213fc28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d58",
+      "symbol": "sTrmpPuffFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d58"
@@ -778,7 +784,7 @@
       "source": "0x0213fc2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d34",
+      "symbol": "sTrmpPuffGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d34"
@@ -788,7 +794,7 @@
       "source": "0x0213fc30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d28",
+      "symbol": "sTrmpPuffItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d28"
@@ -798,7 +804,7 @@
       "source": "0x0213fc48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021373a4",
+      "symbol": "sMgTextSpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021373a4"
@@ -808,7 +814,7 @@
       "source": "0x0213fc4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021373fc",
+      "symbol": "sMgTextSpritesSpanish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021373fc"
@@ -818,7 +824,7 @@
       "source": "0x0213fc50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213734c",
+      "symbol": "sMgTextSpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213734c"
@@ -828,7 +834,7 @@
       "source": "0x0213fc54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021372f4",
+      "symbol": "sMgTextSpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021372f4"
@@ -838,7 +844,7 @@
       "source": "0x0213fc58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02137454",
+      "symbol": "sMgTextSpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02137454"
@@ -980,7 +986,7 @@
       "kind": "load",
       "symbol": "_ZN11dScMgBase_c16OnPendingDestroyEv",
       "addend": 0,
-      "target_module": "overlays(0,4)",
+      "target_module": "ov004",
       "target_address": "0x020b04e8"
     },
     {
@@ -1038,7 +1044,7 @@
       "source": "0x0213fcc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN18dScMgTrampoline2_c13OnYoshiTryEatEi",
+      "symbol": "_ZN18dScMgTrampoline2_c10StartRoundEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021242cc"
@@ -1048,7 +1054,7 @@
       "source": "0x0213fcc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN18dScMgTrampoline2_c13OnTurnIntoEggEi",
+      "symbol": "_ZN18dScMgTrampoline2_c11CanEndStateEi",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02124298"
@@ -1058,9 +1064,9 @@
       "source": "0x0213fccc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11dScMgBase_c9Virtual50Ev",
+      "symbol": "_ZN11dScMgBase_c11OnNewRecordEv",
       "addend": 0,
-      "target_module": "overlays(0,4)",
+      "target_module": "ov004",
       "target_address": "0x020b2990"
     },
     {
@@ -1068,9 +1074,9 @@
       "source": "0x0213fcd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11dScMgBase_c15OnGroundPoundedEv",
+      "symbol": "_ZN11dScMgBase_c10OnDealDoneEv",
       "addend": 0,
-      "target_module": "overlays(0,4)",
+      "target_module": "ov004",
       "target_address": "0x020b298c"
     },
     {
@@ -1078,9 +1084,9 @@
       "source": "0x0213fcd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11dScMgBase_c11OnAttacked1Ev",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback1Ev",
       "addend": 0,
-      "target_module": "overlays(0,4)",
+      "target_module": "ov004",
       "target_address": "0x020ae198"
     },
     {
@@ -1088,7 +1094,7 @@
       "source": "0x0213fcd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN18dScMgTrampoline2_c11OnAttacked2Ev",
+      "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback0Ev",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02122f24"
@@ -1098,7 +1104,7 @@
       "source": "0x0213fcdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN18dScMgTrampoline2_c8OnKickedEv",
+      "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback2Ev",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021230e8"
@@ -1108,7 +1114,7 @@
       "source": "0x0213fce0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN18dScMgTrampoline2_c8OnPushedEv",
+      "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback3Ev",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021230c4"
@@ -1118,7 +1124,7 @@
       "source": "0x0213fce4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c24OnHitByCannonBlastedCharEv",
+      "symbol": "_ZN14dScMgD3DBase_c14GetDisplayModeEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e6e4c"
@@ -1128,7 +1134,7 @@
       "source": "0x0213fce8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c15OnHitByMegaCharEv",
+      "symbol": "_ZN14dScMgD3DBase_c8OpenMenuEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e6d98"
@@ -1138,7 +1144,7 @@
       "source": "0x0213fcec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c19OnHitFromUnderneathEv",
+      "symbol": "_ZN14dScMgD3DBase_c9CloseMenuEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e6d8c"
@@ -1148,7 +1154,7 @@
       "source": "0x0213fcf0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c16OnAimedAtWithEggEv",
+      "symbol": "_ZN14dScMgD3DBase_c17SaveScreenForMenuEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e6d24"
@@ -1158,7 +1164,7 @@
       "source": "0x0213fcf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c25OnAimedAtWithEggReturnVecEv",
+      "symbol": "_ZN14dScMgD3DBase_c21RestoreScreenFromMenuEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e6cac"
@@ -1168,7 +1174,7 @@
       "source": "0x0213fcf8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c9Virtual7CEv",
+      "symbol": "_ZN14dScMgD3DBase_c15InitSubScreenBgEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e72c0"
@@ -1178,9 +1184,9 @@
       "source": "0x0213fcfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11dScMgBase_c9Virtual80Ev",
+      "symbol": "_ZN11dScMgBase_c16InitMainScreenBgEv",
       "addend": 0,
-      "target_module": "overlays(0,4)",
+      "target_module": "ov004",
       "target_address": "0x020b27f4"
     },
     {
@@ -1188,7 +1194,7 @@
       "source": "0x0213fd00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN14dScMgD3DBase_c9Virtual84Ev",
+      "symbol": "_ZN14dScMgD3DBase_c11InitEnginesEv",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e7124"
@@ -1198,7 +1204,7 @@
       "source": "0x0213fd04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN18dScMgTrampoline2_c9Virtual88Eiiii",
+      "symbol": "_ZN18dScMgTrampoline2_c11PaintSquareEiiii",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02122cb0"
@@ -1208,9 +1214,9 @@
       "source": "0x0213fd08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11dScMgBase_c9Virtual8CEv",
+      "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
       "addend": 0,
-      "target_module": "overlays(0,2,3,4,7)",
+      "target_module": "overlays(2,3,4,7)",
       "target_address": "0x020ad660"
     },
     {
@@ -1218,7 +1224,7 @@
       "source": "0x0213323c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017a24",
+      "symbol": "_ZN10ModelFileAC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017a24"
@@ -1228,7 +1234,7 @@
       "source": "0x0213324c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1238,7 +1244,7 @@
       "source": "0x0213325c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02142f80",
+      "symbol": "sTrmp2StarModelFile",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02142f80"
@@ -1248,7 +1254,7 @@
       "source": "0x02133264",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017a0c",
+      "symbol": "_ZN10ModelFileAD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017a0c"
@@ -1272,6 +1278,246 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213322c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave0Positions",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f1cc"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave0Angles",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f10c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave0ItemTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f114"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave0MotionTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f12c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave1Positions",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f1f0"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave1Angles",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f13c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave1ItemTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f11c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave1MotionTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f134"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave2Positions",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f238"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave2Angles",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f14c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave2ItemTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f164"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave2MotionTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f17c"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave3Positions",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f194"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave3Angles",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f0f4"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave3ItemTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f0f8"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f2fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave3MotionTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f0f0"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f304",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave4Positions",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f214"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f308",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave4Angles",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f0fc"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f30c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave4ItemTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f124"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f310",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave4MotionTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f104"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f318",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave5Positions",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f274"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f31c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave5Angles",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f158"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f320",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave5ItemTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f170"
+    },
+    {
+      "section": ".rodata.after_sound",
+      "source": "0x0212f324",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTrmp2Wave5MotionTypes",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212f188"
     }
   ],
   "symbol_binding_rewrites": [
@@ -1304,38 +1550,52 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02142f88"
-    }
-  ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN23Trampoline2ModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017a24",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017a24",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
     },
     {
-      "symbol": "_ZN23Trampoline2ModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017a0c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017a0c",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
+      "symbol": "pmf_dScMgTrampoline2_c_StateDone",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     },
     {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
+      "symbol": "pmf_dScMgTrampoline2_c_StateIntro",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTrampoline2_c_StatePlay",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTrampoline2_c_StateResults",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
+    },
+    {
+      "symbol": "pmf_dScMgTrampoline2_c_StateWaitExit",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     }
   ],
   "bss": [
     {
-      "symbol": "data_ov006_02142f80",
+      "symbol": "sTrmpAnyOnLedge",
+      "address": "0x02142f60",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "ledge flag, then the effect and spinner words through sTrmp2Spinners"
+    },
+    {
+      "symbol": "sTrmp2StarModelFile",
       "address": "0x02142f80",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 537; func_ov006_02122a1c loads the BMD it wraps"
+      "evidence": "model resource handle constructed with file ID 537; Trmp2Spinner_SetModel loads the BMD it wraps"
     },
     {
       "symbol": "@1086",
@@ -1352,46 +1612,94 @@
       "canonical_module": "ov006",
       "canonical_address": "0x0213c5c8",
       "reason": "inherited vague-linkage ancestor RTTI passenger; its canonical copy is independently owned, and the relocation-resolved emitted body is compared with that cartridge copy before the scratch object discards it"
+    },
+    {
+      "symbol": "_ZN8TrmpItemC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line TrmpItem::TrmpItem(). The cartridge carries only C1 at 0x021248a8, and TrmpItem is only ever constructed as a complete object (the dScMgTrampoline2_c::mItems array the factory builds), so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN8TrmpItemD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line TrmpItem::~TrmpItem(). The cartridge carries only D1 at 0x021227c8, which the factory and dScMgTrampoline2_c's D1 hand to the array helpers; no module's symbols.txt gives D2 a home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN12Trmp2SpinnerC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object constructor emitted beside C1 by the out-of-line Trmp2Spinner::Trmp2Spinner(). The cartridge carries only C1 at 0x02122c90, and Trmp2Spinner is only ever constructed as a complete object (the dScMgTrampoline2_c::mSpinners array the factory builds), so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN12Trmp2SpinnerD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor emitted beside D1 by the out-of-line Trmp2Spinner::~Trmp2Spinner(). The cartridge carries only D1 at 0x02122c68, followed directly by C1 at 0x02122c90, so the image has no room for a D2. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "reason": "Vector3's empty destructor from include/types.h, dragged in by Trmp2Spinner's Vector3 members once its destructor is a real method. It HAS a ROM home -- arm9:0x020072c0, kind:function(arm,size=0x4) in config/arm9/symbols.txt -- owned by another source, so this object's copy is a vague-linkage duplicate rather than compiler-only output. rombuild proves the body against the cartridge before discarding it."
+    },
+    {
+      "symbol": "_ZN14dScMgD3DBase_cD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object destructor of dScMgD3DBase_c, emitted as vague linkage once the factory's `new dScMgTrampoline2_c` expands the inline constructor chain (the same byproduct ov006/dScMgFlower_c licenses for dScMgSingle3DBase_c). dScMgTrampoline2_c's D1/D0 inline the base destructor rather than chain to it, and no module's symbols.txt gives _ZN14dScMgD3DBase_cD2Ev a home. Homeless and unreferenced, so a plain deadstrip."
+    },
+    {
+      "symbol": "_ZN7Vector2C1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_symbol": "func_0203d738",
+      "canonical_module": "arm9",
+      "canonical_address": "0x0203d738",
+      "reason": "TrmpItem's constructor builds Vector2 mUnusedVec[5] at +0x1a8 (stride 8) through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c)."
+    },
+    {
+      "symbol": "_ZN7Vector2D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_symbol": "NullDestructor_0203d47c",
+      "canonical_module": "arm9",
+      "canonical_address": "0x0203d47c",
+      "reason": "The same Vector2 array is torn down through __cxa_vec_cleanup with NullDestructor_0203d47c, as retail does. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
     }
   ],
   "notes": [
-    "Issue #2497 continues the intact promotion from PR #2270 (superseding #2232): local ov006 helper contracts, real slot-18 self-dispatch and the int ApproachLinear declaration are corrected. RTTI supports the class name, not the English callback/factory spellings. Raw live fields/state records, component Model/SharedFilePtr interfaces, Particle bridges and manual lifecycle remain explicit reconstruction work (TRAMP2-05/06); no compiler barrier is claimed without a local comparison. Existing scratch-attempt records below are historical, not current acceptance evidence.",
+    "Issue #2497 continues the intact promotion from PR #2270 (superseding #2232): local ov006 helper contracts, real slot-18 self-dispatch and the int ApproachLinear declaration are corrected. RTTI supports the class name, not the English callback/factory spellings. Raw live fields/state records, component dExtSimpleModel_c/SharedFilePtr interfaces, Particle bridges and manual lifecycle remain explicit reconstruction work (TRAMP2-05/06); no compiler barrier is claimed without a local comparison. Existing scratch-attempt records below are historical, not current acceptance evidence.",
     "Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
-    "tubuild create warning: RAW: src/func_ov006_021227c8.cpp (func_ov006_021227c8) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning: RAW: src/func_ov006_021228bc.cpp (func_ov006_021228bc) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning: CONFLICT: extern declaration 'func_ov006_02122814' differs between the legacy file that used to hold func_ov006_02122814 and the one that held func_ov006_02122a4c; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'data_ov006_02142f7c' differs between the legacy file that used to hold func_ov006_02122a4c and the one that held func_ov006_02122b24; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'data_ov006_02142f7c' differs between the legacy file that used to hold func_ov006_02122a4c and the one that held func_ov006_02122b88; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'data_ov006_02142f7c' differs between the legacy file that used to hold func_ov006_02122a4c and the one that held func_ov006_02122c04; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'data_ov006_02142f80' differs between the legacy file that used to hold func_ov006_02122a1c and the one that held func_ov006_02122c68; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration '_ZN2G213GetBG2CharPtrEv' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c9Virtual88Eiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_02054efc' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c9Virtual88Eiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_02054ea8' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c9Virtual88Eiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_02054d88' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c9Virtual88Eiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_02054d88' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c9Virtual88Eiiii and the one that held _ZN18dScMgTrampoline2_c11OnAttacked2Ev; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'MultiStore16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held _ZN18dScMgTrampoline2_c11OnAttacked2Ev; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_021237c8; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'MultiStore16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_02123b24; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration '_Z14ApproachLinearRiii' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123bf4; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov006_020cedf0' differs between the legacy file that used to hold func_ov006_02123bf4 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review. Reconciled in favour of the alternate, void(void): the callee at 0x020cedf0 never reads r0 on entry -- it clears r4, loads a count and an array base from its own literal pool and sweeps them at stride 0x1d0, the same parameterless shape as its neighbour func_ov006_020cac30. The kept spelling 'Player *func_ov006_020cedf0(void *c)' byte-matched at 0x02123bf4 only incidentally, because the incoming 'c' is still live in r0 across the 'mov r4, r0' that precedes the bl. Both call sites now use the void(void) contract and the false 'Player' shadow struct is gone.",
-    "tubuild create warning: CONFLICT: extern declaration '_Z14ApproachLinearRiii' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_0203cc28' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_ov006_020cefa4' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'MultiStore16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_02012718' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11OnAttacked2Ev and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_02012468' differs between the legacy file that used to hold func_ov006_02123938 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'func_ov004_020ae5c4' differs between the legacy file that used to hold func_ov006_02123938 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'data_ov006_0212e048' differs between the legacy file that used to hold func_ov006_02124088 and the one that held func_ov006_02124228; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c6RenderEv and the one that held _ZN18dScMgTrampoline2_c13OnTurnIntoEggEi; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c6RenderEv and the one that held _ZN18dScMgTrampoline2_c13OnYoshiTryEatEi; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'MultiStore16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held _ZN18dScMgTrampoline2_c13OnYoshiTryEatEi; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration '_ZN4cstd4fdivEii' differs between the legacy file that used to hold func_ov006_02124088 and the one that held _ZN18dScMgTrampoline2_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c6RenderEv and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration '_ZN2G213GetBG2CharPtrEv' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c9Virtual88Eiiii and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration 'MultiStore16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: extern declaration '_ZN2GX10LoadBGPlttEPKvjj' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
-    "tubuild create warning: CONFLICT: local declaration ('struct', 'Model') differs between the legacy file that used to hold func_ov006_02122a1c and the one that held func_ov006_02122c68; kept the first, the other is commented out for review",
-    "Data-boundary reconstruction: all 0x148 bytes of 0x0213fbc4..0x0213fd0c are tiled by compiler-emitted objects from this TU; all 56 relocated words are licensed by exact raw symbol, addend, configured module set, and destination before byte comparison."
+    "tubuild create warning: RAW: src/func_ov006_021227c8.cpp (Trmp2_DestructJumperModels) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning: RAW: src/func_ov006_021228bc.cpp (Trmp2Spinner_Init) did not split (the definition is inside the extern \"C\" block opened on line 2, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Trmp2Spinner_UpdateMatrix' differs between the legacy file that used to hold Trmp2Spinner_UpdateMatrix and the one that held Trmp2Spinner_UpdateMatricesAll; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sTrmp2Spinners' differs between the legacy file that used to hold Trmp2Spinner_UpdateMatricesAll and the one that held Trmp2Spinner_HideAll; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sTrmp2Spinners' differs between the legacy file that used to hold Trmp2Spinner_UpdateMatricesAll and the one that held Trmp2Spinner_InitAll; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sTrmp2Spinners' differs between the legacy file that used to hold Trmp2Spinner_UpdateMatricesAll and the one that held Trmp2Spinner_LoadAll; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sTrmp2StarModelFile' differs between the legacy file that used to hold Trmp2Spinner_SetModel and the one that held Trmp2Spinner_Destruct; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'G2_GetBG2CharPtr' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11PaintSquareEiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/gx/g2.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'G2_GetBG0CharPtr' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11PaintSquareEiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/gx/g2.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'G2_GetBG1CharPtr' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11PaintSquareEiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/gx/g2.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'G2_GetBG3CharPtr' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11PaintSquareEiiii and the one that held func_ov006_02122e20; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/gx/g2.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'G2_GetBG3CharPtr' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11PaintSquareEiiii and the one that held _ZN18dScMgTrampoline2_c16OnGraphCallback0Ev; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/gx/g2.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MIi_CpuClear16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held _ZN18dScMgTrampoline2_c16OnGraphCallback0Ev; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold func_ov006_02123428 and the one that held Trmp2_PickFaceA; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MIi_CpuClear16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_02123b24; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z14ApproachLinearRiii' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123bf4; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'TrmpItem_UpdateAll' differs between the legacy file that used to hold func_ov006_02123bf4 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review. Reconciled in favour of the alternate, void(void): the callee at 0x020cedf0 never reads r0 on entry -- it clears r4, loads a count and an array base from its own literal pool and sweeps them at stride 0x1d0, the same parameterless shape as its neighbour Trmp2Mario_UpdateAll. The kept spelling 'daPly_c *TrmpItem_UpdateAll(void *c)' byte-matched at 0x02123bf4 only incidentally, because the incoming 'c' is still live in r0 across the 'mov r4, r0' that precedes the bl. Both call sites now use the void(void) contract and the false 'daPly_c' shadow struct is gone.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z14ApproachLinearRiii' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0203cc28' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'TrmpItem_Spawn' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MIi_CpuClear16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012718' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c16OnGraphCallback0Ev and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012468' differs between the legacy file that used to hold func_ov006_02123938 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Mg_DrawLine' differs between the legacy file that used to hold func_ov006_02123938 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sTrmpStartTouchY' differs between the legacy file that used to hold func_ov006_02124088 and the one that held func_ov006_02124228; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c6RenderEv and the one that held _ZN18dScMgTrampoline2_c11CanEndStateEi; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c6RenderEv and the one that held _ZN18dScMgTrampoline2_c10StartRoundEi; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MIi_CpuClear16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held _ZN18dScMgTrampoline2_c10StartRoundEi; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'FX_Div' differs between the legacy file that used to hold func_ov006_02124088 and the one that held _ZN18dScMgTrampoline2_c13InitResourcesEv; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/fx/fx_cp.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'GetGameLanguage' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c6RenderEv and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'G2_GetBG2CharPtr' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c11PaintSquareEiiii and the one that held func_ov006_021245a8; kept the first, the other is commented out for review. Reconciled: every legacy spelling now takes the declaration in include/nitro/gx/g2.h, so no local extern is left to disagree.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MIi_CpuClear16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN2GX10LoadBGPlttEPKvjj' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_021245a8; kept the first, the other is commented out for review",
+    "tubuild create warning: CONFLICT: local declaration ('struct', 'dExtSimpleModel_c') differs between the legacy file that used to hold Trmp2Spinner_SetModel and the one that held Trmp2Spinner_Destruct; kept the first, the other is commented out for review",
+    "Data-boundary reconstruction: all 0x148 bytes of 0x0213fbc4..0x0213fd0c are tiled by compiler-emitted objects from this TU; all 56 relocated words are licensed by exact raw symbol, addend, configured module set, and destination before byte comparison.",
+    "data-trampoline2-wave-tables1017 adds complete700-byte rodata ownership [0212f0f0,0212f3ac):28 native objects670bytes and30 linker-alignment bytes, including six typed scripted waves, observed short-array counts2/3/5, four spinnercolors,16colorbrushpalette and11randompositions. Names/types express consumer evidence; original array lengths/grouping/identifier spelling and historicalTU are not claimed. No source alignment attributes or paddingobjects. Existing raw state/lifecycle findings remain partial.",
+    "2026-10-25: include/Vector2.h gains Vector2(Fix12i, Fix12i), the inline constructor unit020b2c84's two function-local Vector2 statics need. Its body consumes eight compiler numbers ahead of this TU's first @NNN, so every defined_symbol_renames[].from moved by exactly +8 (base and head objects compared: same @ symbols, each +8, same relocation sites). tubuild verify: TEXT-VERIFIED."
   ],
   "partial_isolation": {
     "round": "tools/tubuild.py partial -- one compile of the consolidated source, objisolate.derive per licensed function, compared against rombuild.compile_one + objisolate.isolate of each legacy source",
@@ -1426,20 +1734,21 @@
       "requested": [],
       "deadstripped": [],
       "droppedSections": [
-        32,
-        33
+        53,
+        54
       ],
       "data": [
         "_ZTI14dScMgD3DBase_c"
       ],
       "dataExternalized": [
         "_ZTI14dScMgD3DBase_c"
-      ]
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 9 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 10 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
     },
@@ -1453,7 +1762,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -1493,14 +1802,21 @@
         },
         {
           "section": ".bss",
-          "start": "0x02142f80",
+          "start": "0x02142f60",
           "end": "0x02142f94",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.after_sound",
+          "start": "0x0212f0f0",
+          "end": "0x0212f3ac",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 61
+          "LICENSED": 89
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1512,208 +1828,130 @@
             "section": ".data",
             "original": [
               5,
-              6,
-              8,
-              10,
-              13,
-              17,
-              19,
-              29,
-              31,
-              37,
-              39,
-              41,
-              42,
-              44,
-              45
+              20,
+              22,
+              24,
+              26,
+              28,
+              32,
+              45,
+              48,
+              56,
+              58,
+              60,
+              61,
+              63,
+              74
             ],
             "desired": [
               5,
-              6,
-              10,
-              19,
-              13,
-              17,
-              8,
-              31,
-              29,
-              37,
-              39,
-              41,
-              42,
-              44,
-              45
-            ],
-            "anchors": {
-              "5": [
-                {
-                  "symbol": "data_ov006_0213fbc4",
-                  "address": 34864068,
-                  "sectionBase": 34864068
-                }
-              ],
-              "6": [
-                {
-                  "symbol": "g_profile_MG_TRAMPOLINE2",
-                  "address": 34864072,
-                  "sectionBase": 34864072
-                }
-              ],
-              "8": [
-                {
-                  "symbol": "data_ov006_0213fbf0",
-                  "address": 34864112,
-                  "sectionBase": 34864112
-                }
-              ],
-              "10": [
-                {
-                  "symbol": "data_ov006_0213fbd0",
-                  "address": 34864080,
-                  "sectionBase": 34864080
-                }
-              ],
-              "13": [
-                {
-                  "symbol": "data_ov006_0213fbe0",
-                  "address": 34864096,
-                  "sectionBase": 34864096
-                }
-              ],
-              "17": [
-                {
-                  "symbol": "data_ov006_0213fbe8",
-                  "address": 34864104,
-                  "sectionBase": 34864104
-                }
-              ],
-              "19": [
-                {
-                  "symbol": "data_ov006_0213fbd8",
-                  "address": 34864088,
-                  "sectionBase": 34864088
-                }
-              ],
-              "29": [
-                {
-                  "symbol": "_ZTI18dScMgTrampoline2_c",
-                  "address": 34864132,
-                  "sectionBase": 34864132
-                }
-              ],
-              "31": [
-                {
-                  "symbol": "data_ov006_0213fbf8",
-                  "address": 34864120,
-                  "sectionBase": 34864120
-                }
-              ],
-              "37": [
-                {
-                  "symbol": "data_ov006_0213fc10",
-                  "address": 34864144,
-                  "sectionBase": 34864144
-                }
-              ],
-              "39": [
-                {
-                  "symbol": "data_ov006_0213fc20",
-                  "address": 34864160,
-                  "sectionBase": 34864160
-                }
-              ],
-              "41": [
-                {
-                  "symbol": "data_ov006_0213fc34",
-                  "address": 34864180,
-                  "sectionBase": 34864180
-                }
-              ],
-              "42": [
-                {
-                  "symbol": "data_ov006_0213fc48",
-                  "address": 34864200,
-                  "sectionBase": 34864200
-                }
-              ],
-              "44": [
-                {
-                  "symbol": "_ZTS18dScMgTrampoline2_c",
-                  "address": 34864220,
-                  "sectionBase": 34864220
-                }
-              ],
-              "45": [
-                {
-                  "symbol": "_ZTV18dScMgTrampoline2_c",
-                  "address": 34864244,
-                  "sectionBase": 34864244
-                }
-              ]
-            }
+              32,
+              20,
+              26,
+              24,
+              28,
+              22,
+              45,
+              48,
+              56,
+              58,
+              60,
+              61,
+              63,
+              74
+            ]
           },
           {
             "section": ".init",
             "original": [
-              130
+              172
             ],
             "desired": [
-              130
-            ],
-            "anchors": {
-              "130": [
-                {
-                  "symbol": "__sinit_d_s_mg_trampoline2.cpp",
-                  "address": 34812460,
-                  "sectionBase": 34812460
-                }
-              ]
-            }
+              172
+            ]
           },
           {
             "section": ".ctor",
             "original": [
-              128
+              170
             ],
             "desired": [
-              128
-            ],
-            "anchors": {
-              "128": [
-                {
-                  "symbol": ".p__sinit_d_s_mg_trampoline2.cpp",
-                  "address": 34813404,
-                  "sectionBase": 34813404
-                }
-              ]
-            }
+              170
+            ]
           },
           {
             "section": ".bss",
             "original": [
-              12,
-              24
+              31,
+              50
             ],
             "desired": [
+              31,
+              50
+            ]
+          },
+          {
+            "section": ".rodata.after_sound",
+            "original": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
               12,
-              24
+              13,
+              14,
+              15,
+              16,
+              17,
+              30,
+              36,
+              37,
+              38,
+              39,
+              40,
+              42,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              73
             ],
-            "anchors": {
-              "12": [
-                {
-                  "symbol": "data_ov006_02142f80",
-                  "address": 34877312,
-                  "sectionBase": 34877312
-                }
-              ],
-              "24": [
-                {
-                  "symbol": "@1086",
-                  "address": 34877320,
-                  "sectionBase": 34877320
-                }
-              ]
-            }
+            "desired": [
+              6,
+              8,
+              7,
+              11,
+              12,
+              9,
+              17,
+              16,
+              13,
+              15,
+              14,
+              10,
+              30,
+              36,
+              37,
+              42,
+              40,
+              39,
+              38,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              73
+            ]
           }
         ],
         "objisolate": {
@@ -1722,88 +1960,161 @@
               "section": ".data",
               "original": [
                 5,
-                6,
-                8,
-                10,
-                13,
-                17,
-                19,
-                29,
-                31,
-                37,
-                39,
-                41,
-                42,
-                44,
-                45
+                20,
+                22,
+                24,
+                26,
+                28,
+                32,
+                45,
+                48,
+                56,
+                58,
+                60,
+                61,
+                63,
+                74
               ],
               "desired": [
                 5,
-                6,
-                10,
-                19,
-                13,
-                17,
-                8,
-                31,
-                29,
-                37,
-                39,
-                41,
-                42,
-                44,
-                45
+                32,
+                20,
+                26,
+                24,
+                28,
+                22,
+                45,
+                48,
+                56,
+                58,
+                60,
+                61,
+                63,
+                74
               ],
               "slots": [
                 5,
+                20,
+                22,
+                24,
+                26,
+                28,
+                32,
+                45,
+                48,
+                56,
+                58,
+                60,
+                61,
+                63,
+                74
+              ]
+            },
+            {
+              "section": ".rodata.after_sound",
+              "original": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                30,
+                36,
+                37,
+                38,
+                39,
+                40,
+                42,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                73
+              ],
+              "desired": [
                 6,
                 8,
-                10,
-                13,
+                7,
+                11,
+                12,
+                9,
                 17,
-                19,
-                29,
-                31,
+                16,
+                13,
+                15,
+                14,
+                10,
+                30,
+                36,
                 37,
-                39,
-                41,
                 42,
-                44,
-                45
+                40,
+                39,
+                38,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                73
+              ],
+              "slots": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                30,
+                36,
+                37,
+                38,
+                39,
+                40,
+                42,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                73
               ]
             }
           ],
-          "symbolIndices": 15,
+          "symbolIndices": 43,
           "sectionLinks": 0,
-          "sectionInfos": 10,
+          "sectionInfos": 11,
           "error": null
         },
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -1891,7 +2202,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "func_ov006_021227c8",
+            "symbol": "_ZN8TrmpItemD1Ev",
             "identical": true,
             "relocCount": 6,
             "differences": [],
@@ -1899,7 +2210,7 @@
           },
           {
             "ordinal": 3,
-            "symbol": "func_ov006_02122814",
+            "symbol": "_Z25Trmp2Spinner_UpdateMatrixPc",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1907,7 +2218,7 @@
           },
           {
             "ordinal": 4,
-            "symbol": "func_ov006_0212287c",
+            "symbol": "_Z19Trmp2Spinner_UpdatePc",
             "identical": true,
             "relocCount": 2,
             "differences": [],
@@ -1915,7 +2226,7 @@
           },
           {
             "ordinal": 5,
-            "symbol": "func_ov006_021228bc",
+            "symbol": "_Z17Trmp2Spinner_InitPvi",
             "identical": true,
             "relocCount": 10,
             "differences": [],
@@ -1923,7 +2234,7 @@
           },
           {
             "ordinal": 6,
-            "symbol": "func_ov006_02122a1c",
+            "symbol": "_Z21Trmp2Spinner_SetModelPv",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1931,7 +2242,7 @@
           },
           {
             "ordinal": 7,
-            "symbol": "func_ov006_02122a4c",
+            "symbol": "_Z30Trmp2Spinner_UpdateMatricesAllv",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1939,7 +2250,7 @@
           },
           {
             "ordinal": 8,
-            "symbol": "func_ov006_02122ab8",
+            "symbol": "_Z22Trmp2Spinner_UpdateAllv",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1947,7 +2258,7 @@
           },
           {
             "ordinal": 9,
-            "symbol": "func_ov006_02122b24",
+            "symbol": "_Z20Trmp2Spinner_HideAllv",
             "identical": true,
             "relocCount": 2,
             "differences": [],
@@ -1955,7 +2266,7 @@
           },
           {
             "ordinal": 10,
-            "symbol": "func_ov006_02122b88",
+            "symbol": "_Z20Trmp2Spinner_InitAlli",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1963,7 +2274,7 @@
           },
           {
             "ordinal": 11,
-            "symbol": "func_ov006_02122c04",
+            "symbol": "_Z20Trmp2Spinner_LoadAllii",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1971,7 +2282,7 @@
           },
           {
             "ordinal": 12,
-            "symbol": "func_ov006_02122c68",
+            "symbol": "_ZN12Trmp2SpinnerD1Ev",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1979,7 +2290,7 @@
           },
           {
             "ordinal": 13,
-            "symbol": "func_ov006_02122c90",
+            "symbol": "_ZN12Trmp2SpinnerC1Ev",
             "identical": true,
             "relocCount": 1,
             "differences": [],
@@ -1987,7 +2298,7 @@
           },
           {
             "ordinal": 14,
-            "symbol": "_ZN18dScMgTrampoline2_c9Virtual88Eiiii",
+            "symbol": "_ZN18dScMgTrampoline2_c11PaintSquareEiiii",
             "identical": true,
             "relocCount": 7,
             "differences": [],
@@ -2003,7 +2314,7 @@
           },
           {
             "ordinal": 16,
-            "symbol": "_ZN18dScMgTrampoline2_c11OnAttacked2Ev",
+            "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback0Ev",
             "identical": true,
             "relocCount": 9,
             "differences": [],
@@ -2011,7 +2322,7 @@
           },
           {
             "ordinal": 17,
-            "symbol": "_ZN18dScMgTrampoline2_c8OnPushedEv",
+            "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback3Ev",
             "identical": true,
             "relocCount": 1,
             "differences": [],
@@ -2019,7 +2330,7 @@
           },
           {
             "ordinal": 18,
-            "symbol": "_ZN18dScMgTrampoline2_c8OnKickedEv",
+            "symbol": "_ZN18dScMgTrampoline2_c16OnGraphCallback2Ev",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -2059,7 +2370,7 @@
           },
           {
             "ordinal": 23,
-            "symbol": "func_ov006_0212373c",
+            "symbol": "_Z15Trmp2_PickFaceBi",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -2067,7 +2378,7 @@
           },
           {
             "ordinal": 24,
-            "symbol": "func_ov006_021237c8",
+            "symbol": "_Z15Trmp2_PickFaceAi",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -2075,7 +2386,7 @@
           },
           {
             "ordinal": 25,
-            "symbol": "func_ov006_0212382c",
+            "symbol": "_Z19Trmp2_OccupancyBitsii",
             "identical": true,
             "relocCount": 0,
             "differences": [],
@@ -2083,7 +2394,7 @@
           },
           {
             "ordinal": 26,
-            "symbol": "func_ov006_021238d0",
+            "symbol": "_Z19Trmp2_ColumnForKindi",
             "identical": true,
             "relocCount": 0,
             "differences": [],
@@ -2163,7 +2474,7 @@
           },
           {
             "ordinal": 36,
-            "symbol": "_ZN18dScMgTrampoline2_c13OnTurnIntoEggEi",
+            "symbol": "_ZN18dScMgTrampoline2_c11CanEndStateEi",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -2171,7 +2482,7 @@
           },
           {
             "ordinal": 37,
-            "symbol": "_ZN18dScMgTrampoline2_c13OnYoshiTryEatEi",
+            "symbol": "_ZN18dScMgTrampoline2_c10StartRoundEi",
             "identical": true,
             "relocCount": 16,
             "differences": [],
@@ -2195,23 +2506,23 @@
           },
           {
             "ordinal": 40,
-            "symbol": "dScMgTrampoline2_c_classInit",
+            "symbol": "_Z28dScMgTrampoline2_c_classInitv",
             "identical": false,
             "relocCount": 23,
             "differences": [
-              "defined symbol func_ov006_021248a8: production ('STB_GLOBAL', 'STT_FUNC', 0, 96, '.text', 96) vs derived None",
+              "defined symbol TrmpItem_Construct: production ('STB_GLOBAL', 'STT_FUNC', 0, 96, '.text', 96) vs derived None",
               "live: production [('.text', 96, 4, 6), ('.text', 396, 4, 6)] vs derived [('.text', 396, 4, 6)]",
-              "undefReferenced: production ['_ZN11dScMgBase_cC2Ev', '_ZN6Player29TryExitCharacterDoorWithIntroEv', '_ZN7fBase_cnwEj', '_ZN8Particle10SysTrackerC1Ev', '_ZTV14dScMgD3DBase_c', '_ZTV18dScMgTrampoline2_c', 'func_020733a8', 'func_ov006_020ca604', 'func_ov006_020d1008', 'func_ov006_020d100c', 'func_ov006_020eed64', 'func_ov006_020efc08', 'func_ov006_02120938', 'func_ov006_021225a8', 'func_ov006_021227c8', 'func_ov006_02122c68', 'func_ov006_02122c90'] vs derived ['_ZN11dScMgBase_cC2Ev', '_ZN6Player29TryExitCharacterDoorWithIntroEv', '_ZN7fBase_cnwEj', '_ZN8Particle10SysTrackerC1Ev', '_ZTV14dScMgD3DBase_c', '_ZTV18dScMgTrampoline2_c', 'func_020733a8', 'func_ov006_020ca604', 'func_ov006_020d1008', 'func_ov006_020d100c', 'func_ov006_020eed64', 'func_ov006_020efc08', 'func_ov006_02120938', 'func_ov006_021225a8', 'func_ov006_021227c8', 'func_ov006_02122c68', 'func_ov006_02122c90', 'func_ov006_021248a8']"
+              "undefReferenced: production ['_ZN11dScMgBase_cC2Ev', 'Trmp2Mario_Construct', '_ZN7fBase_cnwEj', '_ZN5dPa_cC1Ev', '_ZTV14dScMgD3DBase_c', '_ZTV18dScMgTrampoline2_c', 'func_020733a8', 'Trmp2Mario_Destruct', 'TrmpLine_Destroy', 'TrmpLine_Reset', 'Jump2Popup_ElemDtor', 'Jump2Popup_ElemCtor', 'Trmp_Nothing', 'Trmp_Nothing2', 'Trmp2_DestructJumperModels', 'Trmp2Spinner_Destruct', 'Trmp2Spinner_Construct'] vs derived ['_ZN11dScMgBase_cC2Ev', 'Trmp2Mario_Construct', '_ZN7fBase_cnwEj', '_ZN5dPa_cC1Ev', '_ZTV14dScMgD3DBase_c', '_ZTV18dScMgTrampoline2_c', 'func_020733a8', 'Trmp2Mario_Destruct', 'TrmpLine_Destroy', 'TrmpLine_Reset', 'Jump2Popup_ElemDtor', 'Jump2Popup_ElemCtor', 'Trmp_Nothing', 'Trmp_Nothing2', 'Trmp2_DestructJumperModels', 'Trmp2Spinner_Destruct', 'Trmp2Spinner_Construct', 'TrmpItem_Construct']"
             ],
             "symbolBindingRewrites": null
           },
           {
             "ordinal": 41,
-            "symbol": "func_ov006_021248a8",
+            "symbol": "_ZN8TrmpItemC1Ev",
             "identical": false,
             "relocCount": null,
             "differences": [
-              "func_ov006_021248a8 is not a defined function in the production object"
+              "TrmpItem_Construct is not a defined function in the production object"
             ],
             "symbolBindingRewrites": null
           }
@@ -2303,9 +2614,204 @@
   },
   "defined_symbol_renames": [
     {
-      "from": "@1100",
+      "from": "@1269",
       "to": "@1086",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @1100 now; licensed under the existing pin @1086"
+      "evidence": "data-trampoline2-wave-tables1017: named local wave-record type shifts compiler-local destructor registration node from@1111 to@1110. Both are unique12-byte local NOBITS objects; identical64-byte initializer references the node at the same relocation offset/type/addend. Its configured canonicalidentity remains@1086. Complete71-definition proof permits only this exactsite-derived bijection and the random-position semanticrename. Re-keyed -1 (from @1156) when this TU's extern Mg_DrawLine was removed and dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @1148) when the unread TU-local vtable-slot scaffold struct C was deleted.; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed -2 (from @1215) when the unread pointer parameters of Trmp2Mario_EnterAll and Trmp2Mario_PlaceAtStart were dropped from this TU's externs. Re-keyed -1 (from @1213) when Trmp2Spinner_Init took its hit count as an int parameter instead of re-reading a void * into a local (decl agreement with Trmp2Spinner_InitAll's caller); paired by symtab index 92, every non-strtab section byte-identical. Re-keyed from @1212 to @1211 (same symtab index 92, every non-strtab section identical) after include/MgCamera.h typed the minigame camera. Re-keyed from @1211 to @1209 when StateWaitExit copied its PMF state as a struct P2 instead of a b ? a : a ternary. Re-keyed from @1209 to @1215 when the five state assignments became mState = &dScMgTrampoline2_c::X (five new PMF literals ahead of it) and the dead P2/S2/StateValue types were deleted. Re-keyed from @1209 to @1212 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @1209 to @1231 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @1209 to @1177 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1208 to @1211 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @1211 to @1224 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @1224 to @1218 when nitro/mi/memory.h replaced named-parameter local MIi_CpuCopy32/MIi_CpuClear16 declarations (measured from the compiled object, same symtab index). Re-keyed from @1218 to @1213 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @1213 to @1231 when this branch's TrmpLine method conversion was merged over main's CalcLib.h/MtxStack.h declaration cleanup; the merged object emits this index (measured from the compiled object). Re-keyed from @1231 to @1225 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1225 to @1213 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1213 to @1250 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1250 to @1262 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1262 to @1267 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1267 to @1263 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1263 to @1262 when InitBrush dropped its `self = this` alias (measured from the compiled object: the one renumbered symbol, every non-strtab section byte-identical). Re-keyed from @1262 to @1264 Re-keyed when StartRound's stylus-origin reads became Vec2s struct copies (#821). (measured from the compiled object). Re-keyed from @1264 to @1268 Re-keyed when OnGraphCallback0 read mTouchStart.x through the PointX accessor instead of a volatile cast (#821 r79) (measured from the compiled object: same section, value, size and de-numbered name). (measured from the compiled object). Re-keyed to @1270 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1270 to @1274 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1274 to @1272 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @1272 to @1270 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1270 to @1269 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@738",
+      "to": "pmf_dScMgTrampoline2_c_StateIntro",
+      "evidence": "Compiler PMF literal: BeginIntro assigns mState = &dScMgTrampoline2_c::StateIntro, so mwcc emits an 8-byte {code address, 0} @N constant in .data that the copy into mState loads. Paired with the canonical descriptor by the relocation it satisfies (BeginIntro's load of 0x0213fbd8). Re-keyed from @670 to @695 when the NitroSDK GX/G3X renames merged with the PMF-literal state assignments (measured from the compiled object). Re-keyed from @695 to @663 when the class-scope operator delete forwarders gave way to the global operator delete, merged over the NitroSDK renames (measured from the compiled object). Re-keyed from @663 to @666 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @666 to @679 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @679 to @673 when nitro/mi/memory.h replaced named-parameter local MIi_CpuCopy32/MIi_CpuClear16 declarations (measured from the compiled object, same symtab index). Re-keyed from @673 to @669 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @669 to @687 when this branch's TrmpLine method conversion was merged over main's CalcLib.h/MtxStack.h declaration cleanup; the merged object emits this index (measured from the compiled object). Re-keyed from @687 to @681 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @681 to @718 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @718 to @730 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @730 to @735 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @735 to @737 Re-keyed when StartRound's stylus-origin reads became Vec2s struct copies (#821). (measured from the compiled object). Re-keyed to @739 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @739 to @743 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @743 to @739 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @739 to @738 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@759",
+      "to": "pmf_dScMgTrampoline2_c_StatePlay",
+      "evidence": "Compiler PMF literal: BeginPlay assigns mState = &dScMgTrampoline2_c::StatePlay, so mwcc emits an 8-byte {code address, 0} @N constant in .data that the copy into mState loads. Paired with the canonical descriptor by the relocation it satisfies (BeginPlay's load of 0x0213fbe8). Re-keyed from @691 to @716 when the NitroSDK GX/G3X renames merged with the PMF-literal state assignments (measured from the compiled object). Re-keyed from @716 to @684 when the class-scope operator delete forwarders gave way to the global operator delete, merged over the NitroSDK renames (measured from the compiled object). Re-keyed from @684 to @687 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @687 to @700 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @700 to @694 when nitro/mi/memory.h replaced named-parameter local MIi_CpuCopy32/MIi_CpuClear16 declarations (measured from the compiled object, same symtab index). Re-keyed from @694 to @690 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @690 to @708 when this branch's TrmpLine method conversion was merged over main's CalcLib.h/MtxStack.h declaration cleanup; the merged object emits this index (measured from the compiled object). Re-keyed from @708 to @702 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @702 to @739 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @739 to @751 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @751 to @756 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @756 to @758 Re-keyed when StartRound's stylus-origin reads became Vec2s struct copies (#821). (measured from the compiled object). Re-keyed to @760 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @760 to @764 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @764 to @760 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @760 to @759 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@821",
+      "to": "pmf_dScMgTrampoline2_c_StateResults",
+      "evidence": "Compiler PMF literal: BeginResults assigns mState = &dScMgTrampoline2_c::StateResults, so mwcc emits an 8-byte {code address, 0} @N constant in .data that the copy into mState loads. Paired with the canonical descriptor by the relocation it satisfies (BeginResults's load of 0x0213fbf0). Re-keyed from @755 to @780 when the NitroSDK GX/G3X renames merged with the PMF-literal state assignments (measured from the compiled object). Re-keyed from @780 to @748 when the class-scope operator delete forwarders gave way to the global operator delete, merged over the NitroSDK renames (measured from the compiled object). Re-keyed from @748 to @751 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @751 to @764 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @764 to @758 when nitro/mi/memory.h replaced named-parameter local MIi_CpuCopy32/MIi_CpuClear16 declarations (measured from the compiled object, same symtab index). Re-keyed from @758 to @754 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @754 to @772 when this branch's TrmpLine method conversion was merged over main's CalcLib.h/MtxStack.h declaration cleanup; the merged object emits this index (measured from the compiled object). Re-keyed from @772 to @766 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @766 to @764 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @764 to @801 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @801 to @813 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @813 to @818 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @818 to @820 Re-keyed when StartRound's stylus-origin reads became Vec2s struct copies (#821). (measured from the compiled object). Re-keyed to @822 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @822 to @826 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @826 to @822 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @822 to @821 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@831",
+      "to": "pmf_dScMgTrampoline2_c_StateWaitExit",
+      "evidence": "Compiler PMF literal: StateResults assigns mState = &dScMgTrampoline2_c::StateWaitExit, so mwcc emits an 8-byte {code address, 0} @N constant in .data that the copy into mState loads. Paired with the canonical descriptor by the relocation it satisfies (StateResults's load of 0x0213fbe0). Re-keyed from @765 to @790 when the NitroSDK GX/G3X renames merged with the PMF-literal state assignments (measured from the compiled object). Re-keyed from @790 to @758 when the class-scope operator delete forwarders gave way to the global operator delete, merged over the NitroSDK renames (measured from the compiled object). Re-keyed from @758 to @761 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @761 to @774 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @774 to @768 when nitro/mi/memory.h replaced named-parameter local MIi_CpuCopy32/MIi_CpuClear16 declarations (measured from the compiled object, same symtab index). Re-keyed from @768 to @764 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @764 to @782 when this branch's TrmpLine method conversion was merged over main's CalcLib.h/MtxStack.h declaration cleanup; the merged object emits this index (measured from the compiled object). Re-keyed from @782 to @776 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @776 to @774 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @774 to @811 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @811 to @823 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @823 to @828 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @828 to @830 Re-keyed when StartRound's stylus-origin reads became Vec2s struct copies (#821). (measured from the compiled object). Re-keyed to @832 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @832 to @836 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @836 to @832 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @832 to @831 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@848",
+      "to": "pmf_dScMgTrampoline2_c_StateDone",
+      "evidence": "Compiler PMF literal: StateWaitExit assigns mState = &dScMgTrampoline2_c::StateDone, so mwcc emits an 8-byte {code address, 0} @N constant in .data that the copy into mState loads. Paired with the canonical descriptor by the relocation it satisfies (StateWaitExit's load of 0x0213fbd0). Re-keyed from @782 to @807 when the NitroSDK GX/G3X renames merged with the PMF-literal state assignments (measured from the compiled object). Re-keyed from @807 to @775 when the class-scope operator delete forwarders gave way to the global operator delete, merged over the NitroSDK renames (measured from the compiled object). Re-keyed from @775 to @778 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @778 to @791 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @791 to @785 when nitro/mi/memory.h replaced named-parameter local MIi_CpuCopy32/MIi_CpuClear16 declarations (measured from the compiled object, same symtab index). Re-keyed from @785 to @781 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @781 to @799 when this branch's TrmpLine method conversion was merged over main's CalcLib.h/MtxStack.h declaration cleanup; the merged object emits this index (measured from the compiled object). Re-keyed from @799 to @793 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @793 to @791 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @791 to @828 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @828 to @840 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @840 to @845 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @845 to @847 Re-keyed when StartRound's stylus-origin reads became Vec2s struct copies (#821). (measured from the compiled object). Re-keyed to @849 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @849 to @853 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @853 to @849 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @849 to @848 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "sTrmp2Wave3MotionTypes",
+      "address": "0x0212f0f0",
+      "size": "0x4",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave3Angles",
+      "address": "0x0212f0f4",
+      "size": "0x4",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave3ItemTypes",
+      "address": "0x0212f0f8",
+      "size": "0x4",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4Angles",
+      "address": "0x0212f0fc",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4MotionTypes",
+      "address": "0x0212f104",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0Angles",
+      "address": "0x0212f10c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0ItemTypes",
+      "address": "0x0212f114",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1ItemTypes",
+      "address": "0x0212f11c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4ItemTypes",
+      "address": "0x0212f124",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0MotionTypes",
+      "address": "0x0212f12c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1MotionTypes",
+      "address": "0x0212f134",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1Angles",
+      "address": "0x0212f13c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2SpinnerColors",
+      "address": "0x0212f144",
+      "size": "0x8",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2Angles",
+      "address": "0x0212f14c",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5Angles",
+      "address": "0x0212f158",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2ItemTypes",
+      "address": "0x0212f164",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5ItemTypes",
+      "address": "0x0212f170",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2MotionTypes",
+      "address": "0x0212f17c",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5MotionTypes",
+      "address": "0x0212f188",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave3Positions",
+      "address": "0x0212f194",
+      "size": "0x18",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2BrushPltt",
+      "address": "0x0212f1ac",
+      "size": "0x20",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0Positions",
+      "address": "0x0212f1cc",
+      "size": "0x24",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1Positions",
+      "address": "0x0212f1f0",
+      "size": "0x24",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4Positions",
+      "address": "0x0212f214",
+      "size": "0x24",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2Positions",
+      "address": "0x0212f238",
+      "size": "0x3c",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5Positions",
+      "address": "0x0212f274",
+      "size": "0x3c",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2SpawnDefs",
+      "address": "0x0212f2b0",
+      "size": "0x78",
+      "evidence": "Six wave indices consumed by StatePlay; count and four pointers match all24 configuredrelocation destinations."
+    },
+    {
+      "symbol": "sTrmp2RandomSpawnPositions",
+      "address": "0x0212f328",
+      "size": "0x84",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
     }
   ]
 }

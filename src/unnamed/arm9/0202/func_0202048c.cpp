@@ -1,74 +1,71 @@
 //cpp
-extern "C" {
-struct Matrix2x2;
-}
-typedef int Fix12i;
+#include "OAM.h"
+#include "OamAnimation.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/gx/gxcommon.h"
+#include "Matrix2x2.h"
 
-extern "C" int _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(int show, void* attr, int a, int b, int c, int d, Fix12i e, Fix12i f, int g, int h);
-extern "C" int _ZN3OAM9RenderSubEP7OamAttriiii(void* attr, int a, int b, int c, int d);
-extern "C" int _ZN3OAM6RenderEbP7OamAttriiiiP9Matrix2x2(int show, void* attr, int a, int b, int c, int d, Matrix2x2* m);
+/* Draw an OamAnimation's current frame at (x, y). OamAnimation.h's names
+ * are kept although this reader contradicts two of them: `tile` holds the
+ * current frame's OamAttr list (func_0202044c copies it from the frame
+ * table), and `affine` gates drawing at all. `screen` picks the engine
+ * (0 main, 1 sub, 2 both, the main copy 0xc0 lower). */
+void func_0202048c(OamAnimation *anim, int x, int y) {
+    if (anim->affine == 0)
+        return;
+    if (anim->tile == 0)
+        return;
 
-extern short data_02082214[];
-
-extern "C" void func_0202048c(char* a0, int a1, int a2)
-{
-    if (*(unsigned char*)(a0 + 0x26) == 0) return;
-    if (*(void**)(a0 + 4) == 0) return;
-
-    int f08 = *(int*)(a0 + 8);
-    if (f08 == 0x1000 && *(int*)(a0 + 0xc) == 0x1000 && *(unsigned short*)(a0 + 0x20) == 0) {
-        int mode = *(int*)(a0 + 0x28);
+    int scaleX = anim->scaleX;
+    if (scaleX == 0x1000 && anim->scaleY == 0x1000 && (u16)anim->rotation == 0) {
+        int mode = anim->screen;
         if (mode == 2) {
-            _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, *(void**)(a0 + 4), a1, a2 + 0xc0,
-                *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23), 0x1000, 0x1000, 0, -1);
-            _ZN3OAM9RenderSubEP7OamAttriiii(*(void**)(a0 + 4), a1, a2,
-                *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23));
+            OAM::Render(0, (OamAttr *)anim->tile, x, y + 192, anim->palette, anim->priority, 0x1000,
+                        0x1000, 0, -1);
+            OAM::RenderSub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
             return;
         }
         if (mode == 1) {
-            _ZN3OAM9RenderSubEP7OamAttriiii(*(void**)(a0 + 4), a1, a2,
-                *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23));
+            OAM::RenderSub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
             return;
         }
-        _ZN3OAM6RenderEbP7OamAttriiii5Fix12IiES3_ii(0, *(void**)(a0 + 4), a1, a2,
-            *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23), 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, 0x1000, 0x1000,
+                    0, -1);
         return;
     }
 
-    int idx = (*(unsigned short*)(a0 + 0x20)) >> 4;
-    int f0c = *(int*)(a0 + 0xc);
-    int i0 = idx * 2;
-    short tb = data_02082214[i0 + 1];
-    short ta = data_02082214[i0];
+    int idx = ((u16)anim->rotation) >> 4;
+    int scaleY = anim->scaleY;
+    short cosVal = FX_CosIdx(idx);
+    short sinVal = FX_SinIdx(idx);
 
-    int m[4];
-    m[0] = (tb * f08 + 0x800) >> 12;
-    m[1] = (ta * f08 + 0x800) >> 12;
-    m[2] = -((ta * f0c + 0x800) >> 12);
-    m[3] = (tb * f0c + 0x800) >> 12;
+    Matrix2x2 m;
+    m.m00 = (cosVal * scaleX + 0x800) >> 12;
+    m.m01 = (sinVal * scaleX + 0x800) >> 12;
+    m.m10 = -((sinVal * scaleY + 0x800) >> 12);
+    m.m11 = (cosVal * scaleY + 0x800) >> 12;
 
-    if (*(int*)*(void**)(a0 + 4) & 0x10000000) {
-        m[0] = -m[0];
-        m[1] = -m[1];
+    /* The first OamAttr's first word is attr0 | attr1 << 16: bits 28 and 29
+       are attr1's horizontal and vertical flip. They are folded into the
+       matrix here, because in an affine sprite those bits pick the matrix. */
+    if (((GXOamAttr *)anim->tile)->attr01 & 0x10000000) {
+        m.m00 = -m.m00;
+        m.m01 = -m.m01;
     }
-    if (*(int*)*(void**)(a0 + 4) & 0x20000000) {
-        m[2] = -m[2];
-        m[3] = -m[3];
+    if (((GXOamAttr *)anim->tile)->attr01 & 0x20000000) {
+        m.m10 = -m.m10;
+        m.m11 = -m.m11;
     }
 
-    int mode = *(int*)(a0 + 0x28);
+    int mode = anim->screen;
     if (mode == 2) {
-        _ZN3OAM6RenderEbP7OamAttriiiiP9Matrix2x2(0, *(void**)(a0 + 4), a1, a2 + 0xc0,
-            *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23), (Matrix2x2*)m);
-        _ZN3OAM6RenderEbP7OamAttriiiiP9Matrix2x2(1, *(void**)(a0 + 4), a1, a2,
-            *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23), (Matrix2x2*)m);
+        OAM::Render(false, (OamAttr *)anim->tile, x, y + 192, anim->palette, anim->priority, &m);
+        OAM::Render(true, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, &m);
         return;
     }
     if (mode == 1) {
-        _ZN3OAM6RenderEbP7OamAttriiiiP9Matrix2x2(1, *(void**)(a0 + 4), a1, a2,
-            *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23), (Matrix2x2*)m);
+        OAM::Render(true, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, &m);
         return;
     }
-    _ZN3OAM6RenderEbP7OamAttriiiiP9Matrix2x2(0, *(void**)(a0 + 4), a1, a2,
-        *(signed char*)(a0 + 0x22), *(signed char*)(a0 + 0x23), (Matrix2x2*)m);
+    OAM::Render(false, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, &m);
 }

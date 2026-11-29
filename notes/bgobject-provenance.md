@@ -16,7 +16,7 @@ and again after each raw-offset collapse.
 ## daObjSwitch_c (`include/daObjSwitch_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x354)
 
 Current evidence: the twenty-four-function production TU
-[`src/actors/daObjSwitch_c.cpp`](../src/actors/daObjSwitch_c.cpp) (which now
+[`src/game/actors/d_a_obj_switch.cpp`](../src/game/actors/d_a_obj_switch.cpp) (which now
 also holds the STAR_SWITCH and HANSWITCH factories) and its genuine
 class header. The names describe observed use; retail RTTI
 supplies the class identity, not the English field names. The original
@@ -62,20 +62,20 @@ recorded in the [integration evidence](experiments/pr2874-integration-0920.json)
 
 Formerly the coined `Crate`. Bodies read: `InitResources`, `Behavior`, `Render`,
 `CleanupResources`, `OnTurnIntoEgg`, `OnYoshiTryEat`, `OnGroundPounded`, `Kill` and
-`Crate_SetState` (then per-function files, now together in
-`src/actors/daObjBlockS_c.cpp`).
+`SetState` (formerly the free `Crate_SetState`; then per-function files, now together in
+`src/game/actors/d_a_obj_block_s.cpp`).
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x4e8/0x4ec/0x4f0 | `mHomePosX/Y/Z` | `InitResources` copies `mPosX/mPosY/mPosZ` into them once; `Behavior` passes `&mHomePosX` as the second `Vector3 *` of `Vec3_HorzDist(&mPosX, …)`. A spawn position kept to measure drift. |
+| 0x4e8 | `mHomePos` | `InitResources` copies `mPosX/mPosY/mPosZ` into it once; `Behavior` passes `&mHomePos` as the second `Vector3 *` of `Vec3_HorzDist(&mPos, …)`. A spawn position kept to measure drift. |
 | 0x500/0x502/0x504 | `mHomeAngleX/Y/Z` | `InitResources` copies `mAngleX/mAngleY/mAngleZ` into them, in the same run as the position triple above. |
-| 0x560 | `mState` | `Crate_SetState(c, i)` writes `i` to 0x560 and immediately dispatches [data_ov098_0213c878](../config/arm9/overlays/ov098/symbols.txt)[i], a table of pointer-to-member functions — so 0x560 is the state index into that table. `Render` short-circuits on `mState == 6`, the value `Kill`, `OnTurnIntoEgg` and the two destruction paths in `Behavior` all park the crate at. |
-| 0x5e4 | `mHoldingPlayer` | already typed `Player *`; `Behavior` calls `Player::DropActor()` on it when the pause bit `0x4000000` of `data_0209b454` is set and the crate's own `mFlags & 0x4000000` is set. Only a carrying player can be made to drop the actor. |
+| 0x560 | `mState` | `SetState(i)` writes `i` to 0x560 and immediately dispatches [data_ov098_0213c878](../config/arm9/overlays/ov098/symbols.txt)[i], a table of pointer-to-member functions — so 0x560 is the state index into that table. `Render` short-circuits on `mState == 6`, the value `Kill`, `OnTurnIntoEgg` and the two destruction paths in `Behavior` all park the crate at. |
+| 0x5e4 | `mHoldingPlayer` | already typed `daPly_c *`; `Behavior` calls `daPly_c::DropActor()` on it when the pause bit `0x4000000` of `data_0209b454` is set and the crate's own `mFlags & 0x4000000` is set. Only a carrying player can be made to drop the actor. |
 | 0x5f4 | `mClsnYOffset` | `Behavior`'s only use: the crate's own position minus this value in Y is what both `dCcAcPos_c` members' `pos` are set to each frame. A vertical offset from the model origin to the collision origin. |
 | 0x5fc | `mParticleHandle1` | `Behavior` passes the field as the first argument of `Particle::System::New(u32, u32, …)` and stores the returned pointer straight back into it — a handle the particle system reads and rewrites. Effect id `0x13a`. |
 | 0x600 | `mParticleHandle2` | same shape, through `Particle::System::NewUnkCallback818`, effect id `0x13b`. |
 | 0x606 | `mBreakTimer` | `Behavior` runs the whole break sequence under `if (0x606 != 0)`: `DecIfAbove0_Byte(&0x606)` once a frame, spawning the two particles while it is still above zero, and on the frame it reaches zero poofing dust and setting state 6. `OnYoshiTryEat` returns 0 (inedible) while it is nonzero and 6 otherwise. A countdown to destruction, not a flag. |
-| 0x607 | `mCoinsPaid` | `OnTurnIntoEgg` pays three coins only when it is not already `1`, then sets it to `1`, on both the `Player::IsCollectingCap` branch (`dActor_c::GivePlayerCoins(…, 3, 0)`) and the egg branch (`Player::RegisterEggCoinCount(player, 3, …)`). A once-only latch. |
+| 0x607 | `mCoinsPaid` | `OnTurnIntoEgg` pays three coins only when it is not already `1`, then sets it to `1`, on both the `daPly_c::IsCollectingCap` branch (`dActor_c::GivePlayerCoins(…, 3, 0)`) and the egg branch (`daPly_c::RegisterEggCoinCount(player, 3, …)`). A once-only latch. |
 
 In the `#else` C twin only, three offsets that are `dActor_c`'s and are already named
 on the C++ side of the very same header were repointed to those names — the same
@@ -104,9 +104,11 @@ Raw-offset collapses, each re-verified byte-exact:
   and the two `(char *)&mPosX` / `(char *)&mHomePosX` double casts.
 * `Render`: `(Sub *)((char *)&mModel)` → `(Sub *)&mModel`.
 
-`Crate_SetState` keeps a local flat shadow (`BlockSStateHost`) on purpose: it calls through a
-pointer-to-member function, and that representation is not the same for a polymorphic
-class as for the flat shadow the ROM's own code is built against.
+`SetState` and `CallStateUpdate` call through `void (daObjBlockS_c::*)()` member pointers.
+An earlier note kept a flat `char pad[0x560]` shadow for them, on the theory that a
+polymorphic class's member-pointer call compiles differently. It does not: under
+2004/b56 both byte-match (0/18 words each) through the real class, as
+`daRedBombhei_c::ChangeState` already did.
 
 ---
 
@@ -114,7 +116,7 @@ class as for the flat shadow the ROM's own code is built against.
 
 Spindel (actor 163 DONGURU): a roller that turns about X and translates along Z.
 All ten bodies now live in one translation unit,
-[src/actors/daDgr_c.cpp](../src/actors/daDgr_c.cpp) — `InitResources`, `Behavior`,
+[src/game/actors/d_a_dgr.cpp](../src/game/actors/d_a_dgr.cpp) — `InitResources`, `Behavior`,
 `Render`, `CleanupResources`, the `D1`/`D0` destructor pair, the three
 `func_ov025_*` helpers, and the factory `daDgr_c_classInit`. They were separate
 one-function files when the offsets below were read, which is why the paragraphs
@@ -142,8 +144,8 @@ trailing bytes and are `unk_` in `include/dBgActor_c.h` too, which this pass doe
 own.
 
 `daDgr_c::InitResources` (then a file of its own, now ordinal 8 of
-[src/actors/daDgr_c.cpp](../src/actors/daDgr_c.cpp)) was an `extern "C"` free function
-over a raw `char *`, with four local one-word shadow structs (`Model`, `ModelBase`, `dBgW_Kc`,
+[src/game/actors/d_a_dgr.cpp](../src/game/actors/d_a_dgr.cpp)) was an `extern "C"` free function
+over a raw `char *`, with four local one-word shadow structs (`dExtSimpleModel_c`, `dExtModel_c`, `dBgW_Kc`,
 `dBgW_KcMbg`) and every field reached by literal offset — `*(int *)(c + 0x320) =
 *(int *)(c + 0x60);`. It is now a real `s32 daDgr_c::InitResources()` over the shared
 header, with `&mModel`, `&mMeshCollider`, `mClsnMat`, `mAngleY`, `mPosY` and the six
@@ -156,12 +158,12 @@ was measured instead.
 
 ## daObjTatefuda_c (`include/daObjTatefuda_c.h`, [ov002](../config/arm9/overlays/ov002/symbols.txt), size 0x5a4)
 
-Bodies read: `src/actors/daObjTatefuda_c.cpp`,
-`src/actors/daObjTatefuda_c.cpp`, `src/actors/daObjTatefuda_c.cpp`,
-`src/actors/daObjTatefuda_c.cpp`, `src/actors/daObjTatefuda_c.cpp`,
-`src/actors/daObjTatefuda_c.cpp`,
-`src/actors/daObjTatefuda_c.cpp`,
-`src/actors/daObjTatefuda_c.cpp`.
+Bodies read: `src/game/actors/d_a_obj_tatefuda.cpp`,
+`src/game/actors/d_a_obj_tatefuda.cpp`, `src/game/actors/d_a_obj_tatefuda.cpp`,
+`src/game/actors/d_a_obj_tatefuda.cpp`, `src/game/actors/d_a_obj_tatefuda.cpp`,
+`src/game/actors/d_a_obj_tatefuda.cpp`,
+`src/game/actors/d_a_obj_tatefuda.cpp`,
+`src/game/actors/d_a_obj_tatefuda.cpp`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -171,12 +173,12 @@ Bodies read: `src/actors/daObjTatefuda_c.cpp`,
 | 0x3bc/0x3be/0x3c0 | `mHomeAngleX/Y/Z` | `InitResources` copies `mAngleX/mAngleY/mAngleZ` in the same run. |
 | 0x584 | `mParticleHandle1` | `Behavior` passes it as the first argument of `Particle::System::New` and stores the result back — a recycled handle. Effect `0x13a`. Was inside `pad_584`. |
 | 0x588 | `mParticleHandle2` | same shape through `Particle::System::NewUnkCallback818`, effect `0x13b`. Was inside `pad_584`. |
-| 0x58c | `mBreakTimer` | `Behavior` runs the whole break sequence under `if (0x58c != 0)`: disable the mesh collider, `DecIfAbove0_Byte` once a frame traillng the two particles, and on the frame it hits zero poof the dust and hand off to the class's reset routine [func_ov002_020bae9c.c](../src/actors/daObjTatefuda_c.cpp). The same shape `daObjBlockS_c` uses at its own 0x606. Was inside `pad_584`. |
+| 0x58c | `mBreakTimer` | `Behavior` runs the whole break sequence under `if (0x58c != 0)`: disable the mesh collider, `DecIfAbove0_Byte` once a frame traillng the two particles, and on the frame it hits zero poof the dust and hand off to the class's reset routine [func_ov002_020bae9c.c](../src/game/actors/d_a_obj_tatefuda.cpp). The same shape `daObjBlockS_c` uses at its own 0x606. Was inside `pad_584`. |
 | 0x58e | `mPoundsLeft` | `InitResources` sets `2`. `OnGroundPounded` either sinks the sign by `(mPoundsLeft * 0x2d) << 12` and zeroes it (a hard pound), or by one `0x2d000` step and decrements it. `Behavior` respawns the sign when it is `0`, setting it back to `2`, and only drops the shadow while it is still `2`. A remaining-steps count, not a state. |
 | 0x58f | `mPoundCooldown` | `OnGroundPounded` sets `0xf` on the soft-pound branch and returns early whenever it is nonzero; `Behavior` runs it down with `DecIfAbove0_Byte` once a frame. The gap between two successive pounds. |
 | 0x590 | `mHidden` | `Render` returns without drawing while it is nonzero; `Behavior` skips the collision-range check while it is nonzero and clears it under the same "player is far away" condition that respawns a pounded-in sign. |
 | 0x591 | `mRespawnDelay` | `OnGroundPounded` sets `0x1e` on both branches; `Behavior` requires `DecIfAbove0_Byte(&mRespawnDelay) == 0` **and** `DistToCPlayer > 0x7d0000` before it will restore the sign or clear `mHidden`. |
-| 0x59c | `mHoldingPlayer` | already typed `Player *`; `Behavior` calls `Player::DropActor()` on it through a pause, and `Behavior`/`Render` both read `player + 0xc8` through it. Same shape as `daObjBlockS_c`'s 0x5e4. |
+| 0x59c | `mHoldingPlayer` | already typed `daPly_c *`; `Behavior` calls `daPly_c::DropActor()` on it through a pause, and `Behavior`/`Render` both read `player + 0xc8` through it. Same shape as `daObjBlockS_c`'s 0x5e4. |
 
 In the `#else` C twin only: `0x09c` → `mVertAccel` and `0x0a0` →
 `mTerminalVelocity` (`InitResources` writes `-0x2000` / `-0x3c000` to them through the
@@ -185,7 +187,7 @@ which is what `include/dBgActor_c.h` calls that offset and what `InitResources` 
 to `dBgW_KcMbg::SetFile`. The marker stays `u8`, the idiom the twin already uses for
 `mdCcAc_c` and `mShadowModel`.
 
-`src/actors/daObjTatefuda_c.cpp` was an `extern "C"` free function over a raw
+`src/game/actors/d_a_obj_tatefuda.cpp` was an `extern "C"` free function over a raw
 `char *c` with 30 literal offsets and a local one-word `Vector3`; it is now a real
 `int daObjTatefuda_c::Behavior()`. That conversion is what turned 0x354, 0x380, 0x584, 0x588
 and 0x58c from padding into evidenced fields. It needed one declaration added to the
@@ -210,8 +212,8 @@ so they stay `unk_`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x3cc | `mStateTable` | `func_ov027_02111d70` writes `&data_ov027_02113ce4[idx]` into it and `func_ov027_02111d38` / `func_ov027_02111cfc` read `*(p)` and `*(p + 1)` as function pointers and call them through `this`. All three are members of [src/actors/daPgDfdr_c.cpp](../src/actors/daPgDfdr_c.cpp) since the ov027 TU promotion. Left a raw `void *` — the callee's exact function-pointer type is not proven. |
-| 0x3d8 | `mTimer` | `func_ov027_02111ca8` sets `0x14`; `func_ov027_02111c48` runs it down through `DecIfAbove0_Byte`. Both are members of [src/actors/daPgDfdr_c.cpp](../src/actors/daPgDfdr_c.cpp) since the ov027 TU promotion. |
+| 0x3cc | `mStateTable` | `func_ov027_02111d70` writes `&data_ov027_02113ce4[idx]` into it and `func_ov027_02111d38` / `func_ov027_02111cfc` read `*(p)` and `*(p + 1)` as function pointers and call them through `this`. All three are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. Left a raw `void *` — the callee's exact function-pointer type is not proven. |
+| 0x3d8 | `mTimer` | `func_ov027_02111ca8` sets `0x14`; `func_ov027_02111c48` runs it down through `DecIfAbove0_Byte`. Both are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. |
 
 Left `unk_`: `0x3d0` (set to 0 or 1, no reader identified), `0x3d4` (an index into
 `data_ov027_02113a1c` keyed by `0x3d9`), `0x3d9` (0..9, reset above 9). In the C twin,
@@ -223,30 +225,30 @@ offsets in `include/dActor_c.h` were repointed to those names: `mCamSpacePosX`,
 `mClipOffsetY`, `mClipRadius`.
 
 `daPgDfdr_c::InitResources` and `daPgDfdr_c::Behavior` — then two separate
-one-function shards, now both members of `src/actors/daPgDfdr_c.cpp` — were
+one-function shards, now both members of `src/game/actors/d_a_pg_dfdr.cpp` — were
 `extern "C"` free functions over a raw
 `char *`; both are real methods now, byte-exact. The header already declared both
 virtual, so `tools/eligible.py` is unchanged by this. The conversion made one thing
 readable that the offsets hid: `Behavior`'s two `Animation::Advance` calls are the
 same call on two different sub-objects — `this + 0x370` is the **Animation base of
-mModelAnim** (0x320 + 0x50, the multiple-inheritance offset `include/ModelAnim.h`
+mModelAnim** (0x320 + 0x50, the multiple-inheritance offset `include/dExtAnmModel_c.h`
 documents) and `this + 0x384` is `mTextureSequence`, whose `Animation` base is at
 offset 0. Both are spelled `static_cast<Animation *>(&member)` now.
-`Render`'s `this + 0x328` was `mModelAnim.data`, `Model`'s own `ModelComponents`.
+`Render`'s `this + 0x328` was `mModelAnim.data`, `dExtSimpleModel_c`'s own `ModelComponents`.
 
 ---
 
-## Eyerok (`include/Eyerok.h`, [ov066](../config/arm9/overlays/ov066/symbols.txt), size 0x874)
+## daIwante_c (`include/daIwante_c.h`, [ov066](../config/arm9/overlays/ov066/symbols.txt), size 0x874)
 
 The largest recovery in this pass: reading `InitResources` and `Behavior` as named
 members turned **every remaining `pad_` run in the class** into an evidenced field,
 and the class now closes on 0x874 by field span instead of only by the factory's
 `operator new` literal.
 
-Bodies read: `src/_ZN6Eyerok13InitResourcesEv.cpp`,
-`src/_ZN6Eyerok16OnAimedAtWithEggEv.cpp`, `src/Eyerok_Spawn.cpp`, and `Behavior`,
+Bodies read: `src/_ZN10daIwante_c13InitResourcesEv.cpp`,
+`src/_ZN10daIwante_c16OnAimedAtWithEggEv.cpp`, `src/Eyerok_Spawn.cpp`, and `Behavior`,
 `Render` and `CleanupResources`, which used to be one file each and are now
-members of the promoted `src/actors/Eyerok.cpp`.
+members of the promoted `src/game/actors/d_a_iwante.cpp`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -291,7 +293,7 @@ re-verified. Two were rejected by the ROM and are documented in place:
 Bodies read: `_ZN16daObjPushblock_c13InitResourcesEv`,
 `_ZN16daObjPushblock_c8BehaviorEv`, `_ZN16daObjPushblock_c6RenderEv`,
 `_ZN16daObjPushblock_c8OnPushedER8dActor_c`, `_ZN16daObjPushblock_c4KillEv`, and
-`_ZN16daObjPushblock_c15OnHitByMegaCharER6Player`.
+`_ZN16daObjPushblock_c15OnHitByMegaCharER7daPly_c`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
@@ -408,7 +410,7 @@ sub; }` shadow is gone in favour of `mModel.Render(0)`, and `InitResources` reac
 ---
 ## daObjHatenaBlock_c (`include/daObjHatenaBlock_c.h`, [ov102](../config/arm9/overlays/ov102/symbols.txt), size 0x3f8)
 
-Bodies read: `src/actors/daObjHatenaBlock_c.cpp`, which now holds the whole
+Bodies read: `src/game/actors/d_a_obj_hatena_block.cpp`, which now holds the whole
 translation unit. `InitResources`, `Behavior`, `Render`, `CleanupResources`,
 `OnGroundPounded`, `OnAttacked1`, `OnKicked`, `OnHitByMegaChar` and
 `OnHitFromUnderneath` were read there as one-function sources before the fold;
@@ -417,7 +419,7 @@ not re-derived from the folded source.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x3ac | `mShadowMat` | `InitResources` copies the 0x30 bytes at `mModel + 0x1c` (`Model`'s own matrix) here, and 0x3ac is exactly where `mShadowModel` ends — the `ShadowModel` / `Matrix4x3` pairing `dActor_c::DropShadowScaleXYZ` takes. `0x3ac + 0x30 = 0x3dc`. It was `u8 unk_3ac` followed by `u8 pad_3ad[0x33]`. |
+| 0x3ac | `mShadowMat` | `InitResources` copies the 0x30 bytes at `mModel + 0x1c` (`dExtSimpleModel_c`'s own matrix) here, and 0x3ac is exactly where `mShadowModel` ends — the `ShadowModel` / `Matrix4x3` pairing `dActor_c::DropShadowScaleXYZ` takes. `0x3ac + 0x30 = 0x3dc`. It was `u8 unk_3ac` followed by `u8 pad_3ad[0x33]`. |
 | 0x3e0 | `mHomePosY` | `InitResources` sets it from `mPosY`; `Behavior` walks the block back down and clamps `if (mPosY <= mHomePosY) mPosY = mHomePosY;`. |
 | 0x3e8 | `mState` | every one of the five combat callbacks returns early on `mState == 1`, `Render` skips the model on `mState == 2`, and `Behavior` branches on `!= 2` then `!= 0`. It is also the key of the `data_ov102_0214e890` dispatch the callbacks jump into. |
 | 0x3f0 | `mStarTracked` | holds what `dActor_c::TrackStar(this, mStarId, 2)` returned. |
@@ -438,7 +440,7 @@ whole-object shadow casts are `&mModelAnim` and `&mModel`.
 
 ## daObjBk_Kabe_c (`include/daObjBk_Kabe_c.h`, [ov079](../config/arm9/overlays/ov079/symbols.txt), size 0x324)
 
-Bodies read: `src/actors/daObjBk_Kabe_c.cpp`, which now holds the whole
+Bodies read: `src/game/actors/d_a_obj_bk_kabe.cpp`, which now holds the whole
 translation unit. `InitResources`, `Behavior`, `Render`, `Kill`,
 `CleanupResources` and `OnHitByCannonBlastedChar` were read as one-function
 sources (then under the coined name `FortressWall`) before the fold, together
@@ -506,11 +508,11 @@ Bodies read in the promoted class TU: `daObjHatenaSwitch_c::InitResources`,
 | 0x324 | `mStaticMeshCollider` | the first of the switch's two `dBgW_KcMbg`s. `InitResources` gives it CLPS block `data_ov002_0210d8b4` and points `mActiveMeshCollider` at it when the saved bit `data_0209caa0[1] & 0x80000000` is clear; `Behavior` re-points `mActiveMeshCollider` at `mMovingMeshCollider` on the frame the switch fires, and back at this one whenever that bit is clear. So this is the collider that is live before the switch has been used. |
 | 0x718 | `mPressTimer` | `InitResources` sets `8`; `OnGroundPounded` sets `0`; `Behavior` runs `DecIfAbove0_Byte(&mPressTimer)` only while `mPressedThisFrame` is set, and the frame it reaches zero is the frame the switch fires. When `mPressedThisFrame` is clear it is re-armed to `8`. A countdown to activation, not a state. |
 | 0x71a | `mPressedThisFrame` | gates that countdown, and the last statement of every `Behavior` clears it. No matched body sets it — the setter is in un-decompiled collision code — but "cleared once a frame and read only as a gate" is what a one-frame latch is. |
-| 0x71b | `mTalking` | set to `1` on the frame the switch fires, immediately after the four `Particle::System::NewSimple` calls; gates the whole `Player::GetTalkState` / `Message::PrepareTalk` / `Player::ShowMessage` / `Message::EndTalk` block, and is cleared together with `mTalkingPlayer` when `Player::HasFinishedTalking` returns nonzero. |
+| 0x71b | `mTalking` | set to `1` on the frame the switch fires, immediately after the four `Particle::System::NewSimple` calls; gates the whole `daPly_c::GetTalkState` / `Message::PrepareTalk` / `daPly_c::ShowMessage` / `Message::EndTalk` block, and is cleared together with `mTalkingPlayer` when `daPly_c::HasFinishedTalking` returns nonzero. |
 | 0x71c | `mSoundDelay` | armed with `0x4b` on the frame the talk starts and run down by `DecIfAbove0_Short`; on the frame it reaches zero `Behavior` calls `Sound::PlaySub(0x20, 0x7f, 0, 0x8777, 0)`. |
 
 The promoted header derives from `dBgActor_c` directly and owns two complete
-`dBgW_KcMbg` members plus `ModelAnim`; the obsolete flat C twin has been removed.
+`dBgW_KcMbg` members plus `dExtAnmModel_c`; the obsolete flat C twin has been removed.
 
 ---
 
@@ -518,7 +520,7 @@ The promoted header derives from `dBgActor_c` directly and owns two complete
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x320 | `mState` | `Behavior` ([src/actors/daObjEwbIce_c.cpp](../src/actors/daObjEwbIce_c.cpp)) reads the WORD here as a pointer, tests `*(p + 8)` and calls the pointer-to-member pair at `p + 8` through `this`. The same shape `Eyerok`'s own 0x48c has. `InitResources` installs it through `func_ov073_021223a4(this, &data_ov073_021234b0)`. Declared type left `u8`. |
+| 0x320 | `mState` | `Behavior` ([src/game/actors/d_a_obj_ewb_ice.cpp](../src/game/actors/d_a_obj_ewb_ice.cpp)) reads the WORD here as a pointer, tests `*(p + 8)` and calls the pointer-to-member pair at `p + 8` through `this`. The same shape `daIwante_c`'s own 0x48c has. `InitResources` installs it through `func_ov073_021223a4(this, &data_ov073_021234b0)`. Declared type left `u8`. |
 | 0x32c | `mVariant` | `InitResources` sets `0`/`1`/`2` for actorID `0xaa`/`0xab`/`0xac` and then uses it as the row index into all three 0xc-stride ov073 tables — `data_ov073_021231bc` (model), `...1c0` (KCL), `...1c4` (CLPS). `CleanupResources` indexes the first two again to `Release()` them. Was inside `pad_321`. |
 | 0x32d | `mSpawnIndex` | `InitResources` copies the value of a per-variant global counter (`data_ov073_02123424` for `0xab`, `...3420` for `0xac`) and then increments that counter — a serial number among the arena pieces of this variant. Was inside `pad_321`. |
 
@@ -535,7 +537,7 @@ Raw-offset collapses, each re-verified byte-exact: the six
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x31e | `mAngleXSpeed` | `daKpa2Bg_c::Behavior` (now in `src/actors/daKpa2Bg_c.cpp`) adds it to `dActor_c::mAngleX` every frame and does nothing else with it. |
+| 0x31e | `mAngleXSpeed` | `daKpa2Bg_c::Behavior` (now in `src/game/actors/d_a_kpa2_bg.cpp`) adds it to `dActor_c::mAngleX` every frame and does nothing else with it. |
 | 0x320 | `mAngleYSpeed` | the same, into `mAngleY`. |
 | 0x322 | `mAngleZSpeed` | the same, into `mAngleZ`. |
 
@@ -546,7 +548,7 @@ gives them. `0x56c` is zeroed and never read in a matched body; it stays `unk_`.
 `short *a = (short *)(((int)this) + 0x8c);` and friends. Spelling those three
 statements as `mAngleX = mAngleX + mAngleXSpeed;` costs the function its size
 (`999 word(s) differ`) — the same "integer-first address materialisation is the
-ROM's own" result `Eyerok`'s `mDustCounter` produced. The raw form stays.
+ROM's own" result `daIwante_c`'s `mDustCounter` produced. The raw form stays.
 
 In the C twin, `unk_08e` was repointed to `mAngleY`.
 
@@ -643,7 +645,7 @@ In the C twin, `0x09c` becomes `mVertAccel`, `0x0a0` `mTerminalVelocity`,
 
 A pendulum, in four fields `Behavior` integrates. `InitResources` and
 `Behavior` are read from the promoted translation unit
-`src/actors/daObjCtMecha03_c.cpp`, which absorbed the eight one-function
+`src/game/actors/d_a_obj_ct_mecha03.cpp`, which absorbed the eight one-function
 sources that used to hold them.
 
 | Offset | Name | Evidence |
@@ -705,7 +707,7 @@ In the C twin, `0x074` becomes `mCamSpacePosX`.
 | 0x348 | `mShadowMat` | `Behavior` passes `&mShadowMat` as the `Matrix4x3 &` argument of `dActor_c::DropShadowScaleXYZ(ShadowModel &, Matrix4x3 &, ...)`, with `mShadowModel` as the argument before it. `0x348 + 0x30 = 0x378`. The same shape `daObjTatefuda_c` and `daObjHatenaBlock_c` already carry. |
 | 0x37c | `mVariant` | `InitResources` sets `0`/`1` from actorID and uses it as the row index into all three ov098 resource columns `data_ov098_0213c380/384/388`. |
 
-The rename carried into `src/actors/daObjYajirusi_c.cpp` (promoted from `src_tu/`) as well as `src/`.
+The rename carried into `src/game/actors/d_a_obj_yajirusi.cpp` (promoted from `src_tu/`) as well as `src/`.
 In the C twin, `0x00c` becomes `actorID` and `0x08e` `mAngleY`.
 
 ---

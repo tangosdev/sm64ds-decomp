@@ -3,12 +3,13 @@
  * One of eleven direct children of cMgSmartball_object_c -- see that header
  * for the family's shape (a root, three slots, no virtual destructor).
  *
- * ADDS TWO s32 FIELDS. Its allocation is _Znwj(0x3c) in dScMgSmartball_c::SpawnObjects,
- * 0x8 past the base's 0x34 -- exactly the two ints below. Both are read and
- * written only by this child's own SaveSnapshot/Update/RestoreInitial.
+ * ADDS A TOGGLE BYTE AND TWO s32 FIELDS. Its allocation is operator new(0x3c)
+ * in dScMgSmartball_c::SpawnObjects. The toggle sits at 0x31, in the base's
+ * tail padding; the two ints follow at 0x34. All three are read and written
+ * only by this child's own SaveSnapshot/Update/RestoreInitial.
  *
- * CONSTRUCTED BY func_ov006_02110874, left a free function for the same
- * reason the base's is (this tree has migrated zero constructors). It calls
+ * CONSTRUCTED BY the real cMgSmartball_pakkun_c(dScMgSmartball_c *, int, Vector2)
+ * constructor; the cartridge keeps its C1, the C2 is deadstripped. It calls
  * the base constructor, stores this vtable, and sets the base's mRadius to
  * 0x14000 -- the per-child constant every sibling's constructor also writes,
  * each with its own value. It does not touch mIdleTimer/mActionTimer; they
@@ -17,18 +18,10 @@
  *
  * SLOT 2 IS A REAL OVERRIDE, NOT A VENEER: it calls the base's
  * RestoreInitial() (qualified -- see the .cpp) and then also zeroes its own
- * two fields plus the base's unk_031.
- *
- * THIS CLASS IS HALF THE EVIDENCE that 0x031 is a field and not padding. It
- * reads and writes that byte as a real toggle in all three overrides --
- * SaveSnapshot flips it, Update reads it, RestoreInitial clears it -- and
- * cMgSmartball_wing_c independently showed the same for 0x032. The base
- * header used to call 0x031-0x033 padding and no longer does; the byte is
- * reached here through the base's own member name, because the base declares
- * it u8 and every access here is a byte.
+ * fields.
  *
  * mIdleTimer counts scans that find no target and wraps at 0x3c, flipping
- * unk_031; mActionTimer is set to 0x61 when a target IS found and then
+ * mTriggered; mActionTimer is set to 0x61 when a target IS found and then
  * counts back down, both spent by SaveSnapshot and read by Update to drive
  * a rotate/scale render while it is nonzero. Neither name is a claim about
  * what the original called them -- see cMgSmartball_object_c.h's own note on
@@ -42,14 +35,18 @@ struct cMgSmartball_pakkun_c : cMgSmartball_object_c {
     virtual void SaveSnapshot();   /* slot 0 */
     virtual void Update();         /* slot 1 */
     virtual void RestoreInitial(); /* slot 2 */
+    cMgSmartball_pakkun_c(dScMgSmartball_c *manager, int index, Vector2 pos);
+    ~cMgSmartball_pakkun_c() {}
 
     /* Recovered helper: the ball-vs-mouth region test -- checks the two head
        triangles and the swallow circle while the piranha's state allows. */
     int  CheckBall(int *pos);
 
+    u8 mTriggered;    /* 0x031 -- the mouth toggle: SaveSnapshot flips it,
+                          Update picks the idle frame from it */
     s32 mIdleTimer;   /* 0x034 -- SaveSnapshot increments it once per scan
                           that finds no target; at 0x3c it wraps to 0 and
-                          flips the base's unk_031 toggle. RestoreInitial
+                          flips the mTriggered toggle. RestoreInitial
                           zeroes it. */
     s32 mActionTimer; /* 0x038 -- SaveSnapshot sets it to 0x61 when a target
                           is found; while it is counting down (>0), each
@@ -60,9 +57,6 @@ struct cMgSmartball_pakkun_c : cMgSmartball_object_c {
                           RestoreInitial zeroes it. */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char cMgSmartball_pakkun_c_size_must_be_0x3c[sizeof(cMgSmartball_pakkun_c) == 0x3c ? 1 : -1];
-#endif
 
 #endif

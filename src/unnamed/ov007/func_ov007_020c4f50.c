@@ -1,28 +1,18 @@
-/* func_ov007_020c4f50 at 0x020c4f50
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov007).
- */
+#include "Ov007Picker.h"
+
 extern void func_ov007_020c4fcc(int r0, int r1);
-extern void func_ov007_020c19cc(int r0, int r1, int r2, int r3);
+/* The definition takes half as s16; declared that way, the call does not match. */
+extern void func_ov007_020c19cc(int count, VecFx32 *pts, int half, int t);
 
-struct S {
-    char pad0[8];
-    int count;       /* +8 */
-    char pad1[0x14]; /* up to 0x20 */
-    void *a;         /* +0x20 */
-    int b;           /* +0x24 */
-    int *arr;        /* +0x28 */
-    char pad2[0xc];  /* up to 0x38 */
-    void **parr;     /* +0x38 */
-};
-
-void func_ov007_020c4f50(struct S *r7, int r6, int r2, int r3)
-{
+/* Draws every committed stroke and then the stroke being drawn, each in
+ * full, through func_ov007_020c19cc. Both callers (func_ov007_020b91b4) pass
+ * a fifth argument, 1, on the stack; this body never reads it. */
+void func_ov007_020c4f50(Ov007Picker *self, int half, int r2, int r3, int unused) {
     int i;
-    int *r4 = r7->arr;
+    VecFx32 **points = self->groupPoints;
     func_ov007_020c4fcc(r2, r3);
-    for (i = 0; i < r7->count; i++) {
-        func_ov007_020c19cc(*(unsigned short *)((char *)r7->parr[i] + 8), r4[i], r6, 0x1000);
+    for (i = 0; i < self->groupCount; i++) {
+        func_ov007_020c19cc(self->groups[i]->pointCount, points[i], half, 0x1000);
     }
-    func_ov007_020c19cc(*(unsigned short *)((char *)r7->a + 8), r7->b, r6, 0x1000);
+    func_ov007_020c19cc(self->path->pointCount, self->pathPoints, half, 0x1000);
 }

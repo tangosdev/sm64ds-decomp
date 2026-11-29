@@ -254,7 +254,7 @@ five simply reproduce and should lose the banner.
 | function | size | note |
 |---|---|---|
 | `_ZN8CapEnemy11GetCapStateEv` | 180 | div 4 under b56, see below |
-| `_ZN5Model27LoadCompressedTextureToVramEPcjPc` | 184 | div 13 both compilers |
+| `_ZN17dExtSimpleModel_c27LoadCompressedTextureToVramEPcjPc` | 184 | div 13 both compilers |
 | `_ZN2GX7LoadTexEPKvjj` | 332 | div 34 both compilers |
 | `_ZN10dScStage_c25PS_UpdateOkAndBackButtonsEb` | 340 | size mismatch both |
 | `func_02038824` | 532 | div 25 sp2p3, **div 20 under b56** |
@@ -300,10 +300,10 @@ reason this set reads as pending work. `func_0206a928` alone is 4,960 B.
 bx lr`). `func_020732e8`, `func_02073584` and `func_0207335c` start mid-frame, using `fp`
 without ever establishing it. These are shared exit stubs the symbol table split out.
 
-## Worked attempt: func_02057078 (bucket A, and why A is bucket A)
+## Worked attempt: func_02057078, now OS_ReleaseLockID (bucket A, and why A is bucket A)
 
 Recorded because it is the evidence that the primitives resist conversion, not just an
-assertion. It is the NitroSDK `OS_ReleaseLockID` sibling of `func_02057020`.
+assertion. It is the NitroSDK `OS_ReleaseLockID` sibling of `func_02057020`, now `OS_GetLockID`.
 
 ```arm
 ROM:  ldr r3,=tbl / cmp r0,#0x60 / addpl r3,r3,#4 / subpl r0,r0,#0x60

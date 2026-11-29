@@ -1,0 +1,279 @@
+//cpp
+/* unit020c9a84 -- ov007 unit 0x020c9a84..0x020ca1d4: 6 functions, .text only.
+ *
+ * The menu's item swings. ov007 is the title and file-select menu program
+ * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so
+ * no class name is claimed and the file keeps the unit<addr> name.
+ *
+ * What the code does. Each menu item hangs from the grid mesh on a swing
+ * (Ov007Swing, include/Ov007Swing.h): a chain of spring points along z with
+ * its first point pinned, and two pairs of side points spread along x and
+ * along y, each linked to the mesh point nearest it.
+ * func_ov007_020ca010 builds a swing from its template and
+ * func_ov007_020c9fa0 frees it; func_ov007_020c9f10 places it and
+ * func_ov007_020c9d90 binds it to the mesh; func_ov007_020c9c24 steps it
+ * once; func_ov007_020c9a84 turns it into the item sprite's offset and tilt.
+ *
+ * Edges: these six are the overlay's only functions that take an
+ * Ov007Swing. func_ov007_020c9a2c before them parses a binary file
+ * (Ov007BinFile) and func_ov007_020ca1d4 after them starts the mesh-wave
+ * functions.
+ *
+ * Emission order: mwccarm 2004/b56 emits one .text section per function in
+ * the reverse of source order, so the highest-address function is written
+ * first here and the functions come out in ROM order.
+ *
+ */
+#include "types.h"
+#include "nitro/fx/fx.h"
+#include "math/CalcLib.h"
+#include "Ov007Swing.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "math/ProgressRatio.h"
+#include "Ov007MenuMem.h"
+
+extern "C" int func_ov007_020c30ac(VecFx32 *points, int count, VecFx32 *target, int maxDist,
+                                   int *outDist);
+extern "C" void func_ov007_020c7504(Ov007PointList *list, int damping, int shift);
+extern "C" void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping);
+extern "C" void func_ov007_020c7804(Ov007PointList *list);
+extern "C" void func_ov007_020c78dc(void *p);
+extern "C" Ov007PointList *func_ov007_020c798c(int springMode, int count, int pointMass, int flags);
+extern "C" void func_ov007_020c7a84(Ov007Link *link, int stiffness, int damping);
+extern "C" void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern "C" void func_ov007_020c8098(void *p);
+extern "C" Ov007Link *func_ov007_020c80a4(void);
+extern "C" void func_ov007_020c80c8(Ov007Follower *f, int damping, int shift);
+extern "C" void func_ov007_020c8440(void *p);
+extern "C" Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q);
+
+/* The ROM copies a VecFx32 here as a block move (ldm/stm). The C++ front end
+   copies VecFx32, and any struct of three named ints, member by member; a
+   struct whose only member is an array keeps the block move, so every copy
+   goes through Vector3Bits (include/Vector3Bits.h). */
+#include "Vector3Bits.h"
+/* Kept (#821 r72): no C++ spelling of three named ints (VecFx32, Vector3, a
+   plain or tagged struct, a temporary) copies memory to memory with ldm/stm;
+   the same copy compiled as C does (measured on func_ov007_020c5dec). */
+
+/* *dst = *src, as the block move. */
+static inline void CopyVec3(VecFx32 *dst, const VecFx32 *src) {
+    *(Vector3Bits *)dst = *(const Vector3Bits *)src;
+}
+
+/* The locals below are VecFx32. A real Vector3 local emits the vague-linkage
+   ~Vector3 into this text-only unit, and with Vector3's user-declared
+   constructor the zero-initialised locals store differently from the ROM's. */
+/* Ov007Swing's side point positions (0x20 xPointPos, 0x38 yPointPos) as
+   block-copy rows. Copying into swing->xPointPos[j] through a cast pointer
+   shares its address with the func_ov007_020c844c argument; the ROM forms
+   the copy's address from the swing plus a fixed offset, as a member
+   access does. */
+struct SwingSideRows {
+    u8 pad[0x20];
+    Vector3Bits x[2];
+    Vector3Bits y[2];
+};
+
+/* Builds a swing from params: a chain of chainLength points laid along z
+ * with x/y springs (mode 2) and its first point pinned, and two pairs of
+ * side points with a link each, for func_ov007_020c9d90 to tie to the
+ * mesh. */
+Ov007Swing *Ov007SwingParams::func_ov007_020ca010() {
+    Ov007Swing *swing;
+    int chainLength;
+    int i;
+    int j;
+    Ov007PointList *chain;
+
+    swing = (Ov007Swing *)func_ov007_020c3df4(0, sizeof(Ov007Swing));
+    swing->mesh = 0;
+    swing->params = this;
+    chainLength = this->chainLength;
+    /* A temporary, not a named zero: the ROM gives it the frame's last slot. */
+    (Vector3Bits &)swing->anchor = Vector3Bits();
+    swing->chainPositions = (VecFx32 *)func_ov007_020c3df4(0, chainLength * sizeof(VecFx32));
+    swing->chain = func_ov007_020c798c(2, this->chainLength, this->chainPointMass, 1);
+    chain = swing->chain;
+    for (i = 0; i < this->chainLength; i++) {
+        VecFx32 v = {0, 0, 0};
+        v.z = i << 12;
+        CopyVec3(&swing->chainPositions[i], &v);
+        chain->items[i]->target = &swing->chainPositions[i];
+    }
+    func_ov007_020c7804(chain);
+    chain->items[0]->flags |= 1;
+    for (j = 0; j < 2; j++) {
+        {
+            VecFx32 a = {0, 0, 0};
+            a.x = j << 12;
+            ((SwingSideRows *)swing)->x[j] = (Vector3Bits &)a;
+        }
+        {
+            VecFx32 b = {0, 0, 0};
+            b.y = j << 12;
+            ((SwingSideRows *)swing)->y[j] = (Vector3Bits &)b;
+        }
+        swing->xPoints[j] = func_ov007_020c844c(&swing->xPointPos[j], this->sidePointMass);
+        swing->yPoints[j] = func_ov007_020c844c(&swing->yPointPos[j], this->sidePointMass);
+        swing->xLinks[j] = func_ov007_020c80a4();
+        swing->yLinks[j] = func_ov007_020c80a4();
+    }
+    return swing;
+}
+
+/* Frees the swing: its side points (func_ov007_020c8440) and links
+ * (func_ov007_020c8098), the chain (func_ov007_020c78dc), the chain's
+ * positions and the swing itself. */
+void Ov007Swing::func_ov007_020c9fa0() {
+    int i;
+    for (i = 0; i < 2; i++) {
+        func_ov007_020c8440(this->xPoints[i]);
+        func_ov007_020c8440(this->yPoints[i]);
+        func_ov007_020c8098(this->xLinks[i]);
+        func_ov007_020c8098(this->yLinks[i]);
+    }
+    func_ov007_020c78dc(this->chain);
+    func_ov007_020c3d1c(this->chainPositions);
+    func_ov007_020c3d1c(this);
+}
+
+/* Places the swing at pos: the anchor there, the x side pair w apart along
+ * x and the y side pair h apart along y, both centred on it. */
+void Ov007Swing::func_ov007_020c9f10(VecFx32 *pos, int w, int h) {
+    CopyVec3(&this->yPointPos[1], pos);
+    CopyVec3(&this->yPointPos[0], &this->yPointPos[1]);
+    CopyVec3(&this->xPointPos[1], &this->yPointPos[0]);
+    CopyVec3(&this->xPointPos[0], &this->xPointPos[1]);
+    CopyVec3(&this->anchor, &this->xPointPos[0]);
+    this->xPointPos[0].x -= w / 2;
+    this->xPointPos[1].x += w / 2;
+    this->yPointPos[0].y -= h / 2;
+    this->yPointPos[1].y += h / 2;
+}
+
+/* Binds the swing to mesh: meshPoint is the mesh point nearest the anchor,
+ * and each side point is linked to the mesh point nearest it. Each link is
+ * bound with that mesh point held at restZ, so its rest offset is taken
+ * against the flat mesh. A mesh point's row is taken as its index / rows,
+ * not index / columns, as the ROM has it. */
+void Ov007Swing::func_ov007_020c9d90(Ov007Mesh *mesh) {
+    int count;
+    int i;
+    int nearestX;
+    int nearestY;
+    int column;
+    int row;
+    Ov007Grid *grid;
+    Ov007Follower *point;
+    int oldZ;
+
+    count = mesh->grid->columns * mesh->grid->rows;
+    this->mesh = mesh;
+    this->meshPoint = func_ov007_020c30ac(mesh->verts, count, &this->anchor, -1, 0);
+
+    for (i = 0; i < 2; i++) {
+        nearestX = func_ov007_020c30ac(mesh->verts, count, &this->xPointPos[i], -1, 0);
+        nearestY = func_ov007_020c30ac(mesh->verts, count, &this->yPointPos[i], -1, 0);
+
+        grid = mesh->grid;
+        column = FX_ModS32(nearestX, grid->columns);
+        row = FX_DivS32(nearestX, grid->rows);
+        point = grid->rowLists[row]->items[column];
+        oldZ = point->target->z;
+        point->target->z = mesh->params.restZ;
+        func_ov007_020c8010(this->xLinks[i], this->xPoints[i], point);
+        point->target->z = oldZ;
+
+        grid = mesh->grid;
+        column = FX_ModS32(nearestY, grid->columns);
+        row = FX_DivS32(nearestY, grid->rows);
+        point = grid->rowLists[row]->items[column];
+        oldZ = point->target->z;
+        point->target->z = mesh->params.restZ;
+        func_ov007_020c8010(this->yLinks[i], this->yPoints[i], point);
+        point->target->z = oldZ;
+    }
+}
+
+/* One simulation step: the side points spring along z, the chain's pinned
+ * first point follows the mesh normal under it, then the chain springs and
+ * integrates. shift is the integration step's shift. */
+void Ov007Swing::func_ov007_020c9c24(int shift) {
+    int i;
+    Vector3_16 *normal;
+    s16 nx, ny;
+
+    for (i = 0; i < 2; i++) {
+        func_ov007_020c7a84(this->xLinks[i], this->params->sideStiffness,
+                            this->params->sideDamping);
+        func_ov007_020c80c8(this->xPoints[i], 0, shift);
+        func_ov007_020c7a84(this->yLinks[i], this->params->sideStiffness,
+                            this->params->sideDamping);
+        func_ov007_020c80c8(this->yPoints[i], 0, shift);
+    }
+
+    normal = &this->mesh->vertexNormals[this->meshPoint];
+    nx = normal->x;
+    ny = normal->y;
+    if (nx > this->params->maxNormalX)
+        nx = this->params->maxNormalX;
+    else if (nx < -this->params->maxNormalX)
+        nx = -this->params->maxNormalX;
+    if (ny > this->params->maxNormalY)
+        ny = this->params->maxNormalY;
+    else if (ny < -this->params->maxNormalY)
+        ny = -this->params->maxNormalY;
+
+    this->chain->items[0]->target->x = FX_MUL(nx, this->params->normalScale);
+    this->chain->items[0]->target->y = FX_MUL(ny, this->params->normalScale);
+
+    func_ov007_020c7560(this->chain, this->params->chainStiffness, this->params->chainDamping);
+    func_ov007_020c7504(this->chain, 0, shift);
+}
+
+/* a * b in 20.12 fixed point, truncated. */
+static inline int MulFx(int a, int b) {
+    return (int)(((s64)a * b) >> 12);
+}
+
+static inline int Sign(int v) {
+    return (v >= 0) ? 1 : -1;
+}
+
+/* Turns the swing into the item sprite's pose (func_ov007_020beeb0 passes
+ * the sprite's posOffset, rotX and rotY). offset takes the x and y of the
+ * chain's last point. Each side pair's tilt is the atan2 of the span between
+ * its points, shifted by 0x3fff (x pair) or 0x7fff (y pair), a quarter or
+ * half turn less one. Its size over maxRot, held to [0, 1], is eased out
+ * as t (2 - t), and the rotation is that share of maxRot with the tilt's
+ * sign. */
+void Ov007Swing::func_ov007_020c9a84(VecFx32 *offset, u16 *rotX, u16 *rotY) {
+    VecFx32 span;
+    int angleX, angleY;
+    s16 tiltX, tiltY;
+    int sizeX, sizeY;
+    int fracX, fracY;
+    int easeX, easeY;
+
+    offset->x = this->chainPositions[this->chain->count - 1].x;
+    offset->y = this->chainPositions[this->chain->count - 1].y;
+
+    VEC_Subtract(&this->xPointPos[0], &this->xPointPos[1], &span);
+    angleX = FX_Atan2(span.x, span.z);
+    VEC_Subtract(&this->yPointPos[0], &this->yPointPos[1], &span);
+    angleY = FX_Atan2(span.z, span.y);
+    tiltX = (u16)(angleX + 0x3fff);
+    tiltY = (u16)(angleY + 0x7fff);
+
+    sizeX = (tiltX >= 0) ? tiltX : -tiltX;
+    fracX = ProgressRatio(sizeX, this->params->maxRotX);
+    sizeY = (tiltY >= 0) ? tiltY : -tiltY;
+    fracY = ProgressRatio(sizeY, this->params->maxRotY);
+
+    easeX = MulFx(fracX, 0x2000 - fracX);
+    easeY = MulFx(fracY, 0x2000 - fracY);
+    *rotX = (this->params->maxRotX * (easeX * Sign(tiltX))) >> 12;
+    *rotY = (this->params->maxRotY * (easeY * Sign(tiltY))) >> 12;
+}

@@ -31,6 +31,11 @@
       "name": ".bss",
       "start": "0x02114284",
       "end": "0x021142ac"
+    },
+    {
+      "name": ".data",
+      "start": "0x02113e30",
+      "end": "0x02113ef4"
     }
   ],
   "functions": [
@@ -77,21 +82,21 @@
       "ordinal": 5
     },
     {
-      "symbol": "func_ov029_02111e40",
+      "symbol": "_ZN15daObjWc_Obj05_c9OnStoodOnEP8dActor_c",
       "address": "0x02111e40",
       "size": "0x00000020",
       "legacy_source": "src/func_ov029_02111e40.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov029_02111e60",
+      "symbol": "_ZN15daObjWc_Obj05_c15StoodOnCallbackEPvPS_P8dActor_c",
       "address": "0x02111e60",
       "size": "0x00000014",
       "legacy_source": "src/func_ov029_02111e60.c",
       "ordinal": 7
     },
     {
-      "symbol": "daObjWc_Obj05_c_classInit",
+      "symbol": "_Z25daObjWc_Obj05_c_classInitv",
       "address": "0x02111e74",
       "size": "0x00000030",
       "legacy_source": "src/daObjWc_Obj05_c_classInit.c",
@@ -116,16 +121,44 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI15daObjWc_Obj05_c",
+      "address": "0x02113e30",
+      "size": "0xc",
+      "binding": "STB_LOPROC",
+      "evidence": "compiler emission of the class key function"
+    },
+    {
+      "symbol": "_ZTS15daObjWc_Obj05_c",
+      "address": "0x02113e3c",
+      "size": "0x12",
+      "evidence": "compiler emission of the class key function"
+    },
+    {
+      "symbol": "g_profile_WC_OBJ05",
+      "address": "0x02113e50",
+      "size": "0x1c",
+      "evidence": "compiler emission of the class key function"
+    },
+    {
+      "symbol": "_ZTV15daObjWc_Obj05_c",
+      "address": "0x02113e74",
+      "size": "0x88",
+      "evidence": "compiler emission of the class key function",
+      "emitted_storage_address": "0x02113e6c",
+      "address_point_bias": "0x8"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov029_02114284",
+      "symbol": "gWcObj05CollisionFile",
       "address": "0x02114284",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1748; InitResources loads the KCL it wraps"
     },
     {
-      "symbol": "data_ov029_0211428c",
+      "symbol": "gWcObj05ModelFile",
       "address": "0x0211428c",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1747; InitResources loads the BMD it wraps"
@@ -143,43 +176,6 @@
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated model resource destructor-registration node"
-    }
-  ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN19WcObj05ModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN19WcObj05ModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN23WcObj05CollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the collision wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN23WcObj05CollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "retail destructor-registration call destination"
     }
   ],
   "symbol_binding_rewrites": [
@@ -214,7 +210,7 @@
       "source": "0x02112c5c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -224,7 +220,7 @@
       "source": "0x02112c6c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -234,7 +230,7 @@
       "source": "0x02112c78",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -244,7 +240,7 @@
       "source": "0x02112c88",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -254,7 +250,7 @@
       "source": "0x02112c98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_0211428c",
+      "symbol": "gWcObj05ModelFile",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x0211428c"
@@ -264,7 +260,7 @@
       "source": "0x02112ca0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -284,7 +280,7 @@
       "source": "0x02112ca8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_02114284",
+      "symbol": "gWcObj05CollisionFile",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x02114284"
@@ -294,7 +290,7 @@
       "source": "0x02112cb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -318,6 +314,376 @@
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x02112c4c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS15daObjWc_Obj05_c",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02113e3c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021089ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z25daObjWc_Obj05_c_classInitv",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111e74"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI15daObjWc_Obj05_c",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02113e30"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113eb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113eac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ea8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ea4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113eec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ee8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ee4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ee0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113edc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ed8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ed4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ed0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ecc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ec8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ec4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ec0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ebc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ea0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113ef0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgActor_c4KillEv",
+      "addend": 0,
+      "target_module": "overlays(2,7)",
+      "target_address": "0x020ee55c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113eb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjWc_Obj05_cD0Ev",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111b08"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjWc_Obj05_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111ba4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjWc_Obj05_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111bcc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjWc_Obj05_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111b60"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113e74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjWc_Obj05_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111d6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113eb4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjWc_Obj05_cD1Ev",
+      "addend": 0,
+      "target_module": "ov029",
+      "target_address": "0x02111ac4"
     }
   ],
   "notes": [
@@ -326,8 +692,9 @@
     "9/9 MATCH, all three checks clean. Same veneer family as daObjWc_Obj02_c: hand-assembly PRESERVED the legacy #pragma long_calls (raw concatenation keeps directives) but needed the off bracket; decl_common's void(void) callback view vs the 3-arg definition split by namespaces.",
     "Leftover cleanup: factory is return new daObjWc_Obj05_c(); leaf operator new(unsigned long) forwards fBase_c::operator new. return new emits homeless _ZN10dBgActor_cD2Ev, deadstripped like daObjKi_Ita_c.",
     "FOLDED, RENAMED AND PROMOTED. (1) THE CLASS was declared TWICE, in two headers: `include/CageLift.h` held the real inheriting declaration, and a second header (the one this manifest's source now includes, then named after the cartridge class) held a flat auto-generated non-inheriting struct of the same class that InitResources and Behavior cast `this` to. Both spellings were compiled into the ROM at once. The flat header's six own fields (unk_320, unk_324, unk_328, unk_32a, unk_32b, unk_32c, spanning 0x320..0x32c) were folded into the real one and the stub deleted; its `mPosY` (0x060) and `mAngleY` (0x08e) were NOT carried over -- they are dActor_c's own fields at those offsets, reached by inheritance. Byte-neutral, proved at 106/106. (2) The coined name `CageLift` was replaced by the cartridge's own: ov029 _ZTV at 0x02113e74 is preceded by offset-to-top 0 and _ZTI 0x02113e30, whose three words are 0x0209a764 (_ZTVN3abi20__si_class_type_infoE, config/arm9/symbols.txt:4499), 0x02113e3c (its _ZTS, reading `15daObjWc_Obj05_c`) and 0x021089ec (_ZTI10dBgActor_c, ov002). ov029's symbols.txt already spelled the _ZTI/_ZTS pair daObjWc_Obj05_c while naming the adjacent vtable _ZTV8CageLift, so the rename closed an existing inconsistency; naming the vtable also moved romdata_check from 600 to 601 verified symbols and 43,008 to 43,020 verified data bytes, measured across that commit alone. The mechanism: the out-of-line destructor was this class's key function, so the legacy `src/_ZN15daObjWc_Obj05_cD1Ev.cpp` was already emitting a data record spelled `_ZTV15daObjWc_Obj05_c`, and romdata_check had no symbols.txt address to compare it against while that address was called `_ZTV8CageLift`. Renaming the symbols.txt entry, not emitting anything new, is what made the record comparable. (3) The TU then moved from src_tu/actors/daObjWc_Obj05_c.cpp to src/game/actors/d_a_obj_wc_obj05.cpp (tools/tu_names.py candidate_stem) and is compiled and linked into the ROM; the nine legacy per-function sources are deleted and config/arm9/overlays/ov029/delinks.txt gives this one file the whole .text run 0x02111ac4..0x02111ea4. One source change was needed: `virtual ~daObjWc_Obj05_c()` became `virtual ~daObjWc_Obj05_c() {}`. Out of line mwcc emitted D2, D0, D1; the ROM has D1 at 0x02111ac4 then D0 at 0x02111b08 and no D2, and production isolation orders .text by emission, so the out-of-line spelling was refused even though match.py and objisolate both passed the object -- objisolate checks one object's relocations, not the order the linker sees. The lever is safe because daObjWc_Obj05_c is a leaf: scanning all 977 .bin files under extracted/ for the word 0x02113e30 finds exactly two hits, both at file offset 0x2cd0 in the same overlay under two paths (dsd/arm9_overlays/ov029.bin and overlays/overlay_0029.bin), which is 0x02113e70 = this class's own _ZTV - 4. Nothing names it as a base. (4) Naming the class also made its key function (InitResources -- the first DECLARED non-inline virtual, now that the destructor is inline) land here, so mwcc emits the class's own _ZTV/_ZTI/_ZTS alongside the eight inherited base-chain records; all eleven are licensed in compiler_only_output with the cartridge address of their canonical copy, and romdata_check word-compares them: 6 VERIFIED, 5 PARTIAL, 0 DIFFERS. The five PARTIALs are extent shortfalls, not disagreements -- every byte compared is equal. `_ZTV15daObjWc_Obj05_c` is one of them: `config/arm9/overlays/ov029/symbols.txt:203` puts the phantom `data_ov029_02113e88` inside the table, at what is vtable slot 5, so dsd cuts the symbol's extent there and only 5 of the >=18 words can ever be compared. That is pre-existing and pervasive in ov029 (obj06's `_ZTV` is cut at +8); this entry is simply the first to lean on it. Proof: tools/rombuild.py -j16 at 106/106 exact, 100.000000%, mismatching 0.",
-    "File-scope resource handles data_ov029_0211428c (model, file ID 1747) and data_ov029_02114284 (collision, file ID 1748) are defined in this TU as local WcObj05ModelFilePtr/WcObj05CollisionFilePtr subclasses of SharedFilePtr so mwcc emits __sinit_d_a_obj_wc_obj05.cpp with the constructor calls and destructor registrations, the .ctor word, and the anonymous nodes @440 (model)/@441 (collision). The handwritten src/unnamed/ov029/__sinit_ov029_02112c4c.c is retired.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 that every intact entry on main shares (S38)."
+    "File-scope resource handles gWcObj05ModelFile (model, file ID 1747) and gWcObj05CollisionFile (collision, file ID 1748) are defined in this TU as local WcObj05ModelFilePtr/WcObj05CollisionFilePtr subclasses of SharedFilePtr so mwcc emits __sinit_d_a_obj_wc_obj05.cpp with the constructor calls and destructor registrations, the .ctor word, and the anonymous nodes @440 (model)/@441 (collision). The handwritten src/unnamed/ov029/__sinit_ov029_02112c4c.c is retired.",
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 that every intact entry on main shares (S38).",
+    "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (27 sections, 104 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -409,7 +776,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -445,11 +812,18 @@
           "start": "0x02114284",
           "end": "0x021142ac",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x02113e30",
+          "end": "0x02113ef4",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 15
+          "LICENSED": 16
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -460,19 +834,19 @@
           {
             "section": ".init",
             "original": [
-              46
+              47
             ],
             "desired": [
-              46
+              47
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              44
+              45
             ],
             "desired": [
-              44
+              45
             ]
           },
           {
@@ -489,6 +863,15 @@
               14,
               21
             ]
+          },
+          {
+            "section": ".data.w12ea0b",
+            "original": [
+              24
+            ],
+            "desired": [
+              24
+            ]
           }
         ],
         "objisolate": null,
@@ -496,28 +879,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -583,44 +946,29 @@
       "canonical_address": "0x0208e390"
     },
     {
-      "symbol": "_ZTI15daObjWc_Obj05_c",
-      "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because this TU defines the class's key function. The cartridge keeps its canonical copy at ov029:0x02113e30, outside this entry's only licensed range (.text 0x02111ac4-0x02111ea4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov029",
-      "canonical_address": "0x02113e30"
-    },
-    {
       "symbol": "_ZTS10dBgActor_c",
       "disposition": "deadstrip-data",
       "reason": "Emitted as vague linkage because this TU defines the class's key function. The cartridge keeps its canonical copy at ov002:0x02108a04, outside this entry's only licensed range (.text 0x02111ac4-0x02111ea4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov002",
       "canonical_address": "0x02108a04"
-    },
-    {
-      "symbol": "_ZTS15daObjWc_Obj05_c",
-      "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because this TU defines the class's key function. The cartridge keeps its canonical copy at ov029:0x02113e3c, outside this entry's only licensed range (.text 0x02111ac4-0x02111ea4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov029",
-      "canonical_address": "0x02113e3c"
-    },
-    {
-      "symbol": "_ZTV15daObjWc_Obj05_c",
-      "disposition": "deadstrip-data",
-      "reason": "Emitted as vague linkage because this TU defines the class's key function. The cartridge keeps its canonical copy at ov029:0x02113e74, outside this entry's only licensed range (.text 0x02111ac4-0x02111ea4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov029",
-      "canonical_address": "0x02113e74"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@455",
+      "from": "@410",
       "to": "@441",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @455 now; licensed under the existing pin @441"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @455 now; licensed under the existing pin @441 Re-keyed from @437 to @415 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @415 to @411 when the member-pointer locals were removed (measured from the compiled object). Re-keyed from @411 to @413 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @413 to @412 after the u16 retype of mDwellTimer dropped the pointer-pun local in Behavior (measured from the compiled object). Re-keyed from @412 to @410 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@454",
+      "from": "@409",
       "to": "@440",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @454 now; licensed under the existing pin @440"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @454 now; licensed under the existing pin @440 Re-keyed from @436 to @414 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @414 to @410 when the member-pointer locals were removed (measured from the compiled object). Re-keyed from @410 to @412 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @412 to @411 after the u16 retype of mDwellTimer dropped the pointer-pun local in Behavior (measured from the compiled object). Re-keyed from @411 to @409 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    }
+  ],
+  "initialized_prefix_aliases": [
+    {
+      "symbol": "data_ov029_02113e6c",
+      "vtable": "_ZTV15daObjWc_Obj05_c"
     }
   ]
 }

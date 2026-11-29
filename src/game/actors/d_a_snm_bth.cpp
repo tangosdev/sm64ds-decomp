@@ -1,0 +1,337 @@
+//cpp
+/* The snowman's breath. Fifty SnowmanBreathParticle members sit in this
+ * file because their functions sit between the actor's destructor and its
+ * other methods. .text 0x021120c4..0x02112b14.
+ *
+ * _ZTS 0x02113b1c, _ZTI 0x02113b10 (base _ZTI8dActor_c 0x0208e390),
+ * _ZTV 0x02113b50. Was SnowmanBreath. Key function ~daSnmBth_c under
+ * defer_codegen off: D1 0x021120c4, D0 0x02112104, D2 deadstripped.
+ */
+// leftovers:
+// - SnowmanBreathParticle is a coined name. ov027 has no type string for
+//   the member struct.
+// - IsPlayerInRange tests the box as one positive `&&` condition. The
+//   negated `||` form makes the function 4 bytes larger.
+
+#include "Particle__System.h"
+#include "ParticleIds.h"
+#pragma defer_codegen off
+
+#include "daSnmBth_c.h"
+#include "decl_common.h"
+#include "SharedFilePtr.h"
+#include "types.h"
+#include "dExtSimpleModel_c.h"
+#include "daPly_c.h"
+#include "SaveData.h"
+#include "SpawnInfo.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+#include "LevelRng.h"
+#include "Sound.h"
+
+/* This scene owns the position used by the breath effect. */
+extern Vector3 data_ov027_02113d10;
+
+extern "C" {
+extern u8 gGameMode;
+extern ModelFile data_ov002_0210da40;
+extern ModelFile data_ov002_0210d9a0;
+extern ModelFile data_ov002_0210d9c0;
+}
+
+
+/* Actor ID 0xbf is PLAYER. int-returning, so the ROM materializes the 0/1
+ * before testing it; a direct `!=` does not. */
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == 0xbf;
+}
+
+daSnmBth_c::~daSnmBth_c()
+{
+}
+
+SnowmanBreathParticle::~SnowmanBreathParticle()
+{
+}
+
+void SnowmanBreathParticle::HitPlayer()
+{
+    u32 id = mCollider.otherOwner;
+    if (id == 0)
+        return;
+    dActor_c *actor = dActor_c::FindWithID(id);
+    if (actor == 0)
+        return;
+    if (!IsPlayerActor(actor))
+        return;
+    Particle::System::NewSimple(kPtclSnowmanBreathHit, mPos.x, mPos.y, mPos.z);
+
+    daPly_c *player = (daPly_c *)actor;
+    if (player->mIsMetal)
+        return;
+    if (player->mIsMega)
+        return;
+    if (player->mIsBalloon)
+        return;
+    player->BlowAway(mAngleY);
+    if (player->IsCollectingCap())
+        return;
+    if (player->mHasWings)
+        return;
+    if (player->mIsVanish)
+        return;
+
+    s32 angle = Vec3_HorzAngle(&data_ov027_02113d10, &actor->mPos);
+    Vector3_16 rotation;
+    rotation.x = 0;
+    rotation.y = (s16)angle;
+    rotation.z = 0;
+    if (player->mCharacter != actor->param1) {
+        player->SetNewHatCharacter(player->mCharacter, 0, 0);
+    } else {
+        if (SaveData::HasPlayerLostCap())
+            return;
+        SaveData::PlayerLoseCap();
+    }
+
+    Vector3 spawnPos;
+    {
+        s32 posX = mPos.x;
+        s32 posZ = mPos.z;
+        s32 posY = mPos.y + 0x96000;
+        spawnPos.x = posX;
+        spawnPos.y = posY;
+        spawnPos.z = posZ;
+    }
+    dActor_c *cap = dActor_c::Spawn(
+        0x10d, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
+    if (cap == 0)
+        return;
+    cap->mSpeed.x = 0;
+    cap->mSpeed.y = 0x14000;
+    cap->mSpeed.z = 0;
+    cap->mHorzSpeed = 0x1c000;
+}
+
+void SnowmanBreathParticle::CheckSnowman()
+{
+    dActor_c *snowman = dActor_c::FindWithActorID(0x102, 0);
+    s32 threshold = mCollider.radius + 0x12b000;
+    s32 distance = Vec3_Dist(&mPos, &snowman->mPos);
+    if (distance >= threshold)
+        return;
+    Particle::System::NewSimple(kPtclSnowmanBreathHit, mPos.x, mPos.y, mPos.z);
+    mTimer = 0;
+}
+
+void SnowmanBreathParticle::UpdatePosition()
+{
+    Matrix4x3_FromRotationY(&gScratchMtx, mAngleY);
+    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngleX);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0, 0x50000);
+    Vector3 offset;
+    offset.x = gScratchMtx.t.x;
+    offset.y = gScratchMtx.t.y;
+    offset.z = gScratchMtx.t.z;
+    VEC_Add(&mPos, &offset, &mPos);
+}
+
+void SnowmanBreathParticle::Render()
+{
+    if (mTimer == 0)
+        return;
+    mParticleID =
+        Particle::System::New(mParticleID, kPtclSnowmanBreath, mPos.x, mPos.y, mPos.z, 0, 0);
+}
+
+void SnowmanBreathParticle::Behavior()
+{
+    if (DecIfAbove0_Byte(&mTimer) == 0)
+        return;
+    UpdatePosition();
+    CheckSnowman();
+    HitPlayer();
+    mCollider.pos = mPos;
+    mCollider.Clear();
+    mCollider.Update();
+}
+
+int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
+    s32 angle;
+    if (mTimer != 0)
+        return 0;
+    mPos = data_ov027_02113d10;
+    angle = Vec3_HorzAngle(&mPos, &player.mPos);
+    if (angle > 0x2af8)
+        angle = 0x2af8;
+    if (angle < 0x9de)
+        angle = 0x9de;
+    {
+        s32 random = RandomIntInternal(&data_0209e650.value);
+        mAngleX = 0xc1c;
+        mAngleY = (s16)(angle + ((random & 0x1fff) - 0x1000));
+    }
+    mAngleZ = 0;
+    mTimer = 22;
+    return 1;
+}
+
+SnowmanBreathParticle::SnowmanBreathParticle()
+{
+    mPos = data_ov027_02113d10;
+    mCollider.Init(mPos, 0x32000, 0x28000, 0x800002, 0x800000);
+    mTimer = 0;
+}
+
+int daSnmBth_c::IsPlayerInRange()
+{
+    daPly_c *player = ClosestPlayer();
+    mTalkPlayer = player;
+
+    Vector3 playerPos;
+    Vec3_Asr(&playerPos, &player->mPos, 3);
+    gScratchMtx = mInvModelMat;
+
+    Vector3 localPos;
+    MTX_MultVec43(&playerPos, &gScratchMtx, &localPos);
+    Vec3_LslInPlace(&localPos, 3);
+
+    if (localPos.x >= -0xe1000 && localPos.x <= 0xe1000 && localPos.y >= -0x5000 &&
+        localPos.y <= 0x300000 && localPos.z >= -0x430000 && localPos.z <= 0x430000)
+        return 1;
+    return 0;
+}
+
+/* daSnmBth_c::CleanupResources -- vtable slot 3. Releases the three shared
+ * files the class holds; it never touches `this`. */
+int daSnmBth_c::CleanupResources()
+{
+    data_ov002_0210da40.Release();
+    data_ov002_0210d9a0.Release();
+    data_ov002_0210d9c0.Release();
+    return 1;
+}
+
+/* daSnmBth_c::OnPendingDestroy -- vtable slot 12. The ROM body is empty: the
+ * override exists only to occupy the slot. */
+void daSnmBth_c::OnPendingDestroy()
+{
+}
+
+int daSnmBth_c::Render()
+{
+    int b = gGameMode;
+    b = (b == 2);
+    if (b)
+        return 1;
+    {
+        int i;
+        for (i = 0; i < PARTICLE_NUM; i++) {
+            mParticles[i].Render();
+        }
+    }
+    return 1;
+}
+
+int daSnmBth_c::Behavior()
+{
+    int b;
+    SnowmanBreathParticle *slotBase;
+    u8 *idx;
+    Vector3 pos;
+    int i;
+    SnowmanBreathParticle *slot;
+
+    b = gGameMode;
+    b = (b == 2);
+    if (b) {
+        return 1;
+    }
+
+    if (mTalkDone == 0) {
+        switch (mTalkState) {
+        case 0:
+            if (IsPlayerInRange() == 0) {
+                break;
+            }
+            if (mTalkPlayer->StartTalk(*this, 1) == 0) {
+                break;
+            }
+            mTalkState++;
+            break;
+        case 1:
+            pos.x = mPos.x;
+            pos.y = mPos.y;
+            pos.z = mPos.z;
+            pos.y = pos.y + 0x12c000;
+            if (mTalkPlayer->ShowMessage(*this, 0xbb, &pos, 0, 0) == 0) {
+                break;
+            }
+            mTalkState++;
+            break;
+        case 2:
+            if (mTalkPlayer->GetTalkState() == -1) {
+                mTalkPlayer->HasFinishedTalking();
+                mTalkDone = 1;
+            }
+            break;
+        }
+    } else {
+        if (IsPlayerInRange() != 0) {
+            mTalkTimer++;
+            if ((mTalkTimer & 7) != 0) {
+                slotBase = mParticles;
+                idx = &mNextParticle;
+                do {
+                    slot = slotBase + mNextParticle;
+                    b = slot->TrySpawn(*mTalkPlayer);
+                    *idx = *idx + 1;
+                    *idx = *idx % 50;
+                } while (b == 0);
+            }
+            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x184, mCamSpacePos, 0);
+        }
+    }
+
+    slot = mParticles;
+    i = 0;
+    do {
+        slot->Behavior();
+        i++;
+        slot++;
+    } while (i < PARTICLE_NUM);
+
+    return 1;
+}
+
+int daSnmBth_c::InitResources()
+{
+    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
+    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
+    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    mPos.x = 0x3fa770;
+    mPos.y = 0xcb2000;
+    mPos.z = 0x46988e;
+    mAngle.y = 0x5d30;
+    Vector3 pos;
+    Vec3_Asr(&pos, &mPos, 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
+    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
+    MTX_Inverse43(&gScratchMtx, &gScratchMtx);
+    mInvModelMat = gScratchMtx;
+    return 1;
+}
+
+/* SNOWMAN_BREATH factory. */
+daSnmBth_c *daSnmBth_c_classInit() {
+    return new daSnmBth_c();
+}
+
+/* Construction and destructor registration belong to this translation unit. */
+Vector3 data_ov027_02113d10(0x27a52b, 0xdf2000, 0x2626bb);
+
+/* The actor registry uses this factory, priorities, flags and clip ranges.
+ * SpawnInfo and the profile name are reconstructed interface names. */
+extern "C" SpawnInfo<daSnmBth_c> g_profile_SNOWMAN_BREATH = {
+    daSnmBth_c_classInit, 0x113, 0x86, 0x00800002, 0, 0x3e8000, 0x1000000, 0x7d0000};

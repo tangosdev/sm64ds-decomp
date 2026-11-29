@@ -71,8 +71,12 @@ class Fixture(unittest.TestCase):
     def symbols(self, module, entries):
         """entries: [(name, addr, kind)] -> that module's symbols.txt."""
         body = "".join("%s kind:%s addr:%s\n" % (n, k, a) for n, a, k in entries)
-        rel = ("config/arm9/symbols.txt" if module == "arm9"
-               else "config/arm9/overlays/%s/symbols.txt" % module)
+        if module == "arm9":
+            rel = "config/arm9/symbols.txt"
+        elif module in ("itcm", "dtcm"):
+            rel = "config/arm9/%s/symbols.txt" % module
+        else:
+            rel = "config/arm9/overlays/%s/symbols.txt" % module
         self.write(rel, body)
 
     def delinks(self, module, entries):
@@ -198,6 +202,12 @@ class CoinedLedgerRows(Fixture):
         """Not under a `main/` subdirectory, which is the spelling people write."""
         self.symbols("arm9", [("g_profile_BOOT", "0x020914a8", "data(any)")])
         self.ledger([("arm9", "0x020914a8", "old", "g_profile_BOOT", "x")])
+        self.assertEqual(self.run_tool()[0], 0)
+
+    def test_itcm_symbols_live_under_config_arm9(self):
+        """The autoload blocks' tables sit under config/arm9/, beside the overlays."""
+        self.symbols("itcm", [("OS_ResetSystem", "0x01ffdd98", "function(arm,size=0x68)")])
+        self.ledger([("itcm", "0x01ffdd98", "func_01ffdd98", "OS_ResetSystem", "x")])
         self.assertEqual(self.run_tool()[0], 0)
 
 
@@ -412,6 +422,37 @@ class RegistryScan(Fixture):
         """Not pending: no wave leaves a symbol in that state."""
         self.symbols("ov002", [
             ("who_is_this", "0x020baadc", "function(arm,size=0x30)"),
+            ("g_profile_HANSWITCH", "0x02109900", "data(any)"),
+        ])
+        self.delinks("ov002", [("src/x.c", "0x020baadc", "0x020bab0c")])
+        self.ledger([])
+        self.registry([self._row()])
+        rc, out = self.run_tool()
+        self.assertEqual(rc, 1)
+        self.assertIn("factory symbol diverged", out)
+
+    def test_the_proposed_name_with_cpp_linkage_is_complete(self):
+        """symbols.txt carries the linkage; the registry carries the source name.
+
+        `daKpa_c_classInit()` defined in a .cpp without `extern "C"` links as
+        `_Z17daKpa_c_classInitv`: the same function under the same name.
+        """
+        name = "daObjSwitch_c_classInit_HANSWITCH"
+        self.symbols("ov002", [
+            ("_Z%d%sv" % (len(name), name), "0x020baadc", "function(arm,size=0x30)"),
+            ("g_profile_HANSWITCH", "0x02109900", "data(any)"),
+        ])
+        self.delinks("ov002", [("src/d_a_obj_switch_hanswitch.c", "0x020baadc", "0x020bab0c")])
+        self.ledger([])
+        self.registry([self._row()])
+        rc, out = self.run_tool()
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("diverged [", out)
+
+    def test_a_cpp_mangling_of_another_name_still_diverges(self):
+        """Only the mangled source name is compared, not a prefix of it."""
+        self.symbols("ov002", [
+            ("_Z31daObjSwitch_c_classInit_HANSWITv", "0x020baadc", "function(arm,size=0x30)"),
             ("g_profile_HANSWITCH", "0x02109900", "data(any)"),
         ])
         self.delinks("ov002", [("src/x.c", "0x020baadc", "0x020bab0c")])

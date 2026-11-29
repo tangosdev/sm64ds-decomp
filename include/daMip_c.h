@@ -14,14 +14,14 @@
  *
  *     0x110 dCcAc_c         0x34    -> 0x144
  *     0x144 dBgCh_Actr               0x1bc   -> 0x300
- *     0x300 ModelAnim                  0x64    -> 0x364
+ *     0x300 dExtAnmModel_c                  0x64    -> 0x364
  *     0x368 dExtShadowModel_c                0x28    -> 0x390
  *     0x3c0 dExtShadowModel_c                0x28    -> 0x3e8
  *
  * Typing them absorbed markers that were their insides:
- *   - unk_308 = ModelAnim.data.modelFile
- *   - unk_30c = ModelAnim.data.materials
- *   - unk_35c = ModelAnim.speed
+ *   - unk_308 = dExtAnmModel_c.data.modelFile
+ *   - unk_30c = dExtAnmModel_c.data.materials
+ *   - unk_35c = dExtAnmModel_c.speed
  *
  * SIZE IS THE ROM'S OWN: `daMip_c_classInit` calls
  * `fBase_c::operator new(1140)` -- 0x474 -- and stores this class's
@@ -39,17 +39,15 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAc_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
 
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
-
 struct daMip_c : dEnemyBase_c {
     dCcAc_c           mdCcAc_c;   /* 0x110 */
     dBgCh_Actr                 mWithMeshClsn;         /* 0x144 */
-    ModelAnim                    mModelAnim;            /* 0x300 */
+    dExtAnmModel_c mAnmModel;                         /* 0x300 */
     /* The current animation-state descriptor. Behavior compares it by ADDRESS
        against four file-scope ov085 objects (0213068c / 021306ac / 021306bc /
        021306dc) and reads a pointer-to-member sequence out of it at +0x08, so it
@@ -57,19 +55,25 @@ struct daMip_c : dEnemyBase_c {
        assigns it. */
     s32                          mState;                /* 0x364 */
     dExtShadowModel_c                  mShadowModel1;         /* 0x368 */
-    /* 0212bcc8 / 0212bdbc copy data_020a0e68 here then DropShadowRadHeight. */
-    s32                          mShadowMtx[12];        /* 0x390 */
+    /* 0212bcc8 / 0212bdbc copy gScratchMtx here then DropShadowRadHeight. */
+    Matrix4x3 mShadowMtx;                                     /* 0x390 */
     dExtShadowModel_c                  mShadowModel2;         /* 0x3c0 */
-    u8  pad_3e8[0x34];
+    /* Mirror-shadow matrix, x reflected across 0x1086000. */
+    Matrix4x3 mMirrorMtx; /* 0x3e8 */
+    u8 pad_418[4];
     /* Idle/talk/save step: StateIdleMain cycles 0..2; StateSaveTalkMain walks
        0,1,2; several inits zero it. */
     s32                          mActionStep;           /* 0x41c */
     s32                          mColorVariant;         /* 0x420 */
     /* HorzAngle target; ApproachAngle reads it (StateSaveTalkMain / StateIdleMain). */
     s16                          mTargetAngY;           /* 0x424 */
-    u8                           unk_426;               /* 0x426 -- set to 2 the frame Yoshi eats it;
-                                                            read only as `!= 0`, to force the idle
-                                                            state and zero mHorzSpeed */
+    /* How the rabbit was caught: 0 still wild, 1 caught and set down
+       (StateReleasedInit), 2 eaten by Yoshi (Behavior's UpdateYoshiEat
+       branch). UpdateGrab sends a nonzero rabbit to Released instead of
+       Caught; Behavior forces it back into Caught and zeroes mHorzSpeed;
+       StateCaughtMain turns it to face the player, and at 2 it talks
+       without being held. */
+    u8 mCatchState; /* 0x426 */
     /* The talk sequence: 0 offers the message, 1 waits for the player's talk
        state to end, 2 is done. Behavior walks it in exactly that order. */
     u8                           mTalkState;            /* 0x427 */
@@ -84,10 +88,8 @@ struct daMip_c : dEnemyBase_c {
        branch) and reset together with it once it passes 0x96. */
     u8                           mEatenTimer;           /* 0x42a */
     u8  pad_42b[0x1];
-    /* StateIdleInit snapshots pos here; StateIdleMain HorzAngle's to it. */
-    s32                          mIdlePosX;             /* 0x42c */
-    s32                          mIdlePosY;             /* 0x430 */
-    s32                          mIdlePosZ;             /* 0x434 */
+    /* StateIdleInit snapshots mPos here; StateIdleMain HorzAngle's to it. */
+    Vector3 mIdlePos;                                   /* 0x42c */
     s32                          mPathId;               /* 0x438 -- param1 & 0xff, handed to PathPtr::FromID */
     s32                          mRabbitId;             /* 0x43c */
     s32                          mCharacterId;          /* 0x440 */
@@ -97,9 +99,9 @@ struct daMip_c : dEnemyBase_c {
     s32                          mPathDir;              /* 0x44c */
     u8  pad_450[0xc];
     /* Assigned ClosestPlayer(); ShowMessage / GetTalkState / DropActor. */
-    Player                      *mTalkingPlayer;        /* 0x45c */
+    daPly_c *mTalkingPlayer; /* 0x45c */
     /* StateSaveTalkMain / StateCaughtMain store the player they turn toward. */
-    Player                      *mSaveTalkPlayer;       /* 0x460 */
+    daPly_c *mSaveTalkPlayer; /* 0x460 */
     /* TestWaterBelow caches the water-detect clsn Y. */
     s32                          mFloorY;               /* 0x464 */
     /* (mColorVariant << 1) + the material record's own +0x20 word. Render writes
@@ -160,20 +162,12 @@ struct daMip_c : dEnemyBase_c {
     int  StateIdleMain();
     int  StateTalkInit();                  /* record 0x021306dc */
     int  StateTalkMain();
-
-    static void *operator new(unsigned long size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daMip_c_size_must_be_0x474[sizeof(daMip_c) == 0x474 ? 1 : -1];
-#endif
 
 /* ~daMip_c, the key function, owns the compiler-emitted definition of this
- * vtable. The factory is `return new daMip_c()`; the leaf size_t operator new
- * forwards to `_ZN7fBase_cnwEj` until #2570's fBase overload lands. */
-extern int _ZTV7daMip_c[];
+ * vtable. The factory is `return new daMip_c()`, which calls the inherited
+ * fBase_c::operator new (`_ZN7fBase_cnwEm`). */
 
 #endif /* DAMIP_C_H */

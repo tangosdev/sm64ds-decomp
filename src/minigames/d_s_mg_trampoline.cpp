@@ -1,532 +1,426 @@
 //cpp
+#include "dFdBrightness_c.h"
+#include "nitro/hw/registers.h"
+#include "math/Approach.h"
+#include "math/CalcLib.h"
+#include "nitro/gx/g3x.h"
+#include "nitro/fx/fx_cp.h"
 /* dScMgTrampoline_c -- Trampoline Time. Draw a line on the touch screen
  * (up to three at once) and bounce Mario to the lit door. Three misses
  * end the round.
  *
  * Functions are written in reverse of ROM order; do not reorder.
- * `opt_loop_invariants off` above Virtual88 has no matching `on`, so it
- * applies to the whole file. TUBUILD CONFLICT comments are paired with
- * the manifest; leave them.
+ * `opt_loop_invariants off` above PaintSquare has no matching `on`, so it
+ * applies to the whole file. Measured 2026-11-06: PaintSquare is the only
+ * function in the TU whose bytes move when invariants are hoisted, and the
+ * setting still cannot be narrowed to it -- this TU leaves codegen deferred,
+ * so mwccarm reads the state at the end of the file and an `on` placed after
+ * PaintSquare (or after the function following it) puts hoisting back for
+ * PaintSquare as well.
  *
  * leftovers:
- * - The factory still builds the object by hand, so its offset stores
- *   stay raw.
- * - Desc::Render, Desc::Update and func_ov006_02120d0c keep raw offsets:
- *   the member-access form DIFFed there.
- * - The score pool (func_ov006_02120b7c..func_ov006_02120d8c) stays free:
- *   it works on the file-scope live-list globals, not one object, and
- *   func_ov006_02120d0c is the entry dMgTrmpln2Mario_c calls.
- * - func_ov006_021225a8 / func_ov006_02120938 stay free: the shared empty
- *   ctor/dtor pair for the Desc pool, used by d_s_mg_trampoline2.cpp too.
+ * - TrmpFx_Spawn, ClearAll, UpdateAll and DrawAll stay free: no object
+ *   receiver. InitPool, Link and Unlink are TrmpScorePopup methods.
+ *   TrmpFx_Spawn is the entry dMgTrmpln2Mario_c calls.
  * - ov004 helpers and most data symbols are unnamed.
  */
 
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_s_mg_trampoline_AssetId {
+    ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN = 0x00a5,
+    ASSET_D_2D_MG_BG_TRAMPOLINE_NCL_BIN = 0x00a6,
+    ASSET_D_2D_MG_BG_TRAMPOLINE_NSC_BIN = 0x00a7,
+    ASSET_D_2D_MG_TRAMPOLINE_NCL_BIN = 0x0108
+};
+
 #include "dScMgTrampoline_c.h"
+#include "TrmpScorePopup.h"
+#include "TrmpLine.h"
+#include "SpawnInfo.h"
 #include "types.h"
-#include "G2x.h"
+#include "OamAttr.h"
+#include "nitro/gx/g2.h"
 #include "Sound.h"
 #include "PlayerInput.h"
-/* local: the ROM re-reads the slot byte at each use here, so keep the read volatile. */
-#define ACTIVE_SLOT (*(volatile unsigned char *)&gActivePlayerSlot)
-/* local: these readers only reproduce through a 4-byte-record view of the lane. */
-#define TOUCH_REC(lane) ((unsigned char (*)[4])(lane))
-
-namespace cstd { int fdiv(int numerator, int denominator); }
-namespace G2   { void *GetBG0ScrPtr(); void *GetBG1ScrPtr(); void *GetBG2ScrPtr(); void *GetBG3ScrPtr(); void *GetBG2CharPtr(); }
-namespace GX   { void LoadBGPltt(const void *src, u32 offset, u32 size); void LoadOBJPltt(const void *src, u32 offset, u32 size); }
-namespace G3X  { void SetFog(bool enable, int blend, int slope, int offset); }
-
-/* Local stand-ins for types no header declares yet. */
-typedef short s16;
-
-struct Node { struct Node* next; };
-
-/* One floating score. Five of these are mArray3. Spawned when a Mario
-   lands: x starts at the right edge and drifts left, y eases toward
-   targetY, and number is the score drawn by func_ov004_020b2444.
-   Same 0x24 shape as dScMgJump2_c's Elem. targetX is written and not
-   read by this TU's step. */
-struct Desc {
-    Node *next;     /* +0x00 -- the live list */
-    int x;          /* +0x04 -- 20.12 */
-    int y;          /* +0x08 */
-    int targetX;    /* +0x0c */
-    int targetY;    /* +0x10 */
-    int speedX;     /* +0x14 */
-    int speedY;     /* +0x18 -- func_0203d630 damps it with speedX (it
-                       scales both words); not applied here */
-    u16 life;       /* +0x1c */
-    u16 number;     /* +0x1e */
-    u16 active;     /* +0x20 */
-
-    void Spawn(int y, int number); /* fills a slot and links it live */
-    void Update();                 /* ticks life, eases toward targetY */
-    void Render();                 /* draws the number when active */
-};
-
-/* Shadow of the scene's +0x68/+0x6c, which sit in dScMgBase_c padding.
-   Virtual88 reads the layer; InitBrush writes both. */
-struct Obj {
-    unsigned char pad0[0x68];
-    unsigned char brushOn;
-    unsigned char pad1[3];
-    int bgLayer;
-};
-
-typedef struct UnkObj UnkObj;
-
-struct UnkObj {
-    int (**vt)(UnkObj*);
-};
-
-typedef struct Vec2s { s16 x, y; } Vec2s;
+#include "nitro/fx/fx.h"
+#include "LevelRng.h"
+#include "decl_common.h"
+#include "Vector2Math.h"
+#include "dMgTrmplnShared.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+extern "C" void Mg_RenderSpriteBoth(OamAttr *a0, int, int, int, int);
+extern "C" void DrawOamSprite(OamAttr *attr, int, int, Matrix2x2 *mtx);
+extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
+extern "C" void Mg_CommitRecords(void);
+extern "C" s32 GetGameLanguage(void);
 
 
-/* Raw storage form of mwccarm's eight-byte single-inheritance PMF. Behavior
-   gives the live scene storage its dScMgTrampoline_c::State meaning at the
-   dispatch site; these descriptors retain the raw form because direct
-   namespace-scope PMF initialization makes
-   mwccarm 2004/b56 emit a __sinit, .ctor entry, and five anonymous data
-   temporaries that the cartridge does not contain. */
-struct P2 { int a, b; };
+extern int sTrmpRowScreenY[];
 
-// Preserve the original front end's blind two-word aggregate copy in C++ mode.
-struct P2Words { int words[2]; };
+OamAttr data_ov006_02134f28[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
+OamAttr *sTrmpRowMarkerSprite = data_ov006_02134f28;
+/* Named parameters keep the PMF @NNN literals stable once these are methods. */
+void TrmpFx_Link(TrmpScorePopup *entry);
 
-struct TrampolineTimeProfile {
-    void *(*spawn)(void);
-    s16 behaviorPriority;
-    s16 renderPriority;
-};
+extern TrmpScorePopup *sTrmpFxList;
 
-typedef char TrampolineTimeProfile_size_must_be_8[
-    sizeof(TrampolineTimeProfile) == 8 ? 1 : -1];
+extern int sTrmpFxCount;
 
-/* TUBUILD CONFLICT -- alternate body of struct 'P2', from the legacy file for func_ov006_021218c4, NOT applied:
-struct P2 { int a, b; };
-*/
+extern TrmpScorePopup *sTrmpFxPool;
 
-/* TUBUILD CONFLICT -- alternate body of struct 'P2', from the legacy file for func_ov006_02121cf4, NOT applied:
-struct P2 { int a, b; };
-*/
+extern int sTrmpBrushWord[];
 
-/* TUBUILD CONFLICT -- alternate body of struct 'P2', from the legacy file for func_ov006_02121f04, NOT applied:
-struct P2 { int a, b; };
-*/
+extern const unsigned char sTrmpBrushPltt[];
 
-/* TUBUILD CONFLICT -- alternate body of struct 'Obj', from the legacy file for _ZN17dScMgTrampoline_c13InitResourcesEv, NOT applied:
-struct Obj {
-    virtual void m00();
-    virtual void m04();
-    virtual void m08();
-    virtual void m0c();
-    virtual void m10();
-    virtual void m14();
-    virtual void m18();
-    virtual void m1c();
-    virtual void m20();
-    virtual void m24();
-    virtual void m28();
-    virtual void m2c();
-    virtual void m30();
-    virtual void m34();
-    virtual void m38();
-    virtual void m3c();
-    virtual void m40();
-    virtual void m44();
-    virtual void m48(int a);
-};
-*/
+extern dFdBrightness_c *gSceneFader;
 
+int sTrmpTouchBlocked = 1;
 extern "C" {
-extern void func_ov004_020afdd0(void *a, int b, int c, int d, int e);
-extern int data_ov006_0212f0c8[];
-extern int data_ov006_02134f24;
-extern int _Z15ApproachLinear2Rsss(s16 *dst, s16 a, s16 b);
-extern void func_ov004_020b2444(int,int,int,int,int,int,int);
-extern void func_ov006_02120bc8(int *self);
-extern struct Node* data_ov006_02142f64;
-extern int data_ov006_02142f70;
-extern int data_ov006_02142f68;
-
-extern int data_ov006_02142f6c[];
-extern void *func_02054efc(void);
-extern void *func_02054ea8(void);
-extern int func_02054d88(void);
-extern void MultiCopy_Int(int *dst, int *src, int len);
-extern void MultiStore16(unsigned short val, char *dst, int nbytes);
-extern const unsigned char data_ov006_0212f0d0[];
-extern UnkObj* data_0209f5bc;
-extern int data_ov006_0213fa9c;
-unsigned int func_02012790(unsigned int a);
-int func_ov006_020d0c38(Vec2s* a, Vec2s* b);
-
 void SetBg2Offset(int a, int b);
-int func_ov004_020b04c0(void);
-extern "C" unsigned char data_0209d45c;
-extern "C" void func_ov004_020ad90c(void *scene);
-int  GetGameLanguage(void);
-void DrawOamSprite(void *a0, void *a1, int a2, void *a3);
-int  RenderOamMainScreen(int a0, int a1, int a2, int a3, int a4);
-extern void func_ov004_020ae5c4(void *a, int b, int c, int d, int e, int f, int g);
+}
+
+extern unsigned char gMainScreenLayers;
+struct OamAttr;
+
+struct Matrix2x2;
 extern int func_020126e8(int a);
+
 extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
-extern short data_ov006_02140538;
 
-extern void func_ov006_020cd39c(...);
-extern int _Z14ApproachLinearRiii(int*,int,int);
-extern int func_ov006_020cd158(void);
-extern void func_ov004_020b0a54(int);
-extern void func_ov006_020cd1e0(void *c);
-extern int data_ov006_02140588;
-extern int data_ov006_0213b0ec;
-extern int data_ov006_0214058c;
-extern int data_ov006_02142f60;
-extern int data_0209e650;
-extern void func_ov006_020d0ac0(void);
-extern int func_ov006_020ccd04(int *r0);
-extern void func_ov006_020cc9fc(char *c);
-extern int RandomIntInternal(int *seed);
-extern "C" void func_ov006_020cd62c(int n);
-extern "C" void func_ov006_020cd510(int a);
-void func_ov006_020d0bd8(void);
-extern s16 data_ov006_0212e04c;
-extern s16 data_ov006_0212e044;
-extern s16 data_ov006_0212e048;
-extern void Camera_UpdateMatrices(void *cam);
-extern int LoadFile(int handle);
-extern void DecompressLZ16(int src, void *dst);
-extern void Deallocate(void *ptr);
-extern int data_ov006_0213fadc[];
-extern void InitialiseVramGlobals(void);
-extern s16 data_02082414;
-extern int func_ov006_020cd658(unsigned char *, int);
-extern void func_ov006_02120d8c(void *, int);
-extern void func_ov006_020d0b2c(void);
-extern void func_ov004_020b04d0(int);
-extern void func_ov006_020cd424(unsigned int, int);
-extern void func_ov006_02120ca0(void);
-extern int data_ov006_0213fb18[];
-extern void func_ov006_020c8a9c(int, int);
-extern void func_02012718(int, int);
-extern void func_ov006_02120c40(void);
-extern void func_ov004_020adb1c(int);
-extern void func_ov006_02120c08(void);
-extern int *data_ov006_0213fb04[];
-extern int data_ov006_02134ecc;
-extern void func_ov004_020b1a5c(int, int);
-extern void *data_ov006_02134f00[];
-extern void *data_ov006_02134f08;
-extern void func_ov006_020cd270(void);
-extern void func_ov006_020d09e0(void);
-extern void *_ZN11dScMgBase_cC2Ev(void *self);
-extern void _ZN8Particle10SysTrackerC1Ev(void *self);
-extern void __cxa_vec_ctor(void *base, int count, int stride, void *ctor, void *dtor);
-extern int _ZTV14dScMgD3DBase_c[];
-extern int _ZTV17dScMgTrampoline_c[];
-extern void func_ov006_020cd12c(void);
-extern void func_ov006_020d100c(void);
-extern void func_ov006_021225a8(void);
+extern short sTrmpGoalRow[];
 
-void *dScMgTrampoline_c_classInit(void);
-/* Literal aliases used only to make the five ROM PMF relocations static data.
-   Their definitions below are real compiler-spelled C++ members. Each is a
-   local extern: a pointer to member cannot convert to the int word a P2
-   entry holds, so dScMgTrampoline_c.h's declarations cannot fill the table. */
-extern "C" void _ZN17dScMgTrampoline_c9StateDoneEv(void);       /* local extern: PMF -> int */
-extern "C" void _ZN17dScMgTrampoline_c13StateWaitExitEv(void);  /* local extern: PMF -> int */
-extern "C" void _ZN17dScMgTrampoline_c12StateResultsEv(void);   /* local extern: PMF -> int */
-extern "C" void _ZN17dScMgTrampoline_c9StatePlayEv(void);       /* local extern: PMF -> int */
-extern "C" void _ZN17dScMgTrampoline_c10StateIntroEv(void);     /* local extern: PMF -> int */
-extern int data_ov006_02134d40[];
-extern int data_ov006_02134d4c[];
-extern int data_ov006_02134d58[];
-extern int data_ov006_02134d34[];
-extern int data_ov006_02134d28[];
-extern int data_ov006_021373a4[];
-extern int data_ov006_021373fc[];
-extern int data_ov006_0213734c[];
-extern int data_ov006_021372f4[];
-extern int data_ov006_02137454[];
+extern int sTrmpComboCount;
+
+extern int sTrmp3DLives;
+
+extern int sTrmpMariosInPlay;
+
+extern int sTrmpAnyOnLedge[];
+void TrmpLine_UpdateAll(void);
+void TrmpLine_CreateStartLineT1(void);
+
+extern s16 sTrmpIntroFromX;
+
+extern s16 sTrmpStartTouchX;
+
+extern s16 sTrmpStartTouchY;
+extern "C" {
+extern void *LoadFile(int handle);
+
+extern void DecompressLZ16(void *src, void *dst);
+}
+
+extern "C" void Deallocate(void *ptr);
+
+extern int sTrmpNcgByLanguage[];
+
+extern "C" void InitialiseVramGlobals(void);
+
+extern const s16 data_02082414[];
+extern "C" int Trmp3DMario_InitPool(unsigned char *a0, int a1);
+void TrmpFx_InitPool(TrmpScorePopup *records, int count);
+void TrmpLine_LoadTextures(void);
+extern "C" void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight);
+void TrmpFx_ClearAll(void);
+
+
+extern "C" void func_02012718(int, int);
+void TrmpFx_UpdateAll(void);
+void TrmpFx_DrawAll(void);
+OamAttr data_ov006_02134ef8[1] = {{0x40fc, 0x01f8, 0x1078, 0xffff}};
+OamAttr data_ov006_02134ef0[1] = {{0x40fc, 0x01f8, 0x107a, 0xffff}};
+OamAttr *sTrmpDoorSignSprites[] = {data_ov006_02134ef8, data_ov006_02134ef0};
+
+OamAttr data_ov006_02134f0c[3] = {
+    {0x00e0, 0x81f0, 0x1014, 0x0000},
+    {0x4000, 0x81f0, 0x1018, 0x0000},
+    {0x4010, 0x41f0, 0x1058, 0xffff},
+};
+OamAttr *sTrmpArrowSprite = data_ov006_02134f0c;
+extern "C" void Trmp3DMario_DrawAll(void);
+void TrmpLine_DrawAll(void);
+dScMgTrampoline_c *dScMgTrampoline_c_classInit(void);
+
+OamAttr data_ov006_02134d64[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0040, 0xffff},
+};
+OamAttr data_ov006_02134d7c[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0044, 0xffff},
+};
+OamAttr data_ov006_02134d94[3] = {
+    {0x40f8, 0x81d8, 0x0082, 0x0000},
+    {0x40f8, 0x81f8, 0x0086, 0x0000},
+    {0x00f8, 0x4018, 0x0040, 0xffff},
+};
+OamAttr data_ov006_02134dac[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0040, 0xffff},
+};
+OamAttr data_ov006_02134dc4[3] = {
+    {0x00f8, 0x4018, 0x0000, 0x0000},
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0xffff},
+};
+OamAttr data_ov006_02134ddc[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0000, 0xffff},
+};
+OamAttr data_ov006_02134df4[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0044, 0xffff},
+};
+OamAttr data_ov006_02134e0c[3] = {
+    {0x40f8, 0x81e8, 0x0082, 0x0000},
+    {0x40f8, 0x8008, 0x0086, 0x0000},
+    {0x00f8, 0x41d8, 0x0044, 0xffff},
+};
+OamAttr data_ov006_02134e24[3] = {
+    {0x40f8, 0x81e8, 0x0082, 0x0000},
+    {0x40f8, 0x8008, 0x0086, 0x0000},
+    {0x00f8, 0x41d8, 0x0040, 0xffff},
+};
+OamAttr data_ov006_02134e3c[3] = {
+    {0x00f8, 0x4018, 0x0044, 0x0000},
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0xffff},
+};
+OamAttr data_ov006_02134e54[3] = {
+    {0x40f8, 0x81e8, 0x0002, 0x0000},
+    {0x40f8, 0x8008, 0x0006, 0x0000},
+    {0x00f8, 0x41d8, 0x0000, 0xffff},
+};
+OamAttr data_ov006_02134e6c[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0000, 0xffff},
+};
+OamAttr data_ov006_02134e84[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0040, 0xffff},
+};
+OamAttr data_ov006_02134e9c[3] = {
+    {0x40f8, 0x81d8, 0x0002, 0x0000},
+    {0x40f8, 0x81f8, 0x0006, 0x0000},
+    {0x00f8, 0x4018, 0x0000, 0xffff},
+};
+OamAttr data_ov006_02134eb4[3] = {
+    {0x40f8, 0x81d8, 0x0082, 0x0000},
+    {0x40f8, 0x81f8, 0x0086, 0x0000},
+    {0x00f8, 0x4018, 0x0044, 0xffff},
+};
+
+OamAttr *sTrmpPuffItalian[3] = {data_ov006_02134e9c, data_ov006_02134d94, data_ov006_02134eb4};
+OamAttr *sTrmpPuffGerman[3] = {data_ov006_02134e6c, data_ov006_02134d64, data_ov006_02134d7c};
+OamAttr *sTrmpPuffEnglish[3] = {data_ov006_02134dc4, data_ov006_02134e84, data_ov006_02134e3c};
+OamAttr *sTrmpPuffSpanish[3] = {data_ov006_02134e54, data_ov006_02134e24, data_ov006_02134e0c};
+OamAttr *sTrmpPuffFrench[3] = {data_ov006_02134ddc, data_ov006_02134dac, data_ov006_02134df4};
+
+extern OamAttr *sMgTextSpritesEnglish[];
+
+extern OamAttr *sMgTextSpritesSpanish[];
+
+extern OamAttr *sMgTextSpritesFrench[];
+
+extern OamAttr *sMgTextSpritesGerman[];
+
+extern OamAttr *sMgTextSpritesItalian[];
 
 /* Data owned by the same original TU. */
-P2 data_ov006_0213faa0 = { (int)_ZN17dScMgTrampoline_c13StateWaitExitEv, 0 };
-P2 data_ov006_0213faa8 = { (int)_ZN17dScMgTrampoline_c9StateDoneEv, 0 };
-P2 data_ov006_0213fab0 = { (int)_ZN17dScMgTrampoline_c10StateIntroEv, 0 };
-TrampolineTimeProfile g_profile_MG_TRAMPOLINE = {
-    dScMgTrampoline_c_classInit, 0x180, 0x180
+BaseSpawnInfo<dScMgTrampoline_c> g_profile_MG_TRAMPOLINE = {
+    dScMgTrampoline_c_classInit,
+    0x180,
+    0x180,
 };
-P2 data_ov006_0213fac0 = { (int)_ZN17dScMgTrampoline_c9StatePlayEv, 0 };
-P2 data_ov006_0213fac8 = { (int)_ZN17dScMgTrampoline_c12StateResultsEv, 0 };
-int data_ov006_0213fadc[] = { 0x107, 0x109, 0x104, 0x105, 0x106 };
-int *data_ov006_0213fb04[] = {
-    data_ov006_021373a4,
-    data_ov006_021373fc,
-    data_ov006_0213734c,
-    data_ov006_021372f4,
-    data_ov006_02137454
-};
-int data_ov006_0213fb18[] = {
-    (int)data_ov006_02134d40,
-    (int)data_ov006_02134d4c,
-    (int)data_ov006_02134d58,
-    (int)data_ov006_02134d34,
-    (int)data_ov006_02134d28
-};
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_02142f64, from the legacy file for func_ov006_02120bc8, NOT applied: extern void *data_ov006_02142f64; */
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_02142f64, from the legacy file for func_ov006_02120c08, NOT applied: extern void *data_ov006_02142f64; */
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_02142f68, from the legacy file for func_ov006_02120ca0, NOT applied: extern char* data_ov006_02142f68; */
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_02142f64, from the legacy file for func_ov006_02120ca0, NOT applied: extern int data_ov006_02142f64; */
-/* TUBUILD CONFLICT -- alternate declaration of _ZN2G213GetBG2CharPtrEv, from the legacy file for func_ov006_02120f18, NOT applied: extern char *_ZN2G213GetBG2CharPtrEv(void); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02054efc, from the legacy file for func_ov006_02120f18, NOT applied: extern char *func_02054efc(void); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02054ea8, from the legacy file for func_ov006_02120f18, NOT applied: extern char *func_02054ea8(void); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02054d88, from the legacy file for func_ov006_02120f18, NOT applied: extern char *func_02054d88(void); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02054d88, from the legacy file for _ZN17dScMgTrampoline_c11OnAttacked2Ev, NOT applied: int func_02054d88(void); */
-/* TUBUILD CONFLICT -- alternate declaration of MultiStore16, from the legacy file for _ZN17dScMgTrampoline_c11OnAttacked2Ev, NOT applied: void MultiStore16(u16 val, void* dst, int nbytes); */
-/* TUBUILD CONFLICT -- alternate declaration of func_ov004_020afdd0, from the legacy file for _ZN17dScMgTrampoline_c6RenderEv, NOT applied: void func_ov004_020afdd0(void *a0, int a1, int a2, int a3, int a4); */
-/* TUBUILD CONFLICT -- alternate declaration of MultiStore16, from the legacy file for func_ov006_02121778, NOT applied: extern void MultiStore16(unsigned short a, int b, int c); */
-/* TUBUILD CONFLICT -- alternate declaration of func_ov006_020cd39c, from the legacy file for func_ov006_021218fc, NOT applied: extern void func_ov006_020cd39c(...); */
-/* TUBUILD CONFLICT -- alternate declaration of _Z14ApproachLinearRiii, from the legacy file for func_ov006_021218fc, NOT applied: extern int _Z14ApproachLinearRiii(int *v, int step, int rate); */
-/* TUBUILD CONFLICT -- alternate declaration of _Z15ApproachLinear2Rsss, from the legacy file for func_ov006_021218fc, NOT applied: extern int _Z15ApproachLinear2Rsss(short *v, short step, short rate); */
-/* TUBUILD CONFLICT -- alternate declaration of _ZN5Sound12PlayBank2_2DEj, from the legacy file for func_ov006_021218fc, NOT applied: extern void _ZN5Sound12PlayBank2_2DEj(unsigned int bank); */
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_02140588, from the legacy file for func_ov006_02121bc8, NOT applied: extern "C" int data_ov006_02140588; */
-/* TUBUILD CONFLICT -- alternate declaration of func_ov006_02120a18, from the legacy file for func_ov006_02121cf4, NOT applied: extern void func_ov006_02120a18(char* p, int v); */
-/* TUBUILD CONFLICT -- alternate declaration of _ZN5Sound12PlayBank2_2DEj, from the legacy file for func_ov006_02121cf4, NOT applied: extern void _ZN5Sound12PlayBank2_2DEj(unsigned int n); */
-/* TUBUILD CONFLICT -- alternate declaration of func_ov006_020d0ac0, from the legacy file for func_ov006_02121d64, NOT applied: void func_ov006_020d0ac0(void); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02054d88, from the legacy file for func_ov006_02121d64, NOT applied: int func_02054d88(void); */
-/* TUBUILD CONFLICT -- alternate declaration of MultiStore16, from the legacy file for func_ov006_02121d64, NOT applied: void MultiStore16(u16 val, char *dst, int nbytes); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02012718, from the legacy file for func_ov006_02121d64, NOT applied: void func_02012718(void *a, int b); */
-/* TUBUILD CONFLICT -- alternate declaration of RandomIntInternal, from the legacy file for func_ov006_02121d64, NOT applied: int RandomIntInternal(int *seed); */
-/* TUBUILD CONFLICT -- alternate declaration of func_ov004_020ae5c4, from the legacy file for func_ov006_02121d64, NOT applied: void func_ov004_020ae5c4(void *a, int b, int c, int d, int e, int f, int g); */
-/* TUBUILD CONFLICT -- alternate declaration of func_020126e8, from the legacy file for func_ov006_02121d64, NOT applied: int func_020126e8(int a); */
-/* TUBUILD CONFLICT -- alternate declaration of func_02012468, from the legacy file for func_ov006_02121d64, NOT applied: int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h); */
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_0212e044, from the legacy file for func_ov006_02121f04, NOT applied: extern short data_ov006_0212e044; */
-/* TUBUILD CONFLICT -- alternate declaration of data_ov006_0212e048, from the legacy file for func_ov006_02121f04, NOT applied: extern short data_ov006_0212e048; */
-/* TUBUILD CONFLICT -- alternate declaration of GetGameLanguage, from the legacy file for _ZN17dScMgTrampoline_c13OnTurnIntoEggEi, NOT applied: extern int GetGameLanguage(void); */
-/* TUBUILD CONFLICT -- alternate declaration of _ZN4cstd4fdivEii, from the legacy file for _ZN17dScMgTrampoline_c13InitResourcesEv, NOT applied: extern s32 _ZN4cstd4fdivEii(s32 a, s32 b); */
-/* TUBUILD CONFLICT -- alternate declaration of data_0209d45c, from the legacy file for _ZN17dScMgTrampoline_c13InitResourcesEv, NOT applied: extern u8 data_0209d45c; */
-/* TUBUILD CONFLICT -- alternate declaration of GetGameLanguage, from the legacy file for func_ov006_0212231c, NOT applied: extern s32 GetGameLanguage(void); */
-/* TUBUILD CONFLICT -- alternate declaration of _ZN2G213GetBG2CharPtrEv, from the legacy file for func_ov006_0212231c, NOT applied: extern char *_ZN2G213GetBG2CharPtrEv(void); */
-/* TUBUILD CONFLICT -- alternate declaration of MultiStore16, from the legacy file for func_ov006_0212231c, NOT applied: extern void MultiStore16(u16 val, char *dst, int nbytes); */
-/* TUBUILD CONFLICT -- alternate declaration of _ZN2GX10LoadBGPlttEPKvjj, from the legacy file for func_ov006_0212231c, NOT applied: extern void _ZN2GX10LoadBGPlttEPKvjj(const void *p, u32 a, u32 b); */
+
+int sTrmpNcgByLanguage[] = {0x107, 0x109, 0x104, 0x105, 0x106};
+
+OamAttr **sTrmpTextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSpritesSpanish,
+                                          sMgTextSpritesFrench, sMgTextSpritesGerman,
+                                          sMgTextSpritesItalian};
+
+OamAttr **sTrmpPuffXByLanguage[] = {sTrmpPuffEnglish, sTrmpPuffSpanish, sTrmpPuffFrench,
+                                    sTrmpPuffGerman, sTrmpPuffItalian};
+
+TrmpScorePopup::TrmpScorePopup() {}
+
+/* `new dScMgTrampoline_c` reproduces it: the inline dScMgD3DBase_c
+   constructor, then this class's vtable, the three element arrays and the
+   door mark's clear. */
+dScMgTrampoline_c *dScMgTrampoline_c_classInit(void) {
+    return new dScMgTrampoline_c;
 }
 
-// @symbol func_ov006_021225a8
-extern "C" void func_ov006_021225a8(void)
-{
-}
+void dScMgTrampoline_c::InitDisplay() {
+    void *bgChar, *bgScr, *bgPltt, *objChar, *objPltt;
+    volatile u16 fill;
 
-// @symbol dScMgTrampoline_c_classInit
-extern "C" void *dScMgTrampoline_c_classInit(void)
-{
-    char *scene = (char *)_ZN7fBase_cnwEj(0x5dc8);
-    if (scene) {
-        char *it;
-        _ZN11dScMgBase_cC2Ev(scene);
-        *(int *)scene = (int)_ZTV14dScMgD3DBase_c;
-        *(short *)(scene + 0x4664) = 0;
-        it = scene + 0x466c;
-        {
-            char *end = scene;
-            end += 0x47e4;
-            do {
-                it += 0xbc;
-            } while (it != end);
-        }
-        _ZN8Particle10SysTrackerC1Ev(scene + 0x47e4);
-        // This TU owns the vtable object; +2 selects its ABI address point.
-        *(int *)scene = (int)(_ZTV17dScMgTrampoline_c + 2);
-        __cxa_vec_ctor(scene + 0x500c, 4, 0xd0,
-                      (void *)func_ov006_020cd12c,
-                      (void *)func_ov006_020ccfc8);
-        __cxa_vec_ctor(scene + 0x534c, 3, 0x32c,
-                      (void *)func_ov006_020d100c,
-                      (void *)func_ov006_020d1008);
-        __cxa_vec_ctor(scene + 0x5cd0, 5, 0x24,
-                      (void *)func_ov006_021225a8,
-                      (void *)func_ov006_02120938);
-        ((dScMgTrampoline_DoorMark *)(scene + 0x5d84))->Init();
-    }
-    return scene;
-}
+    bgChar = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN);
+    bgScr = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NSC_BIN);
+    bgPltt = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NCL_BIN);
+    objChar = LoadFile(sTrmpNcgByLanguage[GetGameLanguage()]);
+    objPltt = LoadFile(ASSET_D_2D_MG_TRAMPOLINE_NCL_BIN);
 
-// @symbol _ZN17dScMgTrampoline_c11InitDisplayEv
-void dScMgTrampoline_c::InitDisplay()
-{
-    int r8, r7, r6, r5, r4;
-    volatile u16 sp0;
-
-    r8 = LoadFile(0xa5);
-    r7 = LoadFile(0xa7);
-    r6 = LoadFile(0xa6);
-    r5 = LoadFile(data_ov006_0213fadc[GetGameLanguage()]);
-    r4 = LoadFile(0x108);
-
-    *(volatile u16 *)0x400000c = (*(volatile u16 *)0x400000c & ~3) | 2;
-    *(volatile u16 *)0x400000c = (*(volatile u16 *)0x400000c & 0x43) | 0x9110;
-    *(volatile u16 *)0x400000c &= ~0x40;
+    G2_SetBG2Priority(2);
+    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
+                         GX_BG_CHARBASE_0x10000);
+    G2_BG2Mosaic(0);
 
     {
-        char *dst = (char *)G2::GetBG2CharPtr();
-        sp0 = 0;
-        MultiStore16(sp0, dst, 0x4000);
+        char *dst = (char *)G2_GetBG2CharPtr();
+        fill = 0;
+        MIi_CpuClear16(fill, dst, 0x4000);
     }
-    DecompressLZ16(r8, (void *)((char *)G2::GetBG2CharPtr() + 0x4000));
-    DecompressLZ16(r7, (void *)G2::GetBG2ScrPtr());
-    GX::LoadBGPltt((const void *)r6, 0x1a0, 0x60);
+    DecompressLZ16(bgChar, ((char *)G2_GetBG2CharPtr() + 0x4000));
+    DecompressLZ16(bgScr, (void *)G2_GetBG2ScrPtr());
+    GX_LoadBGPltt(bgPltt, 0x1a0, 0x60);
 
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & ~3) | 1;
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & 0x43) | 0x1318;
-    *(volatile u16 *)0x400000e &= ~0x40;
+    G2_SetBG3Priority(1);
+    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
+                         GX_BG_CHARBASE_0x18000);
+    G2_BG3Mosaic(0);
 
-    DecompressLZ16(r5, (void *)0x6400000);
-    GX::LoadOBJPltt((const void *)r4, 0, 0x60);
+    DecompressLZ16(objChar, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(objPltt, 0, 0x60);
 
-    Deallocate((void *)r8);
-    Deallocate((void *)r7);
-    Deallocate((void *)r6);
-    Deallocate((void *)r5);
-    Deallocate((void *)r4);
+    Deallocate(bgChar);
+    Deallocate(bgScr);
+    Deallocate(bgPltt);
+    Deallocate(objChar);
+    Deallocate(objPltt);
 
     InitBrush(3);
 }
 
-// @symbol _ZN17dScMgTrampoline_c13InitResourcesEv
 /* Slot 0. Sets up the two cameras and the fog, then ends with a virtual
- * call to OnYoshiTryEat(-1), the scene's reset hook. */
-s32 dScMgTrampoline_c::InitResources()
-{
-    char *base = (char *)this;
+ * call to StartRound(-1), the scene's reset hook. */
+s32 dScMgTrampoline_c::InitResources() {
     s32 fov;
 
     this->mScrollY = 0x20;
     this->mScrollTargetY = this->mScrollY;
     InitDisplay();
-    data_0209d45c = 0x1d;
-    G3X::SetFog(false, 0, 2, 0x1000);
-    *(u16 *)0x4000060 = (*(u16 *)0x4000060 & ~0x3000) | 8;
+    gMainScreenLayers =
+        DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
+    G3X_SetFog(false, 0, 2, 0x1000);
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
     InitialiseVramGlobals();
-    *(u16 *)0x4000008 = (*(u16 *)0x4000008 & ~3) | 1;
-    fov = cstd::fdiv(0xc0000, (s32)data_02082414);
-    this->mCamera0EyeX = 0;
-    this->mCamera0EyeY = -0x64000;
-    this->mCamera0EyeZ = 0;
-    this->mCamera0TargetX = 0;
-    this->mCamera0TargetY = 0;
-    this->mCamera0TargetZ = fov;
-    this->mCamera0Angle = 0x400;
-    Camera_UpdateMatrices(base + 0x466c);
-    this->mCamera1EyeX = 0;
-    this->mCamera1EyeY = 0x82000;
-    this->mCamera1EyeZ = 0;
-    this->mCamera1TargetX = 0;
-    this->mCamera1TargetY = 0;
-    this->mCamera1TargetZ = fov;
-    this->mCamera1Angle = 0x400;
-    Camera_UpdateMatrices(base + 0x4728);
-    if (func_ov006_020cd658((unsigned char *)(base + 0x500c), 4) == 0)
+    G2_SetBG0Priority(1);
+    fov = FX_Div(0xc0000, data_02082414[0]);
+    this->mCameras[0].mLookAt.x = 0;
+    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.z = 0;
+    this->mCameras[0].mPos.x = 0;
+    this->mCameras[0].mPos.y = 0;
+    this->mCameras[0].mPos.z = fov;
+    this->mCameras[0].mFovAngle = 0x400;
+    Camera_UpdateMatrices(&mCameras[0]);
+    this->mCameras[1].mLookAt.x = 0;
+    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.z = 0;
+    this->mCameras[1].mPos.x = 0;
+    this->mCameras[1].mPos.y = 0;
+    this->mCameras[1].mPos.z = fov;
+    this->mCameras[1].mFovAngle = 0x400;
+    Camera_UpdateMatrices(&mCameras[1]);
+    if (Trmp3DMario_InitPool((unsigned char *)mMarios, 4) == 0)
         return 0;
-    func_ov006_02120d8c(base + 0x5cd0, 5);
-    func_ov006_020d0b2c();
-    func_ov004_020b04d0(0x10);
-    OnYoshiTryEat(-1);
+    mScorePopups->TrmpFx_InitPool(5);
+    TrmpLine::LoadTextures();
+    Mg_SetTopScreenYOffset(0x10);
+    StartRound(-1);
     return 1;
 }
+void TrmpLine_ClearAll(u32);
 
-// @symbol _ZN17dScMgTrampoline_c13OnYoshiTryEatEi
-extern "C" void func_ov006_020d0b04(int);
-extern volatile s16 data_020a0dbc[];
+/* The stylus origin (0, 0) a round starts from. StartRound copies the whole
+   pair into mTouchStart and mTouch, and the two struct copies are what keep
+   retail's second pair of reads (field-by-field halfword copies would be
+   folded into one). */
+extern Vec2s data_020a0dbc;
 
-void dScMgTrampoline_c::OnYoshiTryEat(int /* arg */)
-{
-    char *o = (char *)this;
-
-    struct dScMgTrampoline_c *self = (struct dScMgTrampoline_c *)(void *)o;
+void dScMgTrampoline_c::StartRound(int /* arg */) {
     volatile unsigned short fill;
-    int q;
+    int heightMix;
 
-    G2x::SetBlendAlpha((volatile u16 *)0x4000050, 1, 0x3e, 0x10, 0x10);
+    G2_SetBlendAlpha(1, 0x3e, 0x10, 0x10);
 
-    self->mTouchStartX = data_020a0dbc[0];
-    self->mTouchStartY = data_020a0dbc[1];
-    self->mTouchX = data_020a0dbc[0];
-    self->mTouchY = data_020a0dbc[1];
+    mTouchStart = data_020a0dbc;
+    mTouch = data_020a0dbc;
 
-    data_ov006_02142f60 = 0;
-    self->unk_0bc = 0;
-    if ((unsigned int)self->unk_0bc > 0x270e)
-        self->unk_0bc = 0x270e;
-    /* unk_0bc is u32 on dScMgBase_c (dScMg3DEsp_c's evidence). This function
+    sTrmpAnyOnLedge[0] = 0;
+    mLevel = 0;
+    if (mLevel > 0x270e)
+        mLevel = 0x270e;
+    /* mLevel is u32 on dScMgBase_c (dScMg3DEsp_c's evidence). This function
        divides and takes a remainder of it, where signedness IS codegen -- it
        reads the field SIGNED, which is what this header used to declare
        locally. Cast at the use site rather than retype the shared base. */
-    q = ((((s32)self->unk_0bc % 5) << 12)) / 4;
-    self->mScrollY =
-        (int)(((long long)(0x1000 - q) * 0x20 + 0x800) >> 12) +
-        (int)(((long long)q * 0x50 + 0x800) >> 12);
-    self->mScrollTargetY = self->mScrollY;
-    self->mScrollHoldTimer = 0;
-    func_ov006_020cd424(self->unk_0bc, self->mScrollY);
+    heightMix = (((s32)mLevel % 5) << 12) / 4;
+    mScrollY = FX_MUL(0x1000 - heightMix, 0x20) + FX_MUL(heightMix, 0x50);
+    mScrollTargetY = mScrollY;
+    mScrollHoldTimer = 0;
+    Trmp3DMario_ResetAll(mLevel, mScrollY);
 
-    func_ov006_020d0b04(self->unk_0bc);
-    func_ov006_02120ca0();
-    func_ov006_020c8a9c(0, data_ov006_0213fb18[GetGameLanguage()]);
+    TrmpLine::ClearAll(mLevel);
+    TrmpFx_ClearAll();
+    Puff_ClearAll(0, sTrmpPuffXByLanguage[GetGameLanguage()]);
 
     mDoorMark.Hide();
 
-    self->mInputEnabled = 0;
-    self->mRoundOver = 0;
-    self->mDoorSwitchTimer =
-        (((int)(((unsigned int)RandomIntInternal(&data_0209e650) & 0x7fffffff) >> 0x13)
-            * 0x2d0) >> 12) + 0x2d0;
-    self->mDoorBlinkTimer = 0;
-    self->mDoorBlinkPhase = 1;
-    self->mArrow1X = 0;
-    self->mArrow2X = 0;
+    mInputEnabled = 0;
+    mRoundOver = 0;
+    mDoorSwitchTimer = RAND_FX_SCALE(0x2d0) + 0x2d0;
+    mDoorBlinkTimer = 0;
+    mDoorBlinkPhase = 1;
+    mArrow1X = 0;
+    mArrow2X = 0;
 
     SetDoorSide(0);
 
     {
-        char *dst = (char *)func_02054d88();
+        char *dst = (char *)G2_GetBG3CharPtr();
         fill = 0;
-        MultiStore16(fill, dst, 0x6000);
+        MIi_CpuClear16(fill, dst, 0x6000);
     }
 
     BeginIntro();
 }
 
-// @symbol _ZN17dScMgTrampoline_c13OnTurnIntoEggEi
-/* dScMgTrampoline_c::OnTurnIntoEgg, from its vtable slot. */
-int dScMgTrampoline_c::OnTurnIntoEgg(int /* mode */)
-{
-    func_ov006_020c8a9c(0, data_ov006_0213fb18[GetGameLanguage()]);
+/* dScMgTrampoline_c::CanEndState, from its vtable slot. */
+int dScMgTrampoline_c::CanEndState(int /* mode */) {
+    Puff_ClearAll(0, sTrmpPuffXByLanguage[GetGameLanguage()]);
     return 1;
 }
 
-// @symbol _ZN17dScMgTrampoline_c10BeginIntroEv
-void dScMgTrampoline_c::BeginIntro()
-{
-    short a;
-    short b;
+void dScMgTrampoline_c::BeginIntro() {
+    short startX;
+    short startY;
 
-    mTimer = 0x5a;
-    a = data_ov006_0212e044;
-    mTouchStartX = a;
-    b = data_ov006_0212e048;
-    mTouchStartY = b;
-    mTouchX = a;
-    mTouchY = b;
+    mTimer = 90;
+    startX = sTrmpStartTouchX;
+    mTouchStart.x = startX;
+    startY = sTrmpStartTouchY;
+    mTouchStart.y = startY;
+    mTouch.x = startX;
+    mTouch.y = startY;
     mDragSoundHandle = 0;
-    *(P2Words *)mState = *(P2Words *)&data_ov006_0213fab0;
+    mState = &dScMgTrampoline_c::StateIntro;
 }
 
-// @symbol _ZN17dScMgTrampoline_c10StateIntroEv
-void dScMgTrampoline_c::StateIntro()
-{
-    char *c = (char *)this;
+void dScMgTrampoline_c::StateIntro() {
     int counter;
 
-    func_ov006_020d0ac0();
+    TrmpLine::UpdateAll();
     mTimer -= 1;
     counter = mTimer;
 
@@ -538,79 +432,75 @@ void dScMgTrampoline_c::StateIntro()
         }
 
         {
-            int dst = func_02054d88();
-            volatile u16 tmp = 0;
-            MultiStore16(tmp, (char *)dst, 0x6000);
+            int dst = (int)G2_GetBG3CharPtr();
+            volatile u16 fill = 0;
+            MIi_CpuClear16(fill, (char *)dst, 0x6000);
         }
 
-        func_ov006_020d0bd8();
+        TrmpLine::CreateStartLineT1();
         func_02012718(0x1af, 0x8000);
         BeginPlay();
         return;
     }
 
     {
-        int t = cstd::fdiv(counter << 12, 0x5a000);
-        volatile s16 oldY = mTouchX;
-        volatile s16 oldZ = mTouchY;
-        int mixRaw = data_ov006_0212e044 * t +
-                     data_ov006_0212e04c * (0x1000 - t);
+        int t = FX_Div(counter << 12, 0x5a000);
+        /* Kept volatile: the ROM spills the previous point to the stack
+           across the random draw; plain locals DIFF (measured 2026-11-08).
+           Re-measured 2026-11-16 (#821 r22): a whole-struct copy
+           `Vec2s prev = mTouch` keeps the stack slot but loads it with
+           ldrh, not ldrsh (10/104); member-wise Vec2s, s16[2] (assigned
+           or brace-initialised) and (&prev)->x are all kept in registers.
+           Kept (#821 r79): `const Vec2s prev = mTouch`, `Vec2s prev(mTouch)`
+           and the copy's fields cast back to s16 are 10 words off (ldrh);
+           the copy taken before the FX_Div is 0x1a4. */
+        volatile s16 prevX = mTouch.x;
+        volatile s16 prevY = mTouch.y;
+        int penX = sTrmpStartTouchX * t + sTrmpIntroFromX * (0x1000 - t);
 
-        mTouchX = (s16)(mixRaw >> 12);
-        mTouchY = data_ov006_0212e048;
+        mTouch.x = (s16)(penX >> 12);
+        mTouch.y = sTrmpStartTouchY;
 
-        mTouchY +=
-            ((((int)((unsigned int)(RandomIntInternal(&data_0209e650) &
-                              ~0x80000000) >> 19) -
-               0x800) << 2) >> 12);
+        mTouch.y += ((RAND_FX() - 0x800) << 2) >> 12;
 
-        func_ov004_020ae5c4(c, oldY, oldZ,
-                            mTouchX,
-                            mTouchY, 2, 0xc);
+        Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0,
-                           func_020126e8(mixRaw), 0, 0);
+            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(penX), 0, 0);
     }
 }
 
-// @symbol _ZN17dScMgTrampoline_c9BeginPlayEv
-void dScMgTrampoline_c::BeginPlay()
-{
-    mTimer = 0x1e;
+void dScMgTrampoline_c::BeginPlay() {
+    mTimer = 30;
     mInputEnabled = 1;
     mDoorMark.Show(mDoorSide);
     mDragSoundHandle = 0;
     Sound::PlayBank2_2D(0x1b6);
-    *(P2Words *)mState = *(P2Words *)&data_ov006_0213fac0;
+    mState = &dScMgTrampoline_c::StatePlay;
 }
 
-// @symbol _ZN17dScMgTrampoline_c12UpdateScrollEv
-int ApproachLinear(int&, int, int);
-
-void dScMgTrampoline_c::UpdateScroll()
-{
-    int q = data_ov006_02140588 / 10;
-    int old = unk_0bc;
-    func_ov006_020cd62c(mScrollY);
-    func_ov006_020cd510((q << 8) + 0x1000);
-    if (old != q) {
-        unk_0bc = q;
-        if (unk_0bc > 0x270e)
-            unk_0bc = 0x270e;
+void dScMgTrampoline_c::UpdateScroll() {
+    int level = sTrmpComboCount / 10;
+    int oldLevel = mLevel;
+    Trmp3DMario_SetSpawnHeight(mScrollY);
+    Trmp3DMario_SetTuning((level << 8) + 0x1000);
+    if (oldLevel != level) {
+        mLevel = level;
+        if (mLevel > 0x270e)
+            mLevel = 0x270e;
         if (mScrollTargetY < 0x50) {
-            mScrollHoldTimer = 0x78;
+            mScrollHoldTimer = 120;
             Sound::PlayBank2_2D(0x1b2);
         }
     }
     if (ApproachLinear(mScrollHoldTimer, 0, 1) != 0) {
         if (mScrollY == mScrollTargetY) {
-            int t;
-            mScrollTargetY = (q << 3) + 0x20;
-            t = mScrollTargetY;
-            if (t > 0x50)
-                t = 0x50;
-            mScrollTargetY = t;
+            int target;
+            mScrollTargetY = (level << 3) + 0x20;
+            target = mScrollTargetY;
+            if (target > 0x50)
+                target = 0x50;
+            mScrollTargetY = target;
         }
         ApproachLinear(mScrollY, mScrollTargetY, 2);
         mScrollOffsetY = 0;
@@ -619,45 +509,42 @@ void dScMgTrampoline_c::UpdateScroll()
     }
 }
 
-// @symbol _ZN17dScMgTrampoline_c9StatePlayEv
-void dScMgTrampoline_c::StatePlay()
-{
-    int old = data_ov006_02140588;
-    func_ov006_020d0ac0();
-    func_ov006_020cd39c();
-    if (data_ov006_02140588 > old) {
-        if (data_ov006_02140588 == 3)
+void dScMgTrampoline_c::StatePlay() {
+    int oldCombo = sTrmpComboCount;
+    TrmpLine::UpdateAll();
+    Trmp3DMario_UpdateAll();
+    if (sTrmpComboCount > oldCombo) {
+        if (sTrmpComboCount == 3)
             mPromptEnabled = 0;
     }
     UpdateScroll();
 
-    if (data_ov006_0213b0ec == 0) {
+    if (sTrmp3DLives == 0) {
         mInputEnabled = 0;
         BeginResults();
     } else {
-        if (_Z14ApproachLinearRiii(&mTimer, 0, 1)) {
-            if (data_ov006_02140588 >= 5 || data_ov006_0214058c < 3) {
+        if (ApproachLinear(mTimer, 0, 1)) {
+            if (sTrmpComboCount >= 5 || sTrmpMariosInPlay < 3) {
                 int i;
-                char *p = (char *)mArray1;
                 for (i = 0; i < 4; i++) {
-                    if (func_ov006_020ccd04((int *)p)) {
-                        func_ov006_020cc9fc((char *)mArray1 + i * 0xd0);
+                    if (Trmp3DMario_IsOffstage(&mMarios[i])) {
+                        mMarios[i].Trmp3DMario_EnterWalkIn();
                         break;
                     }
-                    p += 0xd0;
                 }
             }
-            mTimer = 0x168;
+            mTimer = 360;
             {
-                int amt = data_ov006_02140588 * 2;
-                if (amt > 0xb4) amt = 0xb4;
-                mTimer -= amt;
+                int speedUp = sTrmpComboCount * 2;
+                if (speedUp > 180)
+                    speedUp = 180;
+                mTimer -= speedUp;
             }
         }
     }
 
-    if (data_ov006_02142f60 == 0) {
-        if (_Z15ApproachLinear2Rsss((short *)&mDoorSwitchTimer, 0, 1)) {
+    if (sTrmpAnyOnLedge[0] == 0) {
+        if (ApproachLinear2(mDoorSwitchTimer, 0, 1)) {
             if (GetDoorSide()) {
                 SetDoorSide(0);
                 mDoorMark.Show(mDoorSide);
@@ -667,18 +554,18 @@ void dScMgTrampoline_c::StatePlay()
             }
             Sound::PlayBank2_2D(0x1b6);
             {
-                unsigned int rnd = (unsigned int)RandomIntInternal(&data_0209e650) & 0x7fffffff;
-                int prod = (rnd >> 19) * 0x2d0;
-                mDoorSwitchTimer = (s16)((prod >> 12) + 0x2d0);
+                unsigned int rnd = RandomIntInternal(&data_0209e650.value) & 0x7fffffff;
+                int scaled = (rnd >> 19) * 0x2d0;
+                mDoorSwitchTimer = (s16)((scaled >> 12) + 0x2d0);
                 mDoorBlinkTimer = 0;
                 mDoorBlinkPhase = 1;
             }
         }
     }
 
-    if (mDoorSwitchTimer <= 0x3c) {
-        if (_Z15ApproachLinear2Rsss((short *)&mDoorBlinkTimer, 0, 1)) {
-            mDoorBlinkTimer = 0xa;
+    if (mDoorSwitchTimer <= 60) {
+        if (ApproachLinear2(mDoorBlinkTimer, 0, 1)) {
+            mDoorBlinkTimer = 10;
             if (mDoorBlinkPhase != 0)
                 mDoorBlinkPhase = 0;
             else
@@ -687,286 +574,250 @@ void dScMgTrampoline_c::StatePlay()
     }
 
     if (mDoorSide != 0) {
-        _Z14ApproachLinearRiii(&mArrow1X, 0, 1);
-        _Z14ApproachLinearRiii(&mArrow2X, 0x20, 1);
+        ApproachLinear(mArrow1X, 0, 1);
+        ApproachLinear(mArrow2X, 0x20, 1);
     } else {
-        _Z14ApproachLinearRiii(&mArrow1X, 0x20, 1);
-        _Z14ApproachLinearRiii(&mArrow2X, 0, 1);
+        ApproachLinear(mArrow1X, 0x20, 1);
+        ApproachLinear(mArrow2X, 0, 1);
     }
 }
 
-// @symbol _ZN17dScMgTrampoline_c12BeginResultsEv
-void dScMgTrampoline_c::BeginResults()
-{
-    char *c = (char *)this;
-    func_ov006_020cd1e0(c);
-    mTimer = 0x5a;
-    *(P2Words *)mState = *(P2Words *)&data_ov006_0213fac8;
+void dScMgTrampoline_c::BeginResults() {
+    Trmp3DMario_StartAll();
+    mTimer = 90;
+    mState = &dScMgTrampoline_c::StateResults;
 }
 
-// @symbol _ZN17dScMgTrampoline_c12StateResultsEv
-void dScMgTrampoline_c::StateResults()
-{
-  unsigned char *c = (unsigned char *)this;
-  func_ov006_020cd39c(c);
-  if(_Z14ApproachLinearRiii(&mTimer,0,1)==0) return;
-  if(func_ov006_020cd158()==0) return;
-  func_ov004_020b0a54(0x12);
-  mPromptEnabled = 0;
-  mTimer = 0xb4;
-  *(P2Words *)mState = *(P2Words *)&data_ov006_0213faa0;
+void dScMgTrampoline_c::StateResults() {
+    Trmp3DMario_UpdateAll();
+    if (ApproachLinear(mTimer, 0, 1) == 0)
+        return;
+    if (Trmp3DMario_CountFinished() == 0)
+        return;
+    Mg_SetSharedState(MG_STATE_GAME_OVER);
+    mPromptEnabled = 0;
+    mTimer = 180;
+    mState = &dScMgTrampoline_c::StateWaitExit;
 }
 
-// @symbol _ZN17dScMgTrampoline_c13StateWaitExitEv
-void dScMgTrampoline_c::StateWaitExit()
-{
-    int idx, b;
+void dScMgTrampoline_c::StateWaitExit() {
+    int slot, tapped;
     mTimer -= 1;
-    if (mTimer != 0)
-    {
-        idx = ACTIVE_SLOT;
-        b = 0;
-        if (TOUCH_REC(gTouchHeld)[idx][0] != 0 && TOUCH_REC(gTouchEdge)[idx][0] != 0)
-            b = 1;
-        if (b == 0)
+    if (mTimer != 0) {
+        slot = gActivePlayerSlot;
+        tapped = 0;
+        if (gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0)
+            tapped = 1;
+        if (tapped == 0)
             return;
     }
     {
-        int r;
-        volatile unsigned short h;
-        r = func_02054d88();
-        h = 0;
-        MultiStore16(h, (char *)r, 0x6000);
+        int dst;
+        volatile unsigned short fill;
+        dst = (int)G2_GetBG3CharPtr();
+        fill = 0;
+        MIi_CpuClear16(fill, (char *)dst, 0x6000);
     }
     mRoundOver = 1;
-    {
-        int w0 = ((int *)&data_ov006_0213faa8)[0];
-        int w1 = ((int *)&data_ov006_0213faa8)[1];
-        w0 = w1 ? w0 : w0;
-        mState[0] = w0;
-        mState[1] = w1;
-    }
+    mState = &dScMgTrampoline_c::StateDone;
 }
 
-// @symbol _ZN17dScMgTrampoline_c9StateDoneEv
-void dScMgTrampoline_c::StateDone()
-{
-}
+void dScMgTrampoline_c::StateDone() {}
 
-// @symbol _ZN17dScMgTrampoline_c11GetDoorSideEv
-s16 dScMgTrampoline_c::GetDoorSide()
-{
+s16 dScMgTrampoline_c::GetDoorSide() {
     return mDoorSide;
 }
 
-// @symbol _ZN17dScMgTrampoline_c11SetDoorSideEs
-void dScMgTrampoline_c::SetDoorSide(short value)
-{
-    data_ov006_02140538 = value;
+void dScMgTrampoline_c::SetDoorSide(short value) {
+    sTrmpGoalRow[0] = value;
     mDoorSide = value;
 }
 
-// @symbol _ZN17dScMgTrampoline_c16UpdateTouchInputEv
-void dScMgTrampoline_c::UpdateTouchInput()
-{
-    int i;
-    int b;
+void dScMgTrampoline_c::UpdateTouchInput() {
+    int slot;
+    int edge;
 
     if (mInputEnabled == 0) {
         mTouching = 0;
         return;
     }
 
-    i = ACTIVE_SLOT;
-    b = (TOUCH_REC(gTouchHeld)[i][0] != 0 && TOUCH_REC(gTouchEdge)[i][0] != 0);
-    if (b) {
-        mTouchX = TOUCH_REC(gTouchX)[i][0];
-        mTouchStartX = mTouchX;
-        mTouchY = TOUCH_REC(gTouchY)[i][0];
-        mTouchStartY = mTouchY;
+    slot = gActivePlayerSlot;
+    edge = (gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0);
+    if (edge) {
+        mTouch.x = gTouchInfo[slot].x;
+        mTouchStart.x = mTouch.x;
+        mTouch.y = gTouchInfo[slot].y;
+        mTouchStart.y = mTouch.y;
         mTouching = 1;
         mDragSoundHandle = 0;
     }
 
-    if (mTouching != 1) return;
+    if (mTouching != 1)
+        return;
 
-    i = ACTIVE_SLOT;
-    if (TOUCH_REC(gTouchHeld)[i][0] != 0) {
-        func_ov004_020ae5c4(this, mTouchX, mTouchY,
-                            TOUCH_REC(gTouchX)[i][0], TOUCH_REC(gTouchY)[i][0], 2, 4);
-        i = ACTIVE_SLOT;
-        mTouchX = TOUCH_REC(gTouchX)[i][0];
-        mTouchY = TOUCH_REC(gTouchY)[i][0];
-        mDragSoundHandle = func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0,
-                                         func_020126e8(mTouchX << 12), 0, 0);
+    slot = gActivePlayerSlot;
+    if (gTouchInfo[slot].held != 0) {
+        Mg_DrawLine(mTouch.x, mTouch.y, gTouchInfo[slot].x, gTouchInfo[slot].y, 2, 4);
+        slot = gActivePlayerSlot;
+        mTouch.x = gTouchInfo[slot].x;
+        mTouch.y = gTouchInfo[slot].y;
+        mDragSoundHandle =
+            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mTouch.x << 12), 0, 0);
     } else {
-        b = (int)(TOUCH_REC(gTouchHeld)[i][0] == 0 && TOUCH_REC(gTouchEdge)[i][0] != 0);
-        if (b != 0) { mTouchReleased = 1; }
+        edge = (gTouchInfo[slot].held == 0 && gTouchInfo[slot].edge != 0);
+        if (edge != 0) {
+            mTouchReleased = 1;
+        }
     }
 }
 
-// @symbol _ZN17dScMgTrampoline_c8BehaviorEv
 /* Slot 6. The field at 0x5004 is a pointer to member function: the current
  * state, one of the five State functions. The header keeps it as two raw
  * words, so it is cast to dScMgTrampoline_c::State here to dispatch. */
-s32 dScMgTrampoline_c::Behavior()
-{
-    int saved = data_ov006_02140588;
-    func_ov006_02120c40();
-    (this->*(*(State *)mState))();
+s32 dScMgTrampoline_c::Behavior() {
+    int saved = sTrmpComboCount;
+    TrmpFx_UpdateAll();
+    (this->*mState)();
     UpdateTouchInput();
     mDoorMark.Update();
-    if (saved != data_ov006_02140588)
-        func_ov004_020adb1c(data_ov006_02140588);
+    if (saved != sTrmpComboCount)
+        Mg_SubmitScore(sTrmpComboCount);
     return 1;
 }
 
-// @symbol _ZN17dScMgTrampoline_c6RenderEv
 /* Draws the three miss icons, the two door arrows, and the flashing mark.
    The arrows slide in mArrow1X / mArrow2X; mDoorBlinkPhase picks the frame
    on the lit side. */
-s32 dScMgTrampoline_c::Render()
-{
-    int count;
-    int a1v;
+s32 dScMgTrampoline_c::Render() {
+    int lives;
+    int iconX;
     int i;
-    int aa;
-    int r6, r5;
-    int t;
+    int side;
+    int door0Frame, door1Frame;
+    int rowY;
 
     mDoorMark.Render(mScrollY);
-    func_ov006_02120c08();
+    TrmpFx_DrawAll();
 
-    if (unk_4664 == 1) {
-        count = data_ov006_0213b0ec;
-        a1v = 0x6e;
+    if (mDrawSubScreen == 1) {
+        lives = sTrmp3DLives;
+        iconX = 0x6e;
         for (i = 0; i < 3; i++) {
-            if (i >= count) {
-                int idx = GetGameLanguage();
-                DrawOamSprite((void*)data_ov006_0213fb04[idx][1], (void*)a1v, 0xc, (void*)0);
+            if (i >= lives) {
+                int language = GetGameLanguage();
+                DrawOamSprite(sTrmpTextSpritesByLanguage[language][1], iconX, 12, 0);
             } else {
-                RenderOamMainScreen(data_ov006_02134ecc, a1v, 0xc, -1, -1);
+                RenderOamMainScreen(sTrmpLifeIconSprite, iconX, 12, -1, -1);
             }
-            a1v += 0x12;
+            iconX += 0x12;
         }
     }
 
-    func_ov004_020b1a5c(data_ov006_02140588, 4);
+    Mg_DrawTopRightCounter(sTrmpComboCount, 4);
 
-    aa = mDoorSide;
-    r6 = 1;
-    r5 = 1;
-    if (aa == 0) {
-        if (mDoorBlinkPhase != 0) r6 = 0;
+    side = mDoorSide;
+    door0Frame = 1;
+    door1Frame = 1;
+    if (side == 0) {
+        if (mDoorBlinkPhase != 0)
+            door0Frame = 0;
     }
-    if (aa != 0) {
-        if (mDoorBlinkPhase != 0) r5 = 0;
+    if (side != 0) {
+        if (mDoorBlinkPhase != 0)
+            door1Frame = 0;
     }
 
-    t = data_ov006_0212f0c8[0] - (mScrollY + mScrollOffsetY);
-    func_ov004_020afdd0(data_ov006_02134f08, mArrow1X + 0xf0, t, -1, 2);
-    func_ov004_020afdd0(data_ov006_02134f00[r6], 0xf0, t - 0x20, -1, 2);
+    rowY = sTrmpRowScreenY[0] - (mScrollY + mScrollOffsetY);
+    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow1X + 240, rowY, -1, 2);
+    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door0Frame], 240, rowY - 32, -1, 2);
 
-    t = data_ov006_0212f0c8[1] - (mScrollY + mScrollOffsetY);
-    func_ov004_020afdd0(data_ov006_02134f08, mArrow2X + 0xf0, t, -1, 2);
-    func_ov004_020afdd0(data_ov006_02134f00[r5], 0xf0, t - 0x20, -1, 2);
+    rowY = sTrmpRowScreenY[1] - (mScrollY + mScrollOffsetY);
+    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow2X + 240, rowY, -1, 2);
+    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door1Frame], 240, rowY - 32, -1, 2);
 
     if (mRoundOver == 0) {
-        func_ov006_020cd270();
-        func_ov006_020d09e0();
+        Trmp3DMario_DrawAll();
+        TrmpLine::DrawAll();
     }
     return 1;
 }
 
-// @symbol _ZN17dScMgTrampoline_c16CleanupResourcesEv
 /* Slot 3. */
-s32 dScMgTrampoline_c::CleanupResources()
-{
-    func_ov004_020ad90c(this);
+s32 dScMgTrampoline_c::CleanupResources() {
+    Mg_CommitRecords();
     return 1;
 }
 
-// @symbol _ZN17dScMgTrampoline_c8OnKickedEv
-/* dScMgTrampoline_c::OnKicked, from its vtable slot. */
-int dScMgTrampoline_c::OnKicked()
-{
-    if (!dScMgD3DBase_c::OnKicked())
+/* dScMgTrampoline_c::OnGraphCallback2, from its vtable slot. */
+int dScMgTrampoline_c::OnGraphCallback2() {
+    if (!dScMgD3DBase_c::OnGraphCallback2())
         return 0;
     if (mMenuOpen == 0) {
-        if (unk_4664 == 0) {
-            data_0209d45c &= ~8;
+        if (mDrawSubScreen == 0) {
+            gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
             SetBg2Offset(0, mScrollY + mScrollOffsetY);
-            *(volatile int*)0x4000018 = (mScrollY + mScrollOffsetY) << 16 & 0x1ff0000;
+            G2_SetBG2Offset(0, mScrollY + mScrollOffsetY);
         } else {
-            data_0209d45c |= 8;
-            SetBg2Offset(0, mScrollY + 0xc0 + mScrollOffsetY + func_ov004_020b04c0());
-            *(volatile int*)0x4000018 = (mScrollY + 0xc0 + mScrollOffsetY + func_ov004_020b04c0()) << 16 & 0x1ff0000;
+            gMainScreenLayers |= DISPLAY_LAYER_BG3;
+            SetBg2Offset(0, mScrollY + 0xc0 + mScrollOffsetY + Mg_GetTopScreenYOffset());
+            G2_SetBG2Offset(0, mScrollY + 0xc0 + mScrollOffsetY + Mg_GetTopScreenYOffset());
         }
     }
     return 1;
 }
 
-// @symbol _ZN17dScMgTrampoline_c8OnPushedEv
-/* dScMgTrampoline_c::OnPushed, from its vtable slot. */
-int dScMgTrampoline_c::OnPushed()
-{
-    return dScMgD3DBase_c::OnPushed() != 0;
+/* dScMgTrampoline_c::OnGraphCallback3, from its vtable slot. */
+int dScMgTrampoline_c::OnGraphCallback3() {
+    return dScMgD3DBase_c::OnGraphCallback3() != 0;
 }
 
-// @symbol _ZN17dScMgTrampoline_c11OnAttacked2Ev
-/* dScMgTrampoline_c::OnAttacked2, from its vtable slot. */
-int dScMgTrampoline_c::OnAttacked2()
-{
-    volatile u16 z;
-    Vec2s v1;
-    Vec2s v2;
-    s16 a;
+/* dScMgTrampoline_c::OnGraphCallback0, from its vtable slot. */
+int dScMgTrampoline_c::OnGraphCallback0() {
+    volatile u16 fill;
+    Vec2s from;
+    Vec2s to;
+    s16 startX;
     int dst;
 
-    if (!dScMgBase_c::OnAttacked2())
+    if (!dScMgBase_c::OnGraphCallback0())
         return 0;
 
-    if (data_0209f5bc->vt[5](data_0209f5bc)) {
-        data_ov006_0213fa9c = 0;
-    } else if (data_0209f5bc->vt[7](data_0209f5bc)) {
-        data_ov006_0213fa9c = 1;
+    if (gSceneFader->IsAtStart()) {
+        sTrmpTouchBlocked = 0;
+    } else if (gSceneFader->IsBetweenStartAndEnd()) {
+        sTrmpTouchBlocked = 1;
     }
 
-    if (data_ov006_0213fa9c != 0)
+    if (sTrmpTouchBlocked != 0)
         return 0;
 
     if (mMenuOpen != 0)
         return 0;
 
     if (mTouchReleased != 0) {
-        a = mTouchStartX;
-        if ((a < 0x24 && mTouchX < 0x24) ||
-            (a > 0xd4 && mTouchX > 0xd4)) {
+        startX = mTouchStart.x;
+        if ((startX < 0x24 && mTouch.x < 0x24) || (startX > 0xd4 && mTouch.x > 0xd4)) {
             func_02012790(0xe);
         } else {
-            v1.x = *(volatile s16 *)&mTouchStartX;
-            v1.y = mTouchStartY;
-            v2.x = mTouchX;
-            v2.y = mTouchY;
-            if (func_ov006_020d0c38(&v1, &v2)) {
-                func_02012718(0x1af, (mTouchStartX + mTouchX) << 11);
+            from = mTouchStart;
+            to = mTouch;
+            if (TrmpLine::Create(&from.x, &to.x)) {
+                func_02012718(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
                 func_02012790(0xe);
             }
         }
-        dst = func_02054d88();
-        z = 0;
-        MultiStore16(z, (char *)dst, 0x6000);
+        dst = (int)G2_GetBG3CharPtr();
+        fill = 0;
+        MIi_CpuClear16(fill, (char *)dst, 0x6000);
         mTouching = 0;
         mTouchReleased = 0;
     }
     return 1;
 }
 
-// @symbol _ZN17dScMgTrampoline_c9InitBrushEi
-void dScMgTrampoline_c::InitBrush(int layer)
-{
-    Obj *self = (Obj *)this;
+void dScMgTrampoline_c::InitBrush(int layer) {
     volatile unsigned short t0;
     volatile unsigned short t1;
     int tile = 0x7000;
@@ -974,288 +825,236 @@ void dScMgTrampoline_c::InitBrush(int layer)
     char *charPtr;
     int i;
 
-    self->brushOn = 1;
-    self->bgLayer = layer;
+    mBrushOnMain = 1;
+    mBrushLayer = layer;
 
-    switch (self->bgLayer) {
+    switch (mBrushLayer) {
     case 0:
-        scrPtr = (char *)G2::GetBG0ScrPtr();
-        charPtr = (char *)func_02054efc();
+        scrPtr = (char *)G2_GetBG0ScrPtr();
+        charPtr = (char *)G2_GetBG0CharPtr();
         break;
     case 1:
-        scrPtr = (char *)G2::GetBG1ScrPtr();
-        charPtr = (char *)func_02054ea8();
+        scrPtr = (char *)G2_GetBG1ScrPtr();
+        charPtr = (char *)G2_GetBG1CharPtr();
         break;
     case 2:
-        scrPtr = (char *)G2::GetBG2ScrPtr();
-        charPtr = (char *)G2::GetBG2CharPtr();
+        scrPtr = (char *)G2_GetBG2ScrPtr();
+        charPtr = (char *)G2_GetBG2CharPtr();
         break;
     case 3:
-        scrPtr = (char *)G2::GetBG3ScrPtr();
-        charPtr = (char *)func_02054d88();
+        scrPtr = (char *)G2_GetBG3ScrPtr();
+        charPtr = (char *)G2_GetBG3CharPtr();
         break;
     default:
         return;
     }
 
-    for (i = 0; i < 0x300; i++) {
+    for (i = 0; i < 768; i++) {
         t0 = tile;
-        MultiStore16(t0, scrPtr, 2);
+        MIi_CpuClear16(t0, scrPtr, 2);
         tile = (unsigned short)(tile + 1);
         scrPtr += 2;
     }
 
     t1 = 0;
-    MultiStore16(t1, charPtr, 0x6000);
-    GX::LoadBGPltt(data_ov006_0212f0d0, 0xe0, 0x20);
+    MIi_CpuClear16(t1, charPtr, 0x6000);
+    GX_LoadBGPltt(sTrmpBrushPltt, 0xe0, 0x20);
 }
 
+/* Kept for PaintSquare: see the file comment above for why it reaches the
+   whole TU instead of just that function. Kept (#821 r79): y recomputed
+   from the row counter and the inner loop as a do-while are 0x180, a
+   tile local 0x188, against 0x170. */
 #pragma opt_loop_invariants off
 
-// @symbol _ZN17dScMgTrampoline_c9Virtual88Eiiii
 /* Slot 34, the brush stamp. dScMgD3DBase_c does not override this slot,
    so each trampoline class has its own; they differ only in the shape
-   table (data_ov006_02142f6c here, _02142f78 in dScMgTrampoline2_c).
+   table (sTrmpBrushWord here, _02142f78 in dScMgTrampoline2_c).
    bgLayer (+0x6c, in the base padding) picks the character base. No
    wrapped-region branch: a 3D minigame owns the top screen. */
-void dScMgTrampoline_c::Virtual88(int x_base, int y, int val, int n)
-{
-    char *raw = (char *)this;
-
+void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
     int half;
-    int x0;
+    int left;
     int j;
     int x;
     int *addr;
     int i;
-    int yy;
-    int mask = 0xf;
+    int y;
 
-    half = n / 2;
+    half = size / 2;
     j = 0;
-    if (j < n)
-    {
-        yy = y - half;
-        x0 = x_base - half;
-        do
-        {
-            for (i = 0; i < n; i++)
-            {
-                x = i + x0;
-                if (x >= 0 && x < 0x100)
-                {
-                    if (yy >= 0 && yy < 0xc0)
-                    {
-                        void *ret;
-                        int mode = ((Obj *)raw)->bgLayer;
-
-                        switch (mode)
-                        {
-                            case 0:
-                                ret = func_02054efc();
-                                break;
-                            case 1:
-                                ret = func_02054ea8();
-                                break;
-                            case 2:
-                                ret = G2::GetBG2CharPtr();
-                                break;
-                            case 3:
-                                ret = (void *)func_02054d88();
-                                break;
-                            default:
-                                return;
+    if (j < size) {
+        y = cy - half;
+        left = cx - half;
+        do {
+            for (i = 0; i < size; i++) {
+                x = i + left;
+                if (x >= 0 && x < 0x100) {
+                    if (y >= 0 && y < 0xc0) {
+                        void *charBase;
+                        switch (mBrushLayer) {
+                        case 0:
+                            charBase = G2_GetBG0CharPtr();
+                            break;
+                        case 1:
+                            charBase = G2_GetBG1CharPtr();
+                            break;
+                        case 2:
+                            charBase = G2_GetBG2CharPtr();
+                            break;
+                        case 3:
+                            charBase = (void *)G2_GetBG3CharPtr();
+                            break;
+                        default:
+                            return;
                         }
 
-                        addr = (int *)((char *)ret +
-                            ((x / 8) + (yy / 8) * 32) * 32 +
-                            (yy & 7) * 4);
+                        addr =
+                            (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & 7) * 4);
 
-                        MultiCopy_Int(addr, data_ov006_02142f6c, 4);
-                        data_ov006_02142f6c[0] =
-                            (data_ov006_02142f6c[0] &
-                             (-1 ^ (mask << ((x & 7) * 4)))) |
-                            (val << ((x & 7) * 4));
-                        MultiCopy_Int(data_ov006_02142f6c, addr, 4);
+                        MIi_CpuCopy32(addr, sTrmpBrushWord, 4);
+                        /* Kept as `-1 ^`: the `~` spelling DIFFs here (measured 2026-11-08). */
+                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (0xf << ((x & 7) * 4)))) |
+                                            (colour << ((x & 7) * 4));
+                        MIi_CpuCopy32(sTrmpBrushWord, addr, 4);
                     }
                 }
             }
-            yy++;
+            y++;
             j++;
-        } while (j < n);
+        } while (j < size);
     }
 }
 
-// @symbol func_ov006_02120d8c
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120d8c(void *records, int count) { data_ov006_02142f68 = (int)records; data_ov006_02142f70 = count; }
+void TrmpScorePopup::TrmpFx_InitPool(int count) {
+    sTrmpFxPool = this;
+    sTrmpFxCount = count;
 }
 
-// @symbol func_ov006_02120d0c
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-/* Desc* index DIFFed (the scale folded the wrong register). */
-void func_ov006_02120d0c(int x, int y) {
-  int i;
-  for (i = data_ov006_02142f70 - 1; i >= 0; i--) {
-    if (*(short *)(data_ov006_02142f68 + i * 0x24 + 0x20) == 0) {
-      ((Desc *)(data_ov006_02142f68 + i * 0x24))->Spawn(x, y);
-      return;
-    }
-  }
-}
-}
-
-// @symbol func_ov006_02120ca0
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120ca0(void){
+/* .c-derived member: C linkage for the whole block */
+void TrmpFx_Spawn(int x, int y) {
     int i;
-    for(i=0;i<data_ov006_02142f70;i++){
-        ((Desc *)(data_ov006_02142f68 + i * 0x24))->active = 0;
+    for (i = sTrmpFxCount - 1; i >= 0; i--) {
+        if (sTrmpFxPool[i].active == 0) {
+            sTrmpFxPool[i].Spawn(x, y);
+            return;
+        }
     }
-    data_ov006_02142f64=0;
-}
 }
 
-// @symbol func_ov006_02120c40
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120c40(void){
-  int i = 0;
-  if(data_ov006_02142f70 > 0){
-    int off = 0;
-    do {
-      ((Desc *)(data_ov006_02142f68 + off))->Update();
-      i++;
-      off += 0x24;
-    } while(i < data_ov006_02142f70);
-  }
-}
+/* .c-derived member: C linkage for the whole block */
+void TrmpFx_ClearAll(void) {
+    int i;
+    for (i = 0; i < sTrmpFxCount; i++) {
+        sTrmpFxPool[i].active = 0;
+    }
+    sTrmpFxList = 0;
 }
 
-// @symbol func_ov006_02120c08
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120c08(void) {
-    void *node = data_ov006_02142f64;
-    if (node == 0) return;
+/* .c-derived member: C linkage for the whole block */
+void TrmpFx_UpdateAll(void) {
+    int i;
+    for (i = 0; i < sTrmpFxCount; i++) {
+        sTrmpFxPool[i].Update();
+    }
+}
+
+/* .c-derived member: C linkage for the whole block */
+void TrmpFx_DrawAll(void) {
+    TrmpScorePopup *node = sTrmpFxList;
+    if (node == 0)
+        return;
     do {
-        ((Desc *)node)->Render();
-        node = *(void **)node;
+        node->Render();
+        node = node->next;
     } while (node != 0);
 }
-}
 
-// @symbol func_ov006_02120bc8
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120bc8(int *entryRaw) {
-    Desc *entry = (Desc *)entryRaw;
-    Desc *node;
-    entry->next = data_ov006_02142f64;
-    data_ov006_02142f64 = (Node *)entry;
-    node = (Desc *)entry->next;
-    int v = entry->y - 0x10000;
+void TrmpScorePopup::TrmpFx_Link() {
+    TrmpScorePopup *node;
+    next = sTrmpFxList;
+    sTrmpFxList = this;
+    node = next;
+    int targetY = y - 0x10000;
     while (node) {
-        node->targetY = v;
-        node = (Desc *)node->next;
-        v -= 0x10000;
+        node->targetY = targetY;
+        node = node->next;
+        targetY -= 0x10000;
     }
 }
-}
 
-// @symbol func_ov006_02120b7c
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120b7c(struct Node* node) {
-    struct Node* prev = data_ov006_02142f64;
-    if (prev == node) {
-        data_ov006_02142f64 = node->next;
+void TrmpScorePopup::TrmpFx_Unlink() {
+    TrmpScorePopup *prev = sTrmpFxList;
+    if (prev == this) {
+        sTrmpFxList = next;
         return;
     }
-    struct Node* cur = prev->next;
+    TrmpScorePopup *cur = prev->next;
     while (cur) {
-        if (cur == node) {
-            prev->next = node->next;
+        if (cur == this) {
+            prev->next = next;
             return;
         }
         prev = cur;
         cur = cur->next;
     }
 }
-}
 
-// @symbol _ZN4Desc5SpawnEii
-/* Fills a slot with fixed parameters and tail-calls func_ov006_02120bc8. */
-void Desc::Spawn(int y, int number)
-{
+/* Fills a slot with fixed parameters and tail-calls TrmpFx_Link. */
+void TrmpScorePopup::Spawn(int y, int number) {
     x = 0x110000;
     this->y = y;
-    speedX = -0x4000;
-    speedY = 0;
+    speed.x = -0x4000;
+    speed.y = 0;
     targetX = 0xc0000;
     targetY = y;
     life = 0x80;
     active = 1;
     this->number = number;
-    func_ov006_02120bc8((int *)this);
+    this->TrmpFx_Link();
 }
 
-extern "C" void func_0203d630(int *p, int m);
-// @symbol _ZN4Desc6UpdateEv
-/* Member form of x += speedX DIFFed. Offsets are Desc's. */
-void Desc::Update()
-{
-  char *self = (char *)this;
-  if ((*((short *) (self + 0x20))) == 0)
-  {
-    return;
-  }
-  if (_Z15ApproachLinear2Rsss((short *) (self + 0x1c), 0, 1))
-  {
-    func_ov006_02120b7c((Node *)self);
-    *((short *) (self + 0x20)) = 0;
-  }
-  {
-    int *p = (int *) (((int) self + 4));
-    *p = *p + (*((int *) (self + 0x14)));
-  }
-  _Z14ApproachLinearRiii((int *) (self + 8), *((int *) (self + 0x10)), 0x1800);
-  func_0203d630((int *) (self + 0x14), 0xf00);
+void TrmpScorePopup::Update() {
+    if (active == 0) {
+        return;
+    }
+    if (ApproachLinear2(life, 0, 1)) {
+        this->TrmpFx_Unlink();
+        active = 0;
+    }
+    x += speed.x;
+    ApproachLinear(y, targetY, 0x1800);
+    func_0203d630(&speed, 0xf00);
 }
 
-// @symbol _ZN4Desc6RenderEv
-/* Member form DIFFed (ldrsh of number). Offsets are Desc::active, x, y, number. */
-void Desc::Render(){
-  char *desc = (char *)this;
-  if(*(short*)(desc+0x20)==0) return;
-  func_ov004_020b2444(*(int*)(desc+4)>>12,*(int*)(desc+8)>>12,*(short*)(desc+0x1e),-1,-1,0,0);
+void TrmpScorePopup::Render() {
+    if (active == 0)
+        return;
+    Mg_DrawBigNumber(x >> 12, y >> 12, number, -1, -1, 0, 0);
 }
 
-// @symbol _ZN24dScMgTrampoline_DoorMark4InitEv
-void dScMgTrampoline_DoorMark::Init()
-{
+void dScMgTrampoline_DoorMark::Init() {
     active = 0;
     shown = 0;
 }
 
-// @symbol _ZN24dScMgTrampoline_DoorMark4HideEv
-void dScMgTrampoline_DoorMark::Hide()
-{
+void dScMgTrampoline_DoorMark::Hide() {
     active = 0;
     shown = 0;
 }
 
-// @symbol _ZN24dScMgTrampoline_DoorMark4ShowEi
-void dScMgTrampoline_DoorMark::Show(int side)
-{
+void dScMgTrampoline_DoorMark::Show(int side) {
     row = (s16)side;
-    timer = 0x3c;
+    timer = 60;
     shown = 1;
     active = 1;
     Sound::PlayBank2_2D(0x1B7);
 }
 
-// @symbol _ZN24dScMgTrampoline_DoorMark6UpdateEv
-void dScMgTrampoline_DoorMark::Update()
-{
-    if (active == 0) return;
-    if (_Z15ApproachLinear2Rsss(&timer, 0, 1) != 0) {
+void dScMgTrampoline_DoorMark::Update() {
+    if (active == 0)
+        return;
+    if (ApproachLinear2(timer, 0, 1) != 0) {
         active = 0;
     }
     if (((timer / 10) & 1) != 0) {
@@ -1265,22 +1064,12 @@ void dScMgTrampoline_DoorMark::Update()
     }
 }
 
-// @symbol _ZN24dScMgTrampoline_DoorMark6RenderEi
 void dScMgTrampoline_DoorMark::Render(int scrollY) {
-    if (active == 0) return;
-    if (shown == 0) return;
-    func_ov004_020afdd0(
-        (void *)data_ov006_02134f24,
-        0xd0,
-        data_ov006_0212f0c8[row] - scrollY - 8,
-        -1,
-        -1);
+    if (active == 0)
+        return;
+    if (shown == 0)
+        return;
+    Mg_RenderSpriteBoth(sTrmpRowMarkerSprite, 208, sTrmpRowScreenY[row] - scrollY - 8, -1, -1);
 }
 
-// @symbol func_ov006_02120938
-extern "C" {  /* .c-derived member: C linkage for the whole block */
-void func_ov006_02120938(void)
-{
-}
-}
-
+TrmpScorePopup::~TrmpScorePopup() {}

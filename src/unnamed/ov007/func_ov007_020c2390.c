@@ -1,18 +1,18 @@
-// @symbol func_ov007_020c2390
-/* recovered: shared common types */
-#include "common.h"
-extern void SubVec3(struct Vector3 *a, struct Vector3 *b, struct Vector3 *c);
-extern void NormalizeVec3(struct Vector3 *a, struct Vector3 *b);
+#include "Ov007Light.h"
+#include "nitro/fx/fx_vec.h"
 
-void func_ov007_020c2390(char *t)
-{
-    struct Vector3 v;
-    SubVec3((struct Vector3 *)(t + 4), (struct Vector3 *)(t + 0x10), &v);
-    NormalizeVec3(&v, &v);
-    *(short *)(t + 0x1c) = v.x;
-    *(short *)(t + 0x1e) = v.y;
-    *(short *)(t + 0x20) = v.z;
-    if (*(short *)(t + 0x1c) > 0xfff) *(short *)(t + 0x1c) = 0xfff;
-    if (*(short *)(t + 0x1e) > 0xfff) *(short *)(t + 0x1e) = 0xfff;
-    if (*(short *)(t + 0x20) > 0xfff) *(short *)(t + 0x20) = 0xfff;
+/* Rederives the light's direction from its two points. */
+void func_ov007_020c2390(Ov007Light *light) {
+    VecFx32 v;
+    VEC_Subtract(&light->target, &light->source, &v);
+    VEC_Normalize(&v, &v);
+    light->dirX = v.x;
+    light->dirY = v.y;
+    light->dirZ = v.z;
+    if (light->dirX > 0xfff)
+        light->dirX = 0xfff;
+    if (light->dirY > 0xfff)
+        light->dirY = 0xfff;
+    if (light->dirZ > 0xfff)
+        light->dirZ = 0xfff;
 }

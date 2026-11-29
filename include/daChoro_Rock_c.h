@@ -18,7 +18,7 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
 
@@ -28,7 +28,7 @@ enum {
 };
 
 struct daChoro_Rock_c : dEnemyBase_c {
-    Model mModel;                     /* 0x110 */
+    dExtSimpleModel_c mModel; /* 0x110 */
     dCcAc_c mdCcAc_c;/* 0x160 */
     dBgCh_Actr mWithMeshClsn;       /* 0x194 */
     u8 mIsSmall;                       /* 0x350 -- param1 & 1; a big rock (0) breaks into two small ones (1) on landing */
@@ -40,11 +40,10 @@ struct daChoro_Rock_c : dEnemyBase_c {
     virtual s32 CleanupResources();
     virtual s32 InitResources();
     virtual s32 Render();
+
+    void UpdateModelMatrix(); /* 0x02124418 -- same body as daChoropu_c's, on mModel */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daChoro_Rock_c_size_must_be_0x354[sizeof(daChoro_Rock_c) == 0x354 ? 1 : -1];
-#endif
 
 #endif /* DACHORO_ROCK_C_H */

@@ -5,279 +5,321 @@
   "promoted_source": "src/engine/save/SaveData.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
-  "boundary_evidence": "Contiguous .text span 0x02013650..0x02013e80, the save-record half plus the file and minigame methods. Left edge begins where src/unnamed/arm9/0201/func_02013638.c ends (0x02013650); that helper stays outside. Right edge ends where src/actors/ActorDerived.cpp begins (0x02013e80). The absorbed run is SetCoinRecordIfHigher through func_02013944 (coin and star records, cannons, character intros) then the twelve SaveData file/minigame/cap methods and six free functions already in this TU. SaveData is non-polymorphic per include/SaveData.h: no vtable, no RTTI, all methods static.",
+  "boundary_evidence": "Contiguous .text span 0x02013568..0x02013e80, the save-record half plus the file and minigame methods. Left edge 0x02013568, where src/SublevelToLevel.c ends: the six minigame-block helpers 0x02013568..0x02013650 (record tables at block + 0x54, unlock word + 0x48, seen bits + 0x4c/+0x50) address the same save block at 0x0209caa0 as the rest of the TU, and CollectMinigameKey calls UnlockMinigame. Right edge ends where src/runtime/actor/ActorDerived.cpp begins (0x02013e80). The absorbed run is SetCoinRecordIfHigher through func_02013944 (coin and star records, cannons, character intros) then the thirteen SaveData file/minigame/cap methods and six free functions already in this TU. SaveData is non-polymorphic per include/SaveData.h: no vtable, no RTTI, all methods static.",
   "sections": [
     {
       "name": ".text",
-      "start": "0x02013650",
+      "start": "0x02013568",
       "end": "0x02013e80"
     }
   ],
   "functions": [
     {
-      "symbol": "_ZN8SaveData21SetCoinRecordIfHigherEah",
+      "symbol": "_Z13func_02013568iii",
+      "address": "0x02013568",
+      "size": "0x18",
+      "ordinal": 0,
+      "legacy_source": "src/unnamed/arm9/0201/func_02013568.c"
+    },
+    {
+      "symbol": "_Z13func_02013580ii",
+      "address": "0x02013580",
+      "size": "0x18",
+      "ordinal": 1,
+      "legacy_source": "src/unnamed/arm9/0201/func_02013568.c"
+    },
+    {
+      "symbol": "_Z13func_02013598i",
+      "address": "0x02013598",
+      "size": "0x38",
+      "ordinal": 2,
+      "legacy_source": "src/unnamed/arm9/0201/func_02013598.c"
+    },
+    {
+      "symbol": "_Z13func_020135d0i",
+      "address": "0x020135d0",
+      "size": "0x4c",
+      "ordinal": 3,
+      "legacy_source": "src/unnamed/arm9/0201/func_020135d0.c"
+    },
+    {
+      "symbol": "_Z14UnlockMinigamei",
+      "address": "0x0201361c",
+      "size": "0x1c",
+      "ordinal": 4,
+      "legacy_source": "src/unnamed/arm9/0201/func_0201361c.c"
+    },
+    {
+      "symbol": "_Z18IsMinigameUnlockedi",
+      "address": "0x02013638",
+      "size": "0x18",
+      "ordinal": 5,
+      "legacy_source": "src/unnamed/arm9/0201/func_02013638.c"
+    },
+    {
+      "symbol": "_ZN8SaveData21SetCoinRecordIfHigherEih",
       "address": "0x02013650",
       "size": "0x1c",
-      "ordinal": 0,
+      "ordinal": 6,
       "legacy_source": "src/_ZN8SaveData21SetCoinRecordIfHigherEah.cpp"
     },
     {
       "symbol": "_ZN8SaveData13GetCoinRecordEj",
       "address": "0x0201366c",
       "size": "0x10",
-      "ordinal": 1,
+      "ordinal": 7,
       "legacy_source": "src/_ZN8SaveData13GetCoinRecordEj.cpp"
     },
     {
-      "symbol": "NumStars",
+      "symbol": "_Z8NumStarsv",
       "address": "0x0201367c",
       "size": "0x60",
-      "ordinal": 2,
+      "ordinal": 8,
       "legacy_source": "src/NumStars.c"
     },
     {
-      "symbol": "CollectStarInLevel",
+      "symbol": "_Z18CollectStarInLevelai",
       "address": "0x020136dc",
       "size": "0x1c",
-      "ordinal": 3,
+      "ordinal": 9,
       "legacy_source": "src/CollectStarInLevel.c"
     },
     {
-      "symbol": "IsStarCollectedInLevel",
+      "symbol": "_Z22IsStarCollectedInLevelai",
       "address": "0x020136f8",
       "size": "0x1c",
-      "ordinal": 4,
+      "ordinal": 10,
       "legacy_source": "src/IsStarCollectedInLevel.c"
     },
     {
       "symbol": "CountStarsCollectedInLevelToDisplay",
       "address": "0x02013714",
       "size": "0x54",
-      "ordinal": 5,
+      "ordinal": 11,
       "legacy_source": "src/CountStarsCollectedInLevelToDisplay.c"
     },
     {
       "symbol": "_ZN8SaveData26CountStarsCollectedInLevelEj",
       "address": "0x02013768",
       "size": "0x40",
-      "ordinal": 6,
+      "ordinal": 12,
       "legacy_source": "src/_ZN8SaveData26CountStarsCollectedInLevelEj.cpp"
     },
     {
-      "symbol": "CollectStar",
+      "symbol": "_Z11CollectStarii",
       "address": "0x020137a8",
       "size": "0x38",
-      "ordinal": 7,
+      "ordinal": 13,
       "legacy_source": "src/CollectStar.c"
     },
     {
-      "symbol": "IsStarCollected",
+      "symbol": "_Z15IsStarCollectedii",
       "address": "0x020137e0",
       "size": "0x1c",
-      "ordinal": 8,
+      "ordinal": 14,
       "legacy_source": "src/IsStarCollected.c"
     },
     {
-      "symbol": "OpenCannonInLevel",
+      "symbol": "_Z17OpenCannonInLevela",
       "address": "0x020137fc",
       "size": "0x1c",
-      "ordinal": 9,
+      "ordinal": 15,
       "legacy_source": "src/OpenCannonInLevel.c"
     },
     {
-      "symbol": "IsCannonOpenInLevel",
+      "symbol": "_Z19IsCannonOpenInLevela",
       "address": "0x02013818",
       "size": "0x1c",
-      "ordinal": 10,
+      "ordinal": 16,
       "legacy_source": "src/IsCannonOpenInLevel.c"
     },
     {
-      "symbol": "OpenCannon",
+      "symbol": "_Z10OpenCannoni",
       "address": "0x02013834",
       "size": "0x1c",
-      "ordinal": 11,
+      "ordinal": 17,
       "legacy_source": "src/OpenCannon.c"
     },
     {
-      "symbol": "IsCannonOpen",
+      "symbol": "_Z12IsCannonOpeni",
       "address": "0x02013850",
       "size": "0x18",
-      "ordinal": 12,
+      "ordinal": 18,
       "legacy_source": "src/IsCannonOpen.c"
     },
     {
-      "symbol": "func_02013868",
+      "symbol": "_Z18CollectMinigameKeyii",
       "address": "0x02013868",
       "size": "0x28",
-      "ordinal": 13,
+      "ordinal": 19,
       "legacy_source": "src/unnamed/arm9/0201/func_02013868.c"
     },
     {
       "symbol": "func_02013890",
       "address": "0x02013890",
       "size": "0x4c",
-      "ordinal": 14,
+      "ordinal": 20,
       "legacy_source": "src/unnamed/arm9/0201/func_02013890.c"
     },
     {
-      "symbol": "func_020138dc",
+      "symbol": "_Z13func_020138dcv",
       "address": "0x020138dc",
       "size": "0x34",
-      "ordinal": 15,
+      "ordinal": 21,
       "legacy_source": "src/unnamed/arm9/0201/func_020138dc.c"
     },
     {
       "symbol": "_ZN8SaveData17SetCharacterIntroEi",
       "address": "0x02013910",
       "size": "0x1c",
-      "ordinal": 16,
+      "ordinal": 22,
       "legacy_source": "src/_ZN8SaveData17SetCharacterIntroEi.cpp"
     },
     {
       "symbol": "_ZN8SaveData19IsCharacterUnlockedEj",
       "address": "0x0201392c",
       "size": "0x18",
-      "ordinal": 17,
+      "ordinal": 23,
       "legacy_source": "src/_ZN8SaveData19IsCharacterUnlockedEj.cpp"
     },
     {
-      "symbol": "func_02013944",
+      "symbol": "_Z13func_02013944v",
       "address": "0x02013944",
       "size": "0x40",
-      "ordinal": 18,
+      "ordinal": 24,
       "legacy_source": "src/unnamed/arm9/0201/func_02013944.c"
     },
     {
       "symbol": "_ZN8SaveData22NumGlowingRabbitsFoundEv",
       "address": "0x02013984",
       "size": "0x34",
-      "ordinal": 19,
+      "ordinal": 25,
       "legacy_source": "src/_ZN8SaveData22NumGlowingRabbitsFoundEv.cpp"
     },
     {
-      "symbol": "func_020139b8",
+      "symbol": "_Z18ClearCapHeldByToadv",
       "address": "0x020139b8",
       "size": "0x48",
-      "ordinal": 20,
+      "ordinal": 26,
       "legacy_source": "src/unnamed/arm9/0201/func_020139b8.c"
     },
     {
-      "symbol": "func_02013a00",
+      "symbol": "_Z13func_02013a00v",
       "address": "0x02013a00",
       "size": "0x44",
-      "ordinal": 21,
+      "ordinal": 27,
       "legacy_source": "src/unnamed/arm9/0201/func_02013a00.c"
     },
     {
       "symbol": "func_02013a44",
       "address": "0x02013a44",
       "size": "0x44",
-      "ordinal": 22,
+      "ordinal": 28,
       "legacy_source": "src/unnamed/arm9/0201/func_02013a44.c"
     },
     {
-      "symbol": "func_02013a88",
+      "symbol": "_Z13func_02013a88v",
       "address": "0x02013a88",
       "size": "0x4c",
-      "ordinal": 23,
+      "ordinal": 29,
       "legacy_source": "src/unnamed/arm9/0201/func_02013a88.c"
     },
     {
       "symbol": "_ZN8SaveData13PlayerLoseCapEv",
       "address": "0x02013ad4",
       "size": "0x44",
-      "ordinal": 24,
+      "ordinal": 30,
       "legacy_source": "src/_ZN8SaveData13PlayerLoseCapEv.cpp"
     },
     {
       "symbol": "_ZN8SaveData16HasPlayerLostCapEv",
       "address": "0x02013b18",
       "size": "0x44",
-      "ordinal": 25,
+      "ordinal": 31,
       "legacy_source": "src/_ZN8SaveData16HasPlayerLostCapEv.cpp"
     },
     {
       "symbol": "_ZN8SaveData16CanPlayerHaveCapEv",
       "address": "0x02013b5c",
       "size": "0x40",
-      "ordinal": 26,
+      "ordinal": 32,
       "legacy_source": "src/_ZN8SaveData16CanPlayerHaveCapEv.cpp"
     },
     {
       "symbol": "_ZN8SaveData15SaveCurrentFileEv",
       "address": "0x02013b9c",
       "size": "0x44",
-      "ordinal": 27,
+      "ordinal": 33,
       "legacy_source": "src/_ZN8SaveData15SaveCurrentFileEv.cpp"
     },
     {
       "symbol": "_ZN8SaveData13SaveMinigamesEP16MinigameSaveData",
       "address": "0x02013be0",
       "size": "0x2c",
-      "ordinal": 28,
+      "ordinal": 34,
       "legacy_source": "src/_ZN8SaveData13SaveMinigamesEP16MinigameSaveData.cpp"
     },
     {
       "symbol": "_ZN8SaveData16ReadMinigameDataEP16MinigameSaveData",
       "address": "0x02013c0c",
       "size": "0x50",
-      "ordinal": 29,
+      "ordinal": 35,
       "legacy_source": "src/_ZN8SaveData16ReadMinigameDataEP16MinigameSaveData.cpp"
     },
     {
       "symbol": "_ZN8SaveData18SetDefaultValuesMgEP16MinigameSaveData",
       "address": "0x02013c5c",
       "size": "0x28",
-      "ordinal": 30,
+      "ordinal": 36,
       "legacy_source": "src/_ZN8SaveData18SetDefaultValuesMgEP16MinigameSaveData.cpp"
     },
     {
       "symbol": "func_02013c84",
       "address": "0x02013c84",
       "size": "0x50",
-      "ordinal": 31,
+      "ordinal": 37,
       "legacy_source": "src/func_02013c84.c"
     },
     {
       "symbol": "_ZN8SaveData13EraseSaveFileEjPc",
       "address": "0x02013cd4",
       "size": "0x40",
-      "ordinal": 32,
+      "ordinal": 38,
       "legacy_source": "src/_ZN8SaveData13EraseSaveFileEjPc.cpp"
     },
     {
       "symbol": "_ZN8SaveData8SaveFileEjP12FileSaveData",
       "address": "0x02013d14",
       "size": "0x40",
-      "ordinal": 33,
+      "ordinal": 39,
       "legacy_source": "src/_ZN8SaveData8SaveFileEjP12FileSaveData.cpp"
     },
     {
       "symbol": "_ZN8SaveData12ReadFileDataEjP12FileSaveData",
       "address": "0x02013d54",
       "size": "0x70",
-      "ordinal": 34,
+      "ordinal": 40,
       "legacy_source": "src/_ZN8SaveData12ReadFileDataEjP12FileSaveData.cpp"
     },
     {
       "symbol": "_ZN8SaveData16SetDefaultValuesEP12FileSaveData",
       "address": "0x02013dc4",
       "size": "0x48",
-      "ordinal": 35,
+      "ordinal": 41,
       "legacy_source": "src/_ZN8SaveData16SetDefaultValuesEP12FileSaveData.cpp"
     },
     {
       "symbol": "_ZN8SaveData16EraseAllSaveDataEv",
       "address": "0x02013e0c",
       "size": "0x58",
-      "ordinal": 36,
+      "ordinal": 42,
       "legacy_source": "src/_ZN8SaveData16EraseAllSaveDataEv.cpp"
     },
     {
-      "symbol": "func_02013e64",
+      "symbol": "_Z14ClearSaveBlockv",
       "address": "0x02013e64",
       "size": "0x1c",
-      "ordinal": 37,
+      "ordinal": 43,
       "legacy_source": "src/func_02013e64.c"
     }
   ],
@@ -287,8 +329,8 @@
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
     "object": "build/tu/arm9-SaveData/SaveData.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
-    "functions_matched": 38,
-    "functions_declared": 38,
+    "functions_matched": 44,
+    "functions_declared": 44,
     "compilerOnlyOutput": {
       "requested": [],
       "deadstripped": [],

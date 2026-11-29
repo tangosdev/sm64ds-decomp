@@ -53,105 +53,105 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov018_021118fc",
+      "symbol": "_ZN10daPgMthr_c14FindNewToucherEv",
       "address": "0x021118fc",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov018_021118fc.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111968EPvPc",
+      "symbol": "_ZN10daPgMthr_c9BeginTalkEP7daPly_cP8dActor_c",
       "address": "0x02111968",
       "size": "0x000000e0",
       "legacy_source": "src/func_ov018_02111968.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111a48EPc",
+      "symbol": "_ZN10daPgMthr_c14TurnHeadTowardEPc",
       "address": "0x02111a48",
       "size": "0x000000f4",
       "legacy_source": "src/func_ov018_02111a48.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111b3cEv",
+      "symbol": "_ZN10daPgMthr_c11CheckFollowEv",
       "address": "0x02111b3c",
       "size": "0x000000b4",
       "legacy_source": "src/func_ov018_02111b3c.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_ov018_02111bf0",
+      "symbol": "_ZN10daPgMthr_c19UpdateFloorAndWallsEP10dBgCh_Actr",
       "address": "0x02111bf0",
       "size": "0x00000138",
       "legacy_source": "src/func_ov018_02111bf0.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111d28Ev",
+      "symbol": "_ZN10daPgMthr_c20UpdateModelAndShadowEv",
       "address": "0x02111d28",
       "size": "0x00000100",
       "legacy_source": "src/func_ov018_02111d28.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111e28Ev",
+      "symbol": "_ZN10daPgMthr_c17StateFollowUpdateEv",
       "address": "0x02111e28",
       "size": "0x000000f4",
       "legacy_source": "src/func_ov018_02111e28.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111f1cEv",
+      "symbol": "_ZN10daPgMthr_c16StateFollowEnterEv",
       "address": "0x02111f1c",
       "size": "0x00000090",
       "legacy_source": "src/func_ov018_02111f1c.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111facEv",
+      "symbol": "_ZN10daPgMthr_c15StateTalkUpdateEv",
       "address": "0x02111fac",
       "size": "0x00000230",
       "legacy_source": "src/func_ov018_02111fac.c",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_021121dcEv",
+      "symbol": "_ZN10daPgMthr_c14StateTalkEnterEv",
       "address": "0x021121dc",
       "size": "0x00000058",
       "legacy_source": "src/func_ov018_021121dc.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02112234Ev",
+      "symbol": "_ZN10daPgMthr_c16StateStandUpdateEv",
       "address": "0x02112234",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov018_02112234.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_021122ecEv",
+      "symbol": "_ZN10daPgMthr_c15StateStandEnterEv",
       "address": "0x021122ec",
       "size": "0x00000070",
       "legacy_source": "src/func_ov018_021122ec.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_ov018_0211235c",
+      "symbol": "_ZN10daPgMthr_c15CallStateUpdateEv",
       "address": "0x0211235c",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov018_0211235c.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "func_ov018_02112398",
+      "symbol": "_ZN10daPgMthr_c14CallStateEnterEv",
       "address": "0x02112398",
       "size": "0x00000038",
       "legacy_source": "src/func_ov018_02112398.cpp",
       "ordinal": 15
     },
     {
-      "symbol": "_ZN10daPgMthr_c19func_ov018_021123d0Ei",
+      "symbol": "_ZN10daPgMthr_c11ChangeStateEi",
       "address": "0x021123d0",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov018_021123d0.c",
@@ -193,7 +193,7 @@
       "ordinal": 21
     },
     {
-      "symbol": "daPgMthr_c_classInit",
+      "symbol": "_Z20daPgMthr_c_classInitv",
       "address": "0x0211267c",
       "size": "0x00000058",
       "legacy_source": "src/MotherPenguin_Spawn.c",
@@ -206,61 +206,61 @@
       "address": "0x0211394c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c19func_ov018_021122ecEv"
+      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c15StateStandEnterEv"
     },
     {
       "symbol": "@729",
       "address": "0x02113954",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c19func_ov018_021121dcEv"
+      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c14StateTalkEnterEv"
     },
     {
       "symbol": "@731",
       "address": "0x0211395c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c19func_ov018_02111f1cEv"
+      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c16StateFollowEnterEv"
     },
     {
       "symbol": "@730",
       "address": "0x02113964",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c19func_ov018_02111facEv"
+      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c15StateTalkUpdateEv"
     },
     {
       "symbol": "@732",
       "address": "0x0211396c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c19func_ov018_02111e28Ev"
+      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c17StateFollowUpdateEv"
     },
     {
       "symbol": "@728",
       "address": "0x02113974",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c19func_ov018_02112234Ev"
+      "evidence": "compiler-local PMF literal relocated to _ZN10daPgMthr_c16StateStandUpdateEv"
     }
   ],
   "bss": [
     {
-      "symbol": "data_ov018_02113be8",
+      "symbol": "gPenguinWait1TextureSequenceFile",
       "address": "0x02113be8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence file handle constructed with file ID 0x407"
     },
     {
-      "symbol": "data_ov018_02113bf0",
+      "symbol": "gPenguinWait1AnimationFile",
       "address": "0x02113bf0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x406"
     },
     {
-      "symbol": "data_ov018_02113bf8",
+      "symbol": "gPenguinAngryTextureSequenceFile",
       "address": "0x02113bf8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -274,7 +274,7 @@
       "evidence": "model file handle constructed with file ID 0x3fb"
     },
     {
-      "symbol": "data_ov018_02113c08",
+      "symbol": "gPenguinWalkAnimationFile",
       "address": "0x02113c08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -320,7 +320,7 @@
       "address": "0x02113c4c",
       "size": "0x30",
       "binding": "STB_GLOBAL",
-      "evidence": "three {enter, update} PMF state pairs copied from the literals at 0x0211394c; func_ov018_021123d0 indexes it by state"
+      "evidence": "three {enter, update} PMF state pairs copied from the literals at 0x0211394c; ChangeState indexes it by state"
     }
   ],
   "notes": [
@@ -342,14 +342,15 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov018_02111a48' differs between the legacy file that used to hold func_ov018_02111e28 and the one that held func_ov018_02112234; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov018_02111bf0' differs between the legacy file that used to hold func_ov018_02111e28 and the one that held func_ov018_02112234; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold func_ov018_02111e28 and the one that held func_ov018_02112234; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov018_02111f1c and the one that held func_ov018_021122ec; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15TextureSequence7SetFileER8BTP_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov018_02111f1c and the one that held func_ov018_021122ec; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov018_02111f1c and the one that held func_ov018_021122ec; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtAnmTexPat_c7SetFileER8BTP_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov018_02111f1c and the one that held func_ov018_021122ec; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov018_02111d28' differs between the legacy file that used to hold _ZN10daPgMthr_c8BehaviorEv and the one that held _ZN10daPgMthr_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'dActor_c') differs between the legacy file that used to hold func_ov018_021118fc and the one that held func_ov018_02111d28; kept the first, the other is commented out for review -- resolved by deleting BOTH shadow declarations and including the real include/dActor_c.h, which the promoted TU does via daPgMthr_c.h. The shadow spelling named the actor id field `kind`; the real header calls it `actorID` at 0x00c.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'dActor_c') differs between the legacy file that used to hold func_ov018_021118fc and the one that held func_ov018_02111e28; kept the first, the other is commented out for review -- resolved by deleting BOTH shadow declarations and including the real include/dActor_c.h, which the promoted TU does via daPgMthr_c.h. The shadow spelling named the actor id field `kind`; the real header calls it `actorID` at 0x00c.",
     "FOLD 2026-09-04. daPgMthr_c_classInit at 0x0211267c (historical alias MotherPenguin_Spawn) was folded in from src/MotherPenguin_Spawn.c. It is the PENGUIN_MOTHER registry profile's factory and sits immediately after InitResources in the ROM's .text order, so it was always part of this TU; it was left outside only because the promotion predated the profile-reconstruction campaign. Folding it is what frees the d_a_pg_mthr stem, which tools/layout_check.py L2 would otherwise refuse to let the one-function source take. MEASURED BEFORE FOLDING, because this is the largest TU in the batch and the fold is only safe if it perturbs none of the twenty-two members that already matched: (a) this file carries NO #pragma at all, so inserting a function at the top cannot move any other member into or out of a pragma's reach; (b) the factory needs eight external names and seven are restated in place in this TU's own extern \"C\" block, while the eighth, _ZTV10daPgMthr_c, is already declared by the decl_common.h this TU includes -- so the fold adds no include and the twenty-two see exactly what they saw before. The verification.compilerOnlyOutput.droppedSections indices below are from the pre-fold isolation round and are shifted by the new leading .text section; they are a record, not an input.",
-    "sinit fold (2026-10): the handwritten src/unnamed/ov018/__sinit_ov018_02112c80.cpp is retired; the TU now defines the five file handles and the three {enter, update} PMF state pairs the initializer fills, so mwcc emits __sinit_d_a_pg_mthr.cpp itself. SharedFilePtr has no fields or ctor, so the model handle uses PgMthrModelFileHandle (func_02017acc/func_02017ab4), the animation handles use PgMthrAnimFileResHandle (SharedFilePtr::Construct/Destruct_Anim) and the texture sequences use PgMthrTexSeqFileHandle (SharedFilePtr_Construct_TexSeq/Destruct_TexSeq); the manifest aliases each wrapper's mangled spelling to the arm9 destination. The PMF literals emit as compiler-local .data records (@832..@842) and the state table copies land in the same .init. Nodes @827/@829 collided with ov002 daObjSwitch_c's globals and are renumbered to @846/@847 via defined_symbol_renames. production_mode intact-object: this entry now licenses .init/.ctor/.data/.bss alongside .text.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
+    "sinit fold (2026-10): the handwritten src/unnamed/ov018/__sinit_ov018_02112c80.cpp is retired; the TU now defines the five file handles and the three {enter, update} PMF state pairs the initializer fills, so mwcc emits __sinit_d_a_pg_mthr.cpp itself. SharedFilePtr has no fields or ctor, so the model handle uses PgMthrModelFileHandle (_ZN9ModelFileC1Ej/_ZN9ModelFileD1Ev), the animation handles use PgMthrAnimFileResHandle (_ZN8AnimFileC1Ej/Destruct_Anim) and the texture sequences use PgMthrTexSeqFileHandle (_ZN10TexSeqFileC1Ej/Destruct_TexSeq); the manifest aliases each wrapper's mangled spelling to the arm9 destination. The PMF literals emit as compiler-local .data records (@832..@842) and the state table copies land in the same .init. Nodes @827/@829 collided with ov002 daObjSwitch_c's globals and are renumbered to @846/@847 via defined_symbol_renames. production_mode intact-object: this entry now licenses .init/.ctor/.data/.bss alongside .text.",
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
+    "Collision property member calls replace local helper declarations. Reconciled 11 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (52 sections, 208 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -626,28 +627,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -727,6 +708,11 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "Several members declare Vector3 locals, so this TU re-emits Vector3's vague-linkage D1 alongside its own text. The cartridge keeps one copy at arm9:0x020072c0 and an enrolled source already owns it; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
+    },
+    {
+      "symbol": "_ZN11SurfaceInfoD1Ev",
+      "disposition": "deadstrip",
+      "reason": "UpdateFloorAndWalls copy-constructs a local dBgPi from the wall result. That pulls in the implicit destructor of its SurfaceInfo member, which holds a non-POD Vector3, as vague linkage. The body is trivial and nothing here references it, and the cartridge has no copy, so the section is dropped (dBgCh_Actr and daKrb_c book the same symbol the same way)."
     }
   ],
   "production_mode": "intact-object",
@@ -764,7 +750,7 @@
       "source": "0x02112c90",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -774,7 +760,7 @@
       "source": "0x02112ca0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -784,7 +770,7 @@
       "source": "0x02112cac",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -794,7 +780,7 @@
       "source": "0x02112cbc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -804,7 +790,7 @@
       "source": "0x02112cc8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -814,7 +800,7 @@
       "source": "0x02112cd8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -824,7 +810,7 @@
       "source": "0x02112ce4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "SharedFilePtr_Construct_TexSeq",
+      "symbol": "_ZN10TexSeqFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017934"
@@ -834,7 +820,7 @@
       "source": "0x02112cf4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -844,7 +830,7 @@
       "source": "0x02112d00",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "SharedFilePtr_Construct_TexSeq",
+      "symbol": "_ZN10TexSeqFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017934"
@@ -854,7 +840,7 @@
       "source": "0x02112d10",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -874,7 +860,7 @@
       "source": "0x02112da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -894,7 +880,7 @@
       "source": "0x02112dac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113bf0",
+      "symbol": "gPenguinWait1AnimationFile",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113bf0"
@@ -904,7 +890,7 @@
       "source": "0x02112db4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -924,7 +910,7 @@
       "source": "0x02112dbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113c08",
+      "symbol": "gPenguinWalkAnimationFile",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113c08"
@@ -944,7 +930,7 @@
       "source": "0x02112dc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113bf8",
+      "symbol": "gPenguinAngryTextureSequenceFile",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113bf8"
@@ -954,7 +940,7 @@
       "source": "0x02112dd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_TexSeq",
+      "symbol": "_ZN10TexSeqFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0201791c"
@@ -974,7 +960,7 @@
       "source": "0x02112dd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113be8",
+      "symbol": "gPenguinWait1TextureSequenceFile",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113be8"
@@ -1064,7 +1050,7 @@
       "source": "0x0211394c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN10daPgMthr_c19func_ov018_021122ecEv",
+      "symbol": "_ZN10daPgMthr_c15StateStandEnterEv",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x021122ec"
@@ -1074,7 +1060,7 @@
       "source": "0x02113954",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN10daPgMthr_c19func_ov018_021121dcEv",
+      "symbol": "_ZN10daPgMthr_c14StateTalkEnterEv",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x021121dc"
@@ -1084,7 +1070,7 @@
       "source": "0x0211395c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111f1cEv",
+      "symbol": "_ZN10daPgMthr_c16StateFollowEnterEv",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02111f1c"
@@ -1094,7 +1080,7 @@
       "source": "0x02113964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111facEv",
+      "symbol": "_ZN10daPgMthr_c15StateTalkUpdateEv",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02111fac"
@@ -1104,7 +1090,7 @@
       "source": "0x0211396c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02111e28Ev",
+      "symbol": "_ZN10daPgMthr_c17StateFollowUpdateEv",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02111e28"
@@ -1114,61 +1100,10 @@
       "source": "0x02113974",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN10daPgMthr_c19func_ov018_02112234Ev",
+      "symbol": "_ZN10daPgMthr_c16StateStandUpdateEv",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02112234"
-    }
-  ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN21PgMthrModelFileHandleC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model file-handle wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21PgMthrModelFileHandleD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model file-handle wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN23PgMthrAnimFileResHandleC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the animation file-handle wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN23PgMthrAnimFileResHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the animation file-handle wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN22PgMthrTexSeqFileHandleC1Ej",
-      "canonical_symbol": "SharedFilePtr_Construct_TexSeq",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017934",
-      "evidence": "retail initializer call destination and the texture-sequence file-handle wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN22PgMthrTexSeqFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_TexSeq",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201791c",
-      "evidence": "retail destructor registration destination and the texture-sequence file-handle wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the five direct retail references in this initializer"
     }
   ],
   "symbol_binding_rewrites": [
@@ -1253,59 +1188,59 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@840",
-      "to": "@826",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@841",
-      "to": "@733",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@842",
-      "to": "@828",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@843",
-      "to": "@734",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@844",
-      "to": "@830",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@846",
-      "to": "@832",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@848",
-      "to": "@728",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
-      "from": "@850",
-      "to": "@729",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
-    },
-    {
       "from": "@852",
-      "to": "@730",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "to": "@826",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @821 to @825 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @820 to @761 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @820 to @822 when mHomePos became a Vector3 (#821). Re-keyed from @763 to @761 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @761 to @755 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @755 to @792 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @792 to @791 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @791 to @793 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @790 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @794 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @794 to @787 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @787 to @857 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @857 to @855 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @855 to @852 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@853",
+      "to": "@733",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @822 to @826 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @821 to @762 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @821 to @823 when mHomePos became a Vector3 (#821). Re-keyed from @764 to @762 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @762 to @756 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @756 to @793 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @793 to @792 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @792 to @794 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @791 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @795 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @795 to @788 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @788 to @858 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @858 to @856 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @856 to @853 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@854",
-      "to": "@731",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "to": "@828",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @823 to @827 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @822 to @763 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @822 to @824 when mHomePos became a Vector3 (#821). Re-keyed from @765 to @763 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @763 to @757 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @757 to @794 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @794 to @793 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @793 to @795 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @792 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @796 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @796 to @789 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @789 to @859 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @859 to @857 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @857 to @854 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@855",
+      "to": "@734",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @824 to @828 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @823 to @764 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @823 to @825 when mHomePos became a Vector3 (#821). Re-keyed from @766 to @764 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @764 to @758 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @758 to @795 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @795 to @794 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @794 to @796 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @793 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @797 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @797 to @790 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @790 to @860 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @860 to @858 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @858 to @855 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@856",
+      "to": "@830",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @825 to @829 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @824 to @765 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @824 to @826 when mHomePos became a Vector3 (#821). Re-keyed from @767 to @765 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @765 to @759 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @759 to @796 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @796 to @795 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @795 to @797 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @794 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @798 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @798 to @791 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @791 to @861 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @861 to @859 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @859 to @856 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@858",
+      "to": "@832",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @827 to @831 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @826 to @767 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @826 to @828 when mHomePos became a Vector3 (#821). Re-keyed from @769 to @767 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @767 to @761 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @761 to @798 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @798 to @797 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @797 to @799 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @796 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @800 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @800 to @793 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @793 to @863 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @863 to @861 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @861 to @858 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@860",
+      "to": "@728",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @829 to @833 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @828 to @769 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @828 to @830 when mHomePos became a Vector3 (#821). Re-keyed from @771 to @769 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @769 to @763 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @763 to @800 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @800 to @799 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @799 to @801 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @798 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @802 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @802 to @795 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @795 to @865 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @865 to @863 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @863 to @860 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@862",
+      "to": "@729",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @831 to @835 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @830 to @771 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @830 to @832 when mHomePos became a Vector3 (#821). Re-keyed from @773 to @771 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @771 to @765 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @765 to @802 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @802 to @801 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @801 to @803 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @800 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @804 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @804 to @797 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @797 to @867 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @867 to @865 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @865 to @862 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@864",
+      "to": "@730",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @833 to @837 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @832 to @773 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @832 to @834 when mHomePos became a Vector3 (#821). Re-keyed from @775 to @773 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @773 to @767 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @767 to @804 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @804 to @803 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @803 to @805 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @802 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @806 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @806 to @799 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @799 to @869 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @869 to @867 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @867 to @864 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@866",
+      "to": "@731",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @835 to @839 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @834 to @775 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @834 to @836 when mHomePos became a Vector3 (#821). Re-keyed from @777 to @775 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @775 to @769 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @769 to @806 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @806 to @805 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @805 to @807 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @804 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @808 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @808 to @801 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @801 to @871 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @871 to @869 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @869 to @866 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@868",
       "to": "@732",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @837 to @841 when func_ov018_02111bf0 now copy-constructs a real dBgPi from the wall result (the flattened dBgPiRaw view is gone), so the compiler's local numbering moved up by 4.. | re-keyed when func_ov018_02111bf0 became a daPgMthr_c member: every raw @N moved to @N-2 (measured: in the old and new objects the five 12-byte .bss nodes keep their .init use sites +0x128/+0x138/+0x144/+0x154/+0x160 and the six PMF literals keep their targets 021122ec/02112234/021121dc/02111fac/02111f1c/02111e28 and .init sites +0x168..+0x17c; removing decl_common.h's unnamed-parameter prototype alone moves nothing) | re-keyed when FindNewToucher, CallStateEnter and CallStateUpdate became daPgMthr_c members: deleting their three local externs (one named parameter each) moved every raw @N to @N-3; tubuild verify --no-write ov018/daPgMthr_c gives 23/23 MATCH with no unlicensed @N Re-keyed from @836 to @777 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @836 to @838 when mHomePos became a Vector3 (#821). Re-keyed from @779 to @777 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @777 to @771 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @771 to @808 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @808 to @807 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @807 to @809 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @806 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @810 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @810 to @803 after #821 r94 (BeginTalk's goto and baby flag locals, and FindNewToucher's ok local, became IsActorID conditions) (measured from the compiled object). Re-keyed from @803 to @873 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @873 to @871 a parameter's alias local folded into the retyped parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from @871 to @868 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

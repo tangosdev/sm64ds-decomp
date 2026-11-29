@@ -5,221 +5,218 @@
  * RTTI ov009:0x02113928 names daSBird_c; the debug table names SBIRD.
  * This is the flock, not the flag and not castle water.
  *
- * daSBird_c_classInit is reconstructed (RTTI daSBird_c, SBIRD registry).
- * Retail does not store that spelling. Historical alias: Bird_Spawn.
+ * One TU for the class's whole linker run, 0x021111a0..0x02111a70. Under
+ * `#pragma defer_codegen off` .text is laid down in source order, so the file
+ * is written ROM-ascending. The out-of-line destructor is the key function:
+ * it comes out D1 (0x021111a0), D0 (0x021111d8), then a D2 the cartridge has
+ * no home for (manifest: deadstrip), and this TU emits the class vtable and
+ * RTTI.
  *
- * Factory is `return new daSBird_c()`. fBase_c::operator new(unsigned long)
- * forwards `_ZN7fBase_cnwEj`. The destructor is out of line and is
- * defined in d_a_s_bird_head.cpp, below the hatch. Key function is
- * ~daSBird_c(), so that file emits D1/D0 and the class vtable and RTTI.
- * This TU does not.
+ * Behavior runs one of four states through data_ov009_02113c48, a member
+ * pointer table the static initializer fills: StateSpawnFlock,
+ * StateWaitForPlayer, StateLaunchFlock, StateFly.
  *
- * deslop leftovers:
- * - ModelAnim::SetAnim / DropShadowRadHeight 6az: this TU passes Fix12<int>
- *   by value; the header method form size-DIFFs.
- * - cstd::atan2 6az (Fix12<int> by value) in func_ov009_02111234.
- * - Vec3_Asr / Vec3_Sub / Vec3_HorzLen / LenVec3 / ApproachLinear: no shared
- *   header this TU can take without a campaign.
- * - data_ov009_02113c20 / 02113c28 SharedFilePtr handles: sinit constructs
- *   them as file IDs 1080 / 1081; overlay .bss owns them. symbols.txt has
+ * daSBird_c_classInit is reconstructed (RTTI daSBird_c, SBIRD registry);
+ * retail does not store that spelling. Historical alias: Bird_Spawn. It is
+ * `return new daSBird_c()` through the inherited fBase_c::operator new.
+ *
+ * NOTES:
+ * - Vec3_Sub has no shared header and keeps a local extern. Random() wraps math/CalcLib.h's RandomIntInternal as
+ *   unsigned: a signed % 400 / % 4000 or >> 16 changes codegen.
+ * - Behavior builds the model matrix through MtxStack (math/MtxStack.h)
+ *   and copies it out whole.
+ * - data_ov009_02113c20 / 02113c28, the model and animation handles: the
+ *   initializer constructs them as file IDs 1080 / 1081. symbols.txt has
  *   no recovered names, so they are not coined.
- * - data_ov009_02113c48 is the 4-state PMF table this Behavior indexes;
- *   overlay .bss owns it. Its members are daSBird_c methods (table order:
- *   021116ec, 021115d8, 0211145c, 02111234); 02111224 is the follower-
- *   attach the two spawn loops call. 0211145c is a free function in ROM.
- * - func_ov009_0211145c is matched on its own in
- *   src/unnamed/ov009/func_ov009_0211145c.cpp (enrolled complete,
- *   0x0211145c..0x021115d8), outside this TU's delinks span.
- *   D1/D0 and 02111224/02111234 sit below it in
- *   d_a_s_bird_head.cpp, so this TU's complete range is
- *   0x021115d8..0x02111a70.
- * - *(Vector3 *)&mPosX addressing shape (a Vector3 member at 0x05c is a
- *   dActor_c campaign, not this leaf).
- * - data_020a0e68 scratch matrix; data_02082214 sine table;
- *   data_0209e650 RNG; func_0201267c (sound 0x6a at mCamSpacePos).
- * - RandomIntInternal stays unsigned: signed % 400 changed codegen.
- * - S14: g_profile_SBIRD stays outside the licensed .text.
- * - common.h for Vector3_16 (Spawn rotation); included after the class
- *   header so ModelAnim's Matrix4x3 spelling wins.
+ * - data_0209e650 RNG seed; func_0201267c plays
+ *   sound 0x6a at mCamSpacePos.
+ * - The flock measures from the ClosestPlayer result's mPos.
+ * - g_profile_SBIRD stays outside the licensed sections.
  */
 
+#pragma defer_codegen off
 #include "daSBird_c.h"
 #include "common.h"
+#include "daPly_c.h"
 #include "SharedFilePtr.h"
-
-/* Resource handles this TU's static initializer constructs. The wrapper
- * spellings are reconstructed; constructor and destructor addresses, file
- * IDs, widths, and BSS order are the ROM's. */
-struct SBirdModelFilePtr : SharedFilePtr {
-    u32 words[2];
-
-    SBirdModelFilePtr(u32 fileID);
-    ~SBirdModelFilePtr();
-};
-
-struct SBirdAnimationFilePtr : SharedFilePtr {
-    u32 words[2];
-
-    SBirdAnimationFilePtr(u32 fileID);
-    ~SBirdAnimationFilePtr();
-};
-
-bool ApproachLinear(short &value, short target, short step);
+#include "Sound.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "math/Approach.h"
+#include "math/MtxStack.h"
+#include "math/CalcLib.h"
+#include "cstd.h"
+#include "LevelRng.h"
 
 typedef void (daSBird_c::*BirdState)();
-
-/* State 2's target is a free function, not a member, so its descriptor
- * is a function-pointer/PMF pair. The first word carries the code
- * relocation; the second is zero, like every other descriptor. */
-union SBirdFreeState {
-    void (*fn)(daSBird_c *);
-    BirdState pmf;
-};
-
-extern "C" {
-extern SBirdFreeState data_ov009_021138fc;
-}
 
 struct SBirdStateTable {
     BirdState slots[4];
 
-    SBirdStateTable()
-    {
-        slots[0] = &daSBird_c::func_ov009_021116ec;
-        slots[1] = &daSBird_c::func_ov009_021115d8;
-        slots[2] = data_ov009_021138fc.pmf;
-        slots[3] = &daSBird_c::func_ov009_02111234;
+    SBirdStateTable() {
+        slots[0] = &daSBird_c::StateSpawnFlock;
+        slots[1] = &daSBird_c::StateWaitForPlayer;
+        slots[2] = &daSBird_c::StateLaunchFlock;
+        slots[3] = &daSBird_c::StateFly;
     }
 };
 
-struct BirdMtx {
-    int w[12];
-};
-
-extern "C" {
-extern SBirdModelFilePtr data_ov009_02113c20;
-extern SBirdAnimationFilePtr data_ov009_02113c28;
 extern SBirdStateTable data_ov009_02113c48;
-extern BirdMtx data_020a0e68;
-extern s16 data_02082214[];
-extern unsigned int RandomIntInternal(void *rng);
-extern int data_0209e650;
-extern void Vec3_Asr(void *dst, void *src, int n);
-extern void Vec3_Sub(void *out, void *a, void *b);
-extern s32 Vec3_HorzLen(void *v);
-extern s32 LenVec3(void *v);
-extern void Matrix4x3_FromTranslation(void *m, int x, int y, int z);
-extern void Matrix4x3_ApplyInPlaceToRotationZ(void *m, s16 a);
-extern void Matrix4x3_ApplyInPlaceToRotationY(void *m, s16 a);
-extern s16 _ZN4cstd5atan2E5Fix12IiES1_(s32 y, s32 x);
-extern int func_0201267c(unsigned int a, void *b);
 
-/* State 2: a free function in ROM (src/unnamed/ov009/func_ov009_0211145c.cpp),
- * called through the state table. */
-extern void func_ov009_0211145c(daSBird_c *bird);
-
-/* ModelAnim::SetAnim -- wall 6az. */
-void _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(
-    ModelAnim *self, BCA_File *animFile, int flags, int speed, u32 startFrame);
-
-/* dActor_c::DropShadowRadHeight -- wall 6az. */
-int _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-    dActor_c *self, dExtShadowModel_c *sm, Matrix4x3 *m, int rad, int h, unsigned u);
+/* The flock's random draws are unsigned: a signed % or >> changes codegen. */
+static inline u32 Random() {
+    return RandomIntInternal(&data_0209e650.value);
 }
 
-extern int _ZTV9daSBird_c[];
+/* Empty body: mShadowModel then mAnmModel teardown, the vptr store and
+   dActor_c's teardown are synthesised. */
+daSBird_c::~daSBird_c() {}
 
-// @symbol daSBird_c_classInit
-extern "C" daSBird_c *daSBird_c_classInit()
-{
-    return new daSBird_c();
+/* Follower attach -- spawn loops store the leader's uniqueID. */
+void daSBird_c::AttachToLeader(int ownerID) {
+    mIsLeader = 0;
+    mOwnerID = ownerID;
 }
 
-// @symbol _ZN9daSBird_c13InitResourcesEv
-s32 daSBird_c::InitResources()
-{
-    BMD_File *modelFile = (BMD_File *)Model::LoadFile(data_ov009_02113c20);
-    mModelAnim.SetFile(modelFile, 1, 1);
-    BCA_File *animFile = (BCA_File *)dExtFrameCtrl_c::LoadFile(data_ov009_02113c28);
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(
-        &mModelAnim, animFile, 0, 0x1000, 0);
-    mShadowModel.InitCylinder();
-    {
-        int *p60 = &mPosY;
-        int y = *p60;
-        int zero = 0;
-        *p60 = y + 0xa000;
-        mVertAccel = zero;
-        mTerminalVelocity = -0x32000;
-        mIsLeader = 1;
-        mOwnerID = uniqueID;
-        mTargetPos.x = mPosX;
-        mTargetPos.y = mPosY;
-        mTargetPos.z = mPosZ;
-        mState = zero;
+/* Fly state -- data_ov009_02113c48[3]. Steers toward the leader's position
+   (or the target point when leading) and derives forward/vertical speed. */
+void daSBird_c::StateFly() {
+    UpdatePos(0);
+    dActor_c *owner = dActor_c::FindWithID(mOwnerID);
+    if (owner == 0 || owner->mPos.y > 0xbb8000) {
+        MarkForDestruction();
+        return;
     }
-    return 1;
-}
 
-// @symbol _ZN9daSBird_c8BehaviorEv
-s32 daSBird_c::Behavior()
-{
-    (this->*data_ov009_02113c48.slots[mState])();
-    int tmp[3];
-    Vec3_Asr(tmp, &mPosX, 3);
-    Matrix4x3_FromTranslation(&data_020a0e68, tmp[0], tmp[1], tmp[2]);
-    mAngleY = mPrevAngleY;
-    Matrix4x3_ApplyInPlaceToRotationZ(&data_020a0e68, mAngleZ);
-    Matrix4x3_ApplyInPlaceToRotationY(&data_020a0e68, mAngleY);
-    *(BirdMtx *)((char *)&mModelAnim.mat4x3) = data_020a0e68;
-    _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-        this, &mShadowModel, &mModelAnim.mat4x3, 0x1e000, 0x7d0000, 0xf);
-    mModelAnim.Advance();
-    return 1;
-}
-
-// @symbol _ZN9daSBird_c6RenderEv
-s32 daSBird_c::Render()
-{
-    mModelAnim.Render(0);
-    return 1;
-}
-
-// @symbol _ZN9daSBird_c16OnPendingDestroyEv
-void daSBird_c::OnPendingDestroy()
-{
-}
-
-// @symbol _ZN9daSBird_c16CleanupResourcesEv
-s32 daSBird_c::CleanupResources()
-{
-    data_ov009_02113c28.Release();
-    data_ov009_02113c20.Release();
-    return 1;
-}
-
-// @symbol _ZN9daSBird_c19func_ov009_021116ecEv
-void daSBird_c::func_ov009_021116ec()
-{
+    Vector3 diff;
     if (mIsLeader) {
-        int n = (int)param1 & 0xf;
+        Vector3 d1;
+        Vec3_Sub(&d1, &mTargetPos, &mPos);
+        diff = d1;
+        s32 hl = Vec3_HorzLen(&diff);
+        mTargetPitch = cstd::atan2(hl, mPos.y + 0xfd8f0000);
+        mTargetYaw = cstd::atan2(diff.z, diff.x);
+    } else {
+        Vector3 d2;
+        Vec3_Sub(&d2, &owner->mPos, &mPos);
+        diff = d2;
+        s32 hl = Vec3_HorzLen(&diff);
+        mTargetPitch = cstd::atan2(hl, -diff.y);
+        mTargetYaw = cstd::atan2(diff.z, diff.x);
+        mFlySpeed = VEC_Mag(&diff) / 25 + 0x14000;
+    }
+
+    ApproachLinear(mPrevAngle.x, mTargetPitch, 0x8c);
+    ApproachLinear(mPrevAngle.y, mTargetYaw, 0x320);
+
+    s32 dd = (s16)(mPrevAngle.y - mTargetYaw);
+    if (dd < -0x3000)
+        dd = -0x3000;
+    else if (dd > 0x3000)
+        dd = 0x3000;
+    mBank = (s16)dd;
+    ApproachLinear(mAngle.z, mBank, 0x258);
+
+    mHorzSpeed = FX_MUL(mFlySpeed, FX_CosIdx((u16)mPrevAngle.x >> 4));
+    mSpeed.y = FX_MUL(mFlySpeed, FX_SinIdx((u16)mPrevAngle.x >> 4));
+}
+
+/* State 2. Spawn the flock and take off in one step: when the closest player is
+   within 0x7d0, a leader spawns (param1 & 0xf) - 1 followers on its own
+   position, aims the flock at the fixed target and chirps; then every bird
+   picks a random pitch and heading and enters state 3. Nothing in this TU
+   stores mState = 2, so this entry is reached only by a spawner that sets it.
+
+   The stores sit in the taken arm of `if (player) { ... } else { return; }`
+   with the sound call after the join. Written as `if (!player) return;` the
+   call's argument setup is hoisted above the last store and the function
+   comes out five words short. */
+void daSBird_c::StateLaunchFlock() {
+    if (mIsLeader) {
+        daPly_c *player = ClosestPlayer();
+        if (player != 0) {
+            Vector3 copy;
+            Vector3 diff;
+            Vec3_Sub(&diff, &mPos, &player->mPos);
+            copy.x = diff.x;
+            copy.y = diff.y;
+            copy.z = diff.z;
+            if (Vec3_HorzLen(&copy) > 0x7d0000)
+                return;
+            int n = param1 & 0xf;
+            if (n > 1) {
+                for (int i = 0; i < n - 1; i++) {
+                    daSBird_c *follower =
+                        (daSBird_c *)dActor_c::Spawn(0x157, 0x10, mPos, 0, mAreaId, -1);
+                    if (follower)
+                        follower->AttachToLeader(uniqueID);
+                }
+            }
+            mTargetPos.x = -0x14000;
+            mTargetPos.z = 0xff06a000;
+        } else {
+            return;
+        }
+        func_0201267c(0x6a, &mCamSpacePos);
+    }
+    mPrevAngle.x = 5000 - Random() % 4000;
+    mPrevAngle.y = Random() >> 16;
+    mFlySpeed = 0x28000;
+    mState = 3;
+    mFlags &= ~0x10000;
+}
+
+/* State 1. The leader waits for the closest player to come within 0x7d0 and
+   chirps; a follower waits for its leader to take off. Then the bird picks a
+   random pitch and enters state 3. */
+void daSBird_c::StateWaitForPlayer() {
+    if (mIsLeader) {
+        daPly_c *player = ClosestPlayer();
+        if (player != 0) {
+            Vector3 copy;
+            Vector3 diff;
+            int len;
+            Vec3_Sub(&diff, &mPos, &player->mPos);
+            copy.x = diff.x;
+            copy.y = diff.y;
+            copy.z = diff.z;
+            len = Vec3_HorzLen(&copy);
+            if (len > 0x7d0000)
+                return;
+        }
+        func_0201267c(0x6a, &mCamSpacePos);
+    } else {
+        daSBird_c *leader = (daSBird_c *)dActor_c::FindWithID(mOwnerID);
+        if (leader == 0) {
+            MarkForDestruction();
+            return;
+        }
+        if (leader->mState != 3)
+            return;
+    }
+    mPrevAngle.x = 5000 - Random() % 4000;
+    mFlySpeed = 0x28000;
+    mState = 3;
+    mFlags &= ~0x10000;
+}
+
+/* State 0. A leader spawns (param1 & 0xf) - 1 followers scattered around it
+   and aims the flock at the fixed target; every bird then waits in state 1. */
+void daSBird_c::StateSpawnFlock() {
+    if (mIsLeader) {
+        int n = param1 & 0xf;
         if (n > 1) {
-            Vector3_16 rot = *(Vector3_16 *)&mPrevAngleX;
+            Vector3_16 rot = mPrevAngle;
             for (int i = 0; i < n - 1; i++) {
                 Vector3 pos;
-                pos.x = mPosX
-                    + (int)((RandomIntInternal(&data_0209e650) % 400) - 0xa0)
-                        * 4096;
-                pos.y = mPosY;
-                pos.z = mPosZ
-                    + (int)((RandomIntInternal(&data_0209e650) % 400) - 0xa0)
-                        * 4096;
-                rot.y = (short)(rot.y
-                    + (short)(RandomIntInternal(&data_0209e650) >> 16));
-                void *a = dActor_c::Spawn(
-                    0x157, 0, pos, &rot, mAreaId, -1);
-                if (a)
-                    ((daSBird_c *)a)->func_ov009_02111224(uniqueID);
+                pos.x = mPos.x + (int)((Random() % 400) - 160) * 0x1000;
+                pos.y = mPos.y;
+                pos.z = mPos.z + (int)((Random() % 400) - 160) * 0x1000;
+                rot.y = (short)(rot.y + (short)(Random() >> 16));
+                daSBird_c *follower =
+                    (daSBird_c *)dActor_c::Spawn(0x157, 0, pos, &rot, mAreaId, -1);
+                if (follower)
+                    follower->AttachToLeader(uniqueID);
             }
         }
         mTargetPos.x = -0x14000;
@@ -228,38 +225,53 @@ void daSBird_c::func_ov009_021116ec()
     mState = 1;
 }
 
-// @symbol _ZN9daSBird_c19func_ov009_021115d8Ev
-void daSBird_c::func_ov009_021115d8()
-{
-    if (mIsLeader) {
-        char *p2 = (char *)ClosestPlayer();
-        if (p2 != 0) {
-            struct Vector3 copy;
-            struct Vector3 diff;
-            int len;
-            Vec3_Sub(&diff, &mPosX, p2 + 0x5c);
-            copy.x = diff.x;
-            copy.y = diff.y;
-            copy.z = diff.z;
-            len = Vec3_HorzLen(&copy);
-            if (len > 0x7d0000)
-                return;
-        }
-        func_0201267c(0x6a, &mCamSpacePosX);
-    } else {
-        daSBird_c *p = (daSBird_c *)dActor_c::FindWithID(mOwnerID);
-        if (p == 0) {
-            MarkForDestruction();
-            return;
-        }
-        if (p->mState != 3)
-            return;
-    }
-    mPrevAngleX = 5000
-        - (unsigned int)RandomIntInternal(&data_0209e650) % 4000;
-    mFlySpeed = 0x28000;
-    mState = 3;
-    mFlags &= ~0x10000;
+s32 daSBird_c::CleanupResources() {
+    data_ov009_02113c28.Release();
+    data_ov009_02113c20.Release();
+    return 1;
+}
+
+void daSBird_c::OnPendingDestroy() {}
+
+s32 daSBird_c::Render() {
+    mAnmModel.Render(0);
+    return 1;
+}
+
+s32 daSBird_c::Behavior() {
+    (this->*data_ov009_02113c48.slots[mState])();
+    Vector3 scaledPos;
+    Vec3_Asr(&scaledPos, &mPos, 3);
+    MtxStack::transS(scaledPos.x, scaledPos.y, scaledPos.z);
+    mAngle.y = mPrevAngle.y;
+    Matrix4x3_ApplyInPlaceToRotationZ(&MtxStack::get(), mAngle.z);
+    MtxStack::YrotM(mAngle.y);
+    mAnmModel.mat4x3 = MtxStack::get();
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x1e000, 0x7d0000, 0xf);
+    mAnmModel.Advance();
+    return 1;
+}
+
+s32 daSBird_c::InitResources() {
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov009_02113c20);
+    mAnmModel.SetFile(modelFile, 1, 1);
+    BCA_File *animFile = dExtFrameCtrl_c::LoadFile(data_ov009_02113c28);
+    mAnmModel.SetAnim((BCA_File *)animFile, 0, 0x1000, 0);
+    mShadowModel.InitCylinder();
+    mPos.y += 0xa000;
+    mVertAccel = 0;
+    mTerminalVelocity = -0x32000;
+    mIsLeader = 1;
+    mOwnerID = uniqueID;
+    mTargetPos.x = mPos.x;
+    mTargetPos.y = mPos.y;
+    mTargetPos.z = mPos.z;
+    mState = 0;
+    return 1;
+}
+
+daSBird_c *daSBird_c_classInit() {
+    return new daSBird_c();
 }
 
 /* Static-resource ownership (was the retired 0xcc handwritten initializer).
@@ -267,11 +279,7 @@ void daSBird_c::func_ov009_021115d8()
  * model handle (file 1080), the animation handle (file 1081). Their
  * registration nodes are compiler temporaries, like the PMF descriptors
  * the table initializer below materializes. */
-SBirdModelFilePtr data_ov009_02113c20(1080);
-SBirdAnimationFilePtr data_ov009_02113c28(1081);
-
-/* PMF descriptors, in ROM address order. The table initializer above
- * copies them into the BSS state table in slot order. */
-SBirdFreeState data_ov009_021138fc = { func_ov009_0211145c };
+ModelFile data_ov009_02113c20(1080);
+AnimFile data_ov009_02113c28(1081);
 
 SBirdStateTable data_ov009_02113c48;

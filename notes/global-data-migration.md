@@ -300,7 +300,7 @@ the sole reference is:
  231  sole reference is an ordinary function file  (124 files)
 ```
 
-A [__sinit_ov002_02100560.c](../src/unnamed/ov002/__sinit_ov002_02100560.c) names dozens of bss symbols because it *constructs* them
+A [__sinit_ov002_02100560.cpp](../src/ov002_handles.cpp) names dozens of bss symbols because it *constructs* them
 — it is the compiler-synthesised static-initialiser TU, not the TU that **defined**
 them. "Referenced by exactly one file" is a proxy for ownership and for 91% of the set
 it is the *wrong* proxy. Those 2,421 must be excluded.
@@ -321,11 +321,11 @@ Examples:
 
 | Symbol | Address | Size | File |
 |--------|---------|------|------|
-| [data_ov002_0211114c](../config/arm9/overlays/ov002/symbols.txt) | 0x0211114c | 0x04 | `src/actors/dMap_c.cpp` |
-| [data_ov016_02114d4c](../config/arm9/overlays/ov016/symbols.txt) | 0x02114d4c | 0x0c | `src/actors/daMoray_c.cpp` |
-| [data_ov026_02113f4c](../config/arm9/overlays/ov026/symbols.txt) | 0x02113f4c | 0x0c | `src/actors/daWater_Suikomi_c.cpp` |
-| [data_ov006_02140518](../config/arm9/overlays/ov006/symbols.txt) | 0x02140518 | 0x20 | `src/actors/unit020c8a30.cpp` (func_ov006_020c8a30) |
-| [data_ov007_02103f98](../config/arm9/overlays/ov007/symbols.txt) | 0x02103f98 | 0x600 | [src/unnamed/ov007/func_ov007_020b8548.c](../src/unnamed/ov007/func_ov007_020b8548.c) |
+| [gMapIntroRotating](../config/arm9/overlays/ov002/symbols.txt) | 0x0211114c | 0x04 | `src/ui/hud/d_map.cpp` |
+| [data_ov016_02114d4c](../config/arm9/overlays/ov016/symbols.txt) | 0x02114d4c | 0x0c | `src/game/actors/d_a_moray.cpp` |
+| [data_ov026_02113f4c](../config/arm9/overlays/ov026/symbols.txt) | 0x02113f4c | 0x0c | `src/game/actors/d_a_water_suikomi.cpp` |
+| [data_ov006_02140518](../config/arm9/overlays/ov006/symbols.txt) | 0x02140518 | 0x20 | `src/minigames/unit020c8a30.cpp` (func_ov006_020c8a30) |
+| [data_ov007_02103f98](../config/arm9/overlays/ov007/symbols.txt) | 0x02103f98 | 0x600 | [src/ui/menus/unit020b797c.cpp](../src/ui/menus/unit020b797c.cpp) |
 
 
 Every one is named `data_<module>_<addr>`; **zero** carry a recovered name. So the
@@ -404,3 +404,117 @@ dsd version: `ds-decomp-cli 0.11.0` (`tools/bin/dsd.exe`).
 Compiler probes: `tools/mwccarm/2004/b56/mwccarm.exe` with `tools/rombuild.py:CFLAGS`.
 No `rombuild.py` link was run; §4.3 says which claims are therefore reasoned rather
 than observed.
+
+## Interior `bss` labels, and why you cannot sweep for them
+
+`bss` rows in `config/**/symbols.txt` carry no `size=`, so each row's extent runs
+to the next row. A row whose successor sits inside the object it names therefore
+**understates that object**.
+
+Two of these surfaced in one week: `data_020a8138` (the PM command slots) runs
+four bytes because `data_020a813c` labels the `+4` field of its own entries,
+while `PM_Init` loops over four 8-byte slots; `data_0209f3c4` (the stage graph
+callback) runs four bytes -- just the vptr -- because `data_0209f3c8` labels its
+matrix member. In both cases the config contradicted an already-matched function.
+
+**Neither row could be deleted.** `dsd delink` needs a symbol at every
+`relocs.txt` target, and `relocs.txt` has no addend field, so an interior row
+that some load points at must stay (deleting `data_020a813c` failed PR
+validation with `No symbol found for relocation ... to 0x020a813c`; #4526 hit
+the same wall at 0x020a80e4 and 0x020a81bc). The fix is on the source side:
+spell the access through the outer object (`data_020a8138[i].reply`), so mwcc
+names the outer symbol with a RELA addend that resolves to the same address
+`relocs.txt` records (see `notes/mwccarm-codegen.md`, and the comments in
+`include/nitro/spi/pm.h` and at `UpdateMinimap` in `d_s_stage_methods.cpp`).
+
+**A sweep does not find more of them, and it is worth knowing why.** Measured on
+arm9 (787 `bss` rows, 588 with extent <= 8):
+
+- Filtering on a hard contradiction -- a source declaration whose explicit array
+  bound exceeds the row's extent -- yields exactly **six** symbols across every
+  module. In all six, every interior row is **referenced**, so each is a
+  deliberate alternate view rather than a stray label. `data_020a1023` is the
+  clearest: `func_0203ea5c.c`'s own comment documents the packet at
+  `data_020a1020` as carrying either a chunk index plus a 0x16-byte chunk, or
+  nine separate fields, and the interior rows are those fields.
+- A second detector -- source reaching past a row's extent by an explicit byte
+  offset -- yields 32, dominated by things that are not offsets at all: a
+  `0xfe000000` bitmask, `0x3000`/`0x4b000` VRAM addresses, a legal one-past-the-end
+  (`+0x7e8` against extent `0x7e8`), and the ordinary "one block, several labelled
+  fields" state of unreconstructed `bss`.
+- The one candidate whose type was already recovered, `data_0209f324`, is a
+  **pointer**: `dScStage_c::CleanupResources` assigns `data_0209f324 = 0`, and the
+  seven `dFdWipe_c` of 0x60 live on the heap. Its four-byte extent is correct.
+
+The reason is structural. An interior label is only provably wrong once the outer
+object has a **recovered type whose size spans it** -- and recovering that type is
+what creates the evidence. Both fixes appeared at the moment `PmEntry` and
+`dScStage_c::graphCallback_c` were reconstructed, not before. So this is not a
+backlog to grind through; it is a check to run **as part of** typing a `bss`
+object:
+
+> after giving a `bss` symbol a real type, compare `sizeof` that type against the
+> distance to the next row in its module's `symbols.txt`, and if the type spans a
+> following row, that row is an interior label of the same object: spell its
+> accesses through the outer object's type, and keep the row if `relocs.txt`
+> targets it.
+
+The detectors above remain useful as a worklist in the other direction: the `bss`
+objects whose source reaches furthest past their first row are where recovering a
+type will next expose this.
+
+## The Vec3 / Vector3 split, and why fixing the definitions makes it worse
+
+`check_decl_agreement --inventory` puts this family at the top, and it is not
+close: `AddVec3` 94, `Vec3_Sub` 88, `SubVec3` 73, `Vec3_Asr` 57,
+`Vec3_HorzAngle` 41, `Vec3_Add` 40, `MulMat4x3Mat4x3` 38, `MulVec3Mat4x3` 38 --
+roughly **430 of the tree's 3,116 disagreements in one cluster**.
+
+The cause is one line repeated: each leaf defines its own POD triple.
+
+```c
+/* src/engine/fx/FX_vec.c */
+struct Vec3 { int x, y, z; };
+void AddVec3(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c) { ... }
+```
+
+`include/types.h` has the shared `Vector3 { Fix12i x, y, z; }` with the same
+layout, and the consumer spellings say what the interface should be -- for
+`AddVec3`: 23 files `Vector3 *`, 12 `Vec3 *`, 9 `void *`, 6
+`const Vector3 *`, and three one-offs.
+
+**The obvious fix is byte-clean and still a net loss.** Measured: swapping the
+local triple for `Vector3` in the seven `.c` leaves (`AddVec3`, `SubVec3`,
+`Vec3_Add`, `Vec3_Sub`, `Vec3_Asr`, `LenVec3`, `MulVec3Mat4x3`) reproduces every
+one of them under `match.py --strict-relocs`, and closes 109 disagreements
+(3,116 -> 3,007). It also **opens 165**, because the consumers that spell the
+parameter `Vec3 *` agreed with the old definition and no longer do. Net +56, and
+`--changed` fails. Reverted unmerged; do not re-derive this half on its own.
+
+**What the full campaign costs.** 26 files define a local `struct Vec3`, and the
+hazard is not uniform. `include/types.h` gives `Vector3` a declared destructor
+*on purpose* -- the ROM runs `__cxa_vec_cleanup` over arrays of it -- so in a
+C++ TU a local POD `Vec3` and `Vector3` are not interchangeable for anything
+but pointers. Splitting the 26 on that:
+
+- **4 are pointer-only** and cannot hit the hazard, because `Vec3` appears only
+  in `Vec3 *` parameters and `(Vec3 *)` casts: `d_a_f_pkn.cpp`, `d_a_tree.cpp`,
+  `d_s_mg_snowball.cpp`, `d_actor.cpp`.
+- **22 declare objects of it** and need per-file byte proof, from two
+  declarations up to 40 in `d_mg3d_heyho_obj_adapter.cpp`. `d_a_ply_methods.cpp` has 7.
+
+So this is a real campaign -- consumers first, then the definitions, with a
+byte check per file -- not an increment. It is worth doing: it is the single
+largest contract cluster left, and `d_a_chair.cpp`'s own comment ("AddVec3 take
+this file's Vec3, as their definitions take a plain triple") shows the local
+types exist only because the definitions do.
+
+Order. Consumers-first is net-negative too: `--symbol AddVec3` lists the 12
+`Vec3 *` declarations as agreeing with the `Vec3 *` definition today, so a
+consumer that respells its parameter `Vector3 *` while the definition still
+takes `Vec3 *` opens a row, and `--changed` fails that step just as it fails the
+definitions-first half above. The unit that closes rows without opening any is
+one symbol per PR: its definition plus every declaration that spells `Vec3 *`,
+together, with a byte check on each touched file. The 4 pointer-only files are
+the cheap ones; in the 22 that hold `Vec3` objects, the objects move to
+`Vector3` in the same PR, or the call sites take casts.

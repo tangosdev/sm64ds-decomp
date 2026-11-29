@@ -1,37 +1,34 @@
 //cpp
 #include "types.h"
-extern "C" int _ZN4cstd4fdivEii(int a, int b);
-extern s16 data_02082214[];
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "Ov007Sprite.h"
+#include "Ov007Camera.h"
+#include "nitro/fx/fx_cp.h"
 
-struct A {
-    char pad[0xc];
-    u16 fc;
-    u16 fe;
-    s32 f10;
-    char pad2[0xc];
-    s32 f20;
-    s32 f24;
-};
-struct B { char pad[0xd4]; u16 fd4; };
-
-extern "C" void func_ov007_020c43bc(A *a, B *b)
-{
-    int x = a->f10;
-    int i = (b->fd4 >> 4) << 1;
-    int j = i + 1;
-    s16 s = data_02082214[j];
-    if (x < 0) x = -x;
-    s16 c = data_02082214[i];
-    a->f20 = _ZN4cstd4fdivEii(
-        (int)(((s64)(a->fc << 12) * (int)(((s64)c * x + 0x800) >> 12) + 0x800) >> 12),
-        s * 0x60);
-    x = a->f10;
-    i = (b->fd4 >> 4) << 1;
-    j = i + 1;
-    s = data_02082214[j];
-    if (x < 0) x = -x;
-    c = data_02082214[i];
-    a->f24 = _ZN4cstd4fdivEii(
-        (int)(((s64)(a->fe << 12) * (int)(((s64)c * x + 0x800) >> 12) + 0x800) >> 12),
-        s * 0x60);
+/* Sizes the sprite in world space for the camera: its pixel width and
+ * height times |depth| * sin(fovy) / (cos(fovy) * 0x60), 0x60 being half the
+ * screen's 192 lines. Each axis has its own block: with the height half
+ * reusing the width half's locals, it schedules the height load early and
+ * 25 words differ. */
+extern "C" void func_ov007_020c43bc(Ov007Sprite *sprite, Ov007Camera *camera) {
+    {
+        int x = sprite->depth;
+        int idx = camera->fovy >> 4;
+        s16 cosFov = FX_CosIdx(idx);
+        if (x < 0)
+            x = -x;
+        s16 sinFov = FX_SinIdx(idx);
+        sprite->worldWidth = FX_Div(FX_MUL((sprite->width << 12), FX_MUL(sinFov, x)), cosFov * 96);
+    }
+    {
+        int x = sprite->depth;
+        int idx = camera->fovy >> 4;
+        s16 cosFov = FX_CosIdx(idx);
+        if (x < 0)
+            x = -x;
+        s16 sinFov = FX_SinIdx(idx);
+        sprite->worldHeight =
+            FX_Div(FX_MUL((sprite->height << 12), FX_MUL(sinFov, x)), cosFov * 96);
+    }
 }

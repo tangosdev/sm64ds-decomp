@@ -13,6 +13,11 @@
   ],
   "sections": [
     {
+      "name": ".data",
+      "start": "0x02112508",
+      "end": "0x02112530"
+    },
+    {
       "name": ".text",
       "start": "0x02111510",
       "end": "0x021116dc"
@@ -63,80 +68,88 @@
       "ordinal": 3
     },
     {
-      "symbol": "daObjKm3_Dorifu_c_classInit",
+      "symbol": "_Z27daObjKm3_Dorifu_c_classInitv",
       "address": "0x0211164c",
       "size": "0x00000090",
       "legacy_source": "src/StairsBs_Spawn.cpp",
       "ordinal": 4
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov047_02112508",
+      "address": "0x02112508",
+      "size": "0x28",
+      "binding": "STB_GLOBAL",
+      "evidence": "Three resource rows and the next row's model pointer."
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov047_02112658",
+      "symbol": "gKm3Dan1CollisionFile",
       "address": "0x02112658",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112660",
+      "symbol": "gKm3Dan4CollisionFile",
       "address": "0x02112660",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112668",
+      "symbol": "gKm3Dan2ModelFile",
       "address": "0x02112668",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112670",
+      "symbol": "gKm3Dan2CollisionFile",
       "address": "0x02112670",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112678",
+      "symbol": "gKm3Dan0CollisionFile",
       "address": "0x02112678",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112680",
+      "symbol": "gKm3Dan1ModelFile",
       "address": "0x02112680",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112688",
+      "symbol": "gKm3Dan3ModelFile",
       "address": "0x02112688",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112690",
+      "symbol": "gKm3Dan4ModelFile",
       "address": "0x02112690",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_02112698",
+      "symbol": "gKm3Dan3CollisionFile",
       "address": "0x02112698",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr constructed by __sinit_d_a_obj_km3_dorifu.cpp"
     },
     {
-      "symbol": "data_ov047_021126a0",
+      "symbol": "gKm3Dan0ModelFile",
       "address": "0x021126a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -237,8 +250,8 @@
         "_ZN13daObjDorifu_cD2Ev"
       ],
       "droppedSections": [
+        12,
         13,
-        14,
         17,
         18,
         19,
@@ -246,21 +259,21 @@
         23,
         26,
         27,
+        28,
         29,
-        30,
+        31,
         32,
-        33,
+        34,
         35,
-        36,
         40,
         41,
         42,
-        43,
-        44,
-        55,
-        56,
-        57,
-        58
+        48,
+        49,
+        60,
+        61,
+        62,
+        63
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -291,7 +304,8 @@
         "_ZTS7fBase_c",
         "_ZTS8dActor_c",
         "_ZTV17daObjKm3_Dorifu_c"
-      ]
+      ],
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -320,6 +334,13 @@
         "firstDiff": null
       },
       "tuRanges": [
+        {
+          "section": ".data",
+          "start": "0x02112508",
+          "end": "0x02112530",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
         {
           "section": ".text",
           "start": "0x02111510",
@@ -505,28 +526,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -657,93 +658,56 @@
       "evidence": "ctor-table word pointing at __sinit_d_a_obj_km3_dorifu.cpp"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN18DorifuModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination for the five model handles"
-    },
-    {
-      "symbol": "_ZN18DorifuModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination for the five model handles"
-    },
-    {
-      "symbol": "_ZN20DorifuClsnFileHandleC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination for the five collision handles"
-    },
-    {
-      "symbol": "_ZN20DorifuClsnFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination for the five collision handles"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape"
-    }
-  ],
   "defined_symbol_renames": [
     {
-      "from": "@374",
+      "from": "@342",
       "to": "@812",
-      "evidence": "mwcc numbers this registration node @360 per TU and another module already defines @360"
+      "evidence": "mwcc numbers this registration node @360 per TU and another module already defines @360 Re-keyed from @364 to @342 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @342 to @344 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @344 to @342 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@375",
+      "from": "@343",
       "to": "@808",
-      "evidence": "mwcc numbers this registration node @361 per TU and another module already defines @361"
+      "evidence": "mwcc numbers this registration node @361 per TU and another module already defines @361 Re-keyed from @365 to @343 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @343 to @345 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @345 to @343 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@376",
+      "from": "@344",
       "to": "@801",
-      "evidence": "mwcc numbers this registration node @362 per TU and another module already defines @362"
+      "evidence": "mwcc numbers this registration node @362 per TU and another module already defines @362 Re-keyed from @366 to @344 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @344 to @346 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @346 to @344 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@377",
+      "from": "@345",
       "to": "@797",
-      "evidence": "mwcc numbers this registration node @363 per TU and another module already defines @363"
+      "evidence": "mwcc numbers this registration node @363 per TU and another module already defines @363 Re-keyed from @367 to @345 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @345 to @347 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @347 to @345 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@378",
+      "from": "@346",
       "to": "@139",
-      "evidence": "mwcc numbers this registration node @364 per TU and another module already defines @364"
+      "evidence": "mwcc numbers this registration node @364 per TU and another module already defines @364 Re-keyed from @368 to @346 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @346 to @348 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @348 to @346 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@379",
+      "from": "@347",
       "to": "@790",
-      "evidence": "mwcc numbers this registration node @365 per TU and another module already defines @365"
+      "evidence": "mwcc numbers this registration node @365 per TU and another module already defines @365 Re-keyed from @369 to @347 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @347 to @349 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @349 to @347 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@380",
+      "from": "@348",
       "to": "@787",
-      "evidence": "mwcc numbers this registration node @366 per TU and another module already defines @366"
+      "evidence": "mwcc numbers this registration node @366 per TU and another module already defines @366 Re-keyed from @370 to @348 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @348 to @350 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @350 to @348 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@381",
+      "from": "@349",
       "to": "@781",
-      "evidence": "mwcc numbers this registration node @367 per TU and another module already defines @367"
+      "evidence": "mwcc numbers this registration node @367 per TU and another module already defines @367 Re-keyed from @371 to @349 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @349 to @351 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @351 to @349 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@382",
+      "from": "@350",
       "to": "@779",
-      "evidence": "mwcc numbers this registration node @368 per TU and another module already defines @368"
+      "evidence": "mwcc numbers this registration node @368 per TU and another module already defines @368 Re-keyed from @372 to @350 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @350 to @352 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @352 to @350 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@383",
+      "from": "@351",
       "to": "@778",
-      "evidence": "mwcc numbers this registration node @369 per TU and another module already defines @369"
+      "evidence": "mwcc numbers this registration node @369 per TU and another module already defines @369 Re-keyed from @373 to @351 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @351 to @353 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @353 to @351 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [
@@ -822,11 +786,111 @@
   ],
   "relocations": [
     {
+      "section": ".data",
+      "source": "0x02112508",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan0ModelFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x021126a0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211250c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan0CollisionFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02112678"
+    },
+    {
+      "section": ".data",
+      "source": "0x02112510",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov047_02111bb4",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02111bb4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02112514",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan1ModelFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02112680"
+    },
+    {
+      "section": ".data",
+      "source": "0x02112518",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan1CollisionFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02112658"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211251c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov047_02111a74",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02111a74"
+    },
+    {
+      "section": ".data",
+      "source": "0x02112520",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan2ModelFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02112668"
+    },
+    {
+      "section": ".data",
+      "source": "0x02112524",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan2CollisionFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02112670"
+    },
+    {
+      "section": ".data",
+      "source": "0x02112528",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov047_02111a94",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02111a94"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211252c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Dan3ModelFile",
+      "addend": 0,
+      "target_module": "ov047",
+      "target_address": "0x02112688"
+    },
+    {
       "section": ".init",
       "source": "0x0211182c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -836,7 +900,7 @@
       "source": "0x0211183c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -846,7 +910,7 @@
       "source": "0x02111848",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -856,7 +920,7 @@
       "source": "0x02111858",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -866,7 +930,7 @@
       "source": "0x02111864",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -876,7 +940,7 @@
       "source": "0x02111874",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -886,7 +950,7 @@
       "source": "0x02111880",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -896,7 +960,7 @@
       "source": "0x02111890",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -906,7 +970,7 @@
       "source": "0x0211189c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -916,7 +980,7 @@
       "source": "0x021118ac",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -926,7 +990,7 @@
       "source": "0x021118b8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -936,7 +1000,7 @@
       "source": "0x021118c8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -946,7 +1010,7 @@
       "source": "0x021118d4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -956,7 +1020,7 @@
       "source": "0x021118e4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -966,7 +1030,7 @@
       "source": "0x021118f0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -976,7 +1040,7 @@
       "source": "0x02111900",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -986,7 +1050,7 @@
       "source": "0x0211190c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -996,7 +1060,7 @@
       "source": "0x0211191c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1006,7 +1070,7 @@
       "source": "0x02111928",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1016,7 +1080,7 @@
       "source": "0x02111938",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1026,7 +1090,7 @@
       "source": "0x02111948",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_021126a0",
+      "symbol": "gKm3Dan0ModelFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x021126a0"
@@ -1036,7 +1100,7 @@
       "source": "0x02111950",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -1056,7 +1120,7 @@
       "source": "0x02111958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112680",
+      "symbol": "gKm3Dan1ModelFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112680"
@@ -1076,7 +1140,7 @@
       "source": "0x02111964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112668",
+      "symbol": "gKm3Dan2ModelFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112668"
@@ -1096,7 +1160,7 @@
       "source": "0x02111970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112688",
+      "symbol": "gKm3Dan3ModelFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112688"
@@ -1116,7 +1180,7 @@
       "source": "0x0211197c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112690",
+      "symbol": "gKm3Dan4ModelFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112690"
@@ -1136,7 +1200,7 @@
       "source": "0x02111988",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112678",
+      "symbol": "gKm3Dan0CollisionFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112678"
@@ -1146,7 +1210,7 @@
       "source": "0x0211198c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -1166,7 +1230,7 @@
       "source": "0x02111994",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112658",
+      "symbol": "gKm3Dan1CollisionFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112658"
@@ -1186,7 +1250,7 @@
       "source": "0x021119a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112670",
+      "symbol": "gKm3Dan2CollisionFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112670"
@@ -1206,7 +1270,7 @@
       "source": "0x021119ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112698",
+      "symbol": "gKm3Dan3CollisionFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112698"
@@ -1226,7 +1290,7 @@
       "source": "0x021119b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02112660",
+      "symbol": "gKm3Dan4CollisionFile",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02112660"

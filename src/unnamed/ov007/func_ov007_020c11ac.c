@@ -1,16 +1,20 @@
-extern void *func_ov007_020c3df4(int a, int b);
-extern void func_ov007_020c10ec(void *c);
-extern void Sprite_SetAnimation(void *c, int r1, int r2, int r3, int sp0);
+#include "Ov007OamNode.h"
+#include "Ov007MenuMem.h"
 
-void *func_ov007_020c11ac(int n){
-  char *o = (char*)func_ov007_020c3df4(0, 0x44);
-  if(n == 0){
-    *(void**)(o+0x18) = 0;
-  } else {
-    *(void**)(o+0x18) = func_ov007_020c3df4(0, n*4);
-  }
-  func_ov007_020c10ec(o);
-  *(unsigned char*)(o+0x1c) = (unsigned char)n;
-  Sprite_SetAnimation(o, 0, 1, 0, 0);
-  return o;
+extern void func_ov007_020c10ec(Ov007OamNode *n);
+extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
+
+/* Allocates an OAM node with room for n animations, resets it
+ * (func_ov007_020c10ec) and starts animation 0 looping. */
+Ov007OamNode *func_ov007_020c11ac(int n) {
+    Ov007OamNode *node = func_ov007_020c3df4(0, sizeof(Ov007OamNode));
+    if (n == 0) {
+        node->anims = 0;
+    } else {
+        node->anims = func_ov007_020c3df4(0, n * sizeof(Ov007CellAnim *));
+    }
+    func_ov007_020c10ec(node);
+    node->animCount = n;
+    Sprite_SetAnimation(node, 0, 1, 0, 0);
+    return node;
 }

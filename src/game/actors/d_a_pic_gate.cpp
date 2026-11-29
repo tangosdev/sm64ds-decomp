@@ -1,229 +1,165 @@
 //cpp
 /* ov080/daPicGate_c -- picture-gate helpers: the mesh machinery under the
- * promoted TU (src/actors/daPicGate_c.cpp, .text 0x021264ec..0x02126fbc).
- * .text 0x02125404..0x021261f4: the destructor pair, then the fifteen
- * func_ov080_* helpers that fill the range up to the class TU.
+ * promoted TU (src/game/actors/d_a_pic_gate_methods.cpp, .text 0x021264ec..0x02126fbc).
+ * .text 0x02125404..0x021264ec: the destructor pair, then the seventeen
+ * helpers that fill the range up to the class TU.
  *
  *   ~daPicGate_c         D1 0x02125404, D0 0x02125428 -- the key function, so
  *                        the vtable and typeinfo come out of this file too.
- *   func_ov080_02125460  LoadMaterial -- texture/palette/light GX ports from
- *                        the material record kept in mTexRecord; states 2/3
- *                        (and a stopped wave) force ambient white.
- *   func_ov080_0212555c  BuildGateMatrix -- mMtx from position, rotation and
- *                        the param1 width, and mInvMtx as its inverse.
- *   func_ov080_02125630  LoadTexture -- decompress this picture's texture
- *                        record to VRAM. `this` is unused: it was a method
- *                        already.
- *   func_ov080_021256f8  HitTest -- map the closest player's current and
- *                        previous position into gate space; inside the mesh
- *                        begins a wave, beyond the far edge begins one and
- *                        plays a sound.
- *   func_ov080_02125940  BuildNormals -- per-cell normal from the neighbour
- *                        cross product, packed for G3_NORMAL.
- *   func_ov080_02125af0  FlattenFrame -- cells off the current width/height
- *                        get z = 0 and the flat packed normal.
- *   func_ov080_02125bb0  RippleHeight -- wave height at a cell's distance.
- *   func_ov080_02125cd4 / func_ov080_02125d08 -- wave-clock math on
- *                        mWaveParams.
- *   func_ov080_02125d64 -- distance of every cell from the wave origin.
- *   func_ov080_02125de0  BeginWave -- store the origin, refresh cell dists,
- *                        pick the WaveParams row, reload mWaveTimer.
- *   func_ov080_02125f00 / func_ov080_02126124 -- mCorners defaults for the
- *                        flat quad states; the texCoord pattern differs.
- *   func_ov080_02125fd0  DrawFlat -- emit the flat quad.
- *   func_ov080_02126120 -- the empty state slot.
- *
- * The wave-mesh renderer at 0x021261f4 is matched and enrolled separately in
- * src/_ZN11daPicGate_c19func_ov080_021261f4Ev.cpp, covering the interval
- * through 0x021264ec between this file and the class TU.
+ *   LoadMaterial         texture/palette/light GX ports from the material
+ *                        record kept in mTexRecord; states 2/3 (and a
+ *                        stopped wave) force ambient white.
+ *   BuildGateMatrix      mMtx from position, rotation and the param1 width,
+ *                        and mInvMtx as its inverse.
+ *   LoadTexture          decompress this picture's texture record to VRAM.
+ *                        `this` is unused: it was a method already.
+ *   HitTest              map the closest player's current and previous
+ *                        position into gate space; inside the mesh begins a
+ *                        wave, beyond the far edge begins one and plays a
+ *                        sound.
+ *   BuildNormals         per-cell normal from the neighbour cross product,
+ *                        packed for G3_NORMAL.
+ *   FlattenFrame         cells on the border of the current width/height get
+ *                        z = 0 and the flat packed normal.
+ *   RippleHeight         wave height at a cell's distance.
+ *   WaveAmplitude / WavePhase -- wave-clock math on mWaveParams.
+ *   UpdateCellDistances  distance of every cell from the wave origin.
+ *   BeginWave            store the origin, refresh cell dists, pick the
+ *                        WaveParams row, reload mWaveTimer.
+ *   PlaceCornersMirrored / PlaceCorners -- mCorners defaults for the flat
+ *                        quad states; the texCoord pattern differs.
+ *   DrawFlat             emit the flat quad.
+ *   UpdateFlat           the empty state slot.
+ *   DrawRippleEnvMapped  the environment-mapped wave-mesh renderer: one
+ *                        triangle strip per pair of adjacent cell columns.
  *
  * deslop leftovers:
- * - Vertex.texCoord/colour reach the GX ports through literal
- *   *(int *)0x0400xxxx stores: the ports stay unnamed so the stores keep
- *   the same non-volatile idiom the promoted TU uses.
- * - HitTest keeps the goto skeleton the ROM's branch shape needs (the
- *   positive/negative-z split), and BuildNormals keeps the triple-store
- *   zero-init of its Vec3 locals.
+ * - BuildNormals keeps the triple-store zero-init of its Vec3 locals.
  */
 
 #include "daPicGate_c.h"
 #include "common.h"
-#include "Player.h"
-#include "Model.h"
+#include "daPly_c.h"
+#include "dExtSimpleModel_c.h"
 #include "SharedFilePtr.h"
 #include "private/Ov080Mat.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/gx/g3_util.h"
+#include "nitro/gx/g3imm.h"
+#include "nitro/gx/g3imm_cmd.h"
+#include "nitro/gx/g3imm_light.h"
+#include "nitro/hw/registers.h"
+#include "math/MtxStack.h"
+#include "math/CalcLib.h"
+#include "nitro/fx/fx_cp.h"
 
 #pragma defer_codegen off
 
-/* Geometry command ports. Plain stores, not volatile: a volatile port
- * reloads where the cartridge keeps the value in a register. */
-#define G3_MTX_MODE     (*(int *)0x04000440)
-#define G3_MTX_PUSH     (*(int *)0x04000444)
-#define G3_MTX_POP      (*(int *)0x04000448)
-#define G3_MTX_SCALE    (*(int *)0x0400046c)
-#define G3_NORMAL       (*(int *)0x04000484)
-#define G3_TEXCOORD     (*(int *)0x04000488)
-#define G3_VTX_16       (*(int *)0x0400048c)
-#define G3_LIGHT_VECTOR (*(int *)0x040004c8)
-#define G3_LIGHT_COLOR  (*(int *)0x040004cc)
-#define G3_BEGIN        (*(int *)0x04000500)
-#define G3_END          (*(int *)0x04000504)
+/* Locals take the type of the call that fills them: the CalcLib Vec3_* helpers
+   write Vector3, the NitroSDK VEC_* and MTX_MultVec43 write VecFx32. The VEC_*
+   calls take VecFx32 directly (nitro/fx/fx_vec.h, through math/CalcLib.h).
+   MTX_MultVec43 takes VecFx32 with the SDK's MtxFx43, or Vector3 with the
+   game's Matrix4x3 through math/MtxStack.h's overload (#5207). HitTest's
+   calls use the game's matrix stack, so their outputs are Vector3. */
 
-/* The material block's ports keep the volatile spelling LoadMaterial was
- * matched under; see notes/mwccarm-codegen.md 6ba/6bb. */
-#define reg_G3_TEXIMAGE_PARAM (*(volatile u32 *)0x040004a8)
-#define reg_G3_TEXPLTT_BASE   (*(volatile u32 *)0x040004ac)
-#define reg_G3_DIF_AMB        (*(volatile u32 *)0x040004c0)
-#define reg_G3_SPE_EMI        (*(volatile u32 *)0x040004c4)
-#define reg_G3_POLYGON_ATTR   (*(volatile u32 *)0x040004a4)
-
-/* A plain {x, y, z} for stack locals: types.h Vector3 declares an empty
-   destructor under C++, and a stack object would emit ~Vector3. */
-struct Vec3 { int x, y, z; };
-/* CrossVec3's own file spells the same triple Vec3_Fix12; the declaration
- * has to carry its definition's name to agree. */
-typedef struct { int x, y, z; } Vec3_Fix12;
-
-extern "C" {
-void  Vec3_Asr(Vec3 *d, Vec3 *s, int sh);
-void  Matrix4x3_FromTranslation(Matrix4x3 *m, int x, int y, int z);
-void  Matrix4x3_ApplyInPlaceToRotationXYZExt(void *m, int x, int y, int z);
-void  Matrix4x3_ApplyInPlaceToTranslation(Matrix4x3 *mF, Fix12i x, Fix12i y, Fix12i z);
-int   InvMat4x3(int *src, int *dst);
-void  MulVec3Mat4x3(Vector3 *v, Matrix4x3 *m, Vector3 *out);
-void  SubVec3(Vec3 *a, Vec3 *b, Vec3 *out);
-void  CrossVec3(const Vec3_Fix12 *a, const Vec3_Fix12 *b, Vec3_Fix12 *out);
-void  NormalizeVec3(int *v, int *out);
-Fix12i Vec3_Dist(const Vector3 *a, const Vector3 *b);
-void  MulMat4x3Mat4x3(const int *m1, const int *m0, int *mF);
-void  func_020553a4(void *m);
-void  func_02012694(u32 id, void *pos);
-Fix12i _ZN4cstd4fdivEii(Fix12i a, Fix12i b);
-int   __aeabi_idiv(int a, int b);
-void *func_0201787c(SharedFilePtr *sfp);
+extern "C" void G3_LoadMtx43(void *m);
+void func_02012694(u32 id, const Vector3 *pos);
 u32   func_02045ad8(const void *src, u32 size);
 unsigned int func_02045a50(const void *src, unsigned int size);
-}
 
-extern Matrix4x3 data_020a0e68;
-extern Matrix4x3 data_0209b3ec;
-extern short data_02082214[];
-extern char data_ov080_021277a8[];
-extern SharedFilePtr *data_ov080_0212775c[];
+extern Matrix4x3 gViewMtx;
+extern const daPicGate_c::WaveParams data_ov080_021277a8[7];
+extern SharedFilePtr *const data_ov080_0212775c[19];
 extern unsigned char data_ov080_02128688[];
 extern unsigned char data_ov080_0212869c[];
 
-static inline void G3_TexImageParam(u32 addr, u32 texFmt, u32 texGen, u32 sizeS, u32 sizeT,
-                                    u32 repeat, u32 flip, u32 pltt0)
-{
-    reg_G3_TEXIMAGE_PARAM = (u32)((addr >> 3) | (texFmt << 26) | (texGen << 30)
-        | (sizeS << 20) | (sizeT << 23) | (repeat << 16) | (flip << 18) | (pltt0 << 29));
-}
-
-static inline void G3_TexPlttBase(u32 addr, u32 texFmt)
-{
-    reg_G3_TEXPLTT_BASE = addr >> (4 - (texFmt == 2 ? 1 : 0));
-}
-
-// @symbol _ZN11daPicGate_cD1Ev
-// @symbol _ZN11daPicGate_cD0Ev
 /* Members in reverse, then ~dActor_c. Written first: with codegen not
  * deferred it comes out as D1, D0, D2 in place, the cartridge's order. */
 daPicGate_c::~daPicGate_c()
 {
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125460Ev
-#pragma opt_propagation off
-void daPicGate_c::func_ov080_02125460()
-{
+void daPicGate_c::LoadMaterial() {
     Ov080Mat *mat = (Ov080Mat *)mTexRecord;
-    unsigned char mode = (param1 >> 0xd) & 3;
+    unsigned char mode = (param1 >> 13) & 3;
     u32 difAmb = mat->difAmb;
     if (mode >= 2 || mWaveTimer == 0)
         difAmb |= 0x7fff0000;
-    reg_G3_DIF_AMB = difAmb;
-    reg_G3_SPE_EMI = ((Ov080Mat *)mTexRecord)->speEmi;
+    REG_DIF_AMB = difAmb;
+    REG_SPE_EMI = ((Ov080Mat *)mTexRecord)->speEmi;
     {
         Ov080Mat *m2 = (Ov080Mat *)mTexRecord;
-        G3_TexImageParam(m2->texAddr, (m2->param >> 0x1a) & 7, 0, (m2->param >> 0x14) & 7,
-                         (m2->param >> 0x17) & 7, 0, 0, (m2->param >> 0x1d) & 1);
+        G3_TexImageParam((GXTexFmt)((m2->param >> 26) & 7), GX_TEXGEN_NONE,
+                         (GXTexSizeS)((m2->param >> 20) & 7), (GXTexSizeT)((m2->param >> 23) & 7),
+                         GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE,
+                         (GXTexPlttColor0)((m2->param >> 29) & 1), m2->texAddr);
     }
     {
         Ov080Mat *m3 = (Ov080Mat *)mTexRecord;
-        G3_TexPlttBase(m3->pltAddr, (m3->param >> 0x1a) & 7);
+        G3_TexPlttBase(m3->pltAddr, (GXTexFmt)((m3->param >> 26) & 7));
     }
-    reg_G3_POLYGON_ATTR = 0x11f0088;
+    REG_POLYGON_ATTR = 0x11f0088;
 }
-#pragma opt_propagation on
 
-// @symbol _ZN11daPicGate_c19func_ov080_0212555cEv
 /* mMtx = translate(pos) * rotate(mAngle) * translate(-width/2): the gate's
  * mesh sits centred on its position, and mInvMtx maps back into it. */
-void daPicGate_c::func_ov080_0212555c()
-{
-    Vec3 v;
-    Vec3_Asr(&v, (Vec3 *)&mPosX, 3);
-    Matrix4x3_FromTranslation(&data_020a0e68, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&data_020a0e68, mAngleX, mAngleY, mAngleZ);
-    Matrix4x3_ApplyInPlaceToTranslation(&data_020a0e68,
-        -(((unsigned char)(param1 & 0xf) + 1) * 0x64000) / 2 >> 3, 0, 0);
-    *(Matrix4x3 *)mMtx = data_020a0e68;
-    InvMat4x3((int *)&data_020a0e68, (int *)&data_020a0e68);
-    *(Matrix4x3 *)mInvMtx = data_020a0e68;
+void daPicGate_c::BuildGateMatrix() {
+    Vector3 v;
+    Vec3_Asr(&v, &mPos, 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
+    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
+    Matrix4x3_ApplyInPlaceToTranslation(
+        &gScratchMtx, -(((unsigned char)(param1 & 15) + 1) * 0x64000) / 2 >> 3, 0, 0);
+    mMtx = gScratchMtx;
+    MTX_Inverse43(&gScratchMtx, &gScratchMtx);
+    mInvMtx = gScratchMtx;
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125630Ei
 /* LoadTexture: one 0x18-byte record per picture id, decompressed to VRAM on
  * first use (the parallel data_ov080_0212869c table is the loaded flag).
  * The record keeps the texture port address, the palette port address and
  * the packed parameter word LoadMaterial pushes. */
-u8 *daPicGate_c::func_ov080_02125630(s32 i)
-{
+u8 *daPicGate_c::LoadTexture(s32 i) {
     int off = 0x18 * i;
-    unsigned char *e = &data_ov080_02128688[off];
+    Ov080Mat *e = (Ov080Mat *)&data_ov080_02128688[off];
     unsigned char *fl = &data_ov080_0212869c[off];
     if (data_ov080_0212869c[off] == 0) {
-        char *a;
-        char *b;
-        char *c;
+        BMD_Texture *a;
+        BMD_Material *b;
+        BMD_Palette *c;
         SharedFilePtr *sfp = data_ov080_0212775c[i];
-        char *o = (char *)func_0201787c(sfp);
-        a = *(char **)(o + 0x18);
-        b = *(char **)(o + 0x28);
-        c = *(char **)(o + 0x20);
+        BMD_File *o = (BMD_File *)sfp->func_0201787c();
+        a = o->textures;
+        b = o->materials;
+        c = o->palettes;
         int sz;
-        *(int *)(e + 0) = (int)Model::LoadCompressedTextureToVram(
-            *(char **)(a + 4), *(unsigned int *)(a + 8),
-            *(char **)(a + 4) + *(unsigned int *)(a + 8));
-        sz = *(int *)(c + 8);
+        e->texAddr =
+            dExtSimpleModel_c::LoadCompressedTextureToVram(a->data, a->size, a->data + a->size);
+        sz = c->size;
         if (sz <= 8)
-            *(int *)(e + 4) = (int)func_02045ad8(*(const void **)(c + 4), (unsigned int)sz);
+            e->pltAddr = func_02045ad8(c->data, sz);
         else
-            *(int *)(e + 4) = (int)func_02045a50(*(const void **)(c + 4), (unsigned int)sz);
-        *(int *)(e + 8) = *(int *)(b + 0x28);
-        *(int *)(e + 0xc) = *(int *)(b + 0x2c);
-        *(int *)(e + 0x10) = *(int *)(a + 0x10);
+            e->pltAddr = func_02045a50(c->data, sz);
+        e->difAmb = b->diffuseAmbient;
+        e->speEmi = b->specularEmission;
+        e->param = a->flags;
         *fl = 1;
         sfp->Release();
     }
-    return e;
+    return (u8 *)e;
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_021256f8Ev
 /* HitTest: the closest player's position and previous position transformed
  * into gate space (mInvMtx). A z-straddle means the player crossed the gate
  * plane this frame: inside the cell bounds starts a wave toward the field,
  * beyond the far edge starts one from the other side and clicks. */
-void daPicGate_c::func_ov080_021256f8()
-{
-    Vec3 a;
-    Vec3 b;
-    Vec3 ob;
-    Vec3 oa;
-    Player *r5;
-    int za;
-    int zb;
+void daPicGate_c::HitTest() {
+    Vector3 a;
+    Vector3 b;
+    Vector3 ob;
+    Vector3 oa;
+    daPly_c *r5;
     int x, y;
     int lim;
     u32 raw;
@@ -233,50 +169,37 @@ void daPicGate_c::func_ov080_021256f8()
     if (r5 == 0)
         return;
 
-    Vec3_Asr(&a, (Vec3 *)&r5->mPrevPosX, 3);
-    Vec3_Asr(&b, (Vec3 *)&r5->mPosX, 3);
-    data_020a0e68 = *(Matrix4x3 *)mInvMtx;
-    MulVec3Mat4x3((Vector3 *)&a, &data_020a0e68, (Vector3 *)&oa);
-    MulVec3Mat4x3((Vector3 *)&b, &data_020a0e68, (Vector3 *)&ob);
+    Vec3_Asr(&a, &r5->mPrevPos, 3);
+    Vec3_Asr(&b, &r5->mPos, 3);
+    gScratchMtx = mInvMtx;
+    MTX_MultVec43(&a, &gScratchMtx, &oa);
+    MTX_MultVec43(&b, &gScratchMtx, &ob);
 
-    za = oa.z;
-    if (za <= 0)
-        goto L9c;
-    zb = ob.z;
-    if (zb <= 0)
-        goto Lb0;
-L9c:
-    if (za >= 0)
-        goto neg;
-    zb = ob.z;
-    if (zb < 0)
-        goto neg;
-Lb0:
-    x = ob.x << 3;
-    y = ob.y << 3;
-    ob.x = x;
-    ob.y = y;
-    if (x < 0)
+    if ((oa.z > 0 && ob.z <= 0) || (oa.z < 0 && ob.z >= 0)) {
+        x = ob.x << 3;
+        y = ob.y << 3;
+        ob.x = x;
+        ob.y = y;
+        if (x < 0)
+            return;
+        raw = param1;
+        nib = raw & 15;
+        lim = (nib + 1) * 0x64000;
+        if (x > lim)
+            return;
+        if (y < 0)
+            return;
+        nib = (raw >> 4) & 15;
+        lim = (nib + 1) * 0x64000;
+        if (y > lim)
+            return;
+        BeginWave(x, y, 1);
         return;
-    raw = param1;
-    nib = raw & 0xf;
-    lim = (nib + 1) * 0x64000;
-    if (x > lim)
-        return;
-    if (y < 0)
-        return;
-    nib = (raw >> 4) & 0xf;
-    lim = (nib + 1) * 0x64000;
-    if (y > lim)
-        return;
-    func_ov080_02125de0(x, y, 1);
-    return;
+    }
 
-neg:
-    if (za <= 0xa000)
+    if (oa.z <= 0xa000)
         return;
-    zb = ob.z;
-    if (zb > 0xa000)
+    if (ob.z > 0xa000)
         return;
     if (mWaveTimer != 0)
         return;
@@ -287,33 +210,30 @@ neg:
     if (x < -0x46000)
         return;
     raw = param1;
-    nib = raw & 0xf;
+    nib = raw & 15;
     lim = (nib + 1) * 0x64000 + 0x46000;
     if (x > lim)
         return;
     if (y < -0xc8000)
         return;
-    nib = (raw >> 4) & 0xf;
+    nib = (raw >> 4) & 15;
     lim = (nib + 1) * 0x64000 + 0xc8000;
     if (y > lim)
         return;
-    func_ov080_02125de0(x, y, 0);
-    func_02012694(0x7b, &mCamSpacePosX);
+    BeginWave(x, y, 0);
+    func_02012694(0x7b, &mCamSpacePos);
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125940Ev
 /* BuildNormals: each cell's normal is the cross product of its column and
  * row neighbours (edge cells take the one-sided edge), halved in z, then
- * normalized and packed 10 bits per axis into Vertex::color. */
-void daPicGate_c::func_ov080_02125940()
-{
-    Vec3 ej;
-    Vec3 ei;
-    Vec3 n;
+ * normalized and packed 10 bits per axis into Vertex::normal. */
+void daPicGate_c::BuildNormals() {
+    VecFx32 ej;
+    VecFx32 ei;
+    VecFx32 n;
     Vertex *p;
     int i;
     int j;
-    int mask = 0x3ff;
 
     p = mCells;
 
@@ -326,174 +246,137 @@ void daPicGate_c::func_ov080_02125940()
             q = (int *)&n;  q[0] = z; q[1] = z; q[2] = z;
 
             if (j == 0)
-                SubVec3((Vec3 *)p, (Vec3 *)(p + 1), &ej);
+                VEC_Subtract(&p->pos, &p[1].pos, &ej);
             else if (j == mCols - 1)
-                SubVec3((Vec3 *)(p - 1), (Vec3 *)p, &ej);
+                VEC_Subtract(&p[-1].pos, &p->pos, &ej);
             else
-                SubVec3((Vec3 *)(p - 1), (Vec3 *)(p + 1), &ej);
+                VEC_Subtract(&p[-1].pos, &p[1].pos, &ej);
 
             if (i == 0)
-                SubVec3((Vec3 *)p, (Vec3 *)(p + mRows), &ei);
+                VEC_Subtract(&p->pos, &(p + mRows)->pos, &ei);
             else if (i == mRows - 1)
-                SubVec3((Vec3 *)(p - mRows), (Vec3 *)p, &ei);
+                VEC_Subtract(&(p - mRows)->pos, &p->pos, &ei);
             else
-                SubVec3((Vec3 *)(p - mRows), (Vec3 *)(p + mRows), &ei);
+                VEC_Subtract(&(p - mRows)->pos, &(p + mRows)->pos, &ei);
 
-            CrossVec3((const Vec3_Fix12 *)&ej, (const Vec3_Fix12 *)&ei, (Vec3_Fix12 *)&n);
+            VEC_CrossProduct(&ej, &ei, &n);
             n.z >>= 1;
-            NormalizeVec3((int *)&n, (int *)&n);
-            p->color = (n.x >> 3 & mask)
-                | ((n.y >> 3 & mask) << 10)
-                | ((n.z >> 3 & mask) << 20);
+            VEC_Normalize(&n, &n);
+            p->normal =
+                (n.x >> 3 & 0x3ff) | ((n.y >> 3 & 0x3ff) << 10) | ((n.z >> 3 & 0x3ff) << 20);
             p += 1;
         }
     }
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125af0Ev
-/* FlattenFrame: every cell whose x or y is off the picture's width/height
- * keeps its edge; the interior is reset to z = 0 and the flat packed
- * normal (0x1ff00000). */
-void daPicGate_c::func_ov080_02125af0()
-{
-    int i;
-    int cnt = mNumCells;
-    i = 0;
-    if (cnt <= 0) return;
-    do {
+/* FlattenFrame: every cell on the picture's border (x at 0 or the full
+ * width, y at 0 or the full height) is reset to z = 0 and the flat packed
+ * normal (0x1ff00000); interior cells are left as they are. */
+void daPicGate_c::FlattenFrame() {
+    for (int i = 0; i < mNumCells; i++) {
         Vertex *e = mCells + i;
-        int v = e->x;
-        if (v != 0) {
-            unsigned int t = param1;
-            int a = ((unsigned char)(t & 0xf) + 1) * 0x64000;
-            if (v != a) {
-                int v2 = e->y;
-                if (v2 != 0) {
-                    int b = ((unsigned char)((t >> 4) & 0xf) + 1) * 0x64000;
-                    if (v2 != b) goto next;
-                }
-            }
+        if (e->pos.x == 0 || e->pos.x == ((unsigned char)(param1 & 15) + 1) * 0x64000 ||
+            e->pos.y == 0 || e->pos.y == ((unsigned char)((param1 >> 4) & 15) + 1) * 0x64000) {
+            e->pos.z = 0;
+            mCells[i].normal = 0x1ff00000;
         }
-        e->z = 0;
-        {
-            Vertex *e2 = mCells + i;
-            e2->color = 0x1ff00000;
-        }
-    next:
-        i++;
-    } while (i < mNumCells);
+    }
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125bb0Ei
 /* RippleHeight: the wave height at a cell, from the phase the wave clock
- * has reached (func_ov080_02125d08) scaled down linearly over the wave's
- * run, looked up in the quarter-wave sine table data_02082214. */
-s32 daPicGate_c::func_ov080_02125bb0(s32 r6)
-{
+ * has reached (WavePhase) scaled down linearly over the wave's
+ * run, through FX_SinIdx of the phase. */
+s32 daPicGate_c::RippleHeight(s32 r6) {
     unsigned short r4 = mWaveTimer;
-    int *obj;
-    int r5res, r4res, sum, idx;
-    Fix12i f;
-    short tv;
-    long long prod;
+    const WaveParams *wave;
+    int r5res, r4res, sum;
+    fx32 f;
+    fx16 tv;
 
     if (r4 == 0)
         return 0;
 
     if (((unsigned char)((param1 >> 13) & 3)) == 0) {
-        obj = (int *)mWaveParams;
+        wave = mWaveParams;
         {
-            int a = __aeabi_idiv(0xffff, obj[1]);
-            int b = __aeabi_idiv(obj[2], a);
-            if (r6 > b * (obj[4] - r4))
+            /* Frames per cycle, then distance per frame: past the
+               wavefront the picture is still flat. */
+            int a = 0xffff / wave->phaseStep;
+            int b = wave->wavelength / a;
+            if (r6 > b * (wave->duration - r4))
                 return 0;
         }
     }
 
-    r5res = func_ov080_02125d08(r6);
-    r4res = func_ov080_02125cd4(mWaveParams->duration - mWaveTimer);
+    r5res = WavePhase(r6);
+    r4res = WaveAmplitude(mWaveParams->duration - mWaveTimer);
 
-    f = _ZN4cstd4fdivEii(r4res, mWaveParams->unk_0c);
-    prod = (long long)(-f) * (long long)r6;
-    sum = r4res + (int)((prod + 0x800) >> 12);
+    f = FX_Div(r4res, mWaveParams->radius);
+    sum = r4res + FX_MUL(-f, r6);
     if (sum < 0)
         sum = 0;
 
-    idx = (unsigned short)r5res >> 4;
-    tv = *(short *)((char *)data_02082214 + (idx << 2));
-    prod = (long long)tv * (long long)sum;
-    return (int)((prod + 0x800) >> 12);
+    tv = FX_SinIdx((unsigned short)r5res >> 4);
+    return FX_MUL(tv, sum);
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125cd4Ei
-/* unk_00 / duration of the current WaveParams row, as a frame count. */
-s32 daPicGate_c::func_ov080_02125cd4(s32 n)
-{
+/* The wave's amplitude after n frames: it decays linearly from
+ * amplitude to 0 over duration. */
+s32 daPicGate_c::WaveAmplitude(s32 n) {
     const WaveParams *p = mWaveParams;
-    int r4 = p->unk_00;
+    int r4 = p->amplitude;
     int r1 = p->duration;
-    int r = __aeabi_idiv(r4, r1);
+    int r = r4 / r1;
     return r4 - r * n;
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125d08Ei
-/* frames * unk_08, 4.12 fixed-point, minus the running phase mWavePhase. */
-s32 daPicGate_c::func_ov080_02125d08(s32 frames)
-{
-    int *obj = (int *)mWaveParams;
-    Fix12i speed = _ZN4cstd4fdivEii(0xffff, obj[2]);
-    long long prod = (long long)frames * (long long)speed;
-    int result = (int)((prod + 0x800) >> 12);
+/* The wave's phase at distance dist from the origin: dist * 0xffff /
+ * wavelength, 4.12 fixed-point, minus the running phase mWavePhase. */
+s32 daPicGate_c::WavePhase(s32 dist) {
+    fx32 speed = FX_Div(0xffff, mWaveParams->wavelength);
+    int result = FX_MUL(dist, speed);
     s16 cur = mWavePhase;
     return (s16)(result - cur);
 }
 
-/* func_ov080_02125d64 stays a C free function: the Vector3 copy it does is
- * the C front end's ldm/stm block move, and C++ scalarizes it on every
- * installed mwccarm (the ov062 wall). #pragma cplusplus off parses it as C.
- * Do not redeclare its callees. */
-#pragma cplusplus off
-struct Elem { struct Vector3 pos; int dist; int pad[2]; };  /* 0x18 */
-
-// @symbol func_ov080_02125d64
-/* Refresh every cell's planar distance from the wave origin (unk_134);
- * Elem::dist feeds RippleHeight. */
-void func_ov080_02125d64(char *c)
-{
+/* Refresh every cell's planar distance from the wave origin (mWaveOrigin);
+ * Vertex::dist feeds RippleHeight. The plain vector is initialized inside
+ * the loop: b56 emits the retail block copy for that form.
+ * Kept (#821 r77): flat is a POD VecFx32 (its copy-init is the ROM's ldm/stm
+ * block move; a Vector3 copy is memberwise), and the game's Vec3_Dist takes
+ * the game's Vector3, so the call casts at that boundary. */
+void daPicGate_c::UpdateCellDistances() {
     int i;
-    struct Vec3 tmp;
-    for (i = 0; i < *(unsigned short*)(c + 0x1b8); i++) {
-        struct Elem *e = (struct Elem *)(*(char **)(c + 0x1a0) + i * 0x18);
-        tmp = *(struct Vec3 *)&e->pos;
-        tmp.z = 0;
-        e->dist = Vec3_Dist((struct Vector3 *)(c + 0x134), (struct Vector3 *)&tmp);
+
+    for (i = 0; i < mNumCells; i++) {
+        Vertex *e = &mCells[i];
+        VecFx32 flat = e->pos;
+        flat.z = 0;
+        e->dist = Vec3_Dist(&mWaveOrigin, (Vector3 *)&flat);
     }
 }
-#pragma cplusplus on
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125de0Eiii
-/* BeginWave: the origin in cell space goes to unk_134, every cell's dist
+/* BeginWave: the origin in cell space goes to mWaveOrigin, every cell's dist
  * is refreshed, then a WaveParams row is picked for this param1 shape
  * (front/back rows differ) and mWaveTimer reloads from it. */
-void daPicGate_c::func_ov080_02125de0(s32 a1, s32 a2, s32 a3)
-{
+void daPicGate_c::BeginWave(s32 a1, s32 a2, s32 a3) {
     u32 m8;
     int r0;
     unsigned char f;
-    unk_134[0] = a1;
-    unk_134[1] = a2;
-    unk_134[2] = 0;
-    func_ov080_02125d64((char *)this);
+    mWaveOrigin.x = a1;
+    mWaveOrigin.y = a2;
+    mWaveOrigin.z = 0;
+    UpdateCellDistances();
     m8 = param1;
     r0 = 0;
-    if ((unsigned char)((m8 >> 0xd) & 3) == 1) {
-        f = (unsigned char)((m8 >> 8) & 0x1f);
+    if ((unsigned char)((m8 >> 13) & 3) == 1) {
+        f = ((m8 >> 8) & 0x1f);
         if (f == 4)
-            r0 = 0xc;
+            r0 = 12;
         else if (f == 7)
-            r0 = 0xd;
+            r0 = 13;
     } else {
-        switch ((unsigned char)(m8 & 0xf) + 1) {
+        switch ((unsigned char)(m8 & 15) + 1) {
         case 3: r0 = 0; break;
         case 4: r0 = 1; break;
         case 5: r0 = 2; break;
@@ -504,112 +387,142 @@ void daPicGate_c::func_ov080_02125de0(s32 a1, s32 a2, s32 a3)
         if (a3 != 0)
             r0 += 6;
     }
-    mWaveParams = (const WaveParams *)(data_ov080_021277a8 + r0 * 0x14);
+    mWaveParams = &data_ov080_021277a8[r0];
     mWaveTimer = mWaveParams->duration;
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125f00Ev
-/* mCorners defaults, state row 0: the picture's four border vertices,
- * scaled by the param1 width/height. */
-void daPicGate_c::func_ov080_02125f00()
-{
-    mCorners[0].x = 0;
-    mCorners[0].y = 0;
-    mCorners[0].z = 0;
-    mCorners[0].color = 0x20000000;
-    mCorners[0].texCoord = 0x8000800;
-    mCorners[1].x = (u8)(param1 & 0xf) * 0x64000 + 0x64000;
-    mCorners[1].y = 0;
-    mCorners[1].z = 0;
-    mCorners[1].color = 0x20000000;
-    mCorners[1].texCoord = 0x8000000;
-    mCorners[2].x = (u8)(param1 & 0xf) * 0x64000 + 0x64000;
-    mCorners[2].y = (u8)((param1 >> 4) & 0xf) * 0x64000 + 0x64000;
-    mCorners[2].z = 0;
-    mCorners[2].color = 0x20000000;
-    mCorners[2].texCoord = 0;
-    mCorners[3].x = 0;
-    mCorners[3].y = (u8)((param1 >> 4) & 0xf) * 0x64000 + 0x64000;
-    mCorners[3].z = 0;
-    mCorners[3].color = 0x20000000;
-    mCorners[3].texCoord = 0x800;
+/* Init of state row 3: the picture's four border vertices, scaled by the
+ * param1 width/height, with the s texture coordinate mirrored. */
+void daPicGate_c::PlaceCornersMirrored() {
+    mCorners[0].pos.x = 0;
+    mCorners[0].pos.y = 0;
+    mCorners[0].pos.z = 0;
+    mCorners[0].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[0].texCoord = GX_ST(0x80000, 0x80000);
+    mCorners[1].pos.x = (u8)(param1 & 15) * 0x64000 + 0x64000;
+    mCorners[1].pos.y = 0;
+    mCorners[1].pos.z = 0;
+    mCorners[1].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[1].texCoord = GX_ST(0, 0x80000);
+    mCorners[2].pos.x = (u8)(param1 & 15) * 0x64000 + 0x64000;
+    mCorners[2].pos.y = (u8)((param1 >> 4) & 15) * 0x64000 + 0x64000;
+    mCorners[2].pos.z = 0;
+    mCorners[2].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[2].texCoord = GX_ST(0, 0);
+    mCorners[3].pos.x = 0;
+    mCorners[3].pos.y = (u8)((param1 >> 4) & 15) * 0x64000 + 0x64000;
+    mCorners[3].pos.z = 0;
+    mCorners[3].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[3].texCoord = GX_ST(0x80000, 0);
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02125fd0Ev
 /* DrawFlat: the flat 2x2 quad for states 2/3. mMtx is composed onto the
  * camera matrix, scaled to 32, then each corner emits TEXCOORD, NORMAL and
  * one VTX_16 pair at >>8. */
-void daPicGate_c::func_ov080_02125fd0()
-{
-    int tmp[13];
+void daPicGate_c::DrawFlat() {
+    Matrix4x3 modelView;
     int i;
-    int *p;
+    Vertex *p;
 
-    G3_MTX_PUSH = 0;
-    MulMat4x3Mat4x3(mMtx, (const int *)&data_0209b3ec, tmp);
-    G3_MTX_MODE = 2;
-    func_020553a4(tmp);
-    G3_LIGHT_VECTOR = 0xe0000000;
-    G3_LIGHT_COLOR = 0xc0007fff;
-    func_ov080_02125460();
+    G3_PushMtx();
+    MTX_Concat43(&mMtx, &gViewMtx, &modelView);
+    G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
+    G3_LoadMtx43(&modelView);
+    G3_LightVector(GX_LIGHTID_3, 0, 0, -0x1000);
+    G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
+    LoadMaterial();
 
-    G3_MTX_SCALE = 0x20000;
-    G3_MTX_SCALE = 0x20000;
-    G3_MTX_SCALE = 0x20000;
-    G3_BEGIN = 1;
+    G3_Scale(0x20000, 0x20000, 0x20000);
+    G3_Begin(GX_BEGIN_QUADS);
 
-    i = 0;
-    p = (int *)mCorners;
-    do {
-        int v0, v1, v2;
-        s16 s0, s1, s2;
-        G3_TEXCOORD = p[5];
-        G3_NORMAL = p[4];
-        v0 = p[0];
-        v1 = p[1];
-        v2 = p[2];
-        s0 = (s16)(v0 >> 8);
-        s1 = (s16)(v1 >> 8);
-        s2 = (s16)(v2 >> 8);
-        G3_VTX_16 = (u16)s0 | ((u16)s1 << 16);
-        G3_VTX_16 = (u16)s2;
-        i++;
-        p += 6;
-    } while (i < 4);
+    for (i = 0, p = mCorners; i < 4; i++, p++) {
+        REG_TEXCOORD = p->texCoord;
+        REG_NORMAL = p->normal;
+        G3_Vtx(p->pos.x >> 8, p->pos.y >> 8, p->pos.z >> 8);
+    }
 
-    G3_END = 0;
-    G3_MTX_POP = 1;
+    G3_End();
+    G3_PopMtx(1);
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02126120Ev
 /* Empty. A no-op row for the state tables that need one. */
-void daPicGate_c::func_ov080_02126120()
-{
+void daPicGate_c::UpdateFlat() {}
+
+/* Init of state row 2, and the corners both mesh inits place: the same
+ * vertices as PlaceCornersMirrored with s running the other way. */
+void daPicGate_c::PlaceCorners() {
+    mCorners[0].pos.x = 0;
+    mCorners[0].pos.y = 0;
+    mCorners[0].pos.z = 0;
+    mCorners[0].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[0].texCoord = GX_ST(0, 0x80000);
+    mCorners[1].pos.x = (u8)(param1 & 15) * 0x64000 + 0x64000;
+    mCorners[1].pos.y = 0;
+    mCorners[1].pos.z = 0;
+    mCorners[1].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[1].texCoord = GX_ST(0x80000, 0x80000);
+    mCorners[2].pos.x = (u8)(param1 & 15) * 0x64000 + 0x64000;
+    mCorners[2].pos.y = (u8)((param1 >> 4) & 15) * 0x64000 + 0x64000;
+    mCorners[2].pos.z = 0;
+    mCorners[2].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[2].texCoord = GX_ST(0x80000, 0);
+    mCorners[3].pos.x = 0;
+    mCorners[3].pos.y = (u8)((param1 >> 4) & 15) * 0x64000 + 0x64000;
+    mCorners[3].pos.z = 0;
+    mCorners[3].normal = GX_VECFX10(0, 0, -0x1000);
+    mCorners[3].texCoord = GX_ST(0, 0);
 }
 
-// @symbol _ZN11daPicGate_c19func_ov080_02126124Ev
-/* mCorners defaults, state row 1: same layout as func_ov080_02125f00 with
- * the texCoord pattern rotated. */
-void daPicGate_c::func_ov080_02126124()
-{
-    mCorners[0].x = 0;
-    mCorners[0].y = 0;
-    mCorners[0].z = 0;
-    mCorners[0].color = 0x20000000;
-    mCorners[0].texCoord = 0x8000000;
-    mCorners[1].x = (u8)(param1 & 0xf) * 0x64000 + 0x64000;
-    mCorners[1].y = 0;
-    mCorners[1].z = 0;
-    mCorners[1].color = 0x20000000;
-    mCorners[1].texCoord = 0x8000800;
-    mCorners[2].x = (u8)(param1 & 0xf) * 0x64000 + 0x64000;
-    mCorners[2].y = (u8)((param1 >> 4) & 0xf) * 0x64000 + 0x64000;
-    mCorners[2].z = 0;
-    mCorners[2].color = 0x20000000;
-    mCorners[2].texCoord = 0x800;
-    mCorners[3].x = 0;
-    mCorners[3].y = (u8)((param1 >> 4) & 0xf) * 0x64000 + 0x64000;
-    mCorners[3].z = 0;
-    mCorners[3].color = 0x20000000;
-    mCorners[3].texCoord = 0;
+extern "C" void G3_MultMtx43(void *m);
+extern int data_ov080_0212771c[];
+
+/* DrawWave. The texture binds with normal-based texture coordinates
+ * (GX_TEXGEN_NORMAL) and no repeat or flip, so each vertex sends only
+ * NORMAL and its position at >>7. */
+void daPicGate_c::DrawRippleEnvMapped() {
+    Matrix4x3 modelView;
+    int i, j;
+
+    MTX_Concat43(&mMtx, &gViewMtx, &modelView);
+    G3_PushMtx();
+    G3_LoadTexMtxEnv(data_ov080_0212771c);
+    G3_MultMtx43(&modelView);
+    G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
+    G3_LoadMtx43(&modelView);
+    G3_TexCoord(0x40000, 0x40000);
+    G3_LightVector(GX_LIGHTID_3, 0, 0, -0x1000);
+    G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
+    {
+        struct Ov080Mat *m2 = (struct Ov080Mat *)mTexRecord;
+        REG_DIF_AMB = m2->difAmb | 0x7fff0000;
+    }
+    REG_SPE_EMI = ((struct Ov080Mat *)mTexRecord)->speEmi;
+    {
+        Ov080Mat *m2 = (Ov080Mat *)mTexRecord;
+        G3_TexImageParam((GXTexFmt)((m2->param >> 26) & 7), GX_TEXGEN_NORMAL,
+                         (GXTexSizeS)((m2->param >> 20) & 7), (GXTexSizeT)((m2->param >> 23) & 7),
+                         GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE,
+                         (GXTexPlttColor0)((m2->param >> 29) & 1), m2->texAddr);
+    }
+    {
+        struct Ov080Mat *m3 = (struct Ov080Mat *)mTexRecord;
+        G3_TexPlttBase(m3->pltAddr, (GXTexFmt)((m3->param >> 26) & 7));
+    }
+    REG_POLYGON_ATTR = 0x01000088 | ((((u8)((param1 >> 8) & 0x1f)) == 7) ? 0x14 : 0x1f) << 16;
+    G3_Scale(0x10000, 0x10000, 0x10000);
+
+    for (i = 0; i < mCols - 1; i++) {
+        G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
+        for (j = 0; j < mRows; j++) {
+            Vertex *v1 = &mCells[i + j * mRows];
+            Vertex *v2 = &mCells[(i + 1) + j * mRows];
+
+            REG_NORMAL = v1->normal;
+            G3_Vtx(v1->pos.x >> 7, v1->pos.y >> 7, v1->pos.z >> 7);
+            REG_NORMAL = v2->normal;
+            G3_Vtx(v2->pos.x >> 7, v2->pos.y >> 7, v2->pos.z >> 7);
+        }
+        G3_End();
+    }
+    G3_PopMtx(1);
 }

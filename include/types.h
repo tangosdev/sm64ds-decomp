@@ -12,40 +12,34 @@ typedef signed int     s32;
 typedef unsigned long long u64;
 typedef signed long long   s64;
 
-/* size_t, which C++ requires as the first parameter of every `operator new`.
-   The two compilers that build this tree spell it differently and each refuses
-   the other's spelling, because the rule is on the TYPE and not on the width --
-   all three candidates are four bytes here. mwccarm rejects
-   `operator new(unsigned int)` with "illegal 'operator' declaration"; 32-bit
-   MSVC rejects `operator new(unsigned long)` with C2821, "first formal
-   parameter to 'operator new' must be 'size_t'". Neither arm below is visible
-   to the other compiler, so no ROM byte moves: mwccarm keeps the `unsigned
-   long` the nine actor headers already declared. */
-#ifdef _MSC_VER
-#include <stddef.h>          /* the host's own size_t, so the host rule holds by definition */
-#else
+/* size_t is unsigned long: that is the spelling mwccarm accepts as the
+   first parameter of operator new. */
 typedef unsigned long size_t;
+
+/* An address kept in an integer. The cartridge is 32-bit, so this is a signed int. */
+typedef signed int intptr_t;
+
+/* NitroSDK's fixed-point scalars (nitro/fx/fx.h): fx32 is 20.12 in an s32,
+   fx16 is 4.12 in an s16. Declared here under the same guard as fx.h so every
+   file sees the SDK's spelling without pulling in fx.h's vectors and macros,
+   and a file may include both headers in either order.
+
+   fx32 is the only spelling of a 20.12 scalar in this tree. The ROM is
+   stripped: it carries RTTI class names and no function symbols, so no type
+   spelling of a 20.12 value comes from the cartridge. What the toolchain
+   verifiably had is the SDK's fx32 (the NitroSDK functions linked into this
+   ROM take it), so that is the period spelling, with FX32_SHIFT and FX_MUL
+   from nitro/fx/fx.h. */
+#ifndef NITRO_FX_SCALAR_TYPES
+#define NITRO_FX_SCALAR_TYPES
+typedef signed int fx32;
+typedef signed long long fx64;
+typedef signed long long fx64c;
+typedef signed short fx16;
 #endif
 
-/* 20.12 fixed-point scalar, as used by the SDK/game maths.
-
-   NOT named `Fix12`. In the original C++ that is a class TEMPLATE, not a scalar typedef;
-   this tree's convention spells it out in mangled names, e.g.
-   `_ZN4cstd5atan2E5Fix12IiES1_` for `cstd::atan2(Fix12<int>, Fix12<int>)`. That is a
-   convention and not evidence: the image holds zero `_Z...` strings, so no function's
-   mangled name here is ROM-derived (its RTTI carries class names only). Where a
-   by-value `5Fix12IiE` parameter contradicts the bytes, the bytes win -- see
-   notes/mwccarm-codegen.md 6az. Taking the name here for a plain `s32` would
-   collide with the real type the moment it is reconstructed, and every consumer would have
-   to be edited and re-verified to give it back. `Fix12i` is already the spelling most src/
-   files use and is not a real C++ type name, so it stays free.
-
-   A local `typedef s32 Fix12;` in an individual src/ file is still fine -- it is private to
-   that translation unit. This rule is about what the SHARED header claims. */
-typedef s32 Fix12i;
-
 typedef struct Vector3 {
-    Fix12i x, y, z;
+    fx32 x, y, z;
 #ifdef __cplusplus
     /* DECLARED, AND EMPTY, BECAUSE THE ROM DESTROYS ARRAYS OF IT. A POD array
        needs no cleanup, so daKing_Donketu_c's
@@ -58,6 +52,11 @@ typedef struct Vector3 {
        quite: 10,812 of 10,813 enrolled functions are byte-identical either way,
        and Rabbit::Behavior grows 8 bytes (0x5cc -> 0x5d4). That one is the
        price of the six destructors this unblocks. */
+#ifdef VECTOR3_DECLARE_STRUCTORS
+    ~Vector3();
+    Vector3();
+    Vector3(fx32, fx32, fx32);
+#else
     ~Vector3() {}
 
     /* Static-init globals spell this `Vector3(x, y, z)`; a real member ctor is
@@ -66,17 +65,26 @@ typedef struct Vector3 {
        lowering from block moves to memberwise in a few TUs -- those sites use
        a local POD twin instead. */
     Vector3() {}
-    Vector3(Fix12i x_, Fix12i y_, Fix12i z_) : x(x_), y(y_), z(z_) {}
+    Vector3(fx32 x_, fx32 y_, fx32 z_) : x(x_), y(y_), z(z_) {}
+#endif
 #endif
 } Vector3;
+
+/* One TU sets VECTOR3_DECLARE_STRUCTORS. Its new[] is parsed here, before the
+   empty bodies below. A new-expression parsed after those bodies passes null
+   for both structors. The include is quoted: a macro include is not a
+   literal header, and the declaration check then refuses every carrier. */
+#ifdef VECTOR3_DECLARE_STRUCTORS
+#include "daPly_TrailArray.h"
+inline Vector3::Vector3() {}
+inline Vector3::~Vector3() {}
+inline Vector3::Vector3(fx32 x_, fx32 y_, fx32 z_) : x(x_), y(y_), z(z_) {}
+#endif
 
 #ifdef __cplusplus
 /* 0xc, and the ROM agrees twice over: daKing_Donketu_c's arrays stride by 0xc and
    its __cxa_vec_cleanup calls pass 0xc as the element size. */
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char Vector3_size_must_be_0xc[sizeof(Vector3) == 0xc ? 1 : -1];
-#endif
 #endif
 
 typedef struct Vector3s {
@@ -87,14 +95,18 @@ typedef struct Vector3s {
        __cxa_vec_cleanup(this + 0x444, 5, 6, func_02011508), a POD array needs no
        cleanup, and 0x02011508 is four bytes of `bx lr`. 6 is sizeof(Vector3s). */
     ~Vector3s() {}
+    /* Empty default construction: daHanachan_c's factory passes
+       func_0203d73c, four bytes of `bx lr`, to __cxa_vec_ctor(this + 0x444,
+       5, 6, ...). The body is defined in Vector3s.h, so a C++ file that
+       default-constructs a Vector3s (a local, an array, or a class holding
+       one) must include that header, or it calls an undefined
+       _ZN8Vector3sC1Ev. */
+    inline Vector3s();
 #endif
 } Vector3s;
 
 #ifdef __cplusplus
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char Vector3s_size_must_be_0x6[sizeof(Vector3s) == 6 ? 1 : -1];
-#endif
 #endif
 
 

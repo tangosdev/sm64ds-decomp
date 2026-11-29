@@ -1,16 +1,21 @@
-void func_ov007_020c7a84(char *p, int f1, int f2)
-{
-    char *a = *(char **)p;
-    int t = *(int *)(*(char **)a + 8) - *(int *)(*(char **)*(char **)(p + 4) + 8) - *(int *)(p + 0x14);
-    int m1 = (int)(((long long)f1 * t + 0x800) >> 12);
-    int m2 = (int)(((long long)f2 * *(int *)(a + 0xc) + 0x800) >> 12);
+#include "types.h"
+#include "nitro/fx/fx.h"
+#include "Ov007Spring.h"
+
+/* func_ov007_020c7560's mode 3: a damped spring along z only. The z offset
+ * of from - to past dir.z, times stiffness (Q12), pulls it back toward
+ * dir.z: from gets -stiffness * (offset - dir.z) and to the opposite. Each
+ * end is damped by its own z velocity times damping. */
+void func_ov007_020c7a84(Ov007Link *link, int stiffness, int damping) {
+    Ov007Follower *a = link->from;
+    int t = a->target->z - link->to->target->z - link->dir.z;
+    int m1 = FX_MUL(stiffness, t);
+    int m2 = FX_MUL(damping, a->velocity.z);
     int nm1 = -m1;
-    int *pa18 = (int *)(int)(a + 0x18);
-    *pa18 = *pa18 + (nm1 - m2);
+    a->force.z += nm1 - m2;
     {
-        char *b = *(char **)(p + 4);
-        int m3 = (int)(((long long)f2 * *(int *)(b + 0xc) + 0x800) >> 12);
-        int *pb18 = (int *)(int)(b + 0x18);
-        *pb18 = *pb18 - (nm1 + m3);
+        Ov007Follower *b = link->to;
+        int m3 = FX_MUL(damping, b->velocity.z);
+        b->force.z -= nm1 + m3;
     }
 }

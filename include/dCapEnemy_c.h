@@ -4,7 +4,7 @@
 #include "types.h"
 #include "dEnemyBase_c.h"
 #include "CapIcon.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 
 struct Vector3;
 struct Vector3_16;
@@ -14,7 +14,7 @@ struct Vector3_16;
  *
  * DERIVES FROM dEnemyBase_c, and the class's own constructor and destructor are the two
  * witnesses. dCapEnemy_c::dCapEnemy_c calls _ZN12dEnemyBase_cC2Ev, stores the vtable, then
- * constructs Model at 0x114 and the CapIcon at 0x164; the destructor tears the
+ * constructs dExtSimpleModel_c at 0x114 and the CapIcon at 0x164; the destructor tears the
  * same two down in the opposite order and chains to _ZN12dEnemyBase_cD2Ev. Forward in one,
  * backward in the other, at the same offsets: a layout read twice.
  *
@@ -41,7 +41,7 @@ struct dCapEnemy_c : dEnemyBase_c {
        returns 1. daKrb_c::Render draws nothing while it is set. */
     u8  mIsDormant;               /* 0x111 */
     /* Latched to 1 the first time a bank-1 cap is added, and never cleared;
-       passed straight through to func_ov001_020ab228. */
+       passed straight through to dCapIcon_c::Link. */
     u8  mHadBank1Cap;             /* 0x112 */
     /* The cap, packed. Low 3 bits index the six-entry model table and 6 means
        "no cap" -- AddCap writes param % 3 and falls back to 6 on any failure,
@@ -49,7 +49,7 @@ struct dCapEnemy_c : dEnemyBase_c {
        Bit 3 and bit 7 are set by ReleaseCap as release markers, which is why
        the reads mask and the writes OR. */
     u8  mCapId;                   /* 0x113 */
-    Model   mModel;               /* 0x114 */
+    dExtSimpleModel_c mModel;     /* 0x114 */
     dCapIcon_c mCapIcon;          /* 0x164 */
 
     dCapEnemy_c();
@@ -72,9 +72,6 @@ struct dCapEnemy_c : dEnemyBase_c {
     void func_02005ed8();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dCapEnemy_c_size_must_be_0x180[sizeof(dCapEnemy_c) == 0x180 ? 1 : -1];
-#endif
 
 #endif /* DCAPENEMY_C_H */

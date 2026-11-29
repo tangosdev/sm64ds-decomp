@@ -1,51 +1,33 @@
 //cpp
-/* cstd6 -- second cstd string/printf-band TU, arm9 0x02070348..0x020707a4,
- * 7 functions: cstd::strchr, cstd::strcmp, cstd::strncpy, cstd::strlen +
- * 3 C helpers (rand-LCG, idx-dispatcher, strcpy-like). The file takes the
- * tree's existing class name plus the numeric suffix style already used in
- * the tree (Name2.cpp, as in d_s_mg_jump2.cpp), per Juan 2026-10-11.
- *
- * SCOPE: this is the SUFFIX of the band after the last INCOMPLETE entry
- * func_0206f46c (0x0206f46c, not complete, out of scope). Below the run,
- * func_0206fd6c.c (parse_format, 0x0206fd6c..0x02070348) is complete as C
- * but is a C++-only stop point: mwccarm keeps its local print_format struct
- * in registers under -lang c++ (SROA) while the ROM bytes spill it to the
- * stack, so the body cannot live in a .cpp TU (candidate 0x52c vs target
- * 0x5dc, divergence from the prologue on). It stays a one-function source,
- * as do func_0206f820.c / func_0206fb08.c under it. TOP EDGE:
- * func_020707a4.c (0x020707a4) begins exactly where the run ends.
- *
- * mwccarm emits .text in reverse source order here, so definitions run from
- * the highest address (strlen) down to the lowest (func_02070348).
- * The string members are already real namespace members in their shards
- * (language-mode migrated); they stay namespace members. The three helpers
- * have no ROM method evidence, so they stay extern "C" under their existing
- * names. Callers of func_0207037c (func_0206dc4c, func_0206de14) sit in the
- * same 0x0206 band, so nothing here belongs to a neighbour's file.
+/* cstd6 -- the MSL C string band plus rand and raise, arm9
+ * 0x02070348..0x020707a4, 7 functions: rand (MSL rand.c), raise (MSL
+ * signal.c), then MSL_Common string.c's strchr, strcmp, strncpy, strcpy and
+ * strlen -- that file's order reversed, its unreferenced strcat, strncat and
+ * strncmp dead-stripped, as pret pokediamond's arm9/asm/MSL_Common_string.s
+ * lists the same run. Below the run, parse_format stays a one-function source:
+ * mwccarm keeps its local print_format struct in registers under -lang c++
+ * while the ROM spills it to the stack. Above, copysign begins exactly where
+ * the run ends.
  */
+// leftovers: rand's seed random_next is MSL's static, declared extern here.
+// strcpy's alignment preamble and word-at-a-time copy stay as built
+// (even the no-op u64 mask colours two words). strcmp keeps MSL's two
+// scalar_reload gotos. Callers of raise sit in the same 0x0206 band,
+// so nothing here belongs to a neighbour's file.
 #include "types.h"
+#include "msl/string.h"
+#include "msl/stdlib.h"
+#include "nitro/os/mutex.h"
+#include "msl/critical_regions.h"
 
 extern "C" {
-extern unsigned int data_0209a624;
-extern int func_020589d4(void *p);
-extern void func_02058b08(void *p);
-extern void func_02058a94(void *p);
-extern int func_0206dbf8(int a);
-extern int data_020aa0ac;
-extern char *data_020a6134[];
-extern struct G { char p[0x1c]; int v; } data_020a9fd8;
-extern struct G data_020a9ffc;
-extern int data_020aa3d4[];
-
-typedef void (*PFN)(int);
+extern unsigned int random_next;
+extern void exit(int status);
+typedef void (*sig_func)(int);
+extern sig_func signal_funcs[];
 }
 
-// @symbol _ZN4cstd6strlenEPKc
-//
-// Language-mode flip only: the compiler mangles the name, it is no longer
-// spelled by hand. Signature and body preserved exactly; no codegen intent.
-// See notes/plan-cpp-language-mode.md phase 1 (layout-free SDK namespaces).
-namespace cstd {
+extern "C" {
 
 unsigned int strlen(const char *s)
 {
@@ -57,15 +39,13 @@ unsigned int strlen(const char *s)
   } while (c != 0);
   return n;
 }
-
 }
 
-// @symbol func_020706b0
 extern "C" {
-char *func_020706b0(char *dst, const char *src) {
-    u8 *s = (u8*)src;
-    u8 *d = (u8*)dst;
-    u8 *d2 = (u8*)dst;
+char *strcpy(char *dst, const char *src) {
+    u8 *s = (u8 *)src;
+    u8 *d = (u8 *)dst;
+    u8 *d2 = (u8 *)dst;
     u32 a;
     if (((u32)dst & 3) == ((u32)src & 3)) {
         a = ((u32)src & 3) & 0xFFFFFFFFFFFFFFFFull;
@@ -83,14 +63,14 @@ char *func_020706b0(char *dst, const char *src) {
             s++;
         }
         {
-            u32 w = *(u32*)s;
+            u32 w = *(u32 *)s;
             if (((w + 0xfefefeffu) & 0x80808080u) == 0) {
                 d2 -= 4;
                 do {
                     d2 += 4;
-                    *(u32*)d2 = w;
+                    *(u32 *)d2 = w;
                     s += 4;
-                    w = *(u32*)s;
+                    w = *(u32 *)s;
                 } while (((w + 0xfefefeffu) & 0x80808080u) == 0);
                 d2 += 4;
             }
@@ -105,12 +85,7 @@ char *func_020706b0(char *dst, const char *src) {
 }
 }
 
-// @symbol _ZN4cstd7strncpyEPcPKcj
-//
-// Language-mode flip only: the compiler mangles the name, it is no longer
-// spelled by hand. Signature and body preserved exactly; no codegen intent.
-// See notes/plan-cpp-language-mode.md phase 1 (layout-free SDK namespaces).
-namespace cstd {
+extern "C" {
 
 char *strncpy(char *dst, const char *src, unsigned int n)
 {
@@ -128,101 +103,85 @@ char *strncpy(char *dst, const char *src, unsigned int n)
   } while (--n);
   return dst;
 }
-
 }
 
-// @symbol _ZN4cstd6strcmpEPKcS1_
-namespace cstd {
-int strcmp(char const *a, char const *b) {
+extern "C" {
+int strcmp(const char *a, const char *b) {
     unsigned int wb, wa, t;
     unsigned int cnt;
     unsigned int align_a, align_b;
     int diff;
     unsigned char c3, cb, ca;
 
-    ca = (unsigned char)*a;
-    cb = (unsigned char)*b;
-    diff = (int)ca - (int)cb;
+    ca = *a;
+    cb = *b;
+    diff = ca - cb;
     if (diff != 0)
         return diff;
 
     align_a = (unsigned int)a & 3;
     align_b = (unsigned int)b & 3;
-    if (align_b != align_a)
-        goto scalar_check;
+    if (align_b == align_a) {
+        if (align_a != 0) {
+            if (ca == 0)
+                return 0;
+            for (cnt = 3 - align_a; cnt != 0; cnt--) {
+                c3 = *(++a);
+                cb = *(++b);
+                diff = c3 - cb;
+                if (diff != 0)
+                    return diff;
+                if (c3 == 0)
+                    return 0;
+            }
+            ++a;
+            ++b;
+        }
 
-    if (align_a == 0)
-        goto word_setup;
+        wa = *(unsigned int *)a;
+        t = (wa + 0xfefefeff) & 0x80808080;
+        wb = *(unsigned int *)b;
+        if (t != 0)
+            goto scalar_reload;
+        while (wa == wb) {
+            wa = *(unsigned int *)(a += 4);
+            wb = *(unsigned int *)(b += 4);
+            t = (wa + 0xfefefeff) & 0x80808080;
+            if (t != 0)
+                goto scalar_reload;
+        }
+        return (wa > wb) ? 1 : -1;
 
+    scalar_reload:
+        ca = *a;
+        cb = *b;
+        diff = ca - cb;
+        if (diff != 0)
+            return diff;
+    }
     if (ca == 0)
         return 0;
-    cnt = 3 - align_a;
-    if (cnt == 0)
-        goto align_incr;
-align_loop:
-    c3 = *(unsigned char *)(++a);
-    cb = *(unsigned char *)(++b);
-    diff = (int)c3 - (int)cb;
-    if (diff != 0)
-        return diff;
-    if (c3 == 0)
-        return 0;
-    if (--cnt != 0)
-        goto align_loop;
-align_incr:
-    ++a;
-    ++b;
-
-word_setup:
-    wa = *(unsigned int *)a;
-    t = (wa + 0xfefefeff) & 0x80808080;
-    wb = *(unsigned int *)b;
-    if (t != 0)
-        goto scalar_reload;
-    if (wa != wb)
-        goto final_cmp;
-word_loop:
-    wa = *(unsigned int *)(a += 4);
-    wb = *(unsigned int *)(b += 4);
-    t = (wa + 0xfefefeff) & 0x80808080;
-    if (t != 0)
-        goto scalar_reload;
-    if (wa == wb)
-        goto word_loop;
-final_cmp:
-    return (wa > wb) ? 1 : -1;
-
-scalar_reload:
-    ca = *(unsigned char *)a;
-    cb = *(unsigned char *)b;
-    diff = (int)ca - (int)cb;
-    if (diff != 0)
-        return diff;
-scalar_check:
-    if (ca == 0)
-        return 0;
-scalar_loop:
-    c3 = *(unsigned char *)(++a);
-    cb = *(unsigned char *)(++b);
-    diff = (int)c3 - (int)cb;
-    if (diff != 0)
-        return diff;
-    if (c3 == 0)
-        return 0;
-    goto scalar_loop;
+    for (;;) {
+        c3 = *(++a);
+        cb = *(++b);
+        diff = c3 - cb;
+        if (diff != 0)
+            return diff;
+        if (c3 == 0)
+            return 0;
+    }
 }
 }
 
-// @symbol _ZN4cstd6strchrEPKcc
-namespace cstd {
-char *strchr(const char *s, char ch_in) {
-    unsigned char ch = (unsigned char)ch_in;
-    unsigned char c = *(const unsigned char *)s;
+extern "C" {
+char *strchr(const char *s, int ch_in) {
+    unsigned char ch = ch_in;
+    unsigned char c = *s;
     const char *p = s + 1;
     if (c != 0) {
         do {
             if (c == ch) return (char *)(p - 1);
-            c = *(const unsigned char *)p++;
+            c = *p++;
         } while (c != 0);
     }
     if (ch != 0) return 0;
@@ -230,39 +189,46 @@ char *strchr(const char *s, char ch_in) {
 }
 }
 
-// @symbol func_0207037c
+/* MSL raise (signal.c), statement for statement with Spirit Tracks' copy:
+   signals 1..7 (__signal_max), the handler table signal_funcs read and
+   reset to SIG_DFL (0) unless it is SIG_IGN (1) inside the inlined
+   signal_funcs_access critical region; SIG_IGN, or SIG_DFL for SIGABRT
+   (1), returns 0, any other SIG_DFL calls exit(0). abort raises 1 and the
+   floating-point dispatcher in cstd4 raises 2, SIGFPE. */
 extern "C" {
-int func_0207037c(int idx)
-{
-  int r4;
-  if (idx < 1 || idx > 7) return -1;
-  if (func_020589d4(&data_020aa0ac) == 0) {
-    data_020a9fd8.v = *(int*)(data_020a6134[2] + 0x6c);
-    data_020a9ffc.v = 1;
-  } else if (data_020a9fd8.v == *(int*)(data_020a6134[2] + 0x6c)) {
-    data_020a9ffc.v += 1;
-  } else {
-    func_02058b08(&data_020aa0ac);
-    data_020a9fd8.v = *(int*)(data_020a6134[2] + 0x6c);
-    data_020a9ffc.v = 1;
-  }
-  r4 = data_020aa3d4[idx - 1];
-  if (r4 != 1) data_020aa3d4[idx - 1] = 0;
-  data_020a9ffc.v -= 1;
-  if (data_020a9ffc.v == 0) func_02058a94(&data_020aa0ac);
-  if (r4 == 1 || (r4 == 0 && idx == 1)) return 0;
-  if (r4 == 0) func_0206dbf8(0);
-  ((PFN)r4)(idx);
-  return 0;
+int raise(int sig) {
+    sig_func signal_func;
+    if (sig < 1 || sig > 7)
+        return -1;
+    if (OS_TryLockMutex(&__cs[signal_funcs_access]) == 0) {
+        __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
+        __cs_ref[signal_funcs_access] = 1;
+    } else if (__cs_id[signal_funcs_access] == OSi_ThreadInfo.current->id) {
+        __cs_ref[signal_funcs_access] += 1;
+    } else {
+        OS_LockMutex(&__cs[signal_funcs_access]);
+        __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
+        __cs_ref[signal_funcs_access] = 1;
+    }
+    signal_func = signal_funcs[sig - 1];
+    if ((unsigned int)signal_func != 1)
+        signal_funcs[sig - 1] = 0;
+    __cs_ref[signal_funcs_access] -= 1;
+    if (__cs_ref[signal_funcs_access] == 0)
+        OS_UnlockMutex(&__cs[signal_funcs_access]);
+    if ((unsigned int)signal_func == 1 || (signal_func == 0 && sig == 1))
+        return 0;
+    if (signal_func == 0)
+        exit(0);
+    signal_func(sig);
+    return 0;
 }
 }
 
-// @symbol func_02070348
 extern "C" {
-unsigned int func_02070348(void)
-{
-    unsigned int s = data_0209a624 * 0x41c64e6d + 0x3039;
-    data_0209a624 = s;
+int rand(void) {
+    unsigned int s = random_next * 0x41c64e6d + 0x3039;
+    random_next = s;
     return (s >> 16) & 0x7fff;
 }
 }

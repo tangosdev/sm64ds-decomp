@@ -19,7 +19,7 @@
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at
  * ov002 0x021089ec. The destructor stores this class's vtable, then
  * dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and the
- * Model at 0xd4 before chaining to dActor_c. Those members belong to
+ * dExtSimpleModel_c at 0xd4 before chaining to dActor_c. Those members belong to
  * dBgActor_c and are inherited.
  *
  * MEMBERS: the PathPtr at 0x320 is named by the factory calling
@@ -57,10 +57,7 @@ struct daObjEmmYuka_c : dBgActor_c {
     virtual int Render();               /* slot  9 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjEmmYuka_c_size_must_be_0x330[sizeof(daObjEmmYuka_c) == 0x330 ? 1 : -1];
-#endif
 
 #endif /* __cplusplus */
 

@@ -4,33 +4,31 @@
  * English minigame identity; the unique factory is named
  * dScMgBSC_c_classInit from that profile+RTTI evidence.
  *
- * SIZE 0x51d0, from dScMgBSC_c_classInit's `_ZN7fBase_cnwEj(0x51d0)`.
+ * SIZE 0x51d0, from dScMgBSC_c_classInit's `_ZN7fBase_cnwEm(0x51d0)`.
  *
- * ONE SHARED MEMBER at 0x4f38, size 0x270 (func_ov006_020c1d80/020c1c64),
- * shared verbatim by five other classes in this family. Its interior is
- * opaque here, but its extent and destructor are measured, so it has a real
- * member type rather than being folded into the scene's padding.
+ * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
+ * same record the card, roulette and memory scenes embed there.
  *
  * THE CARD TABLE at 0x51a8, 2 elements of 8 bytes, spelled as two s32
  * positions per card now that this class's own state handlers name the
  * shape: StateDealCards starts each card at x = 0x80000, y = -0x40000
- * (0x021250e4), StateMoveCards approaches x toward 0x90000 and y toward
- * 0x30000 (0x02124e1c), StateWaitDeal runs both halves through
+ * (0x021250e4). StateMoveCards approaches the chosen card's y toward
+ * 0x90000 and the other card's y toward 0x30000 (0x02124e1c).
+ * StateWaitDeal runs both halves through
  * Math_Function_0203b14c as coordinates (0x02124fd8), and Render reads
  * them back with `>> 12` for the dMeter_c -- 1:4096 fixed-point screen
  * positions, spelled s32 like the camera fields in
- * dScMgSingle3DBase_c.h. The factory still constructs it as raw bytes
- * (`__cxa_vec_ctor(p+0x51a8, 2, 8, func_0203d738,
- * NullDestructor_0203d47c)`) and the destructor still destroys it through
- * `__cxa_vec_cleanup(mCardPos, 2, 8, NullDestructor_0203d47c)`; the layout
- * claim is exactly what those byte helpers already encode.
+ * dScMgSingle3DBase_c.h. Each card is a Vector2 (include/Vector2.h): the
+ * ROM builds and destroys the pair through that type's arm9 structors,
+ * func_0203d738 and NullDestructor_0203d47c, and this TU's manifest
+ * discards its own inline copies of them as duplicates of those bodies.
  *
  * OWN TAIL, 0x51b8..0x51d0, all named: mState is the state number that
- * indexes the member-pointer state table data_ov006_02142f94 (filled at
+ * indexes the member-pointer state table sBSCStateTable (filled at
  * startup by __sinit_ov006_0213326c from the fourteen pair globals at
  * 0x0213fd0c..0x0213fd84); the state handlers below are that table's
- * entries. mStateTimer, mChosenCard, mOtherCard, mDealCount, mCardValue,
- * mCardFrame and mRevealStep are the deal/reveal/judge working state
+ * entries. mStateTimer, mChosenCard, mOtherCard, mCardsDealt, mCardValue,
+ * mCardFrame and mRevealTick are the deal/reveal/judge working state
  * those handlers read and write.
  *
  * THE DESTRUCTOR IS DEFINED INLINE, in the class body, and the ROM's own
@@ -45,68 +43,65 @@
  * D1 then D0, and the pair comes out in exactly the cartridge's order. Same
  * mechanism as dScMgSingle3DBase_c one level up -- see that header's note.
  *
- * The explicit array-helper call preserves the cartridge's common 8-byte
- * element destructor target, whose class identity is not yet recovered.
- * The typed shared state is then destroyed automatically, followed by the
- * inherited scene, exactly in reverse-declaration order.
- *
- * No separate operator delete is needed -- dScMgBase_c, two levels up,
- * already provides one. */
+ * The destructor's body is empty: the compiler tears down mCardPos
+ * (__cxa_vec_cleanup with Vector2's destructor) and then mDealer, the
+ * cartridge's order. The factory is `new dScMgBSC_c`, which builds them in
+ * declaration order. dScMgBase_c, two levels up, provides operator new and
+ * delete. */
 #ifndef DSCMGBSC_C_H
 #define DSCMGBSC_C_H
 #include "dScMgSingle3DBase_c.h"
-
-extern "C" int  func_ov006_020c1c64(char *t); /* decl_common.h's own signature */
-extern "C" void __cxa_vec_cleanup(void *base, int count, int stride, void *dtor);
-extern "C" void NullDestructor_0203d47c(void);
-
-/* The type name is reconstructed; the 0x270-byte extent and teardown are
-   measured. A real member lets C++ own this part of the scene lifecycle. */
-struct dMgBSCSharedState_c {
-    ~dMgBSCSharedState_c() { func_ov006_020c1c64((char *)this); }
-
-    u8 data[0x270];
-};
-
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
-typedef char dMgBSCSharedState_c_size_must_be_0x270[sizeof(dMgBSCSharedState_c) == 0x270 ? 1 : -1];
-#endif
+#include "Dealer.h"
+#include "Vector2.h"
 
 struct dScMgBSC_c : dScMgSingle3DBase_c {
-    virtual ~dScMgBSC_c() {
-        __cxa_vec_cleanup(mCardPos, 2, 8, (void *)NullDestructor_0203d47c);
-    }
+    virtual ~dScMgBSC_c() {}
 
     /* --- this class's own vtable slots, named from the table ---
        Re-overrides of slots fBase_c already owns, NOT new virtuals: the
        table stays the base's width and no field moves. Declared AFTER the
        destructor so the destructor is still the first virtual declared. */
     virtual s32 InitResources(); /* slot 0 -- ov006 0x0212551c */
-    virtual s32 Behavior();   /* slot 6 -- ov006 0x021254c0 */
-    virtual s32 Render();     /* slot 9 -- ov006 0x021253bc */
+    virtual s32 Behavior();      /* slot 6 -- ov006 0x021254c0 */
+    virtual s32 Render();        /* slot 9 -- ov006 0x021253bc */
 
     /* --- event handlers, this class's vtable slots 18/19/21 ---
-       Named from the table (tools/rtti_vtables.py --own dScMgBSC_c); the
-       legacy recovered names OnYoshiTryEat / OnTurnIntoEgg /
-       OnGroundPounded stand uncontradicted. Slots 18 and 19 became
+       Named from the table (tools/rtti_vtables.py --own dScMgBSC_c), under
+       dScMgBase_c.h's slot names. Slots 18 and 19 became
        overrides when upstream dScMgBase_c.h declared them virtual
        (2026-08-31). Both are re-overrides of base-owned slots, adding
        no table entry, spelled like the base-owned re-overrides above.
-       OnYoshiTryEat is void -- this class's own bytes measured it (an
+       StartRound is void -- this class's own bytes measured it (an
        int return reserves r0 and shifts the tail registers; retail uses
        r0 as scratch), and the base slot's int was amended to void on
        the same evidence, Coin's `return 0;` proving to be a
-       transcription artifact. OnTurnIntoEgg is s32, matching the
+       transcription artifact. CanEndState is s32, matching the
        base's measured int (its ov004 base body ends `return 1;`).
-       Slot 21 is also declared by dScMgBase_c, so OnGroundPounded is a
+       Slot 21 is also declared by dScMgBase_c, so OnDealDone is a
        void override. */
-    virtual void OnYoshiTryEat(int mode);  /* slot 18 -- ov006 0x02125364 */
-    virtual s32 OnTurnIntoEgg(int mode);  /* slot 19 -- ov006 0x0212527c */
-    virtual void OnGroundPounded(); /* slot 21 -- ov006 0x02125248 */
+    virtual void StartRound(int mode); /* slot 18 -- ov006 0x02125364 */
+    virtual s32 CanEndState(int mode); /* slot 19 -- ov006 0x0212527c */
+    virtual void OnDealDone();         /* slot 21 -- ov006 0x02125248 */
+
+    enum State {
+        STATE_DEAL_CARDS = 0,
+        STATE_WAIT_DEAL,
+        STATE_CHOOSE_CARD,
+        STATE_MOVE_CARDS,
+        STATE_WAIT_MOVE,
+        STATE_REVEAL_CARDS,
+        STATE_JUDGE_CARDS,
+        STATE_WIN_REACTION,
+        STATE_LOSE_REACTION,
+        STATE_WAIT_WIN,
+        STATE_WAIT_LOSE,
+        STATE_RETURN_CARDS,
+        STATE_WAIT_COINS,
+        STATE_WAIT_RESULT
+    };
 
     /* --- the state machine ---
-       Fourteen entries of the member-pointer table data_ov006_02142f94,
+       Fourteen entries of the member-pointer table sBSCStateTable,
        indexed by mState and dispatched from Behavior. The names are
        coined from what each state does: the ROM's own symbols here are
        address-only (func_ov006_02124a04 and friends), so no recovered
@@ -126,30 +121,19 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
     void StateReturnCards();   /* mState 11     -- ov006 0x02124a08 */
     void StateDone();          /* mState 12, 13 -- ov006 0x02124a04 */
 
-    /* A card's fixed-point screen position, 1:4096 -- the scale Render
-       takes back with `>> 12`. */
-    struct CardPos {
-        s32 x; /* 0x00 */
-        s32 y; /* 0x04 */
-    };
-
-    dMgBSCSharedState_c mShared; /* 0x4f38..0x51a8 */
-    CardPos mCardPos[2];  /* 0x51a8 -- ctor __cxa_vec_ctor via func_0203d738, dtor NullDestructor_0203d47c */
-    s32 mState;          /* 0x51b8 -- index into data_ov006_02142f94 */
+    Dealer mDealer;      /* 0x4f38 */
+    Vector2 mCardPos[2]; /* 0x51a8 -- 1:4096 screen positions, see the banner */
+    s32 mState;          /* 0x51b8 -- index into sBSCStateTable */
     s32 mStateTimer;     /* 0x51bc */
     s32 mChosenCard;     /* 0x51c0 */
     s32 mOtherCard;      /* 0x51c4 */
-    s16 mDealCount;      /* 0x51c8 */
-    u8  mCardValue[2];   /* 0x51ca */
-    u8  mCardFrame[2];   /* 0x51cc */
-    u8  mRevealStep;     /* 0x51ce */
-    u8  pad_51cf[1];      /* 0x51cf */
+    s16 mCardsDealt;     /* 0x51c8 -- counter incremented by the dealer animation */
+    u8 mCardValue[2];    /* 0x51ca */
+    u8 mCardFrame[2];    /* 0x51cc */
+    u8 mRevealTick;      /* 0x51ce -- advances the card frame every four ticks */
+    u8 pad_51cf[1];      /* 0x51cf */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
-typedef char dScMgBSC_CardPos_size_must_be_0x8[sizeof(dScMgBSC_c::CardPos) == 0x8 ? 1 : -1];
 typedef char dScMgBSC_c_size_must_be_0x51d0[sizeof(dScMgBSC_c) == 0x51d0 ? 1 : -1];
-#endif
 
 #endif

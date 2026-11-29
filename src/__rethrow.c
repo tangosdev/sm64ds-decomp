@@ -1,18 +1,13 @@
-// @symbol __rethrow
 // MSL C++ runtime rethrow entry. mwccarm emits `bl __rethrow` itself for a bare `throw;`
 // inside a catch block, same proof as __end__catch above: the probe object's undefined
 // symbol table carries __rethrow and the source never names it. The ROM's own rethrow
 // calls land here (notes/mwccarm-codegen.md 9a), and src/unnamed/arm9/0207/func_02073300.cpp,
-// src/__cxa_vec_ctor.cpp and src/unnamed/arm9/0207/func_02073470.cpp all branch to this address.
+// src/lib/runtime/__cxa_vec_ctor.cpp and src/lib/runtime/__cxa_vec_new.cpp all branch to this address.
 // Was named for the old symbol func_020717c0. The file follows the symbol, the same
 // move __end__catch needed: tools/srcpath.py keys a source to its file stem, so under
 // the old stem config declared a function at 0x020717c0 that no source resolved to,
 // and tools/nearmiss_db.py resync-names would have relabelled the stored row to
 // __rethrow and then lost its link to this source.
-// NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm, so there is no original C to
-// recover and no match to chase. Counts as done under the asm-primitive policy - see
-// notes/arm9-endgame.md. (Metrowerks shipped this one, not Nintendo: it is MSL's C++
-// exception runtime, not an SDK or BIOS shim.)
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
 // Which class, precisely, re-checked 2026-09-12. The body carries no instruction from
@@ -30,7 +25,8 @@
 // context struct, three fields zeroed, func_02071be8(&ctx) as the last statement) compiles
 // to 0x2c bytes opening `stmdb sp!,{lr}; sub sp,sp,#0x74` with a full epilogue, and no
 // source form reaches a prologue that saves without restoring.
-extern void func_02071be8(void);
+struct ThrowContext;
+extern void func_02071be8(struct ThrowContext *context);
 
 asm void __rethrow(void) {
     mov ip, sp

@@ -29,14 +29,13 @@
  * point as data_0208eb2c. The ROM RTTI name remains dFdColor_c. An override
  * takes its base's slot whatever order it is declared in, so this costs nothing.
  */
-#ifdef __cplusplus
 struct dFdColor_c : dFdBrightness_c {
     /* 0x0c. Only its zero/non-zero-ness is observed here: AdvanceFade picks a
        blend step of +0x10 when it is set and -0x10 when it is clear. What
-       writes it is dScene_c::StartSceneFade in src/actors/dScene_c.cpp, whose parameter is
+       writes it is dScene_c::StartSceneFade in src/game/stages/d_scene.cpp, whose parameter is
        the fade colour -- which is also the name the upstream reference header
        gives this field, so it is named for that now. */
-    u16 color;
+    u16 color; /* 0x0c */
 
     /* Inline, and it owns exactly one store. In _ZN9dFdWipe_cC1Ev the
        `strh r2, [r4,#0xc]` that zeroes this field comes after this class's own
@@ -45,7 +44,7 @@ struct dFdColor_c : dFdBrightness_c {
        reason as dFdBrightness_c's: the ROM has no out-of-line constructor for
        this class either. The initial interpolator value is forwarded to
        dFdBrightness_c unchanged; dWipe_c passes 0 (see that header). */
-    dFdColor_c(Fix12i initial = 0x1000);
+    dFdColor_c(fx32 initial = 0x1000);
 
     virtual ~dFdColor_c();          /* key function; see above */
     virtual void AdvanceFade();     /* slot 2 -- the only override */
@@ -56,21 +55,10 @@ struct dFdColor_c : dFdBrightness_c {
    inline body and reports the whole header UNPARSED. `inline` keeps the
    emission identical: the body still goes wherever it is used, and the ROM
    has no out-of-line constructor for this class. */
-inline dFdColor_c::dFdColor_c(Fix12i initial) : dFdBrightness_c(initial) { color = 0; }
+inline dFdColor_c::dFdColor_c(fx32 initial) : dFdBrightness_c(initial) {
+    color = 0;
+}
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dFdColor_c_size_must_be_0x10[sizeof(dFdColor_c) == 0x10 ? 1 : -1];
-#endif
-#else
-/* Spelled for remaining C consumers, which cannot express the virtuals and so
-   write out the vptr the compiler would place. */
-struct dFdColor_c {
-    void*  vtable;      /* 0x00 */
-    Fix12i currInterp;  /* 0x04 (from dFader_c) */
-    Fix12i speed;       /* 0x08 (from dFader_c) */
-    u16    color;     /* 0x0c */
-};
-#endif
 
 #endif /* DFDCOLOR_C_H */

@@ -1,0 +1,929 @@
+//cpp
+/* daObjKey_c (ov089): OBJ_KEY is actor 0x11a (282) and LAST_STAR is 0x11b
+ * (283); both factories install this vtable. param1 & 7 picks the kind: 7 uses
+ * the power-star model (gPowerStarModelFile, file 0x8015) and StateStarJump; 3
+ * uses StateFlyToCenter; the other six kinds are StateDrop.
+ *
+ * The TU is the whole of ov089's .text, 0x02130f00..0x02132880: the destructor
+ * (key function) first, the helpers, the three states, the virtuals, then
+ * both factories. __sinit_ov089_021328d4, which fills the state table, stays
+ * its own .init file.
+ *
+ * Known limits:
+ * - StateDrop: mWithMeshClsn.UpdateContinuous() is the same size (0x2b4) but
+ *   the reloc target is _ZN10dBgCh_Actr16UpdateContinuousEv. The ROM calls the
+ *   veneer at arm9:0x020383fc.
+ * - func_ov089_02131df4: one control arm (mState != 7) size 0x110 -> 0xe8
+ *   (-0x28). The ROM has both copies.
+ * - LoadKeyModels / UnloadKeyModels are C by necessity: daDoor_c, daPly_c and the
+ *   bosses call them by name.
+ * - StateFlyToCenter / StateStarJump: mStateTimer is counted through a u16
+ *   pointer; the ROM compares it unsigned.
+ * - The carry sparkle reads the first bone's word at +0xc; BMD_Bone does not
+ *   name it.
+ * - g_profile_OBJ_KEY / LAST_STAR stay outside this TU.
+ * - gCamera as dCamera_c * matches, but the plurality is void * so the
+ *   cast stays.
+ *
+ * leftovers:
+ * - func_ov089_0213115c, func_ov089_02131dcc and func_ov089_02131df4 are
+ *   members under those addresses; the cartridge records no names for them.
+ * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
+ *   kind, and daDoor_c, daPly_c and the bosses call them by name.
+ * - func_ov002_020c3dbc stays a call into ov002.
+ * - The UpdateContinuous veneer, both control arms in func_ov089_02131df4,
+ *   the u16* state timer, the s32* position walks, v.y = v.y + Y_LOOK, and
+ *   IsOnGround() == 0 stay as written. Each spelling was already measured;
+ *   the other form moves bytes.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjKey_c_AssetId {
+    ASSET_KOOPA_KEY_BMD = 0x044d,
+    ASSET_KOOPA_KEY_GET_BCA = 0x044e,
+    ASSET_KOOPA_KEY_GET_DEMO_BCA = 0x044f,
+    ASSET_KOOPA_KEY_OPEN_BCA = 0x0450,
+    ASSET_KOOPA_KEY_W_GET_BCA = 0x0451,
+    ASSET_LUIGI_KEY_BMD = 0x049c,
+    ASSET_MARIO_KEY_BMD = 0x049d,
+    ASSET_WARIO_KEY_BMD = 0x049e
+};
+
+#include "types.h"
+#include "common.h"
+#include "decl_common.h"
+#include "daObjKey_c.h"
+#include "daPly_c.h"
+#include "dCamera_c.h"
+#include "Sound.h"
+#include "SharedFilePtr.h"
+#include "Message.h"
+#include "cstd.h"
+#include "math/Approach.h"
+#include "Particle__System.h"
+#include "nitro/fx/fx.h"
+#include "SaveBlock.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+
+#pragma defer_codegen off
+
+namespace Event { void SetBit(unsigned int bit); int ClearBit(unsigned int bit); }
+
+namespace Sound {
+void LoadAndSetMusic_Layer3(unsigned int musicId);
+}
+
+/* data_ov089_02132ca4 is a plain VecFx32 offset. A Vector3 static would
+ * register a destructor and grow __sinit, which the retail initializer
+ * does not do; the zero-init here emits plain BSS. */
+enum {
+    ACTOR_OBJ_KEY = 0x11a,
+    KEY_KIND_STAR = 7,
+    ANIM_CARRY = 3,
+    EVENT_KEY = 0x1d,
+    FLAG_CAM_TAKEOVER = 0x4000000,
+    FLAG_HIDE = 0x40000,
+    HIT_PLAYER = 0x400000,
+    CC_DISABLED = 1,
+    FX_FALL = 0x81,
+    FX_BURST_A = 0x82,
+    FX_BURST_B = 0x83,
+    SND_LAND = 0x36,
+    SND_APPEAR = 0x57,
+    MUSIC_KEY = 0x17,
+    Y_LOOK = 0x64000,
+    Y_SPARK = 0x1c000,
+    Y_BONE = 0x48000,
+    SPIN_FAST = 0x400,
+    SPIN_STEP = 0x100,
+    SCALE_STAR = 0x2000,
+    SCALE_KEY = 0x3000,
+    GRAVITY = -0x2000,
+    TERMINAL_VY = -0x32000,
+    POP_VY = 0x23000,
+    STAR_CLSN_R = 0xa0000,
+    KEY_CLSN_R = 0x48000,
+    STAR_CC_H = 0xfa000,
+    KEY_CC_H = 0x64000,
+    CC_R = 0x50000,
+    CC_FLAGS = 0x800003,
+    CC_VULN = 0x8000,
+    SHADOW_R = 0x96000,
+    SHADOW_DEPTH = 0x3e8000,
+    SHADOW_OPACITY = 15,
+    BONE_Y_MUL = 35,
+    ANIM_FLAGS = 0x40000000,
+    ANIM_SPEED = 0x1000,
+    JUMP_FRAMES = 30,
+    JUMP_HEIGHT = 0x190000,
+    JUMP_TARGET_Y = 0x64000,
+    CAM_Y = 0x78000,
+    LAND_Y = 0xa000,
+    SND_FLY = 0x73,
+    SND_BOUNCE = 0x74,
+    FLY_VY = 0x50000,
+    BOUNCE_VY = 0x41000,
+    HOVER_Y = 0xc8000,
+    CAM_STEP = 0x28000,
+    FX_TRAIL_A = 0xb4,
+    FX_TRAIL_B = 0xb5,
+    FX_TRAIL_C = 0xb6
+};
+
+/* The eight state slots, filled by __sinit_d_a_obj_key.cpp and indexed by
+ * mState: three StateDrop, then StateStarJump, three more StateDrop, then
+ * StateFlyToCenter. */
+typedef void (daObjKey_c::*StateFunc)();
+
+struct ObjKeyStateTable {
+    StateFunc slots[8];
+    /* Section-alignment fill: retail BSS runs 0x14 bytes past the eighth
+     * slot, to the section end at 0x02132d40. The constructor never stores
+     * here. */
+    u8 tailFill[0x14];
+
+    ObjKeyStateTable()
+    {
+        slots[0] = &daObjKey_c::StateDrop;
+        slots[1] = &daObjKey_c::StateDrop;
+        slots[2] = &daObjKey_c::StateDrop;
+        slots[3] = &daObjKey_c::StateStarJump;
+        slots[4] = &daObjKey_c::StateDrop;
+        slots[5] = &daObjKey_c::StateDrop;
+        slots[6] = &daObjKey_c::StateDrop;
+        slots[7] = &daObjKey_c::StateFlyToCenter;
+    }
+};
+
+extern ObjKeyStateTable data_ov089_02132cec;
+
+/* Data and helpers that no header declares. */
+extern "C" {
+extern dCamera_c *gCamera;
+extern u32 gNextActorUpdateMask;
+extern void func_ov002_020c3dbc(void *player);
+extern ModelFile *const data_ov089_021328b4[];
+/* The star's idle animation. d_a_star.cpp defines it. */
+extern AnimFile data_ov002_02110964;
+extern AnimFile gKoopaKeyGetAnimationFile;
+extern AnimFile gKoopaKeyGetDemoAnimationFile;
+extern AnimFile gKoopaKeyOpenAnimationFile;
+extern AnimFile gKoopaKeyWGetAnimationFile;
+extern ModelFile gKoopaKeyModelFile;
+extern ModelFile gLuigiKeyModelFile;
+extern ModelFile gMarioKeyModelFile;
+extern ModelFile gWarioKeyModelFile;
+extern Vector3 data_ov089_02132b40;
+extern VecFx32 data_ov089_02132ca4;
+/* The power-star model file (0x8015). d_a_star.cpp defines it. */
+extern ModelFile gPowerStarModelFile;
+extern int data_0209cef0;
+/* The collect animations, by mAnimID. */
+extern AnimFile *const data_ov089_02132880[];
+/* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
+   overlays, and ov055 is the one that names 0x02111b68 unambiguous kind:bss
+   (the func_ov002_020e3e00 precedent for its neighbours 0x02111b64/6c). */
+extern int data_ov055_02111b68;
+}
+extern void func_02012694(unsigned int id, const Vector3 *pos);
+extern void LoadKeyModels(int idx);
+
+/* The key function, defined first. Under defer_codegen off it emits D1, D0 and
+ * a D2 the cartridge does not keep, then the vtable and RTTI chain. */
+daObjKey_c::~daObjKey_c()
+{
+}
+
+/* Aim a jump at target so it lands in 30 frames with its peak `height` above
+ * the higher end. Sets gravity, the launch speed and the heading. */
+void daObjKey_c::AimArcTo(Vector3 *target, int height) {
+    /* One register each: dy becomes the frames to the peak, height the frames after it. */
+    int dy = target->y - mPos.y;
+    if (dy < 0)
+        dy = -dy;
+    {
+        int s0 = cstd::sqrt(height);
+        int s1 = cstd::sqrt(height + dy);
+        int s2 = cstd::sqrt(height);
+        dy = (s0 * JUMP_FRAMES) / (s1 + s2);
+    }
+    {
+        int left = -(height << 1);
+        int den = dy * dy;
+        height = JUMP_FRAMES - dy;
+        mVertAccel = left / den;
+    }
+    if (target->y >= mPos.y) {
+        int a = mVertAccel;
+        if (a < 0)
+            a = -a;
+        mSpeed.y = height * a;
+    } else {
+        int a = mVertAccel;
+        if (a < 0)
+            a = -a;
+        mSpeed.y = (dy + 1) * a;
+    }
+    mTerminalVelocity = TERMINAL_VY;
+    mHorzSpeed = Vec3_HorzDist(&mPos, target) / JUMP_FRAMES;
+    mPrevAngle.y = Vec3_HorzAngle(&mPos, target);
+}
+
+/* UnloadKeyModels, 0x021310cc */
+/* daDoor_c, daPly_c and the bosses that drop a key call these two by name. */
+void UnloadKeyModels(int kind) {
+    if (kind >= 8)
+        return;
+    gKeyModelFiles[kind]->Release();
+    if (data_ov089_021328b4[kind] == 0)
+        return;
+    data_ov089_021328b4[kind]->Release();
+}
+
+/* LoadKeyModels, 0x02131114 */
+void LoadKeyModels(int kind) {
+    ModelFile *extra;
+    if (kind >= 8)
+        return;
+    dExtSimpleModel_c::LoadFile(*gKeyModelFiles[kind]);
+    extra = data_ov089_021328b4[kind];
+    if (extra == 0)
+        return;
+    dExtSimpleModel_c::LoadFile(*extra);
+}
+
+/* Start collect animation `anim` (1..4); 0 or anything past 4 clears it. */
+void daObjKey_c::func_ov089_0213115c(int anim)
+{
+    if (anim == 0 || anim >= 5) {
+        mAnimID = 0;
+        return;
+    }
+    mAnimID = anim;
+    mAnmModel.SetAnim((BCA_File *)(data_ov089_02132880[anim]->filePtr), ANIM_FLAGS, ANIM_SPEED, 0);
+}
+
+/* Kind 3. Take the camera, fade the music, then fly toward the room's origin,
+ * bounce once on the home height and settle 800 units above it until touched. */
+void daObjKey_c::StateFlyToCenter()
+{
+    Vector3 v;
+    Vector3 center1;
+    Vector3 center2;
+    dCamera_c *cam = gCamera;
+
+    switch (mStep) {
+    case 0:
+        {
+            /* Pointer copies: indexing cam directly folds the offsets into the loads. */
+            Vector3 *lookAt;
+            Vector3 *pos;
+            Vector3 *camLookAt;
+            mFlags |= FLAG_CAM_TAKEOVER;
+            gNextActorUpdateMask |= FLAG_CAM_TAKEOVER;
+            lookAt = &cam->lookAt;
+            camLookAt = &mCamLookAt;
+            mCamLookAt.x = lookAt->x;
+            mCamLookAt.y = lookAt->y;
+            mCamLookAt.z = lookAt->z;
+            pos = &cam->pos;
+            mSavedCamLookAt.x = camLookAt->x;
+            mSavedCamLookAt.y = camLookAt->y;
+            mSavedCamLookAt.z = camLookAt->z;
+            mSavedCamPos.x = pos->x;
+            mSavedCamPos.y = pos->y;
+            mSavedCamPos.z = pos->z;
+            cam->SetFlag_3();
+            mStep++;
+            Sound::ChangeMusicVolume(0, gMusicVolume / 15);
+            break;
+        }
+
+    case 1:
+        {
+        mStateTimer++;
+        if (mStateTimer < 70)
+            break;
+        mStep++;
+        mStateTimer = 0;
+        Sound::PlayBank3(SND_FLY, mCamSpacePos);
+        center1.x = 0;
+        center1.y = 0;
+        center1.z = 0;
+        mSpeed.y = FLY_VY;
+        mHorzSpeed = Vec3_HorzDist(&mPos, &center1) / 80;
+        mPrevAngle.y = Vec3_HorzAngle(&mPos, &center1);
+        mBounceCount = 0;
+        mVertAccel = GRAVITY;
+        Message::EndTalk();
+        break;
+        }
+
+    case 2:
+        v.x = mPos.x;
+        v.y = mPos.y;
+        v.z = mPos.z;
+        v.y = v.y + Y_LOOK;
+        ApproachLinear(mCamLookAt, v, CAM_STEP);
+        cam->SetLookAt(mCamLookAt);
+        center2.x = 0;
+        center2.y = 0;
+        center2.z = 0;
+        Vec3_ApproachHorz(&mPos, &center2, mHorzSpeed);
+        if (mBounceCount == 0) {
+            if (mSpeed.y < 0) {
+                int floor = mHomePos.y;
+                if (mPos.y < floor) {
+                    mPos.y = floor;
+                    mSpeed.y = BOUNCE_VY;
+                    mHorzSpeed = 0;
+                    mBounceCount++;
+                    Sound::PlayBank3(SND_BOUNCE, mCamSpacePos);
+                }
+            }
+        } else {
+            if (mSpeed.y < 0) {
+                int hover = mHomePos.y + HOVER_Y;
+                if (mPos.y < hover) {
+                    mPos.y = hover;
+                    mSpeed.y = 0;
+                    mVertAccel = 0;
+                    mStep++;
+                    mStateTimer = 0;
+                    mdCcAcPos_c.flags &= ~CC_DISABLED;
+                    cam->mFlags &= ~8;
+                    mFlags &= ~FLAG_CAM_TAKEOVER;
+                    gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
+                }
+            }
+        }
+        break;
+
+    case 3:
+        {
+            u32 id = mdCcAcPos_c.otherOwner;
+            dActor_c *found;
+            if (id == 0)
+                break;
+            found = dActor_c::FindWithID(id);
+            if (found == 0)
+                break;
+            if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
+                break;
+            func_ov089_02131dcc((daPly_c &)*found);
+            return;
+        }
+    }
+
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
+    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mPrevAngle.y);
+    MTX_Concat43(mAnmModel.data.transforms, &gScratchMtx, &gScratchMtx);
+    v.x = gScratchMtx.t.x;
+    v.y = gScratchMtx.t.y;
+    v.z = gScratchMtx.t.z;
+    VEC_Subtract(&v, &mPos, &v);
+    Vec3_LslInPlace(&v, 3);
+    VEC_Add(&v, &mPos, &v);
+    v.y = mScale.x * 13 + v.y;
+    mParticleID[0] = Particle::System::New(mParticleID[0], FX_TRAIL_A, v.x, v.y, v.z, 0, 0);
+    mParticleID[1] = Particle::System::New(mParticleID[1], FX_TRAIL_B, v.x, v.y, v.z, 0, 0);
+    mParticleID[2] = Particle::System::New(mParticleID[2], FX_TRAIL_C, v.x, v.y, v.z, 0, 0);
+}
+
+/* Kind 7, the power star. Take the camera, jump to a spot beside the nearest
+ * player, bounce to rest, hand the camera back and wait to be collected, then
+ * ride along with the player while the collect animation plays. */
+void daObjKey_c::StateStarJump()
+{
+    Vector3 v;
+    Vector3 target;
+    dCamera_c *cam = gCamera;
+
+    if (mStep < 3) {
+        v.x = mPos.x;
+        v.y = mPos.y;
+        v.z = mPos.z;
+        v.y = v.y + Y_SPARK;
+        mParticleID[0] = Particle::System::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
+    }
+    if (mStep >= 2)
+        dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+
+    switch (mStep) {
+    case 0:
+        {
+            Vector3 *lookAt;
+            Vector3 *pos;
+            daPly_c *player;
+            s32 *playerPos;
+            mFlags |= FLAG_CAM_TAKEOVER;
+            gNextActorUpdateMask |= FLAG_CAM_TAKEOVER;
+            lookAt = &cam->lookAt;
+            mSavedCamLookAt.x = lookAt->x;
+            pos = &cam->pos;
+            mSavedCamLookAt.y = lookAt->y;
+            mSavedCamLookAt.z = lookAt->z;
+            mSavedCamPos.x = pos->x;
+            mSavedCamPos.y = pos->y;
+            mSavedCamPos.z = pos->z;
+            cam->SetFlag_3();
+            v.x = mPos.x;
+            v.y = mPos.y;
+            v.z = mPos.z;
+            v.y = v.y + Y_LOOK;
+            cam->SetLookAt(v);
+            player = ClosestPlayer();
+            playerPos = &player->mPos.x;
+            v.x = playerPos[0];
+            v.y = playerPos[1];
+            v.z = playerPos[2];
+            v.y = v.y + CAM_Y;
+            cam->SetPos(v);
+            mJumpTarget.x = v.x;
+            mJumpTarget.z = -v.z;
+            mJumpTarget.y = JUMP_TARGET_Y;
+            if (v.x >= -0x1f4000)
+                mJumpTarget.x = v.x - 0x12c000;
+            else
+                mJumpTarget.x = v.x;
+            {
+                int az = v.z < 0 ? -v.z : v.z;
+                if (az < 0xc8000) {
+                    mJumpTarget.z = -v.z;
+                    if (v.z >= 0)
+                        mJumpTarget.z -= 0xc8000;
+                    else
+                        mJumpTarget.z += 0xc8000;
+                } else {
+                    mJumpTarget.z = -v.z;
+                }
+            }
+            target.x = mJumpTarget.x;
+            target.y = mJumpTarget.y;
+            target.z = mJumpTarget.z;
+            AimArcTo(&target, JUMP_HEIGHT);
+            mStep++;
+            return;
+        }
+
+    case 1:
+        cam->SetLookAt(v);
+        if (Vec3_HorzDist(&mPos, &mJumpTarget) >= mHorzSpeed)
+            return;
+        mPos.x = mJumpTarget.x;
+        mPos.y = mJumpTarget.y;
+        mPos.z = mJumpTarget.z;
+        mPos.y += LAND_Y;
+        mSpeed.y = POP_VY;
+        mVertAccel = GRAVITY;
+        mHorzSpeed = 0;
+        mStep++;
+        return;
+
+    case 2:
+        cam->SetLookAt(v);
+        if (mWithMeshClsn.JustHitGround()) {
+            mSpeed.y = -mSpeed.y >> 1;
+            func_02012694(SND_LAND, &mCamSpacePos);
+            return;
+        }
+        if (mWithMeshClsn.IsOnGround() == 0)
+            return;
+        mStep++;
+        mdCcAcPos_c.flags &= ~CC_DISABLED;
+        mParticleID[0] = 0;
+        mStateTimer = 0;
+        data_ov055_02111b68 = 1;
+        return;
+
+    case 3:
+        {
+        mStateTimer++;
+        if (mStateTimer < 30)
+            return;
+        cam->SetLookAt(mSavedCamLookAt);
+        cam->SetPos(mSavedCamPos);
+        cam->mFlags &= ~8;
+        mFlags &= ~FLAG_CAM_TAKEOVER;
+        gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
+        mStep++;
+        return;
+        }
+
+    case 4:
+        {
+            u32 id = mdCcAcPos_c.otherOwner;
+            dActor_c *found;
+            if (id == 0)
+                return;
+            found = dActor_c::FindWithID(id);
+            if (found == 0)
+                return;
+            if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
+                return;
+            func_ov089_02131df4((daPly_c &)*found);
+            mStep++;
+            return;
+        }
+
+    case 5:
+        {
+        s32 *pos = &mPlayer->mPos.x;
+        mPos.x = pos[0];
+        mPos.y = pos[1];
+        mPos.z = pos[2];
+        mAngle.y = mPlayer->mAngle.y;
+        mAnmModel.Advance();
+        if (mAnmModel.Finished())
+            mStep++;
+        return;
+        }
+    }
+}
+
+void daObjKey_c::StateDrop()
+{
+    dCamera_c *cam = gCamera;
+    Vector3 v;
+
+    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+
+    switch (mStep) {
+    case 0:
+        {
+            /* Pointer copies: indexing cam directly folds the offsets into the loads. */
+            Vector3 *lookAt = &cam->lookAt;
+            Vector3 *pos = &cam->pos;
+            mFlags |= FLAG_CAM_TAKEOVER;
+            gNextActorUpdateMask |= FLAG_CAM_TAKEOVER;
+            mSavedCamLookAt.x = lookAt->x;
+            mSavedCamLookAt.y = lookAt->y;
+            mSavedCamLookAt.z = lookAt->z;
+            mSavedCamPos.x = pos->x;
+            mSavedCamPos.y = pos->y;
+            mSavedCamPos.z = pos->z;
+            cam->SetFlag_3();
+            v.x = mPos.x;
+            v.y = mPos.y;
+            v.z = mPos.z;
+            v.y = v.y + Y_LOOK;
+            cam->SetLookAt(v);
+            mStep++;
+            return;
+        }
+
+    case 1:
+        /* Offset after the copy: mPos.y + Y_LOOK in the copy reorders the loads. */
+        v.x = mPos.x;
+        v.y = mPos.y;
+        v.z = mPos.z;
+        v.y = v.y + Y_LOOK;
+        cam->SetLookAt(v);
+        v.x = mPos.x;
+        v.y = mPos.y;
+        v.z = mPos.z;
+        v.y = v.y + Y_SPARK;
+        mParticleID[0] = Particle::System::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
+        if (mWithMeshClsn.JustHitGround()) {
+            mSpeed.y = -mSpeed.y >> 1;
+            func_02012694(SND_LAND, &mCamSpacePos);
+            return;
+        }
+        if (mWithMeshClsn.IsOnGround() == 0)
+            return;
+        cam->SetLookAt(mSavedCamLookAt);
+        cam->SetPos(mSavedCamPos);
+        cam->mFlags &= ~8;
+        mFlags &= ~FLAG_CAM_TAKEOVER;
+        gNextActorUpdateMask &= ~FLAG_CAM_TAKEOVER;
+        mStep++;
+        mdCcAcPos_c.flags &= ~CC_DISABLED;
+        mParticleID[0] = 0;
+        return;
+
+    case 2:
+        {
+            u32 id = mdCcAcPos_c.otherOwner;
+            dActor_c *found;
+            if (id == 0)
+                return;
+            found = dActor_c::FindWithID(id);
+            if (found == 0)
+                return;
+            if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
+                return;
+            func_ov089_02131df4((daPly_c &)*found);
+            mStep++;
+            return;
+        }
+    }
+}
+
+/* Last-star path. Hands the collector to ov002 and removes the star. */
+void daObjKey_c::func_ov089_02131dcc(daPly_c &player) {
+    (&player)->func_ov002_020c3dbc();
+    Event::SetBit(EVENT_KEY);
+    MarkForDestruction();
+}
+
+void daObjKey_c::func_ov089_02131df4(daPly_c &p) {
+    daPly_c *player = &p;
+
+    /* Word 1, bit (2 << kind): already collected. 1 asks dScStage_c/dMeter/daPly_c
+     * for the new-star fanfare; 0 suppresses it. Kind 7 takes neither arm.
+     * One arm is shorter (0x110 -> 0xe8); the ROM has both. */
+    if (gSaveBlock.file.flags1 & (2 << mState))
+        gNewStarCollected = 0;
+    else
+        gNewStarCollected = 1;
+    gSaveBlock.file.flags1 |= (2 << mState);
+
+    if (mState <= 1) {
+        player->SetNoControlState(3, -1, 0);
+        Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
+    } else if (mState != KEY_KIND_STAR) {
+        player->SetNoControlState(3, -1, 0);
+        Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
+    }
+
+    func_ov089_0213115c(ANIM_CARRY);
+    mPlayer = player;
+    {
+        /* Through a pointer: mPlayer->mPos.x folds the offset into each load. */
+        s32 *pos = &mPlayer->mPos.x;
+        mPos.x = pos[0];
+        mPos.y = pos[1];
+        mPos.z = pos[2];
+        mAngle.y = mPlayer->mAngle.y;
+        mFlags &= ~FLAG_HIDE;
+        Event::SetBit(EVENT_KEY);
+    }
+}
+
+void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
+    /* The flag keeps the ROM's moveq and movne pair. */
+    unsigned isKey = (actorID == ACTOR_OBJ_KEY);
+    if (isKey)
+        return func_ov089_02131df4(player);
+    return func_ov089_02131dcc(player);
+}
+
+s32 daObjKey_c::OnYoshiTryEat() {
+    return 4;
+}
+
+void daObjKey_c::UpdateModelTransform()
+{
+    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+    if (data_ov089_021328b4[mState] != 0 && mAnimID == 0) {
+        Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
+        mModel.mat4x3.t.x = mPos.x >> 3;
+        mModel.mat4x3.t.y = (mPos.y + Y_LOOK) >> 3;
+        mModel.mat4x3.t.z = mPos.z >> 3;
+    }
+    mShadowMatrix = IDENTITY_MATRIX4X3;
+    mShadowMatrix.t.x = mPos.x >> 3;
+    mShadowMatrix.t.y = mPos.y >> 3;
+    mShadowMatrix.t.z = mPos.z >> 3;
+    /* Shadow only while the idle anim (file 0x801b) is showing. */
+    if (mAnmModel.file == data_ov002_02110964.filePtr)
+        DropShadowRadHeight(mShadowModel, mShadowMatrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
+}
+
+int daObjKey_c::CleanupResources()
+{
+    UnloadKeyModels(mState);
+    (&data_ov002_02110964)->Release();
+    if (mState != KEY_KIND_STAR) {
+        (&gKoopaKeyGetAnimationFile)->Release();
+        (&gKoopaKeyGetDemoAnimationFile)->Release();
+        (&gKoopaKeyOpenAnimationFile)->Release();
+        (&gKoopaKeyWGetAnimationFile)->Release();
+    }
+    Event::ClearBit(EVENT_KEY);
+    return 1;
+}
+
+int daObjKey_c::Render()
+{
+    int hidden = (mFlags & FLAG_HIDE) != 0;
+    if (hidden)
+        return 1;
+    if (mAnimID != 0) {
+        mAnmModel.Render(0);
+    } else {
+        mAnmModel.Render(&mScale);
+        /* mAnimID == 0 is already the else; the second test is in the ROM. */
+        if (data_ov089_021328b4[mState] != 0 && mAnimID == 0)
+            mModel.Render(0);
+    }
+    return 1;
+}
+
+static inline int IsActorID(dActor_c *actor, int id) {
+    return actor->actorID == id;
+}
+
+int daObjKey_c::Behavior()
+{
+    Vector3 vec;
+    Vector3 offset7;
+    Vector3 offset;
+    int animID = mAnimID;
+
+    if (animID != 0) {
+        if (animID == ANIM_CARRY) {
+            daPly_c *player = mPlayer;
+            if (player != 0) {
+                /* Through a pointer: player->mPos.x folds the offset into each load. */
+                s32 *pos = &player->mPos.x;
+                mPos.x = pos[0];
+                mPos.y = pos[1];
+                mPos.z = pos[2];
+                mAngle.y = mPlayer->mAngle.y;
+            }
+            if (mAnmModel.Finished() == 0) {
+                Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
+                Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
+                MTX_Concat43(mAnmModel.data.transforms, &gScratchMtx, &gScratchMtx);
+                vec.x = gScratchMtx.t.x;
+                vec.y = gScratchMtx.t.y;
+                vec.z = gScratchMtx.t.z;
+                VEC_Subtract(&vec, &mPos, &vec);
+                Vec3_LslInPlace(&vec, 3);
+                VEC_Add(&vec, &mPos, &vec);
+                vec.y = mAnmModel.data.bones->scaleX * BONE_Y_MUL + vec.y;
+                vec.y = vec.y - Y_BONE;
+                mParticleID[0] =
+                    Particle::System::New(mParticleID[0], FX_BURST_A, vec.x, vec.y, vec.z, 0, 0);
+                mParticleID[1] =
+                    Particle::System::New(mParticleID[1], FX_BURST_B, vec.x, vec.y, vec.z, 0, 0);
+            }
+        }
+
+        mAnmModel.Advance();
+        UpdateModelTransform();
+        if (mAnmModel.Finished()) {
+            /* The flag keeps the ROM's moveq and movne pair. */
+            if (IsActorID(this, ACTOR_OBJ_KEY)) {
+                /* Anim 3's file (gKoopaKeyGetDemoAnimationFile, id 0x44f) stays; the others die. */
+                if (mAnmModel.file != gKoopaKeyGetDemoAnimationFile.filePtr)
+                    MarkForDestruction();
+            }
+        }
+        return 1;
+    }
+
+    if (UpdateYoshiEat(mWithMeshClsn)) {
+        UpdateModelTransform();
+        mdCcAcPos_c.Clear();
+        return 1;
+    }
+    mEatingPlayer = 0;
+    if (mSpinSpeed > SPIN_FAST)
+        mSpinSpeed -= SPIN_STEP;
+    else if (mSpinSpeed == 0)
+        mSpinSpeed = SPIN_FAST;
+    mAngle.y += mSpinSpeed;
+    UpdatePos(0);
+    (this->*data_ov089_02132cec.slots[mState])();
+    UpdateModelTransform();
+    mdCcAcPos_c.Clear();
+    if (mState == KEY_KIND_STAR) {
+        offset7.x = data_ov089_02132b40.x;
+        offset7.y = data_ov089_02132b40.y;
+        offset7.z = data_ov089_02132b40.z;
+        mdCcAcPos_c.SetPosRelativeToActor(offset7);
+    } else {
+        offset.x = data_ov089_02132ca4.x;
+        offset.y = data_ov089_02132ca4.y;
+        offset.z = data_ov089_02132ca4.z;
+        mdCcAcPos_c.SetPosRelativeToActor(offset);
+    }
+    mdCcAcPos_c.Update();
+    return 1;
+}
+
+int daObjKey_c::InitResources()
+{
+    Vector3 offset7;
+    Vector3 offset;
+    int kind = param1 & 7;
+    mState = kind;
+    LoadKeyModels(mState);
+    dExtFrameCtrl_c::LoadFile(*&data_ov002_02110964);
+
+    if (mState == KEY_KIND_STAR) {
+        if (mAnmModel.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0)
+            return 0;
+        mAnmModel.SetAnim((BCA_File *)data_ov002_02110964.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
+        mScale.x = SCALE_STAR;
+        mScale.y = SCALE_STAR;
+        mScale.z = SCALE_STAR;
+        offset7.x = data_ov089_02132b40.x;
+        offset7.y = data_ov089_02132b40.y;
+        offset7.z = data_ov089_02132b40.z;
+        mdCcAcPos_c.Init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
+        mWithMeshClsn.Init(this, STAR_CLSN_R, 0, 0, 0);
+        mSpinSpeed = SPIN_FAST;
+        mVertAccel = 0;
+        Sound::PlayBank3(SND_APPEAR, mCamSpacePos);
+    } else {
+        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyGetAnimationFile);
+        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyGetDemoAnimationFile);
+        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyOpenAnimationFile);
+        dExtFrameCtrl_c::LoadFile(*&gKoopaKeyWGetAnimationFile);
+        if (mAnmModel.SetFile((BMD_File *)gKeyModelFiles[mState]->filePtr, 1, 1) == 0)
+            return 0;
+        {
+            ModelFile *extra = data_ov089_021328b4[mState];
+            if (extra != 0) {
+                if (mModel.SetFile((BMD_File *)extra->filePtr, 1, -1) == 0)
+                    return 0;
+            }
+        }
+        mAnmModel.SetAnim((BCA_File *)data_ov002_02110964.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
+        mScale.x = SCALE_KEY;
+        mScale.y = SCALE_KEY;
+        mScale.z = SCALE_KEY;
+        mSpeed.y = POP_VY;
+        offset.x = data_ov089_02132ca4.x;
+        offset.y = data_ov089_02132ca4.y;
+        offset.z = data_ov089_02132ca4.z;
+        mdCcAcPos_c.Init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
+        mWithMeshClsn.Init(this, KEY_CLSN_R, 0, 0, 0);
+        mVertAccel = GRAVITY;
+        mSpinSpeed = 0;
+    }
+
+    if (mShadowModel.InitCylinder() == 0)
+        return 0;
+    mWithMeshClsn.SetLimMovFlag();
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    mStateTimer = 0;
+    mStep = 0;
+    mBounceCount = 0;
+    mTerminalVelocity = TERMINAL_VY;
+    mAnimID = 0;
+    mPlayer = 0;
+    mParticleID[0] = mParticleID[1] = mParticleID[2] = 0;
+    if (data_0209cef0 == 0)
+        Event::ClearBit(EVENT_KEY);
+    return 1;
+}
+
+/* Both profiles build the same class. fBase_c's inline operator new forwards to
+ * _ZN7fBase_cnwEm; the implicit constructor inlines dEnemyBase_c's base step,
+ * the vptr store and the five member constructors. */
+daObjKey_c *daObjKey_c_classInit_LAST_STAR() {
+    return new daObjKey_c();
+}
+
+daObjKey_c *daObjKey_c_classInit_OBJ_KEY() {
+    return new daObjKey_c();
+}
+
+/* Static-init globals (was the handwritten __sinit_ov089_021328d4 shard).
+ * Definition order is the retail initializer's construction order: the four
+ * model handles, then the four animation handles, then the state table the
+ * descriptors are copied into. The offset vector between the nodes carries
+ * no initializer and emits plain BSS. */
+ModelFile gKoopaKeyModelFile(ASSET_KOOPA_KEY_BMD);
+ModelFile gLuigiKeyModelFile(ASSET_LUIGI_KEY_BMD);
+ModelFile gMarioKeyModelFile(ASSET_MARIO_KEY_BMD);
+ModelFile gWarioKeyModelFile(ASSET_WARIO_KEY_BMD);
+AnimFile gKoopaKeyGetAnimationFile(ASSET_KOOPA_KEY_GET_BCA);
+AnimFile gKoopaKeyGetDemoAnimationFile(ASSET_KOOPA_KEY_GET_DEMO_BCA);
+AnimFile gKoopaKeyOpenAnimationFile(ASSET_KOOPA_KEY_OPEN_BCA);
+AnimFile gKoopaKeyWGetAnimationFile(ASSET_KOOPA_KEY_W_GET_BCA);
+
+VecFx32 data_ov089_02132ca4;
+
+ObjKeyStateTable data_ov089_02132cec;
+
+/* Collect animations, models, and the extra-model row. Defined after the
+   static-init objects so this file's @NNN numbers stay put. */
+extern "C" ModelFile data_ov002_0210da40;
+extern "C" ModelFile data_ov002_0210d9a0;
+extern "C" ModelFile data_ov002_0210d9c0;
+extern "C" ModelFile data_ov085_021305d8;
+extern AnimFile *const data_ov089_02132880[5] = {
+    0,
+    &gKoopaKeyGetAnimationFile,
+    &gKoopaKeyOpenAnimationFile,
+    &gKoopaKeyGetDemoAnimationFile,
+    &gKoopaKeyWGetAnimationFile,
+};
+ModelFile *gKeyModelFiles[8] = {
+    &gKoopaKeyModelFile, &gKoopaKeyModelFile,  &gMarioKeyModelFile,  &gLuigiKeyModelFile,
+    &gWarioKeyModelFile, &data_ov085_021305d8, &data_ov085_021305d8, &gPowerStarModelFile,
+};
+extern ModelFile *const data_ov089_021328b4[8] = {
+    0, 0, &data_ov002_0210da40, &data_ov002_0210d9a0, &data_ov002_0210d9c0, 0, 0, 0,
+};

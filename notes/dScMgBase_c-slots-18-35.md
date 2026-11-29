@@ -1,5 +1,9 @@
 # dScMgBase_c slots 18-35 — the keystone map
 
+**Renamed 2026-10-14.** The slots now carry names coined from their bodies. The table
+below keeps the names they had at the time; [minigames/names.md](minigames/names.md) maps
+each old name to the new one with its evidence.
+
 **THE RANGE IS COMPLETE (2026-08-31).** All eighteen slots, 18 through 35, are
 declared on `dScMgBase_c` together with every descendant override, one slot per commit.
 `_ZTV11dScMgBase_c` and the tables of all 32 descendants are emitted from source at
@@ -96,14 +100,14 @@ slot 18, which is now **measured** rather than read off the legacy shape:
   actually reads a parameter is evidence, and it gives a **lower** bound.
   `include/dActor_c.h:131` declares it with no parameter and is therefore **wrong for
   this branch** — a naming hint, never a signature authority.
-- **Return type is `int`, not `void`.** `dScMgCoin_c::OnYoshiTryEat` is a real *member*
+- **Return type is `int`, not `void`.** `dScMgCoin_c::StartRound` is a real *member*
   definition ending `return 0;`; declaring `void` would have changed its bytes. The
   return type is not mangled, so the 24 free functions are unaffected. This is the same
   trap `dActor_c.h` documents for slots 21, 24 and 27 — re-measure each remaining slot
   against a real override before treating its legacy `void` as settled.
 
 [ov006](../config/arm9/overlays/ov006/symbols.txt) named Coin's override
-`_ZN11dScMgCoin_c13OnYoshiTryEatEv` — **wrong arity, corrected to `...Ei`.**
+`_ZN11dScMgCoin_c10StartRoundEv` — **wrong arity, corrected to `...Ei`.**
 
 For slots 24, 25, 27, 28, 29, 30, 33, 34 and 35 the leading parameter in the legacy
 source is really `this`; it becomes implicit when the free function turns into a method.
@@ -124,7 +128,7 @@ Two independent sources agree, and neither of them is this table:
    `_ZTV11dScMgBase_c` ([ov004](../config/arm9/overlays/ov004/symbols.txt):0x020bc0c0), 36 slots each, `dScMgCoin_c` overrides
    exactly three: 16 and 17 (the destructor pair) and **18, with [ov006](../config/arm9/overlays/ov006/symbols.txt):0x020de5b0** —
    which [ov006](../config/arm9/overlays/ov006/symbols.txt):545 **already names**
-   `_ZN11dScMgCoin_c13OnYoshiTryEatEv`. That name was recovered and landed before this
+   `_ZN11dScMgCoin_c10StartRoundEv`. That name was recovered and landed before this
    table existed, and it lands on this branch's slot 18.
 
 So the `Virtual48` placeholder was wrong. The claim further down — "slot 18 stays
@@ -146,7 +150,7 @@ all thirteen names 18..30 agree with the `recovered name:` comments on this clas
 ```c
 /* --- new slots, 18..30, in declaration order. Do not reorder. --- */
 virtual int  OnYoshiTryEat();                      /* slot 18 */
-virtual int  OnTurnIntoEgg(Player &player);        /* slot 19 */
+virtual int  OnTurnIntoEgg(daPly_c &player);        /* slot 19 */
 virtual int  Virtual50();                          /* slot 20 -- vtable+0x50 */
 /* Slots 21, 24 and 27 return void, NOT int. Nothing in the tree reads them,
    so only an override with early returns can tell the difference -- and one
@@ -158,7 +162,7 @@ virtual int  OnAttacked2(dActor_c &other);              /* slot 23 */
 virtual void OnKicked(dActor_c &other);                 /* slot 24 */
 virtual int  OnPushed(dActor_c &other);                 /* slot 25 */
 virtual int  OnHitByCannonBlastedChar(dActor_c &other); /* slot 26 */
-/* The `Player &` this block proposed for slot 27 was dActor_c.h's and is
+/* The `daPly_c &` this block proposed for slot 27 was dActor_c.h's and is
    MEASURED WRONG: both real bodies open `mov r4, r0` and then write r1 before
    reading it, so no second argument register is live on entry. Declared and
    landed as the no-parameter form. */
@@ -178,7 +182,7 @@ virtual int  OnAimedAtWithEgg();                        /* slot 29 */
 virtual int  OnAimedAtWithEggReturnVec();               /* slot 30 */
 ```
 
-The parameter *types* are `dActor_c &` / `Player &` on that branch; on this one the
+The parameter *types* are `dActor_c &` / `daPly_c &` on that branch; on this one the
 legacy sources pass raw `char *` / `void *`. The type does not change the slot's arity,
 but it does change the mangled name — so settle it before renaming the [ov004](../config/arm9/overlays/ov004/symbols.txt) bodies,
 not after.
@@ -215,9 +219,9 @@ SUB screen, called last by `BeforeInitResources`; 32 is the MAIN screen, called 
 same `&= ~2` on the engine's BG-enable shadow (`data_0209d454` / `data_0209d45c` -- the
 two words slot 30 restores the DISPCNTs from), same language-indexed character file plus
 a shared screen map, file `0x5b` against `0x67`. 31 reaches them through
-`G2S::GetBG1CharPtr` / `G2S::GetBG1ScrPtr`; 32 through `func_02054ea8` /
-`_ZN2G212GetBG1ScrPtrEv`. That last pairing also identifies `func_02054ea8` as
-`G2::GetBG1CharPtr` by position -- the G2S pair is `0x02054e88`/`0x02055148` and the G2
+`G2S_GetBG1CharPtr` / `G2S_GetBG1ScrPtr`; 32 through `G2_GetBG1CharPtr` /
+`G2_GetBG1ScrPtr`. That last pairing also identifies `G2_GetBG1CharPtr` as
+`G2_GetBG1CharPtr` by position -- the G2S pair is `0x02054e88`/`0x02055148` and the G2
 pair is `0x02054ea8`/`0x02055168`, the same `+0x20` apart -- but that is an arm9 rename
 outside this campaign's scope and is deliberately NOT taken here.
 
@@ -323,7 +327,7 @@ base declaration and the [ov004](../config/arm9/overlays/ov004/symbols.txt) base
 **Where the base bodies for slots 31, 32 and 33 live.** They (0x020b2880, 0x020b27f4, 0x020b265c) are
 members of the promoted dScMgBase_c TU, `src/minigames/d_s_mg_base.cpp`
 ([config/tu_manifest.d/ov004/dScMgBase_c.json](../config/tu_manifest.d/ov004/dScMgBase_c.json)).
-They were folded in with the rest of the unit above func_ov004_020b2220 once that function
+They were folded in with the rest of the unit above Mg_DrawNumberRotated once that function
 byte-matched, so the TU now covers the whole ov004 unit 0x020ad660..0x020b2c58. The
 `src_tu/` candidate unit `unit020b0a38` that used to span the hole was retired earlier, so
 there is no stale shadow to regenerate.
@@ -333,7 +337,7 @@ the median slot touches six classes. **Slot 22 has no descendant overrides at al
 base declaration and base rename only, the smallest commit in the campaign.
 
 Four classes are intact TUs, so at every slot their override is renamed *inside*
-`src/actors/<class>.cpp` rather than through a standalone source file:
+`src/game/<dir>/<file>.cpp` rather than through a standalone source file:
 `dScMgBSC_c`, `dScMgCard_c`, `dScMgMCarlo_c`, `dScMgMCarlo2_c`.
 
 ## What it unlocks
@@ -354,8 +358,8 @@ precondition for `production_mode: "intact-object"` ownership of the minigame fa
 
 Two independent sources agree on 19 and 21. This table was built by walking
 `_ZTV11dScMgBase_c`; the override addresses come from walking `_ZTV10dScMgBSC_c`. The
-promoted source carries `// recovered name: dScMgBSC_c_OnTurnIntoEgg` and
-`dScMgBSC_c_OnGroundPounded` comments that were recovered *before* either walk and
+promoted source carries `// recovered name: dScMgBSC_c_CanEndState` and
+`dScMgBSC_c_OnDealDone` comments that were recovered *before* either walk and
 land on exactly those two addresses. Slot 18 carried no recovered name on either
 side, which read as consistency at the time; the section above shows it was simply
 absent from both, and the name is `OnYoshiTryEat`.

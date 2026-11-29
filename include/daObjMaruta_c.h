@@ -27,7 +27,7 @@
  * (Behavior) are all null, so each leaf brings its own rolling logic; this class
  * supplies only 9 (Render), 16 (D1), 17 (D0) and 27 (OnHitByMegaChar). The
  * leaves forward those three null slots into the shared ov080 helpers
- * func_ov080_021274ac / 0212714c / 021270dc.
+ * InitResourcesFrom / func_ov080_0212714c / CleanupResourcesFrom.
  *
  * TWO DESCENDANTS: daObjFlMaruta_c (daObjFlMaruta_c, ov022) and daObjHmMaruta_c
  * (daObjHmMaruta_c, ov030). Each one's destructor stores this class's vtable between
@@ -42,21 +42,19 @@
 
 #ifdef __cplusplus
 
+struct ResourceDescriptor;
+
 struct daObjMaruta_c : dBgActor_c {
-    u8  pad_31e[0x2];
-    s32 mRestPosX;          /* 0x320 -- InitResources copies mPosX */
-    s32 mRestPosY;          /* 0x324 */
-    s32 mRestPosZ;          /* 0x328 */
-    s32 mHitPosX;           /* 0x32c -- BeforeClsn copies PLAYER mPos */
-    s32 mHitPosY;           /* 0x330 */
-    s32 mHitPosZ;           /* 0x334 */
-    s32 mPathAngDiff;       /* 0x338 -- AngleDiff of travel vs mAngleY */
-    s16 mRollAngVel;        /* 0x33c */
-    u8  mHitTimer;          /* 0x33e -- DecIfAbove0_Byte */
-    u8  pad_33f;
-    u16 mSoundTimer;        /* 0x340 -- DecIfAbove0_Short */
-    u8  mHitByPlayer;       /* 0x342 */
-    u8  pad_343;
+    u8 pad_31e[0x2];
+    Vector3 mRestPos; /* 0x320 -- InitResources copies mPos.x */
+    Vector3 mHitPos;  /* 0x32c -- BeforeClsn copies PLAYER mPos */
+    s32 mPathAngDiff; /* 0x338 -- AngleDiff of travel vs mAngle.y */
+    s16 mRollAngVel;  /* 0x33c */
+    u8 mHitTimer;     /* 0x33e -- DecIfAbove0_Byte */
+    u8 pad_33f;
+    u16 mSoundTimer; /* 0x340 -- DecIfAbove0_Short */
+    u8 mHitByPlayer; /* 0x342 */
+    u8 pad_343;
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
@@ -76,13 +74,23 @@ struct daObjMaruta_c : dBgActor_c {
        the implicit destructor bodies. The cartridge orders D0 below D1, which
        no admissible source form reproduces, so those two bodies stay in their
        enrolled shards and this TU's copies are licensed deadstrip-duplicate. */
-    void OnHitByMegaChar(Player &player);  /* void, see include/daObjPile_c.h */
+    void OnHitByMegaChar(daPly_c &player); /* void, see include/daObjPile_c.h */
 
     /* Slot 9, this class's own override. Not `virtual` -- fBase_c already
        declares it virtual, and re-adding the keyword here is a style
        choice this header hasn't made for its own other declarations. */
     s32 Render();
-    void func_ov080_02127094();
+
+    /* Rotate the model by mAngle.x/.y/.z and set its translation to mPos >> 3. */
+    void UpdateModelTransform();
+    /* The collider's stood-on hook: record a touching player and shove it
+       along mAngle.y. StoodOnCallback is the address the dBgW stores; it
+       drops its first argument and forwards to this. */
+    void HandlePlayerContact(dActor_c *);
+    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
+    int CleanupResourcesFrom(ResourceDescriptor *arg);
+    int func_ov080_0212714c(const int *maxDist);
+    int InitResourcesFrom(ResourceDescriptor *arg);
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --
        there is no __cxa_pure_virtual in this image for it to point at -- so a zero
@@ -96,15 +104,12 @@ struct daObjMaruta_c : dBgActor_c {
        pure-specifier is only valid on a declaration carrying the keyword, and a
        pure virtual has no body to emit, so it can never become the key function:
        whichever virtual was first and non-inline before is still first now. */
-    virtual s32 InitResources() = 0;        /* slot  0 */
-    virtual s32 CleanupResources() = 0;     /* slot  3 */
-    virtual s32 Behavior() = 0;             /* slot  6 */
+    virtual s32 InitResources() = 0;    /* slot  0 */
+    virtual s32 CleanupResources() = 0; /* slot  3 */
+    virtual s32 Behavior() = 0;         /* slot  6 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjMaruta_c_size_must_be_0x344[sizeof(daObjMaruta_c) == 0x344 ? 1 : -1];
-#endif
 
 #endif /* __cplusplus */
 

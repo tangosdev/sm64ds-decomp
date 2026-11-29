@@ -1,16 +1,16 @@
 _ZN14daObjWcObj01_cD1Ev kind:function(arm,size=0x50) addr:0x021111a0
 _ZN14daObjWcObj01_cD0Ev kind:function(arm,size=0x64) addr:0x021111f0
 _ZN14daObjWcObj01_c13InitResourcesEv kind:function(arm,size=0xec) addr:0x02111254
-daObjWcObj01_c_classInit kind:function(arm,size=0x3c) addr:0x02111340
+_Z24daObjWcObj01_c_classInitv kind:function(arm,size=0x3c) addr:0x02111340
 _ZN15daObjWc_Obj02_cD1Ev kind:function(arm,size=0x44) addr:0x0211137c
 _ZN15daObjWc_Obj02_cD0Ev kind:function(arm,size=0x58) addr:0x021113c0
 _ZN15daObjWc_Obj02_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02111418
 _ZN15daObjWc_Obj02_c6RenderEv kind:function(arm,size=0x28) addr:0x0211145c
 _ZN15daObjWc_Obj02_c8BehaviorEv kind:function(arm,size=0x174) addr:0x02111484
 _ZN15daObjWc_Obj02_c13InitResourcesEv kind:function(arm,size=0xcc) addr:0x021115f8
-func_ov029_021116c4 kind:function(arm,size=0x20) addr:0x021116c4
-func_ov029_021116e4 kind:function(arm,size=0x14) addr:0x021116e4
-daObjWc_Obj02_c_classInit kind:function(arm,size=0x30) addr:0x021116f8
+_ZN15daObjWc_Obj02_c9OnStoodOnEP8dActor_c kind:function(arm,size=0x20) addr:0x021116c4
+_ZN15daObjWc_Obj02_c15StoodOnCallbackEPvPS_P8dActor_c kind:function(arm,size=0x14) addr:0x021116e4
+_Z25daObjWc_Obj02_c_classInitv kind:function(arm,size=0x30) addr:0x021116f8
 _ZN15daObjWc_Obj03_cD1Ev kind:function(arm,size=0x38) addr:0x02111728
 _ZN15daObjWc_Obj03_cD0Ev kind:function(arm,size=0x4c) addr:0x02111760
 _ZN15daObjWc_Obj03_c19CheckClsnWithPlayerEv kind:function(arm,size=0xa4) addr:0x021117ac
@@ -20,43 +20,43 @@ _ZN15daObjWc_Obj03_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x021
 _ZN15daObjWc_Obj03_c6RenderEv kind:function(arm,size=0x28) addr:0x0211192c
 _ZN15daObjWc_Obj03_c8BehaviorEv kind:function(arm,size=0xb0) addr:0x02111954
 _ZN15daObjWc_Obj03_c13InitResourcesEv kind:function(arm,size=0x80) addr:0x02111a04
-daObjWc_Obj03_c_classInit kind:function(arm,size=0x40) addr:0x02111a84
+_Z25daObjWc_Obj03_c_classInitv kind:function(arm,size=0x40) addr:0x02111a84
 _ZN15daObjWc_Obj05_cD1Ev kind:function(arm,size=0x44) addr:0x02111ac4
 _ZN15daObjWc_Obj05_cD0Ev kind:function(arm,size=0x58) addr:0x02111b08
 _ZN15daObjWc_Obj05_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02111b60
 _ZN15daObjWc_Obj05_c6RenderEv kind:function(arm,size=0x28) addr:0x02111ba4
 _ZN15daObjWc_Obj05_c8BehaviorEv kind:function(arm,size=0x1a0) addr:0x02111bcc
 _ZN15daObjWc_Obj05_c13InitResourcesEv kind:function(arm,size=0xd4) addr:0x02111d6c
-func_ov029_02111e40 kind:function(arm,size=0x20) addr:0x02111e40
-func_ov029_02111e60 kind:function(arm,size=0x14) addr:0x02111e60
-daObjWc_Obj05_c_classInit kind:function(arm,size=0x30) addr:0x02111e74
+_ZN15daObjWc_Obj05_c9OnStoodOnEP8dActor_c kind:function(arm,size=0x20) addr:0x02111e40
+_ZN15daObjWc_Obj05_c15StoodOnCallbackEPvPS_P8dActor_c kind:function(arm,size=0x14) addr:0x02111e60
+_Z25daObjWc_Obj05_c_classInitv kind:function(arm,size=0x30) addr:0x02111e74
 _ZN14daObjWcObj06_cD1Ev kind:function(arm,size=0x50) addr:0x02111ea4
 _ZN14daObjWcObj06_cD0Ev kind:function(arm,size=0x64) addr:0x02111ef4
 _ZN14daObjWcObj06_c13InitResourcesEv kind:function(arm,size=0xec) addr:0x02111f58
-daObjWcObj06_c_classInit kind:function(arm,size=0x3c) addr:0x02112044
+_Z24daObjWcObj06_c_classInitv kind:function(arm,size=0x3c) addr:0x02112044
 _ZN15daObjWc_Obj07_cD1Ev kind:function(arm,size=0x50) addr:0x02112080
 _ZN15daObjWc_Obj07_cD0Ev kind:function(arm,size=0x64) addr:0x021120d0
 _ZN15daObjWc_Obj07_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02112134
 _ZN15daObjWc_Obj07_c13InitResourcesEv kind:function(arm,size=0x20) addr:0x02112148
-daObjWc_Obj07_c_classInit kind:function(arm,size=0x3c) addr:0x02112168
+_Z25daObjWc_Obj07_c_classInitv kind:function(arm,size=0x3c) addr:0x02112168
 _ZN14daObjWc_Mizu_cD1Ev kind:function(arm,size=0x4c) addr:0x021121a4
 _ZN14daObjWc_Mizu_cD0Ev kind:function(arm,size=0x60) addr:0x021121f0
-func_ov029_02112250 kind:function(arm,size=0x64) addr:0x02112250
-func_ov029_021122b4 kind:function(arm,size=0x28) addr:0x021122b4
+_ZN14daObjWc_Mizu_c19UpdateClsnTransformEv kind:function(arm,size=0x64) addr:0x02112250
+_ZN14daObjWc_Mizu_c20UpdateModelTransformEv kind:function(arm,size=0x28) addr:0x021122b4
 _ZN14daObjWc_Mizu_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x021122dc
 _ZN14daObjWc_Mizu_c6RenderEv kind:function(arm,size=0x34) addr:0x02112320
 _ZN14daObjWc_Mizu_c8BehaviorEv kind:function(arm,size=0x17c) addr:0x02112354
 _ZN14daObjWc_Mizu_c13InitResourcesEv kind:function(arm,size=0x128) addr:0x021124d0
-daObjWc_Mizu_c_classInit kind:function(arm,size=0x38) addr:0x021125f8
+_Z24daObjWc_Mizu_c_classInitv kind:function(arm,size=0x38) addr:0x021125f8
 _ZN15daObjWc_Obj04_cD1Ev kind:function(arm,size=0x4c) addr:0x02112630
 _ZN15daObjWc_Obj04_cD0Ev kind:function(arm,size=0x60) addr:0x0211267c
-func_ov029_021126dc kind:function(arm,size=0x34) addr:0x021126dc
-func_ov029_02112710 kind:function(arm,size=0x40) addr:0x02112710
+_ZN15daObjWc_Obj04_c16UpdateClsnMatrixEv kind:function(arm,size=0x34) addr:0x021126dc
+_ZN15daObjWc_Obj04_c17UpdateModelMatrixEv kind:function(arm,size=0x40) addr:0x02112710
 _ZN15daObjWc_Obj04_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02112750
 _ZN15daObjWc_Obj04_c6RenderEv kind:function(arm,size=0x38) addr:0x02112794
 _ZN15daObjWc_Obj04_c8BehaviorEv kind:function(arm,size=0xe4) addr:0x021127cc
 _ZN15daObjWc_Obj04_c13InitResourcesEv kind:function(arm,size=0xb4) addr:0x021128b0
-daObjWc_Obj04_c_classInit kind:function(arm,size=0x38) addr:0x02112964
+_Z25daObjWc_Obj04_c_classInitv kind:function(arm,size=0x38) addr:0x02112964
 data_ov029_0211299c kind:data(any) addr:0x0211299c
 data_ov029_021129a0 kind:data(any) addr:0x021129a0
 data_ov029_021129a4 kind:data(any) addr:0x021129a4
@@ -175,14 +175,12 @@ _ZTS14daObjWcObj01_c kind:data(any) addr:0x02113bf4
 g_profile_WC_OBJ01 kind:data(any) addr:0x02113c08 ambiguous
 data_ov029_02113c14 kind:data(any) addr:0x02113c14 ambiguous
 data_ov029_02113c20 kind:data(any) addr:0x02113c20 ambiguous
-data_ov029_02113c28 kind:data(any) addr:0x02113c28 ambiguous
 _ZTV14daObjWcObj01_c kind:data(any) addr:0x02113c2c
 data_ov029_02113c48 kind:data(any) addr:0x02113c48 ambiguous
 _ZTI15daObjWc_Obj02_c kind:data(any) addr:0x02113cac
 _ZTS15daObjWc_Obj02_c kind:data(any) addr:0x02113cb8
 g_profile_WC_OBJ02 kind:data(any) addr:0x02113ccc ambiguous
 data_ov029_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
-data_ov029_02113cec kind:data(any) addr:0x02113cec ambiguous
 _ZTV15daObjWc_Obj02_c kind:data(any) addr:0x02113cf0
 data_ov029_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
 data_ov029_02113d30 kind:data(any) addr:0x02113d30 ambiguous
@@ -198,7 +196,6 @@ _ZTS15daObjWc_Obj05_c kind:data(any) addr:0x02113e3c
 g_profile_WC_OBJ05 kind:data(any) addr:0x02113e50 ambiguous
 data_ov029_02113e6c kind:data(any) addr:0x02113e6c ambiguous
 _ZTV15daObjWc_Obj05_c kind:data(any) addr:0x02113e74
-data_ov029_02113e88 kind:data(any) addr:0x02113e88 ambiguous
 _ZTI14daObjWcObj06_c kind:data(any) addr:0x02113ef4
 data_ov029_02113f00 kind:data(any) addr:0x02113f00
 _ZTS14daObjWcObj06_c kind:data(any) addr:0x02113f0c
@@ -225,8 +222,8 @@ _ZTS15daObjWc_Obj04_c kind:data(any) addr:0x02114168
 g_profile_WC_OBJ04 kind:data(any) addr:0x0211417c ambiguous
 _ZTV15daObjWc_Obj04_c kind:data(any) addr:0x021141a0
 data_ov029_021141cc kind:data(any) addr:0x021141cc ambiguous
-data_ov029_02114220 kind:bss addr:0x02114220
-data_ov029_02114228 kind:bss addr:0x02114228
+gWcObj01ModelFile kind:bss addr:0x02114220
+gWcObj01CollisionFile kind:bss addr:0x02114228
 @80 kind:bss addr:0x02114230
 @81 kind:bss addr:0x0211423c
 data_ov029_02114248 kind:bss addr:0x02114248
@@ -235,16 +232,16 @@ data_ov029_02114250 kind:bss addr:0x02114250
 @138 kind:bss addr:0x02114264
 data_ov029_02114270 kind:bss addr:0x02114270
 @483 kind:bss addr:0x02114278
-data_ov029_02114284 kind:bss addr:0x02114284
-data_ov029_0211428c kind:bss addr:0x0211428c
+gWcObj05CollisionFile kind:bss addr:0x02114284
+gWcObj05ModelFile kind:bss addr:0x0211428c
 @441 kind:bss addr:0x02114294
 @440 kind:bss addr:0x021142a0
-data_ov029_021142ac kind:bss addr:0x021142ac
-data_ov029_021142b4 kind:bss addr:0x021142b4
+gWcObj06ModelFile kind:bss addr:0x021142ac
+gWcObj06CollisionFile kind:bss addr:0x021142b4
 @82 kind:bss addr:0x021142bc
 @83 kind:bss addr:0x021142c8
-data_ov029_021142d4 kind:bss addr:0x021142d4
-data_ov029_021142dc kind:bss addr:0x021142dc
+gWcObj07CollisionFile kind:bss addr:0x021142d4
+gWcObj07ModelFile kind:bss addr:0x021142dc
 @85 kind:bss addr:0x021142e4
 @84 kind:bss addr:0x021142f0
 daObjWc_Obj07_c_ModelFile kind:bss addr:0x021142fc

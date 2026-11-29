@@ -7,8 +7,8 @@
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "Contiguous linker run arm9:0x020458e0..0x020468a0.",
-    "TOP EDGE: func_020458a8 ends at 0x020458e0. BOTTOM EDGE: TextureSequence::UpdateFileOffsets begins at 0x020468a0 and is the next file, not this one.",
-    "Separate from src/engine/model/Model.cpp (0x02016b78..0x02016df8): the two runs are not contiguous. The file name is the tree class Model plus the numeric suffix already used for a second translation unit."
+    "TOP EDGE: func_020458a8 ends at 0x020458e0. BOTTOM EDGE: dExtAnmTexPat_c::UpdateFileOffsets begins at 0x020468a0 and is the next file, not this one.",
+    "Separate from src/engine/model/d_ext_model.cpp (0x0201577c..0x020171c8): the two runs are not contiguous. The file name is the tree class dExtSimpleModel_c plus the numeric suffix already used for a second translation unit."
   ],
   "sections": [
     {
@@ -19,45 +19,45 @@
   ],
   "functions": [
     {
-      "symbol": "_ZN5Model13LoadTexAndPalER8BMD_File",
+      "symbol": "_ZN17dExtSimpleModel_c13LoadTexAndPalER8BMD_File",
       "address": "0x020458e0",
       "size": "0x00000170",
-      "legacy_source": "src/_ZN5Model13LoadTexAndPalER8BMD_File.cpp",
+      "legacy_source": "src/_ZN17dExtSimpleModel_c13LoadTexAndPalER8BMD_File.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_02045a50",
+      "symbol": "_Z13func_02045a50PKvj",
       "address": "0x02045a50",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0204/func_02045a50.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_02045ad8",
+      "symbol": "_Z13func_02045ad8PKvj",
       "address": "0x02045ad8",
       "size": "0x00000080",
       "legacy_source": "src/unnamed/arm9/0204/func_02045ad8.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN5Model27LoadCompressedTextureToVramEPcjS0_",
+      "symbol": "_ZN17dExtSimpleModel_c27LoadCompressedTextureToVramEPcjS0_",
       "address": "0x02045b58",
       "size": "0x000000b8",
-      "legacy_source": "src/_ZN5Model27LoadCompressedTextureToVramEPcjS0_.cpp",
+      "legacy_source": "src/_ZN17dExtSimpleModel_c27LoadCompressedTextureToVramEPcjS0_.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN5Model17LoadTextureToVramEPcj",
+      "symbol": "_ZN17dExtSimpleModel_c17LoadTextureToVramEPcj",
       "address": "0x02045c10",
       "size": "0x00000050",
-      "legacy_source": "src/_ZN5Model17LoadTextureToVramEPcj.cpp",
+      "legacy_source": "src/_ZN17dExtSimpleModel_c17LoadTextureToVramEPcj.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN5Model13GetVramOffsetEj",
+      "symbol": "_ZN17dExtSimpleModel_c13GetVramOffsetEj",
       "address": "0x02045c60",
       "size": "0x00000080",
-      "legacy_source": "src/_ZN5Model13GetVramOffsetEj.cpp",
+      "legacy_source": "src/_ZN17dExtSimpleModel_c13GetVramOffsetEj.cpp",
       "ordinal": 5
     },
     {
@@ -75,7 +75,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "func_02045d00",
+      "symbol": "_Z13func_02045d00v",
       "address": "0x02045d00",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d00.c",
@@ -96,7 +96,7 @@
       "ordinal": 10
     },
     {
-      "symbol": "func_02045d9c",
+      "symbol": "_Z13func_02045d9cv",
       "address": "0x02045d9c",
       "size": "0x00000090",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d9c.c",
@@ -110,112 +110,112 @@
       "ordinal": 12
     },
     {
-      "symbol": "func_02045e44",
+      "symbol": "_ZN15ModelComponents13func_02045e44Eji",
       "address": "0x02045e44",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0204/func_02045e44.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_02045e70",
+      "symbol": "_ZN15ModelComponents11SetEmissionEj",
       "address": "0x02045e70",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0204/func_02045e70.c",
       "ordinal": 14
     },
     {
-      "symbol": "func_02045ec4",
+      "symbol": "_ZN15ModelComponents19SetMaterialEmissionEji",
       "address": "0x02045ec4",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0204/func_02045ec4.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_02045ef8",
+      "symbol": "_ZN15ModelComponents10SetAmbientEj",
       "address": "0x02045ef8",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0204/func_02045ef8.c",
       "ordinal": 16
     },
     {
-      "symbol": "func_02045f4c",
+      "symbol": "_ZN15ModelComponents18SetMaterialAmbientEji",
       "address": "0x02045f4c",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0204/func_02045f4c.c",
       "ordinal": 17
     },
     {
-      "symbol": "func_02045f80",
+      "symbol": "_ZN15ModelComponents10SetDiffuseEj",
       "address": "0x02045f80",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0204/func_02045f80.c",
       "ordinal": 18
     },
     {
-      "symbol": "func_02045fd4",
+      "symbol": "_ZN15ModelComponents18SetMaterialDiffuseEji",
       "address": "0x02045fd4",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0204/func_02045fd4.c",
       "ordinal": 19
     },
     {
-      "symbol": "func_02046008",
+      "symbol": "_ZN15ModelComponents12SetPolygonIDEi",
       "address": "0x02046008",
       "size": "0x00000054",
       "legacy_source": "src/func_02046008.c",
       "ordinal": 20
     },
     {
-      "symbol": "func_0204605c",
+      "symbol": "_ZN15ModelComponents20SetMaterialPolygonIDEii",
       "address": "0x0204605c",
       "size": "0x0000002c",
       "legacy_source": "src/func_0204605c.c",
       "ordinal": 21
     },
     {
-      "symbol": "func_02046088",
+      "symbol": "_ZN15ModelComponents13SetShadowDrawEii",
       "address": "0x02046088",
       "size": "0x00000098",
       "legacy_source": "src/unnamed/arm9/0204/func_02046088.c",
       "ordinal": 22
     },
     {
-      "symbol": "func_02046120",
+      "symbol": "_ZN15ModelComponents13SetShadowMaskEi",
       "address": "0x02046120",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0204/func_02046120.c",
       "ordinal": 23
     },
     {
-      "symbol": "func_020461b4",
+      "symbol": "_ZN15ModelComponents8SetAlphaEj",
       "address": "0x020461b4",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0204/func_020461b4.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_02046208",
+      "symbol": "_ZN15ModelComponents13func_02046208Eji",
       "address": "0x02046208",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0204/func_02046208.c",
       "ordinal": 25
     },
     {
-      "symbol": "func_02046234",
+      "symbol": "_ZN15ModelComponents14SetPolygonModeEi",
       "address": "0x02046234",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0204/func_02046234.c",
       "ordinal": 26
     },
     {
-      "symbol": "func_02046288",
+      "symbol": "_ZN15ModelComponents22SetMaterialPolygonModeEii",
       "address": "0x02046288",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0204/func_02046288.c",
       "ordinal": 27
     },
     {
-      "symbol": "func_020462b4",
+      "symbol": "_Z13func_020462b4Pii",
       "address": "0x020462b4",
       "size": "0x00000008",
       "legacy_source": "src/unnamed/arm9/0204/func_020462b4.c",
@@ -229,7 +229,7 @@
       "ordinal": 29
     },
     {
-      "symbol": "func_020462d0",
+      "symbol": "_ZN12RuntimeModel13func_020462d0EP4DescP5ElemA",
       "address": "0x020462d0",
       "size": "0x00000294",
       "legacy_source": "src/func_020462d0.c",
@@ -250,10 +250,10 @@
       "ordinal": 32
     },
     {
-      "symbol": "_ZN5Model17UpdateFileOffsetsER8BMD_File",
+      "symbol": "_ZN17dExtSimpleModel_c17UpdateFileOffsetsER8BMD_File",
       "address": "0x020465fc",
       "size": "0x000002a4",
-      "legacy_source": "src/_ZN5Model17UpdateFileOffsetsER8BMD_File.cpp",
+      "legacy_source": "src/_ZN17dExtSimpleModel_c17UpdateFileOffsetsER8BMD_File.cpp",
       "ordinal": 33
     }
   ],
@@ -262,7 +262,7 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the main module is unsegmentable, so there is no create candidate id.",
-    "The name Model4 is the tree class Model plus the numeric suffix, per Juan 2026-10-11. It is a second Model translation unit, not a new class.",
+    "The name Model4 is the tree class dExtSimpleModel_c plus the numeric suffix, per Juan 2026-10-11. It is a second dExtSimpleModel_c translation unit, not a new class.",
     "Default deferred codegen emits .text in reverse source order. The file is written highest address first so the object comes out ROM-ascending.",
     "func_02045a50 and func_02045ad8 stay extern \"C\" under their address names. Both probe C++OK."
   ],
@@ -330,28 +330,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,

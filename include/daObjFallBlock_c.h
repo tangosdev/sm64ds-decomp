@@ -50,10 +50,10 @@
  *          at 0x60 against it and calls slot 31 when it drops under.
  *   0x330  mLinkedStarID, unique ID of a linked POWER_STAR (actor 0xb2). On
  *          actorID 0x53 (FALL_BLOCK_LLL) with mSuppressed set, Behavior calls
- *          daObjFallBlock_c_FindLinkedStar to fill it (when 0) or daObjFallBlock_c_PollLinkedStar to
+ *          FindLinkedStar to fill it (when 0) or PollLinkedStar to
  *          poll it (when set).
- *   0x334  mShakeX, the shake step added to mAngleX each frame in case 2.
- *   0x336  mTiltVelZ, added to mAngleZ (0x90) each frame in case 2, not mAngleY.
+ *   0x334  mShakeX, the shake step added to mAngle.x each frame in case 2.
+ *   0x336  mTiltVelZ, added to mAngle.z (0x90) each frame in case 2, not mAngle.y.
  *   0x338  mBobPhase, sine phase walked through the sine table in case 1 to bob Y.
  *   0x33a  the per-state frame counter, walked down by DecIfAbove0_Short.
  *   0x33c  the state, 0..3 -- the switch this whole function is built on.
@@ -61,7 +61,7 @@
  *   0x33f  the respawn delay. While it runs the collider is disabled and Behavior
  *          returns early.
  *   0x340  this block's "ready" flag, and the one the group walk tests.
- *   0x341  grouping latch. daObjFallBlock_c_LinkGroup returns early once this is set.
+ *   0x341  grouping latch. LinkGroup returns early once this is set.
  *   0x342  suppresses Render as well as Behavior, for actor id 0x53.
  *   0x344  mPrevInGroup, pointer to a same-id neighbour behind this block
  *          (angle diff >= 0x4000). Zero means this block is the head of the
@@ -76,29 +76,34 @@
  * in the ROM names them.
  */
 
-#ifdef __cplusplus
-
 #include "dBgActor_c.h"
+
+struct dBgW;
+/* {model, collision, CLPS}: each leaf's own file handles. */
+struct ResourceDescriptor;
 
 struct daObjFallBlock_c : dBgActor_c {
     /* Field NAMES are placeholders. Offsets, widths and types are observed. */
-    Vector3 mRestPos;                   /* 0x320 */
-    s32  mKillY;                        /* 0x32c */
-    s32  mLinkedStarID;                 /* 0x330 -- POWER_STAR uniqueID */
-    s16  mShakeX;                       /* 0x334 */
-    s16  mTiltVelZ;                     /* 0x336 */
-    s16  mBobPhase;                     /* 0x338 */
-    u16  mStateTimer;                   /* 0x33a */
-    u8   mState;                        /* 0x33c */
-    u8   pad_33d[0x1];
-    u8   mShakeRequested;               /* 0x33e */
-    u8   mRespawnDelay;                 /* 0x33f */
-    u8   mReady;                        /* 0x340 */
-    u8   unk_341;                       /* 0x341 -- grouping latch, written by daObjFallBlock_c_LinkGroup */
-    u8   mSuppressed;                   /* 0x342 */
-    u8   pad_343[0x1];
-    daObjFallBlock_c *mPrevInGroup;     /* 0x344 */
-    daObjFallBlock_c *mNextInGroup;     /* 0x348 */
+    Vector3 mRestPos;  /* 0x320 */
+    s32 mKillY;        /* 0x32c */
+    s32 mLinkedStarID; /* 0x330 -- POWER_STAR uniqueID */
+    s16 mShakeX;       /* 0x334 */
+    s16 mTiltVelZ;     /* 0x336 */
+    s16 mBobPhase;     /* 0x338 */
+    u16 mStateTimer;   /* 0x33a */
+    u8 mState;         /* 0x33c */
+    u8 pad_33d[0x1];
+    u8 mShakeRequested; /* 0x33e */
+    u8 mRespawnDelay;   /* 0x33f */
+    u8 mReady;          /* 0x340 */
+    /* LinkGroup returns at once while this is set and sets
+       it after linking mPrevInGroup/mNextInGroup, so the group is linked
+       once. Was unk_341. */
+    u8 mGroupLinked; /* 0x341 */
+    u8 mSuppressed;  /* 0x342 */
+    u8 pad_343[0x1];
+    daObjFallBlock_c *mPrevInGroup; /* 0x344 */
+    daObjFallBlock_c *mNextInGroup; /* 0x348 */
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
@@ -122,7 +127,7 @@ struct daObjFallBlock_c : dBgActor_c {
        IT COSTS TWO OF THE TWELVE, AND THAT IS THE RIGHT TRADE. An in-class inline
        destructor makes mwccarm emit D1 before D0, and the ROM lays them down the
        other way round (D0 0x02139f70, D1 0x02139fc8). So the merged TU in
-       src/actors/daObjFallBlock_c.cpp reproduces all twelve bodies byte-for-byte
+       src/game/actors/d_a_obj_fall_block.cpp reproduces all twelve bodies byte-for-byte
        but can only put ten of them in the licensed .text in ROM order; the pair
        stays in its own two shards and is licensed deadstrip-duplicate -- see that
        file and config/tu_manifest.d/ov098/daObjFallBlock_c.json. Do not "fix"
@@ -135,19 +140,17 @@ struct daObjFallBlock_c : dBgActor_c {
        unaffected.
 
        It is also this class's KEY FUNCTION, the destructor above being inline,
-       so src/_ZN16daObjFallBlock_c4KillEv.cpp emits _ZTV16daObjFallBlock_c,
-       _ZTI16daObjFallBlock_c and the destructor variants alongside the one
-       function it is bound to. objisolate.py reduces the object back to that
-       one 0xc0 .text before eligible.py and rombuild.py judge it -- checked,
-       not assumed: build_pin.verify returns True either way. */
-    virtual void Kill();                /* slot 31 */
+       so the TU that defines it (src/game/actors/d_a_obj_fall_block.cpp) is
+       the one that emits _ZTV16daObjFallBlock_c, _ZTI16daObjFallBlock_c and
+       the destructor variants. */
+    virtual void Kill(); /* slot 31 */
 
     /* Slot 6, this class's own override -- the whole fall-block state
        machine. Not marked `virtual` here: fBase_c already declares it
        virtual, and the override keyword isn't required to re-add it. */
-    s32 Behavior();                     /* slot  6 */
-    s32 Render();                       /* slot  9 */
-    virtual void OnHitByMegaChar(Player &player); /* slot 27 */
+    s32 Behavior();                               /* slot  6 */
+    s32 Render();                                 /* slot  9 */
+    virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --
        there is no __cxa_pure_virtual in this image for it to point at -- so a zero
@@ -161,43 +164,23 @@ struct daObjFallBlock_c : dBgActor_c {
        pure-specifier is only valid on a declaration carrying the keyword, and a
        pure virtual has no body to emit, so it can never become the key function:
        whichever virtual was first and non-inline before is still first now. */
-    virtual s32 InitResources() = 0;        /* slot  0 */
-    virtual s32 CleanupResources() = 0;     /* slot  3 */
+    virtual s32 InitResources() = 0;    /* slot  0 */
+    virtual s32 CleanupResources() = 0; /* slot  3 */
+
+    /* The shared bodies the four leaves' InitResources and
+       CleanupResources call with their own descriptor. */
+    s32 InitResourcesFrom(ResourceDescriptor *);
+    s32 CleanupResourcesFrom(ResourceDescriptor *);
+
+    void LinkGroup();
+    void PollLinkedStar();
+    void FindLinkedStar();
+    void ResetMotion();
+    void ApplyModelXyz();
+    void RequestShake(dActor_c *);
+    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjFallBlock_c_size_must_be_0x34c[sizeof(daObjFallBlock_c) == 0x34c ? 1 : -1];
-#endif
-
-#else
-
-/* The same object for a C translation unit, which has no base sub-object to
-   inherit dBgActor_c's fields from and so spells the layout flat. Same arrangement
-   as include/dBgActor_c.h. */
-struct daObjFallBlock_c {
-    u8  pad_000[0x320];
-    s32 mRestPosX;          /* 0x320 */
-    s32 mRestPosY;          /* 0x324 */
-    s32 mRestPosZ;          /* 0x328 */
-    s32 mKillY;             /* 0x32c */
-    s32 mLinkedStarID;      /* 0x330 -- POWER_STAR uniqueID */
-    s16 mShakeX;            /* 0x334 */
-    s16 mTiltVelZ;          /* 0x336 */
-    s16 mBobPhase;          /* 0x338 */
-    u16 mStateTimer;        /* 0x33a */
-    u8  mState;             /* 0x33c */
-    u8  pad_33d[0x1];
-    u8  mShakeRequested;    /* 0x33e */
-    u8  mRespawnDelay;      /* 0x33f */
-    u8  mReady;             /* 0x340 */
-    u8  unk_341;            /* 0x341 */
-    u8  mSuppressed;        /* 0x342 */
-    u8  pad_343[0x1];
-    struct daObjFallBlock_c *mPrevInGroup;      /* 0x344 */
-    struct daObjFallBlock_c *mNextInGroup;      /* 0x348 */
-};
-
-#endif /* __cplusplus */
 
 #endif /* DAOBJFALLBLOCK_C_H */

@@ -1,8 +1,8 @@
 {
   "id": "ov095/daUdlift_c",
   "module": "ov095",
-  "source": "src/actors/daUdlift_c.cpp",
-  "promoted_source": "src/actors/daUdlift_c.cpp",
+  "source": "src/game/actors/d_a_udlift.cpp",
+  "promoted_source": "src/game/actors/d_a_udlift.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -31,9 +31,19 @@
       "end": "0x021373bc"
     },
     {
+      "name": ".data",
+      "start": "0x0213757c",
+      "end": "0x021375a4"
+    },
+    {
       "name": ".bss",
       "start": "0x02137898",
       "end": "0x02137940"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x02136f68",
+      "end": "0x02136f80"
     }
   ],
   "functions": [
@@ -115,80 +125,132 @@
       "ordinal": 10
     },
     {
-      "symbol": "func_ov095_02136764",
+      "symbol": "_ZN10daUdlift_c10LatchRiderEP7daPly_c",
       "address": "0x02136764",
       "size": "0x00000024",
       "legacy_source": "src/func_ov095_02136764.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "func_ov095_02136788",
+      "symbol": "_ZN10daUdlift_c15OnMeshClsnTouchEPvPS_P7daPly_c",
       "address": "0x02136788",
       "size": "0x00000014",
       "legacy_source": "src/func_ov095_02136788.c",
       "ordinal": 12
     },
     {
-      "symbol": "daUdlift_c_classInit_RC_RIFT02",
+      "symbol": "_Z30daUdlift_c_classInit_RC_RIFT02v",
       "address": "0x0213679c",
       "size": "0x00000030",
       "legacy_source": "src/d_a_udlift_rc_rift02.c",
       "ordinal": 13
     },
     {
-      "symbol": "daUdlift_c_classInit_UDLIFT",
+      "symbol": "_Z27daUdlift_c_classInit_UDLIFTv",
       "address": "0x021367cc",
       "size": "0x00000030",
       "legacy_source": "src/d_a_udlift_udlift.c",
       "ordinal": 14
     },
     {
-      "symbol": "daUdlift_c_classInit_UDLIFT_TERESA",
+      "symbol": "_Z34daUdlift_c_classInit_UDLIFT_TERESAv",
       "address": "0x021367fc",
       "size": "0x00000030",
       "legacy_source": "src/d_a_udlift_udlift_teresa.c",
       "ordinal": 15
     }
   ],
-  "data": [],
+  "rodata": [
+    {
+      "symbol": "data_ov095_02136f68",
+      "address": "0x02136f68",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "per-variant model handles"
+    },
+    {
+      "symbol": "data_ov095_02136f74",
+      "address": "0x02136f74",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "per-variant collision handles"
+    }
+  ],
+  "data": [
+    {
+      "symbol": "data_ov095_0213757c",
+      "address": "0x0213757c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "state descriptor, StateMoveUp"
+    },
+    {
+      "symbol": "data_ov095_02137584",
+      "address": "0x02137584",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "state descriptor, StateMoveDown"
+    },
+    {
+      "symbol": "data_ov095_0213758c",
+      "address": "0x0213758c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "state descriptor, StateStop"
+    },
+    {
+      "symbol": "data_ov095_02137594",
+      "address": "0x02137594",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "state descriptor, StateWait"
+    },
+    {
+      "symbol": "data_ov095_0213759c",
+      "address": "0x0213759c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "state descriptor, StateStopAtBottom"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov095_02137898",
+      "symbol": "gThLiftModelFile",
       "address": "0x02137898",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x6bf"
     },
     {
-      "symbol": "data_ov095_021378a0",
+      "symbol": "gRcRift02CollisionFile",
       "address": "0x021378a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x6ac"
     },
     {
-      "symbol": "data_ov095_021378a8",
+      "symbol": "gCvUdLiftModelFile",
       "address": "0x021378a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x5db"
     },
     {
-      "symbol": "data_ov095_021378b0",
+      "symbol": "gThLiftCollisionFile",
       "address": "0x021378b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x6c0"
     },
     {
-      "symbol": "data_ov095_021378b8",
+      "symbol": "gCvUdLiftCollisionFile",
       "address": "0x021378b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x5dc"
     },
     {
-      "symbol": "data_ov095_021378c0",
+      "symbol": "gRcRift02ModelFile",
       "address": "0x021378c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -250,9 +312,10 @@
     "The five state bodies are non-virtual daUdlift_c members (StateWait, StateMoveUp, StateMoveDown, StateStop, StateStopAtBottom), formerly the C-linkage helpers func_ov095_02136368, func_ov095_02136298, func_ov095_02136178, func_ov095_02136090 and func_ov095_02136104; the member form emits the same bytes and relocations.",
     "MEASURED: InitResources, StateWait and StateMoveDown test actorID as `(int)(actorID == N) != 0`; spelled as a plain `actorID == N` each one DIFFs (10/11). InitResources' former goto chain and new_var temporary are gone with no byte change.",
     "dBgW_KcMbg::SetFile, dBgActor_c::IsClsnInRange and dActor_c::Earthquake stay mangled: each takes Fix12<int> by value (wall 6az). MEASURED for SetFile: mMeshCollider.SetFile(file, mClsnMat, scale, mAngleY, *clps) with a Fix12<int> local DIFFs InitResources (10/11, size changes). IsClsnInRange and Earthquake have no member declaration in include/dBgActor_c.h or include/dActor_c.h to call.",
-    "STYLE ORACLE: src/actors/daObjFlamethrower_c.cpp (same overlay) and the ov016 daObjKi_Hasira_c promotion -- dBgActor_c leaves with the same inline-empty-destructor shape and the same deadstrip-data RTTI licensing.",
-    "Static initializer folded: the UdliftModelFile handles (files 0x6bf/0x5db/0x6ab), the three UdliftCollisionFilePtr handles (files 0x6c0/0x5dc/0x6ac), their destructor-registration nodes and the five state-record copies make mwcc emit __sinit_daUdlift_c.cpp itself (0x188, raw-byte-identical to retail __sinit_ov095_0213722c with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. @744-@749 clashed with the fleet and pool and are renamed (@744->@100, @745->@101, @746->@102, @747->@103, @748->@104, @749->@105). This fold does NOT license the .data PMF descriptors or any other .data.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
+    "STYLE ORACLE: src/game/actors/d_a_obj_flamethrower.cpp (same overlay) and the ov016 daObjKi_Hasira_c promotion -- dBgActor_c leaves with the same inline-empty-destructor shape and the same deadstrip-data RTTI licensing.",
+    "Static initializer folded: the UdliftModelFile handles (files 0x6bf/0x5db/0x6ab), the three UdliftCollisionFilePtr handles (files 0x6c0/0x5dc/0x6ac), their destructor-registration nodes and the five state-record copies make mwcc emit __sinit_d_a_udlift.cpp itself (0x188, raw-byte-identical to retail __sinit_ov095_0213722c with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. @744-@749 clashed with the fleet and pool and are renamed (@744->@100, @745->@101, @746->@102, @747->@103, @748->@104, @749->@105). This fold does NOT license the .data PMF descriptors or any other .data.",
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
+    "Collision property member calls replace local helper declarations. Reconciled 6 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (44 sections, 139 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -369,10 +432,24 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0213757c",
+          "end": "0x021375a4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02137898",
           "end": "0x02137940",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x02136f68",
+          "end": "0x02136f80",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
@@ -497,28 +574,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -621,7 +678,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_daUdlift_c.cpp",
+      "symbol": "__sinit_d_a_udlift.cpp",
       "address": "0x0213722c",
       "size": "0x188",
       "binding": "STB_GLOBAL",
@@ -630,91 +687,79 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daUdlift_c.cpp",
+      "symbol": ".p__sinit_d_a_udlift.cpp",
       "address": "0x021373b8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other .ctor word belongs to the remaining shard"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN15UdliftModelFileC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN15UdliftModelFileD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN22UdliftCollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the collision wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN22UdliftCollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
-    }
-  ],
   "defined_symbol_renames": [
     {
-      "from": "@756",
+      "from": "@669",
       "to": "@100",
-      "evidence": "mwcc numbers this registration node @744 per TU and the fleet already defines a global @744, so the scratch link would multiply-define it"
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. mwcc numbers this registration node @744 per TU and the fleet already defines a global @744, so the scratch link would multiply-define it | re-keyed by __sinit relocation-site order after the actor cleanup member conversions shifted the TU's @NNN uniquifier Re-keyed from @730 to @661 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @671 to @669 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@757",
+      "from": "@670",
       "to": "@101",
-      "evidence": "mwcc numbers this registration node @745 per TU and the fleet already defines a global @745, so the scratch link would multiply-define it"
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. mwcc numbers this registration node @745 per TU and the fleet already defines a global @745, so the scratch link would multiply-define it | re-keyed by __sinit relocation-site order after the actor cleanup member conversions shifted the TU's @NNN uniquifier Re-keyed from @731 to @662 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @672 to @670 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@758",
+      "from": "@671",
       "to": "@102",
-      "evidence": "mwcc numbers this registration node @746 per TU and the fleet already defines a global @746, so the scratch link would multiply-define it"
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. mwcc numbers this registration node @746 per TU and the fleet already defines a global @746, so the scratch link would multiply-define it | re-keyed by __sinit relocation-site order after the actor cleanup member conversions shifted the TU's @NNN uniquifier Re-keyed from @732 to @663 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @673 to @671 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@759",
+      "from": "@672",
       "to": "@103",
-      "evidence": "mwcc numbers this registration node @747 per TU and the fleet already defines a global @747, so the scratch link would multiply-define it"
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. mwcc numbers this registration node @747 per TU and the fleet already defines a global @747, so the scratch link would multiply-define it | re-keyed by __sinit relocation-site order after the actor cleanup member conversions shifted the TU's @NNN uniquifier Re-keyed from @733 to @664 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @674 to @672 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@760",
+      "from": "@673",
       "to": "@104",
-      "evidence": "mwcc numbers this registration node @748 per TU and the fleet already defines a global @748, so the scratch link would multiply-define it"
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. mwcc numbers this registration node @748 per TU and the fleet already defines a global @748, so the scratch link would multiply-define it | re-keyed by __sinit relocation-site order after the actor cleanup member conversions shifted the TU's @NNN uniquifier Re-keyed from @734 to @665 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @675 to @673 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@761",
+      "from": "@674",
       "to": "@105",
-      "evidence": "mwcc numbers this registration node @749 per TU and the fleet already defines a global @749, so the scratch link would multiply-define it"
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. mwcc numbers this registration node @749 per TU and the fleet already defines a global @749, so the scratch link would multiply-define it | re-keyed by __sinit relocation-site order after the actor cleanup member conversions shifted the TU's @NNN uniquifier Re-keyed from @735 to @666 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @676 to @674 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@676",
+      "to": "data_ov095_02137594",
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateWait, 0}; retail word at 0x02137594 is 0x02136368 Re-keyed from @678 to @676 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@678",
+      "to": "data_ov095_0213757c",
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateMoveUp, 0}; retail word at 0x0213757c is 0x02136298 Re-keyed from @680 to @678 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@680",
+      "to": "data_ov095_02137584",
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateMoveDown, 0}; retail word at 0x02137584 is 0x02136178 Re-keyed from @682 to @680 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@682",
+      "to": "data_ov095_0213758c",
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateStop, 0}; retail word at 0x0213758c is 0x02136090 Re-keyed from @684 to @682 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@684",
+      "to": "data_ov095_0213759c",
+      "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateStopAtBottom, 0}; retail word at 0x0213759c is 0x02136104 Re-keyed from @686 to @684 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daUdlift_c.cpp",
+      "symbol": "__sinit_d_a_udlift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daUdlift_c.cpp",
+      "symbol": ".p__sinit_d_a_udlift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -754,15 +799,105 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x021378f8"
+    },
+    {
+      "symbol": "data_ov095_0213757c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF record is a configured relocation destination"
+    },
+    {
+      "symbol": "data_ov095_02137584",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF record is a configured relocation destination"
+    },
+    {
+      "symbol": "data_ov095_0213758c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF record is a configured relocation destination"
+    },
+    {
+      "symbol": "data_ov095_02137594",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF record is a configured relocation destination"
+    },
+    {
+      "symbol": "data_ov095_0213759c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local PMF record is a configured relocation destination"
     }
   ],
   "relocations": [
+    {
+      "section": ".rodata",
+      "source": "0x02136f68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gThLiftModelFile",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x02137898"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02136f6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gCvUdLiftModelFile",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x021378a8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02136f70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gRcRift02ModelFile",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x021378c0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02136f74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gThLiftCollisionFile",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x021378b0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02136f78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gCvUdLiftCollisionFile",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x021378b8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02136f7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gRcRift02CollisionFile",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x021378a0"
+    },
     {
       "section": ".ctor",
       "source": "0x021373b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daUdlift_c.cpp",
+      "symbol": "__sinit_d_a_udlift.cpp",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x0213722c"
@@ -772,7 +907,7 @@
       "source": "0x0213723c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -782,7 +917,7 @@
       "source": "0x0213724c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -792,7 +927,7 @@
       "source": "0x02137258",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -802,7 +937,7 @@
       "source": "0x02137268",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -812,7 +947,7 @@
       "source": "0x02137274",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -822,7 +957,7 @@
       "source": "0x02137284",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -832,7 +967,7 @@
       "source": "0x02137290",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -842,7 +977,7 @@
       "source": "0x021372a0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -852,7 +987,7 @@
       "source": "0x021372ac",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -862,7 +997,7 @@
       "source": "0x021372bc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -872,7 +1007,7 @@
       "source": "0x021372c8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -882,7 +1017,7 @@
       "source": "0x021372d8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -892,7 +1027,7 @@
       "source": "0x02137350",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137898",
+      "symbol": "gThLiftModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137898"
@@ -902,7 +1037,7 @@
       "source": "0x02137358",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -922,7 +1057,7 @@
       "source": "0x02137360",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021378a8",
+      "symbol": "gCvUdLiftModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021378a8"
@@ -942,7 +1077,7 @@
       "source": "0x0213736c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021378c0",
+      "symbol": "gRcRift02ModelFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021378c0"
@@ -962,7 +1097,7 @@
       "source": "0x02137378",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021378b0",
+      "symbol": "gThLiftCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021378b0"
@@ -972,7 +1107,7 @@
       "source": "0x0213737c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -992,7 +1127,7 @@
       "source": "0x02137384",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021378b8",
+      "symbol": "gCvUdLiftCollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021378b8"
@@ -1012,7 +1147,7 @@
       "source": "0x02137390",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_021378a0",
+      "symbol": "gRcRift02CollisionFile",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x021378a0"
@@ -1086,6 +1221,56 @@
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x0213759c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213757c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10daUdlift_c11StateMoveUpEv",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x02136298"
+    },
+    {
+      "section": ".data",
+      "source": "0x02137584",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10daUdlift_c13StateMoveDownEv",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x02136178"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213758c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10daUdlift_c9StateStopEv",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x02136090"
+    },
+    {
+      "section": ".data",
+      "source": "0x02137594",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10daUdlift_c9StateWaitEv",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x02136368"
+    },
+    {
+      "section": ".data",
+      "source": "0x0213759c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10daUdlift_c17StateStopAtBottomEv",
+      "addend": 0,
+      "target_module": "ov095",
+      "target_address": "0x02136104"
     }
   ]
 }

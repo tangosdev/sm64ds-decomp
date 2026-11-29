@@ -33,7 +33,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov002_020f0918",
+      "symbol": "_ZN13daObjNumber_c8SetOwnerEP8dActor_c",
       "address": "0x020f0918",
       "size": "0x00000024",
       "legacy_source": "src/func_ov002_020f0918.c",
@@ -68,7 +68,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "daObjNumber_c_classInit",
+      "symbol": "_Z23daObjNumber_c_classInitv",
       "address": "0x020f0d90",
       "size": "0x00000040",
       "legacy_source": "src/d_a_obj_number.c",
@@ -79,9 +79,9 @@
   "bss": [],
   "notes": [
     "Genuine class form: the real header's inline destructor and this TU's out-of-line InitResources key function make mwccarm own retail D1/D0 plus the complete daObjNumber_c RTTI/vtable group; no hand-mangled member definition remains.",
-    "Factory is return new daObjNumber_c(); fBase_c::operator new(unsigned long) forwards _ZN7fBase_cnwEj((unsigned)size). The implicit constructor emits dActor_c C2, the class vptr as &_ZTV13daObjNumber_c[2], Model C1 at +0xd4 and TextureSequence C1 at +0x124.",
+    "Factory is return new daObjNumber_c(); fBase_c::operator new(unsigned long) forwards _ZN7fBase_cnwEj((unsigned)size). The implicit constructor emits dActor_c C2, the class vptr as &_ZTV13daObjNumber_c[2], dExtSimpleModel_c C1 at +0xd4 and dExtAnmTexPat_c C1 at +0x124.",
     "daObjNumber_c_classInit is a reconstructed source-style name: SM64DS proves the class through RTTI, allocation size, vtable identity, and the OBJ_NUMBER registry profile; later EAD lineage supplies classInit. Exact original SM64DS spelling is not preserved. Historical aliases: Number_Spawn / daObjNumber_c_Spawn.",
-    "func_ov002_020f0918 stays a C ABI helper: not a vtable slot, and the only inbound call is arm9 dActor_c::SpawnNumber. Parameter types daObjNumber_c* / dActor_c* are recovered from this consumer and this class's fields; the C name encodes no argument types.",
+    "daObjNumber_c::SetOwner (formerly func_ov002_020f0918) is a non-virtual member: the popup arrives in r0 as this, the body never writes r0, and arm9 dActor_c::SpawnNumber, the only inbound call, tail-calls it and returns the result, so it returns this. The method name is coined; the ROM carries no name for non-virtual members.",
     "g_profile_OBJ_NUMBER and the four SharedFilePtr handles at 0x0210d9a8/0x0210d9e8/0x0210da08/0x0210da28 are overlay data/bss this TU consumes and does not claim."
   ],
   "verification": {
@@ -100,8 +100,12 @@
       "relocation_destinations_verified": "PASS"
     },
     "compilerOnlyOutput": {
-      "requested": [],
-      "deadstripped": [],
+      "requested": [
+        "_ZN7Vector3D1Ev"
+      ],
+      "deadstripped": [
+        "_ZN7Vector3D1Ev"
+      ],
       "droppedSections": [
         5,
         6,
@@ -116,7 +120,8 @@
         15,
         16,
         17,
-        18
+        18,
+        30
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -139,7 +144,8 @@
         "_ZTS7fBase_c",
         "_ZTS8dActor_c",
         "_ZTV13daObjNumber_c"
-      ]
+      ],
+      "canonicalDuplicates": []
     }
   },
   "partial_isolation": {
@@ -196,6 +202,13 @@
     "axisNote": "Orthogonal to `status` (plan sec 6). This entry's `status` describes whole-range linking; this block describes a source consolidation whose linker contribution stays per-function."
   },
   "compiler_only_output": [
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020072c0",
+      "reason": "include/types.h defines Vector3::~Vector3() inline and empty. Behavior keeps its translation in a Vector3 local, so this TU emits that four-byte body once as vague linkage. The cartridge's copy is arm9:0x020072c0 (src/_ZN7Vector3D1Ev.cpp); this object is not its home."
+    },
     {
       "symbol": "_ZTI7fBase_c",
       "disposition": "deadstrip-data",

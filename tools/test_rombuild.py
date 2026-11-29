@@ -124,7 +124,8 @@ class RomBuildEnrollment(unittest.TestCase):
                                   return_value={"error": None}) as many:
             self.assertIsNone(RB._isolate(
                 obj, "src/Pair.cpp", {"src/Pair.cpp": ["First", "Second"]}))
-            many.assert_called_once_with(obj, ["First", "Second"])
+            many.assert_called_once_with(
+                obj, ["First", "Second"], rtti_rebased=False, public_vtables=False)
             one.assert_not_called()
 
             many.reset_mock()
@@ -146,7 +147,8 @@ class RomBuildEnrollment(unittest.TestCase):
                 obj, "src/Pair.cpp", {"src/Pair.cpp": ["First", "Second"]},
                 compiler_only=policy))
         deadstrip.assert_called_once_with(b"raw object", ["_ZN4PairC2Ev"], {})
-        many.assert_called_once_with(obj, ["First", "Second"])
+        many.assert_called_once_with(
+            obj, ["First", "Second"], rtti_rebased=True, public_vtables=True)
         self.assertEqual(obj.read_bytes(), b"reduced object")
 
     def test_compiler_only_policy_refuses_a_symbol_with_a_rom_home(self):
@@ -288,6 +290,44 @@ class RomBuildEnrollment(unittest.TestCase):
                 "_ZTV4Pair": [("arm9", 0x02000040)]})
         self.assertIn("must be built, not discarded", raised.exception.output)
 
+    def test_coined_rtti_retarget_is_accepted_outside_claimed_ranges(self):
+        """A coined _ZTS may name the cartridge string and be discarded, not compared."""
+        manifest = self._data_manifest(
+            symbol="_ZTS9ModelAnim",
+            canonical_symbol="_ZTS14dExtAnmModel_c",
+            canonical_module="arm9",
+            canonical_address="0x0208e7fc",
+            proof="import")
+        got = RB.compiler_only_policies(manifest=manifest, homes={
+            "_ZTS14dExtAnmModel_c": [("arm9", 0x0208e7fc)]})
+        self.assertEqual(got["src/Pair.cpp"]["data"], ["_ZTS9ModelAnim"])
+        self.assertEqual(got["src/Pair.cpp"]["retarget"], [{
+            "symbol": "_ZTS9ModelAnim",
+            "canonical_symbol": "_ZTS14dExtAnmModel_c",
+            "proof": "import"}])
+
+    def test_coined_rtti_import_proof_refuses_a_typeinfo_record(self):
+        manifest = self._data_manifest(
+            symbol="_ZTI9ModelAnim",
+            canonical_symbol="_ZTI14dExtAnmModel_c",
+            canonical_module="arm9",
+            canonical_address="0x0208e924",
+            proof="import")
+        with self.assertRaises(RB.BuildError) as raised:
+            RB.compiler_only_policies(manifest=manifest, homes={
+                "_ZTI14dExtAnmModel_c": [("arm9", 0x0208e924)]})
+        self.assertIn("has to be compared", raised.exception.output)
+
+    def test_coined_rtti_retarget_refuses_a_canonical_name_with_no_home(self):
+        manifest = self._data_manifest(
+            symbol="_ZTI9ModelAnim",
+            canonical_symbol="_ZTI14dExtAnmModel_c",
+            canonical_module="arm9",
+            canonical_address="0x0208e924")
+        with self.assertRaises(RB.BuildError) as raised:
+            RB.compiler_only_policies(manifest=manifest, homes={})
+        self.assertIn("exactly one configured ROM home", raised.exception.output)
+
     def test_data_disposition_accepts_a_home_outside_every_claimed_range(self):
         """The licence is an address argument: dsd delinks it from the cartridge
         regardless, so discarding this object's copy cannot cost the image a byte."""
@@ -370,6 +410,19 @@ class RomBuildEnrollment(unittest.TestCase):
             RB.intact_tu_policies({"src/actors/TU.cpp"},
                                    manifest={"entries": [entry, duplicate]})
         self.assertIn("declared by multiple entries", raised.exception.output)
+
+        # A raw object that needed no scratch rewrite records plain data-verified.
+        entry["verification"]["linkcheck"]["result"] = "data-verified"
+        self.assertEqual(RB.intact_tu_policies(
+            {"src/actors/TU.cpp"}, manifest=manifest),
+            {"src/actors/TU.cpp": entry})
+        for result in ("module-data-verified", "scratch-link-verified",
+                       "link-verified", "failed"):
+            entry["verification"]["linkcheck"]["result"] = result
+            with self.assertRaises(RB.BuildError) as raised:
+                RB.intact_tu_policies({"src/actors/TU.cpp"}, manifest=manifest)
+            self.assertIn("ordinary link evidence", raised.exception.output)
+        entry["verification"]["linkcheck"]["result"] = "scratch-data-verified"
 
         entry["verification"]["linkcheck"]["tuRanges"][1]["differingBytes"] = 1
         with self.assertRaises(RB.BuildError) as raised:

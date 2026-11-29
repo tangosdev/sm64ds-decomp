@@ -3,8 +3,6 @@
 
 #include "dActor_c.h"
 
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
-
 /* Ice slide manager. ROM debug string is SLIDER_MANAGER (356);
  * overlay_actors.md's project name is ICE_SLIDE_MANAGER. The sibling
  * RACING_PENGUIN (259) is a different class and is not this TU.
@@ -20,7 +18,7 @@ extern "C" void *_ZN7fBase_cnwEj(unsigned size);
  * pair (slots 16/17) are overridden.
  *
  * SIZE 0xd8 is daSldMng_c_classInit's own allocation literal. dActor_c ends
- * at 0xd0; the intervening word has no observed meaning. InitResources seeds
+ * at 0xd4, where mKillTimer starts. InitResources seeds
  * mKillTimer with 120, and Behavior counts it down before killing the actor.
  * Behavior's two-way switch and byte increment pin mState.
  *
@@ -29,7 +27,6 @@ extern "C" void *_ZN7fBase_cnwEj(unsigned size);
  * class's cartridge vtable for the SLIDER_MANAGER registry profile.
  */
 struct daSldMng_c : dActor_c {
-    u32 unk_0d0;          /* 0x0d0 */
     u16 mKillTimer;       /* 0x0d4 */
     u8 mState;            /* 0x0d6 */
     u8 pad_0d7;           /* 0x0d7 -- never dereferenced */
@@ -40,19 +37,12 @@ struct daSldMng_c : dActor_c {
     virtual int InitResources(); /* slot 0 */
     virtual int Behavior();      /* slot 6 */
 
-    static void *operator new(size_t size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
-
     /* Declared last and inline so class instantiation emits the retail D1/D0
        pair in that order, with no separate D2 body. */
     virtual ~daSldMng_c() {}
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daSldMng_c_size_must_be_0xd8[
     sizeof(daSldMng_c) == 0xd8 ? 1 : -1];
-#endif
 
 #endif

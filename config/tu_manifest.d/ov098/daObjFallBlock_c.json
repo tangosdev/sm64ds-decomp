@@ -1,8 +1,8 @@
 {
   "id": "ov098/daObjFallBlock_c",
   "module": "ov098",
-  "source": "src/actors/daObjFallBlock_c.cpp",
-  "promoted_source": "src/actors/daObjFallBlock_c.cpp",
+  "source": "src/game/actors/d_a_obj_fall_block.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_fall_block.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -12,7 +12,7 @@
     "HISTORY, SUPERSEDED BY THE DESTRUCTOR FOLD (last boundary_evidence entry): EMISSION ORDER -- MEASURED REFUSAL, not a near-miss. The ROM puts D0 (0x02139f70) BELOW D1 (0x02139fc8). daObjFallBlock_c.h defines `~daObjFallBlock_c() {}` in the class body, and an in-class inline destructor emits D1 then D0; the only other admissible spelling, out of line, emits D2/D0/D1. Scaffolds change nothing (the two legacy shards carried one each and both are dropped here). So the licensed run cannot be put in ROM order without spelling the destructor out of line, and the cartridge refuses that spelling: config/arm9/overlays/ov098/relocs.txt carries exactly two inbound references to the pair -- from:0x0213c5fc to:0x02139fc8 and from:0x0213c600 to:0x02139f70 -- which are _ZTV16daObjFallBlock_c + 0x40 and + 0x44 off the address point, i.e. vtable slots 16 and 17, the two the header already names. NO instruction in the image calls either address, and no _ZN16daObjFallBlock_cD2Ev exists in the image or in any symbols.txt -- an out-of-line base destructor would make each of the four descendants call D2 and would leave it live. The in-class inline body is the cartridge's form. Same shape daObjFloatBoard_c settled at (notes/agents/roles/writer.md, 'When a subset is the right answer'), and settled the same way here: the licensed set is cut to the orderable 10 and the destructor pair is held out as deadstrip-duplicate against its own ROM homes. The 12/12 evidence is not discarded -- it is preserved in this branch's first commit and in the partial_isolation block below, which records a 12-object PARTIAL-LINK-VERIFIED run whose ROM is byte-identical to the stock control.",
     "HISTORY, SUPERSEDED BY THE DESTRUCTOR FOLD (last boundary_evidence entry): PARTIAL PROMOTION, 10 OF 12. All TWELVE functions verify byte-for-byte from this one TU (12/12 MATCH, objisolate clean, reloc-destinations clean, and PARTIAL-LINK-VERIFIED with the full ROM identical to the stock control -- see the branch's first commit, which licensed all 12). D0 and D1 are held out of the licensed run for EMISSION ORDER ALONE, per the daObjFloatBoard_c / ov029/daObjWcObj01_c precedent: they keep their delinks.txt entries and their src/ shards, and this TU's own copies are licensed deadstrip-duplicate against ov098 0x02139f70 / 0x02139fc8. The licensed run is now 0x0213a00c..0x0213a794, ten functions in ROM-ascending order.",
     "CLEANUP leftover fold: daObjFallBlock_c_InitResources (0x0213a794, size 0x14c), daObjFallBlock_c_RequestShake (0x0213a8e0, size 0xc) and daObjFallBlock_c_OnStoodOn (0x0213a8ec, size 0x14) sit immediately after Behavior with no gap, and daCnn_c D1 starts at 0x0213a900. RequestShake writes mShakeRequested at this+0x33e (830). OnStoodOn is the dBgW+0x1c veneer Init arms via func_020393c4. Licensed run is now 0x0213a00c..0x0213a900, thirteen functions in ROM-ascending order. D0/D1 stay held out.",
-    "DESTRUCTOR FOLD. The licensed run is now 0x02139f70..0x0213a900 (15 functions), with _ZN16daObjFallBlock_cD0Ev at 0x02139f70 (size 0x58) and _ZN16daObjFallBlock_cD1Ev at 0x02139fc8 (size 0x44) as its first two members; their per-function shard sources and delinks entries are retired and merged into this TU's. The lever is the one src/actors/daObjDorifu_c.cpp records: `#pragma defer_codegen off` before the includes, the file written in ROM-ascending order, and two uncalled forcing functions at the top -- `delete p` (the deleting destructor, D0) then `p->~X()` (the complete-object destructor, D1) -- which make mwccarm emit the inline destructor's two variants at parse time in the cartridge's D0-then-D1 order, with no D2. The forcers are compiler_only_output deadstrip rows. Measured by tubuild.py verify: 15/15 MATCH, objisolate clean, reloc destinations clean, emission order ROM-ascending."
+    "DESTRUCTOR FOLD. The licensed run is now 0x02139f70..0x0213a900 (15 functions), with _ZN16daObjFallBlock_cD0Ev at 0x02139f70 (size 0x58) and _ZN16daObjFallBlock_cD1Ev at 0x02139fc8 (size 0x44) as its first two members; their per-function shard sources and delinks entries are retired and merged into this TU's. The lever is the one src/game/actors/d_a_obj_dorifu.cpp records: `#pragma defer_codegen off` before the includes, the file written in ROM-ascending order, and two uncalled forcing functions at the top -- `delete p` (the deleting destructor, D0) then `p->~X()` (the complete-object destructor, D1) -- which make mwccarm emit the inline destructor's two variants at parse time in the cartridge's D0-then-D1 order, with no D2. The forcers are compiler_only_output deadstrip rows. Measured by tubuild.py verify: 15/15 MATCH, objisolate clean, reloc destinations clean, emission order ROM-ascending."
   ],
   "sections": [
     {
@@ -37,28 +37,28 @@
       "ordinal": 1
     },
     {
-      "symbol": "daObjFallBlock_c_LinkGroup",
+      "symbol": "_ZN16daObjFallBlock_c9LinkGroupEv",
       "address": "0x0213a00c",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov098_0213a00c.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "daObjFallBlock_c_PollLinkedStar",
+      "symbol": "_ZN16daObjFallBlock_c14PollLinkedStarEv",
       "address": "0x0213a0a8",
       "size": "0x00000040",
       "legacy_source": "src/func_ov098_0213a0a8.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "daObjFallBlock_c_FindLinkedStar",
+      "symbol": "_ZN16daObjFallBlock_c14FindLinkedStarEv",
       "address": "0x0213a0e8",
       "size": "0x00000060",
       "legacy_source": "src/func_ov098_0213a0e8.c",
       "ordinal": 4
     },
     {
-      "symbol": "daObjFallBlock_c_ResetMotion",
+      "symbol": "_ZN16daObjFallBlock_c11ResetMotionEv",
       "address": "0x0213a148",
       "size": "0x00000034",
       "legacy_source": "src/func_ov098_0213a148.c",
@@ -72,21 +72,21 @@
       "ordinal": 6
     },
     {
-      "symbol": "daObjFallBlock_c_ApplyModelXyz",
+      "symbol": "_ZN16daObjFallBlock_c13ApplyModelXyzEv",
       "address": "0x0213a23c",
       "size": "0x00000048",
       "legacy_source": "src/func_ov098_0213a23c.c",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN16daObjFallBlock_c15OnHitByMegaCharER6Player",
+      "symbol": "_ZN16daObjFallBlock_c15OnHitByMegaCharER7daPly_c",
       "address": "0x0213a284",
       "size": "0x00000048",
-      "legacy_source": "src/_ZN16daObjFallBlock_c15OnHitByMegaCharER6Player.cpp",
+      "legacy_source": "src/_ZN16daObjFallBlock_c15OnHitByMegaCharER7daPly_c.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov098_0213a2cc",
+      "symbol": "_ZN16daObjFallBlock_c20CleanupResourcesFromEP18ResourceDescriptor",
       "address": "0x0213a2cc",
       "size": "0x00000048",
       "legacy_source": "src/func_ov098_0213a2cc.c",
@@ -107,21 +107,21 @@
       "ordinal": 11
     },
     {
-      "symbol": "daObjFallBlock_c_InitResources",
+      "symbol": "_ZN16daObjFallBlock_c17InitResourcesFromEP18ResourceDescriptor",
       "address": "0x0213a794",
       "size": "0x0000014c",
       "legacy_source": "src/func_ov098_0213a794.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "daObjFallBlock_c_RequestShake",
+      "symbol": "_ZN16daObjFallBlock_c12RequestShakeEP8dActor_c",
       "address": "0x0213a8e0",
       "size": "0x0000000c",
       "legacy_source": "src/func_ov098_0213a8e0.c",
       "ordinal": 13
     },
     {
-      "symbol": "daObjFallBlock_c_OnStoodOn",
+      "symbol": "_ZN16daObjFallBlock_c15StoodOnCallbackEP4dBgWP8dActor_cS3_",
       "address": "0x0213a8ec",
       "size": "0x00000014",
       "legacy_source": "src/func_ov098_0213a8ec.c",
@@ -336,7 +336,7 @@
       "src/func_ov098_0213a148.c",
       "src/_ZN16daObjFallBlock_c4KillEv.cpp",
       "src/func_ov098_0213a23c.c",
-      "src/_ZN16daObjFallBlock_c15OnHitByMegaCharER6Player.cpp",
+      "src/_ZN16daObjFallBlock_c15OnHitByMegaCharER7daPly_c.cpp",
       "src/func_ov098_0213a2cc.c",
       "src/_ZN16daObjFallBlock_c6RenderEv.cpp",
       "src/_ZN16daObjFallBlock_c8BehaviorEv.cpp"

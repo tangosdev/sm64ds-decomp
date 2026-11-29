@@ -6,7 +6,7 @@
 
 /* Derives from dBgActor_c: the destructor stores this class's vtable, then
  * dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and
- * the Model at 0xd4 before chaining to dActor_c. All three belong to dBgActor_c.
+ * the dExtSimpleModel_c at 0xd4 before chaining to dActor_c. All three belong to dBgActor_c.
  * Everything this header used to restate below 0x31e was dActor_c's and
  * dBgActor_c's, and is inherited now.
  *
@@ -35,8 +35,6 @@
  */
 
 struct daObjSwitch_c;
-
-#ifdef __cplusplus
 
 #include "dBgActor_c.h"
 
@@ -80,7 +78,7 @@ struct daObjBlockL_c : dBgActor_c {
        override adds no slot and no field, so the size assert is unaffected.
 
         NOT the key function: ~daObjBlockL_c() above is declared out of line and
-        is defined as a real method by src/actors/daObjBlockL_c.cpp, so the destructor stays the first
+        is defined as a real method by src/game/actors/d_a_obj_block_l.cpp, so the destructor stays the first
         non-inline virtual and that TU keeps emitting _ZTV13daObjBlockL_c.
         This one does not -- checked with objisolate, not assumed. */
     virtual void Kill();              /* slot 31 */
@@ -114,50 +112,12 @@ struct daObjBlockL_c : dBgActor_c {
        here too, so the correction is a no-op for this class, re-verified
        rather than assumed. */
     void OnGroundPounded(dActor_c &other);  /* slot 21 */
-    int OnAttacked1(dActor_c &other);       /* slot 22 */
-    int OnAttacked2(dActor_c &other);       /* slot 23 */
+    void OnAttacked1(dActor_c &other);      /* slot 22 */
+    void OnAttacked2(dActor_c &other);      /* slot 23 */
     void OnKicked(dActor_c &other);         /* slot 24 */
-    void OnHitByMegaChar(Player &player);   /* slot 27 */
+    void OnHitByMegaChar(daPly_c &player);  /* slot 27 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjBlockL_c_size_must_be_0x330[sizeof(daObjBlockL_c) == 0x330 ? 1 : -1];
-#endif
-
-#else
-
-/* The C spelling of the same object, flat, retained for C translation units
-   that include this header. D0 and D1 are now compiler-generated from the real
-   C++ destructor definitions in their respective .cpp files. */
-struct daObjBlockL_c {
-    u8  pad_000[0xc];
-    u16 mActorId;            /* 0x00c */
-    u8  pad_00e[0xc6];
-    /* Model member, named by the class's own destructor calling
-       Model's D1 at +0x0d4 -- a relocation the ROM build
-       checks. Was a u8 marker. [_ZN13daObjBlockL_cD1Ev, now in src/actors/daObjBlockL_c.cpp] */
-    Model mModel;            /* 0x0d4 */
-    /* dBgW_KcMbg member. The cartridge's own ~daObjBlockL_c calls _ZN10dBgW_KcMbgD1Ev
-       at +0x124 (D0/D1), a relocation the ROM build checks; recovered by
-       tools/dtor_members.py. D1 and not D2, so it is this type and not an inlined base. */
-    dBgW_KcMbg mMeshCollider;            /* 0x124 */
-    u8  pad_2ec[0x32];
-    u8  mBroken;            /* 0x31e */
-    u8  mPrevEventBit;            /* 0x31f */
-    u8  mEventID;            /* 0x320 */
-    u8  pad_321[0x1];
-    u8  mStarID;            /* 0x322 */
-    s8  mTrackStarID;            /* 0x323 */
-    /* daObjSwitch_c * -- Behavior follows dActor_c::FindWithActorID(0xb, ...)
-       until the returned actor's byte at +0x34e equals mEventID. daObjSwitch_c's
-       independently recovered mEventBit is exactly +0x34e; Render also reads
-       that same object's mTimer/mTimeLimit at +0x338/+0x33a. */
-    struct daObjSwitch_c *mSwitch;   /* 0x324 */
-    dActor_c *mLinkedActor;            /* 0x328 */
-    u8  pad_32c[0x4];
-};
-
-#endif /* __cplusplus */
 
 #endif /* DAOBJBLOCKL_C_H */

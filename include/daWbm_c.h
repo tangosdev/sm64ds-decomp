@@ -19,7 +19,7 @@
  *
  *     0x110 dCcAc_c         0x34    -> 0x144
  *     0x144 dBgCh_Actr      0x1bc   -> 0x300
- *     0x300 Model           0x50    -> 0x350
+ *     0x300 dExtSimpleModel_c           0x50    -> 0x350
  *     0x350 dExtShadowModel_c     0x28    -> 0x378
  *     0x378 Matrix4x3       0x30    -> 0x3a8
  *
@@ -33,14 +33,14 @@
  * five variant-2 fragments on its third landing or when it hits a player. 2
  * is a fragment at half scale. The per-variant roles
  * and the squash field names are inferred from the bodies in
- * src/actors/daWbm_c.cpp, not recovered names.
+ * src/game/actors/d_a_wbm.cpp, not recovered names.
  *
  * The reconstructed factory daWbm_c_classInit (historical alias
  * WaterBomb_Spawn) constructs it for the WATERBOMB registry profile.
  */
 
 #include "dEnemyBase_c.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dCcAc_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
@@ -48,14 +48,12 @@
 struct daWbm_c : dEnemyBase_c {
     dCcAc_c                      mdCcAc_c;              /* 0x110 */
     dBgCh_Actr                   mWithMeshClsn;         /* 0x144 */
-    Model                        mModel;                /* 0x300 */
+    dExtSimpleModel_c mModel;                           /* 0x300 */
     dExtShadowModel_c                  mShadowModel;          /* 0x350 */
     Matrix4x3                    mShadowMat;            /* 0x378 */
     /* Where it was placed. InitResources writes these and nothing in the
        class reads them back. */
-    s32                          mSpawnPosX;            /* 0x3a8 */
-    s32                          mSpawnPosY;            /* 0x3ac */
-    s32                          mSpawnPosZ;            /* 0x3b0 */
+    Vector3 mSpawnPos;                                  /* 0x3a8 */
     s16                          unk_3b4;               /* 0x3b4 -- zeroed, never read */
     u8                           mBounceCount;          /* 0x3b6 */
     u8                           pad_3b7[0x1];
@@ -81,7 +79,7 @@ struct daWbm_c : dEnemyBase_c {
 
     void Land();
     void Burst();
-    void func_ov098_0213b584();
+    void UpdateModelAndShadow();
     int func_ov098_0213b6e0();
 
     void StateDrop();
@@ -89,9 +87,6 @@ struct daWbm_c : dEnemyBase_c {
     void StateBounce();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daWbm_c_size_must_be_0x3cc[sizeof(daWbm_c) == 0x3cc ? 1 : -1];
-#endif
 
 #endif /* DAWBM_C_H */

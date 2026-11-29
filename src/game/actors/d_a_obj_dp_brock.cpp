@@ -1,0 +1,172 @@
+//cpp
+/* Production translation unit for ov025/daObjDpBrock_c.
+ * 9 function(s), .text 0x02111d40..0x021120e4, the factory included.
+ *
+ * DP_BROCK, a pyramid step block (ov025). It sinks 5 units a frame for 100
+ * frames, rises for 100, and repeats; param1 & 3 picks the phase it starts in.
+ * The block carries a model and a collider matrix of its own besides
+ * dBgActor_c's, and UpdateStepModelPosAndRotY and UpdateStepClsnPosAndRot
+ * keep them on the actor's position and heading.
+ *
+ * NAME: daObjDpBrock_c is the cartridge's RTTI spelling. _ZTS at ov025
+ * 0x021138dc is the string "14daObjDpBrock_c", and the _ZTI at 0x021138d0
+ * names the vtable at 0x02113914 as this class's. The tree called the class
+ * PyramidStep until then.
+ *
+ * The destructor is inline and empty in the class header, so Behavior is the
+ * key function and this TU emits _ZTV14daObjDpBrock_c and the RTTI chain.
+ * D1 and D0 come from the header, below every function written here.
+ *
+ * Function order is the reverse of the ROM's: mwccarm 2004/b56 emits one .text
+ * section per function in the reverse of source order, so the highest-address
+ * ROM function is written first. Do not reorder.
+ */
+
+// What stays, and why (each measured; the noted form size-DIFFs or breaks
+// the build):
+// mMeshCollider.beforeClsnCallback goes through dBgW::SetBeforeClsnCallback (direct member
+// store does not compile; the C-cast store shrinks InitResources).
+// mClsnMat2's and mStepModel.mat4x3's translation rows are stored word by word
+// (Vector3 overlays and address temps move bytes in both updates).
+// InitResources, Behavior and the updates keep scalar pos (Vector3 refs grow them).
+// mStateTimer++ and mStateTimer == kFramesPerState stay (the +1/+50 forms
+// move bytes).
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 0x05e0 };
+
+#include "CLPS.h"
+#include "daObjDpBrock_c.h"
+#include "SharedFilePtr.h"
+#include "math/MtxStack.h"
+
+/* The block's model file and collision file (ov025 .bss), and the CLPS
+   block handed to dBgW_KcMbg::SetFile. */
+extern ModelFile data_ov025_02113ab8;
+extern ClsnFile data_ov025_02113ab0;
+
+extern CLPS_Block data_ov025_02112ce8;
+
+/* mState values, how long each lasts, and the 20.12 step.
+ * kVertStep is 5.0 per frame. A full drop is that times
+ * kFramesPerState; phase 1 starts at half of it. */
+enum {
+    kSinking = 0,
+    kRising = 1,
+    kFramesPerState = 100,
+    kVertStep = 0x5000,
+    kHalfDrop = 0xfa000,
+    kFullDrop = 0x1f4000
+};
+
+/* Reconstructed source-style name: SM64DS proves daObjDpBrock_c through RTTI,
+ * allocation size, vtable identity and the DP_BROCK registry profile; later
+ * EAD lineage supplies classInit. Exact original spelling is not preserved.
+ * Historical alias: PyramidStep_Spawn.
+ *
+ * Every instruction here falls out of the one `new`: operator new(932), the
+ * out-of-line dBgActor_c base constructor, this class's vptr and the dExtSimpleModel_c
+ * constructor for mStepModel all come from the implicit constructor the
+ * `new` inlines, and the null check is the one `new` itself emits. */
+daObjDpBrock_c *daObjDpBrock_c_classInit() {
+    return new daObjDpBrock_c();
+}
+
+int daObjDpBrock_c::InitResources() {
+    mStepModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov025_02113ab8), 1, -1);
+    UpdateStepModelPosAndRotY();
+    UpdateStepClsnPosAndRot();
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov025_02113ab0), mClsnMat2, 0x1000, mAngle.y,
+                          data_ov025_02112ce8);
+    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+
+    int phase = param1 & 3;
+    mSpeed.y = -kVertStep;
+    mState = kSinking;
+    mStateTimer = 0;
+    switch (phase) {
+    case 0:
+        break;
+    case 1:
+        /* Halfway down, halfway through the sink. */
+        mPos.y -= kHalfDrop;
+        mStateTimer += kFramesPerState / 2;
+        break;
+    case 2:
+        /* At the bottom, about to rise. */
+        mPos.y -= kFullDrop;
+        mState = kRising;
+        mSpeed.y = kVertStep;
+        break;
+    }
+    return 1;
+}
+
+int daObjDpBrock_c::Behavior() {
+    switch (mState) {
+    case kSinking:
+        if (mStateTimer == kFramesPerState) {
+            mState = kRising;
+            mSpeed.y = kVertStep;
+            mStateTimer = 0;
+        }
+        break;
+    case kRising:
+        if (mStateTimer == kFramesPerState) {
+            mState = kSinking;
+            mSpeed.y = -kVertStep;
+            mStateTimer = 0;
+        }
+        break;
+    }
+    mStateTimer++;
+    mPos.y += mSpeed.y;
+    UpdateStepModelPosAndRotY();
+    if (IsClsnInRange(0, 0))
+        UpdateStepClsnPosAndRot();
+    return 1;
+}
+
+int daObjDpBrock_c::Render() {
+    mStepModel.Render(0);
+    return 1;
+}
+
+int daObjDpBrock_c::CleanupResources() {
+    mMeshCollider.Disable();
+    data_ov025_02113ab8.Release();
+    data_ov025_02113ab0.Release();
+    return 1;
+}
+
+/* Puts the block's own model on the actor: heading from mAngle.y, and the
+ * position scaled down by 8 into model space. dBgActor_c's
+ * UpdateModelPosAndRotY does the same for the inherited model. */
+void daObjDpBrock_c::UpdateStepModelPosAndRotY() {
+    Matrix4x3_FromRotationY(&mStepModel.mat4x3, mAngle.y);
+    mStepModel.mat4x3.t.x = mPos.x >> 3;
+    mStepModel.mat4x3.t.y = mPos.y >> 3;
+    mStepModel.mat4x3.t.z = mPos.z >> 3;
+}
+
+/* Moves the collider with the block: rotation from mAngle.y, translation
+ * from the actor position, then dBgW_KcMbg::Transform. dBgActor_c's
+ * UpdateClsnPosAndRot does the same for the inherited collider. */
+void daObjDpBrock_c::UpdateStepClsnPosAndRot() {
+    Matrix4x3_FromRotationY(&mClsnMat2, mAngle.y);
+    mClsnMat2.t.x = mPos.x;
+    mClsnMat2.t.y = mPos.y;
+    mClsnMat2.t.z = mPos.z;
+    mMeshCollider.Transform(mClsnMat2, mAngle.y);
+}
+
+/* D1 (0x02111d40) and D0 (0x02111d8c) have no text here. include/
+ * daObjDpBrock_c.h defines ~daObjDpBrock_c() in the class body, and that
+ * alone makes mwccarm emit the pair last, in the cartridge's D1-then-D0
+ * order, with no D2. */
+
+/* Source order is construction order: model file 1503, collision file 1504.
+ * __sinit_d_a_obj_dp_brock.cpp emits both constructions and registers the
+ * destructors; the registration nodes are compiler temporaries. */
+ModelFile data_ov025_02113ab8(ASSET_DP_BROCK_BMD);
+ClsnFile data_ov025_02113ab0(ASSET_DP_BROCK_KCL);

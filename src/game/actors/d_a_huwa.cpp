@@ -1,0 +1,328 @@
+//cpp
+/* daHuwa_c, the Spindrift (HUWAHUWA). ov081, thirteen functions,
+ * .text 0x02123740..0x02124090.
+ *
+ * #pragma defer_codegen off emits .text in source order. One out-of-line
+ * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS and a D2
+ * the cartridge has no home for (manifest: deadstrip).
+ *
+ * The registry factory daHuwa_c_classInit (0x02124040) abuts the run and is
+ * written last; g_profile_HUWAHUWA stays in another file. The two file
+ * handles are constructed by __sinit_ov081_021280e8 (file ids 813 and
+ * 814); this TU only loads and releases them.
+ *
+ * Notes (measured spellings that do not match):
+ * - The 0/1 the ROM materializes in HandleCylinderHit, UpdateModelTransform
+ *   and Render comes from the int-returning IsPlayerActor / IsInYoshiMouth
+ *   inlines. A direct `!=` or bit test is 16 / 12 / 12 bytes short.
+ * - Behavior copying player->mPos.x/.y/.z instead of int* at player+0x5c: 0x264 -> 0x260
+ *   (-4).
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_BCA = 0x032e };
+
+#pragma defer_codegen off
+
+#include "common.h"
+#include "decl_Enemy.h"
+#include "daHuwa_c.h"
+#include "daPly_c.h"
+#include "SharedFilePtr.h"
+#include "Sound.h"
+#include "math/Approach.h"
+#include "math/MtxStack.h"
+#include "Particle__System.h"
+#include "ParticleIds.h"
+#include "math/CalcLib.h"
+
+/* dExtSimpleModel_c file (sinit id 813) and animation (sinit id 814). */
+extern ModelFile gHuwahuwaModelModelFile;
+extern AnimFile gHuwahuwaMoveAnimationFile;
+
+/* A C helper with no shared header:
+ * func_ov002_020e10a8, daPly_c::IsState of the state SpinBounce enters. */
+extern "C" {
+extern int func_ov002_020e10a8(void *);
+}
+
+/* dCc_c hitFlags bits this actor tests. 0x10 / 0x2000 / 0x4000 / 0x40000 /
+ * 0x400000 are the names in dCc_c.h. 0x20000 is not in that table; this
+ * function ORs it with the egg and explosion bits. 0x26fe0 is the attack
+ * mask below the bounce check: spin, punch, kick, 0x100, slide, dive,
+ * 0x800, egg, explosion and 0x20000. */
+enum {
+    kHitMega = 0x10,
+    kHitEggOrBlast = 0x26000,
+    kHitFire = 0x40000,
+    kHitAttack = 0x26fe0,
+    kHitPlayer = 0x400000,
+    kFlagYoshiMouth = 0x40000,
+    kPlayerActorId = 0xbf,
+    kStateChase = 0,
+    kStateRecoil = 1,
+    kRecoilFrames = 20
+};
+
+/* int-returning predicates: they are what make the ROM materialize 0/1
+ * before testing it. A direct test of the bit or the ID does not. */
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == kPlayerActorId;
+}
+
+static inline int IsInYoshiMouth(dActor_c *actor) {
+    return (actor->mFlags & kFlagYoshiMouth) != 0;
+}
+
+daHuwa_c::~daHuwa_c() {}
+
+/* Vtable slot 29. 0x3c000 is 60.0; KillByInvincibleChar receives it and
+ * does not read it. */
+s32 daHuwa_c::OnAimedAtWithEgg() {
+    return 0x3c000;
+}
+
+/* Poof, three coins, bone-1 particle, sound 0xd5, then the death table.
+ * func_0201267c is Sound::Play(bank 3, id, pos). */
+void daHuwa_c::KillWithCoins() {
+    Vector3 dust;
+    Vector3 dustCopy;
+    Vector3 coins;
+
+    dust.x = mPos.x;
+    dust.y = mPos.y;
+    dust.z = mPos.z;
+    dust.y += mdCcAc_c.height - 0x50000;
+    dustCopy = dust;
+    PoofDustAt(dustCopy);
+
+    coins.x = mPos.x;
+    coins.y = mPos.y;
+    coins.z = mPos.z;
+    SpawnCoins(coins, 3, 0xa000, 0);
+
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
+    MTX_Concat43(&mAnmModel.data.transforms[1], &gScratchMtx, &gScratchMtx);
+
+    dust.x = gScratchMtx.t.x;
+    dust.y = gScratchMtx.t.y;
+    dust.z = gScratchMtx.t.z;
+    VEC_Subtract(&dust, &mPos, &dust);
+    Vec3_LslInPlace(&dust, 3);
+    VEC_Add(&dust, &mPos, &dust);
+
+    Particle::System::NewSimple(kPtclHuwahuwaDefeat, dust.x, dust.y, dust.z);
+    func_0201267c(0xd5, &mCamSpacePos);
+    KillAndTrackInDeathTable();
+}
+
+/* Cylinder hits. Slot 29 is OnAimedAtWithEgg; called through dActor_c so it
+ * stays a virtual call. func_ov002_020e10a8 is daPly_c::IsState of the state
+ * SpinBounce enters. */
+void daHuwa_c::HandleCylinderHit() {
+    dActor_c *other;
+    unsigned int id;
+    int flags;
+    daPly_c *player;
+    Vector3_16 knock;
+    Vector3 pos;
+
+    id = mdCcAc_c.otherOwner;
+    if (id == 0)
+        return;
+    other = dActor_c::FindWithID(id);
+    if (other == 0)
+        return;
+
+    flags = mdCcAc_c.hitFlags;
+    if ((flags & kHitMega) != 0) {
+        int height;
+        knock.x = -0x2000;
+        knock.y = 0;
+        knock.z = 0;
+        height = OnAimedAtWithEgg();
+        KillByInvincibleChar(knock, *(daPly_c *)other, height);
+        return;
+    }
+
+    if ((flags & kHitEggOrBlast) != 0) {
+        KillWithCoins();
+        return;
+    }
+
+    if (!IsPlayerActor(other))
+        return;
+
+    player = (daPly_c *)other;
+    if (player->mIsMetal != 0 || player->IsOnShell() != 0 || (mdCcAc_c.hitFlags & kHitFire) != 0) {
+        KillWithCoins();
+        return;
+    }
+
+    if ((mdCcAc_c.hitFlags & kHitAttack) != 0) {
+        if ((player)->func_ov002_020e10a8() == 0) {
+            KillWithCoins();
+            return;
+        }
+    }
+
+    if (JumpedOnByPlayer(mdCcAc_c, *player) != 0) {
+        player->SpinBounce(0x28000);
+        KillWithCoins();
+        return;
+    }
+
+    if (player->mIsVanish != 0)
+        return;
+    if ((mdCcAc_c.hitFlags & kHitPlayer) == 0)
+        return;
+
+    {
+        unsigned char recoil = 1;
+        int speed;
+        mState = recoil;
+        speed = 0xa000;
+        mStateTimer = 0;
+        mHorzSpeed = -speed;
+    }
+    mPrevAngle.y = Vec3_HorzAngle(&mPos, &player->mPos);
+
+    pos.x = mPos.x;
+    pos.y = mPos.y;
+    pos.z = mPos.z;
+    player->Hurt(pos, 2, 0xc000, 1, 0, 1);
+}
+
+/* Yaw the model, plant its translation at pos>>3, then the drop shadow.
+ * In Yoshi's mouth (mFlags 0x40000) neither the shadow nor Render runs. */
+void daHuwa_c::UpdateModelTransform() {
+    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+    if (IsInYoshiMouth(this))
+        return;
+    if (mWithMeshClsn.IsOnGround() != 0) {
+        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x1e000, 15);
+    } else {
+        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x96000, 15);
+    }
+}
+
+int daHuwa_c::CleanupResources() {
+    gHuwahuwaModelModelFile.Release();
+    gHuwahuwaMoveAnimationFile.Release();
+    return 1;
+}
+
+int daHuwa_c::Render() {
+    if (IsInYoshiMouth(this))
+        return 1;
+    mAnmModel.Render(0);
+    return 1;
+}
+
+int daHuwa_c::Behavior() {
+    int killed = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3);
+    if (killed != 0) {
+        if (killed == 2)
+            KillWithCoins();
+        return 1;
+    }
+
+    if (UpdateYoshiEat(mWithMeshClsn) != 0) {
+        if (SpawnParticlesIfHitOtherObj(mdCcAc_c) != 0)
+            KillWithCoins();
+        UpdateModelTransform();
+        mdCcAc_c.Clear();
+        if (mEatenByYoshi != 0 && mSpitOutTimer == 0)
+            mdCcAc_c.Update();
+        return 1;
+    }
+
+    MakeVanishLuigiWork(mdCcAc_c);
+    HandleCylinderHit();
+
+    switch (mState) {
+    case kStateChase: {
+        daPly_c *player;
+        ApproachLinear(mHorzSpeed, 0x4000, 0x1000);
+        player = ClosestPlayer();
+        if (player != 0) {
+            Vector3 *src = &player->mPos;
+            Vector3 playerPos;
+            playerPos.x = src->x;
+            playerPos.y = src->y;
+            playerPos.z = src->z;
+            if (Vec3_HorzDist(&mHomePos, &playerPos) > 0x3e8000)
+                mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
+            else if (Vec3_HorzDist(&mPos, &playerPos) > 0x12c000)
+                mTargetAngY = Vec3_HorzAngle(&mPos, &playerPos);
+        } else {
+            mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
+        }
+        ApproachLinear(mAngle.y, mTargetAngY, 0x200);
+        mPrevAngle.y = mAngle.y;
+        break;
+    }
+    case kStateRecoil:
+        mStateTimer += 1;
+        if (mStateTimer >= kRecoilFrames)
+            mState = kStateChase;
+        break;
+    }
+
+    mAnmModel.Advance();
+    UpdatePos(0);
+    UpdateWMClsn(mWithMeshClsn, 0);
+
+    if (IsGoingOffCliff(mWithMeshClsn, 0x3c000, 0x2888, 1, 1, 0x32000) != 0) {
+        mPos.x = mPrevPos.x;
+        mPos.y = mPrevPos.y;
+        mPos.z = mPrevPos.z;
+    }
+    UpdateModelTransform();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    return 1;
+}
+
+int daHuwa_c::InitResources() {
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gHuwahuwaModelModelFile);
+    mAnmModel.dExtModel_c::SetFile(modelFile, 1, -1);
+    dExtFrameCtrl_c::LoadFile(gHuwahuwaMoveAnimationFile);
+    mAnmModel.SetAnim((BCA_File *)gHuwahuwaMoveAnimationFile.filePtr, 0, 0x1000, 0);
+    if (mShadowModel.InitCylinder() == 0)
+        return 0;
+    mdCcAc_c.Init(this, 0x3c000, 0x78000, 0x200000, 0xa6efe0);
+    mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
+    mWithMeshClsn.StartDetectingWater();
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    mState = 0;
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    return 1;
+}
+
+void daHuwa_c::OnTurnIntoEgg(daPly_c &player) {
+    if (!player.IsCollectingCap())
+        player.RegisterEggCoinCount(3, 0, 0);
+    else
+        GivePlayerCoins(player, 3, 0);
+    KillAndTrackInDeathTable();
+}
+
+s32 daHuwa_c::OnYoshiTryEat() {
+    return 6;
+}
+
+daHuwa_c *daHuwa_c_classInit() {
+    return new daHuwa_c();
+}
+
+/* The two file-scope resource handles, in retail initializer order: the
+   model file, then the animation file. */
+ModelFile gHuwahuwaModelModelFile(ASSET_HUWAHUWA_MODEL_BMD);
+AnimFile gHuwahuwaMoveAnimationFile(ASSET_HUWAHUWA_MOVE_BCA);

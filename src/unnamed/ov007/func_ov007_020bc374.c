@@ -1,13 +1,16 @@
-typedef short s16;
-struct M28 { int w[7]; };
-extern void func_ov007_020bc3dc(void* self, int b, int c);
+#include "Ov007Model.h"
 
-void func_ov007_020bc374(char* self, int b, int c, int d) {
-    char* src = *(char**)(self + 0x18);
-    if (*(s16*)(src + 0xc) != -1) {
-        *(struct M28*)*(char**)(self + 0x88) = *(struct M28*)src;
-        *(s16*)(self + 0x8c) = (s16)d;
-        *(s16*)(self + 0x8e) = *(s16*)(self + 0x8c);
+extern void func_ov007_020bc3dc(Ov007Model *m, int i, int startFrame);
+
+/* Starts bone animation i at startFrame: when one is already playing,
+ * snapshots its player into blendAnim and cross-fades out of it over
+ * fadeFrames frames. */
+void func_ov007_020bc374(Ov007Model *m, int i, int startFrame, int fadeFrames) {
+    Ov007AnimPlayer *src = m->boneAnim;
+    if (src->anim != -1) {
+        *m->blendAnim = *src;
+        m->blendFrames = (s16)fadeFrames;
+        m->blendFrameCount = m->blendFrames;
     }
-    func_ov007_020bc3dc(self, b, c);
+    func_ov007_020bc3dc(m, i, startFrame);
 }

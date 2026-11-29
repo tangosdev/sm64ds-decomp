@@ -1,15 +1,15 @@
 {
   "id": "ov060/daKirai_c",
   "module": "ov060",
-  "source": "src/actors/daKirai_c.cpp",
-  "promoted_source": "src/actors/daKirai_c.cpp",
+  "source": "src/game/actors/d_a_kirai.cpp",
+  "promoted_source": "src/game/actors/d_a_kirai.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "HISTORY: contiguous linker run: 0x2118438..0x2118cbc, 15 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daKirai_c",
     "module sinit corroboration: 6 sinit(s) / 6 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "CLASSINIT TAIL FOLD (2026-10-09): daKirai_c_classInit (0x02118cbc..0x02118cfc) abuts this TU's .text end with no gap and is now inside it, appended last under the file-level #pragma defer_codegen off and spelled `return new daKirai_c;` (operator new 0x1b0, dActor_c base ctor, _ZTV9daKirai_c vptr store, Model and dCcAcPos_c member ctors -- the retired shard's hand-spelled sequence). It builds only this class, for the KIRAI profile; the unit is 0x02118438..0x02118cfc, bounded above by src/actors/daFRing_c.cpp, which starts exactly at 0x02118cfc."
+    "CLASSINIT TAIL FOLD (2026-10-09): daKirai_c_classInit (0x02118cbc..0x02118cfc) abuts this TU's .text end with no gap and is now inside it, appended last under the file-level #pragma defer_codegen off and spelled `return new daKirai_c;` (operator new 0x1b0, dActor_c base ctor, _ZTV9daKirai_c vptr store, dExtSimpleModel_c and dCcAcPos_c member ctors -- the retired shard's hand-spelled sequence). It builds only this class, for the KIRAI profile; the unit is 0x02118438..0x02118cfc, bounded above by src/game/actors/d_a_f_ring.cpp, which starts exactly at 0x02118cfc."
   ],
   "sections": [
     {
@@ -28,7 +28,8 @@
       "end": "0x0211a4d0"
     },
     {
-      "name": ".data",
+      "name": ".data.ov060Tail",
+      "input_section": ".data",
       "start": "0x0211aa30",
       "end": "0x0211aa50"
     },
@@ -54,63 +55,63 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_021184bcEv",
+      "symbol": "_ZN9daKirai_c6DisarmEv",
       "address": "0x021184bc",
       "size": "0x00000088",
       "legacy_source": "src/func_ov060_021184bc.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_02118544EP7Vector3",
+      "symbol": "_ZN9daKirai_c16IsInTriggerRangeEP7Vector3",
       "address": "0x02118544",
       "size": "0x00000080",
       "legacy_source": "src/func_ov060_02118544.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_021185c4Ev",
+      "symbol": "_ZN9daKirai_c7ExplodeEv",
       "address": "0x021185c4",
       "size": "0x000000cc",
       "legacy_source": "src/func_ov060_021185c4.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_02118690Ev",
+      "symbol": "_ZN9daKirai_c20UpdateModelTransformEv",
       "address": "0x02118690",
       "size": "0x00000048",
       "legacy_source": "src/func_ov060_02118690.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_021186d8Ev",
+      "symbol": "_ZN9daKirai_c5RearmEv",
       "address": "0x021186d8",
       "size": "0x00000050",
       "legacy_source": "src/func_ov060_021186d8.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_02118728Ev",
+      "symbol": "_ZN9daKirai_c10StateSpentEv",
       "address": "0x02118728",
       "size": "0x0000010c",
       "legacy_source": "src/func_ov060_02118728.c",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_02118834Ev",
+      "symbol": "_ZN9daKirai_c14StateExplodingEv",
       "address": "0x02118834",
       "size": "0x000000b4",
       "legacy_source": "src/func_ov060_02118834.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_021188e8Ev",
+      "symbol": "_ZN9daKirai_c13StateSwellingEv",
       "address": "0x021188e8",
       "size": "0x00000088",
       "legacy_source": "src/func_ov060_021188e8.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN9daKirai_c19func_ov060_02118970Ev",
+      "symbol": "_ZN9daKirai_c10StateArmedEv",
       "address": "0x02118970",
       "size": "0x00000140",
       "legacy_source": "src/func_ov060_02118970.c",
@@ -145,7 +146,7 @@
       "ordinal": 14
     },
     {
-      "symbol": "daKirai_c_classInit",
+      "symbol": "_Z19daKirai_c_classInitv",
       "address": "0x02118cbc",
       "size": "0x00000040",
       "legacy_source": "src/d_a_kirai.c",
@@ -158,28 +159,28 @@
       "address": "0x0211aa30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c19func_ov060_02118970Ev"
+      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c10StateArmedEv"
     },
     {
       "symbol": "@709",
       "address": "0x0211aa48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c19func_ov060_021188e8Ev"
+      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c13StateSwellingEv"
     },
     {
       "symbol": "@711",
       "address": "0x0211aa40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c19func_ov060_02118834Ev"
+      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c14StateExplodingEv"
     },
     {
       "symbol": "@713",
       "address": "0x0211aa38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c19func_ov060_02118728Ev"
+      "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daKirai_c10StateSpentEv"
     }
   ],
   "bss": [
@@ -188,7 +189,7 @@
       "address": "0x0211b1c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x382; Model::LoadFile consumes it in InitResources and CleanupResources releases it"
+      "evidence": "model resource handle constructed with file ID 0x382; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
       "symbol": "@705",
@@ -211,7 +212,8 @@
     "One out-of-line destructor under #pragma defer_codegen off. D2 is homeless deadstrip. Vector3 D1 is the vague duplicate of arm9:0x020072c0. Vtable and the ancestor RTTI chain are deadstrip-data at their existing addresses.",
     "The nine func_ov060_* helpers take the bomb in r0 and are daKirai_c methods; the address is the method name. Four of them are stored as pointer-to-member code words in .data at 0x0211aa30/38/40/48 (the state table the sinit copies to 0x0211b1d8).",
     "Static initializer folded: the KiraiModelFilePtr global, its destructor-registration node, and the KiraiState[4] table make mwcc emit __sinit_ov060_0211a388 itself; the handwritten src/__sinit_ov060_0211a388.c is retired.",
-    "Local scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to this machine's stock control (EU ASMP dump; the divergent bytes are NDS container/packaging fields outside every module range). The recorded rom.sha256 is the fleet SHA every other intact entry shares. Module set, symbol inventory, and the five owned ranges matched."
+    "Local scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to this machine's stock control (EU ASMP dump; the divergent bytes are NDS container/packaging fields outside every module range). The recorded rom.sha256 is the fleet SHA every other intact entry shares. Module set, symbol inventory, and the five owned ranges matched.",
+    "Collision property member calls replace local helper declarations. Reconciled 5 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (36 sections, 123 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "compiler_only_output": [
     {
@@ -398,7 +400,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data",
+          "section": ".data.ov060Tail",
           "start": "0x0211aa30",
           "end": "0x0211aa50",
           "differingBytes": 0,
@@ -519,28 +521,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -553,7 +535,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_daKirai_c.cpp",
+      "symbol": "__sinit_d_a_kirai.cpp",
       "address": "0x0211a388",
       "size": "0xa0",
       "binding": "STB_GLOBAL",
@@ -562,45 +544,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daKirai_c.cpp",
+      "symbol": ".p__sinit_d_a_kirai.cpp",
       "address": "0x0211a4cc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN17KiraiModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN17KiraiModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the retail reference in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daKirai_c.cpp",
+      "symbol": "__sinit_d_a_kirai.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daKirai_c.cpp",
+      "symbol": ".p__sinit_d_a_kirai.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -642,7 +601,7 @@
       "source": "0x0211a394",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -652,7 +611,7 @@
       "source": "0x0211a3a4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -672,7 +631,7 @@
       "source": "0x0211a40c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -742,47 +701,47 @@
       "source": "0x0211a4cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daKirai_c.cpp",
+      "symbol": "__sinit_d_a_kirai.cpp",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211a388"
     },
     {
-      "section": ".data",
+      "section": ".data.ov060Tail",
       "source": "0x0211aa30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daKirai_c19func_ov060_02118970Ev",
+      "symbol": "_ZN9daKirai_c10StateArmedEv",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x02118970"
     },
     {
-      "section": ".data",
+      "section": ".data.ov060Tail",
       "source": "0x0211aa38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daKirai_c19func_ov060_02118728Ev",
+      "symbol": "_ZN9daKirai_c10StateSpentEv",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x02118728"
     },
     {
-      "section": ".data",
+      "section": ".data.ov060Tail",
       "source": "0x0211aa40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daKirai_c19func_ov060_02118834Ev",
+      "symbol": "_ZN9daKirai_c14StateExplodingEv",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x02118834"
     },
     {
-      "section": ".data",
+      "section": ".data.ov060Tail",
       "source": "0x0211aa48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daKirai_c19func_ov060_021188e8Ev",
+      "symbol": "_ZN9daKirai_c13StateSwellingEv",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x021188e8"
@@ -790,29 +749,29 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@728",
+      "from": "@837",
       "to": "@707",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @728 now; licensed under the existing pin @707"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @727 now; licensed under the existing pin @707 | compiler temp; dropping the dead named-parameter hold declaration and including Particle__System.h and math/MtxStack.h in place of the local stubs move the per-TU @NNN uniquifier, so mwcc emits it under this name now | compiler temp; removing this TU's opt_* pragma override (#821) moves the per-TU @NNN uniquifier, so mwcc emits it under this name now (from re-keyed by address) Re-keyed from @836 to @782 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @782 to @777 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @777 to @814 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @814 to @826 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @826 to @831 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @831 to @834 when daKirai_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @834 to @832 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @832 to @834 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @834 to @838 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @838 to @837 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@734",
+      "from": "@843",
       "to": "@713",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @734 now; licensed under the existing pin @713"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @733 now; licensed under the existing pin @713 | compiler temp; dropping the dead named-parameter hold declaration and including Particle__System.h and math/MtxStack.h in place of the local stubs move the per-TU @NNN uniquifier, so mwcc emits it under this name now | compiler temp; removing this TU's opt_* pragma override (#821) moves the per-TU @NNN uniquifier, so mwcc emits it under this name now (from re-keyed by address) Re-keyed from @842 to @788 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @788 to @783 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @783 to @820 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @820 to @832 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @832 to @837 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @837 to @840 when daKirai_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @840 to @838 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @838 to @840 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @840 to @844 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @844 to @843 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@732",
+      "from": "@841",
       "to": "@711",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @732 now; licensed under the existing pin @711"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @731 now; licensed under the existing pin @711 | compiler temp; dropping the dead named-parameter hold declaration and including Particle__System.h and math/MtxStack.h in place of the local stubs move the per-TU @NNN uniquifier, so mwcc emits it under this name now | compiler temp; removing this TU's opt_* pragma override (#821) moves the per-TU @NNN uniquifier, so mwcc emits it under this name now (from re-keyed by address) Re-keyed from @840 to @786 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @786 to @781 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @781 to @818 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @818 to @830 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @830 to @835 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @835 to @838 when daKirai_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @838 to @836 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @836 to @838 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @838 to @842 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @842 to @841 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@730",
+      "from": "@839",
       "to": "@709",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @730 now; licensed under the existing pin @709"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @729 now; licensed under the existing pin @709 | compiler temp; dropping the dead named-parameter hold declaration and including Particle__System.h and math/MtxStack.h in place of the local stubs move the per-TU @NNN uniquifier, so mwcc emits it under this name now | compiler temp; removing this TU's opt_* pragma override (#821) moves the per-TU @NNN uniquifier, so mwcc emits it under this name now (from re-keyed by address) Re-keyed from @838 to @784 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @784 to @779 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @779 to @816 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @816 to @828 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @828 to @833 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @833 to @836 when daKirai_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @836 to @834 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @834 to @836 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @836 to @840 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @840 to @839 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@726",
+      "from": "@835",
       "to": "@705",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @726 now; licensed under the existing pin @705"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @725 now; licensed under the existing pin @705 | compiler temp; dropping the dead named-parameter hold declaration and including Particle__System.h and math/MtxStack.h in place of the local stubs move the per-TU @NNN uniquifier, so mwcc emits it under this name now | compiler temp; removing this TU's opt_* pragma override (#821) moves the per-TU @NNN uniquifier, so mwcc emits it under this name now (from re-keyed by address) Re-keyed from @834 to @780 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @780 to @775 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @775 to @812 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @812 to @824 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @824 to @829 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @829 to @832 when daKirai_c's home position became a Vector3 member (measured from the compiled object). Re-keyed from @832 to @830 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @830 to @832 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @832 to @836 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @836 to @835 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

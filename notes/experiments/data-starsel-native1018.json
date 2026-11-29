@@ -1,0 +1,797 @@
+{
+  "task": "data-starsel-native1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079",
+  "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+  "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial",
+  "status": "producer-candidate-pending-independent-acceptance",
+  "new_native_bytes": 180,
+  "predecessor_commits": [
+    {
+      "task": "asset-readability1014",
+      "commit": "1f7db6acddd5d500a402dac57cf7954bcd0a3e25",
+      "stage": "verify"
+    },
+    {
+      "task": "asset-composition-independent1014",
+      "commit": "2e36fcdc626363018fda327bda255f63fef719a6",
+      "stage": "verify"
+    },
+    {
+      "task": "native-destructor-repair-0922",
+      "commit": "40f4c0d473e8f3a9a8b57b85532bd18b3edc0f1a",
+      "stage": "verify"
+    },
+    {
+      "task": "nm-star-resume1012",
+      "commit": "c292d9c04209edf879771b70d1e7c520b28b75be",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-linker-align1017",
+      "commit": "1b98141e598440a0432317b58678f3c5c088d558",
+      "stage": "produce"
+    },
+    {
+      "task": "tools-linker-align1017",
+      "commit": "1b98141e598440a0432317b58678f3c5c088d558",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-linker-align1017",
+      "commit": "1b98141e598440a0432317b58678f3c5c088d558",
+      "stage": "integrate"
+    },
+    {
+      "task": "tools-raw-data-locals1017",
+      "commit": "6c980ebe71581286d7f576b0e33810dbdbb013f4",
+      "stage": "produce"
+    },
+    {
+      "task": "tools-raw-data-locals1017",
+      "commit": "6c980ebe71581286d7f576b0e33810dbdbb013f4",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-raw-data-locals1017",
+      "commit": "6c980ebe71581286d7f576b0e33810dbdbb013f4",
+      "stage": "integrate"
+    },
+    {
+      "task": "tools-initialized-start-aliases1017",
+      "commit": "32c71fc636ce4d11f8150e2af0b6498cb5bcecff",
+      "stage": "produce"
+    },
+    {
+      "task": "tools-initialized-start-aliases1017",
+      "commit": "32c71fc636ce4d11f8150e2af0b6498cb5bcecff",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-initialized-start-aliases1017",
+      "commit": "32c71fc636ce4d11f8150e2af0b6498cb5bcecff",
+      "stage": "integrate"
+    }
+  ],
+  "native_proof": {
+    "base_sha256": "7ea656b188b6d19e59d9c9cb426e39bc9930bd18ea17886060fe2c3f2b6b5605",
+    "candidate_sha256": "d424f7c4bed76b2c6dce1c2de3536394e4866e6f52abc7557749dd744ed6d009",
+    "prior_definitions": 25,
+    "prior_functions": 16,
+    "changed": {},
+    "added": [
+      "data_ov003_020b1698",
+      "sStarSelectCharacterOrder",
+      "data_ov003_020b16a0",
+      "data_ov003_020b16a4",
+      "data_ov003_020b16a8",
+      "sStarSelectDecimalDivisors",
+      "data_ov003_020b16c8",
+      "data_ov003_020b16e4",
+      "g_profile_STAR_SELECT"
+    ],
+    "data": [
+      {
+        "symbol": "data_ov003_020b1698",
+        "address": "0x20b1698",
+        "size": "0x2",
+        "values": [
+          32767
+        ],
+        "inferred_role": "background palette entry"
+      },
+      {
+        "symbol": "sStarSelectCharacterOrder",
+        "address": "0x20b169c",
+        "size": "0x3",
+        "values": [
+          1,
+          0,
+          2
+        ],
+        "inferred_role": "fixed character order"
+      },
+      {
+        "symbol": "data_ov003_020b16a0",
+        "address": "0x20b16a0",
+        "size": "0x4",
+        "values": [
+          0,
+          72,
+          72,
+          72
+        ],
+        "inferred_role": "initial icon y position by unlocked count"
+      },
+      {
+        "symbol": "data_ov003_020b16a4",
+        "address": "0x20b16a4",
+        "size": "0x4",
+        "values": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "inferred_role": "initial icon sprite index by unlocked count"
+      },
+      {
+        "symbol": "data_ov003_020b16a8",
+        "address": "0x20b16a8",
+        "size": "0x4",
+        "values": [
+          0,
+          128,
+          92,
+          128
+        ],
+        "inferred_role": "initial icon x position by unlocked count"
+      },
+      {
+        "symbol": "sStarSelectDecimalDivisors",
+        "address": "0x20b16ac",
+        "size": "0x6",
+        "values": [
+          100,
+          10,
+          1
+        ],
+        "inferred_role": "decimal place divisors"
+      },
+      {
+        "symbol": "data_ov003_020b16c8",
+        "address": "0x20b16c8",
+        "size": "0xc",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        "inferred_role": "icon y position steps for two, three and four unlocked characters"
+      },
+      {
+        "symbol": "data_ov003_020b16e4",
+        "address": "0x20b16e4",
+        "size": "0x18",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          72,
+          0,
+          0,
+          0,
+          -68,
+          136,
+          0,
+          0
+        ],
+        "inferred_role": "icon x position steps for two, three and four unlocked characters"
+      }
+    ],
+    "profile": {
+      "address": "0x020b16b4",
+      "factory": "0x20b04f0",
+      "behavior_priority": 4,
+      "render_priority": 7
+    },
+    "prior_definitions_unchanged": 25,
+    "renames": {
+      "data_ov003_020b169c": "sStarSelectCharacterOrder",
+      "data_ov003_020b16ac": "sStarSelectDecimalDivisors"
+    },
+    "character_order_bytes": 3,
+    "natural_alignment_after_order": 1,
+    "original_declaration_bounds": "inferred from three-element loop and cursor bounds; not uniquely recoverable from ROM",
+    "remaining_stepped_table_bounds": "three four-slot strides, unused tail slots remain reconstruction uncertainty",
+    "complete_data": {
+      "bytes": 180,
+      "object_bytes": 174,
+      "natural_alignment_bytes": 6,
+      "relocations": [
+        {
+          "offset": 28,
+          "type": 2,
+          "symbol": "dScStarSel_c_classInit",
+          "addend": 0,
+          "targetSection": 34,
+          "module": "ov003",
+          "address": "0x20b04f0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 104,
+          "type": 2,
+          "symbol": "_ZTI12dScStarSel_c",
+          "addend": 0,
+          "targetSection": 43,
+          "module": "ov003",
+          "address": "0x20b16bc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 168,
+          "type": 2,
+          "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x2043494",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 164,
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual38Ejj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x204349c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 160,
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual34Ejj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x204357c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 152,
+          "type": 2,
+          "symbol": "_ZN8dScene_c11AfterRenderEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e398",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 148,
+          "type": 2,
+          "symbol": "_ZN8dScene_c12BeforeRenderEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e3a4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 140,
+          "type": 2,
+          "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e3c8",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 136,
+          "type": 2,
+          "symbol": "_ZN8dScene_c14BeforeBehaviorEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e3d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 128,
+          "type": 2,
+          "symbol": "_ZN8dScene_c21AfterCleanupResourcesEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e5d0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 124,
+          "type": 2,
+          "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e5f0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 116,
+          "type": 2,
+          "symbol": "_ZN8dScene_c18AfterInitResourcesEj",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e62c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 112,
+          "type": 2,
+          "symbol": "_ZN8dScene_c19BeforeInitResourcesEv",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x202e638",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 176,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_cD0Ev",
+          "addend": 0,
+          "targetSection": 7,
+          "module": "ov003",
+          "address": "0x20ade54",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 156,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_c16OnPendingDestroyEv",
+          "addend": 0,
+          "targetSection": 25,
+          "module": "ov003",
+          "address": "0x20ae6f0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 144,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_c6RenderEv",
+          "addend": 0,
+          "targetSection": 26,
+          "module": "ov003",
+          "address": "0x20ae6f4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 132,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_c8BehaviorEv",
+          "addend": 0,
+          "targetSection": 28,
+          "module": "ov003",
+          "address": "0x20af038",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 120,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_c16CleanupResourcesEv",
+          "addend": 0,
+          "targetSection": 30,
+          "module": "ov003",
+          "address": "0x20af86c",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 108,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_c13InitResourcesEv",
+          "addend": 0,
+          "targetSection": 32,
+          "module": "ov003",
+          "address": "0x20af8a0",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 172,
+          "type": 2,
+          "symbol": "_ZN12dScStarSel_cD1Ev",
+          "addend": 0,
+          "targetSection": 5,
+          "module": "ov003",
+          "address": "0x20addfc",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 40,
+          "type": 2,
+          "symbol": "_ZTS12dScStarSel_c",
+          "addend": 0,
+          "targetSection": 46,
+          "module": "ov003",
+          "address": "0x20b16d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 44,
+          "type": 2,
+          "symbol": "_ZTI8dScene_c",
+          "addend": 0,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x20914d4",
+          "verified_public_address_point_bias": 0
+        },
+        {
+          "offset": 36,
+          "type": 2,
+          "symbol": "_ZTVN3abi20__si_class_type_infoE",
+          "addend": 8,
+          "targetSection": "SHN_UNDEF",
+          "module": "arm9",
+          "address": "0x209a764",
+          "verified_public_address_point_bias": 8
+        }
+      ],
+      "objects": 12,
+      "range": [
+        "0x020b1698",
+        "0x020b174c"
+      ],
+      "retail_exact": true,
+      "prepared_sha256": "f67b32448ee969f2fbb64301ee96eb6b858b516e2df7042548deed15496548e2"
+    }
+  },
+  "findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-01",
+      "kind": "correctness",
+      "location": "Original fifteen direct native D1 declaration sites",
+      "original_legacy_kind": "verification_dependency",
+      "reason": "All fifteen direct sites retain one receiver and pointer result; exact raw source matches the reviewed packet and all 1162 affected complete object pairs match.",
+      "summary": "The original missing-receiver dependency is corrected in the actual candidate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-02",
+      "kind": "correctness",
+      "location": "tools/check_decl_agreement.py native receiver compatibility",
+      "original_legacy_kind": "prior_proposal_objection",
+      "reason": "The reviewed checker is already on base and unchanged in this candidate; opaque storage compatibility remains bounded without asserting a false concrete receiver type.",
+      "summary": "The rejected concrete receiver-type override remains absent."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-03",
+      "kind": "provenance",
+      "location": "Historical native-destructor scratch replay encoding",
+      "original_legacy_kind": "review_harness",
+      "reason": "All source/checker bindings use exact Git bytes and explicit UTF-8 decoding; the historical failure is retained as harness evidence, not a candidate defect.",
+      "summary": "The prior BOM/default-decoding harness failure remains resolved."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-01",
+      "kind": "correctness",
+      "location": "Direct non-deleting destructor declarations in the reviewed source set",
+      "reason": "The independent raw declaration review accounts for all fifteen original D1 sites in this exact source commit.",
+      "summary": "Direct destructor receiver/result contracts are truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-02",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp and static-destructor registration callers",
+      "reason": "The actual candidate preserves repaired pointer/pointer/node contracts, including both block-local daPly_c declarations and calls.",
+      "summary": "Registration carries object and callback addresses as pointers."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-03",
+      "kind": "correctness",
+      "location": "Constructor imports and array callback boundaries",
+      "reason": "The exact candidate contains 392 truthful constructor/Vector imports; repaired array counts/strides and callback conversions retain their measured ABI behavior. Native supersessions preserve current method batches.",
+      "summary": "Adjacent lifecycle declarations and selected runtime interfaces are reconciled."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-04",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
+      "summary": "Source completion and ABI comments are accurate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-01",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp block-local registrar sites",
+      "reason": "Both declarations and calls retain pointer-valued object/destructor arguments and the existing registration-node pointer.",
+      "summary": "Both previously omitted registrar sites are corrected."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-02",
+      "kind": "correctness",
+      "location": "Complete lifecycle-family source census and declaration ledger",
+      "reason": "The checker is already merged. This candidate repairs the actual contracts and removes exactly 340 newly banked healed keys, preserving unrelated keys and the twelve Vector address-only rows.",
+      "summary": "The scoped checker dependencies are repaired in source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-03",
+      "kind": "correctness",
+      "location": "Clipper C1/D1 entry views and static registration boundary",
+      "reason": "Typed pointer results and one receiver remain intact; the registration boundary carries the callback address without inventing a callable function prototype.",
+      "summary": "Clipper signatures and opaque callback transport remain truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-04",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp Vector destructor imports",
+      "reason": "All five are present in the independent raw census; all 22 original parser-omitted declarations remain accounted for without broadening the checker into block-local parsing.",
+      "summary": "The five omitted daPly_c Vector imports are covered."
+    },
+    {
+      "disposition": "fixed",
+      "id": "STALE-ARRAY-RUNTIME-TEST",
+      "kind": "correctness",
+      "location": "tools/test_check_decl_agreement.py historical runtime fixtures",
+      "reason": "The already merged checker/tests retain isolated historical bad and corrected fixtures. The exact 40f4 successor ran all 226 tests with zero failures or skips.",
+      "summary": "The stale live-source assertion is replaced by honest isolated controls."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-SHADOW-01",
+      "kind": "correctness",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
+      "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-model-001",
+      "kind": "correctness",
+      "location": "tools/tubuild.py section_contribution and prepare_owned_nontext_section_order",
+      "summary": "Prior model ignored actual generated ALIGNALL4 minimum; native linker experiment establishes correction."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-policy-001",
+      "kind": "correctness",
+      "location": "tools/linker_alignment.py and production/scratch callers",
+      "summary": "Generated LCF policy is checked before compilation and bound into control contenthash; existing constant alias insertion occurs afterward and does not alter alignment."
+    },
+    {
+      "disposition": "fixed",
+      "id": "title-raw-local-resolution-001",
+      "kind": "correctness",
+      "location": "tools/romdata_check.py:check_object",
+      "reason": "Real unchanged Title object becomes432VERIFIED/zero blind; all otherTitle records and exact-base corpus summary preserved.",
+      "summary": "Raw scanner applies validated source-local definition identities before relocation measurement."
+    },
+    {
+      "disposition": "fixed",
+      "id": "raw-data-owned-local-001",
+      "kind": "correctness",
+      "location": "tools/romdata_check.py:_measurement_object",
+      "reason": "Rejected fullprobe lost two60-byte tables; corrected exact ownership/address/size admission restores both and adds negative tests.",
+      "summary": "Initial probe masked named local strings that the manifest already owns."
+    },
+    {
+      "disposition": "fixed",
+      "id": "raw-data-handoff-lf-001",
+      "kind": "correctness",
+      "location": "notes/agents/handoffs/raw-data-locals1017.md:1",
+      "reason": "Exact byte-normalization comparison and committed base-to-final whitespace check pass; every other tracked blob remains identical to independently tested 5c67.",
+      "summary": "Handoff normalized to UTF-8 LF without content changes."
+    },
+    {
+      "id": "STARSEL-NATIVE-DATA-01",
+      "kind": "reconstruction",
+      "location": "src/game/stages/d_s_star_sel_methods.cpp; config/arm9/overlays/ov003/delinks.txt",
+      "summary": "The native tables, profile and metadata previously used ROM fallback.",
+      "disposition": "fixed",
+      "reason": "Enroll the complete 180-byte range from one compiler object: 12 objects, 174 payload bytes, six natural alignment bytes and 23 explicit relocation licenses. Actual-provider and full-ROM results are recorded separately; private raw equality alone is not production acceptance."
+    },
+    {
+      "id": "STARSEL-INTACT-MODE-01",
+      "kind": "correctness",
+      "location": "config/tu_manifest.d/ov003/dScStarSel_c.json",
+      "summary": "The first trial kept text-only isolation despite adding native data.",
+      "disposition": "fixed",
+      "reason": "The rejected trial is preserved. production_mode is now intact-object, with complete text and data ranges; no isolation or byte checker was weakened."
+    },
+    {
+      "id": "STARSEL-FACTORY-TYPE-01",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_star_sel_methods.cpp dScStarSel_c_classInit",
+      "summary": "The scene factory returned an untyped pointer.",
+      "disposition": "fixed",
+      "reason": "It now returns dScStarSel_c* and initializes BaseSpawnInfo<dScStarSel_c> without a function-pointer cast. There are no other source declarations or direct callers; all emitted factory bytes and destinations remain unchanged."
+    },
+    {
+      "id": "STARSEL-ORDER-PADDING-01",
+      "kind": "provenance",
+      "location": "src/game/stages/d_s_star_sel_methods.cpp sStarSelectCharacterOrder",
+      "summary": "The preliminary four-byte array treated an alignment zero as a meaningful element.",
+      "disposition": "fixed",
+      "reason": "The inverse loop visits three entries and mode 4 bounds the cursor to 0..2. A native three-byte array plus natural alignment reproduces the same four-byte physical slot. This supported reconstruction does not uniquely establish the original declaration."
+    },
+    {
+      "id": "STARSEL-LOCAL-NAMES-01",
+      "kind": "readability",
+      "location": "src/game/stages/d_s_star_sel_methods.cpp; config/arm9/overlays/ov003/symbols.txt",
+      "summary": "Two table roles had only numeric address labels despite direct consumer evidence.",
+      "disposition": "fixed",
+      "reason": "sStarSelectCharacterOrder and sStarSelectDecimalDivisors describe the three-entry inverse mapping and the divisors 100,10,1. All references are inside this TU; exact relocation normalization preserves the 25 prior definitions. These are inferred role names, not recovered originals."
+    },
+    {
+      "id": "STARSEL-MANIFEST-RATIONALE-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov003/dScStarSel_c.json; src/game/stages/d_s_star_sel_methods.cpp",
+      "summary": "Inherited descriptions assumed only the old partial text span was owned.",
+      "disposition": "fixed",
+      "reason": "Current comments identify native data ownership. Ancestor typeinfo deadstrip reasons now identify their ARM9 homes outside this overlay TU instead of claiming the former partial text span is the only licensed range. Actual ancestor policies are unchanged."
+    },
+    {
+      "id": "STARSEL-BOUNDS-01",
+      "kind": "reconstruction",
+      "location": "src/game/stages/d_s_star_sel_methods.cpp stepped icon tables",
+      "summary": "Unused slots leave original stepped-table declaration bounds uncertain.",
+      "disposition": "deferred",
+      "reason": "The observed index uses three four-slot strides. Current loops read indices 0,4,5,8,9,10; the remaining zero slots cannot establish one unique original declared length or padding interpretation. The physical 12-byte and 24-byte contributions remain fully checked.",
+      "owner": "Next claimed Star Select reconstruction producer",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+    },
+    {
+      "id": "STARSEL-CAMERA-HEADER-01",
+      "kind": "reconstruction",
+      "location": "include/decl_common.h; ov003:020b132c..020b1350",
+      "summary": "Three camera-vector constants remain supplied by ROM.",
+      "disposition": "deferred",
+      "reason": "The shared header declares their addresses as void* and is actively reserved by jump-contract-repair-0918. Native vector definitions need a coordinated declaration correction and affected-consumer proof; no aliases or forced raw storage bypass the resource constraint.",
+      "owner": "jump-contract-repair-0918 owner for header handoff, then next Star Select producer",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+    },
+    {
+      "id": "STARSEL-SHARED-NAMES-01",
+      "kind": "reconstruction",
+      "location": "include/decl_common.h; Star Select shared-header-backed tables",
+      "summary": "Six table labels remain numeric despite known palette and icon-layout roles.",
+      "disposition": "deferred",
+      "reason": "Definitions agree with their existing shared-header types and comments record observed roles. Renaming those declarations requires the same unavailable shared-header reservation; this PR does not claim naming completion.",
+      "owner": "Next claimed Star Select reconstruction producer",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+    },
+    {
+      "id": "STARSEL-PARTIAL-CLASS-01",
+      "kind": "reconstruction",
+      "location": "src/game/stages/d_s_star_sel_methods.cpp; include/dScStarSel_c.h",
+      "summary": "Opaque object views, ABI bridges and hand-built factory construction remain partial reconstruction.",
+      "disposition": "deferred",
+      "reason": "The data continuation preserves current function bytes and interfaces; it does not establish complete class reconstruction or one original TU arrangement.",
+      "owner": "Next claimed Star Select reconstruction producer",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4079"
+    }
+  ],
+  "production": {
+    "result": "pass",
+    "head": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+    "clean": false,
+    "providers": 12,
+    "native_initialized_objects": 12,
+    "new_initialized_bytes": 180,
+    "object_bytes": 174,
+    "natural_alignment_bytes": 6,
+    "full_vtable_bytes": 80,
+    "vtable_public_bytes": 72,
+    "vtable_aliases": [
+      "_ZTV12dScStarSel_c",
+      "data_ov003_020b1704"
+    ],
+    "data_relocations": 23,
+    "rom": {
+      "path": "C:\\tmp\\sm64ds-starsel-native1018\\build\\sm64ds.nds",
+      "bytes": 16777216,
+      "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8"
+    },
+    "repository": {
+      "head": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+      "dirty": true,
+      "changes": [
+        " M config/arm9/overlays/ov003/delinks.txt",
+        " M config/arm9/overlays/ov003/symbols.txt",
+        " M config/tu_manifest.d/ov003/dScStarSel_c.json",
+        " M src/game/stages/d_s_star_sel_methods.cpp",
+        "?? notes/agents/data-starsel-native1018.md",
+        "?? notes/experiments/data-starsel-native1018.json"
+      ]
+    },
+    "bound_input_counts": {
+      "input_sha256": 2725,
+      "build_input_sha256": 4448,
+      "artifact_sha256": 3
+    },
+    "committed_blobs_verified": null
+  },
+  "runtime_gates": [
+    {
+      "name": "baseline",
+      "command": [
+        "tools/tubuild.py",
+        "linkcheck",
+        "--baseline",
+        "--module",
+        "ov003",
+        "-j16"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "scratch",
+      "command": [
+        "tools/tubuild.py",
+        "linkcheck",
+        "ov003/dScStarSel_c",
+        "-j16"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "production",
+      "command": [
+        "tools/rombuild.py",
+        "-j16",
+        "--data-provenance-requests",
+        "build/starsel-provider-requests.json",
+        "--report-json",
+        "build/starsel-production.json"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

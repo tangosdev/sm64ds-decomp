@@ -30,9 +30,10 @@
       "end": "0x02147dfc"
     },
     {
-      "name": ".data",
+      "name": ".data.afterDoorPmf",
       "start": "0x02148334",
-      "end": "0x02148448"
+      "end": "0x02148448",
+      "input_section": ".data"
     },
     {
       "name": ".bss",
@@ -56,73 +57,73 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
       "address": "0x02145948",
       "size": "0x00000040",
-      "legacy_source": "src/_ZN12daStarGate_c18St_StayClosed_MainEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
       "address": "0x02145988",
       "size": "0x0000012c",
-      "legacy_source": "src/_ZN12daStarGate_c17St_OpenClose_MainEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
       "address": "0x02145ab4",
       "size": "0x0000005c",
-      "legacy_source": "src/_ZN12daStarGate_c17St_OpenClose_InitEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
       "address": "0x02145b10",
       "size": "0x0000006c",
-      "legacy_source": "src/_ZN12daStarGate_c17St_Unlocking_MainEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
       "address": "0x02145b7c",
       "size": "0x00000020",
-      "legacy_source": "src/_ZN12daStarGate_c17St_Unlocking_InitEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
       "address": "0x02145b9c",
       "size": "0x00000090",
-      "legacy_source": "src/_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
+      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
       "address": "0x02145c2c",
       "size": "0x0000002c",
-      "legacy_source": "src/_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
       "address": "0x02145c58",
       "size": "0x000001b8",
-      "legacy_source": "src/_ZN12daStarGate_c12St_Wait_MainEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c12St_Wait_MainEP7daPly_c.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN12daStarGate_c11TryOpenDoorEP6Player",
+      "symbol": "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
       "address": "0x02145e10",
       "size": "0x00000064",
-      "legacy_source": "src/_ZN12daStarGate_c11TryOpenDoorEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c11TryOpenDoorEP7daPly_c.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+      "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
       "address": "0x02145e74",
       "size": "0x0000008c",
-      "legacy_source": "src/_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c.cpp",
       "ordinal": 11
     },
     {
@@ -133,10 +134,10 @@
       "ordinal": 12
     },
     {
-      "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
+      "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
       "address": "0x02145f68",
       "size": "0x00000054",
-      "legacy_source": "src/_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player.cpp",
+      "legacy_source": "src/_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c.cpp",
       "ordinal": 13
     },
     {
@@ -175,7 +176,7 @@
       "ordinal": 18
     },
     {
-      "symbol": "daStarGate_c_classInit",
+      "symbol": "_Z22daStarGate_c_classInitv",
       "address": "0x021461d4",
       "size": "0x00000038",
       "legacy_source": "src/d_a_star_gate.c",
@@ -292,7 +293,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov100_02148934",
+      "symbol": "gObjStargateModelFile",
       "address": "0x02148934",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 0x4a1"
@@ -339,29 +340,6 @@
       "address": "0x02148994",
       "size": "0x10",
       "evidence": "two-PTMF state object initialized by the compiler-generated initializer"
-    }
-  ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN20StarGateModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN20StarGateModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor-registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and direct retail reference"
     }
   ],
   "symbol_binding_rewrites": [
@@ -446,87 +424,87 @@
   ],
   "relocations": [
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148334",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145948"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214833c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145988"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148344",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145b9c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214834c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145b7c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148354",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145ab4"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214835c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145b10"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148364",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
+      "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145c2c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214836c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+      "symbol": "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02145c58"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148374",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -536,7 +514,7 @@
       "target_address": "0x0209a764"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148378",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -546,7 +524,7 @@
       "target_address": "0x02148380"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214837c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -556,17 +534,17 @@
       "target_address": "0x0208e390"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "daStarGate_c_classInit",
+      "symbol": "_Z22daStarGate_c_classInitv",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021461d4"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -576,7 +554,7 @@
       "target_address": "0x02148374"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -586,7 +564,7 @@
       "target_address": "0x0214612c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -596,7 +574,7 @@
       "target_address": "0x02011268"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -606,7 +584,7 @@
       "target_address": "0x02011244"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -616,7 +594,7 @@
       "target_address": "0x02145fbc"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -626,7 +604,7 @@
       "target_address": "0x02011220"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -636,7 +614,7 @@
       "target_address": "0x02011214"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -646,7 +624,7 @@
       "target_address": "0x021460dc"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -656,7 +634,7 @@
       "target_address": "0x02010fd4"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -666,7 +644,7 @@
       "target_address": "0x02010fc8"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -676,7 +654,7 @@
       "target_address": "0x02145fe4"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -686,7 +664,7 @@
       "target_address": "0x02010f78"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -696,7 +674,7 @@
       "target_address": "0x02010f6c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x021483fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -706,7 +684,7 @@
       "target_address": "0x02145fe0"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148400",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -716,7 +694,7 @@
       "target_address": "0x0204357c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148404",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -726,7 +704,7 @@
       "target_address": "0x0204349c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148408",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -736,7 +714,7 @@
       "target_address": "0x02043494"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214840c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -746,7 +724,7 @@
       "target_address": "0x021458d4"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148410",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -756,7 +734,7 @@
       "target_address": "0x02145904"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148414",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -766,17 +744,17 @@
       "target_address": "0x02010160"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148418",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8dActor_c13OnTurnIntoEggER6Player",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02010154"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214841c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -786,7 +764,7 @@
       "target_address": "0x0201014c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148420",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -796,7 +774,7 @@
       "target_address": "0x02010148"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148424",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -806,7 +784,7 @@
       "target_address": "0x02010144"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148428",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -816,7 +794,7 @@
       "target_address": "0x02010140"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214842c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -826,7 +804,7 @@
       "target_address": "0x0201013c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148430",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -836,7 +814,7 @@
       "target_address": "0x02010138"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148434",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -846,17 +824,17 @@
       "target_address": "0x02010134"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148438",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8dActor_c15OnHitByMegaCharER6Player",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02010130"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x0214843c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -866,7 +844,7 @@
       "target_address": "0x0201012c"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148440",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -876,7 +854,7 @@
       "target_address": "0x02010124"
     },
     {
-      "section": ".data",
+      "section": ".data.afterDoorPmf",
       "source": "0x02148444",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -900,7 +878,7 @@
       "source": "0x02147a80",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -910,7 +888,7 @@
       "source": "0x02147a90",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -920,7 +898,7 @@
       "source": "0x02147b78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148934",
+      "symbol": "gObjStargateModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148934"
@@ -930,7 +908,7 @@
       "source": "0x02147b80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -1086,7 +1064,15 @@
       "target_address": "0x02148954"
     }
   ],
-  "compiler_only_output": [],
+  "compiler_only_output": [
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020072c0",
+      "reason": "Vector3's empty destructor from include/types.h, dragged in by the Vector3 locals tmp (the player offset) and vec (the open/close velocity): mwccarm re-emits ~Vector3() with vague linkage. No section in this TU references it. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by another enrolled source; this object's copy is the identical 4-byte `bx lr` body with no relocations, and rombuild compares it against those cartridge bytes before discarding the duplicate."
+    }
+  ],
   "externalized_output": [
     {
       "symbol": "_ZTI7fBase_c",
@@ -1236,7 +1222,8 @@
     "StarGateModelFilePtr is an evidence-bounded local wrapper spelling. Its 8-byte storage, file ID 0x4a1, constructor/destructor destinations, and runtime registration topology are direct ROM evidence; undefined_symbol_aliases map only those compiler-generated imports to their exact established addresses.",
     "The typed daStarGateInfo table reproduces all four six-byte rows. The typed STAR_GATE profile reproduces all seven fields, including actorFlags 0x00000002, and its factory relocation.",
     "This intact object owns .text, .init, .ctor, the contiguous PTMF/RTTI/table/profile/vtable .data band, and the resource/state .bss band. No byte in those declared ranges is supplied by a retail gap object in the promoted build.",
-    "The earlier standalone source for __sinit_ov100_02147a70 is absorbed by the compiler-generated __sinit_d_a_star_gate.cpp at the same 0x02147a70..0x02147bc0 range; its 19 relocation sites and destinations remain exact."
+    "The earlier standalone source for __sinit_ov100_02147a70 is absorbed by the compiler-generated __sinit_d_a_star_gate.cpp at the same 0x02147a70..0x02147bc0 range; its 19 relocation sites and destinations remain exact.",
+    "Collision property member calls replace local helper declarations. Reconciled 9 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (49 sections, 159 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1269,7 +1256,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -1301,7 +1288,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data",
+          "section": ".data.afterDoorPmf",
           "start": "0x02148334",
           "end": "0x02148448",
           "differingBytes": 0,
@@ -1327,23 +1314,23 @@
           {
             "section": ".init",
             "original": [
-              86
+              87
             ],
             "desired": [
-              86
+              87
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              84
+              85
             ],
             "desired": [
-              84
+              85
             ]
           },
           {
-            "section": ".data",
+            "section": ".data.afterDoorPmf",
             "original": [
               5,
               7,
@@ -1402,7 +1389,7 @@
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".data.afterDoorPmf",
               "original": [
                 5,
                 7,
@@ -1459,28 +1446,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -1503,18 +1470,18 @@
         "substitutedObjectPaths": [
           "src/_ZN12daStarGate_cD1Ev.cpp",
           "src/_ZN12daStarGate_cD0Ev.cpp",
-          "src/_ZN12daStarGate_c18St_StayClosed_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_OpenClose_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_OpenClose_InitEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_Unlocking_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_Unlocking_InitEP6Player.cpp",
-          "src/_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player.cpp",
-          "src/_ZN12daStarGate_c12St_Wait_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c11TryOpenDoorEP6Player.cpp",
-          "src/_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player.cpp",
+          "src/_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c12St_Wait_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c11TryOpenDoorEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c.cpp",
           "src/_ZN12daStarGate_c26CalculateRelativePlayerPosEv.cpp",
-          "src/_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player.cpp",
+          "src/_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c.cpp",
           "src/_ZN12daStarGate_c16CleanupResourcesEv.cpp",
           "src/_ZN12daStarGate_c16OnPendingDestroyEv.cpp",
           "src/_ZN12daStarGate_c6RenderEv.cpp",
@@ -1597,7 +1564,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -1605,7 +1572,7 @@
           },
           {
             "ordinal": 3,
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
             "identical": true,
             "relocCount": 13,
             "differences": [],
@@ -1613,7 +1580,7 @@
           },
           {
             "ordinal": 4,
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
             "identical": true,
             "relocCount": 5,
             "differences": [],
@@ -1621,7 +1588,7 @@
           },
           {
             "ordinal": 5,
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -1629,7 +1596,7 @@
           },
           {
             "ordinal": 6,
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
             "identical": true,
             "relocCount": 1,
             "differences": [],
@@ -1637,7 +1604,7 @@
           },
           {
             "ordinal": 7,
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
             "identical": true,
             "relocCount": 7,
             "differences": [],
@@ -1645,7 +1612,7 @@
           },
           {
             "ordinal": 8,
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
             "identical": true,
             "relocCount": 2,
             "differences": [],
@@ -1653,7 +1620,7 @@
           },
           {
             "ordinal": 9,
-            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
             "identical": true,
             "relocCount": 13,
             "differences": [],
@@ -1661,7 +1628,7 @@
           },
           {
             "ordinal": 10,
-            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP6Player",
+            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -1669,7 +1636,7 @@
           },
           {
             "ordinal": 11,
-            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
             "identical": true,
             "relocCount": 1,
             "differences": [],
@@ -1685,7 +1652,7 @@
           },
           {
             "ordinal": 13,
-            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
+            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
             "identical": true,
             "relocCount": 0,
             "differences": [],
@@ -1733,7 +1700,7 @@
           },
           {
             "ordinal": 19,
-            "symbol": "daStarGate_c_classInit",
+            "symbol": "_Z22daStarGate_c_classInitv",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -1782,21 +1749,21 @@
         "requested": [
           {
             "from": "_ZN20StarGateModelFilePtrC1Ej",
-            "to": "func_02017acc",
+            "to": "_ZN9ModelFileC1Ej",
             "module": "arm9",
             "address": "0x02017acc",
             "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
           },
           {
             "from": "_ZN20StarGateModelFilePtrD1Ev",
-            "to": "func_02017ab4",
+            "to": "_ZN9ModelFileD1Ev",
             "module": "arm9",
             "address": "0x02017ab4",
             "evidence": "retail destructor-registration destination and the wrapper destructor's exact ABS32 relocation"
           },
           {
             "from": "__register_global_object",
-            "to": "func_020731dc",
+            "to": "__register_global_object",
             "module": "arm9",
             "address": "0x020731dc",
             "evidence": "compiler-generated static initialization call shape and direct retail reference"
@@ -1806,17 +1773,17 @@
           {
             "symbolIndex": 151,
             "from": "_ZN20StarGateModelFilePtrC1Ej",
-            "to": "func_02017acc"
+            "to": "_ZN9ModelFileC1Ej"
           },
           {
             "symbolIndex": 153,
             "from": "_ZN20StarGateModelFilePtrD1Ev",
-            "to": "func_02017ab4"
+            "to": "_ZN9ModelFileD1Ev"
           },
           {
             "symbolIndex": 152,
             "from": "__register_global_object",
-            "to": "func_020731dc"
+            "to": "__register_global_object"
           }
         ],
         "errors": null
@@ -2147,7 +2114,7 @@
           "_ZTV12daStarGate_c",
           "__sinit_daStarGate_c.cpp",
           "data_ov100_02148390",
-          "data_ov100_02148934",
+          "gObjStargateModelFile",
           "data_ov100_02148948",
           "g_profile_STAR_GATE"
         ],
@@ -2163,52 +2130,52 @@
             "size": "0x00000044"
           },
           {
-            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
             "section": ".text",
             "size": "0x00000040"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
             "section": ".text",
             "size": "0x0000012c"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
             "section": ".text",
             "size": "0x0000005c"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
             "section": ".text",
             "size": "0x0000006c"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
             "section": ".text",
             "size": "0x00000020"
           },
           {
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
             "section": ".text",
             "size": "0x00000090"
           },
           {
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
             "section": ".text",
             "size": "0x0000002c"
           },
           {
-            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
             "section": ".text",
             "size": "0x000001b8"
           },
           {
-            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP6Player",
+            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
             "section": ".text",
             "size": "0x00000064"
           },
           {
-            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
             "section": ".text",
             "size": "0x0000008c"
           },
@@ -2218,7 +2185,7 @@
             "size": "0x00000068"
           },
           {
-            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
+            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
             "section": ".text",
             "size": "0x00000054"
           },
@@ -2248,7 +2215,7 @@
             "size": "0x000000a8"
           },
           {
-            "symbol": "daStarGate_c_classInit",
+            "symbol": "_Z22daStarGate_c_classInitv",
             "section": ".text",
             "size": "0x00000038"
           }
@@ -2319,17 +2286,17 @@
           83
         ],
         "externalizedTextSymbols": [
-          "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+          "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
           "_ZN12daStarGate_c13InitResourcesEv",
           "_ZN12daStarGate_c16CleanupResourcesEv",
           "_ZN12daStarGate_c16OnPendingDestroyEv",
-          "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
-          "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
-          "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
-          "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
-          "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
-          "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
-          "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+          "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
+          "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
+          "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
+          "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
+          "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
+          "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
+          "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
           "_ZN12daStarGate_c6RenderEv",
           "_ZN12daStarGate_c8BehaviorEv",
           "_ZN12daStarGate_cD0Ev",
@@ -2370,9 +2337,9 @@
           "$d",
           "$d",
           "$d",
-          "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
-          "_ZN12daStarGate_c11TryOpenDoorEP6Player",
-          "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+          "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
+          "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
+          "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
           "_ZN12daStarGate_c26CalculateRelativePlayerPosEv"
         ],
         "liveSections": [
@@ -2759,18 +2726,18 @@
         "substitutedObjectPaths": [
           "src/_ZN12daStarGate_cD1Ev.cpp",
           "src/_ZN12daStarGate_cD0Ev.cpp",
-          "src/_ZN12daStarGate_c18St_StayClosed_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_OpenClose_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_OpenClose_InitEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_Unlocking_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c17St_Unlocking_InitEP6Player.cpp",
-          "src/_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player.cpp",
-          "src/_ZN12daStarGate_c12St_Wait_MainEP6Player.cpp",
-          "src/_ZN12daStarGate_c11TryOpenDoorEP6Player.cpp",
-          "src/_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player.cpp",
+          "src/_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c12St_Wait_MainEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c11TryOpenDoorEP7daPly_c.cpp",
+          "src/_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c.cpp",
           "src/_ZN12daStarGate_c26CalculateRelativePlayerPosEv.cpp",
-          "src/_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player.cpp",
+          "src/_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c.cpp",
           "src/_ZN12daStarGate_c16CleanupResourcesEv.cpp",
           "src/_ZN12daStarGate_c16OnPendingDestroyEv.cpp",
           "src/_ZN12daStarGate_c6RenderEv.cpp",
@@ -2853,7 +2820,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
             "identical": true,
             "relocCount": 3,
             "differences": [],
@@ -2861,7 +2828,7 @@
           },
           {
             "ordinal": 3,
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
             "identical": true,
             "relocCount": 13,
             "differences": [],
@@ -2869,7 +2836,7 @@
           },
           {
             "ordinal": 4,
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
             "identical": true,
             "relocCount": 5,
             "differences": [],
@@ -2877,7 +2844,7 @@
           },
           {
             "ordinal": 5,
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -2885,7 +2852,7 @@
           },
           {
             "ordinal": 6,
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
             "identical": true,
             "relocCount": 1,
             "differences": [],
@@ -2893,7 +2860,7 @@
           },
           {
             "ordinal": 7,
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
             "identical": true,
             "relocCount": 7,
             "differences": [],
@@ -2901,7 +2868,7 @@
           },
           {
             "ordinal": 8,
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
             "identical": true,
             "relocCount": 2,
             "differences": [],
@@ -2909,7 +2876,7 @@
           },
           {
             "ordinal": 9,
-            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
             "identical": true,
             "relocCount": 13,
             "differences": [],
@@ -2917,7 +2884,7 @@
           },
           {
             "ordinal": 10,
-            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP6Player",
+            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -2925,7 +2892,7 @@
           },
           {
             "ordinal": 11,
-            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
             "identical": true,
             "relocCount": 1,
             "differences": [],
@@ -2941,7 +2908,7 @@
           },
           {
             "ordinal": 13,
-            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
+            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
             "identical": true,
             "relocCount": 0,
             "differences": [],
@@ -2989,7 +2956,7 @@
           },
           {
             "ordinal": 19,
-            "symbol": "daStarGate_c_classInit",
+            "symbol": "_Z22daStarGate_c_classInitv",
             "identical": true,
             "relocCount": 4,
             "differences": [],
@@ -3038,21 +3005,21 @@
         "requested": [
           {
             "from": "_ZN20StarGateModelFilePtrC1Ej",
-            "to": "func_02017acc",
+            "to": "_ZN9ModelFileC1Ej",
             "module": "arm9",
             "address": "0x02017acc",
             "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
           },
           {
             "from": "_ZN20StarGateModelFilePtrD1Ev",
-            "to": "func_02017ab4",
+            "to": "_ZN9ModelFileD1Ev",
             "module": "arm9",
             "address": "0x02017ab4",
             "evidence": "retail destructor-registration destination and the wrapper destructor's exact ABS32 relocation"
           },
           {
             "from": "__register_global_object",
-            "to": "func_020731dc",
+            "to": "__register_global_object",
             "module": "arm9",
             "address": "0x020731dc",
             "evidence": "compiler-generated static initialization call shape and direct retail reference"
@@ -3062,17 +3029,17 @@
           {
             "symbolIndex": 151,
             "from": "_ZN20StarGateModelFilePtrC1Ej",
-            "to": "func_02017acc"
+            "to": "_ZN9ModelFileC1Ej"
           },
           {
             "symbolIndex": 153,
             "from": "_ZN20StarGateModelFilePtrD1Ev",
-            "to": "func_02017ab4"
+            "to": "_ZN9ModelFileD1Ev"
           },
           {
             "symbolIndex": 152,
             "from": "__register_global_object",
-            "to": "func_020731dc"
+            "to": "__register_global_object"
           }
         ],
         "errors": null
@@ -3403,7 +3370,7 @@
           "_ZTV12daStarGate_c",
           "__sinit_daStarGate_c.cpp",
           "data_ov100_02148390",
-          "data_ov100_02148934",
+          "gObjStargateModelFile",
           "data_ov100_02148948",
           "g_profile_STAR_GATE"
         ],
@@ -3419,52 +3386,52 @@
             "size": "0x00000044"
           },
           {
-            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
             "section": ".text",
             "size": "0x00000040"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
             "section": ".text",
             "size": "0x0000012c"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
             "section": ".text",
             "size": "0x0000005c"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
             "section": ".text",
             "size": "0x0000006c"
           },
           {
-            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
             "section": ".text",
             "size": "0x00000020"
           },
           {
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
             "section": ".text",
             "size": "0x00000090"
           },
           {
-            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
+            "symbol": "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
             "section": ".text",
             "size": "0x0000002c"
           },
           {
-            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+            "symbol": "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
             "section": ".text",
             "size": "0x000001b8"
           },
           {
-            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP6Player",
+            "symbol": "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
             "section": ".text",
             "size": "0x00000064"
           },
           {
-            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+            "symbol": "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
             "section": ".text",
             "size": "0x0000008c"
           },
@@ -3474,7 +3441,7 @@
             "size": "0x00000068"
           },
           {
-            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
+            "symbol": "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
             "section": ".text",
             "size": "0x00000054"
           },
@@ -3504,7 +3471,7 @@
             "size": "0x000000a8"
           },
           {
-            "symbol": "daStarGate_c_classInit",
+            "symbol": "_Z22daStarGate_c_classInitv",
             "section": ".text",
             "size": "0x00000038"
           }
@@ -3575,17 +3542,17 @@
           83
         ],
         "externalizedTextSymbols": [
-          "_ZN12daStarGate_c12St_Wait_MainEP6Player",
+          "_ZN12daStarGate_c12St_Wait_MainEP7daPly_c",
           "_ZN12daStarGate_c13InitResourcesEv",
           "_ZN12daStarGate_c16CleanupResourcesEv",
           "_ZN12daStarGate_c16OnPendingDestroyEv",
-          "_ZN12daStarGate_c17St_OpenClose_InitEP6Player",
-          "_ZN12daStarGate_c17St_OpenClose_MainEP6Player",
-          "_ZN12daStarGate_c17St_Unlocking_InitEP6Player",
-          "_ZN12daStarGate_c17St_Unlocking_MainEP6Player",
-          "_ZN12daStarGate_c18St_StayClosed_MainEP6Player",
-          "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP6Player",
-          "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP6Player",
+          "_ZN12daStarGate_c17St_OpenClose_InitEP7daPly_c",
+          "_ZN12daStarGate_c17St_OpenClose_MainEP7daPly_c",
+          "_ZN12daStarGate_c17St_Unlocking_InitEP7daPly_c",
+          "_ZN12daStarGate_c17St_Unlocking_MainEP7daPly_c",
+          "_ZN12daStarGate_c18St_StayClosed_MainEP7daPly_c",
+          "_ZN12daStarGate_c23St_TalkingToPlayer_InitEP7daPly_c",
+          "_ZN12daStarGate_c23St_TalkingToPlayer_MainEP7daPly_c",
           "_ZN12daStarGate_c6RenderEv",
           "_ZN12daStarGate_c8BehaviorEv",
           "_ZN12daStarGate_cD0Ev",
@@ -3626,9 +3593,9 @@
           "$d",
           "$d",
           "$d",
-          "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP6Player",
-          "_ZN12daStarGate_c11TryOpenDoorEP6Player",
-          "_ZN12daStarGate_c17IsInFrontOfPlayerEP6Player",
+          "_ZN12daStarGate_c11ChangeStateEPNS_5StateEP7daPly_c",
+          "_ZN12daStarGate_c11TryOpenDoorEP7daPly_c",
+          "_ZN12daStarGate_c17IsInFrontOfPlayerEP7daPly_c",
           "_ZN12daStarGate_c26CalculateRelativePlayerPosEv"
         ],
         "liveSections": [
@@ -4001,53 +3968,54 @@
       "strayOutputs": null,
       "scratch": "build/tu/ov100-daStarGate_c/link-partitioned (gitignored)"
     },
-    "sinitSpellingNote": "WHY THESE TWO BLOCKS SPELL THE INITIALISER __sinit_daStarGate_c.cpp WHILE THE ENTRY'S LIVE init/ctor/relocations CLAIMS SPELL IT __sinit_d_a_star_gate.cpp -- and why neither spelling is wrong. mwccarm derives the initialiser symbol from the SOURCE FILE NAME, so a recorded __sinit_ must equal '__sinit_' plus the basename of the file that round compiled. That rule was checked against every other manifest entry carrying a compiler-derived initialiser and holds on all of them: ov002/dPathLiftActor_c (source src_tu/actors/dPathLiftActor_c.cpp -> __sinit_dPathLiftActor_c.cpp), ov023/daObjFm_Battan_c (src/game/actors/d_a_obj_fm_battan.cpp -> __sinit_d_a_obj_fm_battan.cpp), ov044/daObjKb1Billboard_c (src/game/actors/d_a_obj_kb1_billboard.cpp -> __sinit_d_a_obj_kb1_billboard.cpp), and this entry's own live claims (src/game/actors/d_a_star_gate.cpp -> __sinit_d_a_star_gate.cpp). Applied to these two blocks the same rule ACQUITS them rather than convicting them: both record objectHashes.tuObjectPath ending in src_tu/actors/daStarGate_c.o, so the round they describe compiled the shadow source src_tu/actors/daStarGate_c.cpp, from which mwccarm could only have emitted __sinit_daStarGate_c.cpp and .p__sinit_daStarGate_c.cpp. The TU source was renamed to src/game/actors/d_a_star_gate.cpp at promotion; the live claims were rewritten against the new name, these dated blocks were not, and they should not be. The same dating applies to the compiler-numbered PTMF labels inside them (@452..@458 here against @468 in the live claims). NOTHING IS RE-RUN OR REWRITTEN HERE. Both blocks are records of a completed scratch run, kept verbatim with the ROM sha256 each observed; editing their symbol spellings to agree with today's file name would falsify a past measurement instead of correcting live configuration."
+    "sinitSpellingNote": "WHY THESE TWO BLOCKS SPELL THE INITIALISER __sinit_daStarGate_c.cpp WHILE THE ENTRY'S LIVE init/ctor/relocations CLAIMS SPELL IT __sinit_d_a_star_gate.cpp -- and why neither spelling is wrong. mwccarm derives the initialiser symbol from the SOURCE FILE NAME, so a recorded __sinit_ must equal '__sinit_' plus the basename of the file that round compiled. That rule was checked against every other manifest entry carrying a compiler-derived initialiser and holds on all of them: ov002/dPathLiftActor_c (src/runtime/actor/d_path_lift_actor.cpp -> __sinit_d_path_lift_actor.cpp), ov023/daObjFm_Battan_c (src/game/actors/d_a_obj_fm_battan.cpp -> __sinit_d_a_obj_fm_battan.cpp), ov044/daObjKb1Billboard_c (src/game/actors/d_a_obj_kb1_billboard.cpp -> __sinit_d_a_obj_kb1_billboard.cpp), and this entry's own live claims (src/game/actors/d_a_star_gate.cpp -> __sinit_d_a_star_gate.cpp). Applied to these two blocks the same rule ACQUITS them rather than convicting them: both record objectHashes.tuObjectPath ending in src_tu/actors/daStarGate_c.o, so the round they describe compiled the shadow source src_tu/actors/daStarGate_c.cpp, from which mwccarm could only have emitted __sinit_daStarGate_c.cpp and .p__sinit_daStarGate_c.cpp. The TU source was renamed to src/game/actors/d_a_star_gate.cpp at promotion; the live claims were rewritten against the new name, these dated blocks were not, and they should not be. The same dating applies to the compiler-numbered PTMF labels inside them (@452..@458 here against @468 in the live claims). NOTHING IS RE-RUN OR REWRITTEN HERE. Both blocks are records of a completed scratch run, kept verbatim with the ROM sha256 each observed; editing their symbol spellings to agree with today's file name would falsify a past measurement instead of correcting live configuration."
   },
   "defined_symbol_renames": [
     {
-      "from": "@499",
+      "from": "@595",
       "to": "@485",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @510 to @456 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @456 to @455 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @455 to @492 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @513 to @510 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @510 to @512 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @512 to @600 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @600 to @596 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @596 to @595 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@501",
+      "from": "@597",
       "to": "@487",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @512 to @458 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @458 to @457 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @457 to @494 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @515 to @512 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @512 to @514 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @514 to @602 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @602 to @598 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @598 to @597 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@503",
+      "from": "@599",
       "to": "@489",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @514 to @460 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @460 to @459 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @459 to @496 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @517 to @514 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @514 to @516 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @516 to @604 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @604 to @600 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @600 to @599 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@505",
+      "from": "@601",
       "to": "@491",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @516 to @462 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @462 to @461 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @461 to @498 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @519 to @516 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @516 to @518 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @518 to @606 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @606 to @602 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @602 to @601 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@507",
+      "from": "@603",
       "to": "@493",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @518 to @464 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @464 to @463 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @463 to @500 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @521 to @518 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @518 to @520 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @520 to @608 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @608 to @604 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @604 to @603 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@509",
+      "from": "@605",
       "to": "@495",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @520 to @466 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @466 to @465 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @465 to @502 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @523 to @520 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @520 to @522 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @522 to @610 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @610 to @606 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @606 to @605 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@511",
+      "from": "@607",
       "to": "@497",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @522 to @468 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @468 to @467 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @467 to @504 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @525 to @522 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @522 to @524 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @524 to @612 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @612 to @608 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @608 to @607 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@513",
+      "from": "@609",
       "to": "@25",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @524 to @470 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @470 to @469 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @469 to @506 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @527 to @524 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @524 to @526 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @526 to @614 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @614 to @610 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @610 to @609 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@515",
+      "from": "@611",
       "to": "@26",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @526 to @472 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @472 to @471 when d_a_star_gate dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @471 to @508 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @529 to @526 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @526 to @528 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @528 to @616 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @616 to @612 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @612 to @611 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
-  ]
+  ],
+  "rodata": null
 }

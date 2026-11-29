@@ -1,28 +1,37 @@
 //cpp
-extern "C" void func_ov007_020c33d0(void* a, int b, int c);
-extern "C" void func_ov007_020c32e8(void* c, int sel, unsigned int n, int off);
-extern "C" void func_ov007_020b3f20(void* p);
-extern "C" void* func_ov007_020c99d8(void);
-struct GX { static void LoadOBJ(void const*, unsigned int, unsigned int); };
-extern "C" void func_ov007_020c3544(void* p);
-extern "C" void func_ov007_020b3edc(int r0);
-extern "C" char* data_ov007_0210342c;
+#include "nitro/gx/gx_load.h"
+#include "Ov007Work.h"
+#include "Ov007Settings.h"
+#include "Ov007Display.h"
 
-extern "C" void func_ov007_020bcdb8(int idx)
-{
-    char* g = data_ov007_0210342c;
-    char* s = *(char**)(g + 0x74);
-    func_ov007_020c33d0((*(void***)(s + 0x24))[idx], 5, 0);
-    func_ov007_020c32e8(*(void**)(*(char**)(s + 0x2c) + 4), 2, 0, 0);
+extern void func_ov007_020c33d0(Ov007CharRecord *rec, int target, unsigned int offset);
+extern void func_ov007_020c32e8(Ov007Palette *pal, int target, unsigned int row, int skip);
+extern "C" void *func_ov007_020b3f20(int idx);
+extern "C" Ov007CharRecord *func_ov007_020c99d8(int x);
+extern "C" void func_ov007_020c3544(void *p);
+extern "C" void func_ov007_020b3edc(int idx);
 
-    int k = *(unsigned char*)(*(char**)(data_ov007_0210342c + 0x28) + 0x3a) - 2;
-    if (k < 0) return;
+typedef char Ov007Work_display_must_be_at_0x74[(int)&((Ov007Work *)0)->display == 0x74 ? 1 : -1];
 
-    char* obj = (char*)(idx + 0x17 + (k << 1));
-    func_ov007_020b3f20(obj);
-    void* m = func_ov007_020c99d8();
-    func_ov007_020c33d0(m, 5, 0);
-    GX::LoadOBJ(*(void**)m, 0, 0x2000);
-    func_ov007_020c3544(m);
-    func_ov007_020b3edc((int)obj);
+/* Loads character record idx into the sub engine's OBJ characters and
+ * palette 1 into its OBJ palette. For language 2 and up it also builds a
+ * character record from file slot idx + 0x17 + 2 * (language - 2)
+ * (func_ov007_020b3f20), loads it to the sub OBJ as well, copies its first
+ * 0x2000 bytes to the main OBJ characters, then frees the record and
+ * releases the slot. */
+void func_ov007_020bcdb8(int idx) {
+    Ov007Display *s = gMenuWork->display;
+    func_ov007_020c33d0(s->characters[idx], 5, 0);
+    func_ov007_020c32e8(s->palettes[1], 2, 0, 0);
+
+    int k = gMenuWork->settings->language - 2;
+    if (k < 0)
+        return;
+
+    int slot = idx + 0x17 + (k << 1);
+    Ov007CharRecord *rec = func_ov007_020c99d8((int)func_ov007_020b3f20(slot));
+    func_ov007_020c33d0(rec, 5, 0);
+    GX_LoadOBJ(rec->tiles, 0, 0x2000);
+    func_ov007_020c3544(rec);
+    func_ov007_020b3edc(slot);
 }

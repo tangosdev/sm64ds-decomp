@@ -317,6 +317,16 @@ class TypedefAliasTests(unittest.TestCase):
         findings, _d, _f, _files = build(tree)
         self.assertEqual(kinds(findings, "Load"), [])
 
+    def test_a_register_parameter_is_the_same_type_without_it(self):
+        """`register` is a storage class, as on an asm function's parameters."""
+        def tree(t):
+            t.write("src/Load.c",
+                    "asm void Load(register int *a, register unsigned b)\n{\n"
+                    "    bx lr\n}\n")
+            t.write("src/caller.c", "extern void Load(int *, unsigned int);\n")
+        findings, _d, _f, _files = build(tree)
+        self.assertEqual(kinds(findings, "Load"), [])
+
     def test_a_const_on_a_POINTEE_is_a_disagreement(self):
         """The one const that changes the type. It must NOT be folded away."""
         def tree(t):
@@ -436,7 +446,7 @@ class MovedDefinitionTests(unittest.TestCase):
     def test_a_symbol_moved_under_an_at_symbol_marker_is_found(self):
         """A merged TU names each definition with `// @symbol`; that is the identity."""
         def tree(t):
-            t.write("src/actors/daBmb_c.cpp",
+            t.write("src/game/actors/d_a_bmb.cpp",
                     "// @symbol _ZN7daBmb_c8BehaviorEv\n"
                     "void daBmb_Behavior(void *p)\n{\n    (void)p;\n}\n")
             t.write("src/caller.cpp",
@@ -811,6 +821,38 @@ class ParserTests(unittest.TestCase):
                           if d.file == "src/darg_caller.cpp"], ["darg"])
         self.assertEqual(kinds(findings, "darg"), [])
 
+    def test_a_direct_initialised_object_is_data_not_a_function(self):
+        """`T x(0x49b);` constructs an object: a literal cannot be a parameter."""
+        def tree(t):
+            t.write("src/demo.cpp",
+                    '//cpp\nstruct ModelFile { ModelFile(unsigned int id); };\n'
+                    'extern "C" {\nextern ModelFile data_x;\n'
+                    'ModelFile data_x(0x49b);\nModelFile data_y(-1);\n}\n')
+            t.write("src/user.cpp", "//cpp\nstruct ModelFile;\n"
+                                    "extern ModelFile data_y;\n")
+        findings, _d, defs, _files = build(tree)
+        self.assertEqual(sorted((d.symbol, d.spelling()) for d in defs),
+                         [("data_x", "ModelFile"), ("data_y", "ModelFile")])
+        self.assertEqual(kinds(findings), [])
+
+    def test_an_identifier_argument_still_reads_as_a_parameter(self):
+        """`T f(Thing)` is a function when `Thing` is a type; only a literal decides."""
+        def tree(t):
+            t.write("src/f.cpp", "//cpp\nstruct Thing {};\nint f(Thing)\n{\n"
+                                 "    return 0;\n}\n")
+            t.write("src/caller.cpp", "//cpp\nstruct Thing;\nextern int f(Thing);\n")
+        findings, _d, defs, _files = build(tree)
+        self.assertEqual([d.spelling() for d in defs if d.symbol == "f"],
+                         ["int (Thing)"])
+        self.assertEqual(kinds(findings, "f"), [])
+
+    def test_a_type_named_like_a_literal_keyword_is_still_a_parameter(self):
+        self.assertFalse(CDA.is_direct_initialiser("NULLHandle h"))
+        self.assertFalse(CDA.is_direct_initialiser("trueColor c, int n"))
+        self.assertTrue(CDA.is_direct_initialiser("NULL"))
+        self.assertTrue(CDA.is_direct_initialiser("0x49b"))
+        self.assertTrue(CDA.is_direct_initialiser("-1"))
+
     def test_a_static_assertion_is_not_a_declaration(self):
         """It carries a `==`, and this tree writes hundreds of them."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -1029,12 +1071,12 @@ class RealTreeTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        if not (REPO / "src" / "__cxa_vec_ctor.cpp").exists():
-            raise unittest.SkipTest("src/__cxa_vec_ctor.cpp not in this tree")
+        if not (REPO / "src" / "lib" / "runtime" / "__cxa_vec_ctor.cpp").exists():
+            raise unittest.SkipTest("src/lib/runtime/__cxa_vec_ctor.cpp not in this tree")
         cls.aliases = CDA.scalar_typedefs(REPO)
 
     def test_the_definition_of_cxa_vec_ctor_parses(self):
-        rel = "src/__cxa_vec_ctor.cpp"
+        rel = "src/lib/runtime/__cxa_vec_ctor.cpp"
         text = (REPO / rel).read_text(encoding="utf-8", errors="replace")
         _decls, defs, _u = CDA.parse_file(rel, text, self.aliases)
         found = [d for d in defs if d.symbol == "__cxa_vec_ctor"]
@@ -1700,6 +1742,99 @@ class DefinitionOwnershipTests(unittest.TestCase):
         self.assertNotIn("own_target", out)
 
 
+class IncludedTypedefTests(unittest.TestCase):
+    """A typedef a file sees through its `#include`s reads the same on both sides.
+
+    `include/nitro/pxi/fifo.h` declares `PXI_SetFifoRecvCallback(int,
+    PXIFifoCallback)` and typedefs `PXIFifoCallback` itself, so the header side read
+    `void (*)(PXIFifoTag, unsigned int, int)`. `src/engine/pxi/PXI_Fifo.c` includes
+    that header and defines the function with the same spelling, but only its OWN
+    typedefs were resolved, so it kept the bare `PXIFifoCallback` and the two
+    disagreed. Twelve findings on the tree were this and nothing else.
+
+    The first case fails on the tool as it was; the control passes in both states.
+    A `typedef struct T T;` is NOT taken from a header (TAG_ALIAS): folding `T` into
+    `struct T` in includers only turned 30 agreeing `Matrix4x3 *` spellings of the
+    MTX_* helpers into findings on the tree.
+    """
+
+    def test_a_header_function_pointer_typedef_resolves_in_its_includer(self):
+        repo = BigRepo.shared()
+        repo.reset()
+        repo.write("include/own_cb.h",
+                   "typedef void (*OwnCb)(int);\nvoid own_set(OwnCb);\n")
+        repo.write("src/own_set.c",
+                   '#include "own_cb.h"\nvoid own_set(OwnCb cb) { (void)cb; }\n')
+        rc, out = repo.run_main(["--list"])
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("own_set", out)
+
+    def test_a_real_disagreement_through_the_typedef_still_reports(self):
+        """Control: resolving the alias must not hide a different signature."""
+        repo = BigRepo.shared()
+        repo.reset()
+        repo.write("include/own_cb2.h",
+                   "typedef void (*OwnCb2)(int);\nvoid own_set2(OwnCb2);\n")
+        repo.write("src/own_set2.c",
+                   '#include "own_cb2.h"\n'
+                   "void own_set2(void (*cb)(short)) { (void)cb; }\n")
+        rc, out = repo.run_main(["--list"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("own_set2", out)
+
+
+class DeclarationScopeTests(unittest.TestCase):
+    """The declaration side of the ownership rule above.
+
+    `namespace Memory { void Deallocate(void *, Heap *); }` in include/Memory.h
+    declares `_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE`, but it was recorded as a
+    declaration of the flat name `Deallocate`, which the tree ALSO defines (C
+    linkage, src/FileLoader.cpp). That one record made a false arity finding
+    against the C function, and made Memory.h answer the redeclaration gate for
+    every C-linkage `extern void Deallocate(void *);`. The definition branches
+    already claimed nothing in a mangled scope; declarations now do the same.
+
+    The two `assertEqual(..., [])` cases and the end-to-end case fail on the parser
+    as it was; the two controls pass in both states.
+    """
+
+    def _decls(self, rel, code):
+        decls, _defs, _u = CDA.parse_file(rel, code, {})
+        return sorted(d.symbol for d in decls)
+
+    def test_a_namespaced_header_declaration_is_not_the_flat_symbol(self):
+        self.assertEqual(
+            self._decls("include/x.h", "namespace P { void target(void *); }\n"), [])
+
+    def test_a_namespaced_extern_in_a_cxx_TU_is_not_either(self):
+        self.assertEqual(
+            self._decls("src/x.cpp", "//cpp\nnamespace P { extern int target; }\n"), [])
+
+    def test_extern_c_inside_a_namespace_still_declares_the_flat_name(self):
+        """Language linkage beats scope. Control."""
+        self.assertEqual(
+            self._decls("src/x.cpp",
+                        '//cpp\nnamespace P { extern "C" void target(void *); }\n'),
+            ["target"])
+
+    def test_a_plain_header_declaration_still_is(self):
+        """Control: the common case is untouched."""
+        self.assertEqual(self._decls("include/x.h", "void target(void *);\n"),
+                         ["target"])
+
+    def test_a_namespaced_overload_does_not_fabricate_an_arity_finding(self):
+        """The Memory.h false positive, end to end. Fails before the fix, rc 1."""
+        repo = BigRepo.shared()
+        repo.reset()
+        repo.write("include/own_mem.h",
+                   "namespace M { void own_free(void *, int); }\n")
+        repo.write("src/own_free.cpp",
+                   '//cpp\nextern "C" void own_free(void *p) { }\n')
+        rc, out = repo.run_main(["--list"])
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("own_free", out)
+
+
 class DeletedTypeInputTests(unittest.TestCase):
     """Item 2, `:1407`: `_paths_of` threw away every `D` row.
 
@@ -2200,13 +2335,13 @@ class RealTreeStaticMemberTests(unittest.TestCase):
     """The live fixture: `dBase_c::Spawn` and its non-static sibling, same file.
 
     `include/dBase_c.h` declares `Spawn` static and `AfterInitResources` virtual, and
-    `src/actors/ActorDerived.cpp` defines both out of line with an `@symbol` marker
+    `src/runtime/actor/ActorDerived.cpp` defines both out of line with an `@symbol` marker
     over each. One must lose its `this` and the other must keep it, which no
     whole-file switch can satisfy.
     """
 
     def setUp(self):
-        for rel in ("include/dBase_c.h", "src/actors/ActorDerived.cpp"):
+        for rel in ("include/dBase_c.h", "src/runtime/actor/ActorDerived.cpp"):
             if not (REPO / rel).exists():
                 self.skipTest("%s is not in this tree" % rel)
         self.index = CDA.static_member_index(REPO)
@@ -2218,7 +2353,7 @@ class RealTreeStaticMemberTests(unittest.TestCase):
                          CDA.INSTANCE_MEMBER)
 
     def test_the_real_definitions_split_the_right_way(self):
-        rel = "src/actors/ActorDerived.cpp"
+        rel = "src/runtime/actor/ActorDerived.cpp"
         _d, defs, _u = CDA.parse_file(
             rel, (REPO / rel).read_text(encoding="utf-8", errors="replace"),
             CDA.scalar_typedefs(REPO), self.index)
@@ -2313,6 +2448,157 @@ class NativeFreeOverloadTests(unittest.TestCase):
         self.assertEqual([f["kind"] for f in findings], ["param"])
 
 
+class CFunctionWithCxxOverloadTests(unittest.TestCase):
+    """A C function and a C++ inline overload of its name are two entities.
+
+    The tree's shape: NitroSDK's `VEC_Add` is C, defined in src/engine/fx/FX_vec.c and
+    declared `extern "C"` in nitro/fx/fx_vec.h; math/CalcLib.h adds an inline
+    `VEC_Add(Vector3 *, ...)` that forwards to it, after the C++ guard closes the
+    extern "C" block. Measuring either one against the other's body is comparing
+    two different functions.
+    """
+
+    SDK_H = ('typedef struct { int x, y, z; } VecFx32;\n'
+             '#ifdef __cplusplus\n'
+             'extern "C" {\n'
+             '#endif\n'
+             'void VEC_Add(const VecFx32 *, const VecFx32 *, VecFx32 *);\n'
+             '#ifdef __cplusplus\n'
+             '}\n'
+             '#endif\n')
+    OVERLOAD_H = ('#include "fx_vec.h"\n'
+                  '#ifdef __cplusplus\n'
+                  'inline void VEC_Add(Vector3 *a, Vector3 *b, Vector3 *ab) {\n'
+                  '    VEC_Add((const VecFx32 *)a, (const VecFx32 *)b, (VecFx32 *)ab);\n'
+                  '}\n'
+                  '#endif\n')
+
+    def fixture(self, user_rel=None, user=None, reverse=False, extra=()):
+        def tree(t):
+            t.write("include/fx_vec.h", self.SDK_H)
+            t.write("include/CalcLib.h", self.OVERLOAD_H)
+            t.write("src/engine/fx/FX_vec.c",
+                    '#include "fx_vec.h"\n'
+                    "void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab)\n"
+                    "{\n    ab->x = a->x + b->x;\n}\n")
+            for rel, text in extra:
+                t.write(rel, text)
+            if user_rel:
+                t.write(user_rel, user)
+            t.symbols(["VEC_Add"])
+        findings, decls, defs, files = build(tree)
+        if reverse:
+            findings = CDA.disagreements(decls, list(reversed(defs)), {"VEC_Add"})
+        return findings
+
+    def test_the_sdk_declaration_is_not_billed_for_the_overload(self):
+        for reverse in (False, True):
+            self.assertEqual(self.fixture(reverse=reverse), [])
+
+    def test_a_declaration_of_the_overload_is_not_billed_for_the_c_body(self):
+        for reverse in (False, True):
+            self.assertEqual(self.fixture(
+                "include/user.h", "void VEC_Add(Vector3 *, Vector3 *, Vector3 *);\n",
+                reverse=reverse), [])
+
+    def test_a_wrong_return_on_the_SAME_overload_is_still_reported(self):
+        for reverse in (False, True):
+            findings = self.fixture(
+                "include/user.h", "int VEC_Add(Vector3 *, Vector3 *, Vector3 *);\n",
+                reverse=reverse)
+            self.assertEqual([(f["kind"], f["got"], f["want"], f["ref_file"])
+                              for f in findings],
+                             [("return", "int", "void", "include/CalcLib.h")])
+
+    def test_a_wrong_return_on_the_C_function_is_still_reported(self):
+        for reverse in (False, True):
+            findings = self.fixture(
+                "src/user.cpp",
+                'extern "C" int VEC_Add(const VecFx32 *, const VecFx32 *, VecFx32 *);\n',
+                reverse=reverse)
+            self.assertEqual([(f["kind"], f["got"], f["want"], f["ref_file"])
+                              for f in findings],
+                             [("return", "int", "void", "src/engine/fx/FX_vec.c")])
+
+    def test_a_c_declaration_matching_NO_entity_is_still_reported(self):
+        for reverse in (False, True):
+            findings = self.fixture(
+                "src/user.c",
+                "typedef struct { int x, y, z; } VecFx32;\n"
+                "extern void VEC_Add(const VecFx32 *, const VecFx32 *, int *);\n",
+                reverse=reverse)
+            self.assertIn(("param", "#3 int *"),
+                          [(f["kind"], f["got"]) for f in findings])
+
+    def test_two_C_definitions_are_a_contradiction_not_an_overload_set(self):
+        """C cannot overload. A second C-linkage body with another list is a
+        defect, not a second entity, so a declaration spelling the stale list
+        is not excused by it: it still answers to the established reference."""
+        findings = self.fixture(
+            "src/user.c", "extern void VEC_Add(int *, int *, int *);\n",
+            extra=(("src/VEC_Add_stale.c",
+                    "void VEC_Add(int *a, int *b, int *ab) { }\n"),))
+        mine = [f for f in findings if f["file"] == "src/user.c"]
+        self.assertEqual([(f["kind"], f["got"]) for f in mine],
+                         [("param", "#%d int *" % i) for i in (1, 2, 3)])
+        self.assertNotIn("src/VEC_Add_stale.c", {f["ref_file"] for f in mine})
+
+    def test_an_ordinary_c_symbol_is_untouched(self):
+        """One parameter list means one entity: every mismatch is real."""
+        def tree(t):
+            t.write("src/f.c", "void f(int *p) { }\n")
+            t.write("src/user.c", "extern void f(short *p);\n")
+            t.symbols(["f"])
+        findings, _, _, _ = build(tree)
+        self.assertEqual([(f["kind"], f["got"]) for f in findings],
+                         [("param", "#1 short *")])
+
+
+class MarkedOverloadTests(unittest.TestCase):
+    """One file defining an overload set under `@symbol` lines, declared from a header.
+
+    src/ApproachAngle.cpp is that shape: its definitions are keyed by their `_Z`
+    names, while a native declaration is keyed by the bare name it spells.
+    """
+
+    def fixture(self, header, user=None):
+        def tree(t):
+            t.write("src/ApproachAngle.cpp",
+                    "// @symbol _Z14ApproachLinearRiii\n"
+                    "int ApproachLinear(int &x, int target, int step) { return 0; }\n"
+                    "// @symbol _Z14ApproachLinearRsss\n"
+                    "bool ApproachLinear(short &x, short target, short step) { return 1; }\n")
+            t.write("include/CalcLib.h", header)
+            if user:
+                t.write("src/user.cpp", user)
+        findings, _, _, _ = build(tree)
+        return findings
+
+    def test_header_reference_overloads_select_their_marked_definitions(self):
+        findings = self.fixture("int ApproachLinear(int &, int, int);\n"
+                                "bool ApproachLinear(short &, short, short);\n")
+        self.assertEqual(findings, [])
+
+    def test_source_overloads_select_their_marked_definitions(self):
+        findings = self.fixture("", "int ApproachLinear(int &, int, int);\n"
+                                    "bool ApproachLinear(short &, short, short);\n")
+        self.assertEqual(findings, [])
+
+    def test_header_wrong_return_is_compared_to_the_selected_definition(self):
+        findings = self.fixture("int ApproachLinear(int &, int, int);\n"
+                                "int ApproachLinear(short &, short, short);\n")
+        self.assertEqual([(f["kind"], f["got"], f["want"]) for f in findings],
+                         [("return", "int", "bool")])
+
+    def test_header_without_a_reference_keeps_unknown_linkage(self):
+        decls, _, _ = CDA.parse_file(
+            "include/CalcLib.h", "int ApproachLinear(int *, int, int);\n", {})
+        self.assertFalse(CDA._cxx_linkage(decls[0]))
+        decls, _, _ = CDA.parse_file(
+            "include/CalcLib.h", "int ApproachLinear(int &, int, int);\n", {})
+        self.assertTrue(CDA._cxx_linkage(decls[0]))
+
+
 class NativeDestructorTests(unittest.TestCase):
     """Source syntax and a precisely mapped direct Arm ABI entry stay distinct."""
 
@@ -2371,7 +2657,7 @@ class NativeDestructorTests(unittest.TestCase):
             ("dBgPi", "dBgPiLoc *", "src/_ZN10dBgCh_Actr22UpdateContinuousNoLavaEv.cpp"),
             ("dBgPi", "dBgPiRaw *", "src/game/actors/d_a_pg_mthr.cpp"),
             ("dBgCh_Gnd", "RG *", "src/func_ov002_020b94c4.c"),
-            ("dBgCh_Gnd", "char *", "src/actors/daObjMarioCap_c.cpp"),
+            ("dBgCh_Gnd", "char *", "src/game/actors/d_a_obj_mario_cap.cpp"),
         )
         for owner, receiver, path in examples:
             symbol = "_ZN%d%sD1Ev" % (len(owner), owner)
@@ -2547,6 +2833,46 @@ class HeaderRedeclarationTests(unittest.TestCase):
         rc, out = repo.run_main(["--changed", "HEAD"])
         self.assertIn("no new local redeclarations", out)
 
+    def _renamed_base(self, repo):
+        repo.reset()
+        repo.write("config/probe/symbols.txt",
+                   "hdr_old_name kind:function(arm,size=0x4) addr:0x02000000\n")
+        repo.write("include/hdr_probe.h", "extern void hdr_old_name(int n);\n")
+        repo.write("src/hdr_user.c", '#include "hdr_probe.h"\n'
+                                     "void hdr_user_body(int n) { hdr_old_name(n); }\n")
+        repo.write("src/hdr_old.c", "extern void hdr_old_name(int n);\n"
+                                    "void hdr_old_body(int n) { hdr_old_name(n); }\n")
+        repo.git("add", "-A")
+        repo.git("commit", "-q", "-m", "renamed base")
+
+    def _rename(self, repo):
+        for rel in ("config/probe/symbols.txt", "include/hdr_probe.h",
+                    "src/hdr_user.c", "src/hdr_old.c"):
+            path = repo.root / rel
+            repo.write(rel, path.read_text(encoding="utf-8")
+                       .replace("hdr_old_name", "hdr_new_name"))
+
+    def test_renaming_a_symbol_does_not_make_its_existing_copies_new(self):
+        """A rename rewrites every local copy, so each copy is an ADDED line and
+        the new name's base count is 0. The base count follows the symbols.txt
+        row at the same address back to the old name."""
+        repo = BigRepo.shared()
+        self._renamed_base(repo)
+        self._rename(repo)
+        rc, out = repo.run_main(["--changed", "HEAD"])
+        self.assertEqual(rc, 0, out)
+        self.assertIn("no new local redeclarations", out)
+
+    def test_a_rename_does_not_hide_a_new_copy(self):
+        repo = BigRepo.shared()
+        self._renamed_base(repo)
+        self._rename(repo)
+        repo.write("src/hdr_new.c", "extern void hdr_new_name(int n);\n"
+                                    "void hdr_new_body(int n) { hdr_new_name(n); }\n")
+        rc, out = repo.run_main(["--changed", "HEAD"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("src/ redeclarations 1 -> 2", out)
+
 
 class NativeConstructorAndWrapperTests(unittest.TestCase):
     def inspect(self, declaration, variant="C1", owner="Widget", init="", between=""):
@@ -2639,8 +2965,8 @@ class NativeConstructorAndWrapperTests(unittest.TestCase):
         self.assertEqual(defs, [])
 
     def test_real_constructor_and_force_wrapper_fixtures(self):
-        examples = (("src/engine/model/Model.cpp", "_ZN5ModelC1Ev", "Model"),
-                    ("src/_ZN10dScEntry_c6icon_cC1Ev.cpp", "_ZN10dScEntry_c6icon_cC1Ev", "dScEntry_c::icon_c"))
+        examples = (("src/engine/model/d_ext_model.cpp", "_ZN17dExtSimpleModel_cC1Ev", "dExtSimpleModel_c"),
+                    ("src/game/stages/d_s_entry_methods.cpp", "_ZN10dScEntry_c6icon_cC1Ev", "dScEntry_c::icon_c"))
         for rel, symbol, owner in examples:
             with self.subTest(path=rel):
                 text = (REPO / rel).read_text(encoding="utf-8")
@@ -2648,9 +2974,9 @@ class NativeConstructorAndWrapperTests(unittest.TestCase):
                 found = [d for d in defs if d.symbol == symbol]
                 self.assertEqual(len(found), 1)
                 self.assertEqual(CDA._native_constructor_abi(found[0]), (owner, owner + " *"))
-        for owner in ("Vector3", "Vector3s"):
+        for owner, rel in (("Vector3", "src/engine/view/d_camera_dtor.cpp"),
+                           ("Vector3s", "src/runtime/actor/d_actor.cpp")):
             symbol = "_ZN%d%sD1Ev" % (len(owner), owner)
-            rel = "src/" + symbol + ".cpp"
             _, defs, _ = CDA.parse_file(rel, (REPO / rel).read_text(encoding="utf-8"), {})
             self.assertFalse(any(d.symbol == symbol for d in defs))
 
@@ -2930,14 +3256,28 @@ class IncludedInlineDestructorTests(unittest.TestCase):
         self.assertEqual(self.inspect(header)[2], [])
 
     def test_real_vector_carriers_reference_inline_header_bodies(self):
-        targets=['src/_ZN7Vector3D1Ev.cpp', 'src/_ZN8Vector3sD1Ev.cpp']
-        _, _, defs, _=CDA.collect(REPO, targets)
-        for owner, line in (('Vector3', 61), ('Vector3s', 89)):
-            symbol='_ZN%d%sD1Ev' % (len(owner), owner)
-            found=[d for d in defs if d.symbol == symbol]
-            self.assertEqual(len(found), 1)
-            self.assertEqual((found[0].file, found[0].line), ('include/types.h', line))
-            self.assertEqual(CDA._native_destructor_abi(found[0]), (owner, owner + ' *'))
+        # Locate the inline destructors rather than pinning line numbers, so an
+        # edit elsewhere in types.h does not fail this test.
+        lines=(REPO / 'include/types.h').read_text(encoding='utf-8').splitlines()
+        def dtor_line(owner):
+            hits=[i + 1 for i, text in enumerate(lines) if text.strip() == '~%s() {}' % owner]
+            self.assertEqual(len(hits), 1, owner)
+            return hits[0]
+        # daPly parses new Vector3[50] before the empty bodies, so ~Vector3() {}
+        # lives under #ifdef VECTOR3_DECLARE_STRUCTORS. An unknown conditional
+        # is not a body. d_camera_dtor.cpp still owns the symbol and must not
+        # pick that branch up. Vector3s stays an ordinary inline carrier.
+        dtor_line('Vector3')
+        self.assertIn('#ifdef VECTOR3_DECLARE_STRUCTORS', (REPO / 'include/types.h').read_text(encoding='utf-8'))
+        _, _, conditional, _ = CDA.collect(REPO, ['src/engine/view/d_camera_dtor.cpp'])
+        self.assertEqual([d for d in conditional if d.symbol == '_ZN7Vector3D1Ev'], [])
+        owner, line = 'Vector3s', dtor_line('Vector3s')
+        _, _, defs, _ = CDA.collect(REPO, ['src/runtime/actor/d_actor.cpp'])
+        symbol = '_ZN%d%sD1Ev' % (len(owner), owner)
+        found = [d for d in defs if d.symbol == symbol]
+        self.assertEqual(len(found), 1)
+        self.assertEqual((found[0].file, found[0].line), ('include/types.h', line))
+        self.assertEqual(CDA._native_destructor_abi(found[0]), (owner, owner + ' *'))
 
 
 if __name__ == "__main__":

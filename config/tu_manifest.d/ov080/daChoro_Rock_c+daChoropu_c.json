@@ -1,15 +1,15 @@
 {
   "id": "ov080/daChoro_Rock_c+daChoropu_c",
   "module": "ov080",
-  "source": "src/actors/daChoropu_c.cpp",
-  "promoted_source": "src/actors/daChoropu_c.cpp",
+  "source": "src/game/actors/d_a_choropu.cpp",
+  "promoted_source": "src/game/actors/d_a_choropu.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x2123740..0x2124998, 24 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daChoro_Rock_c, daChoropu_c",
     "module sinit corroboration: 3 sinit(s) / 3 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "classInit fold (0930c): the CHORO_ROCK and CHOROPU registry factories daChoro_Rock_c_classInit (0x02124998, 0x48) and daChoropu_c_classInit (0x021249e0, 0x40) abut the tu_map run's end 0x02124998 back to back, with no gap and no other symbol between; tu_map left each in its own unlabelled unit because it cuts on symbol name. The widened range 0x02123740..0x02124a20 (26 functions) ends where the daBttBk_c TU (src/actors/daBttBk_c.cpp) begins."
+    "classInit fold (0930c): the CHORO_ROCK and CHOROPU registry factories daChoro_Rock_c_classInit (0x02124998, 0x48) and daChoropu_c_classInit (0x021249e0, 0x40) abut the tu_map run's end 0x02124998 back to back, with no gap and no other symbol between; tu_map left each in its own unlabelled unit because it cuts on symbol name. The widened range 0x02123740..0x02124a20 (26 functions) ends where the daBttBk_c TU (src/game/actors/d_a_btt_bk.cpp) begins."
   ],
   "sections": [
     {
@@ -36,6 +36,11 @@
       "name": ".bss",
       "start": "0x021283c0",
       "end": "0x02128468"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x0212766c",
+      "end": "0x02127714"
     }
   ],
   "functions": [
@@ -75,77 +80,77 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123860Ev",
+      "symbol": "_ZN11daChoropu_c10UpdateLeapEv",
       "address": "0x02123860",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov080_02123860.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123924Ev",
+      "symbol": "_ZN11daChoropu_c10UpdateWaitEv",
       "address": "0x02123924",
       "size": "0x00000110",
       "legacy_source": "src/func_ov080_02123924.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123a34Ev",
+      "symbol": "_ZN11daChoropu_c15UpdateThrowRockEv",
       "address": "0x02123a34",
       "size": "0x000001f0",
       "legacy_source": "src/func_ov080_02123a34.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123c24Ev",
+      "symbol": "_ZN11daChoropu_c12UpdateEmergeEv",
       "address": "0x02123c24",
       "size": "0x000002a8",
       "legacy_source": "src/func_ov080_02123c24.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123eccEv",
+      "symbol": "_ZN11daChoropu_c12UpdateHiddenEv",
       "address": "0x02123ecc",
       "size": "0x00000100",
       "legacy_source": "src/func_ov080_02123ecc.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123fccEv",
+      "symbol": "_ZN11daChoropu_c11UpdateSetupEv",
       "address": "0x02123fcc",
       "size": "0x000000bc",
       "legacy_source": "src/func_ov080_02123fcc.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02124088Ev",
+      "symbol": "_ZN11daChoropu_c16KnockUndergroundEv",
       "address": "0x02124088",
       "size": "0x00000180",
       "legacy_source": "src/func_ov080_02124088.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02124208Ev",
+      "symbol": "_ZN11daChoropu_c15HandleCollisionEv",
       "address": "0x02124208",
       "size": "0x00000158",
       "legacy_source": "src/func_ov080_02124208.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_02124360Ev",
+      "symbol": "_ZN11daChoropu_c8PassTurnEv",
       "address": "0x02124360",
       "size": "0x00000078",
       "legacy_source": "src/func_ov080_02124360.c",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN11daChoropu_c19func_ov080_021243d8Ev",
+      "symbol": "_ZN11daChoropu_c17UpdateModelMatrixEv",
       "address": "0x021243d8",
       "size": "0x00000040",
       "legacy_source": "src/func_ov080_021243d8.c",
       "ordinal": 14
     },
     {
-      "symbol": "func_ov080_02124418",
+      "symbol": "_ZN14daChoro_Rock_c17UpdateModelMatrixEv",
       "address": "0x02124418",
       "size": "0x00000040",
       "legacy_source": "src/func_ov080_02124418.c",
@@ -208,14 +213,14 @@
       "ordinal": 23
     },
     {
-      "symbol": "daChoro_Rock_c_classInit",
+      "symbol": "_Z24daChoro_Rock_c_classInitv",
       "address": "0x02124998",
       "size": "0x00000048",
       "legacy_source": "src/d_a_choro_rock.c",
       "ordinal": 24
     },
     {
-      "symbol": "daChoropu_c_classInit",
+      "symbol": "_Z21daChoropu_c_classInitv",
       "address": "0x021249e0",
       "size": "0x00000040",
       "legacy_source": "src/d_a_choropu.c",
@@ -272,14 +277,14 @@
       "address": "0x021283c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model file handle constructed with file ID 0x2d1; Model::LoadFile consumes it in InitResources and CleanupResources releases it"
+      "evidence": "model file handle constructed with file ID 0x2d1; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
       "symbol": "data_ov080_021283c8",
       "address": "0x021283c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model file handle constructed with file ID 0x2d6; Model::LoadFile consumes it in both classes' InitResources and CleanupResources releases it"
+      "evidence": "model file handle constructed with file ID 0x2d6; dExtSimpleModel_c::LoadFile consumes it in both classes' InitResources and CleanupResources releases it"
     },
     {
       "symbol": "data_ov080_021283d0",
@@ -361,33 +366,35 @@
   ],
   "notes": [
     "Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
-    "tubuild create warning: RAW: src/func_ov080_02123924.cpp (func_ov080_02123924) did not split (the definition is inside the extern \"C\" block opened on line 9, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c7AdvanceEv' differs between the legacy file that used to hold func_ov080_02123860 and the one that held func_ov080_02123a34; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov080_02123860 and the one that held func_ov080_02123a34; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c7AdvanceEv' differs between the legacy file that used to hold func_ov080_02123860 and the one that held func_ov080_02123c24; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov080_02123860 and the one that held func_ov080_02123c24; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held func_ov080_02123c24; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held func_ov080_02123ecc; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold func_ov080_02123c24 and the one that held func_ov080_02123ecc; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held func_ov080_02123ecc; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov080_02124360' differs between the legacy file that used to hold func_ov080_02123860 and the one that held func_ov080_02123ecc; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov080_02124360' differs between the legacy file that used to hold func_ov080_02123860 and the one that held func_ov080_02124088; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held func_ov080_02124088; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held func_ov080_02124088; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held func_ov080_02124088; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold func_ov080_02124088 and the one that held func_ov080_02124360; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning: RAW: src/func_ov080_02123924.cpp (UpdateWait) did not split (the definition is inside the extern \"C\" block opened on line 9, so it was consumed as a declaration -- tubuild cannot place a block-scoped member in a TU); carried verbatim -- its own includes/declarations stay inside its member block",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c7AdvanceEv' differs between the legacy file that used to hold UpdateLeap and the one that held UpdateThrowRock; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold UpdateLeap and the one that held UpdateThrowRock; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c7AdvanceEv' differs between the legacy file that used to hold UpdateLeap and the one that held UpdateEmerge; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold UpdateLeap and the one that held UpdateEmerge; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold UpdateThrowRock and the one that held UpdateEmerge; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold UpdateThrowRock and the one that held UpdateHidden; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold UpdateEmerge and the one that held UpdateHidden; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold UpdateThrowRock and the one that held UpdateHidden; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov080_02124360' differs between the legacy file that used to hold UpdateLeap and the one that held UpdateHidden; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov080_02124360' differs between the legacy file that used to hold UpdateLeap and the one that held KnockUnderground; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold UpdateThrowRock and the one that held KnockUnderground; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold UpdateThrowRock and the one that held KnockUnderground; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold UpdateThrowRock and the one that held KnockUnderground; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold KnockUnderground and the one that held PassTurn; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov080_021283c8' differs between the legacy file that used to hold _ZN11daChoropu_c16CleanupResourcesEv and the one that held _ZN14daChoro_Rock_c16CleanupResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold func_ov080_02124088 and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN6Player4HurtERK7Vector3j5Fix12IiEjjj' differs between the legacy file that used to hold func_ov080_02124208 and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold func_ov080_02123c24 and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov080_02123a34 and the one that held _ZN11daChoropu_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Model8LoadFileER13SharedFilePtr' differs between the legacy file that used to hold _ZN11daChoropu_c13InitResourcesEv and the one that held _ZN14daChoro_Rock_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no declaration of this mangled symbol survives in the promoted TU; its members call the real member function instead. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9ModelBase7SetFileEP8BMD_Fileii' differs between the legacy file that used to hold _ZN11daChoropu_c13InitResourcesEv and the one that held _ZN14daChoro_Rock_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no declaration of this mangled symbol survives in the promoted TU; its members call the real member function instead. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold KnockUnderground and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c4HurtERK7Vector3j5Fix12IiEjjj' differs between the legacy file that used to hold HandleCollision and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold UpdateThrowRock and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold UpdateEmerge and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold UpdateThrowRock and the one that held _ZN11daChoropu_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN17dExtSimpleModel_c8LoadFileER13SharedFilePtr' differs between the legacy file that used to hold _ZN11daChoropu_c13InitResourcesEv and the one that held _ZN14daChoro_Rock_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no declaration of this mangled symbol survives in the promoted TU; its members call the real member function instead. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN11dExtModel_c7SetFileEP8BMD_Fileii' differs between the legacy file that used to hold _ZN11daChoropu_c13InitResourcesEv and the one that held _ZN14daChoro_Rock_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no declaration of this mangled symbol survives in the promoted TU; its members call the real member function instead. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7dCcAc_c4InitEP8dActor_c5Fix12IiES3_jj' differs between the legacy file that used to hold _ZN11daChoropu_c13InitResourcesEv and the one that held _ZN14daChoro_Rock_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "classInit fold (0930c): daChoro_Rock_c_classInit and daChoropu_c_classInit are folded in last, in ROM order, under the file's `#pragma defer_codegen off`, each as `return new X();`. The retired one-function sources hand-called fBase_c::operator new (852 = 0x354 / 396 = 0x18c), the base constructor (dEnemyBase_c C2 / dActor_c C2), the vtable store and the member C1 constructors (Model 0x110, dCcAc_c 0x160, dBgCh_Actr 0x194 / ModelAnim 0xd4, dCcAc_c 0x138); neither class has a user-declared constructor, so the synthesized ones emit the identical sequence and no new compiler-only output. tubuild verify: 26/26 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED. Retired src/d_a_choro_rock.c and src/d_a_choropu.c; their credit carries in attribution.json as path#symbol overrides.",
-    "Static initializer folded: the two ChoropuModelFile handles (files 0x2d1, 0x2d6), the four ChoropuAnimationFilePtr handles (files 0x2d2, 0x2d3, 0x2d4, 0x2d5), their destructor-registration nodes, the six PMF descriptors and the six state rows make mwcc emit __sinit_daChoropu_c.cpp itself (0x1a0, raw-byte-identical to retail __sinit_ov080_021278c0 with the same relocation sites); the handwritten src/unnamed/ov080/__sinit_ov080_021278c0.c is retired. All twelve compiler temps (@1010-@1015 nodes, @1017-@1027 descriptors) are fleet-unique, so no defined_symbol_renames are needed. Every state slot targets a daChoropu_c member method, so the rows stay plain PMF pairs with no free-function union. This fold does NOT license the rodata handle table (0x0212766c), the RTTI chains, the g_profile rows or the vtables, which stay compiler-only deadstrip.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
+    "classInit fold (0930c): daChoro_Rock_c_classInit and daChoropu_c_classInit are folded in last, in ROM order, under the file's `#pragma defer_codegen off`, each as `return new X();`. The retired one-function sources hand-called fBase_c::operator new (852 = 0x354 / 396 = 0x18c), the base constructor (dEnemyBase_c C2 / dActor_c C2), the vtable store and the member C1 constructors (dExtSimpleModel_c 0x110, dCcAc_c 0x160, dBgCh_Actr 0x194 / dExtAnmModel_c 0xd4, dCcAc_c 0x138); neither class has a user-declared constructor, so the synthesized ones emit the identical sequence and no new compiler-only output. tubuild verify: 26/26 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED. Retired src/d_a_choro_rock.c and src/d_a_choropu.c; their credit carries in attribution.json as path#symbol overrides.",
+    "Static initializer folded: the two ChoropuModelFile handles (files 0x2d1, 0x2d6), the four ChoropuAnimationFilePtr handles (files 0x2d2, 0x2d3, 0x2d4, 0x2d5), their destructor-registration nodes, the six PMF descriptors and the six state rows make mwcc emit __sinit_d_a_choropu.cpp itself (0x1a0, raw-byte-identical to retail __sinit_ov080_021278c0 with the same relocation sites); the handwritten src/unnamed/ov080/__sinit_ov080_021278c0.c is retired. All twelve compiler temps (@1010-@1015 nodes, @1017-@1027 descriptors) are fleet-unique, so no defined_symbol_renames are needed. Every state slot targets a daChoropu_c member method, so the rows stay plain PMF pairs with no free-function union. This fold does NOT license the rodata handle table (0x0212766c), the RTTI chains, the g_profile rows or the vtables, which stay compiler-only deadstrip.",
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
+    "Collision property member calls replace local helper declarations. Reconciled 12 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (64 sections, 289 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
+    "Static initializer folded: the two ChoropuModelFile handles (files 0x2d1, 0x2d6), the four ChoropuAnimationFilePtr handles (files 0x2d2, 0x2d3, 0x2d4, 0x2d5), their destructor-registration nodes, the six PMF descriptors and the six state rows make mwcc emit __sinit_d_a_choropu.cpp itself (0x1a0, raw-byte-identical to retail __sinit_ov080_021278c0 with the same relocation sites); the handwritten src/unnamed/ov080/__sinit_ov080_021278c0.c is retired. All twelve compiler temps (@1020-@1025 nodes, @1027-@1037 descriptors) are fleet-unique, so no defined_symbol_renames are needed. Every state slot targets a daChoropu_c member method, so the rows stay plain PMF pairs with no free-function union. This fold does NOT license the rodata handle table (0x0212766c), the RTTI chains, the g_profile rows or the vtables, which stay compiler-only deadstrip."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -530,6 +537,13 @@
           "start": "0x021283c0",
           "end": "0x02128468",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x0212766c",
+          "end": "0x02127714",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
@@ -700,28 +714,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -851,7 +845,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_daChoropu_c.cpp",
+      "symbol": "__sinit_d_a_choropu.cpp",
       "address": "0x021278c0",
       "size": "0x1a0",
       "binding": "STB_GLOBAL",
@@ -860,59 +854,22 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daChoropu_c.cpp",
+      "symbol": ".p__sinit_d_a_choropu.cpp",
       "address": "0x02127f60",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other two .ctor words belong to the daBttBk_c and daPicGate_c TUs"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN16ChoropuModelFileC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN16ChoropuModelFileD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN23ChoropuAnimationFilePtrC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the animation wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN23ChoropuAnimationFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the animation wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daChoropu_c.cpp",
+      "symbol": "__sinit_d_a_choropu.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daChoropu_c.cpp",
+      "symbol": ".p__sinit_d_a_choropu.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -996,7 +953,7 @@
       "source": "0x021278d0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1006,7 +963,7 @@
       "source": "0x021278e0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1016,7 +973,7 @@
       "source": "0x021278ec",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1026,7 +983,7 @@
       "source": "0x021278fc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1036,7 +993,7 @@
       "source": "0x02127908",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1046,7 +1003,7 @@
       "source": "0x02127918",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1056,7 +1013,7 @@
       "source": "0x02127924",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1066,7 +1023,7 @@
       "source": "0x02127934",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1076,7 +1033,7 @@
       "source": "0x02127940",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1086,7 +1043,7 @@
       "source": "0x02127950",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1096,7 +1053,7 @@
       "source": "0x0212795c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -1106,7 +1063,7 @@
       "source": "0x0212796c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1126,7 +1083,7 @@
       "source": "0x02127a00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -1176,7 +1133,7 @@
       "source": "0x02127a1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -1326,7 +1283,7 @@
       "source": "0x02127f60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daChoropu_c.cpp",
+      "symbol": "__sinit_d_a_choropu.cpp",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021278c0"
@@ -1336,7 +1293,7 @@
       "source": "0x02127f80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123a34Ev",
+      "symbol": "_ZN11daChoropu_c15UpdateThrowRockEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02123a34"
@@ -1346,7 +1303,7 @@
       "source": "0x02127f88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123eccEv",
+      "symbol": "_ZN11daChoropu_c12UpdateHiddenEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02123ecc"
@@ -1356,7 +1313,7 @@
       "source": "0x02127f90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123860Ev",
+      "symbol": "_ZN11daChoropu_c10UpdateLeapEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02123860"
@@ -1366,7 +1323,7 @@
       "source": "0x02127f98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123924Ev",
+      "symbol": "_ZN11daChoropu_c10UpdateWaitEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02123924"
@@ -1376,7 +1333,7 @@
       "source": "0x02127fa0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123fccEv",
+      "symbol": "_ZN11daChoropu_c11UpdateSetupEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02123fcc"
@@ -1386,72 +1343,135 @@
       "source": "0x02127fa8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daChoropu_c19func_ov080_02123c24Ev",
+      "symbol": "_ZN11daChoropu_c12UpdateEmergeEv",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02123c24"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x0212766c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov080_021283e8",
+      "addend": 0,
+      "target_module": "ov080",
+      "target_address": "0x021283e8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02127670",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov080_021283d0",
+      "addend": 0,
+      "target_module": "ov080",
+      "target_address": "0x021283d0"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02127674",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov080_021283d8",
+      "addend": 0,
+      "target_module": "ov080",
+      "target_address": "0x021283d8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x02127678",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov080_021283e0",
+      "addend": 0,
+      "target_module": "ov080",
+      "target_address": "0x021283e0"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@1033",
+      "from": "@1149",
       "to": "@1010",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1070 to @1016 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1016 to @1028 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1028 to @1035 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1035 to @1031 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1031 to @1018 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1018 to @1055 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1057 to @1059 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1057 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1061 to @1151 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1151 to @1149 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1034",
+      "from": "@1150",
       "to": "@1011",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1071 to @1017 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1017 to @1029 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1029 to @1036 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1036 to @1032 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1032 to @1019 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1019 to @1056 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1058 to @1060 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1058 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1062 to @1152 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1152 to @1150 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1035",
+      "from": "@1151",
       "to": "@1012",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1072 to @1018 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1018 to @1030 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1030 to @1037 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1037 to @1033 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1033 to @1020 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1020 to @1057 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1059 to @1061 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1059 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1063 to @1153 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1153 to @1151 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1036",
+      "from": "@1152",
       "to": "@1013",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1073 to @1019 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1019 to @1031 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1031 to @1038 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1038 to @1034 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1034 to @1021 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1021 to @1058 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1060 to @1062 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1060 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1064 to @1154 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1154 to @1152 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1037",
+      "from": "@1153",
       "to": "@1014",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1074 to @1020 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1020 to @1032 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1032 to @1039 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1039 to @1035 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1035 to @1022 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1022 to @1059 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1061 to @1063 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1061 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1065 to @1155 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1155 to @1153 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1038",
+      "from": "@1154",
       "to": "@1015",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1075 to @1021 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1021 to @1033 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1033 to @1040 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1040 to @1036 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1036 to @1023 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1023 to @1060 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1062 to @1064 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1062 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1066 to @1156 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1156 to @1154 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1040",
+      "from": "@1156",
       "to": "@1017",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1077 to @1023 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1023 to @1035 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1035 to @1042 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1042 to @1038 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1038 to @1025 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1025 to @1062 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1064 to @1066 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1064 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1068 to @1158 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1158 to @1156 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1042",
+      "from": "@1158",
       "to": "@1019",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1079 to @1025 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1025 to @1037 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1037 to @1044 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1044 to @1040 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1040 to @1027 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1027 to @1064 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1066 to @1068 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1066 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1070 to @1160 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1160 to @1158 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1044",
+      "from": "@1160",
       "to": "@1021",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1081 to @1027 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1027 to @1039 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1039 to @1046 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1046 to @1042 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1042 to @1029 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1029 to @1066 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1068 to @1070 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1068 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1072 to @1162 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1162 to @1160 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1046",
+      "from": "@1162",
       "to": "@1023",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1083 to @1029 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1029 to @1041 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1041 to @1048 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1048 to @1044 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1044 to @1031 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1031 to @1068 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1070 to @1072 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1070 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1074 to @1164 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1164 to @1162 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1048",
+      "from": "@1164",
       "to": "@1025",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1085 to @1031 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1031 to @1043 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1043 to @1050 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1050 to @1046 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1046 to @1033 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1033 to @1070 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1072 to @1074 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1072 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1076 to @1166 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1166 to @1164 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1050",
+      "from": "@1166",
       "to": "@1027",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; removing the local Spawn declaration shifts this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @1087 to @1033 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1033 to @1045 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @1045 to @1052 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @1052 to @1048 when its local copies of header-declared functions gave way to the header (measured by pairing compiled objects). Re-keyed from @1048 to @1035 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1035 to @1072 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1074 to @1076 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @1074 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1078 to @1168 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1168 to @1166 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov080_0212766c",
+      "address": "0x0212766c",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "four animation handles"
+    },
+    {
+      "symbol": "data_ov080_0212767c",
+      "address": "0x0212767c",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "leap cylinder heights in whole units, 18 frames"
+    },
+    {
+      "symbol": "data_ov080_021276c4",
+      "address": "0x021276c4",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "cylinder heights for frames 6 through 25"
     }
   ]
 }

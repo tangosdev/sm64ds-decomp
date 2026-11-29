@@ -2,12 +2,12 @@
 #define DAPGBBY_C_H
 #include "types.h"
 #include "dActor_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
 
-struct Player;
+struct daPly_c;
 
 /* PENGUIN_BABY -- ov072/daPgBby_c, the lost baby penguin of Cool, Cool
  * Mountain that the player carries back to its mother.
@@ -26,10 +26,10 @@ struct Player;
  * pairs in overlay .bss (built by this overlay's static initializer);
  * mStateId mirrors the index and mSubState is the per-state step counter.
  *
- *   0  func_ov072_02121c94 / func_ov072_02121a84
- *   1  func_ov072_02121a28 / func_ov072_021218dc
- *   2  func_ov072_02121890 / func_ov072_021217ac
- *   3  func_ov072_02121758 / func_ov072_02121670
+ *   0  StateKeepDistanceEnter / StateKeepDistanceUpdate
+ *   1  StateDiveEnter / StateDiveUpdate
+ *   2  StateHeldEnter / StateHeldUpdate
+ *   3  StateWalkToMotherEnter / StateWalkToMotherUpdate
  *   4  func_ov072_02121640 / func_ov072_021214dc
  *   5  func_ov072_02121368 / func_ov072_021212c0
  *
@@ -51,20 +51,15 @@ struct daPgBby_c : dActor_c {
         StateFunc update;
     };
 
-    /* The player whose Yoshi has the penguin in its mouth; state 5's enter
-       step places the penguin in front of it and clears it. */
-    Player *mEatingPlayer;          /* 0x0d0 */
-    ModelAnim mModelAnim;           /* 0x0d4 */
+    dExtAnmModel_c mAnmModel;       /* 0x0d4 */
     dExtShadowModel_c mShadowModel;       /* 0x138 */
     dCcAc_c mCylClsn;               /* 0x160 */
     dBgCh_Actr mWithMeshClsn;       /* 0x194 */
-    /* Copy of mPosX/Y/Z taken once in InitResources and never written
+    /* Copy of mPos.x/.y/.z taken once in InitResources and never written
        again; the respawn check teleports back here. */
-    s32 mSpawnPosX;                 /* 0x350 */
-    s32 mSpawnPosY;                 /* 0x354 */
-    s32 mSpawnPosZ;                 /* 0x358 */
+    Vector3 mSpawnPos;              /* 0x350 */
     State *mState;                  /* 0x35c -- current {enter, update} pair */
-    Player *mCarrier;               /* 0x360 -- the player holding it */
+    daPly_c *mCarrier;              /* 0x360 -- the player holding it */
     /* Lazily filled with FindWithActorID(0x101, 0) and never cleared.
        Actor 0x101 (257) is PENGUIN_MOTHER (notes/ead-debug-name-crossref.md). */
     dActor_c *mMother;              /* 0x364 */
@@ -72,28 +67,28 @@ struct daPgBby_c : dActor_c {
     u16 mRespawnTimer;              /* 0x36c */
     u8  mSubState;                  /* 0x36e */
 
-    void func_ov072_02120d04();             /* respawn check */
-    void func_ov072_02120ddc();             /* near the mother: state 3 */
-    void func_ov072_02120e20();             /* a diving player: state 1 */
+    void CheckRespawn();                    /* respawn check */
+    void CheckNearMother();                 /* near the mother: state 3 */
+    void CheckDive();                       /* a diving player: state 1 */
     int  func_ov072_02120e50();             /* touched: state 4 or 2 */
-    int  func_ov072_02120f14();             /* step-height guard */
-    void func_ov072_02120fd4(dBgCh_Actr *clsn); /* slope/wall pass */
-    void func_ov072_021210c4();             /* place the model, size the shadow */
+    int GuardStepHeight();                  /* step-height guard */
+    void UpdateFloorAndWalls(dBgCh_Actr *clsn); /* slope/wall pass */
+    void UpdateModelAndShadow();                /* place the model, size the shadow */
     int  func_ov072_021212c0();             /* state 5, update */
     int  func_ov072_02121368();             /* state 5, enter */
     int  func_ov072_021214dc();             /* state 4, update */
     int  func_ov072_02121640();             /* state 4, enter */
-    int  func_ov072_02121670();             /* state 3, update */
-    int  func_ov072_02121758();             /* state 3, enter */
-    int  func_ov072_021217ac();             /* state 2, update */
-    int  func_ov072_02121890();             /* state 2, enter */
-    int  func_ov072_021218dc();             /* state 1, update */
-    int  func_ov072_02121a28();             /* state 1, enter */
-    int  func_ov072_02121a84();             /* state 0, update */
-    int  func_ov072_02121c94();             /* state 0, enter */
-    void func_ov072_02121cdc();             /* run the update step */
-    void func_ov072_02121d18();             /* run the enter step */
-    void func_ov072_02121d50(int state);    /* switch state, run enter */
+    int StateWalkToMotherUpdate();          /* state 3, update */
+    int StateWalkToMotherEnter();           /* state 3, enter */
+    int StateHeldUpdate();                  /* state 2, update */
+    int StateHeldEnter();                   /* state 2, enter */
+    int StateDiveUpdate();                  /* state 1, update */
+    int StateDiveEnter();                   /* state 1, enter */
+    int StateKeepDistanceUpdate();          /* state 0, update */
+    int StateKeepDistanceEnter();           /* state 0, enter */
+    void CallStateUpdate();                 /* run the update step */
+    void CallStateEnter();                  /* run the enter step */
+    void ChangeState(int state);            /* switch state, run enter */
 
     virtual s32  InitResources();               /* slot  0 */
     virtual s32  CleanupResources();            /* slot  3 */
@@ -101,16 +96,13 @@ struct daPgBby_c : dActor_c {
     virtual s32  Render();                      /* slot  9 */
     virtual void OnPendingDestroy();            /* slot 12 */
     virtual s32  OnYoshiTryEat();               /* slot 18 */
-    virtual void OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
 
     /* Declared last and inline so class instantiation emits the retail D1/D0
        pair in that order, with no separate D2 body. */
     virtual ~daPgBby_c() {}                     /* slots 16 (D1), 17 (D0) */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daPgBby_c_size_must_be_0x370[sizeof(daPgBby_c) == 0x370 ? 1 : -1];
-#endif
 
 #endif

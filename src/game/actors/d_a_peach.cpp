@@ -1,0 +1,381 @@
+//cpp
+/* Princess Peach in the castle courtyard (PEACH_PRINCESS). Five state
+ * pairs. SetState selects one, and each state writes 0..4 into mStateValue.
+ * defer_codegen off: D1 then D0, no D2. Source follows the ROM.
+ */
+// NOTES:
+// - Vec3_VertAngle and AngleDiff have no header declaration, so they stay
+//   local.
+#include "common.h"
+#include "nitro/fx/fx.h"
+#include "daPeach_c.h"
+#include "dActor_c.h"
+#include "daPly_c.h"
+#include "SharedFilePtr.h"
+#include "dExtFrameCtrl_c.h"
+#include "dCc_c.h"
+#include "types.h"
+#include "dBgCh_Actr.h"
+#include "math/Approach.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+#include "SpawnInfo.h"
+#include "nitro/fx/fx_cp.h"
+
+struct BMD_File;
+struct Vector3_16;
+
+/* local extern: no header declares these two. */
+extern "C" {
+int AngleDiff(int, int);
+}
+
+/* ov085 statics. This file does not include decl_common.h.
+ * data_ov085_0212f280 is the seven animation files, defined below. */
+
+/* Runtime asset handles, distinct from the NitroFS file IDs. */
+enum daPeach_c_AssetId {
+    ASSET_PEACH_JUMP_BCA = 0x03f0,
+    ASSET_PEACH_JUMP_END_BCA = 0x03f1,
+    ASSET_PEACH_JUMP_LOOP_BCA = 0x03f2,
+    ASSET_PEACH_LOW_BMD = 0x03f3,
+    ASSET_PEACH_OP_WAIT_BCA = 0x03f4,
+    ASSET_PEACH_RUN_BCA = 0x03f6,
+    ASSET_PEACH_WAIT_BCA = 0x03f7,
+    ASSET_PEACH_WALK_BCA = 0x03f9
+};
+
+/* This TU's file handles, in the order the retail initializer (0x0212f3a0)
+   builds them. */
+ModelFile gPeachModelFile(ASSET_PEACH_LOW_BMD);
+AnimFile gPeachWaitAnimationFile(ASSET_PEACH_WAIT_BCA);
+AnimFile gPeachWalkAnimationFile(ASSET_PEACH_WALK_BCA);
+AnimFile gPeachRunAnimationFile(ASSET_PEACH_RUN_BCA);
+AnimFile gPeachJumpAnimationFile(ASSET_PEACH_JUMP_BCA);
+AnimFile gPeachJumpEndAnimationFile(ASSET_PEACH_JUMP_END_BCA);
+AnimFile gPeachJumpLoopAnimationFile(ASSET_PEACH_JUMP_LOOP_BCA);
+AnimFile gPeachOpWaitAnimationFile(ASSET_PEACH_OP_WAIT_BCA);
+extern SharedFilePtr *const data_ov085_0212f280[7] = {
+    &gPeachWaitAnimationFile,   &gPeachWalkAnimationFile,    &gPeachRunAnimationFile,
+    &gPeachJumpAnimationFile,   &gPeachJumpEndAnimationFile, &gPeachJumpLoopAnimationFile,
+    &gPeachOpWaitAnimationFile,
+};
+
+/* SetState indexes this by state. Each record is {init, behavior} as SetState
+   and Behavior call it; the member names predate this table and do not
+   follow the record order. */
+daPeach_c::StateEntry data_ov085_0213055c[5] = {
+    {&daPeach_c::State4, &daPeach_c::InitState3}, {&daPeach_c::InitState1, &daPeach_c::State3},
+    {&daPeach_c::State1, &daPeach_c::InitState4}, {&daPeach_c::InitState2, &daPeach_c::State2},
+    {&daPeach_c::State0, &daPeach_c::InitState0},
+};
+
+#pragma defer_codegen off
+
+/* ONE declaration, TWO ROM functions. mwccarm emits the complete variant D1
+ * and the deleting variant D0 from the single destructor this class declares,
+ * so D0 has no source of its own; with deferred code generation off they land
+ * in the cartridge's order, D1 first at 0x02129d18 and D0 at 0x02129d60.
+ *
+ * There is nothing to write. The vptr store and the four member destructor
+ * calls -- dBgCh_Actr at 0x194, dCcAc_c at 0x160, dExtShadowModel_c at 0x138,
+ * dExtAnmModel_c at 0xd4 -- and then dActor_c's own step are every one a
+ * consequence of `struct daPeach_c : dActor_c` and the members that
+ * declaration types. D0's deallocation is the inline operator delete reached
+ * through fBase_c, which is why nothing here mentions a heap.
+ *
+ * daPeach_c declares its destructor in the class body. The two functions
+ * below demand D1 and D0, in that order: a destructor call, then a
+ * delete-expression. Nothing calls either one, so the link drops them.
+ * include/daPeach_c.h stays as it is. */
+void PeachDemandCompleteDtor(daPeach_c *peach) {
+    peach->~daPeach_c();
+}
+
+void PeachDemandDeletingDtor(daPeach_c *peach) {
+    delete peach;
+}
+
+/* Peach turns her head toward the nearest player, but only when he is close
+ * enough (0x15e000) and roughly in front of her (within 0x3000 of her
+ * facing). Otherwise both target angles fall back to zero and she looks
+ * straight ahead. The two ApproachLinear calls make the turn gradual. */
+void daPeach_c::UpdateLookAt() {
+    daPly_c *player = ClosestPlayer();
+    if (player == 0)
+        return;
+    Vector3 target;
+    Vector3 *playerPos = &player->mPos;
+    target = *playerPos;
+    int dist = Vec3_HorzDist(&mPos, &target);
+    target.y = target.y - 0x1e000;
+    short yaw = Vec3_HorzAngle(&mPos, &target);
+    short pitch = Vec3_VertAngle(&mPos, &target);
+    if (dist < 0x15e000 && AngleDiff(yaw, mAngle.y) < 0x3000) {
+        mTargetLookVertAngle = pitch;
+        mTargetLookHorzAngle = mAngle.y - yaw;
+    } else {
+        mTargetLookVertAngle = 0;
+        mTargetLookHorzAngle = 0;
+    }
+    ApproachLinear(mLookHorzAngle, mTargetLookHorzAngle, 0x250);
+    ApproachLinear(mLookVertAngle, mTargetLookVertAngle, 0x100);
+}
+
+/* The floor normal becomes a pitch at +0xa8 so Peach stands square on a
+ * slope. The wall branch reads its normal and drops it -- the ROM computes
+ * the copy and uses nothing of it. */
+void daPeach_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
+    Vector3 floorN;
+    Vector3 wallN;
+    dBgCh_Actr_UpdateContinuous_Veneer(clsn);
+    if (clsn->IsOnGround()) {
+        clsn->GetFloorResult()->surface.CopyNormalTo(floorN);
+        if (floorN.y != 0) {
+            int x = FX_MUL(floorN.x, mSpeed.x);
+            int z = FX_MUL(floorN.z, mSpeed.z);
+            mSpeed.y = -(FX_Div(x + z, floorN.y) + 0x8000);
+        }
+    }
+    if (clsn->IsOnWall()) {
+        clsn->GetWallResult()->surface.CopyNormalTo(wallN);
+    }
+}
+
+/* Whether the actor whose id sits in mCylinder.otherOwner still exists and
+ * is a player (actorID 0xbf). InitState0 and InitState4 call it and ignore
+ * the answer. */
+int daPeach_c::IsTouchingPlayer() {
+    unsigned int id = mCylinder.otherOwner;
+    void *actor;
+    unsigned short kind;
+    int alive;
+    if (id == 0)
+        return id;
+    actor = dActor_c::FindWithID(id);
+    if (actor == 0)
+        return (int)actor;
+    kind = ((dActor_c *)actor)->actorID;
+    if (kind == 0xbf)
+        alive = 1;
+    else
+        alive = 0;
+    switch (alive) {
+    case 0:
+        return alive;
+    default:
+        return alive;
+    }
+}
+
+/* The model matrix is rebuilt from the body angle and the position, then
+ * the head joint's own matrix (bone 18 of the animated model) is rotated by
+ * the two look angles through the scratch matrix at gScratchMtx. */
+void daPeach_c::UpdateModel() {
+    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+    gScratchMtx = mAnmModel.data.transforms[18];
+    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mLookHorzAngle);
+    Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mLookVertAngle);
+    mAnmModel.data.transforms[18] = gScratchMtx;
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x8c000, 0x32000, 15);
+}
+
+int daPeach_c::InitState0() {
+    UpdatePos(&mCylinder);
+    UpdateGroundCollision(&mWithMeshClsn);
+    IsTouchingPlayer();
+    return 1;
+}
+
+int daPeach_c::State0() {
+    mAnmModel.SetAnim((BCA_File *)gPeachJumpAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetFlags(0x40000000);
+    mHorzSpeed = 0x4000;
+    mSpeed.y = 0xa000;
+    mStateValue = 4;
+    return 1;
+}
+
+int daPeach_c::State2() {
+    return 1;
+}
+
+int daPeach_c::InitState2() {
+    mAnmModel.SetAnim((BCA_File *)gPeachRunAnimationFile.filePtr, 0, 0x1000, 0);
+    mHorzSpeed = 0x4000;
+    mStateValue = 3;
+    return 1;
+}
+
+int daPeach_c::InitState4() {
+    short angY = mAngle.y;
+    mPrevAngle.y = angY;
+    UpdatePos(&mCylinder);
+    UpdateGroundCollision(&mWithMeshClsn);
+    IsTouchingPlayer();
+    return 1;
+}
+
+int daPeach_c::State1() {
+    mAnmModel.SetAnim((BCA_File *)gPeachWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mHorzSpeed = 0x1800;
+    mStateValue = 2;
+    return 1;
+}
+
+/* The conversation, in three steps held in mTalkState: start the talk, turn
+ * to face the player and put the message up, then wait for the player's talk
+ * state to go back to -1. */
+int daPeach_c::State3() {
+    Vector3 msgPos;
+    switch (mTalkState) {
+    case 0:
+        if (mTalkPlayer->StartTalk(*this, 1) != 0)
+            mTalkState += 1;
+        break;
+    case 1:
+        if (ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos), 0x514) != 0) {
+            msgPos.x = mPos.x;
+            msgPos.y = mPos.y;
+            msgPos.z = mPos.z;
+            msgPos.y = msgPos.y + 0xa0000;
+            if (mTalkPlayer->ShowMessage(*this, 0xd0, &msgPos, 0, 0) != 0)
+                mTalkState += 1;
+        }
+        break;
+    case 2:
+        if (mTalkPlayer->GetTalkState() == -1)
+            SetState(0);
+        break;
+    }
+    return 1;
+}
+
+int daPeach_c::InitState1() {
+    mAnmModel.SetAnim((BCA_File *)gPeachWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.currFrame = 0;
+    mAnmModel.Advance();
+    mTalkState = 1;
+    mStateValue = 1;
+    return 1;
+}
+
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == 0xbf;
+}
+
+/* The same liveness question IsTouchingPlayer asks, written out here
+ * instead of called -- the ROM inlines it at this one site. */
+int daPeach_c::InitState3() {
+    if (mCylinder.hitFlags & 0x8000000) {
+        dActor_c *a = dActor_c::FindWithID(mCylinder.otherOwner);
+        if (a) {
+            if (IsPlayerActor(a)) {
+                mTalkPlayer = (daPly_c *)a;
+                if (mTalkPlayer->StartTalk(*this, false)) {
+                    SetState(1);
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+int daPeach_c::State4() {
+    mAnmModel.SetAnim((BCA_File *)gPeachOpWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mStateValue = 0;
+    return 1;
+}
+
+/* The behavior half of the selected row. The table rows are pairs of
+ * pointers-to-member copied out of the ten ROM constants at 0x0212ff34. */
+void daPeach_c::CallStateBehavior() {
+    (this->*mState->behavior)();
+}
+
+void daPeach_c::CallStateInit() {
+    (this->*mState->init)();
+}
+
+void daPeach_c::SetState(int state) {
+    mState = &data_ov085_0213055c[state];
+    CallStateInit();
+}
+
+/* One direct release, then a LOOP over a seven-entry table of pointers.
+ * Unlike every sibling in this overlay, which writes its releases out one per
+ * line, Peach's animation files are reached through data_ov085_0212f280 and
+ * freed by index. Seven is the count the ROM's `blt` tests against. */
+int daPeach_c::CleanupResources() {
+    gPeachModelFile.Release();
+    s32 i = 0;
+    do {
+        data_ov085_0212f280[i]->Release();
+        i++;
+    } while (i < 7);
+    return 1;
+}
+
+/* Empty -- the ROM body is a single `bx lr`. The override exists to suppress
+ * whatever the base does on pending destroy, not to do anything itself. */
+void daPeach_c::OnPendingDestroy() {}
+
+/* Qualified dExtSimpleModel_c::Render. dExtAnmModel_c overrides the slot. */
+int daPeach_c::Render() {
+    mAnmModel.dExtSimpleModel_c::Render(0);
+    return 1;
+}
+
+int daPeach_c::Behavior() {
+    CallStateBehavior();
+    UpdateLookAt();
+    if (mStateValue != 1)
+        mAnmModel.Advance();
+    mAnmModel.UpdateVerts();
+    mCylinder.Clear();
+    mCylinder.Update();
+    UpdateModel();
+    return 1;
+}
+
+/* dBgCh_Actr::Init's last parameter is a Vector3_16* as well -- the S5_ in
+ * ...P10Vector3_16S5_ back-references the pointer type, it is not an int. */
+int daPeach_c::InitResources() {
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gPeachModelFile);
+    mAnmModel.SetFile(f, 1, -1);
+    for (int i = 0; i < 7; i++)
+        dExtFrameCtrl_c::LoadFile(*data_ov085_0212f280[i]);
+    if (mShadowModel.InitCylinder() == 0)
+        return 0;
+    mCylinder.Init(this, 0x90000, 0xc0000, 0x4800004, 0);
+    mWithMeshClsn.Init(this, 0x40000, 0x40000, (Vector3_16 *)0, (Vector3_16 *)0);
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    SetState(0);
+    UpdateModel();
+    return 1;
+}
+
+/* PEACH_PRINCESS factory. */
+daPeach_c *daPeach_c_classInit(void) {
+    return new daPeach_c();
+}
+
+/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h). The
+ * retail values are unchanged. */
+SpawnInfo<daPeach_c> g_profile_PEACH_PRINCESS = {
+    daPeach_c_classInit, /* classInit */
+    0x00ba,              /* behaviorPriority */
+    0x00ac,              /* renderPriority */
+    0x00000003,          /* actorFlags */
+    0x64000,             /* clipOffsetY */
+    0x64000,             /* clipRadius */
+    0x01000000,          /* clipDistance */
+    0x01000000           /* farDistance */
+};

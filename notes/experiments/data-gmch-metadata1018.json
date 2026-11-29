@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "task": "data-gmch-metadata1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4066",
+  "base_commit": "37112dfd8a6860fe5675506cc3021ab2e2863cef",
+  "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial",
+  "scope": {
+    "module": "ov081",
+    "new_range": [
+      "0x02128bc8",
+      "0x02128c80"
+    ],
+    "new_owned_bytes": 184,
+    "objects": [
+      {
+        "symbol": "_ZTS8daGmch_c",
+        "address": "0x2128bc8",
+        "size": 10,
+        "relocations": 0,
+        "retail_exact": true
+      },
+      {
+        "symbol": "_ZTI8daGmch_c",
+        "address": "0x2128bd4",
+        "size": 12,
+        "relocations": 3,
+        "retail_exact": true
+      },
+      {
+        "symbol": "g_profile_GAMAGUCHI",
+        "address": "0x2128be0",
+        "size": 28,
+        "relocations": 1,
+        "retail_exact": true
+      },
+      {
+        "symbol": "_ZTV8daGmch_c",
+        "address": "0x2128bfc",
+        "size": 132,
+        "relocations": 32,
+        "retail_exact": true
+      }
+    ],
+    "natural_alignment_bytes": 2,
+    "relocation_count": 36,
+    "complete_data_range": [
+      "0x02128b38",
+      "0x02128c80"
+    ]
+  },
+  "identity": {
+    "class_name": "daGmch_c is ROM RTTI evidence; Moneybag is the retired coined name.",
+    "profile": "g_profile_GAMAGUCHI is the existing registry label; SpawnInfo and its field names are reconstructed shared names supported by consumers, not recovered original identifiers.",
+    "historical_tu": "Modern ownership assignment supported by factory, class lifecycle and exact native output; no unique original filename or TU boundary claim."
+  },
+  "profile_fields": {
+    "classInit": "daGmch_c_classInit",
+    "behaviorPriority": "0x105",
+    "renderPriority": "0x77",
+    "actorFlags": "0x10000007",
+    "clipOffsetY": "0x3f000",
+    "clipRadius": "0x50000",
+    "clipDistance": "0x1000000",
+    "farDistance": "0xa28000"
+  },
+  "preserved": {
+    "definitions": 82,
+    "function_symbols": 40,
+    "initializer_bytes": 712,
+    "initializer_relocations": 45,
+    "temporary_names": "All corresponding compiler temporary names unchanged; no rename/binding rewrite edits.",
+    "base_object_sha256": "e6059e84892823f40912d75911ac39723f3a914dfe864df10f6b4f0a75305d3b",
+    "candidate_object_sha256": "487335e4f8f211f84cf5916d89765eb372cd102039123e6b0623b519b1072d16",
+    "source_header": "include/daGmch_c.h and include/SpawnInfo.h unchanged; sole daGmch_c.h consumer is this source."
+  },
+  "verification": {
+    "standalone": "37/37 bytes, destinations and order pass; existing initializer classification refusal remains:1 unlicensed,0 policy errors. Whole-TU scratch verifies all five licensed ranges separately.",
+    "scratch": "All five licensed ranges,100 non-text relocations,106 modules and full ROM exact; nine known baseline symbol errors and zero new.",
+    "production": {
+      "status": "passed",
+      "analysis": {
+        "passed": true,
+        "moduleFidelity": {
+          "modulesChecked": 106,
+          "modulesExact": 106,
+          "modulesExpectedOnly": 106,
+          "comparedBytes": 3049600,
+          "differingBytes": 0,
+          "unexpectedDifferingBytes": 0,
+          "percent": 100.0,
+          "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b"
+        },
+        "sourceBuild": {
+          "totalCodeFunctions": 11397,
+          "totalCodeBytes": 2238108,
+          "compiledFunctions": 11334,
+          "compiledBytes": 2225480,
+          "sourceFunctions": 11334,
+          "sourceBytes": 2225480,
+          "modFunctions": 0,
+          "modBytes": 0,
+          "sourceBytesPercent": 99.43577343005789,
+          "reproducingFunctions": 11334,
+          "reproducingBytes": 2225480,
+          "mismatchingFunctions": 0,
+          "mismatchingFunctionBytes": 0,
+          "differingSourceBytes": 0,
+          "sourceDataClaims": 338,
+          "sourceBssClaims": 245,
+          "sourceBssBytes": 31216,
+          "reproducingDataClaims": 338,
+          "reproducingDataClaimBytes": 13468,
+          "mismatchingDataClaims": 0,
+          "mismatchingDataClaimBytes": 0
+        }
+      },
+      "rom": {
+        "path": "C:\\tmp\\sm64ds-gmch-data1018\\build\\sm64ds.nds",
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8"
+      },
+      "provider_count": 35,
+      "full_vtable_storage": 132,
+      "vtable_public_size": 124,
+      "byte_source": "Linked OV081 sidecar supplies bytes; ELF supplies symbol identities. Empty ELF group payload is never byte evidence."
+    },
+    "static": "Style has zero findings/deferrals; no new declaration disagreements or local redeclarations;438 manifest records agree;247 port references resolve. Commit-scoped strict and whitespace checks are preserved in producer/independent queue evidence after commit.",
+    "input_normalization": {
+      "result": "pass",
+      "rows": [
+        {
+          "path": "config/tu_manifest.d/arm9/CP154.json",
+          "json_identity": true,
+          "serialized_sha256": "c04f43656eda8008e8153b754938c0422bf70ef329cbe3ed572bd61da4a03435",
+          "base_sha256": "5349410a9775e6e6750368ab86d37fa2c964415b141e09d95d6445b8efb80c6b"
+        },
+        {
+          "path": "config/tu_manifest.d/arm9/SoundEngine.json",
+          "json_identity": true,
+          "serialized_sha256": "6cdf08adead12076c978ed3d0bd074b8bbced7d39c550d69d5251a010cc8a140",
+          "base_sha256": "a79722824c5c697683619378f8533cb63897b8059e1c78903bb3689ca5e5fb26"
+        },
+        {
+          "path": "config/tu_manifest.d/arm9/_ZN8Particle7Manager9AddSystemEiR7Vector3.json",
+          "json_identity": true,
+          "serialized_sha256": "0b3f27b4c12acce89dbfccc87f1bfabba29646a29603ed52a898fcb8c3424f52",
+          "base_sha256": "8b0c759f2d8ff87b816188a258998f0d3eda995577bf1b9c283c785946967366"
+        },
+        {
+          "path": "config/tu_manifest.d/arm9/cstd4.json",
+          "json_identity": true,
+          "serialized_sha256": "889b8c555021fee19a07c55f715686af9858b30a9933aadbcb9af0ea5a477fe5",
+          "base_sha256": "9258b590d43de1409e056235aa57b04492080e7f3f8b336cbda61625e8892952"
+        },
+        {
+          "path": "config/tu_manifest.d/arm9/dBgCh_Gnd.json",
+          "json_identity": true,
+          "serialized_sha256": "2ffbd4dc41b4f39e4fa1e76e916a8a3ffb205dc51a517ba26c4099c39a62069f",
+          "base_sha256": "3a818f82cb1f1b211d19e42a30f11764222ded60cf0d5c4e467629bb100fcfd3"
+        },
+        {
+          "path": "config/tu_manifest.d/ov006/dScMgCurling2_c.json",
+          "json_identity": true,
+          "serialized_sha256": "5def0fad08d55796981e9ff6b5694719e93a2dda312c34455614ccfc2f5a65f8",
+          "base_sha256": "5c1c508bf152cb2046972fdafbbe9e63c157e2b41c6127b7d45a65ae077ae9b0"
+        },
+        {
+          "path": "config/tu_manifest.d/ov045/daObjKm2_Agaru_c.json",
+          "json_identity": true,
+          "serialized_sha256": "6a584b19605e8c3b19a64453aadbc8a2c22db714e96345f3e9dd8d3626d295c7",
+          "base_sha256": "0983d3da7f479837fa5c3ec4b9823de33f734c4a5eaedab001ef104976691876"
+        },
+        {
+          "path": "config/tu_manifest.d/ov045/daObjKm2_Gura_c.json",
+          "json_identity": true,
+          "serialized_sha256": "ecdb10ee9db28bd073935241d0be0338cbd19bc51f812703cc9f5612c414efee",
+          "base_sha256": "5d9950f1a7fd57cbc069fdcee672e1a28ddca659983956147234b236a990ff12"
+        },
+        {
+          "path": "config/tu_manifest.d/ov062/daJango_c.json",
+          "json_identity": true,
+          "serialized_sha256": "392af8268312df6f06c2bc6bb82b76d853c7ef72378ccb164f572cc9ac566415",
+          "base_sha256": "15e13ccbad8ab489c1b9caf9b2b556cc06199c05d7a176c1731100bf15988df6"
+        },
+        {
+          "path": "config/tu_manifest.d/ov080/daPicGate_c.json",
+          "json_identity": true,
+          "serialized_sha256": "af4b444db1fcb53a105740b5e897d09e4f96462ea0b35e46dbe7973b20f209dd",
+          "base_sha256": "dbd630f45d8e7df59cdc19aa894eedb5933b9978a4473297024201c13ed9b070"
+        }
+      ],
+      "scope": "Exact base byte restoration after UTF-8 JSON identity proof. The prior35-provider runtime proof binds the archived serialized inputs; a fresh normal production proof is required for final restored input bytes."
+    },
+    "native_symbol_bindings": {
+      "result": "pass",
+      "preserved_prior_definition_bindings": 82,
+      "native_metadata": {
+        "_ZTS8daGmch_c": {
+          "binding": "STB_LOPROC",
+          "type": "STT_OBJECT",
+          "visibility": "STV_DEFAULT",
+          "size": 10
+        },
+        "_ZTI8daGmch_c": {
+          "binding": "STB_LOPROC",
+          "type": "STT_OBJECT",
+          "visibility": "STV_DEFAULT",
+          "size": 12
+        },
+        "g_profile_GAMAGUCHI": {
+          "binding": "STB_GLOBAL",
+          "type": "STT_OBJECT",
+          "visibility": "STV_DEFAULT",
+          "size": 28
+        },
+        "_ZTV8daGmch_c": {
+          "binding": "STB_GLOBAL",
+          "type": "STT_OBJECT",
+          "visibility": "STV_DEFAULT",
+          "size": 132
+        }
+      },
+      "binding_rewrites": "Existing policies unchanged; no new rewrites introduced."
+    }
+  },
+  "historical_metadata_policies": [
+    {
+      "symbol": "_ZTV8daGmch_c",
+      "disposition": "deadstrip-data",
+      "canonical_module": "ov081",
+      "canonical_address": "0x02128c04",
+      "reason": "This class vtable's canonical cartridge storage 0x02128bfc..0x02128c80 remains ROM-gap owned, outside this TU's owned .data 0x02128b38..0x02128bc8. The earlier text/init-only ownership description is historical: this manifest now also owns .ctor, .data and .bss. Extent corroborated three ways: the cartridge words put mwcc's two-word preamble {0x00000000, 0x02128bd4} at 0x02128bfc and the last slot at 0x02128c7c, with _ZTI15daObjIceBlock_c next at 0x02128c80, so the OBJECT is 0x02128bfc..0x02128c80 = 0x84 bytes; tools/rtti_vtables.py --own daGmch_c reports 31 slots (0x7c) plus the 0x8 preamble = 0x84; the emitted _ZTV8daGmch_c is 0x84. symbols.txt names the address point 0x02128c04, which is the convention romdata_check re-derives the object start from."
+    },
+    {
+      "symbol": "_ZTI8daGmch_c",
+      "disposition": "deadstrip-data",
+      "canonical_module": "ov081",
+      "canonical_address": "0x02128bd4",
+      "reason": "this class RTTI record (__si_class_type_info: {0x0209a764, 0x02128bc8, 0x0208e390}); the canonical cartridge copy remains ROM-gap owned."
+    },
+    {
+      "symbol": "_ZTS8daGmch_c",
+      "disposition": "deadstrip-data",
+      "canonical_module": "ov081",
+      "canonical_address": "0x02128bc8",
+      "reason": "this class RTTI name. The cartridge itself spells it \"8daGmch_c\" at 0x02128bc8, so this is a recovered name and not a coined one and the row really is compared against the ROM. That comparison is why the class had to be renamed out of the tree's coined `Moneybag` before promotion: BOTH names are 8 characters, so a Moneybag-named TU would have emitted a 10-byte _ZTS of exactly the right SIZE and the wrong CONTENT, which no size or extent check catches. The canonical cartridge copy remains ROM-gap owned."
+    }
+  ],
+  "lineage": {
+    "predecessor_task": "gmch-native-vectors1014",
+    "accepted_commit": "275133535ef16d629e4533f08d012ed0f413a662",
+    "inherited_findings": 28,
+    "note": "The28 original findings below retain their historical scope and dispositions; unrelated classes are not claimed re-reviewed or completed by this slice. Accepted predecessor is an ancestor of the current base."
+  },
+  "findings": [
+    {
+      "disposition": "fixed",
+      "id": "onturnintoegg-src-tu-redeclaration",
+      "kind": "correctness",
+      "location": "src_tu/actors/Actor.cpp:1140, src_tu/actors/Koopa+KoopaSmall.cpp:347, src_tu/actors/Lakitu.cpp:88, src_tu/actors/Spiny.cpp:88",
+      "reason": "Fixed, reproduced independently at 3be726fe78f2739fa0c2e44100a157fdfa035aa5 rather than accepted. All four definitions read 'void ...::OnTurnIntoEgg(daPly_c &player)' at exactly the cited lines (Actor.cpp:1140, Koopa+KoopaSmall.cpp:347, Lakitu.cpp:88, Spiny.cpp:88). The objective test is the compile gate, since a redeclaration cannot compile: 'python tools/check_src_tu_compiles.py' exits 0 with 170/170 at the candidate and 0 with 169/169 at base control c52f63ca5342b2701006db5022146e93afc305e4. Set-differencing the --json unit lists both ways gives DROPPED=[] and ADDED=['ov002/da1up_c'], so nothing regressed. 'python tools/tubuild.py verify' on all four is 97/97, 39/39, 32/32, 34/34 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, so the return type is not load-bearing in emitted code.",
+      "summary": "The header contract moved OnTurnIntoEgg(daPly_c&) to void, but four byte-verified promoted translation units still defined it as int, so mwccarm rejected them as redeclarations and the whole-tree compile gate went red."
+    },
+    {
+      "disposition": "fixed",
+      "id": "handoff-matching-headers-claim-false",
+      "kind": "provenance",
+      "location": "notes/agents/handoffs/issue-2411-humanizer-2.md, sections 'Contract correction' and 'Source and host proof'",
+      "reason": "Fixed, read at the candidate 3be726fe78f2739fa0c2e44100a157fdfa035aa5 rather than taken from a commit message. The phrase now survives in the file only inside an explicit retraction at lines 59-70, which names the earlier revision's claim as wrong, states that a whole-tree compile falsified it, and records the measured readings (exit 1 at 156/160 on candidate 848da2bb8, exit 0 at 159/159 on task base 26f54f8fc). No unretracted assertion of matching headers remains.",
+      "summary": "The handoff asserted that the 24 void OnTurnIntoEgg(daPly_c&) overrides landed 'with matching headers'. That was false: the header change touched no file under src_tu/, four promoted TUs still said int, and a whole-tree compile falsified the claim."
+    },
+    {
+      "disposition": "deferred",
+      "id": "da1up-reconstruction-debt-disclosed",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2505",
+      "kind": "reconstruction",
+      "location": "src/actors/da1up_c.cpp",
+      "owner": "fleet-0907-prod-oneup-0908",
+      "reason": "Deferred rather than excused, and the disclosure re-read at 3be726fe78f2739fa0c2e44100a157fdfa035aa5 rather than carried forward on trust. The in-source banner at src/actors/da1up_c.cpp:75-82 states that 27 stay free functions, that fourteen are ROM-proven with member-ness and INDEX proven but original NAMES not proven, and that they retain address-derived spellings in this packaging step. I counted the tree myself: 8 distinct unk_<offset> members and 29 distinct func_ov002_* spellings in the file. The debt is accurately disclosed, not merely mentioned, and remains reconstruction work tracked by issue 2505.",
+      "summary": "The promoted da1up_c translation unit is byte-proved but is a reconstruction rather than recovered original source: 27 members keep address-derived func_ov002_* spellings, 8 distinct unk_<offset> members stand in for unrecovered field names, and parameters are carried through opaque char* and void* ABI views including a PMF holder, so member-ness and vtable index are proven while the original names and types are not."
+    },
+    {
+      "disposition": "fixed",
+      "id": "dead-references-koopa-plus-truncation",
+      "kind": "correctness",
+      "location": "notes/agents/handoffs/issue-2411-humanizer-2.md:68, config/dead-reference-baseline.json",
+      "reason": "Fixed by banking the exact (citing file, referenced path) pair, and every element reproduced independently at 3be726fe78f2739fa0c2e44100a157fdfa035aa5. (1) 'python tools/check_dead_references.py' exits 0, exit code captured directly and not through a pipe. (2) 'git diff c52f63ca5342b2701006db5022146e93afc305e4 3be726fe78f2739fa0c2e44100a157fdfa035aa5 -- config/dead-reference-baseline.json' shows exactly ONE added pair (notes/agents/handoffs/issue-2411-humanizer-2.md, src_tu/actors/Koopa) and NO entry removed. (3) 'git diff' over tools/check_dead_references.py is EMPTY, so the tool was not weakened; banking is the remedy that tool's own docstring names at line 5 and lines 66-71. (4) The prose was not softened: line 68 still cites src_tu/actors/Koopa+KoopaSmall.cpp:347, git ls-tree confirms that file is in the tree as blob 92d8abb01d94ed91c0064eb2c8bfafb65c603067, and line 347 really is that definition. (5) Direct precedent already in the file one entry above: (notes/actor-leaf-provenance.md, src_tu/actors/EnemySpawner) is the identical truncation of src_tu/actors/EnemySpawner+EnemySwitchTag.cpp. Recorded fixed so the next cycle does not re-litigate a closed defect.",
+      "summary": "The branch tripped the dead-references CI gate: PATH_RE at tools/check_dead_references.py:125 is the class [A-Za-z0-9_.-] and excludes '+', so the correct citation src_tu/actors/Koopa+KoopaSmall.cpp:347 was truncated to src_tu/actors/Koopa and reported as a path not in the tree."
+    },
+    {
+      "disposition": "fixed",
+      "id": "queue-rows-stale-from-branch-edits",
+      "kind": "correctness",
+      "location": "notes/data/tu-promotion-queue.tsv, rows Crate / Coin / daGmch_c",
+      "reason": "Fixed, and re-derived rather than accepted. The TSV diff for this commit changes exactly five total_lines cells and nothing else: Crate 1431 to 1427, Coin 1148 to 1147, daGmch_c 1119 to 1120, ChiefChilly 1992 to 1993, daPly_c 26798 to 26799. I re-derived the three branch-caused ones from the tree by counting lines of each file at both commits: src/_ZN5Crate13OnTurnIntoEggER7daPly_c.cpp 42 to 38 (-4), src/_ZN4Coin13OnTurnIntoEggER7daPly_c.cpp 24 to 23 (-1), src/actors/daGmch_c.cpp 1119 to 1120 (+1); each file delta equals its row delta exactly. At the candidate python tools/queue_audit.py prints that the queue agrees with the tree and --check exits 0 with zero rows disagreeing. Verified the fix is confined: the diff for this commit touches only the TSV and the handoff, and is empty over tools/, config/, src/, src_tu/, include/ and symbols/actor_renames.tsv.",
+      "summary": "Three tu-promotion-queue rows disagreed with the tree because this branch changed the line counts of the files they measure, and the rows were not refreshed."
+    },
+    {
+      "disposition": "fixed",
+      "id": "queue-audit-residue-miscited-as-preexisting",
+      "kind": "provenance",
+      "location": "notes/agents/handoffs/issue-2411-humanizer-2.md, the queue-rows bullet",
+      "reason": "Fixed as a retraction, not a rewording. The retracted sentence about the rows not being this branch to move no longer greps anywhere in the tree. The replacement explicitly says the earlier revision was wrong for three of the five, separates the true premise (the stated cells are unchanged from main) from the false conclusion, and states the rows were stale precisely because this branch edits moved the files they measure and are now refreshed. I reproduced its two load-bearing numbers independently: at base bdcb1df7d3d071ab46d79e6538fec176efa78780 exactly 2 rows disagree and at the candidate the fix leaves 0, and by running --write at a restored base control I confirmed the two are exactly ChiefChilly and daPly_c. I also confirmed the pre-existing attribution to main 9b8cb8add by measurement: that commit moved src/_ZN11ChiefChillyD1Ev.cpp from 22 to 23 lines and src/_ZN7daPly_cD1Ev.cpp from 35 to 36, the +1 seen in each row. One imprecision remains and is disclosed rather than passed over: the bullet attributes that staleness to edits to include/ChiefChilly.h and include/daPly_c.h, whereas total_lines is summed over src/ files only, so the cells actually moved on the two D1Ev.cpp sources; 9b8cb8add did edit both the headers and those sources, so the statement is true as written and the commit attribution and direction of responsibility are correct, but the named mechanism is the wrong half of the commit. The merge-ordering correction in the same section is factually right: git log shows 587f156e3 has parents 6bf546d78 and c52f63ca5 and it is the oldest of the repair branch own commits, so the merge did precede every repair.",
+      "summary": "The handoff reported all five remaining disagreeing rows as inherited from main and therefore not this branch to move; measured at main only two of the five disagree there, and the other three were this branch own doing."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-01",
+      "kind": "correctness",
+      "location": "Original fifteen direct native D1 declaration sites",
+      "original_legacy_kind": "verification_dependency",
+      "reason": "All fifteen direct sites retain one receiver and pointer result; exact raw source matches the reviewed packet and all 1162 affected complete object pairs match.",
+      "summary": "The original missing-receiver dependency is corrected in the actual candidate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-02",
+      "kind": "correctness",
+      "location": "tools/check_decl_agreement.py native receiver compatibility",
+      "original_legacy_kind": "prior_proposal_objection",
+      "reason": "The reviewed checker is already on base and unchanged in this candidate; opaque storage compatibility remains bounded without asserting a false concrete receiver type.",
+      "summary": "The rejected concrete receiver-type override remains absent."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-03",
+      "kind": "provenance",
+      "location": "Historical native-destructor scratch replay encoding",
+      "original_legacy_kind": "review_harness",
+      "reason": "All source/checker bindings use exact Git bytes and explicit UTF-8 decoding; the historical failure is retained as harness evidence, not a candidate defect.",
+      "summary": "The prior BOM/default-decoding harness failure remains resolved."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-01",
+      "kind": "correctness",
+      "location": "Direct non-deleting destructor declarations in the reviewed source set",
+      "reason": "The independent raw declaration review accounts for all fifteen original D1 sites in this exact source commit.",
+      "summary": "Direct destructor receiver/result contracts are truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-02",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp and static-destructor registration callers",
+      "reason": "The actual candidate preserves repaired pointer/pointer/node contracts, including both block-local daPly_c declarations and calls.",
+      "summary": "Registration carries object and callback addresses as pointers."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-03",
+      "kind": "correctness",
+      "location": "Constructor imports and array callback boundaries",
+      "reason": "The exact candidate contains 392 truthful constructor/Vector imports; repaired array counts/strides and callback conversions retain their measured ABI behavior. Native supersessions preserve current method batches.",
+      "summary": "Adjacent lifecycle declarations and selected runtime interfaces are reconciled."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-04",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
+      "summary": "Source completion and ABI comments are accurate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-01",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp block-local registrar sites",
+      "reason": "Both declarations and calls retain pointer-valued object/destructor arguments and the existing registration-node pointer.",
+      "summary": "Both previously omitted registrar sites are corrected."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-02",
+      "kind": "correctness",
+      "location": "Complete lifecycle-family source census and declaration ledger",
+      "reason": "The checker is already merged. This candidate repairs the actual contracts and removes exactly 340 newly banked healed keys, preserving unrelated keys and the twelve Vector address-only rows.",
+      "summary": "The scoped checker dependencies are repaired in source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-03",
+      "kind": "correctness",
+      "location": "Clipper C1/D1 entry views and static registration boundary",
+      "reason": "Typed pointer results and one receiver remain intact; the registration boundary carries the callback address without inventing a callable function prototype.",
+      "summary": "Clipper signatures and opaque callback transport remain truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-04",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp Vector destructor imports",
+      "reason": "All five are present in the independent raw census; all 22 original parser-omitted declarations remain accounted for without broadening the checker into block-local parsing.",
+      "summary": "The five omitted daPly_c Vector imports are covered."
+    },
+    {
+      "disposition": "fixed",
+      "id": "STALE-ARRAY-RUNTIME-TEST",
+      "kind": "correctness",
+      "location": "tools/test_check_decl_agreement.py historical runtime fixtures",
+      "reason": "The already merged checker/tests retain isolated historical bad and corrected fixtures. The exact 40f4 successor ran all 226 tests with zero failures or skips.",
+      "summary": "The stale live-source assertion is replaced by honest isolated controls."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-SHADOW-01",
+      "kind": "correctness",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
+      "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DA2878-03",
+      "kind": "correctness",
+      "location": "src/actors/daMip_c.cpp:184; src/actors/daMky_c.cpp:1570",
+      "original_local_record": {
+        "disposition": "open",
+        "evidence": "src/func_02012790.c:3 returns the sound handle from Sound::Play2D. Mip has five calls across StateSaveTalkMain/StateCaughtMain; Mky has one call in func_ov030_021136b0. Results are currently discarded, which does not make the contradictory declarations true.",
+        "id": "DA2878-03",
+        "introduced": false,
+        "kind": "correctness",
+        "location": "src/actors/daMip_c.cpp:184; src/actors/daMky_c.cpp:1570",
+        "repair": "Use actual unsigned result/parameter in both owned TU prototypes; preserve C linkage. Proposed exact patch pr2878-proposed-audio-contract.patch requires producer whole-object and strict proof.",
+        "summary": "The two TUs declare func_02012790 as void(int), but its actual definition is unsigned int(unsigned int)."
+      },
+      "reason": "Both owned func_02012790 declarations now agree with the actual unsigned-int result and unsigned-int ID definition. Independent full-object and strict relocated checks preserve every call site.",
+      "summary": "The two TUs declare func_02012790 as void(int), but its actual definition is unsigned int(unsigned int)."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DA2878-04",
+      "kind": "correctness",
+      "location": "src/actors/daMip_c.cpp:138,140,166,182,187; src/actors/daMky_c.cpp:180,182; src/actors/daKrb_c.cpp:119-120,162,167,190,194-195",
+      "original_local_record": {
+        "disposition": "open",
+        "evidence": "Confirmed definitions: Mip ApproachAngle returns int, Animation::LoadFile char*, func02013944 void, func02022a4c u32; Mip declares different results. Mip ApplyOpacity prototype/call includes an extra argument versus the genuine this+u32 method. Mky ClearGroundFlag/Clear are genuine void methods but global declarations return int. Krb ReleaseCap/RespawnIfHasCap return dActor_c*, KillByInvincibleChar is void, daPly_c::Hurt is int; its declarations disagree. DecIfAbove0 byte/short return narrow unsigned values and Math_Function0203b14c returns int. Inventory is saved separately; each repair requires actual caller/ABI proof. Final bounded pass also confirms daPly_c::DropActor actual int (Mip and four Mky locals), Sound::PlaySub actual bool (Mip int/Mky void) and Particle::System::New actual integer handle (Mip void*).",
+        "id": "DA2878-04",
+        "introduced": false,
+        "kind": "correctness",
+        "limits": "Do not equate every one of136 scanner rows with a correctness defect. Plurality-only void* disagreements, destructor parse artifacts, assembly veneers and the measured unsigned RandomInt LSR view need independent classification, not blind canonicalization. No newly measured compiler wall or blanket bank is authorized.",
+        "location": "src/actors/daMip_c.cpp:138,140,166,182,187; src/actors/daMky_c.cpp:180,182; src/actors/daKrb_c.cpp:119-120,162,167,190,194-195",
+        "repair": "Root producer should repair definite families in all3 free Mip/Mky/Krb files under the sealed task; see pr2878-contract-triage.json. No Chair/shared-header/global-ledger edit is needed. Existing raw and typed-interface reconstruction remains explicitly partial.",
+        "summary": "Whole-TU acceptance needs explicit triage of further inherited actual-definition contract contradictions; byte-neutral field edits do not close them."
+      },
+      "reason": "Actual definitions and genuine headers were inspected, not selected by declaration plurality. Fixed the definite return families, integer Particle handle, sound wrappers with unsigned IDs/const Vector3 pointers, Krb Hurt u8 flags, and coherent two-u32 ApplyOpacity definition/callers/forwarder/canonical ARM9 name. Independent25-site retail census (15 zero/10 one), ordinary one-argument negative and unnamed-form complete-object proofs support the final API without claiming unique original source arity. The genuine-header versus legacy-scalar width seam is explicitly retained as uncertainty, not silently declared repaired.",
+      "summary": "Whole-TU acceptance needs explicit triage of further inherited actual-definition contract contradictions; byte-neutral field edits do not close them."
+    },
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "id": "GMCH-LOCAL-VECTOR-OBJECTS-01",
+      "kind": "reconstruction",
+      "location": "src/game/actors/d_a_gmch.cpp: CheckPlayerContact, ApplySlopeToVertSpeed, EnterState7",
+      "reason": "Replaced hurtPos, floorNormal, wallNormal and rayStart; removed Vec3_26e28 and three local reference puns. Actual C++98 local construction/destruction lifetimes now apply. Fresh full ordinary38-function strict proof and complete graphs preserve output. This does not establish original grouping or actor scalar-field lifetimes.",
+      "summary": "Four local fake vector-storage objects are genuine existing Vector3 objects."
+    },
+    {
+      "disposition": "fixed",
+      "id": "GMCH-HURT-API-CONTRACT-01",
+      "kind": "correctness",
+      "location": "src/game/actors/d_a_gmch.cpp: local Hurt declaration and CheckPlayerContact",
+      "reason": "Uses int(daPly_c*,void*,u32,int,u8,u8,u8) in the existing extern-C block, matching src/game/player/d_a_ply_methods.cpp. Existing call flags1/0/1 and discarded result unchanged; complete caller/object bytes and typed destinations preserved. No native Fix12 API or unique original signature claim.",
+      "summary": "Local Hurt return/receiver/flag-width declaration now agrees with the actual existing definition."
+    },
+    {
+      "disposition": "fixed",
+      "id": "GMCH-SLOPE-RETURN-CONTRACT-01",
+      "kind": "correctness",
+      "location": "include/daGmch_c.h and daGmch_c::ApplySlopeToVertSpeed",
+      "reason": "Header and definition both use void; all three local callers discard the result. Astra suggested/measured a private void diagnostic; this producer independently implemented and freshly proved the actual production correction. Exact mangled name, class layout and complete caller/object bytes remain unchanged. Mangling does not recover an original return type.",
+      "summary": "The method has a proper void contract instead of falling through a value-returning function."
+    },
+    {
+      "disposition": "fixed",
+      "id": "GMCH-METADATA-OWNERSHIP-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov081/daGmch_c.json: compiler_only_output[2].reason",
+      "reason": "Canonical vtable storage02128bfc..02128c80 is outside this TU owned data02128b38..02128bc8; current init/ctor/data/BSS ownership is explicit and the former text-only explanation is historical. Disposition, canonical target, admission and binding rules unchanged; actual policy and normal object transfer checked.",
+      "summary": "Vtable licensing prose identifies the still-ROM-gap-owned metadata rather than falsely claiming all overlay data is unowned."
+    },
+    {
+      "disposition": "fixed",
+      "id": "GMCH-CURRENT-QUEUE-ROW-01",
+      "kind": "correctness",
+      "location": "notes/data/tu-promotion-queue.tsv: daGmch_c.total_lines",
+      "reason": "Fresh official RTTI/vtable/TU-map inputs and unmodified queue_audit.Tree.measure give969. Changed only stored1120 to969, preserving every other TSV byte/cell. Historical1120 belonged to another accepted epoch. This is not a global queue-audit pass; baseline has209 stale total_lines cells and other advisories.",
+      "summary": "The one delegated class line-count cell is re-derived from the actual final Source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "GMCH-LOCAL-MAP-PROVENANCE-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov081/daGmch_c.json: defined_symbol_renames[15,16].evidence",
+      "reason": "Retained both old notes verbatim inside a historical label. Current from/to descriptions correctly retain canonical@1073/@1071. Only two evidence strings changed; actual maps/binding/policy literal and ordinary preparation on the same fresh raw object entirely literal.",
+      "summary": "Old map-note canonical names are explicitly historical instead of contradicting the active targets."
+    },
+    {
+      "id": "GMCH-FINAL-INPUT-BINDING-1018",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "Final production input binding and unrelated manifest serialization",
+      "summary": "Final provider proof binds the exact restored input bytes.",
+      "reason": "The scratch recorder reserialized10 unrelated manifests. Explicit UTF-8 JSON comparisons proved semantic identity, then all10 were restored to exact base blobs. The first successful normal run and its serialized inputs are archived as a non-final trial; a fresh normal35-provider/full-ROM run binds the restored final tree."
+    },
+    {
+      "id": "GMCH-RTTI-BINDING-1018",
+      "kind": "correctness",
+      "disposition": "fixed",
+      "location": "config/tu_manifest.d/ov081/daGmch_c.json data rows for _ZTS8daGmch_c and _ZTI8daGmch_c",
+      "summary": "The two metadata rows retain native STB_LOPROC binding.",
+      "reason": "The first scratch preparation rejected these rows because the producer incorrectly labelled them STB_GLOBAL. The raw compiler object showed STB_LOPROC for both; only manifest labels were corrected. The refusal remains in rejected-binding-scratch.log, source/raw object and binding policies are unchanged, and final-config control/scratch/production were regenerated."
+    },
+    {
+      "id": "GMCH-NATIVE-METADATA-1018",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "src/game/actors/d_a_gmch.cpp and ov081 metadata ownership",
+      "summary": "The native184-byte leaf metadata group is supplied by the compiled TU.",
+      "reason": "Typed SpawnInfo uses the existing shared contract; native compiler name/RTTI/complete132-byte vtable and all36 new destinations match retail. Delinks, whole-TU scratch,35 actual providers and full-ROM proof establish production ownership."
+    },
+    {
+      "id": "GMCH-RECONSTRUCTION-CONSTRAINTS-1018",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "src/game/actors/d_a_gmch.cpp inherited class/lifecycle representation",
+      "summary": "Existing include-order, Fix12, raw state, model-cache and initializer constraints remain partial reconstruction.",
+      "reason": "This slice preserves every prior definition and relocation. common.h first is load-bearing; Fix12 bridges, packed state/position views and local cache contracts remain. The local file-handle wrappers still expose their first packed word as s32 fileId; this slice does not recover its narrower ID/reference-count fields. EnterState1 still converts its void-return member pointer to int-return StatePmf; its historical signature is not recovered here. GmchDrawReg still supplies the one-slot constructor sentinel. No claim these are repaired or uniquely compiler-required by this metadata slice.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4066",
+      "owner": "codex-gmch-metadata1018",
+      "next_action": "Claim class and shared dependencies separately, recover the return/state/cache contracts and native vector lifecycle, then prove complete object and relocations before replacing retained representations."
+    },
+    {
+      "id": "GMCH-ANIMATION-LIST-CONTRACT-1018",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "ov081:0x021280d8..0x021280e8 and include/decl_common.h",
+      "summary": "The16-byte animation pointer list remains ROM-owned.",
+      "reason": "Consumers establish four entries and their handle destinations, but the existing shared void*[4] declaration needs an owned agreement change before introducing a typed const handle array. This group does not hide or override that declaration.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4066",
+      "owner": "codex-gmch-metadata1018",
+      "next_action": "Reserve the actual shared declaration and consumers, reconcile the pointer-list type and then claim its complete .rodata range."
+    }
+  ]
+}

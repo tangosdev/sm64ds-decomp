@@ -4,9 +4,7 @@
 #include "dExtCommonModel_c.h"
 #include "dActor_c.h"
 
-struct Player;
-
-extern "C" void *_ZN7fBase_cnwEj(unsigned int size);
+struct daPly_c;
 
 /* Six-byte configuration selected by param1. The member spellings are
    lineage-supported; its stride and every access are ROM-proven. */
@@ -31,15 +29,12 @@ struct daStarGate_c : dActor_c {
     /* The exact nested type spelling is lineage-supported rather than ROM
        text. Its layout is ROM-proven: two 8-byte CodeWarrior PTMFs. */
     struct State {
-        typedef bool (daStarGate_c::*StateFunc)(Player *player);
+        typedef bool (daStarGate_c::*StateFunc)(daPly_c *player);
 
         StateFunc init;
         StateFunc main;
     };
 
-    static void *operator new(size_t size);
-
-    u8          pad_0d0[0x4];
     dExtCommonModel_c mModel;          /* 0x0d4 */
     State      *mState;          /* 0x110 */
     u8          mCloseDoorTimer; /* 0x114 */
@@ -53,22 +48,25 @@ struct daStarGate_c : dActor_c {
     virtual s32 Render();
     virtual void OnPendingDestroy();
 
+    /* param1, the spawn word; defined inline in d_a_star_gate.cpp. */
+    u32 GetParam1() const;
+
     /* The English method names and pointer parameter spellings below are
        lineage-supported reconstructions. The class ownership, argument count,
        PTMF ABI, and call graph are proven by the ROM. */
-    bool ChangeState(State *nextState, Player *player);
-    Player *CalculateRelativePlayerPos();
-    bool IsInFrontOfPlayer(Player *player);
-    void TryOpenDoor(Player *player);
+    bool ChangeState(State *nextState, daPly_c *player);
+    daPly_c *CalculateRelativePlayerPos();
+    bool IsInFrontOfPlayer(daPly_c *player);
+    void TryOpenDoor(daPly_c *player);
 
-    bool St_OpenClose_Init(Player *player);
-    bool St_OpenClose_Main(Player *player);
-    bool St_StayClosed_Main(Player *player);
-    bool St_Wait_Main(Player *player);
-    bool St_TalkingToPlayer_Init(Player *player);
-    bool St_TalkingToPlayer_Main(Player *player);
-    bool St_Unlocking_Init(Player *player);
-    bool St_Unlocking_Main(Player *player);
+    bool St_OpenClose_Init(daPly_c *player);
+    bool St_OpenClose_Main(daPly_c *player);
+    bool St_StayClosed_Main(daPly_c *player);
+    bool St_Wait_Main(daPly_c *player);
+    bool St_TalkingToPlayer_Init(daPly_c *player);
+    bool St_TalkingToPlayer_Main(daPly_c *player);
+    bool St_Unlocking_Init(daPly_c *player);
+    bool St_Unlocking_Main(daPly_c *player);
 
     /* These state names come from later source lineage. Their addresses,
        contents, and use as five separate state descriptors are ROM-proven. */
@@ -79,25 +77,11 @@ struct daStarGate_c : dActor_c {
     static State ST_UNLOCKING;
 };
 
-inline void *daStarGate_c::operator new(size_t size)
-{
-    return _ZN7fBase_cnwEj((unsigned)size);
-}
-
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daStarGate_c_State_size_must_be_0x10[
     sizeof(daStarGate_c::State) == 0x10 ? 1 : -1];
-#endif
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daStarGate_c_size_must_be_0x118[
     sizeof(daStarGate_c) == 0x118 ? 1 : -1];
-#endif
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daStarGateInfo_size_must_be_0x6[
     sizeof(daStarGateInfo) == 0x6 ? 1 : -1];
-#endif
 
 #endif /* DASTARGATE_C_H */

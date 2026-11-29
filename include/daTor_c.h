@@ -11,7 +11,7 @@
  *   0  daTor_c::State0 -- dormant at home. Holds the scale at 0
  *      until a player comes within 0x5dc000, then spins up over 0x3c frames
  *      and hands over to state 1.
- *   1  daTor_c::State1 -- hunting. Steers mPrevAngleY toward the
+ *   1  daTor_c::State1 -- hunting. Steers mPrevAngle.y toward the
  *      player while the player is within mChaseRange of home, toward home
  *      otherwise, runs the two particle emitters, and drops to state 2 when
  *      it gets home, loses the player, or mChaseTimer reaches 0x384.
@@ -29,10 +29,10 @@
 #define DATOR_C_H
 #include "types.h"
 #include "dActor_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
-#include "TextureTransformer.h"
+#include "dExtAnmTexSRT_c.h"
 
 /* BASE: dActor_c, direct. _ZTI7daTor_c at ov096 0x02137a60 reads
  * [__si_class_type_info, _ZTS7daTor_c (0x02137a54), _ZTI8dActor_c], and the
@@ -41,7 +41,6 @@
  * the destructor pair 16/17. The tree previously called the class Tornado
  * (coined). */
 struct daTor_c : dActor_c {
-    u8 pad_0d0[0x4];
     /* dCcAc_c member, named by the class's own destructor calling
        dCcAc_c's D1 at +0x0d4 -- a relocation the ROM build
        checks. Was a u8 marker whose pad stopped short of the object, so the
@@ -52,26 +51,24 @@ struct daTor_c : dActor_c {
        dBgCh_Actr's D1 at +0x108 -- a relocation the ROM build
        checks. Was a u8 marker. */
     dBgCh_Actr mWithMeshClsn;            /* 0x108 */
-    /* ModelAnim member, named by _ZN9ModelAnimD1Ev at +0x2c4 -- a relocation the ROM build
+    /* dExtAnmModel_c member, named by _ZN14dExtAnmModel_cD1Ev at +0x2c4 -- a relocation the ROM build
        checks. D1 and not D2, so it is this type and not an inlined base. The marker's pad
        stopped short of the object, so the member also takes over mAnimation (+0x50 = the
        dExtFrameCtrl_c base), which the header declared separately inside it. */
-    ModelAnim mModelAnim;            /* 0x2c4 */
-    /* TextureTransformer member, named by the class's own destructor calling
-       TextureTransformer's D1 at +0x328 -- a relocation the ROM build
+    dExtAnmModel_c mAnmModel; /* 0x2c4 */
+    /* dExtAnmTexSRT_c member, named by the class's own destructor calling
+       dExtAnmTexSRT_c's D1 at +0x328 -- a relocation the ROM build
        checks. Was a u8 marker. */
-    TextureTransformer mTextureTransformer;            /* 0x328 */
+    dExtAnmTexSRT_c mTextureTransformer; /* 0x328 */
     /* The actor that hit this tornado. Set from mdCcAc_c.otherOwner once
-       func_ov002_020de33c approves it; daTor_c::State2 clears it as
+       daPly_c::EnterTornado approves it; daTor_c::State2 clears it as
        the tornado winds down. */
     dActor_c *mCaughtActor;       /* 0x33c */
     /* Where the tornado belongs. InitResources copies mPos here; state 0 snaps
        mPos back to it after mChaseTimer runs out, and both other states
        measure their distances from it rather than from where the tornado
        currently is. */
-    s32 mHomePosX;               /* 0x340 */
-    s32 mHomePosY;               /* 0x344 */
-    s32 mHomePosZ;               /* 0x348 */
+    Vector3 mHomePos;            /* 0x340 */
     s32 mChaseRange;             /* 0x34c -- how far from home the player may
                                      be and still be chased. InitResources
                                      builds it out of mParam's low byte:
@@ -97,7 +94,7 @@ struct daTor_c : dActor_c {
                                      player, steered toward while chasing. */
     s16 mSpinPhase;              /* 0x35a -- the phase UpdateSpin advances by
                                      0x200 each call; (u16 >> 4) * 2 + 1 of it
-                                     indexes the data_02082214 sine table that
+                                     indexes the FX_SinCosTable_ sine table that
                                      waves the scale. */
     s32 mState;                  /* 0x35c -- 0/1/2, the switch in Behavior;
                                      see the header comment. */
@@ -120,7 +117,7 @@ struct daTor_c : dActor_c {
                                      by states 0 and 1. Was the header's
                                      trailing pad; daTor_c_classInit allocates
                                      0x370, so this is the last word. */
-    /* Out of line in daTor_c.cpp: the key function, so that TU emits
+    /* Out of line in d_a_tor.cpp: the key function, so that TU emits
      * _ZTV/_ZTI/_ZTS7daTor_c. */
     virtual ~daTor_c();
 
@@ -138,9 +135,6 @@ struct daTor_c : dActor_c {
     void State0();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daTor_c_size_must_be_0x370[sizeof(daTor_c) == 0x370 ? 1 : -1];
-#endif
 
 #endif

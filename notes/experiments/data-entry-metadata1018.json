@@ -1,0 +1,743 @@
+{
+  "task_id": "data-entry-metadata1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+  "base": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+  "completion": "partial",
+  "candidate": "this commit",
+  "native": {
+    "result": "pass",
+    "raw_sha256": "a41f6d890379094ac52def3dee85e095dcdef9fbad790bf1789bd6f0903f3c44",
+    "prior_definitions": 39,
+    "prior_functions": 20,
+    "prior_relocations": 137,
+    "objects": [
+      {
+        "symbol": "_ZTIN10dScEntry_c6icon_cE",
+        "address": "0x211c8e0",
+        "size": 12,
+        "relocations": 3,
+        "sha256": "fb69f91e490ea645596e03c9ec683fc4222a425011d128147098ca61fdc821d2"
+      },
+      {
+        "symbol": "_ZTIN10dScEntry_c15graphCallback_cE",
+        "address": "0x211c8ec",
+        "size": 12,
+        "relocations": 3,
+        "sha256": "07ab4696764bd3289fca9da07460ef0556145c28316bdca7f2ef3691c4dba75c"
+      },
+      {
+        "symbol": "_ZTI10dScEntry_c",
+        "address": "0x211c8f8",
+        "size": 12,
+        "relocations": 3,
+        "sha256": "5c4770e787d75391807314c6677408ecd9e207126326583bb0bdfda8f94581d0"
+      },
+      {
+        "symbol": "_ZTS10dScEntry_c",
+        "address": "0x211c904",
+        "size": 13,
+        "relocations": 0,
+        "sha256": "0d997f0ee315dc8ea9db0f95c74f7f0a5192a7594c8ad8043b2ff25a77f56dc0"
+      },
+      {
+        "symbol": "data_ov075_0211c914",
+        "address": "0x211c914",
+        "size": 16,
+        "relocations": 0,
+        "sha256": "c6d819b2fa1e61fd664d1dcc320ac96aed3395aeecdc3a0d172a9e171c6e17cb"
+      },
+      {
+        "symbol": "data_ov075_0211c924",
+        "address": "0x211c924",
+        "size": 16,
+        "relocations": 0,
+        "sha256": "5b904605082de95dd3e1abc2187cc4c36e5d35c97622bd913748fd364052c8a0"
+      },
+      {
+        "symbol": "data_ov075_0211c934",
+        "address": "0x211c934",
+        "size": 16,
+        "relocations": 0,
+        "sha256": "3dcb60d4dd7a6ba3e9a9bddfa63e025400a76c1407982cb722ef216ab0e9040e"
+      },
+      {
+        "symbol": "_ZTVN10dScEntry_c6icon_cE",
+        "address": "0x211c944",
+        "size": 16,
+        "relocations": 3,
+        "sha256": "43fcbe7600045c6e313429c0ead0fd8273bfa2cd870899ac45bbf5fd7861d65d"
+      },
+      {
+        "symbol": "_ZTSN10dScEntry_c6icon_cE",
+        "address": "0x211ca1c",
+        "size": 22,
+        "relocations": 0,
+        "sha256": "f90df30216fdd44b5856e6f4d098a4307caeaa0f8d546d1d79f947f6dbab609a"
+      },
+      {
+        "symbol": "_ZTVN10dScEntry_c15graphCallback_cE",
+        "address": "0x211ca34",
+        "size": 24,
+        "relocations": 5,
+        "sha256": "4f7185e281eb93e06a01c7734a2573ad83557fd7a9f1c9238c3d9e3ee766cd55"
+      },
+      {
+        "symbol": "_ZTSN10dScEntry_c15graphCallback_cE",
+        "address": "0x211cb44",
+        "size": 32,
+        "relocations": 0,
+        "sha256": "bc9a9cf02d5281bb4bc1ac2a28d6a7e97c8ca3ff4fcf6fd07fd2c68d72d3f431"
+      },
+      {
+        "symbol": "_ZTV10dScEntry_c",
+        "address": "0x211d2fc",
+        "size": 80,
+        "relocations": 19,
+        "sha256": "3c328795d836193aa211b1b00cc46921ee17abf94c6126f7a73100c23c247822"
+      }
+    ],
+    "claimed_bytes": 276,
+    "natural_internal_alignment_bytes": 5,
+    "data_relocations": 36
+  },
+  "producer_production": {
+    "result": "pass",
+    "head": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+    "committed_blobs_checked": false,
+    "bound_tracked_blobs": 4101,
+    "unique_hashed_bindings": 7169,
+    "providers": 12,
+    "provider": "C:\\tmp\\sm64ds-entry-metadata1018\\build\\src\\game\\stages\\d_s_entry.o",
+    "provider_sha256": "e20f127c82c7c058b3757cb288b341f6965ab3e25c8e1310f85788d327863dd6",
+    "native_groups": [
+      {
+        "section": ".data.entry_meta0",
+        "start": "0x211c8e0",
+        "end": "0x211c954",
+        "sha256": "ea16c136e2e69987fe0b758e0fa889ed3e9e71e5acc48f82b13f40e954125734"
+      },
+      {
+        "section": ".data.entry_meta2",
+        "start": "0x211ca1c",
+        "end": "0x211ca4c",
+        "sha256": "3450768e48be321bb0fcde39f3095a53eb1684c30042dfb0ad3078fca1e740da"
+      },
+      {
+        "section": ".data.entry_meta3",
+        "start": "0x211cb44",
+        "end": "0x211cb64",
+        "sha256": "bc9a9cf02d5281bb4bc1ac2a28d6a7e97c8ca3ff4fcf6fd07fd2c68d72d3f431"
+      },
+      {
+        "section": ".data.entry_meta4",
+        "start": "0x211d2fc",
+        "end": "0x211d34c",
+        "sha256": "3c328795d836193aa211b1b00cc46921ee17abf94c6126f7a73100c23c247822"
+      }
+    ],
+    "full_object_storage": [
+      {
+        "symbol": "_ZTIN10dScEntry_c6icon_cE",
+        "storage_address": "0x211c8e0",
+        "size": 12,
+        "public_bias": 0,
+        "sha256": "fb69f91e490ea645596e03c9ec683fc4222a425011d128147098ca61fdc821d2"
+      },
+      {
+        "symbol": "_ZTIN10dScEntry_c15graphCallback_cE",
+        "storage_address": "0x211c8ec",
+        "size": 12,
+        "public_bias": 0,
+        "sha256": "07ab4696764bd3289fca9da07460ef0556145c28316bdca7f2ef3691c4dba75c"
+      },
+      {
+        "symbol": "_ZTI10dScEntry_c",
+        "storage_address": "0x211c8f8",
+        "size": 12,
+        "public_bias": 0,
+        "sha256": "5c4770e787d75391807314c6677408ecd9e207126326583bb0bdfda8f94581d0"
+      },
+      {
+        "symbol": "_ZTS10dScEntry_c",
+        "storage_address": "0x211c904",
+        "size": 13,
+        "public_bias": 0,
+        "sha256": "0d997f0ee315dc8ea9db0f95c74f7f0a5192a7594c8ad8043b2ff25a77f56dc0"
+      },
+      {
+        "symbol": "data_ov075_0211c914",
+        "storage_address": "0x211c914",
+        "size": 16,
+        "public_bias": 0,
+        "sha256": "c6d819b2fa1e61fd664d1dcc320ac96aed3395aeecdc3a0d172a9e171c6e17cb"
+      },
+      {
+        "symbol": "data_ov075_0211c924",
+        "storage_address": "0x211c924",
+        "size": 16,
+        "public_bias": 0,
+        "sha256": "5b904605082de95dd3e1abc2187cc4c36e5d35c97622bd913748fd364052c8a0"
+      },
+      {
+        "symbol": "data_ov075_0211c934",
+        "storage_address": "0x211c934",
+        "size": 16,
+        "public_bias": 0,
+        "sha256": "3dcb60d4dd7a6ba3e9a9bddfa63e025400a76c1407982cb722ef216ab0e9040e"
+      },
+      {
+        "symbol": "_ZTVN10dScEntry_c6icon_cE",
+        "storage_address": "0x211c944",
+        "size": 16,
+        "public_bias": 8,
+        "sha256": "43fcbe7600045c6e313429c0ead0fd8273bfa2cd870899ac45bbf5fd7861d65d"
+      },
+      {
+        "symbol": "_ZTSN10dScEntry_c6icon_cE",
+        "storage_address": "0x211ca1c",
+        "size": 22,
+        "public_bias": 0,
+        "sha256": "f90df30216fdd44b5856e6f4d098a4307caeaa0f8d546d1d79f947f6dbab609a"
+      },
+      {
+        "symbol": "_ZTVN10dScEntry_c15graphCallback_cE",
+        "storage_address": "0x211ca34",
+        "size": 24,
+        "public_bias": 8,
+        "sha256": "4f7185e281eb93e06a01c7734a2573ad83557fd7a9f1c9238c3d9e3ee766cd55"
+      },
+      {
+        "symbol": "_ZTSN10dScEntry_c15graphCallback_cE",
+        "storage_address": "0x211cb44",
+        "size": 32,
+        "public_bias": 0,
+        "sha256": "bc9a9cf02d5281bb4bc1ac2a28d6a7e97c8ca3ff4fcf6fd07fd2c68d72d3f431"
+      },
+      {
+        "symbol": "_ZTV10dScEntry_c",
+        "storage_address": "0x211d2fc",
+        "size": 80,
+        "public_bias": 8,
+        "sha256": "3c328795d836193aa211b1b00cc46921ee17abf94c6126f7a73100c23c247822"
+      }
+    ],
+    "intervening_non_entry_ranges": [
+      {
+        "start": "0x211c954",
+        "end": "0x211ca1c",
+        "sha256": "bde30b676fa8d80b4903d9062d8f91337040230110cc54cb948d684d0bf84f16"
+      },
+      {
+        "start": "0x211ca4c",
+        "end": "0x211cb44",
+        "sha256": "1239d8102d76e779f1dceed4996d1233de31e2adcb859108ebeba22b5cc59c0d"
+      },
+      {
+        "start": "0x211cb64",
+        "end": "0x211d2fc",
+        "sha256": "de0769c8ea6eb8129f4a9c1a69f68e8c167fc4b9c58681cc99aa6b2060524d5b"
+      },
+      {
+        "start": "0x211d34c",
+        "end": "0x211d380",
+        "sha256": "b9b24acb81b40417a38d955c871bebf737b5e9dd0d582314fee0d9371b8a0f58"
+      }
+    ],
+    "claimed_bytes": 276,
+    "full_rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8"
+  },
+  "consumer_evidence": {
+    "status": "consumer-derived format and two-entry access confirmed; not production acceptance",
+    "rows": [
+      {
+        "header": "0x211ca74",
+        "frames": "0x211cd7c",
+        "frame_count": 5,
+        "frame_index": 4,
+        "relocation_site": "0x211cd9c",
+        "list_address": "0x211c914",
+        "duration": 40,
+        "scene_animation_offset": "0x20c",
+        "format": "OamAttr[2], each four unsigned16 attributes",
+        "entries": [
+          [
+            32792,
+            8,
+            57986,
+            0
+          ],
+          [
+            24,
+            16888,
+            57984,
+            65535
+          ]
+        ],
+        "payload_sha256": "c6d819b2fa1e61fd664d1dcc320ac96aed3395aeecdc3a0d172a9e171c6e17cb"
+      },
+      {
+        "header": "0x211cc54",
+        "frames": "0x211cfb4",
+        "frame_count": 6,
+        "frame_index": 3,
+        "relocation_site": "0x211cfcc",
+        "list_address": "0x211c924",
+        "duration": 4,
+        "scene_animation_offset": "0x20c",
+        "format": "OamAttr[2], each four unsigned16 attributes",
+        "entries": [
+          [
+            16,
+            29,
+            57629,
+            0
+          ],
+          [
+            9,
+            19,
+            57630,
+            65535
+          ]
+        ],
+        "payload_sha256": "5b904605082de95dd3e1abc2187cc4c36e5d35c97622bd913748fd364052c8a0"
+      },
+      {
+        "header": "0x211cc5c",
+        "frames": "0x211cfe4",
+        "frame_count": 6,
+        "frame_index": 3,
+        "relocation_site": "0x211cffc",
+        "list_address": "0x211c934",
+        "duration": 4,
+        "scene_animation_offset": "0x238",
+        "format": "OamAttr[2], each four unsigned16 attributes",
+        "entries": [
+          [
+            16,
+            4555,
+            57629,
+            0
+          ],
+          [
+            9,
+            4565,
+            57630,
+            65535
+          ]
+        ],
+        "payload_sha256": "3dcb60d4dd7a6ba3e9a9bddfa63e025400a76c1407982cb722ef216ab0e9040e"
+      }
+    ],
+    "chain": [
+      "func_ov075_021188b4 chooses animation headers based on data_0209b2f0 regional/mode condition and configures scene offsets0x20c/0x238 throughfunc02020820",
+      "func02020820 copies header.frames/count to OamAnimation; func0202044c selects eight-byte frame pair into current template pointer at+4 and duration at+18",
+      "func_ov075_021184b0 callsfunc0202048c for these animation offsets; func0202048c passes pointerat+4 toOAM::RenderSub orOAM::Render according toscale/mode",
+      "OAM renderer walks8-byte entries and checks attr3==ffff after processing/clipping currententry. Secondentry is an active lastsprite, notdummy terminator"
+    ],
+    "confidence": "Two consumed entries proven by bounded frame indexing, exact pointers, eight-byte renderer stride and terminal attribute. Original artwork names and unique original declaration spelling are not recoverable from this proof.",
+    "source_sha256": {
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\ov075\\func_ov075_021188b4.c": "98b838fbaac3eaaf3fdcff7c96205ed2e3f8b017bc32f4141b87e532bd1b4c1e",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\ov075\\func_ov075_021184b0.cpp": "8cbb122dcaa23b49b0ef4392f49f911ed643da6e885d41eb18af190a7be1fe17",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\func_0202044c.c": "2a58ea707b66a6b45fa495fbb68a3c55d26c361a287c2eb178ef27eb83588686",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\func_0202048c.cpp": "f5cd55039030353816e8162587137b6e5e45a9aad455c850af50250087b9f0b3",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\engine\\oam\\OAM.cpp": "72662fea333f50ce50402a24edd58adf3fdd0ceb8661d68934d57b8020c97f79",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\include\\OamAttr.h": "4edb7458264239901a4f272a3f5fb08e38597135895be6d96cc1ba8d8fcf9dab",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\include\\OamAnimation.h": "19a0438ad929596a5770e7c6434f68798b6341e8d6f6ed4300fcf8327752beff",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\config\\arm9\\overlays\\ov075\\relocs.txt": "494e4f602a034d6c57f746e5bf76281b7e332f709115a5da42c8a33393b8bdf2",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\ov075\\func_ov075_0211867c.c": "b3d9a7acc6affaaddcf16fdb4b7ca228b0b5b4030dd2c26c62a18585c415a029",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\func_02020768.c": "1bf2352ef447631678bec86cedb59e2127f145aeb441ba74d678a42a5b44e6b0"
+    },
+    "prior_225_failure": {
+      "scope": "First49-byte routed output endedc911; pinned generatedLCF terminalALIGN4 plus separately emitted3-bytegap shiftedlateraddresses",
+      "producer_log": "C:\\tmp\\sm64ds-entry-metadata1018\\build\\entry-baseline.log",
+      "log_sha256": "81c3067c104fcc46f96ae8795fed83f0fce8bc494176febea86c48df1dfe758c",
+      "disposition": "225-byte layout rejected, not baseline debt; proposed honest48-byte native extension makes3bytes internalalignment, total276bytes requires amended reservation/newcontrol/fullproof"
+    },
+    "renderer_path_precision": "The list-length proof is the identity-transform path: setup initializes scaleX/scaleY=0x1000, rotation0, mode1; func0202048c calls five-argument RenderSub, which forwards to the ten-argument list renderer. The separate Matrix2x2 Render overload renders one entry and is not the list-count proof.",
+    "enable_and_advance": "func0211867c advances animations throughfunc02020768; after preceding animations finish it sets+231/+232 and+25d/+25e, enabling animation and rendering at scene+20c/+238. func02020768 advances bounded frame indices throughfunc0202044c."
+  },
+  "historical_rejected_layout": {
+    "claimed_bytes": 225,
+    "result": "104/106modules; ov075andarm9failed; fullROMskipped",
+    "reason": "DSD section-end ALIGN4 followed by copied three-byte ROM gap shifted later data"
+  },
+  "source_sha256": {
+    "src/game/stages/d_s_entry.cpp": "f4b643ce8292484bb86487ec2ff2881010dd45536916e540f51f9096bb54e939",
+    "include/dScEntry_c.h": "6dc60f07fc959b3e6de896def592f52064c6da0bb5cfd3620b4abe9532133642",
+    "include/OamAttr.h": "4edb7458264239901a4f272a3f5fb08e38597135895be6d96cc1ba8d8fcf9dab",
+    "config/tu_manifest.d/ov075/dScEntry_c.json": "fa7c3788adcf187781d8060decebc1972c6bbd7d38211ca4d910ed6fecf8eebc",
+    "config/arm9/overlays/ov075/delinks.txt": "e6116c1775584ea36d01e59584b037e27fef445987636009163c4b4a6fb8d551",
+    "config/arm9/overlays/ov075/symbols.txt": "5923359a3a4f682c394979f17f0a4d24cd683e94734738b86841ac9842fcf5b4"
+  },
+  "private_evidence_sha256": {
+    "build/entry-final-native-proof.json": "1f649e9c4097a9306c1ca07286be1f83e34db458f076d2b4861925c60c7c59c0",
+    "build/entry-expanded-control.json": "a84ede3f25de4f0c524e310db25397d2c79a954733a50236c95e64ee84eca6f2",
+    "build/entry-expanded-scratch.json": "f7747a556b4f4214ace9b029d68cda89c026ce6f647d3ce63201430a73c2aef0",
+    "build/entry-production-proof.json": "300e03550673e56edf0b3825c5c73bb29f90a85d911e913e894fda1c194e159a",
+    "build/entry-expanded-strict.json": "5709dc6ac0cd04e8721a70303591eaa823b4c1f6ef9420728495308f23b25d1e",
+    "build/entry-sprite-consumer-review.json": "4e36a672253f111615f23afe6f22a8c04a13d7ee687b081a64849c2abe3ea781",
+    "build/entry-225-failed-baseline.json": "d3c9a3d8003cb3c69d98bdb9078e7cff68b42a6b4951f520f4c99c98922e543e"
+  },
+  "inherited_sources": [
+    {
+      "task": "overlay-functions1016",
+      "commit": "fcc89f8f0ef4b4d62206c07c574004e6980420ec",
+      "stage": "verify"
+    },
+    {
+      "task": "overlay-publication-style-review1016",
+      "commit": "478eeda008d326bc5cb426f507ac1b2eba8b0f5d",
+      "stage": "verify"
+    },
+    {
+      "task": "pr3955-current221-panel-comment1017",
+      "commit": "9663a43ed45d4537b3ade745c45deb5cb73877ae",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-data-section-routes1018",
+      "commit": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+      "stage": "produce"
+    },
+    {
+      "task": "tools-data-section-routes1018",
+      "commit": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-data-section-routes1018",
+      "commit": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+      "stage": "integrate"
+    },
+    {
+      "task": "tools-linker-align1017",
+      "commit": "1b98141e598440a0432317b58678f3c5c088d558",
+      "stage": "produce"
+    },
+    {
+      "task": "tools-linker-align1017",
+      "commit": "1b98141e598440a0432317b58678f3c5c088d558",
+      "stage": "verify"
+    },
+    {
+      "task": "tools-linker-align1017",
+      "commit": "1b98141e598440a0432317b58678f3c5c088d558",
+      "stage": "integrate"
+    }
+  ],
+  "findings": [
+    {
+      "disposition": "fixed",
+      "id": "OV075-REVIEW-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov075/dScEntry_c.json",
+      "reason": "Fresh no-write verification confirms15in ROMorder; currentmanifest records15.",
+      "summary": "Stale emission count13 after extension to15"
+    },
+    {
+      "disposition": "fixed",
+      "id": "SNMBODY-REVIEW-01",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov072/daBgSnmBdy_c.json",
+      "reason": "Reviewed correction and byte proof remain preserved in historical candidate fcc89f8f0ef4b4d62206c07c574004e6980420ec. For this narrowed candidate the entire proposed Snowman change is excluded and all five affected source/config paths are base-identical; no current correction or imported verification claim is being published. The handoff explicitly records the distinction and contributor PR3937 continuation.",
+      "summary": "Inherited verification provenance and obsolete source path"
+    },
+    {
+      "disposition": "fixed",
+      "id": "SNMBODY-REVIEW-02",
+      "kind": "correctness",
+      "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
+      "reason": "Reviewed correction and byte proof remain preserved in historical candidate fcc89f8f0ef4b4d62206c07c574004e6980420ec. For this narrowed candidate the entire proposed Snowman change is excluded and all five affected source/config paths are base-identical; no current correction or imported verification claim is being published. The handoff explicitly records the distinction and contributor PR3937 continuation.",
+      "summary": "One-byte shared header required real eight-byte local storage and honest ABI naming"
+    },
+    {
+      "disposition": "fixed",
+      "id": "SNMBODY-REVIEW-03",
+      "kind": "provenance",
+      "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
+      "reason": "Reviewed correction and byte proof remain preserved in historical candidate fcc89f8f0ef4b4d62206c07c574004e6980420ec. For this narrowed candidate the entire proposed Snowman change is excluded and all five affected source/config paths are base-identical; no current correction or imported verification claim is being published. The handoff explicitly records the distinction and contributor PR3937 continuation.",
+      "summary": "State record count and static definition location wording"
+    },
+    {
+      "disposition": "deferred",
+      "id": "OV075-RECONSTRUCTION-CONTINUATION",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3970",
+      "kind": "reconstruction",
+      "location": "src/game/stages/d_s_entry.cpp and src/unnamed/ov007",
+      "owner": "codex-overlay-root1016",
+      "reason": "The verified slice preserves current behavior and matching constraints, retires two proven-owned helpers and retains unproven boundaries explicitly; it does not claim full reconstructed classes.",
+      "summary": "Further helper consolidation, typed fields, naming, parser ABI unification and original ov007 TU boundaries remain unfinished."
+    },
+    {
+      "disposition": "deferred",
+      "id": "SNMBODY-RECONSTRUCTION-CONTINUATION",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2476",
+      "kind": "reconstruction",
+      "location": "src/game/actors/d_a_bg_snm_bdy.cpp",
+      "owner": "codex-overlay-root1016",
+      "reason": "Outside the narrowed publication scope. Existing source and initializer are restored exactly to the base; the validated correction must continue through contributor PR3937. Historical partial reconstruction remains tracked by issue2476.",
+      "summary": "Existing raw actor fields, scalar ABI bridges and reconstructed resource wrapper remain partial source recovery."
+    },
+    {
+      "disposition": "fixed",
+      "id": "PUBLICATION-AUTHORSHIP-01",
+      "kind": "provenance",
+      "location": "MERGE.md and notes/agents/handoffs/overlay-snow-init1016.md",
+      "reason": "All five Snowman source/config paths were restored exactly to base; the published diff contains only original overlay cleanup and documentation of the preserved historical correction.",
+      "summary": "The adopted Snowman work must remain on the original contributor PR rather than be recreated under another author."
+    },
+    {
+      "disposition": "fixed",
+      "id": "PUBLICATION-METADATA-01",
+      "kind": "provenance",
+      "location": "config/converted-baseline.json, config/converted-backslide-exceptions.jsonl, and overlay handoffs",
+      "reason": "Precisely one stale identity removed, count3482to3481, matching tool-generated retirement reason retained, no unrelated new identities banked; prose paths corrected. Independent ratchet and reference checks pass.",
+      "summary": "Deleted obsolete initializer left a stale converted identity and two handoff prose paths failed reference checks."
+    },
+    {
+      "disposition": "deferred",
+      "id": "PUBLICATION-STYLE-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3970",
+      "kind": "reconstruction",
+      "location": "config/source-style-exceptions.json and four changed source files",
+      "owner": "codex-overlay-root1016",
+      "reason": "Formatting repaired with identical preprocessing tokens and independently compiled whole objects; exact-total pattern caps retain only known inherited spellings. Recover G2 shared interface and arm9 score-object layout, and resolve the documented OAM Fix12 ABI across consumers before replacing these bindings. No blanket exception or G2 compiler limitation is claimed.",
+      "summary": "Moved helpers introduced style-pattern multiplicity and formatting findings in the destination TU."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-curling-coordinates-limits",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_curling.cpp; src/minigames/d_s_mg_curling2.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Curling grab coordinate and angle/power limits preserved"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-1",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "shared scene/minigame headers",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Unidentified shared members retain truthful unknown names"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-2",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "raw enclosing scene layouts and Smartball byte-reader boundaries",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Raw containing layouts and per-reader angle casts remain explicit"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-3",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Trampoline callback view claims five observed slots only, not recovered complete class identity"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-4",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "legacy member-pointer and raw ABI boundaries",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Legacy PMF/raw interface boundaries remain where this change did not reconstruct them"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-partial-layout-comments",
+      "kind": "provenance",
+      "location": "include and source comments across the reviewed scene/minigame inventory",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stale method comments and partial-layout claims corrected"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-real-fade-calls",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_stage_methods.cpp; src/game/stages/d_s_entry_methods.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stage/Entry real brightness-controller calls preserved from contributor"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-renderfog-type",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_stage_methods.cpp:RenderFog",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stage RenderFog pointer versus array declaration mismatch"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-style-evidence",
+      "kind": "provenance",
+      "location": "config/source-style-exceptions.json",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Narrow style-exception evidence corrected"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-typed-stage-paths",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_stage_methods.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stage daPly_c/SaveData/SDK structured typed paths preserved from newer main"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-typed-trampoline-paths",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_trampoline.cpp; src/minigames/d_s_mg_trampoline2.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Trampoline item/line and 2D/3D Mario typed members restored after transplant"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-prospective-ownership-adoption",
+      "kind": "provenance",
+      "location": "src/game/stages/d_s_stage_methods.cpp; src/engine/collision/d_cc.cpp; config/source-style-exceptions.json",
+      "reason": "The historical gap remains disclosed. User explicitly approved prospective scoped adoption of the frozen reviewed edits and exact style patch plus fresh independent review; this resolves the integration authorization blocker without retroactive ownership. Sound, Yegg and Actor source reservations/checkpoints remain unchanged. The old tracked note about respecting collision ownership means preserving landed dBgCh/KCL code, not a claim that these earlier writes held a queue lease.",
+      "summary": "Earlier root repair touched three resources without matching producer reservations."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-wing-control-name-prose",
+      "kind": "provenance",
+      "location": "include/cMgSmartball_wing_c.h:9-31",
+      "reason": "Historical41a header review recorded needs-revision, not a false pass. Final cf576 changes exactly four existing comment lines to call all three names provisional and retain unknown runtime roles/no identified reader. Independently compared Git blobs, stripped block comments and unchanged line counts; no executable or directive change. ce116 proof is explicitly reused through that identity.",
+      "summary": "Opening prose says only two control fields are named and the other three keep unk_ names, while declarations use mTriggerTime, mTriggerPhase and mTriggerFlag."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-wing-reader-and-header-layout",
+      "kind": "correctness",
+      "location": "include/cMgSmartball_wing_c.h; include/dScMgBSC_c.h; src/minigames/d_s_mg_smartball.cpp",
+      "reason": "GetAngle reads existing unk_032 byte storage as s16 only for the wing; sibling storage/type is unchanged. Nine raw reader sites use the actual helper; mVertices is preserved, CollisionVertex size assertion is qualified and checks8bytes, and CardPos[2] is unchanged semantically. Independent exact066 proof verified153functions and entire prepared-object identity; final fresh full1933 proof covers them again. Approved style patch removes obsolete raw-offset cap24 and adds only the one unknown-byte reference cap1; 14 total new narrow entries, all existing main records unchanged.",
+      "summary": "Wing-specific signed reader and nested-record/header declaration repair require truthful shared storage and unchanged layout."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-panel-comment-format",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_panel.cpp:17,24",
+      "reason": "Failed9a451 report-only review retained and cancelled; actual composer claimed the narrow producer continuation before correcting the two existing comment lines. Final9663 prose restores readable spelling/punctuation and removes trailing whitespace; line positions and every byte outside the leading comment are unchanged. Independent diffcheck now passes. Earlier14 findings remain verbatim. Long comment lines are retained to preserve line positions during this scoped repair.",
+      "summary": "Two inherited Panel comment lines contained collapsed token-spaced prose and trailing whitespace."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-NAME-GUARD-001",
+      "kind": "correctness",
+      "location": "tools/data_section_routes.py; tools/tubuild.py; tools/rombuild.py",
+      "reason": "Nonstring name/module_section and malformed section-list guards now precede hash lookups; focused tests exercise lists, dictionaries, null and integers through both scratch claims and normal admission.",
+      "summary": "Early review reproduced unhashable malformed section names escaping structured refusal."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-POLICY-BINDING-001",
+      "kind": "provenance",
+      "location": "tools/tubuild.py; tools/data_provenance.py",
+      "reason": "The helper is an explicit baseline-control dependency and standalone snapshot input, with regressions. Normal actual-provider preparation additionally hashes all active Python tools.",
+      "summary": "The new routing policy must be part of baseline and standalone provider proof identity."
+    },
+    {
+      "disposition": "deferred",
+      "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "kind": "reconstruction",
+      "location": "Private OV043 Dorifu fixture and future source ownership",
+      "owner": "codex-data-section-routes1018 and root global-data coordinator",
+      "reason": "A separate source task must reserve current leaf/config resources, retain prior class findings, review consumer-derived CLPS types and exact ownership, preserve the gaps, and obtain fresh independent production acceptance after this tool is accepted.",
+      "summary": "The private native fixture does not enroll or independently accept Dorifu source, recover original names, or explain its five following eight-byte tails."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-model-001",
+      "kind": "correctness",
+      "location": "tools/tubuild.py section_contribution and prepare_owned_nontext_section_order",
+      "summary": "Prior model ignored actual generated ALIGNALL4 minimum; native linker experiment establishes correction."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-policy-001",
+      "kind": "correctness",
+      "location": "tools/linker_alignment.py and production/scratch callers",
+      "summary": "Generated LCF policy is checked before compilation and bound into control contenthash; existing constant alias insertion occurs afterward and does not alter alignment."
+    },
+    {
+      "id": "ENTRY-NATIVE-OWNERSHIP-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "summary": "Compiler-emitted metadata was not sufficient to establish source ownership.",
+      "reason": "Complete delinks and four named routes now retain nine own RTTI/name/vtable objects and three native OAM lists. Actual production provider and full-storage checks cover all276bytes; ancestors keep configured canonical homes."
+    },
+    {
+      "id": "ENTRY-ODD-BOUNDARY-001",
+      "kind": "correctness",
+      "disposition": "fixed",
+      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "summary": "Preliminary225-byte route passed helper checks but failed stock control due to section-end alignment.",
+      "reason": "The failed control is preserved. Three real adjacent16-byte OamAttr lists make the three alignment bytes internal. Expanded276-byte control and scratch reproduce all106modules and fullROM; no fabricated padding object or relaxed guard."
+    },
+    {
+      "id": "ENTRY-SPRITE-FORMAT-001",
+      "kind": "correctness",
+      "disposition": "fixed",
+      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "summary": "A terminal attr3 value must not be mistaken for a non-rendered sentinel entry.",
+      "reason": "Animation headers and frame walkers reach each list. The list renderer draws both entries and then tests attr3==0xffff. Existing OamAttr provides four unsigned16 fields per8-byte entry."
+    },
+    {
+      "id": "ENTRY-SPRITE-NAMES-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "summary": "Original sprite-list identifiers and artwork roles remain unproven.",
+      "reason": "Retain address-based symbols. Recover artwork roles from referenced graphics assets and animation behavior before assigning semantic names; byte matching alone does not recover historical names.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+      "owner": "root global-data coordinator and future Entry producer"
+    },
+    {
+      "id": "ENTRY-SPLIT-SOURCE-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "summary": "This native data group does not finish the broader Entry translation unit.",
+      "reason": "Fifteen enrolled text functions remain in this lower source;58 loose helpers and upper methods/factories/initializer remain split. Preserve legacy scene-tu-reduce-1002 ownership and coordinate its handoff before any consolidation.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4084",
+      "owner": "root global-data coordinator and future Entry producer"
+    },
+    {
+      "id": "ENTRY-PR3937-COMPOSITION-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "src/game/stages/d_s_entry.cpp; config/tu_manifest.d/ov075/dScEntry_c.json",
+      "summary": "Another open proposal edits the same ov075 delink file.",
+      "reason": "Observed PR3937 head96a5819fb0c939045f2e9707c4811c7d0d2a4ba2 has seven other data/BSS ranges and no overlap with these276bytes. Shared config still requires explicit reconciliation and fresh composition proof before landing; this work does not edit that PR."
+    }
+  ],
+  "final_committed_provider_proof": "Run after commit; separately recorded immutable queue evidence. Producer measurements here precede this documentation commit."
+}

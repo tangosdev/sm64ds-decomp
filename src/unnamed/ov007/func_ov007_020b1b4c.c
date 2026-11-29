@@ -1,6 +1,10 @@
-extern int func_ov007_020b1f2c();
-extern char* data_ov007_0210342c;
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
+
+extern int func_ov007_020b1f2c(int x, int *out);
+
+/* Eases modelGrowth over states[1]'s ticks (func_ov007_020b1f2c). */
 int func_ov007_020b1b4c(void) {
-    char* g = data_ov007_0210342c;
-    return func_ov007_020b1f2c(*(int*)(*(char**)(g + 8) + 0xc), g + 0xf8);
+    Ov007Work *w = gMenuWork;
+    return func_ov007_020b1f2c(w->states[1]->stateTicks, &w->modelGrowth);
 }

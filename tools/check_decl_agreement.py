@@ -48,9 +48,8 @@ See `notes/source-review-observations.md` for declaration and source-review pitf
 The cross-TU comparison is separate from byte proof; neither establishes that an
 inferred declaration is the original source type.
 
-WHY IT IS WORTH FIXING. The host port compiles these same files with a compiler that
-DOES check across the tree, where `signature-mismatch` is the largest non-trivial
-failure bucket. The runtime cost varies and is not always dramatic: `int` against `void`
+WHY IT IS WORTH FIXING. A wrong declaration is invisible to the byte gates.
+The runtime cost varies and is not always dramatic: `int` against `void`
 on ARM usually means the caller reads a dead r0, while a wrong arity, a mismatched
 pointer or a struct return can genuinely put caller and callee on different frame
 layouts. "Silently smashes the caller's stack" is the worst case, not the rule.
@@ -58,8 +57,10 @@ layouts. "Silently smashes the caller's stack" is the worst case, not the rule.
 WHAT IT COMPARES
 ----------------
 Identity is the SYMBOL NAME as the linker sees it: the identifier a declaration spells, and
-for a definition either the `// @symbol <name>` line above it (the tree's convention in a
-merged translation unit) or the flat identifier the definition itself declares. That is why
+for a definition the symbol the file's enrolment binds it to -- derived by
+`tools/def_locate.py` (demangled-signature matching against the delinks/symbols.txt
+ownership table; `// @symbol` comments used to carry that pairing by hand) -- or the flat
+identifier the definition itself declares. That is why
 a hand-spelled `_ZN9ModelAnim7AdvanceEv` extern and the file that defines it line up here
 even though neither side is C++ the compiler would recognise as the same entity.
 
@@ -86,8 +87,9 @@ because it makes this tool report a FALSE finding against an honest declaration:
                         define the flat name.
   out-of-line members   `daStarGate_c::State daStarGate_c::ST_WAIT = {...}`.
 
-The last two are recoverable when the file carries a `// @symbol <name>` line, and are
-claimed under that name when it does.
+The last two are recoverable when the file's enrolment binds the definition to an owned
+symbol (`def_locate` demangle-matches it; a `// @symbol <name>` line used to mark it by
+hand), and are claimed under that name when it does.
 
 For every symbol with at least one `extern` declaration, this compares each declaration
 against the reference spelling:
@@ -128,7 +130,7 @@ all rather than pick a side.
 
 TYPEDEF ALIASES ARE NOT DISAGREEMENTS. `include/types.h` is parsed for its scalar typedefs
 and they are resolved transitively before comparison, so `u32` and `unsigned int` and
-`unsigned` are one type, `Fix12i` and `s32` and `signed int` and `int` are one type, and a
+`unsigned` are one type, `fx32` and `s32` and `signed int` and `int` are one type, and a
 file that spells a parameter `u16` is not billed for a file that spells it `unsigned short`.
 Elaborated specifiers collapse too (`struct Vector3` is `Vector3`), a top-level `const` on a
 by-value parameter is dropped because it is not part of the type, and an array parameter
@@ -190,7 +192,11 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = REPO / "config" / "decl-agreement-baseline.json"
 
 # Floors. A scan smaller than this means the parser broke, not that the tree got tidy.
-MIN_FILES = 2000
+# MIN_FILES was 2000 while the tree carried one file per shard; the fold integration
+# retires hundreds of single-function shards into consolidated translation units, so
+# the post-fold tree scans about 1800 files legitimately. 1500 still trips only when
+# the parser breaks -- a broken scan reads single digits, never four.
+MIN_FILES = 1500
 MIN_DECLS = 5000
 MIN_SYMBOLS = 500
 
@@ -596,6 +602,11 @@ def parse_params(text, aliases, cxx):
             continue
         # A default argument is not part of the type.
         piece = split_top(piece, seps=("=",))[0].strip()
+        # Nor is `register`: it is a storage class. mwccarm needs it on an asm
+        # function's parameter to name the parameter as an operand
+        # (`asm void OS_InitContext(register OSContext *context, ...)`), and
+        # the header's declaration of that function has no reason to repeat it.
+        piece = re.sub(r"^register\s+", "", piece)
         # A function-pointer parameter. The inner identifier is the PARAMETER NAME
         # and has to come out, or `void (*ctor)(void*)` and `void (*)(void*)` read
         # as two different types when they are one.
@@ -630,6 +641,22 @@ def parse_params(text, aliases, cxx):
                         name_stripped += "[]"
         types.append(normalise_type(name_stripped, aliases, decay_arrays=True))
     return tuple(types), True
+
+
+# An argument no parameter declaration can begin with: a number, possibly signed
+# or negated, or a literal keyword.
+INITIALISER_ARGUMENT = re.compile(
+    r"^[-+~!(\s]*(?:\d|\.\d|(?:true|false|nullptr|NULL)\b)")
+
+
+def is_direct_initialiser(params_text):
+    """True when a parenthesised list after a name is constructor arguments.
+
+    Only a literal settles it: `T x(a)` is a function taking an `a` when `a` names
+    a type, so an identifier argument is left to the function reading.
+    """
+    return any(INITIALISER_ARGUMENT.match(piece.strip())
+               for piece in split_top(params_text))
 
 
 def parse_declarator(text, aliases, cxx=True):
@@ -707,6 +734,11 @@ def parse_declarator(text, aliases, cxx=True):
         # than guessed at.
         if head.endswith(")") or "(" in head:
             return None
+        if cxx and is_direct_initialiser(params_text):
+            # `ModelFile data_ov002_02110b50(0x49b);` -- an object constructed with
+            # an argument, not a function: a literal cannot be a parameter. Read
+            # the head as data.
+            return parse_declarator(head, aliases, cxx)
         m = re.search(r"([A-Za-z_][A-Za-z0-9_]*)\s*$", head)
         if not m:
             return None
@@ -1116,7 +1148,7 @@ def scan_targets(root=REPO):
 def local_typedefs(code, aliases):
     """A file's OWN scalar and function-pointer typedefs, resolved against `aliases`.
 
-    Without this, `src/__cxa_vec_ctor.cpp` declaring its fourth parameter `ctor_t`
+    Without this, `src/lib/runtime/__cxa_vec_ctor.cpp` declaring its fourth parameter `ctor_t`
     and 52 other files declaring it `void *` produce a finding that reads
     "expected ctor_t", which tells a reader nothing about what actually differs.
     With it the same finding reads "expected void (*)(void *)", which is the fact.
@@ -1512,7 +1544,8 @@ def parse_file(rel, text, aliases, statics=None):
     not have. `None` means "no index was built", which is the pre-index behaviour:
     every out-of-line member is read as an instance member.
     """
-    code, marks = scrub(text)
+    code, _marks = scrub(text)
+    marks = _file_marks(rel, text)
     orphans = []
     unbound_lifecycles = 0
     newlines = line_index(text)
@@ -1683,6 +1716,14 @@ def parse_file(rel, text, aliases, statics=None):
                 # `extern "C" { ... }` block. Inside one a declaration need not repeat
                 # the `extern` keyword to be one.
                 continue
+            if mangled_scope:
+                # `namespace Memory { void Deallocate(void *); }` declares
+                # `_ZN6Memory10DeallocateEPv`, not the C-linkage `Deallocate` the
+                # tree also defines. Recording it under the flat name compared it
+                # against the wrong definition and made include/Memory.h look like a
+                # header declaring `::Deallocate`. Claim nothing, exactly as the
+                # definition branches above do.
+                continue
             decls.append(Record(name, rel, line, ret, params, is_fn, linkage,
                                 False, False, _raw_types(piece, name) | file_types))
     # A delinked shard is one function in a file named for its mangled symbol, and
@@ -1844,12 +1885,8 @@ def demangled_arity(symbol, root=REPO):
     return info.get("nargs")
 
 
-def _direct_destructor_marker(text):
-    """One ordinary, exactly encoded direct D1/D2 identity; no ABI guess yet."""
-    _code, marks = scrub(text)
-    if len(marks) != 1:
-        return None
-    symbol = marks[0][1]
+def _decode_direct_destructor(symbol):
+    """(symbol, owner, encoded prefix) for an ordinary direct D1/D2, else None."""
     if not symbol.startswith("_ZN") or not symbol.endswith(("D1Ev", "D2Ev")):
         return None
     encoded = symbol[3:-4]
@@ -1864,7 +1901,82 @@ def _direct_destructor_marker(text):
         if len(name) != length or IDENT.fullmatch(name) is None:
             return None
         parts.append(name)
-    return (symbol, "::".join(parts)) if parts else None
+    if not parts:
+        return None
+    prefix = "_ZN" + "".join("%d%s" % (len(part), part) for part in parts)
+    return symbol, "::".join(parts), prefix
+
+
+def _file_marks(rel, text):
+    """The definition-to-symbol marks for ``rel``.
+
+    ``// @symbol`` comments are gone; ``tools/def_locate.py`` derives the
+    same pairing by demangling the file's owned symbols (delinks +
+    symbols.txt) and matching parsed definitions -- including emitted-but-
+    undefined symbols, which the marker era wrote as detached comments. A
+    header or a file outside the delinks owns nothing and marks nothing."""
+    if not rel.endswith(SOURCE_SUFFIXES):
+        return []
+    marks = None
+    try:
+        import def_locate as DL
+        marks = DL.marks_for(rel, text)
+    except Exception:
+        pass
+    # prefer the derived marks when a definition actually bound; a file
+    # whose ownership resolves to nothing it defines (out-of-tree text,
+    # fixtures, asm-only carriers) falls back to literal mark positions
+    if marks and any(idx < len(text) for idx, _s in marks):
+        return marks
+    return [(m.start(), m.group(1))
+            for m in re.finditer(r"//\s*@symbol\s+(\S+)", text)]
+
+
+def _direct_destructor_marker(rel, text):
+    """One ordinary, exactly encoded direct D1/D2 identity; no ABI guess yet."""
+    marks = _file_marks(rel, text)
+    if len(marks) != 1:
+        return None
+    decoded = _decode_direct_destructor(marks[0][1])
+    return None if decoded is None else (decoded[0], decoded[1])
+
+
+def _element_destructor_marker(rel, text, extra_symbols=()):
+    """A leftover direct D1/D2 mark for a type this file does not define.
+
+    A one-function carrier has that mark alone. A multi-function TU marks every
+    method and can carry one extra mark for an inline element destructor it
+    emits but does not define. Marks in a definition's window name that
+    definition. A mark whose class this file already names is that class's
+    destructor, not an element.
+    """
+    code, _marks = scrub(text)
+    marks = _file_marks(rel, text)
+    if len(marks) <= 1:
+        return None
+    attached = set()
+    for start, chunk, term, *_rest in top_level_units(code, "C++"):
+        if term != "{":
+            continue
+        decl_start = start + (len(chunk) - len(chunk.lstrip()))
+        window = [idx for idx, _sym in marks if start <= idx < decl_start]
+        if window:
+            attached.update(window)
+    found = []
+    for idx, sym in marks:
+        if idx in attached:
+            continue
+        decoded = _decode_direct_destructor(sym)
+        if decoded:
+            found.append(decoded)
+    if len(found) != 1:
+        return None
+    symbol, owner, prefix = found[0]
+    others = {sym for _idx, sym in marks} | set(extra_symbols)
+    others.discard(symbol)
+    if symbol in extra_symbols or any(other.startswith(prefix) for other in others):
+        return None
+    return symbol, owner
 
 
 def _inline_directive_text(line):
@@ -2046,12 +2158,14 @@ def inline_destructor_definitions(root, targets, definitions):
         if not rel.endswith((".cc", ".cpp")) or not (root / rel).exists():
             continue
         text = (root / rel).read_text(encoding="utf-8", errors="replace")
-        marker = _direct_destructor_marker(text)
+        direct = _direct_destructor_marker(rel, text)
+        file_symbols = {d.symbol for d in definitions if d.file == rel}
+        marker = direct or _element_destructor_marker(rel, text, file_symbols)
         if marker is None or marker[0] in defined:
             continue
         symbol, owner = marker
         _code, _certain, includes, source_macros = _inline_cpp_view(text)
-        context_macros = _inline_include_macros(root, rel, text)
+        context_macros = _inline_include_macros(root, rel, text, strict=direct is not None)
         if context_macros is None or set(owner.split("::")) & set(context_macros):
             continue
         possibilities = []
@@ -2082,7 +2196,7 @@ def inline_destructor_definitions(root, targets, definitions):
     return result
 
 
-def _inline_include_macros(root, rel, text):
+def _inline_include_macros(root, rel, text, strict=True):
     """Possible owner renames from the carrier's whole available include context.
 
     Header bodies are still recovered only through a direct include, but macros
@@ -2106,19 +2220,28 @@ def _inline_include_macros(root, rel, text):
             return None
         code, _certain, _includes, local_macros = _inline_cpp_view(
             content, header=path.endswith(HEADER_SUFFIXES), keep_includes=True)
-        # A textual include can carry an open namespace/class scope into its
-        # caller. Reject scope transfer and uncertain braces rather than pretend
-        # every separately read header starts in the global namespace.
+        # A textual include can carry an open namespace into its caller.
+        # Strict carriers reject every uncertain brace. An element carrier
+        # rejects an uncertain namespace or extern, not a struct under #ifndef.
         visible, _marks = scrub(code)
         depth = 0
+        uncertain = []
         for i, char in enumerate(visible):
+            if not _certain[i]:
+                uncertain.append(char)
             if char in "{}":
-                if not _certain[i]:
+                # A strict carrier rejects every uncertain brace. An element
+                # carrier still rejects an uncertain namespace or extern, which
+                # can wrap a later include, but not a struct buried in #ifndef.
+                if strict and not _certain[i]:
                     return None
                 depth += 1 if char == "{" else -1
                 if depth < 0:
                     return None
         if depth:
+            return None
+        if (not strict and uncertain
+                and re.search(r"\b(?:namespace|extern)\b", "".join(uncertain))):
             return None
         used_names.update(IDENT.findall(visible))
         if {'_MSC_VER', '__cplusplus'} & local_macros:
@@ -2139,8 +2262,12 @@ def _inline_include_macros(root, rel, text):
                 return None
     # Object/function macros may manufacture scopes without spelling the owner
     # or braces at their use site. Do not attempt expansion: any context macro
-    # used in non-directive code makes this bounded lookup uncertain.
-    return None if used_names & set(macros) else macros
+    # used in non-directive code makes a strict lookup uncertain. An element
+    # carrier keeps expression macros (FX_MUL and the like); a macro named the
+    # owner is still rejected by the caller.
+    if strict and used_names & set(macros):
+        return None
+    return macros
 
 
 def _inline_changed_symbols(touched, base, root):
@@ -2161,12 +2288,82 @@ def _inline_changed_symbols(touched, base, root):
         if rel in touched:
             versions.append(blob_text(rel, base, root))
         for text in versions:
-            marker = _direct_destructor_marker(text) if text is not None else None
+            marker = (_direct_destructor_marker(rel, text)
+                      if text is not None else None)
+            if marker is None and text is not None:
+                marker = _element_destructor_marker(rel, text)
             if marker is not None:
                 symbols.add(marker[0])
     return symbols
+INCLUDE_LINE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+TAG_ALIAS = re.compile(r"^(?:(?:const|volatile)\s+)*(?:struct|union|enum|class)\b")
+
+
+class IncludedTypedefs:
+    """The scalar and function-pointer typedefs a file sees through its `#include`s.
+
+    `local_typedefs` resolves a file's OWN typedefs, so `include/nitro/pxi/fifo.h`
+    declaring `PXI_SetFifoRecvCallback(int, PXIFifoCallback)` reads as
+    `void (*)(PXIFifoTag, unsigned int, int)`, while `src/engine/pxi/PXI_Fifo.c`,
+    which includes that header and defines the function with the same spelling, kept
+    the bare `PXIFifoCallback`. One type, two spellings, and a finding. Following the
+    file's quoted includes (transitively, as the compiler does) gives both sides the
+    same reading. The nearest header's typedef wins over a deeper one, and
+    `include/types.h` wins over both (see `collect`). A file re-typedefing a name a
+    header it includes already typedefs is a redeclaration the compiler accepts only
+    when the two agree, so which one is read makes no difference."""
+
+    def __init__(self, root, aliases):
+        self.root = pathlib.Path(root)
+        self.aliases = aliases
+        self._own = {}
+
+    def _resolve(self, name, from_rel):
+        for base in (self.root / "include", (self.root / from_rel).parent):
+            path = base / name
+            if path.is_file():
+                try:
+                    return path.resolve().relative_to(
+                        self.root.resolve()).as_posix()
+                except ValueError:
+                    return None
+        return None
+
+    def _own_and_includes(self, rel):
+        if rel not in self._own:
+            text = (self.root / rel).read_text(encoding="utf-8", errors="replace")
+            code, _marks = scrub(text)
+            incs = [self._resolve(n, rel) for n in INCLUDE_LINE.findall(text)]
+            self._own[rel] = (local_typedefs(code, self.aliases),
+                              [i for i in incs if i])
+        return self._own[rel]
+
+    def visible(self, rel, text):
+        """{name: resolved type} from every header `text` (the file `rel`) includes."""
+        queue = [self._resolve(n, rel) for n in INCLUDE_LINE.findall(text)]
+        seen, order = set(), []
+        while queue:
+            inc = queue.pop(0)
+            if not inc or inc in seen:
+                continue
+            seen.add(inc)
+            order.append(inc)
+            queue.extend(self._own_and_includes(inc)[1])
+        out = {}
+        for inc in order:
+            for k, v in self._own_and_includes(inc)[0].items():
+                if TAG_ALIAS.match(v):
+                    # `typedef struct Matrix4x3 Matrix4x3;`: the elaborated-specifier
+                    # rule already makes the two spellings one type, and folding the
+                    # name INTO its tag here would split them again.
+                    continue
+                out.setdefault(k, v)
+        return out
+
+
 def collect(root=REPO, files=None):
     aliases = scalar_typedefs(root)
+    included = IncludedTypedefs(root, aliases)
     targets = list(files) if files is not None else scan_targets(root)
     # EVERY header, never `targets`. `--changed` narrows what is compared, but a
     # class body is not a declaration of anything this tool collects, so no scope
@@ -2181,7 +2378,12 @@ def collect(root=REPO, files=None):
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        d, f, u = parse_file(rel, text, aliases, statics)
+        file_aliases = aliases
+        seen = included.visible(rel, text)
+        if seen:
+            file_aliases = dict(seen)
+            file_aliases.update(aliases)
+        d, f, u = parse_file(rel, text, file_aliases, statics)
         decls.extend(d)
         defs.extend(f)
         unparsed += u
@@ -2205,6 +2407,19 @@ def _reference(symbol, decls, defs):
     return best[0], "plurality"
 
 
+def _cxx_linkage(decl):
+    """True when `decl` can only have C++ linkage.
+
+    A bare `.h` declaration is read with unknown linkage, because the includer
+    decides. A reference parameter settles it: no C compiler accepts `int &`, so a
+    header spelling one is only ever included from C++ and names the C++ overload.
+    """
+    if decl.linkage == "C++":
+        return True
+    return (decl.linkage == "?" and decl.params is not UNSPECIFIED
+            and any(p.endswith("&") for p in decl.params))
+
+
 def _overload_reference(decl, definitions, unmangled, fallback):
     """Select an existing native C++ overload without guessing its signature.
 
@@ -2213,7 +2428,7 @@ def _overload_reference(decl, definitions, unmangled, fallback):
     C linkage, explicit linker names, unknown signatures, and unmatched types;
     none of those can be excused merely by another overload's existence.
     """
-    if (not decl.is_function or decl.linkage != "C++" or decl.is_member
+    if (not decl.is_function or not _cxx_linkage(decl) or decl.is_member
             or decl.this_unknown
             or decl.symbol.startswith("_Z") or decl.symbol in unmangled
             or decl.params is UNSPECIFIED):
@@ -2229,6 +2444,53 @@ def _overload_reference(decl, definitions, unmangled, fallback):
     if not matches or len({d.ret for d in matches}) != 1:
         return fallback
     return matches[0], "definition"
+
+
+def _entity_reference(decl, definitions, unmangled, fallback):
+    """Select the definition of the ENTITY `decl` names when one name has several.
+
+    An overload set is not one symbol. NitroSDK's `VEC_Add(const VecFx32 *, ...)`
+    is a C function; `math/CalcLib.h`'s inline `VEC_Add(Vector3 *, ...)` is a C++
+    overload that forwards to it. They share a spelling and nothing else: their
+    linkage, their mangled names and their parameter lists all differ. Measuring a
+    declaration of one against the body of the other reports a contradiction
+    between two functions, not between a declaration and its definition.
+
+    An entity is a parameter list. C cannot overload, so a name's definitions
+    holding two or more distinct lists are distinct functions, and a declaration
+    spelling exactly one of those lists declares that one. Only the RETURN type is
+    then left to compare -- and it is still compared, against that entity's own
+    definition. Linkage gates the match: a C-linkage declaration cannot name a
+    definition that is provably C++, i.e. recorded with C++ linkage under a name
+    `symbols.txt` does not hold plain. (A `.cpp` definition of a name the link
+    resolves plain took C linkage from an `extern "C"` declaration it includes.)
+
+    Everything else keeps `fallback`: a single parameter list (an ordinary symbol,
+    where every mismatch is a real one), a declaration matching no list (it
+    contradicts every entity, so it is reported whichever is chosen), conflicting
+    C-linkage definitions (C has one list per name, so two are a contradiction,
+    not an overload set), and conflicting returns within one list.
+    """
+    if (not decl.is_function or decl.is_member or decl.this_unknown
+            or decl.symbol.startswith("_Z") or decl.params is UNSPECIFIED):
+        return fallback
+    free = [d for d in definitions
+            if d.is_function and not d.is_member and not d.this_unknown
+            and d.params is not UNSPECIFIED]
+    entities = {}
+    for d in free:
+        entities.setdefault(tuple(d.params), []).append(d)
+    if len(entities) < 2:
+        return fallback
+    if len({tuple(d.params) for d in free if d.linkage == "C"}) > 1:
+        return fallback
+    same = entities.get(tuple(decl.params), [])
+    if decl.linkage == "C":
+        same = [d for d in same
+                if not (d.linkage == "C++" and d.symbol not in unmangled)]
+    if not same or len({d.ret for d in same}) != 1:
+        return fallback
+    return same[0], "definition"
 
 
 def _declines_to_answer(a, b):
@@ -2268,6 +2530,17 @@ def disagreements(decls, defs, unmangled, root=REPO):
     defs_by_symbol = {}
     for d in defs:
         defs_by_symbol.setdefault(d.symbol, []).append(d)
+    # A marked overload definition is keyed by its `_Z` name, while a native call
+    # site's declaration is keyed by the bare name it spells. Index the free C++
+    # definitions by that bare name too, so a declaration can find its overload.
+    defs_by_bare = {}
+    for d in defs:
+        if (d.symbol.startswith("_Z") and d.is_function and d.linkage == "C++"
+                and not d.is_member):
+            info = _demangled(d.symbol, root)
+            bare = info.get("qualified")
+            if bare and not info.get("class") and "::" not in bare:
+                defs_by_bare.setdefault(bare, []).append(d)
 
     out = []
     for symbol in sorted(by_symbol):
@@ -2276,7 +2549,9 @@ def disagreements(decls, defs, unmangled, root=REPO):
         default_reference = _reference(symbol, group, own)
         want_arity = demangled_arity(symbol, root)
         for d in group:
-            ref, basis = _overload_reference(d, own, unmangled, default_reference)
+            ref, basis = _overload_reference(
+                d, own or defs_by_bare.get(symbol, []), unmangled,
+                _entity_reference(d, own, unmangled, default_reference))
             if d is not ref and d.is_function != ref.is_function:
                 out.append(_finding(symbol, "kind", d, ref, basis,
                                     "function" if d.is_function else "data",
@@ -2786,6 +3061,39 @@ def _local_count(symbol, decls):
     return sum(1 for d in decls if d.symbol == symbol and d.file.startswith("src/"))
 
 
+def renamed_config_symbols(base, root=REPO):
+    """{new name: old name} for `config/**/symbols.txt` rows this branch renamed.
+
+    A rename keeps the row's address and changes its name. Matched by address
+    within one symbols.txt, so a moved or re-sized row still pairs up."""
+    proc = subprocess.run(["git", "diff", "--name-only", base, "--", "config"],
+                          cwd=str(root), capture_output=True, text=True)
+    out = {}
+    for rel in proc.stdout.splitlines():
+        if pathlib.PurePosixPath(rel).name != "symbols.txt":
+            continue
+        path = pathlib.Path(root) / rel
+        if not path.exists():
+            continue
+        now = _rows_by_addr(path.read_text(encoding="utf-8", errors="replace"))
+        was = _rows_by_addr(blob_text(rel, base, root))
+        for addr, name in now.items():
+            old = was.get(addr)
+            if old is not None and old != name:
+                out[name] = old
+    return out
+
+
+def _rows_by_addr(text):
+    rows = {}
+    for line in (text or "").splitlines():
+        m = SYMBOLS_ROW.match(line)
+        a = re.search(r"\baddr:(0x[0-9a-fA-F]+)", line)
+        if m and a:
+            rows[a.group(1).lower()] = m.group(1)
+    return rows
+
+
 def _base_local_count(symbol, base, root=REPO):
     proc = subprocess.run(["git", "grep", "-l", "-F", symbol, base, "--", "src"],
                           cwd=str(root), capture_output=True, text=True)
@@ -2833,7 +3141,9 @@ def new_header_redeclarations(base, touched, decls, root=REPO):
     Particle::System::FromUniqueID in several spellings while Particle__System.h
     declared it correctly all along. This is a ratchet: a finding needs a declaration
     on a line the branch adds AND a rise in that symbol's count of src/
-    redeclarations, so a promotion that only MOVES externs is clean."""
+    redeclarations, so a promotion that only MOVES externs is clean. A symbol the
+    branch renames in `config/**/symbols.txt` is counted at the base under its old
+    name too, so a rename that rewrites every existing local copy is clean."""
     root = pathlib.Path(root)
     srcs = [r for r in touched if r.startswith("src/") and (root / r).exists()]
     if not srcs:
@@ -2867,10 +3177,13 @@ def new_header_redeclarations(base, touched, decls, root=REPO):
             candidates.append((d, sorted(headers)))
     out = []
     counts = {}
+    renamed = renamed_config_symbols(base, root) if candidates else {}
     for d, headers in candidates:
         if d.symbol not in counts:
-            counts[d.symbol] = (_base_local_count(d.symbol, base, root),
-                                _local_count(d.symbol, decls))
+            was = _base_local_count(d.symbol, base, root)
+            if d.symbol in renamed:
+                was += _base_local_count(renamed[d.symbol], base, root)
+            counts[d.symbol] = (was, _local_count(d.symbol, decls))
         was, now = counts[d.symbol]
         if now > was:
             out.append({"symbol": d.symbol, "file": d.file, "line": d.line,

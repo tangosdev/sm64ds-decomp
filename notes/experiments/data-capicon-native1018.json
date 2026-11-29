@@ -1,0 +1,357 @@
+{
+  "task": "data-capicon-native1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+  "base": "53300e62058b1a3f18e0af75c3e0e1251106af69",
+  "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial",
+  "native": {
+    "status": "PASS-native-object-and-retail-layout",
+    "base": "53300e62058b1a3f18e0af75c3e0e1251106af69",
+    "source": "src/ui/hud/d_cap_icon.cpp",
+    "source_sha256": "27907377145eba39320b8f48444f4b130dc45a3e27a04ebf8ce606e3d2e6e087",
+    "object_sha256": "8612001959a343fcebc1f4cc1a76e362ba00fddf1844c7a0843bf0b68d50467d",
+    "definitions": 12,
+    "functions": 9,
+    "relocations": 31,
+    "objects": [
+      {
+        "symbol": "_ZTI10dCapIcon_c",
+        "address": "0x20ad450",
+        "size": 8,
+        "binding": "STB_LOPROC",
+        "relocations": 2
+      },
+      {
+        "symbol": "_ZTS10dCapIcon_c",
+        "address": "0x20ad458",
+        "size": 13,
+        "binding": "STB_LOPROC",
+        "relocations": 0
+      },
+      {
+        "symbol": "_ZTV10dCapIcon_c",
+        "address": "0x20ad468",
+        "size": 16,
+        "binding": "STB_GLOBAL",
+        "relocations": 3
+      }
+    ],
+    "new_bytes": 40,
+    "native_bytes": 37,
+    "internal_alignment": 3,
+    "new_relocation_sites": [
+      {
+        "site": "0x20ad450",
+        "target": "_ZTVN3abi17__class_type_infoE",
+        "addend": 8,
+        "configured_module": "arm9",
+        "configured_destination": "0x209a774",
+        "abi_bias": 8
+      },
+      {
+        "site": "0x20ad454",
+        "target": "_ZTS10dCapIcon_c",
+        "addend": 0,
+        "configured_module": "ov001",
+        "configured_destination": "0x20ad458",
+        "abi_bias": 0
+      },
+      {
+        "site": "0x20ad46c",
+        "target": "_ZTI10dCapIcon_c",
+        "addend": 0,
+        "configured_module": "ov001",
+        "configured_destination": "0x20ad450",
+        "abi_bias": 0
+      },
+      {
+        "site": "0x20ad470",
+        "target": "_ZN10dCapIcon_cD1Ev",
+        "addend": 0,
+        "configured_module": "ov001",
+        "configured_destination": "0x20ab3a0",
+        "abi_bias": 0
+      },
+      {
+        "site": "0x20ad474",
+        "target": "_ZN10dCapIcon_cD0Ev",
+        "addend": 0,
+        "configured_module": "ov001",
+        "configured_destination": "0x20ab374",
+        "abi_bias": 0
+      }
+    ],
+    "range": [
+      "0x020ad450",
+      "0x020ad478"
+    ],
+    "public_vtable": "0x020ad470",
+    "numeric_alias": "data_ov001_020ad470",
+    "limitation": "Raw object/layout proof alone does not establish final providers; normal linked-provider and complete-ROM evidence is recorded separately."
+  },
+  "scope": {
+    "base": "53300e62058b1a3f18e0af75c3e0e1251106af69",
+    "queue_commit": "fb16ab6e6cfd6ef6d2106468458514d1d3962a94",
+    "resources": [
+      "class:dCapIcon_c",
+      "file:src/ui/hud/d_cap_icon.cpp",
+      "file:config/tu_manifest.d/ov001/dCapIcon_c.json",
+      "file:config/arm9/overlays/ov001/delinks.txt",
+      "file:notes/agents/data-capicon-native1018.md",
+      "file:notes/experiments/data-capicon-native1018.json",
+      "range:ov001:34255120:34255900",
+      "range:ov001:34264144:34264184"
+    ],
+    "conflicts": [],
+    "open_pr_overlap": [],
+    "predecessor_tasks": [
+      "tools-data-interiors1017",
+      "tools-initialized-start-aliases1017",
+      "tools-linker-align1017"
+    ],
+    "source_history": "Current main already accepts class methods from PR2782/2826 and later helper absorption/file moves; no source-specific v2 resource predecessor exists in live queue. Preserve original source/header blobs and current banner debts.",
+    "scope": "Three compiler ABI objects37bytes+3internal natural alignment=40 in ov001:020ad450..020ad478, fullVT16/public8. Existingnumericpublicalias preserved. No synthetic source storage or new originalidentifier claims.",
+    "read_only_files": [
+      "include/CapIcon.h",
+      "config/arm9/overlays/ov001/symbols.txt"
+    ],
+    "exclusions": [
+      "ARM9 data_0209f3e8 slot table",
+      "OV001 CapIconMgr/state BSS globals at020ad620 onward",
+      "Neighbor dThIcon metadata starts020ad478"
+    ],
+    "private_proof": "C:/tmp/sm64ds-data-scout-current1018/build/capicon-after-coin1018/layout-proof.json",
+    "inherited_ids": [
+      "linker-align-model-001",
+      "linker-align-policy-001"
+    ]
+  },
+  "findings": [
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-model-001",
+      "kind": "correctness",
+      "location": "tools/tubuild.py section_contribution and prepare_owned_nontext_section_order",
+      "summary": "Prior model ignored actual generated ALIGNALL4 minimum; native linker experiment establishes correction.",
+      "reason": "Historical accepted tool finding retained unchanged; this source-ownership task does not re-author that tooling."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-policy-001",
+      "kind": "correctness",
+      "location": "tools/linker_alignment.py and production/scratch callers",
+      "summary": "Generated LCF policy is checked before compilation and bound into control contenthash; existing constant alias insertion occurs afterward and does not alter alignment.",
+      "reason": "Historical accepted tool finding retained unchanged; this source-ownership task does not re-author that tooling."
+    },
+    {
+      "id": "capicon-shared-data-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "ARM9 data_0209f3e8 and OV001 020ad620 onward",
+      "summary": "Shared slot and CapIconMgr/state BSS remain ROM-owned.",
+      "reason": "Their consumers span a subsystem; current40-byte class ABI ownership does not establish original TU ownership or correct shared array extents. Separate ownership and consumer proof required.",
+      "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101"
+    },
+    {
+      "id": "capicon-source-reconstruction-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "src/ui/hud/d_cap_icon.cpp and include/CapIcon.h",
+      "summary": "Existing encoded helpers, owner unique-ID offset access, unknown fields and codegen pragmas remain.",
+      "reason": "Source and header are exactly unchanged. This task supplies native ABI metadata and preserves historical declaration choices without asserting recovered original source names/types.",
+      "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101"
+    },
+    {
+      "id": "capicon-tu-boundary-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "ov001:020ad450..020ad478",
+      "summary": "Reconstructed class-owned ABI range does not prove the entire historical translation unit.",
+      "reason": "Three compiler ABI objects37bytes and internal3-byte alignment are verified; neighboring dThIcon metadata and other globals are excluded.",
+      "owner": "codex-capicon-native1018 and future separately claimed subsystem owner",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101"
+    },
+    {
+      "id": "capicon-current-evidence-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "config/tu_manifest.d/ov001/dCapIcon_c.json",
+      "summary": "Regenerated stale text-only standalone/compiler-only records and qualified six-function declaration history.",
+      "reason": "Fresh standalone7/7 retains only unconfigured C2/D2 deadstrip; own RTTI/name/vtable are now native owned objects. Earlier receipts remain in private historical snapshot; final scratch receipt must be freshly measured."
+    },
+    {
+      "id": "capicon-prepared-relocation-rationale-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "config/tu_manifest.d/ov001/dCapIcon_c.json notes and notes/agents/data-capicon-native1018.md",
+      "summary": "Documentation mistakes the raw ABI storage-prefix calculation for the actual prepared relocation.",
+      "reason": "Actual normal prepared provider inspected: public ABI symbol with addend0. Manifest/handoff now distinguish that normalization from raw storage+8 arithmetic. Re-preparation before/after rationale-only manifest change is byte/report identical.",
+      "owner": "codex-capicon-native1018",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4101",
+      "evidence": [
+        "build/own-metadata-layout.json",
+        "build/own-prepared-relocations.json",
+        "build/capicon-final-ownership.json"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "PASS-producer-runtime; independent acceptance pending",
+    "standalone": "7/7 MATCH; current compiler-only dataExternalized empty",
+    "strict": "7/7 VERIFIED, zero warnings/blocking; explicit --files source",
+    "scratch": "2 ranges,106 exact modules,fullROMd150; nine baseline symbol diagnostics and zero new",
+    "normal": "3 actual providers,369 data claims,247 BSS claims,11334 functions,106 exact modules/fullROMd150",
+    "coverage": "40 new source-built bytes; zero handed back",
+    "statics": [
+      {
+        "command": [
+          "python",
+          "tools/source_style.py",
+          "--base",
+          "53300e62058b1a3f18e0af75c3e0e1251106af69"
+        ],
+        "exit": 0,
+        "log": "build\\capicon-static-0.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_decl_agreement.py",
+          "--changed",
+          "53300e62058b1a3f18e0af75c3e0e1251106af69"
+        ],
+        "exit": 0,
+        "log": "build\\capicon-static-1.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_tubuild_conflicts.py",
+          "--list"
+        ],
+        "exit": 0,
+        "log": "build\\capicon-static-2.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/source_coverage.py",
+          "--base",
+          "53300e62058b1a3f18e0af75c3e0e1251106af69"
+        ],
+        "exit": 0,
+        "log": "build\\capicon-static-4.log"
+      }
+    ],
+    "optional_raw_diagnostic": {
+      "differing": [
+        {
+          "src": "src/_ZN10dCcAcPos_cD0Ev.cpp",
+          "symbol": "_ZTV10dCcAcPos_c",
+          "module": "arm9",
+          "addr": 34137860,
+          "differingBytes": 2
+        },
+        {
+          "src": "src/_ZN10dCcAcPos_cD1Ev.cpp",
+          "symbol": "_ZTV10dCcAcPos_c",
+          "module": "arm9",
+          "addr": 34137860,
+          "differingBytes": 2
+        }
+      ],
+      "scope": "Existing unrelated dCcAcPos raw-object diagnostic, not a failed actual-provider or full-ROM check."
+    },
+    "history_commit": "a6b2f99bb2727be04844ae499469dbbd951e91f5 expands six to seven functions while preserving six-function reconciliation prose",
+    "proof_timing": "Normal runtime completed immediately before notes and commit. All bound source/config/tool/artifact bytes are rehashed after commit and matched against committed blobs; final immutable evidence records exact head."
+  },
+  "production": {
+    "status": "PASS",
+    "providers": 3,
+    "native_bytes": 37,
+    "internal_alignment_bytes": 3,
+    "full_range_bytes": 40,
+    "full_vtable_bytes": 16,
+    "public_vtable_bytes": 8,
+    "final_symbols": [
+      {
+        "name": "_ZTI10dCapIcon_c",
+        "address": "0x20ad450",
+        "size": 8,
+        "binding": "STB_LOPROC"
+      },
+      {
+        "name": "_ZTS10dCapIcon_c",
+        "address": "0x20ad458",
+        "size": 13,
+        "binding": "STB_LOPROC"
+      },
+      {
+        "name": "_ZTV10dCapIcon_c",
+        "address": "0x20ad470",
+        "size": 8,
+        "binding": "STB_GLOBAL"
+      },
+      {
+        "name": "data_ov001_020ad470",
+        "address": "0x20ad470",
+        "size": 0,
+        "binding": "STB_GLOBAL"
+      }
+    ],
+    "exclusions": [
+      {
+        "label": "adjacent dThIcon RTTI",
+        "address": "0x20ad478",
+        "size": 12,
+        "providers": [
+          "_dsd_gap@ov001_2.o"
+        ]
+      }
+    ],
+    "all_bound_inputs_rechecked": 7172,
+    "committed_blobs_verified": 0,
+    "full_rom": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "range_sha256": "e58eed69f9ecfc3bf985c008bf2bb15df24ea2f17ebc230114dbc9b74ebd5449"
+  },
+  "private_artifacts": [
+    "build/capicon-control.json",
+    "build/capicon-scratch.json",
+    "build/capicon-production.json",
+    "build/capicon-final-ownership.json",
+    "build/capicon-native-current/proof.json",
+    "build/capicon-incidental-restoration.json",
+    "build/capicon-historical-manifest.json"
+  ],
+  "correction": {
+    "runtime_origin_commit": "f9fd54e4665411ceed3ede7791b702a0c4b4ad6a",
+    "changed_scope": "manifest rationale and documentation only",
+    "prepared_relocation": {
+      "offset": 0,
+      "type": 2,
+      "symbol": "_ZTVN3abi17__class_type_infoE",
+      "addend": 0,
+      "targetSection": "SHN_UNDEF"
+    },
+    "prepared_sha256": "7a46e1bc7e99c687d97f688a596c55a97c3d58880914764c0c6a4cfb0e58484a",
+    "preparation_before_after_identical": true,
+    "manifest_functional_fields_identical": true,
+    "limitation": "Original runtime and7172hash/4100blob proof belongs to f9fd54e466. Corrected manifest prose necessarily changes that one bound file hash; no fresh whole-ROM runtime is claimed for this documentation-only successor."
+  }
+}

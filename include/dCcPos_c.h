@@ -20,7 +20,7 @@
  * side -- it calls dCc_c's C2 and then stores this vtable.
  *
  * THE DESTRUCTOR IS DECLARED FIRST AND D1 IS A REAL METHOD -- see
- * include/ModelBase.h for the key-function rule and the objisolate exemption
+ * include/dExtModel_c.h for the key-function rule and the objisolate exemption
  * to it. The TU emits D2 and C2 as deadstripped compiler-only variants.
  *
  * LAYOUT: the base is 0x30, and pos starts at exactly 0x30 (GetPos is
@@ -30,9 +30,6 @@
  * where dCcAc_c's reads through its owner pointer.
  */
 
-#ifdef __cplusplus
-
-#include "math/Fix12.h"
 
 struct dCcPos_c : dCc_c {
     Vector3 pos;            /* 0x30 */
@@ -42,28 +39,16 @@ struct dCcPos_c : dCc_c {
     virtual Vector3 &GetPos();          /* slot 2 */
     virtual u32 GetOwnerID();           /* slot 3 - always 0 */
 
-    /* DECLARED, defined out of line in src/engine/collision/dCcPos_c.cpp as real C++
+    /* DECLARED, defined out of line in src/engine/collision/d_cc_pos.cpp as real C++
      * -- the body is empty; the base step and the vptr store are the whole
      * ROM function. */
     dCcPos_c();
 
     /* --- non-virtual --- */
-    void Init(const Vector3 &pos, Fix12<int> radius, Fix12<int> height, u32 flags, u32 vulnFlags);
+    void Init(const Vector3 &pos, fx32 radius, fx32 height, u32 flags, u32 vulnFlags);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dCcPos_c_size_must_be_0x3c[
     sizeof(dCcPos_c) == 0x3c ? 1 : -1];
-#endif
-
-#else
-
-struct dCcPos_c {
-    struct dCc_c base; /* 0x00 */
-    Vector3 pos;              /* 0x30 */
-};
-
-#endif /* __cplusplus */
 
 #endif /* DCCPOS_C_H */

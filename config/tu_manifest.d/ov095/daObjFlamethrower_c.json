@@ -1,9 +1,10 @@
 {
   "id": "ov095/daObjFlamethrower_c",
   "module": "ov095",
-  "source": "src/actors/daObjFlamethrower_c.cpp",
-  "promoted_source": "src/actors/daObjFlamethrower_c.cpp",
+  "source": "src/game/actors/d_a_obj_flamethrower.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_flamethrower.cpp",
   "status": "promoted",
+  "production_mode": "intact-object",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x213682c..0x2136ed4, 4 function(s), from build/tu_map.json (tools/tu_map.py)",
@@ -16,6 +17,11 @@
       "name": ".text",
       "start": "0x0213682c",
       "end": "0x02136f58"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x02136f80",
+      "end": "0x02136fe0"
     }
   ],
   "functions": [
@@ -48,7 +54,7 @@
       "ordinal": 3
     },
     {
-      "symbol": "daObjFlamethrower_c_classInit",
+      "symbol": "_Z29daObjFlamethrower_c_classInitv",
       "address": "0x02136ed4",
       "size": "0x00000084",
       "legacy_source": "src/d_a_obj_flamethrower.cpp",
@@ -67,7 +73,8 @@
     "Emission-order note: the destructor is defined inline in include/daObjFlamethrower_c.h. Under the default deferred codegen that makes mwccarm emit D1 then D0 ahead of every written member, so with the members written in reverse ROM order the object's sections come out ROM-ascending (D1, D0, Behavior, InitResources) and no homeless D2 variant is emitted at all. verify reports 4/4 MATCH with all four in the expected ROM-ascending section order. The out-of-line spelling was measured on this TU and emits D2, D0, D1 -- a D0/D1 inversion plus a D2 with no ROM home -- which linkcheck [4b/8] refuses.",
     "Pragma reconciliation: tubuild create flagged '#pragma opt_strength_reduction off' as [NOT carried] from both _ZN19daObjFlamethrower_c8BehaviorEv and _ZN19daObjFlamethrower_c13InitResourcesEv. Neither was re-added; the merged TU reaches 4/4 MATCH without them. Do not add them back on spec.",
     "Declaration conflicts resolved by hand: MulVec3Mat4x3 and Vec3_Add had two spellings across the legacy files. Kept the int*-based declaration and cast at the three InitResources call sites; the struct Vec3 shadow is layout-identical (three ints), so the casts are type-only.",
-    "fold-lane-D-0929: folded the daObjFlamethrower_c_classInit registry factory (0x02136ed4..0x02136f58) into this already-promoted TU, widening the complete delinks.txt claim from 0x0213682c..0x02136ed4 to 0x0213682c..0x02136f58. This factory is NOT converted to `new daObjFlamethrower_c()`: types.h's Vector3 has no user-declared constructor, so its implicit default constructor is trivial, and an idiomatic `new` silently drops the ROM's real per-element __cxa_vec_ctor(..., func_0203d384, ...) construction of mFlamePositions[12] -- measured directly (999 words differ, first wrong relocation destination _ZN8dCcPos_cD1Ev). Reproducing that call would need a real Vector3 default constructor added to the shared header, which is out of scope for a fold and would recompile every other Vector3 consumer in the tree, so the factory keeps the loose file's explicit hand-built construction sequence (fBase_c::operator new(sizeof(daObjFlamethrower_c)) + dActor_c ctor + vtable store + __cxa_vec_ctor over the dCcPos_c[12] and Vector3[12] arrays) verbatim. One expression did need to change for the same-TU merge: this TU is the key-function TU and so locally DEFINES _ZTV19daObjFlamethrower_c (declared int[] by decl_common.h) at the START of the full vtable object (the two-word RTTI header) per the Itanium ABI, not at the address point the old externally-linked reference happened to resolve to; the vtable store now reads `&_ZTV19daObjFlamethrower_c[2]` to reach slot 0 -- verified empirically (addend=0 gave an objisolate relocation-shape failure; addend=8/[2] is clean). tools/tubuild.py verify reports 5/5 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output entries needed (the class's RTTI/vtable records and Vector3's vague-linkage destructor were already licensed as this TU is already the key-function TU). Because the folded factory keeps mangled extern \"C\" references (fBase_c::operator new, dActor_c's ctor, __cxa_vec_ctor, the vtable array) and raw (char *)p + 0xNNN offset arithmetic, tools/tiers.py::score_member reports no_raw_offset=False and no_mangled_refs=False, so daObjFlamethrower_c_classInit is NOT added to config/converted-baseline.json -- this fold merges the file and collapses delinks without claiming CONVERTED status for the new symbol. Retired: src/d_a_obj_flamethrower.cpp (credited tangosdev, carried into attribution.json as a path#symbol override). This overlay's delinks.txt also holds daObjSeesaw_c (explicitly out of scope for this lane) and daUdlift_c; only daObjFlamethrower_c's hunk was touched. The manifest's embedded verification.linkcheck sub-block predates this fold (recorded against the pre-fold 4-function .text range) and is superseded by the lane-level prepush_linkcheck.py run at the end of this batch, not regenerated per-class here."
+    "fold-lane-D-0929: folded the daObjFlamethrower_c_classInit registry factory (0x02136ed4..0x02136f58) into this already-promoted TU, widening the complete delinks.txt claim from 0x0213682c..0x02136ed4 to 0x0213682c..0x02136f58. This factory is NOT converted to `new daObjFlamethrower_c()`: types.h's Vector3 has no user-declared constructor, so its implicit default constructor is trivial, and an idiomatic `new` silently drops the ROM's real per-element __cxa_vec_ctor(..., func_0203d384, ...) construction of mFlamePositions[12] -- measured directly (999 words differ, first wrong relocation destination _ZN8dCcPos_cD1Ev). Reproducing that call would need a real Vector3 default constructor added to the shared header, which is out of scope for a fold and would recompile every other Vector3 consumer in the tree, so the factory keeps the loose file's explicit hand-built construction sequence (fBase_c::operator new(sizeof(daObjFlamethrower_c)) + dActor_c ctor + vtable store + __cxa_vec_ctor over the dCcPos_c[12] and Vector3[12] arrays) verbatim. One expression did need to change for the same-TU merge: this TU is the key-function TU and so locally DEFINES _ZTV19daObjFlamethrower_c (declared int[] by decl_common.h) at the START of the full vtable object (the two-word RTTI header) per the Itanium ABI, not at the address point the old externally-linked reference happened to resolve to; the vtable store now reads `&_ZTV19daObjFlamethrower_c[2]` to reach slot 0 -- verified empirically (addend=0 gave an objisolate relocation-shape failure; addend=8/[2] is clean). tools/tubuild.py verify reports 5/5 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED, with no new compiler_only_output entries needed (the class's RTTI/vtable records and Vector3's vague-linkage destructor were already licensed as this TU is already the key-function TU). Because the folded factory keeps mangled extern \"C\" references (fBase_c::operator new, dActor_c's ctor, __cxa_vec_ctor, the vtable array) and raw (char *)p + 0xNNN offset arithmetic, tools/tiers.py::score_member reports no_raw_offset=False and no_mangled_refs=False, so daObjFlamethrower_c_classInit is NOT added to config/converted-baseline.json -- this fold merges the file and collapses delinks without claiming CONVERTED status for the new symbol. Retired: src/d_a_obj_flamethrower.cpp (credited tangosdev, carried into attribution.json as a path#symbol override). This overlay's delinks.txt also holds daObjSeesaw_c (explicitly out of scope for this lane) and daUdlift_c; only daObjFlamethrower_c's hunk was touched. The manifest's embedded verification.linkcheck sub-block predates this fold (recorded against the pre-fold 4-function .text range) and is superseded by the lane-level prepush_linkcheck.py run at the end of this batch, not regenerated per-class here.",
+    "Native factory continuation1013: the current Vector3 default constructor reproduces the original stride12,count12 callback. Both member arrays now construct through return new daObjFlamethrower_c;. The historical fold notes above describe the earlier manual factory. Production remains text-only; existing RTTI/vtable externalization is retained. One canonical Vector3C1 row and one unused homeless Matrix4x3D1 deadstrip row license new compiler output, independently verified before publication; no new data/BSS ownership or converted-baseline claim is made."
   ],
   "compiler_only_output": [
     {
@@ -139,6 +146,14 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "include/types.h gives Vector3 an empty inline destructor, so every TU that destroys a Vector3 array re-emits it with vague linkage; this TU's array destruction path drags it in. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), whose enrolled owner is src/_ZN7Vector3D1Ev.cpp. ROM copy retained, TU copy deadstripped."
+    },
+    {
+      "symbol": "_ZN7Vector3C1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_symbol": "func_0203d384",
+      "canonical_module": "arm9",
+      "canonical_address": "0x0203d384",
+      "reason": "Original stride12,count12 Vector3 flame-position constructor callback."
     }
   ],
   "verification": {
@@ -205,7 +220,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/ov095-daObjFlamethrower_c/link (gitignored)",
       "phases": {
         "delink": true,
@@ -213,12 +228,12 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
         "start": "0x0213682c",
-        "end": "0x02136ed4",
+        "end": "0x02136f58",
         "differingBytes": 0,
         "firstDiff": null
       },
@@ -226,48 +241,49 @@
         {
           "section": ".text",
           "start": "0x0213682c",
-          "end": "0x02136ed4",
+          "end": "0x02136f58",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata",
+          "start": "0x02136f80",
+          "end": "0x02136fe0",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 4
+          "LICENSED": 8
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
+        "groups": [
+          {
+            "section": ".rodata",
+            "original": [
+              17,
+              18,
+              19
+            ],
+            "desired": [
+              17,
+              18,
+              19
+            ]
+          }
+        ],
         "objisolate": null,
         "errors": null
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -276,5 +292,28 @@
       },
       "linkerOutput": null
     }
-  }
+  },
+  "rodata": [
+    {
+      "symbol": "data_ov095_02136f80",
+      "address": "0x02136f80",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "per-segment scale, 0x1000 + i * 0x745"
+    },
+    {
+      "symbol": "data_ov095_02136f98",
+      "address": "0x02136f98",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "second particle parameter, 0xe61 + i * 0x689"
+    },
+    {
+      "symbol": "data_ov095_02136fb0",
+      "address": "0x02136fb0",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "per-segment local-Z placement, 0x28000 + i * 0x122c8"
+    }
+  ]
 }

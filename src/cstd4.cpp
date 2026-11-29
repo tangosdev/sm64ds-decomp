@@ -1,40 +1,35 @@
 //cpp
 /* cstd tail -- MSL runtime helpers, 0x0206dab4..0x0206ece0.
-   __builtin_trap through __pformatter. The five CP15 coprocessor functions
-   ahead of this run live in src/engine/cp15/CP154.cpp.
-
-   leftovers: func_0206ece0..func_0206fb08 stay one-function sources. They
-   match under -lang c++, but enrolling them is unresolvable: func_0206ece0
-   calls func_01ff9e2c and func_0206f46c calls _deq, both inner addresses of
-   the enrolled itcm asm blob func_01ff97d8.o, which exports only its outer
-   symbol. A TU claims one contiguous .text span, so those two walls stop the
-   absorb before func_0206f338/func_0206f820/func_0206fb08 as well.
-   func_0206fd6c (parse_format) is C-only under -lang c++ and stays a
-   one-function source; cstd6 (0x02070348..0x020707a4) sits beyond it. Whole-
-   function asm is emitted in source order; compiled bodies are too, under a
-   per-function defer_codegen off. */
+ * __builtin_trap through __pformatter. The five CP15 coprocessor functions
+ * ahead of this run live in src/engine/cp15/CP154.cpp. */
+/* leftovers: float2str..long2str (0x0206ece0..0x0206fd6c) stay one-function
+ * sources. They match under -lang c++, but enrolling them is unresolvable:
+ * float2str calls func_01ff9e2c and double2hex calls _deq, both inner
+ * addresses of the enrolled itcm asm blob func_01ff97d8.o, which exports only
+ * its outer symbol. A TU claims one contiguous .text span, so those two walls
+ * stop the absorb before round_decimal/longlong2str/long2str as well.
+ * parse_format is C-only under -lang c++ and stays a one-function source;
+ * cstd6 (0x02070348..0x020707a4) sits beyond it. Whole-function asm is
+ * emitted in source order; compiled bodies are too, under a
+ * per-function defer_codegen off. */
 #include "types.h"
+#include "msl/string.h"
+#include "msl/critical_regions.h"
+#include "msl/stdlib.h"
+#include "file_struc.h"
+#include "nitro/os/mutex.h"
+#include "msl/stdarg.h"
 
 extern "C" {
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. The `swp` atomic swap has no C
-// equivalent under mwccarm (predates C11 _Atomic), so this was assembly in the original --
-// the asm block is the faithful source. Counts as matched (asm-primitive policy).
-// @symbol func_0206dab4
-asm void func_0206dab4(void) { swp r0, r0, [r1]; bx lr }
+// HAND-ASM PRIMITIVE: `swp` atomic swap has no C equivalent under mwccarm, so asm is the source.
+// Store value to *lock and return the word it held. The isdoverlay table
+// edits (_ISDbgLib_UnregistOverlayInfo, _ISDbgLib_RegistOverlayInfo) spin on it with 0x80 to take a lock.
+asm u32 func_0206dab4(u32 value, void *lock) { swp r0, r0, [r1]; bx lr }
 }
 
 #pragma push
 #pragma defer_codegen off
-// @symbol _ZN4cstd14__builtin_trapEv
-//
-// Language-mode flip only: the compiler mangles the name, it is no longer
-// spelled by hand. Signature and body preserved exactly; no codegen intent.
-// See notes/plan-cpp-language-mode.md phase 1 (layout-free SDK namespaces).
-//
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. This function was assembly
-// in the original (compiler trap builtin), so there is no C to decompile it to
-// -- the asm block is the faithful source.
-
+// HAND-ASM PRIMITIVE: compiler trap builtin; the asm block is the source.
 namespace cstd {
 
 void __builtin_trap(void)
@@ -48,246 +43,148 @@ void __builtin_trap(void)
 extern "C" {
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206dac4
-extern int func_020589d4(void *p);
-extern void func_02058b08(void *p);
-extern void func_02058a94(void *p);
-typedef struct S6e06c S6e06c;
-int func_0206e06c(S6e06c *p);
-extern void func_02071784(void);
+int fflush(FILE *file);
+extern void _ExitProcess(void);
 
-extern int data_020aa020;
-extern int data_020a6134[];
-extern int data_020a9fd8;
-extern int data_020a9ffc;
-extern volatile int data_020a9ed0;
-extern void (*volatile data_020a9ed8[])(void);
-extern void (*data_020a9ec8)(void);
+extern volatile int __atexit_curr_func;
+extern void (*__atexit_funcs[])(void);
+extern void (*__console_exit)(void);
 
-int func_0206dac4(int a)
+/* MSL __exit, statement for statement with Spirit Tracks' copy of
+   abort_exit_arm_eabi.c: run __atexit_funcs newest first inside the
+   inlined atexit_funcs_access critical region, call __console_exit once,
+   fflush(NULL), then leave through _ExitProcess (the runtime's tail call
+   to the SYS_EXIT semihosting call sys_exit). That file's five globals sit in .bss at
+   0x020a9ec8..0x020a9fd8 in reverse declaration order: __console_exit,
+   __stdio_exit, __atexit_curr_func, __aborting, then __atexit_funcs[64]. */
+void __exit(int status)
 {
-    if (func_020589d4(&data_020aa020) == 0) {
-        data_020a9fd8 = *(int *)((char *)data_020a6134[2] + 0x6c);
-        data_020a9ffc = 1;
-    } else if (data_020a9fd8 == *(int *)((char *)data_020a6134[2] + 0x6c)) {
-        data_020a9ffc++;
+    if (OS_TryLockMutex(&__cs[atexit_funcs_access]) == 0) {
+        __cs_id[atexit_funcs_access] = OSi_ThreadInfo.current->id;
+        __cs_ref[atexit_funcs_access] = 1;
+    } else if (__cs_id[atexit_funcs_access] == OSi_ThreadInfo.current->id) {
+        __cs_ref[atexit_funcs_access]++;
     } else {
-        func_02058b08(&data_020aa020);
-        data_020a9fd8 = *(int *)((char *)data_020a6134[2] + 0x6c);
-        data_020a9ffc = 1;
+        OS_LockMutex(&__cs[atexit_funcs_access]);
+        __cs_id[atexit_funcs_access] = OSi_ThreadInfo.current->id;
+        __cs_ref[atexit_funcs_access] = 1;
     }
 
-    while (data_020a9ed0 > 0) {
-        int n = data_020a9ed0 - 1;
-        data_020a9ed0 = n;
-        data_020a9ed8[n]();
+    while (__atexit_curr_func > 0) {
+        int n = __atexit_curr_func - 1;
+        __atexit_curr_func = n;
+        __atexit_funcs[n]();
     }
 
-    data_020a9ffc--;
-    if (data_020a9ffc == 0) {
-        func_02058a94(&data_020aa020);
+    __cs_ref[atexit_funcs_access]--;
+    if (__cs_ref[atexit_funcs_access] == 0) {
+        OS_UnlockMutex(&__cs[atexit_funcs_access]);
     }
-    if (data_020a9ec8 != 0) {
-        data_020a9ec8();
-        data_020a9ec8 = 0;
+    if (__console_exit != 0) {
+        __console_exit();
+        __console_exit = 0;
     }
-    func_0206e06c(0);
-    func_02071784();
+    fflush(0);
+    _ExitProcess();
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-typedef void (*FP0206dbf8)(void);
+typedef void (*exit_proc)(void);
 
-extern int data_020a9ed4;
-extern FP0206dbf8 data_020a9ecc;
-void func_02072f3c(void);
+extern int __aborting;
+extern exit_proc __stdio_exit;
+void __destroy_global_chain(void);
 
-// @symbol func_0206dbf8
-int func_0206dbf8(int a) {
-    if (data_020a9ed4 == 0) {
-        func_02072f3c();
-        if (data_020a9ecc != 0) {
-            data_020a9ecc();
-            data_020a9ecc = 0;
+/* MSL exit: unless abort is under way (__aborting),
+   destroy the static objects (__destroy_global_chain) and call
+   __stdio_exit once; then __exit(status). */
+void exit(int status) {
+    if (__aborting == 0) {
+        __destroy_global_chain();
+        if (__stdio_exit != 0) {
+            __stdio_exit();
+            __stdio_exit = 0;
         }
     }
-    return func_0206dac4(a);
+    __exit(status);
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-void func_0207037c(int a);
-extern int data_020a9ed4;
+int raise(int sig);
+extern int __aborting;
 
-// @symbol func_0206dc4c
-void func_0206dc4c(void) {
-    func_0207037c(1);
-    data_020a9ed4 = 1;
-    func_0206dbf8(1);
+/* MSL abort: raise(SIGABRT), which is 1 here; set __aborting so exit skips
+   the static destructors and __stdio_exit; then exit(EXIT_FAILURE). */
+void abort(void) {
+    raise(1);
+    __aborting = 1;
+    exit(1);
 }
 #pragma pop
 
-typedef struct Pair { int x, y; } Pair;
+typedef union Pair {
+    double d;
+    float f;
+    struct { int x, y; } w;
+} Pair;
 void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags);
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. Prebuilt SDK/MSL softfloat
-// runtime glue: double OP double -> float wrapper forwarding to the per-thread
-// FP-operation dispatcher func_0206de14. Ships as ADS-era library code (below-sp
-// argument staging with NO sp adjustment) that no mwccarm build/flags reproduces
-// from C. Per asm policy; sibling of matched func_0206da64 in the same library.
-
-// @symbol func_0206dc7c
-asm float func_0206dc7c(double a, double b, int op) {
-    stmdb sp!, {lr}
-    sub sp, sp, #0x24
-    ldr ip, [sp, #0x28]
-    str r2, [sp, #0x10]
-    str r0, [sp, #8]
-    str r1, [sp, #0xc]
-    str r3, [sp, #0x14]
-    str ip, [sp, #4]
-    ldr r1, [sp, #0x10]
-    ldr r0, [sp, #0x14]
-    sub r2, sp, #4
-    str r1, [r2]
-    str r0, [r2, #4]
-    add r1, sp, #8
-    ldmia r2, {r3}
-    add r0, sp, #0x18
-    ldmia r1, {r1, r2}
-    bl func_0206de14
-    ldr r0, [sp, #0x18]
-    add sp, sp, #0x24
-    ldmia sp!, {lr}
-    bx lr
+#pragma push
+#pragma defer_codegen off
+float func_0206dc7c(double a, double b, int op) {
+    Pair u1, u2, out;
+    u1.d = a;
+    u2.d = b;
+    func_0206de14((int)&out, u1, u2, op);
+    return out.f;
 }
+#pragma pop
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. Prebuilt SDK/MSL softfloat
-// runtime glue: double OP double -> double wrapper forwarding to the per-thread
-// FP-operation dispatcher func_0206de14. Ships as ADS-era library code (below-sp
-// argument staging with NO sp adjustment) that no mwccarm build/flags reproduces
-// from C. Per asm policy; sibling of matched func_0206da64 in the same library.
-
-// @symbol func_0206dcd4
-asm double func_0206dcd4(double a, double b, int op) {
-    stmdb sp!, {lr}
-    sub sp, sp, #0x24
-    ldr ip, [sp, #0x28]
-    str r2, [sp, #0x10]
-    str r0, [sp, #8]
-    str r1, [sp, #0xc]
-    str r3, [sp, #0x14]
-    str ip, [sp, #4]
-    ldr r1, [sp, #0x10]
-    ldr r0, [sp, #0x14]
-    sub r2, sp, #4
-    str r1, [r2]
-    str r0, [r2, #4]
-    add r1, sp, #8
-    ldmia r2, {r3}
-    add r0, sp, #0x18
-    ldmia r1, {r1, r2}
-    bl func_0206de14
-    ldr r0, [sp, #0x18]
-    ldr r1, [sp, #0x1c]
-    add sp, sp, #0x24
-    ldmia sp!, {lr}
-    bx lr
+#pragma push
+#pragma defer_codegen off
+double func_0206dcd4(double a, double b, int op) {
+    Pair u1, u2, out;
+    u1.d = a;
+    u2.d = b;
+    func_0206de14((int)&out, u1, u2, op);
+    return out.d;
 }
+#pragma pop
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. Prebuilt SDK/MSL softfloat
-// runtime glue: float OP float -> float wrapper (floats widened in-place into
-// uninitialized double slots) forwarding to the per-thread FP-operation
-// dispatcher func_0206de14. Ships as ADS-era library code (below-sp argument
-// staging with NO sp adjustment) that no mwccarm build/flags reproduces from C.
-// Per asm policy; sibling of matched func_0206da64 in the same library.
-
-// @symbol func_0206dd30
-asm float func_0206dd30(float a, float b, int op) {
-    stmdb sp!, {lr}
-    sub sp, sp, #0x24
-    str r0, [sp, #8]
-    str r1, [sp, #0x10]
-    str r2, [sp, #4]
-    ldr r1, [sp, #0x10]
-    ldr r0, [sp, #0x14]
-    sub r2, sp, #4
-    str r1, [r2]
-    str r0, [r2, #4]
-    add r1, sp, #8
-    ldmia r2, {r3}
-    add r0, sp, #0x18
-    ldmia r1, {r1, r2}
-    bl func_0206de14
-    ldr r0, [sp, #0x18]
-    add sp, sp, #0x24
-    ldmia sp!, {lr}
-    bx lr
+#pragma push
+#pragma defer_codegen off
+float func_0206dd30(float a, float b, int op) {
+    Pair u1, u2, out;
+    u1.f = a;
+    u2.f = b;
+    func_0206de14((int)&out, u1, u2, op);
+    return out.f;
 }
+#pragma pop
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. Prebuilt SDK/MSL softfloat
-// runtime glue: unary double -> double wrapper (operand duplicated into both
-// dispatcher slots) forwarding to the per-thread FP-operation dispatcher
-// func_0206de14. Ships as ADS-era library code (below-sp argument staging with
-// NO sp adjustment) that no mwccarm build/flags reproduces from C. Per asm
-// policy; sibling of matched func_0206da64 in the same library.
-
-// @symbol func_0206dd7c
-asm double func_0206dd7c(double a, int op) {
-    stmdb sp!, {lr}
-    sub sp, sp, #0x1c
-    str r0, [sp, #8]
-    str r1, [sp, #0xc]
-    str r2, [sp, #4]
-    ldr r1, [sp, #8]
-    ldr r0, [sp, #0xc]
-    sub r2, sp, #4
-    str r1, [r2]
-    str r0, [r2, #4]
-    add r1, sp, #8
-    ldmia r2, {r3}
-    add r0, sp, #0x10
-    ldmia r1, {r1, r2}
-    bl func_0206de14
-    ldr r0, [sp, #0x10]
-    ldr r1, [sp, #0x14]
-    add sp, sp, #0x1c
-    ldmia sp!, {lr}
-    bx lr
+#pragma push
+#pragma defer_codegen off
+double func_0206dd7c(double a, int op) {
+    Pair u1, out;
+    u1.d = a;
+    func_0206de14((int)&out, u1, u1, op);
+    return out.d;
 }
+#pragma pop
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. Prebuilt SDK/MSL softfloat
-// runtime glue: unary float -> float wrapper (float widened in-place into an
-// uninitialized double slot, duplicated into both dispatcher operand slots)
-// forwarding to the per-thread FP-operation dispatcher func_0206de14. Ships as
-// ADS-era library code (below-sp argument staging with NO sp adjustment) that
-// no mwccarm build/flags reproduces from C. Per asm policy; sibling of matched
-// func_0206da64 in the same library.
-
-// @symbol func_0206ddcc
-asm float func_0206ddcc(float a, int op) {
-    stmdb sp!, {lr}
-    sub sp, sp, #0x1c
-    str r0, [sp, #8]
-    str r1, [sp, #4]
-    ldr r1, [sp, #8]
-    ldr r0, [sp, #0xc]
-    sub r2, sp, #4
-    str r1, [r2]
-    str r0, [r2, #4]
-    add r1, sp, #8
-    ldmia r2, {r3}
-    add r0, sp, #0x10
-    ldmia r1, {r1, r2}
-    bl func_0206de14
-    ldr r0, [sp, #0x10]
-    add sp, sp, #0x1c
-    ldmia sp!, {lr}
-    bx lr
+#pragma push
+#pragma defer_codegen off
+float func_0206ddcc(float a, int op) {
+    Pair u1, out;
+    u1.f = a;
+    func_0206de14((int)&out, u1, u1, op);
+    return out.f;
 }
+#pragma pop
 
 #pragma push
 #pragma defer_codegen off
@@ -305,40 +202,47 @@ asm float func_0206ddcc(float a, int op) {
  * is the same pre-2005 codegen difference recorded in notes/mwccarm-codegen.md
  * 6ai for the fBase_c::Process wrappers.
  */
-extern int func_02073238(void);
-extern int func_01ffb008(int a, int b);
-extern void func_0207037c(int idx);
+extern unsigned int __ieee_status(unsigned int mask, unsigned int flags);
+extern int raise(int sig);
 
 typedef void (*DispatchFn)(int a0, Pair p1, Pair p2, unsigned int flags);
 
-// @symbol func_0206de14
+/* data_020aa3f8: a head word, then one handler per exception bit 26..30
+   of flags. */
+typedef struct FpHandlerTable {
+    unsigned int head;
+    DispatchFn handler[5];
+} FpHandlerTable;
+extern void *func_02073238(void);
+
 void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags)
 {
-  DispatchFn fn = (DispatchFn) func_02073238();
+  FpHandlerTable *table = (FpHandlerTable *) func_02073238();
+  DispatchFn fn;
   if ((flags & 0xc00000) == 0)
   {
-    flags |= func_01ffb008(0, 0) & 0xc00000;
+    flags |= __ieee_status(0, 0) & 0xc00000;
   }
   switch (flags & 0x7c000000)
   {
     case 0x40000000:
-      fn = *((DispatchFn *) (((char *) fn) + 0x14));
+      fn = table->handler[4];
       break;
 
     case 0x04000000:
-      fn = *((DispatchFn *) (((char *) fn) + 4));
+      fn = table->handler[0];
       break;
 
     case 0x10000000:
-      fn = *((DispatchFn *) (((char *) fn) + 0xc));
+      fn = table->handler[2];
       break;
 
     case 0x20000000:
-      fn = *((DispatchFn *) (((char *) fn) + 0x10));
+      fn = table->handler[3];
       break;
 
     case 0x08000000:
-      fn = *((DispatchFn *) (((char *) fn) + 8));
+      fn = table->handler[1];
       break;
 
     default:
@@ -349,7 +253,7 @@ void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags)
 
   if (fn == 0)
   {
-    func_0207037c(2);
+    raise(2);
   }
   fn(a0, p1, p2, flags);
 }
@@ -357,27 +261,24 @@ void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags)
 
 #pragma push
 #pragma defer_codegen off
-/* func_0206df14 at 0x0206df14
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (arm9 main).
- */
-extern char data_0209a330[];
-typedef struct S6e06c S6e06c;
-int func_0206e06c(S6e06c *p);
+/* MSL __flush_all, statement for statement with Spirit Tracks' copy of
+   ansi_files.c: walk the three console FILEs of the __files table,
+   fflush every one that is not closed, and return -1 (EOF) if any flush
+   fails. fflush(NULL) calls it, as MSL's does. */
+extern FILE __files[];
 
-// @symbol func_0206df14
-int func_0206df14(void) {
+int __flush_all(void) {
     int result = 0;
-    char *p = data_0209a330;
+    FILE *file = &__files[0];
     int i = 1;
     do {
-        if (((unsigned int)*(int *)(p + 4) << 22) >> 29) {
-            if (func_0206e06c((S6e06c *)p)) {
+        if (file->mode.file_kind != __closed_file) {
+            if (fflush(file)) {
                 result = -1;
             }
         }
-        p = (i < 3) ? (data_0209a330 + i++ * 0x4c) : 0;
-    } while (p);
+        file = (i < 3) ? &__files[i++] : 0;
+    } while (file);
     return result;
 }
 #pragma pop
@@ -385,14 +286,7 @@ int func_0206df14(void) {
 
 #pragma push
 #pragma defer_codegen off
-// @symbol _ZN4cstd3absEi
-//
-// Language-mode flip only: the compiler mangles the name, it is no longer
-// spelled by hand. Signature and body preserved exactly; no codegen intent.
-// See notes/plan-cpp-language-mode.md phase 1 (layout-free SDK namespaces).
-
-
-namespace cstd {
+extern "C" {
 
 int abs(int x)
 {
@@ -405,119 +299,102 @@ int abs(int x)
 extern "C" {
 #pragma push
 #pragma defer_codegen off
-void func_0206e068(int a, int *b);
-void func_0206e030(char *self);
-typedef int (*Fn)(int, int, int *, int);
-// @symbol func_0206df90
-int func_0206df90(char *thiz, int *out)
-{
-  char *new_var;
-  int diff = (*((int *) (thiz + 0x24))) - (*((int *) (thiz + 0x1c)));
-  if (diff != 0)
-  {
-    int r;
-    *((int *) (thiz + 0x28)) = diff;
-    if (((((unsigned int) ((*((unsigned int *) (thiz + 4))) << 0x13)) >> 9) >> 22) == 0)
-    {
-      func_0206e068(*((int *) (thiz + 0x1c)), (int *) (thiz + 0x28));
+void __convert_from_newlines(unsigned char *buffer, size_t *count);
+void __prep_buffer(FILE *file);
+/* MSL's buffer_io.c: __flush_buffer, __prep_buffer and
+   __convert_from_newlines, statement for statement with Spirit Tracks'
+   copy. In Spirit Tracks this file is its own TU between arith.c (abs) and
+   file_io.c (fflush), the same neighbours it has here; it stays inside this
+   run because a TU claims one contiguous span, and cutting it out would
+   leave a fflush..__pformatter tail with no name of its own.
+   __flush_buffer hands the buffered bytes to the FILE's write_proc and
+   advances position by what it wrote; __prep_buffer then empties the
+   buffer for the next run at position. */
+int __flush_buffer(FILE *file, size_t *bytes_flushed) {
+    size_t buffer_len = file->buffer_ptr - file->buffer;
+    if (buffer_len != 0) {
+        int ioresult;
+        file->buffer_len = buffer_len;
+        if (!file->mode.binary_io) {
+            __convert_from_newlines(file->buffer, &file->buffer_len);
+        }
+        ioresult =
+            (*file->write_proc)(file->handle, file->buffer, &file->buffer_len, file->idle_proc);
+        if (bytes_flushed != 0) {
+            *bytes_flushed = file->buffer_len;
+        }
+        if (ioresult != 0) {
+            return ioresult;
+        }
+        file->position += file->buffer_len;
     }
-    r = (*((Fn *) (thiz + 0x40)))(*((int *) thiz), *((int *) (thiz + 0x1c)), (int *) (thiz + 0x28), *((int *) (thiz + 0x48)));
-    if (out != 0)
-    {
-      *out = *((int *) (thiz + 0x28));
-    }
-    if (r != 0)
-    {
-      return r;
-    }
-    new_var = thiz + 0x18;
-    *(int *)(new_var) += *((int *) (thiz + 0x28));
-  }
-  func_0206e030(thiz);
-  return 0;
-}
-#pragma pop
-
-#pragma push
-#pragma defer_codegen off
-// @symbol func_0206e030
-void func_0206e030(char *self)
-{
-    *(int *)(self + 0x24) = *(int *)(self + 0x1c);
-    *(int *)(self + 0x28) = *(int *)(self + 0x20);
-    *(int *)(self + 0x28) -=
-        (*(int *)(self + 0x18) & *(int *)(self + 0x2c));
-    *(int *)(self + 0x34) = *(int *)(self + 0x18);
-}
-#pragma pop
-
-#pragma push
-#pragma defer_codegen off
-// @symbol func_0206e068
-void func_0206e068(int a, int *b)
-{
-}
-#pragma pop
-
-#pragma push
-#pragma defer_codegen off
-typedef struct S6e06c {
-    int unk0;
-    unsigned int b4a:2;
-    unsigned int b4b:3;
-    unsigned int b4gap:2;
-    unsigned int b4c:3;
-    unsigned int b4rest:22;
-    unsigned int b8:3;
-    unsigned int b8rest:29;
-    unsigned char fc;
-    unsigned char fd;
-} S6e06c;
-
-
-// @symbol func_0206e06c
-int func_0206e06c(S6e06c *p)
-{
-    if (p == 0) {
-        return func_0206df14();
-    }
-
-    if (p->fd != 0 || p->b4c == 0)
-        return -1;
-
-    if (p->b4b == 1)
-        return 0;
-
-    if (p->b8 >= 3)
-        *(unsigned int *)(((int)p + 8)) = (*(unsigned int *)(((int)p + 8)) & ~7) | 2;
-
-    if (p->b8 == 2)
-        *(int *)((char *)p + 0x28) = 0;
-
-    if (p->b8 != 1) {
-        *(unsigned int *)(((int)p + 8)) &= ~7;
-        return 0;
-    }
-
-    if (func_0206df90((char *)p, 0) != 0) {
-        p->fd = 1;
-        *(int *)((char *)p + 0x28) = 0;
-        return -1;
-    }
-    *(unsigned int *)(((int)p + 8)) &= ~7;
-    *(int *)((char *)p + 0x18) = 0;
-    *(int *)((char *)p + 0x28) = 0;
+    __prep_buffer(file);
     return 0;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-int func_0206e218(int a, int b);
-extern void _ZN4cstd7strncpyEPcPKcj(char *d, const char *s, u32 n);
+void __prep_buffer(FILE *file) {
+    file->buffer_ptr = file->buffer;
+    file->buffer_len = file->buffer_size;
+    file->buffer_len -= file->position & file->buffer_alignment;
+    file->buffer_pos = file->position;
+}
+#pragma pop
 
-// @symbol func_0206e184
-u32 func_0206e184(char *dst, u16 *src, u32 max)
+#pragma push
+#pragma defer_codegen off
+/* Text-mode newline translation; nothing to translate on this target. */
+void __convert_from_newlines(unsigned char *buffer, size_t *count) {}
+#pragma pop
+
+#pragma push
+#pragma defer_codegen off
+/* MSL fflush, statement for statement with Spirit Tracks' copy of
+   file_io.c. fflush(NULL) flushes every FILE through __flush_all; a FILE
+   in error or closed fails; one open only for reading succeeds; otherwise
+   write out the buffer (__flush_buffer) and return the FILE to neutral. A
+   failed write sets the error flag (MSL's set_error). */
+int fflush(FILE *file) {
+    if (file == 0) {
+        return __flush_all();
+    }
+
+    if (file->state.error != 0 || file->mode.file_kind == __closed_file)
+        return -1;
+
+    if (file->mode.io_mode == __read)
+        return 0;
+
+    if (file->state.io_state >= __rereading)
+        file->state.io_state = __reading;
+
+    if (file->state.io_state == __reading)
+        file->buffer_len = 0;
+
+    if (file->state.io_state != __writing) {
+        file->state.io_state = __neutral;
+        return 0;
+    }
+
+    if (__flush_buffer(file, 0) != 0) {
+        file->state.error = 1;
+        file->buffer_len = 0;
+        return -1;
+    }
+    file->state.io_state = __neutral;
+    file->position = 0;
+    file->buffer_len = 0;
+    return 0;
+}
+#pragma pop
+
+#pragma push
+#pragma defer_codegen off
+int wctomb(char *s, unsigned short wchar);
+
+u32 wcstombs(char *dst, u16 *src, u32 max)
 {
     u32 total = 0;
     char buf[4];
@@ -533,10 +410,10 @@ u32 func_0206e184(char *dst, u16 *src, u32 max)
             break;
         }
         src++;
-        len = func_0206e218((int)bp, code);
+        len = wctomb(bp, code);
         if (total + len > max)
             break;
-        _ZN4cstd7strncpyEPcPKcj(dst + total, bp, len);
+        strncpy(dst + total, bp, len);
         total += len;
         if (total > max)
             break;
@@ -549,17 +426,15 @@ u32 func_0206e184(char *dst, u16 *src, u32 max)
 #pragma defer_codegen off
 extern void *data_0209a438[];
 
-// @symbol func_0206e218
-int func_0206e218(int a, int b) {
+int wctomb(char *s, unsigned short wchar) {
     void **p = (void **)data_0209a438[2];
-    ((void (*)(int, int))p[1])(a, b);
+    return ((int (*)(char *, unsigned short))p[1])(s, wchar);
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e240
-int func_0206e240(unsigned char *p, unsigned char v) {
+int __wctomb_noconv(unsigned char *p, unsigned char v) {
     if (p == 0) return 0;
     *p = v;
     return 1;
@@ -568,8 +443,7 @@ int func_0206e240(unsigned char *p, unsigned char v) {
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e254
-int func_0206e254(unsigned short *dst, unsigned char *src, int flag) {
+int __mbtowc_noconv(unsigned short *dst, unsigned char *src, int flag) {
     if (src == 0) return 0;
     if (flag == 0) return -1;
     if (dst != 0) *dst = *src;
@@ -580,8 +454,9 @@ int func_0206e254(unsigned short *dst, unsigned char *src, int flag) {
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e28c
-int func_0206e28c(const u8* a, const u8* b, u32 n) {
+int memcmp(const void *src1, const void *src2, unsigned int n) {
+    const u8 *a = (const u8 *)src1;
+    const u8 *b = (const u8 *)src2;
     while (n != 0) {
         u8 ca = *a++;
         u8 cb = *b++;
@@ -597,13 +472,13 @@ int func_0206e28c(const u8* a, const u8* b, u32 n) {
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e2cc
-u8 *func_0206e2cc(u8 *p, int c, unsigned int n)
+void *memchr(const void *src, int c, unsigned int n)
 {
+    const u8 *p = (const u8 *)src;
     u8 ch = (u8)c;
     if (n != 0) {
         do {
-            if (*p++ == ch) return p - 1;
+            if (*p++ == ch) return (void *)(p - 1);
         } while (--n != 0);
     }
     return 0;
@@ -612,30 +487,15 @@ u8 *func_0206e2cc(u8 *p, int c, unsigned int n)
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e2f8
-/* recovered: MSL memset -- the thin wrapper over __fill_mem.
- *
- * The return type is `void *`, not `int`. func_0206e330, already recovered in
- * this file as the MSL byte-head / 32-byte-block / word-tail fill
- * loop, is __fill_mem(void *dst, int val, u32 n); this function forwards all
- * three arguments to it unchanged and returns its own first argument, which is
- * exactly memset's contract. The one caller in the tree, _ZN7fBase_cnwEj,
- * calls it as func_0206e2f8(p, 0, size) with p a void *.
- *
- * include/decl_common.h carried `int` here after the bulk correction in
- * 2bcc1b99c ("32 rows declared void over a value"), which established only
- * that r0 holds a value and picked int as the generic value type. That is
- * refined to the pointer the body actually returns. Both spellings are one
- * word in r0, so the row is byte-neutral either way.
- */
-extern void func_0206e330(void *dst, int val, unsigned int n);
-void *func_0206e2f8(void *dst, int val, unsigned int n) { func_0206e330(dst, val, n); return dst; }
+/* MSL memset: forwards all three args to __fill_mem and returns the
+ * destination. */
+extern void __fill_mem(void *dst, int val, unsigned int n);
+void *memset(void *dst, int val, unsigned int n) { __fill_mem(dst, val, n); return dst; }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e310
-void *func_0206e310(void *dst, const void *src, unsigned int n)
+void *memcpy(void *dst, const void *src, unsigned int n)
 {
     unsigned char *d = (unsigned char *)dst;
     const unsigned char *s = (const unsigned char *)src;
@@ -679,35 +539,40 @@ enum {
 
 #define MAX_BUFF 512
 
-extern unsigned char *func_0206fd6c(unsigned char *format_string, char **arg, print_format *format); /* parse_format */
-extern char *_ZN4cstd6strchrEPKcc(const char *s, char c);
-extern unsigned int _ZN4cstd6strlenEPKc(const char *s);
+extern unsigned char *parse_format(unsigned char *format_string, char **arg, print_format *format);
 
-extern int func_0206e450(char *obj, const void *src, unsigned int n);
-extern int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
-                         const unsigned char *format_str, char *arg);
-extern char *func_0206ece0(double x, char *buff_end, print_format format);
-extern char *func_0206f46c(double x, char *buff_end, print_format format);
-extern char *func_0206f820(long long num, char *buff_end, print_format format);
-extern char *func_0206fb08(long num, char *buff_end, print_format format);
+/* MSL's __OutStrCtrl: the string vsnprintf formats into, written through
+ * __StringWrite. */
+typedef struct {
+    char *CharStr;
+    size_t MaxCharCount;
+    size_t CharsWritten;
+} __OutStrCtrl;
+
+extern int __StringWrite(void *osc, const char *Buffer, size_t NumChars);
+extern int __pformatter(int (*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
+                        const unsigned char *format_str, char *arg);
+extern char *float2str(double x, char *buff_end, print_format format);
+extern char *double2hex(double x, char *buff_end, print_format format);
+extern char *longlong2str(long long num, char *buff_end, print_format format);
+extern char *long2str(long num, char *buff_end, print_format format);
 
 extern unsigned short data_0209a5e4[];
 extern char data_0209a5e8[];
 
 #pragma push
 #pragma defer_codegen off
-#pragma opt_lifetimes off
 /* recovered: MSL memset/__fill_mem -- byte head, 32-byte unrolled block,
- * word tail, byte tail. The head and block loops share one counter, which is
- * what colours both into r3; opt_lifetimes off keeps the word counter separate. */
-// @symbol func_0206e330
-void func_0206e330(void *dst, int val, u32 n)
+ * word tail, byte tail. As in MSL, one counter serves every loop and the
+ * word loops run on their own `u32 *` cursor. */
+void __fill_mem(void *dst, int val, u32 n)
 {
     u8 *p = (u8 *)dst;
     u32 c = (u32)val & 0xff;
 
     if (n >= 0x20) {
-        u32 k, w;
+        u32 k;
+        u32 *lp;
 
         k = (u32)(-(int)p) & 3;
         if (k != 0) {
@@ -721,28 +586,28 @@ void func_0206e330(void *dst, int val, u32 n)
             c |= (c << 24) | (c << 16) | (c << 8);
         }
 
+        lp = (u32 *)p;
         k = n >> 5;
         if (k != 0) {
             do {
-                ((u32 *)p)[0] = c;
-                ((u32 *)p)[1] = c;
-                ((u32 *)p)[2] = c;
-                ((u32 *)p)[3] = c;
-                ((u32 *)p)[4] = c;
-                ((u32 *)p)[5] = c;
-                ((u32 *)p)[6] = c;
-                ((u32 *)p)[7] = c;
-                p += 0x20;
+                *lp++ = c;
+                *lp++ = c;
+                *lp++ = c;
+                *lp++ = c;
+                *lp++ = c;
+                *lp++ = c;
+                *lp++ = c;
+                *lp++ = c;
             } while (--k);
         }
 
-        w = (n & 0x1f) >> 2;
-        if (w != 0) {
+        k = (n & 0x1f) >> 2;
+        if (k != 0) {
             do {
-                *(u32 *)p = c;
-                p += 4;
-            } while (--w);
+                *lp++ = c;
+            } while (--k);
         }
+        p = (u8 *)lp;
 
         n &= 3;
     }
@@ -757,60 +622,51 @@ void func_0206e330(void *dst, int val, u32 n)
 
 #pragma push
 #pragma defer_codegen off
-struct Ctx { char *buf; unsigned int len; int z; };
-// @symbol func_0206e3dc
-unsigned int func_0206e3dc(char *buf, unsigned int len,
-                           unsigned int fmtAddr, unsigned int val) {
-    struct Ctx ctx;
-    unsigned int r;
-    ctx.buf = buf;
-    ctx.len = len;
-    ctx.z = 0;
-    r = func_0206e4a4((int (*)(void *, const char *, size_t))func_0206e450, &ctx,
-                      (const unsigned char *)fmtAddr, (char *)val);
-    if (buf == 0) return r;
-    if (r < len) {
-        buf[r] = 0;
-        return r;
+/* MSL vsnprintf: format into s through __StringWrite, then terminate the
+ * string within n bytes. Returns the length the whole text would take. */
+int vsnprintf(char *s, size_t n, const char *format, char *arg) {
+    int end;
+    __OutStrCtrl osc;
+    osc.CharStr = s;
+    osc.MaxCharCount = n;
+    osc.CharsWritten = 0;
+    end = __pformatter(__StringWrite, &osc, (const unsigned char *)format, arg);
+    if (s) {
+        if (end < n)
+            s[end] = 0;
+        else if (n > 0)
+            s[n - 1] = 0;
     }
-    if (len != 0) {
-        char *end = buf + len;
-        end[-1] = 0;
-    }
-    return r;
+    return end;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-// @symbol func_0206e450
-int func_0206e450(char *obj, const void *src, unsigned int n)
-{
-    unsigned int off = *(unsigned int*)(obj + 8);
-    unsigned int len = *(unsigned int*)(obj + 4);
-    if (off + n > len)
-        n = len - off;
-    func_0206e310(*(char**)(obj) + off, src, n);
-    {
-        int *p = (int*)(obj + 8);
-        *p = *p + n;
-    }
+/* MSL __StringWrite: copy what still fits of Buffer to the end of the
+ * __OutStrCtrl string. Never fails. */
+int __StringWrite(void *osc, const char *Buffer, size_t NumChars) {
+    __OutStrCtrl *Oscp = (__OutStrCtrl *)osc;
+    size_t CharsToBeWritten = (Oscp->CharsWritten + NumChars <= Oscp->MaxCharCount)
+                                  ? NumChars
+                                  : Oscp->MaxCharCount - Oscp->CharsWritten;
+    memcpy(Oscp->CharStr + Oscp->CharsWritten, Buffer, CharsToBeWritten);
+    Oscp->CharsWritten += CharsToBeWritten;
     return 1;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-/* func_0206e4a4 @ 0x0206e4a4 (arm9, size 0x83c)
+/* __pformatter @ 0x0206e4a4 (arm9, size 0x83c)
  * MSL __pformatter: the printf formatting engine. Walks the format string,
- * hands each %-specifier to parse_format (func_0206fd6c), pulls the matching
+ * hands each %-specifier to parse_format, pulls the matching
  * argument off the va_list, renders it with the long/float/hex-float helpers
  * and emits the result through the caller's WriteProc, applying field width,
  * justification and fill. Returns the character count, or -1 if WriteProc fails.
  */
-// @symbol func_0206e4a4
-int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
-                  const unsigned char *format_str, char *arg)
+int __pformatter(int (*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
+                 const unsigned char *format_str, char *arg)
 {
     int num_chars;
     long long long_long_num;
@@ -828,10 +684,10 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
     num_chars = 0;
 
     while (*format_str) {
-        curr_format = (unsigned char *)_ZN4cstd6strchrEPKcc((const char *)format_str, '%');
+        curr_format = (unsigned char *)strchr((const char *)format_str, '%');
 
         if (curr_format == 0) {
-            num_chars += (n = _ZN4cstd6strlenEPKc((const char *)format_str));
+            num_chars += (n = strlen((const char *)format_str));
             if (n && !(*WriteProc)(WriteProcArg, (const char *)format_str, n))
                 return -1;
             break;
@@ -841,23 +697,23 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
         if (n && !(*WriteProc)(WriteProcArg, (const char *)format_str, n))
             return -1;
 
-        format_str = func_0206fd6c((unsigned char *)curr_format, &arg, &format);
+        format_str = parse_format((unsigned char *)curr_format, &arg, &format);
 
         switch (format.conversion_char) {
         case 'd':
         case 'i':
             if (format.argument_options == long_argument)
-                long_num = *(long *)((arg += sizeof(long)) - sizeof(long));
+                long_num = va_arg(arg, long);
             else if (format.argument_options == long_long_argument)
-                long_long_num = *(long long *)((arg += sizeof(long long)) - sizeof(long long));
+                long_long_num = va_arg(arg, long long);
             else if (format.argument_options == intmax_argument)
-                long_num = (long)*(long long *)((arg += sizeof(long long)) - sizeof(long long));
+                long_num = (long)va_arg(arg, long long);
             else if (format.argument_options == size_t_argument)
-                long_num = *(long *)((arg += sizeof(long)) - sizeof(long));
+                long_num = va_arg(arg, long);
             else if (format.argument_options == ptrdiff_argument)
-                long_num = *(long *)((arg += sizeof(long)) - sizeof(long));
+                long_num = va_arg(arg, long);
             else
-                long_num = *(int *)((arg += sizeof(int)) - sizeof(int));
+                long_num = va_arg(arg, int);
 
             if (format.argument_options == short_argument)
                 long_num = (short)long_num;
@@ -865,13 +721,13 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
                 long_num = (signed char)long_num;
 
             if (format.argument_options == long_long_argument) {
-                if (!(buff_ptr = (unsigned char *)func_0206f820(long_long_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char *)longlong2str(long_long_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
             } else {
-                if (!(buff_ptr = (unsigned char *)func_0206fb08(long_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char *)long2str(long_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
             }
-            n = (unsigned char *)&conv_buff[MAX_BUFF - 1] - buff_ptr;
+            n = &conv_buff[MAX_BUFF - 1] - (char *)buff_ptr;
             break;
 
         case 'o':
@@ -879,17 +735,17 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
         case 'x':
         case 'X':
             if (format.argument_options == long_argument)
-                long_num = *(long *)((arg += sizeof(long)) - sizeof(long));
+                long_num = va_arg(arg, long);
             else if (format.argument_options == long_long_argument)
-                long_long_num = *(long long *)((arg += sizeof(long long)) - sizeof(long long));
+                long_long_num = va_arg(arg, long long);
             else if (format.argument_options == intmax_argument)
-                long_num = (long)*(long long *)((arg += sizeof(long long)) - sizeof(long long));
+                long_num = (long)va_arg(arg, long long);
             else if (format.argument_options == size_t_argument)
-                long_num = *(long *)((arg += sizeof(long)) - sizeof(long));
+                long_num = va_arg(arg, long);
             else if (format.argument_options == ptrdiff_argument)
-                long_num = *(long *)((arg += sizeof(long)) - sizeof(long));
+                long_num = va_arg(arg, long);
             else
-                long_num = *(int *)((arg += sizeof(int)) - sizeof(int));
+                long_num = va_arg(arg, int);
 
             if (format.argument_options == short_argument)
                 long_num = (unsigned short)long_num;
@@ -897,13 +753,13 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
                 long_num = (unsigned char)long_num;
 
             if (format.argument_options == long_long_argument) {
-                if (!(buff_ptr = (unsigned char *)func_0206f820(long_long_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char *)longlong2str(long_long_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
             } else {
-                if (!(buff_ptr = (unsigned char *)func_0206fb08(long_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char *)long2str(long_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
             }
-            n = (unsigned char *)&conv_buff[MAX_BUFF - 1] - buff_ptr;
+            n = &conv_buff[MAX_BUFF - 1] - (char *)buff_ptr;
             break;
 
         case 'f':
@@ -913,35 +769,35 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
         case 'g':
         case 'G':
             if (format.argument_options == long_double_argument)
-                long_double_num = *(long double *)((arg += sizeof(long double)) - sizeof(long double));
+                long_double_num = va_arg(arg, long double);
             else
-                long_double_num = *(double *)((arg += sizeof(double)) - sizeof(double));
-            if (!(buff_ptr = (unsigned char *)func_0206ece0(long_double_num, conv_buff + MAX_BUFF, format)))
+                long_double_num = va_arg(arg, double);
+            if (!(buff_ptr = (unsigned char *)float2str(long_double_num, conv_buff + MAX_BUFF, format)))
                 goto invalid_conversion;
-            n = (unsigned char *)&conv_buff[MAX_BUFF - 1] - buff_ptr;
+            n = &conv_buff[MAX_BUFF - 1] - (char *)buff_ptr;
             break;
 
         case 'a':
         case 'A':
             if (format.argument_options == long_double_argument)
-                long_double_num = *(long double *)((arg += sizeof(long double)) - sizeof(long double));
+                long_double_num = va_arg(arg, long double);
             else
-                long_double_num = *(double *)((arg += sizeof(double)) - sizeof(double));
-            if (!(buff_ptr = (unsigned char *)func_0206f46c(long_double_num, conv_buff + MAX_BUFF, format)))
+                long_double_num = va_arg(arg, double);
+            if (!(buff_ptr = (unsigned char *)double2hex(long_double_num, conv_buff + MAX_BUFF, format)))
                 goto invalid_conversion;
-            n = (unsigned char *)&conv_buff[MAX_BUFF - 1] - buff_ptr;
+            n = &conv_buff[MAX_BUFF - 1] - (char *)buff_ptr;
             break;
 
         case 's':
             if (format.argument_options == wchar_argument) {
-                unsigned short *ws = *(unsigned short **)((arg += sizeof(void *)) - sizeof(void *));
+                unsigned short *ws = va_arg(arg, unsigned short *);
                 if (ws == 0)
                     ws = data_0209a5e4;
-                if ((int)func_0206e184(conv_buff, ws, MAX_BUFF) < 0)
+                if ((int)wcstombs(conv_buff, ws, MAX_BUFF) < 0)
                     goto invalid_conversion;
                 buff_ptr = (unsigned char *)conv_buff;
             } else {
-                buff_ptr = *(unsigned char **)((arg += sizeof(void *)) - sizeof(void *));
+                buff_ptr = va_arg(arg, unsigned char *);
             }
             if (buff_ptr == 0)
                 buff_ptr = (unsigned char *)data_0209a5e8;
@@ -952,15 +808,15 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
             } else if (format.precision_specified) {
                 unsigned char *e;
                 n = format.precision;
-                if ((e = (unsigned char *)func_0206e2cc((u8 *)buff_ptr, 0, n)) != 0)
+                if ((e = (unsigned char *)memchr(buff_ptr, 0, n)) != 0)
                     n = e - buff_ptr;
             } else {
-                n = _ZN4cstd6strlenEPKc((const char *)buff_ptr);
+                n = strlen((const char *)buff_ptr);
             }
             break;
 
         case 'n': {
-            void *p = *(void **)((arg += sizeof(void *)) - sizeof(void *));
+            void *p = va_arg(arg, void *);
             switch (format.argument_options) {
             case normal_argument:
                 *(int *)p = num_chars;
@@ -979,7 +835,7 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
         }
 
         case 'c':
-            conv_buff[0] = (char)*(int *)((arg += sizeof(int)) - sizeof(int));
+            conv_buff[0] = (char)va_arg(arg, int);
             buff_ptr = (unsigned char *)conv_buff;
             n = 1;
             break;
@@ -993,7 +849,7 @@ int func_0206e4a4(int (*WriteProc)(void *, const char *, size_t), void *WritePro
         case 0xFF:
         default:
         invalid_conversion:
-            num_chars += (n = _ZN4cstd6strlenEPKc((const char *)curr_format));
+            num_chars += (n = strlen((const char *)curr_format));
             if (n && !(*WriteProc)(WriteProcArg, (const char *)curr_format, n))
                 return -1;
             return num_chars;

@@ -20,111 +20,62 @@
  * inline destructor in include/daObjTdWater_c.h emits the retail D1/D0 pair
  * first and emits no D2 body.
  *
- * deslop leftovers:
- * - TextureTransformer::SetFile / dBgW_KcMbg::SetFile 6az: InitResources
- *   passes Fix12<int> by value; the header method form size-DIFFs.
- * - SharedFilePtr +4: InitResources' TextureTransformer::Prepare reads the
- *   BMD at data_ov032_02113afc +4; SharedFilePtr.h has no fields.
- * - data_ov032_02113afc / 02113af4 / 02112f64 / 02112fb8 BMD / KCL / BTA /
- *   CLPS handles; this TU consumes them, overlay .data owns them.
+ * What stays:
+ * - data_ov032_02113afc / 02113af4 BMD / KCL handles live here; the BTA /
+ *   CLPS stage data is in d_s_map_ov032.c.
  * - S14: g_profile_TD_WATER stays outside the licensed .text.
- * - Event::GetBit has no shared header; every caller declares it locally.
- * - common.h first (dBgActor_c.h must see common.h ahead of Model.h).
- * - no Player.h / dCamera_c.h.
- *
- * Consolidated from these legacy one-function sources (ROM address order):
- *   [0] 0x02112698  src/_ZN14daObjTdWater_cD1Ev.cpp
- *   [1] 0x021126e4  src/_ZN14daObjTdWater_cD0Ev.cpp
- *   [2] 0x02112744  src/_ZN14daObjTdWater_c16CleanupResourcesEv.cpp
- *   [3] 0x02112788  src/_ZN14daObjTdWater_c6RenderEv.cpp
- *   [4] 0x021127bc  src/_ZN14daObjTdWater_c8BehaviorEv.cpp
- *   [5] 0x021127f0  src/_ZN14daObjTdWater_c13InitResourcesEv.cpp
- *   [6] 0x021128b8  src/daObjTdWater_c_classInit.c
+ * - no daPly_c.h / dCamera_c.h.
  */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WATER_KCL = 0x06b8 };
 
 #include "common.h"
 #include "daObjTdWater_c.h"
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 #include "dBgW_Kc.h"
+#include "Event.h"
+
+#include "private/BTA_File.h"
+#include "SpawnInfo.h"
 
 struct KCL_File;
-struct CLPS_Block;
 
-/* Model handles construct through func_02017acc and destroy through
- * func_02017ab4; collision handles construct through func_02017b4c and
- * destroy through SharedFilePtr_Destruct_Clsn. The manifest aliases those
- * undefined members onto the ROM symbols. */
-struct TdWaterModelFilePtr : SharedFilePtr {
-    u32 words[2];
+extern ModelFile data_ov032_02113afc; /* the water model's BMD */
+extern ClsnFile data_ov032_02113af4;  /* the collision KCL */
 
-    TdWaterModelFilePtr(u32 fileID);
-    ~TdWaterModelFilePtr();
-};
-
-struct TdWaterClsnFileHandle : SharedFilePtr {
-    u32 words[2];
-
-    TdWaterClsnFileHandle(u32 fileID);
-    ~TdWaterClsnFileHandle();
-};
-
-extern "C" {
-extern TdWaterModelFilePtr data_ov032_02113afc;   /* the water model's BMD */
-extern TdWaterClsnFileHandle data_ov032_02113af4; /* the collision KCL */
-extern BTA_File      data_ov032_02112f64;   /* the scrolling texture animation */
-extern CLPS_Block    data_ov032_02112fb8;
-
-/* 6az: both SetFile calls take Fix12<int> by value. */
-void _ZN18TextureTransformer7SetFileER8BTA_Filei5Fix12IiEj(
-    TextureTransformer *self, BTA_File &animFile, int flags, int speed,
-    u32 startFrame);
-void _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-    dBgW_KcMbg *self, KCL_File *kcl, const Matrix4x3 &mat, int scale,
-    s16 angleY, CLPS_Block &clps);
-}
-
-/* Event has no shared header anywhere in the tree -- every caller declares it
-   locally, so this matches the house spelling rather than inventing one. */
-namespace Event { s32 GetBit(u32 bit); }
+/* Stage data owned by d_s_map_ov032.c: the water's texture animation and
+   its collision properties. */
+extern BTA_File data_ov032_02112f64;
+extern CLPS_Block data_ov032_02112fb8;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol daObjTdWater_c_classInit
 /* Reconstructed source-style name. Historical alias: HugeWater_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * 0x021128bc loads 820 = 0x334 -- the class's own size -- into the header's
  * inline operator new; dBgActor_c's C2, the derived vptr store, and
- * TextureTransformer at 0x320 are the implicit constructor. The null check
+ * dExtAnmTexSRT_c at 0x320 are the implicit constructor. The null check
  * is the one `new` itself emits. */
-extern "C" daObjTdWater_c *daObjTdWater_c_classInit(void)
-{
+daObjTdWater_c *daObjTdWater_c_classInit(void) {
     return new daObjTdWater_c();
 }
 
-// @symbol _ZN14daObjTdWater_c13InitResourcesEv
-s32 daObjTdWater_c::InitResources()
-{
-    mModel.SetFile((BMD_File *)Model::LoadFile(data_ov032_02113afc), 1, 0x14);
+s32 daObjTdWater_c::InitResources() {
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov032_02113afc), 1, 0x14);
 
-    /* The BMD the SharedFilePtr is holding, at +4: the ROM re-reads it out of
-       the descriptor rather than reusing LoadFile's return value. The class has
-       no recovered layout (include/SharedFilePtr.h says so), so the offset is
-       spelled out instead of being named. */
-    TextureTransformer::Prepare(
-        **(BMD_File **)((char *)&data_ov032_02113afc + 4), data_ov032_02112f64);
-    /* 6az: header SetFile takes Fix12<int> by value. */
-    _ZN18TextureTransformer7SetFileER8BTA_Filei5Fix12IiEj(
-        &mTextureTransformer, data_ov032_02112f64, 0, 0x1000, 0);
+    /* The BMD the SharedFilePtr is holding: the ROM re-reads it out of the
+       descriptor rather than reusing LoadFile's return value. */
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov032_02113afc.filePtr, data_ov032_02112f64);
+    mTextureTransformer.SetFile(data_ov032_02112f64, 0, 0x1000, 0);
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = (KCL_File *)dBgW_Kc::LoadFile(data_ov032_02113af4);
-    /* 6az: header SetFile takes Fix12<int> by value. */
-    _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-        &mMeshCollider, kcl, mClsnMat, 0x1000, mAngleY, data_ov032_02112fb8);
+    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov032_02113af4);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov032_02112fb8);
     mMeshCollider.Enable(this);
 
     /* The water only survives the spawn while the level's event bit 0xe is
@@ -132,9 +83,7 @@ s32 daObjTdWater_c::InitResources()
     return Event::GetBit(0xe) == 0;
 }
 
-// @symbol _ZN14daObjTdWater_c8BehaviorEv
-s32 daObjTdWater_c::Behavior()
-{
+s32 daObjTdWater_c::Behavior() {
     mTextureTransformer.speed = 0x1000;
     mTextureTransformer.Advance();
 
@@ -143,17 +92,13 @@ s32 daObjTdWater_c::Behavior()
     return 1;
 }
 
-// @symbol _ZN14daObjTdWater_c6RenderEv
-s32 daObjTdWater_c::Render()
-{
+s32 daObjTdWater_c::Render() {
     mTextureTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-// @symbol _ZN14daObjTdWater_c16CleanupResourcesEv
-s32 daObjTdWater_c::CleanupResources()
-{
+s32 daObjTdWater_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
@@ -162,8 +107,6 @@ s32 daObjTdWater_c::CleanupResources()
     return 1;
 }
 
-// @symbol _ZN14daObjTdWater_cD0Ev
-// @symbol _ZN14daObjTdWater_cD1Ev
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjTdWater_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
    D1 and then D0 -- the cartridge's own order -- and no leaf D2. Writing the
@@ -172,6 +115,17 @@ s32 daObjTdWater_c::CleanupResources()
  */
 
 /* File-scope objects, in __sinit_d_a_obj_td_water.cpp construction order:
- * the model's SharedFilePtr, then the collision file's. */
-TdWaterModelFilePtr data_ov032_02113afc(0x6b7);
-TdWaterClsnFileHandle data_ov032_02113af4(0x6b8);
+ * the ModelFile, then the ClsnFile. */
+ModelFile data_ov032_02113afc(ASSET_TD_OBJ_WATER_BMD);
+ClsnFile data_ov032_02113af4(ASSET_TD_OBJ_WATER_KCL);
+
+extern "C" {
+u32 data_ov032_02113b1c[1];
+}
+
+extern "C" SpawnInfo<daObjTdWater_c> g_profile_TD_WATER = {
+    daObjTdWater_c_classInit, 107, 269, 0x00000000, 0x00064000, 0x00258000, 0x01f40000, 0x00050000};
+
+#pragma explicit_zero_data on
+extern "C" u32 data_ov032_02113a24[7] = {0, 0, 0, 0, 0, 0, 0};
+#pragma explicit_zero_data off

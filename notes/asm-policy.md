@@ -57,7 +57,7 @@ until someone finds the C.
 **2026-07-24 (`c3635ce7`)** — 116 functions that had been counted as matched were found to
 be whole-function `asm` blocks and reclassified as `// NONMATCHING`, dropping them from the
 matched count (95.2% → 94.2%). 35 SDK/BIOS routines were deliberately excluded and left as
-matched: `Div`, `CpuSet`, the `CpuFastSet`/memcpy family, `ARMSaveContext`/`ARMRestoreContext`,
+matched: `Div`, `CpuSet`, the `CpuFastSet`/memcpy family, `OS_SaveContext`/`OS_LoadContext`,
 `Sqrt`, `Halt`, `IntrWait`, and the CP15 cache operations — all assembly in the original.
 
 **2026-07-25** — auditing the 116 against the objective test above showed the rule had been
@@ -67,9 +67,9 @@ were excluded:
 | Function | Inexpressible instructions |
 |---|---|
 | `func_020048d8` | `mcr` (cache maintenance) |
-| `func_020593f4` | `mrs` |
-| `func_0205947c` | `mrs`, `msr` |
-| `func_0205950c` | `msr` |
+| `OSi_ExceptionHandler` | `mrs` |
+| `OSi_SetExContext` | `mrs`, `msr` |
+| `OSi_DisplayExContext` | `msr` |
 | `func_0206d9cc` | `mrs`, `msr` |
 | `func_0206da18` | `mrs`, `msr` |
 | `func_0206da64` | `mcr`, `mrc` (CP15) |
@@ -77,11 +77,11 @@ were excluded:
 | `func_02071988` | `swi` |
 | `func_0207199c` | `swi` |
 
-These are indistinguishable in kind from `ARMSaveContext` (`mrs`/`msr`), `Div` (`swi`), and
-`CP15::FlushDataCache` (`mcr`), which were never in question. They were restored to matched
+These are indistinguishable in kind from `OS_SaveContext` (`mrs`/`msr`), `Div` (`swi`), and
+`CP15::FlushDataCache` (`mcr`; now the SDK's `DC_StoreAll`), which were never in question. They were restored to matched
 status — not as a change of policy, but as a correction of how it was applied. Each was
 restored to its exact pre-reclassify content and re-verified: nine `VERIFIED`, one
-(`func_0205950c`) `BLIND-3`, meaning three relocation slots reference symbols not yet in
+(`OSi_DisplayExContext`) `BLIND-3`, meaning three relocation slots reference symbols not yet in
 `config/**/symbols.txt` and could not be link-checked; the rest of that function verified.
 
 The remaining **106 stay `// NONMATCHING`**. They are ordinary ARM — game logic
@@ -93,7 +93,7 @@ drafts, not losses.
 **2026-07-25 (later)** — while writing C for those 106, the veneer subset (cross-overlay
 tail-calls) was found matchable after all: `#pragma long_calls on` forces mwccarm to emit the
 pooled `ldr ip,[pc]; bx ip` indirect tail-call, and 45 of them matched from real C and were
-removed from the asm-only set. Separately, two `swp` primitives (`func_0205a74c`,
+removed from the asm-only set. Separately, two `swp` primitives (`func_0205a74c`, now `MI_SwapWord`, and
 `func_0206dab4`) and two more CP15 `mrc` reads (`func_0206da94`, `func_0206da9c`, missed by the
 ten above) were restored to matched under the test — `swp` was added to the list at that time.
 

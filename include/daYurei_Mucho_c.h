@@ -10,12 +10,10 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAc_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
-
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
 
 struct daYurei_Mucho_c : dEnemyBase_c {
     /* Two 8-byte PMFs, called on state entry and each frame. The names and
@@ -28,28 +26,23 @@ struct daYurei_Mucho_c : dEnemyBase_c {
 
     dCcAc_c mdCcAc_c;                 /* 0x110 */
     dBgCh_Actr mWithMeshClsn;         /* 0x144 */
-    ModelAnim mModelAnim;             /* 0x300 */
+    dExtAnmModel_c mAnmModel;         /* 0x300 */
     dExtShadowModel_c mShadowModel;         /* 0x364 */
-    /* DropShadowRadHeight matrix. func_ov065_0211696c writes a translation of
-       (mPosX, mPosY - 0x18000, mPosZ) >> 3. s32[12] rather than Matrix4x3:
-       the latter embeds a Vector3 whose destructor would run in D1/D0. */
-    s32 mShadowMat[12];               /* 0x38c */
+    /* DropShadowRadHeight matrix. UpdateModelTransform writes a translation of
+       (mPos.x, mPos.y - 0x18000, mPos.z) >> 3. */
+    Matrix4x3 mShadowMat;             /* 0x38c */
     State *mCurrentState;             /* 0x3bc */
-    /* Bone-derived shot origin. func_ov065_0211696c fills it from the last
+    /* Bone-derived shot origin. UpdateModelTransform fills it from the last
        column of the transformed model matrix (<< 3, y -= 0xa000);
-       func_ov065_02116364 passes it to dActor_c::Spawn as the BULLET (0xe9)
+       UpdateShoot passes it to dActor_c::Spawn as the BULLET (0xe9)
        position. */
-    s32 mShotPosX;                    /* 0x3c0 */
-    s32 mShotPosY;                    /* 0x3c4 */
-    s32 mShotPosZ;                    /* 0x3c8 */
+    Vector3 mShotPos; /* 0x3c0 */
     /* InitResources copies the spawn position into these three, Behavior
        re-captures the live position into them in the Yoshi-eat branch, and
-       reads mHomePosY back when steering. */
-    s32 mHomePosX;                    /* 0x3cc */
-    s32 mHomePosY;                    /* 0x3d0 */
-    s32 mHomePosZ;                    /* 0x3d4 */
-    /* Hover phase: Behavior adds 0x200 a frame and indexes data_02082214 to
-       bob mPosY around mHomePosY + 0xb4000. */
+       reads mHomePos.y back when steering. */
+    Vector3 mHomePos; /* 0x3cc */
+    /* Hover phase: Behavior adds 0x200 a frame and indexes FX_SinCosTable_ to
+       bob mPos.y around mHomePos.y + 0xb4000. */
     s32 mBobAngle;                    /* 0x3d8 */
     s32 mShotCount;                   /* 0x3dc */
     s16 mTargetAngle;                 /* 0x3e0 */
@@ -60,7 +53,7 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     virtual ~daYurei_Mucho_c() {}
 
     virtual s32   OnYoshiTryEat();         /* slot 18 */
-    virtual void  OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
     virtual s32   OnAimedAtWithEgg();      /* slot 29 */
 
     int Behavior();
@@ -70,32 +63,24 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     int Render();
 
     /* Non-virtual. Unowned .data PMFs resolve these by symbols.txt name. */
-    void func_ov065_0211696c();
-    int func_ov065_0211691c(State *s);
-    int func_ov065_021168a8();
-    int func_ov065_02116744();
-    int func_ov065_0211672c();
-    int func_ov065_021165d8();
-    short func_ov065_02116588();
-    int func_ov065_02116364();
-    int func_ov065_02116328();
-    int func_ov065_021162c0();
-    void func_ov065_02115ff0();
-    int func_ov065_02115f84();
-
-    static void *operator new(size_t size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
+    void UpdateModelTransform();
+    int ChangeState(State *s);
+    int EnterIdle();
+    int UpdateIdle();
+    int EnterChase();
+    int UpdateChase();
+    short EnterShoot();
+    int UpdateShoot();
+    int EnterBumped();
+    int UpdateBumped();
+    void HandleCollision();
+    void KillWithCoins();
 };
 
 /* Inline destructor is the key function, so this TU emits the vtable. The
- * factory is `return new daYurei_Mucho_c()`; the leaf size_t operator new
- * forwards to `_ZN7fBase_cnwEj` until #2570's fBase overload lands. */
-extern int _ZTV15daYurei_Mucho_c[];
+ * factory is `return new daYurei_Mucho_c()`, which calls the inherited
+ * fBase_c::operator new (`_ZN7fBase_cnwEm`). */
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daYurei_Mucho_c_size_must_be_0x3e4[sizeof(daYurei_Mucho_c) == 0x3e4 ? 1 : -1];
-#endif
 
 #endif /* DAYUREI_MUCHO_C_H */

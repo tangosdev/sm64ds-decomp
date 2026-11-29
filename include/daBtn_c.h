@@ -13,14 +13,14 @@
  * reading rather than a guess:
  *
  *     0x110 dBgCh_Actr               0x1bc   -> 0x2cc
- *     0x2cc ModelAnim                  0x64    -> 0x330
- *     0x330 TextureSequence            0x14    -> 0x344
+ *     0x2cc dExtAnmModel_c                  0x64    -> 0x330
+ *     0x330 dExtAnmTexPat_c            0x14    -> 0x344
  *     0x344 dExtShadowModel_c                0x28    -> 0x36c
  *     0x418 dBgW_KcMbg         0x1c8   -> 0x5e0
  *
  * Typing them absorbed markers that were their insides:
- *   - unk_338 = TextureSequence.currFrame
- *   - unk_33c = TextureSequence.speed
+ *   - unk_338 = dExtAnmTexPat_c.currFrame
+ *   - unk_33c = dExtAnmTexPat_c.speed
  *
  * Field provenance: notes/enemy-leaf-provenance.md.
  *
@@ -35,29 +35,29 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dBgW_KcMbg.h"
 #include "dExtShadowModel_c.h"
-#include "TextureSequence.h"
+#include "dExtAnmTexPat_c.h"
 #include "dBgCh_Actr.h"
 
 struct daBtn_c : dEnemyBase_c {
     dBgCh_Actr                 mWithMeshClsn;         /* 0x110 */
-    ModelAnim                    mModelAnim;            /* 0x2cc */
-    TextureSequence              mTextureSequence;      /* 0x330 */
+    dExtAnmModel_c mAnmModel;                         /* 0x2cc */
+    dExtAnmTexPat_c mTextureSequence;                 /* 0x330 */
     dExtShadowModel_c                  mShadowModel;          /* 0x344 */
     /* The drop shadow's matrix: func_ov079_02124188 builds it every frame
        and hands it to dActor_c::DropShadowScaleXYZ. */
-    s32                          mShadowMatrix[12];     /* 0x36c */
-    /* InitResources zeroes all four and then refills as many as data_0209f21c
-       says from data_0209f394, the live player list. func_ov079_02123f34
+    Matrix4x3 mShadowMatrix; /* 0x36c */
+    /* InitResources zeroes all four and then refills as many as gNumPlayers
+       says from gPlayers, the live player list. TrackNearestPlayers
        measures each one's distance and bearing. */
-    Player                      *mPlayers[4];           /* 0x39c */
+    daPly_c *mPlayers[4]; /* 0x39c */
     /* The player whose touch counted as a hit this frame: func_ov079_02125058
-       records it when func_ov002_020dd8b8 accepts the contact. The king's
+       records it when daPly_c::IsGroundPounding accepts the contact. The king's
        lying-down handler bursts a particle at it, and the defeat talk
        (state 8) is addressed to it. */
-    Player                      *mPounder;              /* 0x3ac */
+    daPly_c *mPounder; /* 0x3ac */
     /* Behavior's state index: it selects the per-state handler out of the
        pointer-to-member table data_ov079_02128280, and the king path skips its
        camera-target update while it reads 9. */
@@ -65,14 +65,12 @@ struct daBtn_c : dEnemyBase_c {
     /* The state a hit interrupted (func_ov079_02123804 saves it), put back by
        the wobble (state 10) and by the get-up in state 6. */
     s32                          mResumeState;          /* 0x3b4 */
-    /* func_ov079_02123f34: the bearing to the nearest watched player. */
+    /* TrackNearestPlayers: the bearing to the nearest watched player. */
     s16                          mTargetAngle;          /* 0x3b8 */
     u8  pad_3ba[0x2];
-    /* InitResources copies mPosX/mPosY/mPosZ here once. */
-    s32                          mSpawnPosX;            /* 0x3bc */
-    s32                          mSpawnPosY;            /* 0x3c0 */
-    s32                          mSpawnPosZ;            /* 0x3c4 */
-    /* Added to mAngleX every frame while the body tips over (states 4 and 11)
+    /* InitResources copies mPos.x/mPos.y/mPos.z here once. */
+    Vector3 mSpawnPos; /* 0x3bc */
+    /* Added to mAngle.x every frame while the body tips over (states 4 and 11)
        or rises again (state 6). */
     s32                          mPitchSpeed;           /* 0x3c8 */
     s32                          unk_3cc;               /* 0x3cc -- zeroed with mPitchSpeed, no reader */
@@ -80,19 +78,17 @@ struct daBtn_c : dEnemyBase_c {
     /* Behavior snapshots the live position into these every frame UNLESS
        dEnemyBase_c::IsGoingOffCliff says the next step leaves the ledge, in which
        case it restores the position FROM them instead. */
-    s32                          mSafePosX;             /* 0x3d4 */
-    s32                          mSafePosY;             /* 0x3d8 */
-    s32                          mSafePosZ;             /* 0x3dc */
+    Vector3 mSafePos; /* 0x3d4 */
     /* The model's first bone's rotation, read back every frame by
        func_ov079_02124188; the collision mesh is posed with it. */
     s16                          mBodyPitch;            /* 0x3e0 */
     s16                          mBodyYaw;              /* 0x3e2 */
     s16                          mBodyRoll;             /* 0x3e4 */
-    /* InitResources copies mAngleX/mAngleY/mAngleZ here once. */
+    /* InitResources copies mAngle here once. */
     s16                          mSpawnAngleX;          /* 0x3e6 */
     s16                          mSpawnAngleY;          /* 0x3e8 */
     s16                          mSpawnAngleZ;          /* 0x3ea */
-    /* func_ov079_02123f34: index into mPlayers of the nearest player, of the
+    /* TrackNearestPlayers: index into mPlayers of the nearest player, of the
        nearest one in front (within 0x2000 of the facing), and their distances. */
     s32                          mNearestPlayer;        /* 0x3ec */
     s32                          mFrontPlayer;          /* 0x3f0 */
@@ -118,10 +114,11 @@ struct daBtn_c : dEnemyBase_c {
     u8                           mCoinGiven;            /* 0x405 */
     /* Coins the body still has to give: 4 for the king, 6 otherwise. */
     u8                           mCoinsLeft;            /* 0x406 */
-    u8                           unk_407;               /* 0x407 -- zeroed by InitResources */
+    /* Set by daPly_c when the body squashes a player; shortens the lying-flat wait. */
+    u8 mPlayerSquashed; /* 0x407 */
     /* The star-marker slot dActor_c::TrackStar(mStarID, 2) claimed (-1 when
        none was claimed: no free slot, or -- type 2 only -- mStarID is not
-       the star this mission was entered for (data_0209f220, STAR_ID) and
+       the star this mission was entered for (gCurrentStarId, STAR_ID) and
        SublevelToLevel of the current sublevel is <= 0xe); the defeat hands
        it back to UntrackAndSpawnStar. */
     s8                           mTrackStarID;          /* 0x408 */
@@ -144,8 +141,8 @@ struct daBtn_c : dEnemyBase_c {
     u8  pad_415[0x3];
     dBgW_KcMbg           mMovingMeshCollider;   /* 0x418 */
     /* The collision mesh's matrix, rebuilt every frame by func_ov079_02124008
-       from the model's; the words at 9..11 are its translation. */
-    s32                          mMeshMatrix[12];       /* 0x5e0 */
+       from the model's, with the body position written into its translation. */
+    Matrix4x3 mMeshMatrix; /* 0x5e0 */
 
     /* --- vtable --- */
     /* Inline is load-bearing: out-of-line emits D0 before D1. */
@@ -154,7 +151,10 @@ struct daBtn_c : dEnemyBase_c {
     virtual s32   OnAimedAtWithEgg();      /* slot 29 */
     virtual Vector3 OnAimedAtWithEggReturnVec();       /* slot 30 */
 
-    virtual void OnHitByMegaChar(Player &player);      /* slot 27 */
+    virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
+
+    /* mState; defined inline in d_a_btn.cpp, where the hit handler saves it. */
+    s32 GetState() const;
 
     int Behavior();
     int CleanupResources();
@@ -165,18 +165,18 @@ struct daBtn_c : dEnemyBase_c {
     typedef void (daBtn_c::*StateFunc)();
 
     /* The mState handlers, in table order. */
-    void func_ov079_02125b44();                 /* 0: waiting / the king's introduction */
-    void func_ov079_021258fc();                 /* 1: walking */
-    void func_ov079_021256d4();                 /* 2: the king walking */
-    void func_ov079_021254b4();                 /* 3: leaning in */
-    void func_ov079_0212538c();                 /* 4: falling on its face */
-    void func_ov079_02125240();                 /* 5: slamming down */
-    void func_ov079_02124b08();                 /* 6: lying flat, getting up */
-    void func_ov079_021249f0();                 /* 7: turning back */
-    void func_ov079_021246dc();                 /* 8: defeated */
-    void func_ov079_021246d8();                 /* 9: the king beaten, waiting to go */
-    void func_ov079_02124638();                 /* 10: wobbling from a hit in front */
-    void func_ov079_02124530();                 /* 11: knocked over from behind */
+    void UpdateWaiting();       /* 0: waiting / the king's introduction */
+    void UpdateWalking();       /* 1: walking */
+    void UpdateKingWalking();   /* 2: the king walking */
+    void UpdateLeaningIn();     /* 3: leaning in */
+    void UpdateFallingOnFace(); /* 4: falling on its face */
+    void UpdateSlammingDown();  /* 5: slamming down */
+    void UpdateGettingUp();     /* 6: lying flat, getting up */
+    void UpdateTurningBack();   /* 7: turning back */
+    void UpdateDefeated();      /* 8: defeated */
+    void UpdateKingBeaten();    /* 9: the king beaten, waiting to go */
+    void UpdateWobbling();      /* 10: wobbling from a hit in front */
+    void UpdateKnockedOver();   /* 11: knocked over from behind */
 
     /* The king shoves the nearest player aside; returns 1 when it did. */
     int func_ov079_02123bcc();
@@ -187,24 +187,22 @@ struct daBtn_c : dEnemyBase_c {
        facing: wobbles from the front, knocked over from behind. */
     void func_ov079_02123804(dActor_c *other);
     /* Surveys the watched players: nearest overall and nearest in front. */
-    void func_ov079_02123f34();
+    void TrackNearestPlayers();
     /* Rebuilds the collision mesh's matrix from the model's. */
     void func_ov079_02124008();
     /* Rebuilds the drop shadow's matrix and hands it to DropShadowScaleXYZ. */
     void func_ov079_02124188();
-    /* Player survey helper used by Behavior. */
+    /* daPly_c survey helper used by Behavior. */
     int func_ov079_021243e0(int range);
     /* Contact while the body lies flat: hits arm mPounded, other touches
        pay out one coin apiece while mCoinsLeft lasts. */
     void func_ov079_02125058(dActor_c *other);
+    static void StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other);
     void func_ov079_02124dec();
     void func_ov079_02124ed4();
     void func_ov079_02125504();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daBtn_c_size_must_be_0x610[sizeof(daBtn_c) == 0x610 ? 1 : -1];
-#endif
 
 #endif /* DABTN_C_H */

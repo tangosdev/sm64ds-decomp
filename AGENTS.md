@@ -86,6 +86,42 @@ and follow the same rule — one function per file, filename is the symbol,
 
 ### Which directory under `src/`
 
+Promoted C++ translation units are filed by what the class is
+([`notes/src-domain-buckets.md`](notes/src-domain-buckets.md) has the reasoning):
+
+| Directory | Holds | File name |
+|---|---|---|
+| `src/game/actors/` | actor classes (`daFoo_c` and friends), their factories | `d_a_foo.cpp` |
+| `src/game/player/` | `Player` and the `daPly_c` factory | `Player.cpp`, `d_a_ply.cpp` |
+| `src/game/stages/` | scene classes (`dScBoot_c`, `dScStage_c`, `dEntObj_c`, ...) | `d_s_*.cpp`, `d_scene.cpp`, `d_ent_obj.cpp` |
+| `src/minigames/` | minigame scenes and helpers (`dScMg*_c`, `dMg*_c`, ov004 `unit<addr>`) | `d_s_mg_*.cpp` / `d_mg_*.cpp` |
+| `src/runtime/actor/` | actor base classes (`dActor_c`, `dEnemyBase_c`, ...) | `d_actor.cpp`, ...; coined `ActorBase*` keep the class name |
+| `src/ui/hud/` | HUD classes (`dMeter_c`, `dMap_c`, cap icons) | `d_meter.cpp`, ...; coined `CapIconMgr` keeps its name |
+| `src/engine/<subsystem>/` | collision, model, sound, heap, ... | `d_bg_ch.cpp`, ...; coined classes (`ModelComponents`, `Heap`) keep the class name |
+| `src/lib/msl/`, `src/lib/runtime/` | toolchain library TUs: MSL C library, MWCC C++ runtime (NitroSDK stays in `src/engine/<module>/`) | the library's own file name (`ansi_fp.c`, `NMWException.cpp`) |
+
+**One rule for file names:** a class that has a ROM RTTI name is filed under its
+NSMBW-decomp snake_case spelling (`daFoo_c` -> `d_a_foo.cpp`, `dScFoo_c` ->
+`d_s_foo.cpp`, `dBgW_c` -> `d_bg_w.cpp`; `tools/tu_names.py`, `candidate_stem`).
+A class whose name we coined ourselves keeps its class name until its ROM name is
+recovered. This is a naming convention, not a recovered `__FILE__` (the ROM has none).
+Use it for a new TU and do not file a ROM-named class as `daFoo_c.cpp`.
+
+Files that split one class take distinct suffixes: a one-symbol `<Class>_classInit`
+factory file takes the class stem (`tools/srcpath.py` ties it to that name), so the
+class's methods go in `<stem>_methods.cpp` (`d_s_boot.cpp` + `d_s_boot_methods.cpp`).
+`d_a_iwante.cpp` and `d_a_spd.cpp` carry ROM names although their `struct Eyerok` /
+`struct Scuttlebug` are still coined; renaming the classes is matching work.
+
+`include/` headers are named for the class (`daFoo_c.h`), not for a file: a header is
+a type, and a rename there touches every consumer, so it is deliberately not part of
+this convention.
+
+A file's name is also load-bearing: `__sinit_<file>.cpp` (and the `.p__sinit_` pointer)
+carry it, and so do compiler-numbered local-class symbols such as
+`Bundle$902d_a_mky_cpp` (with their mangled length prefix). Renaming a file
+means renaming those in `config/**/symbols.txt` and `config/tu_manifest.d/`.
+
 Don't compose the path yourself — ask:
 
 ```sh
@@ -113,20 +149,6 @@ mentions.
 - Don't add a type to a shared header speculatively. A name in `include/` is a claim
   every consumer agrees on it; a wrong shared type is far more expensive than a local one.
 
-## `port/` references (renames, `.c`→`.cpp`, file moves)
-
-`port/` builds its own MSVC host executable that points into `src/` by literal path
-and symbol name. None of that is compiled by the normal decomp toolchain, so a
-rename, a `.c`→`.cpp` migration, or a file move can silently strand a reference.
-Before pushing anything that renames or moves a `src/`/`include/` file:
-
-```sh
-python tools/port_refcheck.py
-```
-
-Checks references only (no compiler, no ROM — about a second) and is also wired
-into `tools/hooks/pre-push`.
-
 ## Declaration agreement (an `extern` vs the definition it names)
 
 `mwccarm` never compares one translation unit's `extern` against another's, the ROM
@@ -146,8 +168,9 @@ tag or macro, followed transitively down the typedef chain) — and both sides o
 rename, because Git reports one `R` row and a definition can move and change signature
 in the same commit. `--symbol <name>` prints one symbol's whole declaration
 population; `--inventory` prints the headline and the worst offenders. It is a
-**ratchet**: the 23,151 disagreements the tree already carries are banked in
-`config/decl-agreement-baseline.json` and only a new one fails.
+**ratchet**: the disagreements the tree already carries are banked in
+`config/decl-agreement-baseline.json` and only a new one fails (`--inventory` gives the live count; prune
+banked rows that are gone with `--update`, which never adds rows on a clean tree).
 Do not treat a banked entry as a text edit — changing a declaration can change
 instruction selection at the call site, so fixing one is matching work that needs a
 rebuild and byte proof (`tools/match.py`), and the `declaration agreement` CI job will
@@ -167,7 +190,7 @@ it or on the line above.
   matched.
 - **Body:** what you did and why, with enough proof that a reviewer doesn't have to
   re-derive it — cite the ROM RTTI/vtable evidence for a class-identity claim, the
-  gate results for a promotion (`rombuild.py`, `port_refcheck.py`, `linkcheck`,
+  gate results for a promotion (`rombuild.py`, `linkcheck`,
   `romdata_check` as relevant). The `validate` bot's per-file table is part of the
   review, not all of it.
 - **Contents:** one coherent change. Keep tooling/CI changes in a separate PR from

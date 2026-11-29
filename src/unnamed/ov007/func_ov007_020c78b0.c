@@ -1,7 +1,8 @@
-extern void MultiStore_Int(int val, void *dst, int size);
+#include "Ov007Spring.h"
+#include "nitro/mi/memory.h"
 
-void func_ov007_020c78b0(void *c)
-{
+/* Clears a point list func_ov007_020c798c has just allocated. */
+void func_ov007_020c78b0(Ov007PointList *list) {
     volatile int li = 0;
-    MultiStore_Int(li, c, 0x14);
+    MI_CpuFill32(list, li, sizeof(Ov007PointList));
 }

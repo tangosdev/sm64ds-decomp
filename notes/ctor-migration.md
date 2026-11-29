@@ -13,15 +13,15 @@ typed-subobject constructor (dBgCh_Actr).
 
 | file | function | ROM |
 |---|---|---|
-| `src/_ZN9ModelBaseC2Ev.cpp` | `ModelBase::ModelBase()` | 0x02017150, 0x18 |
-| `src/_ZN5ModelC1Ev.cpp` | `Model::Model()` | 0x02016d58, 0x50 |
-| `src/engine/model/dExtCommonModel_c.cpp` | `dExtCommonModel_c::dExtCommonModel_c()` | 0x02016204, 0x50 |
-| `src/engine/model/dExtShadowModel_c.cpp` | `dExtShadowModel_c::dExtShadowModel_c()` | 0x02016068, 0x34 |
+| `src/engine/model/d_ext_model.cpp` | `dExtModel_c::dExtModel_c()` | 0x02017150, 0x18 |
+| `src/_ZN17dExtSimpleModel_cC1Ev.cpp` | `dExtSimpleModel_c::dExtSimpleModel_c()` | 0x02016d58, 0x50 |
+| `src/engine/model/d_ext_model.cpp` | `dExtCommonModel_c::dExtCommonModel_c()` | 0x02016204, 0x50 |
+| `src/engine/model/d_ext_model.cpp` | `dExtShadowModel_c::dExtShadowModel_c()` | 0x02016068, 0x34 |
 | `src/engine/path/PathPtr.cpp` | `PathPtr::PathPtr()` | 0x0203ad74, 0x10 |
-| `src/engine/collision/dM3dGSph.cpp` | `dM3dGSph::dM3dGSph()` | 0x0203ac60, 0x10 |
-| `src/engine/collision/dBgCh_Lin.cpp` | `dBgCh_Lin::dBgCh_Lin()` | 0x020377b0, 0x5c |
+| `src/engine/collision/d_m3d_g_sph.cpp` | `dM3dGSph::dM3dGSph()` | 0x0203ac60, 0x10 |
+| `src/engine/collision/d_bg_ch_lin.cpp` | `dBgCh_Lin::dBgCh_Lin()` | 0x020377b0, 0x5c |
 | `src/_ZN12dBgCh_SphCrrC1Ev.cpp` | `dBgCh_SphCrr::dBgCh_SphCrr()` | 0x02037d18, 0x6c |
-| `src/engine/collision/dBgCh_Gnd.cpp` | `dBgCh_Gnd::dBgCh_Gnd()` | 0x02037570, 0x40 |
+| `src/engine/collision/d_bg_ch_gnd.cpp` | `dBgCh_Gnd::dBgCh_Gnd()` | 0x02037570, 0x40 |
 
 The seventh is the tree's **first multiple-inheritance constructor**: its
 header declares `dBgCh_Lin : dBgCh, dBgPi, dM3dGLin` straight out of the
@@ -33,9 +33,9 @@ What made that possible mechanically was an objisolate extension: a
 constructor-only TU references the class vtable UNDEF (the key function is
 the destructor, defined nowhere), and the secondary store arrives as UNDEF
 `_ZTV9dBgCh_Lin` with **addend 24** — 8 preamble + 0x10 into the secondary
-block. The UNDEF path used to refuse any addend but 8; ModelAnim's already-
+block. The UNDEF path used to refuse any addend but 8; dExtAnmModel_c's already-
 enrolled externalise case (44 − 8 = +0x24 =
-`VTable_Animation_ModelAnimThunk`) is the verification the original refusal
+`VTable_dExtFrameCtrl_c_dExtAnmModel_cThunk`) is the verification the original refusal
 asked for, so the same subtraction is now accepted there, with a probe test
 (`test_corrects_ctor_only_mi_secondary_vptr`) pinning the shape. Two local
 helpers came out of the same compile — `_ZN7Vector3D1Ev` (Vector3's inline
@@ -141,11 +141,11 @@ the writer, they are emitted around the body.
 
 Consequences, same as the D1/D0 arrangement:
 
-- The enrolled file keeps ONE symbol (`_ZN5ModelC1Ev.cpp` owns C1);
+- The enrolled file keeps ONE symbol (`_ZN17dExtSimpleModel_cC1Ev.cpp` owns C1);
   `objisolate` strips the sibling variant and any local helpers, exactly as
   it strips a real destructor's extra sections.
 - The sibling variant keeps its existing hand-written `.c` file
-  (`_ZN5ModelC2Ev.c` still provides C2). Do not delete it and do not write
+  (`_ZN17dExtSimpleModel_cC2Ev.c` still provides C2). Do not delete it and do not write
   the constructor twice — that is an ODR violation across TUs.
 - Eligibility rules hold unchanged. All four landed files pass
   `tools/eligible.py` with isolation on.
@@ -156,8 +156,8 @@ The single highest-leverage header change. Left undeclared, the compiler
 synthesises the base construction inline — the ROM's out-of-line call never
 appears and the candidate lands tens of bytes short. Declared-but-not-defined
 in the class body is what makes every derived constructor emit
-`bl _ZN…C…Ev`. This is already how `Model()` was declared in
-`include/Model.h`; this wave added the same declaration to `ModelBase`,
+`bl _ZN…C…Ev`. This is already how `dExtSimpleModel_c()` was declared in
+`include/dExtSimpleModel_c.h`; this wave added the same declaration to `dExtModel_c`,
 `dExtCommonModel_c`, and `dExtShadowModel_c`.
 
 Risk to check when adding one: every TU that value-constructs the class or a
@@ -167,22 +167,24 @@ but the gate for the check is the full `rombuild -j16`, not per-file verify.
 
 ## 3. Struct-copy spelling decides the mat4x3 block move
 
-`Model::Model` and `CommonModel::CommonModel` copy a 0x30-byte matrix from
+`dExtSimpleModel_c::dExtSimpleModel_c` and `CommonModel::CommonModel` copy a 0x30-byte matrix from
 `IDENTITY_MATRIX4X3`. Under the structured spelling from `math/Matrix.h`
 `data_02082128`. Under the structured spelling from `math/Matrix.h`
 (`Matrix4x3 { Matrix3x3 r; Vector3 t; }`) the copy splits into a subobject
 copy of `r` plus field-by-field stores of `t`: **+28 bytes over the ROM**.
-Including `common.h` FIRST flips the whole TU to the flat spelling
-(`Matrix4x3 { s32 m[12]; }`, guarded by `MATRIX4X3_DEFINED`, whichever a TU
-sees first stands) and reproduces the ROM's three `ldm/stm` quads exactly.
+The flat spelling (`Matrix4x3 { s32 m[12]; }`) reproduces the ROM's three
+`ldm/stm` quads exactly, and so does a union that overlays the named rows on
+the twelve words: mwccarm copies a union as one block.
 
 This is the array-member-struct lesson from `mwccarm-codegen.md` applied in
-reverse: the ROM's original sources used the flat spelling here, and the
-guard mechanism exists precisely so both spellings can coexist.
+reverse. Since #821 there is one definition (`math/Matrix.h`), a union of
+`fx32 m[12]` and `{ Matrix3x3 r; VecFx32 t; }` in the manner of the SDK's
+`MtxFx43`; the `MATRIX4X3_DEFINED` guard that let two spellings coexist is
+gone.
 
 ## 4. The base-object variant label: check which C the callers mean
 
-`ModelBase`'s constructor was labelled `_ZN9ModelBaseC1Ev` since the initial
+`dExtModel_c`'s constructor was labelled `_ZN11dExtModel_cC1Ev` since the initial
 release, and every derived constructor called it by that name through
 hand-spelled externs. It is a **C2**. The evidence, all four callers:
 
@@ -190,28 +192,28 @@ hand-spelled externs. It is a **C2**. The evidence, all four callers:
 |---|---|
 | `_ZN17dExtShadowModel_cC1Ev` | derived ctor, base-subobject step |
 | `_ZN11CommonModelC1Ev` | derived ctor, base-subobject step |
-| `_ZN5ModelC1Ev` (+8) | derived ctor, base-subobject step |
-| `_ZN5ModelC2Ev` (+8) | derived ctor, base-subobject step |
+| `_ZN17dExtSimpleModel_cC1Ev` (+8) | derived ctor, base-subobject step |
+| `_ZN17dExtSimpleModel_cC2Ev` (+8) | derived ctor, base-subobject step |
 
 Under the Itanium ABI mwccarm names the base-subobject call **C2**
-(measured: a real `Model::Model()` references `_ZN9ModelBaseC2Ev`), and
-nothing anywhere constructs a standalone `ModelBase`, so no C1 caller exists.
+(measured: a real `dExtSimpleModel_c::dExtSimpleModel_c()` references `_ZN11dExtModel_cC2Ev`), and
+nothing anywhere constructs a standalone `dExtModel_c`, so no C1 caller exists.
 The linker's dead stripping kept only the referenced variant, which is why
 the image holds one function and why the sibling label was never
 contradicted until something tried to migrate a derived constructor for
-real — objisolate could not resolve `_ZN9ModelBaseC2Ev` against a table that
+real — objisolate could not resolve `_ZN11dExtModel_cC2Ev` against a table that
 only knew C1.
 
 The rename touched: `config/arm9/symbols.txt`, the file itself (git mv +
 its own definition), `config/arm9/delinks.txt` (enrolment path), the three
-caller `.c` files' hand-spelled externs, the header prose, and
-`port/slice_gate4b.txt`. Expect the same list for any future variant-label
+caller `.c` files' hand-spelled externs, and the header prose.
+Expect the same list for any future variant-label
 correction, and expect `layout_check` to catch a missed delinks rename.
 
 Related rename, same PR family: the vtable object at 0x0208e87c carried the
-data name `data_0208e87c`; naming it `_ZTV9ModelBase` is what lets
+data name `data_0208e87c`; naming it `_ZTV11dExtModel_c` is what lets
 objisolate rebind the real constructor's vptr store (it already handles
-`_ZTV5Model` et al). Its addend loses 8 on rebinding, per the standing
+`_ZTV17dExtSimpleModel_c` et al). Its addend loses 8 on rebinding, per the standing
 vtable-preamble rule.
 
 ### 4b. Same treatment applied to `_ZN7fBase_cC1Ev` — also a C2
@@ -232,8 +234,8 @@ Nothing anywhere constructs a standalone `fBase_c` — it is pure machinery
 with no complete-object instantiation site — so the C1 label was never
 contradicted until derived constructors were migrated for real. Renamed to
 `_ZN7fBase_cC2Ev` across symbols.txt, the file itself (git mv), delinks,
-17 caller files' externs, `include/fBase_c.h`, `tu_manifest.json`, and
-`port/hal/actor_vtables.cpp`. Eligible 11064 → 11065; ROM 106/106 exact.
+17 caller files' externs, `include/fBase_c.h`, and `tu_manifest.json`.
+Eligible 11064 → 11065; ROM 106/106 exact.
 
 The naming pass did not initially change the function's hand-written asm. That
 follow-up is now complete: `_ZN7fBase_cC2Ev.cpp` defines a real
@@ -284,7 +286,7 @@ itself into a global list via `func_0203b244`, reads spawn data through
 three globals, and calls its own `SetRanges`. None of that is a wall by
 itself — bodies stay hand-written either way — but the synthesized part must
 already match, and today the hand-written form stores TWO different vtables
-to `+0` in sequence (`data_0208e4b8` then `data_0208e3a4`), which reads as
+to `+0` in sequence (`_ZTV7dBase_c` then `_ZTV8dActor_c`), which reads as
 an undeclared intermediate base. The fBase_c step is now settled and named
 `_ZN7fBase_cC2Ev`; the remaining work is to express `dBase_c` and then recover
 the two rich `dActor_c` variants without hand-written vptr stores.
@@ -301,7 +303,7 @@ Disassembled, all three allocating-labelled functions share one shape:
 | label | prologue |
 |---|---|
 | `_ZN10dScStage_cC3Ev` 0x0202e088 | `ldr r0, [pc]` → `bl fBase_c::op new` → `movs r4,r0; beq ret` → construct |
-| `_ZN6PlayerC3Ev` 0x020e6c0c | same, then `bl` Player's own ctor |
+| `_ZN7daPly_cC3Ev` 0x020e6c0c | same, then `bl` daPly_c's own ctor |
 | `_ZN9dCamera_cC1Ev` 0x0200e444 | same, construction fully inline |
 
 Three tells, each individually fatal to the constructor reading:
@@ -318,7 +320,7 @@ Three tells, each individually fatal to the constructor reading:
 
 Corroboration already in-tree:
 `config/name-roundtrip-baseline.json` records that a TU claiming
-`_ZN6PlayerC3Ev` emitted `['_ZN6PlayerC1Ev', '_ZN6PlayerC2Ev']` — ask the
+`_ZN7daPly_cC3Ev` emitted `['_ZN7daPly_cC1Ev', '_ZN7daPly_cC2Ev']` — ask the
 pinned compiler for a C3 and it hands you the ordinary pair, because **C3
 has no source form under 2004/b56** and never did here. The labels were
 project-assigned guesses about intent, and they guessed "constructor" for
@@ -339,7 +341,7 @@ p->T::T();                        -> illegal use of type-name
 ```
 
 So a folded factory is **not writable as real C++ under this toolchain**,
-period. `Camera_Spawn`, `dScStage_c`'s and `Player`'s factories stay hand-written
+period. `Camera_Spawn`, `dScStage_c`'s and `daPly_c`'s factories stay hand-written
 `.c` files — like fBase_c's constructor, a permanent asm-or-C transcription,
 with the reason recorded here so nobody retries the recipe hoping for a
 different answer. What IS recoverable from them is knowledge, not code:
@@ -350,14 +352,14 @@ RTTI names read straight off the vtables (typeinfo name strings):
 
 | object | RTTI name | note |
 |---|---|
-| `data_0208e4b8` | `7dBase_c` | the unnamed intermediate base §5b predicted; vtable already carries the class's 18 slots |
+| `_ZTV7dBase_c` | `7dBase_c` | the unnamed intermediate base §5b predicted; vtable already carries the class's 18 slots |
 | `_ZTV7dView_c` | `7dView_c` | overrides slot 9 (Render) + D1/D0 only; adds no new virtuals |
 | `_ZTV9dCamera_c` | `9dCamera_c` | the project's `dCamera_c` |
 
 Chain: **`dCamera_c : dView_c : dBase_c : fBase_c`**. The factory's three
 vptr stores walk it bottom-up (`dBase_c` store, `dView_c` store, then body +
 final `dCamera_c` store), and `dActor_c`'s double store in §5b starts with
-the same `data_0208e4b8` — everything sits on `dBase_c`, as the actor-vtables
+the same `_ZTV7dBase_c` — everything sits on `dBase_c`, as the actor-vtables
 note already said.
 
 Layout consequence: `dView_c` owns the 48-byte matrix at +0x50 (constructed
@@ -387,7 +389,7 @@ dBgPi's ROM pair (C1 0x0203816c / C2 0x0203819c) reads:
 
 ```text
 bl func_02037f18(this + 0x04)
-vptr = _ZTV5dBgPi (data_02099368)
+vptr = _ZTV5dBgPi
 bl func_020380c0(this)
 ```
 
@@ -465,8 +467,8 @@ asm transcription, or absent.
    KcMbgSclY, Actr). Still open: `dBgCh_C2Ev` 0x02035514 (base step, small)
    and `dBgPiC1/C2Ev` 0x0203816c/9c — the pair §5f walls until its +0x04
    base is probed.
-4. ~~**Leaf singles, config module**: Clipper, MaterialChanger,
-   TextureTransformer, TextureSequence, Animation C1/C2~~ DONE (§8).
+4. ~~**Leaf singles, config module**: Clipper, dExtAnmMaterial_c,
+   dExtAnmTexSRT_c, dExtAnmTexPat_c, Animation C1/C2~~ DONE (§8).
    `dPa_c::level_c::simpleCallback_c` C1/C2 DONE: RTTI class/base names,
    call-site variant choice, and compiler-emitted vptr stores. Remaining:
    `Particle10SysTrackerC1Ev` 0x02023204 (0x1d0 — the biggest body on the
@@ -477,13 +479,13 @@ asm transcription, or absent.
    before anyone promotes its header.
 5. **Anim/model family**: `ModelAnimC1/C2Ev` 0x02016958/98 ·
    `ModelAnim2C1Ev` 0x020163a0 · `BlendModelAnimC1Ev` 0x020166d4.
-   (`Model::C2` stays hand-written until someone wants it real; nothing
+   (`dExtSimpleModel_c::C2` stays hand-written until someone wants it real; nothing
    calls it as a complete object.)
 6. ~~**dCc response family**~~ DONE (2026-08-24): `dCcPos_cC1Ev`,
    `dCcAc_cC1/C2Ev` and `dCcAcPos_cC1Ev` are real C++ -- empty bodies over
    declared base steps, `dCcAc_c`'s `owner(0)` in the init list. `dCc_cC2Ev`
    stays hand-written extern "C" (its vtable data symbol is spelt
-   `data_0208e6ec`), and declaring `dCc_c()` in the header is what lets the
+   `_ZTV5dCc_c`), and declaring `dCc_c()` in the header is what lets the
    derived ones emit the base step by name. `dBgPcC2Ev` landed the same day:
    byte-identical to its C1 sibling, same five stores.
 7. **Hierarchy-rooted, hardest last**: `fBase_c9SceneNodeC1Ev` 0x0203b4c4
@@ -507,8 +509,8 @@ asm transcription, or absent.
 Eleven more constructors landed after this note was written, taking the tree
 from nine to twenty: **dBgW C2, dBgW_Kc C1, dBgW_KcMbg C1,
 dBgW_KcMbgSclY C1** (the Kc trio inherits through dBgW/dBgCh exactly like
-Gnd); the five config-module leaves **Animation C1/C2, MaterialChanger,
-TextureTransformer, TextureSequence**; **Clipper**; and **dBgCh_Actr**,
+Gnd); the five config-module leaves **Animation C1/C2, dExtAnmMaterial_c,
+dExtAnmTexSRT_c, dExtAnmTexPat_c**; **Clipper**; and **dBgCh_Actr**,
 the first constructor whose class holds typed sub-objects. Three lessons
 from those waves that §1–7 do not already carry:
 
@@ -564,13 +566,13 @@ check_destinations/gate_wrong_dests, because the two forms carry different
 addends and no local test can tell them apart. Branch relocs keep name-only
 resolution (their −8 is PC bias, not addressing). Measured on all four shapes
 in-tree: three-block SphCrr, two-block Lin, single-inheritance Clipper,
-no-base Animation, plus ModelAnim2 D0 (the documented 44-addend case) — all
+no-base Animation, plus dExtAnm2Model_c D0 (the documented 44-addend case) — all
 MATCH under strict relocs now, where the MI ones could never pass before.
 
 **Deleting destructors need the original deallocation surface.** The
-RTTI-correct `daTrsTrap_c` D1 is an empty body over typed `Model` and
+RTTI-correct `daTrsTrap_c` D1 is an empty body over typed `dExtSimpleModel_c` and
 `dBgW_KcMbg` members. Its first native D0 compiled 12 bytes short because a
 minimal `dActor_c` shadow fell back to global `operator delete`. Restoring the
-inherited inline operator that calls `Memory::Deallocate(ptr, data_020a0eac)`
+inherited inline operator that calls `Memory::Deallocate(ptr, GAME_HEAP_PTR)`
 made CodeWarrior emit the ROM's heap load and direct deallocation call after
 member/base teardown. Both D1 and D0 then linked VERIFIED with no blind slots.

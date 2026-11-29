@@ -1,36 +1,44 @@
-/* func_ov007_020b10dc at 0x020b10dc
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov007).
- */
-extern void func_ov007_020bdeb0(int x);
-extern void RequestScreenFade(int a, int b, void* p);
-extern void func_ov007_020b1fa4(int self);
-extern void func_ov007_020b2764(int x);
-extern char data_ov007_0210342c[];
-extern char func_ov007_020b16f0[];
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
 
+extern int func_ov007_020bdeb0(int x);
+extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
+extern void func_ov007_020b1fa4(int preset);
+extern void FigureScene_SetScreenBlend(int x);
+extern void func_ov007_020b16f0(void);
+
+/* Timed by states[1]'s ticks: at 0 it passes 0x11 to the work block's
+ * callback; per figureIndex it calls func_ov007_020bdeb0 at two ticks
+ * (0x2b / 0x2d for figure 0, 0x2c / 0x2e for figure 1); at 0x3c it fades
+ * to func_ov007_020b16f0 and applies camera preset 1, and at 0x3d it sets
+ * the screen quads' corner colours to their end values
+ * (FigureScene_SetScreenBlend(0x1000)). */
 void func_ov007_020b10dc(void) {
-    char* g = *(char**)data_ov007_0210342c;
-    int t = *(int*)(*(char**)(g + 8) + 0xc);
-    if (t == 0) {
-        (*(void(**)(int))(g + 0x2c))(0x11);
+    Ov007Work *w = gMenuWork;
+    int ticks = w->states[1]->stateTicks;
+    if (ticks == 0) {
+        w->callback(0x11);
     }
-    switch (*(int*)(*(char**)data_ov007_0210342c + 0xec)) {
+    switch (gMenuWork->figureIndex) {
     case 0:
-        if (t == 0x1e) func_ov007_020bdeb0(0x2b);
-        else if (t == 0x80) func_ov007_020bdeb0(0x2d);
+        if (ticks == 30)
+            func_ov007_020bdeb0(0x2b);
+        else if (ticks == 128)
+            func_ov007_020bdeb0(0x2d);
         break;
     case 1:
-        if (t == 0x1e) func_ov007_020bdeb0(0x2c);
-        else if (t == 0x7a) func_ov007_020bdeb0(0x2e);
+        if (ticks == 30)
+            func_ov007_020bdeb0(0x2c);
+        else if (ticks == 122)
+            func_ov007_020bdeb0(0x2e);
         break;
     }
-    if (t == 0x3c) {
+    if (ticks == 60) {
         RequestScreenFade(5, 3, func_ov007_020b16f0);
         func_ov007_020b1fa4(1);
         return;
     }
-    if (t == 0x3d) {
-        func_ov007_020b2764(0x1000);
+    if (ticks == 61) {
+        FigureScene_SetScreenBlend(0x1000);
     }
 }

@@ -1,59 +1,63 @@
-#include "types.h"
-extern void* func_ov007_020c3df4(int a, int size);
-extern void func_ov007_020c684c(void* self);
-extern void* func_ov007_020c844c(void* p, int q);
-extern void* func_ov007_020c80a4(void);
-extern void func_ov007_020c8010(void* self, void* a, void* b);
-extern int func_ov007_020c2c68(int a, int b, int c);
-extern void func_ov007_020c6724(void* self, int flag);
+#include "Ov007Picker.h"
+#include "Ov007MenuMem.h"
 
-void* func_ov007_020c690c(int a0, int a1, int a2, int a3, int a4, int a5)
-{
-    char* o = (char*)func_ov007_020c3df4(0, 0xd0);
-    int n4 = a0 << 2;
+extern void func_ov007_020c684c(void *self);
+extern Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q);
+extern Ov007Link *func_ov007_020c80a4(void);
+extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern Ov007StrokePath *func_ov007_020c2c68(int a, int b, int c);
+
+/* Allocates the 0xd0-byte picker and its per-group tables for maxGroups
+ * strokes, resets it (func_ov007_020c684c), builds the pos and anchor
+ * followers joined by `link`, and a stroke path of pathCapacity points;
+ * func_ov007_020c6724 then clears the groups. */
+Ov007Picker *func_ov007_020c690c(int maxGroups, int maxPoints, int pathCapacity,
+                                 struct Ov007Camera *camera, void *params, void *springConstants) {
+    Ov007Picker *p = func_ov007_020c3df4(0, 0xd0);
+    int n4 = maxGroups << 2;
     int n2;
     int i;
 
-    *(s32*)(o + 0xc) = a0;
-    *(s32*)(o + 0x10) = a1;
-    *(s32*)(o + 0x18) = a5;
-    *(s32*)(o + 0x1c) = a4;
-    *(s32*)(o + 0xa8) = a3;
+    p->maxGroups = maxGroups;
+    p->maxPoints = maxPoints;
+    p->springConstants = springConstants;
+    p->params = params;
+    p->camera = camera;
 
-    *(void**)(o + 0x28) = func_ov007_020c3df4(0, n4);
-    *(void**)(o + 0x2c) = func_ov007_020c3df4(0, n4);
-    *(s32*)(o + 0x30) = 0;
-    *(void**)(o + 0x38) = func_ov007_020c3df4(0, n4);
-    *(void**)(o + 0x3c) = func_ov007_020c3df4(0, n4);
+    p->groupPoints = func_ov007_020c3df4(0, n4);
+    p->groupPointCopies = func_ov007_020c3df4(0, n4);
+    p->word30 = 0;
+    p->groups = func_ov007_020c3df4(0, n4);
+    p->pointLists = func_ov007_020c3df4(0, n4);
 
-    n2 = a0 << 1;
-    *(void**)(o + 0x48) = func_ov007_020c3df4(0, n2);
-    *(void**)(o + 0x4c) = func_ov007_020c3df4(0, n2);
-    *(void**)(o + 0x50) = func_ov007_020c3df4(0, n2);
-    *(void**)(o + 0x54) = func_ov007_020c3df4(0, n2);
+    n2 = maxGroups << 1;
+    p->headLinkGroups = func_ov007_020c3df4(0, n2);
+    p->tailLinkGroups = func_ov007_020c3df4(0, n2);
+    p->headLinkPoints = func_ov007_020c3df4(0, n2);
+    p->tailLinkPoints = func_ov007_020c3df4(0, n2);
 
-    *(void**)(o + 0x34) = func_ov007_020c3df4(0, n4);
-    *(void**)(o + 0x40) = func_ov007_020c3df4(0, n4);
-    *(void**)(o + 0x44) = func_ov007_020c3df4(0, n4);
+    p->groupLinks = func_ov007_020c3df4(0, n4);
+    p->headLinks = func_ov007_020c3df4(0, n4);
+    p->tailLinks = func_ov007_020c3df4(0, n4);
 
-    func_ov007_020c684c(o);
+    func_ov007_020c684c(p);
 
-    for (i = 0; i < a0; i++) {
-        ((s32*)*(void**)(o + 0x38))[i] = 0;
-        ((u16*)*(void**)(o + 0x4c))[i] = 0xffff;
-        ((u16*)*(void**)(o + 0x48))[i] = ((u16*)*(void**)(o + 0x4c))[i];
-        ((u16*)*(void**)(o + 0x54))[i] = 0xffff;
-        ((u16*)*(void**)(o + 0x50))[i] = ((u16*)*(void**)(o + 0x54))[i];
+    for (i = 0; i < maxGroups; i++) {
+        p->groups[i] = 0;
+        p->tailLinkGroups[i] = 0xffff;
+        p->headLinkGroups[i] = p->tailLinkGroups[i];
+        p->tailLinkPoints[i] = 0xffff;
+        p->headLinkPoints[i] = p->tailLinkPoints[i];
     }
 
-    *(void**)(o + 0x6c) = func_ov007_020c844c(o + 0x70, 0xa000);
-    *(void**)(o + 0x94) = func_ov007_020c844c(o + 0x98, 0x1000);
-    *(void**)(o + 0xa4) = func_ov007_020c80a4();
-    func_ov007_020c8010(*(void**)(o + 0xa4), *(void**)(o + 0x94), *(void**)(o + 0x6c));
+    p->posPoint = func_ov007_020c844c(&p->pos, 0xa000);
+    p->anchorPoint = func_ov007_020c844c(&p->anchorPos, 0x1000);
+    p->link = func_ov007_020c80a4();
+    func_ov007_020c8010(p->link, p->anchorPoint, p->posPoint);
 
-    *(void**)(o + 0x20) = (void*)func_ov007_020c2c68(0, a2, 1);
-    *(void**)(o + 0x24) = func_ov007_020c3df4(0, a2 * 0xc);
+    p->path = func_ov007_020c2c68(0, pathCapacity, 1);
+    p->pathPoints = func_ov007_020c3df4(0, pathCapacity * 0xc);
 
-    func_ov007_020c6724(o, 1);
-    return o;
+    func_ov007_020c6724(p, 1);
+    return p;
 }

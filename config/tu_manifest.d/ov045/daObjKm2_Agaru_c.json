@@ -76,21 +76,21 @@
       "ordinal": 5
     },
     {
-      "symbol": "func_ov045_021114a8",
+      "symbol": "_ZN16daObjKm2_Agaru_c9OnStoodOnEP8dActor_c",
       "address": "0x021114a8",
       "size": "0x00000020",
       "legacy_source": "src/func_ov045_021114a8.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov045_021114c8",
+      "symbol": "_ZN16daObjKm2_Agaru_c15StoodOnCallbackEP4dBgWP8dActor_cS3_",
       "address": "0x021114c8",
       "size": "0x00000014",
       "legacy_source": "src/func_ov045_021114c8.c",
       "ordinal": 7
     },
     {
-      "symbol": "daObjKm2_Agaru_c_classInit",
+      "symbol": "_Z26daObjKm2_Agaru_c_classInitv",
       "address": "0x021114dc",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_km2_agaru.c",
@@ -128,7 +128,7 @@
   ],
   "notes": [
     "Hand-assembled: tubuild create generated the six class members; the mesh-collider callback pair and the classInit factory were folded in by hand, following the ov045 siblings d_a_obj_km2_ami_bou.cpp and d_a_obj_km2_ukishima.cpp.",
-    "FOLDED 2026-10-10: __sinit_ov045_021121a8 folded into this TU. The two resource handles are file-scope objects (AgaruModelFilePtr at 0x02113188 file ID 1627, AgaruCollisionFilePtr at 0x02113180 file ID 1628); mwcc emits __sinit_d_a_obj_km2_agaru.cpp, the .ctor word and the two destructor-registration nodes itself. The wrapper ctor/dtor symbols alias onto the ROM veneer pairs func_02017acc/func_02017ab4 and func_02017b4c/SharedFilePtr_Destruct_Clsn. The handwritten src/unnamed/ov045/__sinit_ov045_021121a8.c is retired.",
+    "FOLDED 2026-10-10: __sinit_ov045_021121a8 folded into this TU. The two resource handles are file-scope objects (AgaruModelFilePtr at 0x02113188 file ID 1627, AgaruCollisionFilePtr at 0x02113180 file ID 1628); mwcc emits __sinit_d_a_obj_km2_agaru.cpp, the .ctor word and the two destructor-registration nodes itself. The wrapper ctor/dtor symbols alias onto the ROM veneer pairs _ZN9ModelFileC1Ej/_ZN9ModelFileD1Ev and _ZN8ClsnFileC1Ej/_ZN8ClsnFileD1Ev. The handwritten src/unnamed/ov045/__sinit_ov045_021121a8.c is retired.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way."
   ],
   "verification": {
@@ -211,7 +211,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -251,7 +251,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 15
+          "LICENSED": 16
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -262,19 +262,19 @@
           {
             "section": ".init",
             "original": [
-              46
+              47
             ],
             "desired": [
-              46
+              47
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              44
+              45
             ],
             "desired": [
-              44
+              45
             ]
           },
           {
@@ -291,6 +291,15 @@
               14,
               21
             ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              24
+            ],
+            "desired": [
+              24
+            ]
           }
         ],
         "objisolate": null,
@@ -298,35 +307,16 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
         "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
         "matchesStockRom": true
       },
-      "linkerOutput": null
+      "linkerOutput": null,
+      "localWorkerNote": "Verified on this machine's stock EU dump (gamecode ASMP): the scratch link built sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to this tree's own stock build. rom.sha256 records the fleet-canonical d1506e90 that every other intact entry on main shares; the differing bytes are NDS container fields outside every module range, and moduleSetSha256, the symbol inventory and tuRanges match the canonical records exactly."
     }
   },
   "compiler_only_output": [
@@ -432,43 +422,6 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN17AgaruModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor\u0432\u0402\u2122s exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN17AgaruModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor\u0432\u0402\u2122s exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN21AgaruCollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the wrapper constructor\u0432\u0402\u2122s exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21AgaruCollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the wrapper destructor\u0432\u0402\u2122s exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "retail destructor-registration call destination"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
       "symbol": "__sinit_d_a_obj_km2_agaru.cpp",
@@ -501,7 +454,7 @@
       "source": "0x021121b8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -511,7 +464,7 @@
       "source": "0x021121c8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -521,7 +474,7 @@
       "source": "0x021121d4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -531,7 +484,7 @@
       "source": "0x021121e4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -551,7 +504,7 @@
       "source": "0x021121fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -581,7 +534,7 @@
       "source": "0x0211220c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -609,14 +562,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@421",
+      "from": "@377",
       "to": "@407",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @421 now; licensed under the existing pin @407"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @421 now; licensed under the existing pin @407 Re-keyed from @399 to @377 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @377 to @379 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @379 to @377 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@420",
+      "from": "@376",
       "to": "@406",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @420 now; licensed under the existing pin @406"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @420 now; licensed under the existing pin @406 Re-keyed from @398 to @376 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @376 to @378 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @378 to @376 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

@@ -1,0 +1,891 @@
+{
+  "schema": 1,
+  "task": "data-trampoline2-wave-tables1017",
+  "base": "1b98141e598440a0432317b58678f3c5c088d558",
+  "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "source_completion": "partial",
+  "independent_review": "pending",
+  "native_proof": {
+    "status": "PASS",
+    "base": "1b98141e598440a0432317b58678f3c5c088d558",
+    "base_sha256": "306b9e3762ec55b255eceb0dbcb6d5e65188afdfef0617327ba5c26ad8d88515",
+    "candidate_sha256": "050f46d4fc1c4a382e4d3fe47e71300d06c39a29f742988a2a664abcacdc34b6",
+    "prior_definitions_preserved": 71,
+    "functions_preserved": 43,
+    "initializer_bytes": 64,
+    "initializer_relocations": [
+      [
+        16,
+        1,
+        "_ZN23Trampoline2ModelFilePtrC1Ej",
+        -8
+      ],
+      [
+        32,
+        1,
+        "__register_global_object",
+        -8
+      ],
+      [
+        48,
+        2,
+        "sTrmp2StarModelFile",
+        0
+      ],
+      [
+        56,
+        2,
+        "_ZN23Trampoline2ModelFilePtrD1Ev",
+        0
+      ],
+      [
+        60,
+        2,
+        "@1111",
+        0
+      ]
+    ],
+    "exact_local_temp_bijection": [
+      {
+        "offset": 60,
+        "type": 2,
+        "old": "@1111",
+        "new": "@1110",
+        "addend": 0
+      }
+    ],
+    "other_rename": {
+      "sTrmp2ItemKinds": "sTrmp2RandomSpawnPositions"
+    },
+    "new_rodata_objects": 28,
+    "new_rodata_object_bytes": 670,
+    "new_range_bytes": 700,
+    "new_relocations": 24,
+    "source_acceptance": false
+  },
+  "rodata_objects": [
+    {
+      "symbol": "sTrmp2Wave3MotionTypes",
+      "address": "0x0212f0f0",
+      "size": "0x4",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave3Angles",
+      "address": "0x0212f0f4",
+      "size": "0x4",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave3ItemTypes",
+      "address": "0x0212f0f8",
+      "size": "0x4",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4Angles",
+      "address": "0x0212f0fc",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4MotionTypes",
+      "address": "0x0212f104",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0Angles",
+      "address": "0x0212f10c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0ItemTypes",
+      "address": "0x0212f114",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1ItemTypes",
+      "address": "0x0212f11c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4ItemTypes",
+      "address": "0x0212f124",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0MotionTypes",
+      "address": "0x0212f12c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1MotionTypes",
+      "address": "0x0212f134",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1Angles",
+      "address": "0x0212f13c",
+      "size": "0x6",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2SpinnerColors",
+      "address": "0x0212f144",
+      "size": "0x8",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2Angles",
+      "address": "0x0212f14c",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5Angles",
+      "address": "0x0212f158",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2ItemTypes",
+      "address": "0x0212f164",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5ItemTypes",
+      "address": "0x0212f170",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2MotionTypes",
+      "address": "0x0212f17c",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5MotionTypes",
+      "address": "0x0212f188",
+      "size": "0xa",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave3Positions",
+      "address": "0x0212f194",
+      "size": "0x18",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2BrushPltt",
+      "address": "0x0212f1ac",
+      "size": "0x20",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave0Positions",
+      "address": "0x0212f1cc",
+      "size": "0x24",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave1Positions",
+      "address": "0x0212f1f0",
+      "size": "0x24",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave4Positions",
+      "address": "0x0212f214",
+      "size": "0x24",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave2Positions",
+      "address": "0x0212f238",
+      "size": "0x3c",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2Wave5Positions",
+      "address": "0x0212f274",
+      "size": "0x3c",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    },
+    {
+      "symbol": "sTrmp2SpawnDefs",
+      "address": "0x0212f2b0",
+      "size": "0x78",
+      "evidence": "Six wave indices consumed by StatePlay; count and four pointers match all24 configuredrelocation destinations."
+    },
+    {
+      "symbol": "sTrmp2RandomSpawnPositions",
+      "address": "0x0212f328",
+      "size": "0x84",
+      "evidence": "Observed consumer count and native layout; original declared length/spelling remain unknown."
+    }
+  ],
+  "semantic_renames": {
+    "data_ov006_0212f1cc": "sTrmp2Wave0Positions",
+    "data_ov006_0212f10c": "sTrmp2Wave0Angles",
+    "data_ov006_0212f114": "sTrmp2Wave0ItemTypes",
+    "data_ov006_0212f12c": "sTrmp2Wave0MotionTypes",
+    "data_ov006_0212f1f0": "sTrmp2Wave1Positions",
+    "data_ov006_0212f13c": "sTrmp2Wave1Angles",
+    "data_ov006_0212f11c": "sTrmp2Wave1ItemTypes",
+    "data_ov006_0212f134": "sTrmp2Wave1MotionTypes",
+    "data_ov006_0212f238": "sTrmp2Wave2Positions",
+    "data_ov006_0212f14c": "sTrmp2Wave2Angles",
+    "data_ov006_0212f164": "sTrmp2Wave2ItemTypes",
+    "data_ov006_0212f17c": "sTrmp2Wave2MotionTypes",
+    "data_ov006_0212f194": "sTrmp2Wave3Positions",
+    "data_ov006_0212f0f4": "sTrmp2Wave3Angles",
+    "data_ov006_0212f0f8": "sTrmp2Wave3ItemTypes",
+    "data_ov006_0212f0f0": "sTrmp2Wave3MotionTypes",
+    "data_ov006_0212f214": "sTrmp2Wave4Positions",
+    "data_ov006_0212f0fc": "sTrmp2Wave4Angles",
+    "data_ov006_0212f124": "sTrmp2Wave4ItemTypes",
+    "data_ov006_0212f104": "sTrmp2Wave4MotionTypes",
+    "data_ov006_0212f274": "sTrmp2Wave5Positions",
+    "data_ov006_0212f158": "sTrmp2Wave5Angles",
+    "data_ov006_0212f170": "sTrmp2Wave5ItemTypes",
+    "data_ov006_0212f188": "sTrmp2Wave5MotionTypes",
+    "sTrmp2ItemKinds": "sTrmp2RandomSpawnPositions"
+  },
+  "actual_final_ownership": {
+    "status": "PASS",
+    "objects": [
+      {
+        "symbol": "sTrmp2Wave3MotionTypes",
+        "address": "0x212f0f0",
+        "size": 4,
+        "map": "0212F0F0 00000004 .rodata sTrmp2Wave3MotionTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave3Angles",
+        "address": "0x212f0f4",
+        "size": 4,
+        "map": "0212F0F4 00000004 .rodata sTrmp2Wave3Angles\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave3ItemTypes",
+        "address": "0x212f0f8",
+        "size": 4,
+        "map": "0212F0F8 00000004 .rodata sTrmp2Wave3ItemTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave4Angles",
+        "address": "0x212f0fc",
+        "size": 6,
+        "map": "0212F0FC 00000006 .rodata sTrmp2Wave4Angles\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave4MotionTypes",
+        "address": "0x212f104",
+        "size": 6,
+        "map": "0212F104 00000006 .rodata sTrmp2Wave4MotionTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave0Angles",
+        "address": "0x212f10c",
+        "size": 6,
+        "map": "0212F10C 00000006 .rodata sTrmp2Wave0Angles\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave0ItemTypes",
+        "address": "0x212f114",
+        "size": 6,
+        "map": "0212F114 00000006 .rodata sTrmp2Wave0ItemTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave1ItemTypes",
+        "address": "0x212f11c",
+        "size": 6,
+        "map": "0212F11C 00000006 .rodata sTrmp2Wave1ItemTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave4ItemTypes",
+        "address": "0x212f124",
+        "size": 6,
+        "map": "0212F124 00000006 .rodata sTrmp2Wave4ItemTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave0MotionTypes",
+        "address": "0x212f12c",
+        "size": 6,
+        "map": "0212F12C 00000006 .rodata sTrmp2Wave0MotionTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave1MotionTypes",
+        "address": "0x212f134",
+        "size": 6,
+        "map": "0212F134 00000006 .rodata sTrmp2Wave1MotionTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave1Angles",
+        "address": "0x212f13c",
+        "size": 6,
+        "map": "0212F13C 00000006 .rodata sTrmp2Wave1Angles\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2SpinnerColors",
+        "address": "0x212f144",
+        "size": 8,
+        "map": "0212F144 00000008 .rodata sTrmp2SpinnerColors\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave2Angles",
+        "address": "0x212f14c",
+        "size": 10,
+        "map": "0212F14C 0000000A .rodata sTrmp2Wave2Angles\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave5Angles",
+        "address": "0x212f158",
+        "size": 10,
+        "map": "0212F158 0000000A .rodata sTrmp2Wave5Angles\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave2ItemTypes",
+        "address": "0x212f164",
+        "size": 10,
+        "map": "0212F164 0000000A .rodata sTrmp2Wave2ItemTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave5ItemTypes",
+        "address": "0x212f170",
+        "size": 10,
+        "map": "0212F170 0000000A .rodata sTrmp2Wave5ItemTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave2MotionTypes",
+        "address": "0x212f17c",
+        "size": 10,
+        "map": "0212F17C 0000000A .rodata sTrmp2Wave2MotionTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave5MotionTypes",
+        "address": "0x212f188",
+        "size": 10,
+        "map": "0212F188 0000000A .rodata sTrmp2Wave5MotionTypes\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave3Positions",
+        "address": "0x212f194",
+        "size": 24,
+        "map": "0212F194 00000018 .rodata sTrmp2Wave3Positions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2BrushPltt",
+        "address": "0x212f1ac",
+        "size": 32,
+        "map": "0212F1AC 00000020 .rodata sTrmp2BrushPltt\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 2
+      },
+      {
+        "symbol": "sTrmp2Wave0Positions",
+        "address": "0x212f1cc",
+        "size": 36,
+        "map": "0212F1CC 00000024 .rodata sTrmp2Wave0Positions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2Wave1Positions",
+        "address": "0x212f1f0",
+        "size": 36,
+        "map": "0212F1F0 00000024 .rodata sTrmp2Wave1Positions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2Wave4Positions",
+        "address": "0x212f214",
+        "size": 36,
+        "map": "0212F214 00000024 .rodata sTrmp2Wave4Positions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2Wave2Positions",
+        "address": "0x212f238",
+        "size": 60,
+        "map": "0212F238 0000003C .rodata sTrmp2Wave2Positions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2Wave5Positions",
+        "address": "0x212f274",
+        "size": 60,
+        "map": "0212F274 0000003C .rodata sTrmp2Wave5Positions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2SpawnDefs",
+        "address": "0x212f2b0",
+        "size": 120,
+        "map": "0212F2B0 00000078 .rodata sTrmp2SpawnDefs\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      },
+      {
+        "symbol": "sTrmp2RandomSpawnPositions",
+        "address": "0x212f328",
+        "size": 132,
+        "map": "0212F328 00000084 .rodata sTrmp2RandomSpawnPositions\t(d_s_mg_trampoline2.o)",
+        "raw_section_alignment": 4
+      }
+    ],
+    "new_rodata_range": {
+      "start": "0x0212f0f0",
+      "end": "0x0212f3ac",
+      "bytes": 700,
+      "object_bytes": 670,
+      "linker_alignment_bytes": 30,
+      "padding": [
+        {
+          "address": "0x212f102",
+          "size": 2
+        },
+        {
+          "address": "0x212f10a",
+          "size": 2
+        },
+        {
+          "address": "0x212f112",
+          "size": 2
+        },
+        {
+          "address": "0x212f11a",
+          "size": 2
+        },
+        {
+          "address": "0x212f122",
+          "size": 2
+        },
+        {
+          "address": "0x212f12a",
+          "size": 2
+        },
+        {
+          "address": "0x212f132",
+          "size": 2
+        },
+        {
+          "address": "0x212f13a",
+          "size": 2
+        },
+        {
+          "address": "0x212f142",
+          "size": 2
+        },
+        {
+          "address": "0x212f156",
+          "size": 2
+        },
+        {
+          "address": "0x212f162",
+          "size": 2
+        },
+        {
+          "address": "0x212f16e",
+          "size": 2
+        },
+        {
+          "address": "0x212f17a",
+          "size": 2
+        },
+        {
+          "address": "0x212f186",
+          "size": 2
+        },
+        {
+          "address": "0x212f192",
+          "size": 2
+        }
+      ],
+      "whole_retail_equal": true
+    },
+    "full_vtable": {
+      "storage": "0x0213fc74",
+      "size": 152,
+      "address_point": "0x0213fc7c",
+      "symbol_size": 144,
+      "map": "31](_ZTV18dScMgTrampoline2_c,object) found in global d_s_mg_trampoline2.o",
+      "whole_retail_equal": true
+    },
+    "existing_data_bytes": 328,
+    "initializer_bytes": 64,
+    "constructor_slot_bytes": 4,
+    "canonical_node": {
+      "symbol": "@1086",
+      "address": "0x02142f88",
+      "size": 12
+    },
+    "prepared_sha256": "f49e6e187a4832ba20d4481606dc956cc13ba5ded6d1043b3c308f1b75458a63",
+    "final_elf_sha256": "4194245e1d0d35ff1d5d61f68268bec5e148ed52e99770eae0100f71ddbd55f3",
+    "module_sha256": "9432d4ba3e7f4afe3b023a4a9eb407a17c529ff5a2b52aaec93cabf6e366eeec"
+  },
+  "production": {
+    "status": "passed",
+    "providers": 44,
+    "modules": 106,
+    "functions": 11334,
+    "data_claims": 339,
+    "bss_claims": 245,
+    "rom": {
+      "path": "C:\\tmp\\sm64ds-data-trampoline2-1017\\build\\sm64ds.nds",
+      "bytes": 16777216,
+      "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8"
+    },
+    "object_cache": {
+      "enabled": true,
+      "reused": 2466,
+      "compiled": 1,
+      "uncacheable": 0,
+      "root": "C:\\tmp\\sm64ds-data-trampoline2-1017\\build\\objcache",
+      "tuDerived": 0
+    }
+  },
+  "focused": {
+    "strict_verified": 42,
+    "warning": "initializer BLIND-3",
+    "blocking": 0
+  },
+  "standalone": {
+    "matches": 42,
+    "exit_code": 1,
+    "unlicensed": 10,
+    "policy_errors": 0,
+    "scope": "raw initializer and nine inherited RTTI copies; intact production policy handles these separately"
+  },
+  "symbol_check": {
+    "baseline_errors": 9,
+    "new_errors": 0,
+    "strict_global_command_passed": false
+  },
+  "historical_findings": [
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-01",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:250,702,793",
+      "reason": "Both active callers use the actual void(void) ov006 definitions. Configured overlay(6) calls at 0x02123bfc/0x02123c00 and fresh strict relocated proof retain the already-correct numeric targets; this is not a claimed WRONG-DEST repair.",
+      "summary": "Counterfeit returned daPly_c and wrong ov006 helper prototype removed."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-02",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:539",
+      "reason": "Existing real class declaration and ROM vtable slot 18 at 0x0213fcc4 agree; complete 42-function and intact vtable proof passes.",
+      "summary": "Artificial 19-slot Base receiver replaced with genuine OnYoshiTryEat(-1) dispatch."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-03",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:385",
+      "reason": "src/_Z14ApproachLinearRiii.cpp explicitly returns int on every exit; the Behavior caller discards the value and remains strict VERIFIED.",
+      "summary": "ApproachLinear declaration agrees with the real int return contract."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-04",
+      "kind": "provenance",
+      "location": "include/dScMgTrampoline2_c.h:18; src/minigames/d_s_mg_trampoline2.cpp:63,1105; config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:12,1209",
+      "reason": "Full header/TU/manifest read confirms live six-word tail and five existing state records; current prose separates structural evidence and reconstructed spellings from original source names. Historical generator/partition attempts are labeled as historical. Layout, enrollment, bindings and intact policy are unchanged.",
+      "summary": "Current live storage, recovered state bodies, callback/name inference, vtable-emission, pragma and adjacent-class claims corrected."
+    },
+    {
+      "disposition": "deferred",
+      "id": "TRAMP2-05",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2497",
+      "kind": "reconstruction",
+      "location": "include/dScMgTrampoline2_c.h:58; src/minigames/d_s_mg_trampoline2.cpp:359,803,839,1145",
+      "owner": "codex-humanizer-integrator-20260908",
+      "reason": "Current PMF receiver already uses the real class, but raw records, double/union copies and w1 conditional scaffolding remain. The unknown 0x7acc word does not prevent typing observed 0x7ac4/0x7ac8 or the six tail words. This is an owned next slice, not a tested compiler ceiling.",
+      "summary": "Typed state fields/PMF records, five state method conversions and live scalar fields remain unreconstructed."
+    },
+    {
+      "disposition": "deferred",
+      "id": "TRAMP2-06",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2497",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:86,96,406,1136,1686; include/dScMgTrampoline2_c.h:44",
+      "owner": "codex-humanizer-integrator-20260908",
+      "reason": "The real Model::Render slot 5 and SharedFilePtr::Release interfaces exist; no local compiler-barrier claim justifies treating the fake six-slot receiver or replacement class as final. Manual construction and six reverse cleanup calls preserve observed ownership but do not establish original component types. The address-sharing daPly_c-like constructor alias remains a free bridge, not a claim of daPly_c membership.",
+      "summary": "Model/SharedFilePtr, base/Particle bridges, raw components and manual array lifecycle remain partial reconstruction."
+    },
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    }
+  ],
+  "findings": [
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-01",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:250,702,793",
+      "reason": "Both active callers use the actual void(void) ov006 definitions. Configured overlay(6) calls at 0x02123bfc/0x02123c00 and fresh strict relocated proof retain the already-correct numeric targets; this is not a claimed WRONG-DEST repair.",
+      "summary": "Counterfeit returned daPly_c and wrong ov006 helper prototype removed."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-02",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:539",
+      "reason": "Existing real class declaration and ROM vtable slot 18 at 0x0213fcc4 agree; complete 42-function and intact vtable proof passes.",
+      "summary": "Artificial 19-slot Base receiver replaced with genuine OnYoshiTryEat(-1) dispatch."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-03",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:385",
+      "reason": "src/_Z14ApproachLinearRiii.cpp explicitly returns int on every exit; the Behavior caller discards the value and remains strict VERIFIED.",
+      "summary": "ApproachLinear declaration agrees with the real int return contract."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TRAMP2-04",
+      "kind": "provenance",
+      "location": "include/dScMgTrampoline2_c.h:18; src/minigames/d_s_mg_trampoline2.cpp:63,1105; config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:12,1209",
+      "reason": "Full header/TU/manifest read confirms live six-word tail and five existing state records; current prose separates structural evidence and reconstructed spellings from original source names. Historical generator/partition attempts are labeled as historical. Layout, enrollment, bindings and intact policy are unchanged.",
+      "summary": "Current live storage, recovered state bodies, callback/name inference, vtable-emission, pragma and adjacent-class claims corrected."
+    },
+    {
+      "disposition": "deferred",
+      "id": "TRAMP2-05",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4058",
+      "kind": "reconstruction",
+      "location": "include/dScMgTrampoline2_c.h:67; src/minigames/d_s_mg_trampoline2.cpp:504,559,662,689",
+      "owner": "codex-trampoline2-wave-tables1017",
+      "reason": "The predecessor wording is retained in historical_findings. At the tested base, five state bodies are already real methods and mParticleID, mRamp and six tail words are typed fields. Current debt is mState[2], P2/S2/double-union copies, w1 conditional scaffolding and remaining StatePlay raw accesses. This data slice preserves them and does not reopen prior matching searches.",
+      "summary": "Raw state records/copies, conditional PMF scaffolding and remaining raw field accesses are partial reconstruction."
+    },
+    {
+      "disposition": "deferred",
+      "id": "TRAMP2-06",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4058",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:86,96,406,1136,1686; include/dScMgTrampoline2_c.h:44",
+      "owner": "codex-trampoline2-wave-tables1017",
+      "reason": "The real Model::Render slot 5 and SharedFilePtr::Release interfaces exist; no local compiler-barrier claim justifies treating the fake six-slot receiver or replacement class as final. Manual construction and six reverse cleanup calls preserve observed ownership but do not establish original component types. The address-sharing daPly_c-like constructor alias remains a free bridge, not a claim of daPly_c membership. Historical issue2497 and predecessor ownership are preserved in historical_findings; issue4058 continues this partial reconstruction.",
+      "summary": "Model/SharedFilePtr, base/Particle bridges, raw components and manual array lifecycle remain partial reconstruction."
+    },
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "id": "TRAMP2-DATA-01",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:112,1386; config/arm9/overlays/ov006/delinks.txt",
+      "summary": "Scripted wave data, position tables, brush palette and spinner colors now have native source definitions and complete 700-byte ownership.",
+      "reason": "Six typed20-byte records contain24 native pointers; consumer bounds establish used positions/angles/item/motion counts. Complete actual native object/range proof and normal production provider checks separately establish compiler storage."
+    },
+    {
+      "id": "TRAMP2-DATA-02",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "config/tu_manifest.d/ov006/dScMgTrampoline2_c.json:defined_symbol_renames",
+      "summary": "Compiler-local destructor node mapping follows the exact unchanged initializer relocation.",
+      "reason": "Named local wave type changes @1111 to @1110. The unique12-byte local NOBITS nodes are paired by offset60/R_ARM_ABS32/addend0 in the identical64-byte initializer; canonical@1086 and all other initialized targets/storage remain unchanged. No generic temporary-name masking."
+    },
+    {
+      "id": "TRAMP2-DATA-03",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "src/minigames/d_s_mg_trampoline2.cpp:1386",
+      "summary": "Reconstructed data identifiers and consumed array lengths do not recover original declaration spelling or grouping.",
+      "reason": "Arrays use demonstrated2/3/5 counts and11 random positions. Fifteen2-byte gaps follow the pinned linkers ALIGNALL(4) policy without invented padding objects/attributes. Exact bytes do not prove that the historical source used these same bounds or separate declarations, nor the complete historical TU boundary.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4058",
+      "owner": "codex-trampoline2-wave-tables1017"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "build/trampoline-native-proof.json",
+      "sha256": "ccb059db8f100a1b4e2540462e235551112ae722a962613b447c9aa92eb388b9"
+    },
+    {
+      "path": "build/trampoline-final-ownership.json",
+      "sha256": "ea95fb432ca1965caf55dd94278aefc6180964e0b9053bdb2b1d079a6ae56208"
+    },
+    {
+      "path": "build/trampoline-production.json",
+      "sha256": "ae9a60ec969d8ef14afa97972bcca3698de63b3b27d7fc30ad5fb41c87caec76"
+    },
+    {
+      "path": "build/trampoline-data-provenance.json",
+      "sha256": "97a5531afe711a1799f082709791701baff7f1de63581c339d9cad1320be0b3b"
+    },
+    {
+      "path": "build/trampoline-focused.json",
+      "sha256": "933edcf7a73421c5ba31850bb57546f8f7eab73d57abec03d6bfb50d1d777829"
+    },
+    {
+      "path": "build/trampoline-rename-audit.json",
+      "sha256": "b788d035d6daf738194b8693a9ddaf39ed49b3e27c870ef0b50c5c66fd5a5616"
+    },
+    {
+      "path": "build/trampoline-serialization-restoration.json",
+      "sha256": "048c92f0d1601c7a8dbcdff6d4c0bdc9f6f50508ece0c0ad38e1ccf4739e16a0"
+    },
+    {
+      "path": "build/trampoline-final-control.log",
+      "sha256": "c7a1406090c6e28436d2f0779e74d7c6bbdc87d3fd9b2ac9ee644e98153173f3"
+    },
+    {
+      "path": "build/trampoline-candidate-link.log",
+      "sha256": "cd42672e1be21b2282b55a57a1a614fe46f9106d7d680f475502c56490923ce4"
+    },
+    {
+      "path": "build/trampoline-standalone.log",
+      "sha256": "2a49aeb1efdff838e932f1377ad42caa7bb540335d0bac19ed1b77938f404f27"
+    },
+    {
+      "path": "build/trampoline-declarations.log",
+      "sha256": "4b4622e365b7512995f124ad1ece02a230a35a97962de2466d2d8d6364699150"
+    },
+    {
+      "path": "build/trampoline-style.log",
+      "sha256": "ef17e7345702c3f6ccb9325488eb91dd0a8b1e3358dc468bdc0d23aeacb56d4f"
+    },
+    {
+      "path": "build/trampoline-port.log",
+      "sha256": "f9899ea366a208907cb7c9aea9da63f28b71795bc0d711739d44b5aef9439ce6"
+    },
+    {
+      "path": "build/trampoline-renames.log",
+      "sha256": "d58828689589f3eb1dad9b5daa189f1559518df47c3c41e9350173afeaa4baa6"
+    },
+    {
+      "path": "build/trampoline-conflicts.log",
+      "sha256": "9dc41afd798cb2e6ff0b13ea4ed478cb51cd5622656cd8f7aceae4ced9eaf1ce"
+    },
+    {
+      "path": "build/verify-trampoline-native.py",
+      "sha256": "c7343955b0d086ad48ff1d8c33d6473e4a6d3715de9ebf6466bae240cdae8af3"
+    },
+    {
+      "path": "build/run-trampoline-provenance.py",
+      "sha256": "423e2720a94c3e2674675d05080d4788e81ed633a01b443f5e97c3b44c1db41b"
+    },
+    {
+      "path": "build/prove-trampoline-final-ownership.py",
+      "sha256": "00dae98538155210699e201cb53ff38d8ab9c93caf06f006d2ad0b57477edf02"
+    }
+  ],
+  "external_provenance_tooling": {
+    "commit": "b045eaba5fdc50e097a78be7f7ac55e0da308816",
+    "path": "C:/tmp/sm64ds-pr4015-resume1017",
+    "modules": [
+      "data_provenance.py",
+      "data_provenance_build.py",
+      "data_evidence.py"
+    ],
+    "scope": "Missing provenance modules only; candidate own production/tubuild/alignment tools used first and actual paths/hashes bound in provider proof"
+  },
+  "current_main_integration_1018": {
+    "base": "583274885377aa0645f0eba4cc37118c2202da7f",
+    "measured_runtime_commit": "ad4dd5ded2c751c871fe815eafeb874f203aed05",
+    "source_unchanged": true,
+    "owned_range": [
+      "0x0212f0f0",
+      "0x0212f3ac"
+    ],
+    "input_section": ".rodata",
+    "output_section": ".rodata.after_sound",
+    "relocation_source_label_updates": 24,
+    "fresh_owned_linkcheck_section_labels": 3,
+    "full_ROM_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "production_provider_sha256": "7bb99c743510298162752762304b993f25fe089626752693704fe7727b76dce3",
+    "production_requests": 44,
+    "production_bindings_rehashed": 7176,
+    "preserved_ROM_gaps": [
+      {
+        "start": "0x212efc4",
+        "end": "0x212f0f0",
+        "size": 300,
+        "sha256": "66edfcbf07f802634b004b05a42b1683ac12791104495b3d582192bccc4c96e1",
+        "providers": [
+          "_dsd_gap@ov006_29.o"
+        ]
+      },
+      {
+        "start": "0x212f3ac",
+        "end": "0x212f4c4",
+        "size": 280,
+        "sha256": "6ba070f954264e6a385241a7d00cc04a2dfa6bd1a33b7fb3a268a97b669ec9fa",
+        "providers": [
+          "_dsd_gap@ov006_30.o"
+        ]
+      }
+    ],
+    "strict_functions_verified": 42,
+    "existing_initializer_blind": "BLIND-3; full64-byte initializer proved separately",
+    "baseline_symbol_errors": 9,
+    "new_symbol_errors": 0,
+    "inherited_findings_retained": 60,
+    "integration_finding": {
+      "id": "trampoline-current-sound-route-001",
+      "kind": "correctness",
+      "disposition": "fixed",
+      "location": "config/tu_manifest.d/ov006/dScMgTrampoline2_c.json; config/arm9/overlays/ov006/delinks.txt",
+      "summary": "Route complete700-byte native table range through current .rodata.after_sound, with matching24 relocation source labels and fresh owned linkcheck record.",
+      "reason": "Sound split the former global rodata container. The original .rodata claim no longer fits. The first route trial correctly failed24 WRONG-SECTION checks until all24 relocation SOURCE section labels followed the routed claim, preserving every address/type/kind/target/addend/module set. Normal admission then correctly rejected the historical linkcheck range label; regenerating the owned record from fresh scratch proof changes only its3 section labels. Guards and source remain unchanged. Fresh control/candidate/normal production reproduce all106modules and fullROMd1506, all44 requested providers pass, both300B/280B surrounding ROM gaps remain gap-owned. All9 baseline symbol errors remain with0new; initializer BLIND-3 remains separately covered by64B whole-storage proof.",
+      "evidence": [
+        "build/failed-route-trial.json",
+        "build/failed-route-scratch.log",
+        "build/failed-historical-admission.log",
+        "build/composition-proof.json",
+        "build/tu/ov006-dScMgTrampoline2_c/link/linkcheck.json",
+        "build/production-proof.json"
+      ]
+    },
+    "limits": [
+      "No unlanded Memory content. Prospective Memory coexistence is separate and conditional on actual landing.",
+      "Documentation-only final descendant requires independent review and terminal new-head private validation."
+    ]
+  }
+}

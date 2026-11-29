@@ -1,0 +1,203 @@
+//cpp
+/* daObjCtMecha03_c -- TTC swinging pendulum (CT_MECHA03, ov065).
+ * It swings under mSwingAccel; in clock mode 2 (data_0209f2c0) each stop
+ * rolls a new push strength and an occasional pause. Shadow follows the
+ * bob (UpdateShadow); UpdateModelMatrix builds the model matrix.
+ *
+ * The destructor pair comes off the inline header destructor (D1 then D0,
+ * no D2). Source order is reverse ROM order (2004/b56 emits .text back to
+ * front); the factory stays first and the inline destructor stays in the
+ * header. `return new` emits a homeless _ZN10dBgActor_cD2Ev (compiler-only
+ * deadstrip).
+ *
+ * What stays, and why:
+ * - dBgW_KcMbg::SetFile, dActor_c::DropShadowScaleXYZ and
+ *   dBgActor_c::IsClsnInRange are header member calls whose headers take
+ *   the scalar fx32, a plain s32.
+ * - Assigning mMeshCollider.beforeClsnCallback does not compile: the static
+ *   takes references and the field takes pointers. Casting
+ *   &dBgW::UpdatePosWithTransform onto the field type sizes InitResources
+ *   0x104->0xfc. dBgW::SetBeforeClsnCallback is the store that matches. dBgW::SetClipRadius and
+ *   dBgW::SetClipOffsetY store the mesh range the same way.
+ * - UpdateShadow keeps the dead stores. Dropping armOffset.y = 0, the
+ *   first pos.y = bobY, or writing armOffset once, sizes it 0x12c->0x128.
+ *   Dropping the bobPos zeros sizes it 0x12c->0x120.
+ * - UpdateModelMatrix returns the local z. Returning t.z after the shift
+ *   store sizes it 0x48->0x4c.
+ * - Behavior's angle store is the compound mSwingAngle += mSwingSpeed;
+ *   mSwingAngle = mSwingAngle + mSwingSpeed sizes Behavior 0x190->0x184.
+ *   if (vx * vy > 0) stays 0x190 and differs by 4 words. if (mSoundTimer != 0)
+ *   stays 0x190 and differs by 1 word.
+ * - The data_ov065_* handles, g_profile_CT_MECHA03, and data_ov035_02112198
+ *   are not this TU's data.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjCtMecha03_c_AssetId {
+    ASSET_CT_MECHA_OBJ03_BMD = 0x05bc,
+    ASSET_CT_MECHA_OBJ03_KCL = 0x05bd
+};
+
+#include "common.h"
+#include "daObjCtMecha03_c.h"
+#include "dBgCh_Gnd.h"
+#include "SharedFilePtr.h"
+#include "dBgW.h"
+#include "Sound.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+#include "LevelRng.h"
+
+struct CLPS_Block;
+
+extern u8 data_0209f2c0;
+extern const s16 sTTCPendulumInitialAccels[4] = {
+    13,
+    22,
+    13,
+    0,
+};
+extern ModelFile data_ov065_0211d88c;
+extern ClsnFile data_ov065_0211d894;
+extern CLPS_Block data_ov035_02112198;
+
+daObjCtMecha03_c *daObjCtMecha03_c_classInit() {
+    return new daObjCtMecha03_c();
+}
+
+int daObjCtMecha03_c::InitResources() {
+    void *bmd;
+    void *kcl;
+
+    bmd = dExtSimpleModel_c::LoadFile(data_ov065_0211d88c);
+    mModel.SetFile((BMD_File *)bmd, 1, -1);
+    mShadowModel.InitCuboid();
+
+    mSwingDir = 1;
+    mSwingAccel = sTTCPendulumInitialAccels[data_0209f2c0];
+    mSwingAngle = 0x1964;
+    mAngle.z = mSwingAngle;
+
+    UpdateModelMatrix();
+    UpdateClsnPosAndRot();
+
+    kcl = dBgW_Kc::LoadFile(data_ov065_0211d894);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112198);
+
+    mMeshCollider.SetClipRadius(0x300000);
+    mMeshCollider.SetClipOffsetY(-0x200000);
+
+    if (data_0209f2c0 != 3) {
+        mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+    }
+    return 1;
+}
+
+int daObjCtMecha03_c::Behavior() {
+    if (data_0209f2c0 != 3) {
+        if (mSoundTimer != 0) {
+            if (DecIfAbove0_Short(&mSoundTimer) == 0) {
+                Sound::PlayBank3(0x38, mCamSpacePos);
+            }
+        }
+        if (DecIfAbove0_Short(&mPauseTimer) == 0) {
+            {
+                short vx = mSwingDir;
+                short vy = mSwingAngle;
+                if (vy * vx > 0) {
+                    vx = -vx;
+                    mSwingDir = vx;
+                }
+                mSwingSpeed += mSwingAccel * mSwingDir;
+            }
+            if (data_0209f2c0 == 2 && mSwingSpeed == 0) {
+                u32 roll = RandomIntInternal(&data_0209e650.value);
+                if (roll % 3 != 0)
+                    mSwingAccel = 0xd;
+                else
+                    mSwingAccel = 0x2a;
+                if ((roll & 1) == 0) {
+                    mPauseTimer = (roll >> 0x1b) + 3;
+                }
+            }
+            if (mSwingSpeed == 0) {
+                mSoundTimer = mPauseTimer + 15;
+            }
+            mSwingAngle += mSwingSpeed;
+        }
+        mAngle.z = mSwingAngle;
+    }
+
+    UpdateModelMatrix();
+    UpdateShadow();
+    if (IsClsnInRange(0x300000, -0x200000) != 0)
+        UpdateClsnPosAndRot();
+    return 1;
+}
+
+int daObjCtMecha03_c::Render() {
+    mModel.Render(0);
+    return 1;
+}
+
+int daObjCtMecha03_c::CleanupResources() {
+    if (mMeshCollider.IsEnabled())
+        mMeshCollider.Disable();
+    data_ov065_0211d88c.Release();
+    data_ov065_0211d894.Release();
+    return 1;
+}
+
+/* Writes mModel.mat4x3 from the actor's Y/Z angles and copies the
+   actor position into its translation row. */
+int daObjCtMecha03_c::UpdateModelMatrix() {
+    Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, 0, mAngle.y, mAngle.z);
+    mModel.mat4x3.t.x = mPos.x >> 3;
+    mModel.mat4x3.t.y = mPos.y >> 3;
+    int z = mPos.z >> 3;
+    mModel.mat4x3.t.z = z;
+    return z;
+}
+
+/* Drops the pendulum's shadow: swings a fixed offset through the actor's
+   orientation, raycasts the ground under the result, then hands the shadow
+   matrix to dActor_c::DropShadowScaleXYZ. */
+void daObjCtMecha03_c::UpdateShadow() {
+    Vector3 armOffset;
+    Vector3 bobPos;
+    Vector3 pos;
+    armOffset.y = 0;
+    armOffset.y = -0x320000;
+    bobPos.x = 0;
+    bobPos.y = 0;
+    bobPos.z = 0;
+    armOffset.x = 0;
+    armOffset.z = 0;
+    Matrix4x3_FromRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
+    MTX_MultVec43(&armOffset, &gScratchMtx, &bobPos);
+    VEC_Add(&bobPos, &mPos, &bobPos);
+    {
+        int bobY = bobPos.y;
+        pos.x = bobPos.x;
+        pos.z = bobPos.z;
+        pos.y = bobY;
+        pos.y = bobY - 0xc8000;
+    }
+    dBgCh_Gnd rc;
+    rc.SetObjAndPos(pos, 0);
+    mGroundY = pos.y;
+    if (rc.DetectClsn())
+        mGroundY = rc.clsnY;
+    Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
+    mShadowMat.t.x = bobPos.x >> 3;
+    mShadowMat.t.y = mGroundY >> 3;
+    mShadowMat.t.z = bobPos.z >> 3;
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x12c000, 0x12c000, 0x78000, 0xf);
+}
+/* No separate body lives here. The inline virtual destructor in the directly
+ * included class header makes mwccarm emit retail's D1 then D0 order without
+ * the otherwise homeless D2 variant. */
+
+/* Resource handles constructed by this TU's static initializer. */
+ModelFile data_ov065_0211d88c(ASSET_CT_MECHA_OBJ03_BMD);
+ClsnFile data_ov065_0211d894(ASSET_CT_MECHA_OBJ03_KCL);

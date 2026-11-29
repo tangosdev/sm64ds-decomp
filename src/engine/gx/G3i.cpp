@@ -1,196 +1,200 @@
 //cpp
-/* engine/gx/G3i.cpp — G3i TU (arm9 0x02055998..0x02055dec)
+/* engine/gx/G3i.cpp -- the Nitro SDK's gx_g3_util.c (arm9 0x02055998..0x02055dec)
  *
- * G3i is the geometry engine's matrix-command writer set: LookAt_ builds a
- * camera basis (right/up2/forward) and streams it to the position-matrix port,
- * PerspectiveW_ drives the division unit at 0x4000290 to build a perspective
- * projection and streams it to the projection port. Both are static (no this)
- * and both optionally mirror the matrix into a caller's Matrix4x3. The file is
- * written ROM-descending because mwccarm emits .text in reverse source order
- * under default deferred codegen. func_02055998 is the lowest address, so it
- * is last in this file.
+ * The geometry engine's matrix builders, under the SDK's names with C
+ * linkage (include/nitro/gx/g3_util.h; ntrtwl/NitroSDK
+ * libraries/gx/src/g3_util.c): G3i_LookAt_ builds a camera basis and loads
+ * it as the position/vector matrix, G3i_PerspectiveW_ runs the divider to
+ * build a perspective projection and loads it as the projection matrix.
+ * Both optionally store the matrix to the caller's as well.
  *
- * PerspectiveW_ keeps its literal-mangled `extern "C"` name and C body: the
- * six `Fix12<int>` by-value parameters in its mangled name are the by-value-
- * class ABI wall (the include/OAM.h note), and its ROM bytes are the C front
- * end's output, so it parses under `#pragma cplusplus off`.
+ * G3_LoadTexMtxEnv, the TU's first function, selects the texture matrix mode
+ * and loads a 4x4 matrix, the first twelve words shifted left by 4.
+ *
+ * PerspectiveW_ and LookAt_ stream their matrix through a port pointer
+ * bound inside the draw branch: the ROM holds that address in a register
+ * across the divider and VEC calls, and writing reg_G3_MTX_LOAD_* at each
+ * store instead reloads it and grows both functions.
  */
-#include "G3i.h"
+#include "nitro/gx/g3_util.h"
 #include "math/Matrix.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/gx/g3imm_cmd.h"
+#include "math/CalcLib.h"
 
-extern "C" {
-void NormalizeVec3(Vector3 *v, Vector3 *out);
-void CrossVec3(const Vector3 *a, const Vector3 *b, Vector3 *out);
-Fix12i DotVec3(const Vector3 *a, const Vector3 *b);
-int _ZN4cstd4fdivEii(int, int);
-int _ZN4cstd11fdiv_resultEv(void);
-s64 _ZN4cstd11ldiv_resultEv(void);
-void _ZN3G3i13PerspectiveW_E5Fix12IiES1_S1_S1_S1_S1_bP9Matrix4x3(
-    int sinF, int cosF, int aspect, int n, int f, int scaleW, int flag,
-    int *mtx);
+#define reg_CP_DIV_NUMER    (*(volatile u64 *)0x04000290)
+#define reg_CP_DIV_DENOM    (*(volatile u64 *)0x04000298)
+#define reg_G3_MTX_MODE     (*(volatile u32 *)0x04000440)
+#define reg_G3_MTX_LOAD_4x4 (*(volatile s32 *)0x04000458)
+#define reg_G3_MTX_LOAD_4x3 (*(volatile s32 *)0x0400045c)
+
+/* The SDK's fx_cp.h inlines: start a 64/32 division without waiting. */
+static inline void FX_DivAsyncImm(fx32 numer, fx32 denom) {
+    reg_CP_DIV_NUMER = (u64)(u32)numer << 32;
+    reg_CP_DIV_DENOM = (u32)denom;
 }
 
-// @symbol _ZN3G3i13PerspectiveW_E5Fix12IiES1_S1_S1_S1_S1_bP9Matrix4x3
-#pragma cplusplus off
-void _ZN3G3i13PerspectiveW_E5Fix12IiES1_S1_S1_S1_S1_bP9Matrix4x3(
-    int sinF, int cosF, int aspect, int n, int f, int scaleW, int flag,
-    int *mtx)
-{
-    int tmp;
-    volatile int *port;
-    int xx;
-    s64 q;
-    int zz;
-    int v;
-    int wz;
+static inline void FX_InvAsyncImm(fx32 denom) {
+    reg_CP_DIV_NUMER = (u64)FX32_ONE << 32;
+    reg_CP_DIV_DENOM = (u32)denom;
+}
 
-    tmp = _ZN4cstd4fdivEii(cosF, sinF);
-    if (scaleW != 0x1000)
-        tmp = tmp * scaleW / 0x1000;
+/* The Nitro SDK's G3i_PerspectiveW_: the draw flag is a BOOL. Spelled bool,
+   the body tests it differently from the ROM; int reproduces it. The matrix
+   is the SDK's MtxFx44, sixteen words. */
+void G3i_PerspectiveW_(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW,
+                       int draw, Matrix4x3 *mtxp) {
+    MtxFx44 *mtx = (MtxFx44 *)mtxp;
+    fx32 fovyCot;
+    volatile s32 *port;
+    fx32 xScale;
+    fx64c invNearMinusFar;
+    fx32 zScale;
+    fx32 nearFar2;
+    fx32 wScale;
 
-    *(volatile u64 *)0x4000290 = (u64)(unsigned)tmp << 32;
-    *(volatile u64 *)0x4000298 = (unsigned)aspect;
-    if (flag) {
-        *(volatile int *)0x4000440 = 0;
-        port = (volatile int *)0x4000458;
+    fovyCot = FX_Div(fovyCos, fovySin);
+    if (scaleW != FX32_ONE)
+        fovyCot = fovyCot * scaleW / FX32_ONE;
+
+    FX_DivAsyncImm(fovyCot, aspect);
+    if (draw) {
+        reg_G3_MTX_MODE = GX_MTXMODE_PROJECTION;
+        port = &reg_G3_MTX_LOAD_4x4;
     }
     if (mtx) {
-        mtx[1] = 0;
-        mtx[2] = 0;
-        mtx[3] = 0;
-        mtx[4] = 0;
-        mtx[6] = 0;
-        mtx[7] = 0;
-        mtx[8] = 0;
-        mtx[9] = 0;
-        mtx[11] = -scaleW;
-        mtx[12] = 0;
-        mtx[13] = 0;
-        mtx[15] = 0;
+        mtx->m[0][1] = 0;
+        mtx->m[0][2] = 0;
+        mtx->m[0][3] = 0;
+        mtx->m[1][0] = 0;
+        mtx->m[1][2] = 0;
+        mtx->m[1][3] = 0;
+        mtx->m[2][0] = 0;
+        mtx->m[2][1] = 0;
+        mtx->m[2][3] = -scaleW;
+        mtx->m[3][0] = 0;
+        mtx->m[3][1] = 0;
+        mtx->m[3][3] = 0;
     }
-    xx = _ZN4cstd11fdiv_resultEv();
-    *(volatile u64 *)0x4000290 = (u64)0x1000 << 32;
-    *(volatile u64 *)0x4000298 = (unsigned)(n - f);
-    if (flag) {
-        *port = xx;
+    xScale = FX_GetDivResult();
+    FX_InvAsyncImm(n - f);
+    if (draw) {
+        *port = xScale;
         *port = 0;
         *port = 0;
         *port = 0;
         *port = 0;
-        *port = tmp;
+        *port = fovyCot;
         *port = 0;
         *port = 0;
         *port = 0;
         *port = 0;
     }
     if (mtx) {
-        mtx[0] = xx;
-        mtx[5] = tmp;
+        mtx->m[0][0] = xScale;
+        mtx->m[1][1] = fovyCot;
     }
-    q = _ZN4cstd11ldiv_resultEv();
-    if (scaleW != 0x1000)
-        q = q * scaleW / 0x1000;
-    zz = (int)(((f + n) * q + 0x80000000LL) >> 32);
-    v = (int)(((s64)(n << 1) * f + 0x800) >> 12);
-    wz = (int)((q * v + 0x80000000LL) >> 32);
-    if (flag) {
-        *port = zz;
+    invNearMinusFar = FX_GetDivResultFx64c();
+    if (scaleW != FX32_ONE)
+        invNearMinusFar = invNearMinusFar * scaleW / FX32_ONE;
+    zScale = (((f + n) * invNearMinusFar + 0x80000000LL) >> 32);
+    nearFar2 = FX_MUL(n << 1, f);
+    wScale = ((invNearMinusFar * nearFar2 + 0x80000000LL) >> 32);
+    if (draw) {
+        *port = zScale;
         *port = -scaleW;
         *port = 0;
         *port = 0;
-        *port = wz;
+        *port = wScale;
         *port = 0;
     }
     if (mtx) {
-        mtx[10] = zz;
-        mtx[14] = wz;
+        mtx->m[2][2] = zScale;
+        mtx->m[3][2] = wScale;
     }
 }
-#pragma cplusplus on
 
-// @symbol _ZN3G3i7LookAt_EPK7Vector3S2_S2_bP9Matrix4x3
-void G3i::LookAt_(const Vector3 *at, const Vector3 *up, const Vector3 *eye,
-                  bool draw, Matrix4x3 *mat)
-{
-    Vector3 forward;
-    Vector3 right;
-    Vector3 up2;
-    Fix12i tx;
-    Fix12i ty;
-    Fix12i tz;
-    volatile int *mtx;
+void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *target, int draw,
+                 MtxFx43 *mtx) {
+    VecFx32 vLook;
+    VecFx32 vRight;
+    VecFx32 vUp;
+    fx32 tx;
+    fx32 ty;
+    fx32 tz;
+    volatile s32 *port;
 
-    forward.x = at->x - eye->x;
-    forward.y = at->y - eye->y;
-    forward.z = at->z - eye->z;
-    NormalizeVec3(&forward, &forward);
+    /* The view's z axis, from the target back toward the camera (the
+     * camera looks down -z). */
+    vLook.x = camPos->x - target->x;
+    vLook.y = camPos->y - target->y;
+    vLook.z = camPos->z - target->z;
+    VEC_Normalize(&vLook, &vLook);
 
-    CrossVec3(up, &forward, &right);
-    NormalizeVec3(&right, &right);
+    VEC_CrossProduct(camUp, &vLook, &vRight);
+    VEC_Normalize(&vRight, &vRight);
 
-    CrossVec3(&forward, &right, &up2);
-
-    if (draw) {
-        *(volatile int *)0x4000440 = 2;
-        mtx = (volatile int *)0x400045c;
-        *mtx = right.x;
-        *mtx = up2.x;
-        *mtx = forward.x;
-        *mtx = right.y;
-        *mtx = up2.y;
-        *mtx = forward.y;
-        *mtx = right.z;
-        *mtx = up2.z;
-        *mtx = forward.z;
-    }
-
-    tx = -DotVec3(at, &right);
-    ty = -DotVec3(at, &up2);
-    tz = -DotVec3(at, &forward);
+    VEC_CrossProduct(&vLook, &vRight, &vUp);
 
     if (draw) {
-        *mtx = tx;
-        *mtx = ty;
-        *mtx = tz;
+        reg_G3_MTX_MODE = GX_MTXMODE_POSITION_VECTOR;
+        port = &reg_G3_MTX_LOAD_4x3;
+        *port = vRight.x;
+        *port = vUp.x;
+        *port = vLook.x;
+        *port = vRight.y;
+        *port = vUp.y;
+        *port = vLook.y;
+        *port = vRight.z;
+        *port = vUp.z;
+        *port = vLook.z;
     }
 
-    if (mat == 0) {
+    tx = -VEC_DotProduct(camPos, &vRight);
+    ty = -VEC_DotProduct(camPos, &vUp);
+    tz = -VEC_DotProduct(camPos, &vLook);
+
+    if (draw) {
+        *port = tx;
+        *port = ty;
+        *port = tz;
+    }
+
+    if (mtx == 0) {
         return;
     }
 
-    mat->r.m[0] = right.x;
-    mat->r.m[1] = up2.x;
-    mat->r.m[2] = forward.x;
-    mat->r.m[3] = right.y;
-    mat->r.m[4] = up2.y;
-    mat->r.m[5] = forward.y;
-    mat->r.m[6] = right.z;
-    mat->r.m[7] = up2.z;
-    mat->r.m[8] = forward.z;
-    mat->t.x = tx;
-    mat->t.y = ty;
-    mat->t.z = tz;
+    mtx->m[0][0] = vRight.x;
+    mtx->m[0][1] = vUp.x;
+    mtx->m[0][2] = vLook.x;
+    mtx->m[1][0] = vRight.y;
+    mtx->m[1][1] = vUp.y;
+    mtx->m[1][2] = vLook.y;
+    mtx->m[2][0] = vRight.z;
+    mtx->m[2][1] = vUp.z;
+    mtx->m[2][2] = vLook.z;
+    mtx->m[3][0] = tx;
+    mtx->m[3][1] = ty;
+    mtx->m[3][2] = tz;
 }
 
-extern "C" {
-void func_02055998(int *m)
-{
-    *(volatile int *)0x4000440 = 3;
-    *(volatile int *)0x4000458 = m[0] << 4;
-    *(volatile int *)0x4000458 = m[1] << 4;
-    *(volatile int *)0x4000458 = m[2] << 4;
-    *(volatile int *)0x4000458 = m[3] << 4;
-    *(volatile int *)0x4000458 = m[4] << 4;
-    *(volatile int *)0x4000458 = m[5] << 4;
-    *(volatile int *)0x4000458 = m[6] << 4;
-    *(volatile int *)0x4000458 = m[7] << 4;
-    *(volatile int *)0x4000458 = m[8] << 4;
-    *(volatile int *)0x4000458 = m[9] << 4;
-    *(volatile int *)0x4000458 = m[10] << 4;
-    *(volatile int *)0x4000458 = m[11] << 4;
-    *(volatile int *)0x4000458 = m[12];
-    *(volatile int *)0x4000458 = m[13];
-    *(volatile int *)0x4000458 = m[14];
-    *(volatile int *)0x4000458 = m[15];
-}
+extern "C" void G3_LoadTexMtxEnv(int *m) {
+    reg_G3_MTX_MODE = GX_MTXMODE_TEXTURE;
+    reg_G3_MTX_LOAD_4x4 = m[0] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[1] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[2] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[3] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[4] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[5] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[6] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[7] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[8] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[9] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[10] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[11] << 4;
+    reg_G3_MTX_LOAD_4x4 = m[12];
+    reg_G3_MTX_LOAD_4x4 = m[13];
+    reg_G3_MTX_LOAD_4x4 = m[14];
+    reg_G3_MTX_LOAD_4x4 = m[15];
 }

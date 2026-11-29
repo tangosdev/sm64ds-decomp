@@ -39,11 +39,13 @@ import argparse
 import collections
 import concurrent.futures
 import glob
+import functools
 import json
 import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
@@ -170,6 +172,57 @@ def _resolve(name, idx, ledger):
     return slots
 
 
+@functools.lru_cache(maxsize=1)
+def _production_context():
+    """Snapshot normal-build admission once, before parallel file checks.
+
+    A rejected manifest must not silently select the isolated legacy path. Keep
+    the exception as a file ERROR, including when check_file is called directly.
+    """
+    import rombuild as RB
+    try:
+        enrolled = RB.enrolled()
+        intact = RB.intact_tu_policies(enrolled=enrolled)
+        compiler_only = RB.compiler_only_policies(enrolled=enrolled)
+        if intact:
+            # The private worker checks relocations before building the head ROM.
+            # Vtable split preparation needs the same current stock control as
+            # rombuild; a previous job's baseline is not evidence for this tree.
+            import tu_production as TP
+            TP.prepare_intact_link_verification(intact)
+        return {"intact": intact, "compiler_only": compiler_only,
+                "symbols": RB.enrolled_symbols(),
+                "versions": RB.versions(), "init_sources": RB.init_section_sources()}
+    except Exception as exc:
+        return {"error": f"production TU admission refused: {exc}"}
+
+
+def _production_object(path, context):
+    """Compile the enrolled production source and apply its complete TU policy.
+
+    compile_one uses the production pin/flags. Intact objects undergo the complete
+    prepare_intact_object audit; text-only canonical duplicate policies prove the
+    emitted duplicate's bytes and references before renaming its surviving imports.
+    Neither path falls back to winning_object after a failed policy or compile.
+    """
+    import rombuild as RB
+    with tempfile.TemporaryDirectory(prefix="pr-linkcheck-") as scratch:
+        _, error, _ = RB.compile_one(
+            path, vers=context["versions"], init_srcs=context["init_sources"],
+            syms=context["symbols"], build_root=scratch,
+            intact_tus=context["intact"], compiler_only=context.get("compiler_only"))
+        if error:
+            raise RuntimeError(error)
+        return (pathlib.Path(scratch) / pathlib.Path(path).with_suffix(".o")).read_bytes()
+
+
+def _file_error(path, owned, reason):
+    return {"file": path, "symbol": " + ".join(owned), "symbols": owned,
+            "results": [{"sym": " + ".join(owned), "verdict": "ERROR",
+                         "reason": reason, "diffs": [], "blind": 0,
+                         "passenger": False}], "note": ""}
+
+
 def check_file(path, idx, ledger):
     """Link-check every symbol the file compiles to -- the ones it OWNS AND its
     compiler-emitted passengers (this-adjusting thunks, weak dtor/ctor copies, local
@@ -184,13 +237,22 @@ def check_file(path, idx, ledger):
 
     WHICH SYMBOLS THE FILE OWNS is `srcpath.symbols_for`, not `Path.stem`. For a legacy
     one-function source those are the same string. For a merged translation unit
-    they are not: `src/actors/ActorBase_SceneNode.cpp` holds two functions and is named
+    they are not: `src/runtime/actor/ActorBase_SceneNode.cpp` holds two functions and is named
     after neither, so the stem resolved to nothing and the whole file was reported
     `unresolved` with `0` slots checked -- a file the PR comment listed as examined and
     that nothing had looked at. It could not fall through to the passenger loop either,
     since that loop only runs once the lead symbol has produced an object."""
     owned = SP.symbols_for(path)
+    context = _production_context()
+    if "error" in context:
+        return _file_error(path, owned, context["error"])
+    source = path.replace("\\", "/")
+    intact = context["intact"].get(source)
+    canonical = (context.get("compiler_only", {}).get(source) or {}).get("canonical")
+    production = intact is not None or bool(canonical)
     named = [(sym, _resolve(sym, idx, ledger)) for sym in owned]
+    if production and (not owned or any(not slots for _, slots in named)):
+        return _file_error(path, owned, "production TU has unresolved owned functions")
     named = [(sym, slots) for sym, slots in named if slots]
     if not named:
         return {"file": path, "symbol": owned[0], "symbols": owned,
@@ -199,17 +261,26 @@ def check_file(path, idx, ledger):
     import reloc_audit as RA
     import bytegate as BG
     results, checked_passengers = [], set()
+    prepared = None
+    if production:
+        try:
+            prepared = _production_object(path, context)
+            if not prepared:
+                raise RuntimeError("production compiler returned an empty object")
+        except Exception as exc:
+            return _file_error(path, owned, f"production TU preparation refused: {exc}")
     for sym, slots in named:
-        # ONE OBJECT PER OWNED SYMBOL, not one per file. `winning_object` runs the
+        # Policy-backed TUs share their production-prepared object across symbols.
+        # Legacy sources need ONE OBJECT PER OWNED SYMBOL. `winning_object` runs the
         # compiled object through objisolate the way rombuild does, and isolation prunes
         # it to the one function it was asked for -- so a TU's second function is simply
         # not in its sibling's object, and reusing it reports NO-SYM on a file that is
         # perfectly correct. (Measured on ActorBase_SceneNode: shared object ->
         # Reset VERIFIED, SceneNode() NO-SYM; per-symbol -> both VERIFIED.) For the
         # ordinary one-function sources this is exactly one call, as before.
-        obj = wsym = None
+        obj, wsym = prepared, (sym if prepared is not None else None)
         off = 0
-        for addr, size, mod in slots:
+        for addr, size, mod in ([] if prepared is not None else slots):
             # Mirror linkcheck.linkcheck's own resolution order exactly, since this loop
             # pre-supplies obj/sym into LC.linkcheck below instead of letting it call
             # winning_object itself: correct a zero-size EABI alias record to its sized
@@ -249,7 +320,9 @@ def check_file(path, idx, ledger):
         import probe_versions as PV
         try:
             emitted = set(PV.funcs_in(obj).keys())
-        except Exception:
+        except Exception as exc:
+            if production:
+                return _file_error(path, owned, f"production passenger inventory failed: {exc}")
             emitted = set()
         for psym in sorted(emitted - {s for s, _ in named} - {wsym} - checked_passengers):
             pslots = _resolve(psym, idx, ledger)
@@ -296,6 +369,7 @@ def warm_shared_indexes():
     each doing it and discarding all but one result."""
     import reloc_audit as RA
     import reverify_corpus as RV
+    _production_context()
     RA.warm_gate_index()
     LC._ranges()
     RV.mod_for("arm9")
@@ -349,6 +423,18 @@ def main():
                     help="files to link-check in parallel")
     args = ap.parse_args()
 
+    import cartridge_resources as CART
+    try:
+        CART.install()
+    except OSError as exc:
+        raise SystemExit(f"cartridge resources: {exc}") from exc
+
+    # This run checks one tree that nothing edits underneath it, so an identical compile
+    # can be reused -- and a many-function TU otherwise recompiles once per symbol. See
+    # match.memoize_compiles.
+    import match as M
+    M.memoize_compiles()
+
     import reloc_audit as RA
     _NAME_INDEX = RA.build_name_index()
     idx = build_symbol_index()
@@ -396,7 +482,7 @@ def main():
     # NO-SYM is the fourth, and it was missing. A file that does not compile, or compiles
     # without emitting its symbol, is graded NO-SYM — and NO-SYM was not in this set, so
     # the worst possible outcome scored as a pass. The func_ov002_020d6c60 shard (since
-    # folded into src/actors/Player.cpp) was unbuildable from #866 (`illegal function
+    # folded into src/game/player/d_a_ply_methods.cpp) was unbuildable from #866 (`illegal function
     # overloading`, its local declaration disagreeing with decl_common.h), carried no
     # NONMATCHING banner, and was edited by a merged PR while broken. A gate that cannot fail the file it could not even build is
     # not gating; a self-declared draft still gets the DRAFT pass below.

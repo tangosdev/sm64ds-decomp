@@ -17,20 +17,37 @@
 /* fwd */
 struct msg;
 struct Message {
-    u8  pad_000[0x196];
-    u8  unk_196;            /* 0x196 */
+    u8 pad_000[0x196];
+    u8 unk_196; /* 0x196 */
 #ifdef __cplusplus
     /* methods */
-    void Display(unsigned int msg);
 
     /* Static -- no `this`; see the header note. Parameter types are read off the
-       mangled name: `Et` is u16, `Eta` is (u16, s8). */
+       mangled name: `Et` is u16, `Eth` is (u16, u8). */
+    static void Display(u32 msg);
     static void PrepareTalk();
     static void EndTalk();
+    /* The parameter is unnamed on purpose. In mwccarm a named parameter in a
+       class-scope declaration takes a number from the counter that names the
+       compiler's @NNN temporaries, so naming it would renumber every TU
+       that includes this header, and the TU manifests pin those numbers. */
+    static void AddChar(u8);
+    static void AddCharVS(u8);
+    /* Text-code handlers (MSG_GEN_TEXT_FUNCS) and the line layout pass. */
+    static void AddChoice();
+    static void AddChoiceVS();
+    static void AddCharPair();
+    static void AddCharPairVS();
+    static void LayoutLine();
+    static void LayoutLineVS();
+    static int UpdateWindow();
+    static void Update();
     static void ResetAllGlobals();
     static void DisplaySaveMenuText(u16 msgID);
-    static void DisplayLevelClearText(u16 msgID, s8 course);
+    static void DisplayLevelClearText(u16 msgID, u8 course);
+    static void SetTextGlobals();
     static void SetTextGlobalsVS();
+    static void LoadText();
 
     /* The rest of the display entry points. `Et` is u16, `Eth` is (u16, u8),
        `Ej` is u32 -- all read off the mangled name.
@@ -43,20 +60,67 @@ struct Message {
        spellings tested byte-match at both sites, and the byte gate could not decide it.
        Settled on the definition instead, and moved to decl_common.h so there is one.
 
-       Note the two Message methods' OWN char signedness is not part of that: `Eth` and
-       `Eta` are ROM-mangled truth about these functions and stay exactly as they are. */
-    static void DisplayText(u16 msgID);
+       The two Message methods' OWN char parameter is a separate question. Both are
+       `Eth` (u8): DisplayLevelClearText used to be spelled `Eta` (s8), but its one
+       caller narrows the course with `and 0xff`, which only a u8 parameter emits. */
+    static void DisplayText(int msgID);
     static void DisplaySaving(u16 msgID);
     static void DisplayPauseText(u16 msgID, u8 course);
     static void DisplayVsExitText(u16 msgID);
     static void DisplayPauseTextVS(u16 msgID);
     static void DisplayDontSaveText(u16 msgID);
+    static void DisplayDontSaveTextVS(u16);
     static void DisplaySaveStatusText(u16 msgID);
-    static void DisplayOptionsMenuText(u16 msgID);
+    static void DisplayOptionsMenuText(s16 msgID);
+    static void DisplayOptionsMenuTextVS(s16);
     static void DisplayControllerModeText(u16 msgID);
     static void DisplayStarNameForStarSelect(u32 star);
     static void DisplayCourseNameForStarSelect(u32 course);
     static void LoadTextVS();
+
+    /* Address-named helpers. Static, like the rest of Message: the bodies
+       drive the message globals and do not read this. Parameters are unnamed
+       so this declaration does not renumber @NNN in includers. */
+    static void func_0201cd08(int);
+    static void func_0201cebc(short);
+    static void func_0201cfb8(int);
+    static void func_0201d418(int, int);
+    static void func_0201d850(u32);
+    static void func_0201e220(int);
+    static void func_0201eaac();
+    static void func_0201ef38();
+    static void func_0201ef50(int);
+    static void func_0201f108();
+    static void func_0201f138();
+    static void func_0201f32c(int);
+    static int func_0201fb4c();
+    static void func_0201fc88(s16);
+    static void func_0201aca4();
+    static void func_0201adfc();
+    static void func_0201b100(int);
+    static void func_0201b388(int);
+    static void func_0201b6f8(int);
+    static void func_02031028(int);
+    static void func_0203128c();
+    static void func_02031428();
+    static void func_020316d8(int, int, u32, void *);
+    static void func_020318a4(int);
+    static void func_020319fc(int);
+    static void func_02031cd4(void *);
+    static int func_020321fc();
+    static void func_020326ac();
+    static void func_02032f54();
+    static void func_02032f9c(int);
+    static void func_020331fc(int, int, int);
+    static void func_02033390(int);
+    static void func_02033464(int, int, int);
+    static void func_020337ec();
+    static void func_020338b0(int, int, short, int);
+    static void func_02033a80(int);
+    static void func_02033bb8(int);
+    static void func_02033e50(int, int);
+    static void func_02034504();
+    static void func_020345b0(int);
 #endif
 };
 

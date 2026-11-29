@@ -1,7 +1,8 @@
-extern int func_0205f9ac(int a, int b);
-extern unsigned char data_0208ee3c;
+#include "nitro/spi/pm.h"
+
+extern unsigned char gBacklightEnabled;
 void TurnBacklightOn(void) {
-    if (func_0205f9ac(2, 1) == 0) {
-        data_0208ee3c = 1;
+    if (PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_ON) == PM_SUCCESS) {
+        gBacklightEnabled = 1;
     }
 }

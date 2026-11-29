@@ -1,0 +1,1901 @@
+//cpp
+/* daKuriKing_c -- the goomba-king boss (KURIKING / KURIKING_VANISH). ROM RTTI
+ * is daKuriKing_c (_ZTI12daKuriKing_c at ov074:0x02122e30, _ZTS12daKuriKing_c
+ * at 0x02122e3c); the vtable it owns is at ov074:0x02122eb8. This tree used to
+ * spell the class Goomboss; the rename is recorded in the manifest's
+ * class-label note.
+ *
+ * Out-of-line destructor first and `#pragma defer_codegen off`: that pair
+ * emits D1 then D0 at the head of this TU, so source order is ROM order.
+ * The definition also emits an unused D2, licensed `deadstrip`. The
+ * Vector3 lifecycle helpers reuse the original ARM9 callbacks through
+ * duplicate policies. This TU supplies its own native RTTI and vtable;
+ * inherited metadata keeps its canonical owner. It spans ov074 .text 0x0211f000..
+ * 0x0212290c and ends with the two registry factories (KURIKING_VANISH,
+ * then KURIKING).
+ *
+ * Most members are named from their bodies and callers (tier B, see
+ * symbols/actor_renames.tsv); the empty state 8 enter member 0211fc34 and the state 4
+ * tick 0211ffcc keep func_ov074_* names, as do the free functions.
+ * All but six take the object as arg0 and touch only daKuriKing_c state, so
+ * they are declared as ordinary out-of-line members here; member form is
+ * byte-identical under 2004/b56.
+ *
+ * State machine (data_ov074_021230f8): ChangeState sets mState and
+ * runs the entry's first handler (enter); Behavior runs the second (tick)
+ * every frame for the main boss (not param1 0x1111) through
+ * UpdateState. The roles below are read off the
+ * tick bodies.
+ *   0  intro cutscene and first talk           tick 021201f0
+ *   1  wait for the talk to close, boss music  tick 0212018c
+ *   2  summon a wave of Goombas                enter 0211ffac, tick 0211fd74
+ *   3  walk the arena ring                     enter 0212016c, tick 02120080
+ *   4  player close behind: clip 5, then 3/2   tick 0211ffcc
+ *   5  knocked back by a hit (mSizeIndex--)    enter 0211fd48, tick 0211fc38
+ *   6  shrink one size step                    enter 0211fb84, tick 0211fa74
+ *   7  defeat: talk, vanish wave and shrink,   enter 0211fa08, tick 0211f5b8
+ *      burst, then spawns actor 0x11a (key)
+ *   8  hit by a Mega player, slides to a stop  tick 0211fbd0
+ * States 0, 1 and 4 enter through empty free stubs; state 8's enter is the
+ * empty member 0211fc34.
+ *
+ * The compiler-numbered statics (the PMF descriptors and the static
+ * initializer's registration nodes) are pinned by name in the TU manifest.
+ * mwcc's counter for them advances on every named variable and named
+ * parameter before them (prototypes included) and on some compiler
+ * temporaries, so an edit here must keep that count unchanged or re-pin the
+ * manifest's defined_symbol_renames.
+ *
+ * deslop leftovers:
+ * - func_ov074_0212087c and func_ov074_02121270 take the object as arg1 (out
+ *   param in arg0), and func_ov074_0212007c/021201ec/021203e0 are (void)
+ *   stubs whose data records don't carry `this`. Those five stay free.
+ * - State dispatch stays a pointer-to-member on a non-virtual stand-in:
+ *   daKuriKing_c has virtuals, so its own member pointers are wider than the
+ *   8-byte records the sinit copies in.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daKuriKing_c_AssetId {
+    ASSET_KURIKING_ANGER_BCA = 0x038f,
+    ASSET_KURIKING_ANGER_BTP = 0x0390,
+    ASSET_KURIKING_DAMAGE_B_BCA = 0x0391,
+    ASSET_KURIKING_DAMAGE_F_BCA = 0x0392,
+    ASSET_KURIKING_DOWN_BCA = 0x0393,
+    ASSET_KURIKING_DOWN_START_BCA = 0x0394,
+    ASSET_KURIKING_MODEL_BMD = 0x0395,
+    ASSET_KURIKING_SERCH_WAIT_BCA = 0x0396,
+    ASSET_KURIKING_SPAWN_BCA = 0x0397,
+    ASSET_KURIKING_TURN_BCA = 0x0398,
+    ASSET_KURIKING_WAIT_BCA = 0x0399,
+    ASSET_KURIKING_WALK_BCA = 0x039a,
+    ASSET_KURIKING_WALK_END_BCA = 0x039b,
+    ASSET_KURIKING_WALK_START_BCA = 0x039c
+};
+
+#include "common.h"
+#include "daKuriKing_c.h"
+#include "types.h"
+#include "SharedFilePtr.h"
+#include "SpawnInfo.h"
+#include "dExtAnmMaterial_c.h"
+#include "dExtAnmTexPat_c.h"
+#include "dBgCh_Gnd.h"
+#include "daPly_c.h"
+#include "daKrb_c.h"
+#include "dCamera_c.h"
+#include "Message.h"
+#include "nitro/fx/fx.h"
+#include "cstd.h"
+#include "Particle__System.h"
+#include "ParticleIds.h"
+#include "LevelRng.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "math/MtxStack.h"
+#include "math/CalcLib.h"
+
+typedef void (daKuriKing_c::*KuriKingStateFn)();
+
+/* Three state slots target free (void) stubs, not members, so those
+ * descriptors are function-pointer/PMF pairs. The first word carries the
+ * code relocation; the second is zero, like every other descriptor. */
+union KuriKingFreeState {
+    void (*fn)();
+    KuriKingStateFn pmf;
+};
+
+extern dCamera_c *gCamera;
+void func_02012694(u32 a, const Vector3 *b);
+
+/* local extern: include/Sound.h does not declare the layer-3 pair yet. */
+namespace Sound {
+void StopLoadedMusic_Layer3();
+void LoadAndSetMusic_Layer3(unsigned int musicId);
+}
+extern "C" void func_02011cfc();
+namespace Sound {
+void ChangeMusicVolume(u32 a, int f);
+}
+extern unsigned short data_ov074_02122e04[];
+extern "C" int __aeabi_idiv(int a, int b);
+extern "C" int AngleDiff(int a, int b);
+extern "C" int Math_Function_0203b14c(int* p, int a, int b, int d, int e);
+extern unsigned short data_ov074_02122dfc[];
+extern const int data_ov074_0212290c[4] = {0, 0x320000, 0x258000, 0x190000};
+extern const int data_ov074_0212291c[4] = {0, 0, 0x70000, 0};
+extern float data_ov074_02122e4c[];
+extern union Matrix4x3 gScratchMtx;
+struct KuriKingBoneIdx {
+    int v[3];
+};
+KuriKingBoneIdx data_ov074_02122e24 = {{1, 8, 10}};
+
+/* Body scales, largest first, in the order the defeat sequence walks them. */
+float data_ov074_02122e4c[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
+
+extern char data_ov074_02122f3c[];
+extern char data_ov074_02122f38[];
+
+static inline int IsInYoshiMouth(dActor_c *actor) {
+    return (actor->mFlags & 0x40000) != 0;
+}
+
+static inline int IsOffScreen(dActor_c *actor) {
+    return (actor->mFlags & 8) != 0;
+}
+
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == 0xbf;
+}
+
+static inline int IsActorID(dActor_c *actor, int id) {
+    return actor->actorID == id;
+}
+void UnloadKeyModels(int i);
+void LoadKeyModels(int idx);
+/* Boss-overlay resource blobs, linked into the co-resident 0x0211xxxx
+   overlay; ov074's image has no copy, so these bind cross-module. */
+extern BMA_File data_ov010_021123f4;
+extern BTA_File data_ov010_021124ac;
+extern BTA_File data_ov009_02112404;
+extern BTA_File data_ov009_0211244c;
+extern BTA_File data_ov010_02112494;
+extern BTA_File data_ov010_021124c4;
+extern BTA_File data_ov010_02112464;
+extern BTA_File data_ov009_02112434;
+/* The BTA file each body size's texture-SRT pass loads. */
+BTA_File *data_ov074_02122e5c[7] = {
+    &data_ov009_02112404, &data_ov009_0211244c, &data_ov010_02112494, &data_ov010_021124c4,
+    &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
+};
+extern "C" int func_02037e20(int *p);
+extern "C" unsigned int func_0201277c(unsigned int a);
+u8 data_ov074_02122d80[4] = {16, 9, 6, 3};
+extern ModelFile gScaleUpKinokoModelFile;
+extern ModelFile data_ov084_02130cf8;
+extern BMA_File data_ov084_0213089c;
+extern AnimFile data_ov084_02130cc8;
+extern ModelFile gKurikingModelModelFile;
+extern TexSeqFile gKurikingAngerTextureSequenceFile;
+extern AnimFile data_ov074_02123030;
+extern AnimFile gKurikingAngerAnimationFile;
+extern AnimFile gKurikingDamageBAnimationFile;
+extern AnimFile gKurikingDamageFAnimationFile;
+extern AnimFile gKurikingDownStartAnimationFile;
+extern AnimFile gKurikingDownAnimationFile;
+extern AnimFile gKurikingSerchWaitAnimationFile;
+extern AnimFile gKurikingTurnAnimationFile;
+extern AnimFile gKurikingWalkAnimationFile;
+extern AnimFile gKurikingWalkEndAnimationFile;
+extern AnimFile gKurikingWalkStartAnimationFile;
+extern AnimFile gKurikingSpawnAnimationFile;
+extern SharedFilePtr *const sKurikingMinionAnimationFiles[7];
+extern SharedFilePtr *const sKurikingAnimationFiles[12];
+
+/* Intra-TU forward decls: calls run both ways across the file. */
+void func_ov074_02121270(Vector3 *, daKuriKing_c *, int);
+void func_ov074_021203e0(void);
+void func_ov074_021201ec(void);
+void func_ov074_0212007c(void);
+
+/* data_ov074_021230f8 is copied as 8-byte records (__sinit_ov074). daKuriKing_c
+ * has virtuals, so a daKuriKing_c::* is wider than that; the call stays on this
+ * stand-in. The word it reads is mState. */
+struct KuriKingPmf;
+typedef void (KuriKingPmf::*KuriKingPMF)();
+struct KuriKingPmfEntry { KuriKingPMF pmf[2]; };
+
+extern KuriKingFreeState data_ov074_02122d9c;
+extern KuriKingFreeState data_ov074_02122dbc;
+extern KuriKingFreeState data_ov074_02122e0c;
+
+/* The state table this TU's static initializer fills. Nine entries of two
+ * PMFs, copied in slot order. The constructor is defined inline so it
+ * expands directly into the initializer, like the descriptors it
+ * materializes; an out-of-line copy leaves a call the ROM does not have.
+ * Fifteen slots target daKuriKing_c members (named inline, the compiler
+ * materializes those as temporaries); three target free stubs and stay
+ * named below. */
+struct KuriKingStateTable {
+    KuriKingPmfEntry entries[9];
+    /* Section-alignment fill: retail BSS runs 0x18 bytes past the ninth
+     * entry to the section end at 0x021231a0. The initializer never touches
+     * them; they are zeros. The intact claim has to span them because dsd
+     * sizes the trailing symbol to the section end. */
+    u8 tailFill[0x18];
+
+    KuriKingStateTable()
+    {
+        entries[0].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122dbc.pmf);
+        entries[0].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateIntroTalk);
+        entries[1].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122e0c.pmf);
+        entries[1].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateIntroTalkEnd);
+        entries[2].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterSummonGoombas);
+        entries[2].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateSummonGoombas);
+        entries[3].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterWalk);
+        entries[3].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateWalk);
+        entries[4].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122d9c.pmf);
+        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211ffcc);
+        entries[5].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterKnockback);
+        entries[5].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateKnockback);
+        entries[6].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterScaleChange);
+        entries[6].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateScaleChange);
+        entries[7].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterDefeat);
+        entries[7].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateDefeat);
+        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211fc34);
+        entries[8].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateMegaKnockback);
+    }
+};
+
+extern KuriKingStateTable data_ov074_021230f8;
+struct KuriKingPmf { char pad[0x5cc]; s32 mState; };
+
+#pragma defer_codegen off
+
+/* Out of line, and FIRST in this ROM-ascending file: that is what puts D1 and
+ * D0 at 0x0211f000 / 0x0211f0a0, the two lowest addresses in the run. */
+daKuriKing_c::~daKuriKing_c() {}
+
+void daKuriKing_c::SetDefeatTalkCamera() {
+    struct Vector3 look, pos, in, out;
+    dCamera_c* cam;
+    cam = gCamera;
+    cam->SetFlag_3();
+    in.x = 0; in.y = 0; in.z = 0;
+    out.x = 0; out.y = 0; out.z = 0;
+    look.x = this->mPos.x;
+    look.y = this->mPos.y;
+    look.z = this->mPos.z;
+    pos.x = this->mPos.x;
+    pos.y = this->mPos.y;
+    pos.z = this->mPos.z;
+    look.y += 0x1a0000;
+    in.z = 0x59c000;
+    Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
+    MTX_MultVec43(&in, &gScratchMtx, &out);
+    pos.x = pos.x + out.x;
+    pos.y = pos.y + 0x300000;
+    pos.z = pos.z + out.z;
+    cam->SetLookAt(look);
+    cam->SetPos(pos);
+}
+
+void daKuriKing_c::LaunchVanishCopies() {
+    daKuriKing_c *a = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, 0);
+    if (a == 0) return;
+    do {
+        if (a != this) {
+            daKuriKing_c *t = a;
+            t->mVertAccel = -0xa000;
+            int rv = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 8;
+            t->mTimer = 48;
+            t->mHorzSpeed = ((rv & 0xf) << 0xc) + 0x16000;
+            t->mSpeed.x = 0;
+            t->mSpeed.y = ((rv & 0x1f) << 0xc) + 0x60000;
+            t->mSpeed.z = 0;
+            Vector3_16 pos = t->mPrevAngle;
+            rv &= 0x1000;
+            pos.y = (short)(pos.y + rv);
+            short x = pos.x + 0;
+            t->mPrevAngle.x = x;
+            short y = pos.y + 0;
+            t->mPrevAngle.y = y;
+            short z = pos.z + 0;
+            t->mPrevAngle.z = z;
+            t->mAngle.x = x;
+            t->mAngle.y = y;
+            t->mAngle.z = z;
+            t->mLaunched = 1;
+        }
+        a = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, a);
+    } while (a != 0);
+}
+
+void daKuriKing_c::SetOtherCopiesShouldRender(u8 value) {
+    daKuriKing_c *other = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, 0);
+    while (other) {
+        if (other != this)
+            other->mShouldRender = value;
+        other = (daKuriKing_c *)dActor_c::FindWithActorID(0xc7, other);
+    }
+}
+
+/* Release one KURIKING_VANISH copy (actor 0xc7, param 0x1111, drawn with the
+   ov084 Goomba model) on a timer during the defeat (state 7, substate 2 of
+   0211f5b8), and report whether the whole wave has been released.  This is
+   not state 2's Goomba wave (0211fd74, actor 0xc8).  The wave is built in
+   three tiers: the first seven copies ring the base, the next five sit higher
+   on a narrower ring, the next three higher and narrower still, and the
+   sixteenth onward spawns dead centre, highest of all.  The spawn count needed is a table lookup on mSizeIndex, with one
+   extra on size 1 unless the closest player's param1 reads 3. */
+int daKuriKing_c::SpawnVanishCopy() {
+    struct Vector3 spawnPos, basePos;
+    struct Vector3_16 spawnAngle;
+    int radius;
+    int spawnTarget;
+    daPly_c *player;
+    spawnPos.x=0; spawnPos.y=0; spawnPos.z=0;
+    spawnAngle.x=0; spawnAngle.y=0; spawnAngle.z=0;
+    spawnPos.x = this->mPos.x;
+    spawnPos.y = this->mPos.y;
+    spawnPos.z = this->mPos.z;
+    spawnPos.y+=0xe4000;
+    basePos.x=spawnPos.x;
+    basePos.y=spawnPos.y;
+    basePos.z=spawnPos.z;
+    spawnAngle.y = this->mAngle.y;
+    if(DecIfAbove0_Short(&this->mTimer)==0){
+        u8 spawned=this->mSpawnedCount;
+        if(spawned<=6){
+            spawnAngle.y=(short)(spawned*0x2492+spawnAngle.y);
+            radius=0x18c000;
+        } else if(spawned<=0xb){
+            spawnPos.y+=0xc4000;
+            spawnAngle.y=(short)((this->mSpawnedCount-7)*0x3333+spawnAngle.y);
+            radius=0x108000;
+        } else if(spawned>0xe){
+            spawnPos.y+=0x24c000;
+            radius=0;
+        } else {
+            spawnPos.y+=0x188000;
+            spawnAngle.y=(short)((this->mSpawnedCount-0xc)*0x5555+spawnAngle.y);
+            radius=0x84000;
+        }
+        spawnPos.x += FX_MUL(radius, FX_SinIdx((u16)spawnAngle.y >> 4));
+        spawnPos.z += FX_MUL(radius, FX_CosIdx((u16)spawnAngle.y >> 4));
+        spawnAngle.x=Vec3_VertAngle(&basePos, &spawnPos);
+        dActor_c::Spawn(0xc7, 0x1111, spawnPos, &spawnAngle, this->mAreaId, -1);
+        this->mSpawnedCount += 1;
+        this->mTimer = 2;
+    }
+    spawnTarget=data_ov074_02122d80[this->mSizeIndex];
+    player=this->ClosestPlayer();
+    if (this->mSizeIndex == 1) {
+        if (player->param1 != 3)
+            spawnTarget += 1;
+    }
+    return this->mSpawnedCount >= spawnTarget;
+}
+
+void daKuriKing_c::UpdateDefeat() {
+    Vector3 vzero;
+    Vector3 vmsg;
+    daPly_c *player;
+    s32 state;
+    dCamera_c* cam;
+
+    vzero.x = 0;
+    vzero.y = 0;
+    vzero.z = 0;
+    vmsg = mPos;
+    vmsg.y += 0x78000;
+    cam = gCamera;
+    player = this->mTalkPlayer;
+
+    if (this->mAnmModel.Finished() != 0) {
+        PlayAnim(4);
+    }
+
+    switch (this->mSubState) {
+    case 0:
+        SetDefeatTalkCamera();
+        {
+            u16 msgId = (u16)((s32)player->param1 + 0xd7);
+            state = player->GetTalkState();
+            if (state != 0) {
+                if (state == 1)
+                    return;
+                if (state != 2)
+                    return;
+            } else {
+                if (player->ShowMessage(*this, (s16)msgId, &vmsg, 1, 2) == 0)
+                    return;
+                func_0201277c(0x15a);
+                return;
+            }
+        }
+        this->mSubState += 1;
+        return;
+    case 1:
+        if (DecIfAbove0_Short(&this->mTimer) == 0) {
+            dActor_c *actor = dActor_c::FindWithActorID(0xc8, 0);
+            if (actor != 0) {
+                while (1) {
+                    if (!IsInYoshiMouth(actor)) {
+                        Vector3 v2;
+                        s32 *src = &actor->mPos.x;
+                        v2.x = src[0];
+                        v2.y = src[1];
+                        v2.z = src[2];
+                        this->PoofDustAt(v2);
+                        actor->fBase_c::MarkForDestruction();
+                        this->mTimer = 2;
+                        return;
+                    }
+                    actor = dActor_c::FindWithActorID(0xc8, actor);
+                    if (actor == 0)
+                        break;
+                }
+            }
+        }
+        if (this->mSpawnedCount == 1) {
+            dActor_c *a2 = dActor_c::FindWithActorID(0xc8, 0);
+            if (a2 != 0) {
+                s32 flag2;
+                if (a2->mFlags & 0x40000)
+                    flag2 = 1;
+                else
+                    flag2 = 0;
+                if (flag2 != 0) {
+                    this->mSpawnedCount -= 1;
+                }
+            }
+        }
+        if (this->mSpawnedCount != 0)
+            return;
+        func_02012694(0x15c, &this->mCamSpacePos);
+        this->mSubState += 1;
+        this->mSpawnedCount = 0;
+        return;
+    case 2:
+        if (this->mWaveFinished == 0 && SpawnVanishCopy() != 0) {
+            this->mWaveFinished = 1;
+        }
+        {
+            s32 r4 = AdvanceMaterialChanger();
+            if (StepScaleTransition() == 0)
+                return;
+            if (r4 == 0)
+                return;
+        }
+        this->mSpawnedCount = 0;
+        this->mSubState += 1;
+        return;
+    case 3:
+        if (player->HasFinishedTalking() == 0)
+            return;
+        this->mShouldRender = 0;
+        vzero = mPos;
+        vzero.y += 0x190000;
+        Particle::System::NewSimple(kPtclGoombossVanishA, vzero.x, vzero.y, vzero.z);
+        Particle::System::NewSimple(kPtclGoombossVanishB, vzero.x, vzero.y, vzero.z);
+        func_02012694(0x15f, &this->mCamSpacePos);
+        SetOtherCopiesShouldRender(1);
+        LaunchVanishCopies();
+        cam->mFlags &= ~8;
+        Message::EndTalk();
+        Sound::StopLoadedMusic_Layer3();
+        func_02011cfc();
+        Sound::ChangeMusicVolume(0x7f, 0x15666);
+        this->mNoShadow = 1;
+        this->mTimer = 15;
+        this->mSubState += 1;
+        return;
+    case 4:
+        vzero.x = this->mPos.x;
+        vzero.y = this->mPos.y;
+        vzero.z = this->mPos.z;
+        vzero.y = vzero.y + 0x12c000;
+        dActor_c::Spawn(0x11a, 2, vzero, 0, this->mAreaId, -1);
+        func_02012694(0xbb, &this->mCamSpacePos);
+        this->fBase_c::MarkForDestruction();
+        return;
+    default:
+        return;
+    }
+}
+
+void daKuriKing_c::EnterDefeat() {
+    this->mSizeIndex = 0;
+    int v = data_ov074_02122e4c[1];
+    this->mScale.x = v;
+    this->mScale.y = v;
+    this->mScale.z = v;
+    this->mTextureSequence.currFrame = 0x2000;
+    this->mMaterialChanger.currFrame = data_ov074_02122e04[1] << 0xc;
+    this->mSubState = 0;
+    PlayAnim(3);
+    this->mScaleSteps = 3;
+}
+
+void daKuriKing_c::UpdateScaleChange() {
+    /* 0x603 does not fit an ARM immediate, so the increment is an address
+     * materialized from the pool. A plain mSubState++ drops that and comes
+     * out 0x14 short. */
+    int b;
+    switch (this->mSubState) {
+    case 0:
+        if (IsAnimPlaying(6) != 0) {
+            unsigned char* p;
+            b = FinishTurnAround();
+            if (b == 0) return;
+            p = (unsigned char*)(((int)&this->mSubState));
+            *p = *p + 1;
+            PlayAnim(0);
+            func_02012694(0x15c, &this->mCamSpacePos);
+            return;
+        }
+        {
+            unsigned char* p = (unsigned char*)(((int)&this->mSubState));
+            *p = *p + 1;
+        }
+        PlayAnim(0);
+        func_02012694(0x15c, &this->mCamSpacePos);
+        return;
+    case 1:
+        {
+        b = AdvanceMaterialChanger();
+        if (StepScaleTransition() == 0)
+            return;
+        if (b == 0)
+            return;
+        ChangeState(2);
+        }
+        return;
+    }
+}
+
+void daKuriKing_c::EnterScaleChange() {
+    TurnIfPlayerBehind();
+    this->mScalePhase = 0;
+    this->mSubState = 0;
+    unsigned short t = 3 - this->mSizeIndex;
+    if (t > 2)
+        t = 2;
+    this->mTextureSequence.currFrame = t << 12;
+    this->mScaleSteps = 3;
+}
+
+void daKuriKing_c::UpdateMegaKnockback() {
+    if(ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1)==0)
+        ChangeState(3);
+    else
+        WalkAlongRing();
+}
+
+void daKuriKing_c::func_ov074_0211fc34()
+{
+}
+
+void daKuriKing_c::UpdateKnockback() {
+    if (ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1) == 0) {
+        if (this->mAnmModel.Finished() == 0)
+            return;
+        if (this->mSizeIndex == 0) {
+            daPly_c *player = this->ClosestPlayer();
+            if (player->StartTalk(*this, 1) == 0)
+                return;
+            Message::PrepareTalk();
+            if (IsAnimPlaying(1) != 0 || IsAnimPlaying(2) != 0) {
+                PlayAnim(0xc);
+                return;
+            }
+            ChangeState(7);
+            this->mTalkPlayer = player;
+            return;
+        }
+        ChangeState(6);
+        return;
+    }
+    WalkAlongRing();
+}
+
+void daKuriKing_c::EnterKnockback() {
+    unsigned char value;
+
+    this->mSizeIndex--;
+    value = this->mSizeIndex;
+    if (value > 5)
+        value = 5;
+    this->mSizeIndex = value;
+}
+
+void daKuriKing_c::UpdateSummonGoombas() {
+    if (IsAnimPlaying(6) != 0) {
+        if (FinishTurnAround() == 0)
+            return;
+        PlayAnim(0xb);
+        return;
+    }
+    if (IsAnimPlaying(0xb) == 0) {
+        if (StopWalking() == 0)
+            return;
+        PlayAnim(0xb);
+        return;
+    }
+
+    int spawnTarget = data_ov074_02122d80[this->mSizeIndex];
+    daPly_c *pl = this->ClosestPlayer();
+    if (this->mSizeIndex == 1 && pl->param1 != 3)
+        spawnTarget = spawnTarget + 1;
+
+    if (this->mAnmModel.Finished() == 0)
+        return;
+    if (DecIfAbove0_Short(&this->mTimer) != 0) return;
+
+    Vector3 pos = this->func_ov074_0212087c(this->mSpawnedCount);
+    Vector3 pp;
+    pp.x = pos.x;
+    pp.y = pos.y;
+    pp.z = pos.z;
+    this->DisappearPoofDustAt(pp);
+
+    u32 sid = 0xeeee;
+    if (pl->param1 != 3) {
+        if (this->mSpawnedCount % 2 == 0) sid = 0xeeef;
+    }
+
+    daKrb_c *minion = (daKrb_c *)dActor_c::Spawn(0xc8, sid, pos, &this->mAngle, this->mAreaId, -1);
+    minion->mTargetUniqueID = this->uniqueID;
+    Vector3 v2;
+    v2.x = this->mSpawnPosX;
+    v2.y = this->mSpawnPosY;
+    v2.z = this->mSpawnPosZ;
+    minion->SetHomePos(&v2);
+
+    minion->mMinionIndex = this->mSpawnedCount;
+    /* Same pool-address increment as mSubState: 0x602 is not an ARM immediate. */
+    u8* spawnedCount = (u8*)(((int)&this->mSpawnedCount));
+    *spawnedCount = (u8)(*spawnedCount + 1);
+    this->mTimer = 2;
+
+    daPly_c *pl2 = this->ClosestPlayer();
+    int dv = 3;
+    if (pl2->param1 != 3) {
+        if (this->mSizeIndex == 1) dv = 5;
+    }
+    if (this->mSpawnedCount % dv == 0)
+        this->mAnmModel.currFrame = 0;
+
+    if (this->mSpawnedCount < spawnTarget) return;
+    ChangeState(3);
+}
+
+void daKuriKing_c::EnterSummonGoombas() {
+    TurnIfPlayerBehind();
+    this->mTimer = 0;
+}
+
+void daKuriKing_c::func_ov074_0211ffcc() {
+    if (IsAnimPlaying(5) == 0) {
+        if (StopWalking() == 0)
+            return;
+        PlayAnim(5);
+        return;
+    }
+  if (this->DistToCPlayer() >= 0x4b0000) {
+      ChangeState(3);
+  } else {
+      if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < 0x3000) {
+          ChangeState(3);
+          return;
+      }
+  }
+  if (this->mSpawnedCount != 0) return;
+  ChangeState(2);
+}
+
+void func_ov074_0212007c(void) {}
+
+void daKuriKing_c::UpdateWalk() {
+    if (this->mSpawnedCount == 0) {
+        ChangeState(2);
+        return;
+    }
+    if (IsAnimPlaying(0xa) != 0) {
+        if (this->mAnmModel.Finished() == 0)
+            return;
+        PlayAnim(8);
+        return;
+    }
+    ApproachAngle(&this->mWalkSpeed, this->mMaxWalkSpeed, 0xa, 0x20, 1);
+    WalkAlongRing();
+    if (this->DistToCPlayer() >= 0x4b0000)
+        return;
+    if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) <= 0x4000)
+        return;
+    ChangeState(4);
+}
+
+void daKuriKing_c::EnterWalk() {
+    PlayAnim(0xa);
+    UpdateMaxWalkSpeed();
+}
+
+void func_02011d20(void);
+void daKuriKing_c::UpdateIntroTalkEnd() {
+    if (this->mTalkPlayer->GetTalkState() != -1)
+        return;
+    gCamera->mFlags &= ~8;
+    Sound::LoadAndSetMusic_Layer3(0x2d);
+    func_02011d20();
+    Message::EndTalk();
+    ChangeState(2);
+}
+
+void func_ov074_021201ec(void) {}
+
+/* daKuriKing_c state-0 tick -- the intro cutscene.
+ *
+ * Frames the boss for the opening conversation: pins the camera to a fixed
+ * look-at/eye pair derived from the boss position, turns the closest player
+ * around to face him (angle + 0x7fff), snaps the boss's own facing to
+ * mDirection * 0x4500 + mWalkAngle, then runs the talk handshake. daPly_c::StartTalk
+ * and daPly_c::ShowMessage each gate the rest of the tick, so a refused talk
+ * simply retries next frame; on success the music layer flips once (guarded
+ * by mMusicStarted) and the state advances to 1.
+ */
+void daKuriKing_c::UpdateIntroTalk() {
+    struct Vector3 look, pos;
+    struct Vector3 msgpos[2];
+    daPly_c *player;
+    dCamera_c* cam;
+    short msg;
+
+    player = this->ClosestPlayer();
+    cam = gCamera;
+    cam->SetFlag_3();
+
+    look.x = this->mPos.x;
+    look.y = this->mPos.y;
+    look.z = this->mPos.z;
+    pos.x = this->mPos.x;
+    pos.y = this->mPos.y;
+    pos.z = this->mPos.z;
+    look.x += 0x130000;
+    look.y = 0x1cd000;
+    look.z -= 0x2a0000;
+    pos.x -= 0x2f0000;
+    pos.y += 0x20000;
+    pos.z += 0x254000;
+    cam->SetLookAt(look);
+    cam->SetPos(pos);
+
+    Vector3_16 ang = this->mAngle;
+    ang.y += 0x7fff;
+    player->mAngle = ang;
+
+    {
+        const Vector3 *pv = &player->mPos;
+        msgpos[0].x = pv->x;
+        msgpos[0].y = pv->y;
+        msgpos[0].z = pv->z;
+    }
+    msgpos[1].x = this->mPos.x;
+    msgpos[1].y = this->mPos.y;
+    msgpos[1].z = this->mPos.z;
+    msgpos[1].y += 0x78000;
+
+    this->mAngle.y = this->mDirection * 0x4500 + this->mWalkAngle;
+    this->mTalkPlayer = player;
+    if (player->StartTalk(*this, 1) == 0) return;
+    Message::PrepareTalk();
+    if (this->mMusicStarted == 0) {
+        Sound::LoadAndSetMusic_Layer3(0x2c);
+        this->mMusicStarted = 1;
+    }
+    msg = (unsigned short)((int)player->param1 + 0xd3);
+    if (player->ShowMessage(*this, msg, &msgpos[1], 0, 2) == 0) return;
+    func_02012694(0x15a, &this->mCamSpacePos);
+    ChangeState(1);
+}
+
+void func_ov074_021203e0(void) {}
+
+void daKuriKing_c::ChangeState(int i) {
+    mState = i;
+    int j = mState;
+    KuriKingPmf *c = (KuriKingPmf *)this;
+    (c->*data_ov074_021230f8.entries[j].pmf[0])();
+}
+
+void daKuriKing_c::UpdateState() {
+    KuriKingPmf *c = (KuriKingPmf *)this;
+    int j = mState;
+    (c->*data_ov074_021230f8.entries[j].pmf[1])();
+}
+
+int daKuriKing_c::AdvanceMaterialChanger() {
+    this->mMaterialChanger.Advance();
+    unsigned char idx = this->mSizeIndex;
+    unsigned int val = this->mMaterialChanger.currFrame;
+    unsigned short tbl = data_ov074_02122e04[idx];
+    unsigned int v = (val << 4) >> 0x10;
+    if (v >= tbl) {
+        this->mMaterialChanger.currFrame = tbl << 0xc;
+        return 1;
+    }
+    return 0;
+}
+
+/* daKuriKing_c shrink/grow interpolation tick.
+ *
+ * Called from UpdateDefeat and UpdateScaleChange. data_ov074_02122e4c holds
+ * the boss's four sizes as floats (3.0, 2.333, 1.666 and 1.0 in fx32 units);
+ * mTargetScale is the next size plus the gap back to the current one,
+ * divided by the steps left in mScaleSteps. Math_Function_0203b14c eases
+ * mCurrentScale toward that target; unless the last step has just finished,
+ * the scale triple then gets a wobble from the sine and cosine of
+ * mScalePhase, which advances 0x1230 per frame. In state 6, each finished
+ * step except the last also spits particle 0xb1 at 400.0 * mCurrentScale
+ * above the boss.
+ */
+int daKuriKing_c::StepScaleTransition() {
+    struct Vector3 v;
+    int d, k;
+
+    mTargetScale = data_ov074_02122e4c[mSizeIndex + 1] +
+                   FX_Div(data_ov074_02122e4c[mSizeIndex] - data_ov074_02122e4c[mSizeIndex + 1],
+                          mScaleSteps << 12);
+
+    if (Math_Function_0203b14c(&this->mCurrentScale, this->mTargetScale, 0x78, 0x100, 0x20) == 0) {
+        if (this->mScalePhase == 0) {
+            this->mScale.x = this->mCurrentScale;
+            this->mScale.y = this->mCurrentScale;
+            this->mScale.z = this->mCurrentScale;
+        }
+        if (this->mScaleSteps <= 1) return 1;
+        this->mScaleSteps--;
+        if (this->mState == 6) {
+            v.x = this->mPos.x;
+            v.y = this->mPos.y;
+            v.z = this->mPos.z;
+            v.y += FX_MUL(this->mCurrentScale, 0x190000);
+            Particle::System::NewSimple(kPtclHugeLandingDust, v.x, v.y, v.z);
+        }
+    }
+    k = ((u16)mScalePhase >> 4) * 2;
+    d = mTargetScale - mCurrentScale + 0x11e;
+    mScale.y = mCurrentScale + FX_MUL(d, FX_SinCosTable_[k]);
+    mScale.x = mCurrentScale;
+    mScale.x = mCurrentScale + FX_MUL(d, FX_SinCosTable_[k + 1]);
+    this->mScale.z = this->mScale.x;
+    this->mScalePhase += 0x1230;
+    return 0;
+}
+
+int daKuriKing_c::StopWalking() {
+    if (IsAnimPlaying(8) != 0) {
+        if (ApproachAngle(&this->mWalkSpeed, 0, 0x1e, 0x20, 1) == 0) {
+            if ((unsigned short)(this->mAnmModel.currFrame >> 12) == 0) {
+                PlayAnim(9);
+            }
+        } else {
+            WalkAlongRing();
+        }
+    } else if (IsAnimPlaying(0xa) != 0) {
+        PlayAnim(9);
+    } else if (IsAnimPlaying(9) != 0) {
+        if (this->mAnmModel.Finished() != 0)
+            return 1;
+    } else {
+        return 1;
+    }
+    return 0;
+}
+
+/* If anim 6 is current and mAnmModel has finished, flip mAngle.y by half
+ * a turn and return 1. Otherwise return 0.
+ */
+int daKuriKing_c::FinishTurnAround() {
+    if (IsAnimPlaying(6)) {
+        if (this->mAnmModel.Finished()) {
+            this->mAngle.y += 0x8000;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void daKuriKing_c::TurnIfPlayerBehind() {
+    int ang = (short)(this->mWalkAngle + this->mDirection * 0x4500);
+    if (AngleDiff(ang, this->HorzAngleToCPlayer()) <= 0x4000)
+        return;
+    PlayAnim(6);
+    this->mDirection *= -1;
+}
+
+Vector3 daKuriKing_c::func_ov074_0212087c(int n_) {
+    Vector3 result;
+    Vector3 *out = &result;
+    int n;
+
+    n = n_;
+
+    out->x = mPos.x;
+    out->y = mPos.y;
+    out->z = mPos.z;
+
+    if (ClosestPlayer()->param1 == 3) {
+        int rem;
+        int quo;
+        int scale;
+        int q;
+        int sum;
+        int prod;
+        int diff;
+        u8 mode;
+
+        rem = n % 3;
+        quo = n / 3;
+        mode = mSizeIndex;
+        if (mode == 3) {
+            scale = 0x546000;
+        } else if (mode == 2) {
+            scale = quo * 0xb4000 + 0x4ec000;
+        } else {
+            scale = quo * 0xb4000 + 0x438000;
+        }
+
+        q = mScale.x / 0x1000;
+        sum = (s16)(q * 0x350 + 0x500) + (s16)(rem * 0x600);
+        prod = mDirection * sum;
+        diff = (mWalkAngle + mMaxWalkSpeed) - prod;
+        out->x = FX_MUL(scale, FX_SinIdx((u16)(s16)diff >> 4));
+        out->y += 0x32000;
+        out->z = FX_MUL(scale, FX_CosIdx((u16)(s16)diff >> 4));
+    } else {
+        int lim;
+        int one;
+        int sign;
+        int rem2;
+        int scale2;
+        int q2;
+        int sum2;
+        int prod2;
+        int prod3;
+        int diff2;
+
+        lim = 3;
+        if (mSizeIndex == 1)
+            lim = 5;
+
+        if (n < lim) {
+            one = 1;
+            sign = -1;
+            rem2 = n % lim;
+            scale2 = 0x4e2000 + (rem2 * 0x64 << 12);
+        } else {
+            one = 1;
+            sign = one;
+            rem2 = n % lim;
+            scale2 = 0x4e2000 + (rem2 * 0x64 << 12);
+        }
+
+        q2 = mScale.x / 0x1000;
+        sum2 = (s16)(q2 * 0x350 + 0x250) + (s16)(one * 0x600);
+        prod2 = mDirection * sum2;
+        prod3 = sign * prod2;
+        diff2 = (mWalkAngle + mWalkSpeed) - prod3;
+        out->x = FX_MUL(scale2, FX_SinIdx((u16)(s16)diff2 >> 4));
+        out->y += 0x32000;
+        out->z = FX_MUL(scale2, FX_CosIdx((u16)(s16)diff2 >> 4));
+    }
+    return result;
+}
+
+int daKuriKing_c::CalcWalkAnimSpeed() {
+    int num = this->mWalkSpeed << 12;
+    int den;
+    int r;
+    if (num < 0) num = -num;
+    den = data_ov074_0212291c[this->mSizeIndex] + (data_ov074_02122dfc[3] << 12) + 1;
+    r = FX_Div(num, den);
+    if (r < 0x1000) return 0x1000;
+    if (r > 0x3000) return 0x3000;
+    return r;
+}
+
+void daKuriKing_c::UpdateMaxWalkSpeed() {
+    int idx = this->mSizeIndex;
+    int base = this->mDirection;
+    unsigned short scale = data_ov074_02122dfc[idx];
+    this->mMaxWalkSpeed = base * scale;
+}
+
+void daKuriKing_c::SpawnHitParticles(dActor_c *other, dCcAcPos_c *clsn, int mode) {
+    Vector3 v, dst, src, delta;
+    s32 aX, aY;
+    s32 iX, iY;
+    s32 s, w;
+
+    dst.x = this->mPos.x;
+    dst.y = this->mPos.y;
+    dst.z = this->mPos.z;
+    {
+        Vector3 *pv = &other->mPos;
+        src.x = pv->x;
+        src.y = pv->y;
+        src.z = pv->z;
+    }
+    {
+        s32 dy = clsn->height;
+        w = clsn->radius;
+        dst.y += dy;
+    }
+    src.y += 0x46000;
+    Vec3_Sub(&delta, &src, &dst);
+
+    v.x = delta.x;
+    v.y = delta.y;
+    v.z = delta.z;
+    aX = cstd::atan2(v.x, v.z);
+    aY = cstd::atan2(v.y, Vec3_HorzLen(&v));
+
+    s = FX_MUL(w, FX_CosIdx((u16)aY >> 4));
+    dst.x += FX_MUL(s, FX_SinIdx((u16)aX >> 4));
+    dst.y += FX_MUL(w, FX_SinIdx((u16)aY >> 4));
+    dst.z += FX_MUL(s, FX_CosIdx((u16)aX >> 4));
+
+    switch (mode) {
+    case 0:
+        Particle::System::NewSimple(kPtclEnemyHit, dst.x, dst.y, dst.z);
+        break;
+    case 1:
+        Particle::System::NewSimple(kPtclKnockAwayA, dst.x, dst.y, dst.z);
+        Particle::System::NewSimple(kPtclKnockAwayB, dst.x, dst.y, dst.z);
+        break;
+    }
+}
+
+void daKuriKing_c::HandleCylinderHits() {
+    struct Vector3 v0;
+    struct Vector3 v1;
+    struct Vector3 v2;
+    struct Vector3 v3;
+    int i;
+    dActor_c *player;
+    dCcAcPos_c *cur;
+    dCcAcPos_c *p;
+    int hit;
+    int dir;
+    int dir2;
+    u32 s;
+    u32 flags;
+
+    DecIfAbove0_Byte(&this->mHurtTimer);
+    s = this->mState;
+    if (s == 1)
+        return;
+    if (s == 2)
+        return;
+    if (s - 5 <= 3)
+        return;
+
+    player = 0;
+    i = 0;
+    p = this->mdCc_cs;
+    do {
+        cur = p;
+        if (cur->otherOwner != 0)
+            player = dActor_c::FindWithID(cur->otherOwner);
+        if (player != 0)
+            break;
+        i++;
+        p += 1;
+    } while (i < 4);
+    if (player == 0)
+        return;
+
+    flags = cur->hitFlags;
+    hit = 0;
+    if (flags & 0x2000) {
+        hit = 1;
+    } else {
+        if (IsPlayerActor(player)) {
+            daPly_c *pl = (daPly_c *)player;
+            if (this->mHurtTimer == 0) {
+                if (!(flags & 0x26fe0) && pl->mIsTakingDamage == 0) {
+                    if (cur == &this->mdCc_cs[2]) {
+                        if (this->mWalkSpeed != 0) {
+                            pl->Unk_020c6a10(2);
+                            this->mHurtTimer = 30;
+                        } else {
+                            v1.x = this->mPos.x;
+                            v1.y = this->mPos.y;
+                            v1.z = this->mPos.z;
+                            pl->Hurt(v1, 1, 0x5000, 1, 0, 1);
+                        }
+                    } else if (cur == &this->mdCc_cs[3]) {
+                        if (this->mWalkSpeed != 0) {
+                            pl->Unk_020c6a10(2);
+                            this->mHurtTimer = 30;
+                        } else {
+                            v2.x = this->mPos.x;
+                            v2.y = this->mPos.y;
+                            v2.z = this->mPos.z;
+                            pl->Hurt(v2, 1, 0x5000, 1, 0, 1);
+                        }
+                    } else {
+                        v3.x = this->mPos.x;
+                        v3.y = this->mPos.y;
+                        v3.z = this->mPos.z;
+                        pl->Hurt(v3, 1, 0x5000, 1, 0, 1);
+                        this->mHurtTimer = 16;
+                    }
+                }
+                if (pl->mIsMega != 0) {
+                    if (cur->hitFlags & 0x3c0) {
+                        hit = 1;
+                    } else {
+                        int ang = Vec3_HorzAngle(&this->mPos, &pl->mPos);
+                        dir = 1;
+                        if (AngleDiff(ang, this->mAngle.y) > 0x4000)
+                            dir = -1;
+                        PlayAnim(7);
+                        ChangeState(8);
+                        SpawnHitParticles(pl, cur, 0);
+                        func_02012694(0x15a, &this->mCamSpacePos);
+                        this->mWalkSpeed = dir * (this->mDirection * -0xc8);
+                    }
+                } else {
+                    if (cur == &this->mdCc_cs[1]) {
+                        if (cur->hitFlags & 0x80) {
+                            if (this->mState == 4)
+                                ChangeState(2);
+                            else
+                                ChangeState(4);
+                            if (pl->param1 == 0) {
+                                v0.x = this->mPos.x;
+                                v0.y = this->mPos.y;
+                                v0.z = this->mPos.z;
+                                if (this->mMegaMushroomID == 0 &&
+                                    dActor_c::FindWithID(this->mMegaMushroomID) == 0) {
+                                    int k =
+                                        ((u16)(s16)(this->mDirection *
+                                                        ((s16)((this->mScale.x / 0x1000) * 0x350 +
+                                                               0x500) +
+                                                         0x600) +
+                                                    (this->mWalkAngle + this->mMaxWalkSpeed))) >>
+                                        4;
+                                    v0.x = FX_MUL(FX_SinIdx(k), 0x546000LL);
+                                    v0.y += 0x32000;
+                                    v0.z = FX_MUL(FX_CosIdx(k), 0x546000LL);
+                                    this->mMegaMushroomID =
+                                        dActor_c::Spawn(0x115, 0, v0, 0, this->mAreaId, -1)
+                                            ->uniqueID;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (IsActorID(player, 0xc8)) {
+                if (flags & 0x22000)
+                    hit = 1;
+            }
+        }
+    }
+    if (hit == 0)
+        return;
+    func_02012694(0x15b, &this->mCamSpacePos);
+    {
+        int ang2 = Vec3_HorzAngle(&this->mPos, &player->mPos);
+        dir2 = 1;
+        if (AngleDiff(ang2, this->mAngle.y) > 0x4000) {
+            PlayAnim(dir2);
+            dir2 = -1;
+        } else {
+            PlayAnim(2);
+        }
+    }
+    this->mWalkSpeed = dir2 * (this->mDirection * -0x190);
+    ChangeState(5);
+    SpawnHitParticles(player, cur, 1);
+}
+
+/* World position of model bone `bone`: that bone's transform composed with
+ * mBodyMatrix, translation row out, shifted back up from model
+ * space (<< 3). */
+void func_ov074_02121270(Vector3 *out, daKuriKing_c *self, int bone) {
+    Vector3 *v = out;
+    Matrix4x3 *boneMat;
+    v->x = 0;
+    v->y = 0;
+    v->z = 0;
+    gScratchMtx = self->mBodyMatrix;
+    boneMat = self->mAnmModel.data.transforms + bone;
+    MTX_Concat43(boneMat, &gScratchMtx, &gScratchMtx);
+    v->x = gScratchMtx.t.x;
+    v->y = gScratchMtx.t.y;
+    v->z = gScratchMtx.t.z;
+    Vec3_LslInPlace(v, 3);
+}
+
+extern "C" union Matrix4x3 gScratchMtx;
+void daKuriKing_c::UpdateBodyMatrix() {
+    struct Vector3 v;
+    Vec3_Asr(&v, &this->mPos, 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
+    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
+    Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, this->mScale.x, this->mScale.y, this->mScale.z);
+    this->mBodyMatrix = gScratchMtx;
+}
+
+/* Sizes the four collision cylinders from the current scale and places the
+ * three foot cylinders under the model's bone positions, then works out which
+ * feet are touching the ground this frame: a foot counts as stepped-on only
+ * on the frame its ground test first reads below the body. */
+void daKuriKing_c::UpdateCylindersAndFootsteps() {
+    KuriKingBoneIdx bone = data_ov074_02122e24;
+    int yoff[3], rad[3], hgt[3];
+    Vector3 v[3];
+    int i;
+    int h0, r0, y0;
+    int d, a, b;
+    int tx, ty, tz;
+
+    y0 = FX_MUL(this->mScale.y, 0x40000);
+    rad[1] = FX_MUL(this->mScale.x, 0x50000);
+    hgt[1] = FX_MUL(this->mScale.y, 0x40000);
+    yoff[1] = FX_MUL(this->mScale.y, -0x10000);
+    rad[2] = FX_MUL(this->mScale.x, 0x50000);
+    hgt[2] = FX_MUL(this->mScale.y, 0x40000);
+    yoff[2] = FX_MUL(this->mScale.y, -0x10000);
+    h0 = FX_MUL(this->mScale.y, 0x96000);
+    r0 = FX_MUL(this->mScale.x, 0x5a000);
+    yoff[0] = FX_MUL(this->mScale.y, 0x14000);
+    rad[0] = FX_MUL(this->mScale.x, 0xb4000);
+    hgt[0] = FX_MUL(this->mScale.y, 0x104000);
+    for (i = 0; i < 3; i++) {
+        int ax, ay, az;
+        func_ov074_02121270(&v[2], this, bone.v[i]);
+        this->mCylClsnPos[i].x = v[2].x;
+        this->mCylClsnPos[i].y = v[2].y;
+        this->mCylClsnPos[i].z = v[2].z;
+        ax = this->mCylClsnPos[i].x;
+        az = this->mCylClsnPos[i].z;
+        ay = this->mCylClsnPos[i].y + yoff[i];
+        this->mdCc_cs[i + 1].radius = rad[i];
+        this->mdCc_cs[i + 1].height = hgt[i];
+        this->mdCc_cs[i + 1].pos.x = ax;
+        this->mdCc_cs[i + 1].pos.y = ay;
+        this->mdCc_cs[i + 1].pos.z = az;
+    }
+
+    tx = this->mPos.x;
+    ty = this->mPos.y + y0;
+    tz = this->mPos.z;
+    this->mdCc_cs[0].radius = r0;
+    this->mdCc_cs[0].height = h0;
+    this->mdCc_cs[0].pos.x = tx;
+    this->mdCc_cs[0].pos.y = ty;
+    this->mdCc_cs[0].pos.z = tz;
+
+    d = FX_MUL(this->mScale.y, -0x4a000);
+    a = this->mCylClsnPos[2].y + d;
+    b = this->mCylClsnPos[1].y + d;
+    if (a < this->mPos.y) {
+        if (this->mFoot2Latch == 0) {
+            this->mLeftFootSteppedOnGround = 1;
+        } else {
+            this->mLeftFootSteppedOnGround = 0;
+        }
+        this->mFoot2Latch = 1;
+    } else {
+        this->mFoot2Latch = 0;
+        this->mLeftFootSteppedOnGround = 0;
+    }
+    if (b < this->mPos.y) {
+        if (this->mFoot1Latch == 0) {
+            this->mRightFootSteppedOnGround = 1;
+        } else {
+            this->mRightFootSteppedOnGround = 0;
+        }
+        this->mFoot1Latch = 1;
+    } else {
+        this->mFoot1Latch = 0;
+        this->mRightFootSteppedOnGround = 0;
+    }
+    if (this->mFoot1Latch == 0) {
+        this->mdCc_cs[2].flags |= 0x20;
+    } else {
+        this->mdCc_cs[2].flags &= ~0x20;
+    }
+    if (this->mFoot2Latch == 0) {
+        this->mdCc_cs[3].flags |= 0x20;
+    } else {
+        this->mdCc_cs[3].flags &= ~0x20;
+    }
+}
+
+/* Advances mWalkAngle by mWalkSpeed while on the ground and re-derives the
+ * walk velocity from the sine table, then eases mAngle.y toward the
+ * direction-scaled heading. */
+void daKuriKing_c::WalkAlongRing() {
+    if (this->mWithMeshClsn.IsOnGround()) {
+        this->mWalkAngle += this->mWalkSpeed;
+        this->mPos.x = FX_MUL(FX_SinIdx(((u16)this->mWalkAngle) >> 4), 0x546000);
+        this->mPos.z = FX_MUL(FX_CosIdx(((u16)this->mWalkAngle) >> 4), 0x546000);
+    }
+    ApproachAngle(&this->mAngle.y, (this->mDirection * 0x4500) + this->mWalkAngle, 0xa, 0x800,
+                  0x10);
+}
+
+void daKuriKing_c::UpdateShadows() {
+    Matrix4x3 mtx;
+    int i, height, rad;
+
+    if (mNoShadow != 0)
+        return;
+
+    mtx = IDENTITY_MATRIX4X3;
+    for (i = 0; i < 3; i++) {
+        height = mPos.y - mSpawnPosY;
+        if (height <= 0x1000)
+            height = 0x1000;
+        rad = (mdCc_cs[i + 1].radius << 1) - FX_MUL(height, 0x180);
+        if (rad < 0xa000)
+            rad = 0xa000;
+        mShadowMatrices[i] = mtx;
+        mShadowMatrices[i].t.x = mCylClsnPos[i].x >> 3;
+        mShadowMatrices[i].t.y = mPos.y >> 3;
+        height += 0x28000;
+        mShadowMatrices[i].t.z = mCylClsnPos[i].z >> 3;
+        DropShadowRadHeight(mShadowModels[i], mShadowMatrices[i], rad, height, 0xf);
+    }
+}
+
+/* Fills the model matrix from mAngle.y and the position (model space is
+ * world >> 3). */
+void daKuriKing_c::UpdateModelMatrix() {
+    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+}
+
+void daKuriKing_c::UpdateAnimation() {
+    if (IsAnimPlaying(8)) {
+        mAnmModel.speed = CalcWalkAnimSpeed();
+    } else if (IsAnimPlaying(0xb)) {
+        if ((((unsigned int)mAnmModel.currFrame << 4) >> 0x10) == 8) {
+            func_02012694(0x15d, &mCamSpacePos);
+        }
+    } else {
+        mAnmModel.speed = 0x1000;
+    }
+    mAnmModel.Advance();
+    mTextureTransformer.Advance();
+}
+
+/* The animation table behind data_ov074_02122f34: one record per clip --
+ * the SharedFilePtr that holds the BCA_File, the matching BTA_File for the
+ * texture transformer, and SetAnim's animation index. */
+struct KuriKingAnimEntry {
+    SharedFilePtr *anim;
+    BTA_File *btaFile;
+    int animArg;
+};
+/* One record per clip, in the order PlayAnim indexes them. The last record is
+   the null terminator. */
+KuriKingAnimEntry data_ov074_02122f34[14] = {
+    {&gKurikingAngerAnimationFile, &data_ov009_02112404, 0x40000000},
+    {&gKurikingDamageBAnimationFile, &data_ov009_0211244c, 0x40000000},
+    {&gKurikingDamageFAnimationFile, &data_ov009_0211244c, 0x40000000},
+    {&gKurikingDownStartAnimationFile, &data_ov010_02112464, 0x40000000},
+    {&gKurikingDownAnimationFile, &data_ov010_021124c4, 0},
+    {&gKurikingSerchWaitAnimationFile, &data_ov009_02112434, 0},
+    {&gKurikingTurnAnimationFile, &data_ov010_021124ac, 0x40000000},
+    {&data_ov074_02123030, &data_ov010_021124ac, 0},
+    {&gKurikingWalkAnimationFile, &data_ov010_021124ac, 0},
+    {&gKurikingWalkEndAnimationFile, &data_ov010_021124ac, 0x40000000},
+    {&gKurikingWalkStartAnimationFile, &data_ov010_021124ac, 0x40000000},
+    {&gKurikingSpawnAnimationFile, &data_ov009_02112404, 0x40000000},
+    {&data_ov074_02123030, &data_ov010_021124ac, 0x40000000},
+    {0, 0, 0},
+};
+
+/* Is clip `idx` the one currently playing: compare its file pointer with the
+ * dExtAnmModel_c's. */
+int daKuriKing_c::IsAnimPlaying(int idx) {
+    SharedFilePtr *anim = data_ov074_02122f34[idx].anim;
+    return this->mAnmModel.file == anim->filePtr;
+}
+
+/* Start clip `idx`: its BCA on the dExtAnmModel_c and its BTA on the texture
+ * transformer. */
+void daKuriKing_c::PlayAnim(int idx) {
+    void *file1 = data_ov074_02122f34[idx].anim->filePtr;
+    int flags = data_ov074_02122f34[idx].animArg;
+    this->mAnmModel.SetAnim((BCA_File *)file1, flags, 0x1000, 0);
+    this->mTextureTransformer.SetFile(*data_ov074_02122f34[idx].btaFile, 0, 0x1000, 0);
+}
+
+int daKuriKing_c::CleanupResources()
+{
+    int i;
+
+    if (param1 == 0x1111) {
+        return CleanupVanishResources();
+    }
+    gScaleUpKinokoModelFile.Release();
+    UnloadKeyModels(2);
+    data_ov084_02130cf8.Release();
+    for (i = 0; i < 7; i++)
+        sKurikingMinionAnimationFiles[i]->Release();
+    gKurikingModelModelFile.Release();
+    for (i = 0; i < 12; i++)
+        sKurikingAnimationFiles[i]->Release();
+    gKurikingAngerTextureSequenceFile.Release();
+    return 1;
+}
+
+int daKuriKing_c::Render()
+{
+    if (param1 == 0x1111)
+        return RenderVanish();
+    if (mShouldRender == 0) return 1;
+    mAnmModel.Render(&mScale);
+    mTextureSequence.Update(mAnmModel.data);
+    mMaterialChanger.Update(mAnmModel.data);
+    mTextureTransformer.Update(mAnmModel.data);
+    return 1;
+}
+
+int daKuriKing_c::Behavior()
+{
+    int t;
+    int u;
+    int quake;
+
+    if (param1 == 0x1111) {
+        return BehaviorVanish();
+    }
+
+    t = FX_MUL(mWalkSpeed, 0x646);
+    u = FX_MUL(t, 0x546000);
+    mGoombaTargetSpeed = u < 0 ? -u : u;
+
+    /* The camera frames the main boss (not param1 0x1111) every frame
+       except in state 7 (defeat). */
+    if (mState != 7) {
+        gCamera->mFramedActor = this;
+    }
+
+    UpdateAnimation();
+    UpdateState();
+    UpdatePos(0);
+    UpdateWMClsn(mWithMeshClsn, 0);
+    HandleCylinderHits();
+    UpdateCylindersAndFootsteps();
+
+    {
+        int i;
+        dCcAcPos_c *p = mdCc_cs;
+        for (i = 0; i < 4; i++) {
+            p->Clear();
+            p->Update();
+            p += 1;
+        }
+    }
+
+    if (mState != 1 && mState != 0) {
+        quake = data_ov074_0212290c[mSizeIndex];
+
+        if (mLeftFootSteppedOnGround != 0) {
+            if (mSizeIndex >= 2) {
+                Vector3 v;
+                v.x = mCylClsnPos[2].x;
+                v.y = mCylClsnPos[2].y;
+                v.z = mCylClsnPos[2].z;
+                HugeLandingDustAt(v, 1);
+            } else {
+                Vector3 v;
+                v.x = mCylClsnPos[2].x;
+                v.y = mCylClsnPos[2].y;
+                v.z = mCylClsnPos[2].z;
+                LandingDustAt(v, 1);
+            }
+            func_02012694(0x15e, &mCamSpacePos);
+            {
+                Vector3 v;
+                v.x = mCylClsnPos[2].x;
+                v.y = mCylClsnPos[2].y;
+                v.z = mCylClsnPos[2].z;
+                Earthquake(v, quake);
+            }
+        }
+
+        if (mRightFootSteppedOnGround != 0) {
+            if (mSizeIndex >= 2) {
+                Vector3 v;
+                v.x = mCylClsnPos[1].x;
+                v.y = mCylClsnPos[1].y;
+                v.z = mCylClsnPos[1].z;
+                HugeLandingDustAt(v, 1);
+            } else {
+                Vector3 v;
+                v.x = mCylClsnPos[1].x;
+                v.y = mCylClsnPos[1].y;
+                v.z = mCylClsnPos[1].z;
+                LandingDustAt(v, 1);
+            }
+            func_02012694(0x15e, &mCamSpacePos);
+            {
+                Vector3 v;
+                v.x = mCylClsnPos[1].x;
+                v.y = mCylClsnPos[1].y;
+                v.z = mCylClsnPos[1].z;
+                Earthquake(v, quake);
+            }
+        }
+    }
+
+    UpdateBodyMatrix();
+    UpdateModelMatrix();
+    UpdateShadows();
+    return 1;
+}
+
+int daKuriKing_c::InitResources()
+{
+    s32 i;
+    s32 j;
+    s32 k;
+    void *p;
+    Vector3 pos;
+
+    if (param1 == 0x1111) {
+        return InitVanishResources();
+    }
+
+    dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
+    LoadKeyModels(2);
+    dExtSimpleModel_c::LoadFile(data_ov084_02130cf8);
+
+    i = 0;
+    do {
+        dExtFrameCtrl_c::LoadFile(*sKurikingMinionAnimationFiles[i]);
+        i++;
+    } while (i < 7);
+
+    i = 0;
+    do {
+        dExtFrameCtrl_c::LoadFile(*sKurikingAnimationFiles[i]);
+        i++;
+    } while (i < 12);
+
+    dExtAnmTexPat_c::LoadFile(gKurikingAngerTextureSequenceFile);
+    p = dExtSimpleModel_c::LoadFile(gKurikingModelModelFile);
+    mAnmModel.SetFile((BMD_File *)p, 1, -1);
+
+    j = 0;
+    do {
+        mShadowModels[j].InitCylinder();
+        j++;
+    } while (j < 3);
+
+    mSizeIndex = 3;
+    p = (void *)(s32)data_ov074_02122e4c[mSizeIndex];
+    mScale.x = (s32)p;
+    mScale.y = (s32)p;
+    mScale.z = (s32)p;
+    mVertAccel = -0xa000;
+    mTerminalVelocity = -0x3c000;
+
+    mSpawnPosX = mPos.x;
+    mSpawnPosY = mPos.y;
+    mSpawnPosZ = mPos.z;
+
+    k = 0;
+    do {
+        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, 0x200004, 0x26fe0);
+        k++;
+    } while (k < 4);
+
+    mAnmModel.SetAnim((BCA_File *)data_ov074_02123030.filePtr, 0, 0x1000, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
+                             *(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr, data_ov010_021123f4);
+
+    i = 0;
+    do {
+        dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
+                                 *data_ov074_02122e5c[i]);
+        i++;
+    } while (i < 7);
+
+    mTextureSequence.SetFile(*(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mMaterialChanger.SetFile(data_ov010_021123f4, 0x40000000, 0x1000, 0);
+    mTextureTransformer.SetFile(data_ov010_021124ac, 0, 0x1000, 0);
+
+    mTextureSequence.speed = 0;
+    mMaterialChanger.currFrame = data_ov074_02122e04[mSizeIndex] << 0xc;
+
+    mWithMeshClsn.Init(this, 0x14000, 0x14000, 0, 0);
+
+    mDirection = -1;
+    mMaxWalkSpeed = (s16)(mDirection * data_ov074_02122dfc[mSizeIndex]);
+    mWalkSpeed = 0;
+    mWalkAngle = 0x1000;
+    mWalkAngle += mWalkSpeed;
+
+    mPos.x = FX_MUL(FX_SinIdx((u16)mWalkAngle >> 4), 0x546000);
+    mPos.z = FX_MUL(FX_CosIdx((u16)mWalkAngle >> 4), 0x546000);
+
+    {
+        s32 a2;
+        s32 a1;
+        s32 a0;
+        s32 a3;
+        a2 = mPos.y;
+        a1 = mPos.z;
+        a0 = mPos.x;
+        a3 = a2 + 0x64000;
+        pos.x = a0;
+        pos.y = a3;
+        pos.z = a1;
+    }
+
+    dBgCh_Gnd ground;
+    ground.SetObjAndPos(pos, 0);
+    if (ground.DetectClsn() != 0) {
+        mPos.y = ground.clsnY;
+    }
+
+    UpdateBodyMatrix();
+    UpdateModelMatrix();
+
+    mMegaMushroomID = 0;
+    mShouldRender = 1;
+    mCurrentScale = 0x1000;
+
+    return 1;
+}
+
+/* The vanish variant's file teardown, from CleanupResources. */
+int daKuriKing_c::CleanupVanishResources() {
+    data_ov084_02130cf8.Release();
+    int i = 0;
+    do {
+        sKurikingMinionAnimationFiles[i]->Release();
+        i++;
+    } while (i < 7);
+    return 1;
+}
+
+/* The vanish variant's render: build the model matrix out of the shared
+ * scratch matrix -- position, then +0x6400 up, rotate by the Euler angles,
+ * then back down -- and draw the model if visible. */
+int daKuriKing_c::RenderVanish() {
+    Vector3 v;
+    Vec3_Asr(&v, &this->mPos, 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x6400, 0);
+    Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,
+                                           this->mAngle.z);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -0x6400, 0);
+    this->mAnmModel.mat4x3 = gScratchMtx;
+
+    if (this->mShouldRender == 0) return 1;
+
+    this->mAnmModel.Render(0);
+    this->mMaterialChanger.Update(this->mAnmModel.data);
+    return 1;
+}
+
+/* The vanish variant's tick: once mLaunched the clone is a thrown projectile --
+ * it bounces on the ground (0x13a/0x13b), dies on water/toxic floor or when
+ * mTimer runs out, and tumbles while airborne. */
+int daKuriKing_c::BehaviorVanish() {
+    Vector3 pos;
+
+    if (this->mLaunched == 0) {
+        return 1;
+    }
+
+    if (DecIfAbove0_Short(&this->mTimer) == 0 || this->mSubState >= 3) {
+        if (!IsOffScreen(this)) {
+            this->PoofDust();
+        }
+        this->MarkForDestruction();
+        return 1;
+    }
+
+    if (this->mWithMeshClsn.JustHitGround()) {
+        if (!IsOffScreen(this)) {
+            if (this->mSubState == 0) {
+                func_02012694(0x13a, &this->mCamSpacePos);
+            } else {
+                func_02012694(0x13b, &this->mCamSpacePos);
+            }
+        }
+        this->mSubState++;
+
+        this->mSpeed.y = this->mHorzSpeed + 0xa000;
+    }
+
+    {
+        int yy = this->mPos.y;
+        int zz = this->mPos.z;
+        int xx = this->mPos.x;
+        int py = yy + 0x190000;
+        pos.x = xx;
+        pos.y = py;
+        pos.z = zz;
+    }
+
+    dBgCh_Gnd rg;
+    rg.StartDetectingWater();
+    rg.StartDetectingToxic();
+    rg.StopDetectingOrdinary();
+    rg.SetObjAndPos(pos, this);
+
+    if (rg.DetectClsn() != 0 && func_02037e20((int *)&rg.surface) != 0 &&
+        rg.clsnY != (int)0x80000000 && this->mPos.y < rg.clsnY) {
+        this->PoofDust();
+        this->MarkForDestruction();
+        return 1;
+    }
+
+    if (this->mTimer < 96) {
+        this->UpdatePos(0);
+        this->UpdateWMClsn(this->mWithMeshClsn, 0);
+
+        this->mAngle.x += 0x1800;
+    }
+
+    /* One drop shadow, through the first shadow matrix. */
+    mShadowMatrices[0] = IDENTITY_MATRIX4X3;
+
+    mShadowMatrices[0].t.x = this->mPos.x >> 3;
+    mShadowMatrices[0].t.y = this->mPos.y >> 3;
+    mShadowMatrices[0].t.z = this->mPos.z >> 3;
+
+    DropShadowRadHeight(this->mShadowModels[0], mShadowMatrices[0], 0x8c000, 0x3e8000, 0xf);
+
+    return 1;
+}
+
+/* The vanish variant's InitResources: loads the seven shared animation files,
+ * binds the model, a single shadow cylinder, material and texture animators,
+ * then seeds the rest angles and the actor-cylinder Init. */
+int daKuriKing_c::InitVanishResources() {
+    int i;
+
+    dExtSimpleModel_c::LoadFile(data_ov084_02130cf8);
+    for (i = 0; i < 7; i++)
+        dExtFrameCtrl_c::LoadFile(*sKurikingMinionAnimationFiles[i]);
+
+    if (this->mAnmModel.SetFile((BMD_File *)data_ov084_02130cf8.filePtr, 1, 1) == 0)
+        return 0;
+
+    if (this->mShadowModels[0].InitCylinder() == 0)
+        return 0;
+
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)data_ov084_02130cf8.filePtr, data_ov084_0213089c);
+
+    this->mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
+
+    this->mAnmModel.SetAnim((BCA_File *)data_ov084_02130cc8.filePtr, 0, 0x1000, 0);
+
+    this->mPrevAngle.x = this->mAngle.x;
+    this->mPrevAngle.y = this->mAngle.y;
+    this->mPrevAngle.z = this->mAngle.z;
+    this->mTerminalVelocity = -0x3c000;
+    this->mMegaMushroomID = 0;
+
+    this->mWithMeshClsn.Init(this, 0x14000, 0x14000, (Vector3_16 *)0, 0);
+
+    return 1;
+}
+
+/* Static-resource ownership (was the handwritten __sinit_ov074_02122978 shard,
+ * 0x3f8). Definition order is the retail initializer's construction order:
+ * the model handle (file 0x395), the texture-sequence handle (file 0x390),
+ * then the twelve animation handles. Their registration nodes are compiler
+ * temporaries, like the PMF descriptors the table initializer below
+ * materializes. */
+ModelFile gKurikingModelModelFile(ASSET_KURIKING_MODEL_BMD);
+TexSeqFile gKurikingAngerTextureSequenceFile(ASSET_KURIKING_ANGER_BTP);
+AnimFile gKurikingAngerAnimationFile(ASSET_KURIKING_ANGER_BCA);
+AnimFile gKurikingDamageBAnimationFile(ASSET_KURIKING_DAMAGE_B_BCA);
+AnimFile gKurikingDamageFAnimationFile(ASSET_KURIKING_DAMAGE_F_BCA);
+AnimFile gKurikingDownStartAnimationFile(ASSET_KURIKING_DOWN_START_BCA);
+AnimFile gKurikingDownAnimationFile(ASSET_KURIKING_DOWN_BCA);
+AnimFile gKurikingSerchWaitAnimationFile(ASSET_KURIKING_SERCH_WAIT_BCA);
+AnimFile gKurikingTurnAnimationFile(ASSET_KURIKING_TURN_BCA);
+AnimFile data_ov074_02123030(ASSET_KURIKING_WAIT_BCA);
+AnimFile gKurikingWalkAnimationFile(ASSET_KURIKING_WALK_BCA);
+AnimFile gKurikingWalkEndAnimationFile(ASSET_KURIKING_WALK_END_BCA);
+AnimFile gKurikingWalkStartAnimationFile(ASSET_KURIKING_WALK_START_BCA);
+AnimFile gKurikingSpawnAnimationFile(ASSET_KURIKING_SPAWN_BCA);
+
+/* The three descriptors that target free stubs, not members, stay named
+ * here in ROM address order. The fifteen member descriptors are named
+ * inline in the table initializer above; the compiler materializes those
+ * as temporaries (a same-TU member PMF is not a static initializer). */
+KuriKingFreeState data_ov074_02122d9c = { (void (*)())func_ov074_0212007c };
+KuriKingFreeState data_ov074_02122dbc = { (void (*)())func_ov074_021203e0 };
+
+/* Size-indexed material parameters, in ROM order. Retail words are
+ * 0x00d00000/0x00500080 here and 0x003c0059/0x0001001e below. */
+unsigned short data_ov074_02122dfc[4] = {0x0000, 0x00d0, 0x0080, 0x0050};
+unsigned short data_ov074_02122e04[4] = {0x0059, 0x003c, 0x001e, 0x0001};
+
+KuriKingFreeState data_ov074_02122e0c = { (void (*)())func_ov074_021201ec };
+
+KuriKingStateTable data_ov074_021230f8;
+
+/* The two registry factories close the unit (ov074 .text 0x02122764..
+ * 0x0212290c), KURIKING_VANISH first. Both construct the same 0x610-byte
+ * class; the registry profile selects the actor variant. */
+
+/* Reconstructed source-style name: SM64DS proves daKuriKing_c through RTTI,
+ * allocation size, vtable identity, and the KURIKING_VANISH registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: ExplosionGoomba_Spawn. */
+daKuriKing_c *daKuriKing_c_classInit_KURIKING_VANISH(void) {
+    return new daKuriKing_c;
+}
+
+/* Reconstructed source-style name: SM64DS proves daKuriKing_c through RTTI,
+ * allocation size, vtable identity, and the KURIKING registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: Goomboss_Spawn. */
+daKuriKing_c *daKuriKing_c_classInit_KURIKING(void) {
+    return new daKuriKing_c;
+}
+extern AnimFile data_ov084_02130ce8;
+extern AnimFile data_ov084_02130ce0;
+extern AnimFile data_ov084_02130cd0;
+extern AnimFile data_ov084_02130cc0;
+extern AnimFile gKuriboRecoverAnimationFile;
+extern AnimFile data_ov084_02130cf0;
+
+SharedFilePtr *const sKurikingMinionAnimationFiles[7] = {
+    &data_ov084_02130ce8,         &data_ov084_02130ce0, &data_ov084_02130cd0, &data_ov084_02130cc0,
+    &gKuriboRecoverAnimationFile, &data_ov084_02130cc8, &data_ov084_02130cf0,
+};
+
+SharedFilePtr *const sKurikingAnimationFiles[12] = {
+    &gKurikingAngerAnimationFile,     &gKurikingDamageBAnimationFile,
+    &gKurikingDamageFAnimationFile,   &gKurikingDownStartAnimationFile,
+    &gKurikingDownAnimationFile,      &gKurikingSerchWaitAnimationFile,
+    &gKurikingTurnAnimationFile,      &data_ov074_02123030,
+    &gKurikingWalkAnimationFile,      &gKurikingWalkEndAnimationFile,
+    &gKurikingWalkStartAnimationFile, &gKurikingSpawnAnimationFile,
+};
+
+/* The two registry entries share the class, with distinct factories and flags.
+ * SpawnInfo field names describe the framework consumers, not original names. */
+SpawnInfo<daKuriKing_c> g_profile_KURIKING = {daKuriKing_c_classInit_KURIKING,
+                                              0x00c6,
+                                              0x0016,
+                                              0x34800000,
+                                              0,
+                                              0x00100000,
+                                              0x03000000,
+                                              0x03000000};
+
+SpawnInfo<daKuriKing_c> g_profile_KURIKING_VANISH = {daKuriKing_c_classInit_KURIKING_VANISH,
+                                                     0x00c7,
+                                                     0x0017,
+                                                     0x24800002,
+                                                     0,
+                                                     0x00100000,
+                                                     0x03000000,
+                                                     0x03000000};

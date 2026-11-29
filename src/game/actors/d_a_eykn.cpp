@@ -1,0 +1,753 @@
+//cpp
+/* Enemy - Mr. I (EYEKUN / EYEKUN_BOSS). Not daIwante_c.
+ * The small eye and the big one that holds a star turn in place and shoot
+ * EYEKUN_BEAM. Circling one of them until the yaw count passes kDizzyYaw
+ * makes it die. Wait, attack, and die are the three rows of
+ * gEyknStates.
+ *
+ * deslop leftovers:
+ * - daPly_c::Hurt stays a scalar extern; daPly_c.h does not declare it.
+ * - func_0201267c is the bank-3 veneer around Sound::Play. Sound::Play(3,
+ *   id, Vector3 &) is +4 a call: St_Die_Init 0xd4->0xd8, St_Attack_Main
+ *   0x314->0x318, St_Die_Main (two calls) 0x3dc->0x3e4. &mCamSpacePos
+ *   does not bind to Vector3 &.
+ * - dActor_c::func_0200f760 clears cylinder +0x18 bit 2 unless the closest
+ *   player's byte at +0x6fb is set. No recovered name.
+ * - UpdateCircling `if (actorID == kBigMrI)` is 0x154->0x148, so it goes
+ *   through IsActorID. CheckAttacks' egg test and its player test go
+ *   through IsActorID and IsPlayerActor; written plainly they are each
+ *   0x17c->0x170, both at once 0x17c->0x164.
+ * - St_Wait_Main `mAngle.y += mHorzSpeed` is 0x44->0x48.
+ * - St_Attack_Main `(u16)mAngle.x/.y/.z` is 44 words off at 0x314. The
+ *   unsigned-short pun is what loads them with ldrh.
+ *   Kept (#821 r82): `rot = mAngle;`, plain field copies in either order and
+ *   a Vector3_16 copy-init -> ldrsh, 44 words off (copy-init 0x32c).
+ * - St_Die_Main's blue-coin position as plain field copies is 13 words
+ *   off at 0x3dc.
+ * - St_Attack_Main's three aim points written off mTarget are
+ *   0x314->0x32c. LookForPlayer's eye point written off the player is
+ *   27 words off at 0xcc.
+ * - The shadow matrix is twelve s32s. Assigning a Matrix4x3 in
+ *   InitResources is 0x298->0x2b4.
+ * - gEyknModelFile and gEyknDeathAnimationFile load eyekun.bmd and
+ *   eyekun_dead.bca. gEyknCloseTextureSequenceFile and
+ *   gEyknOpenTextureSequenceFile load the close/open BTP animations.
+ *   gEyknDeathAnimationFilePtr and gEyknTextureSequenceFiles hold the
+ *   readonly resource pointers. data_ov002_0210da38 is ov002's shared
+ *   sleep-bubble model.
+ * - gCurrentSublevel is the current sublevel. 0x2e maps through
+ *   SUBLEVEL_LEVEL_TABLE to course 19, which is not BBH's entrance
+ *   (that is sublevel 0xc). On 0x2e the kill is entered in the death
+ *   table; otherwise the eye is only marked for destruction.
+ * - Both registry profiles, native state descriptors and readonly resource
+ *   pointer tables are compiler-owned alongside the existing initializer.
+ *
+ * daEykn_c_classInit_EYEKUN_BOSS (0x021219cc) and daEykn_c_classInit_EYEKUN
+ * (0x02121a1c) are reconstructed names (RTTI daEykn_c, the two registry
+ * profiles); retail does not store them. Historical aliases: BigMrI_Spawn
+ * and MrI_Spawn. Each hand-called fBase_c::operator new(536) + the inherited
+ * dActor_c ctor + this class's vtable store + the four member subobjects in
+ * field order (dExtAnmModel_c, dExtAnmTexPat_c, dExtShadowModel_c, dCcAcPos_c).
+ * daEykn_c has no user-declared constructor, so both factories are now
+ * `new daEykn_c()`. This TU keeps `#pragma defer_codegen off`, so emission
+ * follows source order (ROM-ascending); the two factories append after
+ * InitResources, in ROM order.
+ */
+
+#pragma defer_codegen off
+
+#include "daEykn_c.h"
+#include "ParticleIds.h"
+#include "common.h"
+#include "types.h"
+#include "SpawnInfo.h"
+#include "SharedFilePtr.h"
+#include "daPly_c.h"
+#include "Sound.h"
+#include "Particle__System.h"
+#include "dBgCh_Gnd.h"
+#include "nitro/fx/fx.h"
+#include "math/Approach.h"
+#include "math/MtxStack.h"
+#include "nitro/fx/fx_trig.h"
+#include "math/CalcLib.h"
+
+ModelFile gEyknModelFile(0x02f7);                 // EYEKUN_BMD
+TexSeqFile gEyknCloseTextureSequenceFile(0x02f8); // EYEKUN_CLOSE_BTP
+TexSeqFile gEyknOpenTextureSequenceFile(0x02fb);  // EYEKUN_OPEN_BTP
+AnimFile gEyknDeathAnimationFile(0x02f9);         // EYEKUN_DEAD_BCA
+
+/* Native member pointers produce the six constant descriptors and initialize
+ * the wait/attack/die rows in BSS. Names describe their consumers; the ROM
+ * preserves neither these variable names nor the original source spelling. */
+
+daEykn_c::State gEyknStates[3] = {
+    {&daEykn_c::St_Wait_Init, &daEykn_c::St_Wait_Main},
+    {&daEykn_c::St_Attack_Init, &daEykn_c::St_Attack_Main},
+    {&daEykn_c::St_Die_Init, &daEykn_c::St_Die_Main},
+};
+
+extern "C" {
+int AngleDiff(int a, int b);
+
+/* Sine and cosine pairs indexed by (angle >> 4) * 2. */
+extern s8 gCurrentSublevel; /* current sublevel id */
+extern ModelFile data_ov002_0210da38; /* sleep-bubble model, out of ov002 */
+extern SharedFilePtr *const gEyknTextureSequenceFiles[2] = {&gEyknCloseTextureSequenceFile,
+                                                            &gEyknOpenTextureSequenceFile};
+extern SharedFilePtr *const gEyknDeathAnimationFilePtr = &gEyknDeathAnimationFile;
+}
+
+/* Debug-table actor ids, and the thresholds this file compares against. */
+enum {
+    kYoshiEgg = 9,
+    kPlayer = 0xbf,
+    kSmallMrI = 0x106,
+    kBigMrI = 0x107,
+    kMrIBeam = 0x108,
+    kBlueCoin = 0x122,
+    kCircleFrames = 0x2e,
+    kDizzyYaw = 0x17fff,
+    kBigTurnLimit = 0x190,
+    kSmallTurnLimit = 0x320,
+    kWatchFov = 0x190,
+    kWatchRange = 0x5dc000,
+    kKillHit = 0x40000,
+    kDeathPtcl0 = 0x13a,
+    kDeathPtcl1 = 0x13b
+};
+
+daEykn_c::~daEykn_c()
+{
+}
+
+static inline int IsActorID(dActor_c *actor, int id) {
+    return actor->actorID == id;
+}
+
+/* Accumulates the yaw the eye turns while following a player around it in one
+ * direction. Turning the other way, or too slowly, for 0x2e frames starts the
+ * count again. Returns 1 once the count passes 0x17fff: the eye is dizzy. */
+int daEykn_c::UpdateCircling()
+{
+    int delta;
+    int limit;
+
+    delta = (short)(mAngle.y - mTurnRefAngleY);
+    if (IsActorID(this, kBigMrI))
+        limit = kBigTurnLimit;
+    else
+        limit = kSmallTurnLimit;
+
+    if (delta > limit) {
+        if (mCircleAngle >= 0) {
+            mCircleAngle += delta;
+            mCircleTimer = kCircleFrames;
+        } else {
+            if (mCircleTimer == 0)
+                mCircleAngle = 0;
+            DecIfAbove0_Byte(&mCircleTimer);
+        }
+    } else if (delta < -limit) {
+        if (mCircleAngle <= 0) {
+            mCircleAngle += delta;
+            mCircleTimer = kCircleFrames;
+        } else {
+            if (mCircleTimer == 0)
+                mCircleAngle = 0;
+            DecIfAbove0_Byte(&mCircleTimer);
+        }
+    } else {
+        if (mCircleTimer == 0)
+            mCircleAngle = 0;
+        DecIfAbove0_Byte(&mCircleTimer);
+    }
+
+    if (mCircleAngle > kDizzyYaw || mCircleAngle < -kDizzyYaw) {
+        mCircleAngle = 0;
+        mCircleTimer = kCircleFrames;
+        return 1;
+    }
+    return 0;
+}
+
+/* Steps the eye's texture animation through two identical blinks: steps 1-3
+ * and steps 4-6 each play the gEyknCloseTextureSequenceFile sequence, then the
+ * gEyknOpenTextureSequenceFile sequence. Step 7 resets to 0 and returns 1, one call
+ * after the second blink finishes. */
+int daEykn_c::UpdateEyeAnim()
+{
+    switch (mSubState) {
+    case 0:
+        return 0;
+    case 1:
+    case 4:
+        mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        mTextureSequence.SetFlags(0x40000000);
+        mTextureSequence.speed = 0x1000;
+        mTextureSequence.currFrame = 0;
+        mSubState++;
+        /* fall through */
+    case 2:
+    case 5:
+        if (mTextureSequence.Finished() != 0) {
+            mTextureSequence.SetFile(*(BTP_File *)gEyknOpenTextureSequenceFile.filePtr, 0, 0x1000,
+                                     0);
+            mTextureSequence.SetFlags(0x40000000);
+            mTextureSequence.speed = 0x1000;
+            mTextureSequence.currFrame = 0;
+            mSubState++;
+        }
+        mTextureSequence.Advance();
+        return 0;
+    case 3:
+    case 6:
+        if (mTextureSequence.Finished() != 0)
+            mSubState++;
+        mTextureSequence.Advance();
+        return 0;
+    case 7:
+        mSubState = 0;
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+void daEykn_c::ResetEyeAnim()
+{
+    mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFlags(0x40000000);
+    mTextureSequence.speed = 0x1000;
+    mTextureSequence.currFrame = 0;
+    mSubState = 0;
+}
+
+/* Starts the blink that ends in a shot. Returns 0 if one is already running. */
+int daEykn_c::StartEyeAnim()
+{
+    if (mSubState == 0) {
+        mSubState++;
+        return 1;
+    }
+
+    return 0;
+}
+
+/* Watches for the closest visible player within range, inside the eye's
+ * field of view and with a clear line of sight, and starts the attack. */
+void daEykn_c::LookForPlayer()
+{
+    daPly_c *p = ClosestNonVanishPlayer();
+    if (p == 0)
+        return;
+    if (Vec3_Dist(&mPos, &p->mPos) > kWatchRange)
+        return;
+    if (AngleDiff(Vec3_HorzAngle(&mPos, &p->mPos), mAngle.y) > kWatchFov)
+        return;
+    int px = p->mPos.x;
+    int pz = p->mPos.z;
+    int py = p->mPos.y + 0x8c000;
+    Vector3 v;
+    v.x = px;
+    v.y = py;
+    v.z = pz;
+    if (DetectRaycastClsn(v, mPos, false) != 0)
+        return;
+    mTarget = p;
+    mCircleTimer = kCircleFrames;
+    SetState(1);
+}
+
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == kPlayer;
+}
+
+/* An egg (actor 9) or an explosion kills the eye. A player (actor 0xbf)
+ * touching it is hurt, unless hit flag 0x40000 is set, which kills the eye
+ * with particle systems kDeathPtcl0 and kDeathPtcl1 attached. */
+void daEykn_c::CheckAttacks()
+{
+    dActor_c *egg = FindEgg(mdCcAcPos_c);
+    if ((egg != 0 && IsActorID(egg, kYoshiEgg)) || FindExplosionActor(mdCcAcPos_c) != 0) {
+        Sound::PlayBank0(9, mCamSpacePos);
+        SetState(2);
+        return;
+    }
+
+    if (mdCcAcPos_c.otherOwner == 0) return;
+
+    daPly_c *f = static_cast<daPly_c *>(FindWithID(mdCcAcPos_c.otherOwner));
+    if (f == 0) return;
+
+    if (!IsPlayerActor(f))
+        return;
+
+    if (mdCcAcPos_c.hitFlags & kKillHit) {
+        mParticleID0 =
+            Particle::System::New(mParticleID0, kDeathPtcl0, mPos.x, mPos.y, mPos.z, 0, 0);
+        mParticleID1 = Particle::System::NewCleanParticle(mParticleID1, kDeathPtcl1, mPos.x, mPos.y,
+                                                          mPos.z, 0);
+        SetState(2);
+        return;
+    }
+
+    Vector3 hv;
+    hv.x = mPos.x;
+    hv.y = mPos.y;
+    hv.z = mPos.z;
+    f->Hurt(hv, 2, 0xc000, 1, 0, 1);
+}
+
+void daEykn_c::UpdateModelTransform()
+{
+    Matrix4x3_FromRotationXYZExt(&mAnmModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+    mShadowMat.t.x = mPos.x >> 3;
+    mShadowMat.t.y = mPos.y >> 3;
+    mShadowMat.t.z = mPos.z >> 3;
+    DropShadowRadHeight(mShadowModel, mShadowMat, mScale * 0xb4, mShadowHeight, 0xf);
+}
+
+/* State 2 exec: spin with a wobble, play the death animation, shrink to scale
+ * 0xa4, then despawn, spawning actor 0x122 (small one) or releasing the star
+ * (big one). */
+int daEykn_c::St_Die_Main()
+{
+    u32 id0;
+
+    ApproachLinear(mHorzSpeed, mDeathSpinSpeed, 300);
+    mAngle.y = (mAngle.y + mHorzSpeed);
+    mDeathSpinAngle += mHorzSpeed;
+    if (mDeathSpinAngle / 131070 != 0) {
+        func_0201267c(0x119, &mCamSpacePos);
+    }
+    mDeathSpinAngle %= 131070;
+
+    id0 = mParticleID0;
+    if (id0 != 0 && mParticleID1 != 0) {
+        Particle::System *p0;
+        Particle::System *p1;
+        mParticleID0 = Particle::System::New(id0, kDeathPtcl0, mPos.x, mPos.y, mPos.z, 0, 0);
+        mParticleID1 = Particle::System::NewCleanParticle(mParticleID1, kDeathPtcl1, mPos.x, mPos.y,
+                                                          mPos.z, 0);
+        p0 = Particle::System::FromUniqueID(mParticleID0);
+        p1 = Particle::System::FromUniqueID(mParticleID1);
+        if (p0 != 0) {
+            p0->callbackScale = 0x7fff;
+        }
+        if (p1 != 0) {
+            p1->callbackScale = 0x7fff;
+        }
+    }
+
+    switch (mSubState) {
+    case 0: {
+        s16 sinv = FX_SinIdx(mWobblePhase >> 4);
+        mAngle.x = (FX_MUL(mWobbleAmp, sinv));
+        mWobblePhase = ((s16)mWobblePhase + 0xe000);
+        ApproachLinear(mWobbleAmp, 0, 0x1b);
+        if (DecIfAbove0_Byte(&mSubTimer) == 0) {
+            mSubState++;
+        }
+        break;
+    }
+    case 1:
+        mAnmModel.Advance();
+        if (mAnmModel.Finished() != 0) {
+            mSubState++;
+        }
+        break;
+    case 2: {
+        int scale;
+        if (ApproachLinear(mScale, 0xa4, 0xa4) != 0) {
+            mSubState++;
+        }
+        scale = mScale;
+        dActor_c::mScale.x = scale;
+        dActor_c::mScale.y = scale;
+        dActor_c::mScale.z = scale;
+        if (IsActorID(this, kSmallMrI)) {
+            mdCcAcPos_c.radius = mScale * 0x55;
+        } else {
+            if (IsActorID(this, kBigMrI)) {
+                mdCcAcPos_c.radius = mScale * 0x55;
+            }
+        }
+        break;
+    }
+    case 3: {
+        if (IsActorID(this, kSmallMrI)) {
+            /* Plain field copies are 13 words off. */
+            int yadj, zcopy, y, z, x;
+            Vector3 pos;
+            y = mPos.y;
+            z = mPos.z;
+            yadj = 0x78000;
+            yadj = y + yadj;
+            zcopy = z;
+            x = mPos.x;
+            pos.x = x;
+            pos.z = zcopy;
+            pos.y = yadj;
+            Spawn(kBlueCoin, 2, pos, 0, mAreaId, -1);
+            PoofDust();
+        } else {
+            if (IsActorID(this, kBigMrI)) {
+                unsigned char star = (param1 & 0xf);
+                UntrackAndSpawnStar(mStarTrackID, star, mPos, 4);
+                Particle::System::NewSimple(kPtclTriplePoofA, mPos.x, mPos.y, mPos.z);
+                Particle::System::NewSimple(kPtclTriplePoofB, mPos.x, mPos.y, mPos.z);
+                Particle::System::NewSimple(kPtclTriplePoofC, mPos.x, mPos.y, mPos.z);
+            }
+        }
+        func_0201267c(0xc4, &mCamSpacePos);
+        if (gCurrentSublevel == 0x2e) {
+            KillAndTrackInDeathTable();
+        } else {
+            MarkForDestruction();
+        }
+        break;
+    }
+    }
+    return 1;
+}
+
+/* State 2 init: spin on in the direction of the last turn. */
+int daEykn_c::St_Die_Init()
+{
+    short diff = mAngle.y - mTurnRefAngleY;
+    mHorzSpeed = diff;
+    if (mHorzSpeed > 0)
+        mDeathSpinSpeed = 0x2500;
+    else
+        mDeathSpinSpeed = -0x2500;
+    mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetFlags(0x40000000);
+    mAnmModel.speed = 0x2800;
+    mAnmModel.currFrame = 0;
+    mSubState = 0;
+    mSubTimer = kCircleFrames;
+    mWobblePhase = 0;
+    func_0201267c(0x119, &mCamSpacePos);
+    mFlags &= ~1;
+    mStateID = 2;
+    mWobbleAmp = 0x500;
+    return 1;
+}
+
+/* State 1 exec: turn toward the target, blink and fire a bullet (actor 0x108)
+ * each time the blink reaches step 7, and fall back to waiting when the target
+ * leaves range, vanishes or goes behind terrain. The three aim points
+ * are built through locals; written off mTarget the function grows
+ * 0x314->0x32c. */
+int daEykn_c::St_Attack_Main()
+{
+    Vector3_16 rot;
+    Vector3 target1;
+    Vector3 target2;
+    Vector3 pos;
+    Vector3 target3;
+    s16 ang;
+
+    {
+        daPly_c *pl;
+        s32 py;
+        s32 pz;
+        s32 yoff;
+
+        pl = mTarget;
+        py = pl->mPos.y;
+        pz = pl->mPos.z;
+        yoff = py + 0x78000;
+        target1.x = pl->mPos.x;
+        target1.y = yoff;
+        target1.z = pz;
+    }
+
+    Vec3_HorzAngle(&mPos, &target1);
+    ang = Vec3_VertAngle(&mPos, &target1);
+    UpdateAngle(mAngle.x, ang, 2, 0x320);
+    ang = Vec3_HorzAngle(&mPos, &target1);
+    UpdateAngle(mAngle.y, ang, 2, 0x8fc);
+
+    if ((s16)(mAngle.y - mTurnRefAngleY) == 0) {
+        if (DecIfAbove0_Byte(&mShotTimer) == 0 && StartEyeAnim() != 0)
+            mShotTimer = 83;
+        unk_212 = 0xf0;
+    }
+
+    if (mSubState == 7) {
+        daPly_c *pl2;
+        s32 py2;
+        s32 pz2;
+        s32 yoff2;
+
+        pl2 = mTarget;
+        py2 = pl2->mPos.y;
+        pz2 = pl2->mPos.z;
+        yoff2 = py2 + 0x4b000;
+        target2.x = pl2->mPos.x;
+        target2.y = yoff2;
+        target2.z = pz2;
+
+        {
+            s32 px;
+            s32 pz;
+            s32 scale;
+            s32 round;
+            s16 s;
+            int param;
+
+            px = mPos.x;
+            scale = 0x50000;
+            pos.x = px;
+            pos.y = mPos.y;
+            pz = mPos.z;
+            round = 0x800;
+            pos.z = pz;
+
+            {
+                /* ldrh. A (u16) cast is 44 words off. */
+                unsigned short rx = *(unsigned short *)&mAngle.x;
+                unsigned short ry = *(unsigned short *)&mAngle.y;
+                rot.y = ry;
+                rot.x = rx;
+                unsigned short rz = *(unsigned short *)&mAngle.z;
+                rot.z = rz;
+            }
+
+            s = FX_SinIdx((u16)mAngle.y >> 4);
+            pos.x = px + (s32)(((s64)s * scale + round) >> 12);
+
+            s = FX_CosIdx((u16)mAngle.y >> 4);
+            pos.z = pz + (s32)(((s64)s * scale + round) >> 12);
+
+            rot.x = Vec3_VertAngle(&pos, &target2);
+
+            if (IsActorID(this, kBigMrI))
+                param = 1;
+            else
+                param = 0;
+            Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
+            func_0201267c(0x165, &mCamSpacePos);
+            mCircleTimer = kCircleFrames;
+            unk_212 = 0xf0;
+            mShotTimer = 83;
+            mCircleAngle = 0;
+            ResetEyeAnim();
+        }
+    }
+
+    UpdateEyeAnim();
+
+    {
+        daPly_c *p3;
+        s32 y3;
+        s32 z3;
+        s32 yoff3;
+
+        p3 = mTarget;
+        y3 = p3->mPos.y;
+        z3 = p3->mPos.z;
+        yoff3 = y3 + 0x8c000;
+        target3.x = p3->mPos.x;
+        target3.y = yoff3;
+        target3.z = z3;
+    }
+
+    if (UpdateCircling() != 0) {
+        SetState(2);
+    } else if (Vec3_Dist(&mPos, &target1) > kWatchRange) {
+        SetState(0);
+    } else if (mTarget->mIsVanish != 0) {
+        SetState(0);
+    } else if (DetectRaycastClsn(target3, mPos, false) != 0) {
+        SetState(0);
+    }
+
+    CheckAttacks();
+    return 1;
+}
+
+int daEykn_c::St_Attack_Init()
+{
+    unk_212 = 0xf0;
+    mShotTimer = 0;
+    mCircleAngle = 0;
+    mStateID = 1;
+    ResetEyeAnim();
+    return 1;
+}
+
+/* State 0 exec: level out, keep turning, and look for a player. */
+int daEykn_c::St_Wait_Main()
+{
+    ApproachLinear(mAngle.x, 0, 0x320);
+    mAngle.y = mAngle.y + mHorzSpeed;
+    LookForPlayer();
+    CheckAttacks();
+    return 1;
+}
+
+/* State 0 init: drift on in the direction of the last turn. */
+int daEykn_c::St_Wait_Init()
+{
+    short v = mAngle.y - mTurnRefAngleY;
+    if (v >= 0) mHorzSpeed = 0xc8;
+    else mHorzSpeed = -0xc8;
+    ResetEyeAnim();
+    mTarget = 0;
+    mStateID = 0;
+    return 1;
+}
+
+void daEykn_c::RunState()
+{
+    (this->*mState->exec)();
+}
+
+void daEykn_c::RunStateInit()
+{
+    (this->*mState->init)();
+}
+
+void daEykn_c::SetState(int state)
+{
+    mState = &gEyknStates[state];
+    RunStateInit();
+}
+
+s32 daEykn_c::CleanupResources()
+{
+    UnloadBlueCoinModel();
+    data_ov002_0210da38.Release();
+    gEyknModelFile.Release();
+    for (s32 i = 0; i < 2; ++i) {
+        gEyknTextureSequenceFiles[i]->Release();
+    }
+    gEyknDeathAnimationFilePtr->Release();
+    return 1;
+}
+
+/* daEykn_c::OnPendingDestroy -- vtable slot 12. The ROM body is empty: the
+ * override exists only to occupy the slot. */
+void daEykn_c::OnPendingDestroy()
+{
+}
+
+int daEykn_c::Render()
+{
+    mTextureSequence.Update(mAnmModel.data);
+    /* Not &mScale: daEykn_c's own s32 mScale hides dActor_c's vector. */
+    mAnmModel.Render(&this->dActor_c::mScale);
+    return 1;
+}
+
+int daEykn_c::Behavior()
+{
+    RunState();
+    func_0200f760(&mdCcAcPos_c);
+    mTurnRefAngleY = mAngle.y;
+    mdCcAcPos_c.Clear();
+    mdCcAcPos_c.Update();
+    UpdateModelTransform();
+    return 1;
+}
+
+s32 daEykn_c::InitResources()
+{
+    BMD_File *bmd;
+    LoadBlueCoinModel();
+
+    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    bmd = dExtSimpleModel_c::LoadFile(gEyknModelFile);
+    (&mAnmModel)->SetFile(bmd, 1, 1);
+
+    int i;
+    for (i = 0; i < 2; i++) {
+        SharedFilePtr *seq = gEyknTextureSequenceFiles[i];
+        dExtAnmTexPat_c::LoadFile(*seq);
+        BMD_File *bmd2 = (BMD_File *)gEyknModelFile.filePtr;
+        BTP_File *btp = (BTP_File *)seq->filePtr;
+        dExtAnmTexPat_c::Prepare(*bmd2, *btp);
+    }
+
+    dExtFrameCtrl_c::LoadFile(*gEyknDeathAnimationFilePtr);
+
+    if (!mShadowModel.InitCylinder())
+        return 0;
+
+    if (IsActorID(this, kSmallMrI)) {
+        Vector3 v;
+        v.x = 0;
+        v.y = -0x4b000;
+        v.z = 0;
+        mdCcAcPos_c.Init(this, v, 0x55000, 0x96000, 0x200004, 0x42000);
+        dActor_c::mScale.x = 0x1000;
+        dActor_c::mScale.y = 0x1000;
+        dActor_c::mScale.z = 0x1000;
+        mScale = 0x1000;
+    } else {
+        if (IsActorID(this, kBigMrI)) {
+            Vector3 v;
+            v.x = 0;
+            v.y = -0x96000;
+            v.z = 0;
+            mdCcAcPos_c.Init(this, v, 0xaa000, 0x12c000, 0x200004, 0);
+            dActor_c::mScale.x = 0x2000;
+            dActor_c::mScale.y = 0x2000;
+            dActor_c::mScale.z = 0x2000;
+            mScale = 0x2000;
+            {
+                unsigned char starID = (param1 & 0xf);
+                mStarTrackID = TrackStar(starID, 2);
+            }
+        }
+    }
+
+    mVertAccel = 0;
+    mTerminalVelocity = 0;
+    SetState(0);
+
+    mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, 0, 0x1000, 0);
+
+    mAnmModel.speed = 0x1000;
+    mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
+
+    mTextureSequence.speed = 0x1000;
+    mTarget = 0;
+    mCircleTimer = kCircleFrames;
+
+    mShadowMat = IDENTITY_MATRIX4X3;
+
+    dBgCh_Gnd ray;
+    ray.SetObjAndPos(mPos, this);
+    int y;
+    if (ray.DetectClsn()) {
+        y = (mPos.y - ray.clsnY) + 0x1e000;
+    } else {
+        y = 0x12c000;
+    }
+    mShadowHeight = y;
+    UpdateModelTransform();
+
+    return 1;
+}
+
+daEykn_c *daEykn_c_classInit_EYEKUN_BOSS() {
+    return new daEykn_c();
+}
+
+daEykn_c *daEykn_c_classInit_EYEKUN() {
+    return new daEykn_c();
+}
+
+extern "C" {
+SpawnInfo<daEykn_c> g_profile_EYEKUN = {
+    daEykn_c_classInit_EYEKUN, 0x106, 0x78, 0x10000003, 0, 0x5f000, 0x1000000, 0xbb8000};
+SpawnInfo<daEykn_c> g_profile_EYEKUN_BOSS = {
+    daEykn_c_classInit_EYEKUN_BOSS, 0x107, 0x79, 0x10000003, 0, 0xbe000, 0x1000000, 0xbb8000};
+}

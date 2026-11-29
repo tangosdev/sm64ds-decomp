@@ -4,8 +4,6 @@
 #include "types.h"
 #include "dBgActor_c.h"
 
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
-
 /**
  * Rolling log from the ex_m_map stage (Emm; data/stage/ex_m_map in the ROM
  * file table -- not Tiny-Huge Island, whose stage dirs are tibi_deka_*).
@@ -19,11 +17,11 @@ extern "C" void *_ZN7fBase_cnwEj(unsigned size);
  *
  * mBobPhase sits at 0x31e in dBgActor_c's tail padding; mBasePosY /
  * mBobAmplitude follow. InitResources seeds all three; Behavior advances
- * the phase and bobs mPosY on a sine of it. Nothing writes mAngle*.
+ * the phase and bobs mPos.y on a sine of it. Nothing writes mAngle*.
  */
 struct daObjEmmLog_c : dBgActor_c {
-    s16 mBobPhase;          /* 0x31e -- seeded from mAngleX, += 0x200 per Behavior */
-    s32 mBasePosY;          /* 0x320 -- InitResources copies mPosY */
+    s16 mBobPhase;          /* 0x31e -- seeded from mAngle.x, += 0x200 per Behavior */
+    s32 mBasePosY;          /* 0x320 -- InitResources copies mPos.y */
     s32 mBobAmplitude;      /* 0x324 -- 0x64000, or the spawn byte * 0xa000 */
 
     /* Inline empty dtor: mwccarm emits D1 then D0, no D2. */
@@ -33,18 +31,8 @@ struct daObjEmmLog_c : dBgActor_c {
     s32 CleanupResources();   /* slot  3 */
     s32 Behavior();           /* slot  6 */
     s32 Render();             /* slot  9 */
-
-    /* Leaf until fBase_c::operator new(unsigned long) lands (#2570).
-     * MWCC has no size_t here; unsigned long is the new-expression operand. */
-    static void *operator new(size_t size)
-    {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjEmmLog_c_size_must_be_0x328[sizeof(daObjEmmLog_c) == 0x328 ? 1 : -1];
-#endif
 
 #endif /* DAOBJEMMLOG_C_H */

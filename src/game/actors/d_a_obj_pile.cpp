@@ -1,0 +1,213 @@
+//cpp
+/* Production translation unit for ov091/daObjPile_c.
+ * 11 function(s), .text 0x021333fc..0x02133968.
+ *
+ * PILE, the stump: it starts with three steps to sink. A ground pound sinks it
+ * one step, a mega hit sinks the rest, and reaching the bottom drops coins.
+ *
+ * NAME: _ZTS11daObjPile_c is "11daObjPile_c" at ov091 0x02135288; _ZTI at
+ * 0x0213527c reads [__si_class_type_info, that string, _ZTI10dBgActor_c].
+ * The tree previously called the class Stump (coined; vtable address only).
+ *
+ * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x021333fc), D0
+ * (0x02133440), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * the same pragma lays .text down in source order, so this file is ROM-ascending.
+ * The registry factory daObjPile_c_classInit (0x02133938) abuts the rest
+ * of the run and is written last.
+ *
+ * What stays:
+ * - Behavior's SpawnCoins passes a Vector3(x, y, z) temporary built from the
+ *   local, so the call copies the triple first. Sink passes a
+ *   two-Vector3 stack struct's second triple directly. Those are different
+ *   calls; do not unify them.
+ * - Sink's else path materializes offset 0x31e from the pool because that
+ *   displacement is not an ARM immediate.
+ *   The early `if (mStepsLeft != 0) return` stays; wrapping the tail is a
+ *   different schedule.
+ * - OnHitByMegaChar and OnGroundPounded keep the reference-null tests
+ *   (`if (&player == 0)`, `if (&other == 0)`). OnGroundPounded's flag is int:
+ *   the callee compares the full register, and the caller materializes 0
+ *   then optionally 1. func_02012694 plays bank 3 at mCamSpacePos. It is not
+ *   Sound::PlayBank3 (that body is 0x02012664).
+ * - Do not name mPos.
+ * - NotifyTagPileGone and Sink are coined names; the ROM records none. A
+ *   local `daObjPile_c *self = this` is not used: NotifyTagPileGone is a
+ *   leaf, and saving this in another register would add a push.
+ * - The two file handles live at the bottom of this file; the compiler's
+ *   __sinit_d_a_obj_pile.cpp constructs them at overlay load.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjPile_c_AssetId { ASSET_PILE_BMD = 0x0481, ASSET_PILE_KCL = 0x0482 };
+
+#include "decl_common.h"
+#include "daObjPile_c.h"
+#include "daPly_c.h"
+#include "Sound.h"
+#include "SharedFilePtr.h"
+#include "daObjKinokoTag_c.h"
+#include "math/CalcLib.h"
+
+/* local extern: no shared header declares these. */
+
+void func_02012694(unsigned int a, const Vector3 *b);
+
+/* This TU's two file handles: the pile model and its collision file.
+ * InitResources loads both, CleanupResources releases them. Defined at the
+ * end of this file so the constructors do not enter .text. */
+extern ModelFile gPileModelFile;
+extern ClsnFile gPileCollisionFile;
+
+/* ROM order. The out-of-line destructor is the key function, so it stays
+ * first: D1, then D0, and the unused D2 is deadstripped. */
+#pragma defer_codegen off
+
+daObjPile_c::~daObjPile_c() {}
+
+/* Tells the linked KINOKO_TAG (actor 0x140) that its pile is gone. */
+void daObjPile_c::NotifyTagPileGone() {
+    dActor_c *tag = mLinkedTag;
+    if (!tag)
+        return;
+    if (tag->actorID == 0x140)
+        ((daObjKinokoTag_c *)tag)->mLinkedPileGone = 1;
+}
+
+/* Sinks the pile. With flag set it drops every remaining step (60 units each)
+ * and zeroes mStepsLeft; otherwise it drops one step. It then arms the hit
+ * cooldown and moves the model and collider, and once no steps are left it
+ * drops 5 coins (unless mBusy or the death table says otherwise), records the
+ * death and calls NotifyTagPileGone. */
+void daObjPile_c::Sink(int flag) {
+    if (flag != 0) {
+        unsigned char n = mStepsLeft;
+        int m = n * 0x3c;
+        mPos.y -= m << 12;
+        mStepsLeft = 0;
+    } else {
+        mPos.y -= 0x3c000;
+        mStepsLeft--;
+    }
+    mAttackCooldown = 15;
+    UpdateModelPosAndRotY();
+    UpdateClsnPosAndRot();
+    if (mStepsLeft != 0)
+        return;
+
+    Vector3 pos = mPos;
+    pos.y += 0x17c000;
+    if (mBusy == 0) {
+        if (GetBitInDeathTable() == 0) {
+            Vector3 coinPos = pos;
+            SpawnCoins(coinPos, 5, 0x5000, 0);
+        }
+    }
+    TrackInDeathTable();
+    NotifyTagPileGone();
+}
+
+void daObjPile_c::OnHitByMegaChar(daPly_c &player) {
+    if (mBusy)
+        return;
+    if (&player == 0)
+        return;
+    if (mStepsLeft == 0)
+        return;
+    if (mAttackCooldown)
+        return;
+    player.IncMegaKillCount();
+    PoofDust();
+    func_02012694(0x62, &mCamSpacePos);
+    Sink(1);
+}
+
+void daObjPile_c::OnGroundPounded(dActor_c &other) {
+    if (&other == 0)
+        return;
+    if (mStepsLeft == 0)
+        return;
+    if (mAttackCooldown)
+        return;
+    Sound::PlayBank3(0x62, mCamSpacePos);
+    int f = 0;
+    if (other.param1 == 2 || ((daPly_c &)other).mIsMega != 0)
+        f = 1;
+    Sink(f);
+}
+
+s32 daObjPile_c::CleanupResources() {
+    if (mMeshCollider.IsEnabled())
+        mMeshCollider.Disable();
+    gPileModelFile.Release();
+    gPileCollisionFile.Release();
+    return 1;
+}
+
+s32 daObjPile_c::Render() {
+    mModel.Render(0);
+    return 1;
+}
+
+s32 daObjPile_c::Behavior() {
+    daPly_c *player = ClosestPlayer();
+    if (mStepsLeft == 3 && GetBitInDeathTable() == 0 && player->mPos.y < mPos.y + 0x64000) {
+        /* The player is less than 100 units above the pile: watch how far it
+           circles the pile, and drop coins once the summed turn passes three
+           full turns (0x30000 in 0x10000-per-turn angle units). */
+        int angle = HorzAngleToCPlayer();
+        if (DistToCPlayer() > 0x190000) {
+            /* Farther than 400 units away. */
+            mAngleDelta = 0;
+        } else {
+            s16 diff = (angle - mPrevAngle);
+            int val = mAngleDelta;
+            int *p;
+            /* A single-frame angle change of more than 100 against the running
+             * total's direction restarts it. */
+            if ((val > 0 && diff < -100) || (val < 0 && diff > 100))
+                mAngleDelta = 0;
+            p = &mAngleDelta;
+            *p = *p + diff;
+            {
+                int a = mAngleDelta;
+                if (a < 0)
+                    a = -a;
+                if (a > 0x30000 && mBusy == 0 && GetBitInDeathTable() == 0) {
+                    Vector3 v;
+                    v.x = mPos.x;
+                    v.y = mPos.y;
+                    v.z = mPos.z;
+                    v.y += 0xc8000;
+                    SpawnCoins(Vector3(v.x, v.y, v.z), 5, 0x5000, 0);
+                    TrackInDeathTable();
+                }
+            }
+        }
+        mPrevAngle = angle;
+    }
+    DecIfAbove0_Byte(&mAttackCooldown);
+    IsClsnInRangeOnScreen(0, 0);
+    return 1;
+}
+
+s32 daObjPile_c::InitResources() {
+    BMD_File *m = dExtSimpleModel_c::LoadFile(gPileModelFile);
+    mModel.SetFile(m, 1, -1);
+    UpdateModelPosAndRotY();
+    UpdateClsnPosAndRot();
+    KCL_File *k = dBgW_Kc::LoadFile(gPileCollisionFile);
+    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *(CLPS_Block *)data_ov002_0210d874);
+    mStepsLeft = 3;
+    return 1;
+}
+
+daObjPile_c *daObjPile_c_classInit() {
+    return new daObjPile_c();
+}
+
+/* Source order is construction order: model file 1153, collision file 1154.
+ * __sinit_d_a_obj_pile.cpp emits both constructions and registers the
+ * destructors; the registration nodes are compiler temporaries. */
+ModelFile gPileModelFile(ASSET_PILE_BMD);
+ClsnFile gPileCollisionFile(ASSET_PILE_KCL);

@@ -1,13 +1,13 @@
 {
   "id": "arm9/dPa_c",
   "module": "arm9",
-  "source": "src/engine/particle/dPa_c.cpp",
-  "promoted_source": "src/engine/particle/dPa_c.cpp",
+  "source": "src/engine/particle/d_pa.cpp",
+  "promoted_source": "src/engine/particle/d_pa.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x02021e40..0x020226d4, 23 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
-    "TOP EDGE: Particle::SysTracker::Contents::Entry::Initialise (0x02021a04..0x02021e40) ends exactly where the run begins -- the live-system registry, not a dPa_c callback. BOTTOM EDGE: Particle::SetSelfDestructFlag (0x020226d4..0x020226fc) begins exactly where the run ends and belongs to the following D07 particle-system run.",
+    "TOP EDGE: dPa_c::level_c::emitter_c::entry (0x02021a04..0x02021e40) ends exactly where the run begins -- the level-emitter registry (formerly the coined Particle::SysTracker::Contents), not a dPa_c callback. BOTTOM EDGE: Particle::SetSelfDestructFlag (0x020226d4..0x020226fc) begins exactly where the run ends and belongs to the following D07 particle-system run.",
     "CLASS-LOCAL COMPLETE: the run is every dPa_c::level_c callback in the 0x02021e40..0x020226d4 band (RTTI _ZTSN5dPa_c7level_c..._cE in config/arm9/symbols.txt); the only other dPa_c::level_c members live outside this band and are out of scope -- a TU claims one contiguous .text span."
   ],
   "sections": [
@@ -272,6 +272,126 @@
       "symbol": "_ZTVN5dPa_c7level_c15scaleCallback_cE",
       "disposition": "deadstrip-data",
       "reason": "key functions defined in this TU drag in scaleCallback_c's vtable; the ROM owns the record at 0x0208f414, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c26checkWaterRippleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in checkWaterRippleCallback_c's typeinfo; the ROM owns the record at 0x0208f30c, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c26checkWaterRippleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in checkWaterRippleCallback_c's typeinfo name; the ROM owns the record at 0x0208f638, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c26checkWaterRippleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in checkWaterRippleCallback_c's vtable; the ROM owns the record at 0x0208f424, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c20checkWaterCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in checkWaterCallback_c's typeinfo; the ROM owns the record at 0x0208f324, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c20checkWaterCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in checkWaterCallback_c's typeinfo name; the ROM owns the record at 0x0208f568, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c20checkWaterCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in checkWaterCallback_c's vtable; the ROM owns the record at 0x0208f3f4, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c16bubbleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in bubbleCallback_c's typeinfo; the ROM owns the record at 0x0208f330, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c16bubbleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in bubbleCallback_c's typeinfo name; the ROM owns the record at 0x0208f4d4, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c16bubbleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in bubbleCallback_c's vtable; the ROM owns the record at 0x0208f3a4, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c16splashCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in splashCallback_c's typeinfo; the ROM owns the record at 0x0208f348, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c16splashCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in splashCallback_c's typeinfo name; the ROM owns the record at 0x0208f4f8, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c16splashCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in splashCallback_c's vtable; the ROM owns the record at 0x0208f3e4, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c14clipCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in clipCallback_c's typeinfo; the ROM owns the record at 0x0208f36c, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c14clipCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in clipCallback_c's typeinfo name; the ROM owns the record at 0x0208f48c, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c14clipCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in clipCallback_c's vtable; the ROM owns the record at 0x0208f434, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c24fitWaterSimpleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in fitWaterSimpleCallback_c's typeinfo; the ROM owns the record at 0x0208f378, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c24fitWaterSimpleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in fitWaterSimpleCallback_c's typeinfo name; the ROM owns the record at 0x0208f60c, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c24fitWaterSimpleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in fitWaterSimpleCallback_c's vtable; the ROM owns the record at 0x0208f444, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c23cleanParticleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in cleanParticleCallback_c's typeinfo; the ROM owns the record at 0x0208f384, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c23cleanParticleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in cleanParticleCallback_c's typeinfo name; the ROM owns the record at 0x0208f5e0, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c23cleanParticleCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in cleanParticleCallback_c's vtable; the ROM owns the record at 0x0208f464, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTIN5dPa_c7level_c18fitWaterCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in fitWaterCallback_c's typeinfo; the ROM owns the record at 0x0208f390, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTSN5dPa_c7level_c18fitWaterCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in fitWaterCallback_c's typeinfo name; the ROM owns the record at 0x0208f540, it is compared word-for-word and stripped."
+    },
+    {
+      "symbol": "_ZTVN5dPa_c7level_c18fitWaterCallback_cE",
+      "disposition": "deadstrip-data",
+      "reason": "key functions defined in this TU drag in fitWaterCallback_c's vtable; the ROM owns the record at 0x0208f454, it is compared word-for-word and stripped."
     }
   ],
   "notes": [
@@ -419,28 +539,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,

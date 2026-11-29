@@ -1,0 +1,1183 @@
+{
+  "schema": "native-data-campaign-evidence-v1",
+  "task": "data-cup-native1017",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4039",
+  "producer": "codex-cup-native1017",
+  "base": "5d16d3fa46e9689c797d1c18d4396ae2039c38f9",
+  "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "dependency_composition": {
+    "branch": "refs/heads/bases/cup-native1017",
+    "parents": [
+      "c702d3f074e4dfc97425d688276cffbd753cd769",
+      "e2a4ac2b61602d3e48e44404d1bf7c57418c6b3a"
+    ],
+    "prs": [
+      4042,
+      4024,
+      4025
+    ]
+  },
+  "independent_review": "pending",
+  "completion": "partial",
+  "input_sha256": {
+    "src/minigames/d_s_mg_cup.cpp": "50c44eb65e5068553b993ca05b96780f125c3c8a64833dc969f986c4ce352158",
+    "config/tu_manifest.d/ov006/dScMgCup_c.json": "536896f4e25fbd83a900c5d89ffad98eee66da42d05c7438a7cb3d16e02a7b28",
+    "config/arm9/overlays/ov006/delinks.txt": "a03e182570dee8f043b1a453083ae9e99202805a4e561b23d6e701c645184ccd",
+    "config/arm9/overlays/ov006/symbols.txt": "cabf14f884fb024704881c46f0d550d0a584aee0e7a96ab9071bfabc2be0b4e9"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x020de988",
+      "end": "0x020e0638"
+    },
+    {
+      "name": ".init",
+      "start": "0x021303d0",
+      "end": "0x021304ac"
+    },
+    {
+      "name": ".ctor",
+      "start": "0x0213358c",
+      "end": "0x02133590"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02141870",
+      "end": "0x021418b0"
+    },
+    {
+      "name": ".data",
+      "start": "0x0213bfe0",
+      "end": "0x0213c1e4"
+    }
+  ],
+  "new_bytes": 420,
+  "total_data_range_bytes": 516,
+  "data_objects": 25,
+  "native_object_bytes": 511,
+  "alignment_bytes": 5,
+  "objects": [
+    {
+      "symbol": "sCupFxTemplate3",
+      "address": "0x213bfe0",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateIdle",
+      "address": "0x213bfe8",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "sCupFxTemplate0",
+      "address": "0x213bff0",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateWaitForInput",
+      "address": "0x213bff8",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StatePrepareShuffle",
+      "address": "0x213c000",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateFinish",
+      "address": "0x213c008",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateSelect",
+      "address": "0x213c010",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "sCupFxTemplate2",
+      "address": "0x213c018",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "g_profile_MG_CUP",
+      "address": "0x213c020",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateShuffle",
+      "address": "0x213c028",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateSetup",
+      "address": "0x213c030",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "sCupFxTemplate1",
+      "address": "0x213c038",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateResult",
+      "address": "0x213c040",
+      "size": "0x8",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "_ZTI10dScMgCup_c",
+      "address": "0x213c048",
+      "size": "0xc",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "_ZTS10dScMgCup_c",
+      "address": "0x213c054",
+      "size": "0xd",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "sCupFxFrameSprites",
+      "address": "0x213c064",
+      "size": "0xe",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "sCupFxSprites",
+      "address": "0x213c074",
+      "size": "0x10",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "sCupShuffleOffsets",
+      "address": "0x213c084",
+      "size": "0x10",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "sCupRoundTable",
+      "address": "0x0213c094",
+      "size": "0x14",
+      "evidence": "10 two-byte round records: swap count then two 4-bit speed-row indexes; native bitfield layout matches all20retailbytes"
+    },
+    {
+      "symbol": "sCupHomePositions",
+      "address": "0x0213c0a8",
+      "size": "0x18",
+      "evidence": "Three natural8-byte pairs of Q12 screen coordinates; sCupSlots is the retained interior label at+4, not additional storage"
+    },
+    {
+      "symbol": "sCupSwapFirst",
+      "address": "0x0213c0c0",
+      "size": "0x18",
+      "evidence": "Three natural8-byte pairs of cup-slot indices; sCupSwapSecond is the retained interior label at+4, not additional storage"
+    },
+    {
+      "symbol": "sCupAnimTable",
+      "address": "0x0213c0d8",
+      "size": "0x1c",
+      "evidence": "Seven typed pointers to AnimStep sequences, each target exactly matched to ov006 retail relocation"
+    },
+    {
+      "symbol": "sCupShuffleSpeeds",
+      "address": "0x213c0f4",
+      "size": "0x20",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "sCupFxScales",
+      "address": "0x213c114",
+      "size": "0x38",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017."
+    },
+    {
+      "symbol": "_ZTV10dScMgCup_c",
+      "address": "0x0213c154",
+      "size": "0x98",
+      "evidence": "Native emitted object and complete relocated retail bytes verified; consumer-backed layout documented in data-cup-native1017.",
+      "emitted_storage_address": "0x0213c14c",
+      "address_point_bias": "0x8"
+    }
+  ],
+  "name_map": [
+    {
+      "previous": "data_ov006_0213bff0",
+      "reconstructed": "sCupFxTemplate0",
+      "address": "0x0213bff0"
+    },
+    {
+      "previous": "data_ov006_0213c038",
+      "reconstructed": "sCupFxTemplate1",
+      "address": "0x0213c038"
+    },
+    {
+      "previous": "data_ov006_0213c018",
+      "reconstructed": "sCupFxTemplate2",
+      "address": "0x0213c018"
+    },
+    {
+      "previous": "data_ov006_0213bfe0",
+      "reconstructed": "sCupFxTemplate3",
+      "address": "0x0213bfe0"
+    }
+  ],
+  "raw_object_proof": {
+    "result": "pass",
+    "base": "5d16d3fa46e9689c797d1c18d4396ae2039c38f9",
+    "commit": "5d16d3fa46e9689c797d1c18d4396ae2039c38f9",
+    "candidate_sha256": "6b00c18d01496da355feb9dc102de2616a4acfcfce4e242222ec7df6c4e753f9",
+    "preserved_functions": [
+      {
+        "symbol": "__sinit_d_s_mg_cup.cpp",
+        "size": 220,
+        "relocations": 9
+      },
+      {
+        "symbol": "_ZN10dScMgCup_cD1Ev",
+        "size": 148,
+        "relocations": 9
+      },
+      {
+        "symbol": "CupFx_ElemDtor",
+        "size": 4,
+        "relocations": 0
+      },
+      {
+        "symbol": "_ZN10dScMgCup_cD0Ev",
+        "size": 168,
+        "relocations": 11
+      },
+      {
+        "symbol": "_ZN10dScMgCup_cD2Ev",
+        "size": 148,
+        "relocations": 9
+      },
+      {
+        "symbol": "CupFx_FindFree",
+        "size": 40,
+        "relocations": 0
+      },
+      {
+        "symbol": "CupFx_MoveForCup",
+        "size": 88,
+        "relocations": 1
+      },
+      {
+        "symbol": "CupFx_Move",
+        "size": 44,
+        "relocations": 0
+      },
+      {
+        "symbol": "CupFx_Spawn",
+        "size": 108,
+        "relocations": 2
+      },
+      {
+        "symbol": "CupFx_Init",
+        "size": 120,
+        "relocations": 0
+      },
+      {
+        "symbol": "CupFx_DrawForCup",
+        "size": 72,
+        "relocations": 1
+      },
+      {
+        "symbol": "CupFx_Draw",
+        "size": 120,
+        "relocations": 4
+      },
+      {
+        "symbol": "CupFx_UpdateAll",
+        "size": 64,
+        "relocations": 1
+      },
+      {
+        "symbol": "CupFx_Update",
+        "size": 132,
+        "relocations": 1
+      },
+      {
+        "symbol": "CupFx_ClearAll",
+        "size": 32,
+        "relocations": 0
+      },
+      {
+        "symbol": "Cup_PlayAnimSound",
+        "size": 220,
+        "relocations": 4
+      },
+      {
+        "symbol": "Cup_DrawOamList",
+        "size": 168,
+        "relocations": 2
+      },
+      {
+        "symbol": "Cup_UpdateAnim",
+        "size": 164,
+        "relocations": 0
+      },
+      {
+        "symbol": "Cup_PickShuffleSpeed",
+        "size": 408,
+        "relocations": 9
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c9StateIdleEv",
+        "size": 4,
+        "relocations": 0
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c11StateFinishEv",
+        "size": 204,
+        "relocations": 2
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c11StateResultEv",
+        "size": 304,
+        "relocations": 7
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c11StateSelectEv",
+        "size": 388,
+        "relocations": 8
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c17StateWaitForInputEv",
+        "size": 120,
+        "relocations": 1
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c12StateShuffleEv",
+        "size": 1824,
+        "relocations": 14
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c19StatePrepareShuffleEv",
+        "size": 112,
+        "relocations": 1
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c10StateSetupEv",
+        "size": 396,
+        "relocations": 7
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c11OnNewRecordEv",
+        "size": 24,
+        "relocations": 1
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c10StartRoundEi",
+        "size": 380,
+        "relocations": 3
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c6RenderEv",
+        "size": 412,
+        "relocations": 8
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c8BehaviorEv",
+        "size": 260,
+        "relocations": 5
+      },
+      {
+        "symbol": "_ZN10dScMgCup_c13InitResourcesEv",
+        "size": 620,
+        "relocations": 29
+      },
+      {
+        "symbol": "dScMgCup_c_classInit",
+        "size": 192,
+        "relocations": 12
+      },
+      {
+        "symbol": "Cup_Nothing",
+        "size": 4,
+        "relocations": 0
+      }
+    ],
+    "initialized_records": [
+      {
+        "symbol": "sCupFxTemplate3",
+        "address": "0x213bfe0",
+        "size": 8,
+        "relocations": 0
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateIdle",
+        "address": "0x213bfe8",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "sCupFxTemplate0",
+        "address": "0x213bff0",
+        "size": 8,
+        "relocations": 0
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateWaitForInput",
+        "address": "0x213bff8",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StatePrepareShuffle",
+        "address": "0x213c000",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateFinish",
+        "address": "0x213c008",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateSelect",
+        "address": "0x213c010",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "sCupFxTemplate2",
+        "address": "0x213c018",
+        "size": 8,
+        "relocations": 0
+      },
+      {
+        "symbol": "g_profile_MG_CUP",
+        "address": "0x213c020",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateShuffle",
+        "address": "0x213c028",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateSetup",
+        "address": "0x213c030",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "sCupFxTemplate1",
+        "address": "0x213c038",
+        "size": 8,
+        "relocations": 0
+      },
+      {
+        "symbol": "pmf_dScMgCup_c_StateResult",
+        "address": "0x213c040",
+        "size": 8,
+        "relocations": 1
+      },
+      {
+        "symbol": "_ZTI10dScMgCup_c",
+        "address": "0x213c048",
+        "size": 12,
+        "relocations": 3
+      },
+      {
+        "symbol": "_ZTS10dScMgCup_c",
+        "address": "0x213c054",
+        "size": 13,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupFxFrameSprites",
+        "address": "0x213c064",
+        "size": 14,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupFxSprites",
+        "address": "0x213c074",
+        "size": 16,
+        "relocations": 4
+      },
+      {
+        "symbol": "sCupShuffleOffsets",
+        "address": "0x213c084",
+        "size": 16,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupRoundTable",
+        "address": "0x213c094",
+        "size": 20,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupHomePositions",
+        "address": "0x213c0a8",
+        "size": 24,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupSwapFirst",
+        "address": "0x213c0c0",
+        "size": 24,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupAnimTable",
+        "address": "0x213c0d8",
+        "size": 28,
+        "relocations": 7
+      },
+      {
+        "symbol": "sCupShuffleSpeeds",
+        "address": "0x213c0f4",
+        "size": 32,
+        "relocations": 0
+      },
+      {
+        "symbol": "sCupFxScales",
+        "address": "0x213c114",
+        "size": 56,
+        "relocations": 0
+      },
+      {
+        "symbol": "_ZTV10dScMgCup_c",
+        "address": "0x213c14c",
+        "size": 152,
+        "relocations": 37
+      },
+      {
+        "symbol": ".p__sinit_d_s_mg_cup.cpp",
+        "address": "0x213358c",
+        "size": 4,
+        "relocations": 1
+      }
+    ],
+    "bss": [
+      [
+        34871408,
+        64
+      ]
+    ],
+    "limitations": "Full vtable includes eight-byte ABI preamble; raw ABI-vtable target addresses use configured public address minus eight plus actual relocation addend. Production placement and providers checked separately."
+  },
+  "pmf_bijection": {
+    "status": "pass",
+    "initializer_bytes": 220,
+    "relocations": 9,
+    "bijection": {
+      "@1052": "pmf_dScMgCup_c_StateSetup",
+      "@1054": "pmf_dScMgCup_c_StatePrepareShuffle",
+      "@1056": "pmf_dScMgCup_c_StateShuffle",
+      "@1058": "pmf_dScMgCup_c_StateWaitForInput",
+      "@1060": "pmf_dScMgCup_c_StateSelect",
+      "@1062": "pmf_dScMgCup_c_StateResult",
+      "@1064": "pmf_dScMgCup_c_StateFinish",
+      "@1066": "pmf_dScMgCup_c_StateIdle"
+    }
+  },
+  "binding_policy": [
+    {
+      "symbol": "__sinit_d_s_mg_cup.cpp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
+    },
+    {
+      "symbol": ".p__sinit_d_s_mg_cup.cpp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateSetup",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StatePrepareShuffle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateShuffle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateWaitForInput",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateSelect",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateResult",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateFinish",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    },
+    {
+      "symbol": "pmf_dScMgCup_c_StateIdle",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "Compiler-local native member-pointer constant has this exact owned8-byte retail home and initializer destination; DSD requires its configured global identity. Only binding changes, never storage or relocation targets."
+    }
+  ],
+  "production": {
+    "providers": 25,
+    "modules": 106,
+    "rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "baseline_symbol_errors": 9,
+    "new_symbol_errors": 0
+  },
+  "final_ownership": {
+    "status": "pass",
+    "final_elf_sha256": "07fd3ea1288d7cf350f4376dfcee247c9c24fd3b3192d32a66788178b94b494e",
+    "interior_aliases": [
+      {
+        "symbol": "sCupSlots",
+        "address": "0x213c0ac",
+        "size": 0,
+        "section": "OV006"
+      },
+      {
+        "symbol": "sCupSwapSecond",
+        "address": "0x213c0c4",
+        "size": 0,
+        "section": "OV006"
+      },
+      {
+        "symbol": "sCupShuffleOffsetsY",
+        "address": "0x213c085",
+        "size": 0,
+        "section": "OV006"
+      }
+    ],
+    "vtable": {
+      "storage": "0x213c14c",
+      "bytes": 152,
+      "public_bytes": 144,
+      "provider": "0213C154 00000090 .data   virtual table for dScMgCup_c\t(d_s_mg_cup.o)",
+      "retail_exact": true
+    }
+  },
+  "source_findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "id": "BASE-PROV01",
+      "kind": "provenance",
+      "location": "include/dScMgBase_c.h:113; include/dScMgBase_c.h:116; include/dScMgBase_c.h:1034",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Matching the minigame scene's slots18/19 does not disprove the different actor hierarchy's declarations merely because their slot indices coincide. Also, the last-observed-field note 0x465c is stale: mSceneKind at0x465e is initialized by the actual constructor."
+    },
+    {
+      "disposition": "fixed",
+      "id": "BASE-PROV02",
+      "kind": "provenance",
+      "location": "include/dScMgBase_c.h:160,172,191,194,225",
+      "reason": "Current unchanged base header slots22-25 explicitly separate actor and minigame signatures and remove deleted-table references; independently inspected this turn. Correction predates this readability candidate; no header repair or unrelated byte acceptance is claimed. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Slots22-25 retain false cross-hierarchy claims and explanations pointing at the removed slot21 table."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-01",
+      "kind": "reconstruction",
+      "location": "See exact candidate handoff",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Cup's two fake Obj self virtual calls now use the real inherited member."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-02",
+      "kind": "provenance",
+      "location": "See exact candidate handoff",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Cup dispatch receiver and seven own vtable slots are accurately described; reconstructed project names are distinguished from ROM identity."
+    },
+    {
+      "disposition": "deferred",
+      "id": "CUP-03",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "kind": "reconstruction",
+      "location": "See exact candidate handoff",
+      "next_owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "reason": "Raw inherited/own storage, component boundary and Obj6e receiver remain. Retain explicit reconstruction follow-up under issue2492, not a claim of compiler impossibility. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Raw inherited/own storage, component boundary and Obj6e receiver remain. Retain explicit reconstruction follow-up under issue2492, not a claim of compiler impossibility."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-03-P",
+      "kind": "provenance",
+      "location": "include/dScMgCup_c.h:31; include/dScMgCup_c.h:41; include/dScMgCup_c.h:100; include/dScMgCup_c.h:122",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "The raw 0x19c declaration boundary is not the proven component extent: func_ov006_020c33dc writes component+0x1a4/+0x1a8, scene+0x50dc/+0x50e0. The tail has matched accesses through scene+0x546d. Do not call live remainder bytes unaccessed padding."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-04",
+      "kind": "correctness",
+      "location": "See exact candidate handoff",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "All three paths reaching the cup-result epilogue assign cup. Initial hoist probe did not match; the accepted local assignments still require final strict function proof."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-05",
+      "kind": "correctness",
+      "location": "src/actors/dScMgCup_c.cpp:906",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "The minigame slot20 family must use a coherent void contract across five declarations and five definitions. Cup and Sound currently fall through int functions; the other leaf thunks falsely return actually void helpers. The separate actor slot20 returns and consumes int and must remain unchanged."
+    },
+    {
+      "disposition": "deferred",
+      "id": "CUP-06",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "kind": "reconstruction",
+      "location": "See exact candidate handoff",
+      "next_owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "reason": "Manual factory, raw components and helper/method conversion remain a wider reconstruction task. Bounded correction acceptance must not be presented as whole-class completion. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Manual factory, raw components and helper/method conversion remain a wider reconstruction task. Bounded correction acceptance must not be presented as whole-class completion."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-07",
+      "kind": "provenance",
+      "location": "src/actors/dScMgCup_c.cpp; include/dScMgCup_c.h; config/tu_manifest.d/ov006/dScMgCup_c.json:notes",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Current source prose no longer describes obsolete shadow views or universal raw-address requirements."
+    },
+    {
+      "disposition": "fixed",
+      "id": "CUP-08",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov006/dScMgCup_c.json:compiler_only_output",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Canonical RTTI/type-name copies were falsely called independently source-enrolled."
+    },
+    {
+      "disposition": "deferred",
+      "id": "CUP-09",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "kind": "reconstruction",
+      "location": "include/dScMgCup_c.h:CupPosition; src/actors/dScMgCup_c.cpp:member accesses and InitResources",
+      "owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "reason": "Inherited partial reconstruction remains assigned to the recorded owner and issue. Current base includes later named-field/component improvements, so this carries remaining helper, lifecycle and raw-layout work rather than claiming every historical raw view still exists. This minigame promotion does not claim to finish those unrelated classes. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Replace the whole-object Obj6e view and measured raw member accesses with actual class storage."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-01",
+      "kind": "provenance",
+      "location": "src/actors/dScMgLuigi_c.cpp:2; integration handoff",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Change narrative must describe the actual source delta."
+    },
+    {
+      "disposition": "compiler_constraint",
+      "evidence": {
+        "artifact_commit": "e0baffe52d6a5fac61e446e6704647a762508589",
+        "artifact_path": "notes/experiments/pr2876-source-repair-0920.json",
+        "attempted_change": "Direct named timer arithmetic in UpdateReward/TickTimer/AddPenalty and CheckTouch named scalar substitutions; recursively reconstruct exact committed patches and parent variants.",
+        "command": "match.compile_c(variant_path, \"2004/b56\", recorded_flags), then objisolate.derive and linkcheck for every licensed function; final-head independent rerun: python -B build/luigi_final_probes.py direct_timer_reward direct_timer_timer direct_timer_penalty check_touch_unk_5456 check_touch_unk_5459 check_touch_unk_545a",
+        "compiler": "2004/b56",
+        "log": "notes/experiments/pr2876-source-repair-0920.json variants luigi-probes-round2/{UpdateReward_constant,TickTimer_constant,AddPenalty_constant} and luigi-probes-round4/CheckTouch_{unk_5456,unk_5459,unk_545a}; own build/luigi-final/probes/additional-results.json",
+        "result": "Measured timer instruction differences with unchanged552/208/188-byte sizes; CheckTouch600->604 for each of5456/5459/545a. Successful alternatives retained.",
+        "tested_commit": "6300fa4281c9ecd2b0078c3ea6113116cc98049a"
+      },
+      "id": "LUI2876-02",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgLuigi_c.cpp: UpdateReward, StartReward, DrawTimer, TickTimer, AddPenalty, CheckTouch",
+      "reason": "Historical bounded compiler experiments retained for the unchanged source scope. I inspected the current retained forms and committed artifact records and verified both artifact paths resolve at their immutable commits. I did not rerun the historical alternative-source experiments; this promotion neither changes those methods nor broadens their constraint claims. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Originally asserted source-form failures needed reproducible per-site evidence."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-03",
+      "kind": "correctness",
+      "location": "src/actors/dScMgLuigi_c.cpp: engine declarations, sound calls, Render and InitResources",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Return, matrix, drawing and fill interfaces must agree with concrete definitions and callers."
+    },
+    {
+      "disposition": "compiler_constraint",
+      "evidence": {
+        "artifact_commit": "e0baffe52d6a5fac61e446e6704647a762508589",
+        "artifact_path": "notes/experiments/pr2876-source-repair-0920.json",
+        "attempted_change": "Remove volatile from the one ChooseTarget tile temporary and two InitResources tile-fill temporaries without omitting loop work or changing the real unsigned fill API.",
+        "command": "Reconstruct luigi-probes-round3/ordinary_choose and ordinary_fill from the committed parent recipes, compile with match.compile_c(...,\"2004/b56\",recorded_flags), isolate and linkcheck. Independent final rerun: python -B build/luigi_final_probes.py plain_choose_target plain_init_fill",
+        "compiler": "2004/b56",
+        "log": "notes/experiments/pr2876-source-repair-0920.json variants luigi-probes-round3/ordinary_choose and luigi-probes-round3/ordinary_fill; own build/luigi-final-probes.log and build/luigi-final/probes/additional-results.json",
+        "result": "ChooseTarget loses8 bytes; InitResources loses16 bytes. These specific ordinary-u16 alternatives fail expected-size checks; all other function bodies remain unchanged.",
+        "tested_commit": "6300fa4281c9ecd2b0078c3ea6113116cc98049a"
+      },
+      "id": "LUI2876-04",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgLuigi_c.cpp: PMF dispatch, WrapPicture, ChooseTarget, InitResources",
+      "reason": "Historical bounded compiler experiments retained for the unchanged source scope. I inspected the current retained forms and committed artifact records and verified both artifact paths resolve at their immutable commits. I did not rerun the historical alternative-source experiments; this promotion neither changes those methods nor broadens their constraint claims. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Fake receiver hosts and ordinary halfword temporaries require genuine forms or measured limits."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-05",
+      "kind": "provenance",
+      "location": "notes/data/tu-promotion-queue.tsv: dScMgLuigi_c and dScMgFlower_c rows",
+      "reason": "Current queue rows now report Luigi1source/1896lines and Flower2sources/681lines with the actual recorded parent/oracle. I checked source counts, the bounded queue diff and current promotion claims; obsolete2314/871 counts are not asserted current. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Queue line/source counts and Luigi parent must reflect the final source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-06",
+      "kind": "correctness",
+      "location": "src/actors/dScMgLuigi_c.cpp: IrisStop; include/IRQ.h",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "IrisStop must use the actual u32 IRQ::DisableIRQs return contract and handler API."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-07",
+      "kind": "correctness",
+      "location": "src/func_ov004_020adc74.c; src/func_020182bc.c; src/func_020182ec.c; src/Ov004_Deallocate.c; Luigi and Flower callers",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Loader and deallocator forwarding must preserve real arguments and returned buffers."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-08",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov006/dScMgLuigi_c.json: historical merge/conflict notes; source linkage/callback comments",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Manifest and source comments must not present removed fake hosts or bridges as current requirements."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-09",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgLuigi_c.cpp:2310; include/dScMgBase_c.h; src/_ZN11dScMgBase_cC2Ev.cpp",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Ordinary complete scene construction matches the literal factory."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-10",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgLuigi_c.cpp:1298",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "StopPicture has a matching ordinary field form."
+    },
+    {
+      "disposition": "fixed",
+      "id": "LUI2876-11",
+      "kind": "reconstruction",
+      "location": "include/dScMgLuigi_c.h:83; src/actors/dScMgLuigi_c.cpp: UpdateIris and Behavior",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Genuine PMF dispatch exposed two previously banked converted criteria."
+    },
+    {
+      "disposition": "fixed",
+      "id": "MEM2875-01",
+      "kind": "provenance",
+      "location": "src/actors/dScMgMemory2_c.cpp:95-100; PR body",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "New change summary overstates the actual field/alias edits."
+    },
+    {
+      "disposition": "compiler_constraint",
+      "evidence": {
+        "artifact_commit": "5f0dadb73a6d1c339cd88249e7e1573e9d75a43d",
+        "artifact_path": "notes/experiments/pr2875-source-repair-0920.json",
+        "attempted_change": "Exact ordinary member/indexed/pointer-walk alternatives preserved with recursive parent patches in the40-variant artifact; accepted ordinary forms are already adopted. Excludes malformed inputs and the superseded incomplete factory.",
+        "command": "Use artifact reproduction.variant_recipe: reconstruct each source by its parent_variant patch, verify source_sha256, match.compile_c with recorded2004/b56 flags, then objisolate.derive and linkcheck each module-qualified manifest symbol.",
+        "compiler": "2004/b56",
+        "log": "notes/experiments/pr2875-source-repair-0920.json variants[]; independent exact-source replay audit build/reviewer-0919/pr2875-rnk-final-audit.json",
+        "result": "Retained equivalent method alternatives change the emitted bytes/schedule or size; successful PlayerDrop/JudgePair/CardMove/indexed UpdateCards and ResultTurnCards plus scalar changes were adopted. Complete ordinary factory now passes and is not a constraint.",
+        "tested_commit": "e8599a26b2bd3f4d6873c088bc0ce4265b790207"
+      },
+      "id": "MEM2875-02",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgMemory2_c.cpp:102-109",
+      "reason": "Historical bounded compiler experiments retained for the unchanged source scope. I inspected the current retained forms and committed artifact records and verified both artifact paths resolve at their immutable commits. I did not rerun the historical alternative-source experiments; this promotion neither changes those methods nor broadens their constraint claims. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Eleven retained-method compiler constraints lack a durable, exact reproducible experiment record."
+    },
+    {
+      "disposition": "fixed",
+      "id": "MEM2875-03",
+      "kind": "correctness",
+      "location": "src/actors/dScMgMemory2_c.cpp:123,189,193,209",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Existing reconstructed call contracts disagree with their actual definitions."
+    },
+    {
+      "disposition": "fixed",
+      "id": "MEM2875-04",
+      "kind": "provenance",
+      "location": "src/actors/dScMgMemory2_c.cpp:294-310",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Destructor commentary claims an explicit raw-offset shared-state destruction that is no longer present."
+    },
+    {
+      "disposition": "fixed",
+      "id": "MEM2875-05",
+      "kind": "provenance",
+      "location": "notes/data/tu-promotion-queue.tsv: dScMgMemory2_c row",
+      "reason": "Current Memory2 queue row now reports1source/1290lines. I checked the current source count and bounded queue diff; historical1531/1683 counts are not asserted current. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Source-only edit leaves total_lines at1683 while the TU now has1693 lines."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": "pr2875-independent-contract-probes.json: all three separate ordinary corrections produce the identical 7e9a029d complete object and all52 functions VERIFIED, zero differences/blind. Build-only alternatives; no candidate edits.",
+      "families": [
+        {
+          "candidate": "int(void*)",
+          "definition": "src/func_ov006_020c19d0.cpp:12: void(char*) updates state and returns no value",
+          "probe": "update_void",
+          "required": "Use actual void(char*) declaration; the only call already passes char*.",
+          "symbol": "func_ov006_020c19d0"
+        },
+        {
+          "candidate": "void(void*)",
+          "definition": "src/func_ov006_020c1d80.c:7: int(char*) explicitly returns (int)t after constructing shared state",
+          "probe": "constructor_actual_return",
+          "required": "Use actual legacy int(char*) declaration here. This acknowledges a returned receiver encoded by the existing definition; it does not claim the receiver is semantically numeric or reconstruct a new class.",
+          "symbol": "func_ov006_020c1d80"
+        },
+        {
+          "candidate": "OnYoshiTryEat casts void(void) to void(*)(void*) and calls with o; InitResources already calls the genuine no-argument form.",
+          "definition": "src/func_ov004_020b66d4.c:18: void(void), resets globals and does not read a receiver",
+          "probe": "ordinary_reset_call",
+          "required": "Call func_ov004_020b66d4() directly; no extra unused parameter or shared callee edit is needed.",
+          "symbol": "func_ov004_020b66d4"
+        }
+      ],
+      "id": "MEM2875-06",
+      "kind": "correctness",
+      "location": "src/actors/dScMgMemory2_c.cpp:140,156,1430",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Two remaining return contracts and one incompatible function-pointer call disagree with actual implementations."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": "TU declares only data021423c0/3e0/42408/42440 typed member tables. daPly_c data021423a8 exists in __sinit_ov006_021314e4 as Pair[3]; no typed player-table declaration or dispatcher in this TU. All three real method definitions have C++ member linkage and emitted native mangled names.",
+      "id": "MEM2875-07",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov006/dScMgMemory2_c.json notes[0]; source comments preceding OnGroundPounded/OnTurnIntoEgg/OnYoshiTryEat",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "required": "Qualify the first note to distinguish typed main/result/round/card arrays from player-table ownership proven by sinit. Remove stale tu_create comments saying real C++ method definitions were given explicit C linkage. Preserve actual method bodies and the second ownership note.",
+      "summary": "Remaining narration claims typed player PMF use and explicit C linkage not present in this source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "MEM2875-08",
+      "kind": "reconstruction",
+      "location": "include/dScMgMemory2_c.h; include/dScMgSingle3DBase_c.h; src/actors/dScMgMemory2_c.cpp; config/tu_manifest.d/ov006/dScMgMemory2_c.json",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "repair": "Declare existing tracker constructor and inline shared-state initialization, then use ordinary scene new; license only the two proven unreferenced compiler-emitted destructor bodies under existing policy.",
+      "summary": "Ordinary factory was blocked by two missing genuine member constructor declarations, not by an equivalent-source compiler constraint."
+    },
+    {
+      "disposition": "fixed",
+      "id": "MG0930-PROV01",
+      "kind": "provenance",
+      "location": "src/actors/dScMgSmartball_c.cpp:1939",
+      "reason": "Independently inspected current baseline and candidate Smartball helper comment at src/minigames/d_s_mg_smartball.cpp:1803. It describes object fixed-point2D coordinates and distance checks; the obsolete daPly_c/mangled-helper/src-only narrative is absent. The current helper is a native cMgSmartball_pakkun_c::CheckBall member. This correction predates the Cup input and its entire source file is unchanged; no new Smartball repair or whole-class acceptance is claimed.",
+      "summary": "Collision-helper comment describes a mangled daPly_c helper and a src-only migration, but the current helper is func_ov006_02110244 in a production promotion.",
+      "inherited_disposition": "open"
+    },
+    {
+      "disposition": "fixed",
+      "id": "MG0930-PROV02",
+      "kind": "provenance",
+      "location": "src/actors/dScMgSmartball_c.cpp:590",
+      "reason": "Independently inspected current baseline and candidate destructor comment at src/minigames/d_s_mg_smartball.cpp:543. It explicitly limits the out-of-line-call statement to the pinned2004/b56 build and the observed ROM bl; it no longer asserts a universal cross-TU prohibition. The entire Smartball source is unchanged from121ca67. This correction predates Cup and no new Smartball repair or whole-class acceptance is claimed.",
+      "summary": "Destructor banner overstates a universal cross-TU inlining prohibition.",
+      "inherited_disposition": "open"
+    },
+    {
+      "disposition": "fixed",
+      "id": "MG0930-QUEUE01",
+      "kind": "provenance",
+      "location": "notes/data/tu-promotion-queue.tsv",
+      "reason": "State and combined Slots now pass --check-promoted. Seven bounded rows were refreshed and the spurious standaloneSlot1 row removed. The Smartball family explicitly identifies the production owner for all132 functions while preserving the checker-defined per-class-manifest no value; no false claim that its13 class names have separate manifests is introduced. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Promotion queue retained obsolete ownership, blockers and line counts."
+    },
+    {
+      "disposition": "deferred",
+      "id": "MG0930-RECON01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3317",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgSlots.cpp; src/actors/dScMgSmartball_c.cpp",
+      "owner": "codex-mg-finish-0930 coordinator / issue3317 next producer",
+      "reason": "Accept these as a production consolidation with real virtual-method ownership and measured byte/metadata fidelity, not full original-class reconstruction. The remaining source forms are explicit, inherited and bounded; this review does not assert they are compiler necessities or original EAD spelling. Recover actual component/member interfaces and ordinary lifetimes in the follow-up. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Manual factories/teardowns, raw offsets, local layout views and address-named C ABI helpers remain."
+    },
+    {
+      "disposition": "deferred",
+      "id": "MG0930-SLOT01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3317",
+      "kind": "reconstruction",
+      "location": "src/_ZN12dScMgSlot1_c8BehaviorEv.cpp; config/tu_manifest.d/ov006/dScMgSlot1_c+dScMgSlot3_c.json",
+      "owner": "codex-mg-finish-0930 coordinator / issue3317 next producer",
+      "reason": "The new claim ends exactly at0210c9e0; Behavior0210c9e0..0210d1fc remains an explicit retail gap. InitResources and the factory are separately enrolled and freshly relocation-verified. Resolve the existing touch-coordinate mismatch before extending ownership; no pass is claimed for the draft. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Slot1 Behavior remains an existing NONMATCHING draft outside the promoted39-function range."
+    },
+    {
+      "disposition": "fixed",
+      "id": "SCMG2877-01",
+      "kind": "provenance",
+      "location": "src/actors/dScMgCup_c.cpp:919",
+      "reason": "Historical finding is already resolved in the pinned121ca67 input: current Render uses mFrame[drawIndex] directly and the unsupported frame-indexing comment is absent. Independently read both baseline and candidate; fresh raw comparison preserves the function body and canonical relocation destinations. This continuation does not claim to introduce that earlier repair.",
+      "summary": "Inherited fixed finding is not reflected in current base or candidate: Render still claims named frame indexing breaks matching.",
+      "inherited_disposition": "open"
+    },
+    {
+      "disposition": "fixed",
+      "id": "SCMG2877-02",
+      "kind": "provenance",
+      "location": "src/actors/dScMgRoulette_c.cpp:13; src/actors/dScMgCup_c.cpp:5,18-44",
+      "reason": "Inherited accepted correction reviewed against the current source/interface surfaces. This candidate preserves the relevant baseline source, except the separately recorded Cup Render and queue-accounting corrections. Historical first-person experiment claims are not repeated as new measurements; original evidence remains in the predecessor task. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Inherited banners overclaim helper linkage and universal compiler constraints; the new field edits also leave Cup only-mState prose stale."
+    },
+    {
+      "disposition": "fixed",
+      "id": "SOUND-PROV01",
+      "kind": "provenance",
+      "location": "include/dScMgSound_c.h:10; include/dScMgSound_c.h:60; src/actors/dScMgSound_c.cpp:145; src/actors/dScMgSound_c.cpp:407; src/actors/dScMgSound_c.cpp:413; src/actors/dScMgSound_c.cpp:596; src/actors/dScMgSound_c.cpp:1912",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "A constructor/destructor at +0x4f38 does not prove the entire 0x6f4 tail is one helper object. Existing source uses tail state through +0x5628. InitResources, Behavior, Render and func_ov006_0211bc8c repeat the unsupported ownership claim. Render makes seven calls, six scene and one component. The source spelling of split literals is not recovered from machine instructions. The PMF entry is eight bytes, not one word. The func_ov006_0211a5ec address comment incorrectly says 0x0211ab80."
+    },
+    {
+      "disposition": "deferred",
+      "id": "SOUND-RECON01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "issue_url": "https://github.com/tangosdev/sm64ds-decomp/issues/2492",
+      "kind": "reconstruction",
+      "location": "src/actors/dScMgSound_c.cpp",
+      "next_owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "owner": "issue2492 humanizer/integrator support through andrewboudreau",
+      "reason": "Recorded as remaining measured reconstruction under the existing issue; no compiler ceiling or whole-class completion is claimed. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "Fake receiver views, manual PMF decoders, raw arrays and empty-condition scaffolding remain inherited partial reconstruction."
+    },
+    {
+      "disposition": "fixed",
+      "id": "TERESA-PROV01",
+      "kind": "provenance",
+      "location": "include/dScMgTeresa_c.h:6",
+      "reason": "Inherited accepted correction retained. Current Cup source/header and targeted Base/Sound/Teresa provenance checks show no regression; this bounded readability pass does not claim a new whole-class review or fresh independent byte acceptance of unrelated sources. Cup table continuation retains the historical disposition and original evidence. Unrelated class scopes remain unchanged and are not claimed freshly reviewed or completed.",
+      "summary": "The own-slot banner omits slot18 and claims slot34 is still an extern C helper. Both OnYoshiTryEat and Virtual88 already have real member declarations and definitions."
+    },
+    {
+      "id": "cup-table-interiors-001",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "src/minigames/d_s_mg_cup.cpp: Cup_PickShuffleSpeed and four table definitions",
+      "summary": "Two +4 field identities no longer pretend to be separate arrays or separate storage.",
+      "reason": "Use actual .y/.b members; all raw function bodies and canonical relocation destinations preserved; actual compiled parent extents and final ELF labels proven."
+    },
+    {
+      "id": "cup-data-residual-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "Cup external animation sequences and existing method/component source",
+      "summary": "Native PMFs, profile, RTTI/vtable and effect/shuffle tables are now compiler-owned. External animation sequences, manual lifecycle/raw components and original identifiers/TU boundary remain unresolved.",
+      "reason": "This continuation owns the complete516-byte initialized-data band and preserves all existing functions/initializer/BSS. Other referenced assets and source reconstruction remain separately scoped.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4039",
+      "owner": "Next explicitly claimed Cup reconstruction producer on issue4039"
+    },
+    {
+      "id": "cup-native-pmf-001",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "sCupStateTable and eight PMF constants",
+      "summary": "Native method-address expressions replace external ROM PMF constants while preserving the220-byte initializer.",
+      "reason": "Eight emitted local constants are identified bijectively from unchanged initializer relocation sites, checked byte-for-byte and by function destination, then receive exact configured names and global binding through existing guarded policies. No invented C++ global PMF payloads."
+    },
+    {
+      "id": "cup-table-alignment-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "sCupFxFrameSprites atov006:0x0213c064",
+      "summary": "Four-byte storage alignment is verified; exact original source syntax or larger grouping is unknown.",
+      "reason": "Without explicit alignment the14-byte table follows the13-byte RTTI name atc061 and shifts later objects. The pinned compiler accepts the trailing aligned(4) attribute, retains14-byte object size and emits alignment4. Retail boundaries support this storage requirement without proving historical declaration syntax.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4039",
+      "owner": "Next explicitly claimed Cup reconstruction producer"
+    }
+  ],
+  "private_artifact_sha256": {
+    "cup-native-base-control.log": "900cdadcb014af37ed888ef7ec97251a4acc3d1bf67795b96431c9f576c81dc3",
+    "cup-native-final-baseline.log": "cae22e4a401395cc8d85255d6c2160d32bd7890a111abb6aa4c96accc1335b09",
+    "cup-native-candidate-link.log": "325dc33807c45bba318caf7e2f3b84022737d8928f51e319aedfddfdfa5e5035",
+    "cup-native-candidate-aligned-link.log": "3ae470beb443187e0cf1b8ddadcc6482e4dadabcba183235ae4abd332ed64d93",
+    "cup-native-candidate-final-link.log": "12408499d8431d3896ea1ecda8cd55e723c1e46f9165b42051bcb9a6cde8703d",
+    "cup-native-production.json": "ffcb1026832e208cbe726dad1a98f9503bfbfeae6b8fa8abe33e62dce148f889",
+    "cup-native-data-provenance.json": "89a669da8ffc6b2dcb72e17f6efb4f6f8bde551c58c272bcf9eaebe7e3cc0a10",
+    "cup-native-final-ownership.json": "a8e1c1f4c6adf0439c1a68f6ab8df7cb0ba4dfda7b7cada31fe67ef2d2fdb9b7",
+    "cup-native-pmf-bijection.json": "28ecbb4e3a43223925336c6d15fa8d4fa30fc1d1e5b4c1d0a0c32af44169dd5b",
+    "cup-native-binding-proof.json": "42cc0386b88f31814fdb0c3731ac15326059abd1fab3b96078a6a2041a0ad59d",
+    "cup-native-verify.log": "7d5a0a80114deb3d73bea8940c230cd9cfec9513b950d5018cc7b0faa3b16deb",
+    "cup-native-strict.log": "448ca3491e217554f30f67f7a0477dea9e29b5be65107f317e64b0d9b271d763",
+    "cup-native-style.log": "ef17e7345702c3f6ccb9325488eb91dd0a8b1e3358dc468bdc0d23aeacb56d4f",
+    "cup-native-declarations.log": "45480f7ea5e87dec2b3bfe448c8d83ee37be636c2fb23a5e255625becccbeeb5",
+    "cup-native-port.log": "f9899ea366a208907cb7c9aea9da63f28b71795bc0d711739d44b5aef9439ce6",
+    "cup-native-renames.log": "d58828689589f3eb1dad9b5daa189f1559518df47c3c41e9350173afeaa4baa6",
+    "cup-native-deadrefs.log": "ebac1a3e830e832f7c6b12e315517f61502425b67d062a4ea15e2ca27dcec429"
+  },
+  "limitations": [
+    "Original identifiers/TU boundary and exact alignment declaration syntax are not recovered.",
+    "External animation sequences remain with existing providers.",
+    "Existing manual factory/component/Fix12/raw-state constraints remain partial.",
+    "Standalone verifier retains one initializer classification refusal;32textfunctions match with clean isolation/relocations.",
+    "Focused strict checker verifies33entries includingnative initializer,zero warnings.",
+    "Global symbol check retains9baseline errors; optional raw-data diagnostic retains unrelated legacydCcAcPosvtable difference."
+  ]
+}

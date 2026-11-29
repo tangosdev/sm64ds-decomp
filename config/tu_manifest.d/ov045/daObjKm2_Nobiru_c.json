@@ -1,8 +1,8 @@
 {
   "id": "ov045/daObjKm2_Nobiru_c",
   "module": "ov045",
-  "source": "src/actors/daObjKm2_Nobiru_c.cpp",
-  "promoted_source": "src/actors/daObjKm2_Nobiru_c.cpp",
+  "source": "src/game/actors/d_a_obj_km2_nobiru.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_km2_nobiru.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x2111840..0x2111ad4, 9 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjKm2_Nobiru_c",
     "module sinit corroboration: 6 sinit(s) / 6 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "fold-lane-c-0929: loose src/d_a_obj_km2_nobiru.c (daObjKm2_Nobiru_c_classInit, 0x02111ad4..0x02111b14) sits immediately after this TU's InitResources with no gap before the next class's TU (src/game/actors/d_a_obj_km2_ukishima.cpp at 0x02111b14); folded in as `return new daObjKm2_Nobiru_c();` -- daObjKm2_Nobiru_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(808) + dActor_c::dActor_c() + vtable store + Model/dBgW_KcMbgSclY sub-object construction sequence byte-for-byte."
+    "fold-lane-c-0929: loose src/d_a_obj_km2_nobiru.c (daObjKm2_Nobiru_c_classInit, 0x02111ad4..0x02111b14) sits immediately after this TU's InitResources with no gap before the next class's TU (src/game/actors/d_a_obj_km2_ukishima.cpp at 0x02111b14); folded in as `return new daObjKm2_Nobiru_c();` -- daObjKm2_Nobiru_c declares no constructor of its own, so the compiler-synthesized default constructor reproduces the loose file's hand-written fBase_c::operator new(808) + dActor_c::dActor_c() + vtable store + dExtSimpleModel_c/dBgW_KcMbgSclY sub-object construction sequence byte-for-byte."
   ],
   "sections": [
     {
@@ -99,7 +99,7 @@
       "ordinal": 8
     },
     {
-      "symbol": "daObjKm2_Nobiru_c_classInit",
+      "symbol": "_Z27daObjKm2_Nobiru_c_classInitv",
       "address": "0x02111ad4",
       "size": "0x00000040",
       "legacy_source": "src/d_a_obj_km2_nobiru.c",
@@ -113,14 +113,14 @@
       "address": "0x021131d0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision file handle constructed with file ID 0x664 through func_02017b4c"
+      "evidence": "collision file handle constructed with file ID 0x664 through _ZN8ClsnFileC1Ej"
     },
     {
       "symbol": "PoleLift_ModelFile",
       "address": "0x021131d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model file handle constructed with file ID 0x663 through func_02017acc"
+      "evidence": "model file handle constructed with file ID 0x663 through _ZN9ModelFileC1Ej"
     },
     {
       "symbol": "@405",
@@ -139,7 +139,7 @@
   ],
   "notes": [
     "Stretching platform, ov045 .text 0x02111840..0x02111ad4, 9 functions. Factory daObjKm2_Nobiru_c_classInit starts at the end of the span and stays in src/d_a_obj_km2_nobiru.c.",
-    "Out-of-line destructor under defer_codegen off emits D1, D0, then a homeless D2. SetFile and SetScaleY stay the mangled Fix12<int> calls; the method spelling DIFFs. func_0203aad0 and func_020396c0 stay calls; the scaleY field and unk_48 store DIFF."
+    "Out-of-line destructor under defer_codegen off emits D1, D0, then a homeless D2. SetFile and SetScaleY are member calls; under the scalar Fix12i they cost nothing. GetScaleY and func_020396c0 stay calls; the scaleY field and unk_48 store DIFF."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -332,28 +332,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -442,7 +422,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_daObjKm2_Nobiru_c.cpp",
+      "symbol": "__sinit_d_a_obj_km2_nobiru.cpp",
       "address": "0x02112280",
       "size": "0x6c",
       "binding": "STB_GLOBAL",
@@ -451,7 +431,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjKm2_Nobiru_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_km2_nobiru.cpp",
       "address": "0x02112434",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -464,7 +444,7 @@
       "source": "0x02112434",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjKm2_Nobiru_c.cpp",
+      "symbol": "__sinit_d_a_obj_km2_nobiru.cpp",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02112280"
@@ -474,7 +454,7 @@
       "source": "0x02112290",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -484,7 +464,7 @@
       "source": "0x021122a0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -494,7 +474,7 @@
       "source": "0x021122ac",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -504,7 +484,7 @@
       "source": "0x021122bc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -524,7 +504,7 @@
       "source": "0x021122d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -554,7 +534,7 @@
       "source": "0x021122e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -570,52 +550,15 @@
       "target_address": "0x021131ec"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN21NobiruModelFileHandleC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21NobiruModelFileHandleD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN20NobiruClsnFileHandleC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN20NobiruClsnFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision SharedFilePtr family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the two direct retail references in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjKm2_Nobiru_c.cpp",
+      "symbol": "__sinit_d_a_obj_km2_nobiru.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daObjKm2_Nobiru_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_km2_nobiru.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -635,14 +578,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@435",
+      "from": "@501",
       "to": "@405",
-      "evidence": "compiler-local registration node; @420 is taken by ov035 on main, renamed to an unused fleet temp of equal length"
+      "evidence": "compiler-local registration node; @420 is taken by ov035 on main, renamed to an unused fleet temp of equal length | re-keyed by __sinit relocation-site order after including math/MtxStack.h (its inline statics) shifted the TU's @NNN uniquifier Re-keyed from @506 to @484 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @484 to @496 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @496 to @501 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @501 to @503 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @503 to @501 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@436",
+      "from": "@502",
       "to": "@408",
-      "evidence": "compiler-local registration node; @421 is taken by ov035 on main, renamed to an unused fleet temp of equal length"
+      "evidence": "compiler-local registration node; @421 is taken by ov035 on main, renamed to an unused fleet temp of equal length | re-keyed by __sinit relocation-site order after including math/MtxStack.h (its inline statics) shifted the TU's @NNN uniquifier Re-keyed from @507 to @485 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @485 to @497 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @497 to @502 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @502 to @504 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @504 to @502 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

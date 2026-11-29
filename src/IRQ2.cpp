@@ -1,64 +1,75 @@
 //cpp
-/* IRQ2 -- func_0201a4e4 and IRQ::VBlankHandler.
+/* IRQ VBlank setup and the two VBlank waits. func_0201a4e4 arms the
+ * handler; VBlankHandler counts frames and wakes the two thread queues;
+ * func_0201a4d0 and func_0201a4bc are the threads' side, sleeping on them.
  *
- * Not part of an earlier IRQ translation unit: func_0201a4d0 ends where this
- * run begins, and func_0201a5cc begins where it ends. The name is the tree
- * class IRQ plus the numeric suffix (Juan 2026-10-11).
+ * - data_0209d4fc is woken on every VBlank: func_0201a4d0 sleeps on it.
+ * - data_0209d500 is woken every gFrameStep VBlanks while data_0209d4f0
+ *   is up: func_0201a4bc, the main loop's frame wait, sleeps on it.
  *
- * Default deferred codegen emits .text in reverse source order, so the
- * higher address (VBlankHandler) is first. Do not reorder.
+ * Edges: the two queues are referenced by these four functions and nothing
+ * else in arm9. func_0201a490 before the run calls a hook on another
+ * object; func_0201a5cc after it installs the scene's actor create hooks.
  *
- * data_0209d4fc and data_0209d500 are halfwords in func_0201a4e4. The handler
- * only takes their addresses and passes them to OS_WakeupThread, which is
- * declared to take int *. The casts keep that call; a word type here turns
- * the helper's stores into str.
+ * leftovers:
+ * - Deferred codegen emits .text backwards, so the file is written highest
+ *   address first and comes out in ROM order. Do not reorder.
+ * - The queues are OSThreadQueue halfwords (nitro/os/thread.h); a word type
+ *   turns the setup stores into str.
+ * - The globals keep their linker names. Nothing in this file recovers one.
  */
 
 #include "types.h"
+#include "nitro/os/interrupt.h"
+#include "nitro/os/interrupt_check.h"
+#include "nitro/os/thread.h"
 
 extern "C" {
 extern int data_0209d514;
-extern int data_0208ee44;
+extern int gFrameStep;
 extern u8 data_0209d4f0;
 extern u16 data_0209d500;
 extern u16 data_0209d4fc;
-extern char data_023c0000[];
-extern void OS_WakeupThread(int *p);
-extern void func_02019144(void);
 extern void func_02019100(void);
-extern void _ZN3IRQ13SetIRQHandlerEjPFvvE(u32 irqBit, void (*handler)(void));
-extern void _ZN3IRQ13VBlankHandlerEv(void);
 extern u8 data_0209d4dc;
 }
+extern void func_02019144(void);
 
 // 0x0201a534 (0x98)
-// @symbol _ZN3IRQ13VBlankHandlerEv
 namespace IRQ {
 
-void VBlankHandler(void)
-{
-  int *new_var;
-  data_0209d514 = data_0209d514 + 1;
-  if ((data_0209d514 >= data_0208ee44) && (data_0209d4f0 != 0))
-  {
-    OS_WakeupThread((int *)&data_0209d500);
-    data_0209d514 = 0;
-    func_02019144();
-  }
-  new_var = (int *)&data_0209d4fc;
-  OS_WakeupThread(new_var);
-  *(int *)(((int)data_023c0000 + 0x3ff8)) |= 1;
-  func_02019100();
+void VBlankHandler(void) {
+    u16 *waiter;
+    data_0209d514 = data_0209d514 + 1;
+    if ((data_0209d514 >= gFrameStep) && (data_0209d4f0 != 0)) {
+        OS_WakeupThread(&data_0209d500);
+        data_0209d514 = 0;
+        func_02019144();
+    }
+    waiter = &data_0209d4fc;
+    OS_WakeupThread(waiter);
+    OS_SetIrqCheckFlag(OS_IE_V_BLANK);
+    func_02019100();
 }
-
 }
 
 // 0x0201a4e4 (0x50)
-// @symbol func_0201a4e4
-extern "C" void func_0201a4e4(void)
-{
+void func_0201a4e4(void) {
     data_0209d4fc = 0;
     data_0209d500 = 0;
-    _ZN3IRQ13SetIRQHandlerEjPFvvE(1, _ZN3IRQ13VBlankHandlerEv);
+    OS_SetIrqFunction(OS_IE_V_BLANK, IRQ::VBlankHandler);
     data_0209d4dc = 1;
+}
+
+// 0x0201a4d0 (0x14)
+/* Sleep until the next VBlank. */
+extern "C" void func_0201a4d0(void) {
+    OS_SleepThread(&data_0209d4fc);
+}
+
+// 0x0201a4bc (0x14)
+/* The main loops' frame wait (func_020197b8 and func_020199a4 raise
+ * data_0209d4f0 around it). */
+extern "C" void func_0201a4bc(void) {
+    OS_SleepThread(&data_0209d500);
 }

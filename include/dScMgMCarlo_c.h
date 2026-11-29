@@ -4,17 +4,12 @@
  * pointer one word below it is _ZTI13dScMgMCarlo_c, which is what ties
  * that table to this class rather than to a neighbour.
  *
- * SIZE 0x60b0, from the factory's own `_ZN7fBase_cnwEj(0x60b0)`
+ * SIZE 0x60b0, from the factory's own `_ZN7fBase_cnwEm(0x60b0)`
  * (the classInit factory in src/minigames/d_s_mg_m_carlo.cpp).
  *
- * SHARED TABLE at 0x4f38, size 0x270, constructed by func_ov006_020c1d80
- * and destroyed by func_ov006_020c1c64 -- the same pair dScMgCard_c and
- * dScMgMCarlo2_c use at this same offset; see include/dScMgCard_c.h's own
- * note. The SAME two fields fall within it here as in both of those
- * siblings, mShared.unk_01a and mShared.unk_1e6, and they are the same thing there too:
- * literally the shared constructor's own `*(short*)(t+0x1a)=0` and
- * `*(short*)(t+0x1e6)=0` writes. Named here rather than folded into the
- * opaque table; everything else in the table stays pad.
+ * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
+ * same record the card, roulette, BSC and memory scenes embed there. This
+ * scene writes and tests its mHand and writes its mReserved directly.
  *
  * ONE ARRAY, 0x50 elements of 0x30 bytes, at 0x51a8: the factory builds it
  * with the compiler-spelled element C1 and the scene destructor destroys it
@@ -25,20 +20,21 @@
  * 0x0213d5c8, build/rtti.json), and the member below carries that type, so
  * the board's list walks spell real member access. The board lives on ONE
  * intrusive doubly-linked list threaded through the elements' mPrev/mNext
- * (head data_ov006_02142500, tail data_ov006_02142504; data_ov006_021424fc /
+ * (head sMCarloCards, tail sMCarloCardsTail; sMCarloFirstPick /
  * _02142508 are the first/second pick).
  *
- * OWN TAIL, 0x60a8..0x60b0: three fields carried over verbatim from this
- * header's previous auto-generated form, real matched access out of
- * dScMgMCarlo_c's own methods, and the last of them closes exactly on the
+ * OWN TAIL, 0x60a8..0x60b0: the round state, timer and progress counter,
+ * named from dScMgMCarlo_c's own methods. Progress counts dealer signals
+ * during play and hidden cards during exit. The last field closes on the
  * factory's allocation literal. The two fields the old header declared
  * below 0x4f38 (0x0a8, 0x0ac) are dropped: both are dScMgBase_c's own and
  * are already declared there.
  *
- * LIFECYCLE IS COMPILER-OWNED. The empty inline scene destructor destroys
- * members in reverse declaration order: the typed card array, the shared
- * state wrapper, then the inherited scene. That produces the cartridge's
- * D1/D0 bodies exactly. The card class's real out-of-line constructor and
+ * LIFECYCLE IS COMPILER-OWNED. The factory is `new dScMgMCarlo_c`, which
+ * builds mDealer and the card array in declaration order. The empty inline
+ * scene destructor destroys them in reverse: the typed card array, the
+ * dealer, then the inherited scene. That produces the cartridge's D1/D0
+ * bodies exactly. The card class's real out-of-line constructor and
  * destructor produce the cartridge C1/D1 exactly; mwccarm's unreferenced
  * C2/D2/D0 companions are explicitly proven dead and removed by the TU
  * manifest. InitResources remains the scene key function and Render the card
@@ -46,26 +42,8 @@
 #ifndef DSCMGMCARLO_C_H
 #define DSCMGMCARLO_C_H
 #include "dScMgSingle3DBase_c.h"
-
-extern "C" int  func_ov006_020c1c64(char *t); /* decl_common.h's own signature */
-extern "C" void _ZN18dMgMCarloCardObj_cD1Ev(void *elem);
-
-/* The shared state name is reconstructed; its 0x270 layout and destructor
-   behavior are measured. A real member lets C++ spell the scene teardown. */
-struct dMgMCarloSharedState_c {
-    ~dMgMCarloSharedState_c() { func_ov006_020c1c64((char *)this); }
-
-    u8  pad_000[0x1a];
-    s16 unk_01a;
-    u8  pad_01c[0x1ca];
-    s16 unk_1e6;
-    u8  pad_1e8[0x88];
-};
-
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
-typedef char dMgMCarloSharedState_c_size_must_be_0x270[sizeof(dMgMCarloSharedState_c) == 0x270 ? 1 : -1];
-#endif
+#include "Dealer.h"
+#include "Vector2.h"
 
 /* --- the board-card element class ------------------------------------------
    Name RTTI-confirmed (build/rtti.json: _ZTS18dMgMCarloCardObj_c at
@@ -97,8 +75,8 @@ typedef char dMgMCarloSharedState_c_size_must_be_0x270[sizeof(dMgMCarloSharedSta
    element -- see the ONE ARRAY paragraph above.
 
    The objects are constructed and destroyed by the real C1/D1 definitions
-   in the same original TU. C++ cannot take a destructor's address, so the
-   factory's array helper references D1 through the ABI declaration above. */
+   in the same original TU; the factory's `new` hands both to
+   __cxa_vec_ctor. */
 
 struct dMgMCarloCardObj_c {
     dMgMCarloCardObj_c();
@@ -108,35 +86,40 @@ struct dMgMCarloCardObj_c {
     virtual void Update(int event); /* slot 1 -- ov006 0x020f7ee4 */
 
     /* board helpers reached on one card (not virtual, no table entry) */
-    int  HitTest();                                  /* ov006 0x020f8154 */
-    int  IsPairWith(dMgMCarloCardObj_c *other);      /* ov006 0x020f8224 */
-    void FlipAway(int n);                            /* ov006 0x020f82d0 */
-    void DealIn(int m);                              /* ov006 0x020f8320 */
-    void Init(int n);                                /* ov006 0x020f84a8 */
+    int HitTest();                             /* ov006 0x020f8154 */
+    int IsPairWith(dMgMCarloCardObj_c *other); /* ov006 0x020f8224 */
+    void FlipAway(int n);                      /* ov006 0x020f82d0 */
+    void DealIn(int m);                        /* ov006 0x020f8320 */
+    void Init(int n);                          /* ov006 0x020f84a8 */
 
     dMgMCarloCardObj_c *mPrev; /* 0x04 -- the board list runs tail-to-head */
     dMgMCarloCardObj_c *mNext; /* 0x08                                  */
-    s32 mX;                   /* 0x0c -- 1:4096 fixed-point */
-    s32 mY;                   /* 0x10 */
-    s32 mTargetX;             /* 0x14 -- board slot m's column/row target */
-    s32 mTargetY;             /* 0x18 */
-    s32 mXStep;               /* 0x1c -- ApproachLinear's per-frame step */
-    s32 mYStep;               /* 0x20 */
-    s32 mLift;                /* 0x24 -- 0x4000 = fully raised */
-    s16 mDealDelay;           /* 0x28 -- deal/flip stagger countdown */
-    s16 mSlot;                /* 0x2a -- board slot, %5//5 = col/row */
-    u8  mFace;                /* 0x2c -- weighted 0..7 draw, pair match key */
-    u8  mState;               /* 0x2d -- 0 wait, 1/4 fly-in, 2 idle, 3 pick, 5 flip-away */
-    u8  mVisible;             /* 0x2e */
-    u8  pad_2f;               /* 0x2f */
+    Vector2 mPos;              /* 0x0c -- 1:4096 fixed-point */
+    Vector2 mTarget;           /* 0x14 -- board slot m's column/row target */
+    Vector2 mStep;             /* 0x1c -- ApproachLinear's per-axis step */
+    s32 mLift;                 /* 0x24 -- 0x4000 = fully raised */
+    s16 mDealDelay;            /* 0x28 -- deal/flip stagger countdown */
+    s16 mSlot;                 /* 0x2a -- board slot, %5//5 = col/row */
+    u8 mFace;                  /* 0x2c -- weighted 0..7 draw, pair match key */
+    u8 mState;                 /* 0x2d -- 0 wait, 1/4 fly-in, 2 idle, 3 pick, 5 flip-away */
+    u8 mVisible;               /* 0x2e */
+    u8 pad_2f;                 /* 0x2f */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dMgMCarloCardObj_c_size_must_be_0x30[sizeof(dMgMCarloCardObj_c) == 0x30 ? 1 : -1];
-#endif
 
 struct dScMgMCarlo_c : dScMgSingle3DBase_c {
+    enum RoundState {
+        STATE_START_PROMPT = 1,
+        STATE_INITIAL_DEAL,
+        STATE_PLAY,
+        STATE_FREE_GFX,
+        STATE_WAIT_DEALER,
+        STATE_HIDE_CARDS,
+        STATE_FLIP_CARDS,
+        STATE_EXIT_DELAY
+    };
+
     virtual ~dScMgMCarlo_c() {}
 
     /* This class's own override, read off the ROM's vtable: the one slot where
@@ -148,11 +131,11 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
        the first of these and the first non-inline virtual declared after the
        inline destructor, is this class's KEY FUNCTION -- so the TU that defines
        it is the one that emits _ZTV13dScMgMCarlo_c. */
-    s32 InitResources();   /* slot  0 -- ov006 0x020f8d08 */
-    s32 Render();          /* slot  9 -- ov006 0x020f85b0 */
-    virtual void OnYoshiTryEat(int arg);               /* slot 18 */
-    virtual int  OnTurnIntoEgg(int mode);              /* slot 19 */
-    s32 Behavior();        /* slot  6 -- ov006 0x020f869c */
+    s32 InitResources();               /* slot  0 -- ov006 0x020f8d08 */
+    s32 Render();                      /* slot  9 -- ov006 0x020f85b0 */
+    virtual void StartRound(int arg);  /* slot 18 */
+    virtual int CanEndState(int mode); /* slot 19 */
+    s32 Behavior();                    /* slot  6 -- ov006 0x020f869c */
 
     /* --- the round state machine's helpers, all static: none reads this.
        The register shape is the evidence -- r0 is either untouched or
@@ -162,24 +145,21 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
        see each definition in src/minigames/d_s_mg_m_carlo.cpp. */
     static void UpdateBoard();                         /* ov006 0x020f7740 */
     static void FlipDealtCards();                      /* ov006 0x020f7994 */
-    static int  DrawCardValue();                       /* ov006 0x020f7a00 */
-    static int  BoardReady();                          /* ov006 0x020f7a90 */
-    static int  BoardBusy();                           /* ov006 0x020f7b10 */
-    static int  HasRemovablePair();                    /* ov006 0x020f7b90 */
+    static int DrawCardValue();                        /* ov006 0x020f7a00 */
+    static int BoardReady();                           /* ov006 0x020f7a90 */
+    static int BoardBusy();                            /* ov006 0x020f7b10 */
+    static int HasRemovablePair();                     /* ov006 0x020f7b90 */
     static void SetupBoard(dMgMCarloCardObj_c *cards); /* ov006 0x020f7c10 */
     void RenderHud();                                  /* ov006 0x020f8540 */
 
-    dMgMCarloSharedState_c mShared; /* 0x4f38..0x51a8 */
+    Dealer mDealer;                  /* 0x4f38 */
     dMgMCarloCardObj_c mArray[0x50]; /* 0x51a8..0x60a8 */
-    s16 unk_60a8;          /* 0x60a8 */
-    s16 unk_60aa;          /* 0x60aa */
-    u8  pad_60ac[0x2];     /* 0x60ac */
-    s16 unk_60ae;          /* 0x60ae */
+    s16 mRoundState;                 /* 0x60a8 - shared by play and exit handlers */
+    s16 mRoundTimer;                 /* 0x60aa - card-hide interval / final delay */
+    u8 pad_60ac[0x2];                /* 0x60ac */
+    s16 mRoundProgress;              /* 0x60ae - dealer signals, then exit hide index */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dScMgMCarlo_c_size_must_be_0x60b0[sizeof(dScMgMCarlo_c) == 0x60b0 ? 1 : -1];
-#endif
 
 #endif

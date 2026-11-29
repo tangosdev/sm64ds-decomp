@@ -18,17 +18,17 @@
  * as g_profile_SNOWMAN.
  *
  * Field names from 0x398 down marked "coined" are named for what the matched
- * bodies in src/actors/daSnowman_c.cpp do with them, not recovered.
+ * bodies in src/game/actors/d_a_snowman.cpp do with them, not recovered.
  */
 
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAcPos_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
 
 struct daSnowman_c : dEnemyBase_c {
-    /* One state: `enter` runs once from func_ov081_02125488, `execute` every
+    /* One state: `enter` runs once from SetState, `execute` every
        frame from Behavior. The ten records live in ov081 .bss
        (0x02128e14..0x02128ea4, 0x10 apart); __sinit_ov081_02128154 copies
        each pair of member pointers in from .data 0x021288f8..0x02128998.
@@ -43,23 +43,23 @@ struct daSnowman_c : dEnemyBase_c {
 
     dCcAcPos_c mdCcAcPos_c;           /* 0x110 */
     dBgCh_Actr mWithMeshClsn;         /* 0x150 */
-    ModelAnim mModelAnim;             /* 0x30c */
+    dExtAnmModel_c mAnmModel;         /* 0x30c */
     dExtShadowModel_c mShadowModel;         /* 0x370 */
     Matrix4x3 mShadowMatrix;          /* 0x398 -- coined; handed to DropShadowRadHeight */
-    /* Coined. The render step builds it from bone 5 of mModelAnim and hands
+    /* Coined. The render step builds it from bone 5 of mAnmModel and hands
        its address to the cap actor at +0xc8, which rides on it. */
     Matrix4x3 mCapMatrix;             /* 0x3c8 */
     State *mState;                    /* 0x3f8 */
-    /* Coined. The uniqueID of the actor func_ov081_02124dfc spawns (0xe0);
+    /* Coined. The uniqueID of the actor StateSpawnSnowballEnter spawns (0xe0);
        it is carried at mHandPos and thrown toward the closest player. */
     u32 mSnowballID;                  /* 0x3fc */
     s32 mCapUniqueID;                 /* 0x400 */
     u8  pad_404[0x4];
     /* Coined. Walk uses it as a hop-phase counter (0 start, 1 landed,
-       then frames until the next hop). Spin stores mAngleY - player
+       then frames until the next hop). Spin stores mAngle.y - player
        angle and uses the sign to pick the spin direction. */
     s32 mStep;                        /* 0x408 */
-    s32 mClosestPlayerIdx;            /* 0x40c -- coined; written by func_ov081_021245e8 */
+    s32 mClosestPlayerIdx;            /* 0x40c -- coined; written by FindClosestPlayerDist */
     s32 mTimer;                       /* 0x410 -- coined; lean frames, then spin frames */
     s16 mInitAngleY;                  /* 0x414 */
     u8  pad_416[0x2];
@@ -72,7 +72,7 @@ struct daSnowman_c : dEnemyBase_c {
     Vector3 mCapPos;                  /* 0x440 -- coined; the cap actor is pinned here */
     Vector3 mHomePos;                 /* 0x44c */
     s32 mHopStep;                     /* 0x458 -- coined; distance moved per frame toward a path node */
-    s32 mSinkOffsetY;                 /* 0x45c -- coined; added to mPosY when rendering */
+    s32 mSinkOffsetY;                 /* 0x45c -- coined; added to mPos.y when rendering */
     u32 mParticleID1;                 /* 0x460 -- coined; Particle::System::New handle */
     u32 mParticleID2;                 /* 0x464 -- coined; Particle::System::New handle */
     /* Coined. Set to 2 on a 0x40 hit while the player's param1 is 2.
@@ -95,37 +95,34 @@ struct daSnowman_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
 
-    void func_ov081_02124134();
-    void func_ov081_0212423c(int idx);
-    void func_ov081_021243cc();
-    int func_ov081_021245e8();
-    int func_ov081_021246a0();
-    int func_ov081_0212479c();
-    int func_ov081_02124894();
-    int func_ov081_0212498c();
-    int func_ov081_021249f4();
-    int func_ov081_02124b08();
-    int func_ov081_02124b98();
-    int func_ov081_02124d14();
-    int func_ov081_02124d50();
-    int func_ov081_02124dfc();
-    int func_ov081_02124e64();
-    int func_ov081_02124ec0();
-    int func_ov081_02124f20();
-    int func_ov081_02124f7c();
-    int func_ov081_02125038();
-    int func_ov081_02125068();
-    int func_ov081_021250c8();
-    int func_ov081_02125200();
-    int func_ov081_02125208();
-    int func_ov081_0212538c();
-    int func_ov081_02125488(State *state);
-    void func_ov081_021254d8();
+    void ReleaseHeldObjects();
+    void RotateTowardPlayer(int idx);
+    void CheckAttacks();
+    int FindClosestPlayerDist();
+    int StateMeltExecute();
+    int StateMeltEnter();
+    int StateDeathExecute();
+    int StateDeathEnter();
+    int StateBurrowExecute();
+    int StateBurrowEnter();
+    int StateThrowSnowballExecute();
+    int StateThrowSnowballEnter();
+    int StateSpawnSnowballExecute();
+    int StateSpawnSnowballEnter();
+    int StateRotateExecute();
+    int StateRotateEnter();
+    int StateRiseFromGroundExecute();
+    int StateRiseFromGroundEnter();
+    int StateHideUnhideExecute();
+    int StateHideUnhideEnter();
+    int StateHopExecute();
+    int StateHopEnter();
+    int StateWalkExecute();
+    int StateWalkEnter();
+    int SetState(State *state);
+    void UpdateModelMatrices();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daSnowman_c_size_must_be_0x46c[sizeof(daSnowman_c) == 0x46c ? 1 : -1];
-#endif
 
 #endif /* DASNOWMAN_C_H */

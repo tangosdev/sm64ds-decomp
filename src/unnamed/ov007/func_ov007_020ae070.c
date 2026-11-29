@@ -1,38 +1,64 @@
 #include "types.h"
-extern u8 data_ov007_0210342c[];
-extern void Sprite_SetAnimation(char *c, int r1, int r2, int r3, int sp0);
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
+#include "Ov007OamNode.h"
+#include "Ov007Item.h"
+extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
-void func_ov007_020ae070(char *self)
-{
-    int *p = *(int**)self;
-    u16 state = *(u16*)p;
-    int ip2 = *(int*)((char*)*(int**)((char*)p + 4) + 0xc);
-    int *g = *(int**)data_ov007_0210342c;
-    short idx = *(short*)(*(int**)((char*)g + 0xc));
+typedef char
+    Ov007Work_selectedSlot_must_be_at_0x58[(int)&((Ov007Work *)0)->selectedSlot == 0x58 ? 1 : -1];
 
-    if (state != 1) return;
-    if (ip2 != 0) return;
+/* func_ov007_020add3c calls this while the item is in state 3. On that
+ * state's first tick, item 1 sets its node's animation to follow the mode
+ * states[2] is in. */
+void func_ov007_020ae070(Ov007ItemNode *icon) {
+    Ov007Item *item = icon->item;
+    u16 id = item->id;
+    int ticks = item->state->stateTicks;
+    Ov007Work *g = gMenuWork;
+    short mode = g->states[2]->currentState;
 
-    switch (idx) {
-    case 3:  Sprite_SetAnimation(*(char**)((char*)self + 4), 0, 0, 0, 0); break;
-    case 14: Sprite_SetAnimation(*(char**)((char*)self + 4), 3, 0, 0, 0); break;
-    case 4:  Sprite_SetAnimation(*(char**)((char*)self + 4), 2, 0, 0, 0); break;
-    case 5:  Sprite_SetAnimation(*(char**)((char*)self + 4), 1, 0, 0, 0); break;
+    if (id != 1)
+        return;
+    if (ticks != 0)
+        return;
+
+    switch (mode) {
+    case 3:
+        Sprite_SetAnimation(icon->node, 0, 0, 0, 0);
+        break;
+    case 14:
+        Sprite_SetAnimation(icon->node, 3, 0, 0, 0);
+        break;
+    case 4:
+        Sprite_SetAnimation(icon->node, 2, 0, 0, 0);
+        break;
+    case 5:
+        Sprite_SetAnimation(icon->node, 1, 0, 0, 0);
+        break;
     case 7:
-        if (*(int*)((char*)g + 0x20) == 1)
-            Sprite_SetAnimation(*(char**)((char*)self + 4), 1, 0, 0, 0);
+        if (g->transitionMode == 1)
+            Sprite_SetAnimation(icon->node, 1, 0, 0, 0);
         else
-            Sprite_SetAnimation(*(char**)((char*)self + 4), 2, 0, 0, 0);
+            Sprite_SetAnimation(icon->node, 2, 0, 0, 0);
         break;
-    case 8:  Sprite_SetAnimation(*(char**)((char*)self + 4), 4, 0, 0, 0); break;
-    case 9:  Sprite_SetAnimation(*(char**)((char*)self + 4), 5, 0, 0, 0); break;
-    case 10: Sprite_SetAnimation(*(char**)((char*)self + 4), 6, 0, 0, 0); break;
+    case 8:
+        Sprite_SetAnimation(icon->node, 4, 0, 0, 0);
+        break;
+    case 9:
+        Sprite_SetAnimation(icon->node, 5, 0, 0, 0);
+        break;
+    case 10:
+        Sprite_SetAnimation(icon->node, 6, 0, 0, 0);
+        break;
     case 12:
-        if (*(int*)((char*)g + 0x58) == -1)
-            Sprite_SetAnimation(*(char**)((char*)self + 4), 7, 0, 0, 0);
+        if (g->selectedSlot == -1)
+            Sprite_SetAnimation(icon->node, 7, 0, 0, 0);
         else
-            Sprite_SetAnimation(*(char**)((char*)self + 4), 8, 0, 0, 0);
+            Sprite_SetAnimation(icon->node, 8, 0, 0, 0);
         break;
-    case 13: Sprite_SetAnimation(*(char**)((char*)self + 4), 9, 0, 0, 0); break;
+    case 13:
+        Sprite_SetAnimation(icon->node, 9, 0, 0, 0);
+        break;
     }
 }

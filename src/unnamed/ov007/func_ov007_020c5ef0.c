@@ -1,38 +1,30 @@
-struct Obj { int f0; int f4; int f8; int fc; int f10; int f14; int f18; };
-struct Inner { struct Obj** f0; int f4; };
+#include "Ov007Picker.h"
 
-struct O {
-    char pad0[8];
-    int f8;            /* 0x8 */
-    char pad_c[0x30];
-    struct Inner** f3c; /* 0x3c */
-};
+extern void func_ov007_020c6af0(Ov007Picker *c);
+extern void func_ov007_020c6b58(Ov007Picker *c);
 
-extern void func_ov007_020c6af0(struct O* c);
-extern void func_ov007_020c6b58(struct O* c);
-extern void func_ov007_020c64c4(struct O* c, int b);
-extern void func_ov007_020c62cc(struct O* c, int b);
-
-void func_ov007_020c5ef0(struct O* c)
-{
+/* Rebuilds the picker's links from its rest points (func_ov007_020c6af0,
+ * func_ov007_020c6b58, func_ov007_020c64c4, func_ov007_020c62cc), then
+ * stops every point and clears posOffset. */
+void func_ov007_020c5ef0(Ov007Picker *c) {
     int i, j;
     func_ov007_020c6af0(c);
     func_ov007_020c6b58(c);
     func_ov007_020c64c4(c, 0);
     func_ov007_020c62cc(c, 1);
-    for (i = 0; i < c->f8; i++) {
-        struct Inner* in = c->f3c[i];
-        for (j = 0; j < in->f4; j++) {
-            struct Obj* o = in->f0[j];
-            o->f18 = 0;
-            o->f14 = o->f18;
-            o->f10 = o->f14;
-            o->fc = o->f10;
-            o->f8 = o->fc;
-            o->f4 = o->f8;
+    for (i = 0; i < c->groupCount; i++) {
+        Ov007PointList *in = c->pointLists[i];
+        for (j = 0; j < in->count; j++) {
+            Ov007Follower *o = in->items[j];
+            o->force.z = 0;
+            o->force.y = o->force.z;
+            o->force.x = o->force.y;
+            o->velocity.z = o->force.x;
+            o->velocity.y = o->velocity.z;
+            o->velocity.x = o->velocity.y;
         }
     }
-    *(int*)((char*)c + 0x90) = 0;
-    *(int*)((char*)c + 0x8c) = *(int*)((char*)c + 0x90);
-    *(int*)((char*)c + 0x88) = *(int*)((char*)c + 0x8c);
+    c->posOffset.z = 0;
+    c->posOffset.y = c->posOffset.z;
+    c->posOffset.x = c->posOffset.y;
 }

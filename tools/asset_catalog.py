@@ -33,7 +33,7 @@ DEFAULT_CANDIDATES = REPO / "build" / "assets" / "rename-candidates.tsv"
 DEFAULT_LAYOUT_CANDIDATES = REPO / "build" / "assets" / "layout-candidates.tsv"
 
 # These two facts are independently visible in the target image and its matched
-# initializer, func_ov000_020aa420.  The path/pointer validation below turns a
+# initializer, InitializeAssetHandleTable.  The path/pointer validation below turns a
 # wrong-version ROM into a hard failure instead of a plausible-looking catalog.
 OV000_HANDLE_TABLE_ADDRESS = 0x020BD4B8
 OV000_HANDLE_COUNT = 0x80A
@@ -65,23 +65,61 @@ FIELD_OWNER_RE = re.compile(
     r"(?P<offset>0[xX][0-9a-fA-F]+|[0-9]+)"
 )
 
+# The SharedFilePtr handle constructors, each taking (this, file ID).  First by
+# their mangled names, the way a C file calls them, then by their spellings
+# before they became real classes (SharedFilePtr::func_02017acc and friends,
+# the extern "C" veneer SharedFilePtr_Construct_TexSeq), which older checkouts
+# and branches still carry.  The recovered prototypes of the old veneers
+# sometimes omit the file ID, but retail forwards it to func_02017e0c.
+HANDLE_CONSTRUCTOR_CALLS = (
+    "_ZN8ClsnFileC1Ej",
+    "_ZN9ModelFileC1Ej",
+    "_ZN9ModelFileC2Ej",
+    "_ZN10ModelFileAC1Ej",
+    "_ZN10ModelFileBC1Ej",
+    "_ZN8AnimFileC1Ej",
+    "_ZN10TexSeqFileC1Ej",
+    "_ZN13SharedFilePtrC2Ej",
+    "_ZN13SharedFilePtr9ConstructEj",
+    "SharedFilePtr_Construct_TexSeq",
+    "func_020178cc",
+    "func_02017a24",
+    "func_02017ae4",
+    "func_02017acc",
+    "func_02017b4c",
+    "func_02017e48",
+)
+
 REFERENCE_CALLS = {
     "LoadFile": 0,
     "LoadFileAt": 0,
     "LoadCompressedFileAt": 0,
-    "_ZN5Model14LoadAndSetFileEtii": 1,
-    "_ZN13SharedFilePtr9ConstructEj": 1,
-    "SharedFilePtr_Construct_TexSeq": 1,
-    # Matched constructor veneers.  Their recovered prototypes sometimes omit
-    # the second argument, but retail forwards it to func_02017e0c.
-    "func_020178cc": 1,
-    "func_02017a24": 1,
-    "func_02017ae4": 1,
-    "func_02017acc": 1,
-    "func_02017b4c": 1,
-    "func_02017e48": 1,
+    "_ZN17dExtSimpleModel_c14LoadAndSetFileEtii": 1,
+    **{name: 1 for name in HANDLE_CONSTRUCTOR_CALLS},
     "func_02017e0c": 1,
 }
+
+# The handle classes (include/SharedFilePtr.h).  A file-scope handle is defined
+# with its file ID as the constructor argument, `TexSeqFile data_x(0x8021);`,
+# and the compiler's static initializer makes the constructor call.  Coined
+# per-TU wrappers that derive from SharedFilePtr are not listed: they are
+# counted once they are converted to these classes.
+HANDLE_CLASSES = (
+    "SharedFilePtr", "ClsnFile", "ModelFile", "ModelFileA", "ModelFileB",
+    "AnimFile", "TexSeqFile",
+)
+HANDLE_DEFINITION_RE = re.compile(
+    r"^[ \t]*(?:static[ \t]+)?(?P<cls>" + "|".join(HANDLE_CLASSES) + r")[ \t]+"
+    r"(?P<name>[A-Za-z_]\w*)[ \t]*\((?P<args>[^()]*)\)[ \t]*;",
+    re.M,
+)
+
+
+def handle_definitions(text: str):
+    """Yield (class, object name, offset, raw argument) per handle definition."""
+    for match in HANDLE_DEFINITION_RE.finditer(text):
+        yield (match.group("cls"), match.group("name"), match.start("cls"),
+               match.group("args"))
 
 
 @dataclass(frozen=True)
@@ -194,14 +232,14 @@ def catalogs_from_rom(path: pathlib.Path) -> tuple[list[Asset], list[AssetHandle
 # The DS cartridge header's four NitroFS words, at their fixed header offsets.
 # See GBATEK "DS Cartridge Header": 0x40 fnt_offset, 0x44 fnt_size,
 # 0x48 fat_offset, 0x4c fat_size.  The ROM mirrors the header into main RAM at
-# 0x027FFE00 and the game's FS_Init (0x0205d96c) reads the same four words as
+# 0x027FFE00 and the game's FSi_InitRom (0x0205d96c) reads the same four words as
 # *(int*)0x027FFE40 / *(int*)0x027FFE48.
 ROM_HEADER_FNT = 0x40
 ROM_HEADER_FAT = 0x48
 # And the overlay half of the same header, at 0x50 arm9_ovt_offset, 0x54
 # arm9_ovt_size, 0x58 arm7_ovt_offset, 0x5c arm7_ovt_size.  The ROM mirrors
 # these two pairs at 0x027FFE50 and 0x027FFE58, which is where
-# src/unnamed/arm9/0201/func_02018c00.c, src/unnamed/arm9/0205/func_0205df40.c and src/unnamed/arm9/0204/func_020424c0.c read them
+# src/unnamed/arm9/0201/func_02018c00.c, src/engine/fs/FS_Overlay.c and WFSi_LoadTables (src/engine/link/unit0203d7b8.cpp) read them
 # when the overlay table has not been cached in RAM.  Unlike the FNT and FAT
 # pair a ZERO PAIR IS LEGAL and means "this processor has no overlays": SM64DS
 # has 103 ARM9 overlays and no ARM7 overlay at all, so 0x58 really does read
@@ -229,9 +267,9 @@ def write_nitrofs_tables(directory: pathlib.Path, rom: pathlib.Path) -> dict:
 
     THE OVERLAY HALF is here for the mirror rather than for the walker.  The
     DS copies the whole cartridge header to 0x027FFE00, and the ROM's overlay
-    reader (src/unnamed/arm9/0201/func_02018c00.c, src/unnamed/arm9/0205/func_0205df40.c) reads the ARM9 pair at
+    reader (src/unnamed/arm9/0201/func_02018c00.c, src/engine/fs/FS_Overlay.c) reads the ARM9 pair at
     0x027FFE50 and the ARM7 pair at 0x027FFE58 whenever the overlay table has
-    not been cached into RAM by src/unnamed/arm9/0204/func_020423dc.c -- which, in single-cart
+    not been cached into RAM by WFSi_ReplaceRomArchive (src/engine/link/unit0203d7b8.cpp) -- which, in single-cart
     play, it never is.  The port's HAL writes those two pairs into the mirror
     from these four values, exactly the way it already writes the FNT and FAT
     pairs, so the ROM's own reader reads the cartridge's own words.
@@ -469,17 +507,24 @@ def scan_references(src_root: pathlib.Path,
     rows = []
     for path in sorted((*src_root.rglob("*.c"), *src_root.rglob("*.cpp"))):
         text = path.read_text(encoding="utf-8", errors="replace")
+        # (callee, offset, file-ID argument, owner expression)
+        references = []
         for callee, offset, raw_args in _balanced_calls(text):
             args = _split_args(raw_args)
             arg_index = REFERENCE_CALLS[callee]
-            if arg_index >= len(args):
-                continue
-            raw_id = _integer_literal(args[arg_index])
+            if arg_index < len(args):
+                owner = args[0].strip() if arg_index > 0 else ""
+                references.append((callee, offset, args[arg_index], owner))
+        # A handle definition owns itself: its owner is the object's name.
+        for cls, name, offset, raw_arg in handle_definitions(text):
+            references.append((f"{cls}::{cls}", offset, raw_arg, name))
+        references.sort(key=lambda reference: reference[1])
+        for callee, offset, raw_arg, owner in references:
+            raw_id = _integer_literal(raw_arg)
             if raw_id is None:
                 continue
             asset = by_id.get(raw_id)
             line = text.count("\n", 0, offset) + 1
-            owner = args[0].strip() if arg_index > 0 and args else ""
             rows.append({
                 "source": path.relative_to(REPO).as_posix(),
                 "line": str(line),
@@ -652,7 +697,7 @@ def build_layout_candidates(rows: list[dict[str, str]],
 
     output = []
     for source, group in sorted(by_source.items()):
-        if source.startswith(("src/actors/", "src/game/actors/")):
+        if source.startswith("src/game/actors/"):
             continue
         owner_symbols = sorted(filter(None, {
             anonymous_owner_symbol(row["owner"]) for row in group

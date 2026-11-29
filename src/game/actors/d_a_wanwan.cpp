@@ -3,31 +3,32 @@
  * daWanwan_c -- Bob-omb Battlefield Chain Chomp. Seven links, the stump it
  * spawns (STUMP 0x1b, daObjPile_c) and the fence it finds
  * (CHAIN_CHOMP_FENCE 0x29, daObjWanwanShutter_c).
- *
- * common.h stays first so the shadow matrix copy stays twelve words.
  */
-/* leftovers: func_ov014_02111fb8 and the other func_ov014_* bodies stay
- * free functions. data_ov014_0211476c installs them as 8-byte PMFs.
- * g_profile_WANWAN is not this file's data. ModelAnim::SetAnim,
- * dCcAcPos_c::Init, DropShadowRadHeight, Player::Hurt and cstd::atan2
- * stay mangled: this file calls them, and each takes Fix12<int> by
- * value. The factory stays hand-rolled. return new daWanwan_c() changes
- * the size and relocates dExtShadowModel_c's D1 where the ROM still has
- * 0x020733a8. func_0203d384 constructs the two Vector3[7] arrays. The
- * four resource handles keep address names; their definitions are this
- * file's static initializer.
+/* leftovers: the rows of data_ov014_0211476c reach the twelve state members
+ * through 8-byte PMF descriptors that stay ROM-supplied data; the table copies
+ * them by value. g_profile_WANWAN is not this file's data. The factory
+ * constructs the real class, including its two Vector3[7] arrays. The four
+ * resource handles keep address names;
+ * their definitions drive this file's static initializer.
  */
 
 #include "common.h"
 #include "daWanwan_c.h"
+#include "daBmb_c.h"
 #include "daObjPile_c.h"
 #include "daObjWanwanShutter_c.h"
 #include "SharedFilePtr.h"
-#include "Player.h"
+#include "daPly_c.h"
 #include "dCamera_c.h"
 #include "Sound.h"
 #include "dCc_c.h"
 #include "dExtFrameCtrl_c.h"
+#include "nitro/fx/fx.h"
+#include "math/Approach.h"
+#include "math/MtxStack.h"
+#include "math/CalcLib.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
 
 enum {
     kYoshiEggId = 9,
@@ -35,191 +36,74 @@ enum {
     kFenceActorId = 0x29,
     kPlayerActorId = 0xbf,
     kBobOmbActorId = 0xce,
-    kRestLift = 0xc8000,       /* 200.0, spawn offset and rest height */
-    kChainSlack = 0x50000,     /* idle leash */
-    kChainMax = 0x64000        /* fully extended lunge */
+    kRestLift = 0xc8000,   /* 200.0, spawn offset and rest height */
+    kChainSlack = 0x50000, /* idle leash */
+    kChainMax = 0x64000    /* fully extended lunge */
 };
 
-/* Model handles construct through func_02017acc and destroy through
- * func_02017ab4; animation handles construct through SharedFilePtr::Construct
- * and destroy through SharedFilePtr_Destruct_Anim. The manifest aliases those
- * undefined members onto the ROM symbols. words[1] is the BMD or BCA the load
- * just filled in; SharedFilePtr itself has no fields.
- *   02114968  body BMD   sinit 0x9c02, Model::LoadFile, mModelAnim
- *   02114978  link BMD   sinit 0x9c01, Model::LoadFile, mLinkModels
+/* This int-returning predicate is what makes the ROM materialize 0/1
+   before testing it. */
+static inline int IsActorID(dActor_c *actor, int id) {
+    return actor->actorID == id;
+}
+
+/* The four file handles, defined at the end of this file. filePtr is the
+ * BMD or BCA the load just filled in.
+ *   02114968  body BMD   sinit 0x9c02, dExtSimpleModel_c::LoadFile, mAnmModel
+ *   02114978  link BMD   sinit 0x9c01, dExtSimpleModel_c::LoadFile, mLinkModels
  *   02114980  idle BCA   sinit 0x9c04, dExtFrameCtrl_c::LoadFile
  *   02114970  lunge BCA  sinit 0x9c03, dExtFrameCtrl_c::LoadFile
  */
-struct WanwanModelFilePtr : SharedFilePtr {
-    u32 words[2];
-
-    WanwanModelFilePtr(u32 fileID);
-    ~WanwanModelFilePtr();
-};
-
-struct WanwanAnimationFileHandle : SharedFilePtr {
-    u32 words[2];
-
-    WanwanAnimationFileHandle(u32 fileID);
-    ~WanwanAnimationFileHandle();
-};
 
 extern "C" {
-extern WanwanModelFilePtr data_ov014_02114968;
-extern WanwanModelFilePtr data_ov014_02114978;
-extern WanwanAnimationFileHandle data_ov014_02114980;
-extern WanwanAnimationFileHandle data_ov014_02114970;
+extern ModelFile data_ov014_02114968;
+extern ModelFile data_ov014_02114978;
+extern AnimFile data_ov014_02114980;
+extern AnimFile data_ov014_02114970;
 extern int data_ov014_02114700[]; /* collision offset (0, -200, 0) */
-extern Matrix4x3 data_020a0e68;     /* MATRIX_SCRATCH_PAPER */
-extern const Matrix4x3 IDENTITY_MATRIX4X3;
-extern s16 data_02082214[];         /* SINE_TABLE: sin, cos pairs */
-extern void *data_0209f318;         /* CAMERA */
+extern dCamera_c *gCamera;  /* CAMERA */
 
-extern int func_ov014_02111fb8(char *c);
-void func_ov014_02112114(void *c);
-void func_ov014_02111fe0(char *c);
-void func_ov014_0211250c(char *c);
-void func_ov014_0211236c(char *c);
-void func_ov014_021122dc(char *c);
-void func_ov014_02112788(daWanwan_c *c);
-void func_ov014_02112ea8(void *fence);
-void func_ov102_0214ae1c(void *bomb);
-
-/* Scalar stand-ins. The header methods take Fix12<int> by value. */
-void _ZN10dCcAcPos_c4InitEP8dActor_cRK7Vector35Fix12IiES6_jj(
-    dCcAcPos_c *self, dActor_c *actor, const Vector3 *pos, int radius, int height,
-    unsigned flags, unsigned vuln);
-void _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-    dActor_c *self, dExtShadowModel_c *shadow, Matrix4x3 *mtx, int radius, int depth,
-    unsigned opacity);
-void _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(
-    ModelAnim *self, void *bca, int flags, int speed, unsigned start);
-void _ZN6Player4HurtERK7Vector3j5Fix12IiEjjj(
-    Player *player, const Vector3 *pos, unsigned kind, int power, unsigned a,
-    unsigned b, unsigned c);
-short _ZN4cstd5atan2E5Fix12IiES1_(int y, int x);
-
-void MulVec3Mat4x3(void *v, void *m, void *dst);
-void Vec3_Add(void *out, void *a, void *b);
-void Vec3_Sub(void *out, void *a, void *b);
-void Vec3_MulScalar(void *out, void *v, int s);
-void AddVec3(void *a, void *b, void *c);
-int Vec3_HorzLen(void *v);
-int LenVec3(Vector3 *v);
-short Vec3_HorzAngle(const Vector3 *a, const Vector3 *b);
-short Vec3_VertAngle(const void *a, const void *b);
-void Matrix4x3_FromRotationXYZExt(void *m, int x, int y, int z);
-void Matrix4x3_FromRotationY(void *m, int ang);
-void Matrix4x3_ApplyInPlaceToRotationX(void *m, short ang);
 int AngleDiff(int a, int b);
-int func_0201267c(int id, void *pos);
-int ApproachAngle(short *angles, int target, int a, int b, int c);
-unsigned short DecIfAbove0_Short(unsigned short *p);
 int Math_Function_0203b14c(void *p, int a, int b, int c, int d);
 }
 
-int ApproachLinear(int &value, int target, int step);
-bool ApproachLinear(short &value, short target, short step);
-
-extern "C" {
-
-dEnemyBase_c *_ZN12dEnemyBase_cC2Ev(dEnemyBase_c *object);
-dCcAcPos_c *_ZN10dCcAcPos_cC1Ev(dCcAcPos_c *object);
-ModelAnim *_ZN9ModelAnimC1Ev(ModelAnim *object);
-dExtShadowModel_c *_ZN17dExtShadowModel_cC1Ev(dExtShadowModel_c *object);
-void __cxa_vec_ctor(void *base, unsigned int count, unsigned int stride,
-    void (*ctor)(void *), void (*dtor)(void *));
-extern int _ZTV10daWanwan_c[];
-extern Model *_ZN5ModelD1Ev(Model *object);
-extern Model *_ZN5ModelC1Ev(Model *object);
-extern dExtShadowModel_c *_ZN17dExtShadowModel_cD1Ev(dExtShadowModel_c *object);
-extern Vector3 *_ZN7Vector3D1Ev(Vector3 *object);
-extern void func_0203d384(void);
-}
-
 namespace cstd {
-int fdiv(int a, int b);
+s16 atan2(s32, s32);
 }
 
-namespace call3_267c {
-extern "C" int func_0201267c(int id, void *pos, int unused);
-}
-
-/* SetAnim takes Fix12<int> by value. The scalar extern stays. */
 #define SetChompAnim(self, bca) \
-    _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj( \
-        &(self)->mModelAnim, (BCA_File *)(bca).words[1], 0, 0x1000, 0)
+    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, 0, 0x1000, 0)
 
-// @symbol daWanwan_c_classInit
-/* Hand-rolled. return new daWanwan_c() changes the size and relocates
- * dExtShadowModel_c's D1 where the ROM still has 0x020733a8.
- * func_0203d384 constructs the two Vector3[7] arrays. */
-extern "C" daWanwan_c *daWanwan_c_classInit()
-{
-    daWanwan_c *c = (daWanwan_c *)fBase_c::operator new(0x620);
-    if (c) {
-        _ZN12dEnemyBase_cC2Ev(c);
-        *(int **)c = &_ZTV10daWanwan_c[2];
-        _ZN10dCcAcPos_cC1Ev(&c->mdCcAcPos_c);
-        _ZN9ModelAnimC1Ev(&c->mModelAnim);
-        _ZN17dExtShadowModel_cC1Ev(&c->mShadowModel);
-        __cxa_vec_ctor(c->mLinkModels, 7, 0x50,
-            (void (*)(void *))_ZN5ModelC1Ev, (void (*)(void *))_ZN5ModelD1Ev);
-        __cxa_vec_ctor(c->mLinkShadows, 7, 0x28,
-            (void (*)(void *))_ZN17dExtShadowModel_cC1Ev,
-            (void (*)(void *))_ZN17dExtShadowModel_cD1Ev);
-        __cxa_vec_ctor(c->mLinkPos, 7, 0xc,
-            (void (*)(void *))func_0203d384, (void (*)(void *))_ZN7Vector3D1Ev);
-        __cxa_vec_ctor(c->mLinkDelta, 7, 0xc,
-            (void (*)(void *))func_0203d384, (void (*)(void *))_ZN7Vector3D1Ev);
-    }
-    return c;
+daWanwan_c *daWanwan_c_classInit() {
+    return new daWanwan_c();
 }
 
-// @symbol _ZN10daWanwan_c13InitResourcesEv
-int daWanwan_c::InitResources()
-{
-    void *f = Model::LoadFile(data_ov014_02114968);
-    mModelAnim.SetFile((BMD_File *)f, 1, 1);
-    Model::LoadFile(data_ov014_02114978);
+int daWanwan_c::InitResources() {
+    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov014_02114968);
+    mAnmModel.SetFile(f, 1, 1);
+    dExtSimpleModel_c::LoadFile(data_ov014_02114978);
     dExtFrameCtrl_c::LoadFile(data_ov014_02114980);
     dExtFrameCtrl_c::LoadFile(data_ov014_02114970);
 
-    {
-        int i = 0;
-        Model *p = mLinkModels;
-        do {
-            p->SetFile((BMD_File *)data_ov014_02114978.words[1], 1, 1);
-            i = i + 1;
-            p++;
-        } while (i < 7);
-    }
+    for (int i = 0; i < 7; i++)
+        mLinkModels[i].SetFile((BMD_File *)data_ov014_02114978.filePtr, 1, 1);
 
     mShadowModel.InitCylinder();
-    {
-        int si = 0;
-        dExtShadowModel_c *sp = mLinkShadows;
-        do {
-            sp->InitCylinder();
-            si = si + 1;
-            sp++;
-        } while (si < 7);
-    }
+    for (int i = 0; i < 7; i++)
+        mLinkShadows[i].InitCylinder();
 
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
 
     {
-        int v[3];
-        v[0] = data_ov014_02114700[0];
-        v[1] = data_ov014_02114700[1];
-        v[2] = data_ov014_02114700[2];
-        /* dCcAcPos_c::Init takes Fix12<int> by value. */
-        _ZN10dCcAcPos_c4InitEP8dActor_cRK7Vector35Fix12IiES6_jj(
-            &mdCcAcPos_c, this, (Vector3 *)v, 0x96000, 0x12c000, 0x200004, 0x26ff0);
+        Vector3 v;
+        v.x = data_ov014_02114700[0];
+        v.y = data_ov014_02114700[1];
+        v.z = data_ov014_02114700[2];
+        mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, 0x200004, 0x26ff0);
     }
 
-    func_ov014_02111ebc(1);
+    SetState(1);
 
     {
         /* dst is the actor address advanced by one Vector3 per link, so
@@ -228,46 +112,42 @@ int daWanwan_c::InitResources()
         int cnt = 0;
         daWanwan_c *dst = this;
         do {
-            dst->mLinkPos[0].x = mPosX;
+            dst->mLinkPos[0].x = mPos.x;
             cnt = cnt + 1;
-            dst->mLinkPos[0].y = mPosY;
-            dst->mLinkPos[0].z = mPosZ;
+            dst->mLinkPos[0].y = mPos.y;
+            dst->mLinkPos[0].z = mPos.z;
             dst = (daWanwan_c *)((char *)dst + sizeof(Vector3));
         } while (cnt < 7);
     }
 
-    mSpawnPosX = mPosX;
-    mSpawnPosY = mPosY;
-    mSpawnPosZ = mPosZ;
+    mSpawnPos.x = mPos.x;
+    mSpawnPos.y = mPos.y;
+    mSpawnPos.z = mPos.z;
 
-    dActor_c *spawned = dActor_c::Spawn(
-        kStumpActorId, 0x11, *(Vector3 *)&mPosX, 0, mAreaId, -1);
+    dActor_c *spawned = dActor_c::Spawn(kStumpActorId, 0x11, mPos, 0, mAreaId, -1);
     mStumpUniqueID = spawned->uniqueID;
-    int one = 1;
-    ((daObjPile_c *)spawned)->mBusy = (unsigned char)one;
+    ((daObjPile_c *)spawned)->mBusy = 1;
     mFenceUniqueID = 0;
 
-    mPosX = mPosX + kRestLift;
-    mPosY = mPosY + kRestLift;
-    mPosZ = mPosZ + kRestLift;
+    mPos.x += kRestLift;
+    mPos.y += kRestLift;
+    mPos.z += kRestLift;
 
     mChainExtension = kChainSlack;
-    mScaleX = 0x1000;
-    mScaleY = 0x1000;
-    mScaleZ = 0x1000;
-    return one;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    return 1;
 }
 
-// @symbol _ZN10daWanwan_c8BehaviorEv
-int daWanwan_c::Behavior()
-{
+int daWanwan_c::Behavior() {
     mIsOnGround = 0;
     {
-        int rest = mSpawnPosY + kRestLift;
-        if (mPosY <= rest) {
-            mPosY = rest;
+        int rest = mSpawnPos.y + kRestLift;
+        if (mPos.y <= rest) {
+            mPos.y = rest;
             if (mWasOnGround == 0)
-                func_ov014_02111fb8((char *)this);
+                PlayLandingEffects();
             mIsOnGround = 1;
         }
     }
@@ -276,23 +156,23 @@ int daWanwan_c::Behavior()
         dActor_c *fence = dActor_c::FindWithActorID(kFenceActorId, 0);
         mFenceUniqueID = fence->uniqueID;
     }
-    func_ov014_02111f08();
+    UpdateState();
     UpdatePos(&mdCcAcPos_c);
-    func_ov014_02112114(this);
+    HandleCylinderHit();
     if (mChainBroken == 0)
-        func_ov014_02111fe0((char *)this);
-    func_ov014_0211250c((char *)this);
+        RestrictToChain();
+    UpdateChainSegments();
     if (mChainBroken == 0) {
-        func_ov014_0211236c((char *)this);
-        func_ov014_021122dc((char *)this);
+        CapChainToPivot();
+        PinChainToHead();
     }
-    func_ov014_02112788(this);
+    UpdateModelTransform();
     {
-        int v[3];
-        v[0] = data_ov014_02114700[0];
-        v[1] = data_ov014_02114700[1];
-        v[2] = data_ov014_02114700[2];
-        mdCcAcPos_c.SetPosRelativeToActor(*(Vector3 *)v);
+        Vector3 v;
+        v.x = data_ov014_02114700[0];
+        v.y = data_ov014_02114700[1];
+        v.z = data_ov014_02114700[2];
+        mdCcAcPos_c.SetPosRelativeToActor(v);
     }
     mdCcAcPos_c.Clear();
     if (ClosestPlayer()->mIsVanish == 0)
@@ -300,13 +180,11 @@ int daWanwan_c::Behavior()
     return 1;
 }
 
-// @symbol _ZN10daWanwan_c6RenderEv
-int daWanwan_c::Render()
-{
-    mModelAnim.Render((const Vector3 *)&mScaleX);
+int daWanwan_c::Render() {
+    mAnmModel.Render(&mScale);
 
     int j = 0;
-    Model *p = mLinkModels;
+    dExtSimpleModel_c *p = mLinkModels;
     for (;;) {
         p->Render(0);
         j++;
@@ -317,9 +195,7 @@ int daWanwan_c::Render()
     return 1;
 }
 
-// @symbol _ZN10daWanwan_c16CleanupResourcesEv
-int daWanwan_c::CleanupResources()
-{
+int daWanwan_c::CleanupResources() {
     data_ov014_02114968.Release();
     data_ov014_02114978.Release();
     data_ov014_02114980.Release();
@@ -328,88 +204,70 @@ int daWanwan_c::CleanupResources()
 }
 
 /* Place the head and each link, then drop a cylinder shadow under them. */
-extern "C" {
-// @symbol func_ov014_02112788
-void func_ov014_02112788(daWanwan_c *c)
-{
-    /* Translation is m[9..11] of each matrix: position >> 3.
+void daWanwan_c::UpdateModelTransform() {
+    /* Each matrix's translation is position >> 3.
        m and sm walk mLinkModels and mLinkShadows. e and o are the actor
-       address advanced by one Vector3 and one Model per link, so
+       address advanced by one Vector3 and one dExtSimpleModel_c per link, so
        e->mLinkPos[0] is link i's position and o->mLinkModels[0] is the model
        m points at. Storing the translation through m, or walking mLinkPos
        with a Vector3 pointer, changes the emitted loop. */
-    Matrix4x3 tmp;
+    Matrix4x3 identity;
     int i;
     int t;
-    Model *m;
+    dExtSimpleModel_c *m;
     daWanwan_c *e;
     daWanwan_c *o;
     dExtShadowModel_c *sm;
-    Matrix4x3_FromRotationXYZExt(&c->mModelAnim.mat4x3, c->mAngleX, c->mAngleY, c->mAngleZ);
-    c->mModelAnim.mat4x3.m[9] = c->mPosX >> 3;
-    c->mModelAnim.mat4x3.m[10] = c->mPosY >> 3;
-    c->mModelAnim.mat4x3.m[11] = c->mPosZ >> 3;
-    t = c->mPosY - c->mSpawnPosY;
+    Matrix4x3_FromRotationXYZExt(&mAnmModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+    t = mPos.y - mSpawnPos.y;
     if (t <= 0x1000)
         t = 0x1000;
-    /* DropShadowRadHeight takes Fix12<int> by value. */
-    _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-        c, &c->mShadowModel, &c->mModelAnim.mat4x3,
-        0x15e000 - (int)(((long long)t * 0x180 + 0x800) >> 12),
-        t + 0x28000,
-        0xf);
-    tmp = IDENTITY_MATRIX4X3;
-    sm = c->mLinkShadows;
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x15e000 - FX_MUL(t, 0x180), t + 0x28000,
+                        0xf);
+    identity = IDENTITY_MATRIX4X3;
+    sm = mLinkShadows;
     i = 0;
-    m = c->mLinkModels;
-    e = c;
-    o = c;
+    m = mLinkModels;
+    e = this;
+    o = this;
     for (; i < 7; i++) {
-        m->mat4x3 = tmp;
-        o->mLinkModels[0].mat4x3.m[9] = e->mLinkPos[0].x >> 3;
-        o->mLinkModels[0].mat4x3.m[10] = e->mLinkPos[0].y >> 3;
-        o->mLinkModels[0].mat4x3.m[11] = e->mLinkPos[0].z >> 3;
-        t = e->mLinkPos[0].y - c->mSpawnPosY;
+        m->mat4x3 = identity;
+        o->mLinkModels[0].mat4x3.t.x = e->mLinkPos[0].x >> 3;
+        o->mLinkModels[0].mat4x3.t.y = e->mLinkPos[0].y >> 3;
+        o->mLinkModels[0].mat4x3.t.z = e->mLinkPos[0].z >> 3;
+        t = e->mLinkPos[0].y - mSpawnPos.y;
         if (t <= 0x1000)
             t = 0x1000;
-        _ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j(
-            c, sm, &m->mat4x3,
-            0x78000 - (int)(((long long)t * 0x180 + 0x800) >> 12),
-            t + 0x28000,
-            0xf);
+        DropShadowRadHeight(*sm, m->mat4x3, 0x78000 - FX_MUL(t, 0x180), t + 0x28000, 0xf);
         m++;
         e = (daWanwan_c *)((char *)e + sizeof(Vector3));
-        o = (daWanwan_c *)((char *)o + sizeof(Model));
+        o = (daWanwan_c *)((char *)o + sizeof(dExtSimpleModel_c));
         sm++;
     }
 }
-}
 
 /* Forward chain: head at the actor, then links 1..6, carrying mLinkDelta. */
-extern "C" {
-// @symbol func_ov014_0211250c
-typedef struct { int x, y, z; } WanwanVec;
-
-void func_ov014_0211250c(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
+void daWanwan_c::UpdateChainSegments() {
     int yoff;
-    WanwanVec dvec;
-    WanwanVec head;
-    WanwanVec rotated;
-    WanwanVec saved;
-    WanwanVec tmp;
-    WanwanVec sum;
-    WanwanVec diff;
-    WanwanVec mul;
+    Vector3 dvec;
+    Vector3 head;
+    Vector3 rotated;
+    Vector3 saved;
+    Vector3 linkPos;
+    Vector3 sum;
+    Vector3 diff;
+    Vector3 mul;
     int scale;
-    WanwanVec *seg;
-    WanwanVec *dst;
+    Vector3 *seg;
+    Vector3 *dst;
     int *bound;
     int state;
     short angY;
     short angX;
-    WanwanVec *prev;
+    Vector3 *prev;
     int i;
 
     head.x = 0;
@@ -420,15 +278,15 @@ void func_ov014_0211250c(char *raw)
     head.z = -kRestLift;
 
     /* setup order is load-bearing: seg before state so add/cmp schedule matches */
-    seg = (WanwanVec *)&c->mLinkPos[1];
-    dst = (WanwanVec *)&c->mLinkDelta[1];
-    state = c->mState;
-    bound = c->mLinkFloorY;
+    seg = &mLinkPos[1];
+    dst = &mLinkDelta[1];
+    state = mState;
+    bound = mLinkFloorY;
     scale = 0xb68;
     yoff = -0x5000;
 
     if (state == 2 || state == 4) {
-        if (c->mChainBroken == 0) {
+        if (mChainBroken == 0) {
             scale += 0x7800;
             yoff = 0;
         } else {
@@ -436,18 +294,17 @@ void func_ov014_0211250c(char *raw)
         }
     }
 
-    Matrix4x3_FromRotationXYZExt(
-        &data_020a0e68, c->mAngleX, c->mAngleY, c->mAngleZ);
-    MulVec3Mat4x3(&head, &data_020a0e68, &rotated);
-    Vec3_Add(&tmp, (WanwanVec *)&c->mPosX, &rotated);
-    saved.x = tmp.x;
-    saved.y = tmp.y;
-    saved.z = tmp.z;
-    c->mLinkPos[0].x = tmp.x;
-    c->mLinkPos[0].y = saved.y;
-    c->mLinkPos[0].z = saved.z;
+    Matrix4x3_FromRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
+    MTX_MultVec43(&head, &gScratchMtx, &rotated);
+    Vec3_Add(&linkPos, &mPos, &rotated);
+    saved.x = linkPos.x;
+    saved.y = linkPos.y;
+    saved.z = linkPos.z;
+    mLinkPos[0].x = linkPos.x;
+    mLinkPos[0].y = saved.y;
+    mLinkPos[0].z = saved.z;
 
-    head.z = c->mChainExtension;
+    head.z = mChainExtension;
     head.x = 0;
     head.y = 0;
     rotated.x = 0;
@@ -470,12 +327,11 @@ void func_ov014_0211250c(char *raw)
             dvec.y = t - prev->y;
         }
 
-        /* cstd::atan2 takes Fix12<int> by value. */
-        angY = _ZN4cstd5atan2E5Fix12IiES1_(dvec.x, dvec.z);
-        angX = (short)(-_ZN4cstd5atan2E5Fix12IiES1_(dvec.y, Vec3_HorzLen(&dvec)));
-        Matrix4x3_FromRotationY(&data_020a0e68, angY);
-        Matrix4x3_ApplyInPlaceToRotationX(&data_020a0e68, angX);
-        MulVec3Mat4x3(&head, &data_020a0e68, &rotated);
+        angY = cstd::atan2(dvec.x, dvec.z);
+        angX = (short)(-cstd::atan2(dvec.y, Vec3_HorzLen(&dvec)));
+        Matrix4x3_FromRotationY(&gScratchMtx, angY);
+        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, angX);
+        MTX_MultVec43(&head, &gScratchMtx, &rotated);
 
         dst->x = seg->x;
         dst->y = seg->y;
@@ -490,38 +346,38 @@ void func_ov014_0211250c(char *raw)
         dst->y = mul.y;
         dst->z = mul.z;
 
-        if (*bound <= c->mSpawnPosY)
-            *bound = c->mSpawnPosY + 0x28000;
+        if (*bound <= mSpawnPos.y)
+            *bound = mSpawnPos.y + 0x28000;
 
         seg++;
         dst++;
     }
 }
-}
 
-/* Backward chain, from the stump end (link 6) toward the head. */
-extern "C" {
-// @symbol func_ov014_0211236c
-void func_ov014_0211236c(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    WanwanVec tmp;
-    WanwanVec head;
-    WanwanVec rotated;
-    WanwanVec sum;
-    WanwanVec prevpos;
-    WanwanVec diff;
-    WanwanVec delta;
-    WanwanVec scaled;
-    WanwanVec mul;
+/* Backward chain, from the stump end (link 6) toward the head: each link is
+ * pulled to mChainExtension from the one behind it, link 6 from a point
+ * 0x1e000 above the stump. */
+void daWanwan_c::CapChainToPivot() {
+    Vector3 dir;
+    Vector3 head;
+    Vector3 rotated;
+    Vector3 sum;
+    Vector3 prevpos;
+    Vector3 diff;
+    Vector3 delta;
+    Vector3 scaled;
+    Vector3 mul;
     short angY;
-    WanwanVec *target;
-    WanwanVec *cur;
+    Vector3 *target;
+    Vector3 *cur;
+    u32 cursor;
     short angX;
     int i;
     int z;
 
-    z = c->mChainExtension;
+    /* This setup runs twice. Without the first copy the body is 28 bytes
+       shorter. */
+    z = mChainExtension;
     head.x = 0;
     head.y = 0;
     head.z = z;
@@ -529,15 +385,15 @@ void func_ov014_0211236c(char *raw)
     rotated.y = 0;
     rotated.z = 0;
 
-    prevpos.x = c->mSpawnPosX;
+    prevpos.x = mSpawnPos.x;
     {
-        int py = c->mSpawnPosY;
+        int py = mSpawnPos.y;
         prevpos.y = py;
-        prevpos.z = c->mSpawnPosZ;
+        prevpos.z = mSpawnPos.z;
         prevpos.y = py + 0x1e000;
     }
 
-    z = c->mChainExtension;
+    z = mChainExtension;
     head.x = 0;
     head.y = 0;
     head.z = z;
@@ -545,20 +401,20 @@ void func_ov014_0211236c(char *raw)
     rotated.y = 0;
     rotated.z = 0;
 
-    cur = (WanwanVec *)&c->mLinkPos[6];
+    cursor = (u32)&mLinkPos[6];
     i = 6;
     do {
+        cur = (Vector3 *)cursor;
         target = (i == 6) ? &prevpos : cur + 1;
         Vec3_Sub(&diff, cur, target);
-        tmp.x = diff.x;
-        tmp.y = diff.y;
-        tmp.z = diff.z;
-        /* cstd::atan2 takes Fix12<int> by value. */
-        angY = _ZN4cstd5atan2E5Fix12IiES1_(tmp.x, tmp.z);
-        angX = (short)(-_ZN4cstd5atan2E5Fix12IiES1_(tmp.y, Vec3_HorzLen(&tmp)));
-        Matrix4x3_FromRotationY(&data_020a0e68, angY);
-        Matrix4x3_ApplyInPlaceToRotationX(&data_020a0e68, angX);
-        MulVec3Mat4x3(&head, &data_020a0e68, &rotated);
+        dir.x = diff.x;
+        dir.y = diff.y;
+        dir.z = diff.z;
+        angY = cstd::atan2(dir.x, dir.z);
+        angX = (short)(-cstd::atan2(dir.y, Vec3_HorzLen(&dir)));
+        Matrix4x3_FromRotationY(&gScratchMtx, angY);
+        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, angX);
+        MTX_MultVec43(&head, &gScratchMtx, &rotated);
         sum.x = cur->x;
         sum.y = cur->y;
         sum.z = cur->z;
@@ -571,184 +427,152 @@ void func_ov014_0211236c(char *raw)
         sum.x = mul.x;
         sum.y = mul.y;
         sum.z = mul.z;
-        i = i - 1;
-        cur--;
+        --i;
+        /* Advance a target address; convert only valid elements above. */
+        cursor -= sizeof(*cur);
     } while (i >= 0);
-}
 }
 
 /* Blend the actor position into the chain. Integer (7-i)/7 is 1 only for i == 0. */
-extern "C" {
-// @symbol func_ov014_021122dc
-void func_ov014_021122dc(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    WanwanVec *p;
+void daWanwan_c::PinChainToHead() {
+    Vector3 *p;
     int i;
-    int diff[3];
-    int scaled[3];
+    Vector3 diff;
+    Vector3 scaled;
 
-    Vec3_Sub(diff, &c->mPosX, &c->mLinkPos[0].x);
-    p = (WanwanVec *)&c->mLinkPos[0];
+    Vec3_Sub(&diff, &mPos, &mLinkPos[0]);
+    p = &mLinkPos[0];
     i = 0;
     do {
-        Vec3_MulScalar(scaled, diff, (7 - i) / 7);
-        AddVec3(p, scaled, p);
+        Vec3_MulScalar(&scaled, &diff, (7 - i) / 7);
+        VEC_Add(p, &scaled, p);
         i++;
         p++;
     } while (i < 7);
-}
 }
 
 /* Hit response. Egg (actor 9, hit 0x2000) pops the scale into state 0.
  * Explosion (0x4000) and a Bob-omb (0xce) go to state 4. A mega hit from
  * the player (0xbf, hit 0x10) starts the bite (state 5) and hurts when facing. */
-extern "C" {
-// @symbol func_ov014_02112114
-void func_ov014_02112114(void *cc)
-{
-    daWanwan_c *c = (daWanwan_c *)cc;
+void daWanwan_c::HandleCylinderHit() {
     dActor_c *other;
     unsigned id;
     int ang;
 
-    if ((unsigned)(c->mState - 3) <= 1)
+    if ((unsigned)(mState - 3) <= 1)
         return;
-    id = c->mdCcAcPos_c.otherOwner;
+    id = mdCcAcPos_c.otherOwner;
     if (id == 0)
         return;
     other = dActor_c::FindWithID(id);
     if (other == 0)
         return;
 
-    if ((int)(other->actorID == kYoshiEggId) != 0) {
-        if (c->mdCcAcPos_c.hitFlags & 0x2000) {
-            c->mScaleX = 0x2000;
-            c->mScaleY = c->mScaleX;
-            c->mScaleZ = c->mScaleY;
-            c->func_ov014_02111ebc(0);
+    if (IsActorID(other, kYoshiEggId)) {
+        if (mdCcAcPos_c.hitFlags & 0x2000) {
+            mScale.x = 0x2000;
+            mScale.y = mScale.x;
+            mScale.z = mScale.y;
+            SetState(0);
             return;
         }
     }
 
-    if (c->mdCcAcPos_c.hitFlags & 0x4000) {
-        c->mScaleX = 0x2000;
-        c->mScaleY = c->mScaleX;
-        c->mScaleZ = c->mScaleY;
-        c->func_ov014_02111ebc(4);
+    if (mdCcAcPos_c.hitFlags & 0x4000) {
+        mScale.x = 0x2000;
+        mScale.y = mScale.x;
+        mScale.z = mScale.y;
+        SetState(4);
         return;
     }
 
-    if ((int)(other->actorID == kPlayerActorId) != 0) {
-        ang = Vec3_HorzAngle((const Vector3 *)&c->mPosX, (const Vector3 *)&other->mPosX);
-        if (c->mdCcAcPos_c.hitFlags & 0x10) {
-            c->func_ov014_02111ebc(5);
-            c->mPrevAngleY = other->mAngleY;
+    if (IsActorID(other, kPlayerActorId)) {
+        ang = Vec3_HorzAngle(&mPos, &other->mPos);
+        if (mdCcAcPos_c.hitFlags & 0x10) {
+            SetState(5);
+            mPrevAngle.y = other->mAngle.y;
         }
-        if (AngleDiff(ang, c->mAngleY) < 0x4000) {
-            int v[3];
-            v[0] = c->mPosX;
-            v[1] = c->mPosY;
-            v[2] = c->mPosZ;
-            _ZN6Player4HurtERK7Vector3j5Fix12IiEjjj(
-                (Player *)other, (Vector3 *)v, 3, 0xc000, 1, 0, 1);
+        if (AngleDiff(ang, mAngle.y) < 0x4000) {
+            Vector3 v;
+            v.x = mPos.x;
+            v.y = mPos.y;
+            v.z = mPos.z;
+            ((daPly_c *)other)->Hurt(v, 3, 0xc000, 1, 0, 1);
         }
     }
 
-    if (c->mState == 4)
+    if (mState == 4)
         return;
-    if ((int)(other->actorID == kBobOmbActorId) != 0) {
-        func_ov102_0214ae1c(other);
-        c->func_ov014_02111ebc(4);
+    if (IsActorID(other, kBobOmbActorId)) {
+        ((daBmb_c *)other)->func_ov102_0214ae1c();
+        SetState(4);
     }
-}
 }
 
 /* Pull the chomp back inside chainExtension * 7 + 200 of the spawn point.
  * A fully extended lunge (state 2, extension 0x64000) also kills both speeds. */
-extern "C" {
-// @symbol func_ov014_02111fe0
-void func_ov014_02111fe0(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
+void daWanwan_c::RestrictToChain() {
     Vector3 v;
     Vector3 out;
     int len;
     int lim;
-    Vec3_Sub(&v, (Vector3 *)&c->mPosX, (Vector3 *)&c->mSpawnPosX);
-    len = LenVec3(&v);
-    lim = c->mChainExtension * 7 + kRestLift;
+    Vec3_Sub(&v, &mPos, &mSpawnPos);
+    len = VEC_Mag(&v);
+    lim = mChainExtension * 7 + kRestLift;
     if (len <= lim)
         return;
-    v.x = (int)(((s64)v.x * cstd::fdiv(lim, len) + 0x800) >> 12);
-    v.y = (int)(((s64)v.y * cstd::fdiv(lim, len) + 0x800) >> 12);
-    v.z = (int)(((s64)v.z * cstd::fdiv(lim, len) + 0x800) >> 12);
-    Vec3_Add(&out, (Vector3 *)&c->mSpawnPosX, &v);
-    c->mPosX = out.x;
-    c->mPosY = out.y;
-    c->mPosZ = out.z;
-    if (c->mState != 2)
+    v.x = FX_MUL(v.x, FX_Div(lim, len));
+    v.y = FX_MUL(v.y, FX_Div(lim, len));
+    v.z = FX_MUL(v.z, FX_Div(lim, len));
+    Vec3_Add(&out, &mSpawnPos, &v);
+    mPos.x = out.x;
+    mPos.y = out.y;
+    mPos.z = out.z;
+    if (mState != 2)
         return;
-    if (c->mChainExtension == kChainMax) {
-        c->mHorzSpeed = 0;
-        c->mVertSpeed = 0;
+    if (mChainExtension == kChainMax) {
+        mHorzSpeed = 0;
+        mSpeed.y = 0;
     }
 }
-}
 
-// @symbol func_ov014_02111fb8
 /* Landing one-shot. Sound 0x39 at camera-space position, then the dust. */
-extern "C" int func_ov014_02111fb8(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    func_0201267c(0x39, &c->mCamSpacePosX);
-    c->HugeLandingDust(1);
+void daWanwan_c::PlayLandingEffects() {
+    func_0201267c(0x39, &mCamSpacePos);
+    HugeLandingDust(true);
 }
 
-// @symbol func_ov014_02111f54
 /* Start the release cutscene when the stump's mStepsLeft is 0 and the player
  * accepts the no-control lock. */
-extern "C" int func_ov014_02111f54(void *raw)
-{
-    daWanwan_c *self = (daWanwan_c *)raw;
-    daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID((unsigned)self->mStumpUniqueID);
-    if (stump->mStepsLeft != 0)
-        goto fail;
-    if (self->ClosestPlayer()->SetNoControlState(4, -1, 0) == 0)
-        goto fail;
-    self->func_ov014_02111ebc(3);
-    self->mChainBroken = 1;
-    return 1;
-fail:
+int daWanwan_c::TryStartReleaseCutscene() {
+    daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
+    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(4, -1, 0) != 0) {
+        SetState(3);
+        mChainBroken = 1;
+        return 1;
+    }
     return 0;
 }
 
-/* CodeWarrior's pointer-to-member is 8 bytes for a complete single-inheritance
- * class. MSVC picks 16 bytes if the class is still incomplete here, and then
- * `20 - 8 - sizeof(PMF)` does not fit. The class is complete above, so both
- * compilers agree.
- *
- * The state table data_ov014_0211476c: enter PMF at +0, update PMF at +8, name
+/* CodeWarrior's pointer-to-member is 8 bytes for daWanwan_c, a complete
+ * single-inheritance class here, so each row of the state table
+ * data_ov014_0211476c is 20 bytes: enter PMF at +0, update PMF at +8, name
  * pointer at +0x10. The table is defined at the bottom of this file; the
  * initializer copies each row's enter/update pair by value from twelve 8-byte
  * PMF descriptors in .data at 021146a0..021146f8 (the name pointers are the
- * only static part). Measured from those descriptors and the name pointers:
- *   0  enter 02111e74  update 02111e14   scale back to 1.0     WAIT
- *   1  enter 02111dc4  update 02111ca8   idle, face the player  WALK
- *   2  enter 02111b70  update 02111af0   lunge                  ATTACK
- *   3  enter 02111a6c  update 021115ec   break chain and fence  ESCAPE_DEMO
- *   4  enter 021115c0  update 0211150c   knocked                BOMB_DAMAGE
- *   5  enter 021114d8  update 02111484   bite                   GIANT_DAMAGE
- * 02111ebc reads the PMF at +0 (enter). 02111f08 reads the PMF at +8 (update).
+ * only static part). Measured from those descriptors and the name pointers;
+ * each Init/Main pair is named for its row's name string:
+ *   0  StateWaitInit         StateWaitMain         scale back to 1.0      WAIT
+ *   1  StateWalkInit         StateWalkMain         idle, face the player  WALK
+ *   2  StateAttackInit       StateAttackMain       lunge                  ATTACK
+ *   3  StateEscapeDemoInit   StateEscapeDemoMain   break chain and fence  ESCAPE_DEMO
+ *   4  StateBombDamageInit   StateBombDamageMain   knocked                BOMB_DAMAGE
+ *   5  StateGiantDamageInit  StateGiantDamageMain  bite                   GIANT_DAMAGE
+ * SetState runs the PMF at +0 (enter). UpdateState runs the PMF at +8 (update).
  */
-struct WanwanState {
-    char pad[0x610];
-    int mState;
-};
-typedef void (WanwanState::*WanwanPmf)();
+typedef void (daWanwan_c::*WanwanPmf)();
 
-/* The descriptor objects the initializer copies into the table. They stay
- * ROM-supplied data; only their addresses are referenced here. */
+/* The descriptor objects the initializer copies into the table. */
 extern "C" WanwanPmf data_ov014_021146e0;
 extern "C" WanwanPmf data_ov014_021146b8;
 extern "C" WanwanPmf data_ov014_021146f0;
@@ -762,8 +586,7 @@ extern "C" WanwanPmf data_ov014_021146c8;
 extern "C" WanwanPmf data_ov014_021146e8;
 extern "C" WanwanPmf data_ov014_021146d0;
 
-/* The state-name strings the table's name pointers reference. Also
- * ROM-supplied .data. */
+/* The state-name strings the table's name pointers reference. */
 extern "C" char data_ov014_02114690[]; /* WAIT */
 extern "C" char data_ov014_02114688[]; /* WALK */
 extern "C" char data_ov014_02114698[]; /* ATTACK */
@@ -778,393 +601,307 @@ struct WanwanStateRow {
 };
 extern "C" WanwanStateRow data_ov014_0211476c[6];
 
-// @symbol _ZN10daWanwan_c19func_ov014_02111f08Ev
-void daWanwan_c::func_ov014_02111f08()
-{
-    WanwanState *c = (WanwanState *)this;
-    int j = c->mState;
-    (c->*data_ov014_0211476c[j].update)();
+void daWanwan_c::UpdateState() {
+    (this->*data_ov014_0211476c[mState].update)();
 }
 
-// @symbol _ZN10daWanwan_c19func_ov014_02111ebcEi
-void daWanwan_c::func_ov014_02111ebc(int i)
-{
-    WanwanState *c = (WanwanState *)this;
-    c->mState = i;
-    int j = c->mState;
-    (c->*data_ov014_0211476c[j].enter)();
+void daWanwan_c::SetState(int i) {
+    mState = i;
+    (this->*data_ov014_0211476c[mState].enter)();
 }
 
-// @symbol func_ov014_02111e74
 /* State 0 enter: stop, hold for 0x78 frames, play the idle BCA. */
-extern "C" void func_ov014_02111e74(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    c->mVertSpeed = 0;
-    c->mHorzSpeed = 0;
-    c->mActionTimer = 0x78;
-    SetChompAnim(c, data_ov014_02114980);
+void daWanwan_c::StateWaitInit() {
+    mSpeed.y = 0;
+    mHorzSpeed = 0;
+    mActionTimer = 120;
+    SetChompAnim(this, data_ov014_02114980);
 }
 
-// @symbol func_ov014_02111e14
 /* State 0 update: scale back to 1.0, then idle. */
-extern "C" void func_ov014_02111e14(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    c->mVertSpeed = 0;
-    ApproachLinear(c->mScaleX, 0x1000, 0x500);
-    c->mScaleZ = c->mScaleX;
-    c->mScaleY = c->mScaleZ;
-    if (DecIfAbove0_Short(&c->mActionTimer) != 0)
+void daWanwan_c::StateWaitMain() {
+    mSpeed.y = 0;
+    ApproachLinear(mScale.x, 0x1000, 0x500);
+    mScale.z = mScale.x;
+    mScale.y = mScale.z;
+    if (DecIfAbove0_Short(&mActionTimer) != 0)
         return;
-    c->func_ov014_02111ebc(1);
+    SetState(1);
 }
 
-// @symbol func_ov014_02111dc4
 /* State 1 enter: gravity back on, idle BCA, 0x78-frame pause. */
-extern "C" void func_ov014_02111dc4(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    c->mVertSpeed = 0;
-    c->mVertAccel = -0x2000;
-    c->mActionTimer = 0x78;
-    SetChompAnim(c, data_ov014_02114980);
+void daWanwan_c::StateWalkInit() {
+    mSpeed.y = 0;
+    mVertAccel = -0x2000;
+    mActionTimer = 120;
+    SetChompAnim(this, data_ov014_02114980);
 }
 
-// @symbol func_ov014_02111ca8
 /* State 1 update. Tries the release, turns toward mTargetAngY, and on the
  * ground lunges (state 2) when the player is close and in front. */
-extern "C" void func_ov014_02111ca8(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    if (func_ov014_02111f54(c))
+void daWanwan_c::StateWalkMain() {
+    if (TryStartReleaseCutscene())
         return;
-    ApproachAngle(&c->mAngleX, 0, 4, 0x200, 0x80);
-    DecIfAbove0_Short(&c->mActionTimer);
-    ApproachLinear(c->mChainExtension, kChainSlack, 0x1000);
-    ApproachLinear(c->mAngleY, c->mTargetAngY, 0x190);
-    ApproachLinear(c->mHorzSpeed, 0, 0x400);
-    if (c->mIsOnGround) {
-        int d = c->DistToCPlayer();
-        c->mTargetAngY = c->HorzAngleToCPlayer();
-        c->mPrevAngleY = c->mAngleY;
-        c->mHorzSpeed = 0xa000;
-        c->mVertSpeed = 0x14000;
-        c->unk_600 = 0;
-        if (d < 0x500000 &&
-            AngleDiff(c->mTargetAngY, c->mAngleY) < 0x800 &&
-            c->mActionTimer == 0) {
-            c->func_ov014_02111ebc(2);
+    ApproachAngle(&mAngle.x, 0, 4, 0x200, 0x80);
+    DecIfAbove0_Short(&mActionTimer);
+    ApproachLinear(mChainExtension, kChainSlack, 0x1000);
+    ApproachLinear(mAngle.y, mTargetAngY, 0x190);
+    ApproachLinear(mHorzSpeed, 0, 0x400);
+    if (mIsOnGround) {
+        int d = DistToCPlayer();
+        mTargetAngY = HorzAngleToCPlayer();
+        mPrevAngle.y = mAngle.y;
+        mHorzSpeed = 0xa000;
+        mSpeed.y = 0x14000;
+        unk_600 = 0;
+        if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < 0x800 && mActionTimer == 0) {
+            SetState(2);
         }
     }
-    static_cast<dExtFrameCtrl_c &>(c->mModelAnim).Advance();
+    static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
-// @symbol func_ov014_02111b70
 /* State 2 enter: sound 0x3a, lunge BCA, launch along the vertical angle to
  * the player (raised 0x50000). The third argument of the sound call is real
  * in this body; the two-argument definition ignores it. */
-extern "C" void func_ov014_02111b70(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    int tgt[3];
-    Player *player;
+void daWanwan_c::StateAttackInit() {
+    Vector3 tgt;
+    daPly_c *player;
     int a;
-    int i;
     int v;
 
-    c->mVertAccel = 0;
-    call3_267c::func_0201267c(0x3a, &c->mCamSpacePosX, 0);
-    SetChompAnim(c, data_ov014_02114970);
-    player = c->ClosestPlayer();
+    mVertAccel = 0;
+    func_0201267c(0x3a, &mCamSpacePos);
+    SetChompAnim(this, data_ov014_02114970);
+    player = ClosestPlayer();
 
     /* ROM load order: y, z, x — then y+0x50000, store x, setup call, store y/z */
     {
-        int y = player->mPosY;
-        int z = player->mPosZ;
-        int x = player->mPosX;
-        tgt[0] = x;
-        tgt[1] = y + 0x50000;
-        tgt[2] = z;
+        int y = player->mPos.y;
+        int z = player->mPos.z;
+        int x = player->mPos.x;
+        tgt.x = x;
+        tgt.y = y + 0x50000;
+        tgt.z = z;
     }
 
-    a = (unsigned short)Vec3_VertAngle(&c->mPosX, tgt);
-    i = (a >> 4) << 1;
-    c->mVertSpeed = -((int)(((((long long)data_02082214[i]) * 0x8c000) + 0x800) >> 12));
-    v = c->mVertSpeed;
+    a = (unsigned short)Vec3_VertAngle(&mPos, &tgt);
+    mSpeed.y = -FX_MUL(FX_SinIdx(a >> 4), 0x8c000);
+    v = mSpeed.y;
     if (v < 0x5000)
         v = 0x5000;
     else if (v > 0x2d000)
         v = 0x2d000;
-    c->mVertSpeed = v;
-    c->mHorzSpeed = (int)(((((long long)data_02082214[i + 1]) * 0x8c000) + 0x800) >> 12);
-    c->mActionTimer = 0x3c;
+    mSpeed.y = v;
+    mHorzSpeed = FX_MUL(FX_CosIdx(a >> 4), 0x8c000);
+    mActionTimer = 60;
 }
 
-// @symbol func_ov014_02111af0
 /* State 2 update: stretch the leash to kChainMax, then back to idle. */
-extern "C" int func_ov014_02111af0(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    int r = func_ov014_02111f54(c);
-    if (r)
-        return r;
-    if (Math_Function_0203b14c(&c->mChainExtension, kChainMax, 0x800, 0x10000, 0x800))
-        goto adv;
-    if (DecIfAbove0_Short(&c->mActionTimer))
-        goto adv;
-    c->func_ov014_02111ebc(1);
-adv:
-    static_cast<dExtFrameCtrl_c &>(c->mModelAnim).Advance();
+void daWanwan_c::StateAttackMain() {
+    if (TryStartReleaseCutscene())
+        return;
+    if (!Math_Function_0203b14c(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) &&
+        !DecIfAbove0_Short(&mActionTimer))
+        SetState(1);
+    static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
-// @symbol func_ov014_02111a6c
 /* State 3 enter: idle BCA, snap back to the rest height, clear clip flags. */
-extern "C" void func_ov014_02111a6c(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    SetChompAnim(c, data_ov014_02114980);
-    c->mVertSpeed = 0;
-    c->mHorzSpeed = 0;
-    c->mVertAccel = -0x2000;
-    c->mReleaseStep = 0;
-    c->unk_600 = 0;
-    c->mActionTimer = 0x3c;
-    c->mFlags &= ~3;
-    c->mPosY = c->mSpawnPosY + kRestLift;
+void daWanwan_c::StateEscapeDemoInit() {
+    SetChompAnim(this, data_ov014_02114980);
+    mSpeed.y = 0;
+    mHorzSpeed = 0;
+    mVertAccel = -0x2000;
+    mReleaseStep = 0;
+    unk_600 = 0;
+    mActionTimer = 60;
+    mFlags &= ~3;
+    mPos.y = mSpawnPos.y + kRestLift;
 }
 
 /* State 3 update: the fence-break cutscene. mReleaseStep is the phase. */
-static inline void incRelease(daWanwan_c *self)
-{
-    u8 *p = &self->mReleaseStep;
-    *p = (u8)(*p + 1);
-}
-
-// @symbol func_ov014_021115ec
-extern "C" void func_ov014_021115ec(u8 *raw)
-{
-    /* This body's parameter widths stay here. The header's void
-     * Vec3_ApproachHorz does not describe these calls. */
-    int ApproachAngle(void *angles, s32 a, s32 b, s32 c, s32 d);
-    s16 Vec3_HorzAngle(const Vector3 *a, const Vector3 *b);
-    u16 DecIfAbove0_Short(void *p);
-    s32 _Z14ApproachLinearRiii(void *dst, s32 target, s32 step);
-    void _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(void *self_, void *bca, s32 a, s32 fix, unsigned b);
-    s32 Vec3_ApproachHorz(Vector3 *out, Vector3 *target, s32 maxStep);
-    void func_ov014_02112ea8(void *actor);
-    extern s16 data_02082214[];
-    extern void *data_0209f318;
-
-    daWanwan_c *self = (daWanwan_c *)raw;
+void daWanwan_c::StateEscapeDemoMain() {
     daObjWanwanShutter_c *fence;
     Vector3 partnerPos;
     s16 angleToPlayer;
     s16 angleToAnchor;
     dCamera_c *camera;
 
-    Sound::PlaySecretSound(self, &self->mSecretSound);
-    fence = (daObjWanwanShutter_c *)dActor_c::FindWithID((unsigned)self->mFenceUniqueID);
+    Sound::PlaySecretSound(this, &mSecretSound);
+    fence = (daObjWanwanShutter_c *)dActor_c::FindWithID(mFenceUniqueID);
     {
-        s32 *src = &fence->mPosX;
-        s32 fifth = 0x80;
+        s32 *src = &fence->mPos.x;
         partnerPos.x = src[0];
-        void *ap = &self->mAngleX;
         partnerPos.y = src[1];
-        s32 z = 0;
         partnerPos.z = src[2];
-        ApproachAngle(ap, z, 4, 0x200, fifth);
+        ApproachAngle(&mAngle.x, 0, 4, 0x200, 0x80);
     }
-    camera = (dCamera_c *)data_0209f318;
-    angleToPlayer = self->HorzAngleToCPlayer();
-    angleToAnchor = Vec3_HorzAngle((Vector3 *)&self->mPosX, (Vector3 *)&self->mSpawnPosX);
-    /* camera+0x118 has no name in dCamera_c.h. dCamera_c::Behavior clears
-       it and ORs 4 into mFlags when it was non-zero; steps 0-6 write the
-       chomp there. */
-    switch (self->mReleaseStep) {
+    camera = gCamera;
+    angleToPlayer = HorzAngleToCPlayer();
+    angleToAnchor = Vec3_HorzAngle(&mPos, &mSpawnPos);
+    /* Steps 0-6 make the chomp the camera's mFocusActor. */
+    switch (mReleaseStep) {
     case 0:
-        *(daWanwan_c **)((char *)camera + 0x118) = self;
-        if (ApproachLinear(self->mAngleY, angleToPlayer, 0x320) != 0
-            && DecIfAbove0_Short(&self->mActionTimer) == 0)
-            incRelease(self);
-        self->mPrevAngleY = self->mAngleY;
+        camera->mFocusActor = this;
+        if (ApproachLinear(mAngle.y, angleToPlayer, 0x320) != 0 &&
+            DecIfAbove0_Short(&mActionTimer) == 0)
+            mReleaseStep++;
+        mPrevAngle.y = mAngle.y;
         break;
-    case 1: case 2: case 3: case 4:
-        *(daWanwan_c **)((char *)camera + 0x118) = self;
-        _Z14ApproachLinearRiii(&self->mHorzSpeed, 0, 0x400);
-        if (self->mIsOnGround != 0) {
-            self->mPrevAngleY = (s16)(angleToAnchor + 0x2000);
-            self->mAngleY = self->mPrevAngleY;
-            self->mVertSpeed = 0x32000;
-            self->mHorzSpeed = 0x1e000;
-            incRelease(self);
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        camera->mFocusActor = this;
+        ApproachLinear(mHorzSpeed, 0, 0x400);
+        if (mIsOnGround != 0) {
+            mPrevAngle.y = (s16)(angleToAnchor + 0x2000);
+            mAngle.y = mPrevAngle.y;
+            mSpeed.y = 0x32000;
+            mHorzSpeed = 0x1e000;
+            mReleaseStep++;
         }
         break;
     case 5:
-        *(daWanwan_c **)((char *)camera + 0x118) = self;
-        _Z14ApproachLinearRiii(&self->mHorzSpeed, 0, 0x400);
-        if (self->mIsOnGround != 0) {
-            self->mPrevAngleY = angleToAnchor;
-            self->mAngleY = self->mPrevAngleY;
-            self->mVertSpeed = 0x32000;
-            self->mHorzSpeed = 0x1e000;
-            incRelease(self);
+        camera->mFocusActor = this;
+        ApproachLinear(mHorzSpeed, 0, 0x400);
+        if (mIsOnGround != 0) {
+            mPrevAngle.y = angleToAnchor;
+            mAngle.y = mPrevAngle.y;
+            mSpeed.y = 0x32000;
+            mHorzSpeed = 0x1e000;
+            mReleaseStep++;
             if (fence->mDisabled != 0)
-                self->mReleaseStep = 7;
+                mReleaseStep = 7;
         }
         break;
     case 6: {
-        *(daWanwan_c **)((char *)camera + 0x118) = self;
-        _Z14ApproachLinearRiii(&self->mReleaseSpeed, 0x1000, 0x400);
-        if (self->mIsOnGround != 0) {
-            _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(
-                &self->mModelAnim, (BCA_File *)data_ov014_02114970.words[1], 0, 0x1000, 0);
-            self->mAngleY = Vec3_HorzAngle((Vector3 *)&self->mPosX, &partnerPos);
-            self->mPrevAngleY = self->mAngleY;
-            self->mVertSpeed = 0x14000;
-            self->mReleaseSpeed = kChainMax;
+        camera->mFocusActor = this;
+        ApproachLinear(mReleaseSpeed, 0x1000, 0x400);
+        if (mIsOnGround != 0) {
+            SetChompAnim(this, data_ov014_02114970);
+            mAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
+            mPrevAngle.y = mAngle.y;
+            mSpeed.y = 0x14000;
+            mReleaseSpeed = kChainMax;
         }
         {
-            Vector3 target;
-            s32 x = partnerPos.x;
-            target.x = x;
-            s32 z = partnerPos.z;
-            target.z = z;
-            s32 y = partnerPos.y;
-            target.y = y;
-            {
-                s16 *tbl = data_02082214;
-                u16 ang = fence->mAngleY;
-                s32 s = tbl[(ang >> 4) << 1];
-                s32 add = (s32)(((((long long)s) * 0x96000) + 0x800) >> 12);
-                target.x = x + add;
-            }
-            {
-                s16 *tbl = data_02082214;
-                u16 ang = fence->mAngleY;
-                s32 s = tbl[(((ang >> 4) << 1) + 1)];
-                s32 add = (s32)(((((long long)s) * 0x96000) + 0x800) >> 12);
-                target.z = z + add;
-            }
-            if (Vec3_ApproachHorz((Vector3 *)&self->mPosX, &target, self->mReleaseSpeed) != 0) {
-                incRelease(self);
-                self->mPrevAngleY = (s16)(Vec3_HorzAngle((Vector3 *)&self->mPosX, &partnerPos) + 0x8000);
-                self->mHorzSpeed = 0x28000;
-                self->mVertSpeed = 0xa000;
-                func_ov014_02112ea8(fence);
+            Vector3 target = partnerPos;
+            target.x += FX_MUL(FX_SinIdx((u16)fence->mAngle.y >> 4), 0x96000);
+            target.z += FX_MUL(FX_CosIdx((u16)fence->mAngle.y >> 4), 0x96000);
+            if (Vec3_ApproachHorz(&mPos, &target, mReleaseSpeed) != 0) {
+                mReleaseStep++;
+                mPrevAngle.y = (s16)(Vec3_HorzAngle(&mPos, &partnerPos) + 0x8000);
+                mHorzSpeed = 0x28000;
+                mSpeed.y = 0xa000;
+                fence->Break();
             }
         }
         break;
     }
     case 7:
-        if (self->mIsOnGround != 0) {
-            _ZN9ModelAnim7SetAnimEP8BCA_Filei5Fix12IiEj(
-                &self->mModelAnim, (BCA_File *)data_ov014_02114980.words[1], 0, 0x1000, 0);
-            self->mPrevAngleY = Vec3_HorzAngle((Vector3 *)&self->mPosX, &partnerPos);
-            self->mActionTimer = 0x3c;
-            self->mAngleY = self->mPrevAngleY;
+        if (mIsOnGround != 0) {
+            SetChompAnim(this, data_ov014_02114980);
+            mPrevAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
+            mActionTimer = 60;
+            mAngle.y = mPrevAngle.y;
             if (fence->mDisabled != 0) {
-                self->mHorzSpeed = 0x28000;
-                self->mVertSpeed = 0x5a000;
+                mHorzSpeed = 0x28000;
+                mSpeed.y = 0x5a000;
             } else {
-                self->mHorzSpeed = 0x1e000;
-                self->mVertSpeed = kChainSlack;
+                mHorzSpeed = 0x1e000;
+                mSpeed.y = kChainSlack;
             }
             camera->SetFlag_3();
-            incRelease(self);
+            mReleaseStep++;
         }
         break;
     case 8:
-        if (DecIfAbove0_Short(&self->mActionTimer) == 0) {
+        if (DecIfAbove0_Short(&mActionTimer) == 0) {
             camera->mFlags &= ~8u;
-            if (self->ClosestPlayer()->Unk_020ca150(4) != 0) {
-                incRelease(self);
-                self->mActionTimer = 0x3c;
+            if (ClosestPlayer()->Unk_020ca150(4) != 0) {
+                mReleaseStep++;
+                mActionTimer = 60;
             }
         } else {
-            camera->SetLookAt(*(Vector3 *)&self->mPosX);
+            camera->SetLookAt(mPos);
         }
         break;
     case 9:
-        if (DecIfAbove0_Short(&self->mActionTimer) == 0)
-            self->MarkForDestruction();
+        if (DecIfAbove0_Short(&mActionTimer) == 0)
+            MarkForDestruction();
         break;
     }
-    static_cast<dExtFrameCtrl_c &>(self->mModelAnim).Advance();
+    static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
-// @symbol func_ov014_021115c0
 /* State 4 enter: sound 0x3a and a hard upward speed. */
-extern "C" void func_ov014_021115c0(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    func_0201267c(0x3a, &c->mCamSpacePosX);
-    c->mVertSpeed = 0x12c000;
-    c->mVertAccel = 0;
+void daWanwan_c::StateBombDamageInit() {
+    func_0201267c(0x3a, &mCamSpacePos);
+    mSpeed.y = 0x12c000;
+    mVertAccel = 0;
 }
 
-// @symbol func_ov014_0211150c
 /* State 4 update. The early exits fall out of the bottom: the ROM leaves r0
  * alone on those paths, and a valueless return is not available to the host. */
-extern "C" int func_ov014_0211150c(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    ApproachLinear(c->mScaleX, 0x1000, 0x500);
-    c->mScaleZ = c->mScaleX;
-    c->mScaleY = c->mScaleZ;
-    ApproachAngle(&c->mAngleX, -0x4000, 4, 0x1000, 0x400);
-    if (Math_Function_0203b14c(&c->mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
-        if (DecIfAbove0_Short(&c->mActionTimer) == 0)
-            c->func_ov014_02111ebc(1);
+void daWanwan_c::StateBombDamageMain() {
+    ApproachLinear(mScale.x, 0x1000, 0x500);
+    mScale.z = mScale.x;
+    mScale.y = mScale.z;
+    ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
+    if (Math_Function_0203b14c(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
+        if (DecIfAbove0_Short(&mActionTimer) == 0)
+            SetState(1);
     }
 }
 
-// @symbol func_ov014_021114d8
-/* State 5 enter: face mPrevAngleY and launch. */
-extern "C" void func_ov014_021114d8(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    c->mAngleY = c->mPrevAngleY;
-    c->mActionTimer = 0x3c;
-    c->mHorzSpeed = kChainMax;
-    c->mVertSpeed = kRestLift;
-    c->mVertAccel = -0xa000;
+/* State 5 enter: face mPrevAngle.y and launch. */
+void daWanwan_c::StateGiantDamageInit() {
+    mAngle.y = mPrevAngle.y;
+    mActionTimer = 60;
+    mHorzSpeed = kChainMax;
+    mSpeed.y = kRestLift;
+    mVertAccel = -0xa000;
 }
 
-// @symbol func_ov014_02111484
 /* State 5 update: back to idle when the timer ends. On the ground the
  * vertical speed copies the horizontal one, which then brakes. */
-extern "C" void func_ov014_02111484(char *raw)
-{
-    daWanwan_c *c = (daWanwan_c *)raw;
-    if (DecIfAbove0_Short(&c->mActionTimer) == 0)
-        c->func_ov014_02111ebc(1);
-    if (c->mIsOnGround != 0)
-        c->mVertSpeed = c->mHorzSpeed;
-    ApproachLinear(c->mHorzSpeed, 0, 0x2000);
+void daWanwan_c::StateGiantDamageMain() {
+    if (DecIfAbove0_Short(&mActionTimer) == 0)
+        SetState(1);
+    if (mIsOnGround != 0)
+        mSpeed.y = mHorzSpeed;
+    ApproachLinear(mHorzSpeed, 0, 0x2000);
 }
 
-// @symbol _ZN10daWanwan_cD0Ev
-// @symbol _ZN10daWanwan_cD1Ev
 /* Both variants come from the inline destructor in daWanwan_c.h.
  * That emits D1 then D0 and no D2, which is the ROM order. */
 
 /* Order is the retail initializer: model 0x9c02, model 0x9c01, anim 0x9c04,
- * anim 0x9c03, then the six state rows. The model constructors and both
- * destructor families are the ROM veneers the manifest aliases; mwcc emits
- * __sinit_d_a_wanwan.cpp from these definitions. The table's enter/update
- * fields copy from the ROM PMF descriptors by value; the name pointers are
- * the static part. */
-WanwanModelFilePtr data_ov014_02114968(0x9c02);
-WanwanModelFilePtr data_ov014_02114978(0x9c01);
-WanwanAnimationFileHandle data_ov014_02114980(0x9c04);
-WanwanAnimationFileHandle data_ov014_02114970(0x9c03);
+ * anim 0x9c03, then the six state rows. mwcc emits __sinit_d_a_wanwan.cpp
+ * from these definitions. The table's enter/update fields copy from the ROM
+ * PMF descriptors by value; the name pointers are the static part. */
+ModelFile data_ov014_02114968(0x9c02);
+ModelFile data_ov014_02114978(0x9c01);
+AnimFile data_ov014_02114980(0x9c04);
+AnimFile data_ov014_02114970(0x9c03);
 
 extern "C" WanwanStateRow data_ov014_0211476c[6] = {
-    { data_ov014_021146e0, data_ov014_021146b8, data_ov014_02114690 },
-    { data_ov014_021146f0, data_ov014_021146c0, data_ov014_02114688 },
-    { data_ov014_021146a8, data_ov014_021146a0, data_ov014_02114698 },
-    { data_ov014_021146f8, data_ov014_021146b0, data_ov014_0211470c },
-    { data_ov014_021146d8, data_ov014_021146c8, data_ov014_02114724 },
-    { data_ov014_021146e8, data_ov014_021146d0, data_ov014_02114730 },
+    {data_ov014_021146e0, data_ov014_021146b8, data_ov014_02114690},
+    {data_ov014_021146f0, data_ov014_021146c0, data_ov014_02114688},
+    {data_ov014_021146a8, data_ov014_021146a0, data_ov014_02114698},
+    {data_ov014_021146f8, data_ov014_021146b0, data_ov014_0211470c},
+    {data_ov014_021146d8, data_ov014_021146c8, data_ov014_02114724},
+    {data_ov014_021146e8, data_ov014_021146d0, data_ov014_02114730},
 };
+
+/* Names and the collision offset. Pointer-to-member descriptors stay ROM
+   copies: mwcc puts `&Method` in .bss and copies it from an @ temporary. */
+char data_ov014_02114688[8] = "WALK";
+char data_ov014_02114690[8] = "WAIT";
+char data_ov014_02114698[8] = "ATTACK";
+char data_ov014_0211470c[12] = "ESCAPE_DEMO";
+char data_ov014_02114724[12] = "BOMB_DAMAGE";
+char data_ov014_02114730[16] = "GIANT_DAMAGE";
+int data_ov014_02114700[3] = {0, 0xfff38000, 0};

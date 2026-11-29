@@ -9,39 +9,14 @@
  * fBase_c::operator new(0x5410). The out-of-line destructor emits D1
  * 0x020f5564 then D0 0x020f55b8.
  *
- * mShared is what func_ov006_020c1d80 builds and func_ov006_020c1c64 tears
- * down. The real BlendModelAnim / Model / dExtShadowModel_c stay byte arrays:
- * a member with a destructor would run twice.
+ * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
+ * same record the card, roulette, BSC, Monte Carlo and Memory Match scenes
+ * embed there. The compiler builds and destroys it.
  */
 #ifndef DSCMGMEMORY2_C_H
 #define DSCMGMEMORY2_C_H
 #include "dScMgSingle3DBase_c.h"
-
-extern "C" int func_ov006_020c1c64(char *t); /* decl_common.h's own signature */
-
-extern "C" int func_ov006_020c1d80(char *sharedState);
-
-struct dMgMemory2SharedState_c {
-    dMgMemory2SharedState_c() { func_ov006_020c1d80((char *)this); }
-    ~dMgMemory2SharedState_c() { func_ov006_020c1c64((char *)this); }
-
-    u8  pad_000[0x1a];        /* 0x000 */
-    s16 unk_01a;              /* 0x01a -- func_ov006_020c1d80 stores 0 */
-    u8  blendModelAnim[0x70]; /* 0x01c -- BlendModelAnim */
-    u8  model[0x50];          /* 0x08c -- Model */
-    /* func_ov006_020c0a48: file handles, a second BlendModelAnim at +0x18,
-       dExtShadowModel_c at +0x88. */
-    u8  at_0dc[0xf8];         /* 0x0dc */
-    u8  pad_1d4[0x8];         /* 0x1d4 */
-    s16 unk_1dc;              /* 0x1dc -- func_ov006_020c1d80 stores 0 */
-    u8  pad_1de[0x8];         /* 0x1de */
-    s16 ready;                /* 0x1e6 */
-    u8  filePtr[0x78];        /* 0x1e8 -- 15 SharedFilePtr, through +0x258 */
-    s32 unk_260;              /* 0x260 */
-    s32 unk_264;              /* 0x264 */
-    s32 unk_268;              /* 0x268 */
-    s32 unk_26c;              /* 0x26c */
-};
+#include "Dealer.h"
 
 struct dMgMemory2Card_c {
     s32 x;
@@ -64,7 +39,9 @@ struct dMgMemory2Player_c {
     s32 y;
     s32 speed;
     s16 angle;
-    s16 delay;
+    /* Unsigned: PlayerDrop's `!= 0` test loads it with ldrh. The clamp
+     * after the decrement reads it as signed, `(s16)delay < 0`. */
+    u16 delay;
     u8 active;
     u8 unk_11;
     u8 state;
@@ -74,7 +51,7 @@ struct dMgMemory2Player_c {
 struct dMgMemory2Cursor_c {
     s32 x;
     s32 y;
-    s16 blinkTimer;
+    u16 blinkTimer; /* toggles the cursor frame every 20 ticks */
     u8 pad_0a[2];
     u8 visible;
     u8 frame;
@@ -82,13 +59,9 @@ struct dMgMemory2Cursor_c {
     u8 pad_0f;
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
-typedef char dMgMemory2SharedState_c_size_must_be_0x270[sizeof(dMgMemory2SharedState_c) == 0x270 ? 1 : -1];
 typedef char dMgMemory2Card_c_size_must_be_0x18[sizeof(dMgMemory2Card_c) == 0x18 ? 1 : -1];
 typedef char dMgMemory2Player_c_size_must_be_0x14[sizeof(dMgMemory2Player_c) == 0x14 ? 1 : -1];
 typedef char dMgMemory2Cursor_c_size_must_be_0x10[sizeof(dMgMemory2Cursor_c) == 0x10 ? 1 : -1];
-#endif
 
 struct dScMgMemory2_c : dScMgSingle3DBase_c {
     virtual ~dScMgMemory2_c();
@@ -97,12 +70,42 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
        _ZTV/_ZTI/_ZTS14dScMgMemory2_c as compiler-only output; the manifest
        licenses the cartridge copies at 0x0213d4d4, 0x0213d350 and 0x0213d35c
        as deadstrip data. */
-    s32 InitResources();   /* slot  0 -- 0x020f74b4 */
-    virtual void OnYoshiTryEat(int arg);               /* slot 18 */
-    virtual int  OnTurnIntoEgg(int mode);              /* slot 19 */
-    virtual void OnGroundPounded();                    /* slot 21 */
-    s32 Behavior();        /* slot  6 -- 0x020f7458 */
-    s32 Render();          /* slot  9 -- 0x020f73f4 */
+    s32 InitResources();               /* slot  0 -- 0x020f74b4 */
+    virtual void StartRound(int arg);  /* slot 18 */
+    virtual int CanEndState(int mode); /* slot 19 */
+    virtual void OnDealDone();         /* slot 21 */
+    s32 Behavior();                    /* slot  6 -- 0x020f7458 */
+    s32 Render();                      /* slot  9 -- 0x020f73f4 */
+
+    /* Numeric order follows the five pointer-to-member dispatch tables. */
+    enum SceneState { STATE_SETUP = 0, STATE_PLAY, STATE_JUDGE_PAIRS, STATE_RESULT, STATE_EXIT };
+
+    enum CardState {
+        CARD_MOVE = 0,
+        CARD_IDLE,
+        CARD_SELECT,
+        CARD_FLIP_UP,
+        CARD_WAIT,
+        CARD_FLIP_DOWN,
+        CARD_FLY_AWAY
+    };
+
+    enum PlayerState { PLAYER_DROP = 0, PLAYER_MOVE, PLAYER_WAIT };
+
+    enum RoundState {
+        ROUND_START = 0,
+        ROUND_DEAL_EASY,
+        ROUND_DEAL_NORMAL,
+        ROUND_DEAL_HARD,
+        ROUND_DEAL_FOURTH,
+        ROUND_SHOW_CARDS,
+        ROUND_HIDE_CARDS,
+        ROUND_READY_CARDS,
+        ROUND_WAIT_DEAL,
+        ROUND_REVEAL
+    };
+
+    enum ResultState { RESULT_WAIT = 0, RESULT_REWARD, RESULT_TURN_CARDS, RESULT_FINISH };
 
     void DrawMessage();
     void DrawCursor();
@@ -134,7 +137,7 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     void ResultWait();
 
     void RoundReveal();
-    void *RoundWaitDeal();
+    void RoundWaitDeal();
     void RoundReadyCards();
     void RoundHideCards();
     void RoundShowCards();
@@ -154,8 +157,9 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     void StateSetup();
     void SetupDifficulty();
 
-    dMgMemory2SharedState_c mShared; /* 0x4f38 */
-    dMgMemory2Card_c mCards[20];     /* 0x51a8 */
+    Dealer mDealer;                  /* 0x4f38 */
+    static const int CARD_NUM = 20;
+    dMgMemory2Card_c mCards[CARD_NUM]; /* 0x51a8 */
     dMgMemory2Player_c mPlayers[3];  /* 0x5388 */
     dMgMemory2Cursor_c mCursor;      /* 0x53c4 */
     s32 mState;                      /* 0x53d4 */
@@ -164,13 +168,14 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     u16 mRoundTimer;                 /* 0x53e0 */
     u16 mCardTimer;                  /* 0x53e2 */
     u16 mResultTimer;                /* 0x53e4 */
-    s16 mReadyCount;                 /* 0x53e6 */
-    s16 mDealCount;                  /* 0x53e8 */
+    s16 mDealSignals;                /* 0x53e6 -- incremented by the dealer animation */
+    s16 mCardsDealt;                 /* 0x53e8 -- cards activated by round-deal states */
     u16 mTargetPairs;                /* 0x53ea */
     u16 mPreviewTimer;               /* 0x53ec */
     u8 mSelectedValues[2];           /* 0x53ee */
     u8 mSelectedCards[2];            /* 0x53f0 */
-    u8 mValueCounts[11];             /* 0x53f2 */
+    static const int VALUE_NUM = 11;
+    u8 mValueCounts[VALUE_NUM];      /* 0x53f2 */
     u8 mPreviewCards[8];             /* 0x53fd */
     u8 mPairsFound;                  /* 0x5405 */
     u8 mSelectedCount;               /* 0x5406 */
@@ -183,9 +188,6 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     u8 pad_540d[3];                  /* 0x540d */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dScMgMemory2_c_size_must_be_0x5410[sizeof(dScMgMemory2_c) == 0x5410 ? 1 : -1];
-#endif
 
 #endif

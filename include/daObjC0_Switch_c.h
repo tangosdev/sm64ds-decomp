@@ -4,8 +4,6 @@
 #include "types.h"
 #include "dBgActor_c.h"
 
-extern "C" void *_ZN7fBase_cnwEj(unsigned size);
-
 /* daObjC0_Switch_c -- Castle basement switch pillar (profile C0_SWITCH /
  * SWITCH_PILLAR, actor 34, ov012). ov012 also has BASEMENT_WATER(35); this
  * class is the pillar, not the water.
@@ -31,7 +29,7 @@ extern "C" void *_ZN7fBase_cnwEj(unsigned size);
  * mPressed is this pillar's own pressed state. InitResources and
  * OnGroundPounded both guard on and set it; OnGroundPounded no-ops if already
  * set, then returns at the first non-this actorID-0x22 pillar and, if that
- * one is already pressed, sets a shared flag in data_0209caa0[2].
+ * one is already pressed, sets a shared flag in gSaveBlock.file.flags2.
  *
  * The destructor is declared LAST and INLINE on purpose. Class instantiation
  * via the factory's `new` emits the retail D1/D0 pair in cartridge order
@@ -46,19 +44,9 @@ struct daObjC0_Switch_c : dBgActor_c {
     virtual s32   Render();                /* slot  9 */
     virtual void  OnGroundPounded(dActor_c &other); /* slot 21 */
 
-    /* Leaf size_t operator new. A plain `new daObjC0_Switch_c` without this
-       relocates to the global `_Znwm`; this routes the factory through
-       fBase_c::operator new, the call this TU's classInit actually makes. */
-    static void *operator new(size_t size) {
-        return _ZN7fBase_cnwEj((unsigned)size);
-    }
-
     virtual ~daObjC0_Switch_c() {}          /* slots 16 (D1), 17 (D0) */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjC0_Switch_c_size_must_be_0x320[sizeof(daObjC0_Switch_c) == 0x320 ? 1 : -1];
-#endif
 
 #endif /* DAOBJC0_SWITCH_C_H */

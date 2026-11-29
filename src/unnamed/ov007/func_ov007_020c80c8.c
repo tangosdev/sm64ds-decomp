@@ -1,25 +1,18 @@
-void func_ov007_020c80c8(char *o, int a, int s)
-{
-    if (!(*(int *)(o + 0x20) & 1)) {
-        if (*(short *)(o + 0x1c) == 0x1000) {
-            int m = (int)(((long long)a * *(int *)(o + 0xc) + 0x800) >> 12);
-            int *p = (int *)(int)(o + 0xc);
-            *p += (*(int *)(o + 0x18) - m) >> s;
+#include "types.h"
+#include "nitro/fx/fx.h"
+#include "Ov007Spring.h"
+
+/* One damped Euler step on the z axis, the z-only form of
+ * func_ov007_020c831c: a is the damping factor, s the step shift. */
+void func_ov007_020c80c8(Ov007Follower *f, int a, int s) {
+    if (!(f->flags & 1)) {
+        if (f->invMass == 0x1000) {
+            f->velocity.z += (f->force.z - FX_MUL(a, f->velocity.z)) >> s;
         } else {
-            int m = (int)(((long long)a * *(int *)(o + 0xc) + 0x800) >> 12);
-            int *p18 = (int *)(int)(o + 0x18);
-            int m2;
-            int *p0c;
-            *p18 -= m;
-            m2 = (int)(((long long)*(int *)(o + 0x18) * (*(short *)(o + 0x1c) >> s) + 0x800) >> 12);
-            p0c = (int *)(int)((char *)o + 0xc);
-            *p0c += m2;
+            f->force.z -= FX_MUL(a, f->velocity.z);
+            f->velocity.z += FX_MUL(f->force.z, (f->invMass >> s));
         }
-        {
-            int *base = *(int **)o;
-            int *q = (int *)(int)((char *)base + 8);
-            *q += *(int *)(o + 0xc) >> s;
-        }
+        f->target->z += f->velocity.z >> s;
     }
-    *(int *)(o + 0x18) = 0;
+    f->force.z = 0;
 }

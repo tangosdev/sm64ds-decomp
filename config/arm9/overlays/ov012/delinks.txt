@@ -4,6 +4,12 @@
     .ctor       start:0x02111b60 end:0x02111b68 kind:rodata align:4
     .data       start:0x02111b80 end:0x021124a0 kind:data align:32
     .bss        start:0x021124a0 end:0x02112500 kind:bss align:32
+
+src/game/stages/d_s_map_ov012.c:
+    complete
+    .rodata start:0x02111768 end:0x02111a88
+    .data start:0x02111b80 end:0x02112300
+
 src/game/actors/d_a_obj_c0_switch.cpp:
     complete
     .text start:0x021111a0 end:0x02111450
@@ -16,4 +22,4 @@ src/game/actors/d_a_obj_c0_water.cpp:
     .text start:0x02111450 end:0x02111768
     .init start:0x02111af4 end:0x02111b60
     .ctor start:0x02111b64 end:0x02111b68
-    .bss start:0x021124c8 end:0x021124f0
+    .bss start:0x021124c8 end:0x02112500

@@ -1,15 +1,15 @@
 /* daEykn_c: Mr. I, the eye that turns to watch a player and shoots at it.
  * Offsets and widths are pinned by the bytes. The names of the fields from
  * 0x1b4 on, and of the non-virtual methods, are coined from how
- * src/actors/daEykn_c.cpp uses them; the ROM records none of them. */
+ * src/game/actors/d_a_eykn.cpp uses them; the ROM records none of them. */
 #ifndef DAEYKN_C_H
 #define DAEYKN_C_H
 #include "types.h"
 #include "dActor_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dCcAcPos_c.h"
-#include "TextureSequence.h"
+#include "dExtAnmTexPat_c.h"
 
 /* The ROM's RTTI name for this class is daEykn_c: _ZTS8daEykn_c at ov071
  * 0x02122cd8, and _ZTI8daEykn_c at 0x02122ce4 is an __si_class_type_info whose
@@ -20,15 +20,14 @@ struct daEykn_c : dActor_c {
 #ifdef __cplusplus
     struct State;
 #endif
-    /* dActor_c ends at 0x0d0; the derived payload begins at 0x0d4. */
-    u8 pad_0d0[0x4];
-    /* ModelAnim member, named by _ZN9ModelAnimD1Ev at +0xd4 -- a relocation the ROM build
+    /* dActor_c ends at 0x0d4; the derived payload begins there. */
+    /* dExtAnmModel_c member, named by _ZN14dExtAnmModel_cD1Ev at +0xd4 -- a relocation the ROM build
        checks. D1 and not D2, so it is this type and not an inlined base. */
-    ModelAnim mModelAnim;            /* 0x0d4 */
-    /* TextureSequence member. The cartridge's own ~daEykn_c calls _ZN15TextureSequenceD1Ev
+    dExtAnmModel_c mAnmModel; /* 0x0d4 */
+    /* dExtAnmTexPat_c member. The cartridge's own ~daEykn_c calls _ZN15dExtAnmTexPat_cD1Ev
        at +0x138 (D0/D1), a relocation the ROM build checks; recovered by
        tools/dtor_members.py. D1 and not D2, so it is this type and not an inlined base. */
-    TextureSequence mTextureSequence;            /* 0x138 */
+    dExtAnmTexPat_c mTextureSequence; /* 0x138 */
     /* dExtShadowModel_c member. The cartridge's own ~daEykn_c calls _ZN17dExtShadowModel_cD1Ev at +0x14c
        (D0/D1), a relocation the ROM build checks; recovered by tools/dtor_members.py.
        D1 and not D2, so it is this type and not an inlined base. */
@@ -37,13 +36,16 @@ struct daEykn_c : dActor_c {
        (D0/D1), a relocation the ROM build checks; recovered by tools/dtor_members.py.
        D1 and not D2, so it is this type and not an inlined base. */
     dCcAcPos_c mdCcAcPos_c;            /* 0x174 */
-    /* The shadow's Matrix4x3, spelled flat: a Matrix4x3 member holds a Vector3,
-       whose inline destructor reorders this class's D1, D0 and D2 output. */
-    s32 mShadowMat[12];        /* 0x1b4 -- identity; [9..11] track the position */
+    /* The shadow's matrix. */
+    Matrix4x3 mShadowMat;      /* 0x1b4 -- identity; [9..11] track the position */
     const State *mState;       /* 0x1e4 -- current row of the state table */
     s32 mStateID;              /* 0x1e8 -- 0 wait, 1 attack, 2 die; set by each init */
-    Player *mTarget;           /* 0x1ec -- the player being watched, or null */
-    s32 mScale;                /* 0x1f0 -- body scale; shadow radius, shrinks while dying */
+    daPly_c *mTarget;          /* 0x1ec -- the player being watched, or null */
+    /* Sizes the drop shadow (mScale * 0xb4). The body is drawn at dActor_c's
+       mScale vector, except while dying, when this shrinks and is copied into
+       each axis. Runtime (EU, blinded 10/10): outside the dying state, poking this
+       changed only the shadow. */
+    s32 mScale;                /* 0x1f0 */
     s32 mCircleAngle;          /* 0x1f4 -- yaw turned while following one direction */
     s32 mDeathSpinAngle;       /* 0x1f8 -- yaw turned while dying, per sound cue */
     s32 mWobbleAmp;            /* 0x1fc -- pitch wobble amplitude while dying */
@@ -97,9 +99,6 @@ struct daEykn_c : dActor_c {
 #endif
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daEykn_c_size_must_be_0x218[sizeof(struct daEykn_c) == 0x218 ? 1 : -1];
-#endif
 
 #endif

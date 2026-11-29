@@ -1,43 +1,48 @@
-extern void *func_ov007_020c3df4(int a, int b);
+#include "types.h"
+#include "dExtModel_c.h"
+#include "Ov007Model.h"
+#include "Ov007MenuMem.h"
 extern int func_02046564(void *p);
 extern int func_020462bc(void *p);
 extern void *func_ov007_020c92ac(void);
-extern void func_ov007_020bc47c(void *thiz);
+extern void func_ov007_020bc47c(Ov007Model *self);
 
-void *func_ov007_020bc6d4(char *r6, void *r7)
-{
-    char *o;
-    void **f0;
+/* Allocates a model record for the BMD file: its ModelComponents, one
+ * texture word per material, the pose buffers the flags ask for, and no
+ * animations bound yet; then func_ov007_020bc47c sets it up. */
+Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
+    Ov007Model *m;
+    struct ModelComponents *mc;
     int n;
 
-    o = (char *)func_ov007_020c3df4(0, 0xa0);
-    *(void **)o = func_ov007_020c3df4(0, 0x14);
-    f0 = *(void ***)o;
-    *(void **)(o + 0x84) = func_ov007_020c3df4(0, *(int *)(r6 + 0x24) << 2);
-    *(void **)(o + 0x9c) = r7;
-    *(int *)(o + 0x10) = 0;
-    *(int *)(o + 0x14) = 0;
-    *(int *)(o + 0x18) = 0;
-    *(int *)(o + 0x1c) = 0;
-    *(int *)(o + 0x20) = 0;
-    *(int *)(o + 0x24) = 0;
-    *(int *)(o + 0x28) = 0;
-    *(int *)(o + 0x2c) = 0;
-    *(int *)(o + 0x30) = 0;
-    n = func_02046564(r6);
-    *(void **)(o + 4) = func_ov007_020c3df4(0, n);
-    if (*(int *)(o + 0x9c) & 2)
-        *(void **)(o + 8) = func_ov007_020c3df4(0, n);
+    m = func_ov007_020c3df4(0, sizeof(Ov007Model));
+    m->model = func_ov007_020c3df4(0, sizeof(struct ModelComponents));
+    mc = m->model;
+    m->materialTexParams = func_ov007_020c3df4(0, file->numMaterials << 2);
+    m->flags = flags;
+    m->numBoneAnims = 0;
+    m->boneAnims = 0;
+    m->boneAnim = 0;
+    m->numTexSrtAnims = 0;
+    m->texSrtAnims = 0;
+    m->texSrtAnim = 0;
+    m->numTexSeqAnims = 0;
+    m->texSeqAnims = 0;
+    m->texSeqAnim = 0;
+    n = func_02046564(file);
+    m->transforms = func_ov007_020c3df4(0, n);
+    if (m->flags & 2)
+        m->nextTransforms = func_ov007_020c3df4(0, n);
     else
-        *(int *)(o + 8) = 0;
-    if (*(int *)(o + 0x9c) & 4) {
-        *(void **)(o + 0xc) = func_ov007_020c3df4(0, func_020462bc(r6));
-        *(void **)(o + 0x88) = func_ov007_020c92ac();
+        m->nextTransforms = 0;
+    if (m->flags & 4) {
+        m->blendBuffer = func_ov007_020c3df4(0, func_020462bc(file));
+        m->blendAnim = func_ov007_020c92ac();
     } else {
-        *(int *)(o + 0xc) = 0;
-        *(int *)(o + 0x88) = 0;
+        m->blendBuffer = 0;
+        m->blendAnim = 0;
     }
-    *f0 = r6;
-    func_ov007_020bc47c(o);
-    return o;
+    mc->modelFile = file;
+    func_ov007_020bc47c(m);
+    return m;
 }

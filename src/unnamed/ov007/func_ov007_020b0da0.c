@@ -1,132 +1,109 @@
 #include "types.h"
-// @symbol func_ov007_020b0da0
-/* recovered: shared common types, declarations from a shared header */
+#include "dExtModel_c.h"
+#include "Ov007MenuState.h"
+#include "Ov007Touch.h"
+#include "Ov007Item.h"
+#include "Ov007Model.h"
+#include "nitro/fx/fx_cp.h"
+
 #include "decl_common.h"
-/* recovered: shared common types */
 #include "common.h"
-extern short data_02082214[];
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "Ov007Work.h"
+#include "Ov007Figure.h"
+#include "math/ProgressRatio.h"
+#include "math/MtxStack.h"
 
-extern int _ZN4cstd4fdivEii(int a, int b);
-extern void Matrix4x3_LoadIdentity(void* mat);
+/* stateWork bits, by what this file does with them; medium confidence */
+#define OV007_FIGURE_SWAY 1    /* rock the model and bob it (periods 160 and 40 ticks) */
+#define OV007_FIGURE_TOUCHED 2 /* a touch landed in the box below; stop at the next rest */
+#define OV007_FIGURE_RISE 4    /* lift it 30 units over the 80 ticks after data_ov007_02103344 */
 
+/* The figure's update hook (func_ov007_020b0a20 installs it): on the first
+ * tick shows the model and starts it swaying; a touch inside (0x60..0xa0,
+ * 0x40..0x80) after tick 4 marks it touched and plays sound 0x34. While it
+ * sways it rocks about z and bobs in y, clearing the hook at a rest once
+ * touched; while it rises it lifts quadratically to 30 units and clears the
+ * hook at the top. The offset lands in bone 0's translation. */
+void func_ov007_020b0da0(Ov007Figure *figure) {
+    Ov007Model *obj = figure->model;
+    Ov007MenuState *st = gMenuWork->states[1];
+    int ticks = st->stateTicks;
+    Matrix4x3 *mat = obj->model->transforms;
+    int noSaveFiles = func_ov007_020aebac();
 
-
-#pragma opt_common_subs off
-void func_ov007_020b0da0(void* arg0) {
-    char* self = (char*)arg0;
-    char* obj = *(char**)(self + 4);
-    char* st = *(char**)((char*)data_ov007_0210342c + 8);
-    int counter = *(int*)(st + 0xc);
-    char* mat = *(char**)(*(char**)(obj + 0) + 0xc);
-    void* ret = func_ov007_020aebac();
-
-    if (counter == 1) {
-        *(int*)(obj + 0x94) = 1;
-        *(int*)(st + 4) = 1;
+    if (ticks == 1) {
+        obj->visible = 1;
+        st->stateWork = OV007_FIGURE_SWAY;
         data_ov007_02103340 = 0;
         data_ov007_02103344 = 0;
-        if (ret == 0) {
-            *(int*)(*(char**)((char*)data_ov007_0210342c + 0x100) + 0x18) = 0;
+        if (noSaveFiles == 0) {
+            gMenuWork->figure->update = 0;
         }
     }
 
     {
-        struct Vector3 out;
+        VecFx32 out;
         out.y = 0;
         out.x = 0;
         out.z = 0;
 
-        if (!(*(volatile int*)(st + 4) & 2) && counter >= 4) {
-            char* rp = *(char**)((char*)data_ov007_0210342c + 0x50);
-            if (*(u16*)(rp + 0xc) != 0) {
-                int a = *(u16*)(rp + 8);
-                if (a >= 0x60 && a <= 0xa0) {
-                    int b = *(u16*)(rp + 0xa);
-                    if (b >= 0x40 && b <= 0x80) {
-                        int* pflag = (int*)(st + 4);
-                        *pflag |= 2;
-                        data_ov007_02103340 = counter;
+        if (!(st->stateWork & OV007_FIGURE_TOUCHED) && ticks >= 4) {
+            Ov007Touch *touch = gMenuWork->touch;
+            if (touch->cur.touch != 0) {
+                int x = touch->cur.x;
+                if (x >= 0x60 && x <= 0xa0) {
+                    int y = touch->cur.y;
+                    if (y >= 0x40 && y <= 0x80) {
+                        st->stateWork |= OV007_FIGURE_TOUCHED;
+                        data_ov007_02103340 = ticks;
                         func_ov007_020bdeb0(0x34);
-                        {
-                            char* t0 = *(char**)((char*)data_ov007_0210342c + 0xc4);
-                            char* t1 = *(char**)(t0 + 0);
-                            char* t2 = *(char**)(t1 + 4);
-                            *(short*)(t2 + 2) = 4;
-                        }
+                        gMenuWork->itemNodes[8]->item->state->requestedState = 4;
                     }
                 }
             }
         }
 
-        if (*(int*)(st + 4) & 1) {
-            int var_r4;
-            _ZN4cstd3modEii(counter, 0x28);
+        if (st->stateWork & OV007_FIGURE_SWAY) {
+            int bob, rock;
+            /* The cartridge calls this once more and drops the result. */
+            FX_ModS32(ticks, 40);
+            bob = ProgressRatio(FX_ModS32(ticks, 40), 40);
+            out.y = FX_SinIdx((u16)((bob * 0xffff) >> 12) >> 4) >> 2;
+
+            rock = ProgressRatio(FX_ModS32(ticks, 160), 160);
+            MTX_Identity43_(mat);
             {
-                int m1 = _ZN4cstd3modEii(counter, 0x28);
-                if (m1 <= 0) {
-                    var_r4 = 0;
-                } else if (m1 >= 0x28) {
-                    var_r4 = 0x1000;
-                } else {
-                    var_r4 = _ZN4cstd3divEii(m1 << 12, 0x28);
-                }
+                int swing = FX_SinIdx((u16)(((rock * 2 + 0x800) * 0xffff) >> 12) >> 4);
+                int reach = FX_SinIdx((u16)((rock * 0xffff) >> 12) >> 4);
+                int tilt = FX_MUL((reach + 0x2000) / 2, FX_MUL(swing, 0x82));
+                func_ov007_020c39f8(mat, 0, 0, (u16)(short)(0x3fff + ((tilt * 0x7fff) >> 12)));
             }
 
-            {
-                int angle1 = (u16)((var_r4 * 0xffff) >> 12);
-                out.y = data_02082214[(angle1 >> 4) * 2] >> 2;
-            }
-
-            {
-                int var_r8;
-                int m2 = _ZN4cstd3modEii(counter, 0xa0);
-                if (m2 <= 0) {
-                    var_r8 = 0;
-                } else if (m2 >= 0xa0) {
-                    var_r8 = 0x1000;
-                } else {
-                    var_r8 = _ZN4cstd3divEii(m2 << 12, 0xa0);
-                }
-
-                Matrix4x3_LoadIdentity(mat);
-
-                {
-                    int angleA = (u16)(((var_r8 * 2 + 0x800) * 0xffff) >> 12);
-                    int valA = data_02082214[(angleA >> 4) * 2];
-                    int angleB = (u16)((var_r8 * 0xffff) >> 12);
-                    int valB = data_02082214[(angleB >> 4) * 2];
-
-                    int valBhalf = (valB + 0x2000) / 2;
-                    int term = (int)(((s64)valA * 0x82 + 0x800) >> 12);
-                    int combined = (int)(((s64)valBhalf * term + 0x800) >> 12);
-                    short rzS = (short)(0x3fff + ((combined * 0x7fff) >> 12));
-                    func_ov007_020c39f8(mat, 0, 0, (u16)rzS);
-                }
-
-                if ((*(int*)(st + 4) & 2) && (var_r4 == 0 || var_r4 == 0x800)) {
-                    *(int*)(*(char**)((char*)data_ov007_0210342c + 0x100) + 0x18) = 0;
-                }
+            if ((st->stateWork & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == 0x800)) {
+                gMenuWork->figure->update = 0;
             }
         }
 
-        if (*(int*)(st + 4) & 4) {
-            int diff = counter - data_ov007_02103344;
-            int ratio;
-            int sq;
+        if (st->stateWork & OV007_FIGURE_RISE) {
+            int diff = ticks - data_ov007_02103344;
+            int ratio, sq;
+            /* FX_Div here, not FX_DivS32: the rise calls the SDK's out-of-line divide. */
             if (diff <= 0) {
                 ratio = 0;
-            } else if (diff >= 0x50) {
+            } else if (diff >= 80) {
                 ratio = 0x1000;
             } else {
-                ratio = _ZN4cstd4fdivEii(diff, 0x50);
+                ratio = FX_Div(diff, 80);
             }
-            sq = (int)(((s64)ratio * ratio) >> 12);
+            sq = (fx32)(((fx64)ratio * ratio) >> FX32_SHIFT);
             out.y = sq * 30;
             if (ratio >= 0x1000) {
-                *(int*)(*(char**)((char*)data_ov007_0210342c + 0x100) + 0x18) = 0;
+                gMenuWork->figure->update = 0;
             }
         }
 
-        *(struct Vector3*)(mat + 0x24) = out;
+        mat->t = out;
     }
 }

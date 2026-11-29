@@ -1,0 +1,1938 @@
+{
+  "task": "data-dsmt-native1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+  "base": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+  "workflow": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial",
+  "native": {
+    "raw_sha256": "fde2467972ba6133497c7f9bef4d1615150492fa0bed57e9bdee690378c91666",
+    "base_sha256": "acae5d94c226e963a1658881a00c10042a8e178140fb59aef72d5fc98fbe4101",
+    "prior_definitions": 34,
+    "prior_functions": 20,
+    "prior_relocations": 209,
+    "new_data_objects": 8,
+    "object_bytes": 181,
+    "alignment_bytes": 3,
+    "total_bytes": 184,
+    "data_relocations": 31,
+    "compiler_only": {
+      "requested": [],
+      "deadstripped": [],
+      "droppedSections": [
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        26
+      ],
+      "data": [
+        "_ZTI7fBase_c",
+        "_ZTS7fBase_c",
+        "_ZTS7dBase_c",
+        "_ZTI7dBase_c",
+        "_ZTS8dScene_c",
+        "_ZTI8dScene_c",
+        "_ZTIN8dGraph_c10callback_cE",
+        "_ZTSN8dGraph_c10callback_cE"
+      ],
+      "dataExternalized": [
+        "_ZTI7dBase_c",
+        "_ZTI7fBase_c",
+        "_ZTI8dScene_c",
+        "_ZTIN8dGraph_c10callback_cE",
+        "_ZTS7dBase_c",
+        "_ZTS7fBase_c",
+        "_ZTS8dScene_c",
+        "_ZTSN8dGraph_c10callback_cE"
+      ],
+      "canonicalDuplicates": []
+    },
+    "section_order": {
+      "groups": [
+        {
+          "section": ".data.dsmtMeta0",
+          "original": [
+            5,
+            8,
+            15,
+            16,
+            22
+          ],
+          "desired": [
+            5,
+            8,
+            15,
+            22,
+            16
+          ],
+          "anchors": {
+            "5": [
+              {
+                "symbol": "data_ov007_02103260",
+                "address": 34615904,
+                "sectionBase": 34615904
+              }
+            ],
+            "8": [
+              {
+                "symbol": "g_profile_DSMT",
+                "address": 34615908,
+                "sectionBase": 34615908
+              }
+            ],
+            "15": [
+              {
+                "symbol": "_ZTS9dScDSMT_c",
+                "address": 34615916,
+                "sectionBase": 34615916
+              }
+            ],
+            "16": [
+              {
+                "symbol": "_ZTIN9dScDSMT_c15graphCallback_cE",
+                "address": 34615940,
+                "sectionBase": 34615940
+              }
+            ],
+            "22": [
+              {
+                "symbol": "_ZTI9dScDSMT_c",
+                "address": 34615928,
+                "sectionBase": 34615928
+              }
+            ]
+          }
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "original": [
+            24,
+            27,
+            28
+          ],
+          "desired": [
+            24,
+            27,
+            28
+          ],
+          "anchors": {
+            "24": [
+              {
+                "symbol": "_ZTVN9dScDSMT_c15graphCallback_cE",
+                "address": 34615976,
+                "sectionBase": 34615976
+              }
+            ],
+            "27": [
+              {
+                "symbol": "_ZTSN9dScDSMT_c15graphCallback_cE",
+                "address": 34616000,
+                "sectionBase": 34616000
+              }
+            ],
+            "28": [
+              {
+                "symbol": "_ZTV9dScDSMT_c",
+                "address": 34616032,
+                "sectionBase": 34616032
+              }
+            ]
+          }
+        }
+      ],
+      "objisolate": {
+        "reordered": [
+          {
+            "section": ".data.dsmtMeta0",
+            "original": [
+              5,
+              8,
+              15,
+              16,
+              22
+            ],
+            "desired": [
+              5,
+              8,
+              15,
+              22,
+              16
+            ],
+            "slots": [
+              5,
+              8,
+              15,
+              16,
+              22
+            ]
+          }
+        ],
+        "symbolIndices": 5,
+        "sectionLinks": 0,
+        "sectionInfos": 3,
+        "error": null
+      },
+      "routing": {
+        "routes": [
+          {
+            "sectionIndex": 5,
+            "from": ".data",
+            "to": ".data.dsmtMeta0",
+            "address": "0x2103260",
+            "bytes": 4,
+            "symbols": [
+              "data_ov007_02103260"
+            ]
+          },
+          {
+            "sectionIndex": 8,
+            "from": ".data",
+            "to": ".data.dsmtMeta0",
+            "address": "0x2103264",
+            "bytes": 8,
+            "symbols": [
+              "g_profile_DSMT"
+            ]
+          },
+          {
+            "sectionIndex": 15,
+            "from": ".data",
+            "to": ".data.dsmtMeta0",
+            "address": "0x210326c",
+            "bytes": 11,
+            "symbols": [
+              "_ZTS9dScDSMT_c"
+            ]
+          },
+          {
+            "sectionIndex": 22,
+            "from": ".data",
+            "to": ".data.dsmtMeta0",
+            "address": "0x2103278",
+            "bytes": 12,
+            "symbols": [
+              "_ZTI9dScDSMT_c"
+            ]
+          },
+          {
+            "sectionIndex": 16,
+            "from": ".data",
+            "to": ".data.dsmtMeta0",
+            "address": "0x2103284",
+            "bytes": 12,
+            "symbols": [
+              "_ZTIN9dScDSMT_c15graphCallback_cE"
+            ]
+          },
+          {
+            "sectionIndex": 24,
+            "from": ".data",
+            "to": ".data.dsmtMeta1",
+            "address": "0x21032a8",
+            "bytes": 24,
+            "symbols": [
+              "_ZTVN9dScDSMT_c15graphCallback_cE"
+            ]
+          },
+          {
+            "sectionIndex": 27,
+            "from": ".data",
+            "to": ".data.dsmtMeta1",
+            "address": "0x21032c0",
+            "bytes": 30,
+            "symbols": [
+              "_ZTSN9dScDSMT_c15graphCallback_cE"
+            ]
+          },
+          {
+            "sectionIndex": 28,
+            "from": ".data",
+            "to": ".data.dsmtMeta1",
+            "address": "0x21032e0",
+            "bytes": 80,
+            "symbols": [
+              "_ZTV9dScDSMT_c"
+            ]
+          }
+        ],
+        "stringTable": {
+          "sectionIndex": 3,
+          "oldSize": 549,
+          "newSize": 677,
+          "shift": 128,
+          "appendedBytes": 128,
+          "paddingBytes": 0,
+          "error": null
+        }
+      }
+    },
+    "owned_sections": {
+      "ok": true,
+      "claimed": 2,
+      "rows": [
+        {
+          "section": ".data.dsmtMeta0",
+          "start": "0x02103260",
+          "end": "0x02103290",
+          "emittedBytes": 48,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 7
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "start": "0x021032a8",
+          "end": "0x02103330",
+          "emittedBytes": 136,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 24
+        }
+      ],
+      "symbolErrors": [],
+      "relocations": [
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x02103264",
+          "type": 2,
+          "symbol": "dScDSMT_c_classInit",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "dScDSMT_c_classInit",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020ccad0",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020ccad0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x02103288",
+          "type": 2,
+          "symbol": "_ZTSN9dScDSMT_c15graphCallback_cE",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTSN9dScDSMT_c15graphCallback_cE",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x021032c0",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x021032c0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x0210328c",
+          "type": 2,
+          "symbol": "_ZTIN8dGraph_c10callback_cE",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTIN8dGraph_c10callback_cE",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0208ee04",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0208ee04",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x02103284",
+          "type": 2,
+          "symbol": "_ZTVN3abi20__si_class_type_infoE",
+          "kind": "load",
+          "addend": 8,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTVN3abi20__si_class_type_infoE",
+          "expectedAddend": 8,
+          "expectedEmittedAddend": 8,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0209a764",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0209a764",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x0210327c",
+          "type": 2,
+          "symbol": "_ZTS9dScDSMT_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTS9dScDSMT_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x0210326c",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x0210326c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x02103280",
+          "type": 2,
+          "symbol": "_ZTI8dScene_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTI8dScene_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x020914d4",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x020914d4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta0",
+          "source": "0x02103278",
+          "type": 2,
+          "symbol": "_ZTVN3abi20__si_class_type_infoE",
+          "kind": "load",
+          "addend": 8,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTVN3abi20__si_class_type_infoE",
+          "expectedAddend": 8,
+          "expectedEmittedAddend": 8,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0209a764",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0209a764",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032ac",
+          "type": 2,
+          "symbol": "_ZTIN9dScDSMT_c15graphCallback_cE",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTIN9dScDSMT_c15graphCallback_cE",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x02103284",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x02103284",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032bc",
+          "type": 2,
+          "symbol": "_ZN8dGraph_c10callback_c14GraphCallback3Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dGraph_c10callback_c14GraphCallback3Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02018ea0",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02018ea0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032b4",
+          "type": 2,
+          "symbol": "_ZN8dGraph_c10callback_c14GraphCallback1Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dGraph_c10callback_c14GraphCallback1Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02018eb0",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02018eb0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032b8",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c15graphCallback_c14GraphCallback2Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c15graphCallback_c14GraphCallback2Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc0f4",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc0f4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032b0",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c15graphCallback_c14GraphCallback0Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c15graphCallback_c14GraphCallback0Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc110",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc110",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032e4",
+          "type": 2,
+          "symbol": "_ZTI9dScDSMT_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTI9dScDSMT_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x02103278",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x02103278",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103324",
+          "type": 2,
+          "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c13OnHeapCreatedEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02043494",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02043494",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103320",
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual38Ejj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c9Virtual38Ejj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0204349c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0204349c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x0210331c",
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual34Ejj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c9Virtual34Ejj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0204357c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0204357c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103314",
+          "type": 2,
+          "symbol": "_ZN8dScene_c11AfterRenderEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c11AfterRenderEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e398",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e398",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103310",
+          "type": 2,
+          "symbol": "_ZN8dScene_c12BeforeRenderEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c12BeforeRenderEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e3a4",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e3a4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103308",
+          "type": 2,
+          "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c13AfterBehaviorEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e3c8",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e3c8",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103304",
+          "type": 2,
+          "symbol": "_ZN8dScene_c14BeforeBehaviorEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c14BeforeBehaviorEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e3d4",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e3d4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032fc",
+          "type": 2,
+          "symbol": "_ZN8dScene_c21AfterCleanupResourcesEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c21AfterCleanupResourcesEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e5d0",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e5d0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032f8",
+          "type": 2,
+          "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e5f0",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e5f0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032f0",
+          "type": 2,
+          "symbol": "_ZN8dScene_c18AfterInitResourcesEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c18AfterInitResourcesEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e62c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e62c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032ec",
+          "type": 2,
+          "symbol": "_ZN8dScene_c19BeforeInitResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dScene_c19BeforeInitResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0202e638",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0202e638",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x0210332c",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_cD0Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_cD0Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc070",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc070",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103318",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c16OnPendingDestroyEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c16OnPendingDestroyEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc2ac",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc2ac",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x0210330c",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c6RenderEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c6RenderEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc2b0",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc2b0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103300",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c8BehaviorEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c8BehaviorEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc2cc",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc2cc",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032f4",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c16CleanupResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c16CleanupResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc45c",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc45c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x021032e8",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_c13InitResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_c13InitResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc4c0",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc4c0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data.dsmtMeta1",
+          "source": "0x02103328",
+          "type": 2,
+          "symbol": "_ZN9dScDSMT_cD1Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN9dScDSMT_cD1Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov007"
+          ],
+          "candidateModule": "ov007",
+          "candidate": "0x020cc028",
+          "configuredKind": "load",
+          "configuredModule": "ov007",
+          "configuredModules": [
+            "ov007"
+          ],
+          "configured": "0x020cc028",
+          "verdict": "OK"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "retail": {
+    "objects": [
+      {
+        "symbol": "data_ov007_02103260",
+        "address": "0x2103260",
+        "size": 4,
+        "binding": "STB_GLOBAL",
+        "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+        "relocations": []
+      },
+      {
+        "symbol": "g_profile_DSMT",
+        "address": "0x2103264",
+        "size": 8,
+        "binding": "STB_GLOBAL",
+        "sha256": "292d9190895240bd6d22815aa53e4fa549627372f93db74511e09595f86c8646",
+        "relocations": [
+          {
+            "offset": 0,
+            "symbol": "dScDSMT_c_classInit",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20ccad0",
+            "addend": 0
+          }
+        ]
+      },
+      {
+        "symbol": "_ZTS9dScDSMT_c",
+        "address": "0x210326c",
+        "size": 11,
+        "binding": "STB_LOPROC",
+        "sha256": "e0df7beb65e177205d99a6647d7c44d3a8a05385875e374d9218c64957e067c9",
+        "relocations": []
+      },
+      {
+        "symbol": "_ZTI9dScDSMT_c",
+        "address": "0x2103278",
+        "size": 12,
+        "binding": "STB_LOPROC",
+        "sha256": "af3e553d4175fb4d919b1aa77da3eb6f791065e970acb59f9164a2838937c635",
+        "relocations": [
+          {
+            "offset": 0,
+            "symbol": "_ZTVN3abi20__si_class_type_infoE",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x209a764",
+            "addend": 8
+          },
+          {
+            "offset": 4,
+            "symbol": "_ZTS9dScDSMT_c",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x210326c",
+            "addend": 0
+          },
+          {
+            "offset": 8,
+            "symbol": "_ZTI8dScene_c",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x20914d4",
+            "addend": 0
+          }
+        ]
+      },
+      {
+        "symbol": "_ZTIN9dScDSMT_c15graphCallback_cE",
+        "address": "0x2103284",
+        "size": 12,
+        "binding": "STB_LOPROC",
+        "sha256": "450634f789f06352bbd6282e28b1f4e58476f7cafd8ede290a17028d18211a27",
+        "relocations": [
+          {
+            "offset": 0,
+            "symbol": "_ZTVN3abi20__si_class_type_infoE",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x209a764",
+            "addend": 8
+          },
+          {
+            "offset": 4,
+            "symbol": "_ZTSN9dScDSMT_c15graphCallback_cE",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x21032c0",
+            "addend": 0
+          },
+          {
+            "offset": 8,
+            "symbol": "_ZTIN8dGraph_c10callback_cE",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x208ee04",
+            "addend": 0
+          }
+        ]
+      },
+      {
+        "symbol": "_ZTVN9dScDSMT_c15graphCallback_cE",
+        "address": "0x21032a8",
+        "size": 24,
+        "binding": "STB_GLOBAL",
+        "sha256": "a52555401f43967db4ca85b0eb7115c3e4250e716fbc05e12932a95569bfd799",
+        "relocations": [
+          {
+            "offset": 4,
+            "symbol": "_ZTIN9dScDSMT_c15graphCallback_cE",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x2103284",
+            "addend": 0
+          },
+          {
+            "offset": 8,
+            "symbol": "_ZN9dScDSMT_c15graphCallback_c14GraphCallback0Ev",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc110",
+            "addend": 0
+          },
+          {
+            "offset": 12,
+            "symbol": "_ZN8dGraph_c10callback_c14GraphCallback1Ev",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x2018eb0",
+            "addend": 0
+          },
+          {
+            "offset": 16,
+            "symbol": "_ZN9dScDSMT_c15graphCallback_c14GraphCallback2Ev",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc0f4",
+            "addend": 0
+          },
+          {
+            "offset": 20,
+            "symbol": "_ZN8dGraph_c10callback_c14GraphCallback3Ev",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x2018ea0",
+            "addend": 0
+          }
+        ]
+      },
+      {
+        "symbol": "_ZTSN9dScDSMT_c15graphCallback_cE",
+        "address": "0x21032c0",
+        "size": 30,
+        "binding": "STB_LOPROC",
+        "sha256": "fb2c6794373ac18c4dd6b5d3c0409bf4c0704b46a2557d30c26973eba54cd37e",
+        "relocations": []
+      },
+      {
+        "symbol": "_ZTV9dScDSMT_c",
+        "address": "0x21032e0",
+        "size": 80,
+        "binding": "STB_GLOBAL",
+        "sha256": "dc9d4dd2bc440435272f97332dc395f3da9fe69ec2326f14147d4eb9d14bcac5",
+        "relocations": [
+          {
+            "offset": 4,
+            "symbol": "_ZTI9dScDSMT_c",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x2103278",
+            "addend": 0
+          },
+          {
+            "offset": 8,
+            "symbol": "_ZN9dScDSMT_c13InitResourcesEv",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc4c0",
+            "addend": 0
+          },
+          {
+            "offset": 12,
+            "symbol": "_ZN8dScene_c19BeforeInitResourcesEv",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e638",
+            "addend": 0
+          },
+          {
+            "offset": 16,
+            "symbol": "_ZN8dScene_c18AfterInitResourcesEj",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e62c",
+            "addend": 0
+          },
+          {
+            "offset": 20,
+            "symbol": "_ZN9dScDSMT_c16CleanupResourcesEv",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc45c",
+            "addend": 0
+          },
+          {
+            "offset": 24,
+            "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e5f0",
+            "addend": 0
+          },
+          {
+            "offset": 28,
+            "symbol": "_ZN8dScene_c21AfterCleanupResourcesEj",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e5d0",
+            "addend": 0
+          },
+          {
+            "offset": 32,
+            "symbol": "_ZN9dScDSMT_c8BehaviorEv",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc2cc",
+            "addend": 0
+          },
+          {
+            "offset": 36,
+            "symbol": "_ZN8dScene_c14BeforeBehaviorEv",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e3d4",
+            "addend": 0
+          },
+          {
+            "offset": 40,
+            "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e3c8",
+            "addend": 0
+          },
+          {
+            "offset": 44,
+            "symbol": "_ZN9dScDSMT_c6RenderEv",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc2b0",
+            "addend": 0
+          },
+          {
+            "offset": 48,
+            "symbol": "_ZN8dScene_c12BeforeRenderEv",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e3a4",
+            "addend": 0
+          },
+          {
+            "offset": 52,
+            "symbol": "_ZN8dScene_c11AfterRenderEj",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x202e398",
+            "addend": 0
+          },
+          {
+            "offset": 56,
+            "symbol": "_ZN9dScDSMT_c16OnPendingDestroyEv",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc2ac",
+            "addend": 0
+          },
+          {
+            "offset": 60,
+            "symbol": "_ZN7fBase_c9Virtual34Ejj",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x204357c",
+            "addend": 0
+          },
+          {
+            "offset": 64,
+            "symbol": "_ZN7fBase_c9Virtual38Ejj",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x204349c",
+            "addend": 0
+          },
+          {
+            "offset": 68,
+            "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+            "module": "arm9",
+            "allowed_modules": [
+              "arm9"
+            ],
+            "address": "0x2043494",
+            "addend": 0
+          },
+          {
+            "offset": 72,
+            "symbol": "_ZN9dScDSMT_cD1Ev",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc028",
+            "addend": 0
+          },
+          {
+            "offset": 76,
+            "symbol": "_ZN9dScDSMT_cD0Ev",
+            "module": "ov007",
+            "allowed_modules": [
+              "ov007"
+            ],
+            "address": "0x20cc070",
+            "addend": 0
+          }
+        ]
+      }
+    ],
+    "object_bytes": 181,
+    "alignment": [
+      {
+        "address": "0x2103277",
+        "size": 1
+      },
+      {
+        "address": "0x21032de",
+        "size": 2
+      }
+    ],
+    "total_bytes": 184,
+    "data_relocations": 31,
+    "excluded": [
+      {
+        "address": "0x02103290",
+        "size": 24,
+        "meaning": "six callback interface words; shared declaration blocked"
+      },
+      {
+        "address": "0x02103330",
+        "size": 16,
+        "meaning": "unknown trailing interval; not claimed padding"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-01",
+      "kind": "correctness",
+      "location": "Original fifteen direct native D1 declaration sites",
+      "original_legacy_kind": "verification_dependency",
+      "reason": "All fifteen direct sites retain one receiver and pointer result; exact raw source matches the reviewed packet and all 1162 affected complete object pairs match.",
+      "summary": "The original missing-receiver dependency is corrected in the actual candidate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-02",
+      "kind": "correctness",
+      "location": "tools/check_decl_agreement.py native receiver compatibility",
+      "original_legacy_kind": "prior_proposal_objection",
+      "reason": "The reviewed checker is already on base and unchanged in this candidate; opaque storage compatibility remains bounded without asserting a false concrete receiver type.",
+      "summary": "The rejected concrete receiver-type override remains absent."
+    },
+    {
+      "disposition": "fixed",
+      "id": "NDT0922-03",
+      "kind": "provenance",
+      "location": "Historical native-destructor scratch replay encoding",
+      "original_legacy_kind": "review_harness",
+      "reason": "All source/checker bindings use exact Git bytes and explicit UTF-8 decoding; the historical failure is retained as harness evidence, not a candidate defect.",
+      "summary": "The prior BOM/default-decoding harness failure remains resolved."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-01",
+      "kind": "correctness",
+      "location": "Direct non-deleting destructor declarations in the reviewed source set",
+      "reason": "The independent raw declaration review accounts for all fifteen original D1 sites in this exact source commit.",
+      "summary": "Direct destructor receiver/result contracts are truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-02",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp and static-destructor registration callers",
+      "reason": "The actual candidate preserves repaired pointer/pointer/node contracts, including both block-local daPly_c declarations and calls.",
+      "summary": "Registration carries object and callback addresses as pointers."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-03",
+      "kind": "correctness",
+      "location": "Constructor imports and array callback boundaries",
+      "reason": "The exact candidate contains 392 truthful constructor/Vector imports; repaired array counts/strides and callback conversions retain their measured ABI behavior. Native supersessions preserve current method batches.",
+      "summary": "Adjacent lifecycle declarations and selected runtime interfaces are reconciled."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV2908-04",
+      "kind": "provenance",
+      "location": "src/minigames/d_s_mg_roulette.cpp and owned lifecycle handoff",
+      "reason": "Roulette explicitly supplies its receiver and no longer claims a missing native-constructor symbol proves new cannot link. The handoff states the bounded interface scope, current source-only publication and retained native-reconstruction/address-view limits.",
+      "summary": "Source completion and ABI comments are accurate."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-01",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp block-local registrar sites",
+      "reason": "Both declarations and calls retain pointer-valued object/destructor arguments and the existing registration-node pointer.",
+      "summary": "Both previously omitted registrar sites are corrected."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-02",
+      "kind": "correctness",
+      "location": "Complete lifecycle-family source census and declaration ledger",
+      "reason": "The checker is already merged. This candidate repairs the actual contracts and removes exactly 340 newly banked healed keys, preserving unrelated keys and the twelve Vector address-only rows.",
+      "summary": "The scoped checker dependencies are repaired in source."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-03",
+      "kind": "correctness",
+      "location": "Clipper C1/D1 entry views and static registration boundary",
+      "reason": "Typed pointer results and one receiver remain intact; the registration boundary carries the callback address without inventing a callable function prototype.",
+      "summary": "Clipper signatures and opaque callback transport remain truthful."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-PACKET-04",
+      "kind": "correctness",
+      "location": "src/actors/player.cpp Vector destructor imports",
+      "reason": "All five are present in the independent raw census; all 22 original parser-omitted declarations remain accounted for without broadening the checker into block-local parsing.",
+      "summary": "The five omitted daPly_c Vector imports are covered."
+    },
+    {
+      "disposition": "fixed",
+      "id": "STALE-ARRAY-RUNTIME-TEST",
+      "kind": "correctness",
+      "location": "tools/test_check_decl_agreement.py historical runtime fixtures",
+      "reason": "The already merged checker/tests retain isolated historical bad and corrected fixtures. The exact 40f4 successor ran all 226 tests with zero failures or skips.",
+      "summary": "The stale live-source assertion is replaced by honest isolated controls."
+    },
+    {
+      "disposition": "fixed",
+      "id": "RCV-SHADOW-01",
+      "kind": "correctness",
+      "location": "src_tu/actors/dScMgSlot1_c+dScMgSlot3_c.cpp:843; include/decl_common.h",
+      "reason": "The successor deletes only the stale local void-result import. The existing header supplies the truthful pointer result and receiver; its sole call ignores the result. Base and repaired Slot objects are completely identical. All eight affected shadow objects compile, with seven raw-identical and one limited to six measured local symbol-name bytes.",
+      "summary": "The corrected shared constructor interface exposed a contradictory duplicate in the Slot shadow TU."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-renderfog-type",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_stage_methods.cpp:RenderFog",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stage RenderFog pointer versus array declaration mismatch"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-real-fade-calls",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_stage_methods.cpp; src/game/stages/d_s_entry_methods.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stage/Entry real brightness-controller calls preserved from contributor"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-typed-stage-paths",
+      "kind": "correctness",
+      "location": "src/game/stages/d_s_stage_methods.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stage daPly_c/SaveData/SDK structured typed paths preserved from newer main"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-typed-trampoline-paths",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_trampoline.cpp; src/minigames/d_s_mg_trampoline2.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Trampoline item/line and 2D/3D Mario typed members restored after transplant"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-curling-coordinates-limits",
+      "kind": "correctness",
+      "location": "src/minigames/d_s_mg_curling.cpp; src/minigames/d_s_mg_curling2.cpp",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Curling grab coordinate and angle/power limits preserved"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-partial-layout-comments",
+      "kind": "provenance",
+      "location": "include and source comments across the reviewed scene/minigame inventory",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Stale method comments and partial-layout claims corrected"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-adopted-style-evidence",
+      "kind": "provenance",
+      "location": "config/source-style-exceptions.json",
+      "reason": "Prospectively assigned ID for the prior non-queue independent a317 accepted finding; no historical queue ID is asserted. The repaired source chain remains preserved by complete final-path blob comparison; final Stage changes are exactly main's two u8 mLevelEntryDone reads. Current expanded strict proof covers all1933 entries. The later wing naming-prose finding is recorded separately below.",
+      "summary": "Narrow style-exception evidence corrected"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-1",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "shared scene/minigame headers",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Unidentified shared members retain truthful unknown names"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-2",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "raw enclosing scene layouts and Smartball byte-reader boundaries",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Raw containing layouts and per-reader angle casts remain explicit"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-3",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "src/minigames/d_s_mg_trampoline.cpp callback view",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Trampoline callback view claims five observed slots only, not recovered complete class identity"
+    },
+    {
+      "disposition": "deferred",
+      "id": "pr3955-adopted-partial-4",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/3955",
+      "kind": "reconstruction",
+      "location": "legacy member-pointer and raw ABI boundaries",
+      "owner": "codex-pr2955-integrator1017",
+      "reason": "Accepted partial scope inherited verbatim from the prior independent source review. No complete class identity, complete enclosing layout, or measured compiler-wall exception is newly claimed. Continuation accountability is explicitly assigned by the current integrator; existing source reservations remain with their real holders.",
+      "summary": "Legacy PMF/raw interface boundaries remain where this change did not reconstruct them"
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-wing-control-name-prose",
+      "kind": "provenance",
+      "location": "include/cMgSmartball_wing_c.h:9-31",
+      "reason": "Historical41a header review recorded needs-revision, not a false pass. Final cf576 changes exactly four existing comment lines to call all three names provisional and retain unknown runtime roles/no identified reader. Independently compared Git blobs, stripped block comments and unchanged line counts; no executable or directive change. ce116 proof is explicitly reused through that identity.",
+      "summary": "Opening prose says only two control fields are named and the other three keep unk_ names, while declarations use mTriggerTime, mTriggerPhase and mTriggerFlag."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-prospective-ownership-adoption",
+      "kind": "provenance",
+      "location": "src/game/stages/d_s_stage_methods.cpp; src/engine/collision/d_cc.cpp; config/source-style-exceptions.json",
+      "reason": "The historical gap remains disclosed. User explicitly approved prospective scoped adoption of the frozen reviewed edits and exact style patch plus fresh independent review; this resolves the integration authorization blocker without retroactive ownership. Sound, Yegg and Actor source reservations/checkpoints remain unchanged. The old tracked note about respecting collision ownership means preserving landed dBgCh/KCL code, not a claim that these earlier writes held a queue lease.",
+      "summary": "Earlier root repair touched three resources without matching producer reservations."
+    },
+    {
+      "disposition": "fixed",
+      "id": "pr3955-wing-reader-and-header-layout",
+      "kind": "correctness",
+      "location": "include/cMgSmartball_wing_c.h; include/dScMgBSC_c.h; src/minigames/d_s_mg_smartball.cpp",
+      "reason": "GetAngle reads existing unk_032 byte storage as s16 only for the wing; sibling storage/type is unchanged. Nine raw reader sites use the actual helper; mVertices is preserved, CollisionVertex size assertion is qualified and checks8bytes, and CardPos[2] is unchanged semantically. Independent exact066 proof verified153functions and entire prepared-object identity; final fresh full1933 proof covers them again. Approved style patch removes obsolete raw-offset cap24 and adds only the one unknown-byte reference cap1; 14 total new narrow entries, all existing main records unchanged.",
+      "summary": "Wing-specific signed reader and nested-record/header declaration repair require truthful shared storage and unchanged layout."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-NAME-GUARD-001",
+      "kind": "correctness",
+      "location": "tools/data_section_routes.py; tools/tubuild.py; tools/rombuild.py",
+      "reason": "Nonstring name/module_section and malformed section-list guards now precede hash lookups; focused tests exercise lists, dictionaries, null and integers through both scratch claims and normal admission.",
+      "summary": "Early review reproduced unhashable malformed section names escaping structured refusal."
+    },
+    {
+      "disposition": "fixed",
+      "id": "DATA-ROUTES-POLICY-BINDING-001",
+      "kind": "provenance",
+      "location": "tools/tubuild.py; tools/data_provenance.py",
+      "reason": "The helper is an explicit baseline-control dependency and standalone snapshot input, with regressions. Normal actual-provider preparation additionally hashes all active Python tools.",
+      "summary": "The new routing policy must be part of baseline and standalone provider proof identity."
+    },
+    {
+      "disposition": "deferred",
+      "id": "DATA-ROUTES-DORIFU-CONTINUATION-001",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4069",
+      "kind": "reconstruction",
+      "location": "Private OV043 Dorifu fixture and future source ownership",
+      "owner": "codex-data-section-routes1018 and root global-data coordinator",
+      "reason": "A separate source task must reserve current leaf/config resources, retain prior class findings, review consumer-derived CLPS types and exact ownership, preserve the gaps, and obtain fresh independent production acceptance after this tool is accepted.",
+      "summary": "The private native fixture does not enroll or independently accept Dorifu source, recover original names, or explain its five following eight-byte tails."
+    },
+    {
+      "id": "dsmt-native-metadata-001",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "ov007:0x02103260..0x02103290 and0x021032a8..0x02103330",
+      "summary": "Native class metadata, typed profile and pending-music scalar replace ROM providers for184 bytes.",
+      "reason": "Eight native objects occupy181 bytes; only three measured internal alignment bytes are included. Full callback/scene vtables occupy24/80 bytes and expose16/72 at their public address points."
+    },
+    {
+      "id": "dsmt-typed-profile-001",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "dScDSMT_c_classInit and g_profile_DSMT",
+      "summary": "Use a typed scene factory and BaseSpawnInfo<dScDSMT_c>.",
+      "reason": "The return cast preserves the entire emitted factory. Profile factory target and priorities1/3 match retail; no duplicate shared declaration was added."
+    },
+    {
+      "id": "dsmt-callback-contract-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "ov007:0x02103290..0x021032a8; include/decl_common.h",
+      "summary": "Six-callback interface table remains ROM-owned pending a coordinated shared declaration repair.",
+      "reason": "The existing scalar-int declaration conflicts with a readable six-pointer aggregate. Header owner jump-contract-repair-0918 remains active. No raw integer address array, fake alias or hidden conflicting extern bypass is introduced.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
+    },
+    {
+      "id": "dsmt-unknown-tail-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "ov007:0x02103330..0x02103340",
+      "summary": "Sixteen trailing bytes remain unclaimed and their role is unknown.",
+      "reason": "They lie after the measured full80-byte vtable; no evidence licenses them as compiler padding or this TU's object.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
+    },
+    {
+      "id": "dsmt-manual-construction-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "dScDSMT_c_classInit",
+      "summary": "Retain the inherited manual construction bridge.",
+      "reason": "This slice types the factory boundary and profile while preserving prior allocation, base calls, vptr stores and out-of-line fader call. It does not claim a recovered constructor or a new proof that all native-constructor forms are impossible.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
+    },
+    {
+      "id": "dsmt-shared-layout-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "d_s_dsmt.cpp shared data accesses and command dispatcher",
+      "summary": "Existing raw shared-layout views, local FileSaveData layout and helper names remain partial.",
+      "reason": "Data ownership does not resolve those class/interface contracts. Current source readability and every prior definition are preserved.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
+    },
+    {
+      "id": "dsmt-name-provenance-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "Pending-music scalar, helper names and TU grouping",
+      "summary": "Consumer roles are evidenced; original identifiers and original source boundaries are not recovered.",
+      "reason": "The scalar retains its address-derived configured/shared identity while the header is reserved. RTTI class spellings are ABI facts; the new source grouping is a reconstruction.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4085",
+      "owner": "DSMT reconstruction coordinator and next explicitly claimed producer"
+    },
+    {
+      "id": "dsmt-pr3937-overlap-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "PR3937 observed96a5819fb0c939045f2e9707c4811c7d0d2a4ba2",
+      "summary": "Explicitly record overlap with a raw16-byte public callback-vtable proposal.",
+      "reason": "This task reconstructs its full24-byte native storage and preserves public aliases. It does not edit or close PR3937; future reconciliation must avoid duplicate providers. Queue ownership was granted after the live overlap audit."
+    },
+    {
+      "id": "dsmt-historical-proof-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "Manifest historical text-only and ROM packaging notes",
+      "summary": "Keep historical promotion diagnostics distinct from current native-data proof.",
+      "reason": "Old ddab/control and text-only reports describe their original inputs. Fresh final-config controls and complete provider proof determine this candidate; old template wording is not current verification."
+    },
+    {
+      "id": "dsmt-coverage-diagnostic-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "tools/source_coverage.py unchanged named-section limitation",
+      "summary": "Report the coverage diagnostic as net0 rather than pretending it measures the184 newly routed bytes.",
+      "reason": "The unchanged checker ignores named initialized sections. Exact manifest sections, native object extents and final compiler-provider/linked-module proof establish the184-byte addition separately; original text ownership remains unchanged and the diagnostic reports no giveback. Tool extension is a separately coordinated continuation, not a source workaround."
+    }
+  ],
+  "inheritance": "All30 predecessor findings retained verbatim as historical dispositions. Unrelated destructor/readability/tool scopes are not claimed newly completed by this data slice.",
+  "ownership": {
+    "src/game/stages/d_s_dsmt.cpp": {
+      "base_sha256": "6f6b85250621326550cbbba1a38f40313ed40ae1059334705704685a6e72bcb8",
+      "main_sha256": "6f6b85250621326550cbbba1a38f40313ed40ae1059334705704685a6e72bcb8",
+      "equal": true
+    },
+    "config/tu_manifest.d/ov007/dScDSMT_c.json": {
+      "base_sha256": "511360ed02c219873f7fb291a5ec16d57e9c9b234f29f3df8b8e5faae80b09fc",
+      "main_sha256": "511360ed02c219873f7fb291a5ec16d57e9c9b234f29f3df8b8e5faae80b09fc",
+      "equal": true
+    },
+    "config/arm9/overlays/ov007/symbols.txt": {
+      "base_sha256": "cc68898ca605f87971d845b144f608d8a56316401262b66a6e83e9e661d6e8ea",
+      "main_sha256": "cc68898ca605f87971d845b144f608d8a56316401262b66a6e83e9e661d6e8ea",
+      "equal": true
+    },
+    "config/arm9/overlays/ov007/delinks.txt": {
+      "base_sha256": "74035e32d530778194fa0589bc144aeadc51bb5c069c900b0d9e2410cefa962f",
+      "main_sha256": "41a7bbc9c5d7eae9ef93d06cb0c6db5a9283b62766c4b5dc2fb901246cd866d3",
+      "equal": false
+    },
+    "include/dScDSMT_c.h": {
+      "base_sha256": "2b20bbb09f5c63aed5ca44cfddc1cbd10056e2870ff4dc55613b4af4c84f8544",
+      "main_sha256": "2b20bbb09f5c63aed5ca44cfddc1cbd10056e2870ff4dc55613b4af4c84f8544",
+      "equal": true
+    },
+    "include/decl_common.h": {
+      "base_sha256": "967dcf03bb0d10544c962fce0b6eeba649a0ab64183892f95f72802f893d4b96",
+      "main_sha256": "f50c96c9cb5a3872f05637e041731e68b1fda7ee0a7315bd232606a393dedcc4",
+      "equal": false
+    }
+  },
+  "standalone": {
+    "text_matches": 20,
+    "declared": 20,
+    "isolation": "clean",
+    "relocation_destinations": "clean",
+    "verdict": "TEXT-VERIFIED"
+  },
+  "header": {
+    "changed": false,
+    "consumers": [
+      "src/game/stages/d_s_dsmt.cpp"
+    ],
+    "offset_gate": "No changed header; no field-count claim made"
+  },
+  "production": {
+    "proof": {
+      "base": "fe73dec6ed2f323d1d009f693d2e98c9c7c29280",
+      "provider_requests": 8,
+      "new_data_bytes": 184,
+      "owned_ranges": [
+        {
+          "address": "0x2103260",
+          "size": 48,
+          "section": ".data.dsmtMeta0",
+          "sha256": "26122176594d5acdcf9594a68cc99465573ae05a19ee483062c98bbc63a2f259"
+        },
+        {
+          "address": "0x21032a8",
+          "size": 136,
+          "section": ".data.dsmtMeta1",
+          "sha256": "251aed2978cd366962c5866b90ab394189f5d7e9166f830c7d5833a252e15b62"
+        }
+      ],
+      "full_vtables": [
+        {
+          "symbol": "_ZTVN9dScDSMT_c15graphCallback_cE",
+          "storage_address": "0x21032a8",
+          "storage_size": 24,
+          "public_size": 16,
+          "alias": "data_ov007_021032b0",
+          "alias_size": 0,
+          "alias_lcf": "data_ov007_021032b0 = 0x021032b0;",
+          "sha256": "a52555401f43967db4ca85b0eb7115c3e4250e716fbc05e12932a95569bfd799"
+        },
+        {
+          "symbol": "_ZTV9dScDSMT_c",
+          "storage_address": "0x21032e0",
+          "storage_size": 80,
+          "public_size": 72,
+          "alias": "data_ov007_021032e8",
+          "alias_size": 0,
+          "alias_lcf": "data_ov007_021032e8 = 0x021032e8;",
+          "sha256": "dc9d4dd2bc440435272f97332dc395f3da9fe69ec2326f14147d4eb9d14bcac5"
+        }
+      ],
+      "excluded_gap_providers": [
+        {
+          "address": "0x2103290",
+          "size": 24,
+          "section": ".data.dsmtCallbacks",
+          "provider": "_dsd_gap@ov007_4.o",
+          "provider_sha256": "ee7251febce6373d247fe993bd1e77da2ea89111420d947c5f85708e10a16b8b",
+          "final_sha256": "1100f09b0a50e7a901e60fbad5839b7246cba7ef89b283975caa86c672d0a0bd"
+        },
+        {
+          "address": "0x2103330",
+          "size": 16,
+          "section": ".data.dsmtUnknownTail",
+          "provider": "_dsd_gap@ov007_4.o",
+          "provider_sha256": "ee7251febce6373d247fe993bd1e77da2ea89111420d947c5f85708e10a16b8b",
+          "final_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        }
+      ],
+      "bound_inputs_rehashed": 7166,
+      "bound_tracked_blobs": 4101,
+      "provider_sha256": "32459362e87139e1b948017d063383a68b3f17970c7a536eede1d1d6de5e8c79",
+      "full_rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+      "optional_raw_different_symbols": [
+        "_ZTV10dCcAcPos_c"
+      ]
+    },
+    "scope": "Frozen source/config runtime inputs; immutable commit identity and tracked-blob checks are recorded by the queue producer receipt after commit.",
+    "control_report": "build/definitive-control.json",
+    "scratch_report": "build/definitive-scratch.json",
+    "default_report": "build/production.json"
+  },
+  "dsd_strict_symbols": {
+    "baseline_errors": 9,
+    "candidate_errors": 9,
+    "new_errors": 0,
+    "scope": "Unchanged baseline strict-symbol errors remain; this gate is not wholly green."
+  },
+  "static_checks": {
+    "source_style": "1 file, zero findings",
+    "declaration_agreement": "No new disagreements or header redeclarations;537 inherited scoped disagreements remain",
+    "rename_ledger": "pass",
+    "port_references": "pass",
+    "dead_references": "No new dead references or broken links",
+    "tubuild_conflicts": "438 manifests;6 existing notes consistent",
+    "source_coverage": "net0,new0,no giveback; unchanged tool ignores named data sections. Separate complete provider proof establishes184 newly compiled bytes."
+  }
+}

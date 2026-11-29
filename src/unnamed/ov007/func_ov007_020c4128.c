@@ -1,33 +1,32 @@
-typedef struct { int x, y, z; } Vec3;
+#include "Ov007Sprite.h"
+#include "nitro/fx/fx_vec.h"
 
-extern void func_ov007_020c4388(char* r0, int r1);
-extern void SubVec3(Vec3 *a, Vec3 *b, Vec3 *c);
-extern void func_ov007_020c421c(char *r4);
+/* Draws sprite `child` relative to sprite `parent`: child takes parent's
+ * scale, colour and alpha, is offset by parent's screen position and depth
+ * for the screen -> world pass through the camera, drawn with its world
+ * position relative to parent's, and then has its own screen position and
+ * depth restored. */
+void func_ov007_020c4128(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera) {
+    int savedDepth, savedX, savedY;
 
-#define ADDR(p) ((int *)(p))
+    child->scaleX = parent->scaleX;
+    child->scaleY = parent->scaleY;
+    child->color = parent->color;
+    child->alpha = parent->alpha;
 
-void func_ov007_020c4128(char *self, char *dest, int arg2)
-{
-    int save10, save4, save8;
+    savedDepth = child->depth;
+    savedX = child->screenX;
+    savedY = child->screenY;
 
-    *(int *)(dest + 0x3c) = *(int *)(self + 0x3c);
-    *(int *)(dest + 0x40) = *(int *)(self + 0x40);
-    *(unsigned short *)(dest + 0x44) = *(unsigned short *)(self + 0x44);
-    *(int *)(dest + 0x50) = *(int *)(self + 0x50);
+    child->screenX += parent->screenX;
+    child->screenY += parent->screenY;
+    child->depth += parent->depth;
 
-    save10 = *(int *)(dest + 0x10);
-    save4 = *(int *)(dest + 4);
-    save8 = *(int *)(dest + 8);
+    func_ov007_020c4388(child, camera);
+    VEC_Subtract(&child->pos, &parent->pos, &child->pos);
+    func_ov007_020c421c(child);
 
-    *ADDR(dest + 4) = *ADDR(dest + 4) + *(int *)(self + 4);
-    *ADDR(dest + 8) = *ADDR(dest + 8) + *(int *)(self + 8);
-    *ADDR(dest + 0x10) = *ADDR(dest + 0x10) + *(int *)(self + 0x10);
-
-    func_ov007_020c4388(dest, arg2);
-    SubVec3((Vec3 *)(dest + 0x14), (Vec3 *)(self + 0x14), (Vec3 *)(dest + 0x14));
-    func_ov007_020c421c(dest);
-
-    *(int *)(dest + 4) = save4;
-    *(int *)(dest + 8) = save8;
-    *(int *)(dest + 0x10) = save10;
+    child->screenX = savedX;
+    child->screenY = savedY;
+    child->depth = savedDepth;
 }

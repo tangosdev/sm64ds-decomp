@@ -60,10 +60,25 @@ import rombuild_check as RBC  # noqa: E402
 import romdata_check as RDC  # noqa: E402
 import layout_check as LAY  # noqa: E402
 import lcf_interior as LI  # noqa: E402
+import linker_alignment as LA  # noqa: E402
 import rombuild_profile as RP  # noqa: E402
 import srcpath as SP  # noqa: E402
 import relocs as RL  # noqa: E402
 import tu_manifest as TUM  # noqa: E402
+import dsd_pin as DSP  # noqa: E402
+import data_section_routes as DSR  # noqa: E402
+import initialized_boundaries as IB  # noqa: E402
+
+
+def source_is_cpp(path, text):
+    """True when mwccarm should compile this source as C++.
+
+    A `.cpp` file is C++. A `.c` file is C++ only when it starts with `//cpp`,
+    which is how the older one-function files selected the language.
+    """
+    if pathlib.Path(str(path)).suffix == ".cpp":
+        return True
+    return text.startswith("//cpp")
 
 # Default compiler for the ROM build — same as the matching pin (tools/match.py
 # CANONICAL / notes/rom-build.md). config/rombuild-versions.txt carries per-file
@@ -81,8 +96,26 @@ LD_VERSION = "1.2/sp2p3"
 # not to perturb .text codegen (see notes/rom-build.md, M2b).
 CFLAGS = ("-O4,p -enum int -lang c99 -char signed -interworking "
           "-proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off")
-LDFLAGS = ("-proc arm946e -nostdlib -interworking -m Entry "
-           "-map closure,unused -msgstyle gcc -nodead")
+# The cartridge header's ARM9 entry address. `-m` wants the symbol there by name, so
+# read whatever config/arm9/symbols.txt calls it instead of pinning one spelling,
+# which a rename of the entry point would strand.
+ARM9_ENTRY = 0x02004800
+
+
+def entry_symbol(symbols=CONFIG_ROOT / "symbols.txt"):
+    """The name symbols.txt gives the function at ARM9_ENTRY."""
+    want = "addr:0x%08x" % ARM9_ENTRY
+    for line in symbols.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if (len(parts) >= 3 and parts[1].startswith("kind:function")
+                and parts[-1] == want):
+            return parts[0]
+    sys.exit("rombuild: %s names no function at 0x%08x, the ARM9 entry"
+             % (symbols, ARM9_ENTRY))
+
+
+LDFLAGS = ("-proc arm946e -nostdlib -interworking -m %s "
+           "-map closure,unused -msgstyle gcc -nodead" % entry_symbol())
 
 
 VERSIONS_FILE = REPO / "config" / "rombuild-versions.txt"
@@ -367,18 +400,30 @@ def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None
             return f"intact TU preparation refused: {exc}"
         obj.write_bytes(prepared)
         return None
+    pol = (compiler_only or {}).get(rel.replace("\\", "/")) or {}
+    if pol.get("canonical") and not isinstance(selected, (list, tuple)):
+        return "canonical duplicate policy requires explicit enrolled function ownership"
     if isinstance(selected, (list, tuple)):
         if not selected:
             return "source owns no enrolled functions"
-        if len(selected) == 1:
+        if len(selected) == 1 and not pol.get("canonical"):
             plan = OI.isolate(obj, selected[0])
         else:
-            pol = (compiler_only or {}).get(rel.replace("\\", "/")) or {}
             dead = pol.get("deadstrip") or []
             if dead:
+                canonical = pol.get("canonical", [])
+                if canonical:
+                    import tubuild as TB
+                    errors = TB.verify_canonical_duplicates(obj.read_bytes(), canonical)
+                    if errors:
+                        return "canonical duplicate policy: " + "; ".join(errors)
                 # Before the surgery, not after: once the sections are zeroed there is
                 # nothing left to compare against the cartridge.
                 differ = _data_body_reasons(obj, rel, pol.get("data") or [])
+                if differ:
+                    return "compiler-only data policy: " + "; ".join(differ)
+                differ = retargeted_data_reasons(
+                    obj.read_bytes(), pol.get("retarget") or [], pol.get("data") or [])
                 if differ:
                     return "compiler-only data policy: " + "; ".join(differ)
                 differ = _duplicate_body_reasons(
@@ -390,8 +435,32 @@ def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None
                 if reduced is None:
                     return ("compiler-only deadstrip refused: "
                             + str(dead_plan.get("error")))
+                if canonical:
+                    reduced, rename_plan = OI.rename_undefined_symbols(
+                        reduced, {r["symbol"]: r["canonical_symbol"] for r in canonical})
+                    if reduced is None:
+                        return "canonical duplicate rename refused: " + rename_plan["error"]
+                # The coined records are imports now. Name them as the cartridge
+                # symbols the proof just compared, so a homeless spelling is not
+                # what the link looks up.
+                retarget = pol.get("retarget") or []
+                if retarget:
+                    reduced, rename_plan = OI.rename_undefined_symbols(
+                        reduced, {r["symbol"]: r["canonical_symbol"] for r in retarget})
+                    if reduced is None:
+                        return "RTTI retarget rename refused: " + rename_plan["error"]
                 obj.write_bytes(reduced)
-            plan = OI.isolate_many(obj, selected)
+            # deadstrip has already turned mwcc's vtable-object addends into the
+            # ROM slot-array convention. isolate_many does not rewrite them.
+            # rtti_rebased and public_vtables both keep a secondary _ZTV
+            # remainder of at least 16 that is 4-aligned (a thunk-table offset).
+            # They share that floor, so passing both after a deadstrip still
+            # refuses an unrebased +8 primary. Both stay false when this object
+            # was not deadstripped.
+            plan = (OI.isolate(obj, selected[0]) if len(selected) == 1
+                    else OI.isolate_many(
+                        obj, selected, rtti_rebased=bool(dead),
+                        public_vtables=bool(dead)))
     else:
         plan = OI.isolate(obj, selected)
     if plan.get("kind") == OI.NOT_A_FUNCTION:
@@ -615,6 +684,105 @@ def _data_body_reasons(obj, rel, symbols):
     return sorted(out)
 
 
+def _reloc_target_names(raw, name):
+    """Defined-symbol names one data object's relocations point at, or None."""
+    from elftools.elf.elffile import ELFFile  # noqa: PLC0415
+    from elftools.elf.relocation import RelocationSection  # noqa: PLC0415
+    elf = ELFFile(io.BytesIO(raw))
+    symtab = elf.get_section_by_name(".symtab")
+    if symtab is None:
+        return None
+    syms = list(symtab.iter_symbols())
+    owners = [s for s in syms if s.name == name
+              and s["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS")]
+    if len(owners) != 1 or not isinstance(owners[0]["st_shndx"], int):
+        return None
+    shndx = owners[0]["st_shndx"]
+    found = set()
+    for rel in elf.iter_sections():
+        if isinstance(rel, RelocationSection) and rel["sh_info"] == shndx:
+            for reloc in rel.iter_relocations():
+                target = syms[reloc["r_info_sym"]]
+                if target.name:
+                    found.add(target.name)
+    return found
+
+
+def retargeted_data_reasons(raw, retarget, data_symbols):
+    """Reasons a coined RTTI retarget is not the cartridge record it names.
+
+    ``deadstrip-data`` compares an emitted symbol under its own spelling. A class
+    the project spells differently from the cartridge's RTTI name emits ``_ZTI``
+    and ``_ZTS`` records that spelling does not home, and the plain ``deadstrip``
+    guard refuses to drop those unverified. Renaming the class is the ordinary
+    fix. Where other enrolled translation units still define the destructor under
+    the project spelling, the manifest instead names the cartridge symbol. This
+    renames a proof copy, resolves every relocation, and refuses a blind or
+    differing word. A coined ``_ZTS`` string is not the cartridge's text, so an
+    ``import`` row is not byte-compared: some compared record must relocate to
+    the cartridge string, and the coined section is discarded rather than linked.
+    """
+    rows = list(retarget or [])
+    if not rows:
+        return []
+    mapping, imports = {}, set()
+    for row in rows:
+        old, new = row["symbol"], row["canonical_symbol"]
+        mapping[old] = new
+        if row.get("proof", "compare") == "import":
+            imports.add(old)
+    renamed, plan = OI.rename_defined_symbols(bytes(raw), mapping)
+    if renamed is None:
+        return [f"RTTI retarget refused: {plan.get('error')}"]
+    emitted = {name: (shndx, value, size)
+               for name, shndx, value, size in RDC.emitted_data_symbols(renamed)}
+    names = RDC.name_index()
+    reasons, proved, seen = [], [], set()
+
+    def consider(name):
+        if name in seen:
+            return
+        seen.add(name)
+        if name not in emitted:
+            reasons.append(f"{name} is not defined after the RTTI retarget")
+            return
+        shndx, value, size = emitted[name]
+        rec = RDC.verify_data_symbol(renamed, name, shndx, value, size, names)
+        blind = rec.get("blindWords") or 0
+        ok = (rec.get("verdict") == RDC.VERIFIED or (
+            rec.get("verdict") == RDC.PARTIAL and not blind and rec.get("bytes")))
+        if not ok:
+            reasons.append(
+                f"{name} retargeted against {rec.get('module')}:"
+                f"0x{rec.get('addr', 0):08x} is {rec.get('verdict')} "
+                f"({rec.get('differingBytes', 0)} differing, {blind} blind, "
+                f"{rec.get('bytes', 0)} compared)")
+        else:
+            proved.append(name)
+
+    for sym in data_symbols or []:
+        if sym in imports:
+            continue
+        consider(mapping.get(sym, sym))
+    for old, new in mapping.items():
+        if old not in imports:
+            consider(new)
+    if reasons:
+        return reasons
+    referenced = set()
+    for name in proved:
+        targets = _reloc_target_names(renamed, name)
+        if targets is None:
+            return [f"{name}: could not read relocations after the RTTI retarget"]
+        referenced.update(targets)
+    for old in sorted(imports):
+        new = mapping[old]
+        if new not in referenced:
+            reasons.append(f"{old} is discarded as an import of {new}, but no "
+                           f"compared record relocates to it")
+    return reasons
+
+
 def compiler_only_policies(enrolled=None, manifest=None, homes=None):
     """Exact dead-strip allow-lists for promoted multi-function sources.
 
@@ -656,6 +824,13 @@ def compiler_only_policies(enrolled=None, manifest=None, homes=None):
         home *inside* a claimed range is refused because that is a range the source
         undertook to build.  The bodies are then proved word-by-word at isolation time,
         with the relocations applied -- see :func:`_data_body_reasons`.
+
+        A coined ``_ZTI``/``_ZTS`` has no home under the spelling mwcc emits. The
+        plain ``deadstrip`` guard still refuses that row. Naming ``canonical_symbol``
+        on the ``deadstrip-data`` row retargets a proof copy onto the cartridge
+        record first; ``proof: import`` is the type-name string, which is discarded
+        rather than compared because its bytes are the project spelling. See
+        :func:`retargeted_data_reasons`.
     """
     data = TUM.load() if manifest is None else manifest
     active = None if enrolled is None else {
@@ -680,8 +855,14 @@ def compiler_only_policies(enrolled=None, manifest=None, homes=None):
         if source in out:
             errors.append(f"{source}: compiler-only policy is declared by multiple entries")
             continue
+        import tubuild as TB  # only policy preflight; both build paths share guards
+        canonical, canonical_errors = TB.canonical_duplicate_policies(entry, homes)
+        if canonical_errors:
+            errors.extend(f"{source}: {error}" for error in canonical_errors)
+            continue
+        canonical_by_name = {row["symbol"]: row for row in canonical}
         licensed = {row.get("symbol") for row in entry.get("functions", [])}
-        wanted, expect, data, dup_homes = [], {}, [], {}
+        wanted, expect, data, dup_homes, retarget = [], {}, [], {}, []
         for i, row in enumerate(rows):
             if not isinstance(row, dict):
                 errors.append(f"{source}: compiler_only_output[{i}] is not an object")
@@ -706,13 +887,17 @@ def compiler_only_policies(enrolled=None, manifest=None, homes=None):
                               f"must name a module and an integer address")
             elif declared is not None:
                 actual = {(RL.normalize_module(m), a)
-                          for m, a in homes.get(symbol) or []}
+                          for m, a in homes.get(row.get("canonical_symbol", symbol)) or []}
                 if declared not in actual:
                     errors.append(f"{source}: {symbol} names canonical home "
                                   f"{declared[0]}:0x{declared[1]:08x}, which is not one "
                                   f"of its configured ROM home(s) {sorted(actual)}")
             if disposition == "deadstrip-duplicate":
-                if not homes.get(symbol):
+                if symbol in canonical_by_name:
+                    resolved = canonical_by_name[symbol]
+                    expect[symbol] = resolved["body"]
+                    dup_homes[symbol] = (resolved["module"], resolved["address"])
+                elif not homes.get(symbol):
                     errors.append(f"{source}: {symbol} is declared a duplicate but has "
                                   f"no configured ROM home")
                 else:
@@ -725,6 +910,60 @@ def compiler_only_policies(enrolled=None, manifest=None, homes=None):
                         # has already refused anything but a single unambiguous home.
                         dup_homes[symbol] = (RL.normalize_module(homes[symbol][0][0]),
                                              homes[symbol][0][1])
+            elif disposition == "deadstrip-data" and row.get("canonical_symbol") \
+                    and row.get("canonical_symbol") != symbol:
+                # Coined spelling, cartridge home. The emitted name has no
+                # symbols.txt row; ``retargeted_data_reasons`` renames a proof
+                # copy onto ``canonical_symbol`` and refuses a blind or differing
+                # word before the section is discarded. An ``import`` proof is
+                # only a type-name string, whose bytes are the project spelling
+                # and therefore cannot be the cartridge's text.
+                coined = row.get("canonical_symbol")
+                proof = row.get("proof", "compare")
+                homes_for = homes.get(coined) or []
+                ok = True
+                if proof not in ("compare", "import"):
+                    errors.append(f"{source}: {symbol} proof must be compare or import")
+                    ok = False
+                elif proof == "import" and not (symbol.startswith("_ZTS")
+                                                and str(coined).startswith("_ZTS")):
+                    errors.append(f"{source}: {symbol} proof \"import\" is only valid "
+                                  f"for a coined _ZTS record retargeted onto a "
+                                  f"cartridge _ZTS; a _ZTI/_ZTV record has to be compared")
+                    ok = False
+                elif homes.get(symbol):
+                    errors.append(f"{source}: {symbol} already has a configured ROM "
+                                  f"home; retarget a coined name, or declare "
+                                  f"deadstrip-data on the homed spelling")
+                    ok = False
+                elif len(homes_for) != 1:
+                    errors.append(f"{source}: {symbol} retargets to {coined}, which "
+                                  f"needs exactly one configured ROM home")
+                    ok = False
+                elif not str(entry.get("module") or ""):
+                    errors.append(f"{source}: {symbol} is declared compiler-only data "
+                                  f"but this entry declares no module, so its claimed "
+                                  f"ranges cannot be compared against a ROM home")
+                    ok = False
+                elif declared is None:
+                    errors.append(f"{source}: {symbol} retarget must name "
+                                  f"canonical_module and canonical_address")
+                    ok = False
+                elif declared == "bad":
+                    ok = False
+                else:
+                    module, addr = homes_for[0]
+                    module = RL.normalize_module(module)
+                    claimed = _claimed_range(entry, module, addr)
+                    if claimed:
+                        errors.append(f"{source}: {coined}'s ROM home {module}:0x{addr:08x} "
+                                      f"falls inside this entry's own {claimed}; a range the "
+                                      f"source claims must be built, not discarded")
+                        ok = False
+                if ok:
+                    data.append(symbol)
+                    retarget.append({"symbol": symbol, "canonical_symbol": coined,
+                                     "proof": proof})
             elif disposition == "deadstrip-data":
                 if not str(entry.get("module") or ""):
                     # Fail closed. The licence is that the home lies outside every
@@ -780,6 +1019,10 @@ def compiler_only_policies(enrolled=None, manifest=None, homes=None):
             wanted.append(symbol)
         out[source] = {"deadstrip": wanted, "expect": expect, "data": data,
                        "homes": dup_homes}
+        if canonical:
+            out[source]["canonical"] = canonical
+        if retarget:
+            out[source]["retarget"] = retarget
     if errors:
         raise BuildError("compiler-only policy", 1, "\n".join(errors))
     return out
@@ -818,13 +1061,24 @@ def intact_tu_policies(enrolled=None, manifest=None):
             continue
         if entry.get("status") != "promoted":
             errors.append(f"{label}: enrolled intact-object entry is not promoted")
-        section_names = {row.get("name") for row in entry.get("sections", [])
-                         if isinstance(row, dict)}
+        section_rows = entry.get("sections", [])
+        if not isinstance(section_rows, list):
+            errors.append(f"{label}: intact-object section claims must be a list")
+            section_rows = []
+        try:
+            IB.prefix_policies(entry)
+            for row in section_rows:
+                if isinstance(row, dict):
+                    IB.terminal_policy(row)
+        except (KeyError, TypeError, ValueError) as exc:
+            errors.append(f"{label}: invalid initialized boundary policy: {exc}")
+        section_names = {row.get("name") for row in section_rows
+                         if isinstance(row, dict) and isinstance(row.get("name"), str)}
         if ".text" not in section_names or not (section_names - {".text"}):
             errors.append(f"{label}: intact-object policy needs .text and non-text claims")
         mapped_sections = [
             f"{row.get('name')} -> {row.get('module_section')}"
-            for row in entry.get("sections", []) if isinstance(row, dict)
+            for row in section_rows if isinstance(row, dict)
             and row.get("module_section", row.get("name")) != row.get("name")]
         if mapped_sections:
             errors.append(f"{label}: intact-object input-section retargeting is not "
@@ -840,9 +1094,12 @@ def intact_tu_policies(enrolled=None, manifest=None):
                           "supported until baseline bootstrapping is non-circular")
         linkcheck = (entry.get("verification") or {}).get("linkcheck") or {}
         phases = linkcheck.get("phases") or {}
-        if linkcheck.get("result") != "scratch-data-verified":
+        # `data-verified` is the same ordinary link with nothing to rewrite: the raw
+        # object already owned exactly its manifest ranges, so tubuild's classifier
+        # had no scratch rewrite to name. The ROM and range checks below still apply.
+        if linkcheck.get("result") not in ("scratch-data-verified", "data-verified"):
             errors.append(f"{label}: intact-object policy needs scratch-data-verified "
-                          "ordinary link evidence")
+                          "or data-verified ordinary link evidence")
         for phase in ("delink", "lcf", "compile", "link", "checkModules", "rom"):
             if phases.get(phase) is not True:
                 errors.append(f"{label}: intact-object proof phase {phase} is not green")
@@ -862,7 +1119,10 @@ def intact_tu_policies(enrolled=None, manifest=None):
         ranges = linkcheck.get("tuRanges") or []
         expected_ranges = []
         seen_sections = set()
-        for row in entry.get("sections", []):
+        named_routes, routing_errors = DSR.routes(entry)
+        errors.extend(f"{label}: {error}" for error in routing_errors)
+        route_names = {row["name"] for row in named_routes}
+        for row in section_rows:
             try:
                 name = row["name"]
                 start, end = int(row["start"], 16), int(row["end"], 16)
@@ -871,8 +1131,11 @@ def intact_tu_policies(enrolled=None, manifest=None):
                 continue
             # Duplicated from tubuild._TU_SECTION_NAMES on purpose: tubuild imports
             # this module, so the dependency cannot run the other way. Widen both.
-            if name not in (".text", ".rodata", ".init", ".ctor", ".data", ".bss",
-                            ".exception", ".exceptix") \
+            if not isinstance(name, str):
+                errors.append(f"{label}: intact-object manifest has an invalid section name")
+                continue
+            if (name not in (".text", ".rodata", ".init", ".ctor", ".data", ".bss",
+                             ".exception", ".exceptix") and name not in route_names) \
                     or start >= end:
                 errors.append(f"{label}: intact-object manifest has unsupported/invalid "
                               f"section claim {name!r}")
@@ -998,6 +1261,25 @@ def retarget_text_section(obj, section=".init"):
     return False
 
 
+def _empty_table(rel, obj):
+    """Refuse a resource-table object that is too small to hold its bytes.
+
+    The tracked source is a placeholder. A compile that linked that placeholder
+    produces an object of a few hundred bytes and an undefined symbol at the
+    stock link. The real objects start at about 1.6KB.
+    """
+    import cartridge_resources as CART
+    if str(rel).replace("\\", "/") not in CART.BY_REL:
+        return None
+    try:
+        size = pathlib.Path(obj).stat().st_size
+    except OSError:
+        return f"{rel}: missing object"
+    if size < 1000:
+        return f"{rel}: object is {size} bytes"
+    return None
+
+
 def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_root=None,
                 data_sink=None, prebuilt=None, compiler_only=None, intact_tus=None):
     """Compile one enrolled source file to the object path dsd's objects.txt names.
@@ -1013,6 +1295,12 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
     only value the production build ever uses.
     """
     src = REPO / rel
+    norm = str(rel).replace("\\", "/")
+    import cartridge_resources as CART
+    # The tracked file is a placeholder. Fill every table before this compile
+    # reads it; the process restores the placeholders at exit.
+    if norm in CART.BY_REL:
+        CART.install()
     obj = (pathlib.Path(build_root) if build_root else BUILD) / pathlib.Path(rel).with_suffix(".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
     if prebuilt is not None:
@@ -1023,15 +1311,15 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
         return rel, None, "tu-derived"
     version = (vers or {}).get(pathlib.Path(rel).stem, VERSION)
     flags = CFLAGS
-    # A leading //cpp marker means C++, matched to how match.py/fdiff compile it.
+    # .cpp is C++. A .c file is C++ only when its first line is //cpp.
     try:
-        if src.read_text(encoding="utf-8").startswith("//cpp"):
+        if source_is_cpp(src, src.read_text(encoding="utf-8")):
             flags = flags.replace("-lang c99", "-lang c++")
     except OSError:
         pass
 
     exe = MW / version / "mwccarm.exe"
-    key = (cache.source_key(rel, version, flags, exe)
+    key = (cache.source_key(rel, version, flags, exe, source_path=src)
            if cache and cache.enabled else None)
     if key is not None:
         deps = cache.manifest(key)
@@ -1042,6 +1330,9 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
             err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
             if err:
                 return rel, f"isolate: {err}", "error"
+            err = _empty_table(rel, obj)
+            if err:
+                return rel, err, "error"
             return rel, None, "hit"
 
     # -MD makes mwccarm write out the headers it actually read, which is what lets the
@@ -1074,21 +1365,61 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
             return rel, f"retarget: {err}", "error"
         if key is None:
             err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
-            return (rel, f"isolate: {err}", "error") if err else (rel, None, "miss")
+            if err:
+                return rel, f"isolate: {err}", "error"
+            err = _empty_table(rel, obj)
+            return (rel, err, "error") if err else (rel, None, "miss")
         deps = cache.deps_from(scratch)
         if deps is None:
             err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
-            return (rel, f"isolate: {err}", "error") if err else (rel, None, "uncacheable")
+            if err:
+                return rel, f"isolate: {err}", "error"
+            err = _empty_table(rel, obj)
+            return (rel, err, "error") if err else (rel, None, "uncacheable")
         # Cache the RAW object, then isolate the working copy. Storing the reduced
         # form instead would bake this transformation into every entry, so any later
         # fix to it would be masked by isolate()'s own idempotence -- which is exactly
         # how the STB_LOPROC bug survived a rebuild and forced SCHEMA 2.
+        err = _empty_table(rel, obj)
+        if err:
+            return rel, err, "error"
         cache.put(key, deps, obj)
         err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
         return (rel, f"isolate: {err}", "error") if err else (rel, None, "miss")
     finally:
         if scratch:
             shutil.rmtree(scratch, ignore_errors=True)
+
+
+# The compile phase runs in worker processes, not threads. A warm build is nearly all
+# cache hits, and a hit is not a compile: it is _retarget and _isolate rewriting the
+# ELF in pure Python, ~90 ms a file across ~2,600 files. Threads serialise all of that
+# on the GIL -- the validator measured one busy core out of a three-CPU quota while
+# -j6 threads took turns -- so -j bought nothing on exactly the build it runs most.
+#
+# Each worker gets the read-only inputs once, through the initializer, rather than
+# with every file. The ObjectCache is rebuilt per worker instead of shipped: it holds
+# a lock, and its writes were already safe across processes (temp file + os.replace).
+# Data-check rows come back with each result instead of landing in a shared list, and
+# the parent appends them in source order, so romdata output no longer depends on
+# which thread happened to finish first.
+_WORKER = None
+
+
+def _worker_init(cache_args, inputs):
+    global _WORKER
+    _WORKER = (RBK.ObjectCache(*cache_args) if cache_args else None, inputs)
+
+
+def _worker_compile(job):
+    rel, prebuilt = job
+    cache, kw = _WORKER
+    sink = [] if kw["data_check"] else None
+    rel, err, outcome = compile_one(rel, kw["vers"], cache, kw["init_srcs"], kw["syms"],
+                                    data_sink=sink, prebuilt=prebuilt,
+                                    compiler_only=kw["compiler_only"],
+                                    intact_tus=kw["intact_tus"])
+    return rel, err, outcome, sink
 
 
 def main():
@@ -1107,6 +1438,9 @@ def main():
     ap.add_argument("--no-check", action="store_true",
                     help="skip module/source fidelity analysis; report status is unchecked")
     ap.add_argument("--data-json", help="dump every ROM-data verdict record as JSON")
+    ap.add_argument("--data-provenance-requests", metavar="JSON",
+                    help="verify requested source data providers and final bytes/layout; "
+                         "JSON rows contain module, symbol, source, size (stock profile only)")
     ap.add_argument("--no-data-check", action="store_true",
                     help="skip comparing emitted vtable/RTTI data against the ROM "
                          "(see tools/romdata_check.py); never affects the link")
@@ -1126,6 +1460,8 @@ def main():
         ap.error("--partitioned-tu currently supports only the stock profile")
     if args.partitioned_tu and args.no_check:
         ap.error("--partitioned-tu cannot be combined with --no-check")
+    if args.data_provenance_requests and (args.profile != "stock" or args.no_check):
+        ap.error("--data-provenance-requests requires the checked stock profile")
 
     report_path = pathlib.Path(args.report_json or
                                BUILD / ("rombuild-report.json" if args.profile == "stock"
@@ -1141,6 +1477,10 @@ def main():
                                encoding="utf-8", newline="\n")
 
     try:
+        try:
+            report["dsdTool"] = DSP.check(DSD)
+        except DSP.DsdPinError as exc:
+            raise BuildError("preflight", 1, str(exc)) from exc
         for tool in (DSD, MW / VERSION / "mwccarm.exe", MW / LD_VERSION / "mwldarm.exe"):
             if not tool.is_file():
                 raise BuildError("preflight", 1,
@@ -1148,6 +1488,18 @@ def main():
         if not (REPO / "extracted" / "dsd" / "config.yaml").is_file():
             raise BuildError("preflight", 1,
                              "no extracted ROM - run tools/unpack.py on your own dump first")
+
+        data_provenance_plan = None
+        if args.data_provenance_requests:
+            import data_provenance_build as DPB
+            try:
+                data_provenance_plan = DPB.prepare(
+                    REPO, BUILD, args.data_provenance_requests,
+                    [DSD, MW / LD_VERSION / "mwldarm.exe", *MW.rglob("mwccarm.exe")])
+            except (ValueError, OSError) as exc:
+                raise BuildError("data provenance preparation", 1, str(exc)) from exc
+            report["dataProvenance"] = {
+                "status": "not-run", "requests": data_provenance_plan["requests"]}
 
         # Layout gate, before the compile rather than after: a delinks.txt naming a path
         # with no file there does NOT fail this build. dsd fills that range with retail
@@ -1165,6 +1517,12 @@ def main():
                                  "Re-run tools/enroll.py if files moved; add a documented "
                                  "waiver to config/layout-known-issues.txt only if the "
                                  "violation is genuinely pre-existing.")
+
+        import cartridge_resources as CART
+        try:
+            CART.install()
+        except OSError as exc:
+            raise BuildError("cartridge resources", 1, str(exc)) from exc
 
         profile = RP.prepare_profile(args.profile)
         config_root = profile["configRoot"]
@@ -1187,6 +1545,11 @@ def main():
         report["profileConfig"] = str(config_root.relative_to(REPO))
         report["modReplacements"] = profile["modReplacements"]
         report["modGapFallbacks"] = profile["modGapFallbacks"]
+        if data_provenance_plan:
+            try:
+                DPB.bind_generated_config(data_provenance_plan, config_root)
+            except (ValueError, OSError) as exc:
+                raise BuildError("data provenance configuration", 1, str(exc)) from exc
 
         # Gap objects first: delinks.txt drives which ranges dsd carves out for us.
         print(f"profile: {args.profile} ({len(profile['modReplacements'])} mod source replacement(s), "
@@ -1199,6 +1562,10 @@ def main():
         print("[2/6] dsd lcf")
         run([str(DSD), "lcf", "-c", str(config_yaml)], "dsd lcf")
         report["phases"].append("dsd lcf")
+        try:
+            report["linkerAlignment"] = LA.verify_lcf(BUILD / "arm9.lcf")
+        except ValueError as error:
+            raise BuildError("linker alignment policy", 1, str(error)) from error
 
         # A partitioned TU's delinks name its src_tu/ merged file; widen the allowed
         # source roots so it enrolls like any other complete entry.
@@ -1257,15 +1624,18 @@ def main():
         failures = []
         outcomes = {}
         if srcs:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-                for rel, err, outcome in ex.map(
-                        lambda s: compile_one(s, vers, cache, init_srcs, syms,
-                                              data_sink=data_sink,
-                                              compiler_only=compiler_only,
-                                              intact_tus=intact_tus,
-                                              prebuilt=tu_overrides.get(
-                                                  s.replace("\\", "/"))), srcs):
+            inputs = {"vers": vers, "init_srcs": init_srcs, "syms": syms,
+                      "compiler_only": compiler_only, "intact_tus": intact_tus,
+                      "data_check": data_sink is not None}
+            jobs = [(s, tu_overrides.get(s.replace("\\", "/"))) for s in srcs]
+            with concurrent.futures.ProcessPoolExecutor(
+                    max_workers=min(args.jobs, len(jobs)), initializer=_worker_init,
+                    initargs=((cache.root, cache.repo, cache.enabled), inputs)) as ex:
+                for rel, err, outcome, rows in ex.map(_worker_compile, jobs,
+                                                      chunksize=8):
                     outcomes[outcome] = outcomes.get(outcome, 0) + 1
+                    if rows:
+                        data_sink.extend(rows)
                     if err:
                         failures.append((rel, err))
         if failures:
@@ -1282,15 +1652,48 @@ def main():
                 cache.prune(args.cache_max_mb * 1024 * 1024)
         report["phases"].append("mwccarm")
 
-        defined_interior = LI.patch(BUILD / "arm9.lcf", BUILD / "objects.txt", config_root)
+        try:
+            boundaries = IB.link_plan(list(intact_tus.values()), BUILD / "objects.txt",
+                                      BUILD / "arm9.lcf", config_root)
+            report["initializedBoundaries"] = boundaries
+            defined_interior = LI.patch(BUILD / "arm9.lcf", BUILD / "objects.txt", config_root,
+                                        initialized_prefixes=boundaries["prefixes"])
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            raise BuildError("initialized boundary proof", 1, str(exc)) from exc
         if defined_interior:
             print(f"      lcf: defined {len(defined_interior)} interior row(s) at their ROM "
                   f"address ({', '.join(n for n, _a in defined_interior)})")
+        data_provenance_snapshot = None
+        if data_provenance_plan:
+            try:
+                data_provenance_snapshot = DPB.before_link(data_provenance_plan)
+            except (ValueError, OSError) as exc:
+                raise BuildError("data provenance inputs", 1, str(exc)) from exc
+        try:
+            import halfword_text as HT
+            report["halfwordText"] = HT.apply(
+                BUILD / "arm9.lcf", BUILD / "objects.txt", config_root)
+        except (OSError, ValueError) as exc:
+            raise BuildError("halfword text placement", 1, str(exc)) from exc
+        if report["halfwordText"]["patchedObjects"]:
+            print(f"      halfword: {report['halfwordText']['patchedObjects']} "
+                  f"contribution(s) extended to a word boundary")
         print("[4/6] mwldarm")
         run([*launcher(), str(MW / LD_VERSION / "mwldarm.exe"), *LDFLAGS.split(),
              f"@{BUILD / 'objects.txt'}", str(BUILD / "arm9.lcf"),
              "-o", str(BUILD / "final_link.o")], "mwldarm")
         report["phases"].append("mwldarm")
+        if data_provenance_plan:
+            try:
+                proof = DPB.after_link(data_provenance_plan, data_provenance_snapshot)
+            except (ValueError, OSError) as exc:
+                raise BuildError("data provenance verification", 1, str(exc)) from exc
+            report["dataProvenance"] = proof
+            if not proof["ok"]:
+                raise BuildError("data provenance verification", 1,
+                                 json.dumps({"errors": proof.get("errors", []),
+                                             "objects": proof["objects"]}, indent=2))
+            print(f"      data provenance: {len(proof['objects'])} requested range(s) verified")
 
         if tu_prepared:
             verification = TP.verify_link(config_yaml, BUILD / "final_link.o", tu_prepared)
@@ -1414,6 +1817,9 @@ def main():
         report["failure"] = {"phase": phase, "returncode": code, "output": output[:4000]}
         save_report()
         return 1
+    finally:
+        import cartridge_resources as CART
+        CART.restore()
 
 
 if __name__ == "__main__":

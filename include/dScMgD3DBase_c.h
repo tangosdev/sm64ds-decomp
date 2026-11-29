@@ -18,7 +18,7 @@
  * dScMgJump_c_classInit IS dScMgJump_c's FACTORY, and its own body says
  * so: it writes THIS class's vtable, and then writes _ZTV11dScMgJump_c --
  * dScMgJump_c's own vtable, confirmed by RTTI -- and only AFTER that derived
- * vptr store does it construct the Model at 0x501c and the two tables.
+ * vptr store does it construct the dExtSimpleModel_c at 0x501c and the two tables.
  * Everything a factory builds after the derived vptr store belongs to the
  * derived class. 0x5834 is dScMgJump_c's size.
  *
@@ -26,16 +26,16 @@
  *
  * From below, two witnesses. Each of the four children's own D1 destroys
  * its own members, then stores THIS class's vtable, then destroys
- * mSysTracker at 0x47e4, then chains to _ZN11dScMgBase_cD2Ev -- nothing of
- * this class's is destroyed after mSysTracker, and
- * 0x47e4 + sizeof(Particle::SysTracker) (0x81c) = 0x5000 exactly. Then this
+ * mParticle at 0x47e4, then chains to _ZN11dScMgBase_cD2Ev -- nothing of
+ * this class's is destroyed after mParticle, and
+ * 0x47e4 + sizeof(dPa_c) (0x81c) = 0x5000 exactly. Then this
  * class's OWN BeforeInitResources writes a 4-byte 0 at 0x5000, which is the
- * only member it has past mSysTracker and the reason this file does not
+ * only member it has past mParticle and the reason this file does not
  * stop at 0x5000 (the first draft of it did; the write is what caught it).
  *
- * From above, the bound is dScMgJump_c's: a Jump helper (func_ov006_020ee2c4,
+ * From above, the bound is dScMgJump_c's: a Jump helper (State_Final,
  * once a one-function source directly under src/ that no longer exists --
- * it is now a member of src/actors/dScMgJump_c.cpp, whose manifest entry
+ * it is now a member of src/minigames/d_s_mg_jump_methods.cpp, whose manifest entry
  * config/tu_manifest.d/ov006/dScMgJump_c.json keeps the old full path in its
  * functions[].legacy_source row) writes 0x5004 and 0x5014, and no method of
  * THIS class touches either. Its three siblings begin at 0x500c instead, so
@@ -57,7 +57,7 @@
  * a real descendant rather than assumed, because this tree has been bitten
  * both ways (an out-of-line base destructor emitting a call to a D2 that
  * exists nowhere, and an inline one the ROM actually calls as a real `bl`).
- * All four children's own D1s contain this class's vptr store, mSysTracker
+ * All four children's own D1s contain this class's vptr store, mParticle
  * destruction and the chain to dScMgBase_c's D2 written out INLINE, with no
  * call to any dScMgD3DBase_c-specific destructor. Own copy of
  * operator delete for the same reason: mwcc only inlines a D0 route through
@@ -74,15 +74,27 @@
 #define DSCMGD3DBASE_C_H
 #include "dScMgBase_c.h"
 #include "dScStage_c.h"
+#include "MgCamera.h"
 
 struct dScMgD3DBase_c : dScMgBase_c {
     /* Declared first -- see include/dScene_c.h's KEY FUNCTION note. Overrides
        slots 16 (D1) and 17 (D0). DEFINED INLINE, see the file banner. */
     virtual ~dScMgD3DBase_c() {}
 
+    /* Inline, and that is what the four factories show: each runs
+       dScMgBase_c's C2, stores this class's vtable, zeroes mDrawSubScreen,
+       steps over mCameras and constructs mParticle, with no call to any
+       dScMgD3DBase_c constructor (none exists in the cartridge). The zero is
+       a mem-initializer: written in the body it lands after mParticle's
+       construction instead of before the camera loop (measured on
+       dScMgJump_c_classInit). */
+    dScMgD3DBase_c() : mDrawSubScreen(0) {}
+
     /* Own copy, same reason dScMgBase_c has one -- unlocks D0 for the four
        descendants. */
-    void operator delete(void *ptr) { _ZN6Memory10DeallocateEPvP4Heap(ptr, data_020a0eac); }
+    void operator delete(void *ptr) {
+        Memory::Deallocate(ptr, GAME_HEAP_PTR);
+    }
 
     /* --- overrides. 1, 2, 5, 7, 10 re-override slots dScMgBase_c already
            gave a body; 11 (AfterRender) is the first override below dScene_c's
@@ -93,15 +105,15 @@ struct dScMgD3DBase_c : dScMgBase_c {
     virtual int  BeforeBehavior();                     /* slot  7 */
     virtual int  BeforeRender();                       /* slot 10 */
     virtual void AfterRender(u32 vfSuccess);           /* slot 11 */
-    virtual int  OnKicked();                           /* slot 24 */
-    virtual int  OnPushed();                           /* slot 25 */
-    virtual int  OnHitByCannonBlastedChar();           /* slot 26 */
-    virtual void OnHitByMegaChar();                    /* slot 27 */
-    virtual int  OnHitFromUnderneath();                /* slot 28 */
-    virtual int  OnAimedAtWithEgg();                   /* slot 29 */
-    virtual void OnAimedAtWithEggReturnVec();          /* slot 30 */
-    virtual int  Virtual7C();                          /* slot 31 */
-    virtual void Virtual84();                          /* slot 33 */
+    virtual int  OnGraphCallback2();                           /* slot 24 */
+    virtual int  OnGraphCallback3();                           /* slot 25 */
+    virtual int  GetDisplayMode();           /* slot 26 */
+    virtual void OpenMenu();                    /* slot 27 */
+    virtual void CloseMenu();                   /* slot 28 */
+    virtual void SaveScreenForMenu();           /* slot 29 */
+    virtual void RestoreScreenFromMenu();          /* slot 30 */
+    virtual void InitSubScreenBg();                /* slot 31 */
+    virtual void InitEngines();                          /* slot 33 */
 
     /* THAT LIST IS EMPTY NOW.  This class overrides nine of dScMgBase_c's own
        18 new slots (18-35) -- 24 through 31, and 33 -- per
@@ -130,42 +142,20 @@ struct dScMgD3DBase_c : dScMgBase_c {
        dScMgTrampoline2_c point here too, where at 24 and 25 they had bodies of
        their own. */
 
-    s32  unk_4660;                    /* 0x4660 */
-    u16  unk_4664;                    /* 0x4664 -- both factories zero it right
-                                          after the base constructor */
-    u8   pad_4666[0x6];               /* 0x4666 */
-    /* 0x466c..0x47e4 is TWO ELEMENTS OF 0xbc, not flat state, and all four
-       factories say so: each runs `e = p + 0x466c; do { e += 0xbc; } while
-       (e != p + 0x47e4);`, and 0x47e4 - 0x466c = 0x178 = 2 * 0xbc. The
-       fourteen fields below prove the stride independently -- 0x470c..0x4724
-       and 0x47c8..0x47e0 are the SAME seven offsets within each element
-       (+0xa0..+0xb8), and all four children reference all fourteen. Kept as
-       flat names for now because the eight files that read them spell them
-       this way; typing it as a real array is its own change. */
-    /* AND EACH ELEMENT IS A MINIGAME CAMERA. Camera_UpdateMatrices (src/actors/unit020bfec0.cpp)
-       carries the 0xbc layout: matrices in the head, `eye` at +0xa0, `target`
-       at +0xac and `angle` at +0xb8. dScMgJump_c::InitResources settles which
-       element is which by calling Camera_UpdateMatrices(this + 0x466c) and
-       Camera_UpdateMatrices(this + 0x4728) -- the two element bases -- so the
-       fourteen fields below are those three members of each. */
-    u8   pad_466c[0xa0];              /* 0x466c -- camera 0, matrices */
-    s32  mCamera0EyeX;                /* 0x470c */
-    s32  mCamera0EyeY;                /* 0x4710 */
-    s32  mCamera0EyeZ;                /* 0x4714 */
-    s32  mCamera0TargetX;             /* 0x4718 */
-    s32  mCamera0TargetY;             /* 0x471c */
-    s32  mCamera0TargetZ;             /* 0x4720 */
-    u16  mCamera0Angle;               /* 0x4724 */
-    u8   pad_4726[0xa2];              /* 0x4726 -- camera 1, matrices */
-    s32  mCamera1EyeX;                /* 0x47c8 */
-    s32  mCamera1EyeY;                /* 0x47cc */
-    s32  mCamera1EyeZ;                /* 0x47d0 */
-    s32  mCamera1TargetX;             /* 0x47d4 */
-    s32  mCamera1TargetY;             /* 0x47d8 */
-    s32  mCamera1TargetZ;             /* 0x47dc */
-    u16  mCamera1Angle;               /* 0x47e0 */
-    u8   pad_47e2[0x2];               /* 0x47e2 */
-    Particle::SysTracker mSysTracker; /* 0x47e4 -- AfterInitResources initialises
+    s32 mSavedSubObjBank; /* 0x4660 -- sub-OBJ VRAM bank saved at init, restored after */
+    u16 mDrawSubScreen;   /* 0x4664 -- flips every frame: 1 draws the 3D for the sub
+                             screen (D3D_CaptureToSub), 0 for the main; both
+                             factories zero it after the base constructor */
+    u8 pad_4666[0x6];     /* 0x4666 */
+    /* 0x466c..0x47e4 is TWO MgCameras, and all four factories say so: each
+       runs `e = p + 0x466c; do { e += 0xbc; } while (e != p + 0x47e4);`,
+       and 0x47e4 - 0x466c = 0x178 = 2 * 0xbc. That empty loop is what an
+       array of a class with an empty inline constructor and no destructor
+       compiles to, and MgCamera is one.
+       dScMgJump_c::InitResources settles which element is which by passing
+       each to Camera_UpdateMatrices. */
+    MgCamera mCameras[2];             /* 0x466c -- [0] main screen, [1] sub screen */
+    dPa_c mParticle;                  /* 0x47e4 -- AfterInitResources initialises
                                           it, BeforeBehavior updates it, and all
                                           four children destroy it inline */
     s32  unk_5000;                    /* 0x5000 -- real matched access, this
@@ -176,9 +166,6 @@ struct dScMgD3DBase_c : dScMgBase_c {
 /* 0x47e4 + 0x81c = 0x5000, plus unk_5000 = 0x5004. See the file banner for
    both bounds. If this is short, all four children's fields land on the
    wrong bytes and build_pin says so at once. */
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dScMgD3DBase_c_size_must_be_0x5004[sizeof(dScMgD3DBase_c) == 0x5004 ? 1 : -1];
-#endif
 
 #endif

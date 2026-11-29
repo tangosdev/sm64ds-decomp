@@ -77,14 +77,14 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121d50EPv",
+      "symbol": "_ZN8daKpFr_c19func_ov070_02121d50EP10dBgCh_Actr",
       "address": "0x02121d50",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov070_02121d50.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121e14Ev",
+      "symbol": "_ZN8daKpFr_c12UpdateShadowEv",
       "address": "0x02121e14",
       "size": "0x0000009c",
       "legacy_source": "src/func_ov070_02121e14.cpp",
@@ -119,21 +119,21 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121fd0Ev",
+      "symbol": "_ZN8daKpFr_c17CallStateBehaviorEv",
       "address": "0x02121fd0",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov070_02121fd0.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_0212200cEv",
+      "symbol": "_ZN8daKpFr_c13CallStateInitEv",
       "address": "0x0212200c",
       "size": "0x00000038",
       "legacy_source": "src/func_ov070_0212200c.cpp",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02122044Ei",
+      "symbol": "_ZN8daKpFr_c8SetStateEi",
       "address": "0x02122044",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov070_02122044.c",
@@ -175,7 +175,7 @@
       "ordinal": 19
     },
     {
-      "symbol": "daKpFr_c_classInit",
+      "symbol": "_Z18daKpFr_c_classInitv",
       "address": "0x021221fc",
       "size": "0x00000048",
       "legacy_source": "src/daKpFr_c_Spawn.c",
@@ -264,11 +264,6 @@
       "reason": "The key-function TU emits the full daKpFr_c vtable storage; romdata_check applies the 8-byte ABI address-point bias and proves all 31 retail slots before text-only isolation discards it."
     },
     {
-      "symbol": "_ZN9Matrix4x3D1Ev",
-      "disposition": "deadstrip",
-      "reason": "mwccarm emits Matrix4x3's vague-linkage D1 while lowering the synthesized ctor from `return new daKpFr_c()` over the Matrix4x3 member at 0x2ec; no configured ROM symbol of that name exists in any module and no surviving reference reaches it"
-    },
-    {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
@@ -300,12 +295,10 @@
     },
     "compilerOnlyOutput": {
       "requested": [
-        "_ZN9Matrix4x3D1Ev",
         "_ZN7Vector3D1Ev"
       ],
       "deadstripped": [
-        "_ZN7Vector3D1Ev",
-        "_ZN9Matrix4x3D1Ev"
+        "_ZN7Vector3D1Ev"
       ],
       "droppedSections": [
         5,
@@ -324,7 +317,7 @@
         18,
         20,
         21,
-        58
+        35
       ],
       "data": [
         "_ZTI7fBase_c",
@@ -442,28 +435,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,

@@ -21,7 +21,6 @@
  * dispatches slot 9 at [vt+0x24] and slot 8 at [vt+0x20] on a fader it has only
  * as a base pointer, which a non-virtual member makes impossible to express.
  */
-#ifdef __cplusplus
 struct dFdBrightness_c : dFader_c {
     /* Inline, and this is where the interpolator's initial state is set. The
        ROM's evidence is the order inside _ZN9dFdWipe_cC1Ev (0x02017480), the
@@ -37,7 +36,7 @@ struct dFdBrightness_c : dFader_c {
        (0x0202fc40) runs the same vptr/store/vptr/store chain but writes
        `currInterp = 0`, so its constructor passes 0 where the fader leaves
        the default. */
-    dFdBrightness_c(Fix12i initial = 0x1000);
+    dFdBrightness_c(fx32 initial = 0x1000);
 
     /* Declared first among the virtuals -- key function. The D0/D1/D2 sources
        now define the real destructor and isolate the requested variant from
@@ -45,8 +44,8 @@ struct dFdBrightness_c : dFader_c {
     virtual ~dFdBrightness_c();
 
     virtual void AdvanceFade();                 /* slot 2 */
-    virtual int  SetBackwardTime(u32 frames);   /* slot 3 */
-    virtual int  SetForwardTime(u32 frames);    /* slot 4 */
+    virtual int SetBackwardTime(u32 frames, u32); /* slot 3 */
+    virtual int SetForwardTime(u32 frames, u32);  /* slot 4 */
     virtual int  IsAtStart();                   /* slot 5 */
     virtual int  IsAtEnd();                     /* slot 6 */
     virtual int  IsBetweenStartAndEnd();        /* slot 7 */
@@ -59,18 +58,11 @@ struct dFdBrightness_c : dFader_c {
    inline body and reports the whole header UNPARSED. `inline` keeps the
    emission identical: the body still goes wherever it is used, and the ROM
    has no out-of-line constructor for this class. */
-inline dFdBrightness_c::dFdBrightness_c(Fix12i initial) { currInterp = initial; speed = 0; }
+inline dFdBrightness_c::dFdBrightness_c(fx32 initial) {
+    currInterp = initial;
+    speed = 0;
+}
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dFdBrightness_c_size_must_be_0xc[sizeof(dFdBrightness_c) == 0xc ? 1 : -1];
-#endif
-#else
-struct dFdBrightness_c {
-    void*  vtable;      /* 0x00 */
-    Fix12i currInterp;  /* 0x04 (from dFader_c) */
-    Fix12i speed;       /* 0x08 (from dFader_c) */
-};
-#endif
 
 #endif /* DFDBRIGHTNESS_C_H */

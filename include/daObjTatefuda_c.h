@@ -12,7 +12,7 @@
  * THE BASE IS dBgActor_c, and the destructor says so outright. _ZN15daObjTatefuda_cD1Ev
  * (ov002 0x020badd0) stores exactly two vtables -- _ZTV15daObjTatefuda_c, then
  * _ZTV10dBgActor_c -- with this class's own three members destroyed between them
- * and dBgActor_c's Model and dBgW_KcMbg destroyed after. Two stores is a
+ * and dBgActor_c's dExtSimpleModel_c and dBgW_KcMbg destroyed after. Two stores is a
  * DIRECT child; an intermediate layer would have put a third one in between.
  * daObjTatefuda_c_classInit agrees from the other side: it calls _ZN10dBgActor_cC2Ev and then
  * overwrites the vptr with _ZTV15daObjTatefuda_c -- the row that used to be
@@ -20,7 +20,7 @@
  * one is gone (the class rename).
  *
  * SIZE IS 0x5a4, the literal daObjTatefuda_c_classInit passes to fBase_c::operator new
- * (1444). The last named field, the Player * at 0x59c, closes at 0x5a0, so four
+ * (1444). The last named field, the daPly_c * at 0x59c, closes at 0x5a0, so four
  * bytes of tail stay padding.
  *
  * THE THREE MEMBERS ARE PLACED BY THE FACTORY, not by field-span guesswork:
@@ -51,20 +51,18 @@
  *   daObjTatefuda_c -- daObjTatefuda_c_classInit (was SignPost_Spawn), g_profile_TATEFUDA (was SignPost_SpawnInfo)
  */
 #include "types.h"
-#include "Model.h"
+#include "dExtSimpleModel_c.h"
 #include "dBgW_KcMbg.h"
 #include "dBgCh_Actr.h"
 
-/* Player is only ever pointed at from here, so a declaration is enough --
+/* daPly_c is only ever pointed at from here, so a declaration is enough --
  * no definition is pulled in. The typedef keeps the member spelled the
  * same in C and in C++; the guard is common.h's idiom for the same job. */
 #ifndef PLAYER_FWD_DECLARED
 #define PLAYER_FWD_DECLARED
-struct Player;
-typedef struct Player Player;
+struct daPly_c;
+typedef struct daPly_c daPly_c;
 #endif
-
-#ifdef __cplusplus
 
 #include "dBgActor_c.h"
 #include "dCcAc_c.h"
@@ -88,9 +86,7 @@ struct daObjTatefuda_c : dBgActor_c {
        argument, right after mShadowModel -- the drop shadow's own matrix. A
        Matrix4x3 is 0x30 bytes and closes exactly on 0x3b0. Was pad_380. */
     Matrix4x3 mShadowMat;            /* 0x380 */
-    s32 mHomePosX;                   /* 0x3b0 */
-    s32 mHomePosY;                   /* 0x3b4 */
-    s32 mHomePosZ;                   /* 0x3b8 */
+    Vector3 mHomePos;                /* 0x3b0 */
     s16 mHomeAngleX;                 /* 0x3bc */
     s16 mHomeAngleY;                 /* 0x3be */
     s16 mHomeAngleZ;                 /* 0x3c0 */
@@ -110,24 +106,24 @@ struct daObjTatefuda_c : dBgActor_c {
     u8  mHidden;                     /* 0x590 */
     u8  mRespawnDelay;               /* 0x591 */
     u8  pad_592[0x2];
-    /* Last value of the flag word data_0209f284 the talk routine saw; it
+    /* Last value of the flag word gShowTouchScreenArrows the talk routine saw; it
        plays sound 0x24 when the flag differs from this and is non-zero. */
     u8  mFlagSeen;               /* 0x594 */
     u8  pad_595[0x3];
     /* The player this sign is talking to: set by TryStartTalk from the
-       actor that hit the collider, and handed to Player::GetTalkState,
-       Player::ShowMessage2 and friends as their `this`. */
-    Player *mTalkingPlayer;          /* 0x598 */
-    /* Player * -- the ROM loads this WORD and passes it to _ZN6Player9DropActorEv as that
-       function's `this`, which is an object address, so the word is a Player *. It says
+       actor that hit the collider, and handed to daPly_c::GetTalkState,
+       daPly_c::ShowMessage2 and friends as their `this`. */
+    daPly_c *mTalkingPlayer; /* 0x598 */
+    /* daPly_c * -- the ROM loads this WORD and passes it to _ZN7daPly_c9DropActorEv as that
+       function's `this`, which is an object address, so the word is a daPly_c *. It says
        nothing about the rest of the marker's span, which stays explicit padding. Was a u8
        marker. Set when the grab succeeds (CARRIED) and moved to mLastHolder, then
        cleared, when the sign is thrown or dropped. */
-    Player *mHoldingPlayer;          /* 0x59c */
+    daPly_c *mHoldingPlayer; /* 0x59c */
     /* The player that held it last: the enter routines of THROWN and DROPPED copy
        mHoldingPlayer here before clearing it. The THROWN update skips this
        player when it looks for someone to hurt. */
-    Player *mLastHolder;             /* 0x5a0 */
+    daPly_c *mLastHolder; /* 0x5a0 */
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own.
@@ -147,7 +143,7 @@ struct daObjTatefuda_c : dBgActor_c {
        assert below is unaffected.
 
        It is also this class's KEY FUNCTION, the destructor above being inline,
-       so src/actors/daObjTatefuda_c.cpp emits _ZTV15daObjTatefuda_c, _ZTI15daObjTatefuda_c and the
+       so src/game/actors/d_a_obj_tatefuda.cpp emits _ZTV15daObjTatefuda_c, _ZTI15daObjTatefuda_c and the
        destructor variants alongside the one function it is bound to.
        objisolate.py reduces the object back to that one 0x74 .text before
        eligible.py and rombuild.py judge it -- checked, not assumed. */
@@ -163,17 +159,17 @@ struct daObjTatefuda_c : dBgActor_c {
     int Render();
 
     void OnGroundPounded(dActor_c &other);   /* slot 21 */
-    int  OnAttacked1(dActor_c &other);       /* slot 22 */
-    void OnHitByMegaChar(Player &player);    /* slot 27 */
+    void OnAttacked1(dActor_c &other);       /* slot 22 */
+    void OnHitByMegaChar(daPly_c &player);   /* slot 27 */
 
     /* The five-state machine on mState: SetState enters a state (mState =
        state, then runs the row's enter routine) and UpdateState runs the
        current state's update routine through data_ov002_0210e084. The rest
        are the five enter/update pairs plus the two helpers IDLE's update
        calls, the respawn reset and the shadow-matrix rebuild.
-       AttachToHolder and RebuildModelMatrix are declared in the .cpp and
-       stay free: their Matrix4x3 block copies scalarize under C++, so they
-       parse as C there. */
+       RebuildModelMatrix rebuilds the model matrix from the sign's own
+       position and angles; AttachToHolder puts the sign on its holder. Both
+       use an array-backed matrix view for their block copies. */
     void SetState(int state);
     void UpdateState();
     void InitIdle();  void Idle();
@@ -185,6 +181,8 @@ struct daObjTatefuda_c : dBgActor_c {
     void CheckGrabOrBreak();
     void Reset();
     void UpdateShadowMatrix();
+    void RebuildModelMatrix();
+    void AttachToHolder();
 
     /* mState values, as the rows of data_ov002_0210e084 read. Each row is
        {enter, update}. */
@@ -197,74 +195,6 @@ struct daObjTatefuda_c : dBgActor_c {
     };
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjTatefuda_c_size_must_be_0x5a4[sizeof(daObjTatefuda_c) == 0x5a4 ? 1 : -1];
-#endif
-
-#else
-
-/* The same object for a C translation unit, which has no base sub-object to
-   inherit dBgActor_c's fields from and so spells the layout flat. Same
-   arrangement as include/dBgActor_c.h. */
-struct daObjTatefuda_c {
-    u8  pad_000[0x5c];
-    s32 mPosX;                       /* 0x05c */
-    s32 mPosY;                       /* 0x060 */
-    s32 mPosZ;                       /* 0x064 */
-    u8  pad_068[0x24];
-    s16 mAngleX;                     /* 0x08c */
-    s16 mAngleY;                     /* 0x08e */
-    s16 mAngleZ;                     /* 0x090 */
-    u8  pad_092[0xa];
-    s32 mVertAccel;                  /* 0x09c */
-    s32 mTerminalVelocity;           /* 0x0a0 */
-    u8  pad_0a4[0xc];
-    s32 mFlags;                      /* 0x0b0 */
-    u8  pad_0b4[0x20];
-    /* Model member. The cartridge's own ~daObjTatefuda_c calls _ZN5ModelD1Ev at +0x0d4
-       (D0/D1), a relocation the ROM build checks; recovered by tools/dtor_members.py.
-       D1 and not D2, so it is this type and not an inlined base. */
-    Model mModel;                    /* 0x0d4 */
-    /* dBgW_KcMbg member. The cartridge's own ~daObjTatefuda_c calls _ZN10dBgW_KcMbgD1Ev at
-       +0x124 (D0/D1), a relocation the ROM build checks; recovered by
-       tools/dtor_members.py. D1 and not D2, so it is this type and not an inlined base. */
-    dBgW_KcMbg mMeshCollider;        /* 0x124 */
-    u8  mClsnMat;                    /* 0x2ec */
-    u8  pad_2ed[0x33];
-    u8  mdCcAc_c;                    /* 0x320 */
-    u8  pad_321[0x33];
-    s32 mState;                      /* 0x354 */
-    u8  mShadowModel;                /* 0x358 */
-    u8  pad_359[0x27];
-    struct Matrix4x3 mShadowMat;     /* 0x380 */
-    s32 mHomePosX;                   /* 0x3b0 */
-    s32 mHomePosY;                   /* 0x3b4 */
-    s32 mHomePosZ;                   /* 0x3b8 */
-    s16 mHomeAngleX;                 /* 0x3bc */
-    s16 mHomeAngleY;                 /* 0x3be */
-    s16 mHomeAngleZ;                 /* 0x3c0 */
-    u8  pad_3c2[0x6];
-    /* dBgCh_Actr member. The cartridge's own ~daObjTatefuda_c calls _ZN10dBgCh_ActrD1Ev at
-       +0x3c8 (D0/D1), a relocation the ROM build checks; recovered by
-       tools/dtor_members.py. D1 and not D2, so it is this type and not an inlined base. */
-    dBgCh_Actr mWithMeshClsn;        /* 0x3c8 */
-    u32 mParticleHandle1;            /* 0x584 */
-    u32 mParticleHandle2;            /* 0x588 */
-    u8  mBreakTimer;                 /* 0x58c */
-    u8  mTalkStep;                   /* 0x58d */
-    u8  mPoundsLeft;                 /* 0x58e */
-    u8  mPoundCooldown;              /* 0x58f */
-    u8  mHidden;                     /* 0x590 */
-    u8  mRespawnDelay;               /* 0x591 */
-    u8  pad_592[0x2];
-    u8  mFlagSeen;               /* 0x594 */
-    u8  pad_595[0x3];
-    Player *mTalkingPlayer;          /* 0x598 */
-    Player *mHoldingPlayer;          /* 0x59c */
-    Player *mLastHolder;             /* 0x5a0 */
-};
-
-#endif /* __cplusplus */
 
 #endif

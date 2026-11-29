@@ -1,11 +1,11 @@
 /* daOnms_c, the rolling crush box (profile ONIMASU). The cartridge keeps no
  * field names, so all are coined; the ones marked coined were named here
- * from their uses in src/actors/daOnms_c.cpp. Offsets and widths are observed.
+ * from their uses in src/game/actors/d_a_onms.cpp. Offsets and widths are observed.
  *
  * param1's low two bits pick how it moves: 0..2 index data_ov092_02132294
  * for a canned sequence of moves, 3 makes it follow the path whose id is in
  * param1 bits 8..11. That choice is mMoveKind, and NextMove and
- * func_ov092_021313b0 branch on it to choose the next mMoveDir.
+ * NextPathNode branch on it to choose the next mMoveDir.
  *
  * SM64DS proves this class as daOnms_c through RTTI, allocation size and
  * vtable identity. The factory and profile spellings are reconstructed
@@ -18,8 +18,6 @@
 #define DAONMS_C_H
 #include "types.h"
 
-/* dBgActor_c.h deliberately selects the flat Matrix4x3 spelling before
- * Model.h. It must therefore be the first ownership header included here. */
 #include "dBgActor_c.h"
 #include "dBgCh_Actr.h"
 #include "dCcAcPos_c.h"
@@ -29,9 +27,9 @@
  * base, followed by dBgCh_Actr, dCcAcPos_c and PathPtr members at the
  * offsets daOnms_c_classInit constructs. */
 struct daOnms_c : dBgActor_c {
-    dActor_c *mPlayerActor;         /* 0x320 - player that knocked the box away */
+    dActor_c *mPlayerActor;         /* 0x320 - last player that hit the box */
     dBgCh_Actr mWithMeshClsn;       /* 0x324 */
-    s16 mTumbleVelX;                /* 0x4e0 - added to mAngleX each frame */ /* coined */
+    s16 mTumbleVelX; /* 0x4e0 - added to mAngle.x each frame */ /* coined */
     s16 mTumbleVelY;                /* 0x4e2 */ /* coined */
     s16 mTumbleVelZ;                /* 0x4e4 */ /* coined */
     u8 pad_4e6[0x2];
@@ -61,11 +59,10 @@ struct daOnms_c : dBgActor_c {
     virtual int Render();
 
     /* The movement states, indexed by mMoveDir through the member-pointer
-       table this file defines. The helpers func_ov092_021313b0 and
-       func_ov092_02131a88 stay C-linkage free functions because
-       include/decl_common.h declares them by those names. Every member
-       name below is coined; the cartridge keeps none. The address is the
-       method name for func_ov092_02131578. */
+       table this file defines. Every member name below is coined; the
+       cartridge keeps none. The address is the method name. */
+    void NextPathNode();
+    void func_ov092_02131a88();
     void StateLand();               /* 0 - coined */
     void func_ov092_02131578();     /* 1 - wait, address name */
     void StateRollPosZ();           /* 2 - coined */
@@ -90,9 +87,6 @@ struct daOnms_c : dBgActor_c {
     static const s8  sBankAxis[64];         /* 0x0213208c */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daOnms_c_size_must_be_0x594[sizeof(struct daOnms_c) == 0x594 ? 1 : -1];
-#endif
 
 #endif

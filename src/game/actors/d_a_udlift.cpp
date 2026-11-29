@@ -1,0 +1,393 @@
+//cpp
+/*
+ * daUdlift_c: the up/down lift of ov095, one class behind three profiles --
+ * UDLIFT_TERESA (0x20), UDLIFT (0x21) and RC_RIFT02 (0x83). The tree's
+ * earlier factory names put them in Big Boo's Haunt, Hazy Maze Cave and
+ * Rainbow Ride; that placement comes from those names, not from anything read
+ * out of the ROM here.
+ *
+ * It waits at one end of a vertical shaft, travels when a rider boards or the
+ * player crosses the middle, and stops at the other end. Behavior dispatches
+ * mState through data_ov095_02137910, the pointer-to-member table the overlay
+ * static initializer fills:
+ *
+ *   0 StateWait          wait at the current end
+ *   1 StateMoveUp        climb to mTopY
+ *   2 StateMoveDown      descend to mBottomY
+ *   3 StateStop          stopped; wait again once re-armed
+ *   4 StateStopAtBottom  stopped at the bottom; climb once re-armed
+ *
+ * mMode is 0 for UDLIFT_TERESA and UDLIFT (follow the player) and 1 for
+ * RC_RIFT02 (park in StateStopAtBottom). InitResources never stores 2; the
+ * mMode == 2 arm is still in the cartridge.
+ *
+ * The destructor is inline and empty in include/daUdlift_c.h, so
+ * InitResources is the key function and the header emits D1 then D0 with no
+ * D2. mwccarm emits .text in reverse source order, so the functions below are
+ * written from the highest address down. Do not reorder them, and do not
+ * write the destructor out of line.
+ *
+ * NOTES:
+ * - InitResources, StateWait, StateMoveDown: the actorID test goes through
+ *   the int-returning IsActorID, which materializes 0/1 before the branch.
+ *   A plain `actorID == id` shrinks the same three functions:
+ *   InitResources 0x18c->0x160, and its LoadFile reloc then names
+ *   _ZN7dBgW_Kc8LoadFileER13SharedFilePtr instead of 0x02017a3c.
+ *   StateWait 0xf4->0xe8. StateMoveDown 0x120->0x114. A switch on actorID
+ *   in InitResources is 0x16c of 0x18c (#821 r81).
+ * - InitResources: dBgW::SetBeforeClsnCallback and dBgW::SetStoodOnCallback store dBgW+0x18
+ *   (beforeClsnCallback) and dBgW+0x1c (the rider callback). Writing those
+ *   fields directly shrinks InitResources 0x18c->0x184 and drops the two
+ *   call relocs.
+ * - StateStop, StateStopAtBottom: Earthquake copies mPos into a stack
+ *   Vector3. Passing &mPos shrinks each function 0x74->0x54
+ *   and stops emitting _ZN7Vector3D1Ev, which this TU deadstrips. A shared
+ *   Land() is not inlined. It is emitted as _Z4LandR10daUdlift_ci and both
+ *   states shrink to 0x10.
+ * - StateMoveDown: one Vector3& over mCamSpacePos, shared by PlayLong and
+ *   PlayBank3, grows the function 0x120->0x124. Both calls name it. A
+ *   CamPos() helper is emitted as _Z6CamPosR10daUdlift_c and grows
+ *   StateMoveUp 0xd0->0xd4, StateMoveDown 0x120->0x12c, and both stops
+ *   0x74->0x78.
+ * - data_ov095_02136f68, data_ov095_02136f74, data_ov095_021375a4 and
+ *   data_ov095_02137910 keep the address names. The profiles are not in
+ *   this TU.
+ * - OnMeshClsnTouch is a static member: the mesh collider stores its raw
+ *   address. LatchRider, the body it forwards to, is an ordinary member.
+ *   The ROM names neither.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daUdlift_c_AssetId {
+    ASSET_CV_UD_LIFT_BMD = 0x05db,
+    ASSET_CV_UD_LIFT_KCL = 0x05dc,
+    ASSET_RC_RIFT02_BMD = 0x06ab,
+    ASSET_RC_RIFT02_KCL = 0x06ac,
+    ASSET_TH_LIFT_BMD = 0x06bf,
+    ASSET_TH_LIFT_KCL = 0x06c0
+};
+
+#include "daUdlift_c.h"
+#include "SharedFilePtr.h"
+#include "daPly_c.h"
+#include "Sound.h"
+#include "math/Approach.h"
+
+typedef void (daUdlift_c::*State)();
+
+/* Profile ids from the ROM debug-name table. */
+enum {
+    UDLIFT_TERESA = 0x20, /* Big Boo's Haunt */
+    UDLIFT = 0x21,        /* Hazy Maze Cave */
+    RC_RIFT02 = 0x83      /* Rainbow Ride */
+};
+
+/* This int-returning predicate is what makes the ROM materialize 0/1
+   before testing it. */
+static inline int IsActorID(dActor_c *actor, int id) {
+    return actor->actorID == id;
+}
+
+extern ModelFile gThLiftModelFile;
+extern ModelFile gCvUdLiftModelFile;
+extern ModelFile gRcRift02ModelFile;
+extern ClsnFile gThLiftCollisionFile;
+extern ClsnFile gCvUdLiftCollisionFile;
+extern ClsnFile gRcRift02CollisionFile;
+
+/* Per-variant model and collision files, and the CLPS block handed to
+ * dBgW_KcMbg::SetFile, all indexed by mVariant. */
+extern SharedFilePtr *const data_ov095_02136f68[3] = {
+    &gThLiftModelFile,
+    &gCvUdLiftModelFile,
+    &gRcRift02ModelFile,
+};
+extern SharedFilePtr *const data_ov095_02136f74[3] = {
+    &gThLiftCollisionFile,
+    &gCvUdLiftCollisionFile,
+    &gRcRift02CollisionFile,
+};
+extern CLPS_Block *data_ov095_021375a4[];
+/* The state table, indexed by mState. */
+extern State data_ov095_02137910[];
+
+daUdlift_c *daUdlift_c_classInit_UDLIFT_TERESA() {
+    return new daUdlift_c();
+}
+
+daUdlift_c *daUdlift_c_classInit_UDLIFT() {
+    return new daUdlift_c();
+}
+
+daUdlift_c *daUdlift_c_classInit_RC_RIFT02() {
+    return new daUdlift_c();
+}
+
+/* The mesh collider's touch callback is (collider, owner, other); the lift
+ * only needs the back two, so this veneer drops the first argument. Its
+ * address is stored at dBgW+0x1c, so it is a static member. */
+void daUdlift_c::OnMeshClsnTouch(void *collider, daUdlift_c *self, daPly_c *player) {
+    self->LatchRider(player);
+}
+
+static inline int IsPlayerActor(dActor_c *actor) {
+    return actor->actorID == 0xbf;
+}
+
+/* If the touching actor is the player (0xbf), hold it as mRider and mark
+ * the lift ridden this frame. */
+void daUdlift_c::LatchRider(daPly_c *player) {
+    if (IsPlayerActor(player)) {
+        mRider = player;
+        mIsRidden = 1;
+    }
+}
+
+int daUdlift_c::InitResources()
+{
+    mMode = 0;
+    if (IsActorID(this, UDLIFT_TERESA)) {
+        mVariant = 0;
+    } else if (IsActorID(this, UDLIFT)) {
+        mVariant = 1;
+    } else if (IsActorID(this, RC_RIFT02)) {
+        mVariant = 2;
+        mMode = 1;
+    } else {
+        return 0;
+    }
+
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov095_02136f68[mVariant]), 1, -1);
+    UpdateClsnPosAndRot();
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov095_02136f74[mVariant]), mClsnMat, 0x199,
+                          mAngle.y, *data_ov095_021375a4[mVariant]);
+    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+    mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&daUdlift_c::OnMeshClsnTouch);
+    mRider = 0;
+    mState = 0;
+
+    /* The top of the shaft is where the lift was placed and the spawn word
+       says how far down it travels. The mMode == 2 arm is unreachable here:
+       only 0 and 1 are ever stored. */
+    if (mMode == 2)
+        mTopY = mPos.y + ((u16)mPrevAngle.z << 12);
+    else
+        mTopY = mPos.y;
+    mBottomY = mTopY - ((u16)mPrevAngle.x << 12);
+    mMiddleY = (mTopY + mBottomY) / 2;
+    mIsAtBottom = 0;
+    mIsArmed = 1;
+    mIsRidden = 0;
+    mSoundHandle = 0;
+    return 1;
+}
+
+int daUdlift_c::Behavior()
+{
+    int oldState;
+
+    mClosestPlayer = ClosestPlayer();
+    oldState = mState;
+    (this->*data_ov095_02137910[oldState])();
+    mStateTimer += 1;
+    if (oldState != mState)
+        mStateTimer = 0;
+
+    UpdateModelPosAndRotY();
+    if (IsClsnInRange(0, 0) != 0)
+        UpdateClsnPosAndRot();
+
+    /* Waiting or stopped: once the rider is on the ground and mIsRidden is
+       clear, forget them and arm the trigger again. */
+    if (mState == 0 || mState == 3 || mState == 4) {
+        if (mRider != 0 && mRider->IsInAir() == 0 && mIsRidden == 0) {
+            mRider = 0;
+            mIsArmed = 1;
+        }
+    }
+    mIsRidden = 0;
+    if (mClosestPlayer != 0)
+        mPlayerPosY = mClosestPlayer->mPos.y;
+    return 1;
+}
+
+int daUdlift_c::Render()
+{
+    mModel.Render(0);
+    return 1;
+}
+
+int daUdlift_c::CleanupResources()
+{
+    if (mMeshCollider.IsEnabled())
+        mMeshCollider.Disable();
+
+    data_ov095_02136f68[mVariant]->Release();
+    data_ov095_02136f74[mVariant]->Release();
+    return 1;
+}
+
+/* State 0, waiting. A newly boarded rider sends the lift to the other end.
+ * Otherwise, when the closest player crosses mMiddleY away from the lift, the
+ * lift follows: it jumps straight there if the player was already past the
+ * middle last frame, and travels there if not. */
+void daUdlift_c::StateWait()
+{
+    daPly_c *player;
+    int middleY;
+
+    if (mIsAtBottom == 0) {
+        if (mRider != 0 && mIsArmed == 1) {
+            mState = 2;
+            mIsArmed = 0;
+            return;
+        }
+        player = mClosestPlayer;
+        if (player == 0)
+            return;
+        middleY = mMiddleY;
+        if (player->mPos.y > middleY)
+            return;
+        /* RC_RIFT02 does not follow the player across the middle. */
+        if (IsActorID(this, RC_RIFT02))
+            return;
+        if (mPlayerPosY > middleY) {
+            mPos.y = mBottomY;
+            mIsAtBottom = 1;
+        } else {
+            mState = 2;
+        }
+        return;
+    }
+
+    if (mRider != 0 && mIsArmed == 1) {
+        mState = 1;
+        mIsArmed = 0;
+        return;
+    }
+    player = mClosestPlayer;
+    if (player == 0)
+        return;
+    middleY = mMiddleY;
+    if (player->mPos.y < middleY)
+        return;
+    if (mPlayerPosY < middleY) {
+        mPos.y = mTopY;
+        mIsAtBottom = 0;
+    } else {
+        mState = 1;
+    }
+}
+
+/* State 1, climbing: speed up toward 10 units a frame and stop at mTopY. */
+void daUdlift_c::StateMoveUp()
+{
+    Vector3 &camPos = mCamSpacePos;
+    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, camPos, 0);
+    ApproachLinear(mSpeed.y, (10 << 12), (2 << 12));
+    mPos.y += mSpeed.y;
+    if (mPos.y < mTopY)
+        return;
+    mPos.y = mTopY;
+    mIsAtBottom = 0;
+
+    if (mMode != 0) {
+        mState = 3;
+        return;
+    }
+    if (mClosestPlayer != 0 && mClosestPlayer->mPos.y <= mMiddleY) {
+        mState = 2;
+        return;
+    }
+    mState = 3;
+}
+
+/* State 2, descending: speed up toward 10 units a frame and stop at
+ * mBottomY. */
+void daUdlift_c::StateMoveDown()
+{
+    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, mCamSpacePos, 0);
+    /* UDLIFT plays a one-shot (bank 3, id 0x40) on the first frame. One
+       Vector3& shared with PlayLong grows this function, so this call names
+       mCamSpacePos again. */
+    if (mStateTimer == 0 && IsActorID(this, UDLIFT))
+        Sound::PlayBank3(0x40, mCamSpacePos);
+
+    ApproachLinear(mSpeed.y, -(10 << 12), -(2 << 12));
+    mPos.y += mSpeed.y;
+    if (mPos.y > mBottomY)
+        return;
+    mPos.y = mBottomY;
+    mIsAtBottom = 1;
+
+    if (mMode == 1) {
+        mState = 4;
+        return;
+    }
+    if (mMode == 2) {
+        mState = 3;
+        return;
+    }
+    if (mClosestPlayer != 0 && mClosestPlayer->mPos.y >= mMiddleY) {
+        mState = 1;
+        return;
+    }
+    mState = 3;
+}
+
+/* State 4, stopped at the bottom: on the first frame play bank-3 sound 0x6b
+ * and call Earthquake at the lift, then climb again once re-armed. */
+void daUdlift_c::StateStopAtBottom()
+{
+    mSpeed.y = 0;
+    if (mStateTimer == 0) {
+        Vector3 &camPos = mCamSpacePos;
+        Sound::PlayBank3(0x6b, camPos);
+        /* memberwise stores: the (x,y,z) ctor form batches the loads */
+        Vector3 pos;
+        pos.x = mPos.x;
+        pos.y = mPos.y;
+        pos.z = mPos.z;
+        Earthquake(pos, (800 << 12));
+    }
+    if (mIsArmed == 1)
+        mState = 1;
+}
+
+/* State 3, stopped: the same first-frame sound and Earthquake, then wait
+ * again once re-armed. */
+void daUdlift_c::StateStop()
+{
+    mSpeed.y = 0;
+    if (mStateTimer == 0) {
+        Vector3 &camPos = mCamSpacePos;
+        Sound::PlayBank3(0x6b, camPos);
+        Vector3 pos;
+        pos.x = mPos.x;
+        pos.y = mPos.y;
+        pos.z = mPos.z;
+        Earthquake(pos, (800 << 12));
+    }
+    if (mIsArmed == 1)
+        mState = 0;
+}
+
+/* Static-init globals (was the handwritten __sinit_ov095_0213722c shard).
+ * Definition order is the retail initializer's construction order: the
+ * three model handles (files 0x6bf/0x5db/0x6ab), the three collision
+ * handles (files 0x6c0/0x5dc/0x6ac), then the five state records copied
+ * from the ROM PMF constants. */
+ModelFile gThLiftModelFile(ASSET_TH_LIFT_BMD);
+ModelFile gCvUdLiftModelFile(ASSET_CV_UD_LIFT_BMD);
+ModelFile gRcRift02ModelFile(ASSET_RC_RIFT02_BMD);
+ClsnFile gThLiftCollisionFile(ASSET_TH_LIFT_KCL);
+ClsnFile gCvUdLiftCollisionFile(ASSET_CV_UD_LIFT_KCL);
+ClsnFile gRcRift02CollisionFile(ASSET_RC_RIFT02_KCL);
+/* Six slots: the five states plus section-alignment fill. Retail BSS runs
+ * 8 bytes past the fifth entry to the section end at 0x02137940. The
+ * initializer never touches the sixth slot; it is zeros. The claim has to
+ * span it because dsd sizes the trailing symbol to the section end. */
+State data_ov095_02137910[6] = {
+    &daUdlift_c::StateWait, &daUdlift_c::StateMoveUp,       &daUdlift_c::StateMoveDown,
+    &daUdlift_c::StateStop, &daUdlift_c::StateStopAtBottom,
+};

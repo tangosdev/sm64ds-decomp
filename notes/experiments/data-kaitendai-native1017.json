@@ -1,0 +1,3420 @@
+{
+  "schema": "kaitendai-native-data-v1",
+  "task": "data-kaitendai-native1017",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4061",
+  "base_commit": "1b98141e598440a0432317b58678f3c5c088d558",
+  "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "completion": "partial reconstruction; independent verification pending",
+  "scope": {
+    "module": "ov047",
+    "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+    "new_bytes": 32,
+    "rotation_storage": [
+      "0x02112320",
+      "0x02112328"
+    ],
+    "clps_storage": [
+      "0x02111bf4",
+      "0x02111c0c"
+    ],
+    "excluded_unknown": [
+      "0x02111c0c",
+      "0x02111c14"
+    ]
+  },
+  "semantic_evidence": {
+    "increments": "Shared setup func_ov002_020b676c stores argument 3 in mPrevAngleZ unless nonzero spawn mAngleZ overrides it; Behavior adds mPrevAngleZ to mPrevAngleY each frame. Leaf selects312 or624 by param1 low byte.",
+    "clps": "8-byte header magic CLPS, entrySize8, entryCount2, followed by CLPS{w0,w1}[2]. KCL attributes index0/1 only. Read-only property accessors are documented in include/CLPS.h.",
+    "asset": {
+      "runtime_handle": "0x67e",
+      "nitrofs_id": 1232,
+      "path": "data/special_obj/km3_kaitendai/km3_kaitendai.kcl",
+      "kcl": {
+        "path": "extracted\\dsd\\files\\data\\special_obj\\km3_kaitendai\\km3_kaitendai.kcl",
+        "packed_bytes": 1944,
+        "decompressed_bytes": 3342,
+        "packed_sha256": "e1acb70964f10676b1faadd6dd31da6aee0effa6de89361a3d0aaeb554db1d76",
+        "section_offsets": [
+          56,
+          188,
+          700,
+          1420
+        ],
+        "attribute_index_counts": {
+          "0": 38,
+          "1": 6
+        }
+      },
+      "catalog_binding": {
+        "rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "runtime_handle": 1662,
+        "nitrofs_file_id": 1232,
+        "path": "data/special_obj/km3_kaitendai/km3_kaitendai.kcl",
+        "payload_sha256": "e1acb70964f10676b1faadd6dd31da6aee0effa6de89361a3d0aaeb554db1d76",
+        "fresh_catalog_sha256": "0ec73d4411b8c2ddbcc2a6cd610dff87428ee1ad29d866fe0206efac0143ea86",
+        "old_unbound_catalog_file_id": 1231,
+        "old_catalog_differing_common_paths": 2071,
+        "examples": [
+          [
+            "ARCHIVE/ar1.narc",
+            "104",
+            "105"
+          ],
+          [
+            "ARCHIVE/arc0.narc",
+            "105",
+            "106"
+          ],
+          [
+            "ARCHIVE/c2d.narc",
+            "106",
+            "107"
+          ],
+          [
+            "ARCHIVE/cee.narc",
+            "107",
+            "108"
+          ],
+          [
+            "ARCHIVE/cef.narc",
+            "108",
+            "109"
+          ]
+        ]
+      }
+    },
+    "original_names": "Three new global identifiers and the local block type are inferred from consumers, not recovered spellings.",
+    "original_TU": "Modern consumer-backed source assignment; no recovered original file or TU boundary claim."
+  },
+  "old_new_address_map": [
+    {
+      "old": "data_ov047_02112320",
+      "new": "gKm3KaitendaiRotationIncrement",
+      "module": "ov047",
+      "address": "0x02112320"
+    },
+    {
+      "old": "data_ov047_02112324",
+      "new": "gKm3KaitendaiAlternateRotationIncrement",
+      "module": "ov047",
+      "address": "0x02112324"
+    },
+    {
+      "old": "data_ov047_02111bf4",
+      "new": "gKm3KaitendaiClps",
+      "module": "ov047",
+      "address": "0x02111bf4"
+    }
+  ],
+  "source_lineage": {
+    "predecessor_tasks": [
+      "asset-readability1014"
+    ],
+    "context_only": "data-cart-resources1017 uses the same config but a disjoint CLPS range; its source is not imported and is not this task predecessor.",
+    "shared_base": "src/game/actors/d_a_obj_kaitendai.cpp and its header remain unchanged, reserved by yegg-native-current-dfd-continuation1016."
+  },
+  "raw_object_proof": {
+    "base_sha256": "ee2d7e31e8b1087b314f589e2277dfe011fbec7594df96f6de5a4e8fea8cb3ca",
+    "candidate_sha256": "a8d563d87fb1c137b6954bf70f47f60534fd87be8ed5c35ac3391a0edd088191",
+    "existing_definitions": 28,
+    "changed": [],
+    "added": {
+      "gKm3KaitendaiAlternateRotationIncrement": {
+        "size": 2,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 2,
+        "bytes": "7002",
+        "relocations": []
+      },
+      "gKm3KaitendaiRotationIncrement": {
+        "size": 2,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 2,
+        "bytes": "3801",
+        "relocations": []
+      },
+      "gKm3KaitendaiClps": {
+        "size": 24,
+        "kind": "STT_OBJECT",
+        "section": ".rodata",
+        "align": 4,
+        "bytes": "434c505308000200c00f0000ff000000c40f0000ff000000",
+        "relocations": []
+      }
+    },
+    "base_objects": {
+      "@380": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      "@381": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      ".p__sinit_d_a_obj_km3_kaitendai.cpp": {
+        "size": 4,
+        "kind": "STT_OBJECT",
+        "section": ".ctor",
+        "align": 4,
+        "bytes": "00000000",
+        "relocations": [
+          [
+            0,
+            2,
+            "__sinit_d_a_obj_km3_kaitendai.cpp",
+            0
+          ]
+        ]
+      },
+      "__sinit_d_a_obj_km3_kaitendai.cpp": {
+        "size": 108,
+        "kind": "STT_FUNC",
+        "section": ".init",
+        "align": 4,
+        "bytes": "00402de904d04de23c009fe53c109fe5000000eb30009fe534109fe534209fe5000000eb30009fe530109fe5000000eb24009fe528109fe528209fe5000000eb04d08de20040bde81eff2fe1000000007d0600000000000000000000000000007e0600000000000000000000",
+        "relocations": [
+          [
+            16,
+            1,
+            "_ZN24Km3KaitendaiModelFilePtrC1Ej",
+            -8
+          ],
+          [
+            32,
+            1,
+            "__register_global_object",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN23Km3KaitendaiClsnFilePtrC1Ej",
+            -8
+          ],
+          [
+            60,
+            1,
+            "__register_global_object",
+            -8
+          ],
+          [
+            76,
+            2,
+            "data_ov047_02112610",
+            0
+          ],
+          [
+            84,
+            2,
+            "_ZN24Km3KaitendaiModelFilePtrD1Ev",
+            0
+          ],
+          [
+            88,
+            2,
+            "@380",
+            0
+          ],
+          [
+            92,
+            2,
+            "data_ov047_02112608",
+            0
+          ],
+          [
+            100,
+            2,
+            "_ZN23Km3KaitendaiClsnFilePtrD1Ev",
+            0
+          ],
+          [
+            104,
+            2,
+            "@381",
+            0
+          ]
+        ]
+      },
+      "data_ov047_02112608": {
+        "size": 8,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      "data_ov047_02112610": {
+        "size": 8,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      "_ZTI7fBase_c": {
+        "size": 8,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "0000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS7fBase_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi17__class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTS7fBase_c": {
+        "size": 9,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "3766426173655f6300",
+        "relocations": []
+      },
+      "_ZTS7dBase_c": {
+        "size": 9,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "3764426173655f6300",
+        "relocations": []
+      },
+      "_ZTS8dActor_c": {
+        "size": 10,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "38644163746f725f6300",
+        "relocations": []
+      },
+      "_ZTI10dBgActor_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS10dBgActor_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI8dActor_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTS10dBgActor_c": {
+        "size": 13,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "31306442674163746f725f6300",
+        "relocations": []
+      },
+      "_ZTI8dActor_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS8dActor_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI7dBase_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTI7dBase_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS7dBase_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI7fBase_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTI20daObjKm3_Kaitendai_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS20daObjKm3_Kaitendai_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI16daObjKaitendai_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTS20daObjKm3_Kaitendai_c": {
+        "size": 23,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "323064614f626a4b6d335f4b616974656e6461695f6300",
+        "relocations": []
+      },
+      "_ZTI16daObjKaitendai_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS16daObjKaitendai_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI10dBgActor_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "data_ov047_02112334": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            8,
+            2,
+            "data_ov047_02111bf4",
+            0
+          ],
+          [
+            4,
+            2,
+            "data_ov047_02112608",
+            0
+          ],
+          [
+            0,
+            2,
+            "data_ov047_02112610",
+            0
+          ]
+        ]
+      },
+      "_ZTS16daObjKaitendai_c": {
+        "size": 19,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "313664614f626a4b616974656e6461695f6300",
+        "relocations": []
+      },
+      "g_profile_KM3_KAITENDAI": {
+        "size": 28,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000009c00e3000200000000000000000038000000000200000000",
+        "relocations": [
+          [
+            0,
+            2,
+            "daObjKm3_Kaitendai_c_classInit",
+            0
+          ]
+        ]
+      },
+      "daObjKm3_Kaitendai_c_classInit": {
+        "size": 60,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de9320ea0e3000000eb0040b0e10400000a000000eb14109fe514009fe5001084e5000084e50400a0e11040bde81eff2fe10000000000000000",
+        "relocations": [
+          [
+            8,
+            1,
+            "_ZN7fBase_cnwEj",
+            -8
+          ],
+          [
+            20,
+            1,
+            "_ZN10dBgActor_cC2Ev",
+            -8
+          ],
+          [
+            52,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            56,
+            2,
+            "_ZTV20daObjKm3_Kaitendai_c",
+            8
+          ]
+        ]
+      },
+      "_ZTV20daObjKm3_Kaitendai_c": {
+        "size": 136,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTI20daObjKm3_Kaitendai_c",
+            0
+          ],
+          [
+            68,
+            2,
+            "_ZN7fBase_c13OnHeapCreatedEv",
+            0
+          ],
+          [
+            64,
+            2,
+            "_ZN7fBase_c9Virtual38Ejj",
+            0
+          ],
+          [
+            60,
+            2,
+            "_ZN7fBase_c9Virtual34Ejj",
+            0
+          ],
+          [
+            56,
+            2,
+            "_ZN7fBase_c16OnPendingDestroyEv",
+            0
+          ],
+          [
+            128,
+            2,
+            "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+            0
+          ],
+          [
+            124,
+            2,
+            "_ZN8dActor_c16OnAimedAtWithEggEv",
+            0
+          ],
+          [
+            120,
+            2,
+            "_ZN8dActor_c19OnHitFromUnderneathERS_",
+            0
+          ],
+          [
+            116,
+            2,
+            "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+            0
+          ],
+          [
+            112,
+            2,
+            "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+            0
+          ],
+          [
+            108,
+            2,
+            "_ZN8dActor_c8OnPushedERS_",
+            0
+          ],
+          [
+            104,
+            2,
+            "_ZN8dActor_c8OnKickedERS_",
+            0
+          ],
+          [
+            100,
+            2,
+            "_ZN8dActor_c11OnAttacked2ERS_",
+            0
+          ],
+          [
+            96,
+            2,
+            "_ZN8dActor_c11OnAttacked1ERS_",
+            0
+          ],
+          [
+            92,
+            2,
+            "_ZN8dActor_c15OnGroundPoundedERS_",
+            0
+          ],
+          [
+            88,
+            2,
+            "_ZN8dActor_c9Virtual50Ev",
+            0
+          ],
+          [
+            84,
+            2,
+            "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+            0
+          ],
+          [
+            80,
+            2,
+            "_ZN8dActor_c13OnYoshiTryEatEv",
+            0
+          ],
+          [
+            52,
+            2,
+            "_ZN8dActor_c11AfterRenderEj",
+            0
+          ],
+          [
+            48,
+            2,
+            "_ZN8dActor_c12BeforeRenderEv",
+            0
+          ],
+          [
+            40,
+            2,
+            "_ZN8dActor_c13AfterBehaviorEj",
+            0
+          ],
+          [
+            36,
+            2,
+            "_ZN8dActor_c14BeforeBehaviorEv",
+            0
+          ],
+          [
+            28,
+            2,
+            "_ZN8dActor_c21AfterCleanupResourcesEj",
+            0
+          ],
+          [
+            24,
+            2,
+            "_ZN8dActor_c22BeforeCleanupResourcesEv",
+            0
+          ],
+          [
+            16,
+            2,
+            "_ZN8dActor_c18AfterInitResourcesEj",
+            0
+          ],
+          [
+            12,
+            2,
+            "_ZN8dActor_c19BeforeInitResourcesEv",
+            0
+          ],
+          [
+            132,
+            2,
+            "_ZN10dBgActor_c4KillEv",
+            0
+          ],
+          [
+            44,
+            2,
+            "_ZN16daObjKaitendai_c6RenderEv",
+            0
+          ],
+          [
+            32,
+            2,
+            "_ZN16daObjKaitendai_c8BehaviorEv",
+            0
+          ],
+          [
+            76,
+            2,
+            "_ZN20daObjKm3_Kaitendai_cD0Ev",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZN20daObjKm3_Kaitendai_c13InitResourcesEv",
+            0
+          ],
+          [
+            20,
+            2,
+            "_ZN20daObjKm3_Kaitendai_c16CleanupResourcesEv",
+            0
+          ],
+          [
+            72,
+            2,
+            "_ZN20daObjKm3_Kaitendai_cD1Ev",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_cD0Ev": {
+        "size": 100,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de948109fe50040a0e144009fe5001084e540109fe5000084e5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb20109fe50400a0e1001091e5000000eb0400a0e11040bde81eff2fe100000000000000000000000000000000",
+        "relocations": [
+          [
+            36,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            52,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            68,
+            1,
+            "_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE",
+            -8
+          ],
+          [
+            84,
+            2,
+            "_ZTV20daObjKm3_Kaitendai_c",
+            8
+          ],
+          [
+            88,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            92,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ],
+          [
+            96,
+            2,
+            "data_020a0eac",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_c13InitResourcesEv": {
+        "size": 56,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "082090e51c109fe5ff2002e2010052e3f020d1e110109f0510c09fe5f020d1010c109fe51cff2fe100000000000000000000000000000000",
+        "relocations": [
+          [
+            40,
+            2,
+            "data_ov047_02112320",
+            0
+          ],
+          [
+            44,
+            2,
+            "data_ov047_02112324",
+            0
+          ],
+          [
+            48,
+            2,
+            "func_ov002_020b676c",
+            0
+          ],
+          [
+            52,
+            2,
+            "data_ov047_02112334",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_c16CleanupResourcesEv": {
+        "size": 20,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "04c09fe504109fe51cff2fe10000000000000000",
+        "relocations": [
+          [
+            12,
+            2,
+            "func_ov002_020b66a8",
+            0
+          ],
+          [
+            16,
+            2,
+            "data_ov047_02112334",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_cD1Ev": {
+        "size": 80,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de938109fe50040a0e134009fe5001084e530109fe5000084e5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb0400a0e11040bde81eff2fe1000000000000000000000000",
+        "relocations": [
+          [
+            36,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            52,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            68,
+            2,
+            "_ZTV20daObjKm3_Kaitendai_c",
+            8
+          ],
+          [
+            72,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            76,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ]
+        ]
+      },
+      "_ZN16daObjKaitendai_cD2Ev": {
+        "size": 68,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de930209fe50040a0e12c109fe5002084e5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb0400a0e11040bde81eff2fe10000000000000000",
+        "relocations": [
+          [
+            28,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            36,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            60,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            64,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ]
+        ]
+      },
+      "_ZN10dBgActor_cD2Ev": {
+        "size": 56,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de90040a0e124109fe5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb0400a0e11040bde81eff2fe100000000",
+        "relocations": [
+          [
+            20,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            28,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            36,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            52,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ]
+        ]
+      }
+    },
+    "candidate_objects": {
+      "@381": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      "@380": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      ".p__sinit_d_a_obj_km3_kaitendai.cpp": {
+        "size": 4,
+        "kind": "STT_OBJECT",
+        "section": ".ctor",
+        "align": 4,
+        "bytes": "00000000",
+        "relocations": [
+          [
+            0,
+            2,
+            "__sinit_d_a_obj_km3_kaitendai.cpp",
+            0
+          ]
+        ]
+      },
+      "__sinit_d_a_obj_km3_kaitendai.cpp": {
+        "size": 108,
+        "kind": "STT_FUNC",
+        "section": ".init",
+        "align": 4,
+        "bytes": "00402de904d04de23c009fe53c109fe5000000eb30009fe534109fe534209fe5000000eb30009fe530109fe5000000eb24009fe528109fe528209fe5000000eb04d08de20040bde81eff2fe1000000007d0600000000000000000000000000007e0600000000000000000000",
+        "relocations": [
+          [
+            16,
+            1,
+            "_ZN24Km3KaitendaiModelFilePtrC1Ej",
+            -8
+          ],
+          [
+            32,
+            1,
+            "__register_global_object",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN23Km3KaitendaiClsnFilePtrC1Ej",
+            -8
+          ],
+          [
+            60,
+            1,
+            "__register_global_object",
+            -8
+          ],
+          [
+            76,
+            2,
+            "data_ov047_02112610",
+            0
+          ],
+          [
+            84,
+            2,
+            "_ZN24Km3KaitendaiModelFilePtrD1Ev",
+            0
+          ],
+          [
+            88,
+            2,
+            "@380",
+            0
+          ],
+          [
+            92,
+            2,
+            "data_ov047_02112608",
+            0
+          ],
+          [
+            100,
+            2,
+            "_ZN23Km3KaitendaiClsnFilePtrD1Ev",
+            0
+          ],
+          [
+            104,
+            2,
+            "@381",
+            0
+          ]
+        ]
+      },
+      "gKm3KaitendaiAlternateRotationIncrement": {
+        "size": 2,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 2,
+        "bytes": "7002",
+        "relocations": []
+      },
+      "gKm3KaitendaiRotationIncrement": {
+        "size": 2,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 2,
+        "bytes": "3801",
+        "relocations": []
+      },
+      "_ZTI7fBase_c": {
+        "size": 8,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "0000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS7fBase_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi17__class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTS7fBase_c": {
+        "size": 9,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "3766426173655f6300",
+        "relocations": []
+      },
+      "data_ov047_02112608": {
+        "size": 8,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      "data_ov047_02112610": {
+        "size": 8,
+        "kind": "STT_OBJECT",
+        "section": ".bss",
+        "align": 4,
+        "bytes": null,
+        "relocations": []
+      },
+      "_ZTS7dBase_c": {
+        "size": 9,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "3764426173655f6300",
+        "relocations": []
+      },
+      "_ZTS8dActor_c": {
+        "size": 10,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "38644163746f725f6300",
+        "relocations": []
+      },
+      "_ZTI10dBgActor_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS10dBgActor_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI8dActor_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTS10dBgActor_c": {
+        "size": 13,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "31306442674163746f725f6300",
+        "relocations": []
+      },
+      "_ZTI8dActor_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS8dActor_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI7dBase_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTI7dBase_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS7dBase_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI7fBase_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTI20daObjKm3_Kaitendai_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS20daObjKm3_Kaitendai_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI16daObjKaitendai_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "_ZTS20daObjKm3_Kaitendai_c": {
+        "size": 23,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "323064614f626a4b6d335f4b616974656e6461695f6300",
+        "relocations": []
+      },
+      "_ZTI16daObjKaitendai_c": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTS16daObjKaitendai_c",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZTI10dBgActor_c",
+            0
+          ],
+          [
+            0,
+            2,
+            "_ZTVN3abi20__si_class_type_infoE",
+            8
+          ]
+        ]
+      },
+      "data_ov047_02112334": {
+        "size": 12,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000000000000000000000",
+        "relocations": [
+          [
+            8,
+            2,
+            "data_ov047_02111bf4",
+            0
+          ],
+          [
+            4,
+            2,
+            "data_ov047_02112608",
+            0
+          ],
+          [
+            0,
+            2,
+            "data_ov047_02112610",
+            0
+          ]
+        ]
+      },
+      "gKm3KaitendaiClps": {
+        "size": 24,
+        "kind": "STT_OBJECT",
+        "section": ".rodata",
+        "align": 4,
+        "bytes": "434c505308000200c00f0000ff000000c40f0000ff000000",
+        "relocations": []
+      },
+      "_ZTS16daObjKaitendai_c": {
+        "size": 19,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 1,
+        "bytes": "313664614f626a4b616974656e6461695f6300",
+        "relocations": []
+      },
+      "g_profile_KM3_KAITENDAI": {
+        "size": 28,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "000000009c00e3000200000000000000000038000000000200000000",
+        "relocations": [
+          [
+            0,
+            2,
+            "daObjKm3_Kaitendai_c_classInit",
+            0
+          ]
+        ]
+      },
+      "daObjKm3_Kaitendai_c_classInit": {
+        "size": 60,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de9320ea0e3000000eb0040b0e10400000a000000eb14109fe514009fe5001084e5000084e50400a0e11040bde81eff2fe10000000000000000",
+        "relocations": [
+          [
+            8,
+            1,
+            "_ZN7fBase_cnwEj",
+            -8
+          ],
+          [
+            20,
+            1,
+            "_ZN10dBgActor_cC2Ev",
+            -8
+          ],
+          [
+            52,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            56,
+            2,
+            "_ZTV20daObjKm3_Kaitendai_c",
+            8
+          ]
+        ]
+      },
+      "_ZTV20daObjKm3_Kaitendai_c": {
+        "size": 136,
+        "kind": "STT_OBJECT",
+        "section": ".data",
+        "align": 4,
+        "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "relocations": [
+          [
+            4,
+            2,
+            "_ZTI20daObjKm3_Kaitendai_c",
+            0
+          ],
+          [
+            68,
+            2,
+            "_ZN7fBase_c13OnHeapCreatedEv",
+            0
+          ],
+          [
+            64,
+            2,
+            "_ZN7fBase_c9Virtual38Ejj",
+            0
+          ],
+          [
+            60,
+            2,
+            "_ZN7fBase_c9Virtual34Ejj",
+            0
+          ],
+          [
+            56,
+            2,
+            "_ZN7fBase_c16OnPendingDestroyEv",
+            0
+          ],
+          [
+            128,
+            2,
+            "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+            0
+          ],
+          [
+            124,
+            2,
+            "_ZN8dActor_c16OnAimedAtWithEggEv",
+            0
+          ],
+          [
+            120,
+            2,
+            "_ZN8dActor_c19OnHitFromUnderneathERS_",
+            0
+          ],
+          [
+            116,
+            2,
+            "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+            0
+          ],
+          [
+            112,
+            2,
+            "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+            0
+          ],
+          [
+            108,
+            2,
+            "_ZN8dActor_c8OnPushedERS_",
+            0
+          ],
+          [
+            104,
+            2,
+            "_ZN8dActor_c8OnKickedERS_",
+            0
+          ],
+          [
+            100,
+            2,
+            "_ZN8dActor_c11OnAttacked2ERS_",
+            0
+          ],
+          [
+            96,
+            2,
+            "_ZN8dActor_c11OnAttacked1ERS_",
+            0
+          ],
+          [
+            92,
+            2,
+            "_ZN8dActor_c15OnGroundPoundedERS_",
+            0
+          ],
+          [
+            88,
+            2,
+            "_ZN8dActor_c9Virtual50Ev",
+            0
+          ],
+          [
+            84,
+            2,
+            "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+            0
+          ],
+          [
+            80,
+            2,
+            "_ZN8dActor_c13OnYoshiTryEatEv",
+            0
+          ],
+          [
+            52,
+            2,
+            "_ZN8dActor_c11AfterRenderEj",
+            0
+          ],
+          [
+            48,
+            2,
+            "_ZN8dActor_c12BeforeRenderEv",
+            0
+          ],
+          [
+            40,
+            2,
+            "_ZN8dActor_c13AfterBehaviorEj",
+            0
+          ],
+          [
+            36,
+            2,
+            "_ZN8dActor_c14BeforeBehaviorEv",
+            0
+          ],
+          [
+            28,
+            2,
+            "_ZN8dActor_c21AfterCleanupResourcesEj",
+            0
+          ],
+          [
+            24,
+            2,
+            "_ZN8dActor_c22BeforeCleanupResourcesEv",
+            0
+          ],
+          [
+            16,
+            2,
+            "_ZN8dActor_c18AfterInitResourcesEj",
+            0
+          ],
+          [
+            12,
+            2,
+            "_ZN8dActor_c19BeforeInitResourcesEv",
+            0
+          ],
+          [
+            132,
+            2,
+            "_ZN10dBgActor_c4KillEv",
+            0
+          ],
+          [
+            44,
+            2,
+            "_ZN16daObjKaitendai_c6RenderEv",
+            0
+          ],
+          [
+            32,
+            2,
+            "_ZN16daObjKaitendai_c8BehaviorEv",
+            0
+          ],
+          [
+            76,
+            2,
+            "_ZN20daObjKm3_Kaitendai_cD0Ev",
+            0
+          ],
+          [
+            8,
+            2,
+            "_ZN20daObjKm3_Kaitendai_c13InitResourcesEv",
+            0
+          ],
+          [
+            20,
+            2,
+            "_ZN20daObjKm3_Kaitendai_c16CleanupResourcesEv",
+            0
+          ],
+          [
+            72,
+            2,
+            "_ZN20daObjKm3_Kaitendai_cD1Ev",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_cD0Ev": {
+        "size": 100,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de948109fe50040a0e144009fe5001084e540109fe5000084e5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb20109fe50400a0e1001091e5000000eb0400a0e11040bde81eff2fe100000000000000000000000000000000",
+        "relocations": [
+          [
+            36,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            52,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            68,
+            1,
+            "_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE",
+            -8
+          ],
+          [
+            84,
+            2,
+            "_ZTV20daObjKm3_Kaitendai_c",
+            8
+          ],
+          [
+            88,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            92,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ],
+          [
+            96,
+            2,
+            "data_020a0eac",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_c13InitResourcesEv": {
+        "size": 56,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "082090e51c109fe5ff2002e2010052e3f020d1e110109f0510c09fe5f020d1010c109fe51cff2fe100000000000000000000000000000000",
+        "relocations": [
+          [
+            40,
+            2,
+            "data_ov047_02112320",
+            0
+          ],
+          [
+            44,
+            2,
+            "data_ov047_02112324",
+            0
+          ],
+          [
+            48,
+            2,
+            "func_ov002_020b676c",
+            0
+          ],
+          [
+            52,
+            2,
+            "data_ov047_02112334",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_c16CleanupResourcesEv": {
+        "size": 20,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "04c09fe504109fe51cff2fe10000000000000000",
+        "relocations": [
+          [
+            12,
+            2,
+            "func_ov002_020b66a8",
+            0
+          ],
+          [
+            16,
+            2,
+            "data_ov047_02112334",
+            0
+          ]
+        ]
+      },
+      "_ZN20daObjKm3_Kaitendai_cD1Ev": {
+        "size": 80,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de938109fe50040a0e134009fe5001084e530109fe5000084e5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb0400a0e11040bde81eff2fe1000000000000000000000000",
+        "relocations": [
+          [
+            36,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            52,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            68,
+            2,
+            "_ZTV20daObjKm3_Kaitendai_c",
+            8
+          ],
+          [
+            72,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            76,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ]
+        ]
+      },
+      "_ZN16daObjKaitendai_cD2Ev": {
+        "size": 68,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de930209fe50040a0e12c109fe5002084e5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb0400a0e11040bde81eff2fe10000000000000000",
+        "relocations": [
+          [
+            28,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            36,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            44,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            60,
+            2,
+            "_ZTV16daObjKaitendai_c",
+            8
+          ],
+          [
+            64,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ]
+        ]
+      },
+      "_ZN10dBgActor_cD2Ev": {
+        "size": 56,
+        "kind": "STT_FUNC",
+        "section": ".text",
+        "align": 4,
+        "bytes": "10402de90040a0e124109fe5490f84e2001084e5000000ebd40084e2000000eb0400a0e1000000eb0400a0e11040bde81eff2fe100000000",
+        "relocations": [
+          [
+            20,
+            1,
+            "_ZN10dBgW_KcMbgD1Ev",
+            -8
+          ],
+          [
+            28,
+            1,
+            "_ZN5ModelD1Ev",
+            -8
+          ],
+          [
+            36,
+            1,
+            "_ZN8dActor_cD2Ev",
+            -8
+          ],
+          [
+            52,
+            2,
+            "_ZTV10dBgActor_c",
+            8
+          ]
+        ]
+      }
+    },
+    "canonical_name_map": {
+      "gKm3KaitendaiClps": "data_ov047_02111bf4",
+      "gKm3KaitendaiRotationIncrement": "data_ov047_02112320",
+      "gKm3KaitendaiAlternateRotationIncrement": "data_ov047_02112324"
+    }
+  },
+  "final_objects": [
+    {
+      "symbol": "gKm3KaitendaiRotationIncrement",
+      "address": "0x02112320",
+      "size": 2,
+      "section": "OV047",
+      "bytes": ""
+    },
+    {
+      "symbol": "gKm3KaitendaiAlternateRotationIncrement",
+      "address": "0x02112324",
+      "size": 2,
+      "section": "OV047",
+      "bytes": ""
+    },
+    {
+      "symbol": "gKm3KaitendaiClps",
+      "address": "0x02111bf4",
+      "size": 24,
+      "section": "OV047",
+      "bytes": ""
+    }
+  ],
+  "scratch": {
+    "result": "scratch-data-verified",
+    "rom": {
+      "bytes": 16777216,
+      "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+      "matchesStockRom": true
+    },
+    "owned_sections": {
+      "ok": true,
+      "claimed": 5,
+      "rows": [
+        {
+          "section": ".init",
+          "start": "0x02111748",
+          "end": "0x021117b4",
+          "emittedBytes": 108,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 10
+        },
+        {
+          "section": ".ctor",
+          "start": "0x021119c8",
+          "end": "0x021119cc",
+          "emittedBytes": 4,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 1
+        },
+        {
+          "section": ".rodata",
+          "start": "0x02111bf4",
+          "end": "0x02111c0c",
+          "emittedBytes": 24,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 0
+        },
+        {
+          "section": ".data",
+          "start": "0x02112320",
+          "end": "0x021123fc",
+          "emittedBytes": 220,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 40
+        },
+        {
+          "section": ".bss",
+          "start": "0x02112608",
+          "end": "0x02112630",
+          "emittedBytes": 40,
+          "sizeOk": true,
+          "bytesOk": true,
+          "differingWords": 0,
+          "relocCount": 0
+        }
+      ],
+      "symbolErrors": [],
+      "relocations": [
+        {
+          "section": ".init",
+          "source": "0x02111758",
+          "type": 1,
+          "symbol": "func_02017acc",
+          "kind": "arm_call",
+          "addend": -8,
+          "expectedType": "R_ARM_PC24",
+          "expectedSymbol": "func_02017acc",
+          "expectedAddend": -8,
+          "expectedEmittedAddend": -8,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02017acc",
+          "configuredKind": "arm_call",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02017acc",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x02111768",
+          "type": 1,
+          "symbol": "func_020731dc",
+          "kind": "arm_call",
+          "addend": -8,
+          "expectedType": "R_ARM_PC24",
+          "expectedSymbol": "func_020731dc",
+          "expectedAddend": -8,
+          "expectedEmittedAddend": -8,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x020731dc",
+          "configuredKind": "arm_call",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x020731dc",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x02111774",
+          "type": 1,
+          "symbol": "func_02017b4c",
+          "kind": "arm_call",
+          "addend": -8,
+          "expectedType": "R_ARM_PC24",
+          "expectedSymbol": "func_02017b4c",
+          "expectedAddend": -8,
+          "expectedEmittedAddend": -8,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02017b4c",
+          "configuredKind": "arm_call",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02017b4c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x02111784",
+          "type": 1,
+          "symbol": "func_020731dc",
+          "kind": "arm_call",
+          "addend": -8,
+          "expectedType": "R_ARM_PC24",
+          "expectedSymbol": "func_020731dc",
+          "expectedAddend": -8,
+          "expectedEmittedAddend": -8,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x020731dc",
+          "configuredKind": "arm_call",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x020731dc",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x02111794",
+          "type": 2,
+          "symbol": "data_ov047_02112610",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "data_ov047_02112610",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112610",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112610",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x0211179c",
+          "type": 2,
+          "symbol": "func_02017ab4",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "func_02017ab4",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02017ab4",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02017ab4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x021117a0",
+          "type": 2,
+          "symbol": "@955",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "@955",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112618",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112618",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x021117a4",
+          "type": 2,
+          "symbol": "data_ov047_02112608",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "data_ov047_02112608",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112608",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112608",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x021117ac",
+          "type": 2,
+          "symbol": "SharedFilePtr_Destruct_Clsn",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "SharedFilePtr_Destruct_Clsn",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02017b34",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02017b34",
+          "verdict": "OK"
+        },
+        {
+          "section": ".init",
+          "source": "0x021117b0",
+          "type": 2,
+          "symbol": "@957",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "@957",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112624",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112624",
+          "verdict": "OK"
+        },
+        {
+          "section": ".ctor",
+          "source": "0x021119c8",
+          "type": 2,
+          "symbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "__sinit_d_a_obj_km3_kaitendai.cpp",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02111748",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02111748",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x0211232c",
+          "type": 2,
+          "symbol": "_ZTS20daObjKm3_Kaitendai_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTS20daObjKm3_Kaitendai_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112340",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112340",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112330",
+          "type": 2,
+          "symbol": "_ZTI16daObjKaitendai_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTI16daObjKaitendai_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov002"
+          ],
+          "candidateModule": "ov002",
+          "candidate": "0x021091ac",
+          "configuredKind": "load",
+          "configuredModule": "ov002",
+          "configuredModules": [
+            "ov002"
+          ],
+          "configured": "0x021091ac",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112328",
+          "type": 2,
+          "symbol": "_ZTVN3abi20__si_class_type_infoE",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTVN3abi20__si_class_type_infoE",
+          "expectedAddend": 8,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0209a764",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0209a764",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x0211233c",
+          "type": 2,
+          "symbol": "gKm3KaitendaiClps",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "gKm3KaitendaiClps",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02111bf4",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02111bf4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112338",
+          "type": 2,
+          "symbol": "data_ov047_02112608",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "data_ov047_02112608",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112608",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112608",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112334",
+          "type": 2,
+          "symbol": "data_ov047_02112610",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "data_ov047_02112610",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112610",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112610",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112358",
+          "type": 2,
+          "symbol": "daObjKm3_Kaitendai_c_classInit",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "daObjKm3_Kaitendai_c_classInit",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x021113bc",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x021113bc",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112378",
+          "type": 2,
+          "symbol": "_ZTI20daObjKm3_Kaitendai_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZTI20daObjKm3_Kaitendai_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02112328",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02112328",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123b8",
+          "type": 2,
+          "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c13OnHeapCreatedEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02043494",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02043494",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123b4",
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual38Ejj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c9Virtual38Ejj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0204349c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0204349c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123b0",
+          "type": 2,
+          "symbol": "_ZN7fBase_c9Virtual34Ejj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c9Virtual34Ejj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0204357c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0204357c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123ac",
+          "type": 2,
+          "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN7fBase_c16OnPendingDestroyEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02043ac0",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02043ac0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123f4",
+          "type": 2,
+          "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x020100dc",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x020100dc",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123f0",
+          "type": 2,
+          "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010124",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010124",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123ec",
+          "type": 2,
+          "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0201012c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0201012c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123e8",
+          "type": 2,
+          "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010130",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010130",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123e4",
+          "type": 2,
+          "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010134",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010134",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123e0",
+          "type": 2,
+          "symbol": "_ZN8dActor_c8OnPushedERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c8OnPushedERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010138",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010138",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123dc",
+          "type": 2,
+          "symbol": "_ZN8dActor_c8OnKickedERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c8OnKickedERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0201013c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0201013c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123d8",
+          "type": 2,
+          "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c11OnAttacked2ERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010140",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010140",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123d4",
+          "type": 2,
+          "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c11OnAttacked1ERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010144",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010144",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123d0",
+          "type": 2,
+          "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010148",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010148",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123cc",
+          "type": 2,
+          "symbol": "_ZN8dActor_c9Virtual50Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c9Virtual50Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x0201014c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x0201014c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123c8",
+          "type": 2,
+          "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010154",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010154",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123c4",
+          "type": 2,
+          "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010160",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010160",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123a8",
+          "type": 2,
+          "symbol": "_ZN8dActor_c11AfterRenderEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c11AfterRenderEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010f6c",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010f6c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123a4",
+          "type": 2,
+          "symbol": "_ZN8dActor_c12BeforeRenderEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c12BeforeRenderEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010f78",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010f78",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x0211239c",
+          "type": 2,
+          "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c13AfterBehaviorEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010fc8",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010fc8",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112398",
+          "type": 2,
+          "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c14BeforeBehaviorEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02010fd4",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02010fd4",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112390",
+          "type": 2,
+          "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02011214",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02011214",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x0211238c",
+          "type": 2,
+          "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02011220",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02011220",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112384",
+          "type": 2,
+          "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c18AfterInitResourcesEj",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02011244",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02011244",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112380",
+          "type": 2,
+          "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "arm9"
+          ],
+          "candidateModule": "arm9",
+          "candidate": "0x02011268",
+          "configuredKind": "load",
+          "configuredModule": "arm9",
+          "configuredModules": [
+            "arm9"
+          ],
+          "configured": "0x02011268",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123f8",
+          "type": 2,
+          "symbol": "_ZN10dBgActor_c4KillEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN10dBgActor_c4KillEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov002"
+          ],
+          "candidateModule": "ov002",
+          "candidate": "0x020ee55c",
+          "configuredKind": "load",
+          "configuredModule": "ov002",
+          "configuredModules": [
+            "ov002"
+          ],
+          "configured": "0x020ee55c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123a0",
+          "type": 2,
+          "symbol": "_ZN16daObjKaitendai_c6RenderEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN16daObjKaitendai_c6RenderEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov002"
+          ],
+          "candidateModule": "ov002",
+          "candidate": "0x020b66f0",
+          "configuredKind": "load",
+          "configuredModule": "ov002",
+          "configuredModules": [
+            "ov002"
+          ],
+          "configured": "0x020b66f0",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112394",
+          "type": 2,
+          "symbol": "_ZN16daObjKaitendai_c8BehaviorEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN16daObjKaitendai_c8BehaviorEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov002"
+          ],
+          "candidateModule": "ov002",
+          "candidate": "0x020b6718",
+          "configuredKind": "load",
+          "configuredModule": "ov002",
+          "configuredModules": [
+            "ov002"
+          ],
+          "configured": "0x020b6718",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123c0",
+          "type": 2,
+          "symbol": "_ZN20daObjKm3_Kaitendai_cD0Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN20daObjKm3_Kaitendai_cD0Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x0211130c",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x0211130c",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x0211237c",
+          "type": 2,
+          "symbol": "_ZN20daObjKm3_Kaitendai_c13InitResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN20daObjKm3_Kaitendai_c13InitResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02111384",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02111384",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x02112388",
+          "type": 2,
+          "symbol": "_ZN20daObjKm3_Kaitendai_c16CleanupResourcesEv",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN20daObjKm3_Kaitendai_c16CleanupResourcesEv",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x02111370",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x02111370",
+          "verdict": "OK"
+        },
+        {
+          "section": ".data",
+          "source": "0x021123bc",
+          "type": 2,
+          "symbol": "_ZN20daObjKm3_Kaitendai_cD1Ev",
+          "kind": "load",
+          "addend": 0,
+          "expectedType": "R_ARM_ABS32",
+          "expectedSymbol": "_ZN20daObjKm3_Kaitendai_cD1Ev",
+          "expectedAddend": 0,
+          "expectedEmittedAddend": 0,
+          "expectedModules": [
+            "ov047"
+          ],
+          "candidateModule": "ov047",
+          "candidate": "0x021112bc",
+          "configuredKind": "load",
+          "configuredModule": "ov047",
+          "configuredModules": [
+            "ov047"
+          ],
+          "configured": "0x021112bc",
+          "verdict": "OK"
+        }
+      ],
+      "errors": []
+    },
+    "symbols_new": []
+  },
+  "production": {
+    "status": "passed",
+    "source_build": {
+      "totalCodeFunctions": 11397,
+      "totalCodeBytes": 2238108,
+      "compiledFunctions": 11334,
+      "compiledBytes": 2225480,
+      "sourceFunctions": 11334,
+      "sourceBytes": 2225480,
+      "modFunctions": 0,
+      "modBytes": 0,
+      "sourceBytesPercent": 99.43577343005789,
+      "reproducingFunctions": 11334,
+      "reproducingBytes": 2225480,
+      "mismatchingFunctions": 0,
+      "mismatchingFunctionBytes": 0,
+      "differingSourceBytes": 0,
+      "sourceDataClaims": 339,
+      "sourceBssClaims": 245,
+      "sourceBssBytes": 31216,
+      "reproducingDataClaims": 339,
+      "reproducingDataClaimBytes": 13316,
+      "mismatchingDataClaims": 0,
+      "mismatchingDataClaimBytes": 0
+    },
+    "module_fidelity": {
+      "modulesChecked": 106,
+      "modulesExact": 106,
+      "modulesExpectedOnly": 106,
+      "comparedBytes": 3049600,
+      "differingBytes": 0,
+      "unexpectedDifferingBytes": 0,
+      "percent": 100.0,
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b"
+    },
+    "rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "actual_providers": 12,
+    "optional_rom_data": {
+      "verified": 974,
+      "partial": 1562,
+      "differs": 1,
+      "unnamed": 15,
+      "differingSymbols": [
+        {
+          "module": "arm9",
+          "symbol": "_ZTV10dCcAcPos_c",
+          "addr": 34137860,
+          "bytes": 16
+        }
+      ]
+    }
+  },
+  "provider_binding": {
+    "report": "build/kaitendai-data-provenance.json",
+    "report_sha256": "f771853fa5ecfe6faad0e5d13598d4afebf547a1be6a74e4fab316f8bdfdd662",
+    "build_input_count": 4418,
+    "build_input_map_sha256": "99ae4b17da7dc7e0822c19e42aa964dbbfbfe435c5155880e19dd9d245c713ac",
+    "link_input_count": 2723,
+    "link_input_map_sha256": "1c0b2efa8e6bc0081b0d50456604ed2b3729bddc7f4d41eed34298dda12d9a85"
+  },
+  "source_input_sha256": {
+    "src/game/actors/d_a_obj_km3_kaitendai.cpp": "a6d73bdd86e127f54c90e2e499a5b56d8aeda3d3deeeed47b57a32e5635cb1b7",
+    "include/daObjKm3_Kaitendai_c.h": "c01e94ff9b2e8ce7df7c48657a4bfc144503584d5578a10716fcbe5825544477",
+    "config/tu_manifest.d/ov047/daObjKm3_Kaitendai_c.json": "e905db1c43ad5de04de42f6764d1659e7ec3df8d517c2ee8c300f2a91c31e940",
+    "config/arm9/overlays/ov047/symbols.txt": "b51e69f4a28372f218dc3008d3f3dc9b2ac96602e385b99cbb380c13ebe84f8b",
+    "config/arm9/overlays/ov047/delinks.txt": "b3a5af73c2eaea6e3db3690eb2ec917351101dbb6b6145b978e44c0d80feacac"
+  },
+  "artifact_sha256": {
+    "base.o": "ee2d7e31e8b1087b314f589e2277dfe011fbec7594df96f6de5a4e8fea8cb3ca",
+    "candidate.o": "a8d563d87fb1c137b6954bf70f47f60534fd87be8ed5c35ac3391a0edd088191",
+    "final_link.o": "999a8dbdccef12896d47e4ec7533e89de321687239fdebaba3cf6f93e09a9b13"
+  },
+  "findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "id": "kaitendai-rotation-semantics-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "src/game/actors/d_a_obj_km3_kaitendai.cpp banner and InitResources",
+      "summary": "Old start-angle wording misdescribed the selected parameter.",
+      "reason": "Shared setup stores the argument in mPrevAngleZ; Behavior adds it to mPrevAngleY each frame. Names and wording now describe rotation increments. Shared source is unchanged."
+    },
+    {
+      "id": "kaitendai-handle-layout-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "Km3KaitendaiModelFilePtr and Km3KaitendaiClsnFilePtr",
+      "summary": "Existing runtime handle wrappers retain two raw words and numeric global names.",
+      "reason": "This slice adds the measured rotation and CLPS objects only; wrapper fields and descriptor/handle names require a separately owned lifecycle reconstruction with complete initializer proof.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4061",
+      "owner": "Next independently claimed Kaitendai leaf reconstruction producer"
+    },
+    {
+      "id": "kaitendai-shared-interface-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "ResourceDescriptor::clps and func_ov002_020b676c / func_ov002_020b66a8",
+      "summary": "Shared setup/cleanup helpers retain address names and an opaque mutable CLPS pointer contract.",
+      "reason": "The shared base is actively reserved by yegg-native-current-dfd-continuation1016. Observed CLPS consumers read the block; a local explicit const/representation conversion preserves the existing ABI without editing or hiding its shared contract.",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4061",
+      "owner": "Shared Kaitendai base owner, coordinated with the next leaf producer"
+    }
+  ],
+  "gate_limits": {
+    "standalone": "5/5 text MATCH; 11 inherited unlicensed outputs, zero policy errors; standalone does not establish whole-TU admission.",
+    "strict": "Five VERIFIED, existing initializer BLIND-6, zero blocking. Full108-byte raw initializer/canonical relocations unchanged; complete owned .init/.ctor relocated link proof covers this blind diagnostic.",
+    "symbol_audit": "Nine baseline symbol errors; zero new.",
+    "declaration_agreement": "762 existing disagreements in changed scope; no new disagreements or local copies of header declarations.",
+    "header": "Leaf header comment corrected; no field/signature changes. Shared base header unchanged. affected_src identifies one source consumer; header checker counts0commented fields and confirms0x320extent.",
+    "naming_ledger": "No ov047 ledger row for the three numeric identities. Existing chains preserved; owned experiment records exact mapping. Reserved decl_common.h retains unused same-type numeric halfword declarations.",
+    "unknown_tail": "Following eight FF bytes are excluded; no type, ownership, padding or third-entry claim."
+  },
+  "corrections": [
+    "Current standalone verification summary corrected from stale13 to measured11 unlicensed outputs; historical link receipts retained.",
+    "A reused unbound research catalog reported NitroFS1231; a fresh catalog from this task stock ROM d150 proves zero-based FAT1232. Runtime handle, path and payload hash are identical.",
+    "Current registration-node evidence now distinguishes actual @380/@381 from historical @366/@367.",
+    "Early review found the leaf header repeated start-angle wording; corrected before final freeze and full consumer/input-bound revalidation."
+  ],
+  "commands": [
+    "python build/raw-proof.py",
+    "python tools/tubuild.py linkcheck --baseline --module ov047 -j16",
+    "python tools/tubuild.py linkcheck ov047/daObjKm3_Kaitendai_c -j16",
+    "python build/run-provenance.py -j16 --report-json build/final-production.json",
+    "python tools/prepush_linkcheck.py --range 1b98141e598440a0432317b58678f3c5c088d558..HEAD"
+  ],
+  "current_main_integration_1018": {
+    "tested_commit": "1f6c25005edc428a996b9a7f744f12aba4da61d0",
+    "tested_base": "f60e638b5054c4451316de058898c4bf211bf1f0",
+    "route": {
+      "output": ".rodata.kaitendai",
+      "input_section": ".rodata",
+      "start": "0x02111bf4",
+      "end": "0x02111c0c"
+    },
+    "unchanged_kuruma_range": [
+      "0x02111ab4",
+      "0x02111ac4"
+    ],
+    "rom_owned_gap": {
+      "section": ".data_mid",
+      "start": "0x02111ac4",
+      "end": "0x02111bf4",
+      "size": 304
+    },
+    "commands": [
+      "python tools/tubuild.py linkcheck --baseline --module ov047 -j16",
+      "python tools/tubuild.py linkcheck ov047/daObjKm3_Kaitendai_c -j16",
+      "python tools/rombuild.py -j16 --no-rom --report-json build/combined-routed-rombuild.json --data-provenance-requests build/combined-data-requests.json",
+      "python tools/prepush_linkcheck.py --range origin/main..HEAD"
+    ],
+    "scratch_result": "scratch-data-verified",
+    "rom": {
+      "bytes": 16777216,
+      "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+      "matchesStockRom": true
+    },
+    "module_fidelity": {
+      "modulesChecked": 106,
+      "modulesExact": 106,
+      "modulesExpectedOnly": 106,
+      "comparedBytes": 3049600,
+      "differingBytes": 0,
+      "unexpectedDifferingBytes": 0,
+      "percent": 100.0,
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b"
+    },
+    "source_build": {
+      "totalCodeFunctions": 11397,
+      "totalCodeBytes": 2238108,
+      "compiledFunctions": 11334,
+      "compiledBytes": 2225480,
+      "sourceFunctions": 11334,
+      "sourceBytes": 2225480,
+      "modFunctions": 0,
+      "modBytes": 0,
+      "sourceBytesPercent": 99.43577343005789,
+      "reproducingFunctions": 11334,
+      "reproducingBytes": 2225480,
+      "mismatchingFunctions": 0,
+      "mismatchingFunctionBytes": 0,
+      "differingSourceBytes": 0,
+      "sourceDataClaims": 354,
+      "sourceBssClaims": 247,
+      "sourceBssBytes": 31632,
+      "reproducingDataClaims": 354,
+      "reproducingDataClaimBytes": 15224,
+      "mismatchingDataClaims": 0,
+      "mismatchingDataClaimBytes": 0
+    },
+    "baseline_symbol_errors": 9,
+    "new_symbol_errors": 0,
+    "prepush": {
+      "verified": 5,
+      "warning": "existing initializer BLIND-6; complete initializer bytes and relocation destinations are separately covered by whole-object scratch and production link proofs",
+      "blocking": 0
+    },
+    "providers": [
+      {
+        "module": "ov047",
+        "symbol": "gKm3KaitendaiClps",
+        "address": 34675700,
+        "size": 24,
+        "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+        "section": ".rodata.kaitendai",
+        "status": "source-bytes-verified",
+        "provider_sha256": "d1059927db30a4e5443883436b2509a62be4a769dbd31393a4c30a35c569ab15"
+      },
+      {
+        "module": "ov047",
+        "symbol": "gKm3KurumaClps",
+        "address": 34675380,
+        "size": 16,
+        "source": "src/game/actors/d_a_obj_km3_kuruma.cpp",
+        "section": ".rodata",
+        "status": "source-bytes-verified",
+        "provider_sha256": "2e1c1f7af9617ff13b75a0932c4a2d889e1fbe3df5f7869ca6e6d65e2818c911"
+      },
+      {
+        "module": "ov047",
+        "symbol": "gKm3KaitendaiRotationIncrement",
+        "address": 34677536,
+        "size": 2,
+        "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+        "section": ".data",
+        "status": "source-bytes-verified",
+        "provider_sha256": "d1059927db30a4e5443883436b2509a62be4a769dbd31393a4c30a35c569ab15"
+      },
+      {
+        "module": "ov047",
+        "symbol": "gKm3KaitendaiAlternateRotationIncrement",
+        "address": 34677540,
+        "size": 2,
+        "source": "src/game/actors/d_a_obj_km3_kaitendai.cpp",
+        "section": ".data",
+        "status": "source-bytes-verified",
+        "provider_sha256": "d1059927db30a4e5443883436b2509a62be4a769dbd31393a4c30a35c569ab15"
+      }
+    ],
+    "artifact_sha256": {
+      "build\\current-control.log": "b3183a2cf30c82116e7313ae67b0f50af2e7751ab29be448eb0b01bffa27f5b9",
+      "build\\current-candidate-link.log": "d96c29dae8df29923e9138e8f21a384dad851d6393950e378e77d40aa5f26327",
+      "build\\combined-routed-rombuild.json": "02436e0390b77a73de157b840515a3cb89110279cffa4888d70fda64fed517c3",
+      "build\\current-prepush.log": "9d9285d6e39f761b717229761452ac315e3b3ecf0e1a03d1732d18975b0cb895"
+    },
+    "limits": "No source/header edits relative to accepted d273b164; all old source findings remain partial. This record adds integration evidence, not recovered original TU ownership. Nine strict symbol diagnostics are pre-existing and not a green symbols check. The 304-byte gap remains ROM-owned.",
+    "finding": {
+      "id": "kaitendai-current-main-section-order-001",
+      "location": "config/arm9/overlays/ov047/delinks.txt; config/tu_manifest.d/ov047/daObjKm3_Kaitendai_c.json",
+      "summary": "A shared ordinary rodata container for Kaitendai and Kuruma conflicts with their opposite code and data ordering in DSD.",
+      "kind": "correctness",
+      "disposition": "fixed",
+      "reason": "Actual DSD generation rejected the broad combined container. Route only the complete 24-byte Kaitendai compiler rodata input section to .rodata.kaitendai, retain Kuruma ordinary rodata and the 304-byte ROM-owned data gap. Fresh control/candidate whole-ROM equality and final production provider checks establish both actors still reproduce their licensed ranges."
+    }
+  }
+}

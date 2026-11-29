@@ -1,11 +1,13 @@
-struct Pair { int a; int b; };
+#include "OamAnimation.h"
 
-int func_0202044c(char* this, int idx)
-{
-    if (idx >= *(int*)(this + 0x10)) return 0;
-    *(int*)(this + 0x14) = idx;
-    *(int*)(this + 4) = ((struct Pair*)*(char**)this)[idx].a;
-    *(int*)(this + 0x18) = ((struct Pair*)*(char**)this)[idx].b;
-    *(int*)(this + 0x1c) = 0;
+/* Show frame idx: load its attribute list and duration and restart its
+ * tick count. Returns 0 (and changes nothing) past the last frame. */
+int func_0202044c(struct OamAnimation *anim, int idx) {
+    if (idx >= anim->frameCount)
+        return 0;
+    anim->frame = idx;
+    anim->tile = anim->frames[idx].tile;
+    anim->frameDuration = anim->frames[idx].duration;
+    anim->elapsed = 0;
     return 1;
 }

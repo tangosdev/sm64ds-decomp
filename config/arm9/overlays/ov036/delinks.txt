@@ -1,7 +1,16 @@
     .text       start:0x021111a0 end:0x021125b0 kind:code align:32
     .init       start:0x021125b0 end:0x021129dc kind:code align:4
     .ctor       start:0x021129dc end:0x021129f8 kind:rodata align:4
-    .data       start:0x02112a00 end:0x02114020 kind:data align:32
+    .data       start:0x02112a00 end:0x02113b18 kind:data align:32
+    .data.data_ov036_02113b18 start:0x02113b18 end:0x02113b1c kind:data align:4
+    .data.data_ov036_02113b1c start:0x02113b1c end:0x02113b20 kind:data align:4
+    .data.gap5 start:0x02113b20 end:0x02113b2c kind:data align:4
+    .data.data_ov036_02113b2c start:0x02113b2c end:0x02113b38 kind:data align:4
+    .data.gap7 start:0x02113b38 end:0x02113d78 kind:data align:4
+    .data.data_ov036_02113d78 start:0x02113d78 end:0x02113d84 kind:data align:4
+    .data.gap8 start:0x02113d84 end:0x02113e4c kind:data align:4
+    .data.data_ov036_02113e4c start:0x02113e4c end:0x02113f4c kind:data align:4
+    .data.data_ov036_02113f4c start:0x02113f4c end:0x02114020 kind:data align:4
     .bss        start:0x02114020 end:0x021141e0 kind:bss align:32
 src/game/actors/d_a_obj_rc_buranko.cpp:
     complete
@@ -16,16 +25,21 @@ src/game/actors/d_a_obj_rc_kaitendai.cpp:
     .init start:0x0211261c end:0x02112688
     .ctor start:0x021129e0 end:0x021129e4
     .bss start:0x02114048 end:0x02114070
+    .data.data_ov036_02113b2c start:0x02113b2c end:0x02113b38
+    .data.data_ov036_02113b18 start:0x02113b18 end:0x02113b1c
+    .data.data_ov036_02113b1c start:0x02113b1c end:0x02113b20
 
 src/game/actors/d_a_obj_rc_hane.cpp:
     complete
+    .data.gap7 start:0x02113bf4 end:0x02113cb4
     .text start:0x02111580 end:0x0211193c
     .init start:0x02112688 end:0x021126c8
     .ctor start:0x021129e4 end:0x021129e8
     .bss start:0x02114070 end:0x02114084
 
-src/actors/daObjRc_Tikuwa_c.cpp:
+src/game/actors/d_a_obj_rc_tikuwa.cpp:
     complete
+    .data.gap7 start:0x02113cb4 end:0x02113d78
     .text start:0x0211193c end:0x02111d14
     .init start:0x021126c8 end:0x02112730
     .ctor start:0x021129e8 end:0x021129ec
@@ -33,15 +47,17 @@ src/actors/daObjRc_Tikuwa_c.cpp:
 
 src/game/actors/d_a_obj_rc_guruguru.cpp:
     complete
+    .data.gap8 start:0x02113d84 end:0x02113e4c
     .text start:0x02111d14 end:0x02111f8c
     .init start:0x02112730 end:0x0211279c
     .ctor start:0x021129ec end:0x021129f0
     .bss start:0x021140ac end:0x021140d4
+    .data.data_ov036_02113d78 start:0x02113d78 end:0x02113d84
 
 src/game/actors/d_a_obj_rc_dorifu.cpp:
     complete
     .text start:0x02111f8c end:0x02112158
-    .data start:0x02113e4c end:0x02113f4c
+    .data.data_ov036_02113e4c start:0x02113e4c end:0x02113f4c
     .init start:0x0211279c end:0x02112944
     .ctor start:0x021129f0 end:0x021129f4
     .bss start:0x021140d4 end:0x0211419c
@@ -51,5 +67,9 @@ src/game/actors/d_a_obj_rc_carpet.cpp:
     .text start:0x02112158 end:0x021125b0
     .init start:0x02112944 end:0x021129dc
     .ctor start:0x021129f4 end:0x021129f8
-    .data start:0x02113f4c end:0x02114020
-    .bss start:0x0211419c end:0x021141d8
+    .data.data_ov036_02113f4c start:0x02113f4c end:0x02114020
+    .bss start:0x0211419c end:0x021141e0
+
+src/game/stages/d_s_map_ov036.c:
+    complete
+    .data start:0x02112a00 end:0x02113a54

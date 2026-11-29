@@ -1,8 +1,8 @@
 {
   "id": "ov090/daMenbo_c",
   "module": "ov090",
-  "source": "src/actors/daMenbo_c.cpp",
-  "promoted_source": "src/actors/daMenbo_c.cpp",
+  "source": "src/game/actors/d_a_menbo.cpp",
+  "promoted_source": "src/game/actors/d_a_menbo.cpp",
   "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "medium",
@@ -10,8 +10,8 @@
     "HISTORY: contiguous linker run: 0x2130f00..0x2132654, 24 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daMenbo_c",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "the compiler-generated __sinit_daMenbo_c.cpp is byte-identical to retail __sinit_ov090_02133ce8 (0x1c0): it constructs the model handle at 0x021344a0 (file 0x39f), the four anim handles at 0x02134488/0x02134480/0x02134490/0x02134498 (files 0x3a0..0x3a3), registers each destructor, then copies the eight pointer-to-member descriptors at 0x021340e0..0x02134118 into the four state nodes at 0x021344e4..0x02134514. The ctor word at 0x021340c4 points at that initializer.",
-    "CLASSINIT TAIL FOLD (2026-10-09): daMenbo_c_classInit (0x02132654..0x0213269c) abuts this TU's .text end with no gap and is now inside it, appended last under the file-level #pragma defer_codegen off and spelled `return new daMenbo_c;` (operator new 0x3b0, dEnemyBase_c base ctor, _ZTV9daMenbo_c vptr store, dCcAcPos_c/dBgCh_Actr/ModelAnim member ctors -- the retired shard's hand-spelled sequence). It builds only this class, for the MENBO profile; the unit is 0x02130f00..0x0213269c, bounded above by src/actors/daManta_c.cpp, which starts exactly at 0x0213269c. The earlier note's appeal to the daBDonketu_c/daBtfly_c boundary was a conservative choice, not evidence the factory belongs elsewhere."
+    "the compiler-generated __sinit_d_a_menbo.cpp is byte-identical to retail __sinit_ov090_02133ce8 (0x1c0): it constructs the model handle at 0x021344a0 (file 0x39f), the four anim handles at 0x02134488/0x02134480/0x02134490/0x02134498 (files 0x3a0..0x3a3), registers each destructor, then copies the eight pointer-to-member descriptors at 0x021340e0..0x02134118 into the four state nodes at 0x021344e4..0x02134514. The ctor word at 0x021340c4 points at that initializer.",
+    "CLASSINIT TAIL FOLD (2026-10-09): daMenbo_c_classInit (0x02132654..0x0213269c) abuts this TU's .text end with no gap and is now inside it, appended last under the file-level #pragma defer_codegen off and spelled `return new daMenbo_c;` (operator new 0x3b0, dEnemyBase_c base ctor, _ZTV9daMenbo_c vptr store, dCcAcPos_c/dBgCh_Actr/dExtAnmModel_c member ctors -- the retired shard's hand-spelled sequence). It builds only this class, for the MENBO profile; the unit is 0x02130f00..0x0213269c, bounded above by src/game/actors/d_a_manta.cpp, which starts exactly at 0x0213269c. The earlier note's appeal to the daBDonketu_c/daBtfly_c boundary was a conservative choice, not evidence the factory belongs elsewhere."
   ],
   "sections": [
     {
@@ -32,7 +32,7 @@
     {
       "name": ".data",
       "start": "0x021340e0",
-      "end": "0x02134120"
+      "end": "0x02134138"
     },
     {
       "name": ".bss",
@@ -56,98 +56,98 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov090_02130f94",
+      "symbol": "_ZN9daMenbo_c16UpdateLegRipplesEv",
       "address": "0x02130f94",
       "size": "0x00000120",
       "legacy_source": "src/func_ov090_02130f94.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_ov090_021310b4",
+      "symbol": "_ZN9daMenbo_c13HandleContactEv",
       "address": "0x021310b4",
       "size": "0x000002c4",
       "legacy_source": "src/func_ov090_021310b4.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_ov090_02131378",
+      "symbol": "_ZN9daMenbo_c14UpdateSurfaceYEv",
       "address": "0x02131378",
       "size": "0x00000128",
       "legacy_source": "src/func_ov090_02131378.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "func_ov090_021314a0",
+      "symbol": "_ZN9daMenbo_c17UpdateChaseTargetEv",
       "address": "0x021314a0",
       "size": "0x000000e4",
       "legacy_source": "src/func_ov090_021314a0.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131584Ev",
+      "symbol": "_ZN9daMenbo_c12St_Idle_MainEv",
       "address": "0x02131584",
       "size": "0x00000084",
       "legacy_source": "src/func_ov090_02131584.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131608Ev",
+      "symbol": "_ZN9daMenbo_c12St_Idle_InitEv",
       "address": "0x02131608",
       "size": "0x00000040",
       "legacy_source": "src/func_ov090_02131608.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131648Ev",
+      "symbol": "_ZN9daMenbo_c14St_Patrol_MainEv",
       "address": "0x02131648",
       "size": "0x0000042c",
       "legacy_source": "src/func_ov090_02131648.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131a74Ev",
+      "symbol": "_ZN9daMenbo_c14St_Patrol_InitEv",
       "address": "0x02131a74",
       "size": "0x00000050",
       "legacy_source": "src/func_ov090_02131a74.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131ac4Ev",
+      "symbol": "_ZN9daMenbo_c17St_WaterRest_MainEv",
       "address": "0x02131ac4",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov090_02131ac4.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131b94Ev",
+      "symbol": "_ZN9daMenbo_c17St_WaterRest_InitEv",
       "address": "0x02131b94",
       "size": "0x000000b4",
       "legacy_source": "src/func_ov090_02131b94.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131c48Ev",
+      "symbol": "_ZN9daMenbo_c18St_WaterChase_MainEv",
       "address": "0x02131c48",
       "size": "0x00000168",
       "legacy_source": "src/func_ov090_02131c48.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131db0Ev",
+      "symbol": "_ZN9daMenbo_c18St_WaterChase_InitEv",
       "address": "0x02131db0",
       "size": "0x00000050",
       "legacy_source": "src/func_ov090_02131db0.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_ov090_02131e00",
+      "symbol": "_ZN9daMenbo_c8SetStateEPMS_FivE",
       "address": "0x02131e00",
       "size": "0x00000050",
       "legacy_source": "src/func_ov090_02131e00.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "func_ov090_02131e50",
+      "symbol": "_ZN9daMenbo_c17UpdateModelMatrixEv",
       "address": "0x02131e50",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov090_02131e50.c",
@@ -196,10 +196,10 @@
       "ordinal": 21
     },
     {
-      "symbol": "_ZN9daMenbo_c13OnTurnIntoEggER6Player",
+      "symbol": "_ZN9daMenbo_c13OnTurnIntoEggER7daPly_c",
       "address": "0x02132620",
       "size": "0x0000002c",
-      "legacy_source": "src/_ZN9daMenbo_c13OnTurnIntoEggER6Player.cpp",
+      "legacy_source": "src/_ZN9daMenbo_c13OnTurnIntoEggER7daPly_c.cpp",
       "ordinal": 22
     },
     {
@@ -210,7 +210,7 @@
       "ordinal": 23
     },
     {
-      "symbol": "daMenbo_c_classInit",
+      "symbol": "_Z19daMenbo_c_classInitv",
       "address": "0x02132654",
       "size": "0x00000048",
       "legacy_source": "src/d_a_menbo.c",
@@ -219,7 +219,7 @@
   ],
   "init": [
     {
-      "symbol": "__sinit_daMenbo_c.cpp",
+      "symbol": "__sinit_d_a_menbo.cpp",
       "address": "0x02133ce8",
       "size": "0x1c0",
       "binding": "STB_GLOBAL",
@@ -228,7 +228,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daMenbo_c.cpp",
+      "symbol": ".p__sinit_d_a_menbo.cpp",
       "address": "0x021340c4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -291,6 +291,20 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler temporary for the water-rest entry pointer-to-member descriptor; retail first word is 0x02131b94"
+    },
+    {
+      "symbol": "_ZTS9daMenbo_c",
+      "address": "0x02134120",
+      "size": "0xb",
+      "binding": "STB_LOPROC",
+      "evidence": "class name string; reaching the cylinder offset forces the class's own RTTI name into this claim"
+    },
+    {
+      "symbol": "data_ov090_0213412c",
+      "address": "0x0213412c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "collision-cylinder offset (0, 0x1e000, 0)"
     }
   ],
   "bss": [
@@ -388,52 +402,15 @@
       "evidence": "patrol state node; the initializer copies the 0x021340e8/0x021340e0 descriptors into it"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN17MenboModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN17MenboModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN21MenboAnimationFilePtrC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the anim wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21MenboAnimationFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the anim SharedFilePtr family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and five direct retail references in this initializer"
-    }
-  ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daMenbo_c.cpp",
+      "symbol": "__sinit_d_a_menbo.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daMenbo_c.cpp",
+      "symbol": ".p__sinit_d_a_menbo.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -523,7 +500,7 @@
       "source": "0x02133cf8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -533,7 +510,7 @@
       "source": "0x02133d08",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -543,7 +520,7 @@
       "source": "0x02133d14",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -553,7 +530,7 @@
       "source": "0x02133d24",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -563,7 +540,7 @@
       "source": "0x02133d30",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -573,7 +550,7 @@
       "source": "0x02133d40",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -583,7 +560,7 @@
       "source": "0x02133d4c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -593,7 +570,7 @@
       "source": "0x02133d5c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -603,7 +580,7 @@
       "source": "0x02133d68",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -613,7 +590,7 @@
       "source": "0x02133d78",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -633,7 +610,7 @@
       "source": "0x02133e40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -663,7 +640,7 @@
       "source": "0x02133e4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -863,7 +840,7 @@
       "source": "0x021340c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daMenbo_c.cpp",
+      "symbol": "__sinit_d_a_menbo.cpp",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02133ce8"
@@ -873,7 +850,7 @@
       "source": "0x021340e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131648Ev",
+      "symbol": "_ZN9daMenbo_c14St_Patrol_MainEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131648"
@@ -883,7 +860,7 @@
       "source": "0x021340e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131a74Ev",
+      "symbol": "_ZN9daMenbo_c14St_Patrol_InitEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131a74"
@@ -893,7 +870,7 @@
       "source": "0x021340f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131608Ev",
+      "symbol": "_ZN9daMenbo_c12St_Idle_InitEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131608"
@@ -903,7 +880,7 @@
       "source": "0x021340f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131ac4Ev",
+      "symbol": "_ZN9daMenbo_c17St_WaterRest_MainEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131ac4"
@@ -913,7 +890,7 @@
       "source": "0x02134100",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131584Ev",
+      "symbol": "_ZN9daMenbo_c12St_Idle_MainEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131584"
@@ -923,7 +900,7 @@
       "source": "0x02134108",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131c48Ev",
+      "symbol": "_ZN9daMenbo_c18St_WaterChase_MainEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131c48"
@@ -933,7 +910,7 @@
       "source": "0x02134110",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131db0Ev",
+      "symbol": "_ZN9daMenbo_c18St_WaterChase_InitEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131db0"
@@ -943,7 +920,7 @@
       "source": "0x02134118",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daMenbo_c19func_ov090_02131b94Ev",
+      "symbol": "_ZN9daMenbo_c17St_WaterRest_InitEv",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02131b94"
@@ -951,14 +928,15 @@
   ],
   "notes": [
     "Generated by tools/tubuild.py create, then hand-written: the generated shadow did not compile (three stand-in structs collided with the real headers) and its reverse-source layout is incompatible with the pragma bracket this TU needs. The shipped file is ROM-ascending under the defer_codegen pragma. See the file's own header comment for every reconciliation and every control.",
-    "PRAGMA, MEASURED. The legacy shard src/func_ov090_02130f94.c carried two file-global pragma lines and both are live: a delete-outright control on that shard alone against the cartridge gives MATCH with both present, size 0x130 without opt_strength_reduction off, size 0x11c without opt_common_subs off and size 0x12c without either. In the merged input the bracket had to be INVERTED. An off bracket around that one member does not bind, tried four ways: an off and on pair around it, a push and pop pair around it, the same without a forward declaration ahead of the bracket, and a span reaching from the top of the file to the end of that member. All four leave it DIFF at 999 words while the other twenty-three match. Both settings are held off for the whole file instead, and the two members that want common subexpressions back, func_ov090_02131378 and _ZN9daMenbo_c8BehaviorEv, carry an opt_common_subs on bracket at their own definitions. Scores: whole file off with no on bracket, 22 of 24; on bracket spelled opt_strength_reduction, still 22 of 24; on bracket spelled opt_common_subs, 24 of 24.",
+    "PRAGMA, MEASURED (opt_common_subs part superseded, #821: on the current source the four opt_common_subs lines change no body, data or relocation, only the compiler-numbered @NNN names, so they were removed and those renames re-keyed by address; opt_strength_reduction off is still live for UpdateLegRipples, 0x124 without it). The legacy shard src/UpdateLegRipples.c carried two file-global pragma lines and both are live: a delete-outright control on that shard alone against the cartridge gives MATCH with both present, size 0x130 without opt_strength_reduction off, size 0x11c without opt_common_subs off and size 0x12c without either. In the merged input the bracket had to be INVERTED. An off bracket around that one member does not bind, tried four ways: an off and on pair around it, a push and pop pair around it, the same without a forward declaration ahead of the bracket, and a span reaching from the top of the file to the end of that member. All four leave it DIFF at 999 words while the other twenty-three match. Both settings are held off for the whole file instead, and the two members that want common subexpressions back, UpdateSurfaceY and _ZN9daMenbo_c8BehaviorEv, carry an opt_common_subs on bracket at their own definitions. Scores: whole file off with no on bracket, 22 of 24; on bracket spelled opt_strength_reduction, still 22 of 24; on bracket spelled opt_common_subs, 24 of 24.",
     "The defer_codegen pragma is live on its own control: deleting that one line leaves all 24 bodies matching but turns emission order into 23 ordinal pairs out of ROM order.",
-    "INCLUDE ORDER IS MEASURED. common.h must precede daMenbo_c.h. Both spellings of Matrix4x3 share one guard; the flat twelve-word spelling is what func_ov090_02130f94 and func_ov090_02131e50 matched under, and with daMenbo_c.h first func_ov090_02131e50 DIFFs.",
-    "Key-function TU: the destructor is the first virtual daMenbo_c declares and is written out of line here, so this compiler input emits _ZTV9daMenbo_c, _ZTI9daMenbo_c, _ZTS9daMenbo_c and the inherited RTTI chain. This promotion is text-only; .data licensing is not attempted and the ROM keeps supplying those bytes, exactly as the landed ov064/daOts_c and ov064/daBDonketu_c do. g_profile_MENBO at 0x02134144 sits between _ZTI9daMenbo_c and _ZTV9daMenbo_c, so licensing the vtable would need two disjoint .data intervals.",
+    "INCLUDE ORDER IS MEASURED. common.h must precede daMenbo_c.h. Both spellings of Matrix4x3 share one guard; the flat twelve-word spelling is what UpdateLegRipples and UpdateModelMatrix matched under, and with daMenbo_c.h first UpdateModelMatrix DIFFs.",
+    "HISTORY (initial text-only promotion): Key-function TU: the destructor is the first virtual daMenbo_c declares and is written out of line here, so this compiler input emits _ZTV9daMenbo_c, _ZTI9daMenbo_c, _ZTS9daMenbo_c and the inherited RTTI chain. This promotion is text-only; .data licensing is not attempted and the ROM keeps supplying those bytes, exactly as the landed ov064/daOts_c and ov064/daBDonketu_c do. g_profile_MENBO at 0x02134144 sits between _ZTI9daMenbo_c and _ZTV9daMenbo_c, so licensing the vtable would need two disjoint .data intervals. Current intact-object ownership includes the initializer, ctor word, PMF descriptors and BSS in the declared .init/.ctor/.data/.bss sections, in addition to .text. The canonical RTTI and vtable remain externally supplied; the historical text-only description does not describe the current owned storage.",
     "HISTORY: daMenbo_c_classInit at 0x02132654 is NOT part of this TU. The evidenced run ends at 0x02132654 and the factory stays in src/d_a_menbo.c, the same boundary the landed ov064/daBDonketu_c and ov100/daBtfly_c took for their own factories.",
     "ROM RTTI evidence for the class name: _ZTS9daMenbo_c at ov090 0x02134120 holds twelve bytes, the encoded string 9daMenbo_c followed by two zero bytes (terminator and padding), so the receipt dates to this exact spelling and the name is the cartridge's own rather than a coined one. _ZTI9daMenbo_c at 0x02134138 is a three-word abi __si_class_type_info record whose third word is _ZTI12dEnemyBase_c at ov002 0x021081c0. _ZTV9daMenbo_c at 0x02134168 carries a zero offset-to-top at -8 and _ZTI9daMenbo_c at -4, then 31 slots; ten target this run, at indices 0, 3, 6, 9, 12, 16, 17, 18, 19 and 29.",
-    "The file-scope model handle, four anim handles, and four PMF state nodes are defined in this TU. mwcc emits __sinit_daMenbo_c.cpp, the ctor word, the eight anonymous pointer-to-member descriptors, and the five destructor-registration nodes. The eight state handlers were promoted to real daMenbo_c members -- the .data records at 0x021340e0..0x02134118 are pointer-to-member descriptors, so symbols.txt and attribution.json moved to the _ZN9daMenbo_c spellings. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov090_02133ce8.c is retired.",
-    "Local scratch ROM matched this machine's baseline control (ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40). Recorded rom.sha256 is the fleet SHA the other intact-object entries on this main share."
+    "The file-scope model handle, four anim handles, and four PMF state nodes are defined in this TU. mwcc emits __sinit_d_a_menbo.cpp, the ctor word, the eight anonymous pointer-to-member descriptors, and the five destructor-registration nodes. The eight state handlers were promoted to real daMenbo_c members -- the .data records at 0x021340e0..0x02134118 are pointer-to-member descriptors, so symbols.txt and attribution.json moved to the _ZN9daMenbo_c spellings. Class RTTI and the vtable stay externalized. The handwritten src/__sinit_ov090_02133ce8.c is retired.",
+    "Local scratch ROM matched this machine's baseline control (ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40). Recorded rom.sha256 is the fleet SHA the other intact-object entries on this main share.",
+    "Collision property member calls replace local helper declarations. Reconciled 13 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (62 sections, 295 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1077,7 +1055,7 @@
         {
           "section": ".data",
           "start": "0x021340e0",
-          "end": "0x02134120",
+          "end": "0x02134138",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -1271,28 +1249,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -1313,7 +1271,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vector3's four-byte inline destructor, emitted as vague linkage because InitResources and func_ov090_02131648 take Vector3 locals. The cartridge owns it at arm9:0x020072c0 and an enrolled source already reaches it, so this object's copy is a duplicate that production isolation discards. Same row as the landed ov064/daOts_c and ov064/daBDonketu_c."
+      "reason": "Vector3's four-byte inline destructor, emitted as vague linkage because InitResources and St_Patrol_Main take Vector3 locals. The cartridge owns it at arm9:0x020072c0 and an enrolled source already reaches it, so this object's copy is a duplicate that production isolation discards. Same row as the landed ov064/daOts_c and ov064/daBDonketu_c."
     },
     {
       "symbol": "_ZTI7fBase_c",
@@ -1379,85 +1337,79 @@
       "reason": "this class's own __si_class_type_info record, dragged in with the vtable because this TU defines the key function. The cartridge homes it in this overlay at 0x02134138, outside this TU's licensed .text; romdata_check verifies the words and the base pointer before text isolation"
     },
     {
-      "symbol": "_ZTS9daMenbo_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov090",
-      "canonical_address": "0x02134120",
-      "reason": "literal ROM RTTI type-name string for daMenbo_c at ov090:0x02134120, twelve bytes; romdata_check verifies the compiler copy before text isolation"
-    },
-    {
       "symbol": "_ZTV9daMenbo_c",
       "disposition": "deadstrip-data",
       "canonical_module": "ov090",
       "canonical_address": "0x02134168",
-      "reason": "compiler-emitted vtable with the two-word ABI preamble, anchored here because this TU defines the key function, the out-of-line destructor. The cartridge homes it at public address point ov090:0x02134168, that is storage 0x02134160, which no source owns: g_profile_MENBO at 0x02134144 sits between it and the _ZTI and _ZTS pair, so licensing it would need two disjoint .data intervals. This promotion stays text-only and lets the ROM keep supplying those bytes, exactly as the landed ov064/daOts_c does for its own vtable; romdata_check verifies the public address point and all slots before text isolation"
+      "reason": "compiler-emitted vtable with the two-word ABI preamble, anchored here because this TU defines the key function, the out-of-line destructor. The cartridge homes it at public address point ov090:0x02134168, that is storage 0x02134160, which no source owns: g_profile_MENBO at 0x02134144 sits between it and the _ZTI and _ZTS pair, so licensing it would need two disjoint .data intervals. The vtable and canonical RTTI remain externally supplied under this existing metadata policy. This does not make the current TU text-only: its declared ownership retains .text plus .init/.ctor/.data/.bss, including the PMF descriptors, file handles and state nodes. romdata_check verifies the public vtable address point and all slots before metadata externalization."
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@1163",
+      "from": "@1198",
       "to": "@1137",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1182 to @1200 when the opt pragma was removed (#821). Re-keyed +1 (@1200 -> @1201) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1201 to @1224 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1221 to @1162 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1160 to @1147 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1147 to @1144 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1144 to @1206 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1206 to @1211 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1211 to @1209 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1211 to @1213 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1213 to @1215 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1215 to @1214 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1216 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1218 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1222 to @1220 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1220 to @1227 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1200 to @1198 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1164",
+      "from": "@1199",
       "to": "@1138",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1183 to @1201 when the opt pragma was removed (#821). Re-keyed +1 (@1201 -> @1202) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1202 to @1225 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1222 to @1163 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1161 to @1148 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1148 to @1145 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1145 to @1207 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1207 to @1212 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1212 to @1210 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1212 to @1214 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1214 to @1216 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1216 to @1215 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1217 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1219 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1223 to @1221 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1221 to @1228 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1201 to @1199 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1165",
+      "from": "@1200",
       "to": "@1139",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1184 to @1202 when the opt pragma was removed (#821). Re-keyed +1 (@1202 -> @1203) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1203 to @1226 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1223 to @1164 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1162 to @1149 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1149 to @1146 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1146 to @1208 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1208 to @1213 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1213 to @1211 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1213 to @1215 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1215 to @1217 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1217 to @1216 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1218 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1220 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1224 to @1222 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1222 to @1229 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1202 to @1200 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1166",
+      "from": "@1201",
       "to": "@1140",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1185 to @1203 when the opt pragma was removed (#821). Re-keyed +1 (@1203 -> @1204) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1204 to @1227 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1224 to @1165 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1163 to @1150 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1150 to @1147 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1147 to @1209 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1209 to @1214 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1214 to @1212 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1214 to @1216 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1216 to @1218 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1218 to @1217 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1219 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1221 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1225 to @1223 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1223 to @1230 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1203 to @1201 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1167",
+      "from": "@1202",
       "to": "@1141",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1186 to @1204 when the opt pragma was removed (#821). Re-keyed +1 (@1204 -> @1205) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1205 to @1228 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1225 to @1166 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1164 to @1151 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1151 to @1148 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1148 to @1210 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1210 to @1215 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1215 to @1213 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1215 to @1217 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1217 to @1219 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1219 to @1218 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1220 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1222 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1226 to @1224 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1224 to @1231 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1204 to @1202 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1169",
+      "from": "@1204",
       "to": "@1143",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1188 to @1206 when the opt pragma was removed (#821). Re-keyed +1 (@1206 -> @1207) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1207 to @1230 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1227 to @1168 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1166 to @1153 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1153 to @1150 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1150 to @1212 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1212 to @1217 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1217 to @1215 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1217 to @1219 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1219 to @1221 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1221 to @1220 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1222 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1224 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1228 to @1226 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1226 to @1233 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1206 to @1204 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1171",
+      "from": "@1206",
       "to": "@1145",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1190 to @1208 when the opt pragma was removed (#821). Re-keyed +1 (@1208 -> @1209) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1209 to @1232 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1229 to @1170 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1168 to @1155 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1155 to @1152 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1152 to @1214 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1214 to @1219 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1219 to @1217 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1219 to @1221 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1221 to @1223 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1223 to @1222 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1224 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1226 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1230 to @1228 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1228 to @1235 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1208 to @1206 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1173",
+      "from": "@1208",
       "to": "@1147",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1192 to @1210 when the opt pragma was removed (#821). Re-keyed +1 (@1210 -> @1211) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1211 to @1234 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1231 to @1172 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1170 to @1157 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1157 to @1154 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1154 to @1216 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1216 to @1221 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1221 to @1219 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1221 to @1223 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1223 to @1225 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1225 to @1224 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1226 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1228 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1232 to @1230 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1230 to @1237 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1210 to @1208 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1175",
+      "from": "@1210",
       "to": "@1149",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1194 to @1212 when the opt pragma was removed (#821). Re-keyed +1 (@1212 -> @1213) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1213 to @1236 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1233 to @1174 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1172 to @1159 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1159 to @1156 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1156 to @1218 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1218 to @1223 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1223 to @1221 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1223 to @1225 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1225 to @1227 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1227 to @1226 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1228 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1230 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1234 to @1232 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1232 to @1239 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1212 to @1210 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1177",
+      "from": "@1212",
       "to": "@1151",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1196 to @1214 when the opt pragma was removed (#821). Re-keyed +1 (@1214 -> @1215) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1215 to @1238 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1235 to @1176 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1174 to @1161 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1161 to @1158 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1158 to @1220 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1220 to @1225 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1225 to @1223 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1225 to @1227 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1227 to @1229 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1229 to @1228 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1230 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1232 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1236 to @1234 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1234 to @1241 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1214 to @1212 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1179",
+      "from": "@1214",
       "to": "@1153",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1198 to @1216 when the opt pragma was removed (#821). Re-keyed +1 (@1216 -> @1217) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1217 to @1240 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1237 to @1178 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1176 to @1163 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1163 to @1160 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1160 to @1222 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1222 to @1227 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1227 to @1225 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1227 to @1229 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1229 to @1231 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1231 to @1230 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1232 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1234 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1238 to @1236 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1236 to @1243 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1216 to @1214 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1181",
+      "from": "@1216",
       "to": "@1155",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1200 to @1218 when the opt pragma was removed (#821). Re-keyed +1 (@1218 -> @1219) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1219 to @1242 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1239 to @1180 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1178 to @1165 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1165 to @1162 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1162 to @1224 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1224 to @1229 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1229 to @1227 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1229 to @1231 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1231 to @1233 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1233 to @1232 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1234 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1236 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1240 to @1238 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1238 to @1245 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1218 to @1216 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1183",
+      "from": "@1218",
       "to": "@1157",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin"
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) | Re-keyed from @1202 to @1220 when the opt pragma was removed (#821). Re-keyed +1 (@1220 -> @1221) when opt_strength_reduction off came off the file and UpdateLegRipples's ripple loop was respelled as for (i = 0; i < 4; ++i) with the bone index 6 + i * 3 (#821). Re-keyed from @1221 to @1244 when Re-keyed when #821 made the Menbo's collider-offset copies whole Vector3 assignments (retiring a volatile-pointer launder); the source change shifts mwccarm's @NNN numbering.. | re-keyed when HandleContact, 02131378 and 02131e50 became daMenbo_c members, every raw @N moved to @N-3 (measured: verify reported .bss @1221..@1225 and .data @1227..@1241 as EXTRA, @1226 as a 0-symbol rename source) Re-keyed from @1241 to @1182 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1180 to @1167 when the never-called hold declarations came out (measured by pairing compiled objects). Re-keyed from @1167 to @1164 when the death handlers moved onto dEnemyBase_c and the callers dropped their local Aea30C declarations (measured from the compiled object). Re-keyed from @1164 to @1226 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1226 to @1231 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @1231 to @1229 Re-keyed after merging main into the #821 this-alias retirements. (measured from the compiled object). Re-keyed from @1231 to @1233 when daMenbo_c's anchor became a Vector3 mAnchorPos (measured from the compiled object). Re-keyed from @1233 to @1235 when the coin-drop position in the death state became a Vector3 local (measured from the compiled object). Re-keyed from @1235 to @1234 pointer local folded (#821 r82) (measured from the compiled object). Re-keyed to @1236 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1238 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1242 to @1240 HandleContact declared p and flags where they are first set, and flags lost its long long launder (#821) (measured from the compiled object). Re-keyed from @1240 to @1247 after #821 r111 (UpdateChaseTarget's int v[3] and w[3] became Vector3 locals passed to Vec3_Dist and Vec3_HorzAngle without casts). (measured from the compiled object). Re-keyed -27 after the origin/main merge (uniform, measured on the object). Re-keyed from @1220 to @1218 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
-  ]
+  ],
+  "rodata": null
 }

@@ -978,6 +978,27 @@ class InlineMethodBodyTests(unittest.TestCase):
         self.assertEqual(rc, 1, out)
         self.assertIn("2 commented fields, 1 mismatched, 0 unparsed", out)
 
+    def test_a_wrapped_method_before_fields_is_not_a_field(self):
+        self._assert_checked(
+            "struct Widget {\n"
+            "    void ProjectOnLine(TrampolineObjectCallbacks *jumper, V2 *currentProjection,\n"
+            "                       V2 *previousProjection);\n"
+            "    u32 first; /* 0x000 */\n"
+            "    u32 second; /* 0x004 */\n"
+            "};\n",
+            2, "0x8")
+
+    def test_a_wrong_offset_after_a_wrapped_method_still_fails(self):
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    void ProjectOnLine(TrampolineObjectCallbacks *jumper, V2 *currentProjection,\n"
+            "                       V2 *previousProjection);\n"
+            "    u32 first; /* 0x004 */\n"
+            "};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("MISMATCH", out)
+        self.assertNotIn("UNPARSED", out)
+
 
 # ------------------------- nested enums and anonymous unions are not fields
 
@@ -1026,6 +1047,52 @@ class NestedEnumAndUnionTests(unittest.TestCase):
         rc, out = self._run(self.UNION.replace("/* 0x008 */", "/* 0x00c */"))
         self.assertEqual(rc, 1, out)
         self.assertIn("1 mismatched", out)
+
+    # dActor_c.h's shape: scalar names overlaid on a vector by an anonymous struct
+    # inside an anonymous union, the scalars declared as one comma list.
+    STRUCT_IN_UNION = """struct Widget {
+    u32 first;   /* 0x000 */
+    union {
+        struct {
+            s32 x, y, z;
+        };
+        u32 whole; /* 0x004 */
+    };
+    union {
+        struct {
+            s16 a, b, c;
+        };
+        u16 head;  /* 0x010 */
+    };
+    u32 last;    /* 0x018 */
+};
+"""
+
+    def test_an_anonymous_struct_inside_a_union_is_walked_from_the_union_start(self):
+        rc, out = self._run(self.STRUCT_IN_UNION)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("4 commented fields, 0 mismatched, 0 unparsed, struct spans 0x1c", out)
+        # the union takes its LARGEST member's size: one word too short is caught
+        rc, out = self._run(self.STRUCT_IN_UNION.replace("/* 0x018 */", "/* 0x014 */"))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("1 mismatched", out)
+
+    def test_an_unsized_type_inside_the_anonymous_struct_is_unparsed(self):
+        # inside the struct every member advances the offset, so an unknown one
+        # cannot be waved through as "restating the first member"
+        rc, out = self._run(self.STRUCT_IN_UNION.replace(
+            "s16 a, b, c;", "s16 a, b, c;\n            Mystery m;"))
+        self.assertEqual(rc, 1, out)
+        self.assertIn("1 unparsed", out)
+
+    def test_a_declarator_list_occupies_one_slot_per_name(self):
+        rc, out = self._run("""struct Widget {
+    u32 a, b, c; /* 0x000 */
+    u32 d;       /* 0x00c */
+};
+""")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2 commented fields, 0 mismatched, 0 unparsed, struct spans 0x10", out)
 
 
 # ------------------------- allocation methods do not occupy or end instance fields
@@ -1133,6 +1200,9 @@ class AllocationMethodTests(unittest.TestCase):
             "    const Vector3 &Pos() const {\n"
             "        return *reinterpret_cast<const Vector3 *>(&mPosX);\n    }")
 
+    def test_an_inline_constructor_with_mem_initializers_preserves_fields(self):
+        self._assert_checked("    Widget() : mA(0), mB(Make(1, 2)) {}")
+
     def test_a_named_allman_method_also_preserves_fields(self):
         self._assert_checked(
             "    int Value() const\n    {\n        return 0;\n    }")
@@ -1226,6 +1296,252 @@ class CvQualifiedFieldTests(unittest.TestCase):
         self.assertEqual(rc, 1, out)
         self.assertIn("UNPARSED", out)
         self.assertIn("const Mystery mValue;", out)
+
+
+class NamedArrayBoundTests(unittest.TestCase):
+    """An array bound can be a constant the same header defines.
+
+    `PresenterFile mAnims[PRESENTER_ANIM_COUNT];` came back UNPARSED, which
+    failed the minigame pass-7 PR (#3939) on a header whose offsets were right.
+    """
+
+    def _run(self, text):
+        with tempfile.TemporaryDirectory(prefix="offset_bound_") as tmp:
+            header = pathlib.Path(tmp) / "Widget.h"
+            header.write_text(text, encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = C.main([str(header)])
+            return rc, out.getvalue()
+
+    def test_an_enumerator_count_sizes_the_array(self):
+        rc, out = self._run(
+            "enum WidgetAnim {\n    ANIM_A, /* first */\n    ANIM_B,\n    ANIM_COUNT\n};\n"
+            "struct Widget {\n"
+            "    s32 anims[ANIM_COUNT]; /* 0x000 */\n"
+            "    u16 tail; /* 0x008 */\n};\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2 commented fields, 0 mismatched, 0 unparsed, struct spans 0xa", out)
+
+    def test_explicit_values_and_defines_are_read(self):
+        rc, out = self._run(
+            "#define WIDGET_SLOTS 0x3\n"
+            "enum { K_FIRST = 4, K_NEXT, K_ALIAS = K_FIRST };\n"
+            "struct Widget {\n"
+            "    u8 slots[WIDGET_SLOTS]; /* 0x000 */\n"
+            "    u8 more[K_NEXT]; /* 0x003 */\n"
+            "    u8 again[K_ALIAS][2]; /* 0x008 */\n"
+            "    u8 tail; /* 0x010 */\n};\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("4 commented fields, 0 mismatched, 0 unparsed, struct spans 0x11", out)
+
+    def test_a_static_const_member_bound_sizes_the_array(self):
+        # include/daSnmBth_c.h: the count is a class member declared just ahead of
+        # the array it bounds; it occupies no storage of its own.
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    u32 head; /* 0x000 */\n"
+            "    static const int SLOT_NUM = 3;\n"
+            "    s32 slots[SLOT_NUM]; /* 0x004 */\n"
+            "    u8 tail; /* 0x010 */\n};\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("3 commented fields, 0 mismatched, 0 unparsed, struct spans 0x11", out)
+
+    def test_a_static_const_member_first_in_the_struct(self):
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    static const unsigned int N = 2u;\n"
+            "    s32 a[N]; /* 0x000 */\n"
+            "    u8 tail; /* 0x004 */\n};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("2 commented fields, 1 mismatched, 0 unparsed", out)
+
+    def test_a_wrong_offset_after_a_named_bound_still_fails(self):
+        rc, out = self._run(
+            "enum { N = 2 };\nstruct Widget {\n"
+            "    s32 a[N]; /* 0x000 */\n"
+            "    u8 tail; /* 0x004 */\n};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("2 commented fields, 1 mismatched, 0 unparsed", out)
+
+    def test_a_bound_defined_elsewhere_is_still_unparsed(self):
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    s32 a[ELSEWHERE_COUNT]; /* 0x000 */\n"
+            "    u8 tail; /* 0x004 */\n};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("UNPARSED", out)
+        self.assertIn("a[ELSEWHERE_COUNT];", out)
+
+
+class DerivedVptrAndLocalAggregateTests(unittest.TestCase):
+    """A derived class that declares the hierarchy's first virtual over a base with
+    no vptr (dBgPi : dBgPc), and a field typed by a brace-free struct declared in the
+    same header (dClipper.h's ClipperPlane). Both used to be readable only through the
+    header's dead C arm, so removing that arm turned the gate red."""
+
+    def _run(self, *texts):
+        with tempfile.TemporaryDirectory(prefix="offset_vptr_") as tmp:
+            paths = []
+            for i, text in enumerate(texts):
+                stem = "Widget" if i == 0 else f"Widget{i}"
+                header = pathlib.Path(tmp) / (stem + ".h")
+                header.write_text(text.replace("Widget", stem), encoding="utf-8")
+                paths.append(str(header))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = C.main(paths)
+            return rc, out.getvalue()
+
+    def test_dbgpc_is_known_non_polymorphic(self):
+        # The cases below lean on the real tree's dBgPc: 0x14 bytes, no virtual.
+        self.assertFalse(C._is_polymorphic("dBgPc"))
+        self.assertTrue(C._is_polymorphic("NoSuchClassAnywhere"))
+
+    def test_first_virtual_over_a_plain_base_starts_after_the_vptr(self):
+        rc, out = self._run(
+            "struct Widget : dBgPc {\n"
+            "    u16 first; /* 0x018 */\n"
+            "    u16 second; /* 0x01a */\n"
+            "    virtual ~Widget();\n};\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2 commented fields, 0 mismatched, 0 unparsed", out)
+
+    def test_the_old_start_offset_now_fails(self):
+        rc, out = self._run(
+            "struct Widget : dBgPc {\n"
+            "    u16 first; /* 0x014 */\n"
+            "    virtual ~Widget();\n};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("MISMATCH", out)
+
+    def test_a_plain_derived_class_is_unchanged(self):
+        rc, out = self._run(
+            "struct Widget : dBgPc {\n"
+            "    u16 first; /* 0x014 */\n};\n")
+        self.assertEqual(rc, 0, out)
+
+    def test_a_local_aggregate_sizes_its_array(self):
+        rc, out = self._run(
+            "struct Plane { u32 x, y, z; };\n"
+            "struct Widget {\n"
+            "    Plane planes[2]; /* 0x000 */\n"
+            "    u8 tail; /* 0x018 */\n};\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2 commented fields, 0 mismatched, 0 unparsed, struct spans 0x19", out)
+
+    def test_nitro_fx_scalars_size_a_local_aggregate(self):
+        # dClipper.h's ClipperPlane spells its members fx32.
+        rc, out = self._run(
+            "struct Plane { fx32 x, y, z; };\n"
+            "struct Widget {\n"
+            "    Plane planes[2]; /* 0x000 */\n"
+            "    fx16 half; /* 0x018 */\n"
+            "    fx64 wide; /* 0x01c */\n};\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("3 commented fields, 0 mismatched, 0 unparsed, struct spans 0x24", out)
+
+    def test_a_local_aggregate_does_not_leak_into_the_next_header(self):
+        rc, out = self._run(
+            "struct Plane { u32 x, y, z; };\n"
+            "struct Widget {\n    Plane p; /* 0x000 */\n};\n",
+            "struct Widget {\n    Plane p; /* 0x000 */\n    u8 tail; /* 0x00c */\n};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("UNPARSED", out)
+
+    def test_a_bitfield_aggregate_is_not_learned(self):
+        rc, out = self._run(
+            "struct Flags { u16 a : 1; u16 b : 15; };\n"
+            "struct Widget {\n    Flags f; /* 0x000 */\n    u8 tail; /* 0x002 */\n};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("UNPARSED", out)
+
+
+class NestedTypeCloseTests(unittest.TestCase):
+    """A nested type whose close is not a line of its own used to stick `nested`.
+
+    daObjSwitch_c.h writes `struct StateEntry { ... };` on one line, and
+    daPly_c.h closes Models as `} mModels;`. Either way the class's own `};`
+    was what cleared the flag, the fields were never checked, and the size
+    assert after the class was reported UNPARSED.
+    """
+
+    def _run(self, text, sz=None, qualified=None):
+        saved_sz = dict(C.SZ)
+        saved_align = dict(C.ALIGN)
+        saved_q = dict(C.CLASS_SIZES_QUALIFIED)
+        if sz:
+            C.SZ.update(sz)
+        if qualified:
+            C.CLASS_SIZES_QUALIFIED.update(qualified)
+        try:
+            with tempfile.TemporaryDirectory(prefix="offset_nested_") as tmp:
+                header = pathlib.Path(tmp) / "Widget.h"
+                header.write_text(text, encoding="utf-8")
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = C.main([str(header)])
+                return rc, out.getvalue()
+        finally:
+            C.SZ.clear()
+            C.SZ.update(saved_sz)
+            C.ALIGN.clear()
+            C.ALIGN.update(saved_align)
+            C.CLASS_SIZES_QUALIFIED.clear()
+            C.CLASS_SIZES_QUALIFIED.update(saved_q)
+
+    def test_a_one_line_nested_type_does_not_swallow_later_fields(self):
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    struct StateEntry { u32 init; u32 exec; };\n"
+            "    u32 first; /* 0x000 */\n"
+            "    u32 second; /* 0x004 */\n"
+            "};\n"
+            "typedef char Widget_size_must_be_0x8[sizeof(Widget) == 0x8 ? 1 : -1];\n")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2 commented fields, 0 mismatched, 0 unparsed, struct spans 0x8", out)
+        self.assertNotIn("UNPARSED", out)
+
+    def test_a_nested_member_uses_its_asserted_size(self):
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    struct Models {\n"
+            "        u32 a;\n"
+            "    } mModels; /* 0x000 */\n"
+            "    u32 tail; /* 0x010 */\n"
+            "};\n",
+            qualified={"Widget::Models": 0x10})
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2 commented fields, 0 mismatched, 0 unparsed, struct spans 0x14", out)
+
+    def test_a_wrong_offset_after_a_nested_member_still_fails(self):
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    struct Pack {\n"
+            "        u32 a;\n"
+            "    } mPack; /* 0x000 */\n"
+            "    u32 tail; /* 0x004 */\n"
+            "};\n",
+            sz={"Pack": 0x8})
+        self.assertEqual(rc, 1, out)
+        self.assertIn("MISMATCH", out)
+        self.assertIn("tail", out)
+        self.assertNotIn("UNPARSED", out)
+
+    def test_an_unsized_nested_member_does_not_invent_a_mismatch(self):
+        # A body of known scalars is learned. An unknown member leaves the
+        # nested type unsized, which must fail here rather than shift `tail`.
+        rc, out = self._run(
+            "struct Widget {\n"
+            "    struct Pack {\n"
+            "        Mystery a;\n"
+            "    } mPack; /* 0x000 */\n"
+            "    u32 tail; /* 0x004 */\n"
+            "};\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("UNPARSED", out)
+        self.assertIn("mPack", out)
+        self.assertNotIn("MISMATCH", out)
 
 
 if __name__ == "__main__":

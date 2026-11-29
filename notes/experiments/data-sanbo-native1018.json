@@ -1,0 +1,930 @@
+{
+  "task": "data-sanbo-native1018",
+  "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4078",
+  "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+  "workflow_commit": "18af52b49b9fb5663d417bdfa86109b7b157aaa3",
+  "scope": {
+    "module": "ov096",
+    "start": "0x02137920",
+    "end": "0x02137a54",
+    "bytes": 308,
+    "native_objects": 17,
+    "object_bytes": 307,
+    "natural_padding_bytes": 1,
+    "data_relocations": 49
+  },
+  "prior_raw_proof": {
+    "status": "native full308 probe exact; not enrolled",
+    "prior_definitions": 53,
+    "prior_functions": 38,
+    "prior_relocations": 230,
+    "initializer_bytes": 392,
+    "initializer_relocations": 22,
+    "native_descriptor_count": 12,
+    "aliases": {
+      "@1074": "data_ov096_02137970",
+      "@1070": "data_ov096_02137920",
+      "@1072": "data_ov096_02137978",
+      "@1082": "data_ov096_02137958",
+      "@1066": "data_ov096_02137928",
+      "@1064": "data_ov096_02137950",
+      "@1068": "data_ov096_02137930",
+      "@1060": "data_ov096_02137948",
+      "@1080": "data_ov096_02137960",
+      "@1062": "data_ov096_02137940",
+      "@1078": "data_ov096_02137968",
+      "@1076": "data_ov096_02137938"
+    },
+    "new_objects": [
+      "data_ov096_02137970",
+      "data_ov096_02137920",
+      "data_ov096_02137978",
+      "data_ov096_02137958",
+      "data_ov096_02137928",
+      "data_ov096_02137950",
+      "data_ov096_02137930",
+      "data_ov096_02137948",
+      "data_ov096_02137960",
+      "data_ov096_02137940",
+      "data_ov096_02137968",
+      "data_ov096_02137938",
+      "g_profile_SANBO",
+      "g_profile_SANBO_BODY"
+    ]
+  },
+  "historical_proposal": {
+    "corrected_error": "Initial git show ran before head fetch; missing-file inference invalid. Both files exist after fetching exact head.",
+    "files": [
+      {
+        "path": "src/data/ov096/data_02137920.c",
+        "sha256": "0a9e02e456a85b8bdabbaee04dc6b51ef7eae620e092d950d7d9a34f1591a2f8"
+      },
+      {
+        "path": "src/data/ov096/bss_02137bd0.c",
+        "sha256": "d0a3cbd591b219b361789dc93de04fb99a6e027187637a635e4d6010a6071a62"
+      }
+    ],
+    "overlap": "96-byte literal-address PMF proposal; no live queue ownership found",
+    "excluded": "separate16-byte Tor-adjacent BSS proposal",
+    "historical_head": "4ac26ae9dab80c1880fe5b7cd63abe420771721d",
+    "current_head": "6edddc799e744968ada4607ddee3a0e4c0a38c17",
+    "current_state": "Both raw Sanbo files and their delink claims were removed by the latest commit. Historical 96-byte overlap is no longer proposed by the current head.",
+    "current_diff": " config/arm9/overlays/ov096/delinks.txt |  6 ------\n src/data/ov096/bss_02137bd0.c          |  2 --\n src/data/ov096/data_02137920.c         | 16 ----------------\n 3 files changed, 24 deletions(-)\n"
+  },
+  "findings": [
+    {
+      "disposition": "deferred",
+      "id": "ASSET-NAMING-RECONSTRUCTION-01",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2750",
+      "kind": "reconstruction",
+      "location": "Source naming scope and existing actor/interface reconstruction",
+      "owner": "Original asset coordinator and subsequently claimed C++ reconstruction producers",
+      "reason": "Accepted partial readability scope; no class completion, original identifier, full declaration agreement or193warning relocation claim. Exact complete-object and module proofs independently preserve behavior.",
+      "summary": "Remaining reserved/encoded asset candidates and existing class/ABI/raw-field reconstruction debts are outside this evidenced naming slice."
+    },
+    {
+      "disposition": "fixed",
+      "id": "actor_virtual_shadows",
+      "kind": "reconstruction",
+      "location": "src/actors/daSanbo_c.cpp:749; src/actors/daSanbo_c.cpp:775",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Read the complete TU and verified the four calls use the real OnAimedAtWithEgg virtual; no slot29 shadow remains. Fresh exact36-symbol/164module-reference proof passes.",
+      "summary": "The two slot-29 shadow types are removed; four call sites use OnAimedAtWithEgg."
+    },
+    {
+      "disposition": "fixed",
+      "id": "backlink_semantics",
+      "kind": "provenance",
+      "location": "notes/actor-leaf-provenance.md:84; notes/actor-leaf-provenance.md:88",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Read InitResources link initialization, previous-link traversal in021357b4, unlink in02135800 and count in02135838; header/facts/current provenance correctly describe previous-segment links and propagated root coordinates.",
+      "summary": "mHead is described as a direct head pointer, but it is a previous-segment link."
+    },
+    {
+      "disposition": "fixed",
+      "id": "flag_read_claim",
+      "kind": "provenance",
+      "location": "notes/actor-leaf-provenance.md:92",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Read flag assignment, func_ov096_0213670c delay reader, and func_ov096_021365d4 clear at segment count>=3; corrected header/provenance agree and do not invent the byte meaning.",
+      "summary": "The no-reader claim for unk_3a8 contradicts live code."
+    },
+    {
+      "disposition": "fixed",
+      "id": "linkage_claim",
+      "kind": "provenance",
+      "location": "notes/agents/handoffs/prod-sanbo-0907-daSanbo_c.md; notes/data/class-facts/daSanbo_c.json",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Full TU/header/current and historical handoffs distinguish eight ordinary definitions plusD1/D0,24address helpers and2manual factories. Address names/C linkage/grouping are reconstruction choices. Historical measurements remain explicitly pinned and partial2558 remains open.",
+      "summary": "Address-named helpers and grouped source are presented as original source organization."
+    },
+    {
+      "disposition": "fixed",
+      "id": "render_shadow",
+      "kind": "provenance",
+      "location": "notes/agents/handoffs/prod-sanbo-0907-daSanbo_c.md:107; config/tu_manifest.d/ov096/daSanbo_c.json:289",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Render uses actual mFlags, mModel and Model::Render. The historical manifest note retains its required conflict prefix and accurately describes the removed shadow. Full conflict gate independently passes.",
+      "summary": "RenderModel and RenderView are justified by a false missing-interface claim."
+    },
+    {
+      "disposition": "fixed",
+      "id": "return_contract",
+      "kind": "correctness",
+      "location": "src/actors/daSanbo_c.cpp:219; include/daSanbo_c.h:80",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Current TU and renamed header both use void and agree with the included main dActor_c contract. The modified/deleted old Pokey shard stays retired; the64-byte body is VERIFIED in our own fresh compilation.",
+      "summary": "OnTurnIntoEgg is int and falls through without a return."
+    },
+    {
+      "disposition": "fixed",
+      "id": "return_contract_helper",
+      "kind": "correctness",
+      "location": "src/actors/daSanbo_c.cpp:515; src/actors/daSanbo_c.cpp:820",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Definition and local declaration of func_ov096_02135e2c are both void; its caller discards the result. Independently verified its exact body and destination references.",
+      "summary": "func_ov096_02135e2c also falls through from an int definition."
+    },
+    {
+      "disposition": "fixed",
+      "id": "rtti_string_length",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov096/daSanbo_c.json:472; notes/agents/handoffs/prod-sanbo-0907-daSanbo_c.md",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Compiled metadata and ROM-based RTTI agree on daSanbo_c identity; current facts/manifest/handoff correctly distinguish ten visible bytes from eleven includingNUL. Metadata claims remain text-only, with5VERIFIED/4PARTIAL raw records.",
+      "summary": "Distinguish the ten visible bytes in 9daSanbo_c from the eleven-byte terminated string."
+    },
+    {
+      "disposition": "fixed",
+      "id": "typed_links",
+      "kind": "reconstruction",
+      "location": "include/daSanbo_c.h:59; src/actors/daSanbo_c.cpp:1084; src/actors/daSanbo_c.cpp:1116",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Read typed mPrevSegment/mNextSegment storage and initialization/traversal/unlink consumers. Their direction agrees with the observed chain and current provenance. Remaining unrelated raw views remain declared partial.",
+      "summary": "Object links remain integer storage and cast-based accesses."
+    },
+    {
+      "disposition": "fixed",
+      "id": "typed_matrix",
+      "kind": "provenance",
+      "location": "notes/actor-leaf-provenance.md:83",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Matrix4x3 is already available through the real header chain. Source includes common.h first for the measured POD copy representation; corrected provenance does not claim a missing interface. Header layout14fields and exact3b0size compile and every function verifies.",
+      "summary": "The claimed new include cost of Matrix4x3 is false."
+    },
+    {
+      "disposition": "deferred",
+      "id": "typed_subobject_calls",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/2558",
+      "kind": "reconstruction",
+      "location": "src/actors/daSanbo_c.cpp:234; src/actors/daSanbo_c.cpp:255; src/actors/daSanbo_c.cpp:306",
+      "owner": "Humanizer/integrator support through @andrewboudreau",
+      "reason": "Explicitly accept partial reconstruction under issue2558, owned by Humanizer/integrator support through @andrewboudreau. I read the available Model conversions and remaining raw interfaces, address helpers, manual factories and matrix bridges. Their remaining scope is declared, with measured alternatives retained as bounded observations rather than universal impossibility. Fresh36-function proof and unchanged complete object cover this exact candidate.",
+      "summary": "Native methods retain mangled free calls and raw offsets to modeled subobjects."
+    },
+    {
+      "disposition": "fixed",
+      "id": "vtable_override_count",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov096/daSanbo_c.json:compiler_only_output _ZTV9daSanbo_c",
+      "reason": "Independently re-read current full TU/header, manifest and source/provenance corrections; inherited correction remains present in ccac1f85. Fresh36functions/5808B/164module-correct references pass, with complete object identical to my372 control. Prior accepted disposition preserved; independently re-read the current source/header and associated correction. Independent review found the double count; producer changed only the reason text to eight ordinary overrides plusD1/D0. Fresh source/header count confirms10native symbols and31vtable slots; all executable ownership fields unchanged.",
+      "summary": "Eight ordinary overrides plus the D1/D0 pair produce ten native symbols."
+    },
+    {
+      "disposition": "fixed",
+      "id": "state_table_storage",
+      "kind": "provenance",
+      "location": "src/actors/daSanbo_c.cpp:56; notes/data/class-facts/daSanbo_c.json:547,760,799,810",
+      "reason": "Independently read all six repair files. Current TU and explicit dated facts/handoff corrections distinguish constant records from runtime BSS. All12committed runtime rows exactly match my freshly verified392-byte initializer and ROM reads; original scout snapshot remains intact with errors explicitly superseded.",
+      "summary": "The source and scout describe the PMF constant pool as the runtime table and claim the initializer writes it; runtime state order differs from constant-address order."
+    },
+    {
+      "disposition": "fixed",
+      "id": "current_queue_count",
+      "kind": "provenance",
+      "location": "config/tu_manifest.d/ov096/daSanbo_c.json:boundary_evidence[0]",
+      "reason": "Manifest labels34/957 and36/1013 as historical. Independently counted current committed source1146lines; queue and dated facts agree on1promoted TU/1146lines and36licensed functions. Only the Sanbo queue row changes after prose correction.",
+      "summary": "Current queue agreement is claimed as36shards/1013lines, but the promoted candidate row is1TU/1147lines."
+    },
+    {
+      "disposition": "fixed",
+      "id": "title-raw-local-resolution-001",
+      "kind": "correctness",
+      "location": "tools/romdata_check.py:check_object",
+      "reason": "Real unchanged Title object becomes432VERIFIED/zero blind; all otherTitle records and exact-base corpus summary preserved.",
+      "summary": "Raw scanner applies validated source-local definition identities before relocation measurement."
+    },
+    {
+      "disposition": "fixed",
+      "id": "raw-data-owned-local-001",
+      "kind": "correctness",
+      "location": "tools/romdata_check.py:_measurement_object",
+      "reason": "Rejected fullprobe lost two60-byte tables; corrected exact ownership/address/size admission restores both and adds negative tests.",
+      "summary": "Initial probe masked named local strings that the manifest already owns."
+    },
+    {
+      "disposition": "fixed",
+      "id": "raw-data-handoff-lf-001",
+      "kind": "correctness",
+      "location": "notes/agents/handoffs/raw-data-locals1017.md:1",
+      "reason": "Exact byte-normalization comparison and committed base-to-final whitespace check pass; every other tracked blob remains identical to independently tested 5c67.",
+      "summary": "Handoff normalized to UTF-8 LF without content changes."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-model-001",
+      "kind": "correctness",
+      "location": "tools/tubuild.py section_contribution and prepare_owned_nontext_section_order",
+      "summary": "Prior model ignored actual generated ALIGNALL4 minimum; native linker experiment establishes correction.",
+      "reason": "Accepted predecessor tooling correction retained on the pinned d8 dependency; current native data proof uses its measured linker alignment and raw local symbol identity policy."
+    },
+    {
+      "disposition": "fixed",
+      "evidence": [
+        "build/align-verifier-focused.log",
+        "build/align-title-fixture.json",
+        "build/independent-trampoline-alignment-proof.json",
+        "build/align-stale-control-refusal.json",
+        "build/align-verifier-production.json"
+      ],
+      "id": "linker-align-policy-001",
+      "kind": "correctness",
+      "location": "tools/linker_alignment.py and production/scratch callers",
+      "summary": "Generated LCF policy is checked before compilation and bound into control contenthash; existing constant alias insertion occurs afterward and does not alter alignment.",
+      "reason": "Accepted predecessor tooling correction retained on the pinned d8 dependency; current native data proof uses its measured linker alignment and raw local symbol identity policy."
+    },
+    {
+      "id": "sanbo-native-data-001",
+      "kind": "reconstruction",
+      "disposition": "fixed",
+      "location": "src/game/actors/d_a_sanbo.cpp; ov096:02137920..02137a54",
+      "summary": "Replace twelve imported PMF descriptors and ROM-backed metadata with complete native emission.",
+      "reason": "Direct native member pointers, two shared SpawnInfo profiles, and compiler RTTI/vtable supply all308bytes including one natural alignment byte; fresh scratch/default production,22actual providers and fullROM all pass."
+    },
+    {
+      "id": "sanbo-state-return-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "include/daSanbo_c.h StateFunc and func_ov096_0213670c",
+      "summary": "Consistent int-return reconstructed handler contract; historical source signature is unproven.",
+      "reason": "Eleven existing handlers return 1; the twelfth already leaves r0=1. int plus return 1 preserves every emitted function and dispatch discards the result. This does not uniquely recover the original source signature.",
+      "owner": "Sanbo reconstruction continuation",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4078"
+    },
+    {
+      "id": "sanbo-native-identities-001",
+      "kind": "reconstruction",
+      "disposition": "deferred",
+      "location": "Sanbo PMF/runtime state names, model wrapper and raw component accesses",
+      "summary": "Address-based state identities and remaining class reconstruction are partial.",
+      "reason": "The descriptor formats and exact destinations are proven; original identifiers and state semantic names are not. Existing model wrapper words, raw/Fix12 component bridges and unknown fields remain outside this data-only slice.",
+      "owner": "Sanbo reconstruction continuation",
+      "issue": "https://github.com/tangosdev/sm64ds-decomp/issues/4078"
+    },
+    {
+      "id": "sanbo-pr3937-evidence-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "PR3937 historical 4ac26ae9 and current 6edddc79",
+      "summary": "Corrected initial missing-file inference and refreshed moving proposal.",
+      "reason": "The initial inspection ran before fetching 4ac; both files existed there. Current 6ed removes both files and delinks. The separate 16-byte BSS proposal is excluded. Successful live queue grant, not absent files, authorizes this work."
+    },
+    {
+      "id": "sanbo-enrollment-metadata-001",
+      "kind": "correctness",
+      "disposition": "fixed",
+      "location": "Sanbo manifest native vtable extent and RTTI relocation census",
+      "summary": "Initial producer draft confused public vtable extent and ABI addend normalization.",
+      "reason": "Raw retail comparison exposed a double-counted eight-byte ABI prefix; final metadata declares full132-byte storage, public address plus explicit8-byte bias, and actual RTTI public target0209a764. Source bytes unchanged; fresh final-config control and full production required. Corrected fresh control, all five scratch ranges and default22-provider production passed; the rejected trial log and manifest remain private evidence."
+    },
+    {
+      "id": "sanbo-binding-rationale-001",
+      "kind": "provenance",
+      "disposition": "fixed",
+      "location": "Sanbo manifest symbol_binding_rewrites initializer/ctor evidence",
+      "summary": "Remove inherited claim that DSD cannot encode local symbols.",
+      "reason": "The preserved initializer/ctor global bindings are compatibility with the existing configured identities. Twelve native descriptor locals and explicit DSD local rows demonstrate local-symbol support; no binding change is required to correct the explanation."
+    }
+  ],
+  "validation_status": "Producer gates passed on the exact recorded inputs; independent source verification and publication remain separate.",
+  "raw_retail_proof": {
+    "module": "ov096",
+    "objects": [
+      {
+        "symbol": "data_ov096_02137920",
+        "native_symbol": "@1070",
+        "address": "0x2137920",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "e7b83b97d68b233486d80de503c51f8673004ac455d0a252b7d9a9f802b92558",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_02136434Ev",
+            "module": "ov096",
+            "address": "0x2136434"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137928",
+        "native_symbol": "@1066",
+        "address": "0x2137928",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "5b5d2b407b9a3a138b465e7752fff11d3c5f89bfd13c1404eeff0613dfd42d68",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_021365d4Ev",
+            "module": "ov096",
+            "address": "0x21365d4"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137930",
+        "native_symbol": "@1068",
+        "address": "0x2137930",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "23fa7754212c57b0bf3e371ac946f0476ff2a3848ddaf5db67957ec5cec05884",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_02136534Ev",
+            "module": "ov096",
+            "address": "0x2136534"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137938",
+        "native_symbol": "@1076",
+        "address": "0x2137938",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "8ae51e083465a54350f0eaae88f0d21cdef82d1693da188a8d7db900453e91a2",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_021363b4Ev",
+            "module": "ov096",
+            "address": "0x21363b4"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137940",
+        "native_symbol": "@1062",
+        "address": "0x2137940",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "387f37e5d54a07184d7d658fec1862e8340dd35e82446511382870ebae3b9f2c",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_02136754Ev",
+            "module": "ov096",
+            "address": "0x2136754"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137948",
+        "native_symbol": "@1060",
+        "address": "0x2137948",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "b2c5162e38840a133092c9c59592a72ce2d27757739675813de00eb9ce12b053",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_021368a4Ev",
+            "module": "ov096",
+            "address": "0x21368a4"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137950",
+        "native_symbol": "@1064",
+        "address": "0x2137950",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "3c39a3e3e572f5fa7ab310673121ce69711b469324d00e0d6686ba77ec08b26c",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_0213670cEv",
+            "module": "ov096",
+            "address": "0x213670c"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137958",
+        "native_symbol": "@1082",
+        "address": "0x2137958",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "fed1c02c25e05e94448e474105e679839992a8219472edcb60ee74ba3486194f",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_021360c4Ev",
+            "module": "ov096",
+            "address": "0x21360c4"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137960",
+        "native_symbol": "@1080",
+        "address": "0x2137960",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "a48e7c3b466e85b7f0aa76dc6c06a6a0e2a3a04f98ae93f07703b02dfab58e45",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_02136134Ev",
+            "module": "ov096",
+            "address": "0x2136134"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137968",
+        "native_symbol": "@1078",
+        "address": "0x2137968",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "bf1dfbc990bbec8a4de2646312ab3e77f46b0a95f2043673dbf2b62fb1e3ce8d",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_02136264Ev",
+            "module": "ov096",
+            "address": "0x2136264"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137970",
+        "native_symbol": "@1074",
+        "address": "0x2137970",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "aef7a6e658beb78e33bc4e17712369fcdb9054b22fe2dde749a3b2b48e9875b2",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_021363c4Ev",
+            "module": "ov096",
+            "address": "0x21363c4"
+          }
+        ]
+      },
+      {
+        "symbol": "data_ov096_02137978",
+        "native_symbol": "@1072",
+        "address": "0x2137978",
+        "size": 8,
+        "binding": "STB_LOCAL",
+        "sha256": "e12b077b1b7c9d747e93897e1c33149bcf3ba101207ca19efa79f55b8242c2ec",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZN9daSanbo_c19func_ov096_0213640cEv",
+            "module": "ov096",
+            "address": "0x213640c"
+          }
+        ]
+      },
+      {
+        "symbol": "_ZTS9daSanbo_c",
+        "native_symbol": "_ZTS9daSanbo_c",
+        "address": "0x2137980",
+        "size": 11,
+        "binding": "STB_LOPROC",
+        "sha256": "d9adf12301e22cd0737d8e000fe28a2d8b65089cdc663427c2c6473eaa6ff9d5",
+        "relocations": []
+      },
+      {
+        "symbol": "_ZTI9daSanbo_c",
+        "native_symbol": "_ZTI9daSanbo_c",
+        "address": "0x213798c",
+        "size": 12,
+        "binding": "STB_LOPROC",
+        "sha256": "aa68af4c3b2da0d1a285a17d1148ee7128dcc6b7f846a0d0d6ee273b54b58539",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "_ZTVN3abi20__si_class_type_infoE",
+            "module": "arm9",
+            "address": "0x209a764"
+          },
+          {
+            "offset": 4,
+            "target": "_ZTS9daSanbo_c",
+            "module": "ov096",
+            "address": "0x2137980"
+          },
+          {
+            "offset": 8,
+            "target": "_ZTI8dActor_c",
+            "module": "arm9",
+            "address": "0x208e390"
+          }
+        ]
+      },
+      {
+        "symbol": "g_profile_SANBO",
+        "native_symbol": "g_profile_SANBO",
+        "address": "0x2137998",
+        "size": 28,
+        "binding": "STB_GLOBAL",
+        "sha256": "a03330341e44678e4b26c5eef25e7df6fdf79f0f06f4026a6002aa7ccac6803c",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "daSanbo_c_classInit_SANBO",
+            "module": "ov096",
+            "address": "0x2136d60"
+          }
+        ]
+      },
+      {
+        "symbol": "g_profile_SANBO_BODY",
+        "native_symbol": "g_profile_SANBO_BODY",
+        "address": "0x21379b4",
+        "size": 28,
+        "binding": "STB_GLOBAL",
+        "sha256": "e085cb275dff59010032824cadf37eeb4d958128ca38066b7b8179d1e5125664",
+        "relocations": [
+          {
+            "offset": 0,
+            "target": "daSanbo_c_classInit_SANBO_BODY",
+            "module": "ov096",
+            "address": "0x2136d10"
+          }
+        ]
+      },
+      {
+        "symbol": "_ZTV9daSanbo_c",
+        "native_symbol": "_ZTV9daSanbo_c",
+        "address": "0x21379d0",
+        "size": 132,
+        "binding": "STB_GLOBAL",
+        "sha256": "f855657d564b1dd39a62c5aecd71571f40d04617afaeda42a132a48c31a6b7ac",
+        "relocations": [
+          {
+            "offset": 4,
+            "target": "_ZTI9daSanbo_c",
+            "module": "ov096",
+            "address": "0x213798c"
+          },
+          {
+            "offset": 8,
+            "target": "_ZN9daSanbo_c13InitResourcesEv",
+            "module": "ov096",
+            "address": "0x2136ab0"
+          },
+          {
+            "offset": 12,
+            "target": "_ZN8dActor_c19BeforeInitResourcesEv",
+            "module": "arm9",
+            "address": "0x2011268"
+          },
+          {
+            "offset": 16,
+            "target": "_ZN8dActor_c18AfterInitResourcesEj",
+            "module": "arm9",
+            "address": "0x2011244"
+          },
+          {
+            "offset": 20,
+            "target": "_ZN9daSanbo_c16CleanupResourcesEv",
+            "module": "ov096",
+            "address": "0x2136944"
+          },
+          {
+            "offset": 24,
+            "target": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+            "module": "arm9",
+            "address": "0x2011220"
+          },
+          {
+            "offset": 28,
+            "target": "_ZN8dActor_c21AfterCleanupResourcesEj",
+            "module": "arm9",
+            "address": "0x2011214"
+          },
+          {
+            "offset": 32,
+            "target": "_ZN9daSanbo_c8BehaviorEv",
+            "module": "ov096",
+            "address": "0x2136a50"
+          },
+          {
+            "offset": 36,
+            "target": "_ZN8dActor_c14BeforeBehaviorEv",
+            "module": "arm9",
+            "address": "0x2010fd4"
+          },
+          {
+            "offset": 40,
+            "target": "_ZN8dActor_c13AfterBehaviorEj",
+            "module": "arm9",
+            "address": "0x2010fc8"
+          },
+          {
+            "offset": 44,
+            "target": "_ZN9daSanbo_c6RenderEv",
+            "module": "ov096",
+            "address": "0x21369fc"
+          },
+          {
+            "offset": 48,
+            "target": "_ZN8dActor_c12BeforeRenderEv",
+            "module": "arm9",
+            "address": "0x2010f78"
+          },
+          {
+            "offset": 52,
+            "target": "_ZN8dActor_c11AfterRenderEj",
+            "module": "arm9",
+            "address": "0x2010f6c"
+          },
+          {
+            "offset": 56,
+            "target": "_ZN9daSanbo_c16OnPendingDestroyEv",
+            "module": "ov096",
+            "address": "0x21369b0"
+          },
+          {
+            "offset": 60,
+            "target": "_ZN7fBase_c9Virtual34Ejj",
+            "module": "arm9",
+            "address": "0x204357c"
+          },
+          {
+            "offset": 64,
+            "target": "_ZN7fBase_c9Virtual38Ejj",
+            "module": "arm9",
+            "address": "0x204349c"
+          },
+          {
+            "offset": 68,
+            "target": "_ZN7fBase_c13OnHeapCreatedEv",
+            "module": "arm9",
+            "address": "0x2043494"
+          },
+          {
+            "offset": 72,
+            "target": "_ZN9daSanbo_cD1Ev",
+            "module": "ov096",
+            "address": "0x2135700"
+          },
+          {
+            "offset": 76,
+            "target": "_ZN9daSanbo_cD0Ev",
+            "module": "ov096",
+            "address": "0x2135748"
+          },
+          {
+            "offset": 80,
+            "target": "_ZN9daSanbo_c13OnYoshiTryEatEv",
+            "module": "ov096",
+            "address": "0x21357a4"
+          },
+          {
+            "offset": 84,
+            "target": "_ZN9daSanbo_c13OnTurnIntoEggER7daPly_c",
+            "module": "ov096",
+            "address": "0x2136cd0"
+          },
+          {
+            "offset": 88,
+            "target": "_ZN8dActor_c9Virtual50Ev",
+            "module": "arm9",
+            "address": "0x201014c"
+          },
+          {
+            "offset": 92,
+            "target": "_ZN8dActor_c15OnGroundPoundedERS_",
+            "module": "arm9",
+            "address": "0x2010148"
+          },
+          {
+            "offset": 96,
+            "target": "_ZN8dActor_c11OnAttacked1ERS_",
+            "module": "arm9",
+            "address": "0x2010144"
+          },
+          {
+            "offset": 100,
+            "target": "_ZN8dActor_c11OnAttacked2ERS_",
+            "module": "arm9",
+            "address": "0x2010140"
+          },
+          {
+            "offset": 104,
+            "target": "_ZN8dActor_c8OnKickedERS_",
+            "module": "arm9",
+            "address": "0x201013c"
+          },
+          {
+            "offset": 108,
+            "target": "_ZN8dActor_c8OnPushedERS_",
+            "module": "arm9",
+            "address": "0x2010138"
+          },
+          {
+            "offset": 112,
+            "target": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+            "module": "arm9",
+            "address": "0x2010134"
+          },
+          {
+            "offset": 116,
+            "target": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+            "module": "arm9",
+            "address": "0x2010130"
+          },
+          {
+            "offset": 120,
+            "target": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+            "module": "arm9",
+            "address": "0x201012c"
+          },
+          {
+            "offset": 124,
+            "target": "_ZN9daSanbo_c16OnAimedAtWithEggEv",
+            "module": "ov096",
+            "address": "0x21357ac"
+          },
+          {
+            "offset": 128,
+            "target": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+            "module": "arm9",
+            "address": "0x20100dc"
+          }
+        ]
+      }
+    ],
+    "object_bytes": 307,
+    "natural_alignment_bytes": 1,
+    "full_range_bytes": 308,
+    "full_range_sha256": "29091a7ee9e94481009889d77d798b67e326123e897e64dcd02bae1a5d88084c",
+    "raw_sha256": "c3217d7b4adc51faf6a40db2e29a6ee218ac26d265a5b3c3525e0da21033e03b"
+  },
+  "production_proof": {
+    "base": "d8e9946bc1f40ece143f28a8dac040f66c40b4fc",
+    "provider_requests": 22,
+    "new_data_objects": 17,
+    "bss_objects": 5,
+    "new_data_bytes": 308,
+    "new_data_sha256": "29091a7ee9e94481009889d77d798b67e326123e897e64dcd02bae1a5d88084c",
+    "full_storage": [
+      {
+        "symbol": "_ZTV9daSanbo_c",
+        "storage_address": "0x21379d0",
+        "size": 132,
+        "public_bias": 8,
+        "sha256": "f855657d564b1dd39a62c5aecd71571f40d04617afaeda42a132a48c31a6b7ac"
+      },
+      {
+        "symbol": "__sinit_d_a_sanbo.cpp",
+        "storage_address": "0x213770c",
+        "size": 392,
+        "public_bias": 0,
+        "sha256": "456fc868eab655d97e6eca60836182ac92a51a786d063d0b61ca4e601903318b"
+      },
+      {
+        "symbol": ".p__sinit_d_a_sanbo.cpp",
+        "storage_address": "0x2137900",
+        "size": 4,
+        "public_bias": 0,
+        "sha256": "7471bcbe1b669c37e6e557d425e99aab95aab0fca314c600d4190303a97e966d"
+      }
+    ],
+    "local_descriptors": 12,
+    "bound_inputs_rehashed": 7164,
+    "bound_tracked_blobs": 4099,
+    "provider_sha256": "29ed2d31b22400679f306cb3ef62d036ef1853a26f8b08c60ce198369b067a07",
+    "full_rom_sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+    "optional_raw_different_symbols": [
+      "_ZTV10dCcAcPos_c"
+    ]
+  },
+  "scratch_proof": {
+    "result": "scratch-data-verified",
+    "ranges": [
+      {
+        "section": ".text",
+        "start": "0x02135700",
+        "end": "0x02136db0",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      {
+        "section": ".init",
+        "start": "0x0213770c",
+        "end": "0x02137894",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      {
+        "section": ".ctor",
+        "start": "0x02137900",
+        "end": "0x02137904",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      {
+        "section": ".data",
+        "start": "0x02137920",
+        "end": "0x02137a54",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      {
+        "section": ".bss",
+        "start": "0x02137b20",
+        "end": "0x02137ba8",
+        "comparison": "NOBITS -- symbol/module gates"
+      }
+    ],
+    "baseline_symbol_errors": 9,
+    "new_symbol_errors": 0,
+    "rom": {
+      "bytes": 16777216,
+      "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+      "matchesStockRom": true
+    }
+  },
+  "standalone_verification": "36/36 listed functions MATCH, isolation/relocation destinations/emission order clean; one existing initializer-classification refusal remains. No standalone all-pass claim.",
+  "static_checks": {
+    "source_style": "2 files, zero findings",
+    "declaration_agreement": "zero new disagreements or local header redeclarations",
+    "header_offsets": "21 fields, zero mismatch/unparsed, extent0x3b0",
+    "header_consumers": [
+      "src/game/actors/d_a_sanbo.cpp"
+    ],
+    "manifest_conflicts": "pass",
+    "port_references": "247 checked, pass",
+    "rename_ledger": "pass without changes",
+    "dead_references": "pass",
+    "source_coverage": "308 newly source-built bytes, zero giveback"
+  },
+  "optional_focused_raw_scanner": {
+    "verified": 7,
+    "partial": 7,
+    "differing": 0,
+    "local_definitions_skipped": 12,
+    "limitation": "The scanner intentionally skips local definitions; separate raw-object/actual-provider proofs cover all twelve native PMF constants."
+  },
+  "source_input_sha256": {
+    "src/game/actors/d_a_sanbo.cpp": "3719983d3147c999686aabc96eb4f0ac6e40c4929ec86fbff5452087fbb556c1",
+    "include/daSanbo_c.h": "b9c6381065e23ae2888c93f48a08db80f0944bcd6177bd00ffd72c8df723b969",
+    "config/tu_manifest.d/ov096/daSanbo_c.json": "6f2fe20fd5ea1e0b0301bb97094a336bf8333be61c1b4f89de47edd9e2ec6d5c",
+    "config/arm9/overlays/ov096/symbols.txt": "20a36bb2e76e5c9684b6849a53cbe25c3e686b58b8ad9eabda7520138417fb6f",
+    "config/arm9/overlays/ov096/delinks.txt": "6d65c6ceacdc2e10a1b59b0e77ab1aa604255e514c31f4e01e36288ab85d300a"
+  },
+  "current_main_comparison": [
+    {
+      "path": "src/game/actors/d_a_sanbo.cpp",
+      "blob": "1ae31772ff7b5d84377b2a34543c4d54ff7f8e60"
+    },
+    {
+      "path": "include/daSanbo_c.h",
+      "blob": "c0a9ef9a06ef97f790d440d213f472d13601fa6e"
+    },
+    {
+      "path": "config/tu_manifest.d/ov096/daSanbo_c.json",
+      "blob": "bcdaaaf1be71f19693fc02bf8995d23792f22bb6"
+    },
+    {
+      "path": "config/arm9/overlays/ov096/symbols.txt",
+      "blob": "76823ee2568a50a818830a9f7129978772d42b84"
+    },
+    {
+      "path": "config/arm9/overlays/ov096/delinks.txt",
+      "blob": "9e951fb2413f678f08313de915356f5e83dc48a4"
+    }
+  ],
+  "incidental_metadata_restoration": {
+    "files": [
+      "config/tu_manifest.d/arm9/CP154.json",
+      "config/tu_manifest.d/arm9/SoundEngine.json",
+      "config/tu_manifest.d/arm9/_ZN8Particle7Manager9AddSystemEiR7Vector3.json",
+      "config/tu_manifest.d/arm9/cstd4.json",
+      "config/tu_manifest.d/arm9/dBgCh_Gnd.json",
+      "config/tu_manifest.d/ov006/dScMgCurling2_c.json",
+      "config/tu_manifest.d/ov045/daObjKm2_Agaru_c.json",
+      "config/tu_manifest.d/ov045/daObjKm2_Gura_c.json",
+      "config/tu_manifest.d/ov062/daJango_c.json",
+      "config/tu_manifest.d/ov080/daPicGate_c.json"
+    ],
+    "method": "Assert parsed JSON identity, then restore exact baseline bytes before final normal provider proof; no unrelated metadata is committed."
+  }
+}

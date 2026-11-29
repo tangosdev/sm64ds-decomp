@@ -1,156 +1,165 @@
-extern int func_ov007_020c8f98(void* p);
+#include "Ov007MenuState.h"
+#include "Ov007Tween.h"
+#include "Ov007Work.h"
+#include "Ov007Settings.h"
+#include "Ov007LayerSlot.h"
+
+extern int func_ov007_020c8f98(void *p);
 extern void func_ov007_020c1d78(int i);
 extern void func_ov007_020b0244(void);
 extern void func_ov007_020b7d94(int kind);
 extern int func_ov007_020b79e4(void);
 extern void func_ov007_020c1d8c(int i);
-extern void RequestScreenFade(int a, int b, int c);
-extern void func_ov007_020b8188(int a, int b, int c);
-extern void func_ov007_020c0638(int a, int b, int c, int d);
-extern void func_ov007_020b8070(int n);
-extern char* data_ov007_0210342c;
+extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
+extern void MenuText_DrawRecordBoard(int slot, void *records, int alt);
+extern void func_ov007_020c0638(struct Ov007BgLayer *layer, int x, int y, u16 tile);
+extern void MenuText_ScrollRecordBoard(int n);
 
-#define G data_ov007_0210342c
-
-void func_ov007_020afc44(void)
-{
-    char* r8 = *(char**)(G + 8);
-    unsigned char* r7 = (unsigned char*)(*(int*)(*(char**)(G + 0x28))) + 0xb;
-    int r6 = *(int*)(r8 + 0xc);
-    char* r5 = *(char**)(G + 0x6c);
-    char* r4 = *(char**)(G + 0x70);
-    int v0 = func_ov007_020c8f98(r5);
-    int v1 = func_ov007_020c8f98(r4);
-    int sb = (v0 == 0);
-    int fp = (v1 == 0);
-    int st = *(short*)r8;
+/* states[1]'s save-file states 2..6 (func_ov007_020af390): 3 waits for a
+ * slot to be picked (an unused one opens message 3), 4 draws the picked
+ * file's record board (MenuText_DrawRecordBoard) and slides it in, 2 waits for
+ * another slot, 5 slides over to it, 6 slides the board out. Tween 0 drives
+ * the scroll of layers 6 and 7, tween 1 the board's (MenuText_ScrollRecordBoard). */
+void func_ov007_020afc44(void) {
+    Ov007MenuState *menu = gMenuWork->states[1];
+    unsigned char *fileUsed = gMenuWork->settings->bootArgs->fileUsed;
+    int ticks = menu->stateTicks;
+    Ov007Tween *tween0 = gMenuWork->tweens[0];
+    Ov007Tween *tween1 = gMenuWork->tweens[1];
+    int arrived0 = func_ov007_020c8f98(tween0);
+    int arrived1 = func_ov007_020c8f98(tween1);
+    int scrollLayers = (arrived0 == 0);
+    int scrollBoard = (arrived1 == 0);
+    int st = menu->currentState;
 
     switch (st) {
     case 3:
-        if (r6 == 0) {
+        if (ticks == 0) {
             func_ov007_020c1d78(0);
             func_ov007_020b0244();
-            *(short*)(*(char**)(G + 0xc) + 2) = 0xa;
+            gMenuWork->states[2]->requestedState = 0xa;
         }
-        switch (*(int*)(r8 + 4)) {
+        switch (menu->stateWork) {
         case 0: {
-            int idx = *(int*)(G + 0x58);
+            int idx = gMenuWork->selectedSlot;
             if (idx != -1) {
-                if (r7[idx] != 0) {
-                    *(short*)(r8 + 2) = 4;
+                if (fileUsed[idx] != 0) {
+                    menu->requestedState = 4;
                 } else {
-                    *(int*)(G + 0x58) = -1;
+                    gMenuWork->selectedSlot = -1;
                     func_ov007_020b7d94(3);
-                    *(int*)(r8 + 4) = 1;
+                    menu->stateWork = 1;
                 }
             }
             break;
         }
         case 1:
             if (func_ov007_020b79e4() == 0) {
-                *(int*)(r8 + 4) = 0;
+                menu->stateWork = 0;
             }
             break;
         }
         break;
     case 4:
-        if (r6 == 0) {
+        if (ticks == 0) {
             func_ov007_020c1d8c(0);
             RequestScreenFade(8, 0xa, 0);
-            *(short*)(*(char**)(G + 0xc) + 2) = 0xb;
-            func_ov007_020b8188(*(int*)(G + 0x58), *(int*)(G + 0x28), *(int*)(G + 0x60));
-            *(int*)(r5) = 1;
-            *(int*)(r5 + 4) = 1;
-            *(short*)(r5 + 0xc) = 0;
-            *(int*)(r5 + 8) = 0;
-            *(int*)(r5 + 0x14) = 0;
-            *(int*)(*(int*)(r5 + 0x10)) = *(int*)(r5 + 0x14);
-            *(int*)(r5 + 0x18) = 0;
-            *(int*)(r4) = 1;
-            *(int*)(r4 + 4) = 1;
-            *(short*)(r4 + 0xc) = 0;
-            *(int*)(r4 + 8) = 0x2000;
-            *(int*)(r4 + 0x14) = 0x30000;
-            *(int*)(*(int*)(r4 + 0x10)) = *(int*)(r4 + 0x14);
-            *(int*)(r4 + 0x18) = 0x1000;
-        } else if (v1 != 0) {
-            *(short*)(r8 + 2) = 2;
+            gMenuWork->states[2]->requestedState = 0xb;
+            MenuText_DrawRecordBoard(gMenuWork->selectedSlot, gMenuWork->settings,
+                                     gMenuWork->recordBoardAlt);
+            tween0->state = 1;
+            tween0->mode = 1;
+            tween0->t = 0;
+            tween0->step = 0;
+            tween0->from = 0;
+            *tween0->out = tween0->from;
+            tween0->to = 0;
+            tween1->state = 1;
+            tween1->mode = 1;
+            tween1->t = 0;
+            tween1->step = 0x2000;
+            tween1->from = 0x30000;
+            *tween1->out = tween1->from;
+            tween1->to = 0x1000;
+        } else if (arrived1 != 0) {
+            menu->requestedState = 2;
         }
         break;
     case 2:
-        if (r6 == 0) {
+        if (ticks == 0) {
             func_ov007_020c1d78(0);
         }
         {
-            int prev = *(int*)(G + 0x5c);
-            if (prev != -1) {
-                if (prev != *(int*)(G + 0x58)) {
-                    *(short*)(r8 + 2) = 5;
+            int target = gMenuWork->targetSlot;
+            if (target != -1) {
+                if (target != gMenuWork->selectedSlot) {
+                    menu->requestedState = 5;
                 }
             }
         }
         break;
     case 5: {
-        int sl = 0x20000;
-        int prev = *(int*)(G + 0x5c);
-        int sp4 = -0x20000;
-        if (prev < *(int*)(G + 0x58)) {
-            sp4 = 0x20000;
-            sl = -0x20000;
+        int fromX = 0x20000;
+        int target = gMenuWork->targetSlot;
+        int toX = -0x20000;
+        if (target < gMenuWork->selectedSlot) {
+            toX = 0x20000;
+            fromX = -0x20000;
         }
-        if (r6 == 0) {
+        if (ticks == 0) {
             func_ov007_020c1d8c(0);
-            *(int*)(r5) = 1;
-            *(int*)(r5 + 4) = 1;
-            *(short*)(r5 + 0xc) = 0;
-            *(int*)(r5 + 8) = 0x3000;
-            *(int*)(r5 + 0x14) = 0;
-            *(int*)(*(int*)(r5 + 0x10)) = *(int*)(r5 + 0x14);
-            *(int*)(r5 + 0x18) = sp4;
-        } else if (v0 != 0) {
-            switch (*(int*)(r8 + 4)) {
+            tween0->state = 1;
+            tween0->mode = 1;
+            tween0->t = 0;
+            tween0->step = 0x3000;
+            tween0->from = 0;
+            *tween0->out = tween0->from;
+            tween0->to = toX;
+        } else if (arrived0 != 0) {
+            switch (menu->stateWork) {
             case 1:
-                *(int*)(G + 0x58) = prev;
-                *(int*)(G + 0x5c) = -1;
-                *(short*)(r8 + 2) = 2;
+                gMenuWork->selectedSlot = target;
+                gMenuWork->targetSlot = -1;
+                menu->requestedState = 2;
                 break;
             case 0:
             case 2:
-                if (r7[prev] != 0) {
+                if (fileUsed[target] != 0) {
                     if (func_ov007_020b79e4() == 0) {
                         func_ov007_020c1d8c(0);
-                        if (*(int*)(r8 + 4) == 2) {
+                        if (menu->stateWork == 2) {
                             RequestScreenFade(8, 0xa, 0);
-                            *(short*)(*(char**)(G + 0xc) + 2) = 0xb;
+                            gMenuWork->states[2]->requestedState = 0xb;
                         }
-                        func_ov007_020b8188(*(int*)(G + 0x5c), *(int*)(G + 0x28), *(int*)(G + 0x60));
-                        sb = 1;
-                        *(int*)(r5) = 1;
-                        *(int*)(r5 + 4) = 1;
-                        *(short*)(r5 + 0xc) = 0;
-                        *(int*)(r5 + 8) = 0x3000;
-                        *(int*)(r5 + 0x14) = sl;
-                        *(int*)(*(int*)(r5 + 0x10)) = *(int*)(r5 + 0x14);
-                        *(int*)(r5 + 0x18) = 0;
-                        *(int*)(r4) = 1;
-                        *(int*)(r4 + 4) = 1;
-                        *(short*)(r4 + 0xc) = 0;
-                        *(int*)(r4 + 8) = 0x1000;
-                        *(int*)(r4 + 0x14) = 0x1000;
-                        *(int*)(*(int*)(r4 + 0x10)) = *(int*)(r4 + 0x14);
-                        *(int*)(r4 + 0x18) = 0x1000;
-                        *(int*)(r8 + 4) = 1;
+                        MenuText_DrawRecordBoard(gMenuWork->targetSlot, gMenuWork->settings,
+                                                 gMenuWork->recordBoardAlt);
+                        scrollLayers = 1;
+                        tween0->state = 1;
+                        tween0->mode = 1;
+                        tween0->t = 0;
+                        tween0->step = 0x3000;
+                        tween0->from = fromX;
+                        *tween0->out = tween0->from;
+                        tween0->to = 0;
+                        tween1->state = 1;
+                        tween1->mode = 1;
+                        tween1->t = 0;
+                        tween1->step = 0x1000;
+                        tween1->from = 0x1000;
+                        *tween1->out = tween1->from;
+                        tween1->to = 0x1000;
+                        menu->stateWork = 1;
                     }
                 } else {
                     int t;
                     RequestScreenFade(8, 8, 0);
-                    *(short*)(*(char**)(G + 0xc) + 2) = 0xa;
-                    t = *(int*)(G + 0x58);
-                    *(int*)(G + 0x58) = *(int*)(G + 0x5c);
-                    *(int*)(G + 0x5c) = t;
+                    gMenuWork->states[2]->requestedState = 0xa;
+                    t = gMenuWork->selectedSlot;
+                    gMenuWork->selectedSlot = gMenuWork->targetSlot;
+                    gMenuWork->targetSlot = t;
                     func_ov007_020b7d94(3);
-                    func_ov007_020c0638(*(int*)(*(char**)(G + 0xe0) + 4), 0, 0, 0);
-                    *(int*)(r8 + 4) = 2;
+                    func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+                    menu->stateWork = 2;
                 }
                 break;
             }
@@ -158,37 +167,42 @@ void func_ov007_020afc44(void)
         break;
     }
     case 6:
-        if (r6 == 0) {
+        if (ticks == 0) {
             func_ov007_020c1d8c(0);
-            if (*(short*)(r8 + 0xa) == 3) {
-                *(short*)(r8 + 2) = 0;
+            if (menu->previousState == 3) {
+                menu->requestedState = 0;
             } else {
                 RequestScreenFade(8, 8, 0);
-                *(short*)(*(char**)(G + 0xc) + 2) = 0xa;
-                *(int*)(r4) = 1;
-                *(int*)(r4 + 4) = 1;
-                *(short*)(r4 + 0xc) = 0;
-                *(int*)(r4 + 8) = 0x2000;
-                *(int*)(r4 + 0x14) = 0x1000;
-                *(int*)(*(int*)(r4 + 0x10)) = *(int*)(r4 + 0x14);
-                *(int*)(r4 + 0x18) = 0x30000;
+                gMenuWork->states[2]->requestedState = 0xa;
+                tween1->state = 1;
+                tween1->mode = 1;
+                tween1->t = 0;
+                tween1->step = 0x2000;
+                tween1->from = 0x1000;
+                *tween1->out = tween1->from;
+                tween1->to = 0x30000;
             }
-        } else if (v1 != 0) {
-            if (*(short*)(r8 + 0xa) == 2) {
-                *(short*)(r8 + 2) = 3;
+        } else if (arrived1 != 0) {
+            if (menu->previousState == 2) {
+                menu->requestedState = 3;
             } else {
-                *(short*)(r8 + 2) = 0;
+                menu->requestedState = 0;
             }
         }
         break;
     }
 
-    if (*(short*)r8 == 3) return;
-    if (func_ov007_020b79e4() != 0) return;
-    if (sb != 0) {
-        func_ov007_020c0638(*(int*)(*(char**)(G + 0xe0) + 4), (*(int*)(G + 0x64) >> 0xc) * 8, 0, 0);
-        func_ov007_020c0638(*(int*)(*(char**)(G + 0xe4) + 4), (*(int*)(G + 0x64) >> 0xc) * 8, 0, 0);
+    if (menu->currentState == 3)
+        return;
+    if (func_ov007_020b79e4() != 0)
+        return;
+    if (scrollLayers != 0) {
+        func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
+                            0);
+        func_ov007_020c0638(gMenuWork->layerSlots[7]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
+                            0);
     }
-    if (fp == 0) return;
-    func_ov007_020b8070(*(int*)(G + 0x68) >> 0xc);
+    if (scrollBoard == 0)
+        return;
+    MenuText_ScrollRecordBoard(gMenuWork->tweenOut[1] >> 12);
 }

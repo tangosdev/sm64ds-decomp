@@ -1,0 +1,178 @@
+//cpp
+/* daDpLift_c: DP_LIFT (actor 88), a dBgActor_c. It idles until mHadClsn
+ * is set, shakes, sinks through ten markers spaced 0x1cc000 apart, and
+ * settles at Y 0x80000 with a second short shake. Render draws mModel
+ * and one mModel2 copy per marker not yet passed.
+ *
+ * Nine functions, ov025 .text 0x021120e4..0x02112654: six methods, then
+ * OnStoodOn / StoodOnCallback, the mesh-collider callback pair that sets
+ * mHadClsn, and the registry factory daDpLift_c_classInit, last. The RTTI string at ov025
+ * 0x021139a0 is "10daDpLift_c".
+ *
+ * `#pragma defer_codegen off` is file-level and load-bearing. It emits
+ * each function as it is parsed, so the out-of-line destructor comes
+ * out D1 then D0.
+ *
+ * Notes (measured spellings that do not match):
+ * - Behavior: the marker test flipped to
+ *   `mMarkerPositions[mNextMarker].y + 0x14000 >= mPos.y` stays 0x210
+ *   and DIFFs 10 words. Settle `mShakeTimer == 8` instead of `>= 8`
+ *   stays 0x210 and DIFFs 3 words.
+ * - Render: one Vector3 local then one Matrix4x3_FromTranslation
+ *   size-DIFF 0x8c->0xa4.
+ * - The two file handles live after InitResources; the compiler's
+ *   __sinit_d_a_dp_lift.cpp constructs them at overlay load.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daDpLift_c_AssetId { ASSET_DP_LIFT_BMD = 0x05e1, ASSET_DP_LIFT_KCL = 0x05e2 };
+
+#include "CLPS.h"
+#include "daDpLift_c.h"
+#include "SharedFilePtr.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "math/MtxStack.h"
+
+#pragma defer_codegen off
+
+/* Lift model, collision file (ov025 .bss) and marker model (ov002 .bss).
+ * This TU's two handles are defined at the end of this file so the
+ * constructors do not enter .text. */
+extern ModelFile data_ov025_02113ae0;
+extern ModelFile data_ov002_0210d9f0;
+extern ClsnFile data_ov025_02113ad8;
+
+extern CLPS_Block data_ov025_02112d08;
+
+daDpLift_c::~daDpLift_c() {}
+
+s32 daDpLift_c::CleanupResources() {
+    data_ov002_0210d9f0.Release();
+    data_ov025_02113ae0.Release();
+    data_ov025_02113ad8.Release();
+    return 1;
+}
+
+s32 daDpLift_c::Render() {
+    mModel.Render(0);
+    for (int i = mNextMarker; i < 10; i++) {
+        Matrix4x3_FromTranslation(&mModel2.mat4x3, mMarkerPositions[i].x >> 3,
+                                  mMarkerPositions[i].y >> 3, mMarkerPositions[i].z >> 3);
+        mModel2.Render(0);
+    }
+    return 1;
+}
+
+/* mState: idle until mHadClsn, shake while mShakeTimer counts to 8,
+   sink until Y is below 0x80000, then the settling shake. */
+enum { STATE_IDLE, STATE_SHAKE, STATE_SINK, STATE_SETTLE };
+
+s32 daDpLift_c::Behavior() {
+    switch (mState) {
+    case STATE_IDLE:
+        if (mHadClsn) {
+            mState = STATE_SHAKE;
+            mShakeTimer = 0;
+        }
+        break;
+    case STATE_SHAKE: {
+        s16 ang = mShakeTimer << 12;
+        s32 wave = FX_MUL(FX_SinIdx((u16)ang >> 4), 10);
+        mPos.y = mBasePos.y + wave;
+        if (mShakeTimer == 8) {
+            mState = STATE_SINK;
+            mSpeed.y = -0xa000;
+        }
+        mShakeTimer++;
+        break;
+    }
+    case STATE_SINK: {
+        if (mPos.y <= mMarkerPositions[mNextMarker].y + 0x14000)
+            mNextMarker++;
+        mPos.y += mSpeed.y;
+        if (mPos.y < 0x80000) {
+            mPos.y = 0x80000;
+            mState = STATE_SETTLE;
+            mShakeTimer = 0;
+        }
+        break;
+    }
+    case STATE_SETTLE: {
+        s16 ang = mShakeTimer << 12;
+        s32 wave = FX_MUL(FX_SinIdx((u16)ang >> 4), 10);
+        mPos.y = wave + 0x80000;
+        if (mShakeTimer >= 8) {
+            mSpeed.y = 0;
+            mPos.y = 0x80000;
+        }
+        mShakeTimer++;
+        break;
+    }
+    }
+    UpdateModelPosAndRotY();
+    if (IsClsnInRange(0, 0))
+        UpdateClsnPosAndRot();
+    mHadClsn = 0;
+    return 1;
+}
+
+s32 daDpLift_c::InitResources() {
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov025_02113ae0), 1, -1);
+    mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0), 1, -1);
+    UpdateClsnPosAndRot();
+
+    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov025_02113ad8);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov025_02112d08);
+    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+    mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
+
+    mBasePos.x = mPos.x;
+    mBasePos.y = mPos.y;
+    mBasePos.z = mPos.z;
+    mState = 0;
+    mHadClsn = 0;
+
+    /* Ten markers under the lift, each 460.0 lower than the last. The
+       spacing is `long`, NitroSDK's fx32 (this tree's fx32 is an int): with
+       an int the compiler turns (i + 1) * spacing into a running sum, where
+       the cartridge multiplies it out per marker. */
+    long spacing = 0x1cc000;
+    for (int i = 0; i < 10; i++) {
+        mMarkerPositions[i] = mPos;
+        mMarkerPositions[i].y -= (i + 1) * spacing;
+    }
+    return 1;
+}
+
+/* Source order is construction order: model file 1505, collision file 1506.
+ * __sinit_d_a_dp_lift.cpp emits both constructions and registers the
+ * destructors; the registration nodes are compiler temporaries. */
+ModelFile data_ov025_02113ae0(ASSET_DP_LIFT_BMD);
+ClsnFile data_ov025_02113ad8(ASSET_DP_LIFT_KCL);
+
+/* Remembers that the player (actor 0xbf) stood on the lift, for Behavior's
+   idle state. */
+void daDpLift_c::OnStoodOn(dActor_c *rider) {
+    int isPlayer = rider->actorID == 0xbf;
+    if (isPlayer)
+        mHadClsn = true;
+}
+
+/* The mesh-collider callback InitResources installs: drops the collider
+   argument and forwards to the lift. */
+void daDpLift_c::StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider) {
+    ((daDpLift_c *)lift)->OnStoodOn(rider);
+}
+
+/* Reconstructed source-style name: SM64DS proves daDpLift_c through RTTI,
+ * allocation size, vtable identity, and the DP_LIFT registry profile; later
+ * EAD lineage supplies classInit. Exact original spelling is not preserved.
+ * Historical alias: PyramidLift_Spawn.
+ *
+ * The inline Vector3 default constructor gives mMarkerPositions the ROM's
+ * __cxa_vec_ctor(..., func_0203d384, _ZN7Vector3D1Ev); the manifest binds
+ * the emitted _ZN7Vector3C1Ev to that arm9 body. */
+daDpLift_c *daDpLift_c_classInit(void) {
+    return new daDpLift_c;
+}

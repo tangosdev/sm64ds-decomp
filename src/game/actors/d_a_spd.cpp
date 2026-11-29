@@ -1,0 +1,676 @@
+//cpp
+/* daSpd_c, the spider enemy. ROM RTTI is daSpd_c; vtable 0x02122c2c.
+ * daSpd_c_classInit is a reconstructed name (alias Scuttlebug_Spawn).
+ * ~daSpd_c is inline in the header, so this TU emits D1 then D0
+ * (0x0211f000, 0x0211f048) and no D2. OnYoshiTryEat is the key function,
+ * so this TU emits _ZTV/_ZTI/_ZTS7daSpd_c; the manifest compares them
+ * against the cartridge's copies and discards them.
+ *
+ * Source is REVERSE of ROM order (highest address first). Do not reorder.
+ *
+ * deslop leftovers:
+ *  - The 25 state handlers/helpers keep func_ov071_* address names as member
+ *    names; no original names are recovered. SetState was Scuttlebug_SetState.
+ *  - The position temporaries are Vector3 (measured: same object as the old
+ *    POD twin).
+ *  - The extern "C" preamble is hand-spelt: Vector3 parameters are written
+ *    as pointers where the true types break the register convention.
+ */
+
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum Scuttlebug_AssetId {
+    ASSET_SPIDER_BMD = 0x0425,
+    ASSET_SPIDER_WALK_BCA = 0x0426
+};
+
+#include "common.h"
+#include "ParticleIds.h"
+#include "daSpd_c.h"
+#include "dBgCh_Gnd.h"
+#include "daPly_c.h"
+#include "SharedFilePtr.h"
+#include "dExtFrameCtrl_c.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "Sound.h"
+#include "Particle__System.h"
+#include "math/Approach.h"
+#include "nitro/fx/fx_cp.h"
+#include "math/CalcLib.h"
+#include "math/MtxStack.h"
+
+/* ------------------------------------------------------------------------
+ * Local value shapes carried from the legacy one-function files.
+ * ------------------------------------------------------------------------ */
+
+/* Flat 0x30-byte matrix block, as UpdateModelAndShadow and the scratch matrix
+ * at arm9:0x020a0e68 are used: whole-block assignment, never by field. */
+
+typedef void (daSpd_c::*PMF)();
+
+/* One row of the state table at ov071:0x02122fa8: enter handler, then the
+ * per-frame run handler. The static initializer copies it from .data words. */
+typedef struct { PMF enter, run; } ScuttlebugStateRow;
+
+/* ------------------------------------------------------------------------
+ * ABI imports.  One declaration per symbol, hand-reconciled: the generated
+ * preamble carried these names with contradictory spellings from thirty-odd
+ * source files.  By-value Vector3 parameters are spelt as pointers on
+ * purpose -- the true type is passed differently and breaks the register
+ * convention.
+ * ------------------------------------------------------------------------ */
+
+extern "C" int AngleDiff(int a, int b);
+
+void func_02012694(unsigned int id, const Vector3 *pos);
+
+/* dBgCh_Actr::Init's last two parameters are Vector3_16* (the S5_
+ * back-references the pointer type). */
+
+/* Intra-TU forward declarations.  mwccarm lays .text down in reverse source
+ * order, so this file is written ROM-descending and nearly every intra-TU call
+ * is a forward reference. */
+
+/* ------------------------------------------------------------------------
+ * The model handle, the animation handle and the state table's eighteen
+ * member pointers (nine {enter, run} rows), in static-initializer order:
+ * the initializer constructs each handle, registers its destructor, then
+ * copies the pointers from .data. InitResources feeds the model to
+ * dExtSimpleModel_c::LoadFile and the animation to dExtFrameCtrl_c::LoadFile.
+ * ------------------------------------------------------------------------ */
+ModelFile data_ov071_02122f80(ASSET_SPIDER_BMD);          /* model */
+AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA); /* anim  */
+
+/* The member pointers the initializer copies into the table
+   (0x02122b60..0x02122bec in .data, an unclaimed run). Each record is one
+   eight-byte {fn, adj} pair. */
+extern PMF data_ov071_02122b88;
+extern PMF data_ov071_02122b80;
+extern PMF data_ov071_02122b68;
+extern PMF data_ov071_02122b70;
+extern PMF data_ov071_02122b78;
+extern PMF data_ov071_02122b60;
+extern PMF data_ov071_02122be8;
+extern PMF data_ov071_02122be0;
+extern PMF data_ov071_02122bd8;
+extern PMF data_ov071_02122bd0;
+extern PMF data_ov071_02122bc8;
+extern PMF data_ov071_02122bc0;
+extern PMF data_ov071_02122bb8;
+extern PMF data_ov071_02122b90;
+extern PMF data_ov071_02122bb0;
+extern PMF data_ov071_02122ba8;
+extern PMF data_ov071_02122ba0;
+extern PMF data_ov071_02122b98;
+
+PMF data_ov071_02122fa8[18] = {
+    data_ov071_02122b88, data_ov071_02122b80, data_ov071_02122b68,
+    data_ov071_02122b70, data_ov071_02122b78, data_ov071_02122b60,
+    data_ov071_02122be8, data_ov071_02122be0, data_ov071_02122bd8,
+    data_ov071_02122bd0, data_ov071_02122bc8, data_ov071_02122bc0,
+    data_ov071_02122bb8, data_ov071_02122b90, data_ov071_02122bb0,
+    data_ov071_02122ba8, data_ov071_02122ba0, data_ov071_02122b98,
+};
+
+daSpd_c *daSpd_c_classInit(void) {
+    return new daSpd_c();
+}
+
+/* Pays the player mCoinCount coins (a cap coin if Yoshi is wearing the cap,
+ * an egg coin otherwise). A child (param1 != 0) resets; the original dies. */
+
+void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
+    if (player.IsCollectingCap())
+        GivePlayerCoins(player, mCoinCount, 0);
+    else
+        player.RegisterEggCoinCount(mCoinCount, 0, 0);
+    if (param1 != 0) {
+        mCoinCount = 0;
+        mFlags &= ~0x40000;
+        SetState(0);
+    } else {
+        MarkForDestruction();
+    }
+}
+
+int daSpd_c::InitResources() {
+    BMD_File *mf = dExtSimpleModel_c::LoadFile(data_ov071_02122f80);
+    mAnmModel.SetFile(mf, 1, -1);
+    dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
+    if (mShadowModel.InitCylinder() == 0)
+        return 0;
+    mdCcAc_c.Init(this, 0x46000, 0x64000, 0x200000, 0x6eff0);
+    mWithMeshClsn.Init(this, 0x50000, 0x50000, (Vector3_16 *)0, (Vector3_16 *)0);
+    mWithMeshClsn.StartDetectingWater();
+    mHome.x = mPos.x;
+    mHome.y = mPos.y;
+    mHome.z = mPos.z;
+    mHomeAngleY = mAngle.y;
+    mAnchor.x = mPos.x;
+    mAnchor.y = mPos.y;
+    mAnchor.z = mPos.z;
+    if (param1 != 0)
+        SetState(0);
+    else
+        SetState(2);
+    mCoinCount = 3;
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mEatingPlayer = 0;
+    mTimer = 60;
+    mShadowMtx = IDENTITY_MATRIX4X3;
+    UpdateModelAndShadow();
+    return 1;
+}
+
+int daSpd_c::Behavior() {
+    DecIfAbove0_Short(&mTimer);
+    RunState();
+    MakeVanishLuigiWork(mdCcAc_c);
+    if (mWithMeshClsn.GetResultFlag1() &&
+        mWithMeshClsn.TouchesWater()) {
+        func_ov071_0211f498();
+    }
+    UpdateModelAndShadow();
+    return 1;
+}
+
+static inline int IsInYoshiMouth(dActor_c *actor) {
+    return (actor->mFlags & 0x40000) != 0;
+}
+
+int daSpd_c::Render() {
+    if (IsInYoshiMouth(this) || !mState)
+        return 1;
+    /* dExtAnmModel_c slot 5. The call stays virtual. */
+    mAnmModel.Render(0);
+    return 1;
+}
+
+/* Empty: the override exists only to occupy vtable slot 12. */
+
+void daSpd_c::OnPendingDestroy() {}
+
+/* Releases the two shared files. Never touches `this`. */
+
+int daSpd_c::CleanupResources() {
+    data_ov071_02122f80.Release();
+    gSpiderWalkAnimationFile.Release();
+    return 1;
+}
+
+/* Points mStateRow at one row of the table and tail-calls its entry handler. */
+
+void daSpd_c::SetState(int idx) {
+    mStateRow = (ScuttlebugStateRow *)data_ov071_02122fa8 + idx;
+    CallStateEnter();
+}
+
+void daSpd_c::CallStateEnter() {
+    PMF *p = (PMF *)mStateRow;
+    (this->**p)();
+}
+
+/* Call the state's per-frame handler, one slot further into the row. */
+
+void daSpd_c::RunState() {
+    PMF *p = (PMF *)mStateRow + 1;
+    (this->**p)();
+}
+
+int daSpd_c::St_Wait_Init() {
+    int z;
+    short ang;
+
+    mFlags = mFlags & ~0x10000001;
+    mPos.x = mHome.x;
+    z = 0;
+    mPos.y = mHome.y;
+    mPos.z = mHome.z;
+    mPrevAngle.y = mHomeAngleY;
+    ang = mHomeAngleY;
+    mAngle.x = z;
+    mAngle.y = ang;
+    mAngle.z = z;
+    mHorzSpeed = z;
+    mTimer = 30;
+    mdCcAc_c.Clear();
+    mState = 0;
+    return 1;
+}
+
+int daSpd_c::St_Wait_Main() {
+    if (mTimer) return 1;
+    if (DistToCPlayer() < 0x5dc000) SetState(1);
+    return 1;
+}
+
+int daSpd_c::St_Drop_Init() {
+    mVertAccel = -0x4000;
+    mTerminalVelocity = -0x3e000;
+    mHorzSpeed = 0x16000;
+    mSpeed.y = 0x4d000;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x1000;
+    mWithMeshClsn.SetLimMovFlag();
+    func_0201267c(0xf1, &mCamSpacePos);
+    mState = 1;
+    return 1;
+}
+
+int daSpd_c::St_Drop_Main() {
+    mAnmModel.Advance();
+    UpdatePos(&mdCcAc_c);
+    dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
+    if (mWithMeshClsn.JustHitGround()) {
+        Vector3 v = mPos;
+        v.y += 0x28000;
+        Particle::System::NewSimple(kPtclLandingDust, v.x, v.y, v.z);
+        mSpeed.y = mSpeed.y * -0x28 / 100;
+    } else if (mWithMeshClsn.IsOnGround()) {
+        mSpeed.y = 0;
+        mWithMeshClsn.ClearLimMovFlag();
+        mAnchor.x = mPos.x;
+        mAnchor.y = mPos.y;
+        mAnchor.z = mPos.z;
+        mFlags |= 0x10000001;
+        SetState(2);
+    }
+    func_ov071_0211f29c();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    return 1;
+}
+
+int daSpd_c::St_Walk_Init() {
+    if (Vec3_Dist(&mPos, &mAnchor) > 0x5dc000) {
+        SetState(5);
+        return 1;
+    }
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mHorzSpeed = 0x4000;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x1000;
+    mState = 2;
+    return 1;
+}
+
+int daSpd_c::St_Walk_Main() {
+    mAngle.y = (short)(mAngle.y + 0x2bc);
+    mPrevAngle.y = mAngle.y;
+    mAnmModel.Advance();
+    unsigned short f = (unsigned short)(mAnmModel.currFrame >> 12);
+    if (f == 0 || f == 8 || f == 0x17 || f == 0x1f) {
+        func_0201267c(0xf0, &mCamSpacePos);
+    }
+    func_ov071_0211f0b4();
+    UpdatePos(&mdCcAc_c);
+    func_ov071_0211f148(&mWithMeshClsn);
+    func_ov071_0211f29c();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    return 1;
+}
+
+int daSpd_c::St_Leap_Init() {
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mHorzSpeed = 0xf000;
+    mSpeed.y = 0x12000;
+    mAngle.y = mLeapAngle;
+    mPrevAngle.y = mAngle.y;
+    mLeapDist += 0x12c000;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x2c00;
+    mAnmModel.currFrame = 0;
+    func_0201267c(0xf1, &mCamSpacePos);
+    mState = 3;
+    return 1;
+}
+
+int daSpd_c::St_Leap_Main() {
+    mAnmModel.Advance();
+    mLeapDist -= 0xf000;
+    if (mLeapDist <= 0) {
+        mTimer = 60;
+        SetState(2);
+    }
+    UpdatePos(&mdCcAc_c);
+    func_ov071_0211f148(&mWithMeshClsn);
+    func_ov071_0211f29c();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    if (mWithMeshClsn.IsOnGround() != 0) {
+        unsigned int t = (unsigned int)(mAnmModel.currFrame << 4) >> 0x10;
+        if ((t <= 2) || (t >= 8 && t <= 0xa) || (t >= 0x18 && t <= 0x1a) || (t >= 0x20 && t <= 0x22)) {
+            func_0201267c(0xf0, &mCamSpacePos);
+        }
+    }
+    return 1;
+}
+
+int daSpd_c::St_Recoil_Init() {
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mHorzSpeed = -0x4000;
+    mSpeed.y = 0x12000;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x2c00;
+    func_0201267c(0xf1, &mCamSpacePos);
+    mState = 4;
+    return 1;
+}
+
+int daSpd_c::St_Recoil_Main() {
+    mAnmModel.Advance();
+    if (mWithMeshClsn.IsOnGround()) {
+        mTimer = 60;
+        SetState(2);
+    }
+    UpdatePos(&mdCcAc_c);
+    func_ov071_0211f148(&mWithMeshClsn);
+    func_ov071_0211f29c();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    return 1;
+}
+
+int daSpd_c::St_Return_Init() {
+    mVertAccel = -0x2000;
+    mTerminalVelocity = -0x3c000;
+    mHorzSpeed = 0x4000;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x1000;
+    mState = 5;
+    return 1;
+}
+
+int daSpd_c::St_Return_Main() {
+    short ang = Vec3_HorzAngle(&mPos, &mAnchor);
+    ApproachLinear(mAngle.y, ang, 0x2bc);
+    mPrevAngle.y = mAngle.y;
+    mAnmModel.Advance();
+    if (Vec3_Dist(&mPos, &mAnchor) < 0x12c000)
+        SetState(2);
+    func_ov071_0211f0b4();
+    UpdatePos(&mdCcAc_c);
+    func_ov071_0211f148(&mWithMeshClsn);
+    func_ov071_0211f29c();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    unsigned short v = (unsigned short)(mAnmModel.currFrame >> 0xc);
+    if (v == 0 || v == 8 || v == 0x17 || v == 0x1f)
+        func_0201267c(0xf0, &mCamSpacePos);
+    return 1;
+}
+
+int daSpd_c::func_ov071_0211fb0c() {
+    mHorzSpeed = 0;
+    mState = 6;
+    return 1;
+}
+
+static inline int IsFlagSet(dActor_c *actor, u32 bit) {
+    return (actor->mFlags & bit) != 0;
+}
+
+static inline int IsBeingEaten(dActor_c *actor) {
+    return (actor->mFlags & 0x20000) != 0;
+}
+
+int daSpd_c::func_ov071_0211fa54() {
+    if (IsInYoshiMouth(this)) {
+        int *src = &mEatingPlayer->mPos.x;
+        mPos.x = src[0];
+        mPos.y = src[1];
+        mPos.z = src[2];
+    }
+    if (IsFlagSet(this, 0x80000)) {
+        SetState(7);
+    } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
+        mEatingPlayer = 0;
+        SetState(2);
+    }
+    mdCcAc_c.Clear();
+    return 1;
+}
+
+int daSpd_c::func_ov071_0211f8d0() {
+    mFlags &= 0xfff7fffe;
+    mHorzSpeed = mEatingPlayer->mHorzSpeed + 0x7000;
+    mSpeed.y = 0;
+    mAngle.y = mEatingPlayer->mAngle.y;
+    mPrevAngle.y = mAngle.y;
+    mPos = mEatingPlayer->mPos;
+    mPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x5a000);
+    mPos.y += 0x50000;
+    mPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x5a000);
+    Vector3 v(mEatingPlayer->mPos.x, mEatingPlayer->mPos.y + 0x50000, mEatingPlayer->mPos.z);
+    DetectRaycastClsn(v, mPos, 1);
+    mEatingPlayer = 0;
+    mWithMeshClsn.SetLimMovFlag();
+    mState = 7;
+    return 1;
+}
+
+int daSpd_c::func_ov071_0211f7d4() {
+    dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
+    mAngle.x = mAngle.x + 0x1000;
+    if (mWithMeshClsn.JustHitGround()) {
+        if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == 4) {
+            func_ov071_0211f498();
+        } else {
+            mSpeed.y = (mSpeed.y * -0x3c) / 0x64;
+        }
+    } else if (mWithMeshClsn.IsOnGround()) {
+        mSpeed.y = 0;
+        mWithMeshClsn.ClearLimMovFlag();
+        mFlags |= 1;
+        short heading = mPrevAngle.y;
+        mAngle.x = 0;
+        mAngle.y = heading;
+        mAngle.z = 0;
+        SetState(2);
+    }
+    UpdatePos(&mdCcAc_c);
+    func_ov071_0211f29c();
+    mdCcAc_c.Clear();
+    mdCcAc_c.Update();
+    return 1;
+}
+
+int daSpd_c::func_ov071_0211f6f8() {
+    Sound::PlayBank0(9, mCamSpacePos);
+    mFlags &= ~1;
+    mHorzSpeed = 0xa000;
+    mSpeed.y = 0x28000;
+    mTimer = 45;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = 0x4000;
+    int yOffset1 = OnAimedAtWithEgg();
+    Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + yOffset1, mPos.z);
+    int yOffset2 = OnAimedAtWithEgg();
+    Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + yOffset2, mPos.z);
+    mState = 8;
+    return 1;
+}
+
+int daSpd_c::func_ov071_0211f694() {
+    mAngle.x = mAngle.x - 0x1000;
+    mAnmModel.Advance();
+    UpdatePos(&mdCcAc_c);
+    dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
+    if (mWithMeshClsn.JustHitGround() != 0 || mTimer == 0)
+        func_ov071_0211f498();
+    return 1;
+}
+
+void daSpd_c::UpdateModelAndShadow() {
+    if (IsInYoshiMouth(this)) {
+        if (mState == 0)
+            return;
+    }
+
+    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+    mAnmModel.mat4x3.t.x = mPos.x >> 3;
+    mAnmModel.mat4x3.t.y = mPos.y >> 3;
+    mAnmModel.mat4x3.t.z = mPos.z >> 3;
+
+    if (mAngle.x != 0) {
+        gScratchMtx = mAnmModel.mat4x3;
+        int y1 = OnAimedAtWithEgg() >> 3;
+        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, y1, 0);
+        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
+        int y2 = (-OnAimedAtWithEgg()) >> 3;
+        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, y2, 0);
+        mAnmModel.mat4x3 = gScratchMtx;
+    }
+
+    mShadowMtx.t.x = mPos.x >> 3;
+    mShadowMtx.t.y = mPos.y >> 3;
+    mShadowMtx.t.z = mPos.z >> 3;
+
+    int dh = (mState == 8) ? 0x190000 : 0xc8000;
+    DropShadowRadHeight(mShadowModel, mShadowMtx, 0xa0000, dh, 0xf);
+}
+
+void daSpd_c::func_ov071_0211f498() {
+    Vector3 v;
+    v.x = mPos.x;
+    v.y = mPos.y;
+    v.z = mPos.z;
+    SpawnCoins(v, mCoinCount, 0xf000, 0);
+    PoofDust();
+    func_02012694(0xc4, &mCamSpacePos);
+    if (param1) {
+        mCoinCount = 0;
+        SetState(0);
+        return;
+    }
+    MarkForDestruction();
+}
+
+void daSpd_c::func_ov071_0211f29c() {
+    daPly_c *hitPlayer;
+    int b;
+
+    if (FindEgg(mdCcAc_c) != 0) {
+        Sound::PlayBank0(9, mCamSpacePos);
+        func_ov071_0211f498();
+        return;
+    }
+
+    {
+        unsigned int id = mdCcAc_c.otherOwner;
+        if (id == 0)
+            return;
+        hitPlayer = (daPly_c *)dActor_c::FindWithID(id);
+    }
+    if (hitPlayer == 0)
+        return;
+
+    b = (hitPlayer->actorID == 0xbf);
+    if (b == 0)
+        return;
+
+    b = ((mFlags & 0x20000) != 0);
+    if (b != 0) {
+        SetState(6);
+        return;
+    }
+
+    if ((mdCcAc_c.hitFlags & 0x66fe0)
+        || hitPlayer->IsOnShell() != 0
+        || hitPlayer->mIsMetal != 0) {
+        Sound::PlayBank0(9, mCamSpacePos);
+        func_ov071_0211f498();
+        return;
+    }
+
+    if (mdCcAc_c.hitFlags & 0x10) {
+        mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
+        mAngle.y = (short)(mPrevAngle.y + 0x8000);
+        hitPlayer->IncMegaKillCount();
+        SetState(8);
+        return;
+    }
+
+    if (JumpedOnByPlayer(mdCcAc_c, *hitPlayer) != 0) {
+        hitPlayer->Bounce(0x28000);
+        func_ov071_0211f498();
+        return;
+    }
+
+    if (mState == 7)
+        return;
+
+    {
+        Vector3 v;
+        v.x = mPos.x;
+        v.y = mPos.y;
+        v.z = mPos.z;
+        if (hitPlayer->Hurt(v, 1, 0xc000, 1, 0, 1) != 0)
+            SetState(4);
+    }
+}
+
+void daSpd_c::func_ov071_0211f148(dBgCh_Actr *w) {
+    dBgCh_Actr_UpdateDiscreteNoLava_veneer(w);
+    if (w->IsOnGround()) {
+        dBgCh_Gnd rc;
+        Vector3 pos(mPos.x, mPos.y + 0x1e000, mPos.z);
+        rc.SetObjAndPos(pos, this);
+        if (!rc.DetectClsn() || rc.clsnY < mPos.y - 0x32000) {
+            mHorzSpeed = 0;
+            mPos.x = mPrevPos.x;
+            mPos.y = mPrevPos.y;
+            mPos.z = mPrevPos.z;
+        } else {
+            Vector3 normal;
+            w->GetFloorResult()->surface.CopyNormalTo(normal);
+            if (normal.y != 0) {
+                mSpeed.y =
+                    -(FX_Div(FX_MUL(normal.x, mSpeed.x) + FX_MUL(normal.z, mSpeed.z), normal.y) +
+                      0x8000);
+            }
+        }
+    }
+    if (w->IsOnWall()) {
+        Vector3 wallNormal;
+        w->GetWallResult()->surface.CopyNormalTo(wallNormal);
+    }
+}
+
+void daSpd_c::func_ov071_0211f0b4() {
+    dActor_c *p;
+    fx32 d;
+    short ang;
+    if (mTimer != 0) return;
+    p = (dActor_c *)ClosestNonVanishPlayer();
+    if (p == 0) return;
+    d = Vec3_Dist(&mPos, &p->mPos);
+    if (d > 0x5dc000) return;
+    ang = Vec3_HorzAngle(&mPos, &p->mPos);
+    if (AngleDiff(ang, mAngle.y) > 0x12c)
+        return;
+    mLeapDist = d;
+    mLeapAngle = ang;
+    SetState(3);
+}
+
+/* Vtable slot 29. Ignores `this` and returns a constant. */
+
+int daSpd_c::OnAimedAtWithEgg() {
+    return 204800;
+}
+
+/* Vtable slot 18. First non-inline virtual, so this is the key function:
+ * the vtable is emitted with it and externalized (see the banner). */
+
+int daSpd_c::OnYoshiTryEat() {
+    return 6;
+}

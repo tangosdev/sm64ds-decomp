@@ -59,6 +59,131 @@ class Isolate(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def _assert_rename_preserves_object(self, raw, aliases, defined, growth=False):
+        import io
+        from elftools.elf.elffile import ELFFile
+
+        before = ELFFile(io.BytesIO(raw))
+        original = list(before.get_section_by_name(".symtab").iter_symbols())
+        out, plan = OI.rename_symbols(raw, aliases, defined)
+        self.assertIsNone(plan["error"], plan)
+        self.assertIsNotNone(out)
+        after = ELFFile(io.BytesIO(out))
+        renamed = list(after.get_section_by_name(".symtab").iter_symbols())
+        self.assertEqual([sym.name for sym in renamed],
+                         [aliases.get(sym.name, sym.name) for sym in original])
+        # Only appended names need a new st_name; all relocation targets retain
+        # their indices, sections, values, sizes, types and bindings.
+        for old, new in zip(original, renamed):
+            expected = dict(old.entry)
+            if len(aliases.get(old.name, old.name).encode()) > len(old.name.encode()):
+                self.assertGreaterEqual(new["st_name"],
+                                        before.get_section_by_name(".strtab")["sh_size"])
+                expected["st_name"] = new["st_name"]
+            self.assertEqual(dict(new.entry), expected)
+        shift = len(out) - len(raw)
+        self.assertEqual(shift > 0, growth)
+        insertion = (before.get_section_by_name(".strtab")["sh_offset"]
+                     + before.get_section_by_name(".strtab")["sh_size"])
+        expected_header = dict(before.header)
+        if expected_header["e_shoff"] >= insertion:
+            expected_header["e_shoff"] += shift
+        self.assertEqual(dict(after.header), expected_header)
+        self.assertEqual(after.num_sections(), before.num_sections())
+        for old, new in zip(before.iter_sections(), after.iter_sections()):
+            expected = dict(old.header)
+            if old.name == ".strtab":
+                expected["sh_size"] += shift
+            elif expected["sh_offset"] and expected["sh_offset"] >= insertion:
+                expected["sh_offset"] += shift
+            self.assertEqual(dict(new.header), expected)
+            if old.name not in (".strtab", ".symtab"):
+                self.assertEqual(old.data(), new.data(), old.name)
+            elif old.name == ".symtab" and not growth:
+                self.assertEqual(old.data(), new.data())
+        self.assertEqual(OI.rename_symbols(raw, aliases, defined)[0], out)
+        return out
+
+    def test_long_defined_names_preserve_payloads_and_relocation_indices(self):
+        raw = self.build('extern "C" { int x = 7; int y = 11; '
+                         'int *ptr = &x; int read_pair() { return *ptr - y; } }').read_bytes()
+        self._assert_rename_preserves_object(
+            raw, {"x": "descriptive_first_global", "y": "descriptive_second_global"},
+            True, growth=True)
+
+    def test_long_undefined_alias_preserves_import_relocation_indices(self):
+        raw = self.build('extern "C" { extern int x; '
+                         'int read_one() { return x; } }').read_bytes()
+        self._assert_rename_preserves_object(raw, {"x": "descriptive_import"},
+                                           False, growth=True)
+
+    def test_undefined_alias_may_join_an_existing_import(self):
+        raw = self.build('extern "C" { extern int x; extern int canon; '
+                         'int read_two() { return x + canon; } }').read_bytes()
+        out = self._assert_rename_preserves_object(raw, {"x": "canon"}, False,
+                                                 growth=True)
+        import io
+        from elftools.elf.elffile import ELFFile
+        imports = [s for s in ELFFile(io.BytesIO(out)).get_section_by_name(".symtab")
+                   .iter_symbols() if s.name == "canon"]
+        self.assertEqual(len(imports), 2)
+        self.assertTrue(all(s["st_shndx"] == "SHN_UNDEF" for s in imports))
+
+    def test_undefined_alias_onto_a_definition_is_still_refused(self):
+        raw = self.build('extern "C" { extern int x; int canon = 3; '
+                         'int read_two() { return x + canon; } }').read_bytes()
+        out, plan = OI.rename_symbols(raw, {"x": "canon"}, False)
+        self.assertIsNone(out)
+        self.assertIn("already exists in object", plan["error"])
+
+    def test_defined_rename_onto_an_import_is_still_refused(self):
+        raw = self.build('extern "C" { int x = 3; extern int canon; '
+                         'int read_two() { return x + canon; } }').read_bytes()
+        out, plan = OI.rename_symbols(raw, {"x": "canon"}, True)
+        self.assertIsNone(out)
+        self.assertIn("already exists in object", plan["error"])
+
+    def test_mixed_length_simultaneous_swap_and_chain(self):
+        raw = self.build('extern "C" { int x = 7; int second = 11; '
+                         'int read_pair() { return x - second; } }').read_bytes()
+        for aliases in ({"x": "second", "second": "x"},
+                        {"x": "second", "second": "replacement_second"}):
+            with self.subTest(aliases=aliases):
+                self._assert_rename_preserves_object(raw, aliases, True, growth=True)
+
+    def test_defined_rename_swap_preserves_payloads_and_relocation_indices(self):
+        raw = self.build('extern "C" { int first1 = 7; int first2 = 11; '
+                         'int read_pair() { return first1 - first2; } }').read_bytes()
+        self._assert_rename_preserves_object(
+            raw, {"first1": "first2", "first2": "first1"}, True)
+
+    def test_defined_rename_chain_reuses_a_source_name_as_a_destination(self):
+        raw = self.build('extern "C" { int first1 = 7; int first2 = 11; '
+                         'int keep03 = 13; int read_pair() { '
+                         'return first1 - first2 + keep03; } }').read_bytes()
+        self._assert_rename_preserves_object(
+            raw, {"first1": "first2", "first2": "final2"}, True)
+
+    def test_undefined_alias_swap_preserves_import_relocation_indices(self):
+        raw = self.build('extern "C" { extern int input1, input2; '
+                         'int read_pair() { return input1 - input2; } }').read_bytes()
+        self._assert_rename_preserves_object(
+            raw, {"input1": "input2", "input2": "input1"}, False)
+
+    def test_rename_still_refuses_an_unmoved_destination(self):
+        raw = self.build('extern "C" { int first1 = 7; int first2 = 11; '
+                         'int read_pair() { return first1 - first2; } }').read_bytes()
+        out, plan = OI.rename_defined_symbols(raw, {"first1": "first2"})
+        self.assertIsNone(out)
+        self.assertIn("already exists", plan["error"])
+
+    def test_defined_rename_still_refuses_an_undefined_source(self):
+        raw = self.build('extern "C" { extern int input1; '
+                         'int read_one() { return input1; } }').read_bytes()
+        out, plan = OI.rename_defined_symbols(raw, {"input1": "other1"})
+        self.assertIsNone(out)
+        self.assertIn("is undefined", plan["error"])
+
     def test_plain_destructor_is_isolable(self):
         """The case the whole pass exists for: D0/D1/D2 + vtable reduced to one."""
         obj = self.build("struct P { int p[4]; virtual ~P(); virtual void f(); };\n"
@@ -111,6 +236,31 @@ class Isolate(unittest.TestCase):
         self.assertEqual(out, raw)
         OI.isolate_many(obj, names)
         self.assertEqual(obj.read_bytes(), raw)
+
+    def test_both_vtable_licences_still_refuse_an_unrebased_primary(self):
+        """A primary +8 stays refused when both vtable flags are set.
+
+        rombuild passes ``rtti_rebased`` and ``public_vtables`` together after
+        a deadstrip.  ``public_vtables`` used to accept any positive ABS32
+        addend, which cancelled the ``>= 16`` floor and let an unrebased
+        primary store through.  ModelAnim's secondary remainder is 36.
+        """
+        obj = self.build(
+            'extern "C" int _ZTV1P[];\n'
+            "struct Pair { void First(); void Second(); };\n"
+            "void Pair::Second() { *(int *)this = (int)_ZTV1P; }\n"
+            "void Pair::First() {}\n")
+        names = ["_ZN4Pair5FirstEv", "_ZN4Pair6SecondEv"]
+        primary = self._retarget_addend(obj.read_bytes(), "_ZTV1P", 8)
+        self.assertEqual(self._reloc_addends(primary, "_ZTV1P"), [8])
+        plan = OI.plan_many(
+            primary, names, rtti_rebased=True, public_vtables=True)
+        self.assertIn("undefined RTTI addend 8", plan["error"])
+
+        secondary = self._retarget_addend(obj.read_bytes(), "_ZTV1P", 36)
+        plan = OI.plan_many(
+            secondary, names, rtti_rebased=True, public_vtables=True)
+        self.assertIsNone(plan["error"], plan)
 
     def test_multi_symbol_isolation_refuses_a_missing_member(self):
         obj, names = self._plain_two_function_tu()
@@ -430,6 +580,51 @@ class Isolate(unittest.TestCase):
         # It cannot license anything but a requested compiler-only function.
         _out, plan = OI.derive_deadstrip(raw, ["_ZN1VD1Ev"], duplicates=["_ZN1CD1Ev"])
         self.assertIn("not requested compiler-only functions", plan["error"])
+
+    def test_duplicate_deadstrip_accepts_a_strong_matching_body(self):
+        """An ordinary definition is STB_GLOBAL.  Matching bytes still discard it.
+
+        The model-animation thunk translation unit defines the three destructors
+        as real methods, and mwcc emits those bodies STB_GLOBAL.  Vague linkage
+        is not what that compilation produces.  The cartridge-byte compare is
+        what makes discarding the strong copy safe.  A binding outside
+        vague-or-strong stays a refusal.
+        """
+        import io
+        from elftools.elf.elffile import ELFFile
+
+        obj = self.build('extern "C" int helper(int x) { return x + 1; }\n'
+                         'extern "C" int kept(int x) { return helper(x); }\n')
+        raw = obj.read_bytes()
+        real = self._section_bytes(raw, "helper")
+        elf = ELFFile(io.BytesIO(raw))
+        symtab = elf.get_section_by_name(".symtab")
+        syms = list(symtab.iter_symbols())
+        index = next(i for i, s in enumerate(syms) if s.name == "helper")
+        self.assertEqual(syms[index]["st_info"]["bind"], "STB_GLOBAL")
+        self.assertEqual(symtab.header["sh_entsize"], 16)
+
+        out, plan = OI.derive_deadstrip(raw, ["helper"], {"helper": real})
+        self.assertIsNone(plan["error"], plan)
+        # Same binding, different bytes: the strong case is still a refusal.
+        _out, plan = OI.derive_deadstrip(
+            raw, ["helper"], {"helper": bytes(len(real))})
+        self.assertIn("non-relocated offset", plan["error"])
+        done = ELFFile(io.BytesIO(out))
+        got = next(s for s in done.get_section_by_name(".symtab").iter_symbols()
+                   if s.name == "helper")
+        self.assertEqual(got["st_shndx"], "SHN_UNDEF")
+
+        info_at = symtab.header["sh_offset"] + index * 16 + 12
+        weak = bytearray(raw)
+        weak[info_at] = (2 << 4) | 2  # STB_WEAK, STT_FUNC
+        out, plan = OI.derive_deadstrip(bytes(weak), ["helper"], {"helper": real})
+        self.assertIsNone(plan["error"], plan)
+
+        local = bytearray(raw)
+        local[info_at] = 2  # STB_LOCAL, STT_FUNC
+        _out, plan = OI.derive_deadstrip(bytes(local), ["helper"], {"helper": real})
+        self.assertIn("vague or strong linkage", plan["error"])
 
     def test_duplicate_deadstrip_still_refuses_an_unnamed_section_reference(self):
         """The exemption is keyed on the NAME, so an anonymous reference is untouched.
@@ -1437,12 +1632,12 @@ class Isolate(unittest.TestCase):
 
         Multiple inheritance stores the secondary sub-table's address as well as
         the primary's, so the addend is past the primary slots -- 44 for
-        `ModelAnim` where the primary's is 8. The correction is the same
+        `dExtAnmModel_c` where the primary's is 8. The correction is the same
         subtraction, because mwcc's `_ZTV` addresses the vtable object's start
         while the ROM's IS the slot array, and the ROM names the destination
-        independently: `_ZTV9ModelAnim` 0x0208e980 and
-        `VTable_Animation_ModelAnimThunk` 0x0208e9a4 differ by 0x24, which is
-        exactly 44 - 8.
+        independently: `_ZTV14dExtAnmModel_c` 0x0208e980 and
+        `VTable_dExtFrameCtrl_c_dExtAnmModel_cThunk` 0x0208e9a4 differ by 0x24,
+        which is exactly 44 - 8.
 
         This was refused while no enrolled instance existed to check the
         arithmetic against. Both stores now drop by the preamble."""
@@ -1465,7 +1660,7 @@ class Isolate(unittest.TestCase):
         addend 8 for the primary store, and 24 (8 preamble + 0x10 into the
         secondary block) for the secondary. The secondary used to be refused
         on the UNDEF path while no enrolled instance verified the arithmetic;
-        ModelAnim's externalised 44 - 8 = +0x24 thunk landing is that
+        dExtAnmModel_c's externalised 44 - 8 = +0x24 thunk landing is that
         verification, and dBgCh_Lin's constructor is the first enrolled
         function to walk this exact path."""
         obj = self.build("struct B1 { int p[4]; virtual ~B1(){} };\n"

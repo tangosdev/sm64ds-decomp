@@ -1,33 +1,27 @@
-typedef long long s64;
+#include "Ov007Mesh.h"
 
-extern void func_ov007_020ca578(char* self, int i, int j, int t);
-
-void func_ov007_020ca578(char* self, int i, int j, int t)
-{
-    char* lr;
+/* Pushes grid point (i, j) along z, lerping pushMin..pushMax by t (Q12),
+ * unless the point is held; func_ov007_020bed60's pokes. */
+void func_ov007_020ca578(Ov007Mesh *mesh, int i, int j, int t) {
+    Ov007Follower *lr;
     int lo, hi;
     int val;
 
-    {
-        char* a = *(char**)(self + 4);
-        char* b = *(char**)(a + 8);
-        char* c = *(char**)(b + j * 4);
-        char* d = *(char**)c;
-        lr = *(char**)(d + i * 4);
-    }
+    lr = mesh->grid->rowLists[j]->items[i];
 
-    if (*(int*)(lr + 0x20) & 1) return;
+    if (lr->flags & 1)
+        return;
 
-    hi = *(int*)(self + 0x1c);
-    lo = *(int*)(self + 0x18);
+    hi = mesh->params.pushMax;
+    lo = mesh->params.pushMin;
 
     if (t >= 0x1000) {
         val = hi;
     } else if (t <= 0) {
         val = lo;
     } else {
-        val = (int)(((s64)(0x1000 - t) * lo + (s64)t * hi) >> 0xc);
+        val = (((s64)(0x1000 - t) * lo + (s64)t * hi) >> 12);
     }
 
-    *(int*)(((int)lr + 0x18)) += val;
+    lr->force.z += val;
 }

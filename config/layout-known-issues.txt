@@ -26,3 +26,28 @@ L2 _ZN10dScStage_c7PS_InitEv
 L2 func_ov065_02116364
 L2 func_ov084_021298d0
 L2 func_ov084_0212d564
+
+# --- L3: module-wide data TU ------------------------------------------------------
+# The file carries the module base in its stem, but srcpath._UNNAMED_RE recognises
+# only func/FUN/__sinit as address-named, so a data_ stem still reads as a name to
+# L3. Teaching the pattern about data_ is a tools change; this waiver is the
+# non-tools route until then. Splitting the TU per run would defeat the one-TU
+# shape the job requires.
+# --- L3: module data TUs in an overlay address bucket -----------------------------
+# srcpath's address-stem pattern is ^(?:func|FUN|__sinit)_..., so a data_<module>
+# stem answers "not an address name" whichever bucket holds it. These TUs hold the
+# code-free #5594 groups that had no source consumer: each is one module data TU
+# whose plain arrays the module's delinks.txt claims at the cartridge addresses.
+# Naming a file after one interior row would split a run across TUs, and src/data/
+# is the retracted one-symbol campaign's shape. Teaching _UNNAMED_RE about data_ is
+# a tools change; this waiver is the non-tools route until then.
+
+# ov009/029/034/036/043: the remaining code-free #5594 groups, one array
+# per contiguous free run; the delinks map claims each run at its cartridge
+# addresses.
+
+# --- L3: address-named data in src/unnamed/<mod>/ --------------------------------
+# srcpath's address-name regex covers func_/FUN_/__sinit only, so a data shard whose
+# name is its address reads as "carries a name" to the bucket check. Same shape main
+# already banked for the retired src/unnamed/ov007/data_ov007_02103240.c.
+L3 src/unnamed/ov007/data_ov007_0210324c.c

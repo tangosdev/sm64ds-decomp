@@ -28,6 +28,24 @@
       "end": "0x021129e4"
     },
     {
+      "name": ".data.data_ov036_02113b18",
+      "input_section": ".data",
+      "start": "0x02113b18",
+      "end": "0x02113b1c"
+    },
+    {
+      "name": ".data.data_ov036_02113b1c",
+      "input_section": ".data",
+      "start": "0x02113b1c",
+      "end": "0x02113b20"
+    },
+    {
+      "name": ".data.data_ov036_02113b2c",
+      "input_section": ".data",
+      "start": "0x02113b2c",
+      "end": "0x02113b38"
+    },
+    {
       "name": ".bss",
       "start": "0x02114048",
       "end": "0x02114070"
@@ -63,24 +81,46 @@
       "ordinal": 3
     },
     {
-      "symbol": "daObjRc_Kaitendai_c_classInit",
+      "symbol": "_Z29daObjRc_Kaitendai_c_classInitv",
       "address": "0x02111544",
       "size": "0x0000003c",
       "legacy_source": "src/daObjRc_Kaitendai_c_classInit.c",
       "ordinal": 4
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov036_02113b2c",
+      "address": "0x02113b2c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "ResourceDescriptor {model, collision, CLPS} InitResourcesFrom and CleanupResourcesFrom take; the words relocate to 0x02114050, 0x02114048 and the CLPS block at 0x02112bc8"
+    },
+    {
+      "symbol": "data_ov036_02113b18",
+      "address": "0x02113b18",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "default start angle in a 4-byte retail slot, 0x138 of a 0x10000-per-turn circle"
+    },
+    {
+      "symbol": "data_ov036_02113b1c",
+      "address": "0x02113b1c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "alternate start angle in a 4-byte retail slot, selected by param1's low byte"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov036_02114048",
+      "symbol": "gRcKaitenCollisionFile",
       "address": "0x02114048",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x6a8"
     },
     {
-      "symbol": "data_ov036_02114050",
+      "symbol": "gRcKaitenModelFile",
       "address": "0x02114050",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -199,7 +239,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -231,6 +271,27 @@
           "firstDiff": null
         },
         {
+          "section": ".data.data_ov036_02113b18",
+          "start": "0x02113b18",
+          "end": "0x02113b1c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov036_02113b1c",
+          "start": "0x02113b1c",
+          "end": "0x02113b20",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.data_ov036_02113b2c",
+          "start": "0x02113b2c",
+          "end": "0x02113b38",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02114048",
           "end": "0x02114070",
@@ -239,7 +300,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 11
+          "LICENSED": 15
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -250,34 +311,70 @@
           {
             "section": ".init",
             "original": [
-              45
+              50
             ],
             "desired": [
-              45
+              50
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              43
+              48
             ],
             "desired": [
-              43
+              48
+            ]
+          },
+          {
+            "section": ".data.data_ov036_02112bc8",
+            "original": [
+              31
+            ],
+            "desired": [
+              31
+            ]
+          },
+          {
+            "section": ".data.data_ov036_02113b18",
+            "original": [
+              6
+            ],
+            "desired": [
+              6
+            ]
+          },
+          {
+            "section": ".data.data_ov036_02113b1c",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          },
+          {
+            "section": ".data.data_ov036_02113b2c",
+            "original": [
+              22
+            ],
+            "desired": [
+              22
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              6,
-              22,
-              23
+              7,
+              10,
+              26,
+              27
             ],
             "desired": [
-              6,
-              5,
-              22,
-              23
+              10,
+              7,
+              27,
+              26
             ]
           }
         ],
@@ -286,22 +383,22 @@
             {
               "section": ".bss",
               "original": [
-                5,
-                6,
-                22,
-                23
+                7,
+                10,
+                26,
+                27
               ],
               "desired": [
-                6,
-                5,
-                22,
-                23
+                10,
+                7,
+                27,
+                26
               ],
               "slots": [
-                5,
-                6,
-                22,
-                23
+                7,
+                10,
+                26,
+                27
               ]
             }
           ],
@@ -314,28 +411,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -466,53 +543,16 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other .ctor words belong to the remaining shards"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN20RcKaitendaiModelFileC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN20RcKaitendaiModelFileD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN27RcKaitendaiCollisionFilePtrC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the collision wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN27RcKaitendaiCollisionFilePtrD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
-    }
-  ],
   "defined_symbol_renames": [
     {
-      "from": "@380",
+      "from": "@343",
       "to": "@624",
-      "evidence": "mwcc numbers this registration node @366 per TU and the fleet already defines a global @366, so the scratch link would multiply-define it"
+      "evidence": "mwcc numbers this registration node @366 per TU and the fleet already defines a global @366, so the scratch link would multiply-define it Re-keyed from @365 to @343 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @343 to @345 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @345 to @343 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@381",
+      "from": "@344",
       "to": "@162",
-      "evidence": "mwcc numbers this registration node @367 per TU and the fleet already defines a global @367, so the scratch link would multiply-define it"
+      "evidence": "mwcc numbers this registration node @367 per TU and the fleet already defines a global @367, so the scratch link would multiply-define it Re-keyed from @366 to @344 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @344 to @346 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @346 to @344 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [
@@ -557,7 +597,7 @@
       "source": "0x0211262c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -567,7 +607,7 @@
       "source": "0x0211263c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -577,7 +617,7 @@
       "source": "0x02112648",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -587,7 +627,7 @@
       "source": "0x02112658",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -597,7 +637,7 @@
       "source": "0x02112668",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02114050",
+      "symbol": "gRcKaitenModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114050"
@@ -607,7 +647,7 @@
       "source": "0x02112670",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -627,7 +667,7 @@
       "source": "0x02112678",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02114048",
+      "symbol": "gRcKaitenCollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114048"
@@ -637,7 +677,7 @@
       "source": "0x02112680",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -651,6 +691,36 @@
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114064"
+    },
+    {
+      "section": ".data.data_ov036_02113b2c",
+      "source": "0x02113b2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gRcKaitenModelFile",
+      "addend": 0,
+      "target_module": "ov036",
+      "target_address": "0x02114050"
+    },
+    {
+      "section": ".data.data_ov036_02113b2c",
+      "source": "0x02113b30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gRcKaitenCollisionFile",
+      "addend": 0,
+      "target_module": "ov036",
+      "target_address": "0x02114048"
+    },
+    {
+      "section": ".data.data_ov036_02113b2c",
+      "source": "0x02113b34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov036_02112bc8",
+      "addend": 0,
+      "target_module": "ov036",
+      "target_address": "0x02112bc8"
     }
   ]
 }

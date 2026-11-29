@@ -1,5 +1,6 @@
-struct V2 { int x; int y; };
-int func_0203d570(struct V2* a, struct V2* b) {
-    return (int)(((long long)a->x * b->x + 0x800) >> 12)
-         + (int)(((long long)a->y * b->y + 0x800) >> 12);
+#include "nitro/fx/fx.h"
+#include "Vector2.h"
+/* The 2D dot product in fx32 (Vector2.h). */
+int func_0203d570(const Vector2 *a, const Vector2 *b) {
+    return FX_MUL(a->x, b->x) + FX_MUL(a->y, b->y);
 }

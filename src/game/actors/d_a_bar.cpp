@@ -1,0 +1,67 @@
+//cpp
+/**
+ * Invisible climbable pole.
+ *
+ * No model. Mario grabs a cylinder. Height is 10 * (param1 low byte - 10)
+ * in 20.12, floored at 1.0. Bit 8 of param1 makes the cylinder hurt.
+ * daBar_c_classInit and g_profile_BAR are reconstructed from RTTI daBar_c
+ * and the BAR registry. Retail does not store those spellings.
+ */
+
+#include "daBar_c.h"
+#include "SpawnInfo.h"
+
+enum {
+    kHeightParamBias = 10, /* subtracted from the param byte first */
+    kHeightMul = 10,       /* then x10 */
+    kMinHeight = 0x1000,   /* 1.0 if that underflowed */
+    kClipPad = 0x640000,   /* extra clip past half-height */
+    kCylinderRadius = 0x35555,
+    kParamHurtBit = 0x100, /* param1 bit 8: cylinder hurts */
+    kClsnFlags = 0x0080000c,
+    kClsnHurtBit = 0x02000000, /* the one extra bit on the hurt cylinder */
+    kClsnFlagsHurt = kClsnFlags | kClsnHurtBit
+};
+
+daBar_c *daBar_c_classInit() {
+    return new daBar_c();
+}
+
+extern "C" SpawnInfo<daBar_c> g_profile_BAR = {
+    daBar_c_classInit,
+    0x011f,     /* behavior/execute priority */
+    0x0099,     /* render priority */
+    0x00000003, /* actorFlags */
+    0,
+    0,
+    0,
+    0,
+};
+
+s32 daBar_c::InitResources() {
+    s32 height = (((param1 & 0xff) - kHeightParamBias) * kHeightMul) << 12;
+    if (height <= 0)
+        height = kMinHeight;
+    s32 halfHeight = height >> 1;
+
+    SetRanges(halfHeight, halfHeight, halfHeight + kClipPad, 0);
+    mClsn.Init(this, kCylinderRadius, height,
+               (param1 & kParamHurtBit) ? kClsnFlagsHurt : kClsnFlags, 0);
+    return 1;
+}
+
+s32 daBar_c::Behavior() {
+    mClsn.Clear();
+    mClsn.Update();
+    return 1;
+}
+
+s32 daBar_c::Render() {
+    return 1;
+}
+
+void daBar_c::OnPendingDestroy() {}
+
+s32 daBar_c::CleanupResources() {
+    return 1;
+}

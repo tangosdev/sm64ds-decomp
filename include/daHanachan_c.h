@@ -8,9 +8,9 @@
  * back except for two pad gaps:
  *
  *     dEnemyBase_c                        ends 0x110
- *     ModelAnim[5]                 0x110 + 5*0x64 = 0x304
- *     MaterialChanger[5]           0x304 + 5*0x14 = 0x368
- *     TextureSequence[5]           0x368 + 5*0x14 = 0x3cc
+ *     dExtAnmModel_c[5]                 0x110 + 5*0x64 = 0x304
+ *     dExtAnmMaterial_c[5]           0x304 + 5*0x14 = 0x368
+ *     dExtAnmTexPat_c[5]           0x368 + 5*0x14 = 0x3cc
  *     Vector3[5]                   0x3cc + 5*0x0c = 0x408
  *     Vector3[5]                   0x408 + 5*0x0c = 0x444
  *     Vector3s[5]                  0x444 + 5*0x06 = 0x462  (2 bytes pad)
@@ -22,7 +22,7 @@
  *     dBgCh_Actr                          at 0x708
  *
  * The Vector3s array is what named func_02011508 -- see the note on Vector3s in
- * include/types.h and src/actors/dActor_c.cpp.
+ * include/types.h and src/runtime/actor/d_actor.cpp.
  *
  * SM64DS RTTI names the implementation daHanachan_c. The reconstructed factory
  * daHanachan_c_classInit (historical alias Wiggler_Spawn) installs this class's
@@ -30,12 +30,10 @@
  * (historical alias Wiggler_SpawnInfo) is its registry descriptor.
  */
 
-#ifdef __cplusplus
-
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
-#include "MaterialChanger.h"
-#include "TextureSequence.h"
+#include "dExtAnmModel_c.h"
+#include "dExtAnmMaterial_c.h"
+#include "dExtAnmTexPat_c.h"
 #include "dBgCh_Actr.h"
 #include "dCcAcPos_c.h"
 
@@ -47,9 +45,9 @@ struct daHanachan_c : dEnemyBase_c {
         const char *mName;               /* 0x10 -- "DEMOWAIT", "MOVE", ... */
     };
 
-    ModelAnim mModelAnims[5];                        /* 0x110 */
-    MaterialChanger mMaterialChangers[5];            /* 0x304 */
-    TextureSequence mTextureSequences[5];            /* 0x368 */
+    dExtAnmModel_c mAnmModels[5];                    /* 0x110 */
+    dExtAnmMaterial_c mMaterialChangers[5];          /* 0x304 */
+    dExtAnmTexPat_c mTextureSequences[5];            /* 0x368 */
     /* One entry per body segment, head first; these segment names are coined. */
     Vector3 mSegmentPos[5];                          /* 0x3cc -- [0] follows mPos */
     Vector3 mSegmentScale[5];                        /* 0x408 -- Render's per-segment scale */
@@ -65,7 +63,7 @@ struct daHanachan_c : dEnemyBase_c {
     /* The fields below close on the ROM's `new daHanachan_c` size; see tools/opnew_sizes.py.
        Every name here is coined from how the state functions use the field. */
     s32 mState;                                      /* 0x8c4 -- index into the state table */
-    Player *mPlayer;                                 /* 0x8c8 -- the player being talked to or hit */
+    daPly_c *mPlayer; /* 0x8c8 -- the player being talked to or hit */
     Vector3 mHomePos;                                /* 0x8cc -- spawn position */
     s16 mTargetAngleY;                               /* 0x8d8 -- mSegmentRot[0].y turns towards it */
     u8  mStateTimer;                                 /* 0x8da */
@@ -122,21 +120,6 @@ struct daHanachan_c : dEnemyBase_c {
     void UpdateSegmentModels();                            /* coined */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daHanachan_c_size_must_be_0x8e8[sizeof(struct daHanachan_c) == 0x8e8 ? 1 : -1];
-#endif
-
-#else
-
-/* The same object for a C translation unit, flat. */
-struct daHanachan_c {
-    u8  pad_000[0x708];
-    u8  mWithMeshClsn[0x1bc];      /* 0x708 */
-    /* trailing extent the ROM's `new daHanachan_c` literal proves; see tools/opnew_sizes.py */
-    u8 pad_8c4[0x24];
-};
-
-#endif /* __cplusplus */
 
 #endif /* DAHANACHAN_C_H */

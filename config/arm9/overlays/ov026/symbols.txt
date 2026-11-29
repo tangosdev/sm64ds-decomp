@@ -1,52 +1,52 @@
 _ZN17daObjWlPolelift_cD1Ev kind:function(arm,size=0x40) addr:0x021111a0
 _ZN17daObjWlPolelift_cD0Ev kind:function(arm,size=0x54) addr:0x021111e0
-func_ov026_02111234 kind:function(arm,size=0x70) addr:0x02111234
-func_ov026_021112a4 kind:function(arm,size=0x40) addr:0x021112a4
+_ZN17daObjWlPolelift_c12UpdateShadowEv kind:function(arm,size=0x70) addr:0x02111234
+_ZN17daObjWlPolelift_c20UpdateModelTransformEv kind:function(arm,size=0x40) addr:0x021112a4
 _ZN17daObjWlPolelift_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x021112e4
 _ZN17daObjWlPolelift_c6RenderEv kind:function(arm,size=0x28) addr:0x02111308
 _ZN17daObjWlPolelift_c8BehaviorEv kind:function(arm,size=0x268) addr:0x02111330
 _ZN17daObjWlPolelift_c13InitResourcesEv kind:function(arm,size=0xe0) addr:0x02111598
-daObjWlPolelift_c_classInit kind:function(arm,size=0x50) addr:0x02111678
+_Z27daObjWlPolelift_c_classInitv kind:function(arm,size=0x50) addr:0x02111678
 _ZN21daObjWlKoopaShutter_cD1Ev kind:function(arm,size=0x44) addr:0x021116c8
 _ZN21daObjWlKoopaShutter_cD0Ev kind:function(arm,size=0x58) addr:0x0211170c
 _ZN21daObjWlKoopaShutter_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02111764
 _ZN21daObjWlKoopaShutter_c6RenderEv kind:function(arm,size=0x28) addr:0x021117a8
 _ZN21daObjWlKoopaShutter_c8BehaviorEv kind:function(arm,size=0x8) addr:0x021117d0
 _ZN21daObjWlKoopaShutter_c13InitResourcesEv kind:function(arm,size=0xb0) addr:0x021117d8
-daObjWlKoopaShutter_c_classInit kind:function(arm,size=0x30) addr:0x02111888
+_Z31daObjWlKoopaShutter_c_classInitv kind:function(arm,size=0x30) addr:0x02111888
 _ZN18daObjWlSubmarine_cD1Ev kind:function(arm,size=0x44) addr:0x021118b8
 _ZN18daObjWlSubmarine_cD0Ev kind:function(arm,size=0x58) addr:0x021118fc
 _ZN18daObjWlSubmarine_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02111954
 _ZN18daObjWlSubmarine_c6RenderEv kind:function(arm,size=0x28) addr:0x02111998
 _ZN18daObjWlSubmarine_c13InitResourcesEv kind:function(arm,size=0xb0) addr:0x021119c0
-daObjWlSubmarine_c_classInit kind:function(arm,size=0x30) addr:0x02111a70
+_Z28daObjWlSubmarine_c_classInitv kind:function(arm,size=0x30) addr:0x02111a70
 _ZN18daWater_Tatumaki_cD1Ev kind:function(arm,size=0x38) addr:0x02111aa0
 _ZN18daWater_Tatumaki_cD0Ev kind:function(arm,size=0x4c) addr:0x02111ad8
-_ZN18daWater_Tatumaki_c19func_ov026_02111b24Ev kind:function(arm,size=0x190) addr:0x02111b24
-_ZN18daWater_Tatumaki_c19func_ov026_02111cb4Ev kind:function(arm,size=0x98) addr:0x02111cb4
-_ZN18daWater_Tatumaki_c19func_ov026_02111d4cEv kind:function(arm,size=0x18c) addr:0x02111d4c
-_ZN18daWater_Tatumaki_c19func_ov026_02111ed8Ev kind:function(arm,size=0x8) addr:0x02111ed8
-func_ov026_02111ee0 kind:function(arm,size=0x50) addr:0x02111ee0
-func_ov026_02111f30 kind:function(arm,size=0x74) addr:0x02111f30
+_ZN18daWater_Tatumaki_c9StateDragEv kind:function(arm,size=0x190) addr:0x02111b24
+_ZN18daWater_Tatumaki_c13InitStateDragEv kind:function(arm,size=0x98) addr:0x02111cb4
+_ZN18daWater_Tatumaki_c9StateSpinEv kind:function(arm,size=0x18c) addr:0x02111d4c
+_ZN18daWater_Tatumaki_c13InitStateSpinEv kind:function(arm,size=0x8) addr:0x02111ed8
+_ZN18daWater_Tatumaki_c8SetStateEPKNS_5StateE kind:function(arm,size=0x50) addr:0x02111ee0
+_ZN18daWater_Tatumaki_c17UpdateModelMatrixEv kind:function(arm,size=0x74) addr:0x02111f30
 _ZN18daWater_Tatumaki_c16CleanupResourcesEv kind:function(arm,size=0x30) addr:0x02111fa4
 _ZN18daWater_Tatumaki_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x02111fd4
 _ZN18daWater_Tatumaki_c6RenderEv kind:function(arm,size=0x34) addr:0x02111fd8
 _ZN18daWater_Tatumaki_c8BehaviorEv kind:function(arm,size=0xe0) addr:0x0211200c
 _ZN18daWater_Tatumaki_c13InitResourcesEv kind:function(arm,size=0xd0) addr:0x021120ec
-daWater_Tatumaki_c_classInit kind:function(arm,size=0x40) addr:0x021121bc
+_Z28daWater_Tatumaki_c_classInitv kind:function(arm,size=0x40) addr:0x021121bc
 _ZN17daWater_Suikomi_cD1Ev kind:function(arm,size=0x38) addr:0x021121fc
 _ZN17daWater_Suikomi_cD0Ev kind:function(arm,size=0x4c) addr:0x02112234
-func_ov026_02112280 kind:function(arm,size=0x30) addr:0x02112280
-func_ov026_021122b0 kind:function(arm,size=0x1c) addr:0x021122b0
-func_ov026_021122cc kind:function(arm,size=0x8) addr:0x021122cc
-func_ov026_021122d4 kind:function(arm,size=0x50) addr:0x021122d4
-func_ov026_02112324 kind:function(arm,size=0x4) addr:0x02112324
+_ZN17daWater_Suikomi_c12CheckContactEv kind:function(arm,size=0x30) addr:0x02112280
+_ZN17daWater_Suikomi_c6State0Ev kind:function(arm,size=0x1c) addr:0x021122b0
+_ZN17daWater_Suikomi_c10InitState0Ev kind:function(arm,size=0x8) addr:0x021122cc
+_ZN17daWater_Suikomi_c8SetStateEPNS_5StateE kind:function(arm,size=0x50) addr:0x021122d4
+_ZN17daWater_Suikomi_c19func_ov026_02112324Ev kind:function(arm,size=0x4) addr:0x02112324
 _ZN17daWater_Suikomi_c16CleanupResourcesEv kind:function(arm,size=0x8) addr:0x02112328
 _ZN17daWater_Suikomi_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x02112330
 _ZN17daWater_Suikomi_c6RenderEv kind:function(arm,size=0x8) addr:0x02112334
 _ZN17daWater_Suikomi_c8BehaviorEv kind:function(arm,size=0x8c) addr:0x0211233c
 _ZN17daWater_Suikomi_c13InitResourcesEv kind:function(arm,size=0x88) addr:0x021123c8
-daWater_Suikomi_c_classInit kind:function(arm,size=0x40) addr:0x02112450
+_Z27daWater_Suikomi_c_classInitv kind:function(arm,size=0x40) addr:0x02112450
 data_ov026_02112490 kind:data(any) addr:0x02112490
 data_ov026_02112494 kind:data(any) addr:0x02112494
 data_ov026_02112498 kind:data(any) addr:0x02112498
@@ -77,15 +77,15 @@ data_ov026_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
 data_ov026_02112adc kind:data(any) addr:0x02112adc ambiguous
 data_ov026_02112b08 kind:data(any) addr:0x02112b08 ambiguous
 __sinit_d_a_obj_wl_polelift.cpp kind:function(arm,size=0x40) addr:0x02112b7c
-__sinit_daObjWlKoopaShutter_c.cpp kind:function(arm,size=0x6c) addr:0x02112bbc
-__sinit_daObjWlSubmarine_c.cpp kind:function(arm,size=0x6c) addr:0x02112c28
-__sinit_daWater_Tatumaki_c.cpp kind:function(arm,size=0xd4) addr:0x02112c94
-__sinit_daWater_Suikomi_c.cpp kind:function(arm,size=0x3c) addr:0x02112d68
+__sinit_d_a_obj_wl_koopa_shutter.cpp kind:function(arm,size=0x6c) addr:0x02112bbc
+__sinit_d_a_obj_wl_submarine.cpp kind:function(arm,size=0x6c) addr:0x02112c28
+__sinit_d_a_water_tatumaki.cpp kind:function(arm,size=0xd4) addr:0x02112c94
+__sinit_d_a_water_suikomi.cpp kind:function(arm,size=0x3c) addr:0x02112d68
 .p__sinit_d_a_obj_wl_polelift.cpp kind:data(word) addr:0x02112da4
-.p__sinit_daObjWlKoopaShutter_c.cpp kind:data(word) addr:0x02112da8
-.p__sinit_daObjWlSubmarine_c.cpp kind:data(word) addr:0x02112dac
-.p__sinit_daWater_Tatumaki_c.cpp kind:data(word) addr:0x02112db0
-.p__sinit_daWater_Suikomi_c.cpp kind:data(word) addr:0x02112db4
+.p__sinit_d_a_obj_wl_koopa_shutter.cpp kind:data(word) addr:0x02112da8
+.p__sinit_d_a_obj_wl_submarine.cpp kind:data(word) addr:0x02112dac
+.p__sinit_d_a_water_tatumaki.cpp kind:data(word) addr:0x02112db0
+.p__sinit_d_a_water_suikomi.cpp kind:data(word) addr:0x02112db4
 data_ov026_02112dc0 kind:data(any) addr:0x02112dc0
 data_ov026_02112dc4 kind:data(any) addr:0x02112dc4
 data_ov026_02112dc8 kind:data(any) addr:0x02112dc8
@@ -114,7 +114,7 @@ data_ov026_02112ef8 kind:data(any) addr:0x02112ef8
 data_ov026_02112f10 kind:data(any) addr:0x02112f10
 data_ov026_02112f28 kind:data(any) addr:0x02112f28
 data_ov026_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov026_02112f40 kind:data(any) addr:0x02112f40
+sWhirlpoolBta kind:data(any) addr:0x02112f40
 data_ov026_02112f58 kind:data(any) addr:0x02112f58 ambiguous
 data_ov026_02112f74 kind:data(any) addr:0x02112f74
 data_ov026_02112f7c kind:data(any) addr:0x02112f7c ambiguous
@@ -171,7 +171,6 @@ data_ov026_02113a9c kind:data(any) addr:0x02113a9c
 data_ov026_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
 _ZTS17daObjWlPolelift_c kind:data(any) addr:0x02113aa8
 g_profile_WL_POLELIFT kind:data(any) addr:0x02113abc ambiguous
-data_ov026_02113ae0 kind:data(any) addr:0x02113ae0
 _ZTV17daObjWlPolelift_c kind:data(any) addr:0x02113ae0
 data_ov026_02113b10 kind:data(any) addr:0x02113b10 ambiguous
 data_ov026_02113b2c kind:data(any) addr:0x02113b2c ambiguous
@@ -222,11 +221,11 @@ Submarine_ClsnFile kind:bss addr:0x02113edc
 Submarine_ModelFile kind:bss addr:0x02113ee4
 @63 kind:bss addr:0x02113eec
 @64 kind:bss addr:0x02113ef8
-data_ov026_02113f04 kind:bss addr:0x02113f04
-data_ov026_02113f0c kind:bss addr:0x02113f0c
+gWaterTatumakiAnimationFile kind:bss addr:0x02113f04
+gWaterTatumakiModelFile kind:bss addr:0x02113f0c
 @742 kind:bss addr:0x02113f14
 @743 kind:bss addr:0x02113f20
-data_ov026_02113f2c kind:bss addr:0x02113f2c
-data_ov026_02113f3c kind:bss addr:0x02113f3c
+sSpinState kind:bss addr:0x02113f2c
+sDragState kind:bss addr:0x02113f3c
 data_ov026_02113f4c kind:bss addr:0x02113f4c
 data_ov026_02113f58 kind:bss addr:0x02113f58

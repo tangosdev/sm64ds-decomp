@@ -10,7 +10,7 @@
  * 0x0211bfb0 say daObjFl_Coin_c. The vtable at 0x0211c1d8 stores that
  * typeinfo, and daObjFl_Coin_c_classInit writes the same vtable after
  * operator new(0xd8). Three byte fields sit at 0xd4. daObjFl_Puzzle_c pieces
- * (src/actors/daObjFl_Coin_c.cpp) find the manager by actor ID, write the
+ * (src/game/actors/d_a_obj_fl_coin.cpp) find the manager by actor ID, write the
  * first and third and read the second; daCoin_c reads and decrements the
  * third.
  */
@@ -25,7 +25,6 @@ enum {
 };
 
 struct daObjFl_Coin_c : dActor_c {
-    u8 pad_0d0[4];
     /* Bits a piece raises (see the FLCOIN_FLAG_* enum above). Behavior moves to
      * phase 1 on a frame where the byte is exactly PLAYER_TOUCHED |
      * SCRIPT_WRAPPED and the player is near. */
@@ -47,8 +46,6 @@ struct daObjFl_Coin_c : dActor_c {
     virtual s32 Behavior();      /* slot 6 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
 typedef char daObjFl_Coin_c_size_must_be_0xd8[sizeof(daObjFl_Coin_c) == 0xd8 ? 1 : -1];
-#endif
 
 #endif /* DAOBJFL_COIN_C_H */

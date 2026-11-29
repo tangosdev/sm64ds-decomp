@@ -1,0 +1,3935 @@
+{
+  "id": "arm9/KuppaScript",
+  "module": "arm9",
+  "source": "src/KuppaScript.cpp",
+  "promoted_source": "src/KuppaScript.cpp",
+  "status": "promoted",
+  "boundary_confidence": "high",
+  "boundary_evidence": [
+    "contiguous linker run: 0x0200e494..0x0200f0bc, 19 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
+    "BOTTOM EDGE: src/engine/view/d_camera.cpp ends at 0x0200e494 with dCamera_c_classInit (0x0200e444..0x0200e494), the class factory that closes that TU; its own manifest (arm9/dCamera_c) already names the helpers at 0x0200e494 as a different data table with no camera receiver. The seven functions 0x0200e494..0x0200e748 are not camera code: RunDemoCommand (e494) and RunPlayerCommand (e5ac) are called only from ProcessKuppaScript (bl at 0x0200ed84 for command >= 0x12, bl at 0x0200ed68 for command <= 3) and take the command record plus its first/last frame; SpawnDemoActor/FindDemoActor (e4e4/e55c) walk the 16-word actor-ID table data_0209b2a4 that EndKuppaScript and ResetKuppaScript also clear; SpawnScriptPlayer/FindScriptPlayer (e5fc/e6d8) walk the 4-word data_0209b284 that EndKuppaScript and ResetKuppaScript clear; ReadUnalignedSignedInt (e728) is the signed twin of ReadUnalignedInt (byte-identical body) and opens the four unaligned script-argument readers.",
+    "TOP EDGE: GetLanguageIndex (0x0200f0bc) maps GetOwnerLanguage to a localized-asset index for func_0200f13c/func_0200f220 and the d_s_entry/d_s_mb scenes. It touches no script state, so ResetKuppaScript (0x0200f04c..0x0200f0bc) is the last function of this file.",
+    "STATE: every function here reads or writes the script state at data_0209fc48 (running script), data_0209fc4c (saved script), data_0209b274 (frame), data_0209b270 (spawned-player count), data_0209b284 (player IDs) or data_0209b2a4 (cutscene-actor IDs), or is called only by a function that does (ReadUnaligned*, the Find/Spawn helpers). StartIntroCutscene, StartEndingCutscene and StartDanceCutscene are the script entry points that bracket RunKuppaScript.",
+    "INITIALIZER AND DATA: __sinit_02073e6c (.init 0x02073e6c..0x02074d90, .ctor word 0x02086b64) is this file's static initializer. It stores, byte by byte, the addresses that the scripts this file runs hold in their records (the intro sCutsceneIntroPeachLetter, the castle fall sCutsceneEndingMarioFall, the end waving sCutsceneEndWaving, the ending flight sCutsceneGrandStar, sCutsceneCreditsBoB and 33 more; each is named for the Super Mario 64 cutscene shot it ports), then constructs the dFdColor_c fader gKuppaScriptFader that the fade commands drive and registers its destructor on node 0x0209b278. The .data run 0x0208751c..0x0208a0e0 is those scripts, the 55 camera paths and point lists their camera records name, and the six-entry star-dance table sDanceCutsceneTable StartDanceCutscene indexes; every object in it is referenced only from inside the run or by this file. The .bss run 0x0209b270..0x0209b2e4 is the player count, frame counter, node, player-ID table, fader and demo-actor-ID table, in that order.",
+    "NOT CLAIMED: gRunningKuppaScript and gSavedKuppaScript (0x0209fc48/0x0209fc4c). They are this file's state but sit in a second .bss run, apart from 0x0209b270..0x0209b2e4, and one object cannot place a definition in two runs, so they stay extern."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0200e494",
+      "end": "0x0200f0bc"
+    },
+    {
+      "name": ".init",
+      "start": "0x02073e6c",
+      "end": "0x02074d90"
+    },
+    {
+      "name": ".ctor",
+      "start": "0x02086b64",
+      "end": "0x02086b68"
+    },
+    {
+      "name": ".data",
+      "start": "0x0208751c",
+      "end": "0x0208a0e0"
+    },
+    {
+      "name": ".bss",
+      "start": "0x0209b270",
+      "end": "0x0209b2e4"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "_ZN11KuppaScript14RunDemoCommandEPhii",
+      "address": "0x0200e494",
+      "size": "0x00000050",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e494.c",
+      "ordinal": 0
+    },
+    {
+      "symbol": "_ZN11KuppaScript14SpawnDemoActorEj",
+      "address": "0x0200e4e4",
+      "size": "0x00000078",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e4e4.cpp",
+      "ordinal": 1
+    },
+    {
+      "symbol": "_ZN11KuppaScript13FindDemoActorEj",
+      "address": "0x0200e55c",
+      "size": "0x00000050",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e55c.cpp",
+      "ordinal": 2
+    },
+    {
+      "symbol": "_ZN11KuppaScript16RunPlayerCommandEPhii",
+      "address": "0x0200e5ac",
+      "size": "0x00000050",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e5ac.cpp",
+      "ordinal": 3
+    },
+    {
+      "symbol": "_ZN11KuppaScript17SpawnScriptPlayerEj",
+      "address": "0x0200e5fc",
+      "size": "0x000000dc",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e5fc.cpp",
+      "ordinal": 4
+    },
+    {
+      "symbol": "_ZN11KuppaScript16FindScriptPlayerEj",
+      "address": "0x0200e6d8",
+      "size": "0x00000050",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e6d8.cpp",
+      "ordinal": 5
+    },
+    {
+      "symbol": "_Z22ReadUnalignedSignedIntPh",
+      "address": "0x0200e728",
+      "size": "0x00000020",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200e728.c",
+      "ordinal": 6
+    },
+    {
+      "symbol": "_Z16ReadUnalignedIntPh",
+      "address": "0x0200e748",
+      "size": "0x00000020",
+      "legacy_source": "src/ReadUnalignedInt.c",
+      "ordinal": 7
+    },
+    {
+      "symbol": "_Z18ReadUnalignedShortPh",
+      "address": "0x0200e768",
+      "size": "0x00000018",
+      "legacy_source": "src/ReadUnalignedShort.c",
+      "ordinal": 8
+    },
+    {
+      "symbol": "_Z19ReadUnalignedUshortPh",
+      "address": "0x0200e780",
+      "size": "0x00000018",
+      "legacy_source": "src/ReadUnalignedUshort.c",
+      "ordinal": 9
+    },
+    {
+      "symbol": "_ZN11KuppaScript3EndEv",
+      "address": "0x0200e798",
+      "size": "0x0000013c",
+      "legacy_source": "src/EndKuppaScript.cpp",
+      "ordinal": 10
+    },
+    {
+      "symbol": "_ZN11KuppaScript7ProcessEv",
+      "address": "0x0200e8d4",
+      "size": "0x00000594",
+      "legacy_source": "src/ProcessKuppaScript.cpp",
+      "ordinal": 11
+    },
+    {
+      "symbol": "_ZN11KuppaScript28IsDanceRotateCutsceneRunningEv",
+      "address": "0x0200ee68",
+      "size": "0x00000024",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200ee68.c",
+      "ordinal": 12
+    },
+    {
+      "symbol": "_ZN11KuppaScript18StartDanceCutsceneEi",
+      "address": "0x0200ee8c",
+      "size": "0x0000003c",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200ee8c.c",
+      "ordinal": 13
+    },
+    {
+      "symbol": "_ZN11KuppaScript19StartEndingCutsceneEv",
+      "address": "0x0200eec8",
+      "size": "0x00000014",
+      "legacy_source": "src/unnamed/arm9/0200/func_0200eec8.c",
+      "ordinal": 14
+    },
+    {
+      "symbol": "_ZN11KuppaScript18StartIntroCutsceneEv",
+      "address": "0x0200eedc",
+      "size": "0x00000028",
+      "legacy_source": "src/StartIntroCutscene.cpp",
+      "ordinal": 15
+    },
+    {
+      "symbol": "_ZN11KuppaScript3RunEPh",
+      "address": "0x0200ef04",
+      "size": "0x0000007c",
+      "legacy_source": "src/RunKuppaScript.c",
+      "ordinal": 16
+    },
+    {
+      "symbol": "_ZN11KuppaScript19ContinueIfNecessaryEv",
+      "address": "0x0200ef80",
+      "size": "0x000000cc",
+      "legacy_source": "src/ContinueKuppaScriptIfNecessary.cpp",
+      "ordinal": 17
+    },
+    {
+      "symbol": "_ZN11KuppaScript5ResetEv",
+      "address": "0x0200f04c",
+      "size": "0x00000070",
+      "legacy_source": "src/ResetKuppaScript.c",
+      "ordinal": 18
+    }
+  ],
+  "data": [
+    {
+      "symbol": "sSACreditsSplineFocus",
+      "address": "0x0208751c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sSACreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "gIntroLakituStartToPipeFocus",
+      "address": "0x02087524",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {35, gIntroLakituStartToPipeFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sHMCCreditsSplineFocus",
+      "address": "0x0208752c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {10, sHMCCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sRRCreditsSplineFocus",
+      "address": "0x02087534",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sRRCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "gIntroLakituStartToPipeOffsetFromCamera",
+      "address": "0x0208753c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {35, gIntroLakituStartToPipeOffsetFromCameraPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sVolcanoCreditsSplineFocus",
+      "address": "0x02087544",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, sVolcanoCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTHIWigglerCreditsSplinePositions",
+      "address": "0x0208754c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {6, sTHIWigglerCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sBBHCreditsSplineFocus",
+      "address": "0x02087554",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sBBHCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCCMSlideCreditsSplinePositions",
+      "address": "0x0208755c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sCCMSlideCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sJRBCreditsSplineFocus",
+      "address": "0x02087564",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sJRBCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTTMCreditsSplinePositions",
+      "address": "0x0208756c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, sTTMCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sSSLCreditsSplineFocus",
+      "address": "0x02087574",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, sSSLCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sSSLCreditsSplinePositions",
+      "address": "0x0208757c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, sSSLCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sWDWCreditsSplineFocus",
+      "address": "0x02087584",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sWDWCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingFlyToWindowPos",
+      "address": "0x0208758c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {11, sEndingFlyToWindowPosPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTTMCreditsSplineFocus",
+      "address": "0x02087594",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, sTTMCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTHIWigglerCreditsSplineFocus",
+      "address": "0x0208759c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {6, sTHIWigglerCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTHIHugeCreditsSplineFocus",
+      "address": "0x020875a4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {10, sTHIHugeCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sSACreditsSplinePositions",
+      "address": "0x020875ac",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sSACreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTTCCreditsSplinePositions",
+      "address": "0x020875b4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sTTCCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sIntroPipeToRoofFocus",
+      "address": "0x020875bc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {35, sIntroPipeToRoofFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingFlyToWindowFocus",
+      "address": "0x020875c4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {11, sEndingFlyToWindowFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sWFCreditsSplinePositions",
+      "address": "0x020875cc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sWFCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sHMCCreditsSplinePositions",
+      "address": "0x020875d4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {10, sHMCCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sDDDSubCreditsSplinePositions",
+      "address": "0x020875dc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sDDDSubCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCCMOutsideCreditsSplineFocus",
+      "address": "0x020875e4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sCCMOutsideCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingLookAtSkyFocus",
+      "address": "0x020875ec",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sEndingLookAtSkyFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sVolcanoCreditsSplinePositions",
+      "address": "0x020875f4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, sVolcanoCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "gEndWavingPos",
+      "address": "0x020875fc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, gEndWavingPosPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingPeachDescentCamPos",
+      "address": "0x02087604",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {20, sEndingPeachDescentCamPosPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sSLCreditsSplineFocus",
+      "address": "0x0208760c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sSLCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTHIHugeCreditsSplinePositions",
+      "address": "0x02087614",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {10, sTHIHugeCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sRRCreditsSplinePositions",
+      "address": "0x0208761c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sRRCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sBoBCreditsSplineFocus",
+      "address": "0x02087624",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sBoBCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCotMCCreditsSplineFocus",
+      "address": "0x0208762c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sCotMCCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sSLCreditsSplinePositions",
+      "address": "0x02087634",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sSLCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sBBHCreditsSplinePositions",
+      "address": "0x0208763c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sBBHCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sIntroStartToPipeFocus",
+      "address": "0x02087644",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {23, sIntroStartToPipeFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sJRBCreditsSplinePositions",
+      "address": "0x0208764c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sJRBCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sWDWCreditsSplinePositions",
+      "address": "0x02087654",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sWDWCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingLookUpAtCastle",
+      "address": "0x0208765c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sEndingLookUpAtCastlePoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sIntroStartToPipePosition",
+      "address": "0x02087664",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {23, sIntroStartToPipePositionPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sIntroPipeToRoofPosition",
+      "address": "0x0208766c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {35, sIntroPipeToRoofPositionPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sDDDCreditsSplinePositions",
+      "address": "0x02087674",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {10, sDDDCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sDDDSubCreditsSplineFocus",
+      "address": "0x0208767c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sDDDSubCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCotMCCreditsSplinePositions",
+      "address": "0x02087684",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sCotMCCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sBoBCreditsSplinePositions",
+      "address": "0x0208768c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sBoBCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sTTCCreditsSplineFocus",
+      "address": "0x02087694",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sTTCCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingMarioToPeachPos",
+      "address": "0x0208769c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {6, sEndingMarioToPeachPosPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "gEndWavingFocus",
+      "address": "0x020876a4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {9, gEndWavingFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sWFCreditsSplineFocus",
+      "address": "0x020876ac",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sWFCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sDDDCreditsSplineFocus",
+      "address": "0x020876b4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {10, sDDDCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sEndingMarioToPeachFocus",
+      "address": "0x020876bc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {6, sEndingMarioToPeachFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCCMSlideCreditsSplineFocus",
+      "address": "0x020876c4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {8, sCCMSlideCreditsSplineFocusPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCCMOutsideCreditsSplinePositions",
+      "address": "0x020876cc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "CutsceneSpline {7, sCCMOutsideCreditsSplinePositionsPoints}: a camera path a camera record names; retail second word relocates to the points"
+    },
+    {
+      "symbol": "sCutsceneIntroEnd",
+      "address": "0x020876d4",
+      "size": "0xe",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated"
+    },
+    {
+      "symbol": "sDanceCutsceneTable",
+      "address": "0x020876e4",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "the six star-camera scripts StartDanceCutscene indexes by setting; six ABS32 words"
+    },
+    {
+      "symbol": "sCutsceneEndingStartMusic",
+      "address": "0x020876fc",
+      "size": "0x1d",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneEndingMarioLandHold",
+      "address": "0x0208771c",
+      "size": "0x23",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneGrandStarFly",
+      "address": "0x02087740",
+      "size": "0x2a",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneDanceDefault",
+      "address": "0x0208776c",
+      "size": "0x2c",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated"
+    },
+    {
+      "symbol": "sEndingMarioToPeachFocusPoints",
+      "address": "0x02087798",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "6 CutsceneSplinePoint records of path sEndingMarioToPeachFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sTHIWigglerCreditsSplineFocusPoints",
+      "address": "0x020877c8",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "6 CutsceneSplinePoint records of path sTHIWigglerCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sEndingMarioToPeachPosPoints",
+      "address": "0x020877f8",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "6 CutsceneSplinePoint records of path sEndingMarioToPeachPos; the last point has index -1"
+    },
+    {
+      "symbol": "sTHIWigglerCreditsSplinePositionsPoints",
+      "address": "0x02087828",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "6 CutsceneSplinePoint records of path sTHIWigglerCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneCreditsCCMOutside",
+      "address": "0x02087858",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsDDDSub",
+      "address": "0x0208788c",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsCotMC",
+      "address": "0x020878c0",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsSA",
+      "address": "0x020878f4",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsRR",
+      "address": "0x02087928",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsTTC",
+      "address": "0x0208795c",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsTHIHuge",
+      "address": "0x02087990",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsTTM",
+      "address": "0x020879c4",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsWDW",
+      "address": "0x020879f8",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsSL",
+      "address": "0x02087a2c",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsDDD",
+      "address": "0x02087a60",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsSSL",
+      "address": "0x02087a94",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsVolcano",
+      "address": "0x02087ac8",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsTHIWiggler",
+      "address": "0x02087afc",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsHMC",
+      "address": "0x02087b30",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsBBH",
+      "address": "0x02087b64",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsJRB",
+      "address": "0x02087b98",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsWF",
+      "address": "0x02087bcc",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsBoB",
+      "address": "0x02087c00",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneCreditsCCMSlide",
+      "address": "0x02087c34",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCCMOutsideCreditsSplineFocusPoints",
+      "address": "0x02087c68",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sCCMOutsideCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sBBHCreditsSplinePositionsPoints",
+      "address": "0x02087ca0",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sBBHCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sCCMOutsideCreditsSplinePositionsPoints",
+      "address": "0x02087cd8",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sCCMOutsideCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sSLCreditsSplineFocusPoints",
+      "address": "0x02087d10",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sSLCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sSLCreditsSplinePositionsPoints",
+      "address": "0x02087d48",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sSLCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sWDWCreditsSplineFocusPoints",
+      "address": "0x02087d80",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sWDWCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sWDWCreditsSplinePositionsPoints",
+      "address": "0x02087db8",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sWDWCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sTTCCreditsSplineFocusPoints",
+      "address": "0x02087df0",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sTTCCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sTTCCreditsSplinePositionsPoints",
+      "address": "0x02087e28",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sTTCCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sRRCreditsSplineFocusPoints",
+      "address": "0x02087e60",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sRRCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sRRCreditsSplinePositionsPoints",
+      "address": "0x02087e98",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sRRCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sEndingLookAtSkyFocusPoints",
+      "address": "0x02087ed0",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sEndingLookAtSkyFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sBBHCreditsSplineFocusPoints",
+      "address": "0x02087f08",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "7 CutsceneSplinePoint records of path sBBHCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneEndingMarioLandCloseup",
+      "address": "0x02087f40",
+      "size": "0x3e",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sDDDSubCreditsSplineFocusPoints",
+      "address": "0x02087f80",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sDDDSubCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sJRBCreditsSplinePositionsPoints",
+      "address": "0x02087fc0",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sJRBCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sCCMSlideCreditsSplineFocusPoints",
+      "address": "0x02088000",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sCCMSlideCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sDDDSubCreditsSplinePositionsPoints",
+      "address": "0x02088040",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sDDDSubCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sCCMSlideCreditsSplinePositionsPoints",
+      "address": "0x02088080",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sCCMSlideCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sJRBCreditsSplineFocusPoints",
+      "address": "0x020880c0",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sJRBCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sBoBCreditsSplineFocusPoints",
+      "address": "0x02088100",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sBoBCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sSACreditsSplineFocusPoints",
+      "address": "0x02088140",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sSACreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sSACreditsSplinePositionsPoints",
+      "address": "0x02088180",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sSACreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sCotMCCreditsSplineFocusPoints",
+      "address": "0x020881c0",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sCotMCCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sBoBCreditsSplinePositionsPoints",
+      "address": "0x02088200",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sBoBCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sEndingLookUpAtCastlePoints",
+      "address": "0x02088240",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sEndingLookUpAtCastle; the last point has index -1"
+    },
+    {
+      "symbol": "sWFCreditsSplineFocusPoints",
+      "address": "0x02088280",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sWFCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sCotMCCreditsSplinePositionsPoints",
+      "address": "0x020882c0",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sCotMCCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sWFCreditsSplinePositionsPoints",
+      "address": "0x02088300",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "8 CutsceneSplinePoint records of path sWFCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneEndingMarioLand",
+      "address": "0x02088340",
+      "size": "0x45",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneDanceCloseup",
+      "address": "0x02088388",
+      "size": "0x45",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated"
+    },
+    {
+      "symbol": "sVolcanoCreditsSplineFocusPoints",
+      "address": "0x020883d0",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path sVolcanoCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sVolcanoCreditsSplinePositionsPoints",
+      "address": "0x02088418",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path sVolcanoCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sSSLCreditsSplineFocusPoints",
+      "address": "0x02088460",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path sSSLCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sSSLCreditsSplinePositionsPoints",
+      "address": "0x020884a8",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path sSSLCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sTTMCreditsSplineFocusPoints",
+      "address": "0x020884f0",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path sTTMCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sTTMCreditsSplinePositionsPoints",
+      "address": "0x02088538",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path sTTMCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "gEndWavingFocusPoints",
+      "address": "0x02088580",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path gEndWavingFocus; the list is bounded by its path count (last index 0)"
+    },
+    {
+      "symbol": "gEndWavingPosPoints",
+      "address": "0x020885c8",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 CutsceneSplinePoint records of path gEndWavingPos; the list is bounded by its path count (last index 0)"
+    },
+    {
+      "symbol": "sCutsceneGrandStar",
+      "address": "0x02088610",
+      "size": "0x4d",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sHMCCreditsSplineFocusPoints",
+      "address": "0x02088660",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "10 CutsceneSplinePoint records of path sHMCCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sHMCCreditsSplinePositionsPoints",
+      "address": "0x020886b0",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "10 CutsceneSplinePoint records of path sHMCCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sDDDCreditsSplineFocusPoints",
+      "address": "0x02088700",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "10 CutsceneSplinePoint records of path sDDDCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sDDDCreditsSplinePositionsPoints",
+      "address": "0x02088750",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "10 CutsceneSplinePoint records of path sDDDCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sTHIHugeCreditsSplineFocusPoints",
+      "address": "0x020887a0",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "10 CutsceneSplinePoint records of path sTHIHugeCreditsSplineFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sTHIHugeCreditsSplinePositionsPoints",
+      "address": "0x020887f0",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "10 CutsceneSplinePoint records of path sTHIHugeCreditsSplinePositions; the last point has index -1"
+    },
+    {
+      "symbol": "sEndingFlyToWindowFocusPoints",
+      "address": "0x02088840",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "11 CutsceneSplinePoint records of path sEndingFlyToWindowFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sEndingFlyToWindowPosPoints",
+      "address": "0x02088898",
+      "size": "0x58",
+      "binding": "STB_GLOBAL",
+      "evidence": "11 CutsceneSplinePoint records of path sEndingFlyToWindowPos; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneDanceFlyAway",
+      "address": "0x020888f0",
+      "size": "0x5c",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated"
+    },
+    {
+      "symbol": "sCutsceneEndingStarsFreePeach",
+      "address": "0x0208894c",
+      "size": "0x63",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneDanceRotate",
+      "address": "0x020889b0",
+      "size": "0x67",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated"
+    },
+    {
+      "symbol": "sCutsceneEndingDialog",
+      "address": "0x02088a18",
+      "size": "0x7c",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneIntroPeachFlyToPipe",
+      "address": "0x02088a94",
+      "size": "0x7d",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 5 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneKeyDance",
+      "address": "0x02088b14",
+      "size": "0x8b",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated"
+    },
+    {
+      "symbol": "sCutsceneEndingMarioToPeach",
+      "address": "0x02088ba0",
+      "size": "0x8c",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sEndingPeachDescentCamPosPoints",
+      "address": "0x02088c2c",
+      "size": "0xa0",
+      "binding": "STB_GLOBAL",
+      "evidence": "20 CutsceneSplinePoint records of path sEndingPeachDescentCamPos; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneEndingPeachDescends",
+      "address": "0x02088ccc",
+      "size": "0xb3",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sIntroStartToPipeFocusPoints",
+      "address": "0x02088d80",
+      "size": "0xb8",
+      "binding": "STB_GLOBAL",
+      "evidence": "23 CutsceneSplinePoint records of path sIntroStartToPipeFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sIntroStartToPipePositionPoints",
+      "address": "0x02088e38",
+      "size": "0xb8",
+      "binding": "STB_GLOBAL",
+      "evidence": "23 CutsceneSplinePoint records of path sIntroStartToPipePosition; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneEndingKiss",
+      "address": "0x02088ef0",
+      "size": "0xc6",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneEndWaving",
+      "address": "0x02088fb8",
+      "size": "0xe8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 2 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneIntroPeachLetter",
+      "address": "0x020890a0",
+      "size": "0x108",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 5 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sIntroPipeToRoofFocusPoints",
+      "address": "0x020891a8",
+      "size": "0x118",
+      "binding": "STB_GLOBAL",
+      "evidence": "35 CutsceneSplinePoint records of path sIntroPipeToRoofFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sIntroPipeToRoofPositionPoints",
+      "address": "0x020892c0",
+      "size": "0x118",
+      "binding": "STB_GLOBAL",
+      "evidence": "35 CutsceneSplinePoint records of path sIntroPipeToRoofPosition; the last point has index -1"
+    },
+    {
+      "symbol": "gIntroLakituStartToPipeOffsetFromCameraPoints",
+      "address": "0x020893d8",
+      "size": "0x118",
+      "binding": "STB_GLOBAL",
+      "evidence": "35 CutsceneSplinePoint records of path gIntroLakituStartToPipeOffsetFromCamera; the last point has index -1"
+    },
+    {
+      "symbol": "gIntroLakituStartToPipeFocusPoints",
+      "address": "0x020894f0",
+      "size": "0x118",
+      "binding": "STB_GLOBAL",
+      "evidence": "35 CutsceneSplinePoint records of path gIntroLakituStartToPipeFocus; the last point has index -1"
+    },
+    {
+      "symbol": "sCutsceneEndingMarioFall",
+      "address": "0x02089608",
+      "size": "0x245",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 1 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneEndingPeachWakeup",
+      "address": "0x02089850",
+      "size": "0x2a8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 2 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneIntroPeachMarioAppears",
+      "address": "0x02089af8",
+      "size": "0x2d4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer"
+    },
+    {
+      "symbol": "sCutsceneEndingCakeForMario",
+      "address": "0x02089dcc",
+      "size": "0x314",
+      "binding": "STB_GLOBAL",
+      "evidence": "Kuppa script, size-0 terminated; 3 pointer argument(s) are zero in the static image and stored by the initializer; declared [0x314] so the array also covers the two zero bytes of ALIGN(4) fill after its terminator, the end of the .data claim"
+    }
+  ],
+  "bss": [
+    {
+      "symbol": "gKuppaScriptNumPlayers",
+      "address": "0x0209b270",
+      "size": "0x1",
+      "binding": "STB_GLOBAL",
+      "evidence": "players the running script has spawned; SpawnScriptPlayer counts up, EndKuppaScript/ResetKuppaScript clear"
+    },
+    {
+      "symbol": "gKuppaScriptFrame",
+      "address": "0x0209b274",
+      "size": "0x2",
+      "binding": "STB_GLOBAL",
+      "evidence": "the running script's frame counter ProcessKuppaScript compares each record's window against"
+    },
+    {
+      "symbol": "@259",
+      "address": "0x0209b278",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler-generated destructor-registration node for gKuppaScriptFader; retail __sinit_02073e6c passes it as the third argument of its __register_global_object call"
+    },
+    {
+      "symbol": "gKuppaScriptPlayerIDs",
+      "address": "0x0209b284",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "actor IDs of the players a script spawned, by character; SpawnScriptPlayer/FindScriptPlayer walk it"
+    },
+    {
+      "symbol": "gKuppaScriptFader",
+      "address": "0x0209b294",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "namespace-scope dFdColor_c (sizeof 0x10), the fader the script fade commands drive; the initializer runs its inline constructor (dFader_c, dFdBrightness_c, dFdColor_c vptrs, currInterp 0x1000, speed 0, color 0) and registers its destructor"
+    },
+    {
+      "symbol": "gDemoActorIDs",
+      "address": "0x0209b2a4",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "actor IDs of the daDemo_c cutscene actors a script spawned; SpawnDemoActor/FindDemoActor walk it"
+    }
+  ],
+  "compiler_only_output": [],
+  "notes": [
+    "HAND-BUILT manifest entry -- the `main` module is unsegmentable, so there is no tubuild create candidate id.",
+    "No ROM RTTI names this code; KuppaScript is the tree's established name for it (RunKuppaScript, EndKuppaScript, ProcessKuppaScript, ...), so the file takes that coined name per AGENTS.md. Every function keeps C linkage: C sources bind FindDemoActor, FindScriptPlayer, ReadUnaligned*, and the rest are declared extern \"C\" by their C++ callers.",
+    "ROM-ascending under `#pragma defer_codegen off`.",
+    "Pointer bytes: a script is a u8 array whose records hold unaligned addresses, spelled KS_PTR(p) = (u32)&p & 0xff, ((u32)&p >> 8) & 0xff, ... Those bytes are zero in .data and stored by the initializer, in definition order, so the 38 patched scripts are defined in retail's store order and the fader after them. The & 0xff masks are load-bearing: (u8) casts instead give an initializer 0x5c bytes short.",
+    "False relocations: dsd had read 11 words of script bytes (frame numbers and arguments) inside 0x0208751c..0x0208a0e0 as pointers; they are dropped from config/arm9/relocs.txt.",
+    "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (182 sections, 272 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
+  ],
+  "verification": {
+    "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "object": "build/tu/arm9-KuppaScript/KuppaScript.o (gitignored)",
+    "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
+    "functions_matched": 19,
+    "functions_declared": 19,
+    "compilerOnlyOutput": {
+      "requested": [],
+      "deadstripped": [],
+      "data": [],
+      "dataExternalized": []
+    },
+    "criteria": {
+      "every_declared_function_defined": "PASS",
+      "every_declared_function_bytes_match": "PASS",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 1 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
+      "functions_occur_in_expected_order": "PASS",
+      "relocation_destinations_verified": "PASS"
+    },
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/arm9-KuppaScript/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": true,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x0200e494",
+        "end": "0x0200f0bc",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x0200e494",
+          "end": "0x0200f0bc",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".init",
+          "start": "0x02073e6c",
+          "end": "0x02074d90",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".ctor",
+          "start": "0x02086b64",
+          "end": "0x02086b68",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x0208751c",
+          "end": "0x0208a0e0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x0209b270",
+          "end": "0x0209b2e4",
+          "comparison": "NOBITS -- symbol/module gates"
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 182
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".init",
+            "original": [
+              258
+            ],
+            "desired": [
+              258
+            ]
+          },
+          {
+            "section": ".ctor",
+            "original": [
+              256
+            ],
+            "desired": [
+              256
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31,
+              33,
+              35,
+              37,
+              39,
+              41,
+              43,
+              45,
+              47,
+              49,
+              51,
+              53,
+              55,
+              57,
+              59,
+              61,
+              63,
+              65,
+              67,
+              69,
+              71,
+              73,
+              75,
+              77,
+              79,
+              81,
+              83,
+              85,
+              87,
+              89,
+              91,
+              93,
+              95,
+              97,
+              99,
+              101,
+              103,
+              105,
+              107,
+              109,
+              111,
+              113,
+              115,
+              118,
+              121,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221
+            ],
+            "desired": [
+              21,
+              89,
+              51,
+              81,
+              73,
+              65,
+              97,
+              101,
+              49,
+              115,
+              61,
+              35,
+              91,
+              13,
+              79,
+              45,
+              27,
+              11,
+              19,
+              85,
+              63,
+              43,
+              23,
+              93,
+              107,
+              47,
+              57,
+              25,
+              41,
+              7,
+              55,
+              69,
+              87,
+              59,
+              77,
+              37,
+              113,
+              15,
+              99,
+              53,
+              71,
+              33,
+              17,
+              109,
+              83,
+              29,
+              67,
+              95,
+              75,
+              111,
+              31,
+              105,
+              39,
+              103,
+              9,
+              118,
+              121,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              145,
+              146,
+              149,
+              148,
+              150,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              143,
+              144,
+              147,
+              142,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              151,
+              152,
+              153,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              117,
+              119,
+              120,
+              180
+            ],
+            "desired": [
+              5,
+              6,
+              117,
+              119,
+              120,
+              180
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                7,
+                9,
+                11,
+                13,
+                15,
+                17,
+                19,
+                21,
+                23,
+                25,
+                27,
+                29,
+                31,
+                33,
+                35,
+                37,
+                39,
+                41,
+                43,
+                45,
+                47,
+                49,
+                51,
+                53,
+                55,
+                57,
+                59,
+                61,
+                63,
+                65,
+                67,
+                69,
+                71,
+                73,
+                75,
+                77,
+                79,
+                81,
+                83,
+                85,
+                87,
+                89,
+                91,
+                93,
+                95,
+                97,
+                99,
+                101,
+                103,
+                105,
+                107,
+                109,
+                111,
+                113,
+                115,
+                118,
+                121,
+                123,
+                124,
+                125,
+                126,
+                127,
+                128,
+                129,
+                130,
+                131,
+                132,
+                133,
+                134,
+                135,
+                136,
+                137,
+                138,
+                139,
+                140,
+                141,
+                142,
+                143,
+                144,
+                145,
+                146,
+                147,
+                148,
+                149,
+                150,
+                151,
+                152,
+                153,
+                154,
+                155,
+                156,
+                157,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                169,
+                170,
+                171,
+                172,
+                173,
+                174,
+                175,
+                176,
+                177,
+                178,
+                179,
+                181,
+                182,
+                183,
+                184,
+                185,
+                186,
+                187,
+                188,
+                189,
+                190,
+                191,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221
+              ],
+              "desired": [
+                21,
+                89,
+                51,
+                81,
+                73,
+                65,
+                97,
+                101,
+                49,
+                115,
+                61,
+                35,
+                91,
+                13,
+                79,
+                45,
+                27,
+                11,
+                19,
+                85,
+                63,
+                43,
+                23,
+                93,
+                107,
+                47,
+                57,
+                25,
+                41,
+                7,
+                55,
+                69,
+                87,
+                59,
+                77,
+                37,
+                113,
+                15,
+                99,
+                53,
+                71,
+                33,
+                17,
+                109,
+                83,
+                29,
+                67,
+                95,
+                75,
+                111,
+                31,
+                105,
+                39,
+                103,
+                9,
+                118,
+                121,
+                123,
+                124,
+                125,
+                126,
+                127,
+                128,
+                129,
+                130,
+                145,
+                146,
+                149,
+                148,
+                150,
+                131,
+                132,
+                133,
+                134,
+                135,
+                136,
+                137,
+                138,
+                139,
+                140,
+                141,
+                143,
+                144,
+                147,
+                142,
+                154,
+                155,
+                156,
+                157,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                151,
+                152,
+                153,
+                164,
+                165,
+                166,
+                167,
+                168,
+                169,
+                170,
+                171,
+                172,
+                173,
+                174,
+                175,
+                176,
+                177,
+                178,
+                179,
+                181,
+                182,
+                183,
+                184,
+                185,
+                186,
+                187,
+                188,
+                189,
+                190,
+                191,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221
+              ],
+              "slots": [
+                7,
+                9,
+                11,
+                13,
+                15,
+                17,
+                19,
+                21,
+                23,
+                25,
+                27,
+                29,
+                31,
+                33,
+                35,
+                37,
+                39,
+                41,
+                43,
+                45,
+                47,
+                49,
+                51,
+                53,
+                55,
+                57,
+                59,
+                61,
+                63,
+                65,
+                67,
+                69,
+                71,
+                73,
+                75,
+                77,
+                79,
+                81,
+                83,
+                85,
+                87,
+                89,
+                91,
+                93,
+                95,
+                97,
+                99,
+                101,
+                103,
+                105,
+                107,
+                109,
+                111,
+                113,
+                115,
+                118,
+                121,
+                123,
+                124,
+                125,
+                126,
+                127,
+                128,
+                129,
+                130,
+                131,
+                132,
+                133,
+                134,
+                135,
+                136,
+                137,
+                138,
+                139,
+                140,
+                141,
+                142,
+                143,
+                144,
+                145,
+                146,
+                147,
+                148,
+                149,
+                150,
+                151,
+                152,
+                153,
+                154,
+                155,
+                156,
+                157,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                169,
+                170,
+                171,
+                172,
+                173,
+                174,
+                175,
+                176,
+                177,
+                178,
+                179,
+                181,
+                182,
+                183,
+                184,
+                185,
+                186,
+                187,
+                188,
+                189,
+                190,
+                191,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                198,
+                199,
+                200,
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214,
+                215,
+                216,
+                217,
+                218,
+                219,
+                220,
+                221
+              ]
+            }
+          ],
+          "symbolIndices": 155,
+          "sectionLinks": 0,
+          "sectionInfos": 56,
+          "error": null
+        },
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
+    }
+  },
+  "production_mode": "intact-object",
+  "init": [
+    {
+      "symbol": "__sinit_KuppaScript.cpp",
+      "address": "0x02073e6c",
+      "size": "0xf24",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler-generated static initializer is raw-byte-identical to retail __sinit_02073e6c (0xf24: the byte stores of every script and path address the script initializers hold, then the fader's inline constructor and its registration)"
+    }
+  ],
+  "ctor": [
+    {
+      "symbol": ".p__sinit_KuppaScript.cpp",
+      "address": "0x02086b64",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
+    }
+  ],
+  "undefined_symbol_aliases": [],
+  "symbol_binding_rewrites": [
+    {
+      "symbol": "__sinit_KuppaScript.cpp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
+    },
+    {
+      "symbol": ".p__sinit_KuppaScript.cpp",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "@259",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x0209b278"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@601",
+      "to": "@259",
+      "evidence": "Re-keyed from @576 to @583 (measured from the compiled object). the compiler emits @645 (was @633 before the dPa_c.h naming, which daDemo_c.h includes), which ov002 already defines as a global, so the pin is the unused @259 Re-keyed from @645 to @576 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @599 to @601 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".init",
+      "source": "0x02074bf0",
+      "type": "R_ARM_PC24",
+      "kind": "arm_call",
+      "symbol": "__register_global_object",
+      "addend": -8,
+      "target_module": "arm9",
+      "target_address": "0x020731dc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndWaving",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088fb8"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEndWavingFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876a4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroPipeToRoofFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875bc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEndWavingPos",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875fc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneIntroPeachMarioAppears",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02089af8"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroPipeToRoofPosition",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208766c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneIntroEnd",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876d4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsCCMOutside",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087858"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c20",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMOutsideCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875e4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneIntroPeachFlyToPipe",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088a94"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c28",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroStartToPipeFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087644"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMOutsideCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876cc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroStartToPipePosition",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087664"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gIntroLakituStartToPipeOffsetFromCamera",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208753c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gIntroLakituStartToPipeFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087524"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneIntroPeachLetter",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020890a0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsDDDSub",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208788c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsCotMC",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020878c0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDSubCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208767c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCotMCCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087684"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCotMCCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208762c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDSubCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875dc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsSA",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020878f4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSACreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208751c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSACreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875ac"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsRR",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087928"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sRRCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087534"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sRRCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208761c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsTTC",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208795c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTCCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087694"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTCCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875b4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsTHIHuge",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087990"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIHugeCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087614"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsTTM",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020879c4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTMCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087594"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIHugeCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875a4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTMCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208756c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsWDW",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020879f8"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWDWCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087584"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074c9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWDWCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087654"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ca0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsSL",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087a2c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ca4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSLCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208760c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ca8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSLCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087634"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsDDD",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087a60"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876b4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cb4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087674"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsSSL",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087a94"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cbc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSSLCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087574"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSSLCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208757c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cc4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsVolcano",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087ac8"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sVolcanoCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087544"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ccc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sVolcanoCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875f4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsTHIWiggler",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087afc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cd4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIWigglerCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208759c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cd8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIWigglerCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208754c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cdc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsHMC",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087b30"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ce0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sHMCCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208752c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ce4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sHMCCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875d4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074ce8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsBBH",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087b64"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBBHCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087554"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cf0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBBHCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208763c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cf4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsCCMSlide",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087c34"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cf8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMSlideCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876c4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074cfc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMSlideCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208755c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsJRB",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087b98"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sJRBCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087564"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sJRBCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208764c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsWF",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087bcc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWFCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876ac"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWFCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875cc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneCreditsBoB",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087c00"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBoBCreditsSplineFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087624"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d20",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBoBCreditsSplinePositions",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208768c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingCakeForMario",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02089dcc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d28",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingLookAtSkyFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875ec"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingKiss",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088ef0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingDialog",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088a18"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingPeachWakeup",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02089850"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingLookUpAtCastle",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208765c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingMarioToPeach",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088ba0"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingMarioToPeachFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876bc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingMarioToPeachPos",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208769c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingPeachDescends",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088ccc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingStarsFreePeach",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208894c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingFlyToWindowPos",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208758c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingFlyToWindowFocus",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020875c4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingPeachDescentCamPos",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087604"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingStartMusic",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020876fc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingMarioLandCloseup",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087f40"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingMarioLandHold",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208771c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingMarioLand",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088340"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneEndingMarioFall",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02089608"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneGrandStarFly",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087740"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneGrandStar",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088610"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTV8dFader_c",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0208eafc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKuppaScriptFader",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0209b294"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTV15dFdBrightness_c",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0208eacc"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTV10dFdColor_c",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0208eb2c"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dFdColor_cD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020175c4"
+    },
+    {
+      "section": ".init",
+      "source": "0x02074d8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "@259",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0209b278"
+    },
+    {
+      "section": ".ctor",
+      "source": "0x02086b64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "__sinit_KuppaScript.cpp",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02073e6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087520",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSACreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087528",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gIntroLakituStartToPipeFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020894f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087530",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sHMCCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088660"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087538",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sRRCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087e60"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087540",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gIntroLakituStartToPipeOffsetFromCameraPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020893d8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087548",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sVolcanoCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020883d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087550",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIWigglerCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087828"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087558",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBBHCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087f08"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087560",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMSlideCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088080"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087568",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sJRBCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020880c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087570",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTMCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088538"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087578",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSSLCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088460"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087580",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSSLCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020884a8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087588",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWDWCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087d80"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087590",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingFlyToWindowPosPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088898"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087598",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTMCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020884f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIWigglerCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020877c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIHugeCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020887a0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSACreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088180"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTCCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087e28"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroPipeToRoofFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020891a8"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingFlyToWindowFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088840"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWFCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088300"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sHMCCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020886b0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDSubCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088040"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMOutsideCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087c68"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingLookAtSkyFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087ed0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020875f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sVolcanoCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088418"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087600",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEndWavingPosPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020885c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087608",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingPeachDescentCamPosPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088c2c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087610",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSLCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087d10"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087618",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTHIHugeCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020887f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087620",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sRRCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087e98"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087628",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBoBCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088100"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087630",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCotMCCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020881c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087638",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sSLCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087d48"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087640",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBBHCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087ca0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087648",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroStartToPipeFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088d80"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087650",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sJRBCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087fc0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087658",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWDWCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087db8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087660",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingLookUpAtCastlePoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088240"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087668",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroStartToPipePositionPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088e38"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087670",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sIntroPipeToRoofPositionPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020892c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087678",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088750"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087680",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDSubCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087f80"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087688",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCotMCCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020882c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087690",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sBoBCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088200"
+    },
+    {
+      "section": ".data",
+      "source": "0x02087698",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sTTCCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087df0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingMarioToPeachPosPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020877f8"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gEndWavingFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088580"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sWFCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088280"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sDDDCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088700"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sEndingMarioToPeachFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087798"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMSlideCreditsSplineFocusPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088000"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCCMOutsideCreditsSplinePositionsPoints",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02087cd8"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneDanceCloseup",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088388"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneDanceFlyAway",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020888f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneDanceDefault",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208776c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneDanceRotate",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020889b0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneDanceDefault",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208776c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020876f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sCutsceneKeyDance",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02088b14"
+    }
+  ]
+}

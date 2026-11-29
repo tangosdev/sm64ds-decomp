@@ -1,25 +1,22 @@
-typedef long long s64;
+#include "nitro/fx/fx.h"
+#include "Ov007Spring.h"
 
-struct P { int x; int y; };
-struct B { struct P *p; int f4; int f8; int fc; int f10; int f14; };
-struct J { struct B *a; struct B *b; int f8; int fc; int f10; };
-
-#define FXM(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
-#define AT(p, off) (*(int *)(int)((char *)(p) + (off)))
-
-void func_ov007_020c7b2c(struct J *self, int m1, int m2)
-{
+/* func_ov007_020c7560's mode 2: a damped spring in x and y. The offset of
+ * from - to past dir, times stiffness (Q12), pulls it back toward dir: from
+ * gets -stiffness * (offset - dir) and to the opposite. Each end is damped
+ * by its own velocity times damping. */
+void func_ov007_020c7b2c(Ov007Link *link, int stiffness, int damping) {
     int dx;
     int dy;
-    int nx;
-    int ny;
+    int fx;
+    int fy;
 
-    dx = self->a->p->x - self->b->p->x - self->fc;
-    dy = self->a->p->y - self->b->p->y - self->f10;
-    nx = -FXM(m1, dx);
-    ny = -FXM(m1, dy);
-    AT(self->a, 0x10) += nx - FXM(m2, self->a->f4);
-    AT(self->a, 0x14) += ny - FXM(m2, self->a->f8);
-    AT(self->b, 0x10) -= nx + FXM(m2, self->b->f4);
-    AT(self->b, 0x14) -= ny + FXM(m2, self->b->f8);
+    dx = link->from->target->x - link->to->target->x - link->dir.x;
+    dy = link->from->target->y - link->to->target->y - link->dir.y;
+    fx = -FX_MUL(stiffness, dx);
+    fy = -FX_MUL(stiffness, dy);
+    link->from->force.x += fx - FX_MUL(damping, link->from->velocity.x);
+    link->from->force.y += fy - FX_MUL(damping, link->from->velocity.y);
+    link->to->force.x -= fx + FX_MUL(damping, link->to->velocity.x);
+    link->to->force.y -= fy + FX_MUL(damping, link->to->velocity.y);
 }

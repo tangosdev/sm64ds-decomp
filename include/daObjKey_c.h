@@ -9,13 +9,13 @@
  * daObjKey_c_classInit_OBJ_KEY (0x02132828, historical alias Key_Spawn)
  * constructs the same types at the same offsets:
  *
- *     0x114 ModelAnim     0x64    -> 0x178
- *     0x178 Model         0x50    -> 0x1c8
+ *     0x114 dExtAnmModel_c     0x64    -> 0x178
+ *     0x178 dExtSimpleModel_c         0x50    -> 0x1c8
  *     0x1c8 dExtShadowModel_c   0x28    -> 0x1f0
  *     0x220 dCcAcPos_c    0x40    -> 0x260
  *     0x260 dBgCh_Actr    0x1bc   -> 0x41c
  *
- * The first own field is at 0x110, a pointer to the Player collecting the key.
+ * The first own field is at 0x110, a pointer to the daPly_c collecting the key.
  * The factory calls fBase_c::operator new(0x470), so sizeof is 0x470. It backs
  * the OBJ_KEY registry profile, whose descriptor at 0x02132b68 is
  * reconstructed as g_profile_OBJ_KEY; the factory and profile spellings are
@@ -23,8 +23,8 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "Model.h"
-#include "ModelAnim.h"
+#include "dExtSimpleModel_c.h"
+#include "dExtAnmModel_c.h"
 #include "dCcAcPos_c.h"
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
@@ -32,9 +32,9 @@
 struct daObjKey_c : dEnemyBase_c {
     /* No member name here is a recovered symbol; "coined" marks names given
        from the field's uses in this class's code. */
-    Player      *mPlayer;           /* 0x110 coined: the Player collecting the key */
-    ModelAnim   mModelAnim;         /* 0x114 */
-    Model       mModel;             /* 0x178 */
+    daPly_c *mPlayer;               /* 0x110 coined: the daPly_c collecting the key */
+    dExtAnmModel_c mAnmModel;       /* 0x114 */
+    dExtSimpleModel_c mModel;       /* 0x178 */
     dExtShadowModel_c mShadowModel;       /* 0x1c8 */
     Matrix4x3   mShadowMatrix;      /* 0x1f0 coined: DropShadowRadHeight matrix */
     dCcAcPos_c  mdCcAcPos_c;        /* 0x220 */
@@ -55,7 +55,7 @@ struct daObjKey_c : dEnemyBase_c {
     virtual ~daObjKey_c();
 
     virtual s32   OnYoshiTryEat();         /* slot 18 */
-    virtual void  OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
 
     int Behavior();
     int CleanupResources();
@@ -69,15 +69,12 @@ struct daObjKey_c : dEnemyBase_c {
     void UpdateModelTransform();        /* 0x02131f54 */
 
     /* The address is the method name. The actor was the first parameter. */
-    void func_ov089_02130fb4(Vector3 *target, int height); /* 0x02130fb4 */
+    void AimArcTo(Vector3 *target, int height);            /* 0x02130fb4 */
     void func_ov089_0213115c(int anim);                    /* 0x0213115c */
-    void func_ov089_02131dcc(Player &player);              /* 0x02131dcc */
-    void func_ov089_02131df4(Player &player);              /* 0x02131df4 */
+    void func_ov089_02131dcc(daPly_c &player);             /* 0x02131dcc */
+    void func_ov089_02131df4(daPly_c &player);             /* 0x02131df4 */
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObjKey_c_size_must_be_0x470[sizeof(daObjKey_c) == 0x470 ? 1 : -1];
-#endif
 
 #endif /* DAOBJKEY_C_H */

@@ -13,7 +13,6 @@
  * that was replaced by the ROM's.
  */
 struct daBookGen_c : dActor_c {
-    u8  pad_0d0[0x4];
     u16 mSpawnTimer;        /* 0x0d4 */
     u8  pad_0d6[0x2];
 
@@ -24,10 +23,7 @@ struct daBookGen_c : dActor_c {
     virtual int Behavior();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daBookGen_c_size_must_be_0xd8[
     sizeof(daBookGen_c) == 0xd8 ? 1 : -1];
-#endif
 
 #endif /* DABOOKGEN_C_H */

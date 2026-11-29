@@ -1,8 +1,8 @@
 {
   "id": "ov091/daObjSimpleLift_c",
   "module": "ov091",
-  "source": "src/actors/daObjSimpleLift_c.cpp",
-  "promoted_source": "src/actors/daObjSimpleLift_c.cpp",
+  "source": "src/game/actors/d_a_obj_simple_lift.cpp",
+  "promoted_source": "src/game/actors/d_a_obj_simple_lift.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -10,7 +10,7 @@
     "contiguous linker run: 0x2132404..0x2132938, 13 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjSimpleLift_c",
     "module sinit corroboration: 6 sinit(s) / 6 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "fold-ov091-ov102-0929: the 7 classInit registry factories abut this TU's own range with no gap (src/d_a_obj_simple_lift_km1_deru.c ended exactly at 0x02132938, where src/actors/daDsn_c.cpp -- a different class -- begins) and no hole; tu_map never attributed them because it cuts on symbol name"
+    "fold-ov091-ov102-0929: the 7 classInit registry factories abut this TU's own range with no gap (src/d_a_obj_simple_lift_km1_deru.c ended exactly at 0x02132938, where src/game/actors/d_a_dsn.cpp -- a different class -- begins) and no hole; tu_map never attributed them because it cuts on symbol name"
   ],
   "sections": [
     {
@@ -32,6 +32,17 @@
       "name": ".bss",
       "start": "0x021354f8",
       "end": "0x02135610"
+    },
+    {
+      "name": ".rodata",
+      "start": "0x02134504",
+      "end": "0x02134524"
+    },
+    {
+      "name": ".data.simpleLift",
+      "input_section": ".data",
+      "start": "0x02135024",
+      "end": "0x02135078"
     }
   ],
   "functions": [
@@ -78,154 +89,178 @@
       "ordinal": 5
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_BK_TRANSBAR",
+      "symbol": "_Z39daObjSimpleLift_c_classInit_BK_TRANSBARv",
       "address": "0x021327e8",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_bk_transbar.c",
       "ordinal": 6
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_KM2_RIFUT02",
+      "symbol": "_Z39daObjSimpleLift_c_classInit_KM2_RIFUT02v",
       "address": "0x02132818",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_km2_rifut02.c",
       "ordinal": 7
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_KM2_RIFUT01",
+      "symbol": "_Z39daObjSimpleLift_c_classInit_KM2_RIFUT01v",
       "address": "0x02132848",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_km2_rifut01.c",
       "ordinal": 8
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_RC_RIFT01",
+      "symbol": "_Z37daObjSimpleLift_c_classInit_RC_RIFT01v",
       "address": "0x02132878",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_rc_rift01.c",
       "ordinal": 9
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_KM3_DERU02",
+      "symbol": "_Z38daObjSimpleLift_c_classInit_KM3_DERU02v",
       "address": "0x021328a8",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_km3_deru02.c",
       "ordinal": 10
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_KM3_DERU01",
+      "symbol": "_Z38daObjSimpleLift_c_classInit_KM3_DERU01v",
       "address": "0x021328d8",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_km3_deru01.c",
       "ordinal": 11
     },
     {
-      "symbol": "daObjSimpleLift_c_classInit_KM1_DERU",
+      "symbol": "_Z36daObjSimpleLift_c_classInit_KM1_DERUv",
       "address": "0x02132908",
       "size": "0x00000030",
       "legacy_source": "src/d_a_obj_simple_lift_km1_deru.c",
       "ordinal": 12
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov091_02135024",
+      "address": "0x02135024",
+      "size": "0x54",
+      "binding": "STB_GLOBAL",
+      "evidence": "seven 12-byte asset rows {model, collision, CLPS}, one per registry profile"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov091_02134504",
+      "address": "0x02134504",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "eight wait timers"
+    },
+    {
+      "symbol": "data_ov091_02134514",
+      "address": "0x02134514",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "eight yaw angles"
+    }
+  ],
   "bss": [
     {
-      "symbol": "data_ov091_02135520",
+      "symbol": "gKm1DeruModelFile",
       "address": "0x02135520",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x647), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x647), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135538",
+      "symbol": "gKm1DeruCollisionFile",
       "address": "0x02135538",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x648), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x648), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135560",
+      "symbol": "gKm3Deru01ModelFile",
       "address": "0x02135560",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x679), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x679), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_021354f8",
+      "symbol": "gKm3Deru01CollisionFile",
       "address": "0x021354f8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x67a), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x67a), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135528",
+      "symbol": "gKm3Deru02ModelFile",
       "address": "0x02135528",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x67b), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x67b), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135518",
+      "symbol": "gKm3Deru02CollisionFile",
       "address": "0x02135518",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x67c), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x67c), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135558",
+      "symbol": "gRcRift01ModelFile",
       "address": "0x02135558",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x6a9), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x6a9), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135550",
+      "symbol": "gRcRift01CollisionFile",
       "address": "0x02135550",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x6aa), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x6aa), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135510",
+      "symbol": "gKm2Rift01ModelFile",
       "address": "0x02135510",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x665), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x665), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135540",
+      "symbol": "gKm2Rift01CollisionFile",
       "address": "0x02135540",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x666), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x666), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135548",
+      "symbol": "gKm2Rift02ModelFile",
       "address": "0x02135548",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x667), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x667), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135500",
+      "symbol": "gKm2Rift02CollisionFile",
       "address": "0x02135500",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x668), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x668), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135508",
+      "symbol": "gBkTransbarModelFile",
       "address": "0x02135508",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift model SharedFilePtr (file 0x59f), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift model SharedFilePtr (file 0x59f), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
-      "symbol": "data_ov091_02135530",
+      "symbol": "gBkTransbarCollisionFile",
       "address": "0x02135530",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "SimpleLift KCL SharedFilePtr (file 0x5a0), constructed by __sinit_daObjSimpleLift_c.cpp; reached through the variant asset table data_ov091_02135024"
+      "evidence": "SimpleLift KCL SharedFilePtr (file 0x5a0), constructed by __sinit_d_a_obj_simple_lift.cpp; reached through the variant asset table data_ov091_02135024"
     },
     {
       "symbol": "@553",
@@ -332,7 +367,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN10dBgActor_c19UpdateClsnPosAndRotEv' differs between the legacy file that used to hold _ZN17daObjSimpleLift_c8BehaviorEv and the one that held _ZN17daObjSimpleLift_c13InitResourcesEv; kept the first, the other is commented out for review RESOLVED: both call sites in the production TU cast to (char*), which is the declaration that was kept; the commented-out alternate spelling is gone from the source, so no marker remains for this record to pair with.",
     "fold branch tu/fold-highov-0921: 6/6 MATCH, objisolate clean, reloc-destinations clean -> text-verified. 12 UNLICENSED OUTPUT symbols (1 .text: _ZN17daObjSimpleLift_cD2Ev; 11 .data: the _ZTV/_ZTI/_ZTS group for daObjSimpleLift_c and its ancestor chain). Key-function TU, .data RTTI emission expected; .data licensing NOT attempted here. Hand fixes over tubuild create: (1) removed the duplicate D0 destructor body; (2) the legacy InitResources shard's local 'struct SFP' redeclared data_ov091_02135024, which include/decl_common.h already declares as char[]; kept decl_common's first declaration, dropped the local SFP, and cast the single '.file' use site to the same char arithmetic CleanupResources already uses (stride 0xc either way); (3) the two create-time conflicts on _ZN10dBgActor_c21UpdateModelPosAndRotYEv / _ZN10dBgActor_c19UpdateClsnPosAndRotEv were real (char* vs void* parameter) - kept the first declaration and cast both InitResources call sites to (char*). Byte-neutral.",
     "Promotion: the class was renamed SlidingPlatformWf -> daObjSimpleLift_c first (the cartridge's RTTI spelling; vtable 0x02135080 typeinfo word -> _ZTI17daObjSimpleLift_c 0x02134f40, whose type-name string at 0x02134f4c reads \"17daObjSimpleLift_c\"). Under the coined name _ZTI/_ZTS were HOMELESS and no deadstrip-data row could cite an address, which is what blocked this TU. compiler_only_output now licenses all 12 emitted outputs: 11 deadstrip-data (this class's _ZTI/_ZTS/_ZTV plus the dBgActor_c/dActor_c/dBase_c/fBase_c ancestor chain, homes copied from symbols.txt) and one plain deadstrip for the homeless D2. The production TU is written ROM-ascending under '#pragma defer_codegen off': in the generated reverse-source-order shadow mwccarm emitted D0 before D1, and tubuild linkcheck refuses a TU whose licensed .text is not in ROM address order. defer_codegen off makes emission follow source order and the destructor pair then comes out D1 then D0, matching the cartridge. No other source change was needed: 6/6 MATCH both before and after the reorder. tubuild linkcheck -> scratch-link-verified, 0 new dsd symbol errors against the baseline control, scratch ROM identical to the stock build.",
-    "fold-ov091-ov102-0929: folded the 7 daObjSimpleLift_c_classInit_* registry factories (0x021327e8..0x02132938) into this already-promoted TU, widening the complete delinks.txt claim from 0x02132404..0x021327e8 to 0x02132404..0x02132938. Each loose one-function source called _ZN7fBase_cnwEj(816) + _ZN10dBgActor_cC2Ev(p) + a manual vtable store; every one is exactly `new daObjSimpleLift_c()` (no user-declared constructor, no member needing non-trivial init), which reproduces the same bytes with zero mangled calls. Source order: this TU keeps '#pragma defer_codegen off', so emission follows source order (ROM-ascending) rather than the reverse-source-order default that daObjHatenaBlock_c.cpp uses -- the 7 factories therefore append after InitResources in ROM order (BK_TRANSBAR, KM2_RIFUT02, KM2_RIFUT01, RC_RIFT01, KM3_DERU02, KM3_DERU01, KM1_DERU), not at the top of the file in reverse order the way that precedent's classInit block sits. No other source change. Historical aliases and per-profile provenance moved from the retired loose files into the TU's own header comment; attribution.json gained one path#symbol override per retired file, crediting the same author the file already carried. `tubuild.py verify` reports 13/13 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED (adding one new compiler_only_output deadstrip entry, _ZN10dBgActor_cD2Ev, the same 'return new' base-object-destructor byproduct src/actors/daObjHatenaBlock_c.cpp already documents and licenses). `tubuild.py linkcheck` refuses at [4/8] with 'intact production requires one .text claim and at least one non-text claim' -- this is NOT specific to this change: the identical refusal, with the identical message, reproduces against the unmodified, already-landed src/actors/daObjHatenaBlock_c.cpp control in this same worktree (also a text-only intact TU with no owned non-text claim, all RTTI externalized). tu_production.prepare_intact_object requires >=1 non-text manifest section claim for any TU carrying compiler_only_output, which this shape structurally cannot supply. `tubuild.py linkcheck --baseline` (the no-substitution control) passes clean: modules 106/106 exact, ROM byte-identical to stock, the same 9 pre-existing dsd symbol errors as always. Full-ROM proof instead comes from `rombuild.py -j6` in the ordinary gate list.",
+    "fold-ov091-ov102-0929: folded the 7 daObjSimpleLift_c_classInit_* registry factories (0x021327e8..0x02132938) into this already-promoted TU, widening the complete delinks.txt claim from 0x02132404..0x021327e8 to 0x02132404..0x02132938. Each loose one-function source called _ZN7fBase_cnwEj(816) + _ZN10dBgActor_cC2Ev(p) + a manual vtable store; every one is exactly `new daObjSimpleLift_c()` (no user-declared constructor, no member needing non-trivial init), which reproduces the same bytes with zero mangled calls. Source order: this TU keeps '#pragma defer_codegen off', so emission follows source order (ROM-ascending) rather than the reverse-source-order default that d_a_obj_hatena_block.cpp uses -- the 7 factories therefore append after InitResources in ROM order (BK_TRANSBAR, KM2_RIFUT02, KM2_RIFUT01, RC_RIFT01, KM3_DERU02, KM3_DERU01, KM1_DERU), not at the top of the file in reverse order the way that precedent's classInit block sits. No other source change. Historical aliases and per-profile provenance moved from the retired loose files into the TU's own header comment; attribution.json gained one path#symbol override per retired file, crediting the same author the file already carried. `tubuild.py verify` reports 13/13 MATCH, objisolate clean, reloc-destinations clean, TEXT-VERIFIED (adding one new compiler_only_output deadstrip entry, _ZN10dBgActor_cD2Ev, the same 'return new' base-object-destructor byproduct src/game/actors/d_a_obj_hatena_block.cpp already documents and licenses). `tubuild.py linkcheck` refuses at [4/8] with 'intact production requires one .text claim and at least one non-text claim' -- this is NOT specific to this change: the identical refusal, with the identical message, reproduces against the unmodified, already-landed src/game/actors/d_a_obj_hatena_block.cpp control in this same worktree (also a text-only intact TU with no owned non-text claim, all RTTI externalized). tu_production.prepare_intact_object requires >=1 non-text manifest section claim for any TU carrying compiler_only_output, which this shape structurally cannot supply. `tubuild.py linkcheck --baseline` (the no-substitution control) passes clean: modules 106/106 exact, ROM byte-identical to stock, the same 9 pre-existing dsd symbol errors as always. Full-ROM proof instead comes from `rombuild.py -j6` in the ordinary gate list.",
     "LOCAL WORKER NOTE (sinit fold __sinit_ov091_021346e8): this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40; the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container/packaging fields outside every module range: all four owned ranges identical, 106/106 modules exact, moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b and the 9-error symbol inventory (0 new vs baseline) all equal the canonical records."
   ],
   "verification": {
@@ -455,6 +490,20 @@
           "start": "0x021354f8",
           "end": "0x02135610",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata",
+          "start": "0x02134504",
+          "end": "0x02134524",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.simpleLift",
+          "start": "0x02135024",
+          "end": "0x02135078",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
@@ -654,28 +703,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -771,12 +800,19 @@
     {
       "symbol": "_ZN10dBgActor_cD2Ev",
       "disposition": "deadstrip",
-      "reason": "fold-ov091-ov102-0929: each classInit factory's `new daObjSimpleLift_c()` instantiates the class, so mwccarm emits the base-object destructor helper (the same byproduct documented in src/actors/daObjHatenaBlock_c.cpp). No configured ROM symbol and no inbound relocation after the licensed leaf D1/D0 pair is retained."
+      "reason": "fold-ov091-ov102-0929: each classInit factory's `new daObjSimpleLift_c()` instantiates the class, so mwccarm emits the base-object destructor helper (the same byproduct documented in src/game/actors/d_a_obj_hatena_block.cpp). No configured ROM symbol and no inbound relocation after the licensed leaf D1/D0 pair is retained."
+    },
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020072c0",
+      "reason": "Vector3's empty destructor from include/types.h, dragged in by the Vector3 member mBasePos: each classInit factory's `new daObjSimpleLift_c()` instantiates the class, so mwccarm re-emits ~Vector3() with vague linkage. No section in this TU references it. The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by another enrolled source; this object's copy is the identical 4-byte `bx lr` body with no relocations, and rombuild compares it against those cartridge bytes before discarding the duplicate."
     }
   ],
   "init": [
     {
-      "symbol": "__sinit_daObjSimpleLift_c.cpp",
+      "symbol": "__sinit_d_a_obj_simple_lift.cpp",
       "address": "0x021346e8",
       "size": "0x248",
       "binding": "STB_GLOBAL",
@@ -785,120 +821,83 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daObjSimpleLift_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_simple_lift.cpp",
       "address": "0x02134b70",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN22SimpleLiftModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN22SimpleLiftModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the wrapper destructor's exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN24SimpleLiftClsnFileHandleC1Ej",
-      "canonical_symbol": "func_02017b4c",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b4c",
-      "evidence": "retail initializer call destination and the wrapper constructor's exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN24SimpleLiftClsnFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Clsn",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017b34",
-      "evidence": "retail destructor registration destination and the collision SharedFilePtr family identity"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail references in this initializer"
-    }
-  ],
   "defined_symbol_renames": [
     {
-      "from": "@568",
+      "from": "@567",
       "to": "@983",
-      "evidence": "compiler-local __register_global_object node; @554 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "evidence": "compiler-local __register_global_object node; @554 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @550 to @528 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @528: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @529 to @566 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @566 to @577 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @577 to @567 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @567 to @569 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @567 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@568",
+      "to": "@949",
+      "evidence": "compiler-local __register_global_object node; @555 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @551 to @529 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @529: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @530 to @567 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @567 to @578 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @578 to @568 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @570 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @568 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@569",
-      "to": "@949",
-      "evidence": "compiler-local __register_global_object node; @555 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@894",
+      "evidence": "compiler-local __register_global_object node; @556 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @552 to @530 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @530: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @531 to @568 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @579 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @579 to @569 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @571 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @571 to @569 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@570",
-      "to": "@894",
-      "evidence": "compiler-local __register_global_object node; @556 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@890",
+      "evidence": "compiler-local __register_global_object node; @557 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @553 to @531 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @531: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @532 to @569 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @569 to @580 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @580 to @570 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @572 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @572 to @570 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@571",
-      "to": "@890",
-      "evidence": "compiler-local __register_global_object node; @557 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@885",
+      "evidence": "compiler-local __register_global_object node; @558 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @554 to @532 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @532: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @533 to @570 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @570 to @581 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @581 to @571 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @571 to @573 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @573 to @571 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@572",
-      "to": "@885",
-      "evidence": "compiler-local __register_global_object node; @558 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@881",
+      "evidence": "compiler-local __register_global_object node; @559 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @555 to @533 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @533: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @534 to @571 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @571 to @582 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @582 to @572 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @572 to @574 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @574 to @572 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@573",
-      "to": "@881",
-      "evidence": "compiler-local __register_global_object node; @559 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@877",
+      "evidence": "compiler-local __register_global_object node; @560 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @556 to @534 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @534: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @535 to @572 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @572 to @583 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @583 to @573 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @573 to @575 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @575 to @573 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@574",
-      "to": "@877",
-      "evidence": "compiler-local __register_global_object node; @560 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@866",
+      "evidence": "compiler-local __register_global_object node; @561 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @557 to @535 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @535: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @536 to @573 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @573 to @584 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @584 to @574 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @574 to @576 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @576 to @574 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@575",
-      "to": "@866",
-      "evidence": "compiler-local __register_global_object node; @561 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@862",
+      "evidence": "compiler-local __register_global_object node; @562 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @558 to @536 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @536: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @537 to @574 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @574 to @585 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @585 to @575 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @575 to @577 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @577 to @575 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@576",
-      "to": "@862",
-      "evidence": "compiler-local __register_global_object node; @562 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@816",
+      "evidence": "compiler-local __register_global_object node; @563 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @559 to @537 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @537: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @538 to @575 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @575 to @586 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @586 to @576 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @576 to @578 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @578 to @576 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@577",
-      "to": "@816",
-      "evidence": "compiler-local __register_global_object node; @563 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@810",
+      "evidence": "compiler-local __register_global_object node; @564 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @560 to @538 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @538: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @539 to @576 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @576 to @587 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @587 to @577 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @577 to @579 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @579 to @577 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@578",
-      "to": "@810",
-      "evidence": "compiler-local __register_global_object node; @564 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "to": "@806",
+      "evidence": "compiler-local __register_global_object node; @565 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @561 to @539 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @539: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @540 to @577 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @577 to @588 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @588 to @578 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @578 to @580 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @580 to @578 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@579",
-      "to": "@806",
-      "evidence": "compiler-local __register_global_object node; @565 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
-    },
-    {
-      "from": "@580",
       "to": "@799",
-      "evidence": "compiler-local __register_global_object node; @566 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length"
+      "evidence": "compiler-local __register_global_object node; @566 is taken on main after batch 3 merged (temps are fleet-global), renamed to an unused fleet temp of equal length Re-keyed from @562 to @540 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @540: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @541 to @578 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @578 to @589 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @589 to @579 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @579 to @581 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @581 to @579 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@567",
+      "from": "@566",
       "to": "@553",
-      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @567 now; licensed under the existing pin @553"
+      "evidence": "compiler temp; the types.h Vector3 ctors and main's sinit folds shift this TU's per-TU @NNN uniquifier, so mwcc emits it as @567 now; licensed under the existing pin @553 Re-keyed from @549 to @527 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). | Re-keyed from @527: typing the asset table as SimpleLiftAssets rows renumbers the nodes +1 (measured) Re-keyed from @528 to @565 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @565 to @576 when daObjSimpleLift_c's base position became a Vector3 member (measured from the compiled object). Re-keyed from @576 to @566 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @566 to @568 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @568 to @566 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -907,7 +906,7 @@
       "source": "0x02134b70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daObjSimpleLift_c.cpp",
+      "symbol": "__sinit_d_a_obj_simple_lift.cpp",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x021346e8"
@@ -917,7 +916,7 @@
       "source": "0x021346f8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -927,7 +926,7 @@
       "source": "0x02134708",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -937,7 +936,7 @@
       "source": "0x02134714",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -947,7 +946,7 @@
       "source": "0x02134724",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -957,7 +956,7 @@
       "source": "0x02134730",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -967,7 +966,7 @@
       "source": "0x02134740",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -977,7 +976,7 @@
       "source": "0x0213474c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -987,7 +986,7 @@
       "source": "0x0213475c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -997,7 +996,7 @@
       "source": "0x02134768",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1007,7 +1006,7 @@
       "source": "0x02134778",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1017,7 +1016,7 @@
       "source": "0x02134784",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1027,7 +1026,7 @@
       "source": "0x02134794",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1037,7 +1036,7 @@
       "source": "0x021347a0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1047,7 +1046,7 @@
       "source": "0x021347b0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1057,7 +1056,7 @@
       "source": "0x021347bc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1067,7 +1066,7 @@
       "source": "0x021347cc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1077,7 +1076,7 @@
       "source": "0x021347d8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1087,7 +1086,7 @@
       "source": "0x021347e8",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1097,7 +1096,7 @@
       "source": "0x021347f4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1107,7 +1106,7 @@
       "source": "0x02134804",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1117,7 +1116,7 @@
       "source": "0x02134810",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1127,7 +1126,7 @@
       "source": "0x02134820",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1137,7 +1136,7 @@
       "source": "0x0213482c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1147,7 +1146,7 @@
       "source": "0x0213483c",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1157,7 +1156,7 @@
       "source": "0x02134848",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -1167,7 +1166,7 @@
       "source": "0x02134858",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1177,7 +1176,7 @@
       "source": "0x02134864",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017b4c",
+      "symbol": "_ZN8ClsnFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017b4c"
@@ -1187,7 +1186,7 @@
       "source": "0x02134874",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -1197,7 +1196,7 @@
       "source": "0x02134884",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135520",
+      "symbol": "gKm1DeruModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135520"
@@ -1207,7 +1206,7 @@
       "source": "0x0213488c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -1227,7 +1226,7 @@
       "source": "0x02134894",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135538",
+      "symbol": "gKm1DeruCollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135538"
@@ -1237,7 +1236,7 @@
       "source": "0x0213489c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Clsn",
+      "symbol": "_ZN8ClsnFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017b34"
@@ -1257,7 +1256,7 @@
       "source": "0x021348a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135560",
+      "symbol": "gKm3Deru01ModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135560"
@@ -1277,7 +1276,7 @@
       "source": "0x021348b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_021354f8",
+      "symbol": "gKm3Deru01CollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x021354f8"
@@ -1297,7 +1296,7 @@
       "source": "0x021348bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135528",
+      "symbol": "gKm3Deru02ModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135528"
@@ -1317,7 +1316,7 @@
       "source": "0x021348c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135518",
+      "symbol": "gKm3Deru02CollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135518"
@@ -1337,7 +1336,7 @@
       "source": "0x021348d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135558",
+      "symbol": "gRcRift01ModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135558"
@@ -1357,7 +1356,7 @@
       "source": "0x021348e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135550",
+      "symbol": "gRcRift01CollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135550"
@@ -1377,7 +1376,7 @@
       "source": "0x021348ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135510",
+      "symbol": "gKm2Rift01ModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135510"
@@ -1397,7 +1396,7 @@
       "source": "0x021348f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135540",
+      "symbol": "gKm2Rift01CollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135540"
@@ -1417,7 +1416,7 @@
       "source": "0x02134904",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135548",
+      "symbol": "gKm2Rift02ModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135548"
@@ -1437,7 +1436,7 @@
       "source": "0x02134910",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135500",
+      "symbol": "gKm2Rift02CollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135500"
@@ -1457,7 +1456,7 @@
       "source": "0x0213491c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135508",
+      "symbol": "gBkTransbarModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135508"
@@ -1477,7 +1476,7 @@
       "source": "0x02134928",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135530",
+      "symbol": "gBkTransbarCollisionFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135530"
@@ -1491,17 +1490,227 @@
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135604"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135024",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm1DeruModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135520"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135028",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm1DeruCollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135538"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x0213502c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov008_02111be0",
+      "addend": 0,
+      "target_module": "overlays(8,12,13,17,23,24,33,35,41,43,47,53,54,56)",
+      "target_address": "0x02111be0"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135030",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Deru01ModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135560"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135034",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Deru01CollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x021354f8"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135038",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov008_02111b34",
+      "addend": 0,
+      "target_module": "overlays(8,13,17,23,24,33,41,43,47,52,53,54,55,56)",
+      "target_address": "0x02111b34"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x0213503c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Deru02ModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135528"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135040",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm3Deru02CollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135518"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135044",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov008_02111b74",
+      "addend": 0,
+      "target_module": "overlays(8,13,17,23,24,33,41,43,47,53,54,55,56)",
+      "target_address": "0x02111b74"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135048",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gRcRift01ModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135558"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x0213504c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gRcRift01CollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135550"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135050",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov022_02112b08",
+      "addend": 0,
+      "target_module": "overlays(18,22,24,26,29,32,35,36,45,56)",
+      "target_address": "0x02112b08"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135054",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm2Rift01ModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135510"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135058",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm2Rift01CollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135540"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x0213505c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov010_02112530",
+      "addend": 0,
+      "target_module": "overlays(10,24,26,35,43,45,47,52,53,56)",
+      "target_address": "0x02112530"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135060",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm2Rift02ModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135548"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135064",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gKm2Rift02CollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135500"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135068",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov010_02112590",
+      "addend": 0,
+      "target_module": "overlays(10,22,24,26,35,43,45,47,52,56)",
+      "target_address": "0x02112590"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x0213506c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gBkTransbarModelFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135508"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135070",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "gBkTransbarCollisionFile",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02135530"
+    },
+    {
+      "section": ".data.simpleLift",
+      "source": "0x02135074",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov009_02113554",
+      "addend": 0,
+      "target_module": "overlays(9,14,15,16,18,19,20,22,24,25,26,27,29,32,36)",
+      "target_address": "0x02113554"
     }
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daObjSimpleLift_c.cpp",
+      "symbol": "__sinit_d_a_obj_simple_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daObjSimpleLift_c.cpp",
+      "symbol": ".p__sinit_d_a_obj_simple_lift.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"

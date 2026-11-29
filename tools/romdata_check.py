@@ -72,15 +72,27 @@ import objisolate as OI  # noqa: E402
 import relocs as RL  # noqa: E402
 import reloc_audit as RA  # noqa: E402
 import reverify_corpus as RV  # noqa: E402
+import tu_manifest as TUM  # noqa: E402
 # `rombuild` is imported lazily inside _compile/main, never at module scope: rombuild
 # imports THIS module so it can measure each object while it is still raw, and a
 # top-level import here would close that cycle. Nothing above _compile needs it.
 
 _SYM_RE = re.compile(r"^(\S+)\s+kind:(\S+?)[\s(].*?addr:0x([0-9a-fA-F]+)")
+_SECTION_RE = re.compile(
+    r"^\s+(\.\S+)\s+start:0x([0-9a-fA-F]+)\s+end:0x([0-9a-fA-F]+)\s+kind:(\S+)")
+_CONTENT_SECTION_KINDS = {"data", "rodata"}
 
-# VERIFIED  every byte of the ROM's extent for this symbol was compared and equal
+# VERIFIED  every byte of the ROM's extent for this symbol is accounted for: the
+#           emitted object compared equal for its full length, and any remainder
+#           up to the next symbol is all zero in the cartridge -- bytes no source
+#           has to emit, because the toolchain zero-fills every alignment gap
+#           (the compiler inside one input section, mwldarm's ALIGNALL between
+#           them), so the linked image reproduces them with no padding member.
+#           The upgrade never applies to a nonzero remainder: a 0xff-padded CLPS
+#           lump's tail is real object content the source must emit.
 # PARTIAL   everything compared was equal, but the coverage is short -- the object
-#           emitted fewer bytes than the ROM's extent, or some words were blind
+#           emitted fewer bytes than the ROM's extent and the remainder is not all
+#           zero-fill, or some words were blind
 # DIFFERS   at least one compared byte disagreed
 # UNNAMED   no symbols.txt entry gives this symbol an address; nothing to compare to
 VERIFIED, PARTIAL, DIFFERS, UNNAMED = "VERIFIED", "PARTIAL", "DIFFERS", "UNNAMED"
@@ -89,6 +101,187 @@ _index_lock = threading.Lock()
 _index = None
 _names_lock = threading.Lock()
 _names = None
+_manifest_lock = threading.Lock()
+_source_manifests = None
+_alias_lock = threading.Lock()
+_alias_by_source = None
+# module -> sorted object-boundary addresses, built alongside `_index`.
+# Symbol addresses alone are not enough: `ambiguous` labels often point INSIDE
+# one object, and the final ALIGN(32) bytes of an output section have no next
+# symbol at all. The boundary set therefore also carries the delinks section ends.
+_bounds_by_module = None
+
+
+def _rename_manifest(rel):
+    """An exact source-path match, never a guess from a compiler-local name."""
+    global _source_manifests
+    with _manifest_lock:
+        if _source_manifests is None:
+            by_source = collections.defaultdict(list)
+            for entry in TUM.load()["entries"]:
+                source = entry.get("promoted_source") or entry.get("source")
+                if source and entry.get("defined_symbol_renames"):
+                    by_source[str(source).replace("\\", "/")].append(entry)
+            _source_manifests = by_source
+        entries = _source_manifests.get(str(rel).replace("\\", "/"), [])
+    if len(entries) > 1:
+        raise ValueError(f"ambiguous data rename manifests for {rel}")
+    return entries[0] if entries else None
+
+
+def _undefined_alias_entries():
+    """source path -> manifests that alias an undefined import to a ROM name.
+
+    The production link rewrites those imports
+    (`tubuild.apply_undefined_symbol_alias_policy`). A vtable slot that still
+    carries the compiler's spelling has no `symbols.txt` home, so the compare
+    leaves it blind and the symbol can never be VERIFIED. Resolving the alias
+    here is the same address the linker would write.
+    """
+    global _alias_by_source
+    with _alias_lock:
+        if _alias_by_source is None:
+            by_source = collections.defaultdict(list)
+            for entry in TUM.load()["entries"]:
+                if not entry.get("undefined_symbol_aliases"):
+                    continue
+                source = entry.get("promoted_source") or entry.get("source")
+                if source:
+                    by_source[str(source).replace("\\", "/")].append(entry)
+            _alias_by_source = dict(by_source)
+        return _alias_by_source
+
+
+def _with_undefined_aliases(rel, names):
+    """Name index plus this source's admitted undefined-import aliases.
+
+    A name already in `names` is left alone: `symbols.txt` wins, and an alias
+    that disagrees with it is a refusal rather than a second opinion. The
+    address is not taken from the row by itself. `canonical_symbol` must
+    already resolve in this index to `canonical_module` and
+    `canonical_address`, the same check the production link makes before it
+    rewrites the import. A row that misses that address is a measurement
+    refusal, not a verified slot. The returned dict is a copy only when an
+    alias is added, so the shared index is never mutated.
+    """
+    entries = _undefined_alias_entries().get(str(rel).replace("\\", "/"), [])
+    if not entries:
+        return names
+    if len(entries) > 1:
+        raise ValueError(f"ambiguous undefined-symbol alias manifests for {rel}")
+    extra = {}
+    reasons = []
+    for ordinal, row in enumerate(entries[0].get("undefined_symbol_aliases") or []):
+        label = f"undefined_symbol_aliases[{ordinal}]"
+        if not isinstance(row, dict):
+            reasons.append(f"{label} is not an object")
+            continue
+        old, new = row.get("symbol"), row.get("canonical_symbol")
+        module, address = row.get("canonical_module"), row.get("canonical_address")
+        if not old or not new or module in (None, "") or address in (None, ""):
+            reasons.append(f"{label} is missing a symbol, canonical name, module, or address")
+            continue
+        try:
+            address = int(str(address), 0)
+        except (TypeError, ValueError):
+            reasons.append(f"{label} has an invalid canonical_address")
+            continue
+        module = RL.normalize_module(str(module))
+        resolved = names.get(new) or RA.resolve_candidate(new, names)
+        if (resolved is None or resolved[0] is None
+                or RL.normalize_module(resolved[0]) != module or resolved[1] != address):
+            reasons.append(f"{label} canonical symbol {new} does not resolve exactly "
+                           f"to {module}:0x{address:08x}")
+            continue
+        if old in extra:
+            reasons.append(f"duplicate undefined alias source {old}")
+            continue
+        current = names.get(old)
+        if current is not None and current != (module, address):
+            reasons.append(f"{label} source {old} already resolves elsewhere")
+            continue
+        extra[old] = (module, address)
+    if reasons:
+        raise ValueError("undefined symbol alias refused: " + "; ".join(reasons))
+    if not extra:
+        return names
+    merged = dict(names)
+    merged.update(extra)
+    return merged
+
+
+def _measurement_object(raw, rel, names):
+    """Use production's validated definition names on an in-memory audit copy.
+
+    Raw @NNN names are numbered independently by each compiler invocation. A
+    global name-index hit is not evidence that two such definitions are the same
+    object. The source's manifest and the shared rename admission rule establish
+    that identity; a refused policy produces an explicit measurement error.
+    Undefined imports admitted by `undefined_symbol_aliases` resolve to those
+    same canonical addresses, so a vtable slot is compared at the address the
+    linker writes. Nothing is written back to the compiler output or supplied
+    to the linker.
+    """
+    entry = _rename_manifest(rel)
+    if entry is None:
+        return raw, _with_undefined_aliases(rel, names)
+    mapping, _requested, reasons = RA.validated_defined_symbol_rename_plan(raw, entry)
+    if reasons:
+        raise ValueError("data rename policy refused: " + "; ".join(reasons))
+    table = ELFFile(io.BytesIO(raw)).get_section_by_name(".symtab")
+    defined = {s.name for s in table.iter_symbols()
+               if s.name and s["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS")}
+    if not TUM.defined_function_preimage(entry, mapping) <= defined:
+        raise ValueError("data rename object is missing manifest function definitions")
+    renamed, plan = OI.rename_defined_symbols(raw, mapping)
+    if renamed is None:
+        raise ValueError(f"data rename refused: {plan.get('error')}")
+    contextual = dict(names)
+    module = RL.normalize_module(entry["module"])
+    registry = rom_data_index()
+    # Resolve canonical targets in this manifest's module, not the first other
+    # overlay to use the same spelling. An absent target stays unresolved.
+    for target in mapping.values():
+        home = registry.get((module, target))
+        contextual[target] = (module, home[0]) if home else (None, None)
+    owned = collections.defaultdict(list)
+    for field in ("rodata", "init", "ctor", "data", "bss", "exception", "exceptix"):
+        for row in entry.get(field, []) or []:
+            owned[row["symbol"]].append(row)
+    # A compiler-local function the manifest links STB_GLOBAL is a relocation
+    # target the linker resolves by name: mwcc's own `__sinit_<file>.cpp`, which
+    # its `.p__sinit_<file>.cpp` ctor word points at. Its owned `init` row places it
+    # exactly as an owned object row places a named local string.
+    linked_global = {row.get("symbol") for row in
+                     entry.get("symbol_binding_rewrites", []) or []
+                     if isinstance(row, dict) and row.get("to") == "STB_GLOBAL"}
+    table = ELFFile(io.BytesIO(renamed)).get_section_by_name(".symtab")
+    for symbol in table.iter_symbols():
+        if (symbol.name and symbol["st_info"]["bind"] == "STB_LOCAL"
+                and symbol.name not in mapping.values()):
+            contextual[symbol.name] = (None, None)
+            rows = owned.get(symbol.name, [])
+            home = registry.get((module, symbol.name))
+            kind = symbol["st_info"]["type"]
+            # Named local strings need no rename. Admit them only when this
+            # object's definition, its sole owned row and the registry agree.
+            if (len(rows) == 1 and home
+                    and (kind == "STT_OBJECT"
+                         or (kind == "STT_FUNC" and symbol.name in linked_global))
+                    and symbol["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS")
+                    and int(str(rows[0].get("address", "-1")), 0) == home[0]
+                    and int(str(rows[0].get("size", "-1")), 0) == symbol["st_size"]):
+                contextual[symbol.name] = (module, home[0])
+    # An import alias can intentionally disagree with symbols.txt: daMky parks
+    # its leftover ~Vector3 import on _ZN9ModelFileD2Ev so the carry offsets can
+    # use the real destructor name. That refusal must not throw away the
+    # defined-temp renames already applied above, or the @NNN data records are
+    # compared under the wrong cartridge addresses.
+    try:
+        contextual = _with_undefined_aliases(rel, contextual)
+    except ValueError:
+        pass
+    return renamed, contextual
 
 
 def name_index():
@@ -131,16 +324,51 @@ def _vtable_preamble_at(label, addr, typeinfo):
     return top == 0 and (info == 0 or info in typeinfo)
 
 
-def _module_extents(entries, has_preamble):
+def _delinks_path(module):
+    """The config delinks.txt for a canonical module label."""
+    cfg = REPO / "config" / "arm9"
+    if module == "arm9":
+        return cfg / "delinks.txt"
+    if module in ("itcm", "dtcm"):
+        return cfg / module / "delinks.txt"
+    return cfg / "overlays" / module / "delinks.txt"
+
+
+def _output_section_ends(module):
+    """End addresses of a module's cartridge content sections.
+
+    These are output-section boundaries, not per-file enrollment rows: only the
+    leading indented section table is read. They matter most at the end of `.data`,
+    where the linker script's terminal `. = ALIGN(32)` produces real zero bytes no
+    symbol follows. The intermediate ends are genuine output-section boundaries too
+    (`.rodata` before `.ctor`, and custom contiguous `.data.*` sections).
+    """
+    path = _delinks_path(module)
+    if not path.is_file():
+        return ()
+    ends = []
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if line.startswith("src/"):
+            break
+        m = _SECTION_RE.match(line)
+        if m and m.group(4) in _CONTENT_SECTION_KINDS:
+            ends.append(int(m.group(3), 16))
+    return tuple(ends)
+
+
+def _module_extents(entries, has_preamble, extra_bounds=()):
     """{name: extent} for one module's `(addr, name)` list, sorted or not.
 
     Split out from `rom_data_index` so the boundary arithmetic is testable without a
-    cartridge: `has_preamble(addr)` is the only thing that reads one.
+    cartridge: `has_preamble(addr)` is the only thing that reads one. `extra_bounds`
+    carries output-section ends, which are object boundaries even though they are
+    not symbols.
     """
     entries = sorted(entries)
     bounds = sorted({a for a, _ in entries}
                     | {a - OI.VTABLE_PREAMBLE for a, n in entries
-                       if n.startswith("_ZTV") and has_preamble(a)})
+                       if n.startswith("_ZTV") and has_preamble(a)}
+                    | set(extra_bounds))
     out = {}
     for addr, name in entries:
         j = bisect.bisect_right(bounds, addr)
@@ -149,23 +377,36 @@ def _module_extents(entries, has_preamble):
     return out
 
 
+def _module_bounds(entries, has_preamble, extra_bounds=()):
+    """The sorted boundary addresses `_module_extents` uses, retained for coverage."""
+    return sorted({a for a, _ in entries}
+                  | {a - OI.VTABLE_PREAMBLE for a, n in entries
+                     if n.startswith("_ZTV") and has_preamble(a)}
+                  | set(extra_bounds))
+
+
 def rom_data_index():
     """{(module, name): (addr, extent)} for every symbol the ROM config names.
 
     `extent` is the distance to the next BOUNDARY in the same module, which is the only
     size information available: `symbols.txt` writes data as `kind:data(any)` with no
     size, while functions carry one. It is an upper bound on the object -- a trailing
-    alignment gap belongs to nobody -- so a short compare is reported PARTIAL rather
-    than being silently rounded up into a pass.
+    alignment gap belongs to nobody -- so a short compare is not verified on the
+    emitted bytes alone. It is still verified when the remainder the compare cannot
+    reach is all zero in the cartridge, because the toolchain zero-fills alignment
+    gaps and the linked image reproduces those bytes without any source emitting
+    them; a nonzero remainder stays PARTIAL, since those bytes are real object
+    content only the source can emit.
 
-    A boundary is any symbol address, plus the start of each vtable OBJECT whose
-    preamble `_vtable_preamble_at` can see in the cartridge. Without that second kind
-    the symbol preceding a vtable is charged with the vtable's own two preamble words
-    and scores PARTIAL by exactly eight bytes forever. Where `symbols.txt` already names
-    one or both of those words the real symbol is the nearer boundary and wins, so an
-    already-covered preamble is left alone.
+    A boundary is any symbol address, any output-section end in the module's
+    delinks table, plus the start of each vtable OBJECT whose preamble
+    `_vtable_preamble_at` can see in the cartridge. Without that third kind the
+    symbol preceding a vtable is charged with the vtable's own two preamble words
+    and scores PARTIAL by exactly eight bytes forever. Where `symbols.txt` already
+    names one or both of those words the real symbol is the nearer boundary and wins,
+    so an already-covered preamble is left alone.
     """
-    global _index
+    global _index, _bounds_by_module
     with _index_lock:
         if _index is not None:
             return _index
@@ -178,24 +419,65 @@ def rom_data_index():
         arm9_typeinfo = {a for a, n in per_module.get("arm9", ())
                          if n.startswith("_ZTI")}
         index = {}
+        bounds_by_module = {}
         for label, entries in per_module.items():
             entries.sort()
             typeinfo = {a for a, n in entries if n.startswith("_ZTI")} | arm9_typeinfo
-            extents = _module_extents(
-                entries, lambda a: _vtable_preamble_at(label, a, typeinfo))
+            has_preamble = lambda a: _vtable_preamble_at(label, a, typeinfo)
+            section_ends = _output_section_ends(label)
+            extents = _module_extents(entries, has_preamble, section_ends)
+            bounds_by_module[label] = _module_bounds(entries, has_preamble, section_ends)
             for addr, name in entries:
                 if name in extents:
                     index[(label, name)] = (addr, extents[name])
+        # Assign the boundary map before the index it belongs to. A thread that can
+        # see `_index` must never find the boundary half absent.
+        _bounds_by_module = bounds_by_module
         _index = index
         return _index
 
 
-def emitted_data_symbols(raw):
+def _coverage_extent(module, addr, emitted_size, nominal_extent):
+    """Extent to the first object boundary at or after the emitted object's end.
+
+    `symbols.txt` carries `ambiguous` interior labels: addresses a relocation or an
+    old disassembly pointed at inside one larger array, not places where an input
+    object starts. Distance-from-symbol-start sizing cannot tell the difference and
+    truncates the extent at such a label. The emitted object itself is the evidence:
+    once its bytes have compared equal for `emitted_size`, every label before
+    `addr + emitted_size` is inside the object and cannot be the boundary the linker
+    aligned the NEXT object to. The first boundary at or after that end is the one
+    zero-fill can close to. Output-section ends are in the boundary set too, so the
+    terminal `. = ALIGN(32)` bytes are visible even when no symbol follows them.
+
+    If the config supplied no boundary beyond the object, keep the nominal extent:
+    that is conservative and can only leave a PARTIAL unfixed, never invent coverage.
+    """
+    if not _bounds_by_module:
+        return nominal_extent
+    bounds = _bounds_by_module.get(module)
+    if not bounds:
+        return nominal_extent
+    end = addr + emitted_size
+    j = bisect.bisect_left(bounds, end)
+    if j < len(bounds):
+        return bounds[j] - addr
+    return nominal_extent
+
+
+def emitted_data_symbols(raw, linked_global=()):
     """[(name, shndx, value, size)] for defined data objects in this object file.
 
     Every one of these is a section `objisolate` drops, because it keeps exactly one
     `.text` and zeroes the rest. Locals are skipped: a static table has no ROM symbol
-    to be compared against and never collides with one.
+    to be compared against and never collides with one. The exception is
+    `linked_global`: locals the manifest's `symbol_binding_rewrites` link
+    STB_GLOBAL, such as a compiler temp renamed to its ROM data name.
+
+    `.bss` (SHT_NOBITS) objects are skipped too: they carry no initial bytes, and the
+    cartridge holds nothing for them either. arm9 makes comparing them actively wrong:
+    the file bytes at its `.bss` addresses are the ITCM/DTCM autoload payloads, copied
+    out at boot before `.bss` is cleared, so every arm9 `.bss` object "differed".
     """
     elf = ELFFile(io.BytesIO(raw))
     symtab = elf.get_section_by_name(".symtab")
@@ -207,10 +489,48 @@ def emitted_data_symbols(raw):
             continue
         if s["st_info"]["type"] != "STT_OBJECT" or not s["st_size"]:
             continue
-        if s["st_info"]["bind"] == "STB_LOCAL":
+        if s["st_info"]["bind"] == "STB_LOCAL" and s.name not in linked_global:
+            continue
+        if elf.get_section(s["st_shndx"])["sh_type"] == "SHT_NOBITS":
             continue
         out.append((s.name, s["st_shndx"], s["st_value"], s["st_size"]))
     return out
+
+
+def _rtti_off_secondary_preambles(linked, retail, module, addr):
+    """Offsets of secondary-preamble words RTTI-off mwcc zeroed inside one `_ZTV`.
+
+    A multiple-inheritance vtable is one symbol: primary slots, then each
+    secondary table's offset-to-top and typeinfo, then its slots. `symbols.txt`
+    names the secondary table at its slot array, and that preamble's
+    offset-to-top is negative, so `_vtable_preamble_at` does not split it out
+    of the primary's compared body. RTTI off writes both words as zeros. Mask
+    them only when the cartridge side is that preamble (a small negative
+    offset-to-top and a `_ZTI` pointer) sitting immediately before another
+    symbol in this span. A zero where the cartridge has a slot still differs.
+    """
+    if len(linked) < OI.VTABLE_PREAMBLE or len(retail) < OI.VTABLE_PREAMBLE:
+        return []
+    index = rom_data_index()
+    typeinfo = {a for (mod, name), (a, _ext) in index.items()
+                if name.startswith("_ZTI") and mod in (module, "arm9")}
+    if not typeinfo:
+        return []
+    end = addr + len(linked)
+    spans = []
+    for (mod, _name), (sym_addr, _ext) in index.items():
+        if mod != module or not (addr < sym_addr <= end):
+            continue
+        off = sym_addr - addr - OI.VTABLE_PREAMBLE
+        if off < 0 or off + OI.VTABLE_PREAMBLE > len(linked):
+            continue
+        if linked[off:off + OI.VTABLE_PREAMBLE] != b"\0" * OI.VTABLE_PREAMBLE:
+            continue
+        top, info = struct.unpack_from("<II", retail, off)
+        if top < 0xFFFF0000 or (top & 3) != 0 or info not in typeinfo:
+            continue
+        spans.append(off)
+    return spans
 
 
 def verify_data_symbol(raw, name, shndx, value, size, names=None):
@@ -227,7 +547,7 @@ def verify_data_symbol(raw, name, shndx, value, size, names=None):
     if not resolved or resolved[0] is None:
         return {"symbol": name, "verdict": UNNAMED, "bytes": 0}
     module, addr = resolved
-    extent = rom_data_index().get((module, name), (addr, None))[1]
+    nominal_extent = rom_data_index().get((module, name), (addr, None))[1]
 
     elf = ELFFile(io.BytesIO(raw))
     body = elf.get_section(shndx).data()[value:value + size]
@@ -249,29 +569,81 @@ def verify_data_symbol(raw, name, shndx, value, size, names=None):
             rl["add"] -= OI.VTABLE_PREAMBLE
     linked, blind = LC.link_function(body, addr - preamble, relocs)
     linked = linked[preamble:]
-    blind = {o - preamble for o in blind if o >= preamble}
+    blind = {o - preamble for o in blind if o + 4 > preamble}
+    # A blind offset masks its entire word, including any bytes in a short tail.
+    # Expand after trimming the vtable preamble so coverage and differences are
+    # measured in bytes, not rounded down (or up) to whole words.
+    blind_bytes = {off for start in blind
+                   for off in range(max(0, start), min(len(linked), start + 4))}
+    extent = _coverage_extent(module, addr, len(linked), nominal_extent)
 
     retail = RV.rom_bytes(module, addr, len(linked))
     if retail is None or len(retail) < len(linked):
         return {"symbol": name, "verdict": PARTIAL, "bytes": 0, "module": module,
                 "addr": addr, "note": "module image shorter than the emitted symbol"}
+    masked = (_rtti_off_secondary_preambles(linked, retail, module, addr)
+              if name.startswith("_ZTV") else [])
+    for off in masked:
+        blind.add(off)
+        blind_bytes.update(range(off, min(len(linked), off + OI.VTABLE_PREAMBLE)))
     compared = differing = 0
-    for off in range(0, len(linked) & ~3, 4):
-        if off in blind:
+    for off in range(len(linked)):
+        if off in blind_bytes:
             continue
-        compared += 4
-        if linked[off:off + 4] != retail[off:off + 4]:
-            differing += 4
+        compared += 1
+        if linked[off] != retail[off]:
+            differing += 1
     rec = {"symbol": name, "module": module, "addr": addr, "bytes": compared,
            "emitted": len(linked), "romExtent": extent, "blindWords": len(blind)}
+    if extent != nominal_extent:
+        rec["nextLabelExtent"] = nominal_extent
+    if masked:
+        rec["note"] = "RTTI-off secondary preamble masked"
     if differing:
         rec["verdict"] = DIFFERS
         rec["differingBytes"] = differing
-    elif compared and not blind and extent is not None and len(linked) >= extent:
-        rec["verdict"] = VERIFIED
+    elif compared and compared == len(linked) and not blind and extent is not None:
+        # Every emitted byte compared equal and nothing is blind. What remains is
+        # only a question of coverage against the next object boundary.
+        if compared >= extent:
+            rec["verdict"] = VERIFIED
+        else:
+            fill = _zero_fill_tail(module, addr + len(linked), extent - len(linked))
+            if fill:
+                # The object is honestly short of the next symbol -- nothing in the
+                # source spans the gap -- and the cartridge bytes there are all zero.
+                # Those zeros are not object content the source is missing: the
+                # toolchain zero-fills every alignment gap (the compiler padding one
+                # input section, mwldarm's ALIGNALL between them), so the linked
+                # image carries exactly these bytes with no padding member emitted.
+                # The whole extent is proven, and `bytes` says so. A nonzero tail
+                # never reaches here -- it is real object content (the 0xff-padded
+                # CLPS lumps) and stays PARTIAL.
+                rec["verdict"] = VERIFIED
+                rec["bytes"] = extent
+                rec["fillBytes"] = extent - len(linked)
+                rec["note"] = (
+                    f"linker zero-fill covers the trailing {extent - len(linked)} "
+                    "byte(s) to the next object boundary")
+            else:
+                rec["verdict"] = PARTIAL
     else:
         rec["verdict"] = PARTIAL
     return rec
+
+
+def _zero_fill_tail(module, addr, size):
+    """True when `size` cartridge bytes at `addr` are present and all zero.
+
+    The evidence for a linker-fill upgrade: the module image really does carry zeros
+    across the whole gap between the end of the emitted object and the next symbol.
+    A module image that cannot be read, or one that ends inside the gap, is not
+    evidence -- the short coverage keeps its PARTIAL.
+    """
+    if size <= 0:
+        return False
+    gap = RV.rom_bytes(module, addr, size)
+    return gap is not None and len(gap) >= size and not any(gap[:size])
 
 
 def check_object(obj_path, rel, names=None):
@@ -283,8 +655,20 @@ def check_object(obj_path, rel, names=None):
     """
     try:
         raw = pathlib.Path(obj_path).read_bytes()
+        names = names if names is not None else name_index()
         out = []
-        for name, shndx, value, size in emitted_data_symbols(raw):
+        try:
+            raw, names = _measurement_object(raw, rel, names)
+        except (ValueError, TypeError, KeyError) as exc:
+            # A refused mapping must not hide a pre-existing differing body.
+            # Retain the original measurement as well as the explicit refusal.
+            out.append({"src": rel, "symbol": "?", "verdict": UNNAMED,
+                        "bytes": 0, "note": f"{type(exc).__name__}: {exc}"})
+        entry = _rename_manifest(rel)
+        linked_global = {row.get("symbol") for row in
+                         (entry or {}).get("symbol_binding_rewrites", []) or []
+                         if isinstance(row, dict) and row.get("to") == "STB_GLOBAL"}
+        for name, shndx, value, size in emitted_data_symbols(raw, linked_global):
             rec = verify_data_symbol(raw, name, shndx, value, size, names)
             rec["src"] = rel
             out.append(rec)
@@ -377,6 +761,13 @@ def summarize(records):
     differing_symbols = sorted(
         (_identity(r) for r in best.values() if r["verdict"] == DIFFERS),
         key=lambda r: (r["module"] or "", r["symbol"]))
+    # How much of the verified population stands on the linker zero-fill upgrade
+    # rather than on full emitted coverage. Transparent because the grading is a
+    # linker-semantics inference on top of a byte compare: the prefix is measured,
+    # the zero tail is proven reproduced rather than emitted. The count is of
+    # unique symbols at their best verdict, same as `verified` itself.
+    verified_align_fill = sum(1 for r in best.values()
+                              if r["verdict"] == VERIFIED and r.get("fillBytes"))
     return {
         "symbols": len(best),
         "verified": symbol_counts[VERIFIED],
@@ -385,6 +776,7 @@ def summarize(records):
         "unnamed": symbol_counts[UNNAMED],
         "verifiedBytes": verified_bytes,
         "partialBytes": partial_bytes,
+        "verifiedAlignFill": verified_align_fill,
         # Identities, not only a count. A count-only ratchet can lose one known-good
         # vtable while gaining an unrelated one and report no regression at all.
         "verifiedSymbols": verified_symbols,
@@ -413,7 +805,7 @@ def _compile(rel, tmpdir):
     src = REPO / rel
     flags = RB.CFLAGS
     try:
-        if src.read_text(encoding="utf-8").startswith("//cpp"):
+        if RB.source_is_cpp(src, src.read_text(encoding="utf-8")):
             flags = flags.replace("-lang c99", "-lang c++")
     except OSError:
         return None
@@ -453,8 +845,10 @@ def main():
     report["sourcesChecked"] = len(sources)
     print(f"data symbols emitted by {len(sources):,} enrolled source(s): "
           f"{report['symbols']:,}")
+    fill_note = (f"; {report['verifiedAlignFill']:,} closed by linker zero-fill"
+                 if report.get("verifiedAlignFill") else "")
     print(f"  VERIFIED {report['verified']:,}  ({report['verifiedBytes']:,} bytes "
-          f"equal to the cartridge)")
+          f"equal to the cartridge{fill_note})")
     print(f"  PARTIAL  {report['partial']:,}  ({report['partialBytes']:,} bytes equal, "
           f"coverage short of the ROM's extent)")
     print(f"  DIFFERS  {report['differs']:,}")

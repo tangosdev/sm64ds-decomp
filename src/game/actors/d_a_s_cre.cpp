@@ -9,32 +9,26 @@
  * daSCre_c_classInit is reconstructed (RTTI daSCre_c, STAR_CREATE
  * registry). Retail does not store that spelling.
  *
- * deslop
- * Leftover: Pos() is a leaf overlay of mPosX/Y/Z. The shared
- *   dActor_c::Pos() boundary is issue #2566, not this branch.
  */
 
 #include "daSCre_c.h"
 
 enum {
-    kPlayerRangeFix12 = 0x64000, /* 100.0 */
+    kPlayerRange = 0x64000, /* 100.0 */
     kStarActorId = 0xb2,
-    kStarIndexMask = 0xf,
+    kStarIndexMask = 15,
     kStarSpawnStyle = 0x40
 };
 
-// @symbol daSCre_c_classInit
-extern "C" daSCre_c *daSCre_c_classInit(void)
-{
+daSCre_c *daSCre_c_classInit(void) {
     return new daSCre_c;
 }
 
-// @symbol _ZN8daSCre_c8BehaviorEv
 s32 daSCre_c::Behavior()
 {
-    if (DistToCPlayer() < kPlayerRangeFix12) {
-        Spawn(kStarActorId, (param1 & kStarIndexMask) | kStarSpawnStyle,
-            Pos(), 0, mAreaId, -1); /* no rot, no death-table id */
+    if (DistToCPlayer() < kPlayerRange) {
+        Spawn(kStarActorId, (param1 & kStarIndexMask) | kStarSpawnStyle, mPos, 0, mAreaId,
+              -1); /* no rot, no death-table id */
     }
     MarkForDestruction();
     return 1;

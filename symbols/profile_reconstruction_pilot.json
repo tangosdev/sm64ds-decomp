@@ -400,7 +400,7 @@
       "tu_left_boundary_confidence": "medium",
       "tu_right_boundary_confidence": "medium",
       "tu_classes": [
-        "BlendModelAnim",
+        "dExtBlendAnmModel_c",
         "CLPS_BlockRef",
         "CP15",
         "Event",
@@ -417,14 +417,14 @@
         "Heap",
         "HeapAllocator",
         "IRQ",
-        "MaterialChanger",
+        "dExtAnmMaterial_c",
         "Memory",
         "MemoryNode",
         "Message",
-        "Model",
-        "ModelAnim",
-        "ModelAnim2",
-        "ModelBase",
+        "dExtSimpleModel_c",
+        "dExtAnmModel_c",
+        "dExtAnm2Model_c",
+        "dExtModel_c",
         "ModelComponents",
         "NestedHeapIterator",
         "OAM",
@@ -436,8 +436,8 @@
         "SolidHeapAllocator",
         "Sound",
         "SurfaceInfo",
-        "TextureSequence",
-        "TextureTransformer",
+        "dExtAnmTexPat_c",
+        "dExtAnmTexSRT_c",
         "Timer",
         "Vector3",
         "Vector3s",
@@ -499,7 +499,7 @@
           ],
           "evidence": [
             "1 ownership global(s) have no recovered source consumer",
-            "ordered hypothesis main:19 (main/BlendModelAnim+CLPS_BlockRef+CP15+Event+ExpandingHeap+ExpandingHeapAllocator+Fog+G2+G2S+G2x+G3X+G3i+GX+GXS+Heap+HeapAllocator+IRQ+MaterialChanger+Memory+MemoryNode+Message+Model+ModelAnim+ModelAnim2+ModelBase+ModelComponents+NestedHeapIterator+OAM+Particle+PathPtr+SaveData+SharedFilePtr+SolidHeap+SolidHeapAllocator+Sound+SurfaceInfo+TextureSequence+TextureTransformer+Timer+Vector3+Vector3s+cstd+dActor_c+dBase_c+dBgCh+dBgCh_Actr+dBgCh_Gnd+dBgCh_Lin+dBgCh_SphCrr+dBgPc+dBgPi+dBgW+dBgW_Kc+dBgW_KcMbg+dBgW_KcMbgSclY+dCamera_c+dCapEnemy_c+dCcAcPos_c+dCcAc_c+dCcPos_c+dCc_c+dClipper+dExtCommonModel_c+dExtFrameCtrl_c+dExtShadowModel_c+dFader_c+dFdBrightness_c+dFdColor_c+dFdDummy_c+dFdWipe_c+dGraph_c+dM3dGSph+dPa_c+dScBoot_c+dScMB_c+dScStage_c+dScene_c+dView_c+dWipe_c+fBase_c+fLiNdBaPr_c+fLiNdBa_c): module has one sinit per candidate TU; this is corroboration, not proof"
+            "ordered hypothesis main:19 (main/dExtBlendAnmModel_c+CLPS_BlockRef+CP15+Event+ExpandingHeap+ExpandingHeapAllocator+Fog+G2+G2S+G2x+G3X+G3i+GX+GXS+Heap+HeapAllocator+IRQ+dExtAnmMaterial_c+Memory+MemoryNode+Message+dExtSimpleModel_c+dExtAnmModel_c+dExtAnm2Model_c+dExtModel_c+ModelComponents+NestedHeapIterator+OAM+Particle+PathPtr+SaveData+SharedFilePtr+SolidHeap+SolidHeapAllocator+Sound+SurfaceInfo+dExtAnmTexPat_c+dExtAnmTexSRT_c+Timer+Vector3+Vector3s+cstd+dActor_c+dBase_c+dBgCh+dBgCh_Actr+dBgCh_Gnd+dBgCh_Lin+dBgCh_SphCrr+dBgPc+dBgPi+dBgW+dBgW_Kc+dBgW_KcMbg+dBgW_KcMbgSclY+dCamera_c+dCapEnemy_c+dCcAcPos_c+dCcAc_c+dCcPos_c+dCc_c+dClipper+dExtCommonModel_c+dExtFrameCtrl_c+dExtShadowModel_c+dFader_c+dFdBrightness_c+dFdColor_c+dFdDummy_c+dFdWipe_c+dGraph_c+dM3dGSph+dPa_c+dScBoot_c+dScMB_c+dScStage_c+dScene_c+dView_c+dWipe_c+fBase_c+fLiNdBaPr_c+fLiNdBa_c): module has one sinit per candidate TU; this is corroboration, not proof"
           ],
           "blockers": [
             "no touched global maps to a candidate TU"
@@ -519,7 +519,7 @@
         }
       ],
       "current_factory_name": "dScBoot_c_classInit",
-      "current_factory_file": "src/d_s_boot.cpp",
+      "current_factory_file": "src/game/stages/d_s_boot.cpp",
       "proposed_factory_name": "dScBoot_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -636,7 +636,7 @@
       "tu_left_boundary_confidence": "medium",
       "tu_right_boundary_confidence": "medium",
       "tu_classes": [
-        "BlendModelAnim",
+        "dExtBlendAnmModel_c",
         "CLPS_BlockRef",
         "CP15",
         "Event",
@@ -653,14 +653,14 @@
         "Heap",
         "HeapAllocator",
         "IRQ",
-        "MaterialChanger",
+        "dExtAnmMaterial_c",
         "Memory",
         "MemoryNode",
         "Message",
-        "Model",
-        "ModelAnim",
-        "ModelAnim2",
-        "ModelBase",
+        "dExtSimpleModel_c",
+        "dExtAnmModel_c",
+        "dExtAnm2Model_c",
+        "dExtModel_c",
         "ModelComponents",
         "NestedHeapIterator",
         "OAM",
@@ -672,8 +672,8 @@
         "SolidHeapAllocator",
         "Sound",
         "SurfaceInfo",
-        "TextureSequence",
-        "TextureTransformer",
+        "dExtAnmTexPat_c",
+        "dExtAnmTexSRT_c",
         "Timer",
         "Vector3",
         "Vector3s",
@@ -735,7 +735,7 @@
           ],
           "evidence": [
             "1 ownership global(s) have no recovered source consumer",
-            "ordered hypothesis main:19 (main/BlendModelAnim+CLPS_BlockRef+CP15+Event+ExpandingHeap+ExpandingHeapAllocator+Fog+G2+G2S+G2x+G3X+G3i+GX+GXS+Heap+HeapAllocator+IRQ+MaterialChanger+Memory+MemoryNode+Message+Model+ModelAnim+ModelAnim2+ModelBase+ModelComponents+NestedHeapIterator+OAM+Particle+PathPtr+SaveData+SharedFilePtr+SolidHeap+SolidHeapAllocator+Sound+SurfaceInfo+TextureSequence+TextureTransformer+Timer+Vector3+Vector3s+cstd+dActor_c+dBase_c+dBgCh+dBgCh_Actr+dBgCh_Gnd+dBgCh_Lin+dBgCh_SphCrr+dBgPc+dBgPi+dBgW+dBgW_Kc+dBgW_KcMbg+dBgW_KcMbgSclY+dCamera_c+dCapEnemy_c+dCcAcPos_c+dCcAc_c+dCcPos_c+dCc_c+dClipper+dExtCommonModel_c+dExtFrameCtrl_c+dExtShadowModel_c+dFader_c+dFdBrightness_c+dFdColor_c+dFdDummy_c+dFdWipe_c+dGraph_c+dM3dGSph+dPa_c+dScBoot_c+dScMB_c+dScStage_c+dScene_c+dView_c+dWipe_c+fBase_c+fLiNdBaPr_c+fLiNdBa_c): module has one sinit per candidate TU; this is corroboration, not proof"
+            "ordered hypothesis main:19 (main/dExtBlendAnmModel_c+CLPS_BlockRef+CP15+Event+ExpandingHeap+ExpandingHeapAllocator+Fog+G2+G2S+G2x+G3X+G3i+GX+GXS+Heap+HeapAllocator+IRQ+dExtAnmMaterial_c+Memory+MemoryNode+Message+dExtSimpleModel_c+dExtAnmModel_c+dExtAnm2Model_c+dExtModel_c+ModelComponents+NestedHeapIterator+OAM+Particle+PathPtr+SaveData+SharedFilePtr+SolidHeap+SolidHeapAllocator+Sound+SurfaceInfo+dExtAnmTexPat_c+dExtAnmTexSRT_c+Timer+Vector3+Vector3s+cstd+dActor_c+dBase_c+dBgCh+dBgCh_Actr+dBgCh_Gnd+dBgCh_Lin+dBgCh_SphCrr+dBgPc+dBgPi+dBgW+dBgW_Kc+dBgW_KcMbg+dBgW_KcMbgSclY+dCamera_c+dCapEnemy_c+dCcAcPos_c+dCcAc_c+dCcPos_c+dCc_c+dClipper+dExtCommonModel_c+dExtFrameCtrl_c+dExtShadowModel_c+dFader_c+dFdBrightness_c+dFdColor_c+dFdDummy_c+dFdWipe_c+dGraph_c+dM3dGSph+dPa_c+dScBoot_c+dScMB_c+dScStage_c+dScene_c+dView_c+dWipe_c+fBase_c+fLiNdBaPr_c+fLiNdBa_c): module has one sinit per candidate TU; this is corroboration, not proof"
           ],
           "blockers": [
             "no touched global maps to a candidate TU"
@@ -755,7 +755,7 @@
         }
       ],
       "current_factory_name": "dScStage_c_classInit",
-      "current_factory_file": "src/d_s_stage.cpp",
+      "current_factory_file": "src/game/stages/d_s_stage.cpp",
       "proposed_factory_name": "dScStage_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -889,7 +889,7 @@
         }
       ],
       "current_factory_name": "dScMiniGm_c_classInit",
-      "current_factory_file": "src/actors/dScMiniGm_c.cpp",
+      "current_factory_file": "src/minigames/d_s_mini_gm.cpp",
       "proposed_factory_name": "dScMiniGm_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1172,7 +1172,7 @@
         }
       ],
       "current_factory_name": "StarCamera_Spawn",
-      "current_factory_file": "src/actors/StarCamera_Spawn.cpp",
+      "current_factory_file": "src/game/actors/StarCamera_Spawn.cpp",
       "proposed_factory_name": "",
       "factory_shape": "uncertain",
       "factory_shape_evidence": "allocation is exact, but the called base constructor leaves the dActor_c vtable installed; no most-derived RTTI identity survives",
@@ -1261,11 +1261,11 @@
         }
       ],
       "current_factory_name": "daPly_c_classInit",
-      "current_factory_file": "src/d_a_ply.cpp",
+      "current_factory_file": "src/game/player/d_a_ply.cpp",
       "proposed_factory_name": "daPly_c_classInit",
       "factory_shape": "new_plus_ctor_call",
-      "factory_shape_evidence": "operator new size is exact; final vptr recovered through ov002:_ZN6PlayerC1Ev",
-      "factory_via": "ov002:_ZN6PlayerC1Ev",
+      "factory_shape_evidence": "operator new size is exact; final vptr recovered through ov002:_ZN7daPly_cC1Ev",
+      "factory_via": "ov002:_ZN7daPly_cC1Ev",
       "class_factory_count": 1,
       "proposed_factory_collision": "",
       "factory_name_resolution": "unique_class_factory",
@@ -1439,7 +1439,7 @@
         }
       ],
       "current_factory_name": "daKrb_c_classInit_KURIBO",
-      "current_factory_file": "src/actors/daKrb_c.cpp",
+      "current_factory_file": "src/game/actors/d_a_krb.cpp",
       "proposed_factory_name": "daKrb_c_classInit_KURIBO",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1529,7 +1529,7 @@
         }
       ],
       "current_factory_name": "daTrs_c_classInit_TERESA",
-      "current_factory_file": "src/actors/daTrs_c.cpp",
+      "current_factory_file": "src/game/actors/d_a_trs.cpp",
       "proposed_factory_name": "daTrs_c_classInit_TERESA",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1619,7 +1619,7 @@
         }
       ],
       "current_factory_name": "daTrs_c_classInit_BOSS_TERESA",
-      "current_factory_file": "src/actors/daTrs_c.cpp",
+      "current_factory_file": "src/game/actors/d_a_trs.cpp",
       "proposed_factory_name": "daTrs_c_classInit_BOSS_TERESA",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -1797,7 +1797,7 @@
         }
       ],
       "current_factory_name": "daObj_Mip_Key_c_classInit",
-      "current_factory_file": "src/actors/daObj_Mip_Key_c.cpp",
+      "current_factory_file": "src/game/actors/d_a_obj_mip_key.cpp",
       "proposed_factory_name": "daObj_Mip_Key_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -2065,7 +2065,7 @@
         }
       ],
       "current_factory_name": "daBook_c_classInit_SHOOT_BOOK",
-      "current_factory_file": "src/actors/daBook_c.cpp",
+      "current_factory_file": "src/game/actors/d_a_book.cpp",
       "proposed_factory_name": "daBook_c_classInit_SHOOT_BOOK",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -2155,7 +2155,7 @@
         }
       ],
       "current_factory_name": "daBookGen_c_classInit",
-      "current_factory_file": "src/actors/daBook_c.cpp",
+      "current_factory_file": "src/game/actors/d_a_book.cpp",
       "proposed_factory_name": "daBookGen_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",
@@ -2244,7 +2244,7 @@
         }
       ],
       "current_factory_name": "dScMgCup_c_classInit",
-      "current_factory_file": "src/actors/dScMgCup_c.cpp",
+      "current_factory_file": "src/minigames/d_s_mg_cup.cpp",
       "proposed_factory_name": "dScMgCup_c_classInit",
       "factory_shape": "new_plus_inlined_ctor",
       "factory_shape_evidence": "operator new size is exact and the most-derived RTTI vtable is stored in the factory",

@@ -17,42 +17,45 @@
 #ifndef DAPGMTHR_C_H
 #define DAPGMTHR_C_H
 #include "types.h"
-#include "ModelAnim.h"
-#include "TextureSequence.h"
+#include "dExtAnmModel_c.h"
+#include "dExtAnmTexPat_c.h"
 #include "dExtShadowModel_c.h"
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
 
-#ifdef __cplusplus
-
 #include "dActor_c.h"
 
 struct daPgMthr_c : dActor_c {
-    u8  pad_0d0[0x4];
-    ModelAnim mModelAnim;            /* 0x0d4 */
-    TextureSequence mTextureSequence; /* 0x138 */
+    typedef int (daPgMthr_c::*StateFunc)();
+    struct State {
+        StateFunc enter;
+        StateFunc update;
+    };
+
+    dExtAnmModel_c mAnmModel;         /* 0x0d4 */
+    dExtAnmTexPat_c mTextureSequence; /* 0x138 */
     dExtShadowModel_c mShadowModel;        /* 0x14c */
     dCcAc_c mdCcAc_c;                /* 0x174 */
     dBgCh_Actr mWithMeshClsn;        /* 0x1a8 */
-    s32 mHomePosX;                   /* 0x364 */
-    s32 mHomePosY;                   /* 0x368 */
-    s32 mHomePosZ;                   /* 0x36c */
-    /* 021123d0 writes data_ov018_02113c4c + (i<<4) here; 02112398/0211235c
-       call through it as a PMF pair. */
-    void *mState;                    /* 0x370 */
+    Vector3 mHomePos;                /* 0x364 */
+    /* ChangeState writes data_ov018_02113c4c + (i<<4) here; CallStateEnter
+       and CallStateUpdate call through it as a PMF pair. */
+    State *mState; /* 0x370 */
     /* ClosestPlayer / FindWithID result. StartTalk, ShowMessage,
-       GetTalkState, DropActor take it as Player. */
-    Player *mPlayer;                 /* 0x374 */
-    /* 021118fc: last FindWithID hit, so a new PLAYER (0xbf) is noticed. */
+       GetTalkState, DropActor take it as daPly_c. */
+    daPly_c *mPlayer; /* 0x374 */
+    /* FindNewToucher: last FindWithID hit, so a new PLAYER (0xbf) is noticed. */
     dActor_c *mLastPlayer;           /* 0x378 */
-    s32 unk_37c;                     /* 0x37c -- 021122ec/021121dc/02111f1c write 0/1/2; no reader in this TU */
-    s16 mLookAngX;                   /* 0x380 -- 02111a48 approaches, 02111d28 applies */
+    /* The three state enters write their index 0/1/2; no reader in this TU. */
+    s32 unk_37c; /* 0x37c */
+    /* TurnHeadToward approaches these, UpdateModelAndShadow applies them. */
+    s16 mLookAngX;                   /* 0x380 */
     s16 mLookAngY;                   /* 0x382 */
-    s16 mMessageId;                  /* 0x384 -- 0xac / 0xad / 0xae from 02111968 */
-    u8  mGaveStar;                   /* 0x386 -- 02111fac sets when spawning POWER_STAR */
-    u8  mHoldingBaby;                /* 0x387 -- 02111968, held actorID 0x100 (BABY_PENGUIN) */
-    u8  mTalkStep;                   /* 0x388 -- 02111fac 0..3 */
-    u8  mTalkTimer;                  /* 0x389 -- 021121dc arms 0x3c; DecIfAbove0_Byte */
+    s16 mMessageId;                  /* 0x384 -- 0xac / 0xad / 0xae from BeginTalk */
+    u8 mGaveStar;                    /* 0x386 -- StateTalkUpdate sets when spawning POWER_STAR */
+    u8 mHoldingBaby;                 /* 0x387 -- BeginTalk, held actorID 0x100 (BABY_PENGUIN) */
+    u8 mTalkStep;                    /* 0x388 -- StateTalkUpdate 0..3 */
+    u8 mTalkTimer;                   /* 0x389 -- StateTalkEnter arms 0x3c; DecIfAbove0_Byte */
     u8  pad_38a[2];
 
     /* --- vtable overrides. Slots are inherited from fBase_c/dActor_c. --- */
@@ -71,83 +74,27 @@ struct daPgMthr_c : dActor_c {
     virtual int Render();                        /* slot 9 */
     virtual void OnPendingDestroy();             /* slot 12 */
 
-    void func_ov018_02111968(void *found, char *heldRaw);
-    void func_ov018_02111a48(char *b);
-    void func_ov018_02111b3c();
-    void func_ov018_02111d28();
-    int func_ov018_02111e28();
-    int func_ov018_02111f1c();
-    int func_ov018_02111fac();
-    int func_ov018_021121dc();
-    int func_ov018_02112234();
-    int func_ov018_021122ec();
-    void func_ov018_021123d0(int i);
+    /* Coined names. The state trio and the helpers it shares with the baby
+       penguin follow daPgBby_c (ChangeState, CallStateEnter/Update,
+       UpdateFloorAndWalls, UpdateModelAndShadow); the stand, talk and
+       follow states are the N64 tuxies_mother_act_0/1/2 (tuxie.inc.c). */
+    daPly_c *FindNewToucher();
+    void BeginTalk(daPly_c *who, dActor_c *held);
+    void TurnHeadToward(char *b);
+    void CheckFollow();
+    void UpdateFloorAndWalls(dBgCh_Actr *);
+    void UpdateModelAndShadow();
+    int StateFollowUpdate();
+    int StateFollowEnter();
+    int StateTalkUpdate();
+    int StateTalkEnter();
+    int StateStandUpdate();
+    int StateStandEnter();
+    void CallStateUpdate();
+    void CallStateEnter();
+    void ChangeState(int i);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char MotherPenguin_size_must_be_0x38c[sizeof(daPgMthr_c) == 0x38c ? 1 : -1];
-#endif
-
-#else
-
-struct daPgMthr_c {
-    u8  pad_000[0x5c];
-    s32 mPosX;            /* 0x05c */
-    s32 mPosY;            /* 0x060 */
-    s32 mPosZ;            /* 0x064 */
-    u8  pad_068[0x18];
-    s32 mScaleX;            /* 0x080 */
-    s32 mScaleY;            /* 0x084 */
-    s32 mScaleZ;            /* 0x088 */
-    u8  pad_08c[0x10];
-    s32 mVertAccel;            /* 0x09c */
-    s32 mTerminalVelocity;            /* 0x0a0 */
-    u8  pad_0a4[0x30];
-    /* ModelAnim member, named by _ZN9ModelAnimD1Ev at +0xd4 -- a relocation the ROM build
-       checks. D1 and not D2, so it is this type and not an inlined base. The marker's pad
-       stopped short of the object, so the member also takes over unk_0dc (+0x8 = data),
-       mAnimation (+0x50 = the dExtFrameCtrl_c base), which the header declared separately inside
-       it. */
-    ModelAnim mModelAnim;            /* 0x0d4 */
-    /* TextureSequence member, named by the class's own destructor calling
-       TextureSequence's D1 at +0x138 -- a relocation the ROM build
-       checks. Was a u8 marker. [_ZN10daPgMthr_cD0Ev, now in src/game/actors/d_a_pg_mthr.cpp] */
-    TextureSequence mTextureSequence;            /* 0x138 */
-    /* dExtShadowModel_c member, named by the class's own destructor calling
-       dExtShadowModel_c's D1 at +0x14c -- a relocation the ROM build
-       checks. Was a u8 marker. [_ZN10daPgMthr_cD0Ev, now in src/game/actors/d_a_pg_mthr.cpp] */
-    dExtShadowModel_c mShadowModel;            /* 0x14c */
-    /* dCcAc_c member, named by the class's own destructor calling
-       dCcAc_c's D1 at +0x174 -- a relocation the ROM build
-       checks. Was a u8 marker. [_ZN10daPgMthr_cD0Ev, now in src/game/actors/d_a_pg_mthr.cpp] */
-    dCcAc_c mdCcAc_c;            /* 0x174 */
-    /* dBgCh_Actr member, named by the class's own destructor calling
-       dBgCh_Actr's D1 at +0x1a8 -- a relocation the ROM build
-       checks. Was a u8 marker. [_ZN10daPgMthr_cD0Ev, now in src/game/actors/d_a_pg_mthr.cpp] */
-    dBgCh_Actr mWithMeshClsn;            /* 0x1a8 */
-    s32 mHomePosX;            /* 0x364 */
-    s32 mHomePosY;            /* 0x368 */
-    s32 mHomePosZ;            /* 0x36c */
-    void *mState;             /* 0x370 */
-    s32 mPlayer;              /* 0x374 */
-    s32 mLastPlayer;          /* 0x378 */
-    s32 unk_37c;              /* 0x37c */
-    s16 mLookAngX;            /* 0x380 */
-    s16 mLookAngY;            /* 0x382 */
-    s16 mMessageId;           /* 0x384 */
-    u8  mGaveStar;            /* 0x386 */
-    u8  mHoldingBaby;         /* 0x387 */
-    u8  mTalkStep;            /* 0x388 */
-    u8  mTalkTimer;           /* 0x389 */
-    u8  pad_38a[2];
-};
-
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
-typedef char MotherPenguin_size_must_be_0x38c[sizeof(struct daPgMthr_c) == 0x38c ? 1 : -1];
-#endif
-
-#endif /* __cplusplus */
 
 #endif

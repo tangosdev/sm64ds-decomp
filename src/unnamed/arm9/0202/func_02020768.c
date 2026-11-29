@@ -1,38 +1,38 @@
-extern int func_0202044c(char *thiz, int idx);
-extern void func_0202043c(char *thiz);
+#include "OamAnimation.h"
 
-extern int data_0208ee44;
+extern int func_0202044c(struct OamAnimation *anim, int idx);
+extern int func_0202043c(struct OamAnimation *anim);
 
-void func_02020768(char *thiz)
-{
-    int *acc;
-    unsigned char *cnt;
+extern int gFrameStep;
 
-    if (*(unsigned char *)(thiz + 0x25) == 0)
+/* Advance an enabled animation by gFrameStep ticks: once elapsed reaches
+ * frameDuration, step to the next frame (func_0202044c); past the last one,
+ * restart (func_0202043c) -- forever with loops 0, otherwise until loops
+ * counts down to 1, where it stops. */
+void func_02020768(struct OamAnimation *anim) {
+    if (anim->enabled == 0)
         return;
 
-    acc = (int *)(((int)(thiz + 0x1c)));
-    *acc += data_0208ee44;
+    anim->elapsed += gFrameStep;
 
-    if (*(int *)(thiz + 0x1c) < *(int *)(thiz + 0x18))
+    if (anim->elapsed < anim->frameDuration)
         return;
 
-    *(int *)(thiz + 0x1c) = 0;
+    anim->elapsed = 0;
 
-    if (func_0202044c(thiz, *(int *)(thiz + 0x14) + 1) != 0)
+    if (func_0202044c(anim, anim->frame + 1) != 0)
         return;
 
-    if (*(unsigned char *)(thiz + 0x24) == 0) {
-        func_0202043c(thiz);
-        return;
-    }
-
-    if (*(unsigned char *)(thiz + 0x24) <= 1) {
-        *(unsigned char *)(thiz + 0x25) = 0;
+    if (anim->loops == 0) {
+        func_0202043c(anim);
         return;
     }
 
-    cnt = (unsigned char *)(((int)(thiz + 0x24)));
-    *cnt -= 1;
-    func_0202043c(thiz);
+    if (anim->loops <= 1) {
+        anim->enabled = 0;
+        return;
+    }
+
+    anim->loops -= 1;
+    func_0202043c(anim);
 }

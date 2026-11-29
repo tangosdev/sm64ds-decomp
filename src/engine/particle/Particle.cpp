@@ -1,569 +1,387 @@
 //cpp
-// @symbol _ZN8Particle19SetSelfDestructFlagEj
-// @symbol func_020226fc
-// @symbol func_02022774
-// @symbol func_020227ec
-// @symbol func_02022864
-// @symbol func_020228dc
-// @symbol func_0202293c
-// @symbol _ZN8Particle6System9NewRippleE5Fix12IiES2_S2_
-// @symbol func_020229f0
-// @symbol func_02022a4c
-// @symbol _ZN8Particle6System12NewBigSplashE5Fix12IiES2_S2_
-// @symbol func_02022b04
-// @symbol _ZN8Particle20RunningSlidingDustAtE5Fix12IiES1_S1_
-// @symbol _ZN8Particle6System17NewUnkCallback818Ejj5Fix12IiES2_S2_PK11Vector3_16f
-// @symbol _ZN8Particle6System10NewWeatherEjj5Fix12IiES2_S2_PK11Vector3_16fj
-// @symbol func_02022c3c
-// @symbol func_02022c80
-// @symbol func_02022cbc
-// @symbol func_02022d00
-// @symbol func_02022d44
-// @symbol _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE
-// @symbol _ZN8Particle6System12FromUniqueIDEj
-// @symbol _ZN8Particle6System9NewSimpleEj5Fix12IiES2_S2_
-// @symbol _ZN8Particle9RenderAllEv
-// @symbol _ZN8Particle10SysTracker6UpdateEv
-// @symbol _ZN8Particle10SysTracker10InitialiseEv
-// @symbol _ZN8Particle7Texture12AllocPalVramEjb
-// @symbol _ZN8Particle7Texture12AllocTexVramEjb
-// @symbol func_02023178
-// @symbol _ZN8Particle10SysTrackerD1Ev
-// @symbol _ZN8Particle10SysTrackerC1Ev
 /* engine/particle/Particle.cpp -- Particle TU (arm9 0x020226d4..0x020233d4)
  *
- * The singleton particle engine's core translation unit: SysTracker lifecycle
- * (construct, Initialise, Update, destruct), the System::New front door and
+ * The singleton particle engine's core translation unit: dPa_c's lifecycle
+ * (construct, Initialise, Update, destruct; the tree called the class
+ * Particle::SysTracker until notes/particle-dpa-naming.md), the System::New front door and
  * its fixed-effect-id wrapper family, the Texture VRAM allocators, RenderAll,
- * and SetSelfDestructFlag. The SysTracker object itself is the single global
- * at data_0209ee74; every wrapper reaches it directly.
+ * and SetSelfDestructFlag. The constructor publishes the current dPa_c in the
+ * global pointer gParticleControl; every wrapper reaches it through that.
  *
  * mwccarm emits .text in reverse source order here, so the definitions below
  * run ROM-descending; the roster above reads ROM-ascending. */
 #include "types.h"
-#include "decl_Heap.h"
+#include "Heap.h"
 #include "decl_common.h"
-#include "Model.h"
-#include "Particle__SysTracker.h"
+#include "msl/string.h"
+#include "dExtSimpleModel_c.h"
+#include "dPa_c.h"
 #include "Particle__Texture.h"
 #include "Particle__Manager.h"
 #include "Particle__System.h"
+#include "ParticleIds.h"
+#include "nitro/os/cache.h"
+#include "Memory.h"
+#include "private/particle_resource_header.h"
 
+void func_02049ee8(Particle::Manager *manager, Matrix4x3 *renderState);
 extern "C" {
-void func_0203cbc0(void *p);
-void func_02049ee8(void* manager, void* renderState);
+
 void DecompressLZ16(const void* src, void* dst);
 }
 
-extern int data_0209b3ec;
-extern u32 data_0209ee84;
-extern u32 data_0209ee8c;
-extern signed char data_0209f2f8;
-extern void* data_020a0ea0;
+extern Matrix4x3 gViewMtx;
+extern u32 sParticlePalVramLowCursor;
+extern u32 sParticlePalVramHighCursor;
+extern signed char gCurrentSublevel;
 
-struct Vec3 {
-    s16 x, y, z;
-};
-
-namespace Particle {
-
-// @symbol _ZN8Particle10SysTrackerC1Ev
-SysTracker::SysTracker()
-{
-    data_0209ee74 = this;
+dPa_c::dPa_c() {
+    gParticleControl = this;
     mManager = 0;
     mRunningSlidingDustSystemID = 0;
-    mSystemID_75c = 0;
+    mMegaRunningSlidingDustSystemID = 0;
     mBigSplashSystemID = 0;
-    mSystemID_774 = 0;
-    mSystemID_780 = 0;
+    mSplashSystemID = 0;
+    mBubbleSystemID = 0;
     mRippleSystemID = 0;
-    mSystemID_798 = 0;
-    mSystemID_7a4 = 0;
-    mSystemID_7b0 = 0;
-    mSystemID_7c0 = 0;
-    mCallback_800.waterOffset = 0x4b000;
+    mRedFlameSystemID = 0;
+    mBlueFlameSystemID = 0;
+    mFlamethrowerRedASystemID = 0;
+    mFlamethrowerRedBSystemID = 0;
+    mFitWaterRaisedCallback.waterOffset = 0x4b000;
 }
 
-// @symbol _ZN8Particle10SysTrackerD1Ev
-SysTracker::~SysTracker()
-{
-    if (data_0209ee80 != 0) {
-        mContents.Clear();
-        func_0203cbc0(data_0209ee80);
-        data_0209ee80 = 0;
+dPa_c::~dPa_c() {
+    if (sParticleHeapBase != 0) {
+        mLevel.cleanup();
+        ::operator delete[](sParticleHeapBase);
+        sParticleHeapBase = 0;
     }
     if (mResourceFile != (void *)data_02075f14) {
-        _ZN6Memory10DeallocateEPv(mResourceFile);
+        Memory::Deallocate(mResourceFile);
     }
-    data_0209ee74 = 0;
+    gParticleControl = 0;
 }
 
-}
-
-extern "C" {
-
-// @symbol func_02023178
-char* func_02023178(int n) {
-    char* old = (char*)data_0209ee78;
-    data_0209ee78 = old + n;
-    return old;
-}
-
+extern "C" char *func_02023178(int size) {
+    char *block = (char *)sParticleHeapCursor;
+    sParticleHeapCursor = block + size;
+    return block;
 }
 
 namespace Particle {
 
-// @symbol _ZN8Particle7Texture12AllocTexVramEjb
 u32 Texture::AllocTexVram(u32 size, bool isTexel4x4)
 {
     if (isTexel4x4) {
-        u32 address = data_0209ee88;
-        data_0209ee88 = address + size;
+        u32 address = sParticleTex4x4VramCursor;
+        sParticleTex4x4VramCursor = address + size;
         return address;
     }
 
-    return Model::GetVramOffset(size);
+    return dExtSimpleModel_c::GetVramOffset(size);
 }
 
-// @symbol _ZN8Particle7Texture12AllocPalVramEjb
 u32 Texture::AllocPalVram(u32 size, bool fromLowAddress)
 {
     if (fromLowAddress) {
         u32 alignedSize = (size + 7) & ~7;
-        u32 address = data_0209ee84;
-        data_0209ee84 = address + alignedSize;
+        u32 address = sParticlePalVramLowCursor;
+        sParticlePalVramLowCursor = address + alignedSize;
         return address;
     }
 
     u32 alignedSize = (size + 15) & ~15;
-    u32 address = data_0209ee8c - alignedSize;
-    data_0209ee8c = address;
+    u32 address = sParticlePalVramHighCursor - alignedSize;
+    sParticlePalVramHighCursor = address;
     return address;
 }
 
-#define M(p) ((long long)(int)(p))
+}
 
-// @symbol _ZN8Particle10SysTracker10InitialiseEv
-void SysTracker::Initialise()
-{
-    signed char v = data_0209f2f8;
+void dPa_c::Initialise() {
+    signed char v = gCurrentSublevel;
     unsigned int allocSize = 0x8c00;
-    int countA = 0x28;
-    int countB = 0x100;
+    int countA = 40;
+    int countB = 256;
 
     if (v == 0x24 || v == 0x26 || v == 0x28) {
-        countA = 0x40;
-        countB = 0x140;
+        countA = 64;
+        countB = 320;
         allocSize = 0xa800;
     }
 
     {
-        char* base = (char*)_ZN6Memory13operator_new2Ej(allocSize);
+        char *base = (char *)::operator new[](allocSize);
         char* end = base + allocSize;
-        data_0209ee80 = base;
-        data_0209ee78 = base;
-        data_0209ee7c = end;
+        sParticleHeapBase = base;
+        sParticleHeapCursor = base;
+        sParticleHeapEnd = end;
     }
 
-    data_0209ee88 = func_02045d10();
-    data_0209ee84 = func_02045cf0();
-    data_0209ee8c = func_02045ce0();
+    sParticleTex4x4VramCursor = func_02045d10();
+    sParticlePalVramLowCursor = func_02045cf0();
+    sParticlePalVramHighCursor = func_02045ce0();
 
-    mManager = (Manager*)func_0204a4c8(
-        func_02023178, countA, countB, 0x1a, 0x3e);
-    *(int*)((char*)mManager + 0x30) = 0x8000;
+    mManager = (Particle::Manager *)SPLManager_New(func_02023178, countA, countB, 0x1a, 0x3e);
+    mManager->mPolygonAttr = 0x8000;
 
-    if (func_0206e28c((u8*)data_02075f14, data_0208f668, 4) != 0) {
-        mResourceFile = data_02075f14;
+    if (memcmp((u8 *)data_02075f14, data_0208f668, 4) != 0) {
+        mResourceFile = (void *)data_02075f14;
     } else {
-        char* hdr = (char*)(int)M(data_02075f14);
-        unsigned int size = (unsigned int)M(*(unsigned int*)(hdr + 4) >> 8);
-        void* dst = _ZN6Memory8AllocateEj(size);
-        DecompressLZ16(hdr + 4, dst);
-        _ZN4CP1514FlushDataCacheEjj((unsigned int)dst, size);
+        /* The compressed stream starts at +4; its header word carries the
+           decompressed size in the upper 24 bits. */
+        char *file = (char *)data_02075f14;
+        u32 size = *(u32 *)(file + 4) >> 8;
+        void *dst = Memory::Allocate(size);
+        DecompressLZ16(file + 4, dst);
+        DC_StoreRange(dst, size);
         mResourceFile = dst;
     }
 
-    func_0204a17c(mManager, mResourceFile);
-    func_0204a0dc(mManager,
-        (u32 (*)(const void *, u32))Texture::AllocTexVram);
-    func_0204a028(mManager,
-        (u32 (*)(u32, u32))Texture::AllocPalVram);
+    SPLManager_LoadResources(mManager, (char *)mResourceFile);
+    SPLManager_UploadTexturesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocTexVram);
+    SPLManager_UploadPalettesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocPalVram);
 
-    if (mResourceFile != data_02075f14) {
-        void* heap = (void*)(int)M(data_020a0ea0);
-        unsigned int oldSize = (unsigned int)M(*(unsigned int*)((char*)mResourceFile + 0x18));
-        _ZN4Heap7_SizeofEPv(heap, mResourceFile);
-        _ZN4Heap10ReallocateEPvj(heap, mResourceFile, oldSize);
+    if (mResourceFile != (void *)data_02075f14) {
+        /* The textures are in VRAM now; keep only the resource's resident
+           part. allocSize is reused for it: a fresh local takes r4 where the
+           ROM has r5. */
+        Heap *heap = Memory::defaultHeapPtr;
+        allocSize = ((ParticleResourceHeader *)mResourceFile)->residentSize;
+        heap->_Sizeof(mResourceFile);
+        heap->Reallocate(mResourceFile, allocSize);
     }
 }
 
-// @symbol _ZN8Particle10SysTracker6UpdateEv
-void SysTracker::Update()
-{
-    mContents.Update();
-    func_02049f58(mManager);
+void dPa_c::Update() {
+    mLevel.execute();
+    SPLManager_Update(mManager);
 }
 
-// @symbol _ZN8Particle9RenderAllEv
+namespace Particle {
+
 void RenderAll()
 {
-    Particle__SysTracker* tracker = data_0209ee74;
-    if (!tracker)
+    dPa_c *particle = gParticleControl;
+    if (!particle)
         return;
 
-    func_02049ee8(tracker->mManager, &data_0209b3ec);
+    func_02049ee8(particle->mManager, &gViewMtx);
 }
 
-}
-
-extern "C" {
-
-// @symbol _ZN8Particle6System9NewSimpleEj5Fix12IiES2_S2_
-void* _ZN8Particle6System9NewSimpleEj5Fix12IiES2_S2_(u32 uniqueID, s32 x, s32 y, s32 z) {
+void *System::NewSimple(u32 uniqueID, fx32 x, fx32 y, fx32 z) {
     Vector3 pos;
-    s32 xv = x >> 3;
-    s32 yv = y >> 3;
-    s32 zv = z >> 3;
-    pos.x = xv;
-    pos.y = yv;
-    pos.z = zv;
-    Particle::Manager *mgr = data_0209ee74->mManager;
-    return mgr->AddSystem(uniqueID, pos);
+    pos.x = x >> 3;
+    pos.y = y >> 3;
+    pos.z = z >> 3;
+    return gParticleControl->mManager->AddSystem(uniqueID, pos);
 }
 
+System *System::FromUniqueID(u32 uniqueID) {
+    dPa_c::level_c::emitter_c *emitter = gParticleControl->mLevel.get(uniqueID);
+    return emitter->mEmitter;
+}
+
+/* A live uniqueID moves its system to the new position (and direction, when
+ * one is given) and re-runs the callback's SpawnParticles; anything else
+ * starts a fresh system of definitionID. */
+int System::New(u32 uniqueID, u32 definitionID, fx32 x, fx32 y, fx32 z, const Vector3_16f *dir,
+                dPa_c::level_c::callback_c *callback) {
+    dPa_c::level_c::emitter_c *found;
+    dPa_c::level_c *level;
+    dPa_c::level_c::emitter_c *emitter;
+    Vector3 pos;
+    pos.x = x >> 3;
+    level = &gParticleControl->mLevel;
+    pos.y = y >> 3;
+    pos.z = (z >> 1) >> 2;
+    found = level->get(uniqueID);
+    emitter = found;
+    if (emitter) {
+        System *system;
+        dPa_c::level_c::callback_c *entryCallback;
+        emitter->mStatus = 1;
+        system = emitter->mEmitter;
+        system->position.x = pos.x;
+        system->position.y = pos.y;
+        system->position.z = pos.z;
+        if (dir != 0) {
+            system->direction.x = dir->x;
+            system->direction.y = dir->y;
+            system->direction.z = dir->z;
+        }
+        entryCallback = emitter->mCallback;
+        if (entryCallback != 0) {
+            entryCallback->SpawnParticles(*system);
+        }
+        return emitter->mId;
+    }
+    return level->entry(definitionID, pos, dir, callback);
+}
 }
 
 namespace Particle {
 
-// @symbol _ZN8Particle6System12FromUniqueIDEj
-System *System::FromUniqueID(u32 uniqueID)
-{
-    SysTracker::Contents::Entry *entry =
-        data_0209ee74->mContents.FindData(uniqueID);
-    return entry->system;
+u32 System::NewCheckWater(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
+                          const Vector3_16f *dir) {
+    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckWaterCallback);
 }
 
+u32 System::NewCheckWaterRipple(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
+                                const Vector3_16f *dir) {
+    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckWaterRippleCallback);
 }
 
-extern "C" {
-
-struct ParamBlk
-{
-  char pad20[0x20];
-  int f20;
-  int f24;
-  int f28;
-  char pad2c[0x3c - 0x2c];
-  short f3c;
-  short f3e;
-  short f40;
-};
-typedef void (*VFn)(void *, void *);
-struct VObj
-{
-  VFn *vtable;
-};
-struct System
-{
-  int f0;
-  char pad4[6];
-  unsigned char fa;
-  char padb[1];
-  struct ParamBlk *fc;
-  struct VObj *f10;
-};
-struct Args3
-{
-  int a;
-  int b;
-  int c;
-};
-
-struct System *_ZNK8Particle10SysTracker8Contents8FindDataEj(void *contents, unsigned int type);
-void *_ZN8Particle10SysTracker8Contents6CreateEjR7Vector3PK11Vector3_16fPN5dPa_c7level_c10callback_cE(
-    void *contents, unsigned int definitionID, void *position,
-    const void *direction, void *callback);
-
-// @symbol _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE
-int _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-    u32 type, u32 u, int a, int b, int c, const struct Vec3 *pos, void *cb)
-{
-  struct System *new_var;
-  void *contents;
-  struct System *sys;
-  struct Args3 args;
-  args.a = a >> 3;
-  contents = ((char *) data_0209ee74) + 8;
-  args.b = b >> 3;
-  args.c = (c >> 1) >> 2;
-  new_var = _ZNK8Particle10SysTracker8Contents8FindDataEj(contents, type);
-  sys = new_var;
-  if (sys)
-  {
-    struct VObj *o;
-    struct ParamBlk *p;
-    sys->fa = 1;
-    p = sys->fc;
-    p->f20 = args.a;
-    p->f24 = args.b;
-    p->f28 = args.c;
-    if (pos != 0)
-    {
-      p->f3c = pos->x;
-      p->f3e = pos->y;
-      p->f40 = pos->z;
-    }
-    o = sys->f10;
-    if (o != 0)
-    {
-      o->vtable[0](o, p);
-    }
-    return sys->f0;
-  }
-  return (int) _ZN8Particle10SysTracker8Contents6CreateEjR7Vector3PK11Vector3_16fPN5dPa_c7level_c10callback_cE(
-      contents, u, &args, pos, cb);
+u32 System::NewFitWater(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
+                        const Vector3_16f *dir) {
+    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mFitWaterCallback);
 }
 
-// @symbol func_02022d44
-u32 func_02022d44(u32 uniqueID, u32 effectID, Fix12i x, Fix12i y, Fix12i z, void *dir)
-{
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir,
-        (char*)data_0209ee74 + 0x7f0);
+u32 System::NewFitWaterRaised(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
+                              const Vector3_16f *dir) {
+    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mFitWaterRaisedCallback);
 }
 
-// @symbol func_02022d00
-u32 func_02022d00(u32 uniqueID, u32 effectID, Fix12i x, Fix12i y, Fix12i z, void *dir)
-{
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir,
-        (char*)data_0209ee74 + 0x7f4);
+/* System::New with dPa_c's checkYoganCallback_c ("yogan" is lava);
+   daObjLava_c's popping lava bubbles are its one caller. */
+u32 System::NewCheckYogan(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
+                          const Vector3_16f *dir) {
+    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckYoganCallback);
 }
-
-// @symbol func_02022cbc
-u32 func_02022cbc(int uniqueID, int effectID, s32 x, s32 y, s32 z, int dir)
-{
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir,
-        (char*)data_0209ee74 + 0x7f8);
-}
-
-// @symbol func_02022c80
-u32 func_02022c80(
-    u32 uniqueID, u32 effectID, Fix12i x, Fix12i y, Fix12i z, const void* dir)
-{
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir,
-        (char*)data_0209ee74 + 0x800);
-}
-
-// @symbol func_02022c3c
-u32 func_02022c3c(
-    u32 uniqueID, u32 effectID, Fix12i x, Fix12i y, Fix12i z, const void* dir)
-{
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir,
-        (char*)data_0209ee74 + 0x808);
-}
-
-// @symbol _ZN8Particle6System10NewWeatherEjj5Fix12IiES2_S2_PK11Vector3_16fj
-u32 _ZN8Particle6System10NewWeatherEjj5Fix12IiES2_S2_PK11Vector3_16fj(
-    u32 uniqueID, u32 effectID, Fix12i x, Fix12i y, Fix12i z, const void* dir, u8 numWeatherEffectsNow)
-{
-    char* callback = (char*)&data_0209ee74->mWeatherCallback;
-    *(u8*)(callback + 4) = numWeatherEffectsNow;
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir, callback);
-}
-
-// @symbol _ZN8Particle6System17NewUnkCallback818Ejj5Fix12IiES2_S2_PK11Vector3_16f
-u32 _ZN8Particle6System17NewUnkCallback818Ejj5Fix12IiES2_S2_PK11Vector3_16f(
-    u32 uniqueID, u32 effectID, Fix12i x, Fix12i y, Fix12i z, const struct Vector3_16f* dir)
-{
-    return _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        uniqueID, effectID, x, y, z, (const Vec3*)dir,
-        (void*)&data_0209ee74->mCallback_818);
-}
-
-// @symbol _ZN8Particle20RunningSlidingDustAtE5Fix12IiES1_S1_
-void _ZN8Particle20RunningSlidingDustAtE5Fix12IiES1_S1_(Fix12i x, Fix12i y, Fix12i z)
-{
-    data_0209ee74->mRunningSlidingDustSystemID =
-        _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-            data_0209ee74->mRunningSlidingDustSystemID,
-            0xda,
-            x, y, z,
-            (const Vec3*)0,
-            (void*)&data_0209ee74->mRunningSlidingDustCallback);
-}
-
-// @symbol func_02022b04
-void func_02022b04(Fix12i x, Fix12i y, Fix12i z)
-{
-    *(u32*)((char*)data_0209ee74 + 0x75c) =
-        _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-            *(u32*)((char*)data_0209ee74 + 0x75c),
-            0x61,
-            x, y, z,
-            (const Vec3*)0,
-            (char*)data_0209ee74 + 0x760);
-}
-
-// @symbol _ZN8Particle6System12NewBigSplashE5Fix12IiES2_S2_
-void _ZN8Particle6System12NewBigSplashE5Fix12IiES2_S2_(Fix12i x, Fix12i y, Fix12i z)
-{
-    data_0209ee74->mBigSplashSystemID =
-        _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-            data_0209ee74->mBigSplashSystemID,
-            0xdd,
-            x, y, z,
-            (const Vec3*)0,
-            (void*)&data_0209ee74->mBigSplashCallback);
-}
-
-// @symbol func_02022a4c
-u32 func_02022a4c(Fix12i x, Fix12i y, Fix12i z)
-{
-    char* base = (char*)data_0209ee74;
-    u32 result = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)(base + 0x774),
-        0xdf,
-        x, y, z,
-        (const Vec3*)0,
-        base + 0x76c);
-    *(u32*)((char*)data_0209ee74 + 0x774) = result;
-    return result;
-}
-
-// @symbol func_020229f0
-u32 func_020229f0(Fix12i x, Fix12i y, Fix12i z)
-{
-    char* base = (char*)data_0209ee74;
-    u32 result = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)(base + 0x780),
-        0xc4,
-        x, y, z,
-        (const Vec3*)0,
-        base + 0x784);
-    *(u32*)((char*)data_0209ee74 + 0x780) = result;
-    return result;
-}
-
-// @symbol _ZN8Particle6System9NewRippleE5Fix12IiES2_S2_
-u32 _ZN8Particle6System9NewRippleE5Fix12IiES2_S2_(Fix12i x, Fix12i y, Fix12i z)
-{
-    Particle::SysTracker *tracker = data_0209ee74;
-    u32 result = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        tracker->mRippleSystemID,
-        0x109,
-        x, y, z,
-        (const Vec3*)0,
-        (void*)&tracker->mRippleCallback);
-    data_0209ee74->mRippleSystemID = result;
-    return result;
-}
-
-// @symbol func_0202293c
-u32 func_0202293c(Fix12i x, Fix12i y, Fix12i z)
-{
-    char* base = (char*)data_0209ee74;
-    u32 result = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)(base + 0x798),
-        0x118,
-        x, y, z,
-        (const Vec3*)0,
-        base + 0x79c);
-    *(u32*)((char*)data_0209ee74 + 0x798) = result;
-    return result;
-}
-
-// @symbol func_020228dc
-u32 func_020228dc(Fix12i x, Fix12i y, Fix12i z)
-{
-    char* base = (char*)data_0209ee74;
-    u32 result = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)(base + 0x7a4),
-        0x117,
-        x, y, z,
-        (const Vec3*)0,
-        base + 0x7a8);
-    *(u32*)((char*)data_0209ee74 + 0x7a4) = result;
-    return result;
-}
-
-// @symbol func_02022864
-void func_02022864(Fix12i x, Fix12i y, Fix12i z, s16 ang1, s16 ang2)
-{
-    *(s16*)((char*)data_0209ee74 + 0x7ba) = ang1;
-    *(s16*)((char*)data_0209ee74 + 0x7bc) = ang2;
-    *(u32*)((char*)data_0209ee74 + 0x7b0) = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)((char*)data_0209ee74 + 0x7b0),
-        0x51,
-        x, y, z,
-        (const Vec3*)0,
-        (char*)data_0209ee74 + 0x7b4);
-}
-
-// @symbol func_020227ec
-void func_020227ec(Fix12i x, Fix12i y, Fix12i z, s16 ang1, s16 ang2)
-{
-    *(s16*)((char*)data_0209ee74 + 0x7ca) = ang1;
-    *(s16*)((char*)data_0209ee74 + 0x7cc) = ang2;
-    *(u32*)((char*)data_0209ee74 + 0x7c0) = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)((char*)data_0209ee74 + 0x7c0),
-        0x52,
-        x, y, z,
-        (const Vec3*)0,
-        (char*)data_0209ee74 + 0x7c4);
-}
-
-// @symbol func_02022774
-void func_02022774(Fix12i x, Fix12i y, Fix12i z, s16 ang1, s16 ang2)
-{
-    *(s16*)((char*)data_0209ee74 + 0x7da) = ang1;
-    *(s16*)((char*)data_0209ee74 + 0x7dc) = ang2;
-    *(u32*)((char*)data_0209ee74 + 0x7d0) = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)((char*)data_0209ee74 + 0x7d0),
-        0x4f,
-        x, y, z,
-        (const Vec3*)0,
-        (char*)data_0209ee74 + 0x7d4);
-}
-
-// @symbol func_020226fc
-void func_020226fc(Fix12i x, Fix12i y, Fix12i z, s16 arg3, s16 arg4)
-{
-    Particle::SysTracker *sys1;
-    Particle::SysTracker *sys2;
-    Particle::SysTracker *sys3;
-    Particle::SysTracker *sys4;
-    u32 result;
-
-    sys1 = data_0209ee74;
-    *(s16*)((u8*)sys1 + 0x7ea) = arg3;
-    sys2 = data_0209ee74;
-    *(s16*)((u8*)sys2 + 0x7ec) = arg4;
-    sys3 = data_0209ee74;
-    result = _ZN8Particle6System3NewEjj5Fix12IiES2_S2_PK11Vector3_16fPNS_8CallbackE(
-        *(u32*)((u8*)sys3 + 0x7e0),
-        0x50,
-        x, y, z,
-        (const Vec3*)0,
-        (u8*)sys3 + 0x7e4);
-    sys4 = data_0209ee74;
-    *(u32*)((u8*)sys4 + 0x7e0) = result;
-}
-
 }
 
 namespace Particle {
 
-// @symbol _ZN8Particle19SetSelfDestructFlagEj
+u32 System::NewWeather(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z, const Vector3_16f *dir,
+                       u8 numWeatherEffectsNow) {
+    dPa_c::level_c::clipCallback_c *callback = &gParticleControl->mWeatherCallback;
+    callback->enabled = numWeatherEffectsNow;
+    return New(uniqueID, effectID, x, y, z, dir, callback);
+}
+
+u32 System::NewCleanParticle(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
+                             const Vector3_16f *dir) {
+    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCleanParticleCallback);
+}
+
+void RunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
+    gParticleControl->mRunningSlidingDustSystemID =
+        System::New(gParticleControl->mRunningSlidingDustSystemID, kPtclRunningDust, x, y, z, 0,
+                    &gParticleControl->mRunningSlidingDustCallback);
+}
+}
+
+namespace Particle {
+
+/* RunningSlidingDustAt for Mega Mario: daPly_c calls this instead whenever
+   mIsMega is set. Effect 0x61 is effect 0xda's dust (same texture, shape,
+   lifetime and animation) at twice the emitter radius. */
+void MegaRunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
+    gParticleControl->mMegaRunningSlidingDustSystemID =
+        System::New(gParticleControl->mMegaRunningSlidingDustSystemID, kPtclMegaRunningDust, x, y,
+                    z, 0, &gParticleControl->mMegaRunningSlidingDustCallback);
+}
+}
+
+namespace Particle {
+
+void System::NewBigSplash(fx32 x, fx32 y, fx32 z) {
+    gParticleControl->mBigSplashSystemID = New(gParticleControl->mBigSplashSystemID, kPtclBigSplash,
+                                               x, y, z, 0, &gParticleControl->mBigSplashCallback);
+}
+}
+
+namespace Particle {
+
+u32 System::NewSplash(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = gParticleControl;
+    u32 result =
+        New(particle->mSplashSystemID, kPtclSplash, x, y, z, 0, &particle->mBigSplashCallback);
+    gParticleControl->mSplashSystemID = result;
+    return result;
+}
+
+u32 System::NewBubble(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = gParticleControl;
+    u32 result =
+        New(particle->mBubbleSystemID, kPtclBubble, x, y, z, 0, &particle->mBubbleCallback);
+    gParticleControl->mBubbleSystemID = result;
+    return result;
+}
+}
+
+namespace Particle {
+
+u32 System::NewRipple(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = gParticleControl;
+    u32 result =
+        New(particle->mRippleSystemID, kPtclRipple, x, y, z, 0, &particle->mRippleCallback);
+    gParticleControl->mRippleSystemID = result;
+    return result;
+}
+}
+
+namespace Particle {
+
+/* daObjFire_c's RED_FLAME. Effect 0x118 is kPtclFlame's red-orange
+   flipbook (textures 14..21) as a continuous emitter. */
+u32 System::NewRedFlame(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = gParticleControl;
+    u32 result =
+        New(particle->mRedFlameSystemID, kPtclObjRedFire, x, y, z, 0, &particle->mRedFlameCallback);
+    gParticleControl->mRedFlameSystemID = result;
+    return result;
+}
+
+/* daObjFire_c's BLUE_FLAME (actor 0x13d): effect 0x117, NewRedFlame's
+   emitter on the other flame flipbook (textures 6..13). */
+u32 System::NewBlueFlame(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = gParticleControl;
+    u32 result = New(particle->mBlueFlameSystemID, kPtclObjBlueFire, x, y, z, 0,
+                     &particle->mBlueFlameCallback);
+    gParticleControl->mBlueFlameSystemID = result;
+    return result;
+}
+
+void System::NewFlamethrowerRedA(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    gParticleControl->mFlamethrowerRedACallback.scale = scale;
+    gParticleControl->mFlamethrowerRedACallback.velocity = velocity;
+    gParticleControl->mFlamethrowerRedASystemID =
+        New(gParticleControl->mFlamethrowerRedASystemID, kPtclFlamethrowerRedA, x, y, z, 0,
+            &gParticleControl->mFlamethrowerRedACallback);
+}
+
+void System::NewFlamethrowerRedB(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    gParticleControl->mFlamethrowerRedBCallback.scale = scale;
+    gParticleControl->mFlamethrowerRedBCallback.velocity = velocity;
+    gParticleControl->mFlamethrowerRedBSystemID =
+        New(gParticleControl->mFlamethrowerRedBSystemID, kPtclFlamethrowerRedB, x, y, z, 0,
+            &gParticleControl->mFlamethrowerRedBCallback);
+}
+
+void System::NewFlamethrowerBlueA(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    gParticleControl->mFlamethrowerBlueACallback.scale = scale;
+    gParticleControl->mFlamethrowerBlueACallback.velocity = velocity;
+    gParticleControl->mFlamethrowerBlueASystemID =
+        New(gParticleControl->mFlamethrowerBlueASystemID, kPtclFlamethrowerBlueA, x, y, z, 0,
+            &gParticleControl->mFlamethrowerBlueACallback);
+}
+
+void System::NewFlamethrowerBlueB(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    gParticleControl->mFlamethrowerBlueBCallback.scale = scale;
+    gParticleControl->mFlamethrowerBlueBCallback.velocity = velocity;
+    gParticleControl->mFlamethrowerBlueBSystemID =
+        New(gParticleControl->mFlamethrowerBlueBSystemID, kPtclFlamethrowerBlueB, x, y, z, 0,
+            &gParticleControl->mFlamethrowerBlueBCallback);
+}
+}
+
+namespace Particle {
+
 void SetSelfDestructFlag(u32 definitionID)
 {
-    data_0209ee74->mManager->mDefinitions[definitionID].data->flags |= 0x4000;
+    gParticleControl->mManager->mDefinitions[definitionID].data->flags |= 0x4000;
 }
 
 }

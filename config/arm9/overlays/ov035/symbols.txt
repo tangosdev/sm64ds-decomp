@@ -4,9 +4,9 @@ _ZN16daObjCtMecha10_c16CleanupResourcesEv kind:function(arm,size=0x88) addr:0x02
 _ZN16daObjCtMecha10_c6RenderEv kind:function(arm,size=0x28) addr:0x021112c4
 _ZN16daObjCtMecha10_c8BehaviorEv kind:function(arm,size=0x1f4) addr:0x021112ec
 _ZN16daObjCtMecha10_c13InitResourcesEv kind:function(arm,size=0x17c) addr:0x021114e0
-daObjCtMecha10_c_classInit_CT_MECHA12S kind:function(arm,size=0x30) addr:0x0211165c
-daObjCtMecha10_c_classInit_CT_MECHA12L kind:function(arm,size=0x30) addr:0x0211168c
-daObjCtMecha10_c_classInit_CT_MECHA10 kind:function(arm,size=0x30) addr:0x021116bc
+_Z38daObjCtMecha10_c_classInit_CT_MECHA12Sv kind:function(arm,size=0x30) addr:0x0211165c
+_Z38daObjCtMecha10_c_classInit_CT_MECHA12Lv kind:function(arm,size=0x30) addr:0x0211168c
+_Z37daObjCtMecha10_c_classInit_CT_MECHA10v kind:function(arm,size=0x30) addr:0x021116bc
 _ZN16daObjCtMecha11_cD1Ev kind:function(arm,size=0x4c) addr:0x021116ec
 _ZN16daObjCtMecha11_cD0Ev kind:function(arm,size=0x60) addr:0x02111738
 _ZN16daObjCtMecha11_c12UpdateShadowEv kind:function(arm,size=0x110) addr:0x02111798
@@ -15,7 +15,7 @@ _ZN16daObjCtMecha11_c16CleanupResourcesEv kind:function(arm,size=0x44) addr:0x02
 _ZN16daObjCtMecha11_c6RenderEv kind:function(arm,size=0x28) addr:0x02111934
 _ZN16daObjCtMecha11_c8BehaviorEv kind:function(arm,size=0x13c) addr:0x0211195c
 _ZN16daObjCtMecha11_c13InitResourcesEv kind:function(arm,size=0x100) addr:0x02111a98
-daObjCtMecha11_c_classInit kind:function(arm,size=0x38) addr:0x02111b98
+_Z26daObjCtMecha11_c_classInitv kind:function(arm,size=0x38) addr:0x02111b98
 data_ov035_02111bd0 kind:data(any) addr:0x02111bd0
 data_ov035_02111bd4 kind:data(any) addr:0x02111bd4
 data_ov035_02111bd8 kind:data(any) addr:0x02111bd8
@@ -27,12 +27,12 @@ data_ov035_02111c20 kind:data(any) addr:0x02111c20 ambiguous
 data_ov035_02111c54 kind:data(any) addr:0x02111c54 ambiguous
 data_ov035_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
 data_ov035_02111d84 kind:data(any) addr:0x02111d84
-data_ov035_02111ef0 kind:data(any) addr:0x02111ef0
+sTTC2DRotatorSpeeds kind:data(any) addr:0x02111ef0
 data_ov035_02111ef4 kind:data(any) addr:0x02111ef4
-__sinit_daObjCtMecha10_c.cpp kind:function(arm,size=0xbc) addr:0x02111f04
-__sinit_daObjCtMecha11_c.cpp kind:function(arm,size=0x68) addr:0x02111fc0
-.p__sinit_daObjCtMecha10_c.cpp kind:data(word) addr:0x02112028
-.p__sinit_daObjCtMecha11_c.cpp kind:data(word) addr:0x0211202c
+__sinit_d_a_obj_ct_mecha10.cpp kind:function(arm,size=0xbc) addr:0x02111f04
+__sinit_d_a_obj_ct_mecha11.cpp kind:function(arm,size=0x68) addr:0x02111fc0
+.p__sinit_d_a_obj_ct_mecha10.cpp kind:data(word) addr:0x02112028
+.p__sinit_d_a_obj_ct_mecha11.cpp kind:data(word) addr:0x0211202c
 data_ov035_02112040 kind:data(any) addr:0x02112040
 data_ov035_02112044 kind:data(any) addr:0x02112044
 data_ov035_02112048 kind:data(any) addr:0x02112048
@@ -106,8 +106,7 @@ g_profile_CT_MECHA12L kind:data(any) addr:0x02112ac0 ambiguous
 g_profile_CT_MECHA12S kind:data(any) addr:0x02112adc ambiguous
 _ZTV16daObjCtMecha10_c kind:data(any) addr:0x02112b00
 data_ov035_02112b08 kind:data(any) addr:0x02112b08 ambiguous
-data_ov035_02112b80 kind:data(any) addr:0x02112b80
-data_ov035_02112b84 kind:data(any) addr:0x02112b84 ambiguous
+sTTCSpinnerSpeeds kind:data(any) addr:0x02112b80
 _ZTI16daObjCtMecha11_c kind:data(any) addr:0x02112b88
 _ZTS16daObjCtMecha11_c kind:data(any) addr:0x02112b94
 g_profile_CT_MECHA11 kind:data(any) addr:0x02112ba8 ambiguous
@@ -119,10 +118,10 @@ data_ov035_02112c18 kind:data(any) addr:0x02112c18 ambiguous
 data_ov035_02112c44 kind:data(any) addr:0x02112c44 ambiguous
 data_ov035_02112c4c kind:data(any) addr:0x02112c4c ambiguous
 data_ov035_02112c58 kind:data(any) addr:0x02112c58 ambiguous
-data_ov035_02112c60 kind:bss addr:0x02112c60
-data_ov035_02112c68 kind:bss addr:0x02112c68
-data_ov035_02112c70 kind:bss addr:0x02112c70
-data_ov035_02112c78 kind:bss addr:0x02112c78
+gCtMechaObj12sModelFile kind:bss addr:0x02112c60
+gCtMechaObj10CollisionFile kind:bss addr:0x02112c68
+gCtMechaObj12lModelFile kind:bss addr:0x02112c70
+gCtMechaObj10ModelFile kind:bss addr:0x02112c78
 @419 kind:bss addr:0x02112c80
 @422 kind:bss addr:0x02112c8c
 @421 kind:bss addr:0x02112c98

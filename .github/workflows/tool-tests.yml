@@ -1,7 +1,7 @@
 # Who tests the tools that nobody runs?
 #
-# `tools/` holds 63 `test_*.py` modules. Before this workflow, SIX of them ran in CI:
-# test_tiers (converted-ratchet.yml), test_check_dead_references (dead-references.yml),
+# `tools/` holds 63 `test_*.py` modules. Before this workflow, FIVE of them ran in CI:
+# test_check_dead_references (dead-references.yml),
 # test_check_header_offsets (header-offsets.yml), test_check_python_names
 # (python-names.yml), test_source_coverage (source-coverage.yml) and test_check_src_tu
 # (src-tu-refs.yml). The other 53 ran only when a human remembered to run them.
@@ -100,8 +100,7 @@
 # nothing compiles). They are mock- and tempdir-based and touch neither the network nor
 # the tree.
 # The whole-suite timings are dominated by Windows filesystem overhead and do not
-# apply here -- test_tiers alone takes 71s on a Windows checkout and 1.3s on Linux.
-# test_symrecords needs none of the three inputs either: it reads only tracked text
+# apply here. test_symrecords needs none of the three inputs either: it reads only tracked text
 # (config/**/symbols.txt, symbols/verified.tsv) and imports nothing outside the stdlib.
 #
 # NINE SKIPS ARE EXPECTED and are honest ones that name their own reason: four in
@@ -114,7 +113,6 @@
 # test_tubuild_owned_relocs add none anywhere.
 # The counting-rule work of 2026-09-09 adds 32 assertions to that historical total:
 # +10 test_asm_policy, +16 test_bytegate, +3 test_progress, +3 test_validate_merge.
-# None of them skips. test_tiers gains 6 more and runs in converted-ratchet.yml.
 # 505 of the 514 assert something. test_tubuild_vtable_partitions adds four to both
 # halves of that -- all four assert and none skips -- but the 514 was measured in the
 # container and the +4 is arithmetic on it, not a re-measurement. On a Windows tree
@@ -134,20 +132,30 @@ on:
       # it. update-chaos-data.yml rewrites db.jsonl on main, so that is a live path, not a
       # hypothetical one. A missing check reads exactly like a passing one.
       - "nearmiss/**"
+      # config/tu_manifest.d/** because the tests read it, not just the tools that do:
+      # test_reloc_audit_flags.ManifestAgreement reads every entry's verification.flags,
+      # so a manifest-only PR is exactly the one that can red this job. It happened
+      # twice behind the nightly's back -- #3199 (found by the unrelated #3222, fixed in
+      # #3223) and #5774 (arm9/func_02030aa4 missing verification.flags, fixed with this
+      # line). The nightly below is now the backstop, not the only coverage.
+      - "config/tu_manifest.d/**"
       - ".github/workflows/tool-tests.yml"
   push:
     branches: [main]
     paths:
       - "tools/**"
       - "nearmiss/**"
+      - "config/tu_manifest.d/**"
       - ".github/workflows/tool-tests.yml"
-  # Nightly, because the paths filters above see only the tests' own code, not the
-  # data they read. tools.test_reloc_audit_flags reads every promoted
+  # Nightly, because the paths filters above still do not see everything the tests
+  # read. tools.test_reloc_audit_flags reads every promoted
   # config/tu_manifest.d entry. #3199 promoted ov002/dPathLiftActor_c without its
   # verification block, and main stayed "green" because nothing under tools/ changed.
   # The red only appeared on the next unrelated tools PR (#3222, 2026-09-27), whose
-  # author had to find and fix it (#3223) before their own change could land. This
-  # run catches that shape within a day on main itself. GitHub mails a scheduled
+  # author had to find and fix it (#3223) before their own change could land. #5774
+  # then repeated the shape (arm9/func_02030aa4), which is what put
+  # config/tu_manifest.d/** into the filters above. This run remains as the backstop
+  # for whatever the filters still do not name. GitHub mails a scheduled
   # run's failure to whoever last edited this cron line.
   schedule:
     - cron: "23 7 * * *"
@@ -206,14 +214,24 @@ jobs:
             tools.test_asm_policy \
             tools.test_asset_catalog \
             tools.test_bytegate \
+            tools.test_chaos_db_tiers \
             tools.test_check_call_arity \
             tools.test_check_data_definitions \
             tools.test_check_literal_load \
+            tools.test_class_rename \
             tools.test_classqueue \
             tools.test_classqueue_v2 \
             tools.test_cpp_rename_verify \
+            tools.test_data_evidence \
+            tools.test_data_inventory \
+            tools.test_data_tiers \
+            tools.test_data_provenance \
+            tools.test_data_provenance_build \
             tools.test_delaunder \
+            tools.test_dsd_pin \
             tools.test_enroll \
+            tools.test_fakematch_inventory \
+            tools.test_langmode_audit \
             tools.test_layout \
             tools.test_linkcheck \
             tools.test_match \
@@ -221,13 +239,15 @@ jobs:
             tools.test_match_provenance \
             tools.test_message_bank \
             tools.test_nearmiss_db \
+            tools.test_pad_layout_audit \
             tools.test_pgate \
             tools.test_premerge_check \
-            tools.test_port_refcheck \
             tools.test_prepush_linkcheck \
             tools.test_profile_reconstruction \
             tools.test_progress \
             tools.test_reloc_audit_flags \
+            tools.test_rom_fingerprint \
+            tools.test_romdata_check \
             tools.test_rombuild \
             tools.test_rombuild_cache \
             tools.test_rombuild_check \
@@ -240,6 +260,7 @@ jobs:
             tools.test_symrecords \
             tools.test_tu_manifest_resync \
             tools.test_tu_map \
+            tools.test_tu_treemap \
             tools.test_tu_production \
             tools.test_tu_promote \
             tools.test_tubuild_owned_relocs \
@@ -255,7 +276,7 @@ jobs:
 #                                      an asm transcription?", and counts_as_matched, the
 #                                      one shared answer to "does this source count?".
 #                                      Guards the VACUOUS match at both.
-#   test_asset_catalog          (10)   asset_catalog.py -- NitroFS catalog build, the
+#   test_asset_catalog          (15)   asset_catalog.py -- NitroFS catalog build, the
 #                                      source references into it, and `resolve`, which
 #                                      must read an integer as a runtime handle and
 #                                      never as a NitroFS file ID.
@@ -266,6 +287,9 @@ jobs:
 #                                      alias_names, which decides whether a source filed
 #                                      under a second name is found. Also drives the real
 #                                      chaos_db_ci over a fake repo for the counting rule.
+#   test_chaos_db_tiers         (15)   chaos_db_ci.py's per-function tier columns:
+#                                      class and tuId/tuState, and the LINKED bar,
+#                                      which counts enrolled functions.
 #   test_check_call_arity       (19)   check_call_arity.py -- the census of calls that
 #                                      pass fewer arguments than the callee declares:
 #                                      the matched-but-wrong signature, invisible to
@@ -283,6 +307,10 @@ jobs:
 #                                      instead of naming the symbol: byte-exact and
 #                                      invisible to --strict-relocs, because a hardcoded
 #                                      literal has no relocation slot for it to check.
+#   test_class_rename            (7)   class_rename.py's rewrite rules -- a mangled
+#                                      `<len><Old>` preceded by a digit is the tail of
+#                                      another name (`15ModelComponents`,
+#                                      `12WcObj05Model`) and must not be rewritten.
 #   test_cpp_rename_verify      (16)   cpp_rename.py -- func_ADDR -> demangled _ZN name
 #                                      renames. A wrong substitution here is silent.
 #   test_delaunder              (25)   delaunder.py -- removing launder idioms one site
@@ -368,6 +396,13 @@ jobs:
 #                                      runs every pass, apply_eval up/down coverage, and
 #                                      the match.py rotation-parity fixture (was 30
 #                                      documented here / 30 actual before this change).
+#   test_pad_layout_audit        (14)   pad_layout_audit.py -- which array members count
+#                                      as padding (an `[0x2]` size is not an offset
+#                                      comment) and which src/ structs count as copies
+#                                      of a header class: namespaces must agree, nested
+#                                      and anonymous structs never count, `extern "C"`
+#                                      is not nesting. langmode_audit ratchets that
+#                                      shadow count.
 #   test_pgate                    (7)   pgate.py -- prepush_linkcheck.py's threaded
 #                                      twin resolves a file to every function its
 #                                      committed delinks.txt range owns the same way,
@@ -384,7 +419,7 @@ jobs:
 #                                      job ever builds. Pure functions over verdict
 #                                      dicts and a stubbed main(); four honest
 #                                      skipTests need a git binary.
-#   test_prepush_linkcheck      (10)   prepush_linkcheck.py -- resolves a src file to
+#   test_prepush_linkcheck      (13)   prepush_linkcheck.py -- resolves a src file to
 #                                      EVERY function its committed delinks.txt range
 #                                      owns (srcpath.symbols_for), not only the one its
 #                                      filename spells, so a consolidated TU gets one
@@ -424,6 +459,15 @@ jobs:
 #                                      contradict a promoted TU -- and fails closed on
 #                                      an unreadable, fieldless or empty manifest
 #                                      rather than passing on zero rows.
+#   test_rom_fingerprint        (21)   rom_fingerprint.py -- the ROM hash recorded
+#                                      inside build/rtti_vtables.json, and the gates that
+#                                      read it. A vtable file built from a stale dsd
+#                                      extraction put 364 of 426 tables wrong with
+#                                      nothing saying so. A mismatch is REFUSED (the
+#                                      builder, tu_map), a file with no
+#                                      field is warned about once and still loads, and
+#                                      the "_" metadata key is never read as a class.
+#                                      Fake tree in a tempdir; needs no ROM.
 #   test_rombuild               (37)   rombuild.py -- the source-to-ROM build itself:
 #                                      intact-TU policy resolution, per-file verdicts and
 #                                      the `.init` retargeting that decides which `.text`
@@ -446,7 +490,7 @@ jobs:
 #                                      installed it is one of four.
 #   test_rombuild_profile        (6)   rombuild_profile.py -- isolated stock and
 #                                      intentional-mod build configs.
-#   test_sinit_owners            (9)   sinit_owners.py -- ranks the likely original TU
+#   test_sinit_owners           (12)   sinit_owners.py -- ranks the likely original TU
 #                                      owner of each __sinit_*.
 #   test_srcpath                (47)   srcpath.py -- the one place that answers "where
 #                                      does symbol X live in src/". Everything downstream
@@ -504,12 +548,8 @@ jobs:
 #                                      36 run in CI, none skips, 0.04s -- measured in a
 #                                      `git archive HEAD tools config` export with none
 #                                      of the three private inputs present.
-#   test_tu_promote              (9)   tu_promote.py -- TU promotion, including the
-#                                      per-member scoring #2052 changed and the baseline
-#                                      self-contradiction check #2053 added. Promotion
-#                                      dilutes the CONVERTED tier, so a scoring bug here
-#                                      moves a published number with nothing else
-#                                      noticing. Pure mock; 9 of 9 run in CI.
+#   test_tu_promote              (6)   tu_promote.py -- TU promotion bookkeeping.
+#                                      Pure mock; 6 of 6 run in CI.
 #   test_tubuild_owned_relocs    (6)   tubuild.verify_owned_sections' non-text
 #                                      relocation verdict ladder -- specifically the
 #                                      fail-closed `else None` #2059 added for a

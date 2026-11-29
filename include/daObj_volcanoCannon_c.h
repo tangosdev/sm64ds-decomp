@@ -25,7 +25,6 @@ struct daObj_volcanoCannon_c : dActor_c {
         StateFunc behavior;
     };
 
-    u8  pad_0d0[0x4];
     dCcAc_c mCylinderClsn;       /* 0x0d4 */
     State *mState;               /* 0x108 */
     dActor_c *mSpawner;          /* 0x10c */
@@ -35,23 +34,23 @@ struct daObj_volcanoCannon_c : dActor_c {
     s32 mKillPosY;               /* 0x118 */
 
     /* Declared out of line so the single definition in
-     * src/game/actors/d_a_obj_fl_maruta.cpp pins the D1/D0 sections to the
+     * src/game/actors/d_a_obj_volcano_cannon.cpp pins the D1/D0 sections to the
      * TU's ROM-ascending order. (An inline body leaves the variants'
      * emission positions to the compiler, which parks them after the last
-     * defined function -- past func_ov022_02112654.) */
+     * defined function -- past CheckPlayerHit.) */
     virtual ~daObj_volcanoCannon_c();
 
     virtual int InitResources();       /* slot 0 */
     virtual int CleanupResources();    /* slot 3 */
     virtual int Behavior();            /* slot 6 */
 
+    void CheckPlayerHit();
+    int ExecuteFly();
+    int EnterFly();
     int ChangeState(State *state);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daObj_volcanoCannon_c_size_must_be_0x11c[
     sizeof(daObj_volcanoCannon_c) == 0x11c ? 1 : -1];
-#endif
 
 #endif /* DAOBJ_VOLCANOCANNON_C_H */

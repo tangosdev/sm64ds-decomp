@@ -14,16 +14,16 @@
  * SlidingBox (coined).
  *
  * The factory (daSlide_Box_c_classInit, historical alias SlidingBox_Spawn,
- * now folded into src/actors/daSlide_Box_c.cpp) allocates 0x4f8, constructs
+ * now folded into src/game/actors/d_a_slide_box.cpp) allocates 0x4f8, constructs
  * dBgActor_c, then the dBgCh_Actr at 0x324. Both destructor variants call
  * _ZN10dBgCh_ActrD1Ev on that member before the inherited dBgActor_c
- * teardown (dBgW_KcMbg, Model, dActor_c), independently pinning the layout.
+ * teardown (dBgW_KcMbg, dExtSimpleModel_c, dActor_c), independently pinning the layout.
  */
 struct daSlide_Box_c : dBgActor_c {
     dActor_c *mShip;                    /* 0x320 -- actor 0x39, the upward ship */
     dBgCh_Actr mWithMeshClsn;           /* 0x324 */
     Vector3 mBasePos;                   /* 0x4e0 -- position where it grounded */
-    Fix12i mHorzPos;                    /* 0x4ec -- travel along the ship's tilt */
+    fx32 mHorzPos;                      /* 0x4ec -- travel along the ship's tilt */
     u32 mSoundID;                       /* 0x4f0 -- rolling Sound::PlayLong handle */
     u8 mState;                          /* 0x4f4 */
     u8 pad_4f5[0x3];
@@ -36,16 +36,13 @@ struct daSlide_Box_c : dBgActor_c {
     virtual s32 Behavior();             /* slot  6 */
     virtual s32 Render();               /* slot  9 */
 
-    /* Model matrix from all three angles, then position at 1/8 scale. The
+    /* dExtSimpleModel_c matrix from all three angles, then position at 1/8 scale. The
      * anonymous ROM member at 0x021130a4 is called only by InitResources and
      * Behavior, both in this TU, and takes this in r0. */
     void UpdateModel();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daSlide_Box_c_size_must_be_0x4f8[
     sizeof(daSlide_Box_c) == 0x4f8 ? 1 : -1];
-#endif
 
 #endif /* DASLIDE_BOX_C_H */

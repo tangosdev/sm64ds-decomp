@@ -1,13 +1,23 @@
-extern int func_ov007_020c0638(void* p, int a, int b, int d);
-extern int* data_ov007_0210342c[];
-void func_ov007_020b131c(void){
-  int* base = data_ov007_0210342c[0];
-  int* A = (int*)(base[0xe0/4]) ; // [r0,#0xe0] then [+4]
-  int* a = (int*)A[1];
-  int* C = (int*)(base[0xcc/4]);
-  int* b = (int*)C[1];
-  a[0x28/4]=0; a[0x2c/4]=0; a[0x24/4]=0; a[0x20/4]=a[0x24/4];
-  b[0x28/4]=0; b[0x2c/4]=0; b[0x24/4]=0; b[0x20/4]=b[0x24/4];
-  func_ov007_020c0638(a, 0, -0xc0, 0);
-  func_ov007_020c0638(b, 0, -0xc0, 0);
+#include "Ov007Work.h"
+#include "Ov007BgLayer.h"
+#include "Ov007LayerSlot.h"
+
+extern void func_ov007_020c0638(Ov007BgLayer *layer, int x, int y, u16 tile);
+
+/* Resets the scroll of layer slots 6 and 1 and rebuilds both screens from
+ * their sources at a y offset of -0xc0 pixels (func_ov007_020c0638). */
+void func_ov007_020b131c(void) {
+    Ov007Work *work = gMenuWork;
+    Ov007BgLayer *a = work->layerSlots[6]->layer;
+    Ov007BgLayer *b = work->layerSlots[1]->layer;
+    a->scrollX = 0;
+    a->scrollY = 0;
+    a->fineScrollY = 0;
+    a->fineScrollX = a->fineScrollY;
+    b->scrollX = 0;
+    b->scrollY = 0;
+    b->fineScrollY = 0;
+    b->fineScrollX = b->fineScrollY;
+    func_ov007_020c0638(a, 0, -192, 0);
+    func_ov007_020c0638(b, 0, -192, 0);
 }

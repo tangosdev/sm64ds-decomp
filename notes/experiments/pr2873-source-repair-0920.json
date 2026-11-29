@@ -1274,7 +1274,7 @@
           {
             "off": 116,
             "type": 2,
-            "sym": "_ZN8dActor_c15OnHitByMegaCharER6Player",
+            "sym": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
             "addr": 33620272,
             "add": 0
           },
@@ -1330,7 +1330,7 @@
           {
             "off": 84,
             "type": 2,
-            "sym": "_ZN8dActor_c13OnTurnIntoEggER6Player",
+            "sym": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
             "addr": 33620308,
             "add": 0
           },
@@ -2045,7 +2045,7 @@
           },
           {
             "offset": 116,
-            "sym": "_ZN8dActor_c15OnHitByMegaCharER6Player",
+            "sym": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
             "addend": 0
           },
           {
@@ -2085,7 +2085,7 @@
           },
           {
             "offset": 84,
-            "sym": "_ZN8dActor_c13OnTurnIntoEggER6Player",
+            "sym": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
             "addend": 0
           },
           {
@@ -2204,7 +2204,7 @@
           },
           {
             "offset": 60,
-            "sym": "_ZN6Memory10DeallocateEPvP4Heap",
+            "sym": "_ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE",
             "addend": -8
           },
           {
@@ -2634,11 +2634,6 @@
       "worktree_overlay": true,
       "exit_code": 0,
       "output": "check_decl_agreement: 8743 file(s), 38460 extern declaration(s) of 13944 distinct symbol(s), 10608 of which the tree also defines; 2 unparsed declarator(s)\n  17090 disagreement(s) across 3774 symbol(s)   arity=1133  kind=333  linkage=1  mangled=53  param=7997  return=7573\n  --changed 2705c624d2554ee8d21a56641275a2b85cce3a8b: 2 source file(s) changed defining 5 symbol(s), 0 symbol(s) named by a changed config row, 1 file(s) reached through 2 changed type name(s); 5 file(s) in scope once every declaration of those is folded in; 319 disagreement(s) among them\n  no new declaration disagreements\n"
-    },
-    "port_refcheck": {
-      "exit_code": 0,
-      "checked": 418,
-      "stale": 0
     },
     "conflict_accounting": {
       "command": "python -B tools/check_tubuild_conflicts.py ov002/daObjKurumajiku_c",

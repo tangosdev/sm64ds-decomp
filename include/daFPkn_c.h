@@ -11,12 +11,12 @@
  * The members close exactly on one another, and dEnemyBase_c's own 0x110 closes
  * exactly on the first:
  *
- *     0x110 ModelAnim                  0x64   -> 0x174
+ *     0x110 dExtAnmModel_c                  0x64   -> 0x174
  *     0x174 dCcAc_c         0x34   -> 0x1a8
  *     0x1a8 dCcAcPos_c  0x40   -> 0x1e8
  *
  * Typing them absorbed these markers, which were a member's insides:
- *   - 0x160 mAnimation   = the dExtFrameCtrl_c base of mModelAnim
+ *   - 0x160 mAnimation   = the dExtFrameCtrl_c base of mAnmModel
  *   - 0x178 unk_178      = mdCcAc_c.radius (+0x04)
  *   - 0x17c unk_17c      = mdCcAc_c.height (+0x08)
  *   - 0x1ac unk_1ac      = mdCcAcPos_c.radius (+0x04)
@@ -28,7 +28,7 @@
  * SM64DS proves this class as daFPkn_c through RTTI, allocation size and
  * vtable identity: _ZTI8daFPkn_c at ov084 0x02130ac0 names "8daFPkn_c" at
  * 0x02130ab4. This header called the class FirePiranhaPlantBig, a readable
- * invention, until the rename that promoted src/actors/daFPkn_c.cpp. The factory and profile spellings below are reconstructed
+ * invention, until the rename that promoted src/game/actors/d_a_f_pkn.cpp. The factory and profile spellings below are reconstructed
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
@@ -39,14 +39,14 @@
  */
 
 #include "dEnemyBase_c.h"
-#include "ModelAnim.h"
-#include "Model.h"
+#include "dExtAnmModel_c.h"
+#include "dExtSimpleModel_c.h"
 #include "dCcAc_c.h"
 #include "dCcAcPos_c.h"
 #include "dBgCh_Actr.h"
 
 struct daFPkn_c : dEnemyBase_c {
-    ModelAnim                    mModelAnim;            /* 0x110 */
+    dExtAnmModel_c mAnmModel;     /* 0x110 */
     dCcAc_c           mdCcAc_c;   /* 0x174 */
     dCcAcPos_c    mdCcAcPos_c; /* 0x1a8 */
     s32                          mRespawnMode;          /* 0x1e8 */
@@ -81,7 +81,7 @@ struct daFPkn_c : dEnemyBase_c {
     virtual ~daFPkn_c();
 
     virtual s32   OnYoshiTryEat();         /* slot 18 */
-    virtual void  OnTurnIntoEgg(Player &player); /* slot 19 */
+    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
     virtual s32   OnAimedAtWithEgg();      /* slot 29 */
 
     int Behavior();
@@ -102,9 +102,6 @@ struct daFPkn_c : dEnemyBase_c {
     int  StateInit();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daFPkn_c_size_must_be_0x22c[sizeof(daFPkn_c) == 0x22c ? 1 : -1];
-#endif
 
 #endif /* DAFPKN_C_H */

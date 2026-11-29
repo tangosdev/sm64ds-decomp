@@ -20,8 +20,12 @@ honest: the diff contained files and none of them was under include/. That
 distinction is computed and printed rather than assumed -- see changed_paths.
 """
 import re, subprocess, sys, pathlib
-SZ = {"u8":1,"s8":1,"char":1,"u16":2,"s16":2,"short":2,"u32":4,"s32":4,"int":4,
-      "unsigned":4,"long":4,"Fix12i":4,"float":4,"u64":8,"s64":8,"double":8}
+SZ = {"u8":1,"s8":1,"char":1,"bool":1,"u16":2,"s16":2,"short":2,"u32":4,"s32":4,"int":4,
+      "unsigned":4,"long":4,"float":4,"u64":8,"s64":8,"double":8,
+      # NitroSDK fixed-point scalars (nitro/fx/fx.h, also declared in types.h).
+      "fx16":2,"fx32":4,"fx64":8,"fx64c":8,
+      # include/private/mtx43.h: union of int[12], no size assertion of its own.
+      "Mtx43":0x30}
 # Alignment is NOT the same as width once aggregates are in play: a Vector3 is 12
 # bytes wide but 4-aligned, and using the width for the padding test would invent
 # padding before every one.
@@ -38,7 +42,7 @@ ALIGN = {t: min(w, 4) for t, w in SZ.items()}
 REPO = pathlib.Path(__file__).resolve().parent.parent
 # A simple aggregate body: no nested braces, no methods.
 AGG = re.compile(r"(?:typedef\s+)?struct\s+(\w+)\s*\{([^{}]*)\}", re.S)
-# `Fix12i x, y, z;` -- one type, several declarators, optional array bounds.
+# `fx32 x, y, z;` -- one type, several declarators, optional array bounds.
 MEMBERS = re.compile(r"^\s*([A-Za-z_]\w*)\s+([^;]+);", re.M)
 
 
@@ -68,7 +72,10 @@ def learn_aggregates(*paths):
                 ptr = "*" in decls
                 w = 4 if ptr else SZ.get(typ)
                 a = 4 if ptr else ALIGN.get(typ)
-                if w is None:
+                # A type sized by a class assertion has a width but no learned
+                # alignment; refuse it rather than guess one.
+                # A bit-field (`u16 flag : 1;`) packs; this sum would not.
+                if w is None or a is None or ":" in decls:
                     off = None
                     break
                 for d in decls.split(","):
@@ -84,6 +91,10 @@ def learn_aggregates(*paths):
 
 
 learn_aggregates(REPO / "include" / "types.h")
+# common.h holds the shared engine aggregates (Vector3_16, Matrix4x3, ...) that
+# headers use without defining; without it a field such as `Vector3_16 mAngle;`
+# in a header that only includes common.h is UNPARSED.
+learn_aggregates(REPO / "include" / "common.h")
 
 # `void *p;` / `Model* m;` -- any pointer is 4 bytes on this target.
 # The leading `struct`/`union`/`class`/`enum` is an elaborated type specifier and
@@ -113,9 +124,53 @@ learn_aggregates(REPO / "include" / "types.h")
 DECL = re.compile(r"^\s*(?:(?:const|volatile)\s+)*(?:(?:struct|union|class|enum)\s+)?"
                   r"(?:(?:const|volatile)\s+)*((?:\w+::)*[A-Za-z_]\w*)\s*"
                   r"(?:(?:const|volatile)\b\s*)*(\**)\s*(\w+)\s*"
-                  r"((?:\[\s*(?:0x[0-9a-fA-F]+|\d+)\s*\])*)\s*;"
+                  r"((?:\[\s*(?:0x[0-9a-fA-F]+|\d+|[A-Za-z_]\w*)\s*\])*)\s*;"
                   r"(?:\s*/\*\s*(0x[0-9a-fA-F]+))?")
-ARR_DIMS = re.compile(r"\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]")
+ARR_DIMS = re.compile(r"\[\s*(0x[0-9a-fA-F]+|\d+|[A-Za-z_]\w*)\s*\]")
+# `PresenterFile mAnims[PRESENTER_ANIM_COUNT];` -- a bound named by a constant the
+# same header defines. Only that header's own `#define NAME <number>` lines,
+# enumerators (implicit, `= <number>` or `= <earlier enumerator>`) and
+# `static const <int> NAME = <number>;` members (`daSnmBth_c::PARTICLE_NUM`) are
+# read; a name defined anywhere else stays unknown, and its field reports UNPARSED
+# rather than being sized from a guess.
+_NUM = r"(?:0x[0-9a-fA-F]+|\d+)"
+DEFINE_CONST = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)[ \t]+\(?[ \t]*(" + _NUM + r")[uUlL]*[ \t]*\)?[ \t]*$",
+                          re.M)
+STATIC_CONST = re.compile(r"^[ \t]*static[ \t]+const[ \t]+(?:(?:unsigned|signed)[ \t]+)?\w+[ \t]+"
+                          r"([A-Za-z_]\w*)[ \t]*=[ \t]*(" + _NUM + r")[uUlL]*[ \t]*;", re.M)
+ENUM_BODY = re.compile(r"\benum\s+(?:class\s+)?(?:\w+\s*)?(?::\s*\w+\s*)?\{([^{}]*)\}", re.S)
+
+
+def header_constants(txt):
+    """The integer constants one header defines, by name: see ARR_DIMS above."""
+    code = re.sub(r"/\*.*?\*/", " ", txt, flags=re.S)
+    code = re.sub(r"//[^\n]*", "", code)
+    consts = {n: int(v, 0) for n, v in DEFINE_CONST.findall(code)}
+    consts.update((n, int(v, 0)) for n, v in STATIC_CONST.findall(code))
+    for body in ENUM_BODY.findall(code):
+        nxt = 0
+        for item in body.split(","):
+            item = item.strip()
+            if not item:
+                continue
+            em = re.fullmatch(r"([A-Za-z_]\w*)(?:\s*=\s*(\w+))?", item)
+            if not em:
+                break                       # an expression: stop, do not guess
+            if em.group(2) is not None:
+                v = em.group(2)
+                if re.fullmatch(_NUM, v):
+                    nxt = int(v, 0)
+                elif v in consts:
+                    nxt = consts[v]
+                else:
+                    break
+            consts[em.group(1)] = nxt
+            nxt += 1
+    return consts
+# `s32 mPosX, mPosY, mPosZ;` -- several plain (no pointer, no array) declarators of
+# one type. Group 3 keeps the trailing `/* 0x...` text for DECL to read.
+MULTI_DECL = re.compile(r"^\s*((?:\w+::)*[A-Za-z_]\w*)\s+(\w+(?:\s*,\s*\w+)+)\s*;"
+                        r"(\s*/\*\s*0x[0-9a-fA-F]+)?")
 # A class-local allocation function occupies no instance storage. Recognize only
 # a complete allocation signature here; C++ validity is still the compiler's job.
 # Unlike the generated headers' ordinary method footer, an allocator can appear
@@ -126,10 +181,20 @@ ALLOCATION_METHOD = re.compile(
 # Neighboring named inline methods (for example `const Vector3 &Pos() const {`)
 # need the same body walk. Require a complete signature and a body opener or end
 # of line; do not reinterpret initializers or function-pointer fields as methods.
+# An inline constructor's mem-initializer list (`X() : mFlag(0) {}`) sits between
+# the two; dScMgD3DBase_c.h needs one because a zero written in the body lands
+# after a member's construction instead of before it.
 INLINE_METHOD = re.compile(
-    r"^\s*(?:[A-Za-z_][\w:<>, &*]*|~\w+)\([^();{}]*\)\s*(?:const\s*)?(?:\{|$)")
+    r"^\s*(?:[A-Za-z_][\w:<>, &*]*|~\w+)\([^();{}]*\)\s*(?:const\s*)?"
+    r"(?::\s*\w+\([^;{}]*\)(?:\s*,\s*\w+\([^;{}]*\))*\s*)?(?:\{|$)")
 # lines inside a struct body that are legitimately not declarations
 IGNORABLE = re.compile(r"^\s*($|/\*|\*|//|\}|#)")
+# `} mModels; /* 0x0dc */` -- a nested struct that is also a member. The `};`
+# form is a type only and occupies nothing. Group 2 is the bracket text so
+# ARR_DIMS can read every bound; group 3 is the offset comment.
+NESTED_MEMBER = re.compile(
+    r"^\s*\}\s*(\w+)\s*((?:\[[^\]]*\])*)\s*;"
+    r"(?:\s*/\*\s*(0x[0-9a-fA-F]+))?")
 
 
 def _code_without_comments_or_strings(line, in_block_comment=False):
@@ -296,6 +361,49 @@ for _h in pathlib.Path(__file__).resolve().parents[1].joinpath("include").rglob(
             _last = int(_off, 16) + _w * _n
         if _last is not None and _cls not in DATA_SIZE:
             DATA_SIZE[_cls] = _last
+
+# Which include/ classes are POLYMORPHIC, i.e. carry a vptr somewhere.
+#
+# A derived class that declares the hierarchy's FIRST virtual over a base with no
+# vptr does not put its own fields at the base's data size: mwccarm places the new
+# vptr at 0x00 and the base sub-object after it, at 0x04. dBgPi : dBgPc is that
+# shape -- its header says so, and the C1/C2/D1 ROM bodies read triangleID at
+# 0x18 = 4 + sizeof(dBgPc). Starting at the base's data size reported every field
+# 4 bytes early.
+#
+# A class is polymorphic when its own body declares a virtual (or spells a literal
+# `vtable` field) or its base is polymorphic. Only bases whose definition is found
+# here are trusted to be NON-polymorphic; an unknown base is treated as
+# polymorphic, which keeps the old start offset rather than guessing a shift.
+_CLASS_BASE = {}
+_CLASS_VIRTUAL = {}
+for _h in pathlib.Path(__file__).resolve().parents[1].joinpath("include").rglob("*.h"):
+    _txt = _h.read_text(errors="replace")
+    for _cm in re.finditer(r"^struct (\w+)\s*(?::\s*(?:public\s+)?(\w+)\s*)?\{", _txt, re.M):
+        _cls = _cm.group(1)
+        if _cls in _CLASS_BASE:
+            continue
+        _body = _txt[_cm.end():]
+        _end = _body.find("\n};")
+        if _end != -1:
+            _body = _body[:_end]
+        _CLASS_BASE[_cls] = _cm.group(2)
+        _CLASS_VIRTUAL[_cls] = bool(
+            re.search(r"^\s*virtual\s", _body, re.M)
+            or re.search(r"^\s*[A-Za-z_][^;\n]*[ *]vtable\s*;", _body, re.M))
+
+
+def _is_polymorphic(cls, _seen=None):
+    """True unless `cls` and every base above it are known and declare no virtual."""
+    _seen = _seen or set()
+    if cls in _seen or cls not in _CLASS_BASE:
+        return True
+    _seen.add(cls)
+    if _CLASS_VIRTUAL[cls]:
+        return True
+    base = _CLASS_BASE[cls]
+    return base is not None and _is_polymorphic(base, _seen)
+
 
 KNOWN = REPO / "config" / "header-offset-known-issues.txt"
 
@@ -541,7 +649,7 @@ def _nested_names(all_lines):
     """
     out = set()
     for line in all_lines:
-        m = re.match(r"^[ \t]+(?:struct|union|class) (\w+)\s*(?::\s*(?:public\s+)?\w+\s*)?\{", line)
+        m = re.match(r"^[ \t]+(?:struct|union|class) (\w+)\s*(?::\s*(?:public\s+)?[\w:]+\s*)?\{", line)
         if m:
             out.add(m.group(1))
     return out
@@ -613,7 +721,11 @@ def main(argv, repo=None):
         return code
     rc = 0
     WAIVED = _known_issues()
+    base_sz, base_align = dict(SZ), dict(ALIGN)
     for path in paths:
+        # Forget the previous header's local aggregates (learn_aggregates below).
+        SZ.clear(); SZ.update(base_sz)
+        ALIGN.clear(); ALIGN.update(base_align)
         if pathlib.PurePath(path).as_posix() in WAIVED:
             print(f"{path}: WAIVED -- config/header-offset-known-issues.txt")
             continue
@@ -627,7 +739,8 @@ def main(argv, repo=None):
         off, bad, n, skipped, pending = 0, 0, 0, [], []
         trusted = True
         started = in_comment = unmodelled = nested = skip_other = False
-        in_union = False
+        nested_type = None
+        in_union = in_ustruct = False
         u_start = u_end = u_members = 0
         skip_body = 0
         await_body = body_comment = False
@@ -637,6 +750,12 @@ def main(argv, repo=None):
         expected = fp.stem
         all_lines = txt.splitlines()
         nested_names = _nested_names(all_lines)
+        # Brace-free aggregates declared in THIS header (dClipper.h's
+        # `struct ClipperPlane { fx32 x, y, z; };`) size the fields that use
+        # them. Learned for this file only and forgotten after it: two headers
+        # may each declare a local helper of the same name and a different size.
+        learn_aggregates(fp)
+        consts = header_constants(txt)
         for lineno, line in enumerate(all_lines, 1):
             if not started:
                 # A struct-with-body BEFORE the file's own class is a helper type
@@ -701,6 +820,11 @@ def main(argv, repo=None):
                         # aligned below, so a base whose padding is unused still puts
                         # the first own field exactly where sizeof would have.
                         off = DATA_SIZE.get(base, SZ[base])
+                        if (not _is_polymorphic(base)
+                                and _root_offset(all_lines, lineno) == 4):
+                            # This class declares the hierarchy's first virtual:
+                            # its vptr takes 0x00 and the base moves to 0x04.
+                            off += 4
                         derived_from = base
                 continue
             if in_comment:
@@ -765,6 +889,47 @@ def main(argv, repo=None):
             if nested:
                 if re.match(r"^\s*\};", line):
                     nested = False
+                    nested_type = None
+                    continue
+                # `struct Models { ... } mModels; /* 0x0dc */` is a member, not a
+                # type. The closer is `} name;`, so the `};` test above never
+                # saw it and the class's own `};` was what cleared `nested`.
+                # daPly_c.h then walked off the end of the class into its size
+                # asserts. The member takes the nested type's asserted size.
+                member = NESTED_MEMBER.match(line)
+                if member:
+                    nested = False
+                    mname, arr, decl = member.groups()
+                    typ = nested_type
+                    nested_type = None
+                    w = _qualified_size(expected, typ) if typ else None
+                    if w is None and typ:
+                        w = SZ.get(typ)
+                    if w is None:
+                        skipped.append(f"{lineno}: {line.strip()}")
+                        trusted = False
+                        continue
+                    dims = [int(d, 0) if d[0].isdigit() else consts.get(d)
+                            for d in ARR_DIMS.findall(arr or "")]
+                    if None in dims:
+                        skipped.append(f"{lineno}: {line.strip()}")
+                        trusted = False
+                        continue
+                    a = ALIGN.get(typ, min(w, 4))
+                    if off % a:
+                        off += a - (off % a)
+                    if decl is not None and trusted:
+                        n += 1
+                        if int(decl, 16) != off:
+                            pending.append(
+                                f"  MISMATCH {path}:{lineno} {mname}: comment {decl}, "
+                                f"computed 0x{off:03x}")
+                            bad += 1
+                    arr_n = 1
+                    for d in dims:
+                        arr_n *= d
+                    off += w * arr_n
+                    continue
                 continue
             # A nested FORWARD declaration -- `struct State;` inside Camera -- is a type
             # too, and occupies no space either. It shows up when a class handles its
@@ -785,18 +950,47 @@ def main(argv, repo=None):
             # type is not sized here (a nested bit-field struct overlaying the same
             # word) is skipped rather than reported, since it can only restate the
             # first member and the header's own size assertion still holds the total.
+            #
+            # A union member can itself be an ANONYMOUS STRUCT -- dActor_c.h overlays
+            # `struct { s32 mPosX, mPosY, mPosZ; };` on `Vector3 mPos;`. Its members
+            # run one after another from the union's start, and its `};` closes the
+            # struct, not the union. Without this the `struct {` came back UNPARSED,
+            # and its `};` would have closed the union one line early.
             if in_union:
-                if re.match(r"^\s*\};", line):
+                if in_ustruct:
+                    if re.match(r"^\s*\};", line):
+                        in_ustruct = False
+                        u_end = max(u_end, off)
+                        u_members += 1
+                        off = u_start
+                        continue
+                elif re.match(r"^\s*struct\s*\{\s*$", line):
+                    in_ustruct = True
+                    off = u_start
+                    continue
+                elif re.match(r"^\s*\};", line):
                     in_union = False
                     off = max(u_end, u_start)
                     continue
-                off = u_start
+                else:
+                    off = u_start
             elif re.match(r"^\s*union\s*\{", line):
                 in_union, u_start, u_end, u_members = True, off, off, 0
                 continue
             if re.match(r"^\s*(?:struct|union|class)\s+\w+\s*;\s*$", line):
                 continue
-            if re.match(r"^\s*struct \w+\s*(?::\s*(?:public\s+)?\w+\s*)?\{", line):
+            opened = re.match(
+                r"^\s*(?:struct|class) (\w+)\s*(?::\s*(?:public\s+)?[\w:]+\s*)?\{", line)
+            if opened:
+                # A one-line nested type closes on this same line
+                # (`struct StateEntry { State init; State exec; };` in
+                # daObjSwitch_c.h). Leaving `nested` set swallowed every later
+                # field, and the class's own `};` was what cleared it, so the
+                # size assert after the class was read as a field. Same rule
+                # as the one-line enum below.
+                if "};" in line:
+                    continue
+                nested_type = opened.group(1)
                 nested = True
                 continue
             # A nested ENUM is a type too -- it names constants and occupies nothing --
@@ -808,6 +1002,12 @@ def main(argv, repo=None):
                 continue
             if re.match(r"^\s*(#|\}|/\* methods)", line):
                 break
+            # A `static` data member (`static const int PARTICLE_NUM = 50;`, naming the
+            # bound of the array after it) lives outside every instance: it occupies no
+            # storage, so it neither ends the field list nor advances the offset.
+            # A `static` METHOD has a `(` and still goes through the method test below.
+            if re.match(r"^\s*static\b[^(]*;", _code_without_comments_or_strings(line)[0]):
+                continue
             if IGNORABLE.match(line):
                 if "/*" in line and "*/" not in line:
                     in_comment = True
@@ -820,10 +1020,41 @@ def main(argv, repo=None):
             # SysTracker in include/dScStage_c.h is the first instance) starts with `~`,
             # which the type-name alternative below never matches (`~` is not in
             # `[A-Za-z_]`), so without this alternative it fell through to UNPARSED.
+            # A pointer-to-member field is storage: mwccarm's member-function
+            # pointer is eight bytes (code address plus the this adjustment).
+            # The method pattern below also matches `void (Class::*name)();`
+            # and would skip it, leaving every later field eight bytes short.
+            pmf = re.match(
+                r"^\s*\w[\w\s:&]*\(\s*\w+\s*::\s*\*\s*(\w+)\s*\)\s*\([^;]*\)\s*;"
+                r"(?:\s*/\*\s*(0x[0-9a-fA-F]+))?",
+                line)
+            # A typedef of that shape (`typedef void (Class::*Phase)();`)
+            # declares no field. Only the member that uses it does.
+            if pmf and not re.match(r"^\s*typedef\b", line):
+                name, decl = pmf.group(1), pmf.group(2)
+                if off % 4:
+                    off += 4 - (off % 4)
+                if decl is not None and trusted:
+                    n += 1
+                    if int(decl, 16) != off:
+                        pending.append(f"  MISMATCH {path}:{lineno} {name}: comment {decl}, "
+                                       f"computed 0x{off:03x}")
+                        bad += 1
+                off += 8
+                continue
             method_code, _ = _code_without_comments_or_strings(line)
             allocation_method = ALLOCATION_METHOD.match(method_code)
             inline_method = INLINE_METHOD.match(method_code)
-            if allocation_method or inline_method or re.match(r"^\s*(virtual\b|~\w+\s*\([^;]*\)\s*;|[A-Za-z_][\w:<>, &*]*\([^;]*\)\s*(const)?\s*;)", line):
+            # A method declared before any field may wrap after a comma
+            # (`void ProjectOnLine(TrampolineObjectCallbacks *jumper, V2 *currentProjection,`
+            # / `V2 *previousProjection);`). The one-line pattern needs `);` on
+            # this line, so both lines were UNPARSED and the walk's offsets after
+            # them were no longer trusted. An unclosed `(` at end of line is that
+            # wrap; a later method still ends the field list.
+            open_signature = n == 0 and re.match(
+                r"^\s*~?[A-Za-z_][\w:<>, &]*\([^);]*$", method_code)
+            if (allocation_method or inline_method or open_signature
+                    or re.match(r"^\s*(virtual\b|~\w+\s*\([^;]*\)\s*;|[A-Za-z_][\w:<>, &*]*\([^;]*\)\s*(const)?\s*;)", line)):
                 # ...unless we started from a base whose size is asserted. A derived
                 # class places no vptr of its own -- it inherits the base's, and the
                 # base's asserted size already counts it. The running offset is sound,
@@ -864,7 +1095,17 @@ def main(argv, repo=None):
             # were reported UNPARSED and the header failed the gate on its own comments.
             if line.count("/*") > line.count("*/"):
                 in_comment = True
-            m = DECL.match(line)
+            # `s32 mPosX, mPosY, mPosZ;` declares three fields of one type. Read it as
+            # its first declarator, with the count multiplying the width below; a
+            # trailing offset comment belongs to the first name.
+            n_decl = 1
+            multi = MULTI_DECL.match(line)
+            if multi:
+                names = [s.strip() for s in multi.group(2).split(",")]
+                n_decl = len(names)
+                m = DECL.match(f"{multi.group(1)} {names[0]};{multi.group(3) or ''}")
+            else:
+                m = DECL.match(line)
             typ = m.group(1).rsplit("::", 1)[-1] if m else None
             # A qualified assertion is checked FIRST and settles the question. It
             # names one class unambiguously, so neither the bare-tag lookup nor the
@@ -891,7 +1132,7 @@ def main(argv, repo=None):
                 # An unrecognised declaration is NOT harmless: skipping it leaves the
                 # running offset short, so every later field silently "matches" at the
                 # wrong place. Say so rather than quietly carrying on.
-                if in_union and u_members:
+                if in_union and u_members and not in_ustruct:
                     continue
                 skipped.append(f"{lineno}: {line.strip()}")
                 # ...and stop claiming MISMATCH from here on. The running offset is now
@@ -903,6 +1144,12 @@ def main(argv, repo=None):
                 trusted = False
                 continue
             _, _, name, arr, decl = m.groups()
+            dims = [int(d, 0) if d[0].isdigit() else consts.get(d)
+                    for d in ARR_DIMS.findall(arr)]
+            if None in dims:
+                skipped.append(f"{lineno}: {line.strip()}")
+                trusted = False
+                continue
             # Alignment is the strictest MEMBER alignment, never the type's size: a
             # 100-byte ModelAnim aligns to 4, not to 100. Aligning to size padded 0xd4
             # out to 0x12c and made every later field in the header mismatch.
@@ -926,9 +1173,9 @@ def main(argv, repo=None):
                                    f"computed 0x{off:03x}")
                     bad += 1
             arr_n = 1
-            for d in ARR_DIMS.findall(arr):
-                arr_n *= int(d, 0)
-            off += w * arr_n
+            for d in dims:
+                arr_n *= d
+            off += w * arr_n * n_decl
             if in_union:
                 u_members += 1
                 u_end = max(u_end, off)

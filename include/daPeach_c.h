@@ -2,12 +2,12 @@
 #define DAPEACH_C_H
 
 #include "dActor_c.h"
-#include "ModelAnim.h"
+#include "dExtAnmModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
 
-struct Player;
+struct daPly_c;
 
 /* The cartridge RTTI names this class daPeach_c: the word at 0x0212ffbc loads
  * the __si_class_type_info record at 0x0212ff90, whose name string at
@@ -32,17 +32,22 @@ struct Player;
  * reconstructed as g_profile_PEACH_PRINCESS.
  */
 struct daPeach_c : dActor_c {
-    u8 mPad0d0[0x4];                    /* 0x0d0 */
-    ModelAnim mModelAnim;               /* 0x0d4 */
+    dExtAnmModel_c mAnmModel;           /* 0x0d4 */
     dExtShadowModel_c mShadowModel;           /* 0x0138 */
     dCcAc_c mCylinder;                  /* 0x0160 */
     dBgCh_Actr mWithMeshClsn;           /* 0x0194 */
 
     typedef int (daPeach_c::*StateFunc)();
-    StateFunc *mStateFuncs;             /* 0x0350 */
+    /* One row of the sinit-built table: the 8-byte init PMF, then the
+       8-byte per-frame behavior PMF. */
+    struct StateEntry {
+        StateFunc init;
+        StateFunc behavior;
+    };
+    StateEntry *mState;                 /* 0x0350 */
     s32 mStateValue;                    /* 0x0354 */
     u32 unk_358;                        /* 0x0358 */
-    Player *mTalkPlayer;                /* 0x035c */
+    daPly_c *mTalkPlayer;               /* 0x035c */
     s16 mLookVertAngle;                 /* 0x0360 */
     s16 mLookHorzAngle;                 /* 0x0362 */
     s16 mTargetLookVertAngle;           /* 0x0364 */
@@ -73,20 +78,14 @@ struct daPeach_c : dActor_c {
 
     void UpdateLookAt();
     void UpdateGroundCollision(dBgCh_Actr *collision);
-    /* The owned player-contact query at 0x02129f8c remains the C symbol
-     * func_ov085_02129f8c. In C++ mode the same source either drops the ROM's
-     * final redundant compare or re-normalizes the already-0/1 result, moving
-     * the body by one or two words; no source-level exact form is known. */
+    int IsTouchingPlayer();
     void UpdateModel();
     void CallStateBehavior();
     void CallStateInit();
     void SetState(int state);
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char daPeach_c_size_must_be_0x36c[
     sizeof(daPeach_c) == 0x36c ? 1 : -1];
-#endif
 
 #endif

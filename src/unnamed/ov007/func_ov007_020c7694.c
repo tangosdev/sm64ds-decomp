@@ -1,38 +1,22 @@
-// @symbol func_ov007_020c7694
-/* recovered: shared common types */
-#include "common.h"
-struct E {
-    int f0;
-    int f4;
-    int len;            // 0x8
-    struct Vector3 v;      // 0xc
-};
+#include "Ov007Spring.h"
+#include "nitro/fx/fx_vec.h"
 
-struct T {
-    char pad4[4];
-    int f4;             // 0x4
-    struct E **arr;     // 0x8
-    int fc;             // 0xc
-    int f10;            // 0x10
-};
-
-extern void SubVec3(struct Vector3 *a, struct Vector3 *b, struct Vector3 *c);
-extern int LenVec3(struct Vector3 *v);
-
-void func_ov007_020c7694(struct T *t, struct Vector3 *base)
-{
+/* Sets each link's rest offset and length from the rest points: link i
+ * runs from rest[i] to rest[i + 1], and in a closed list (flags bit 1) the
+ * last one wraps to rest[0]. */
+void func_ov007_020c7694(Ov007PointList *list, VecFx32 *rest) {
     int n;
     int cnt;
     int i;
 
-    n = t->f4;
+    n = list->count;
     if (n <= 1) {
         cnt = 0;
     } else {
-        cnt = n - ((t->fc & 2) ? 0 : 1);
+        cnt = n - ((list->flags & 2) ? 0 : 1);
     }
 
-    switch (t->f10) {
+    switch (list->springMode) {
     case 0:
     case 1:
     case 2:
@@ -41,10 +25,10 @@ void func_ov007_020c7694(struct T *t, struct Vector3 *base)
         if (cnt <= 0)
             return;
         do {
-            int j = (i < t->f4 - 1) ? i + 1 : 0;
-            struct E *e = t->arr[i];
-            SubVec3(&base[i], &base[j], &e->v);
-            e->len = LenVec3(&e->v);
+            int j = (i < list->count - 1) ? i + 1 : 0;
+            Ov007Link *e = list->links[i];
+            VEC_Subtract(&rest[i], &rest[j], &e->dir);
+            e->length = VEC_Mag(&e->dir);
             i++;
         } while (i < cnt);
         break;

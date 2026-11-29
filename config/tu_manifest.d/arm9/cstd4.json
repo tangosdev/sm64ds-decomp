@@ -7,8 +7,8 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x0206dab4..0x0206ece0, 29 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
-    "TOP EDGE: the five CP15 coprocessor functions (0x0206da64..0x0206dab4) that opened this TU moved to src/engine/cp15/CP154.cpp -- the `CP15 region 7` run in notes/mangled-fold-decisions.md, widened left by job X03 to cover the three p15 primitives. BOTTOM EDGE: func_0206ece0 (float2str, 0x0206ece0..0x0206f338) matches under -lang c++ but cannot enroll: it calls func_01ff9e2c, an inner address of the enrolled itcm asm blob func_01ff97d8.o which exports only its outer symbol, and the same wall blocks func_0206f46c (_deq at 0x01ff9d40, same blob). A TU claims one contiguous .text span, so the absorb stops at their first address and func_0206f338/func_0206f820/func_0206fb08 behind them stay one-function sources too. func_0206fd6c (parse_format) is C-only under -lang c++ (SROA: candidate 0x52c vs target 0x5dc); src/cstd6.cpp (0x02070348..0x020707a4) stays beyond it.",
-    "NAMESPACE-LOCAL COMPLETE: the run is the head of the cstd tail band per the `cstd tail` fold note -- the swp atomic, cstd::__builtin_trap/abs, the runtime helpers, and the MSL printf engine __pformatter (func_0206e4a4) with its __fill_mem/entry helpers. func_0206e330..func_0206e4a4 compile byte-identical under extern \"C\" in -lang c++."
+    "TOP EDGE: the five CP15 coprocessor functions (0x0206da64..0x0206dab4) that opened this TU moved to src/engine/cp15/CP154.cpp -- the `CP15 region 7` run in notes/mangled-fold-decisions.md, widened left by job X03 to cover the three p15 primitives. BOTTOM EDGE: float2str (0x0206ece0..0x0206f338) matches under -lang c++ but cannot enroll: it calls func_01ff9e2c, an inner address of the enrolled itcm asm blob func_01ff97d8.o which exports only its outer symbol, and the same wall blocks double2hex (_deq at 0x01ff9d40, same blob). A TU claims one contiguous .text span, so the absorb stops at their first address and round_decimal/longlong2str/long2str behind them stay one-function sources too. parse_format (parse_format) is C-only under -lang c++ (SROA: candidate 0x52c vs target 0x5dc); src/cstd6.cpp (0x02070348..0x020707a4) stays beyond it.",
+    "NAMESPACE-LOCAL COMPLETE: the run is the head of the cstd tail band per the `cstd tail` fold note -- the swp atomic, cstd::__builtin_trap/abs, the runtime helpers, and the MSL printf engine __pformatter with its __fill_mem/entry helpers. func_0206e330..__pformatter compile byte-identical under extern \"C\" in -lang c++."
   ],
   "sections": [
     {
@@ -33,21 +33,21 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_0206dac4",
+      "symbol": "__exit",
       "address": "0x0206dac4",
       "size": "0x00000134",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dac4.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_0206dbf8",
+      "symbol": "exit",
       "address": "0x0206dbf8",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dbf8.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_0206dc4c",
+      "symbol": "abort",
       "address": "0x0206dc4c",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dc4c.c",
@@ -96,126 +96,126 @@
       "ordinal": 10
     },
     {
-      "symbol": "func_0206df14",
+      "symbol": "__flush_all",
       "address": "0x0206df14",
       "size": "0x00000070",
       "legacy_source": "src/unnamed/arm9/0206/func_0206df14.c",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN4cstd3absEi",
+      "symbol": "abs",
       "address": "0x0206df84",
       "size": "0x0000000c",
       "legacy_source": "src/_ZN4cstd3absEi.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "func_0206df90",
+      "symbol": "__flush_buffer",
       "address": "0x0206df90",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0206/func_0206df90.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_0206e030",
+      "symbol": "__prep_buffer",
       "address": "0x0206e030",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e030.c",
       "ordinal": 14
     },
     {
-      "symbol": "func_0206e068",
+      "symbol": "__convert_from_newlines",
       "address": "0x0206e068",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e068.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_0206e06c",
+      "symbol": "fflush",
       "address": "0x0206e06c",
       "size": "0x00000118",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e06c.c",
       "ordinal": 16
     },
     {
-      "symbol": "func_0206e184",
+      "symbol": "wcstombs",
       "address": "0x0206e184",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e184.c",
       "ordinal": 17
     },
     {
-      "symbol": "func_0206e218",
+      "symbol": "wctomb",
       "address": "0x0206e218",
       "size": "0x00000028",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e218.c",
       "ordinal": 18
     },
     {
-      "symbol": "func_0206e240",
+      "symbol": "__wctomb_noconv",
       "address": "0x0206e240",
       "size": "0x00000014",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e240.c",
       "ordinal": 19
     },
     {
-      "symbol": "func_0206e254",
+      "symbol": "__mbtowc_noconv",
       "address": "0x0206e254",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e254.c",
       "ordinal": 20
     },
     {
-      "symbol": "func_0206e28c",
+      "symbol": "memcmp",
       "address": "0x0206e28c",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e28c.c",
       "ordinal": 21
     },
     {
-      "symbol": "func_0206e2cc",
+      "symbol": "memchr",
       "address": "0x0206e2cc",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e2cc.c",
       "ordinal": 22
     },
     {
-      "symbol": "func_0206e2f8",
+      "symbol": "memset",
       "address": "0x0206e2f8",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e2f8.c",
       "ordinal": 23
     },
     {
-      "symbol": "func_0206e310",
+      "symbol": "memcpy",
       "address": "0x0206e310",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e310.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_0206e330",
+      "symbol": "__fill_mem",
       "address": "0x0206e330",
       "size": "0x000000ac",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e330.c",
       "ordinal": 25
     },
     {
-      "symbol": "func_0206e3dc",
+      "symbol": "vsnprintf",
       "address": "0x0206e3dc",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e3dc.c",
       "ordinal": 26
     },
     {
-      "symbol": "func_0206e450",
+      "symbol": "__StringWrite",
       "address": "0x0206e450",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e450.c",
       "ordinal": 27
     },
     {
-      "symbol": "func_0206e4a4",
+      "symbol": "__pformatter",
       "address": "0x0206e4a4",
       "size": "0x0000083c",
       "legacy_source": "src/unnamed/arm9/0206/func_0206e4a4.c",
@@ -230,8 +230,8 @@
     "The name is the tree's class name plus the numeric suffix already used in the tree (cstd4.cpp beside the other cstd runs, the same shape as d_s_mg_jump2.cpp beside d_s_mg_jump.cpp). Juan 2026-10-11.",
     "The file is written ROM-ascending. Whole-function asm emits in source order, and each compiled body sits under a per-function defer_codegen off so it emits there too.",
     "The five CP15 functions that used to head this file moved to src/engine/cp15/CP154.cpp per the `CP15 region 7` fold note.",
-    "Absorbed the four C-compatible helpers func_0206e330..func_0206e4a4 (job X03): each compiles byte-identical under -lang c++ inside the file's extern \"C\" block. Their shared print_format type is declared once ahead of them; func_0206e4a4's local size_t typedef was dropped (header size_t is the same ABI).",
-    "func_0206ece0..func_0206fb08 stay shards: byte-identical as C++ but unenrollable -- func_0206ece0 calls func_01ff9e2c and func_0206f46c calls _deq, both inner addresses of the enrolled itcm asm blob func_01ff97d8.o, which exports only its outer name; the contiguous-span rule walls off the stretch between them.",
+    "Absorbed the four C-compatible helpers func_0206e330..__pformatter (job X03): each compiles byte-identical under -lang c++ inside the file's extern \"C\" block. Their shared print_format type is declared once ahead of them; __pformatter's local size_t typedef was dropped (header size_t is the same ABI).",
+    "float2str..long2str stay shards: byte-identical as C++ but unenrollable -- float2str calls func_01ff9e2c and double2hex calls _deq, both inner addresses of the enrolled itcm asm blob func_01ff97d8.o, which exports only its outer name; the contiguous-span rule walls off the stretch between them.",
     "The five CP15 functions that used to head this file moved to src/engine/cp15/CP154.cpp per the `CP15 region 7` fold note.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way. (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
   ],
@@ -300,28 +300,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,

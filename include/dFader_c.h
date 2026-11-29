@@ -15,7 +15,7 @@
  *
  * LAYOUT. dFader_c is polymorphic -- the ROM carries its vtable at data_0208eafc,
  * and dFader_c::~dFader_c stores it into [this+0x0]. So the vptr is at 0x0 and the first
- * data member starts at 0x4. dFader_c::AdvanceInterp reads a Fix12i at 0x8 and
+ * data member starts at 0x4. dFader_c::AdvanceInterp reads an fx32 at 0x8 and
  * passes &[this+0x4] to the 20.12 approach helper at 0x0203ae58, which pins
  * currInterp=0x4 and speed=0x8, both 4 bytes. dFdWipe_c::dFdWipe_c writes
  * 0x1000 to [this+0x4] and 0 to [this+0x8] on the way up the chain, which is
@@ -53,18 +53,16 @@
  *
  * FIXED POINT. currInterp runs 0..0x1000 -- 0.0..1.0 in 20.12. SetToEnd writes
  * 0x1000 and SetToStart writes 0; SetForwardTime derives speed as 1.0/frames
- * via cstd::fdiv and SetBackwardTime the same with the sign flipped, which is
+ * via FX_Div and SetBackwardTime the same with the sign flipped, which is
  * why AdvanceInterp picks its target from the sign of speed.
  *
  * Field NAMES are inferred from behaviour and cannot change codegen, so they are
  * safe to improve. Offsets, widths and vtable slots are pinned by the bytes.
  */
 #ifdef __cplusplus
-extern "C" void _ZN6Memory16operator_delete2EPv(void *);
-
 struct dFader_c {
-    Fix12i currInterp;  /* 0x04 -- current fade level, 0..0x1000 */
-    Fix12i speed;       /* 0x08 -- per-frame delta; sign selects the target */
+    fx32 currInterp; /* 0x04 -- current fade level, 0..0x1000 */
+    fx32 speed;      /* 0x08 -- per-frame delta; sign selects the target */
 
     /* Declared first, making the destructor the key function. The D0/D1/D2
        sources now define a real dFader_c::~dFader_c(); mwcc therefore emits its
@@ -72,16 +70,10 @@ struct dFader_c {
        licensed variant and binds `_ZTV8dFader_c` to the ROM-proven address point. */
     virtual ~dFader_c();                                /* slots 0 (D1), 1 (D0) */
 
-    /* Every deleting destructor in this hierarchy ends at
-       Memory::operator_delete2 (0x0203cbcc). Keeping that class delete path
-       inline makes mwcc emit the ROM's direct call instead of global
-       `_ZdlPv`; it adds neither object state nor a vtable slot. */
-    void operator delete(void *ptr) { _ZN6Memory16operator_delete2EPv(ptr); }
-
     /* Pure, all eight: the corresponding words in data_0208eafc are null. */
     virtual void AdvanceFade() = 0;                  /* slot 2 */
-    virtual int  SetBackwardTime(u32 frames) = 0;    /* slot 3 */
-    virtual int  SetForwardTime(u32 frames) = 0;     /* slot 4 */
+    virtual int SetBackwardTime(u32 frames, u32) = 0; /* slot 3 */
+    virtual int SetForwardTime(u32 frames, u32) = 0;  /* slot 4 */
     virtual int  IsAtStart() = 0;                    /* slot 5 */
     virtual int  IsAtEnd() = 0;                      /* slot 6 */
     virtual int  IsBetweenStartAndEnd() = 0;         /* slot 7 */
@@ -92,17 +84,14 @@ struct dFader_c {
     void AdvanceInterp();
 };
 
-#ifndef SM64DS_PLATFORM_PC
-/* ROM layout under mwccarm; host ABI divergence is tracked separately. */
 typedef char dFader_c_size_must_be_0xc[sizeof(dFader_c) == 0xc ? 1 : -1];
-#endif
 #else
 /* Same object, spelled for remaining C consumers: C cannot express the virtual
    functions, so the vptr the compiler would place is explicit. */
 struct dFader_c {
     void*  vtable;      /* 0x00 */
-    Fix12i currInterp;  /* 0x04 */
-    Fix12i speed;       /* 0x08 */
+    fx32 currInterp;    /* 0x04 */
+    fx32 speed;         /* 0x08 */
 };
 #endif
 

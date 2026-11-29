@@ -14,111 +14,110 @@
  * written FIRST. The inline destructor in include/daObjMcWater_c.h emits
  * the retail D1/D0 pair first and emits no D2 body.
  *
- * deslop leftovers:
- * - TextureTransformer::SetFile / dBgW_KcMbg::SetFile 6az: InitResources
- *   passes Fix12<int> by value; the header method form size-DIFFs.
- * - SharedFilePtr +4: InitResources' TextureTransformer::Prepare reads the
- *   BMD at data_ov009_02113c68 +4; SharedFilePtr.h has no fields.
- * - data_ov009_02113c68 / 02113c70 / 02112bc4 / 02112c38 model/KCL/BTA/CLPS
- *   handles and data_ov009_02113d8c / 02113de0 / 02113e34 spawn tables;
- *   this TU consumes them, overlay .bss/.data owns them.
- * - S14: g_profile_MC_WATER stays outside the licensed .text.
- * - func_ov009_02111b1c stays a C-linkage free function; the cartridge
- *   gives it a global symbol other config still names.
- * - no Player.h.
- *
- * Absorbed these legacy one-function sources (ROM address order), all deleted
- * by tools/tu_promote.py:
- *   [0] 0x02111a70  src/_ZN14daObjMcWater_cD1Ev.cpp
- *   [1] 0x02111abc  src/_ZN14daObjMcWater_cD0Ev.cpp
- *   [2] 0x02111b1c  src/func_ov009_02111b1c.cpp
- *   [3] 0x02111bd4  src/_ZN14daObjMcWater_c16CleanupResourcesEv.cpp
- *   [4] 0x02111c18  src/_ZN14daObjMcWater_c6RenderEv.cpp
- *   [5] 0x02111c4c  src/_ZN14daObjMcWater_c8BehaviorEv.cpp
- *   [6] 0x02111c74  src/_ZN14daObjMcWater_c13InitResourcesEv.cpp
- *   [7] 0x02111d8c  src/daObjMcWater_c_classInit.c
+ * Notes:
+ * - The model/KCL handles, the three spawn tables and the BTA/CLPS blocks
+ *   this class loads are defined here.
+ * - g_profile_MC_WATER stays outside the licensed .text.
  */
 
 #include "common.h"
+#include "CLPS.h"
 #include "daObjMcWater_c.h"
 #include "SharedFilePtr.h"
 #include "dBgW.h"
+#include "SaveBlock.h"
+#include "private/BTA_File.h"
+#include "SpawnInfo.h"
 
 struct BMD_File;
-struct BTA_File;
 struct KCL_File;
-struct CLPS_Block;
 
-extern "C" {
-void func_ov009_02111b1c(daObjMcWater_c *self);
-void _ZN18TextureTransformer7SetFileER8BTA_Filei5Fix12IiEj(
-    void *self, void *bta, int a, int fix, unsigned b);
-void _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-    void *self, void *kcl, void *mtx, int fix, short s, void *clps);
+extern unsigned char gGameMode;
+extern int gWaterHeight;
 
-extern void *data_ov009_02113c68[];
-extern SharedFilePtr data_ov009_02113c70;
+/* Stage data owned by d_s_map_ov009.c: the water texture animation and
+ * surface collision properties. */
 extern BTA_File data_ov009_02112bc4;
 extern CLPS_Block data_ov009_02112c38;
-extern Vector3 data_ov009_02113d8c[];
-extern Vector3 data_ov009_02113de0[];
-extern Vector3 data_ov009_02113e34[];
-extern unsigned char data_0209f2d8[];
-extern int data_0209caa0[];
-extern int data_0209f32c;
-}
+
+/* Runtime asset handles, distinct from the NitroFS file IDs. */
+enum daObjMcWater_c_AssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
+
+/* This TU's file handles and spawn tables, in the order the retail
+   initializer (0x02112524) builds them. */
+ModelFile gMcWaterModelFile(ASSET_MC_WATER_BMD);
+ClsnFile gMcWaterCollisionFile(ASSET_MC_WATER_KCL);
+
+/* SpawnWaterfalls spawns actor 0xc5 at each of the seven positions in one
+   of these tables. Its default table: */
+Vector3 data_ov009_02113d8c[7] = {
+    Vector3(-0x16b2000, -0x5a000, -0x9f6000),  Vector3(-0x15e0000, -0x5a000, -0xad2000),
+    Vector3(-0x1540000, -0x5a000, -0xbc2000),  Vector3(-0x14aa000, -0x5a000, -0xcbc000),
+    Vector3(-0x1450000, -0x5a000, -0xdca000),  Vector3(-0x141e000, -0x5a000, -0xeec000),
+    Vector3(-0x141e000, -0x5a000, -0x100e000),
+};
+
+/* ... when bit 0x80000 of gSaveBlock.file.flags2 is set: */
+Vector3 data_ov009_02113e34[7] = {
+    Vector3(-0x152c000, -0x320000, -0x97e000), Vector3(-0x1450000, -0x320000, -0xa46000),
+    Vector3(-0x13a6000, -0x320000, -0xb2c000), Vector3(-0x1324000, -0x320000, -0xc30000),
+    Vector3(-0x12ac000, -0x320000, -0xd34000), Vector3(-0x12ac000, -0x320000, -0xda2000),
+    Vector3(-0x1298000, -0x320000, -0xe56000),
+};
+
+/* ... and when gGameMode is 1: */
+Vector3 data_ov009_02113de0[7] = {
+    Vector3(-0x14d2000, -0x42e000, -0x960000), Vector3(-0x140a000, -0x42e000, -0xa32000),
+    Vector3(-0x136a000, -0x42e000, -0xb18000), Vector3(-0x12f2000, -0x42e000, -0xc12000),
+    Vector3(-0x1284000, -0x42e000, -0xd0c000), Vector3(-0x1266000, -0x42e000, -0xe1a000),
+    Vector3(-0x128e000, -0x42e000, -0xf32000),
+};
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol daObjMcWater_c_classInit
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: CastleWater_Spawn. */
-extern "C" daObjMcWater_c *daObjMcWater_c_classInit()
-{
+daObjMcWater_c *daObjMcWater_c_classInit() {
     return new daObjMcWater_c();
 }
 
+static inline int IsVsMode(void) {
+    return gGameMode == 1;
+}
+
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN14daObjMcWater_c13InitResourcesEv
-int daObjMcWater_c::InitResources()
-{
-    int b = (int)(data_0209f2d8[0] == 1);
-    if (b == 0) {
-        if (data_0209caa0[2] & 0x80000) {
-            mPosY = -0x2bc000;
+int daObjMcWater_c::InitResources() {
+    if (!IsVsMode()) {
+        if (gSaveBlock.file.flags2 & 0x80000) {
+            mPos.y = -0x2bc000;
         }
     }
     {
-        BMD_File *bmd = (BMD_File *)Model::LoadFile(*(SharedFilePtr *)data_ov009_02113c68);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(gMcWaterModelFile);
         mModel.SetFile(bmd, 1, 0x14);
     }
-    TextureTransformer::Prepare(*(BMD_File *)data_ov009_02113c68[1], data_ov009_02112bc4);
-    /* 6az: header SetFile takes Fix12<int> by value. */
-    _ZN18TextureTransformer7SetFileER8BTA_Filei5Fix12IiEj(
-        &mTexTransformer, &data_ov009_02112bc4, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, data_ov009_02112bc4);
+    mTexTransformer.SetFile(data_ov009_02112bc4, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
-        KCL_File *kcl = (KCL_File *)dBgW_Kc::LoadFile(data_ov009_02113c70);
-        /* 6az: header SetFile takes Fix12<int> by value. */
-        _ZN10dBgW_KcMbg7SetFileEP8KCL_FileRK9Matrix4x35Fix12IiEsR10CLPS_Block(
-            &mMeshCollider, kcl, &mClsnMat, 0x1000, mAngleY, &data_ov009_02112c38);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gMcWaterCollisionFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov009_02112c38);
     }
     mMeshCollider.Enable(this);
     {
-        int v = mPosY - 0x64000;
-        if (data_0209f32c > v) data_0209f32c = v;
+        int v = mPos.y - 0x64000;
+        if (gWaterHeight > v)
+            gWaterHeight = v;
     }
-    func_ov009_02111b1c(this);
+    SpawnWaterfalls();
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN14daObjMcWater_c8BehaviorEv
-int daObjMcWater_c::Behavior()
-{
+int daObjMcWater_c::Behavior() {
     mTexTransformer.speed = 0x1000;
     mTexTransformer.Advance();
     return 1;
@@ -126,9 +125,7 @@ int daObjMcWater_c::Behavior()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN14daObjMcWater_c6RenderEv
-int daObjMcWater_c::Render()
-{
+int daObjMcWater_c::Render() {
     mTexTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
@@ -136,11 +133,9 @@ int daObjMcWater_c::Render()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN14daObjMcWater_c16CleanupResourcesEv
-int daObjMcWater_c::CleanupResources()
-{
-    ((SharedFilePtr *)data_ov009_02113c68)->Release();
-    data_ov009_02113c70.Release();
+int daObjMcWater_c::CleanupResources() {
+    gMcWaterModelFile.Release();
+    gMcWaterCollisionFile.Release();
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     return 1;
@@ -148,30 +143,29 @@ int daObjMcWater_c::CleanupResources()
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol func_ov009_02111b1c
-extern "C" void func_ov009_02111b1c(daObjMcWater_c *self)
-{
+void daObjMcWater_c::SpawnWaterfalls() {
     Vector3 *vec;
     int i;
-    int b = (int)(data_0209f2d8[0] == 1);
-    if (b != 0) {
-        if (self->mPosX > 0) return;
+    if (IsVsMode()) {
+        if (mPos.x > 0)
+            return;
         vec = data_ov009_02113de0;
     } else {
-        vec = (data_0209caa0[2] & 0x80000) ? data_ov009_02113e34 : data_ov009_02113d8c;
+        vec = (gSaveBlock.file.flags2 & 0x80000) ? data_ov009_02113e34 : data_ov009_02113d8c;
     }
     for (i = 0; i < 7; i++) {
-        dActor_c::Spawn(0xc5, 0, vec[i], 0, self->mAreaId, -1);
+        dActor_c::Spawn(0xc5, 0, vec[i], 0, mAreaId, -1);
     }
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-// @symbol _ZN14daObjMcWater_cD1Ev
-// @symbol _ZN14daObjMcWater_cD0Ev
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjMcWater_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
    D1 and then D0 -- the cartridge's own order -- and no leaf D2. Writing the
    body out of line here instead flips them to D0-before-D1 and the isolation
    step rejects the object.
  */
+
+extern "C" SpawnInfo<daObjMcWater_c> g_profile_MC_WATER = {
+    daObjMcWater_c_classInit, 338, 338, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000};

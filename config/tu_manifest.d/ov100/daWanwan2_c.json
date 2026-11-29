@@ -1,16 +1,16 @@
 {
   "id": "ov100/daWanwan2_c",
   "module": "ov100",
-  "source": "src/actors/daWanwan2_c.cpp",
-  "promoted_source": "src/actors/daWanwan2_c.cpp",
+  "source": "src/game/actors/d_a_wanwan2.cpp",
+  "promoted_source": "src/game/actors/d_a_wanwan2.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "HISTORY: contiguous linker run: 0x21431c4..0x21442dc, 16 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. daIbl_c_classInit (src/actors/daIbl_c.cpp) ends exactly at 0x021431c4 below it.",
+    "HISTORY: contiguous linker run: 0x21431c4..0x21442dc, 16 function(s), from build/tu_map.json (tools/tu_map.py) -- the whole unit. daIbl_c_classInit (src/game/actors/d_a_ibl.cpp) ends exactly at 0x021431c4 below it.",
     "class label(s): daWanwan2_c (tu_map also tags daIbl_c, read from three words past daIbl_c's 31-slot vtable that are really this class's state-table pointer-to-member constants)",
     "module sinit corroboration: 7 sinit(s) / 7 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "HISTORY: upper edge: daWanwan2_c_classInit (src/d_a_wanwan2.cpp, 0x021442dc..0x021443f4) abuts this unit with no gap and stays a separate source: `return new daWanwan2_c;` omits its three __cxa_vec_ctor calls over the Vector3/Vector3s arrays (0xa4 bytes for 0x118). daDoor_c's D1 starts exactly at 0x021443f4 above it.",
-    "CLASSINIT TAIL FOLD (2026-10-09): daWanwan2_c_classInit (0x021442dc..0x021443f4) abuts this TU's .text end with no gap and is now inside it, appended last under the file-level #pragma defer_codegen off. `return new daWanwan2_c;` still comes out 0xa4 for 0x118 (no __cxa_vec_ctor over the Vector3/Vector3s arrays, since types.h's Vector3 and Vector3s declare no constructor), so the retired shard's hand-spelled C++ body moves in verbatim with its mangled externs kept TU-local. It builds only this class, for the WANWAN2 profile; the unit is 0x021431c4..0x021443f4, bounded above by src/actors/daDoor_c.cpp, which starts exactly at 0x021443f4."
+    "HISTORY before the classInit tail fold: the separate daWanwan2_c_classInit shard adjoined this text run and an older natural-new probe emitted 0xa4 bytes without its array construction calls. That measurement predates the current headers; current bounded probe details are recorded below.",
+    "CLASSINIT TAIL FOLD (2026-10-09): daWanwan2_c_classInit at 0x021442dc..0x021443f4 is the final function in this 17-function TU. The unit covers 0x021431c4..0x021443f4 and adjoins daDoor_c. The previously retained manual chain is now replaced by native new after composing the complete reviewed Vector3s lifecycle change from PR #3783. The factory retains all 0x118 bytes, all array construction calls, and their actual callback destinations."
   ],
   "sections": [
     {
@@ -32,6 +32,11 @@
       "name": ".bss",
       "start": "0x021486a4",
       "end": "0x02148704"
+    },
+    {
+      "name": ".data",
+      "start": "0x02147ff8",
+      "end": "0x02148014"
     }
   ],
   "functions": [
@@ -50,56 +55,56 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_ov100_02143370",
+      "symbol": "_ZN11daWanwan2_c19func_ov100_02143370Ev",
       "address": "0x02143370",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov100_02143370.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "func_ov100_0214344c",
+      "symbol": "_ZN11daWanwan2_c19func_ov100_0214344cEv",
       "address": "0x0214344c",
       "size": "0x0000019c",
       "legacy_source": "src/func_ov100_0214344c.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_ov100_021435e8",
+      "symbol": "_ZN11daWanwan2_c19func_ov100_021435e8Ev",
       "address": "0x021435e8",
       "size": "0x000001ec",
       "legacy_source": "src/func_ov100_021435e8.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "func_ov100_021437d4",
+      "symbol": "_ZN11daWanwan2_c19func_ov100_021437d4Ev",
       "address": "0x021437d4",
       "size": "0x000002d0",
       "legacy_source": "src/func_ov100_021437d4.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_ov100_02143aa4",
+      "symbol": "_Z19func_ov100_02143aa4P11daWanwan2_c",
       "address": "0x02143aa4",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov100_02143aa4.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_ov100_02143ae0",
+      "symbol": "_Z19func_ov100_02143ae0P11daWanwan2_c",
       "address": "0x02143ae0",
       "size": "0x00000038",
       "legacy_source": "src/func_ov100_02143ae0.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_ov100_02143b18",
+      "symbol": "_ZN11daWanwan2_c8SetStateEP10ChompState",
       "address": "0x02143b18",
       "size": "0x00000050",
       "legacy_source": "src/func_ov100_02143b18.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "func_ov100_02143b68",
+      "symbol": "_ZN11daWanwan2_c19func_ov100_02143b68Ev",
       "address": "0x02143b68",
       "size": "0x00000148",
       "legacy_source": "src/func_ov100_02143b68.cpp",
@@ -148,14 +153,36 @@
       "ordinal": 15
     },
     {
-      "symbol": "daWanwan2_c_classInit",
+      "symbol": "_Z21daWanwan2_c_classInitv",
       "address": "0x021442dc",
       "size": "0x00000118",
       "legacy_source": "src/d_a_wanwan2.cpp",
       "ordinal": 16
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov100_02147ff8",
+      "address": "0x02147ff8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "walk execute pointer-to-member image"
+    },
+    {
+      "symbol": "data_ov100_02148000",
+      "address": "0x02148000",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "walk enter pointer-to-member image"
+    },
+    {
+      "symbol": "data_ov100_02148008",
+      "address": "0x02148008",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "home offset, -160 units in Y"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov100_021486a4",
@@ -229,9 +256,13 @@
     "func_ov100_02143b68 copies the identity matrix through a twelve-word array struct; the C++ Matrix4x3 copy is the struct-copy DIFF described in notes/cpp-class-form.md (0x184 bytes for 0x148 inside this TU).",
     "func_ov100_02143b18 and Behavior share one pointer-to-member pair type (ChompState: enter, execute) over a non-polymorphic stand-in class; the two legacy shards each spelled their own.",
     "func_ov100_02143aa4 is the execute member of the only state (pointer-to-member constant data_ov100_02147ff8, copied by the module's static initializer into data_ov100_021486f4), with func_ov100_02143ae0 as its enter (data_ov100_02148000). Those constants follow daIbl_c's 31-slot vtable directly, which is where tu_map's daIbl_c tag and the old 'RollingIronBall_Kill' label came from.",
-    "HISTORY: daWanwan2_c_classInit (0x021442dc..0x021443f4) is not folded: `return new daWanwan2_c;` emits 0xa4 bytes for 0x118, without the three __cxa_vec_ctor calls (func_0203d384 over the two Vector3 arrays, func_0203d73c over the Vector3s array), because types.h's Vector3 and Vector3s declare no constructor. src/d_a_wanwan2.cpp keeps it.",
-    "Static initializer folded: the two Wanwan2ModelFilePtr handles (files 0x9c02/0x9c01), the two Wanwan2AnimFileHandle handles (files 0x9c04/0x9c03), their destructor-registration nodes, and the ChompState walking record move out of the handwritten src/unnamed shard into src/actors/daWanwan2_c.cpp. The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov100_021475a4 with the same instruction sequence, literal pool order and relocation sites; the handwritten shard is retired. Unlike the stale fold/ov100-wanwan2-sinit attempt, the two state functions stay free functions and the record plain-copies the ROM PMF constants (curling precedent). @962/@963/@964/@965 all clashed with the fleet and are renamed (@962->@169, @963->@170, @964->@171, @965->@172). The .bss claim 0x021486a4..0x02148704 ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
-    "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares."
+    "HISTORY before the classInit tail fold: an older default-new probe emitted 0xa4 without the three array construction calls. The factory is now folded and its pre-lifecycle probe emitted 0xec with two Vector3 array calls and one omitted Vector3s array call; see the lifecycle continuation below. The old no-Vector3-constructor explanation is superseded.",
+    "Static initializer folded: the two Wanwan2ModelFilePtr handles (files 0x9c02/0x9c01), the two Wanwan2AnimFileHandle handles (files 0x9c04/0x9c03), their destructor-registration nodes, and the ChompState walking record move out of the handwritten src/unnamed shard into src/game/actors/d_a_wanwan2.cpp. The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov100_021475a4 with the same instruction sequence, literal pool order and relocation sites; the handwritten shard is retired. Unlike the stale fold/ov100-wanwan2-sinit attempt, the two state functions stay free functions and the record plain-copies the ROM PMF constants (curling precedent). @962/@963/@964/@965 all clashed with the fleet and are renamed (@962->@169, @963->@170, @964->@171, @965->@172). The .bss claim 0x021486a4..0x02148704 ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
+    "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares.",
+    "Native factory continuation after the Vector3s lifecycle dependency: return new daWanwan2_c() retains the retail 0x118-byte factory and all five array-construction calls. The actual Vector3[6] arrays at +0x6d8/+0x720 use func_0203d384 with Vector3 D1; Vector3s[6] at+0x768 uses func_0203d73c with Vector3s D1. Existing canonical duplicate policy forms verify both complete emitted constructor bodies. Four raw destructor-registration node inputs are measured at @1007..@1010 instead of @1006..@1009; initializer offsets and canonical @169..@172 remain unchanged. Earlier factory measurements in this manifest are historical.",
+    "Collision property member calls replace local helper declarations. Reconciled 4 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (44 sections, 243 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
+    "Static initializer folded: the two Wanwan2ModelFilePtr handles (files 0x9c02/0x9c01), the two Wanwan2AnimFileHandle handles (files 0x9c04/0x9c03), their destructor-registration nodes, and the ChompState walking record move out of the handwritten src/unnamed shard into src/game/actors/d_a_wanwan2.cpp. The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov100_021475a4 with the same instruction sequence, literal pool order and relocation sites; the handwritten shard is retired. Unlike the stale fold/ov100-wanwan2-sinit attempt, the two state functions stay free functions and the record plain-copies the ROM PMF constants (curling precedent). @962/@963/@964/@965 all clashed with the fleet and are renamed (@962->@947, @963->@948, @964->@949, @965->@950). The .bss claim 0x021486a4..0x02148704 ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
+    "Native factory continuation after the Vector3s lifecycle dependency: return new daWanwan2_c() retains the retail 0x118-byte factory and all five array-construction calls. The actual Vector3[6] arrays at +0x6d8/+0x720 use func_0203d384 with Vector3 D1; Vector3s[6] at+0x768 uses func_0203d73c with Vector3s D1. Existing canonical duplicate policy forms verify both complete emitted constructor bodies. Four raw destructor-registration node inputs are measured at @1007..@1010 instead of @1006..@1009; initializer offsets and canonical @947..@950 remain unchanged. Earlier factory measurements in this manifest are historical."
   ],
   "compiler_only_output": [
     {
@@ -256,7 +287,7 @@
     {
       "symbol": "_ZTV11daWanwan2_c",
       "disposition": "deadstrip-data",
-      "reason": "The out-of-line destructor is the key function, so this TU emits the vtable. ov100:0x02148054 is in .data, outside the licensed text span 0x021431c4..0x021442dc. D1 and D0 store this vptr, as does the separate factory; text-only production discards the emitted copy and retains cartridge data.",
+      "reason": "The key-function destructor emits the full vtable including its ABI preamble. Canonical ov100:0x02148054 is the slot-array address point in unowned data, outside this TU text/init/ctor/BSS claims. Both destructors and the folded factory use this canonical vptr; ordinary production verifies all emitted metadata bytes and typed relocations before externalizing the unowned copy.",
       "canonical_module": "ov100",
       "canonical_address": "0x02148054"
     },
@@ -329,6 +360,22 @@
       "reason": "Owning the key function makes mwcc emit the whole inherited RTTI chain as vague linkage; this is the typeinfo name for an ancestor. The cartridge keeps the canonical copy at arm9:0x02086e60, outside this TU's licensed range (.text 0x021431c4-0x021442dc), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge before production isolation discards it.",
       "canonical_module": "arm9",
       "canonical_address": "0x02086e60"
+    },
+    {
+      "symbol": "_ZN7Vector3C1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_symbol": "func_0203d384",
+      "canonical_module": "arm9",
+      "canonical_address": "0x0203d384",
+      "reason": "The retail factory and native destructor pair the same array offset, count 6 and element stride with this constructor and destructor. All 280 raw factory bytes and 18 other typed edges agree; emitted native constructor names at +0x108/+0x114 resolve to the original callbacks. The policy uses the same verified element lifecycles as the complete Wiggler dependency; complete constructor bodies are independently checked."
+    },
+    {
+      "symbol": "_ZN8Vector3sC1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_symbol": "func_0203d73c",
+      "canonical_module": "arm9",
+      "canonical_address": "0x0203d73c",
+      "reason": "The retail factory and native destructor pair the same array offset, count 6 and element stride with this constructor and destructor. All 280 raw factory bytes and 18 other typed edges agree; emitted native constructor names at +0x108/+0x114 resolve to the original callbacks. The policy uses the same verified element lifecycles as the complete Wiggler dependency; complete constructor bodies are independently checked."
     }
   ],
   "verification": {
@@ -453,6 +500,13 @@
           "start": "0x021486a4",
           "end": "0x02148704",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x02147ff8",
+          "end": "0x02148014",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
@@ -557,28 +611,8 @@
       },
       "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
-      "symbolCheckErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
-      "symbolCheckBaselineErrors": [
-        "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
-        "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
-        "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
-        "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
-      ],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
@@ -591,7 +625,7 @@
   "production_mode": "intact-object",
   "init": [
     {
-      "symbol": "__sinit_daWanwan2_c.cpp",
+      "symbol": "__sinit_d_a_wanwan2.cpp",
       "address": "0x021475a4",
       "size": "0xf4",
       "binding": "STB_GLOBAL",
@@ -600,81 +634,44 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_daWanwan2_c.cpp",
+      "symbol": ".p__sinit_d_a_wanwan2.cpp",
       "address": "0x02147df0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail; the other .ctor words belong to the remaining shards"
     }
   ],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN19Wanwan2ModelFilePtrC1Ej",
-      "canonical_symbol": "func_02017acc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017acc",
-      "evidence": "retail initializer call destination and the model wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN19Wanwan2ModelFilePtrD1Ev",
-      "canonical_symbol": "func_02017ab4",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017ab4",
-      "evidence": "retail destructor registration destination and the model wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "_ZN21Wanwan2AnimFileHandleC1Ej",
-      "canonical_symbol": "_ZN13SharedFilePtr9ConstructEj",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201799c",
-      "evidence": "retail initializer call destination and the animation wrapper constructor exact PC24 relocation"
-    },
-    {
-      "symbol": "_ZN21Wanwan2AnimFileHandleD1Ev",
-      "canonical_symbol": "SharedFilePtr_Destruct_Anim",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02017984",
-      "evidence": "retail destructor registration destination and the animation wrapper destructor exact ABS32 relocation"
-    },
-    {
-      "symbol": "__register_global_object",
-      "canonical_symbol": "func_020731dc",
-      "canonical_module": "arm9",
-      "canonical_address": "0x020731dc",
-      "evidence": "compiler-generated static initialization call shape and the direct retail reference in this initializer"
-    }
-  ],
   "defined_symbol_renames": [
     {
-      "from": "@1006",
+      "from": "@1051",
       "to": "@169",
-      "evidence": "mwcc numbers this registration node @986 per TU and the fleet already defines a global @986, so the scratch link would multiply-define it"
+      "evidence": "Native factory constructor declarations change raw @1006 to @1007; identical complete initializer bytes and typed ABS32 edge at 0xbc identify this same 12B destructor-registration node. Canonical target @169 unchanged. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @963 to @965 when Behavior's volatile coin-speed vector became a Vector3 local (#821). Re-keyed from @965 to @911 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @911 to @921 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @921 to @925 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @925 to @929 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @944 to @942 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @942 to @980 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @985 to @982 when the unused ClosestPlayer local and this aliases were dropped (measured from the compiled object). Re-keyed from @982 to @984 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @985 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @985 to @991 the link model/shadow cursor loops became indexed for loops (#821) (measured from the compiled object). Re-keyed from @991 to @976 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @976 to @1053 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the data_020a0e68 copy, and the chain's pitch is an s16 local to match the header's short parameter, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1053 to @1051 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1007",
+      "from": "@1052",
       "to": "@170",
-      "evidence": "mwcc numbers this registration node @987 per TU and the fleet already defines a global @987, so the scratch link would multiply-define it"
+      "evidence": "Native factory constructor declarations change raw @1007 to @1008; identical complete initializer bytes and typed ABS32 edge at 0xc8 identify this same 12B destructor-registration node. Canonical target @170 unchanged. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @964 to @966 when Behavior's volatile coin-speed vector became a Vector3 local (#821). Re-keyed from @966 to @912 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @912 to @922 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @922 to @926 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @926 to @930 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @945 to @943 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @943 to @981 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @986 to @983 when the unused ClosestPlayer local and this aliases were dropped (measured from the compiled object). Re-keyed from @983 to @985 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @986 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @986 to @992 the link model/shadow cursor loops became indexed for loops (#821) (measured from the compiled object). Re-keyed from @992 to @977 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @977 to @1054 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the data_020a0e68 copy, and the chain's pitch is an s16 local to match the header's short parameter, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1054 to @1052 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1008",
+      "from": "@1053",
       "to": "@171",
-      "evidence": "mwcc numbers this registration node @988 per TU and the fleet already defines a global @988, so the scratch link would multiply-define it"
+      "evidence": "Native factory constructor declarations change raw @1008 to @1009; identical complete initializer bytes and typed ABS32 edge at 0xd8 identify this same 12B destructor-registration node. Canonical target @171 unchanged. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @965 to @967 when Behavior's volatile coin-speed vector became a Vector3 local (#821). Re-keyed from @967 to @913 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @913 to @923 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @923 to @927 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @927 to @931 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @946 to @944 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @944 to @982 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @987 to @984 when the unused ClosestPlayer local and this aliases were dropped (measured from the compiled object). Re-keyed from @984 to @986 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @987 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @987 to @993 the link model/shadow cursor loops became indexed for loops (#821) (measured from the compiled object). Re-keyed from @993 to @978 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @978 to @1055 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the data_020a0e68 copy, and the chain's pitch is an s16 local to match the header's short parameter, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1055 to @1053 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@1009",
+      "from": "@1054",
       "to": "@172",
-      "evidence": "mwcc numbers this registration node @989 per TU and the fleet already defines a global @989, so the scratch link would multiply-define it"
+      "evidence": "Native factory constructor declarations change raw @1009 to @1010; identical complete initializer bytes and typed ABS32 edge at 0xe4 identify this same 12B destructor-registration node. Canonical target @172 unchanged. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @966 to @968 when Behavior's volatile coin-speed vector became a Vector3 local (#821). Re-keyed from @968 to @914 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @914 to @924 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @924 to @928 when the TU took the folded sine-table index temps and hand-pass cleanups (measured from the compiled object). Re-keyed from @928 to @932 by object pairing (section, value, size) when this source replaced raw offset arithmetic with member access (measured from the compiled object). Re-keyed from @947 to @945 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @945 to @983 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @988 to @985 when the unused ClosestPlayer local and this aliases were dropped (measured from the compiled object). Re-keyed from @985 to @987 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @988 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @988 to @994 the link model/shadow cursor loops became indexed for loops (#821) (measured from the compiled object). Re-keyed from @994 to @979 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @979 to @1056 Including math/MtxStack.h for the matrix helpers drops their local prototypes and the data_020a0e68 copy, and the chain's pitch is an s16 local to match the header's short parameter, so the uniquifier counter moves; re-keyed by object pairing. (measured from the compiled object). Re-keyed from @1056 to @1054 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_daWanwan2_c.cpp",
+      "symbol": "__sinit_d_a_wanwan2.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_daWanwan2_c.cpp",
+      "symbol": ".p__sinit_d_a_wanwan2.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -710,7 +707,7 @@
       "source": "0x02147df0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_daWanwan2_c.cpp",
+      "symbol": "__sinit_d_a_wanwan2.cpp",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021475a4"
@@ -720,7 +717,7 @@
       "source": "0x021475b4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -730,7 +727,7 @@
       "source": "0x021475c4",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -740,7 +737,7 @@
       "source": "0x021475d0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_02017acc",
+      "symbol": "_ZN9ModelFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x02017acc"
@@ -750,7 +747,7 @@
       "source": "0x021475e0",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -760,7 +757,7 @@
       "source": "0x021475ec",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -770,7 +767,7 @@
       "source": "0x021475fc",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -780,7 +777,7 @@
       "source": "0x02147608",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_ZN13SharedFilePtr9ConstructEj",
+      "symbol": "_ZN8AnimFileC1Ej",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201799c"
@@ -790,7 +787,7 @@
       "source": "0x02147618",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "func_020731dc",
+      "symbol": "__register_global_object",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x020731dc"
@@ -810,7 +807,7 @@
       "source": "0x0214765c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02017ab4",
+      "symbol": "_ZN9ModelFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017ab4"
@@ -860,7 +857,7 @@
       "source": "0x02147678",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "SharedFilePtr_Destruct_Anim",
+      "symbol": "_ZN8AnimFileD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02017984"
@@ -924,6 +921,27 @@
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02147ff8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02147ff8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z19func_ov100_02143aa4P11daWanwan2_c",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02143aa4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02148000",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z19func_ov100_02143ae0P11daWanwan2_c",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02143ae0"
     }
-  ]
+  ],
+  "rodata": null
 }

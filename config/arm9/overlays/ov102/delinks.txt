@@ -2,26 +2,33 @@
     .rodata     start:0x0214d70c end:0x0214d714 kind:rodata align:4
     .init       start:0x0214d714 end:0x0214e0a0 kind:code align:4
     .ctor       start:0x0214e0a0 end:0x0214e0b0 kind:rodata align:4
-    .data       start:0x0214e0c0 end:0x0214e6e0 kind:data align:32
+    .data.meta  start:0x0214e0c0 end:0x0214e188 kind:data align:32
+    .data.simplebg start:0x0214e188 end:0x0214e1d0 kind:data align:4
+    .data       start:0x0214e1d0 end:0x0214e6e0 kind:data align:4
     .bss        start:0x0214e6e0 end:0x0214eaa0 kind:bss align:32
-src/actors/daObjSimpleBg_c.cpp:
+src/game/actors/d_a_obj_simple_bg.cpp:
     complete
+    .data.simplebg start:0x0214e188 end:0x0214e1d0
     .text start:0x02148a80 end:0x02148fbc
     .init start:0x0214d714 end:0x0214d908
     .ctor start:0x0214e0a0 end:0x0214e0a4
     .bss start:0x0214e6e0 end:0x0214e7d0
 
-src/actors/daObjHatenaBlock_c.cpp:
+src/game/actors/d_a_obj_hatena_block.cpp:
     complete
+    .data start:0x0214e258 end:0x0214e4fc
     .text start:0x02148fbc end:0x0214a96c
     .init start:0x0214d908 end:0x0214de70
     .ctor start:0x0214e0a4 end:0x0214e0a8
     .bss start:0x0214e7d0 end:0x0214e9c0
 
-src/actors/daBmb_c.cpp:
+src/game/actors/d_a_bmb.cpp:
     complete
     .text start:0x0214a96c end:0x0214c748
+    .init start:0x0214de70 end:0x0214dfac
+    .ctor start:0x0214e0a8 end:0x0214e0ac
     .data start:0x0214e4fc end:0x0214e5d4
+    .bss start:0x0214e9c0 end:0x0214ea48
 
 src/game/actors/d_a_shl.cpp:
     complete
@@ -30,7 +37,4 @@ src/game/actors/d_a_shl.cpp:
     .ctor start:0x0214e0ac end:0x0214e0b0
     .data start:0x0214e5d4 end:0x0214e614
     .bss start:0x0214ea48 end:0x0214eaa0
-
-src/unnamed/ov102/__sinit_ov102_0214de70.c:
-    complete
-    .init start:0x0214de70 end:0x0214dfac
+    .rodata start:0x0214d70c end:0x0214d714
