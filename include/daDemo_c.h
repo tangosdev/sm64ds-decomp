@@ -83,9 +83,8 @@ struct daDemo_c : dActor_c {
         void SetAnimEntry(const AnimEntry *table, unsigned char entry);
         void UpdateTexSeq();
         void AdvanceTexSeq();
-        int LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePtr **anims,
-                                int snapToFloor, unsigned char texByte, SharedFilePtr **texs,
-                                int tsData);
+        int LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePtr **anims, int snapToFloor,
+                      unsigned char texByte, SharedFilePtr **texs, int tsData);
         virtual ~anmModel_c();
     };
 
