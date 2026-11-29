@@ -372,11 +372,11 @@
 0x0238AE3C 0x2C fn_0238AE3C src/RTC_internal.c wram tu=rtc_internal
 0x0238AE68 0x100 fn_0238AE68 src/RTC_internal.c wram tu=rtc_internal
 0x0238AF68 0x40 fn_0238AF68 src/RTC_internal.c wram tu=rtc_internal
-0x0238AFA8 0x40 fn_0238AFA8 src/0238AFA8.c wram
-0x0238AFE8 0x34 fn_0238AFE8 src/0238AFE8.c wram
-0x0238B01C 0x70 fn_0238B01C src/0238B01C.c wram
-0x0238B08C 0x90 fn_0238B08C src/0238B08C.c wram
-0x0238B11C 0xB8 fn_0238B11C src/0238B11C.c wram
+0x0238AFA8 0x40 fn_0238AFA8 src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
+0x0238AFE8 0x34 fn_0238AFE8 src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
+0x0238B01C 0x70 fn_0238B01C src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
+0x0238B08C 0x90 fn_0238B08C src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
+0x0238B11C 0xB8 fn_0238B11C src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
 0x0238B1D4 0x214 fn_0238B1D4 src/0238B1D4.c wram
 0x0238B3E8 0x25C fn_0238B3E8 src/0238B3E8.c wram
 0x0238B644 0x27C fn_0238B644 src/SPI_mic.c wram tu=spi_mic
@@ -396,8 +396,8 @@
 0x0238BFF0 0x58 fn_0238BFF0 src/CTRDG.c wram tu=ctrdg
 0x0238C048 0x40 fn_0238C048 src/CTRDG.c wram tu=ctrdg
 0x0238C088 0x10 fn_0238C088 src/0238C088.c wram
-0x0238C098 0x10 fn_0238C098 src/0238C098.c wram
-0x0238C0A8 0xC fn_0238C0A8 src/0238C0A8.c wram
+0x0238C098 0x10 fn_0238C098 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C0A8 0xC fn_0238C0A8 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C0B4 0x114 fn_0238C0B4 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C1C8 0xAC fn_0238C1C8 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C274 0x2C fn_0238C274 src/CTRDG_sp.c wram tu=ctrdg_sp
@@ -821,8 +821,8 @@
 0x023A05A4 0x14C fn_023A05A4 src/023A05A4.c main
 0x023A06F0 0xCC fn_023A06F0 src/023A06F0.c main
 0x023A07BC 0x2D8 fn_023A07BC src/023A07BC.c main
-0x023A0A94 0x1DC fn_023A0A94 src/023A0A94.c main
-0x023A0C70 0x70 fn_023A0C70 src/023A0C70.c main
+0x023A0A94 0x1DC InitRxCtrl src/wl_rx_init.c main tu=wl_rx_init
+0x023A0C70 0x70 DefragTimerTask src/wl_rx_init.c main tu=wl_rx_init
 0x023A0CE0 0x278 fn_023A0CE0 src/023A0CE0.c main
 0x023A0F58 0x288 fn_023A0F58 src/023A0F58.c main
 0x023A11E0 0x14C fn_023A11E0 src/023A11E0.c main

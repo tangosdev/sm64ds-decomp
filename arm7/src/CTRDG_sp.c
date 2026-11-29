@@ -1,3 +1,21 @@
+/* CTRDGi_TerminateARM7: sound shutdown hook plus OS terminate, with the
+ * epilogue as a fall-through tail. */
+extern void fn_023833CC(void); /* =0x037FB264 */
+extern void fn_02382B38(void);  /* =0x037FA9D0 */
+
+asm void fn_0238C098(void) {
+    STMDB SP!, {LR}
+    SUB SP, SP, #4
+    BL fn_023833CC
+    BL fn_02382B38
+}
+
+asm void fn_0238C0A8(void) {
+    ADD SP, SP, #4
+    LDMIA SP!, {LR}
+    BX LR
+}
+
 /* CTRDG save/flash polling and verification helpers.
  * mwccarm emits the functions in reverse source order. */
 
