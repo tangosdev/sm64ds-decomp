@@ -687,22 +687,22 @@
 0x02399C24 0x3E8 fn_02399C24 src/02399C24.c main
 0x0239A00C 0x224 fn_0239A00C src/0239A00C.c main
 0x0239A230 0x54 fn_0239A230 src/0239A230.c main
-0x0239A284 0xF8 fn_0239A284 src/0239A284.c main
-0x0239A37C 0xB8 fn_0239A37C src/0239A37C.c main
-0x0239A434 0xC8 fn_0239A434 src/0239A434.c main
-0x0239A4FC 0x154 fn_0239A4FC src/0239A4FC.c main
-0x0239A650 0xAC fn_0239A650 src/0239A650.c main
-0x0239A6FC 0xA8 fn_0239A6FC src/0239A6FC.c main
-0x0239A7A4 0x8C fn_0239A7A4 src/0239A7A4.c main
-0x0239A830 0xC8 fn_0239A830 src/0239A830.c main
-0x0239A8F8 0x74 fn_0239A8F8 src/0239A8F8.c main
-0x0239A96C 0x20 fn_0239A96C src/0239A96C.c main
-0x0239A98C 0x11C fn_0239A98C src/0239A98C.c main
-0x0239AAA8 0x78 fn_0239AAA8 src/0239AAA8.c main
-0x0239AB20 0x80 fn_0239AB20 src/0239AB20.c main
-0x0239ABA0 0x64 fn_0239ABA0 src/0239ABA0.c main
-0x0239AC04 0x14C fn_0239AC04 src/0239AC04.c main
-0x0239AD50 0xB0 fn_0239AD50 src/0239AD50.c main
+0x0239A284 0xF8 fn_0239A284 src/wl_cam.c main tu=wl_cam
+0x0239A37C 0xB8 fn_0239A37C src/wl_cam.c main tu=wl_cam
+0x0239A434 0xC8 fn_0239A434 src/wl_cam.c main tu=wl_cam
+0x0239A4FC 0x154 fn_0239A4FC src/wl_cam.c main tu=wl_cam
+0x0239A650 0xAC fn_0239A650 src/wl_cam.c main tu=wl_cam
+0x0239A6FC 0xA8 fn_0239A6FC src/wl_cam.c main tu=wl_cam
+0x0239A7A4 0x8C fn_0239A7A4 src/wl_cam.c main tu=wl_cam
+0x0239A830 0xC8 fn_0239A830 src/wl_cam.c main tu=wl_cam
+0x0239A8F8 0x74 fn_0239A8F8 src/wl_cam.c main tu=wl_cam
+0x0239A96C 0x20 fn_0239A96C src/wl_cam.c main tu=wl_cam
+0x0239A98C 0x11C fn_0239A98C src/wl_cam.c main tu=wl_cam
+0x0239AAA8 0x78 fn_0239AAA8 src/wl_cam.c main tu=wl_cam
+0x0239AB20 0x80 fn_0239AB20 src/wl_cam.c main tu=wl_cam
+0x0239ABA0 0x64 fn_0239ABA0 src/wl_cam.c main tu=wl_cam
+0x0239AC04 0x14C fn_0239AC04 src/wl_cam.c main tu=wl_cam
+0x0239AD50 0xB0 fn_0239AD50 src/wl_cam.c main tu=wl_cam
 0x0239AE00 0x1C fn_0239AE00 src/0239AE00.c main
 0x0239AE1C 0x68 fn_0239AE1C src/0239AE1C.c main
 0x0239AE84 0x90 fn_0239AE84 src/0239AE84.c main
