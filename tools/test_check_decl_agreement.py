@@ -916,6 +916,81 @@ class BaselineTests(unittest.TestCase):
                 CDA.load_baseline(pathlib.Path(tmp) / "absent.json"), set())
 
 
+class BaselineRatchetTests(unittest.TestCase):
+    """A branch must not grow config/decl-agreement-baseline.json."""
+
+    def _repo(self, tmp, initial_findings=()):
+        root = pathlib.Path(tmp)
+        run = lambda *a: subprocess.run(["git", *a], cwd=str(root),
+                                        capture_output=True, text=True, check=True)
+        run("init", "-q", "-b", "main")
+        run("config", "user.email", "t@example.invalid")
+        run("config", "user.name", "t")
+        (root / "src").mkdir(parents=True, exist_ok=True)
+        (root / "include").mkdir(parents=True, exist_ok=True)
+        (root / "include" / "types.h").write_text(TYPES_H, encoding="utf-8")
+        (root / "src" / "old.c").write_text("void old_fn(void) {}\n", encoding="utf-8")
+        CDA.write_baseline(initial_findings,
+                           root / "config" / "decl-agreement-baseline.json")
+        run("add", "-A")
+        run("commit", "-qm", "base")
+        return root, run
+
+    def _one(self, symbol="Spawn", kind="return", file="src/old.c", got="int"):
+        return {"symbol": symbol, "kind": kind, "file": file, "line": 1,
+                "decl": "int (void)", "got": got, "want": "void",
+                "basis": "definition", "ref_file": "src/Spawn.c", "ref_line": 1,
+                "ref": "void (void)"}
+
+    def test_adding_a_new_baseline_entry_fails_even_without_source_edits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run = self._repo(tmp, [self._one()])
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(), self._one(symbol="Lay0", file="src/new.c")],
+                               bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [("Lay0", "src/new.c", "return:int")])
+            old_repo, old_base = CDA.REPO, CDA.BASELINE
+            CDA.REPO, CDA.BASELINE = root, bpath
+            buf = io.StringIO()
+            old_stdout = sys.stdout
+            sys.stdout = buf
+            try:
+                rc = CDA.main(["--changed", "HEAD"])
+            finally:
+                sys.stdout = old_stdout
+                CDA.REPO, CDA.BASELINE = old_repo, old_base
+            self.assertEqual(rc, 1)
+            self.assertIn("ratchet cannot grow", buf.getvalue())
+
+    def test_shrinking_baseline_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run = self._repo(tmp, [self._one(), self._one(symbol="Other")])
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one()], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [])
+
+    def test_relocating_entry_from_deleted_file_is_allowed_one_for_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, run = self._repo(tmp, [self._one(file="src/old.c")])
+            run("rm", "-q", "src/old.c")
+            (root / "src").mkdir(parents=True, exist_ok=True)
+            (root / "src" / "folded.c").write_text("void old_fn(void) {}\n", encoding="utf-8")
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(file="src/folded.c")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [])
+            CDA.write_baseline(
+                [self._one(file="src/folded.c"), self._one(file="src/extra.c")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(len(growth), 1)
+
+
 class VacuousPassTests(unittest.TestCase):
     """A scan that inspected nothing must not report a clean tree."""
 

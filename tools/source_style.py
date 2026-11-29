@@ -25,6 +25,7 @@ import msvc_arms
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORMAT_VERSION = "19.1.7"
 SUFFIXES = {".c", ".cpp", ".h", ".hpp"}
+MAX_NEW_EXCEPTIONS = 20
 # Deliberately narrow patterns, independent of any published readability metric.
 RULES = {
     "raw-offset": re.compile(
@@ -34,6 +35,11 @@ RULES = {
     "handspelled-member": re.compile(r"\b_ZN\w+"),
     "unknown-field": re.compile(r"\bunk_[0-9a-fA-F]+\b"),
     "modern-nullptr": re.compile(r"\bnullptr\b"),
+    "opaque-data-struct": re.compile(
+        r"\b(?:typedef\s+)?struct(?:\s+\w+)?\s*\{\s*"
+        r"(?:const\s+)?(?:(?:unsigned|signed)\s+)?"
+        r"(?:u8|u16|u32|u64|s8|s16|s32|s64|int|short|long|char)\s+"
+        r"\w+\s*\[\s*(?:0x[0-9a-fA-F]+|\d+)\s*\]\s*;\s*\}"),
 }
 
 
@@ -266,9 +272,9 @@ def read_before(root, base, path):
     return git(root, "show", f"{base}:{path}").stdout.decode("utf-8").replace("\r\n", "\n")
 
 
-def load_exceptions(path):
+def _parse_exceptions(text, label):
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(text)
         if type(data.get("schema")) is not int or data["schema"] != 1 or not isinstance(data.get("exceptions"), list):
             raise ValueError("expected schema 1 and exceptions list")
         out = {}
@@ -277,6 +283,8 @@ def load_exceptions(path):
                 raise ValueError("exception needs path, rule, match, count, reason, evidence")
             if not in_scope(row["path"]) or row["rule"] not in RULES:
                 raise ValueError("unknown exception rule or source path")
+            if row["rule"] == "handspelled-member" and pathlib.PurePosixPath(row["path"]).suffix == ".c":
+                raise ValueError("handspelled-member exception is not allowed on a .c file")
             if type(row["count"]) is not int or row["count"] < 1:
                 raise ValueError("exception count must be a positive integer")
             for key in ("match", "reason", "evidence"):
@@ -288,7 +296,47 @@ def load_exceptions(path):
             out[key] = row["count"]
         return out
     except (OSError, ValueError, TypeError, AttributeError) as exc:
+        raise StyleError(f"invalid exception file {label}: {exc}") from exc
+
+
+def load_exceptions(path):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
         raise StyleError(f"invalid exception file {path}: {exc}") from exc
+    return _parse_exceptions(text, path)
+
+
+def check_exception_growth(root, base, exceptions, max_new=MAX_NEW_EXCEPTIONS):
+    base_text = read_before(root, base, "config/source-style-exceptions.json")
+    base_exc = _parse_exceptions(base_text, f"{base}:config/source-style-exceptions.json") if base_text else {}
+    added = [key for key, count in exceptions.items() if count > base_exc.get(key, 0)]
+    if not added:
+        return
+    raw = git(root, "diff", "--name-status", "-z", "--find-renames", base,
+              "--", "src", "include").stdout.decode("utf-8").split("\0")
+    moved_from, i = set(), 0
+    while i < len(raw) and raw[i]:
+        status, path = raw[i:i + 2]
+        i += 2
+        if status.startswith(("R", "C")):
+            i += 1
+        if status.startswith(("D", "R")):
+            moved_from.add(path)
+    relocated = collections.Counter(
+        (rule, match) for (path, rule, match), count in base_exc.items()
+        if path in moved_from and exceptions.get((path, rule, match), 0) < count)
+    new_entries = []
+    for key in added:
+        _path, rule, match = key
+        if relocated[(rule, match)] > 0:
+            relocated[(rule, match)] -= 1
+        else:
+            new_entries.append(key)
+    if len(new_entries) > max_new:
+        raise StyleError(
+            f"too many new source-style exceptions ({len(new_entries)} added, max {max_new} per PR); "
+            "fix the source patterns instead of bulk-waiving them")
 
 
 def apply_exceptions(path, findings, exceptions, before=""):
@@ -360,6 +408,7 @@ def check(root, base, files, executable, patterns_only=False):
     exceptions = load_exceptions(root / "config/source-style-exceptions.json")
     if base is not None:
         base = git(root, "merge-base", base, "HEAD").stdout.decode().strip()
+        check_exception_growth(root, base, exceptions)
     if files is None:
         pairs = changed_paths(root, base)
     else:
