@@ -46,9 +46,9 @@
 0x0238133C 0x48 fn_0238133C src/OS_thread.c wram tu=os_thread
 0x02381384 0x68 fn_02381384 src/OS_thread.c wram tu=os_thread
 0x023813EC 0x34 fn_023813EC src/OS_thread.c wram tu=os_thread
-0x02381420 0x64 fn_02381420 src/02381420.c wram
-0x02381484 0x34 fn_02381484 src/02381484.c wram
-0x023814B8 0x2C fn_023814B8 src/023814B8.c wram
+0x02381420 0x64 fn_02381420 src/OS_context.c wram tu=os_context
+0x02381484 0x34 fn_02381484 src/OS_context.c wram tu=os_context
+0x023814B8 0x2C fn_023814B8 src/OS_context.c wram tu=os_context
 0x023814E4 0x78 fn_023814E4 src/OS_message.c wram tu=os_message
 0x0238155C 0xA4 fn_0238155C src/OS_message.c wram tu=os_message
 0x02381600 0x98 fn_02381600 src/OS_message.c wram tu=os_message
