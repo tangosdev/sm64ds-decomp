@@ -1,32 +1,44 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x023977CC size 0x6C (runtime 0x027C9744, main)
-// C tried by: AR63; asm taken from the AR63 job.
-/* storage 0x023977CC runtime 0x027C9744 linked 0x6C main ARM.
- * The xor tail loads the half back into r0. b56 keeps it in r2. */
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef volatile unsigned short vu16;
 
-asm int fn_023977CC(void) {
-    CMP R0, #1
-    MOVHI R0, #5
-    BXHI LR
-    LDR R3, =0x380FFF4
-    LDR R2, [R3]
-    LDR R1, =0x2FE
-    LDRH R1, [R2, R1]!
-    BIC R1, R1, #8
-    MOV R0, R0, LSL #16
-    MOV R0, R0, LSR #16
-    AND R0, R0, #1
-    ORR R0, R1, R0, LSL #3
-    STRH R0, [R2]
-    LDR R0, [R3]
-    ADD R0, R0, #0x200
-    LDRH R0, [R0, #0xFE]
-    MOV R1, R0, LSL #26
-    MOV R1, R1, LSR #31
-    MOV R0, R0, LSL #28
-    EOR R1, R1, R0, LSR #31
-    LDR R0, =0x4808290
-    STRH R1, [R0]
-    MOV R0, #0
-    BX LR
+#define PARAM_OK 0
+#define PARAM_RANGE 5
+
+#define WL_REG(offset) (*(vu16 *)(0x04808000 + (offset)))
+#define wlWork (*(WlWork *volatile *)0x0380FFF4)
+
+typedef union WlParamFlags {
+    u16 raw;
+    struct {
+        u16 beaconType : 1;
+        u16 bcSsidResponse : 1;
+        u16 preambleType : 1;
+        u16 mainAntenna : 1;
+        u16 diversity : 1;
+        u16 otherAntenna : 1;
+        u16 beaconIndicate : 1;
+        u16 nullKeyMode : 1;
+        u16 unused : 8;
+    } bits;
+} WlParamFlags;
+
+typedef struct WlWork {
+    unsigned char padding[0x2FE];
+    WlParamFlags flags;
+} WlWork;
+
+u32 fn_023977CC(u32 antenna) {
+    if (antenna > 1) {
+        return PARAM_RANGE;
+    }
+    {
+        WlWork *w = wlWork;
+        w->flags.bits.mainAntenna = (u16)antenna;
+    }
+    {
+        WlWork *w = wlWork;
+        WL_REG(0x290) = w->flags.bits.otherAntenna ^ w->flags.bits.mainAntenna;
+    }
+    return PARAM_OK;
 }
