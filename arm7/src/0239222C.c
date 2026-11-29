@@ -1,7 +1,5 @@
-typedef unsigned short u16;
-
 typedef struct WmspStatus {
-    u16 state;
+    unsigned short state;
 } WmspStatus;
 
 typedef struct WmspArm9Buf {

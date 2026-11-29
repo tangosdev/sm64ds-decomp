@@ -1,5 +1,4 @@
 typedef unsigned int u32;
-typedef unsigned short u16;
 typedef volatile unsigned short vu16;
 typedef volatile unsigned int vu32;
 
