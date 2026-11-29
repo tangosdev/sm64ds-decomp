@@ -9,16 +9,16 @@
     "launder_or_forced": 17,
     "launder_sites": 29,
     "pragma_by_name": {
-      "opt_common_subs": 11,
+      "opt_common_subs": 12,
       "opt_lifetimes": 1,
       "opt_loop_invariants": 9,
       "opt_prelinearize": 1,
       "opt_propagation": 9,
       "opt_strength_reduction": 12,
-      "optimize_for_size": 12
+      "optimize_for_size": 4
     },
-    "pragma_files": 34,
-    "pragma_overrides": 55,
+    "pragma_files": 26,
+    "pragma_overrides": 48,
     "pragma_resets": 0,
     "pragma_resets_by_name": {}
   },
@@ -54,28 +54,28 @@
       },
       "method": {
         "draft": 0,
-        "migrated": 8038,
+        "migrated": 8036,
         "unmigrated": 0
       }
     },
     "cpp_still_handspelled": 0,
     "mangled_c": 0,
-    "mangled_cpp": 9023,
-    "mangled_total": 9023,
+    "mangled_cpp": 9021,
+    "mangled_total": 9021,
     "nonmatching_drafts": 0,
     "unmigrated_total": 0
   },
   "shadow_decls": {
     "header_shadows": 1,
-    "local_body_no_include": 11,
+    "local_body_no_include": 7,
     "local_body_no_include_cpp": 2,
-    "local_struct_body": 169,
+    "local_struct_body": 158,
     "local_struct_body_cpp": 142,
-    "pad_layout": 10
+    "pad_layout": 9
   },
   "totals": {
-    "c_extension": 737,
-    "cpp_extension": 699,
-    "src_files": 1436
+    "c_extension": 502,
+    "cpp_extension": 646,
+    "src_files": 1148
   }
 }
