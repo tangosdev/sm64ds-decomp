@@ -19,7 +19,7 @@ extern int fn_02380FE0(int *);
 extern int fn_02380FAC(int *);
 extern void fn_02381050(short *);
 extern int fn_02381110(int *, void *, int, int *, int, int);
-extern void fn_023814E4(int *, int **, int);
+extern int fn_023814E4(int *, int **, int);
 extern void fn_0238155C(int *, int **, int);
 extern int fn_02381600(int *, int *, int);
 extern int fn_02381698(int *, int *, int);
@@ -42,11 +42,11 @@ extern int fn_0238C8A0(int);
 extern int fn_02388B80(void);
 extern int fn_02388798(int *);
 
-int fn_023881AC(int result, int a2, int a3);
+void fn_023881AC(int result, int a2, int a3);
 void fn_0238821C(void);
 int fn_023882B0(int a1, int a2, unsigned short a3, ...);
-int fn_023883C8(int result);
-int fn_023883FC(int a1, int a2);
+void fn_023883C8(int result);
+void fn_023883FC(int a1, int a2);
 
 #pragma dont_inline on
 
@@ -69,19 +69,23 @@ void fn_02388720(int a1)
 }
 
 /* fn_023886C0: stage an address/size pair, report errors. */
-int fn_023886C0(int a1, int a2)
+void fn_023886C0(int a1, int a2)
 {
-    if (a1 == 0)
-        return fn_023883FC(3, 2);
-    if (a2 == 0)
-        return fn_023883FC(3, 2);
+    if (a1 == 0) {
+        fn_023883FC(3, 2);
+        return;
+    }
+    if (a2 == 0) {
+        fn_023883FC(3, 2);
+        return;
+    }
     word_3809424[9] = a1;
     word_3809424[10] = a2;
-    return fn_023883FC(3, 0);
+    fn_023883FC(3, 0);
 }
 
 /* fn_023885A0: one-shot init of the mailbox driver. */
-int fn_023885A0(int a1)
+void fn_023885A0(int a1)
 {
     int result = (int)word_3808FC0;
     int v8;
@@ -111,13 +115,12 @@ int fn_023885A0(int a1)
         unk_38093C4[44] = 0;
         result = fn_02381110(unk_3808FCC, (void *)fn_0238821C, 0,
                              unk_3809244, 0x200, a1);
-        return fn_02380FAC(unk_3808FCC);
+        fn_02380FAC(unk_3808FCC);
     }
-    return result;
 }
 
 /* fn_0238853C: wait for the mailbox, then record the request. */
-int fn_0238853C(int a1)
+void fn_0238853C(int a1)
 {
     int v5;
     for (;;) {
@@ -129,11 +132,11 @@ int fn_0238853C(int a1)
     }
     fn_023883C8(4);
     dword_3808FC4[279] = a1;
-    return fn_02382AD8(v5);
+    fn_02382AD8(v5);
 }
 
 /* fn_023884D0: acknowledge a completed request under the lock. */
-int fn_023884D0(int result)
+void fn_023884D0(int result)
 {
     int v1;
     if (dword_3808FC4[0] != 0 && dword_3808FC4[1] == 4 && dword_3808FC4[279] == result) {
@@ -142,13 +145,12 @@ int fn_023884D0(int result)
         dword_3808FC4[0] = 0;
         dword_3808FC4[279] = 0;
         fn_02382AD8(v1);
-        return fn_02380FE0(word_380941C);
+        fn_02380FE0(word_380941C);
     }
-    return result;
 }
 
 /* fn_023883FC: report a result word, retrying until accepted. */
-int fn_023883FC(int a1, int a2)
+void fn_023883FC(int a1, int a2)
 {
     int v2 = a1 & 0x70;
     int v4;
@@ -179,33 +181,30 @@ int fn_023883FC(int a1, int a2)
         v5 = 0;
         result = fn_02383024(v4, v6, v5);
     } while (result < 0);
-    return result;
 }
 
 /* fn_023883E0: report mailbox idle state. */
-int fn_023883E0(void)
+int fn_023883E0(int owner)
 {
     return dword_3808FC4[0] == 0;
 }
 
 /* fn_023883C8: set busy flag and store request word. */
-int fn_023883C8(int result)
+void fn_023883C8(int result)
 {
     volatile int *v1 = dword_3808FC4;
     *v1 = 1;
     v1[1] = result;
-    return result;
 }
 
 /* fn_02388384: acknowledge when the pending request matches. */
-int fn_02388384(int result)
+void fn_02388384(int result)
 {
     if (dword_3808FC4[1] == result) {
         dword_3808FC4[1] = 5;
         dword_3808FC4[0] = 0;
-        return fn_02380FE0(word_380941C);
+        fn_02380FE0(word_380941C);
     }
-    return result;
 }
 
 /* fn_023882B0: queue a command record with up to four payload words. */
@@ -230,10 +229,10 @@ int fn_023882B0(int a1, int a2, unsigned short a3, ...)
 }
 
 /* fn_02388288: receive a mailbox message pointer. */
-void fn_02388288(void)
+int fn_02388288(void)
 {
     int *v0;
-    fn_023814E4(unk_3809244, &v0, 0);
+    return fn_023814E4(unk_3809244, &v0, 0);
 }
 
 /* fn_0238821C: service loop, dispatching each received message. */
@@ -260,26 +259,25 @@ void fn_0238821C(void)
 }
 
 /* fn_023881AC: dispatch queued commands to their handlers. */
-int fn_023881AC(int result, int a2, int a3)
+void fn_023881AC(int result, int a2, int a3)
 {
     if (a3 == 0) {
         result -= 4;
         switch (result) {
         case 2:
-            result = fn_023889BC(a2);
+            fn_023889BC(a2);
             break;
         case 5:
-            result = fn_0238B644(a2);
+            fn_0238B644(a2);
             break;
         case 4:
-            result = fn_023895DC(a2);
+            fn_023895DC(a2);
             break;
         case 0:
-            result = fn_0238C70C(a2);
+            fn_0238C70C(a2);
             break;
         }
     }
-    return result;
 }
 
 #pragma dont_inline reset
