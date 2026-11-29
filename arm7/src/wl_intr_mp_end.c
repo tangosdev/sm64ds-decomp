@@ -1,9 +1,8 @@
-/* storage 0x02398ACC runtime 0x027CAA44 size 0xF4 + pool 0x108 main ARM.
- * Status-gated popcount then queue (derived width, table); else queue (0, 16). */
+/* WlIntrMpEnd: finish an MP sequence, optionally waiting for missing client answers. */
 extern int dword_380FFF4[];
 extern void fn_023954E8(int, int, void *, int);
 extern void fn_0239477C(int, int);
-void fn_02398ACC(int a1) {
+void WlIntrMpEnd(int a1) {
     int *pool = (int *)dword_380FFF4;
     int v1 = *(int *)pool + 996;
     unsigned short tB6, t8214;

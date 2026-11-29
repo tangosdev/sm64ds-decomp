@@ -1,21 +1,32 @@
-/* storage 0x0239AF1C runtime 0x027CCE94 size 0x2EC main. */
+/* Wireless command interface: request dispatch and WMSP message return path. */
+#pragma exceptions off
+#pragma dont_inline on
 
-extern void fn_0239AE84(int a, int b);
-extern void fn_0239477C(unsigned int a, unsigned int b);
+void RequestCmdTask(void);
+int CMD_ReservedReqCmd(void);
+void SendMessageToWmDirect(int, int);
+void SendMessageToWmTask(void);
+void InitializeCmdIf(void);
+extern int fn_02381600(int, int, int);
+extern void fn_02394B88();
+extern void fn_02394D84();
+extern void fn_0239477C(unsigned int, unsigned int);
 
-struct DEnt {
+
+/* 0x0239AF1C */
+struct DEnt_AF1C {
     unsigned short lo;
     unsigned short hi;
     int (*fn)(int node, unsigned short *slot);
 };
 
 #pragma opt_common_subs off
-void fn_0239AF1C(void) {
+void RequestCmdTask(void) {
     char *base;
     int node;
     unsigned short *slot;
     unsigned int lim;
-    struct DEnt *tbl;
+    struct DEnt_AF1C *tbl;
     unsigned short type;
     unsigned short idx;
     unsigned int err;
@@ -46,7 +57,7 @@ void fn_0239AF1C(void) {
     switch (type & 0xFF00) {
     case 0x000:
         mask = 1;
-        tbl = (struct DEnt *)0x027D68BC;
+        tbl = (struct DEnt_AF1C *)0x027D68BC;
         idx = type & 0xFF;
         lim = 0xB;
         if (*(unsigned short *)(base + 0x3E0) & 1) {
@@ -57,7 +68,7 @@ void fn_0239AF1C(void) {
         break;
     case 0x100:
         mask = 2;
-        tbl = (struct DEnt *)0x027D6814;
+        tbl = (struct DEnt_AF1C *)0x027D6814;
         idx = type & 0xFF;
         lim = 5;
         if (*(unsigned short *)(base + 0x310) != 0x40)
@@ -69,20 +80,20 @@ void fn_0239AF1C(void) {
             if (*(unsigned short *)(base + 0x310) < 0x10)
                 err = 1;
             mask = 4;
-            tbl = (struct DEnt *)0x027D69C4;
+            tbl = (struct DEnt_AF1C *)0x027D69C4;
             lim = 0x16;
         } else if (idx < 0x80) {
             if (*(unsigned short *)(base + 0x310) != 0x40)
                 err = 1;
             mask = 8;
-            tbl = (struct DEnt *)0x027D683C;
+            tbl = (struct DEnt_AF1C *)0x027D683C;
             idx -= 0x40;
             lim = 6;
         } else if (idx < 0xC0) {
             if (*(unsigned short *)(base + 0x310) < 0x10)
                 err = 1;
             mask = 0x10;
-            tbl = (struct DEnt *)0x027D6914;
+            tbl = (struct DEnt_AF1C *)0x027D6914;
             idx -= 0x80;
             lim = 0x16;
         } else {
@@ -92,7 +103,7 @@ void fn_0239AF1C(void) {
         break;
     case 0x300:
         mask = 0x40;
-        tbl = (struct DEnt *)0x027D686C;
+        tbl = (struct DEnt_AF1C *)0x027D686C;
         idx = type & 0xFF;
         lim = 0xA;
         break;
@@ -121,9 +132,55 @@ void fn_0239AF1C(void) {
     goto tail;
 clear:
     *(unsigned short *)(*(char **)0x0380FFF4 + 0x3E0) &= ~mask;
-    fn_0239AE84((int)(*(char **)0x0380FFF4 + 0x1C4),
+    SendMessageToWmDirect((int)(*(char **)0x0380FFF4 + 0x1C4),
                 *(int *)(*(char **)0x0380FFF4 + 0x3DC));
 tail:
     if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x1CC) != 0)
         fn_0239477C(2, 0xB);
 }
+
+/* 0x0239AF14 */
+int CMD_ReservedReqCmd(void) {
+    return 3;
+}
+
+/* 0x0239AE84 */
+void SendMessageToWmDirect(int arg1, int arg2) {
+    char *base;
+
+    base = *(char **)0x0380FFF4;
+    if (*(unsigned short *)(base + 0x100 + 0xC0) != 0) {
+        fn_02394D84(arg1, base + 0x1B8, arg2);
+        fn_0239477C(2, 0x13);
+    } else if (fn_02381600(*(int *)(base + 0x2C8), arg2, 0) != 0) {
+        fn_02394B88(arg1, arg2);
+    } else {
+        fn_02394D84(arg1, *(char **)0x0380FFF4 + 0x1B8, arg2);
+    }
+}
+
+/* 0x0239AE1C */
+void SendMessageToWmTask(void) {
+    char **pp;
+    char *base;
+    int slot;
+
+    pp = (char **)0x0380FFF4;
+    base = *pp;
+    slot = *(int *)(base + 0x1B8);
+    while (slot != -1) {
+        if (fn_02381600(*(int *)(base + 0x2C8), slot, 0) == 0)
+            break;
+        fn_02394B88(*pp + 0x1B8, slot);
+        base = *pp;
+        slot = *(int *)(base + 0x1B8);
+    }
+}
+
+/* 0x0239AE00 */
+void InitializeCmdIf(void) {
+    *(unsigned short *)(*(char **)0x0380FFF4 + 0x300 + 0xE0) = 0;
+}
+
+
+#pragma dont_inline reset

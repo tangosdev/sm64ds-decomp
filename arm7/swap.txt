@@ -686,19 +686,19 @@
 0x02398660 0x28 fn_02398660 src/02398660.c main
 0x023986F4 0x8C fn_023986F4 src/023986F4.c main
 0x02398780 0x2A0 fn_02398780 src/02398780.c main
-0x02398A20 0xAC fn_02398A20 src/02398A20.c main
-0x02398ACC 0x108 fn_02398ACC src/02398ACC.c main
-0x02398BD4 0x2B4 fn_02398BD4 src/02398BD4.c main
-0x02398E88 0x25C fn_02398E88 src/02398E88.c main
-0x023990E4 0x1F4 fn_023990E4 src/023990E4.c main
-0x023992D8 0x134 fn_023992D8 src/023992D8.c main
-0x0239940C 0x3C fn_0239940C src/0239940C.c main
-0x02399448 0x3C fn_02399448 src/02399448.c main
-0x02399484 0x14 fn_02399484 src/02399484.c main
-0x02399498 0x84 fn_02399498 src/02399498.c main
-0x0239951C 0x318 fn_0239951C src/0239951C.c main
-0x02399834 0xAC fn_02399834 src/02399834.c main
-0x023998E0 0xF0 fn_023998E0 src/023998E0.c main
+0x02398A20 0xAC WlIntrStartTx src/wl_intr_start_tx.c main tu=wl_intr_start_tx
+0x02398ACC 0x108 WlIntrMpEnd src/wl_intr_mp_end.c main tu=wl_intr_mp_end
+0x02398BD4 0x2B4 WlIntrRxEnd src/wl_intr_rx_end.c main tu=wl_intr_rx_end
+0x02398E88 0x25C WlIntrTxEnd src/wl_intr.c main tu=wl_intr
+0x023990E4 0x1F4 WlIntrRxCntup src/wl_intr.c main tu=wl_intr
+0x023992D8 0x134 WlIntrTxErr src/wl_intr.c main tu=wl_intr
+0x0239940C 0x3C fn_0239940C src/wl_intr.c main tu=wl_intr
+0x02399448 0x3C fn_02399448 src/wl_intr.c main tu=wl_intr
+0x02399484 0x14 WlIntrRfWakeup src/wl_intr.c main tu=wl_intr
+0x02399498 0x84 WlIntrActEnd src/wl_intr.c main tu=wl_intr
+0x0239951C 0x318 WlIntrTbtt src/wl_intr.c main tu=wl_intr
+0x02399834 0xAC WlIntrPreTbtt src/wl_intr.c main tu=wl_intr
+0x023998E0 0xF0 WlIntr src/wl_intr.c main tu=wl_intr
 0x023999D0 0x74 fn_023999D0 src/023999D0.c main
 0x02399A44 0xEC fn_02399A44 src/02399A44.c main
 0x02399B30 0xF4 fn_02399B30 src/02399B30.c main
@@ -721,11 +721,11 @@
 0x0239ABA0 0x64 fn_0239ABA0 src/wl_cam.c main tu=wl_cam
 0x0239AC04 0x14C fn_0239AC04 src/wl_cam.c main tu=wl_cam
 0x0239AD50 0xB0 fn_0239AD50 src/wl_cam.c main tu=wl_cam
-0x0239AE00 0x1C fn_0239AE00 src/0239AE00.c main
-0x0239AE1C 0x68 fn_0239AE1C src/0239AE1C.c main
-0x0239AE84 0x90 fn_0239AE84 src/0239AE84.c main
-0x0239AF14 0x8 fn_0239AF14 src/0239AF14.c main
-0x0239AF1C 0x308 fn_0239AF1C src/0239AF1C.c main
+0x0239AE00 0x1C InitializeCmdIf src/wl_cmd_if.c main tu=wl_cmd_if
+0x0239AE1C 0x68 SendMessageToWmTask src/wl_cmd_if.c main tu=wl_cmd_if
+0x0239AE84 0x90 SendMessageToWmDirect src/wl_cmd_if.c main tu=wl_cmd_if
+0x0239AF14 0x8 CMD_ReservedReqCmd src/wl_cmd_if.c main tu=wl_cmd_if
+0x0239AF1C 0x308 RequestCmdTask src/wl_cmd_if.c main tu=wl_cmd_if
 0x0239B224 0x38 fn_0239B224 src/0239B224.c main
 0x0239B25C 0x148 fn_0239B25C src/0239B25C.c main
 0x0239B3A4 0x68 fn_0239B3A4 src/0239B3A4.c main

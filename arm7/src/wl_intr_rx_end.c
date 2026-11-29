@@ -1,7 +1,4 @@
-/* storage 0x02398BD4 runtime 0x027CAB4C size 0x294 + pool 0x2B4 main ARM.
- * RX end interrupt: walks the frames the MAC added to the RX ring (time
- * stamps them, drops broken ones) and queues task 15 for the rest of the
- * work. */
+/* WlIntrRxEnd: consume completed RX-ring frames and queue the RX-end task. */
 extern int fn_0239852C(void);
 extern void fn_02394FC4(int);
 extern void fn_0239477C(int, int);
@@ -9,7 +6,7 @@ extern void fn_0239477C(int, int);
 #define WLREG(off) (*(volatile unsigned short *)(0x04808000 + (off)))
 #define WLWORK (*(char **)0x0380FFF4)
 
-void fn_02398BD4(void) {
+void WlIntrRxEnd(void) {
     unsigned short *packet;
     unsigned short *nextp;
     unsigned short *timestampp;
