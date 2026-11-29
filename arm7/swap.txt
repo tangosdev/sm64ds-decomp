@@ -436,7 +436,7 @@
 0x0238E610 0x78 fn_0238E610 src/wmsp_system.c main tu=wmsp_system
 0x0238E688 0xC fn_0238E688 src/wmsp_system.c main tu=wmsp_system
 0x0238E694 0x17C fn_0238E694 src/wmsp_system.c main tu=wmsp_system
-0x0238E810 0x34 fn_0238E810 src/0238E810.c main
+0x0238E810 0x34 fn_0238E810 src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238E844 0x184 fn_0238E844 src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238E9C8 0x144 fn_0238E9C8 src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238EB0C 0x34 fn_0238EB0C src/wmsp_indicate.c main tu=wmsp_indicate
