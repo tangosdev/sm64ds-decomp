@@ -167,35 +167,35 @@
 0x02383C74 0x1C fn_02383C74 src/SND_main.c wram tu=snd_main
 0x02383C90 0x18 fn_02383C90 src/SND_capture.c wram tu=snd_capture
 0x02383CA8 0x58 fn_02383CA8 src/SND_capture.c wram tu=snd_capture
-0x02383D00 0x9C fn_02383D00 src/02383D00.c wram
-0x02383D9C 0x64 fn_02383D9C src/02383D9C.c wram
-0x02383E00 0xBC fn_02383E00 src/02383E00.c wram
-0x02383EBC 0x60 fn_02383EBC src/02383EBC.c wram
-0x02383F1C 0x60 fn_02383F1C src/02383F1C.c wram
-0x02383F7C 0x50 fn_02383F7C src/02383F7C.c wram
-0x02383FCC 0x88 fn_02383FCC src/02383FCC.c wram
-0x02384054 0x50 fn_02384054 src/02384054.c wram
-0x023840A4 0x70 fn_023840A4 src/023840A4.c wram
-0x02384114 0x10 fn_02384114 src/02384114.c wram
-0x02384124 0x24 fn_02384124 src/02384124.c wram
-0x02384148 0x7C fn_02384148 src/02384148.c wram
-0x023841C4 0x3C fn_023841C4 src/023841C4.c wram
-0x02384200 0xF8 fn_02384200 src/02384200.c wram
-0x023842F8 0xC8 fn_023842F8 src/023842F8.c wram
-0x023843C0 0x14 fn_023843C0 src/023843C0.c wram
-0x023843D4 0x134 fn_023843D4 src/023843D4.c wram
-0x02384508 0x10 fn_02384508 src/02384508.c wram
-0x02384518 0xC fn_02384518 src/02384518.c wram
-0x02384524 0x1C fn_02384524 src/02384524.c wram
-0x02384540 0x8 fn_02384540 src/02384540.c wram
-0x02384548 0x1C fn_02384548 src/02384548.c wram
-0x02384564 0x24 fn_02384564 src/02384564.c wram
-0x02384588 0x4C fn_02384588 src/02384588.c wram
-0x023845D4 0x54 fn_023845D4 src/023845D4.c wram
-0x02384628 0x3C fn_02384628 src/02384628.c wram
-0x02384664 0x2FC fn_02384664 src/02384664.c wram
-0x02384960 0x1CC fn_02384960 src/02384960.c wram
-0x02384B2C 0x68 fn_02384B2C src/02384B2C.c wram
+0x02383D00 0x9C fn_02383D00 src/SND_exChannel.c wram tu=snd_exchannel
+0x02383D9C 0x64 fn_02383D9C src/SND_exChannel.c wram tu=snd_exchannel
+0x02383E00 0xBC fn_02383E00 src/SND_exChannel.c wram tu=snd_exchannel
+0x02383EBC 0x60 fn_02383EBC src/SND_exChannel.c wram tu=snd_exchannel
+0x02383F1C 0x60 fn_02383F1C src/SND_exChannel.c wram tu=snd_exchannel
+0x02383F7C 0x50 fn_02383F7C src/SND_exChannel.c wram tu=snd_exchannel
+0x02383FCC 0x88 fn_02383FCC src/SND_exChannel.c wram tu=snd_exchannel
+0x02384054 0x50 fn_02384054 src/SND_exChannel.c wram tu=snd_exchannel
+0x023840A4 0x70 fn_023840A4 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384114 0x10 fn_02384114 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384124 0x24 fn_02384124 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384148 0x7C fn_02384148 src/SND_exChannel.c wram tu=snd_exchannel
+0x023841C4 0x3C fn_023841C4 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384200 0xF8 fn_02384200 src/SND_exChannel.c wram tu=snd_exchannel
+0x023842F8 0xC8 fn_023842F8 src/SND_exChannel.c wram tu=snd_exchannel
+0x023843C0 0x14 fn_023843C0 src/SND_exChannel.c wram tu=snd_exchannel
+0x023843D4 0x134 fn_023843D4 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384508 0x10 fn_02384508 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384518 0xC fn_02384518 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384524 0x1C fn_02384524 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384540 0x8 fn_02384540 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384548 0x1C fn_02384548 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384564 0x24 fn_02384564 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384588 0x4C fn_02384588 src/SND_exChannel.c wram tu=snd_exchannel
+0x023845D4 0x54 fn_023845D4 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384628 0x3C fn_02384628 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384664 0x2FC fn_02384664 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384960 0x1CC fn_02384960 src/SND_exChannel.c wram tu=snd_exchannel
+0x02384B2C 0x68 fn_02384B2C src/SND_exChannel.c wram tu=snd_exchannel
 0x02384B94 0x44 fn_02384B94 src/02384B94.c wram
 0x02384BD8 0x44 fn_02384BD8 src/02384BD8.c wram
 0x02384C1C 0x7C fn_02384C1C src/02384C1C.c wram
