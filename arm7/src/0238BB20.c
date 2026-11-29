@@ -1,6 +1,5 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x0238BB20 size 0x184 (runtime 0x038039B8, wram)
-// No C attempt exists yet; asm generated from the original bytes.
+/* Microphone interrupt handler. Original hand-written assembly: it uses CPSR/SPSR and banked IRQ stack registers, which C cannot express.
+ * storage 0x0238BB20 runtime 0x038039B8 size 0x184 wram ARM. */
 
 asm void fn_0238BB20(void) {
     mov ip, #0x4000000

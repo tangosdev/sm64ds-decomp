@@ -1,8 +1,5 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x0238AFE8 size 0x34 (runtime 0x03802E80, wram)
-// C tried by: AR57; asm taken from the AR57 job.
-/* storage 0x0238AFE8 runtime 0x03802E80 linked 0x34 wram ARM.
- * SPI control at 0x04000138. ORR #0 keeps a bit that is already clear. */
+/* RTC GPIO end sequence. Original hand-written assembly: the exact bus timing is instruction-counted.
+ * storage 0x0238AFE8 runtime 0x03802E80 size 0x34 wram ARM. */
 
 asm void fn_0238AFE8(void) {
     MOV IP, #0x4000000

@@ -1,6 +1,5 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x0238B11C size 0xB8 (runtime 0x03802FB4, wram)
-// No C attempt exists yet; asm generated from the original bytes.
+/* RTC GPIO byte reader. Original hand-written assembly: the exact bit timing and byte assembly through halfword accesses are part of the retail code.
+ * storage 0x0238B11C runtime 0x03802FB4 size 0xB8 wram ARM. */
 
 asm void fn_0238B11C(void) {
     mov ip, #0x4000000

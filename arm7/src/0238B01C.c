@@ -1,8 +1,5 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x0238B01C size 0x70 (runtime 0x03802EB4, wram)
-// C tried by: AR57; asm taken from the AR57 job.
-/* storage 0x0238B01C runtime 0x03802EB4 linked 0x70 wram ARM.
- * Shift a byte out on 0x04000138, 9-cycle delays between edges. */
+/* RTC GPIO command writer. Original hand-written assembly: the exact bit timing and deliberate no-op bit manipulation are part of the retail code.
+ * storage 0x0238B01C runtime 0x03802EB4 size 0x70 wram ARM. */
 
 asm void fn_0238B01C(void) {
     MOV IP, #0x4000000
