@@ -1,21 +1,15 @@
-/* storage 0x023A40DC runtime 0x027D6054 size 0x16C main.
-   marionea ApList.c: UpdateApList — scans the four-entry AP list for a
-   matching BSSID (or a free/oldest slot), then clears and repopulates the
-   selected record from a received beacon frame.
-   Relocs: fn_02385334 (WL_ReadByte), fn_02385354 (WL_WriteByte),
-   fn_02382C80 (MIi_CpuClear16), fn_023969D8 (WSetMacAdrs1), wlMan @ 0x0380FFF4.
-   Literal pool at the tail holds 0x0380FFF4. */
+/* Access-point list management (wireless library). */
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+typedef volatile unsigned short vu16;
 
-extern unsigned char fn_02385334(void *p);              /* WL_ReadByte */
-extern int fn_02385354(void *p, int data);              /* WL_WriteByte */
-extern void fn_02382C80(u16 data, void *destp, u32 size); /* MIi_CpuClear16 */
-extern unsigned short *fn_023969D8(unsigned short *dst, unsigned short *src1); /* WSetMacAdrs1 */
+extern u8 fn_02385334(const void *p);                  /* WL_ReadByte */
+extern int fn_02385354(void *p, int data);             /* WL_WriteByte */
+extern int fn_02382C80(u16 data, void *destp, u32 size); /* MIi_CpuClear16 */
+extern u16 *fn_023969D8(u16 *dst, const u16 *src1);    /* WSetMacAdrs1 */
 
-/* Inlined by the original TU; expands to the three-halfword BSSID compare. */
 #define MatchMacAdrs(a, b) ((a)[2] == (b)[2] && (a)[1] == (b)[1] && (a)[0] == (b)[0])
 
 typedef struct {
@@ -52,7 +46,7 @@ typedef struct {
     u16 Duration;       /* +0x02 */
     u16 DA[3];          /* +0x04 */
     u16 SA[3];          /* +0x0A */
-    u16 BSSID[3];       /* +0x24 within the frame header layout used below */
+    u16 BSSID[3];       /* +0x24 within the received frame */
     u16 SeqCtrl;
 } MAN_HEADER;
 
@@ -62,9 +56,9 @@ typedef union {
 } CAPA_INFO;
 
 typedef struct {
-    u32 TimeStamp[2];   /* +0x00 */
-    u16 BeaconInterval; /* +0x34 within the frame */
-    CAPA_INFO CapaInfo; /* +0x36 */
+    u32 TimeStamp[2];
+    u16 BeaconInterval; /* +0x34 within the received frame */
+    CAPA_INFO CapaInfo; /* +0x36 within the received frame */
     u8 Buf[54];
     u8 pad[2];
 } BEACON_BODY;
@@ -77,11 +71,17 @@ typedef struct {
 } BEACON_FRAME;
 
 typedef struct {
-    u8 ID;      /* +0x00 */
-    u8 Length;  /* +0x01 */
-    u8 SSID[32];/* +0x02 */
+    u8 ID;
+    u8 Length;
+    u8 SSID[32];
 } SSID_ELEMENT;
 
+static inline int MI_CpuClear16(void *dst, int len) {
+    vu16 zero = 0;
+    return fn_02382C80(zero, dst, len);
+}
+
+/* 0x023A40DC */
 void fn_023A40DC(u16 channel, BEACON_FRAME *pFrm, SSID_ELEMENT *pSSID)
 {
     WlApElement *pApList = wlMan->ApList;
@@ -122,10 +122,7 @@ void fn_023A40DC(u16 channel, BEACON_FRAME *pFrm, SSID_ELEMENT *pSSID)
 
 lbl:
     pApList = &wlMan->ApList[i];
-    {
-        volatile u16 data = 0;
-        fn_02382C80(data, pApList, sizeof(*pApList));
-    }
+    MI_CpuClear16(pApList, sizeof(*pApList));
     pApList->lifeTime = 1024;
     pApList->rssi = pFrm->MacHeader.Rx.rsv_RSSI & 0xFF;
     pApList->channel = channel;
@@ -139,4 +136,9 @@ lbl:
 
     pApList->beaconInterval = pFrm->Body.BeaconInterval;
     pApList->capaInfo = pFrm->Body.CapaInfo.Data;
+}
+
+/* 0x023A40A4 */
+int fn_023A40A4(void) {
+    return MI_CpuClear16(wlMan->ApList, sizeof(wlMan->ApList));
 }
