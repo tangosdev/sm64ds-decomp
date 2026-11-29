@@ -8,9 +8,17 @@
 0x02380468 0x12C fn_02380468 src/02380468.c wram
 0x02380594 0x10 fn_02380594 src/02380594.c wram
 0x023805A4 0x54 fn_023805A4 src/023805A4.c wram
-0x02380714 0x58 fn_02380714 src/02380714.c wram
-0x023807EC 0x94 fn_023807EC src/023807EC.c wram
-0x02380880 0x4 fn_02380880 src/02380880.c wram
+0x02380714 0x58 fn_02380714 src/OS_irqTable.c wram tu=os_irq_table
+0x0238076C 0x10 fn_0238076C src/OS_irqTable.c wram tu=os_irq_table
+0x0238077C 0x10 fn_0238077C src/OS_irqTable.c wram tu=os_irq_table
+0x0238078C 0x10 fn_0238078C src/OS_irqTable.c wram tu=os_irq_table
+0x0238079C 0x10 fn_0238079C src/OS_irqTable.c wram tu=os_irq_table
+0x023807AC 0x10 fn_023807AC src/OS_irqTable.c wram tu=os_irq_table
+0x023807BC 0x10 fn_023807BC src/OS_irqTable.c wram tu=os_irq_table
+0x023807CC 0x10 fn_023807CC src/OS_irqTable.c wram tu=os_irq_table
+0x023807DC 0x10 fn_023807DC src/OS_irqTable.c wram tu=os_irq_table
+0x023807EC 0x94 fn_023807EC src/OS_irqTable.c wram tu=os_irq_table
+0x02380880 0x4 fn_02380880 src/OS_irqTable.c wram tu=os_irq_table
 0x02380884 0x3C fn_02380884 src/OS_interrupt.c wram tu=os_interrupt
 0x023808C0 0x38 fn_023808C0 src/OS_interrupt.c wram tu=os_interrupt
 0x023808F8 0x34 fn_023808F8 src/OS_interrupt.c wram tu=os_interrupt
