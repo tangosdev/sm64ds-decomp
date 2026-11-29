@@ -827,23 +827,23 @@
 0x023A11E0 0x14C fn_023A11E0 src/023A11E0.c main
 0x023A132C 0xA0 fn_023A132C src/023A132C.c main
 0x023A13CC 0x84 fn_023A13CC src/023A13CC.c main
-0x023A1450 0x3D8 fn_023A1450 src/023A1450.c main
-0x023A1828 0x380 fn_023A1828 src/023A1828.c main
-0x023A1BA8 0x4 fn_023A1BA8 src/023A1BA8.c main
-0x023A1BAC 0x8C fn_023A1BAC src/023A1BAC.c main
-0x023A1C38 0xE4 fn_023A1C38 src/023A1C38.c main
-0x023A1D1C 0x628 fn_023A1D1C src/023A1D1C.c main
-0x023A2344 0x3A0 fn_023A2344 src/023A2344.c main
-0x023A26E4 0xA8 fn_023A26E4 src/023A26E4.c main
-0x023A278C 0x1BC fn_023A278C src/023A278C.c main
-0x023A2948 0x18C fn_023A2948 src/023A2948.c main
-0x023A2AD4 0x19C fn_023A2AD4 src/023A2AD4.c main
-0x023A2C70 0x1C0 fn_023A2C70 src/023A2C70.c main
-0x023A2E30 0x118 fn_023A2E30 src/023A2E30.c main
-0x023A3714 0x134 fn_023A3714 src/023A3714.c main
-0x023A3848 0x1F4 fn_023A3848 src/023A3848.c main
-0x023A3A3C 0x270 fn_023A3A3C src/023A3A3C.c main
-0x023A3CAC 0x3A8 fn_023A3CAC src/023A3CAC.c main
+0x023A1450 0x3D8 RxManCtrlTask src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A1828 0x380 ElementChecker src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A1BA8 0x4 RxCfEndFrame src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A1BAC 0x8C RxPsPollFrame src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A1C38 0xE4 RxDeAuthFrame src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A1D1C 0x628 RxAuthFrame src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A2344 0x3A0 RxProbeResFrame src/wl_rx_man_task.c main tu=wl_rx_man_task
+0x023A26E4 0xA8 RxProbeReqFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A278C 0x1BC RxReAssResFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A2948 0x18C RxReAssReqFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A2AD4 0x19C RxAssResFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A2C70 0x1C0 RxAssReqFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A2E30 0x118 RxDisAssFrame src/wl_rx_man.c main tu=wl_rx_man
+0x023A3714 0x134 RxMpAckFrame src/wl_rx_data.c main tu=wl_rx_data
+0x023A3848 0x1F4 RxKeyDataFrame src/wl_rx_data.c main tu=wl_rx_data
+0x023A3A3C 0x270 RxMpFrame src/wl_rx_data.c main tu=wl_rx_data
+0x023A3CAC 0x3A8 RxDataFrameTask src/wl_rx_data.c main tu=wl_rx_data
 0x023A40A4 0x38 fn_023A40A4 src/wl_ap_list.c main tu=wl_ap_list
 0x023A40DC 0x170 fn_023A40DC src/wl_ap_list.c main tu=wl_ap_list
 0x023A424C 0xF4 fn_023A424C src/wl_flash.c main tu=wl_flash
