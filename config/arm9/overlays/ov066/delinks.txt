@@ -3,6 +3,48 @@
     .ctor       start:0x0211abc0 end:0x0211abc4 kind:rodata align:4
     .data       start:0x0211abe0 end:0x0211ae00 kind:data align:32
     .bss        start:0x0211ae00 end:0x0211b100 kind:bss align:32
+
+
+src/game/stages/d_s_data_ov066_0211ad64.c:
+    complete
+    .data start:0x0211ad64 end:0x0211ae00
+
+src/game/stages/d_s_data_ov066_0211ad24.c:
+    complete
+    .data start:0x0211ad24 end:0x0211ad30
+
+src/game/stages/d_s_data_ov066_0211ad30.c:
+    complete
+    .data start:0x0211ad30 end:0x0211ad40
+
+src/game/stages/d_s_data_ov066_0211ad40.c:
+    complete
+    .data start:0x0211ad40 end:0x0211ad64
+
+src/game/stages/d_s_data_ov066_0211ae00.c:
+    complete
+    .bss start:0x0211ae00 end:0x0211ae04
+
+src/game/stages/d_s_data_ov066_0211ae04.c:
+    complete
+    .bss start:0x0211ae04 end:0x0211ae08
+
+src/game/stages/d_s_data_ov066_0211ae08.c:
+    complete
+    .bss start:0x0211ae08 end:0x0211ae0c
+
+src/game/stages/d_s_data_ov066_0211ae0c.c:
+    complete
+    .bss start:0x0211ae0c end:0x0211ae10
+
+src/game/stages/d_s_data_ov066_0211ae10.c:
+    complete
+    .bss start:0x0211ae10 end:0x0211ae14
+
+src/game/stages/d_s_data_ov066_0211b0fc.c:
+    complete
+    .bss start:0x0211b0fc end:0x0211b100
+
 src/game/actors/d_a_iwante.cpp:
     complete
     .text start:0x02115ee0 end:0x0211a418

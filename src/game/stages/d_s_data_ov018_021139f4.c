@@ -1,0 +1,84 @@
+#include "types.h"
+
+typedef struct {
+    void *f000;
+    void *f004;
+    void *f008;
+} Lay0;
+typedef struct {
+    void *f000;
+    void *f004;
+    void *f008;
+    void *f00c;
+    void *f010;
+    void *f014;
+    void *f018;
+    void *f01c;
+    void *f020;
+    void *f024;
+    void *f028;
+    void *f02c;
+    void *f030;
+    void *f034;
+} Lay1;
+
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern Lay0 data_ov018_021139f4;
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern Lay1 BridgePenguin_SpawnInfo;
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN7fBase_c9Virtual38Ejj[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN7fBase_c13OnHeapCreatedEv[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN10daPgMthr_cD1Ev[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN10daPgMthr_cD0Ev[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c13OnYoshiTryEatEv[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c13OnTurnIntoEggER7daPly_c[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c9Virtual50Ev[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c15OnGroundPoundedERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c11OnAttacked1ERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c11OnAttacked2ERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c8OnKickedERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c8OnPushedERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c24OnHitByCannonBlastedCharERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c15OnHitByMegaCharER7daPly_c[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c19OnHitFromUnderneathERS_[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c16OnAimedAtWithEggEv[];
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern u8 _ZN8dActor_c25OnAimedAtWithEggReturnVecEv[];
+
+Lay0 data_ov018_021139f4 = {
+    &_ZN7fBase_c9Virtual38Ejj[0],
+    &_ZN7fBase_c13OnHeapCreatedEv[0],
+    &_ZN10daPgMthr_cD1Ev[0],
+};
+Lay1 BridgePenguin_SpawnInfo = {
+    &_ZN10daPgMthr_cD0Ev[0],
+    &_ZN8dActor_c13OnYoshiTryEatEv[0],
+    &_ZN8dActor_c13OnTurnIntoEggER7daPly_c[0],
+    &_ZN8dActor_c9Virtual50Ev[0],
+    &_ZN8dActor_c15OnGroundPoundedERS_[0],
+    &_ZN8dActor_c11OnAttacked1ERS_[0],
+    &_ZN8dActor_c11OnAttacked2ERS_[0],
+    &_ZN8dActor_c8OnKickedERS_[0],
+    &_ZN8dActor_c8OnPushedERS_[0],
+    &_ZN8dActor_c24OnHitByCannonBlastedCharERS_[0],
+    &_ZN8dActor_c15OnHitByMegaCharER7daPly_c[0],
+    &_ZN8dActor_c19OnHitFromUnderneathERS_[0],
+    &_ZN8dActor_c16OnAimedAtWithEggEv[0],
+    &_ZN8dActor_c25OnAimedAtWithEggReturnVecEv[0],
+};

@@ -4,6 +4,108 @@
     .ctor       start:0x02112fc4 end:0x02112fd4 kind:rodata align:4
     .data       start:0x02112fe0 end:0x02113be0 kind:data align:32
     .bss        start:0x02113be0 end:0x02113d20 kind:bss align:32
+
+
+src/game/stages/d_s_data_ov027_0211382c.c:
+    complete
+    .data start:0x0211382c end:0x021138a4
+
+src/game/stages/d_s_data_ov027_02113998.c:
+    complete
+    .data start:0x02113998 end:0x021139b0
+
+src/game/stages/d_s_data_ov027_02113abc.c:
+    complete
+    .data start:0x02113abc end:0x02113b10
+
+src/game/stages/d_s_data_ov027_021137c4.c:
+    complete
+    .data start:0x021137c4 end:0x021137f8
+
+src/game/stages/d_s_data_ov027_021137f8.c:
+    complete
+    .data start:0x021137f8 end:0x02113800
+
+src/game/stages/d_s_data_ov027_02113800.c:
+    complete
+    .data start:0x02113800 end:0x02113820
+
+src/game/stages/d_s_data_ov027_02113820.c:
+    complete
+    .data start:0x02113820 end:0x02113824
+
+src/game/stages/d_s_data_ov027_02113824.c:
+    complete
+    .data start:0x02113824 end:0x0211382c
+
+src/game/stages/d_s_data_ov027_021138a4.c:
+    complete
+    .data start:0x021138a4 end:0x021138bc
+
+src/game/stages/d_s_data_ov027_021138bc.c:
+    complete
+    .data start:0x021138bc end:0x021138c4
+
+src/game/stages/d_s_data_ov027_021138c4.c:
+    complete
+    .data start:0x021138c4 end:0x021138f0
+
+src/game/stages/d_s_data_ov027_021138f0.c:
+    complete
+    .data start:0x021138f0 end:0x021138f4
+
+src/game/stages/d_s_data_ov027_02113928.c:
+    complete
+    .data start:0x02113928 end:0x02113930
+
+src/game/stages/d_s_data_ov027_02113930.c:
+    complete
+    .data start:0x02113930 end:0x02113980
+
+src/game/stages/d_s_data_ov027_02113980.c:
+    complete
+    .data start:0x02113980 end:0x02113998
+
+src/game/stages/d_s_data_ov027_021139b0.c:
+    complete
+    .data start:0x021139b0 end:0x021139c4
+
+src/game/stages/d_s_data_ov027_021139e4.c:
+    complete
+    .data start:0x021139e4 end:0x021139f0
+
+src/game/stages/d_s_data_ov027_021139f0.c:
+    complete
+    .data start:0x021139f0 end:0x02113a1c
+
+src/game/stages/d_s_data_ov027_02113a1c.c:
+    complete
+    .data start:0x02113a1c end:0x02113a20
+
+src/game/stages/d_s_data_ov027_02113a20.c:
+    complete
+    .data start:0x02113a20 end:0x02113a24
+
+src/game/stages/d_s_data_ov027_02113a50.c:
+    complete
+    .data start:0x02113a50 end:0x02113a74
+
+src/game/stages/d_s_data_ov027_02113a74.c:
+    complete
+    .data start:0x02113a74 end:0x02113a90
+
+src/game/stages/d_s_data_ov027_02113a90.c:
+    complete
+    .data start:0x02113a90 end:0x02113aa0
+
+src/game/stages/d_s_data_ov027_02113aa0.c:
+    complete
+    .data start:0x02113aa0 end:0x02113abc
+
+src/game/stages/d_s_data_ov027_02113bcc.c:
+    complete
+    .data start:0x02113bcc end:0x02113be0
+
 src/game/stages/d_s_map_ov027.c:
     complete
     .rodata start:0x02112b14 end:0x02112ca4

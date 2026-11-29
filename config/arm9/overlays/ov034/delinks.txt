@@ -4,6 +4,11 @@
     .ctor       start:0x02114078 end:0x0211407c kind:rodata align:4
     .data       start:0x02114080 end:0x02114620 kind:data align:32
     .bss        start:0x02114620 end:0x021148e0 kind:bss align:32
+
+src/game/stages/d_s_data_ov034_02114614.c:
+    complete
+    .data start:0x02114614 end:0x02114620
+
 src/game/stages/d_s_map_ov034.c:
     complete
     .data start:0x02114080 end:0x0211433c

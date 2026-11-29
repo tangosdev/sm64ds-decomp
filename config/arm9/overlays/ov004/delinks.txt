@@ -77,6 +77,23 @@
     .data.menuplt start:0x020bea14 end:0x020beb48 kind:data align:4
     .data.gap29 start:0x020beb48 end:0x020beb60 kind:data align:4
     .bss        start:0x020beb60 end:0x020bfec0 kind:bss align:32
+
+src/game/stages/d_s_data_ov004_020bbf6c.c:
+    complete
+    .data.gap23 start:0x020bbf6c end:0x020bbf94
+
+src/game/stages/d_s_data_ov004_020bc03c.c:
+    complete
+    .data.gap24 start:0x020bc03c end:0x020bc070
+
+src/game/stages/d_s_data_ov004_020bc0c0.c:
+    complete
+    .data.gap25 start:0x020bc0c0 end:0x020bc150
+
+src/game/stages/d_s_data_ov004_020bfeb8.c:
+    complete
+    .bss start:0x020bfeb8 end:0x020bfec0
+
 src/minigames/d_s_mg_base.cpp:
     complete
     .text start:0x020ad660 end:0x020b2c84
@@ -182,4 +199,3 @@ src/minigames/d_mg_ps_opt.cpp:
     .ctor start:0x020b9df0 end:0x020b9df4
     .bss start:0x020bfda8 end:0x020bfeb8
     .data.psopt start:0x020bca58 end:0x020bcaa0
-

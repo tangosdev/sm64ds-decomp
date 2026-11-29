@@ -21,9 +21,6 @@ typedef struct {
 } Km3DorifuFiles;
 
 struct Km3DorifuFiles data_ov047_02112530 = {
-    &gKm3Dan3CollisionFile,
-    &data_ov047_02111b94,
-    &gKm3Dan4ModelFile,
-    &gKm3Dan4CollisionFile,
-    &data_ov047_02111bd4,
+    &gKm3Dan3CollisionFile, &data_ov047_02111b94, &gKm3Dan4ModelFile,
+    &gKm3Dan4CollisionFile, &data_ov047_02111bd4,
 };

@@ -8,6 +8,28 @@
     .data.casketMain start:0x02122ecc end:0x02122ef4 kind:data align:4
     .data.casketTail start:0x02122ef4 end:0x02122f80 kind:data align:4
     .bss        start:0x02122f80 end:0x02123100 kind:bss align:32
+
+
+src/game/stages/d_s_data_ov071_02122efc.c:
+    complete
+    .data.casketTail start:0x02122efc end:0x02122f80
+
+src/game/stages/d_s_data_ov071_02122bf0.c:
+    complete
+    .data start:0x02122bf0 end:0x02122ca8
+
+src/game/stages/d_s_data_ov071_02122dac.c:
+    complete
+    .data start:0x02122dac end:0x02122e64
+
+src/game/stages/d_s_data_ov071_02122e74.c:
+    complete
+    .data.casketPmf start:0x02122e74 end:0x02122ecc
+
+src/game/stages/d_s_data_ov071_02122ef4.c:
+    complete
+    .data.casketTail start:0x02122ef4 end:0x02122efc
+
 src/game/actors/d_a_spd.cpp:
     complete
     .text start:0x0211f000 end:0x02120668

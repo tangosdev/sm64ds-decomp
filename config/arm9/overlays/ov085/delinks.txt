@@ -4,6 +4,40 @@
     .ctor       start:0x0212fdf0 end:0x0212fe08 kind:rodata align:4
     .data       start:0x0212fe20 end:0x02130480 kind:data align:32
     .bss        start:0x02130480 end:0x02130880 kind:bss align:32
+
+
+src/game/stages/d_s_data_ov085_02130400.c:
+    complete
+    .data start:0x02130400 end:0x02130480
+
+src/game/stages/d_s_data_ov085_0213003c.c:
+    complete
+    .data start:0x0213003c end:0x02130174
+
+src/game/stages/d_s_data_ov085_02130174.c:
+    complete
+    .data start:0x02130174 end:0x02130254
+
+src/game/stages/d_s_data_ov085_02130304.c:
+    complete
+    .data start:0x02130304 end:0x021303c0
+
+src/game/stages/d_s_data_ov085_021303c0.c:
+    complete
+    .data start:0x021303c0 end:0x021303cc
+
+src/game/stages/d_s_data_ov085_021303cc.c:
+    complete
+    .data start:0x021303cc end:0x021303dc
+
+src/game/stages/d_s_data_ov085_021303dc.c:
+    complete
+    .data start:0x021303dc end:0x02130400
+
+src/game/stages/d_s_data_ov085_0213086c.c:
+    complete
+    .bss start:0x0213086c end:0x02130880
+
 src/game/actors/d_a_kinopio.cpp:
     complete
     .rodata start:0x0212f27c end:0x0212f280

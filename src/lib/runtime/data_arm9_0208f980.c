@@ -1,0 +1,13 @@
+#include "types.h"
+
+typedef struct {
+    u32 w[2];
+} Lay0;
+
+/* local extern: symbols.txt spelling, header decl not usable here */
+extern Lay0 data_0208f980;
+
+Lay0 data_0208f980 = {{
+    0x5f4d4d45,
+    0x00474f4c,
+}};

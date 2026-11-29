@@ -6,6 +6,15 @@
     .data.owlVec  start:0x02136a1c end:0x02136a28 kind:data align:4
     .data.owlRest start:0x02136a28 end:0x02136ae0 kind:data align:4
     .bss        start:0x02136ae0 end:0x02136b80 kind:bss align:32
+
+src/game/stages/d_s_data_ov094_02136a10.c:
+    complete
+    .data.owlGap start:0x02136a10 end:0x02136a1c
+
+src/game/stages/d_s_data_ov094_02136a28.c:
+    complete
+    .data.owlRest start:0x02136a28 end:0x02136ae0
+
 src/game/actors/d_a_owl.cpp:
     complete
     .text start:0x02135700 end:0x021367e8

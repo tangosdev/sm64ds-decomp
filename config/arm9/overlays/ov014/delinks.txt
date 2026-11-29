@@ -16,6 +16,76 @@
     .data.gap3  start:0x021147e4 end:0x02114940 kind:data align:4
     .bss        start:0x02114940 end:0x021149e0 kind:bss align:32
 
+
+
+src/game/stages/d_s_data_ov014_0211462c.c:
+    complete
+    .data start:0x0211462c end:0x02114688
+
+src/game/stages/d_s_data_ov014_021148f0.c:
+    complete
+    .data.gap3 start:0x021148f0 end:0x02114940
+
+src/game/stages/d_s_data_ov014_021145b8.c:
+    complete
+    .data start:0x021145b8 end:0x021145c4
+
+src/game/stages/d_s_data_ov014_021145c4.c:
+    complete
+    .data start:0x021145c4 end:0x021145d0
+
+src/game/stages/d_s_data_ov014_021145d0.c:
+    complete
+    .data start:0x021145d0 end:0x021145e4
+
+src/game/stages/d_s_data_ov014_021145e4.c:
+    complete
+    .data start:0x021145e4 end:0x02114608
+
+src/game/stages/d_s_data_ov014_02114608.c:
+    complete
+    .data start:0x02114608 end:0x0211462c
+
+src/game/stages/d_s_data_ov014_021146a0.c:
+    complete
+    .data.gap_pmf start:0x021146a0 end:0x02114700
+
+src/game/stages/d_s_data_ov014_02114718.c:
+    complete
+    .data.gap1 start:0x02114718 end:0x02114724
+
+src/game/stages/d_s_data_ov014_02114740.c:
+    complete
+    .data.gap2 start:0x02114740 end:0x02114768
+
+src/game/stages/d_s_data_ov014_02114768.c:
+    complete
+    .data.gap2 start:0x02114768 end:0x0211476c
+
+src/game/stages/d_s_data_ov014_021147e4.c:
+    complete
+    .data.gap3 start:0x021147e4 end:0x02114860
+
+src/game/stages/d_s_data_ov014_02114860.c:
+    complete
+    .data.gap3 start:0x02114860 end:0x02114874
+
+src/game/stages/d_s_data_ov014_02114874.c:
+    complete
+    .data.gap3 start:0x02114874 end:0x0211488c
+
+src/game/stages/d_s_data_ov014_0211488c.c:
+    complete
+    .data.gap3 start:0x0211488c end:0x021148b0
+
+src/game/stages/d_s_data_ov014_021148b0.c:
+    complete
+    .data.gap3 start:0x021148b0 end:0x021148e0
+
+src/game/stages/d_s_data_ov014_021148e0.c:
+    complete
+    .data.gap3 start:0x021148e0 end:0x021148f0
+
 src/game/stages/d_s_map_ov014.c:
     complete
     .data start:0x02113380 end:0x02114558

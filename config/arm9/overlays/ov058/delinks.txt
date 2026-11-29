@@ -2,6 +2,23 @@
     .ctor       start:0x021116e4 end:0x021116e4 kind:rodata align:4
     .data       start:0x02111700 end:0x02111b00 kind:data align:32
     .bss        start:0x02111b00 end:0x02111b00 kind:bss align:32
+
+src/game/stages/d_s_data_ov058_02111a30.c:
+    complete
+    .data start:0x02111a30 end:0x02111a4c
+
+src/game/stages/d_s_data_ov058_02111a4c.c:
+    complete
+    .data start:0x02111a4c end:0x02111a70
+
+src/game/stages/d_s_data_ov058_02111a70.c:
+    complete
+    .data start:0x02111a70 end:0x02111a78
+
+src/game/stages/d_s_data_ov058_02111af4.c:
+    complete
+    .data start:0x02111af4 end:0x02111b00
+
 src/game/actors/d_a_obj_closet.cpp:
     complete
     .text start:0x021111a0 end:0x021116e4

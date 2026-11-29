@@ -8,6 +8,84 @@
     .data.morayTail start:0x02114950 end:0x02114d20 kind:data align:4
     .bss        start:0x02114d20 end:0x02114ea0 kind:bss align:32
 
+
+
+src/game/stages/d_s_data_ov016_02114a3c.c:
+    complete
+    .data.morayTail start:0x02114a3c end:0x02114abc
+
+src/game/stages/d_s_data_ov016_02114b00.c:
+    complete
+    .data.morayTail start:0x02114b00 end:0x02114b80
+
+src/game/stages/d_s_data_ov016_02114bcc.c:
+    complete
+    .data.morayTail start:0x02114bcc end:0x02114c4c
+
+src/game/stages/d_s_data_ov016_02114c8c.c:
+    complete
+    .data.morayTail start:0x02114c8c end:0x02114d20
+
+src/game/stages/d_s_data_ov016_02114958.c:
+    complete
+    .data.morayTail start:0x02114958 end:0x021149d4
+
+src/game/stages/d_s_data_ov016_021149dc.c:
+    complete
+    .data.morayTail start:0x021149dc end:0x021149e8
+
+src/game/stages/d_s_data_ov016_021149e8.c:
+    complete
+    .data.morayTail start:0x021149e8 end:0x021149f0
+
+src/game/stages/d_s_data_ov016_021149f0.c:
+    complete
+    .data.morayTail start:0x021149f0 end:0x021149fc
+
+src/game/stages/d_s_data_ov016_021149fc.c:
+    complete
+    .data.morayTail start:0x021149fc end:0x02114a18
+
+src/game/stages/d_s_data_ov016_02114a18.c:
+    complete
+    .data.morayTail start:0x02114a18 end:0x02114a3c
+
+src/game/stages/d_s_data_ov016_02114abc.c:
+    complete
+    .data.morayTail start:0x02114abc end:0x02114ac8
+
+src/game/stages/d_s_data_ov016_02114ac8.c:
+    complete
+    .data.morayTail start:0x02114ac8 end:0x02114adc
+
+src/game/stages/d_s_data_ov016_02114adc.c:
+    complete
+    .data.morayTail start:0x02114adc end:0x02114b00
+
+src/game/stages/d_s_data_ov016_02114b80.c:
+    complete
+    .data.morayTail start:0x02114b80 end:0x02114b8c
+
+src/game/stages/d_s_data_ov016_02114b98.c:
+    complete
+    .data.morayTail start:0x02114b98 end:0x02114ba8
+
+src/game/stages/d_s_data_ov016_02114ba8.c:
+    complete
+    .data.morayTail start:0x02114ba8 end:0x02114bcc
+
+src/game/stages/d_s_data_ov016_02114c4c.c:
+    complete
+    .data.morayTail start:0x02114c4c end:0x02114c58
+
+src/game/stages/d_s_data_ov016_02114c58.c:
+    complete
+    .data.morayTail start:0x02114c58 end:0x02114c68
+
+src/game/stages/d_s_data_ov016_02114c68.c:
+    complete
+    .data.morayTail start:0x02114c68 end:0x02114c8c
+
 src/game/stages/d_s_map_ov016.c:
     complete
     .rodata start:0x0211354c end:0x021136dc

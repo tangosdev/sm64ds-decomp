@@ -8,6 +8,63 @@
     .data.blockVt start:0x0213c52c end:0x0213c5b4 kind:data align:4
     .data.blockTail start:0x0213c5b4 end:0x0213c800 kind:data align:4
     .bss        start:0x0213c800 end:0x0213c960 kind:bss align:32
+
+src/game/stages/d_s_data_ov098_0213c360.c:
+    complete
+    .data.blockHead start:0x0213c360 end:0x0213c36c
+
+src/game/stages/d_s_data_ov098_0213c36c.c:
+    complete
+    .data.blockHead start:0x0213c36c end:0x0213c380
+
+src/game/stages/d_s_data_ov098_0213c398.c:
+    complete
+    .data.blockHead start:0x0213c398 end:0x0213c3b4
+
+src/game/stages/d_s_data_ov098_0213c3b4.c:
+    complete
+    .data.blockHead start:0x0213c3b4 end:0x0213c3d8
+
+src/game/stages/d_s_data_ov098_0213c3d8.c:
+    complete
+    .data.blockHead start:0x0213c3d8 end:0x0213c434
+
+src/game/stages/d_s_data_ov098_0213c434.c:
+    complete
+    .data.blockHead start:0x0213c434 end:0x0213c458
+
+src/game/stages/d_s_data_ov098_0213c458.c:
+    complete
+    .data.blockHead start:0x0213c458 end:0x0213c4c8
+
+src/game/stages/d_s_data_ov098_0213c4d4.c:
+    complete
+    .data start:0x0213c4d4 end:0x0213c4e0
+
+src/game/stages/d_s_data_ov098_0213c500.c:
+    complete
+    .data start:0x0213c500 end:0x0213c510
+
+src/game/stages/d_s_data_ov098_0213c510.c:
+    complete
+    .data start:0x0213c510 end:0x0213c52c
+
+src/game/stages/d_s_data_ov098_0213c5bc.c:
+    complete
+    .data.blockTail start:0x0213c5bc end:0x0213c63c
+
+src/game/stages/d_s_data_ov098_0213c63c.c:
+    complete
+    .data.blockTail start:0x0213c63c end:0x0213c71c
+
+src/game/stages/d_s_data_ov098_0213c71c.c:
+    complete
+    .data.blockTail start:0x0213c71c end:0x0213c770
+
+src/game/stages/d_s_data_ov098_0213c770.c:
+    complete
+    .data.blockTail start:0x0213c770 end:0x0213c800
+
 src/game/actors/d_a_obj_yajirusi.cpp:
     complete
     .text start:0x02137be0 end:0x02138040

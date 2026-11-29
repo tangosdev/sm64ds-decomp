@@ -6,6 +6,2188 @@
     .ctor       start:0x02086b60 end:0x02086bbc kind:rodata align:4
     .data       start:0x02086bc0 end:0x0209b000 kind:data align:32
     .bss        start:0x0209b000 end:0x020aa420 kind:bss align:32
+
+
+src/lib/runtime/data_arm9_02090864.c:
+    complete
+    .data start:0x02090864 end:0x02090e80
+
+src/lib/runtime/data_arm9_02092208.c:
+    complete
+    .data start:0x02092208 end:0x020922d8
+
+src/lib/runtime/data_arm9_02086bc0.c:
+    complete
+    .data start:0x02086bc0 end:0x02086fcc
+
+src/lib/runtime/data_arm9_020874cc.c:
+    complete
+    .data start:0x020874cc end:0x0208751c
+
+src/lib/runtime/data_arm9_0208a170.c:
+    complete
+    .data start:0x0208a170 end:0x0208a174
+
+src/lib/runtime/data_arm9_0208a174.c:
+    complete
+    .data start:0x0208a174 end:0x0208a178
+
+src/lib/runtime/data_arm9_0208c178.c:
+    complete
+    .data start:0x0208c178 end:0x0208c378
+
+src/lib/runtime/data_arm9_0208c378.c:
+    complete
+    .data start:0x0208c378 end:0x0208e378
+
+src/lib/runtime/data_arm9_0208e378.c:
+    complete
+    .data start:0x0208e378 end:0x0208e420
+
+src/lib/runtime/data_arm9_0208e4b8.c:
+    complete
+    .data start:0x0208e4b8 end:0x0208e500
+
+src/lib/runtime/data_arm9_0208e500.c:
+    complete
+    .data start:0x0208e500 end:0x0208e538
+
+src/lib/runtime/data_arm9_0208e538.c:
+    complete
+    .data start:0x0208e538 end:0x0208e548
+
+src/lib/runtime/data_arm9_0208e548.c:
+    complete
+    .data start:0x0208e548 end:0x0208e5b0
+
+src/lib/runtime/data_arm9_0208e5b0.c:
+    complete
+    .data start:0x0208e5b0 end:0x0208e5d4
+
+src/lib/runtime/data_arm9_0208e5d4.c:
+    complete
+    .data start:0x0208e5d4 end:0x0208e5e4
+
+src/lib/runtime/data_arm9_0208e5e4.c:
+    complete
+    .data start:0x0208e5e4 end:0x0208e608
+
+src/lib/runtime/data_arm9_0208e608.c:
+    complete
+    .data start:0x0208e608 end:0x0208e624
+
+src/lib/runtime/data_arm9_0208e624.c:
+    complete
+    .data start:0x0208e624 end:0x0208e648
+
+src/lib/runtime/data_arm9_0208e648.c:
+    complete
+    .data start:0x0208e648 end:0x0208e658
+
+src/lib/runtime/data_arm9_0208e658.c:
+    complete
+    .data start:0x0208e658 end:0x0208e704
+
+src/lib/runtime/data_arm9_0208e704.c:
+    complete
+    .data start:0x0208e704 end:0x0208e714
+
+src/lib/runtime/data_arm9_0208e714.c:
+    complete
+    .data start:0x0208e714 end:0x0208e730
+
+src/lib/runtime/data_arm9_0208e730.c:
+    complete
+    .data start:0x0208e730 end:0x0208e738
+
+src/lib/runtime/data_arm9_0208e738.c:
+    complete
+    .data start:0x0208e738 end:0x0208e7c4
+
+src/lib/runtime/data_arm9_0208e7c4.c:
+    complete
+    .data start:0x0208e7c4 end:0x0208e7f4
+
+src/lib/runtime/data_arm9_0208e7f4.c:
+    complete
+    .data start:0x0208e7f4 end:0x0208e868
+
+src/lib/runtime/data_arm9_0208e868.c:
+    complete
+    .data start:0x0208e868 end:0x0208e87c
+
+src/lib/runtime/data_arm9_0208e87c.c:
+    complete
+    .data start:0x0208e87c end:0x0208e8a4
+
+src/lib/runtime/data_arm9_0208e8a4.c:
+    complete
+    .data start:0x0208e8a4 end:0x0208e90c
+
+src/lib/runtime/data_arm9_0208e90c.c:
+    complete
+    .data start:0x0208e90c end:0x0208e94c
+
+src/lib/runtime/data_arm9_0208e94c.c:
+    complete
+    .data start:0x0208e94c end:0x0208e970
+
+src/lib/runtime/data_arm9_0208e970.c:
+    complete
+    .data start:0x0208e970 end:0x0208e9a4
+
+src/lib/runtime/data_arm9_0208e9a4.c:
+    complete
+    .data start:0x0208e9a4 end:0x0208e9d8
+
+src/lib/runtime/data_arm9_0208e9d8.c:
+    complete
+    .data start:0x0208e9d8 end:0x0208e9e0
+
+src/lib/runtime/data_arm9_0208e9e0.c:
+    complete
+    .data start:0x0208e9e0 end:0x0208e9e8
+
+src/lib/runtime/data_arm9_0208e9e8.c:
+    complete
+    .data start:0x0208e9e8 end:0x0208e9f4
+
+src/lib/runtime/data_arm9_0208e9f4.c:
+    complete
+    .data start:0x0208e9f4 end:0x0208ea00
+
+src/lib/runtime/data_arm9_0208ea00.c:
+    complete
+    .data start:0x0208ea00 end:0x0208ea0c
+
+src/lib/runtime/data_arm9_0208ea0c.c:
+    complete
+    .data start:0x0208ea0c end:0x0208ea18
+
+src/lib/runtime/data_arm9_0208ea18.c:
+    complete
+    .data start:0x0208ea18 end:0x0208ea24
+
+src/lib/runtime/data_arm9_0208ea24.c:
+    complete
+    .data start:0x0208ea24 end:0x0208ea30
+
+src/lib/runtime/data_arm9_0208ea30.c:
+    complete
+    .data start:0x0208ea30 end:0x0208ea40
+
+src/lib/runtime/data_arm9_0208ea40.c:
+    complete
+    .data start:0x0208ea40 end:0x0208ea50
+
+src/lib/runtime/data_arm9_0208ecf4.c:
+    complete
+    .data start:0x0208ecf4 end:0x0208edf8
+
+src/lib/runtime/data_arm9_0208edf8.c:
+    complete
+    .data start:0x0208edf8 end:0x0208ee00
+
+src/lib/runtime/data_arm9_0208ee00.c:
+    complete
+    .data start:0x0208ee00 end:0x0208ee3c
+
+src/lib/runtime/data_arm9_0208ee3c.c:
+    complete
+    .data start:0x0208ee3c end:0x0208ee40
+
+src/lib/runtime/data_arm9_0208ee40.c:
+    complete
+    .data start:0x0208ee40 end:0x0208ee44
+
+src/lib/runtime/data_arm9_0208ee44.c:
+    complete
+    .data start:0x0208ee44 end:0x0208ee48
+
+src/lib/runtime/data_arm9_0208ee48.c:
+    complete
+    .data start:0x0208ee48 end:0x0208ee4c
+
+src/lib/runtime/data_arm9_0208ee4c.c:
+    complete
+    .data start:0x0208ee4c end:0x0208ee50
+
+src/lib/runtime/data_arm9_0208ee5c.c:
+    complete
+    .data start:0x0208ee5c end:0x0208ee60
+
+src/lib/runtime/data_arm9_0208ee60.c:
+    complete
+    .data start:0x0208ee60 end:0x0208ee64
+
+src/lib/runtime/data_arm9_0208ee80.c:
+    complete
+    .data start:0x0208ee80 end:0x0208ee8c
+
+src/lib/runtime/data_arm9_0208ee8c.c:
+    complete
+    .data start:0x0208ee8c end:0x0208eeac
+
+src/lib/runtime/data_arm9_0208eeac.c:
+    complete
+    .data start:0x0208eeac end:0x0208eecc
+
+src/lib/runtime/data_arm9_0208eecc.c:
+    complete
+    .data start:0x0208eecc end:0x0208eeec
+
+src/lib/runtime/data_arm9_0208f074.c:
+    complete
+    .data start:0x0208f074 end:0x0208f174
+
+src/lib/runtime/data_arm9_0208f174.c:
+    complete
+    .data start:0x0208f174 end:0x0208f274
+
+src/lib/runtime/data_arm9_0208f274.c:
+    complete
+    .data start:0x0208f274 end:0x0208f304
+
+src/lib/runtime/data_arm9_0208f304.c:
+    complete
+    .data start:0x0208f304 end:0x0208f3a4
+
+src/lib/runtime/data_arm9_0208f3a4.c:
+    complete
+    .data start:0x0208f3a4 end:0x0208f464
+
+src/lib/runtime/data_arm9_0208f464.c:
+    complete
+    .data start:0x0208f464 end:0x0208f668
+
+src/lib/runtime/data_arm9_0208f668.c:
+    complete
+    .data start:0x0208f668 end:0x0208f670
+
+src/lib/runtime/data_arm9_0208f670.c:
+    complete
+    .data start:0x0208f670 end:0x0208f674
+
+src/lib/runtime/data_arm9_0208f674.c:
+    complete
+    .data start:0x0208f674 end:0x0208f678
+
+src/lib/runtime/data_arm9_0208f678.c:
+    complete
+    .data start:0x0208f678 end:0x0208f67c
+
+src/lib/runtime/data_arm9_0208f67c.c:
+    complete
+    .data start:0x0208f67c end:0x0208f680
+
+src/lib/runtime/data_arm9_0208f680.c:
+    complete
+    .data start:0x0208f680 end:0x0208f688
+
+src/lib/runtime/data_arm9_0208f688.c:
+    complete
+    .data start:0x0208f688 end:0x0208f690
+
+src/lib/runtime/data_arm9_0208f690.c:
+    complete
+    .data start:0x0208f690 end:0x0208f698
+
+src/lib/runtime/data_arm9_0208f698.c:
+    complete
+    .data start:0x0208f698 end:0x0208f6a0
+
+src/lib/runtime/data_arm9_0208f6a0.c:
+    complete
+    .data start:0x0208f6a0 end:0x0208f6a8
+
+src/lib/runtime/data_arm9_0208f6a8.c:
+    complete
+    .data start:0x0208f6a8 end:0x0208f6b0
+
+src/lib/runtime/data_arm9_0208f6b0.c:
+    complete
+    .data start:0x0208f6b0 end:0x0208f6b8
+
+src/lib/runtime/data_arm9_0208f6b8.c:
+    complete
+    .data start:0x0208f6b8 end:0x0208f6c0
+
+src/lib/runtime/data_arm9_0208f6c0.c:
+    complete
+    .data start:0x0208f6c0 end:0x0208f6c8
+
+src/lib/runtime/data_arm9_0208f6c8.c:
+    complete
+    .data start:0x0208f6c8 end:0x0208f6d0
+
+src/lib/runtime/data_arm9_0208f6d0.c:
+    complete
+    .data start:0x0208f6d0 end:0x0208f6d8
+
+src/lib/runtime/data_arm9_0208f6d8.c:
+    complete
+    .data start:0x0208f6d8 end:0x0208f6e0
+
+src/lib/runtime/data_arm9_0208f6e0.c:
+    complete
+    .data start:0x0208f6e0 end:0x0208f6e8
+
+src/lib/runtime/data_arm9_0208f6e8.c:
+    complete
+    .data start:0x0208f6e8 end:0x0208f6f0
+
+src/lib/runtime/data_arm9_0208f6f0.c:
+    complete
+    .data start:0x0208f6f0 end:0x0208f6f8
+
+src/lib/runtime/data_arm9_0208f6f8.c:
+    complete
+    .data start:0x0208f6f8 end:0x0208f700
+
+src/lib/runtime/data_arm9_0208f700.c:
+    complete
+    .data start:0x0208f700 end:0x0208f708
+
+src/lib/runtime/data_arm9_0208f708.c:
+    complete
+    .data start:0x0208f708 end:0x0208f710
+
+src/lib/runtime/data_arm9_0208f710.c:
+    complete
+    .data start:0x0208f710 end:0x0208f718
+
+src/lib/runtime/data_arm9_0208f718.c:
+    complete
+    .data start:0x0208f718 end:0x0208f720
+
+src/lib/runtime/data_arm9_0208f720.c:
+    complete
+    .data start:0x0208f720 end:0x0208f728
+
+src/lib/runtime/data_arm9_0208f728.c:
+    complete
+    .data start:0x0208f728 end:0x0208f730
+
+src/lib/runtime/data_arm9_0208f730.c:
+    complete
+    .data start:0x0208f730 end:0x0208f738
+
+src/lib/runtime/data_arm9_0208f738.c:
+    complete
+    .data start:0x0208f738 end:0x0208f740
+
+src/lib/runtime/data_arm9_0208f740.c:
+    complete
+    .data start:0x0208f740 end:0x0208f748
+
+src/lib/runtime/data_arm9_0208f748.c:
+    complete
+    .data start:0x0208f748 end:0x0208f750
+
+src/lib/runtime/data_arm9_0208f750.c:
+    complete
+    .data start:0x0208f750 end:0x0208f758
+
+src/lib/runtime/data_arm9_0208f758.c:
+    complete
+    .data start:0x0208f758 end:0x0208f760
+
+src/lib/runtime/data_arm9_0208f760.c:
+    complete
+    .data start:0x0208f760 end:0x0208f768
+
+src/lib/runtime/data_arm9_0208f768.c:
+    complete
+    .data start:0x0208f768 end:0x0208f770
+
+src/lib/runtime/data_arm9_0208f770.c:
+    complete
+    .data start:0x0208f770 end:0x0208f778
+
+src/lib/runtime/data_arm9_0208f778.c:
+    complete
+    .data start:0x0208f778 end:0x0208f780
+
+src/lib/runtime/data_arm9_0208f780.c:
+    complete
+    .data start:0x0208f780 end:0x0208f788
+
+src/lib/runtime/data_arm9_0208f788.c:
+    complete
+    .data start:0x0208f788 end:0x0208f790
+
+src/lib/runtime/data_arm9_0208f790.c:
+    complete
+    .data start:0x0208f790 end:0x0208f798
+
+src/lib/runtime/data_arm9_0208f798.c:
+    complete
+    .data start:0x0208f798 end:0x0208f7a0
+
+src/lib/runtime/data_arm9_0208f7a0.c:
+    complete
+    .data start:0x0208f7a0 end:0x0208f7a8
+
+src/lib/runtime/data_arm9_0208f7a8.c:
+    complete
+    .data start:0x0208f7a8 end:0x0208f7b0
+
+src/lib/runtime/data_arm9_0208f7b0.c:
+    complete
+    .data start:0x0208f7b0 end:0x0208f7b8
+
+src/lib/runtime/data_arm9_0208f7b8.c:
+    complete
+    .data start:0x0208f7b8 end:0x0208f7c0
+
+src/lib/runtime/data_arm9_0208f7c0.c:
+    complete
+    .data start:0x0208f7c0 end:0x0208f7c8
+
+src/lib/runtime/data_arm9_0208f7c8.c:
+    complete
+    .data start:0x0208f7c8 end:0x0208f7d0
+
+src/lib/runtime/data_arm9_0208f7d0.c:
+    complete
+    .data start:0x0208f7d0 end:0x0208f7d8
+
+src/lib/runtime/data_arm9_0208f7d8.c:
+    complete
+    .data start:0x0208f7d8 end:0x0208f7e0
+
+src/lib/runtime/data_arm9_0208f7e0.c:
+    complete
+    .data start:0x0208f7e0 end:0x0208f7e8
+
+src/lib/runtime/data_arm9_0208f7e8.c:
+    complete
+    .data start:0x0208f7e8 end:0x0208f7f0
+
+src/lib/runtime/data_arm9_0208f7f0.c:
+    complete
+    .data start:0x0208f7f0 end:0x0208f7f8
+
+src/lib/runtime/data_arm9_0208f7f8.c:
+    complete
+    .data start:0x0208f7f8 end:0x0208f800
+
+src/lib/runtime/data_arm9_0208f800.c:
+    complete
+    .data start:0x0208f800 end:0x0208f808
+
+src/lib/runtime/data_arm9_0208f808.c:
+    complete
+    .data start:0x0208f808 end:0x0208f810
+
+src/lib/runtime/data_arm9_0208f810.c:
+    complete
+    .data start:0x0208f810 end:0x0208f818
+
+src/lib/runtime/data_arm9_0208f818.c:
+    complete
+    .data start:0x0208f818 end:0x0208f820
+
+src/lib/runtime/data_arm9_0208f820.c:
+    complete
+    .data start:0x0208f820 end:0x0208f828
+
+src/lib/runtime/data_arm9_0208f828.c:
+    complete
+    .data start:0x0208f828 end:0x0208f830
+
+src/lib/runtime/data_arm9_0208f830.c:
+    complete
+    .data start:0x0208f830 end:0x0208f838
+
+src/lib/runtime/data_arm9_0208f838.c:
+    complete
+    .data start:0x0208f838 end:0x0208f840
+
+src/lib/runtime/data_arm9_0208f840.c:
+    complete
+    .data start:0x0208f840 end:0x0208f848
+
+src/lib/runtime/data_arm9_0208f848.c:
+    complete
+    .data start:0x0208f848 end:0x0208f850
+
+src/lib/runtime/data_arm9_0208f850.c:
+    complete
+    .data start:0x0208f850 end:0x0208f858
+
+src/lib/runtime/data_arm9_0208f858.c:
+    complete
+    .data start:0x0208f858 end:0x0208f860
+
+src/lib/runtime/data_arm9_0208f860.c:
+    complete
+    .data start:0x0208f860 end:0x0208f868
+
+src/lib/runtime/data_arm9_0208f868.c:
+    complete
+    .data start:0x0208f868 end:0x0208f870
+
+src/lib/runtime/data_arm9_0208f870.c:
+    complete
+    .data start:0x0208f870 end:0x0208f878
+
+src/lib/runtime/data_arm9_0208f878.c:
+    complete
+    .data start:0x0208f878 end:0x0208f880
+
+src/lib/runtime/data_arm9_0208f880.c:
+    complete
+    .data start:0x0208f880 end:0x0208f888
+
+src/lib/runtime/data_arm9_0208f888.c:
+    complete
+    .data start:0x0208f888 end:0x0208f890
+
+src/lib/runtime/data_arm9_0208f890.c:
+    complete
+    .data start:0x0208f890 end:0x0208f898
+
+src/lib/runtime/data_arm9_0208f898.c:
+    complete
+    .data start:0x0208f898 end:0x0208f8a0
+
+src/lib/runtime/data_arm9_0208f8a0.c:
+    complete
+    .data start:0x0208f8a0 end:0x0208f8a8
+
+src/lib/runtime/data_arm9_0208f8a8.c:
+    complete
+    .data start:0x0208f8a8 end:0x0208f8b0
+
+src/lib/runtime/data_arm9_0208f8b0.c:
+    complete
+    .data start:0x0208f8b0 end:0x0208f8b8
+
+src/lib/runtime/data_arm9_0208f8b8.c:
+    complete
+    .data start:0x0208f8b8 end:0x0208f8c0
+
+src/lib/runtime/data_arm9_0208f8c0.c:
+    complete
+    .data start:0x0208f8c0 end:0x0208f8c8
+
+src/lib/runtime/data_arm9_0208f8c8.c:
+    complete
+    .data start:0x0208f8c8 end:0x0208f8d0
+
+src/lib/runtime/data_arm9_0208f8d0.c:
+    complete
+    .data start:0x0208f8d0 end:0x0208f8d8
+
+src/lib/runtime/data_arm9_0208f8d8.c:
+    complete
+    .data start:0x0208f8d8 end:0x0208f8e0
+
+src/lib/runtime/data_arm9_0208f8e0.c:
+    complete
+    .data start:0x0208f8e0 end:0x0208f8e8
+
+src/lib/runtime/data_arm9_0208f8e8.c:
+    complete
+    .data start:0x0208f8e8 end:0x0208f8f0
+
+src/lib/runtime/data_arm9_0208f8f0.c:
+    complete
+    .data start:0x0208f8f0 end:0x0208f8f8
+
+src/lib/runtime/data_arm9_0208f8f8.c:
+    complete
+    .data start:0x0208f8f8 end:0x0208f900
+
+src/lib/runtime/data_arm9_0208f900.c:
+    complete
+    .data start:0x0208f900 end:0x0208f908
+
+src/lib/runtime/data_arm9_0208f908.c:
+    complete
+    .data start:0x0208f908 end:0x0208f910
+
+src/lib/runtime/data_arm9_0208f910.c:
+    complete
+    .data start:0x0208f910 end:0x0208f918
+
+src/lib/runtime/data_arm9_0208f918.c:
+    complete
+    .data start:0x0208f918 end:0x0208f920
+
+src/lib/runtime/data_arm9_0208f920.c:
+    complete
+    .data start:0x0208f920 end:0x0208f928
+
+src/lib/runtime/data_arm9_0208f928.c:
+    complete
+    .data start:0x0208f928 end:0x0208f930
+
+src/lib/runtime/data_arm9_0208f930.c:
+    complete
+    .data start:0x0208f930 end:0x0208f938
+
+src/lib/runtime/data_arm9_0208f938.c:
+    complete
+    .data start:0x0208f938 end:0x0208f940
+
+src/lib/runtime/data_arm9_0208f940.c:
+    complete
+    .data start:0x0208f940 end:0x0208f948
+
+src/lib/runtime/data_arm9_0208f948.c:
+    complete
+    .data start:0x0208f948 end:0x0208f950
+
+src/lib/runtime/data_arm9_0208f950.c:
+    complete
+    .data start:0x0208f950 end:0x0208f958
+
+src/lib/runtime/data_arm9_0208f958.c:
+    complete
+    .data start:0x0208f958 end:0x0208f960
+
+src/lib/runtime/data_arm9_0208f960.c:
+    complete
+    .data start:0x0208f960 end:0x0208f968
+
+src/lib/runtime/data_arm9_0208f968.c:
+    complete
+    .data start:0x0208f968 end:0x0208f970
+
+src/lib/runtime/data_arm9_0208f970.c:
+    complete
+    .data start:0x0208f970 end:0x0208f978
+
+src/lib/runtime/data_arm9_0208f978.c:
+    complete
+    .data start:0x0208f978 end:0x0208f980
+
+src/lib/runtime/data_arm9_0208f980.c:
+    complete
+    .data start:0x0208f980 end:0x0208f988
+
+src/lib/runtime/data_arm9_0208f988.c:
+    complete
+    .data start:0x0208f988 end:0x0208f990
+
+src/lib/runtime/data_arm9_0208f990.c:
+    complete
+    .data start:0x0208f990 end:0x0208f998
+
+src/lib/runtime/data_arm9_0208f998.c:
+    complete
+    .data start:0x0208f998 end:0x0208f9a0
+
+src/lib/runtime/data_arm9_0208f9a0.c:
+    complete
+    .data start:0x0208f9a0 end:0x0208f9a8
+
+src/lib/runtime/data_arm9_0208f9a8.c:
+    complete
+    .data start:0x0208f9a8 end:0x0208f9b4
+
+src/lib/runtime/data_arm9_0208f9b4.c:
+    complete
+    .data start:0x0208f9b4 end:0x0208f9c0
+
+src/lib/runtime/data_arm9_0208f9c0.c:
+    complete
+    .data start:0x0208f9c0 end:0x0208f9cc
+
+src/lib/runtime/data_arm9_0208f9cc.c:
+    complete
+    .data start:0x0208f9cc end:0x0208f9d8
+
+src/lib/runtime/data_arm9_0208f9d8.c:
+    complete
+    .data start:0x0208f9d8 end:0x0208f9e4
+
+src/lib/runtime/data_arm9_0208f9e4.c:
+    complete
+    .data start:0x0208f9e4 end:0x0208f9f0
+
+src/lib/runtime/data_arm9_0208f9f0.c:
+    complete
+    .data start:0x0208f9f0 end:0x0208f9fc
+
+src/lib/runtime/data_arm9_0208f9fc.c:
+    complete
+    .data start:0x0208f9fc end:0x0208fa08
+
+src/lib/runtime/data_arm9_0208fa08.c:
+    complete
+    .data start:0x0208fa08 end:0x0208fa14
+
+src/lib/runtime/data_arm9_0208fa14.c:
+    complete
+    .data start:0x0208fa14 end:0x0208fa20
+
+src/lib/runtime/data_arm9_0208fa20.c:
+    complete
+    .data start:0x0208fa20 end:0x0208fa2c
+
+src/lib/runtime/data_arm9_0208fa2c.c:
+    complete
+    .data start:0x0208fa2c end:0x0208fa38
+
+src/lib/runtime/data_arm9_0208fa38.c:
+    complete
+    .data start:0x0208fa38 end:0x0208fa44
+
+src/lib/runtime/data_arm9_0208fa44.c:
+    complete
+    .data start:0x0208fa44 end:0x0208fa50
+
+src/lib/runtime/data_arm9_0208fa50.c:
+    complete
+    .data start:0x0208fa50 end:0x0208fa5c
+
+src/lib/runtime/data_arm9_0208fa5c.c:
+    complete
+    .data start:0x0208fa5c end:0x0208fa68
+
+src/lib/runtime/data_arm9_0208fa68.c:
+    complete
+    .data start:0x0208fa68 end:0x0208fa74
+
+src/lib/runtime/data_arm9_0208fa74.c:
+    complete
+    .data start:0x0208fa74 end:0x0208fa80
+
+src/lib/runtime/data_arm9_0208fa80.c:
+    complete
+    .data start:0x0208fa80 end:0x0208fa8c
+
+src/lib/runtime/data_arm9_0208fa8c.c:
+    complete
+    .data start:0x0208fa8c end:0x0208fa98
+
+src/lib/runtime/data_arm9_0208fa98.c:
+    complete
+    .data start:0x0208fa98 end:0x0208faa4
+
+src/lib/runtime/data_arm9_0208faa4.c:
+    complete
+    .data start:0x0208faa4 end:0x0208fab0
+
+src/lib/runtime/data_arm9_0208fab0.c:
+    complete
+    .data start:0x0208fab0 end:0x0208fabc
+
+src/lib/runtime/data_arm9_0208fabc.c:
+    complete
+    .data start:0x0208fabc end:0x0208fac8
+
+src/lib/runtime/data_arm9_0208fac8.c:
+    complete
+    .data start:0x0208fac8 end:0x0208fad4
+
+src/lib/runtime/data_arm9_0208fad4.c:
+    complete
+    .data start:0x0208fad4 end:0x0208fae0
+
+src/lib/runtime/data_arm9_0208fae0.c:
+    complete
+    .data start:0x0208fae0 end:0x0208faec
+
+src/lib/runtime/data_arm9_0208faec.c:
+    complete
+    .data start:0x0208faec end:0x0208faf8
+
+src/lib/runtime/data_arm9_0208faf8.c:
+    complete
+    .data start:0x0208faf8 end:0x0208fb04
+
+src/lib/runtime/data_arm9_0208fb04.c:
+    complete
+    .data start:0x0208fb04 end:0x0208fb10
+
+src/lib/runtime/data_arm9_0208fb10.c:
+    complete
+    .data start:0x0208fb10 end:0x0208fb1c
+
+src/lib/runtime/data_arm9_0208fb1c.c:
+    complete
+    .data start:0x0208fb1c end:0x0208fb28
+
+src/lib/runtime/data_arm9_0208fb28.c:
+    complete
+    .data start:0x0208fb28 end:0x0208fb34
+
+src/lib/runtime/data_arm9_0208fb34.c:
+    complete
+    .data start:0x0208fb34 end:0x0208fb40
+
+src/lib/runtime/data_arm9_0208fb40.c:
+    complete
+    .data start:0x0208fb40 end:0x0208fb4c
+
+src/lib/runtime/data_arm9_0208fb4c.c:
+    complete
+    .data start:0x0208fb4c end:0x0208fb58
+
+src/lib/runtime/data_arm9_0208fb58.c:
+    complete
+    .data start:0x0208fb58 end:0x0208fb64
+
+src/lib/runtime/data_arm9_0208fb64.c:
+    complete
+    .data start:0x0208fb64 end:0x0208fb70
+
+src/lib/runtime/data_arm9_0208fb70.c:
+    complete
+    .data start:0x0208fb70 end:0x0208fb7c
+
+src/lib/runtime/data_arm9_0208fb7c.c:
+    complete
+    .data start:0x0208fb7c end:0x0208fb88
+
+src/lib/runtime/data_arm9_0208fb88.c:
+    complete
+    .data start:0x0208fb88 end:0x0208fb94
+
+src/lib/runtime/data_arm9_0208fb94.c:
+    complete
+    .data start:0x0208fb94 end:0x0208fba0
+
+src/lib/runtime/data_arm9_0208fba0.c:
+    complete
+    .data start:0x0208fba0 end:0x0208fbac
+
+src/lib/runtime/data_arm9_0208fbac.c:
+    complete
+    .data start:0x0208fbac end:0x0208fbb8
+
+src/lib/runtime/data_arm9_0208fbb8.c:
+    complete
+    .data start:0x0208fbb8 end:0x0208fbc4
+
+src/lib/runtime/data_arm9_0208fbc4.c:
+    complete
+    .data start:0x0208fbc4 end:0x0208fbd0
+
+src/lib/runtime/data_arm9_0208fbd0.c:
+    complete
+    .data start:0x0208fbd0 end:0x0208fbdc
+
+src/lib/runtime/data_arm9_0208fbdc.c:
+    complete
+    .data start:0x0208fbdc end:0x0208fbe8
+
+src/lib/runtime/data_arm9_0208fbe8.c:
+    complete
+    .data start:0x0208fbe8 end:0x0208fbf4
+
+src/lib/runtime/data_arm9_0208fbf4.c:
+    complete
+    .data start:0x0208fbf4 end:0x0208fc00
+
+src/lib/runtime/data_arm9_0208fc00.c:
+    complete
+    .data start:0x0208fc00 end:0x0208fc0c
+
+src/lib/runtime/data_arm9_0208fc0c.c:
+    complete
+    .data start:0x0208fc0c end:0x0208fc18
+
+src/lib/runtime/data_arm9_0208fc18.c:
+    complete
+    .data start:0x0208fc18 end:0x0208fc24
+
+src/lib/runtime/data_arm9_0208fc24.c:
+    complete
+    .data start:0x0208fc24 end:0x0208fc30
+
+src/lib/runtime/data_arm9_0208fc30.c:
+    complete
+    .data start:0x0208fc30 end:0x0208fc3c
+
+src/lib/runtime/data_arm9_0208fc3c.c:
+    complete
+    .data start:0x0208fc3c end:0x0208fc48
+
+src/lib/runtime/data_arm9_0208fc48.c:
+    complete
+    .data start:0x0208fc48 end:0x0208fc54
+
+src/lib/runtime/data_arm9_0208fc54.c:
+    complete
+    .data start:0x0208fc54 end:0x0208fc60
+
+src/lib/runtime/data_arm9_0208fc60.c:
+    complete
+    .data start:0x0208fc60 end:0x0208fc6c
+
+src/lib/runtime/data_arm9_0208fc6c.c:
+    complete
+    .data start:0x0208fc6c end:0x0208fc78
+
+src/lib/runtime/data_arm9_0208fc78.c:
+    complete
+    .data start:0x0208fc78 end:0x0208fc84
+
+src/lib/runtime/data_arm9_0208fc84.c:
+    complete
+    .data start:0x0208fc84 end:0x0208fc90
+
+src/lib/runtime/data_arm9_0208fc90.c:
+    complete
+    .data start:0x0208fc90 end:0x0208fc9c
+
+src/lib/runtime/data_arm9_0208fc9c.c:
+    complete
+    .data start:0x0208fc9c end:0x0208fca8
+
+src/lib/runtime/data_arm9_0208fca8.c:
+    complete
+    .data start:0x0208fca8 end:0x0208fcb4
+
+src/lib/runtime/data_arm9_0208fcb4.c:
+    complete
+    .data start:0x0208fcb4 end:0x0208fcc0
+
+src/lib/runtime/data_arm9_0208fcc0.c:
+    complete
+    .data start:0x0208fcc0 end:0x0208fccc
+
+src/lib/runtime/data_arm9_0208fccc.c:
+    complete
+    .data start:0x0208fccc end:0x0208fcd8
+
+src/lib/runtime/data_arm9_0208fcd8.c:
+    complete
+    .data start:0x0208fcd8 end:0x0208fce4
+
+src/lib/runtime/data_arm9_0208fce4.c:
+    complete
+    .data start:0x0208fce4 end:0x0208fcf0
+
+src/lib/runtime/data_arm9_0208fcf0.c:
+    complete
+    .data start:0x0208fcf0 end:0x0208fcfc
+
+src/lib/runtime/data_arm9_0208fcfc.c:
+    complete
+    .data start:0x0208fcfc end:0x0208fd08
+
+src/lib/runtime/data_arm9_0208fd08.c:
+    complete
+    .data start:0x0208fd08 end:0x0208fd14
+
+src/lib/runtime/data_arm9_0208fd14.c:
+    complete
+    .data start:0x0208fd14 end:0x0208fd20
+
+src/lib/runtime/data_arm9_0208fd20.c:
+    complete
+    .data start:0x0208fd20 end:0x0208fd2c
+
+src/lib/runtime/data_arm9_0208fd2c.c:
+    complete
+    .data start:0x0208fd2c end:0x0208fd38
+
+src/lib/runtime/data_arm9_0208fd38.c:
+    complete
+    .data start:0x0208fd38 end:0x0208fd44
+
+src/lib/runtime/data_arm9_0208fd44.c:
+    complete
+    .data start:0x0208fd44 end:0x0208fd50
+
+src/lib/runtime/data_arm9_0208fd50.c:
+    complete
+    .data start:0x0208fd50 end:0x0208fd5c
+
+src/lib/runtime/data_arm9_0208fd5c.c:
+    complete
+    .data start:0x0208fd5c end:0x0208fd68
+
+src/lib/runtime/data_arm9_0208fd68.c:
+    complete
+    .data start:0x0208fd68 end:0x0208fd74
+
+src/lib/runtime/data_arm9_0208fd74.c:
+    complete
+    .data start:0x0208fd74 end:0x0208fd80
+
+src/lib/runtime/data_arm9_0208fd80.c:
+    complete
+    .data start:0x0208fd80 end:0x0208fd8c
+
+src/lib/runtime/data_arm9_0208fd8c.c:
+    complete
+    .data start:0x0208fd8c end:0x0208fd98
+
+src/lib/runtime/data_arm9_0208fd98.c:
+    complete
+    .data start:0x0208fd98 end:0x0208fda4
+
+src/lib/runtime/data_arm9_0208fda4.c:
+    complete
+    .data start:0x0208fda4 end:0x0208fdb0
+
+src/lib/runtime/data_arm9_0208fdb0.c:
+    complete
+    .data start:0x0208fdb0 end:0x0208fdbc
+
+src/lib/runtime/data_arm9_0208fdbc.c:
+    complete
+    .data start:0x0208fdbc end:0x0208fdc8
+
+src/lib/runtime/data_arm9_0208fdc8.c:
+    complete
+    .data start:0x0208fdc8 end:0x0208fdd4
+
+src/lib/runtime/data_arm9_0208fdd4.c:
+    complete
+    .data start:0x0208fdd4 end:0x0208fde0
+
+src/lib/runtime/data_arm9_0208fde0.c:
+    complete
+    .data start:0x0208fde0 end:0x0208fdec
+
+src/lib/runtime/data_arm9_0208fdec.c:
+    complete
+    .data start:0x0208fdec end:0x0208fdf8
+
+src/lib/runtime/data_arm9_0208fdf8.c:
+    complete
+    .data start:0x0208fdf8 end:0x0208fe04
+
+src/lib/runtime/data_arm9_0208fe04.c:
+    complete
+    .data start:0x0208fe04 end:0x0208fe10
+
+src/lib/runtime/data_arm9_0208fe10.c:
+    complete
+    .data start:0x0208fe10 end:0x0208fe1c
+
+src/lib/runtime/data_arm9_0208fe1c.c:
+    complete
+    .data start:0x0208fe1c end:0x0208fe28
+
+src/lib/runtime/data_arm9_0208fe28.c:
+    complete
+    .data start:0x0208fe28 end:0x0208fe34
+
+src/lib/runtime/data_arm9_0208fe34.c:
+    complete
+    .data start:0x0208fe34 end:0x0208fe40
+
+src/lib/runtime/data_arm9_0208fe40.c:
+    complete
+    .data start:0x0208fe40 end:0x0208fe4c
+
+src/lib/runtime/data_arm9_0208fe4c.c:
+    complete
+    .data start:0x0208fe4c end:0x0208fe58
+
+src/lib/runtime/data_arm9_0208fe58.c:
+    complete
+    .data start:0x0208fe58 end:0x0208fe64
+
+src/lib/runtime/data_arm9_0208fe64.c:
+    complete
+    .data start:0x0208fe64 end:0x0208fe70
+
+src/lib/runtime/data_arm9_0208fe70.c:
+    complete
+    .data start:0x0208fe70 end:0x0208fe7c
+
+src/lib/runtime/data_arm9_0208fe7c.c:
+    complete
+    .data start:0x0208fe7c end:0x0208fe88
+
+src/lib/runtime/data_arm9_0208fe88.c:
+    complete
+    .data start:0x0208fe88 end:0x0208fe94
+
+src/lib/runtime/data_arm9_0208fe94.c:
+    complete
+    .data start:0x0208fe94 end:0x0208fea0
+
+src/lib/runtime/data_arm9_0208fea0.c:
+    complete
+    .data start:0x0208fea0 end:0x0208feac
+
+src/lib/runtime/data_arm9_0208feac.c:
+    complete
+    .data start:0x0208feac end:0x0208feb8
+
+src/lib/runtime/data_arm9_0208feb8.c:
+    complete
+    .data start:0x0208feb8 end:0x0208fec4
+
+src/lib/runtime/data_arm9_0208fec4.c:
+    complete
+    .data start:0x0208fec4 end:0x0208fed0
+
+src/lib/runtime/data_arm9_0208fed0.c:
+    complete
+    .data start:0x0208fed0 end:0x0208fedc
+
+src/lib/runtime/data_arm9_0208fedc.c:
+    complete
+    .data start:0x0208fedc end:0x0208fee8
+
+src/lib/runtime/data_arm9_0208fee8.c:
+    complete
+    .data start:0x0208fee8 end:0x0208fef4
+
+src/lib/runtime/data_arm9_0208fef4.c:
+    complete
+    .data start:0x0208fef4 end:0x0208ff00
+
+src/lib/runtime/data_arm9_0208ff00.c:
+    complete
+    .data start:0x0208ff00 end:0x0208ff0c
+
+src/lib/runtime/data_arm9_0208ff0c.c:
+    complete
+    .data start:0x0208ff0c end:0x0208ff18
+
+src/lib/runtime/data_arm9_0208ff18.c:
+    complete
+    .data start:0x0208ff18 end:0x0208ff24
+
+src/lib/runtime/data_arm9_0208ff24.c:
+    complete
+    .data start:0x0208ff24 end:0x0208ff30
+
+src/lib/runtime/data_arm9_0208ff30.c:
+    complete
+    .data start:0x0208ff30 end:0x0208ff3c
+
+src/lib/runtime/data_arm9_0208ff3c.c:
+    complete
+    .data start:0x0208ff3c end:0x0208ff48
+
+src/lib/runtime/data_arm9_0208ff48.c:
+    complete
+    .data start:0x0208ff48 end:0x0208ff54
+
+src/lib/runtime/data_arm9_0208ff54.c:
+    complete
+    .data start:0x0208ff54 end:0x0208ff60
+
+src/lib/runtime/data_arm9_0208ff60.c:
+    complete
+    .data start:0x0208ff60 end:0x0208ff6c
+
+src/lib/runtime/data_arm9_0208ff6c.c:
+    complete
+    .data start:0x0208ff6c end:0x0208ff78
+
+src/lib/runtime/data_arm9_0208ff78.c:
+    complete
+    .data start:0x0208ff78 end:0x0208ff84
+
+src/lib/runtime/data_arm9_0208ff84.c:
+    complete
+    .data start:0x0208ff84 end:0x0208ff90
+
+src/lib/runtime/data_arm9_0208ff90.c:
+    complete
+    .data start:0x0208ff90 end:0x0208ff9c
+
+src/lib/runtime/data_arm9_0208ff9c.c:
+    complete
+    .data start:0x0208ff9c end:0x0208ffa8
+
+src/lib/runtime/data_arm9_0208ffa8.c:
+    complete
+    .data start:0x0208ffa8 end:0x0208ffb4
+
+src/lib/runtime/data_arm9_0208ffb4.c:
+    complete
+    .data start:0x0208ffb4 end:0x0208ffc0
+
+src/lib/runtime/data_arm9_0208ffc0.c:
+    complete
+    .data start:0x0208ffc0 end:0x0208ffcc
+
+src/lib/runtime/data_arm9_0208ffcc.c:
+    complete
+    .data start:0x0208ffcc end:0x0208ffd8
+
+src/lib/runtime/data_arm9_0208ffd8.c:
+    complete
+    .data start:0x0208ffd8 end:0x0208ffe4
+
+src/lib/runtime/data_arm9_0208ffe4.c:
+    complete
+    .data start:0x0208ffe4 end:0x0208fff0
+
+src/lib/runtime/data_arm9_0208fff0.c:
+    complete
+    .data start:0x0208fff0 end:0x0208fffc
+
+src/lib/runtime/data_arm9_0208fffc.c:
+    complete
+    .data start:0x0208fffc end:0x02090008
+
+src/lib/runtime/data_arm9_02090008.c:
+    complete
+    .data start:0x02090008 end:0x02090014
+
+src/lib/runtime/data_arm9_02090014.c:
+    complete
+    .data start:0x02090014 end:0x02090020
+
+src/lib/runtime/data_arm9_02090020.c:
+    complete
+    .data start:0x02090020 end:0x0209002c
+
+src/lib/runtime/data_arm9_0209002c.c:
+    complete
+    .data start:0x0209002c end:0x02090038
+
+src/lib/runtime/data_arm9_02090038.c:
+    complete
+    .data start:0x02090038 end:0x02090044
+
+src/lib/runtime/data_arm9_02090044.c:
+    complete
+    .data start:0x02090044 end:0x02090050
+
+src/lib/runtime/data_arm9_02090050.c:
+    complete
+    .data start:0x02090050 end:0x0209005c
+
+src/lib/runtime/data_arm9_0209005c.c:
+    complete
+    .data start:0x0209005c end:0x02090068
+
+src/lib/runtime/data_arm9_02090068.c:
+    complete
+    .data start:0x02090068 end:0x02090074
+
+src/lib/runtime/data_arm9_02090074.c:
+    complete
+    .data start:0x02090074 end:0x02090080
+
+src/lib/runtime/data_arm9_02090080.c:
+    complete
+    .data start:0x02090080 end:0x0209008c
+
+src/lib/runtime/data_arm9_0209008c.c:
+    complete
+    .data start:0x0209008c end:0x02090098
+
+src/lib/runtime/data_arm9_02090098.c:
+    complete
+    .data start:0x02090098 end:0x020900a4
+
+src/lib/runtime/data_arm9_020900a4.c:
+    complete
+    .data start:0x020900a4 end:0x020900b0
+
+src/lib/runtime/data_arm9_020900b0.c:
+    complete
+    .data start:0x020900b0 end:0x020900bc
+
+src/lib/runtime/data_arm9_020900bc.c:
+    complete
+    .data start:0x020900bc end:0x020900c8
+
+src/lib/runtime/data_arm9_020900c8.c:
+    complete
+    .data start:0x020900c8 end:0x020900d4
+
+src/lib/runtime/data_arm9_020900d4.c:
+    complete
+    .data start:0x020900d4 end:0x020900e0
+
+src/lib/runtime/data_arm9_020900e0.c:
+    complete
+    .data start:0x020900e0 end:0x020900ec
+
+src/lib/runtime/data_arm9_020900ec.c:
+    complete
+    .data start:0x020900ec end:0x020900f8
+
+src/lib/runtime/data_arm9_020900f8.c:
+    complete
+    .data start:0x020900f8 end:0x02090104
+
+src/lib/runtime/data_arm9_02090104.c:
+    complete
+    .data start:0x02090104 end:0x02090110
+
+src/lib/runtime/data_arm9_02090110.c:
+    complete
+    .data start:0x02090110 end:0x0209011c
+
+src/lib/runtime/data_arm9_0209011c.c:
+    complete
+    .data start:0x0209011c end:0x02090128
+
+src/lib/runtime/data_arm9_02090128.c:
+    complete
+    .data start:0x02090128 end:0x02090134
+
+src/lib/runtime/data_arm9_02090134.c:
+    complete
+    .data start:0x02090134 end:0x02090140
+
+src/lib/runtime/data_arm9_02090140.c:
+    complete
+    .data start:0x02090140 end:0x0209014c
+
+src/lib/runtime/data_arm9_0209014c.c:
+    complete
+    .data start:0x0209014c end:0x02090158
+
+src/lib/runtime/data_arm9_02090158.c:
+    complete
+    .data start:0x02090158 end:0x02090164
+
+src/lib/runtime/data_arm9_02090164.c:
+    complete
+    .data start:0x02090164 end:0x02090170
+
+src/lib/runtime/data_arm9_02090170.c:
+    complete
+    .data start:0x02090170 end:0x0209017c
+
+src/lib/runtime/data_arm9_0209017c.c:
+    complete
+    .data start:0x0209017c end:0x02090188
+
+src/lib/runtime/data_arm9_02090188.c:
+    complete
+    .data start:0x02090188 end:0x02090194
+
+src/lib/runtime/data_arm9_02090194.c:
+    complete
+    .data start:0x02090194 end:0x020901a0
+
+src/lib/runtime/data_arm9_020901a0.c:
+    complete
+    .data start:0x020901a0 end:0x020901ac
+
+src/lib/runtime/data_arm9_020901ac.c:
+    complete
+    .data start:0x020901ac end:0x020901b8
+
+src/lib/runtime/data_arm9_020901b8.c:
+    complete
+    .data start:0x020901b8 end:0x020901c4
+
+src/lib/runtime/data_arm9_020901c4.c:
+    complete
+    .data start:0x020901c4 end:0x020901d0
+
+src/lib/runtime/data_arm9_020901d0.c:
+    complete
+    .data start:0x020901d0 end:0x020901dc
+
+src/lib/runtime/data_arm9_020901dc.c:
+    complete
+    .data start:0x020901dc end:0x020901e8
+
+src/lib/runtime/data_arm9_020901e8.c:
+    complete
+    .data start:0x020901e8 end:0x020901f4
+
+src/lib/runtime/data_arm9_020901f4.c:
+    complete
+    .data start:0x020901f4 end:0x02090200
+
+src/lib/runtime/data_arm9_02090200.c:
+    complete
+    .data start:0x02090200 end:0x0209020c
+
+src/lib/runtime/data_arm9_0209020c.c:
+    complete
+    .data start:0x0209020c end:0x02090218
+
+src/lib/runtime/data_arm9_02090218.c:
+    complete
+    .data start:0x02090218 end:0x02090224
+
+src/lib/runtime/data_arm9_02090224.c:
+    complete
+    .data start:0x02090224 end:0x02090230
+
+src/lib/runtime/data_arm9_02090230.c:
+    complete
+    .data start:0x02090230 end:0x0209023c
+
+src/lib/runtime/data_arm9_0209023c.c:
+    complete
+    .data start:0x0209023c end:0x02090248
+
+src/lib/runtime/data_arm9_02090248.c:
+    complete
+    .data start:0x02090248 end:0x02090254
+
+src/lib/runtime/data_arm9_02090254.c:
+    complete
+    .data start:0x02090254 end:0x02090260
+
+src/lib/runtime/data_arm9_02090260.c:
+    complete
+    .data start:0x02090260 end:0x0209026c
+
+src/lib/runtime/data_arm9_0209026c.c:
+    complete
+    .data start:0x0209026c end:0x02090278
+
+src/lib/runtime/data_arm9_02090278.c:
+    complete
+    .data start:0x02090278 end:0x02090284
+
+src/lib/runtime/data_arm9_02090284.c:
+    complete
+    .data start:0x02090284 end:0x02090290
+
+src/lib/runtime/data_arm9_02090290.c:
+    complete
+    .data start:0x02090290 end:0x0209029c
+
+src/lib/runtime/data_arm9_0209029c.c:
+    complete
+    .data start:0x0209029c end:0x020902a8
+
+src/lib/runtime/data_arm9_020902a8.c:
+    complete
+    .data start:0x020902a8 end:0x020902b4
+
+src/lib/runtime/data_arm9_020902b4.c:
+    complete
+    .data start:0x020902b4 end:0x020902c0
+
+src/lib/runtime/data_arm9_020902c0.c:
+    complete
+    .data start:0x020902c0 end:0x020902cc
+
+src/lib/runtime/data_arm9_020902cc.c:
+    complete
+    .data start:0x020902cc end:0x020902d8
+
+src/lib/runtime/data_arm9_020902d8.c:
+    complete
+    .data start:0x020902d8 end:0x020902e4
+
+src/lib/runtime/data_arm9_020902e4.c:
+    complete
+    .data start:0x020902e4 end:0x020902f0
+
+src/lib/runtime/data_arm9_020902f0.c:
+    complete
+    .data start:0x020902f0 end:0x020902fc
+
+src/lib/runtime/data_arm9_020902fc.c:
+    complete
+    .data start:0x020902fc end:0x02090308
+
+src/lib/runtime/data_arm9_02090308.c:
+    complete
+    .data start:0x02090308 end:0x02090314
+
+src/lib/runtime/data_arm9_02090314.c:
+    complete
+    .data start:0x02090314 end:0x02090320
+
+src/lib/runtime/data_arm9_02090320.c:
+    complete
+    .data start:0x02090320 end:0x0209032c
+
+src/lib/runtime/data_arm9_0209032c.c:
+    complete
+    .data start:0x0209032c end:0x02090338
+
+src/lib/runtime/data_arm9_02090338.c:
+    complete
+    .data start:0x02090338 end:0x02090344
+
+src/lib/runtime/data_arm9_02090344.c:
+    complete
+    .data start:0x02090344 end:0x02090350
+
+src/lib/runtime/data_arm9_02090350.c:
+    complete
+    .data start:0x02090350 end:0x0209035c
+
+src/lib/runtime/data_arm9_0209035c.c:
+    complete
+    .data start:0x0209035c end:0x02090368
+
+src/lib/runtime/data_arm9_02090368.c:
+    complete
+    .data start:0x02090368 end:0x02090374
+
+src/lib/runtime/data_arm9_02090374.c:
+    complete
+    .data start:0x02090374 end:0x02090380
+
+src/lib/runtime/data_arm9_02090380.c:
+    complete
+    .data start:0x02090380 end:0x0209038c
+
+src/lib/runtime/data_arm9_0209038c.c:
+    complete
+    .data start:0x0209038c end:0x02090398
+
+src/lib/runtime/data_arm9_02090398.c:
+    complete
+    .data start:0x02090398 end:0x020903a4
+
+src/lib/runtime/data_arm9_020903a4.c:
+    complete
+    .data start:0x020903a4 end:0x020903b0
+
+src/lib/runtime/data_arm9_020903b0.c:
+    complete
+    .data start:0x020903b0 end:0x020903bc
+
+src/lib/runtime/data_arm9_020903bc.c:
+    complete
+    .data start:0x020903bc end:0x020903c8
+
+src/lib/runtime/data_arm9_020903c8.c:
+    complete
+    .data start:0x020903c8 end:0x020903d8
+
+src/lib/runtime/data_arm9_020903d8.c:
+    complete
+    .data start:0x020903d8 end:0x020903e8
+
+src/lib/runtime/data_arm9_020903e8.c:
+    complete
+    .data start:0x020903e8 end:0x020903f8
+
+src/lib/runtime/data_arm9_020903f8.c:
+    complete
+    .data start:0x020903f8 end:0x02090408
+
+src/lib/runtime/data_arm9_02090408.c:
+    complete
+    .data start:0x02090408 end:0x02090418
+
+src/lib/runtime/data_arm9_02090418.c:
+    complete
+    .data start:0x02090418 end:0x02090428
+
+src/lib/runtime/data_arm9_02090428.c:
+    complete
+    .data start:0x02090428 end:0x02090438
+
+src/lib/runtime/data_arm9_02090438.c:
+    complete
+    .data start:0x02090438 end:0x02090448
+
+src/lib/runtime/data_arm9_02090448.c:
+    complete
+    .data start:0x02090448 end:0x02090458
+
+src/lib/runtime/data_arm9_02090458.c:
+    complete
+    .data start:0x02090458 end:0x02090468
+
+src/lib/runtime/data_arm9_02090468.c:
+    complete
+    .data start:0x02090468 end:0x02090478
+
+src/lib/runtime/data_arm9_02090478.c:
+    complete
+    .data start:0x02090478 end:0x02090488
+
+src/lib/runtime/data_arm9_02090488.c:
+    complete
+    .data start:0x02090488 end:0x02090498
+
+src/lib/runtime/data_arm9_02090498.c:
+    complete
+    .data start:0x02090498 end:0x020904a8
+
+src/lib/runtime/data_arm9_020904a8.c:
+    complete
+    .data start:0x020904a8 end:0x020904b8
+
+src/lib/runtime/data_arm9_020904b8.c:
+    complete
+    .data start:0x020904b8 end:0x020904c8
+
+src/lib/runtime/data_arm9_020904c8.c:
+    complete
+    .data start:0x020904c8 end:0x020904d8
+
+src/lib/runtime/data_arm9_020904d8.c:
+    complete
+    .data start:0x020904d8 end:0x020904e8
+
+src/lib/runtime/data_arm9_020904e8.c:
+    complete
+    .data start:0x020904e8 end:0x020904f8
+
+src/lib/runtime/data_arm9_020904f8.c:
+    complete
+    .data start:0x020904f8 end:0x02090508
+
+src/lib/runtime/data_arm9_02090508.c:
+    complete
+    .data start:0x02090508 end:0x02090518
+
+src/lib/runtime/data_arm9_02090518.c:
+    complete
+    .data start:0x02090518 end:0x02090528
+
+src/lib/runtime/data_arm9_02090528.c:
+    complete
+    .data start:0x02090528 end:0x02090538
+
+src/lib/runtime/data_arm9_02090538.c:
+    complete
+    .data start:0x02090538 end:0x02090548
+
+src/lib/runtime/data_arm9_02090548.c:
+    complete
+    .data start:0x02090548 end:0x02090558
+
+src/lib/runtime/data_arm9_02090558.c:
+    complete
+    .data start:0x02090558 end:0x02090568
+
+src/lib/runtime/data_arm9_02090568.c:
+    complete
+    .data start:0x02090568 end:0x02090578
+
+src/lib/runtime/data_arm9_02090578.c:
+    complete
+    .data start:0x02090578 end:0x02090588
+
+src/lib/runtime/data_arm9_02090588.c:
+    complete
+    .data start:0x02090588 end:0x02090598
+
+src/lib/runtime/data_arm9_02090598.c:
+    complete
+    .data start:0x02090598 end:0x020905a8
+
+src/lib/runtime/data_arm9_020905a8.c:
+    complete
+    .data start:0x020905a8 end:0x020905b8
+
+src/lib/runtime/data_arm9_020905b8.c:
+    complete
+    .data start:0x020905b8 end:0x020905c8
+
+src/lib/runtime/data_arm9_020905c8.c:
+    complete
+    .data start:0x020905c8 end:0x020905d8
+
+src/lib/runtime/data_arm9_020905d8.c:
+    complete
+    .data start:0x020905d8 end:0x020905e8
+
+src/lib/runtime/data_arm9_020905e8.c:
+    complete
+    .data start:0x020905e8 end:0x020905f8
+
+src/lib/runtime/data_arm9_020905f8.c:
+    complete
+    .data start:0x020905f8 end:0x02090608
+
+src/lib/runtime/data_arm9_02090608.c:
+    complete
+    .data start:0x02090608 end:0x02090618
+
+src/lib/runtime/data_arm9_02090618.c:
+    complete
+    .data start:0x02090618 end:0x02090628
+
+src/lib/runtime/data_arm9_02090628.c:
+    complete
+    .data start:0x02090628 end:0x02090638
+
+src/lib/runtime/data_arm9_02090638.c:
+    complete
+    .data start:0x02090638 end:0x02090648
+
+src/lib/runtime/data_arm9_02090648.c:
+    complete
+    .data start:0x02090648 end:0x02090658
+
+src/lib/runtime/data_arm9_02090658.c:
+    complete
+    .data start:0x02090658 end:0x02090668
+
+src/lib/runtime/data_arm9_02090668.c:
+    complete
+    .data start:0x02090668 end:0x02090678
+
+src/lib/runtime/data_arm9_02090678.c:
+    complete
+    .data start:0x02090678 end:0x02090688
+
+src/lib/runtime/data_arm9_02090688.c:
+    complete
+    .data start:0x02090688 end:0x02090698
+
+src/lib/runtime/data_arm9_02090698.c:
+    complete
+    .data start:0x02090698 end:0x020906a8
+
+src/lib/runtime/data_arm9_020906a8.c:
+    complete
+    .data start:0x020906a8 end:0x020906b8
+
+src/lib/runtime/data_arm9_020906b8.c:
+    complete
+    .data start:0x020906b8 end:0x020906c8
+
+src/lib/runtime/data_arm9_020906c8.c:
+    complete
+    .data start:0x020906c8 end:0x020906d8
+
+src/lib/runtime/data_arm9_020906d8.c:
+    complete
+    .data start:0x020906d8 end:0x020906e8
+
+src/lib/runtime/data_arm9_020906e8.c:
+    complete
+    .data start:0x020906e8 end:0x020906f8
+
+src/lib/runtime/data_arm9_020906f8.c:
+    complete
+    .data start:0x020906f8 end:0x02090708
+
+src/lib/runtime/data_arm9_02090708.c:
+    complete
+    .data start:0x02090708 end:0x02090718
+
+src/lib/runtime/data_arm9_02090718.c:
+    complete
+    .data start:0x02090718 end:0x02090728
+
+src/lib/runtime/data_arm9_02090728.c:
+    complete
+    .data start:0x02090728 end:0x02090738
+
+src/lib/runtime/data_arm9_02090738.c:
+    complete
+    .data start:0x02090738 end:0x02090748
+
+src/lib/runtime/data_arm9_02090748.c:
+    complete
+    .data start:0x02090748 end:0x02090758
+
+src/lib/runtime/data_arm9_02090758.c:
+    complete
+    .data start:0x02090758 end:0x02090768
+
+src/lib/runtime/data_arm9_02090768.c:
+    complete
+    .data start:0x02090768 end:0x02090778
+
+src/lib/runtime/data_arm9_02090778.c:
+    complete
+    .data start:0x02090778 end:0x02090788
+
+src/lib/runtime/data_arm9_02090788.c:
+    complete
+    .data start:0x02090788 end:0x02090798
+
+src/lib/runtime/data_arm9_02090798.c:
+    complete
+    .data start:0x02090798 end:0x020907ac
+
+src/lib/runtime/data_arm9_020907ac.c:
+    complete
+    .data start:0x020907ac end:0x020907c0
+
+src/lib/runtime/data_arm9_020907c0.c:
+    complete
+    .data start:0x020907c0 end:0x020907d4
+
+src/lib/runtime/data_arm9_020907d4.c:
+    complete
+    .data start:0x020907d4 end:0x020907e8
+
+src/lib/runtime/data_arm9_020907e8.c:
+    complete
+    .data start:0x020907e8 end:0x020907fc
+
+src/lib/runtime/data_arm9_020907fc.c:
+    complete
+    .data start:0x020907fc end:0x02090810
+
+src/lib/runtime/data_arm9_02090810.c:
+    complete
+    .data start:0x02090810 end:0x02090824
+
+src/lib/runtime/data_arm9_02090824.c:
+    complete
+    .data start:0x02090824 end:0x02090838
+
+src/lib/runtime/data_arm9_02090838.c:
+    complete
+    .data start:0x02090838 end:0x0209084c
+
+src/lib/runtime/data_arm9_0209084c.c:
+    complete
+    .data start:0x0209084c end:0x02090864
+
+src/lib/runtime/data_arm9_02090e80.c:
+    complete
+    .data start:0x02090e80 end:0x020914a0
+
+src/lib/runtime/data_arm9_020914a8.c:
+    complete
+    .data start:0x020914a8 end:0x02092110
+
+src/lib/runtime/data_arm9_0209213c.c:
+    complete
+    .data start:0x0209213c end:0x02092188
+
+src/lib/runtime/data_arm9_02092188.c:
+    complete
+    .data start:0x02092188 end:0x02092198
+
+src/lib/runtime/data_arm9_02092198.c:
+    complete
+    .data start:0x02092198 end:0x020921c0
+
+src/lib/runtime/data_arm9_020921c0.c:
+    complete
+    .data start:0x020921c0 end:0x02092208
+
+src/lib/runtime/data_arm9_020922d8.c:
+    complete
+    .data start:0x020922d8 end:0x02092654
+
+src/lib/runtime/data_arm9_02092660.c:
+    complete
+    .data start:0x02092660 end:0x020926c8
+
+src/lib/runtime/data_arm9_020926c8.c:
+    complete
+    .data start:0x020926c8 end:0x020926cc
+
+src/lib/runtime/data_arm9_020926cc.c:
+    complete
+    .data start:0x020926cc end:0x020926d0
+
+src/lib/runtime/data_arm9_02092718.c:
+    complete
+    .data start:0x02092718 end:0x02092720
+
+src/lib/runtime/data_arm9_02092720.c:
+    complete
+    .data start:0x02092720 end:0x02092768
+
+src/lib/runtime/data_arm9_02092768.c:
+    complete
+    .data start:0x02092768 end:0x02092778
+
+src/lib/runtime/data_arm9_02092778.c:
+    complete
+    .data start:0x02092778 end:0x02092808
+
+src/lib/runtime/data_arm9_02092808.c:
+    complete
+    .data start:0x02092808 end:0x0209289c
+
+src/lib/runtime/data_arm9_0209435c.c:
+    complete
+    .data start:0x0209435c end:0x02094390
+
+src/lib/runtime/data_arm9_02094390.c:
+    complete
+    .data start:0x02094390 end:0x0209440c
+
+src/lib/runtime/data_arm9_0209440c.c:
+    complete
+    .data start:0x0209440c end:0x0209444c
+
+src/lib/runtime/data_arm9_020945f0.c:
+    complete
+    .data start:0x020945f0 end:0x02094be4
+
+src/lib/runtime/data_arm9_02094be4.c:
+    complete
+    .data start:0x02094be4 end:0x020957f8
+
+src/lib/runtime/data_arm9_020957f8.c:
+    complete
+    .data start:0x020957f8 end:0x02095dfc
+
+src/lib/runtime/data_arm9_02095dfc.c:
+    complete
+    .data start:0x02095dfc end:0x02096394
+
+src/lib/runtime/data_arm9_02096394.c:
+    complete
+    .data start:0x02096394 end:0x020965e0
+
+src/lib/runtime/data_arm9_020965e0.c:
+    complete
+    .data start:0x020965e0 end:0x02096a7c
+
+src/lib/runtime/data_arm9_02096a7c.c:
+    complete
+    .data start:0x02096a7c end:0x020975d4
+
+src/lib/runtime/data_arm9_020975d4.c:
+    complete
+    .data start:0x020975d4 end:0x02097950
+
+src/lib/runtime/data_arm9_02097950.c:
+    complete
+    .data start:0x02097950 end:0x02097ca4
+
+src/lib/runtime/data_arm9_02097ca4.c:
+    complete
+    .data start:0x02097ca4 end:0x02097fd4
+
+src/lib/runtime/data_arm9_02097fd4.c:
+    complete
+    .data start:0x02097fd4 end:0x02098214
+
+src/lib/runtime/data_arm9_02098214.c:
+    complete
+    .data start:0x02098214 end:0x020986e0
+
+src/lib/runtime/data_arm9_020986e0.c:
+    complete
+    .data start:0x020986e0 end:0x02098b58
+
+src/lib/runtime/data_arm9_02098b58.c:
+    complete
+    .data start:0x02098b58 end:0x02098c98
+
+src/lib/runtime/data_arm9_02098c98.c:
+    complete
+    .data start:0x02098c98 end:0x02098dd8
+
+src/lib/runtime/data_arm9_02098dd8.c:
+    complete
+    .data start:0x02098dd8 end:0x02099068
+
+src/lib/runtime/data_arm9_02099068.c:
+    complete
+    .data start:0x02099068 end:0x020991c0
+
+src/lib/runtime/data_arm9_020991e0.c:
+    complete
+    .data start:0x020991e0 end:0x02099204
+
+src/lib/runtime/data_arm9_02099204.c:
+    complete
+    .data start:0x02099204 end:0x0209920c
+
+src/lib/runtime/data_arm9_0209920c.c:
+    complete
+    .data start:0x0209920c end:0x02099214
+
+src/lib/runtime/data_arm9_02099214.c:
+    complete
+    .data start:0x02099214 end:0x0209921c
+
+src/lib/runtime/data_arm9_0209921c.c:
+    complete
+    .data start:0x0209921c end:0x02099224
+
+src/lib/runtime/data_arm9_0209927c.c:
+    complete
+    .data start:0x0209927c end:0x02099284
+
+src/lib/runtime/data_arm9_02099284.c:
+    complete
+    .data start:0x02099284 end:0x02099290
+
+src/lib/runtime/data_arm9_020992e4.c:
+    complete
+    .data start:0x020992e4 end:0x020992f8
+
+src/lib/runtime/data_arm9_02099360.c:
+    complete
+    .data start:0x02099360 end:0x02099368
+
+src/lib/runtime/data_arm9_02099368.c:
+    complete
+    .data start:0x02099368 end:0x02099370
+
+src/lib/runtime/data_arm9_020993bc.c:
+    complete
+    .data start:0x020993bc end:0x020993c8
+
+src/lib/runtime/data_arm9_020993c8.c:
+    complete
+    .data start:0x020993c8 end:0x020993dc
+
+src/lib/runtime/data_arm9_020993dc.c:
+    complete
+    .data start:0x020993dc end:0x02099410
+
+src/lib/runtime/data_arm9_02099410.c:
+    complete
+    .data start:0x02099410 end:0x02099468
+
+src/lib/runtime/data_arm9_02099468.c:
+    complete
+    .data start:0x02099468 end:0x020994cc
+
+src/lib/runtime/data_arm9_020994cc.c:
+    complete
+    .data start:0x020994cc end:0x02099ce4
+
+src/lib/runtime/data_arm9_02099ce4.c:
+    complete
+    .data start:0x02099ce4 end:0x02099d28
+
+src/lib/runtime/data_arm9_02099e70.c:
+    complete
+    .data start:0x02099e70 end:0x02099f24
+
+src/lib/runtime/data_arm9_02099f24.c:
+    complete
+    .data start:0x02099f24 end:0x02099f28
+
+src/lib/runtime/data_arm9_02099f48.c:
+    complete
+    .data start:0x02099f48 end:0x02099f50
+
+src/lib/runtime/data_arm9_02099f50.c:
+    complete
+    .data start:0x02099f50 end:0x02099f58
+
+src/lib/runtime/data_arm9_02099f58.c:
+    complete
+    .data start:0x02099f58 end:0x02099f60
+
+src/lib/runtime/data_arm9_02099f60.c:
+    complete
+    .data start:0x02099f60 end:0x02099f68
+
+src/lib/runtime/data_arm9_02099f68.c:
+    complete
+    .data start:0x02099f68 end:0x02099f70
+
+src/lib/runtime/data_arm9_02099f70.c:
+    complete
+    .data start:0x02099f70 end:0x02099f78
+
+src/lib/runtime/data_arm9_02099f78.c:
+    complete
+    .data start:0x02099f78 end:0x02099f80
+
+src/lib/runtime/data_arm9_02099f80.c:
+    complete
+    .data start:0x02099f80 end:0x02099fa4
+
+src/lib/runtime/data_arm9_02099fa4.c:
+    complete
+    .data start:0x02099fa4 end:0x02099fcc
+
+src/lib/runtime/data_arm9_02099fcc.c:
+    complete
+    .data start:0x02099fcc end:0x02099fd0
+
+src/lib/runtime/data_arm9_02099fd0.c:
+    complete
+    .data start:0x02099fd0 end:0x02099fd4
+
+src/lib/runtime/data_arm9_02099fe4.c:
+    complete
+    .data start:0x02099fe4 end:0x0209a03c
+
+src/lib/runtime/data_arm9_0209a03c.c:
+    complete
+    .data start:0x0209a03c end:0x0209a064
+
+src/lib/runtime/data_arm9_0209a414.c:
+    complete
+    .data start:0x0209a414 end:0x0209a418
+
+src/lib/runtime/data_arm9_0209a5e4.c:
+    complete
+    .data start:0x0209a5e4 end:0x0209a5e8
+
+src/lib/runtime/data_arm9_0209a5e8.c:
+    complete
+    .data start:0x0209a5e8 end:0x0209a5ec
+
+src/lib/runtime/data_arm9_0209a6fc.c:
+    complete
+    .data start:0x0209a6fc end:0x0209a700
+
+src/lib/runtime/data_arm9_0209a700.c:
+    complete
+    .data start:0x0209a700 end:0x0209a708
+
+src/lib/runtime/data_arm9_0209a708.c:
+    complete
+    .data start:0x0209a708 end:0x0209a714
+
+src/lib/runtime/data_arm9_0209a714.c:
+    complete
+    .data start:0x0209a714 end:0x0209a720
+
+src/lib/runtime/data_arm9_0209a720.c:
+    complete
+    .data start:0x0209a720 end:0x0209a72c
+
+src/lib/runtime/data_arm9_0209a72c.c:
+    complete
+    .data start:0x0209a72c end:0x0209a73c
+
+src/lib/runtime/data_arm9_0209a73c.c:
+    complete
+    .data start:0x0209a73c end:0x0209a7d8
+
+src/lib/runtime/data_arm9_0209a7d8.c:
+    complete
+    .data start:0x0209a7d8 end:0x0209aff8
+
+src/lib/runtime/data_arm9_0209aff8.c:
+    complete
+    .data start:0x0209aff8 end:0x0209b000
+
+src/lib/runtime/data_arm9_0209cee8.c:
+    complete
+    .bss start:0x0209cee8 end:0x0209ceec
+
+src/lib/runtime/data_arm9_0209ceec.c:
+    complete
+    .bss start:0x0209ceec end:0x0209cef0
+
+src/lib/runtime/data_arm9_0209cef0.c:
+    complete
+    .bss start:0x0209cef0 end:0x0209cef4
+
+src/lib/runtime/data_arm9_0209cef4.c:
+    complete
+    .bss start:0x0209cef4 end:0x0209cef8
+
+src/lib/runtime/data_arm9_0209cef8.c:
+    complete
+    .bss start:0x0209cef8 end:0x0209cefc
+
+src/lib/runtime/data_arm9_0209cefc.c:
+    complete
+    .bss start:0x0209cefc end:0x0209d3ac
+
+src/lib/runtime/data_arm9_0209d3ac.c:
+    complete
+    .bss start:0x0209d3ac end:0x0209d3b0
+
+src/lib/runtime/data_arm9_020a6084.c:
+    complete
+    .bss start:0x020a6084 end:0x020a6088
+
+src/lib/runtime/data_arm9_020a60a0.c:
+    complete
+    .bss start:0x020a60a0 end:0x020a60a4
+
+src/lib/runtime/data_arm9_020a80c4.c:
+    complete
+    .bss start:0x020a80c4 end:0x020a80c8
+
 src/SVC_Div.c:
     complete
     .text start:0x0200406a end:0x0200406e

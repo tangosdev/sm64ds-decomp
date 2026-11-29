@@ -5,6 +5,11 @@
     .data       start:0x02112b60 end:0x02113c20 kind:data align:32
     .bss        start:0x02113c20 end:0x02113ee0 kind:bss align:32
 
+
+src/game/stages/d_s_data_ov009_0211391c.c:
+    complete
+    .data start:0x0211391c end:0x02113980
+
 src/game/stages/d_s_map_ov009.c:
     complete
     .rodata start:0x02112228 end:0x02112458

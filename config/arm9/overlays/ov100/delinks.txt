@@ -7,6 +7,44 @@
     .data.doorStates start:0x021480d4 end:0x0214814c kind:data align:4
     .data.afterDoorPmf start:0x0214814c end:0x02148600 kind:data align:4
     .bss        start:0x02148600 end:0x02148a80 kind:bss align:32
+
+
+src/game/stages/d_s_data_ov100_0214857c.c:
+    complete
+    .data.afterDoorPmf start:0x0214857c end:0x02148600
+
+src/game/stages/d_s_data_ov100_02147e60.c:
+    complete
+    .data start:0x02147e60 end:0x02147f18
+
+src/game/stages/d_s_data_ov100_02148014.c:
+    complete
+    .data start:0x02148014 end:0x021480d0
+
+src/game/stages/d_s_data_ov100_0214814c.c:
+    complete
+    .data.afterDoorPmf start:0x0214814c end:0x02148204
+
+src/game/stages/d_s_data_ov100_02148480.c:
+    complete
+    .data.afterDoorPmf start:0x02148480 end:0x02148538
+
+src/game/stages/d_s_data_ov100_02148538.c:
+    complete
+    .data.afterDoorPmf start:0x02148538 end:0x02148544
+
+src/game/stages/d_s_data_ov100_02148544.c:
+    complete
+    .data.afterDoorPmf start:0x02148544 end:0x02148558
+
+src/game/stages/d_s_data_ov100_02148558.c:
+    complete
+    .data.afterDoorPmf start:0x02148558 end:0x0214857c
+
+src/game/stages/d_s_data_ov100_02148a7c.c:
+    complete
+    .bss start:0x02148a7c end:0x02148a80
+
 src/game/actors/d_a_btfly.cpp:
     complete
     .text start:0x02140d80 end:0x02141f04

@@ -6,6 +6,176 @@
     .data.dossyTable start:0x0211cd68 end:0x0211cd84 kind:data align:4
     .data.afterDossy start:0x0211cd84 end:0x0211d600 kind:data align:4
     .bss        start:0x0211d600 end:0x0211da00 kind:bss align:32
+
+
+src/game/stages/d_s_data_ov065_0211cfd8.c:
+    complete
+    .data.afterDossy start:0x0211cfd8 end:0x0211cfe8
+
+src/game/stages/d_s_data_ov065_0211d028.c:
+    complete
+    .data.afterDossy start:0x0211d028 end:0x0211d0a8
+
+src/game/stages/d_s_data_ov065_0211d0ec.c:
+    complete
+    .data.afterDossy start:0x0211d0ec end:0x0211d16c
+
+src/game/stages/d_s_data_ov065_0211d19c.c:
+    complete
+    .data.afterDossy start:0x0211d19c end:0x0211d1ac
+
+src/game/stages/d_s_data_ov065_0211d1ec.c:
+    complete
+    .data.afterDossy start:0x0211d1ec end:0x0211d26c
+
+src/game/stages/d_s_data_ov065_0211d2b4.c:
+    complete
+    .data.afterDossy start:0x0211d2b4 end:0x0211d334
+
+src/game/stages/d_s_data_ov065_0211d364.c:
+    complete
+    .data.afterDossy start:0x0211d364 end:0x0211d374
+
+src/game/stages/d_s_data_ov065_0211d3b4.c:
+    complete
+    .data.afterDossy start:0x0211d3b4 end:0x0211d434
+
+src/game/stages/d_s_data_ov065_0211d494.c:
+    complete
+    .data.afterDossy start:0x0211d494 end:0x0211d514
+
+src/game/stages/d_s_data_ov065_0211d568.c:
+    complete
+    .data.afterDossy start:0x0211d568 end:0x0211d600
+
+src/game/stages/d_s_data_ov065_0211cc60.c:
+    complete
+    .data start:0x0211cc60 end:0x0211cd1c
+
+src/game/stages/d_s_data_ov065_0211cd34.c:
+    complete
+    .data start:0x0211cd34 end:0x0211cd68
+
+src/game/stages/d_s_data_ov065_0211cd84.c:
+    complete
+    .data.afterDossy start:0x0211cd84 end:0x0211ce48
+
+src/game/stages/d_s_data_ov065_0211ce48.c:
+    complete
+    .data.afterDossy start:0x0211ce48 end:0x0211cec4
+
+src/game/stages/d_s_data_ov065_0211cfac.c:
+    complete
+    .data.afterDossy start:0x0211cfac end:0x0211cfd0
+
+src/game/stages/d_s_data_ov065_0211cfd0.c:
+    complete
+    .data.afterDossy start:0x0211cfd0 end:0x0211cfd4
+
+src/game/stages/d_s_data_ov065_0211cfd4.c:
+    complete
+    .data.afterDossy start:0x0211cfd4 end:0x0211cfd8
+
+src/game/stages/d_s_data_ov065_0211cfe8.c:
+    complete
+    .data.afterDossy start:0x0211cfe8 end:0x0211d004
+
+src/game/stages/d_s_data_ov065_0211d004.c:
+    complete
+    .data.afterDossy start:0x0211d004 end:0x0211d028
+
+src/game/stages/d_s_data_ov065_0211d0a8.c:
+    complete
+    .data.afterDossy start:0x0211d0a8 end:0x0211d0b4
+
+src/game/stages/d_s_data_ov065_0211d0b4.c:
+    complete
+    .data.afterDossy start:0x0211d0b4 end:0x0211d0c8
+
+src/game/stages/d_s_data_ov065_0211d0c8.c:
+    complete
+    .data.afterDossy start:0x0211d0c8 end:0x0211d0ec
+
+src/game/stages/d_s_data_ov065_0211d174.c:
+    complete
+    .data.afterDossy start:0x0211d174 end:0x0211d194
+
+src/game/stages/d_s_data_ov065_0211d194.c:
+    complete
+    .data.afterDossy start:0x0211d194 end:0x0211d198
+
+src/game/stages/d_s_data_ov065_0211d198.c:
+    complete
+    .data.afterDossy start:0x0211d198 end:0x0211d19c
+
+src/game/stages/d_s_data_ov065_0211d1ac.c:
+    complete
+    .data.afterDossy start:0x0211d1ac end:0x0211d1c8
+
+src/game/stages/d_s_data_ov065_0211d1c8.c:
+    complete
+    .data.afterDossy start:0x0211d1c8 end:0x0211d1ec
+
+src/game/stages/d_s_data_ov065_0211d270.c:
+    complete
+    .data.afterDossy start:0x0211d270 end:0x0211d27c
+
+src/game/stages/d_s_data_ov065_0211d27c.c:
+    complete
+    .data.afterDossy start:0x0211d27c end:0x0211d290
+
+src/game/stages/d_s_data_ov065_0211d290.c:
+    complete
+    .data.afterDossy start:0x0211d290 end:0x0211d2b4
+
+src/game/stages/d_s_data_ov065_0211d338.c:
+    complete
+    .data.afterDossy start:0x0211d338 end:0x0211d35c
+
+src/game/stages/d_s_data_ov065_0211d35c.c:
+    complete
+    .data.afterDossy start:0x0211d35c end:0x0211d360
+
+src/game/stages/d_s_data_ov065_0211d360.c:
+    complete
+    .data.afterDossy start:0x0211d360 end:0x0211d364
+
+src/game/stages/d_s_data_ov065_0211d374.c:
+    complete
+    .data.afterDossy start:0x0211d374 end:0x0211d390
+
+src/game/stages/d_s_data_ov065_0211d390.c:
+    complete
+    .data.afterDossy start:0x0211d390 end:0x0211d3b4
+
+src/game/stages/d_s_data_ov065_0211d434.c:
+    complete
+    .data.afterDossy start:0x0211d434 end:0x0211d440
+
+src/game/stages/d_s_data_ov065_0211d440.c:
+    complete
+    .data.afterDossy start:0x0211d440 end:0x0211d454
+
+src/game/stages/d_s_data_ov065_0211d454.c:
+    complete
+    .data.afterDossy start:0x0211d454 end:0x0211d470
+
+src/game/stages/d_s_data_ov065_0211d470.c:
+    complete
+    .data.afterDossy start:0x0211d470 end:0x0211d494
+
+src/game/stages/d_s_data_ov065_0211d514.c:
+    complete
+    .data.afterDossy start:0x0211d514 end:0x0211d520
+
+src/game/stages/d_s_data_ov065_0211d530.c:
+    complete
+    .data.afterDossy start:0x0211d530 end:0x0211d544
+
+src/game/stages/d_s_data_ov065_0211d544.c:
+    complete
+    .data.afterDossy start:0x0211d544 end:0x0211d568
+
 src/game/actors/d_a_yurei_mucho.cpp:
     complete
     .text start:0x02115ee0 end:0x02116f98

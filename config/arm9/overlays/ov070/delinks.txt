@@ -12,6 +12,23 @@
     .data.krpaAnim start:0x021234c4 end:0x021234f4 kind:data align:4
     .data.krpaPad start:0x021234f4 end:0x02123500 kind:data align:4
     .bss        start:0x02123500 end:0x02123720 kind:bss align:32
+
+src/game/stages/d_s_data_ov070_0212320c.c:
+    complete
+    .data.brqPmf start:0x0212320c end:0x0212323c
+
+src/game/stages/d_s_data_ov070_02123334.c:
+    complete
+    .data.gap1334 start:0x02123334 end:0x021233ec
+
+src/game/stages/d_s_data_ov070_021233ec.c:
+    complete
+    .data.gap1334 start:0x021233ec end:0x021234c4
+
+src/game/stages/d_s_data_ov070_0212370c.c:
+    complete
+    .bss start:0x0212370c end:0x02123720
+
 src/game/actors/d_a_propeller_heyho.cpp:
     complete
     .text start:0x0211f000 end:0x02120570

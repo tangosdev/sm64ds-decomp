@@ -4,6 +4,23 @@
     .ctor       start:0x02128824 end:0x02128838 kind:rodata align:4
     .data       start:0x02128840 end:0x02128d60 kind:data align:32
     .bss        start:0x02128d60 end:0x02129000 kind:bss align:32
+
+src/game/stages/d_s_data_ov081_02128840.c:
+    complete
+    .data start:0x02128840 end:0x021288f8
+
+src/game/stages/d_s_data_ov081_021289b0.c:
+    complete
+    .data start:0x021289b0 end:0x02128a6c
+
+src/game/stages/d_s_data_ov081_02128a7c.c:
+    complete
+    .data start:0x02128a7c end:0x02128b38
+
+src/game/stages/d_s_data_ov081_02128c80.c:
+    complete
+    .data start:0x02128c80 end:0x02128d60
+
 src/game/actors/d_a_huwa.cpp:
     complete
     .text start:0x02123740 end:0x02124090
@@ -42,4 +59,3 @@ src/game/actors/d_a_obj_ice_block.cpp:
     .init start:0x021287b8 end:0x02128824
     .ctor start:0x02128834 end:0x02128838
     .bss start:0x02128fd0 end:0x02129000
-

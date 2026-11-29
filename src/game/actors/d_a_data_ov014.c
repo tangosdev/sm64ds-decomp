@@ -24,4 +24,3 @@ CLPS_Block data_ov014_02114598 = {
     8,
     1,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}}};
-

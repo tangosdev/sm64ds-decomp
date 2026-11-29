@@ -16,6 +16,15 @@
     .data.seq2  start:0x0213246c end:0x0213253c kind:data align:4
     .data.gap_tail start:0x0213253c end:0x02132540 kind:data align:4
     .bss        start:0x02132540 end:0x021325c0 kind:bss align:32
+
+src/game/stages/d_s_data_ov092_02132288.c:
+    complete
+    .data.gap_zts start:0x02132288 end:0x02132294
+
+src/game/stages/d_s_data_ov092_021322a0.c:
+    complete
+    .data.gap_rtti start:0x021322a0 end:0x021322c8
+
 src/game/actors/d_a_onms.cpp:
     complete
     .text start:0x02130f00 end:0x02132074
