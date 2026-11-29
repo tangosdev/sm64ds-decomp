@@ -36,7 +36,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "TrmpLine.h"
 #include "TrmpItem.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "dExtSimpleModel_c.h"
 #include "dExtAnmTexSRT_c.h"
 #include "math/Approach.h"
@@ -614,11 +614,11 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     }
 
     // The projections must straddle the line without lying on it together.
-    Vec2_Sub(&testDirection, &lineEnd, &lineStart);
-    Vec2_Sub(&firstOffset, &currentProjection, &lineStart);
-    Vec2_Sub(&secondOffset, &previousProjection, &lineStart);
-    currentSide = func_0203d524(&testDirection, &firstOffset);
-    previousSide = func_0203d524(&testDirection, &secondOffset);
+    testDirection.SetDiff(&lineEnd, &lineStart);
+    firstOffset.SetDiff(&currentProjection, &lineStart);
+    secondOffset.SetDiff(&previousProjection, &lineStart);
+    currentSide = testDirection.Cross(&firstOffset);
+    previousSide = testDirection.Cross(&secondOffset);
     if (currentSide < -1)
         currentSide = -1;
     else if (currentSide > 1)
@@ -630,14 +630,14 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     if (currentSide * previousSide <= 0 && (currentSide != 0 || previousSide != 0)) {
 
         // Require an intersection strictly between the two line endpoints.
-        Vec2_Sub(&movementDirection, &currentProjection, &previousProjection);
+        movementDirection.SetDiff(&currentProjection, &previousProjection);
         testDirection = movementDirection;
-        Vec2_Sub(&toEnd, &lineEnd, &currentProjection);
+        toEnd.SetDiff(&lineEnd, &currentProjection);
         firstOffset = toEnd;
-        Vec2_Sub(&toStart, &lineStart, &currentProjection);
+        toStart.SetDiff(&lineStart, &currentProjection);
         secondOffset = toStart;
-        endSide = func_0203d524(&testDirection, &firstOffset);
-        startSide = func_0203d524(&testDirection, &secondOffset);
+        endSide = testDirection.Cross(&firstOffset);
+        startSide = testDirection.Cross(&secondOffset);
         if (endSide < -1)
             endSide = -1;
         else if (endSide > 1)
@@ -1232,28 +1232,28 @@ int TrmpLine::PushJumper() {
         lineEnd.x = mHalfWidth;
         lineEnd.y = 0;
 
-        Vec2_Sub(&edgeDirection, &lineStart, &lineEnd);
-        Vec2_Sub(&firstOffset, &lineStart, &previousProjection);
-        Vec2_Sub(&secondOffset, &lineStart, &currentProjection);
+        edgeDirection.SetDiff(&lineStart, &lineEnd);
+        firstOffset.SetDiff(&lineStart, &previousProjection);
+        secondOffset.SetDiff(&lineStart, &currentProjection);
 
         crossedLine = 0;
-        previousSide = func_0203d524(&edgeDirection, &firstOffset);
-        currentSide = func_0203d524(&edgeDirection, &secondOffset);
+        previousSide = edgeDirection.Cross(&firstOffset);
+        currentSide = edgeDirection.Cross(&secondOffset);
         previousSide = CLAMP(previousSide, -1, 1);
         currentSide = CLAMP(currentSide, -1, 1);
 
         if (previousSide * currentSide <= 0 && previousSide > currentSide) {
             Vector2 edge, e1, e2;
             int startSide, endSide;
-            Vec2_Sub(&edge, &previousProjection, &currentProjection);
+            edge.SetDiff(&previousProjection, &currentProjection);
             edgeDirection = edge;
-            Vec2_Sub(&e1, &previousProjection, &lineStart);
+            e1.SetDiff(&previousProjection, &lineStart);
             firstOffset = e1;
-            Vec2_Sub(&e2, &previousProjection, &lineEnd);
+            e2.SetDiff(&previousProjection, &lineEnd);
             secondOffset = e2;
 
-            startSide = func_0203d524(&edgeDirection, &firstOffset);
-            endSide = func_0203d524(&edgeDirection, &secondOffset);
+            startSide = edgeDirection.Cross(&firstOffset);
+            endSide = edgeDirection.Cross(&secondOffset);
             startSide = CLAMP(startSide, -1, 1);
             endSide = CLAMP(endSide, -1, 1);
             if (startSide * endSide <= 0)
@@ -1764,7 +1764,7 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
         midpoint.y = y12;
     }
 
-    if (func_0203d434(&direction) == 0)
+    if (direction.Normalize() == 0)
         return 0;
 
     {
@@ -1775,17 +1775,17 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
             return 0;
     }
 
-    if (Vec2_Len(&delta) < 0x30000) {
+    if (delta.Len() < 0x30000) {
         weightedYProduct = (long long)direction.y * 0xc00 + 0x800;
         weightedY = (int)(weightedYProduct >> 12);
         scaledDirection.x = direction.x;
         scaledDirection.y = direction.y;
         scaledDirection.y = weightedY;
-        scaledDirectionLength = Vec2_Len(&scaledDirection);
-        func_0203d630(&direction, FX_Div(0x18000, scaledDirectionLength));
+        scaledDirectionLength = scaledDirection.Len();
+        direction.Scale(FX_Div(0x18000, scaledDirectionLength));
 
-        func_0203d704(&adjustedStart, &midpoint, &direction);
-        Vec2_Sub(&adjustedEnd, &midpoint, &direction);
+        adjustedStart.SetSum(&midpoint, &direction);
+        adjustedEnd.SetDiff(&midpoint, &direction);
 
         startPoint[0] = (s16)(adjustedStart.x >> 12);
         startPoint[1] = (s16)(adjustedStart.y >> 12);

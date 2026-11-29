@@ -72,7 +72,7 @@ struct cMgSmartball_propeller_c : cMgSmartball_object_c {
                               every frame -- which is what makes
                               it an angular speed rather than an angle.
                               RestoreInitial zeroes it. */
-    /* A plain {x, y} pair, not Vector2: the vertices go to func_0203d388 as
+    /* A plain {x, y} pair, not Vector2: the vertices go to Vector2::Rotate as
        Vector2 *, but a Vector2[8] member gives the constructor an array
        construction it does not have (both constructors 0x50 -> 0x74, and
        SpawnObjects / AfterCleanupResources grow, measured 2026-11-19). */

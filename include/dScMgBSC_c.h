@@ -20,7 +20,7 @@
  * positions, spelled s32 like the camera fields in
  * dScMgSingle3DBase_c.h. Each card is a Vector2 (include/Vector2.h): the
  * ROM builds and destroys the pair through that type's arm9 structors,
- * func_0203d738 and NullDestructor_0203d47c, and this TU's manifest
+ * func_0203d738 and Vector2::~Vector2, and this TU's manifest
  * discards its own inline copies of them as duplicates of those bodies.
  *
  * OWN TAIL, 0x51b8..0x51d0, all named: mState is the state number that

@@ -58,7 +58,7 @@ enum dScMgSnowball_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "math/Approach.h"
 #include "OamAttr.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/gx/g3imm_light.h"
@@ -113,7 +113,7 @@ extern u8 gSubScreenLayers;
 /* Empty: every call in the ROM's body is compiler-generated. The members go
    in reverse declaration order -- __cxa_vec_cleanup on mSprays (with
    SnowSpray's destructor), mArray2 and mArray1 (with Vector2's,
-   NullDestructor_0203d47c), then ~dExtSimpleModel_c on mModel -- and the rest
+   Vector2::~Vector2), then ~dExtSimpleModel_c on mModel -- and the rest
    is the inlined dScMgSingle3DBase_c destructor. */
 dScMgSnowball_c::~dScMgSnowball_c() {}
 
@@ -456,7 +456,7 @@ void dScMgSnowball_c::UpdateSnowball() {
             sample.x = 0;
             sample.y = 0;
             sample.y += mBallSize;
-            func_0203d388(&sample, angle);
+            sample.Rotate(angle);
             sample.x += mPos.x;
             sample.y += mPos.y;
             wallProbe[0] = sample.x;
@@ -465,7 +465,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 mProbeHit[j] = 1;
                 mProbePush[j] = 1;
                 anyHit = 1;
-                if (Vec2_Len(&mVel) >= 0x800)
+                if (mVel.Len() >= 0x800)
                     fastWallHit = 1;
                 hit.x = sample.x;
                 hit.y = sample.y;
@@ -498,17 +498,17 @@ void dScMgSnowball_c::UpdateSnowball() {
                 if (mProbeHit[i] == 1) {
                     hitNormal.x = pushDirX;
                     hitNormal.y = pushDirY;
-                    func_0203d388(&hitNormal, angle);
+                    hitNormal.Rotate(angle);
                     response.x += hitNormal.x;
                     response.y += hitNormal.y;
                 }
                 angle += 0x800;
             }
-            func_0203d434(&response);
-            if (Vec2_Len(&mVel) < 0x800)
-                func_0203d630(&response, Vec2_Len(&mVel));
+            response.Normalize();
+            if (mVel.Len() < 0x800)
+                response.Scale(mVel.Len());
             else
-                func_0203d630(&response, pushDirY);
+                response.Scale(pushDirY);
             mPos.x -= response.x;
             mPos.y -= response.y;
         } else if (startedInWater == 1) {
@@ -517,7 +517,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 if (mProbeWater[i] == 1) {
                     waterNormal.x = floatDirX;
                     waterNormal.y = floatDirY;
-                    func_0203d388(&waterNormal, angle);
+                    waterNormal.Rotate(angle);
                     response.x += waterNormal.x;
                     response.y += waterNormal.y;
                 } else {
@@ -525,7 +525,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 }
                 angle += 0x800;
             }
-            func_0203d434(&response);
+            response.Normalize();
             mVel.x += response.x;
             mVel.y += response.y;
             if (allWater == 1)
@@ -535,7 +535,7 @@ void dScMgSnowball_c::UpdateSnowball() {
     } while (anyHit == 1 && resolvePass < 33);
 
     if (mHitBreakable == 1) {
-        len = Vec2_Len(&mVel);
+        len = mVel.Len();
         mBallSize -= len;
         if (mBallSize < 0x4000)
             mBallSize = 0x4000;
@@ -583,7 +583,7 @@ void dScMgSnowball_c::UpdateSnowball() {
         if (mProbePush[k] == 1) {
             rotPush.x = 0;
             rotPush.y = 0x1000;
-            func_0203d388(&rotPush, k * 0x10000 / 32);
+            rotPush.Rotate(k * 0x10000 / 32);
             push.x -= rotPush.x;
             push.y -= rotPush.y;
         }
@@ -593,7 +593,7 @@ void dScMgSnowball_c::UpdateSnowball() {
     if (push.x == 0 && push.y == 0)
         return;
 
-    func_0203d434(&push);
+    push.Normalize();
     normalVelocity = FX_MUL(mVel.x, push.x) + FX_MUL(mVel.y, push.y);
     if (mHitBreakable == 1) {
         normalVelocity = FX_MUL(normalVelocity, 0x1800);
@@ -1449,14 +1449,14 @@ s32 dScMgSnowball_c::Behavior() {
             steer.y = ((ty - mTouch.y) << 12) / 296;
             mTouch.x = tx;
             mTouch.y = ty;
-            if (Vec2_Len(&steer) >= 0x400) {
+            if (steer.Len() >= 0x400) {
                 steer.x = 0;
                 steer.y = 0;
             }
             heading = cstd::atan2(mVel.y, mVel.x);
-            func_0203d388(&steer, -heading);
+            steer.Rotate(-heading);
             steer.y = steer.y << 2;
-            func_0203d388(&steer, heading);
+            steer.Rotate(heading);
             if (mVel.y >= 0) {
                 if (steer.y > 0)
                     steer.y = 0;
@@ -1472,8 +1472,8 @@ s32 dScMgSnowball_c::Behavior() {
         }
 
         if (mVel.x != 0 || mVel.y != 0) {
-            if (Vec2_Len(&mVel) >= 0x8000 && func_0203d434(&mVel) != 0)
-                func_0203d630(&mVel, 0x8000);
+            if (mVel.Len() >= 0x8000 && mVel.Normalize() != 0)
+                mVel.Scale(0x8000);
         }
         UpdateSnowball();
 
@@ -1494,8 +1494,8 @@ s32 dScMgSnowball_c::Behavior() {
 
         if (mBallSize >= 0x37000)
             mBallSize = 0x37000;
-        Vec2_Sub(&moved, &mPos, &mSoundPos);
-        gate = Vec2_Len(&moved) >= 0x30000;
+        moved.SetDiff(&mPos, &mSoundPos);
+        gate = moved.Len() >= 0x30000;
         if (gate != 0) {
             mSoundPos = mPos;
             if (mBallSize < 0x10000)
@@ -1514,12 +1514,12 @@ s32 dScMgSnowball_c::Behavior() {
         if (mScroll.y >= scrollMax)
             mScroll.y = scrollMax;
 
-        if (Vec2_Len(&mVel) >= 0x10) {
-            v = Vec2_Len(&mVel);
+        if (mVel.Len() >= 0x10) {
+            v = mVel.Len();
             q = v * 0x2710 / mBallSize;
             mRollAngle += (u16)q;
             m = cstd::atan2(mVel.x, mVel.y);
-            ApproachLinear(mHeadingAngle, m, (Vec2_Len(&mVel) / 16));
+            ApproachLinear(mHeadingAngle, m, (mVel.Len() / 16));
         }
 
         if (mAllWater == 1 || mTimeLeft <= 0) {
@@ -1569,14 +1569,14 @@ s32 dScMgSnowball_c::Behavior() {
         UpdateSnowball();
 
         if (mVel.x != 0 || mVel.y != 0) {
-            speed = Vec2_Len(&mVel);
+            speed = mVel.Len();
             if (mPos.y < 0xc0000)
                 speed -= 0x80;
             if (speed < 0) {
                 mVel.x = 0;
                 mVel.y = 0;
-            } else if (func_0203d434(&mVel) != 0) {
-                func_0203d630(&mVel, speed);
+            } else if (mVel.Normalize() != 0) {
+                mVel.Scale(speed);
             }
         }
 
@@ -1587,8 +1587,8 @@ s32 dScMgSnowball_c::Behavior() {
         else
             mScreensSwapped = 1;
 
-        if (Vec2_Len(&mVel) >= 0x10) {
-            v = Vec2_Len(&mVel);
+        if (mVel.Len() >= 0x10) {
+            v = mVel.Len();
             q = v * 0x2710 / mBallSize;
             mRollAngle += (u16)q;
             mHeadingAngle = cstd::atan2(mVel.x, mVel.y);
@@ -1606,11 +1606,11 @@ s32 dScMgSnowball_c::Behavior() {
     case 4:
         if (mCrashTimer < 60) {
             if (mVel.x != 0 || mVel.y != 0) {
-                speed = Vec2_Len(&mVel) + 0x100;
+                speed = mVel.Len() + 0x100;
                 if (speed >= 0x8000)
                     speed = 0x8000;
-                if (func_0203d434(&mVel) != 0)
-                    func_0203d630(&mVel, speed);
+                if (mVel.Normalize() != 0)
+                    mVel.Scale(speed);
             }
             mCrashTimer += 1;
         } else if (mCrashTimer == 60) {
@@ -1654,8 +1654,8 @@ s32 dScMgSnowball_c::Behavior() {
             }
         }
 
-        if (Vec2_Len(&mVel) >= 0x10) {
-            v = Vec2_Len(&mVel);
+        if (mVel.Len() >= 0x10) {
+            v = mVel.Len();
             q = v * 0x2710 / mBallSize;
             mRollAngle += (u16)q;
             mHeadingAngle = cstd::atan2(mVel.x, mVel.y);
@@ -1811,7 +1811,7 @@ s32 dScMgSnowball_c::InitResources() {
    two vptr stores (dScMgSingle3DBase_c's, then this class's own, which lands
    on the cartridge's _ZTV15dScMgSnowball_c), the tracker at 0x471c, mModel,
    and the three element arrays through __cxa_vec_ctor (mArray1 and mArray2
-   with Vector2's func_0203d738 / NullDestructor_0203d47c, mSprays with
+   with Vector2's func_0203d738 / Vector2::~Vector2, mSprays with
    SnowSpray's pair), in the order ~dScMgSnowball_c unwinds them. */
 dScMgSnowball_c::dScMgSnowball_c() : mBallBmd(0) {}
 

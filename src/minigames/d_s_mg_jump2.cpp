@@ -34,7 +34,7 @@ enum d_s_mg_jump2_AssetId {
 #include "SharedFilePtr.h"
 #include "types.h"
 #include "decl_common.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "Particle__System.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
@@ -507,7 +507,7 @@ void Jump2Popup::Tick() {
     }
     ApproachLinear(x, targetX, speed.x);
     ApproachLinear(y, targetY, speed.y);
-    func_0203d630(&speed, 0xf00);
+    speed.Scale(0xf00);
 }
 
 void Jump2Popup::DrawNumber() {

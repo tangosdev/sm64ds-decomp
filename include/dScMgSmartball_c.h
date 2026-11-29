@@ -19,7 +19,7 @@
  * FACTORY AND DESTRUCTOR AGREE MEMBER FOR MEMBER, in exact reverse order:
  * built 0x47c8, 0x4854, 0x48d4, 0x599c; destroyed 0x599c, 0x48d4, 0x4854,
  * 0x47c8. Nothing is left over either way. Three of the four share an
- * element ctor/dtor pair (func_0203d738 / NullDestructor_0203d47c), which is
+ * element ctor/dtor pair (func_0203d738 / Vector2::~Vector2), which is
  * include/Vector2.h's empty Vector2() / ~Vector2(), so they are Vector2
  * arrays and the compiler emits their vec_ctor / vec_cleanup itself; mSparks's
  * pair is its own (SmartballObj_ElemCtor / SmartballObj_ElemDtor).

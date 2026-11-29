@@ -6623,59 +6623,59 @@
     },
     "arm9:0x0203d388": {
       "author": "tangosdev",
-      "name": "func_0203d388"
+      "name": "_ZN7Vector26RotateEs"
     },
     "arm9:0x0203d434": {
       "author": "tangosdev",
-      "name": "func_0203d434"
+      "name": "_ZN7Vector29NormalizeEv"
     },
     "arm9:0x0203d47c": {
       "author": "tangosdev",
-      "name": "NullDestructor_0203d47c"
+      "name": "_ZN7Vector2D1Ev"
     },
     "arm9:0x0203d480": {
       "author": "tangosdev",
-      "name": "func_0203d480"
+      "name": "_ZN7Vector213SetNormalizedEPS_"
     },
     "arm9:0x0203d4d0": {
       "author": "tangosdev",
-      "name": "func_0203d4d0"
+      "name": "_Z13func_0203d4d0PvPiS0_"
     },
     "arm9:0x0203d524": {
       "author": "tangosdev",
-      "name": "func_0203d524"
+      "name": "_ZNK7Vector25CrossEPKS_"
     },
     "arm9:0x0203d570": {
       "author": "tangosdev",
-      "name": "func_0203d570"
+      "name": "_ZNK7Vector23DotEPKS_"
     },
     "arm9:0x0203d5bc": {
       "author": "tangosdev",
-      "name": "func_0203d5bc"
+      "name": "_ZN7Vector25LenSqEv"
     },
     "arm9:0x0203d5dc": {
       "author": "tangosdev",
-      "name": "_Z13func_0203d5dcPK7Vector2S1_"
+      "name": "_ZNK7Vector24DistEPKS_"
     },
     "arm9:0x0203d614": {
       "author": "ruspecial",
-      "name": "Vec2_Len"
+      "name": "_ZNK7Vector23LenEv"
     },
     "arm9:0x0203d630": {
       "author": "tangosdev",
-      "name": "func_0203d630"
+      "name": "_ZN7Vector25ScaleEi"
     },
     "arm9:0x0203d680": {
       "author": "tangosdev",
-      "name": "func_0203d680"
+      "name": "_ZN7Vector29SetScaledEPKS_i"
     },
     "arm9:0x0203d6d0": {
       "author": "tangosdev",
-      "name": "Vec2_Sub"
+      "name": "_ZN7Vector27SetDiffEPS_S0_"
     },
     "arm9:0x0203d704": {
       "author": "tangosdev",
-      "name": "func_0203d704"
+      "name": "_ZN7Vector26SetSumEPS_S0_"
     },
     "arm9:0x0203d738": {
       "author": "tangosdev",

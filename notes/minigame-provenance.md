@@ -316,7 +316,7 @@ and D0 (both emitted from the one ~dScMgAmida_c() in
 src/minigames/d_s_mg_amida.cpp, with an identical body, same shape dScMgHanachan_c's own D1/D0 pair uses): the 0x80x0x18
 dScMgAmida_c_Piece array at 0x4768 (own per-element dtor
 AmidaPiece_ElemDtor in [src/minigames/d_s_mg_amida.cpp](../src/minigames/d_s_mg_amida.cpp), a no-op -- the element type needs no real cleanup),
-then the three NullDestructor_0203d47c-based 4x8-byte arrays at 0x4744,
+then the three Vector2::~Vector2-based 4x8-byte arrays at 0x4744,
 0x4724, and 0x4660 in that order (their own per-element dtor is also a
 no-op). The base-D2 call and own-vtable-write are compiler generated;
 D0's extra Memory::Deallocate comes for free from dScMgBase_c's own
@@ -328,7 +328,7 @@ Deallocate) as every other mislabeled D0 in the family, not gameplay
 logic.
 
 arr4724/arr4744 (0x4724, 0x4744): two more of the three
-NullDestructor_0203d47c-based 4x8-byte arrays the destructor tears down.
+Vector2::~Vector2-based 4x8-byte arrays the destructor tears down.
 Unlike 0x4660 (never touched individually -- see below), BOTH are
 genuinely field-accessed, not just passed to a helper: Behavior reads and
 writes both elements' two 4-byte sub-fields directly (indexed 0..3, not
@@ -377,8 +377,8 @@ __destroy_arr in D1/D0, see the class banner below). Each 0x18-byte
 element is walked with individual field accesses in Behavior AND
 Render, not passed opaquely to a helper, so it gets a real named shape
 instead of raw bytes: position (+0x00/+0x04) accumulates velocity
-(+0x08/+0x0c) once per Behavior tick; Vec2_Len/func_0203d434/
-func_0203d630 read and rescale the velocity; a per-element timer
+(+0x08/+0x0c) once per Behavior tick; Vector2::Len/Vector2::Normalize/
+Vector2::Scale read and rescale the velocity; a per-element timer
 (+0x10) counts up and gates the u8 active flag (+0x14) off past a
 threshold; Render reads position/timer/active directly for fixed-point
 (>>12) screen-space drawing. The trailing 3 bytes (+0x15..+0x17) are
@@ -387,7 +387,7 @@ ever reads or writes them, so they are not modelled as a field.
 
 ### The __destroy_arr declarations
 
-__destroy_arr / AmidaPiece_ElemDtor / NullDestructor_0203d47c: the same
+__destroy_arr / AmidaPiece_ElemDtor / Vector2::~Vector2: the same
 __destroy_arr(p, count, elemSize, dtor) idiom dScMgBase_c's own D1/D0 use
 for touchIcon_0f4 (see dScMgBase_c.h's file banner and
 _ZN11dScMgBase_cD1Ev in src/minigames/d_s_mg_base.cpp) -- declared here, not per-destructor-file,
@@ -442,7 +442,7 @@ the previous header held as four pads, and a run/dMeter_c block at 0xb9d8.
 | 0xab40 | `mPrevPosX` / `mPrevPosY` (0xab44) | Behavior's first act each tick is to copy 0xab38/0xab3c here, and the climb term is `mPosY - mPrevPosY`. |
 | 0xab48 | `mDrawPosX` / `mDrawPosY` (0xab4c) | Render draws the ball sprite [sSnowballBallSprite](../config/arm9/overlays/ov006/symbols.txt) at `(n - mScrollX) >> 12`, the same transform every world object gets. |
 | 0xab50 | `mSoundPosX` / `mSoundPosY` (0xab54) | Behavior fires a rolling sound whenever the position has moved 0x30000 from these two, then copies the position in. |
-| 0xab60 | `mVelX` / `mVelY` (0xab64) | `Vec2_Len` of the pair is the speed, `atan2` of it is the heading, and it is added into `mPos` each tick. Capped at 0x8000. |
+| 0xab60 | `mVelX` / `mVelY` (0xab64) | `Vector2::Len` of the pair is the speed, `atan2` of it is the heading, and it is added into `mPos` each tick. Capped at 0x8000. |
 | 0xab68 | `mScrollX` | Subtracted from every world X before drawing; [ResetScene](../src/minigames/d_s_mg_snowball.cpp) zeroes it. |
 | 0xab6c | `mScrollY` | `mPosY - 0x190000`, clamped to `[0, mScrollLimit]`; drives all four `SetBg*Offset` calls and the four hardware scroll registers in [_ZN15dScMgSnowball_c16OnGraphCallback2Ev](../src/minigames/d_s_mg_snowball.cpp). |
 | 0xab70 | `mTouchX` / `mTouchY` (0xab74) | Behavior stores the raw touch sample (`gTouchInfo[slot].x` / `.y`, [gTouchInfo](../config/arm9/symbols.txt)) here and steers off the difference from the previous one. |
@@ -504,7 +504,7 @@ into it by raw offset).
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x5fb8 | `mCursorX` / `mCursorY` (0x5fbc) | Behavior loads the touch sample [gTouchInfo](../config/arm9/symbols.txt)`[slot].x` / `.y` and shifts it left 12; the nearest-petal test is `Vec2_Len` of the difference against this pair. |
+| 0x5fb8 | `mCursorX` / `mCursorY` (0x5fbc) | Behavior loads the touch sample [gTouchInfo](../config/arm9/symbols.txt)`[slot].x` / `.y` and shifts it left 12; the nearest-petal test is `Vector2::Len` of the difference against this pair. |
 | 0x5fc0 | `mPrevCursorX` / `mPrevCursorY` (0x5fc4) | Copied from the pair above at the top of state 0; the drag applied to the held petal is the difference between the two. |
 | 0x5fc8 | `mHeldPetal` | The `mArray` index the search loops store on a hit and read back to move that element; -1 means nothing is held, and the drop path restores it to -1. |
 | 0x5fcc | `mPetalToggle` | u8, flipped on every completed pull. One value plays sound 0x103 with banner 0x10, the other 0x104 with banner 0x13 -- the "loves me / loves me not" alternation. |

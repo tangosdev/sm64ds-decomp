@@ -98,7 +98,7 @@ struct TrmpItem {
     dExtAnmTexSRT_c mTexAnim;     /* 0x194 */
     /* Five Vector2s: the constructor builds them and the destructor tears
        them down through the type's arm9 structors (func_0203d738 /
-       NullDestructor_0203d47c), but nothing in either trampoline TU reads or
+       Vector2::~Vector2), but nothing in either trampoline TU reads or
        writes them, so the role, and the name, are unknown. */
     Vector2 mUnusedVec[5]; /* 0x1a8 */
 };
