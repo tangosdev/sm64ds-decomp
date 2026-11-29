@@ -572,25 +572,25 @@
 0x0239430C 0xB8 fn_0239430C src/0239430C.c main
 0x023943C4 0x68 fn_023943C4 src/023943C4.c main
 0x0239442C 0x10 fn_0239442C src/0239442C.c main
-0x0239443C 0x1F0 fn_0239443C src/0239443C.c main
-0x0239462C 0x54 fn_0239462C src/0239462C.c main
+0x0239443C 0x1F0 WL_InitDriver src/wl_start.c main tu=wl_sys
+0x0239462C 0x54 WlessLibReboot src/wl_start.c main tu=wl_sys
 0x02394680 0x40 fn_02394680 src/02394680.c main
 0x023946C0 0x44 fn_023946C0 src/023946C0.c main
 0x02394704 0x78 fn_02394704 src/02394704.c main
 0x0239477C 0xC0 fn_0239477C src/0239477C.c main
 0x0239483C 0xC0 fn_0239483C src/0239483C.c main
 0x023948FC 0x8C fn_023948FC src/023948FC.c main
-0x02394988 0x54 fn_02394988 src/02394988.c main
-0x023949DC 0x5C fn_023949DC src/023949DC.c main
-0x02394A38 0x12C fn_02394A38 src/02394A38.c main
-0x02394B64 0x1C fn_02394B64 src/02394B64.c main
-0x02394B80 0x8 fn_02394B80 src/02394B80.c main
-0x02394B88 0xE8 fn_02394B88 src/02394B88.c main
-0x02394C70 0x98 fn_02394C70 src/02394C70.c main
-0x02394D08 0x7C fn_02394D08 src/02394D08.c main
-0x02394D84 0x74 fn_02394D84 src/02394D84.c main
-0x02394DF8 0x84 fn_02394DF8 src/02394DF8.c main
-0x02394E7C 0xA8 fn_02394E7C src/02394E7C.c main
+0x02394988 0x54 ReleaseAllHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x023949DC 0x5C ReleaseAllWlHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394A38 0x12C InitializeHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394B64 0x1C InitHeapBufMan src/wl_heap_buf.c main tu=wl_bufman
+0x02394B80 0x8 GetHeapBufNextAdrs src/wl_heap_buf.c main tu=wl_bufman
+0x02394B88 0xE8 DeleteHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394C70 0x98 AddHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394D08 0x7C NewHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394D84 0x74 MoveHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394DF8 0x84 ReleaseHeapBuf src/wl_heap_buf.c main tu=wl_bufman
+0x02394E7C 0xA8 AllocateHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x02394F24 0xA0 fn_02394F24 src/02394F24.c main
 0x02394FC4 0x44 fn_02394FC4 src/02394FC4.c main
 0x02395008 0x10C fn_02395008 src/02395008.c main
@@ -652,31 +652,31 @@
 0x02396FE8 0x94 fn_02396FE8 src/02396FE8.c main
 0x0239707C 0x4C fn_0239707C src/0239707C.c main
 0x023970C8 0x244 fn_023970C8 src/023970C8.c main
-0x0239730C 0x15C fn_0239730C src/0239730C.c main
-0x02397468 0x40 fn_02397468 src/02397468.c main
-0x023974A8 0x60 fn_023974A8 src/023974A8.c main
-0x02397508 0x134 fn_02397508 src/02397508.c main
-0x0239763C 0x68 fn_0239763C src/0239763C.c main
-0x023976A4 0x44 fn_023976A4 src/023976A4.c main
-0x023976E8 0xE4 fn_023976E8 src/023976E8.c main
-0x023977CC 0x6C fn_023977CC src/023977CC.c main
-0x02397838 0x48 fn_02397838 src/02397838.c main
-0x02397880 0x24 fn_02397880 src/02397880.c main
-0x023978A4 0xDC fn_023978A4 src/023978A4.c main
-0x02397980 0x30 fn_02397980 src/02397980.c main
-0x023979B0 0xC8 fn_023979B0 src/023979B0.c main
-0x02397A78 0x38 fn_02397A78 src/02397A78.c main
-0x02397AB0 0x3C fn_02397AB0 src/02397AB0.c main
-0x02397AEC 0x3C fn_02397AEC src/02397AEC.c main
-0x02397B28 0x64 fn_02397B28 src/02397B28.c main
-0x02397B8C 0x24 fn_02397B8C src/02397B8C.c main
-0x02397BB0 0xE0 fn_02397BB0 src/02397BB0.c main
-0x02397C90 0x3C fn_02397C90 src/02397C90.c main
-0x02397CCC 0x94 fn_02397CCC src/02397CCC.c main
-0x02397D60 0x44 fn_02397D60 src/02397D60.c main
-0x02397DA4 0x34 fn_02397DA4 src/02397DA4.c main
-0x02397DD8 0x64 fn_02397DD8 src/02397DD8.c main
-0x02397E3C 0x98 fn_02397E3C src/02397E3C.c main
+0x0239730C 0x15C WSetDefaultParameters src/wl_param.c main tu=wl_param
+0x02397468 0x40 WSetDTIMPeriod src/wl_param.c main tu=wl_param
+0x023974A8 0x60 WSetBeaconPeriod src/wl_param.c main tu=wl_param
+0x02397508 0x134 WSetSsid src/wl_param.c main tu=wl_param
+0x0239763C 0x68 WSetBssid src/wl_param.c main tu=wl_param
+0x023976A4 0x44 WSetBeaconSendRecvIndicate src/wl_param.c main tu=wl_param
+0x023976E8 0xE4 WSetDiversity src/wl_param.c main tu=wl_param
+0x023977CC 0x6C WSetMainAntenna src/wl_param.c main tu=wl_param
+0x02397838 0x48 WSetCCA_ED src/wl_param.c main tu=wl_param
+0x02397880 0x24 WSetAuthAlgo src/wl_param.c main tu=wl_param
+0x023978A4 0xDC WSetPreambleType src/wl_param.c main tu=wl_param
+0x02397980 0x30 WSetSsidMask src/wl_param.c main tu=wl_param
+0x023979B0 0xC8 WSetActiveZoneTime src/wl_param.c main tu=wl_param
+0x02397A78 0x38 WSetBeaconLostThreshold src/wl_param.c main tu=wl_param
+0x02397AB0 0x3C WSetBcSsidResponse src/wl_param.c main tu=wl_param
+0x02397AEC 0x3C WSetBeaconType src/wl_param.c main tu=wl_param
+0x02397B28 0x64 WSetWepKey src/wl_param.c main tu=wl_param
+0x02397B8C 0x24 WSetWepKeyId src/wl_param.c main tu=wl_param
+0x02397BB0 0xE0 WSetWepMode src/wl_param.c main tu=wl_param
+0x02397C90 0x3C WSetRate src/wl_param.c main tu=wl_param
+0x02397CCC 0x94 WSetMode src/wl_param.c main tu=wl_param
+0x02397D60 0x44 WSetEnableChannel src/wl_param.c main tu=wl_param
+0x02397DA4 0x34 WSetRetryLimit src/wl_param.c main tu=wl_param
+0x02397DD8 0x64 WSetMacAdrs src/wl_param.c main tu=wl_param
+0x02397E3C 0x98 InitializeParam src/wl_param.c main tu=wl_param
 0x02397ED4 0x2FC fn_02397ED4 src/02397ED4.c main
 0x023981D0 0x188 fn_023981D0 src/023981D0.c main
 0x02398358 0x1A8 fn_02398358 src/02398358.c main
@@ -762,17 +762,17 @@
 0x0239CCAC 0x10C fn_0239CCAC src/0239CCAC.c main
 0x0239CDB8 0x60 fn_0239CDB8 src/0239CDB8.c main
 0x0239CE18 0xF4 fn_0239CE18 src/0239CE18.c main
-0x0239CF0C 0xAC fn_0239CF0C src/0239CF0C.c main
-0x0239CFB8 0x164 fn_0239CFB8 src/0239CFB8.c main
-0x0239D11C 0x288 fn_0239D11C src/0239D11C.c main
-0x0239D3A4 0x28 fn_0239D3A4 src/0239D3A4.c main
-0x0239D3CC 0x60 fn_0239D3CC src/0239D3CC.c main
-0x0239D42C 0x6C fn_0239D42C src/0239D42C.c main
-0x0239D498 0x44 fn_0239D498 src/0239D498.c main
-0x0239D4DC 0x44 fn_0239D4DC src/0239D4DC.c main
-0x0239D520 0x64 fn_0239D520 src/0239D520.c main
-0x0239D584 0x68 fn_0239D584 src/0239D584.c main
-0x0239D5EC 0x4C fn_0239D5EC src/0239D5EC.c main
+0x0239CF0C 0xAC IntrCarrierSuppresionSignal src/wl_dev_cmd.c main tu=wl_dev
+0x0239CFB8 0x164 StartCarrierSuppressionSignal src/wl_dev_cmd.c main tu=wl_dev
+0x0239D11C 0x288 DEV_TestSignalReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D3A4 0x28 DEV_GetStateReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D3CC 0x60 DEV_GetWlInfoReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D42C 0x6C DEV_GetVerInfoReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D498 0x44 DEV_ClearWlInfoReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D4DC 0x44 DEV_RebootReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D520 0x64 DEV_Class1ReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D584 0x68 DEV_IdleReqCmd src/wl_dev_cmd.c main tu=wl_dev
+0x0239D5EC 0x4C DEV_ShutdownReqCmd src/wl_dev_cmd.c main tu=wl_dev
 0x0239D638 0x38 fn_0239D638 src/0239D638.c main
 0x0239D670 0x4C fn_0239D670 src/0239D670.c main
 0x0239D6BC 0x64 fn_0239D6BC src/0239D6BC.c main
