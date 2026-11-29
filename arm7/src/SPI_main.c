@@ -42,15 +42,23 @@ extern int fn_0238C8A0(int);
 extern int fn_02388B80(void);
 extern int fn_02388798(int *);
 
-void fn_023881AC(int result, int a2, int a3);
-void fn_0238821C(void);
-int fn_023882B0(int a1, int a2, unsigned short a3, ...);
-void fn_023883C8(int result);
+void fn_02388720(int a1);
+void fn_023886C0(int a1, int a2);
+void fn_023885A0(int a1);
+void fn_0238853C(int a1);
+void fn_023884D0(int result);
 void fn_023883FC(int a1, int a2);
+int fn_023883E0(int owner);
+void fn_023883C8(int result);
+void fn_02388384(int result);
+int fn_023882B0(int a1, int a2, unsigned short a3, ...);
+int fn_02388288(void);
+void fn_0238821C(void);
+void fn_023881AC(int result, int a2, int a3);
 
 #pragma dont_inline on
 
-/* fn_02388720: submit a command, then poke the FIFO registers. */
+/* fn_02388720: touch-panel alarm callback. */
 void fn_02388720(int a1)
 {
     int v1 = a1;
@@ -68,7 +76,7 @@ void fn_02388720(int a1)
     }
 }
 
-/* fn_023886C0: stage an address/size pair, report errors. */
+/* fn_023886C0: set touch-panel stability bounds. */
 void fn_023886C0(int a1, int a2)
 {
     if (a1 == 0) {
@@ -84,15 +92,15 @@ void fn_023886C0(int a1, int a2)
     fn_023883FC(3, 0);
 }
 
-/* fn_023885A0: one-shot init of the mailbox driver. */
+/* fn_023885A0: one-shot SPI server initialization. */
 void fn_023885A0(int a1)
 {
-    int result = (int)word_3808FC0;
+    int result;
     int v8;
     char *v9;
 
-    if (*(unsigned short *)result == 0) {
-        *(unsigned short *)result = 1;
+    if (word_3808FC0[0] == 0) {
+        word_3808FC0[0] = 1;
         dword_3808FC4[0] = 0;
         dword_3808FC4[1] = 5;
         result = fn_02388B80();
@@ -119,7 +127,7 @@ void fn_023885A0(int a1)
     }
 }
 
-/* fn_0238853C: wait for the mailbox, then record the request. */
+/* fn_0238853C: acquire the SPI lock. */
 void fn_0238853C(int a1)
 {
     int v5;
@@ -135,7 +143,7 @@ void fn_0238853C(int a1)
     fn_02382AD8(v5);
 }
 
-/* fn_023884D0: acknowledge a completed request under the lock. */
+/* fn_023884D0: release the SPI lock when the owner matches. */
 void fn_023884D0(int result)
 {
     int v1;
@@ -149,7 +157,7 @@ void fn_023884D0(int result)
     }
 }
 
-/* fn_023883FC: report a result word, retrying until accepted. */
+/* fn_023883FC: return a result word over PXI, retrying until accepted. */
 void fn_023883FC(int a1, int a2)
 {
     int v2 = a1 & 0x70;
@@ -183,13 +191,13 @@ void fn_023883FC(int a1, int a2)
     } while (result < 0);
 }
 
-/* fn_023883E0: report mailbox idle state. */
+/* fn_023883E0: report whether the SPI server is idle. */
 int fn_023883E0(int owner)
 {
     return dword_3808FC4[0] == 0;
 }
 
-/* fn_023883C8: set busy flag and store request word. */
+/* fn_023883C8: mark the SPI server busy for an owner. */
 void fn_023883C8(int result)
 {
     volatile int *v1 = dword_3808FC4;
@@ -197,7 +205,7 @@ void fn_023883C8(int result)
     v1[1] = result;
 }
 
-/* fn_02388384: acknowledge when the pending request matches. */
+/* fn_02388384: release ownership when the owner matches. */
 void fn_02388384(int result)
 {
     if (dword_3808FC4[1] == result) {
@@ -207,7 +215,7 @@ void fn_02388384(int result)
     }
 }
 
-/* fn_023882B0: queue a command record with up to four payload words. */
+/* fn_023882B0: enqueue a command with up to four payload words. */
 int fn_023882B0(int a1, int a2, unsigned short a3, ...)
 {
     va_list v7;
@@ -228,14 +236,14 @@ int fn_023882B0(int a1, int a2, unsigned short a3, ...)
     return fn_02381600(unk_3809244, unk_3809298[v4], 0);
 }
 
-/* fn_02388288: receive a mailbox message pointer. */
+/* fn_02388288: check whether a command entry is pending. */
 int fn_02388288(void)
 {
     int *v0;
     return fn_023814E4(unk_3809244, &v0, 0);
 }
 
-/* fn_0238821C: service loop, dispatching each received message. */
+/* fn_0238821C: service loop for queued module commands. */
 void fn_0238821C(void)
 {
     int *v0;
@@ -258,7 +266,7 @@ void fn_0238821C(void)
     }
 }
 
-/* fn_023881AC: dispatch queued commands to their handlers. */
+/* fn_023881AC: dispatch PXI commands to module handlers. */
 void fn_023881AC(int result, int a2, int a3)
 {
     if (a3 == 0) {
