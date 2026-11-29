@@ -378,8 +378,8 @@
 0x0238B01C 0x70 fn_0238B01C src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
 0x0238B08C 0x90 fn_0238B08C src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
 0x0238B11C 0xB8 fn_0238B11C src/RTC_internal_gpio.c wram tu=rtc_internal_gpio
-0x0238B1D4 0x214 fn_0238B1D4 src/0238B1D4.c wram
-0x0238B3E8 0x25C fn_0238B3E8 src/0238B3E8.c wram
+0x0238B1D4 0x214 fn_0238B1D4 src/SPI_mic.c wram tu=spi_mic
+0x0238B3E8 0x25C fn_0238B3E8 src/SPI_mic.c wram tu=spi_mic
 0x0238B644 0x27C fn_0238B644 src/SPI_mic.c wram tu=spi_mic
 0x0238B8C0 0x40 fn_0238B8C0 src/SPI_mic.c wram tu=spi_mic
 0x0238B900 0x110 fn_0238B900 src/SPI_mic.c wram tu=spi_mic
@@ -827,8 +827,8 @@
 0x023A0CE0 0x278 fn_023A0CE0 src/023A0CE0.c main
 0x023A0F58 0x288 fn_023A0F58 src/023A0F58.c main
 0x023A11E0 0x14C fn_023A11E0 src/023A11E0.c main
-0x023A132C 0xA0 fn_023A132C src/023A132C.c main
-0x023A13CC 0x84 fn_023A13CC src/023A13CC.c main
+0x023A132C 0xA0 CheckChallengeText src/wl_rx_challenge.c main tu=wl_rx_challenge
+0x023A13CC 0x84 SetChallengeText src/wl_rx_challenge.c main tu=wl_rx_challenge
 0x023A1450 0x3D8 RxManCtrlTask src/wl_rx_man_task.c main tu=wl_rx_man_task
 0x023A1828 0x380 ElementChecker src/wl_rx_man_task.c main tu=wl_rx_man_task
 0x023A1BA8 0x4 RxCfEndFrame src/wl_rx_man_task.c main tu=wl_rx_man_task

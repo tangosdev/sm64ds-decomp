@@ -35,8 +35,8 @@ extern void fn_02396A98(void);
 extern void fn_023954C4();
 extern unsigned short *fn_0239E9C0(short *a1, int a2);
 extern void fn_0239F778(unsigned short *arg);
-extern int fn_023A132C(unsigned short *packet);
-extern void fn_023A13CC(int index, char *packet);
+extern int CheckChallengeText(unsigned short *packet);
+extern void SetChallengeText(int index, char *packet);
 extern void fn_02382C98(void *a1, void *a2, int a3);
 extern void fn_02382C80(int val, void *dst, int n);
 extern void fn_02382CB4(int val, void *dst, int n);
@@ -283,7 +283,7 @@ one:
                     v20[22] = *v3;
                     v20[23] = v7;
                     v20[24] = 0;
-                    fn_023A13CC(v8, (char *)v20);
+                    SetChallengeText(v8, (char *)v20);
                     fn_0239F778(v21);
                 }
             } else if (v19 == 3) {
@@ -301,7 +301,7 @@ else3:
                 v6 = v1;
                 goto tail;
 true3:
-                if (fn_023A132C(a1) != 0)
+                if (CheckChallengeText(a1) != 0)
                     goto true3in;
                 v1 = 15;
                 v6 = 1;
