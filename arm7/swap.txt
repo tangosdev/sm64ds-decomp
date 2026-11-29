@@ -76,7 +76,7 @@
 0x02381D94 0xBC fn_02381D94 src/OS_alloc.c wram tu=os_alloc
 0x02381E50 0x28 fn_02381E50 src/OS_alloc.c wram tu=os_alloc
 0x02381E78 0x1C fn_02381E78 src/OS_alloc.c wram tu=os_alloc
-0x02381E94 0x1C fn_02381E94 src/OS_alloc.c wram tu=os_alloc
+0x02381E94 0x1C fn_02381E94 src/OS_timer.c wram tu=os_timer
 0x02381EB0 0xB0 fn_02381EB0 src/OS_tick.c wram tu=os_tick
 0x02381F60 0x88 fn_02381F60 src/OS_tick.c wram tu=os_tick
 0x02381FE8 0x10 fn_02381FE8 src/OS_tick.c wram tu=os_tick

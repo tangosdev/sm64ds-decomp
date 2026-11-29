@@ -1,11 +1,9 @@
 /* OS heap allocation (ARM7). */
 
 extern int *unk_3806FA8[];
-extern unsigned short word_3806FCC;
 extern int fn_02382AC4(void);
 extern int fn_02382AD8(int);
 
-int fn_02381E94(int a1);
 int *fn_02381E78(int *a1, int *a2);
 int fn_02381E50(int a1, int *a2);
 int *fn_02381D94(int *result, int *a2);
@@ -14,13 +12,6 @@ int fn_02381C08(int a1, int a2, int a3);
 int fn_02381BCC(int a1, int a2);
 int fn_02381B24(int a1, int *a2, int a3, int a4);
 int fn_02381A7C(int a1, int a2, int a3);
-
-/* 0x02381E94 */
-int fn_02381E94(int a1) {
-    int r = word_3806FCC | (1 << a1);
-    word_3806FCC = (unsigned short)r;
-    return r;
-}
 
 /* 0x02381E78 */
 int *fn_02381E78(int *a1, int *a2) {
