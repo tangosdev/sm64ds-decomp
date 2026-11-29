@@ -609,48 +609,48 @@
 0x02395414 0x20 fn_02395414 src/wl_mac_memory.c main tu=wl_mac_memory
 0x02395434 0x90 fn_02395434 src/wl_mac_memory.c main tu=wl_mac_memory
 0x023954C4 0x24 fn_023954C4 src/wl_mac_memory.c main tu=wl_mac_memory
-0x023954E8 0x64 fn_023954E8 src/023954E8.c main
-0x0239554C 0x58 fn_0239554C src/0239554C.c main
-0x023955A4 0x9C fn_023955A4 src/023955A4.c main
-0x02395640 0x1C fn_02395640 src/02395640.c main
+0x023954E8 0x64 fn_023954E8 src/wl_timeout.c main tu=wl_timeout
+0x0239554C 0x58 fn_0239554C src/wl_timeout.c main tu=wl_timeout
+0x023955A4 0x9C fn_023955A4 src/wl_timer.c main tu=wl_timer
+0x02395640 0x1C fn_02395640 src/wl_timer.c main tu=wl_timer
 0x0239565C 0x74 fn_0239565C src/0239565C.c main
 0x023956D0 0x74 fn_023956D0 src/023956D0.c main
-0x02395744 0x74 fn_02395744 src/02395744.c main
-0x023957B8 0xC fn_023957B8 src/023957B8.c main
-0x023957C4 0x6C fn_023957C4 src/023957C4.c main
-0x02395830 0x1B0 fn_02395830 src/02395830.c main
-0x023959E0 0x64 fn_023959E0 src/023959E0.c main
-0x02395A44 0x38 fn_02395A44 src/02395A44.c main
-0x02395A7C 0xB0 fn_02395A7C src/02395A7C.c main
-0x02395B2C 0x70 fn_02395B2C src/02395B2C.c main
-0x02395B9C 0x44 fn_02395B9C src/02395B9C.c main
-0x02395BE0 0x94 fn_02395BE0 src/02395BE0.c main
-0x02395C74 0x44 fn_02395C74 src/02395C74.c main
-0x02395CB8 0xF0 fn_02395CB8 src/02395CB8.c main
+0x02395744 0x74 fn_02395744 src/wl_device.c main tu=wl_device
+0x023957B8 0xC fn_023957B8 src/wl_device.c main tu=wl_device
+0x023957C4 0x6C fn_023957C4 src/wl_device.c main tu=wl_device
+0x02395830 0x1B0 fn_02395830 src/wl_device.c main tu=wl_device
+0x023959E0 0x64 fn_023959E0 src/wl_device.c main tu=wl_device
+0x02395A44 0x38 fn_02395A44 src/wl_device.c main tu=wl_device
+0x02395A7C 0xB0 fn_02395A7C src/wl_device.c main tu=wl_device
+0x02395B2C 0x70 fn_02395B2C src/wl_device.c main tu=wl_device
+0x02395B9C 0x44 fn_02395B9C src/wl_device.c main tu=wl_device
+0x02395BE0 0x94 fn_02395BE0 src/wl_device.c main tu=wl_device
+0x02395C74 0x44 fn_02395C74 src/wl_device.c main tu=wl_device
+0x02395CB8 0xF0 fn_02395CB8 src/wl_device.c main tu=wl_device
 0x02395DA8 0x648 fn_02395DA8 src/02395DA8.c main
-0x023963F0 0x50 fn_023963F0 src/023963F0.c main
-0x02396440 0xBC fn_02396440 src/02396440.c main
-0x023964FC 0xAC fn_023964FC src/023964FC.c main
-0x023965A8 0x36C fn_023965A8 src/023965A8.c main
-0x02396914 0x44 fn_02396914 src/02396914.c main
-0x02396958 0x4C fn_02396958 src/02396958.c main
-0x023969A4 0x34 fn_023969A4 src/023969A4.c main
-0x023969D8 0x1C fn_023969D8 src/023969D8.c main
-0x023969F4 0xA4 fn_023969F4 src/023969F4.c main
-0x02396A98 0xD0 fn_02396A98 src/02396A98.c main
-0x02396B68 0x44 fn_02396B68 src/02396B68.c main
-0x02396BAC 0xC8 fn_02396BAC src/02396BAC.c main
-0x02396C74 0x4C fn_02396C74 src/02396C74.c main
-0x02396CC0 0x30 fn_02396CC0 src/02396CC0.c main
-0x02396CF0 0x54 fn_02396CF0 src/02396CF0.c main
-0x02396D44 0x94 fn_02396D44 src/02396D44.c main
-0x02396DD8 0x94 fn_02396DD8 src/02396DD8.c main
-0x02396E6C 0x7C fn_02396E6C src/02396E6C.c main
-0x02396EE8 0x14 fn_02396EE8 src/02396EE8.c main
-0x02396EFC 0x48 fn_02396EFC src/02396EFC.c main
-0x02396F44 0xA4 fn_02396F44 src/02396F44.c main
-0x02396FE8 0x94 fn_02396FE8 src/02396FE8.c main
-0x0239707C 0x4C fn_0239707C src/0239707C.c main
+0x023963F0 0x50 fn_023963F0 src/wl_util.c main tu=wl_util
+0x02396440 0xBC fn_02396440 src/wl_util.c main tu=wl_util
+0x023964FC 0xAC fn_023964FC src/wl_util.c main tu=wl_util
+0x023965A8 0x36C fn_023965A8 src/wl_util.c main tu=wl_util
+0x02396914 0x44 fn_02396914 src/wl_util.c main tu=wl_util
+0x02396958 0x4C fn_02396958 src/wl_state.c main tu=wl_state
+0x023969A4 0x34 fn_023969A4 src/wl_state.c main tu=wl_state
+0x023969D8 0x1C fn_023969D8 src/wl_state.c main tu=wl_state
+0x023969F4 0xA4 fn_023969F4 src/wl_state.c main tu=wl_state
+0x02396A98 0xD0 fn_02396A98 src/wl_state.c main tu=wl_state
+0x02396B68 0x44 fn_02396B68 src/wl_state.c main tu=wl_state
+0x02396BAC 0xC8 fn_02396BAC src/wl_state.c main tu=wl_state
+0x02396C74 0x4C fn_02396C74 src/wl_state.c main tu=wl_state
+0x02396CC0 0x30 fn_02396CC0 src/wl_state.c main tu=wl_state
+0x02396CF0 0x54 fn_02396CF0 src/wl_state.c main tu=wl_state
+0x02396D44 0x94 fn_02396D44 src/wl_state.c main tu=wl_state
+0x02396DD8 0x94 fn_02396DD8 src/wl_state.c main tu=wl_state
+0x02396E6C 0x7C fn_02396E6C src/wl_state.c main tu=wl_state
+0x02396EE8 0x14 fn_02396EE8 src/wl_state.c main tu=wl_state
+0x02396EFC 0x48 fn_02396EFC src/wl_state.c main tu=wl_state
+0x02396F44 0xA4 fn_02396F44 src/wl_state.c main tu=wl_state
+0x02396FE8 0x94 fn_02396FE8 src/wl_state.c main tu=wl_state
+0x0239707C 0x4C fn_0239707C src/wl_state.c main tu=wl_state
 0x023970C8 0x244 fn_023970C8 src/023970C8.c main
 0x0239730C 0x15C WSetDefaultParameters src/wl_param.c main tu=wl_param
 0x02397468 0x40 WSetDTIMPeriod src/wl_param.c main tu=wl_param
@@ -677,9 +677,9 @@
 0x02397DA4 0x34 WSetRetryLimit src/wl_param.c main tu=wl_param
 0x02397DD8 0x64 WSetMacAdrs src/wl_param.c main tu=wl_param
 0x02397E3C 0x98 InitializeParam src/wl_param.c main tu=wl_param
-0x02397ED4 0x2FC fn_02397ED4 src/02397ED4.c main
-0x023981D0 0x188 fn_023981D0 src/023981D0.c main
-0x02398358 0x1A8 fn_02398358 src/02398358.c main
+0x02397ED4 0x2FC fn_02397ED4 src/wl_diag.c main tu=wl_diag
+0x023981D0 0x188 fn_023981D0 src/wl_diag.c main tu=wl_diag
+0x02398358 0x1A8 fn_02398358 src/wl_diag.c main tu=wl_diag
 0x02398500 0x2C fn_02398500 src/02398500.c main
 0x0239852C 0xC8 fn_0239852C src/0239852C.c main
 0x023985F4 0x6C fn_023985F4 src/023985F4.c main
