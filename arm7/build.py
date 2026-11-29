@@ -7,10 +7,18 @@ address: .c files with mwccarm 2004/b56, .s files with mwasmarm 1.2/sp2p3. Bytes
 covered by a row (unenrolled NONMATCHING drafts, padding) are copied from the retail
 arm7.bin extracted by dsd, the same way the ROM build fills gaps from retail bytes. The
 retail image is read from extracted/ and never written into the tree.
+
+A row may carry a trailing ``tu=name`` field. Rows with the same name are members of
+one multi-function translation unit: they must name one source, one region and a
+contiguous byte range, and the source is compiled and linked exactly once. Rows
+without the field keep the original one-function-one-object behavior. Grouped sources
+must account for mwccarm's .text input-section order (observed as reverse source
+order); arm7/match_one.py reports the linked placement of every member row.
 """
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -32,6 +40,8 @@ CFLAGS = [
     "-O4,s", "-proc", "arm7tdmi", "-interworking", "-fp", "soft",
     "-enum", "int", "-lang", "c99", "-char", "signed",
 ]
+
+TU_NAME_RE = re.compile(r"[A-Za-z0-9_]+\Z")
 
 
 def tools_root():
@@ -78,16 +88,133 @@ def write_words(path, data, label=None):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def load_swap():
+def swap_error(path, line_no, message):
+    raise SystemExit("%s:%d: %s" % (path, line_no, message))
+
+
+def load_swap(path=None):
+    """Read swap rows.
+
+    The first five whitespace-separated fields are the original format:
+    storage, size, symbol, source, region. Later fields are key=value metadata;
+    the only key currently defined is ``tu``.
+    """
+    path = Path(path) if path is not None else HERE / "swap.txt"
     rows = []
-    for line in (HERE / "swap.txt").read_text(encoding="utf-8").splitlines():
-        line = line.split("#", 1)[0].strip()
+    for line_no, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw_line.split("#", 1)[0].strip()
         if not line:
             continue
-        storage, size, symbol, source, region = line.split()
-        rows.append({"storage": int(storage, 16), "size": int(size, 16), "symbol": symbol,
-                     "source": HERE / source, "region": region})
+        fields = line.split()
+        if len(fields) < 5:
+            swap_error(path, line_no, "expected storage size symbol source region")
+        storage, size, symbol, source, region = fields[:5]
+        extra = {}
+        for field in fields[5:]:
+            if "=" not in field:
+                swap_error(path, line_no, "metadata field %r is not key=value" % field)
+            key, value = field.split("=", 1)
+            if key != "tu":
+                swap_error(path, line_no, "unknown metadata key %r" % key)
+            if key in extra:
+                swap_error(path, line_no, "metadata key %r is repeated" % key)
+            if not value or not TU_NAME_RE.fullmatch(value):
+                swap_error(path, line_no, "bad tu name %r" % value)
+            extra[key] = value
+        if region not in REGIONS:
+            swap_error(path, line_no, "unknown region %r" % region)
+        try:
+            storage_value = int(storage, 16)
+            size_value = int(size, 16)
+        except ValueError:
+            swap_error(path, line_no, "storage and size must be hexadecimal")
+        rows.append({"storage": storage_value, "size": size_value, "symbol": symbol,
+                     "source": HERE / source, "source_text": source, "region": region,
+                     "tu": extra.get("tu"), "line": line_no})
     return rows
+
+
+def unit_label(unit):
+    if unit["tu"]:
+        return "tu %s (%s)" % (unit["tu"], unit["rows"][0]["symbol"])
+    return unit["rows"][0]["symbol"]
+
+
+def make_unit(members, tu=None):
+    members = sorted(members, key=lambda row: row["storage"])
+    first = members[0]
+    storage = first["storage"]
+    end = members[-1]["storage"] + members[-1]["size"]
+    if tu:
+        object_name = "tu_" + tu
+    else:
+        object_name = first["symbol"]
+    return {"storage": storage, "size": end - storage, "source": first["source"],
+            "source_text": first["source_text"], "region": first["region"],
+            "rows": members, "tu": tu, "object": object_name}
+
+
+def compile_units(rows):
+    """Validate rows and coalesce grouped rows into one compile/link unit each."""
+    by_symbol = {}
+    for row in rows:
+        by_symbol.setdefault(row["symbol"], []).append(row)
+    for symbol, members in sorted(by_symbol.items()):
+        if len(members) != 1:
+            raise SystemExit("symbol %s is named by more than one row (%s)" %
+                             (symbol, ", ".join("0x%08X" % row["storage"] for row in members)))
+
+    by_tu = {}
+    for row in rows:
+        if row["tu"]:
+            by_tu.setdefault(row["tu"], []).append(row)
+
+    for tu, members in sorted(by_tu.items()):
+        sources = {str(row["source"].resolve()) for row in members}
+        regions = {row["region"] for row in members}
+        if len(sources) != 1:
+            raise SystemExit("tu %s names more than one source: %s" %
+                             (tu, ", ".join(row["source_text"] for row in members)))
+        if len(regions) != 1:
+            raise SystemExit("tu %s spans more than one region: %s" %
+                             (tu, ", ".join(sorted(regions))))
+        ordered = sorted(members, key=lambda row: row["storage"])
+        for left, right in zip(ordered, ordered[1:]):
+            left_end = left["storage"] + left["size"]
+            if left_end != right["storage"]:
+                relation = "overlaps" if left_end > right["storage"] else "has a gap before"
+                raise SystemExit("tu %s %s %s at 0x%08X; grouped rows must be contiguous" %
+                                 (tu, relation, right["symbol"], right["storage"]))
+
+    by_source = {}
+    for row in rows:
+        by_source.setdefault(str(row["source"].resolve()), []).append(row)
+    for members in sorted(by_source.values(), key=lambda part: part[0]["source_text"]):
+        if len(members) == 1:
+            continue
+        tus = {row["tu"] for row in members}
+        if len(tus) != 1 or None in tus:
+            raise SystemExit("%s is named by %d rows without one shared tu= field; "
+                             "compiling it once per row would duplicate symbols" %
+                             (members[0]["source_text"], len(members)))
+
+    units = []
+    emitted_tus = set()
+    object_names = set()
+    for row in rows:
+        tu = row["tu"]
+        if tu:
+            if tu in emitted_tus:
+                continue
+            emitted_tus.add(tu)
+            unit = make_unit(by_tu[tu], tu)
+        else:
+            unit = make_unit([row])
+        if unit["object"] in object_names:
+            raise SystemExit("object name %s is used by more than one compile unit" % unit["object"])
+        object_names.add(unit["object"])
+        units.append(unit)
+    return units
 
 
 def load_syms(defined):
@@ -105,15 +232,15 @@ def load_syms(defined):
     return {k: v for k, v in sorted(syms.items()) if k not in defined}
 
 
-def region_parts(data, base, rows):
-    cuts = sorted((row["storage"] - base, row) for row in rows)
+def region_parts(data, base, units):
+    cuts = sorted((unit["storage"] - base, unit) for unit in units)
     parts, cursor = [], 0
-    for off, row in cuts:
-        if off < cursor or off + row["size"] > len(data):
-            raise SystemExit("overlap or out of range at %s" % row["symbol"])
+    for off, unit in cuts:
+        if off < cursor or off + unit["size"] > len(data):
+            raise SystemExit("overlap or out of range at %s" % unit_label(unit))
         parts.append(("gap", data[cursor:off]))
-        parts.append(("src", row))
-        cursor = off + row["size"]
+        parts.append(("src", unit))
+        cursor = off + unit["size"]
     parts.append(("gap", data[cursor:]))
     return [p for p in parts if not (p[0] == "gap" and len(p[1]) == 0)]
 
@@ -122,6 +249,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", metavar="ARM7_BIN")
     parser.add_argument("--swap", action="store_true", help="accepted for compatibility; always on")
+    parser.add_argument("--swap-file", type=Path,
+                        help="read enrollment rows from this file instead of arm7/swap.txt; "
+                             "source paths stay relative to arm7/")
+    parser.add_argument("--build-dir", type=Path,
+                        help="write objects and the image here instead of build/arm7")
     args = parser.parse_args()
 
     blob = base_image(args.base)
@@ -139,28 +271,30 @@ def main():
         if not tool.is_file():
             raise SystemExit("missing " + str(tool))
 
-    if BUILD.exists():
-        shutil.rmtree(BUILD)
-    BUILD.mkdir(parents=True)
+    build_dir = args.build_dir.resolve() if args.build_dir is not None else BUILD
+    if build_dir.exists():
+        shutil.rmtree(build_dir)
+    build_dir.mkdir(parents=True)
 
-    rows = load_swap()
+    rows = load_swap(args.swap_file)
+    units = compile_units(rows)
     objects, lcf_objs = [], {name: [] for name in REGIONS}
     for region, (off, length, base, _origin) in REGIONS.items():
         data = blob[off:off + length]
-        parts = region_parts(data, base, [r for r in rows if r["region"] == region])
+        parts = region_parts(data, base, [u for u in units if u["region"] == region])
         for index, (kind, payload) in enumerate(parts):
             if kind == "gap":
                 name = "%s_gap_%d" % (region, index)
                 label = "_start" if region == "crt0" and index == 0 else None
-                write_words(BUILD / (name + ".s"), payload, label)
-                run([asm, "-proc", "arm4t", "-o", BUILD / (name + ".o"), BUILD / (name + ".s")], HERE)
+                write_words(build_dir / (name + ".s"), payload, label)
+                run([asm, "-proc", "arm4t", "-o", build_dir / (name + ".o"), build_dir / (name + ".s")], HERE)
             else:
-                name = payload["symbol"]
+                name = payload["object"]
                 src = payload["source"]
                 if src.suffix == ".s":
-                    run([asm, "-proc", "arm4t", "-o", BUILD / (name + ".o"), src], HERE)
+                    run([asm, "-proc", "arm4t", "-o", build_dir / (name + ".o"), src], HERE)
                 else:
-                    run([cc, *CFLAGS, "-c", "-o", BUILD / (name + ".o"), src], HERE)
+                    run([cc, *CFLAGS, "-c", "-o", build_dir / (name + ".o"), src], HERE)
             objects.append(name + ".o")
             lcf_objs[region].append(name + ".o")
 
@@ -176,21 +310,25 @@ def main():
         lines += ["        %s(.text)" % name for name in lcf_objs[region]]
         lines += ["    } > %s" % region, ""]
     lines.append("}")
-    (BUILD / "arm7.lcf").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (build_dir / "arm7.lcf").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
     run([ld, "-proc", "v4t", "-nostdlib", "-interworking", "-m", "_start", "-nodead",
-         "-msgstyle", "gcc", "-o", "arm7.elf", "arm7.lcf", *objects], BUILD)
+         "-msgstyle", "gcc", "-o", "arm7.elf", "arm7.lcf", *objects], build_dir)
 
     image = b""
     for region, (_off, length, _base, _origin) in REGIONS.items():
-        part = (BUILD / (region + ".bin")).read_bytes()
+        part = (build_dir / (region + ".bin")).read_bytes()
         if len(part) != length:
             raise SystemExit("%s.bin is 0x%X, expected 0x%X" % (region, len(part), length))
         image += part
-    (BUILD / "arm7.bin").write_bytes(image)
+    (build_dir / "arm7.bin").write_bytes(image)
     digest = hashlib.sha1(image).hexdigest()
     built = sum(r["size"] for r in rows)
-    print("rows %d, 0x%X of 0x%X bytes from source" % (len(rows), built, IMAGE_LEN))
+    if len(units) != len(rows):
+        print("rows %d linked as %d objects, 0x%X of 0x%X bytes from source" %
+              (len(rows), len(units), built, IMAGE_LEN))
+    else:
+        print("rows %d, 0x%X of 0x%X bytes from source" % (len(rows), built, IMAGE_LEN))
     print("sha1", digest)
     if digest != expect:
         raise SystemExit("SHA-1 mismatch: got %s expected %s" % (digest, expect))
