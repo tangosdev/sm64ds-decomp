@@ -785,43 +785,43 @@
 0x0239D720 0x504 fn_0239D720 src/wl_ma.c main tu=wl_ma
 0x0239DC24 0x198 fn_0239DC24 src/wl_ma.c main tu=wl_ma
 0x0239DDBC 0x2B0 fn_0239DDBC src/wl_ma.c main tu=wl_ma
-0x0239E06C 0x58C fn_0239E06C src/0239E06C.c main
-0x0239E5F8 0x144 fn_0239E5F8 src/0239E5F8.c main
-0x0239E73C 0x48 fn_0239E73C src/0239E73C.c main
-0x0239E784 0xB8 fn_0239E784 src/0239E784.c main
-0x0239E83C 0x8C fn_0239E83C src/0239E83C.c main
-0x0239E8C8 0x54 fn_0239E8C8 src/0239E8C8.c main
-0x0239E91C 0xA4 fn_0239E91C src/0239E91C.c main
-0x0239E9C0 0xD4 fn_0239E9C0 src/0239E9C0.c main
-0x0239EA94 0x104 fn_0239EA94 src/0239EA94.c main
-0x0239EB98 0xB0 fn_0239EB98 src/0239EB98.c main
-0x0239EC48 0x198 fn_0239EC48 src/0239EC48.c main
-0x0239EDE0 0x1A8 fn_0239EDE0 src/0239EDE0.c main
-0x0239EF88 0xDC fn_0239EF88 src/0239EF88.c main
-0x0239F064 0xA4 fn_0239F064 src/0239F064.c main
-0x0239F108 0x120 fn_0239F108 src/0239F108.c main
-0x0239F228 0x43C fn_0239F228 src/0239F228.c main
-0x0239F664 0x2C fn_0239F664 src/0239F664.c main
-0x0239F690 0x48 fn_0239F690 src/0239F690.c main
-0x0239F6D8 0xA0 fn_0239F6D8 src/0239F6D8.c main
-0x0239F778 0x80 fn_0239F778 src/0239F778.c main
-0x0239F7F8 0x98 fn_0239F7F8 src/0239F7F8.c main
-0x0239F890 0xB8 fn_0239F890 src/0239F890.c main
-0x0239F948 0x64 fn_0239F948 src/0239F948.c main
-0x0239F9AC 0xEC fn_0239F9AC src/0239F9AC.c main
-0x0239FA98 0x88 fn_0239FA98 src/0239FA98.c main
-0x0239FB20 0x70 fn_0239FB20 src/0239FB20.c main
-0x0239FB90 0xB0 fn_0239FB90 src/0239FB90.c main
-0x0239FC40 0x50 fn_0239FC40 src/0239FC40.c main
-0x0239FC90 0x44 fn_0239FC90 src/0239FC90.c main
-0x0239FCD4 0x70 fn_0239FCD4 src/0239FCD4.c main
-0x0239FD44 0x108 fn_0239FD44 src/0239FD44.c main
-0x0239FE4C 0x84 TxqEndPsPoll src/TxqEndPsPoll.c main
-0x0239FED0 0x4C8 fn_0239FED0 src/0239FED0.c main
-0x023A0398 0x20C fn_023A0398 src/023A0398.c main
-0x023A05A4 0x14C fn_023A05A4 src/023A05A4.c main
-0x023A06F0 0xCC fn_023A06F0 src/023A06F0.c main
-0x023A07BC 0x2D8 fn_023A07BC src/023A07BC.c main
+0x0239E06C 0x58C fn_0239E06C src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E5F8 0x144 fn_0239E5F8 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E73C 0x48 fn_0239E73C src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E784 0xB8 fn_0239E784 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E83C 0x8C fn_0239E83C src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E8C8 0x54 fn_0239E8C8 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E91C 0xA4 fn_0239E91C src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239E9C0 0xD4 fn_0239E9C0 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239EA94 0x104 fn_0239EA94 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239EB98 0xB0 fn_0239EB98 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239EC48 0x198 fn_0239EC48 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239EDE0 0x1A8 fn_0239EDE0 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239EF88 0xDC fn_0239EF88 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F064 0xA4 fn_0239F064 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F108 0x120 fn_0239F108 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F228 0x43C fn_0239F228 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F664 0x2C fn_0239F664 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F690 0x48 fn_0239F690 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F6D8 0xA0 fn_0239F6D8 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F778 0x80 fn_0239F778 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F7F8 0x98 fn_0239F7F8 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F890 0xB8 fn_0239F890 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F948 0x64 fn_0239F948 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239F9AC 0xEC fn_0239F9AC src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FA98 0x88 fn_0239FA98 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FB20 0x70 fn_0239FB20 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FB90 0xB0 fn_0239FB90 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FC40 0x50 fn_0239FC40 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FC90 0x44 fn_0239FC90 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FCD4 0x70 fn_0239FCD4 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FD44 0x108 fn_0239FD44 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FE4C 0x84 TxqEndPsPoll src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x0239FED0 0x4C8 fn_0239FED0 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x023A0398 0x20C fn_023A0398 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x023A05A4 0x14C fn_023A05A4 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x023A06F0 0xCC fn_023A06F0 src/wl_tx_ctrl.c main tu=wl_tx_ctrl
+0x023A07BC 0x2D8 fn_023A07BC src/wl_tx_ctrl.c main tu=wl_tx_ctrl
 0x023A0A94 0x1DC InitRxCtrl src/wl_rx_init.c main tu=wl_rx_init
 0x023A0C70 0x70 DefragTimerTask src/wl_rx_init.c main tu=wl_rx_init
 0x023A0CE0 0x278 fn_023A0CE0 src/023A0CE0.c main
