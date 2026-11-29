@@ -14,7 +14,6 @@ extern unsigned char unk_38070B8[];
 #define reg_SOUNDoffPNT(off) (*(volatile unsigned short *)(reg_SNDoff(off) + 0x40A))
 #define reg_SOUNDoffLEN(off) (*(volatile unsigned int *)(reg_SNDoff(off) + 0x40C))
 
-void fn_02383410(void);
 int fn_02383770(int chnIdx, int data, int format, int loop, int loopStart,
                 int loopLength, int volume, int volumeDiv, int timer, int pan);
 void fn_023836E0(int channel, int duty, int volume, int volumeDiv, int timer, int pan);
@@ -26,15 +25,6 @@ void fn_0238353C(int a1, char a2);
 int fn_02383520(int a1);
 void fn_023834BC(int a1);
 int fn_02383450(int result, int a2);
-int fn_02383438(void);
-int fn_02383420(void);
-
-/* 0x02383410 */
-asm void fn_02383410(void) {
-    LDR IP, =0x4D47
-    ADD IP, PC, IP
-    BX IP
-}
 
 /* 0x02383770 */
 int fn_02383770(int chnIdx, int data, int format, int loop, int loopStart,
@@ -157,20 +147,3 @@ int fn_02383450(int result, int a2) {
         return (result * (-dword_38070B4 * (a2 - 40) + ((dword_38070B4 + 0x7FFF) << 6))) >> 21;
     return result;
 }
-
-/* 0x02383438 */
-int fn_02383438(void) {
-    unsigned char *p = (unsigned char *)0x4000501;
-    int result = *p | 0x80;
-    *p = result;
-    return result;
-}
-
-/* 0x02383420 */
-int fn_02383420(void) {
-    unsigned char *p = (unsigned char *)0x4000501;
-    int result = *p & ~0x80;
-    *p = result;
-    return result;
-}
-
