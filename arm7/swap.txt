@@ -681,12 +681,13 @@
 0x02397ED4 0x2FC fn_02397ED4 src/wl_diag.c main tu=wl_diag
 0x023981D0 0x188 fn_023981D0 src/wl_diag.c main tu=wl_diag
 0x02398358 0x1A8 fn_02398358 src/wl_diag.c main tu=wl_diag
-0x02398500 0x2C fn_02398500 src/02398500.c main
-0x0239852C 0xC8 fn_0239852C src/0239852C.c main
-0x023985F4 0x6C fn_023985F4 src/023985F4.c main
-0x02398660 0x28 fn_02398660 src/02398660.c main
-0x023986F4 0x8C fn_023986F4 src/023986F4.c main
-0x02398780 0x2A0 fn_02398780 src/02398780.c main
+0x02398500 0x2C InitializeIntr src/wl_intr_ctrl.c main tu=wl_intr_ctrl
+0x0239852C 0xC8 CheckKeyTxEnd src/wl_intr_ctrl.c main tu=wl_intr_ctrl
+0x023985F4 0x6C MultiPollRevicedClearSeq src/wl_intr_ctrl.c main tu=wl_intr_ctrl
+0x02398660 0x28 AdjustRingPointer src/wl_intr_ctrl.c main tu=wl_intr_ctrl
+0x02398688 0x6C MacBugTxMp src/wl_intr_ctrl.c main tu=wl_intr_ctrl
+0x023986F4 0x8C SetParentTbttTxq src/wl_intr_ctrl.c main tu=wl_intr_ctrl
+0x02398780 0x2A0 WlIntrStartRx src/wl_intr_ctrl.c main tu=wl_intr_ctrl
 0x02398A20 0xAC WlIntrStartTx src/wl_intr_start_tx.c main tu=wl_intr_start_tx
 0x02398ACC 0x108 WlIntrMpEnd src/wl_intr_mp_end.c main tu=wl_intr_mp_end
 0x02398BD4 0x2B4 WlIntrRxEnd src/wl_intr_rx_end.c main tu=wl_intr_rx_end
@@ -700,12 +701,12 @@
 0x0239951C 0x318 WlIntrTbtt src/wl_intr.c main tu=wl_intr
 0x02399834 0xAC WlIntrPreTbtt src/wl_intr.c main tu=wl_intr
 0x023998E0 0xF0 WlIntr src/wl_intr.c main tu=wl_intr
-0x023999D0 0x74 fn_023999D0 src/023999D0.c main
-0x02399A44 0xEC fn_02399A44 src/02399A44.c main
-0x02399B30 0xF4 fn_02399B30 src/02399B30.c main
-0x02399C24 0x3E8 fn_02399C24 src/02399C24.c main
-0x0239A00C 0x224 fn_0239A00C src/0239A00C.c main
-0x0239A230 0x54 fn_0239A230 src/0239A230.c main
+0x023999D0 0x74 fn_023999D0 src/wl_intr_task.c main tu=wl_intr_task
+0x02399A44 0xEC fn_02399A44 src/wl_intr_task.c main tu=wl_intr_task
+0x02399B30 0xF4 fn_02399B30 src/wl_intr_task.c main tu=wl_intr_task
+0x02399C24 0x3E8 fn_02399C24 src/wl_intr_task.c main tu=wl_intr_task
+0x0239A00C 0x224 fn_0239A00C src/wl_intr_task.c main tu=wl_intr_task
+0x0239A230 0x54 fn_0239A230 src/wl_intr_task.c main tu=wl_intr_task
 0x0239A284 0xF8 fn_0239A284 src/wl_cam.c main tu=wl_cam
 0x0239A37C 0xB8 fn_0239A37C src/wl_cam.c main tu=wl_cam
 0x0239A434 0xC8 fn_0239A434 src/wl_cam.c main tu=wl_cam
