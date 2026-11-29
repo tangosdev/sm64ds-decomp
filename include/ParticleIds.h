@@ -95,7 +95,7 @@ enum ParticleId {
     kPtclDemoDescendA = 0x03b,          /* daDemo_c::UpdateDescent */
     kPtclDemoDescendB = 0x03c,          /* daDemo_c::UpdateDescent */
     kPtclDemoDescendC = 0x03d,          /* daDemo_c::UpdateDescent */
-    kPtclEndingStarSparkle = 0x03e,     /* func_ov002_020f2790 */
+    kPtclEndingStarSparkle = 0x03e,     /* StaffRoll::SpawnSparkle */
     kPtclYoshiEggBreakA = 0x03f,        /* func_ov002_020edca4 */
     kPtclYoshiEggBreakB = 0x040,        /* func_ov002_020edca4 */
     kPtclYoshiEggBreakC = 0x041,        /* func_ov002_020edca4 */
