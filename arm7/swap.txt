@@ -26,18 +26,19 @@
 0x0238092C 0x4C fn_0238092C src/OS_interrupt.c wram tu=os_interrupt
 0x02380978 0xA8 fn_02380978 src/OS_interrupt.c wram tu=os_interrupt
 0x02380A20 0x20 fn_02380A20 src/OS_interrupt.c wram tu=os_interrupt
-0x02380A40 0xC fn_02380A40 src/02380A40.c wram
-0x02380A4C 0x98 fn_02380A4C src/os_lock_id_arm7.c wram tu=os_lock_id_arm7
-0x02380AE4 0x30 fn_02380AE4 src/os_lock_id_arm7.c wram tu=os_lock_id_arm7
-0x02380B14 0x10 fn_02380B14 src/02380B14.c wram
-0x02380B24 0x8 fn_02380B24 src/02380B24.c wram
-0x02380B2C 0x4 fn_02380B2C src/02380B2C.c wram
-0x02380B30 0x4 fn_02380B30 src/02380B30.c wram
-0x02380B34 0x20 fn_02380B34 src/02380B34.c wram
-0x02380B74 0x20 fn_02380B74 src/02380B74.c wram
-0x02380B94 0x84 fn_02380B94 src/02380B94.c wram
-0x02380C18 0x8C fn_02380C18 src/02380C18.c wram
-0x02380CA4 0x48 fn_02380CA4 src/02380CA4.c wram
+0x02380A40 0xC OS_UnLockCartridge src/OS_spinLock.c wram tu=os_spinlock
+0x02380A4C 0x98 OS_GetLockID src/OS_spinLock.c wram tu=os_spinlock
+0x02380AE4 0x30 OS_ReleaseLockID src/OS_spinLock.c wram tu=os_spinlock
+0x02380B14 0x10 OSi_WaitByLoop src/OS_spinLock.c wram tu=os_spinlock
+0x02380B24 0x8 OS_ReadOwnerOfLockWord src/OS_spinLock.c wram tu=os_spinlock
+0x02380B2C 0x4 OSi_FreeCartridgeBus src/OS_spinLock.c wram tu=os_spinlock
+0x02380B30 0x4 OSi_AllocateCartridgeBus src/OS_spinLock.c wram tu=os_spinlock
+0x02380B34 0x20 OS_TryLockCartridge src/OS_spinLock.c wram tu=os_spinlock
+0x02380B54 0x20 OS_UnlockCartridge src/OS_spinLock.c wram tu=os_spinlock
+0x02380B74 0x20 OS_LockCartridge src/OS_spinLock.c wram tu=os_spinlock
+0x02380B94 0x84 OSi_DoTryLockByWord src/OS_spinLock.c wram tu=os_spinlock
+0x02380C18 0x8C OSi_DoUnlockByWord src/OS_spinLock.c wram tu=os_spinlock
+0x02380CA4 0x48 OSi_DoLockByWord src/OS_spinLock.c wram tu=os_spinlock
 0x02380CEC 0x80 fn_02380CEC src/02380CEC.c wram
 0x02380D6C 0x4 fn_02380D6C src/OS_thread.c wram tu=os_thread
 0x02380D70 0x34 fn_02380D70 src/OS_thread.c wram tu=os_thread
