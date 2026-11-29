@@ -294,7 +294,7 @@
 0x02388118 0x4 fn_02388118 src/CARD_request.c wram tu=card_request
 0x0238811C 0x4 fn_0238811C src/CARD_request.c wram tu=card_request
 0x02388120 0x10 fn_02388120 src/CARD_request.c wram tu=card_request
-0x02388130 0x7C pack_02388130 src/02388130.s wram
+0x02388130 0x7C pack_02388130 src/libsyscall.s wram
 0x023881AC 0x70 fn_023881AC src/SPI_main.c wram tu=spi_main
 0x0238821C 0x6C fn_0238821C src/SPI_main.c wram tu=spi_main
 0x02388288 0x28 fn_02388288 src/SPI_main.c wram tu=spi_main
