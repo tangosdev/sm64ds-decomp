@@ -119,13 +119,13 @@
 0x02382BC8 0x40 fn_02382BC8 src/OS_reset.c wram tu=os_reset
 0x02382C08 0x50 fn_02382C08 src/mi_dma_arm7.c wram tu=mi_dma_arm7
 0x02382C58 0x28 fn_02382C58 src/mi_dma_arm7.c wram tu=mi_dma_arm7
-0x02382C80 0x18 fn_02382C80 src/02382C80.c wram
-0x02382C98 0x1C fn_02382C98 src/02382C98.c wram
-0x02382CB4 0x14 fn_02382CB4 src/02382CB4.c wram
-0x02382CC8 0x18 fn_02382CC8 src/02382CC8.c wram
-0x02382CE0 0x4C fn_02382CE0 src/02382CE0.c wram
-0x02382D2C 0x94 fn_02382D2C src/02382D2C.c wram
-0x02382DC0 0x130 fn_02382DC0 src/02382DC0.c wram
+0x02382C80 0x18 fn_02382C80 src/MI_memory.c wram tu=mi_memory
+0x02382C98 0x1C fn_02382C98 src/MI_memory.c wram tu=mi_memory
+0x02382CB4 0x14 fn_02382CB4 src/MI_memory.c wram tu=mi_memory
+0x02382CC8 0x18 fn_02382CC8 src/MI_memory.c wram tu=mi_memory
+0x02382CE0 0x4C fn_02382CE0 src/MI_memory.c wram tu=mi_memory
+0x02382D2C 0x94 fn_02382D2C src/MI_memory.c wram tu=mi_memory
+0x02382DC0 0x130 fn_02382DC0 src/MI_memory.c wram tu=mi_memory
 0x02382EF0 0x8 fn_02382EF0 src/02382EF0.c wram
 0x02382EF8 0xC fn_02382EF8 src/02382EF8.c wram
 0x02382F04 0x120 fn_02382F04 src/PXI_fifo.c wram tu=pxi_fifo
