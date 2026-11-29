@@ -252,9 +252,9 @@
 0x02386CB4 0x54 fn_02386CB4 src/SND_command.c wram tu=snd_command
 0x02386D08 0x43C fn_02386D08 src/SND_command.c wram tu=snd_command
 0x02387144 0x40 fn_02387144 src/SND_command.c wram tu=snd_command
-0x02387184 0x34 fn_02387184 src/02387184.c wram
-0x023871B8 0xC fn_023871B8 src/023871B8.c wram
-0x023871C4 0x58 fn_023871C4 src/023871C4.c wram
+0x02387184 0x34 fn_02387184 src/FS_file.c wram tu=fs_file
+0x023871B8 0xC fn_023871B8 src/FS_file.c wram tu=fs_file
+0x023871C4 0x58 fn_023871C4 src/FS_file.c wram tu=fs_file
 0x0238721C 0x48 fn_0238721C src/CARD_common.c wram tu=card_common
 0x02387264 0x8C fn_02387264 src/CARD_common.c wram tu=card_common
 0x023872F0 0x120 fn_023872F0 src/CARD_thread.c wram
