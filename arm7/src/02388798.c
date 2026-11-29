@@ -1,103 +1,81 @@
-// NONMATCHING: closest C attempt, not a byte match (storage 0x02388798 runtime 0x03800630 linked 0x224 wram.).
-// @ 0x02388798 size 0x208 (runtime 0x03800630, wram). Residue class: see the notes below.
-// Tried by AH21; not enrolled, so the build keeps the original bytes for this range.
-/* storage 0x02388798 runtime 0x03800630 linked 0x224 wram.
- * Case 1 passes fn_02388720 through a function-pointer parameter so the
- * address homes in r8 and the request stays in r7. */
-extern unsigned short word_3809424[];
-extern int unk_3809450[];
-extern int fn_02382AC4(void);
-extern int fn_023883E0(int a1);
-extern void fn_023883C8(int a1);
-extern void fn_02382AD8(int a1);
-extern void fn_02388CE8(unsigned short *a1, int a2, int a3);
-extern int fn_023883FC(int a1, int a2);
-extern int fn_02388384(int a1);
-extern long long fn_0238D7A0(int a1, int a2);
-extern int fn_023827AC(int *a1, int a2, int a3, int (*a4)(), int a5);
-extern int fn_02382568(int a1);
-extern int fn_02388720();
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef short s16;
 
-void fn_02388798(int *req) {
-    int zero;
-    unsigned int i;
-    int stride;
-    int base;
-    unsigned int t = (unsigned int)req[1];
-    if (t <= 2) {
-        if (t == 0)
-            goto case0;
-        if (t == 1)
-            goto case1;
-        if (t == 2)
-            goto case2;
-        return;
-    }
-    if (t != 16)
-        return;
-    {
-        int st = ((int *)word_3809424)[8];
-        if (st != 2)
-            return;
-    }
-case0: {
-    int v3 = fn_02382AC4();
-    if (fn_023883E0(0) == 0) {
-        fn_02382AD8(v3);
-        fn_023883FC((unsigned short)req[1], 4);
-        return;
-    } else {
-        unsigned short buf[2];
+typedef struct TpWork {
+    u16 command[16];
+    u32 state;
+    u32 count;
+    u32 range;
+    u32 alarms[32];
+    s16 lines[4];
+} TpWork;
+
+extern TpWork word_3809424;
+
+extern int fn_02382AC4(void);
+extern void fn_02382AD8(int irq);
+extern int fn_023883E0(int module);
+extern void fn_023883C8(int module);
+extern void fn_02388384(int module);
+extern void fn_023883FC(u16 command, u32 result);
+extern void fn_02388CE8(u16 *result, int range, int count);
+extern void fn_023827AC(u32 *alarm, int line, int shot, void (*handler)(void *), void *arg);
+extern void fn_02382568(u32 tag);
+extern void fn_02388720(void *arg);
+
+void fn_02388798(u32 *request) {
+    switch (request[1]) {
+    case 16:
+        if (word_3809424.state != 2) {
+            break;
+        }
+    case 0: {
+        int irq = fn_02382AC4();
+        if (!fn_023883E0(0)) {
+            fn_02382AD8(irq);
+            fn_023883FC((u16)request[1], 4);
+            break;
+        }
         fn_023883C8(0);
-        fn_02382AD8(v3);
-        fn_02388CE8(buf, ((int *)word_3809424)[10], ((int *)word_3809424)[9]);
-        *(unsigned short *)0x27FFFAA = buf[0];
-        *(unsigned short *)0x27FFFAC = buf[1];
-        if (req[1] == 0) {
-            fn_023883FC((unsigned short)req[1], 0);
+        fn_02382AD8(irq);
+        {
+            u16 result[2];
+            fn_02388CE8(result, word_3809424.range, word_3809424.count);
+            *(volatile u16 *)0x027fffaa = result[0];
+            *(volatile u16 *)0x027fffac = result[1];
+        }
+        if (request[1] == 0) {
+            fn_023883FC((u16)request[1], 0);
         } else {
-            fn_023883FC((unsigned short)req[1], (unsigned short)(req[2] & 0xFF));
+            fn_023883FC((u16)request[1], (u16)(request[2] & 0xff));
         }
         fn_02388384(0);
-        return;
+        break;
     }
-}
-case1: {
-    if (((int *)word_3809424)[8] == 1) {
-        base = (int)word_3809424;
-        i = 0;
-        { int *stridep = (int *)0x107; stride = (int)stridep; }
-        zero = (int)i;
-        while (i < (unsigned int)req[2]) {
-            long long qr1 = fn_0238D7A0((int)(i * stride), req[2]);
-            int quot = (int)qr1;
-            long long qr2 = fn_0238D7A0(req[3] + quot, stride);
-            int rem = (int)(qr2 >> 32);
-            short *slotp = (short *)(base + (int)i * 2);
-            slotp[86] = (short)rem;
-            fn_023827AC(&unk_3809450[8 * (int)i], (int)slotp[86], zero, fn_02388720, (int)i);
-            i++;
+    case 1:
+        if (word_3809424.state == 1) {
+            u32 i;
+            for (i = 0; i < request[2]; i++) {
+                u16 line = (u16)((request[3] + i * 263u / request[2]) % 263u);
+                word_3809424.lines[i] = (s16)line;
+                fn_023827AC(&word_3809424.alarms[i * 8], word_3809424.lines[i], 0,
+                            fn_02388720, (void *)i);
+            }
+            fn_023883FC((u16)request[1], 0);
+            word_3809424.state = 2;
+        } else {
+            fn_023883FC((u16)request[1], 3);
         }
-        fn_023883FC((unsigned short)req[1], 0);
-        ((int *)word_3809424)[8] = 2;
-        goto exitend;
-    } else {
-        fn_023883FC((unsigned short)t, 3);
-        return;
+        break;
+    case 2:
+        if (word_3809424.state == 3) {
+            fn_02382568(0x54505641);
+            fn_023883FC((u16)request[1], 0);
+            word_3809424.state = 0;
+        } else {
+            fn_023883FC((u16)request[1], 3);
+        }
+        break;
     }
-}
-case2: {
-    int st;
-    st = ((int *)word_3809424)[8];
-    if (st == 3) {
-        fn_02382568(0x54505641);
-        fn_023883FC((unsigned short)req[1], 0);
-        ((int *)word_3809424)[8] = 0;
-        goto exitend;
-    } else {
-        fn_023883FC((unsigned short)t, 3);
-        return;
-    }
-}
-exitend:;
 }
