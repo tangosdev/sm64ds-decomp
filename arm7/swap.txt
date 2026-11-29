@@ -416,8 +416,8 @@
 0x0238D594 0x20C fn_0238D594 src/0238D594.c wram
 0x0238D7A0 0x58 fn_0238D7A0 src/0238D7A0.c wram
 0x0238D7F8 0x18C fn_0238D7F8 src/0238D7F8.c wram
-0x0238DC7C 0x70 fn_0238DC7C src/0238DC7C.c wram
-0x0238DCEC 0x70 fn_0238DCEC src/0238DCEC.c wram
+0x0238DC7C 0x70 fn_0238DC7C src/OS_resetSystem.c wram tu=os_reset_system
+0x0238DCEC 0x70 fn_0238DCEC src/OS_resetSystem.c wram tu=os_reset_system
 0x0238DE4C 0x5C fn_0238DE4C src/0238DE4C.c wram
 0x0238DEA8 0x4C fn_0238DEA8 src/0238DEA8.c wram
 0x0238DEF4 0x54 fn_0238DEF4 src/0238DEF4.c wram
