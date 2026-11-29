@@ -553,33 +553,33 @@
 0x02392C80 0x34 fn_02392C80 src/valarm_SetMPData.c main tu=wmsp_valarm_mpdata
 0x02392CB4 0x3C fn_02392CB4 src/valarm_SetMPData.c main tu=wmsp_valarm_mpdata
 0x02392CF0 0x168 fn_02392CF0 src/valarm_SetMPData.c main tu=wmsp_valarm_mpdata
-0x02392E58 0xC0 fn_02392E58 src/02392E58.c main
-0x02392F18 0x210 fn_02392F18 src/02392F18.c main
-0x02393128 0x2F4 fn_02393128 src/02393128.c main
-0x0239341C 0x140 fn_0239341C src/0239341C.c main
-0x0239355C 0x534 fn_0239355C src/0239355C.c main
-0x02393A90 0x188 fn_02393A90 src/02393A90.c main
-0x02393C18 0x90 fn_02393C18 src/02393C18.c main
-0x02393CA8 0xDC fn_02393CA8 src/02393CA8.c main
-0x02393D84 0x9C fn_02393D84 src/02393D84.c main
-0x02393E20 0x74 fn_02393E20 src/02393E20.c main
+0x02392E58 0xC0 fn_02392E58 src/wmsp_port.c main tu=wmsp_port
+0x02392F18 0x210 fn_02392F18 src/wmsp_port.c main tu=wmsp_port
+0x02393128 0x2F4 fn_02393128 src/wmsp_port.c main tu=wmsp_port
+0x0239341C 0x140 fn_0239341C src/wmsp_port.c main tu=wmsp_port
+0x0239355C 0x534 fn_0239355C src/wmsp_port.c main tu=wmsp_port
+0x02393A90 0x188 fn_02393A90 src/wmsp_port.c main tu=wmsp_port
+0x02393C18 0x90 fn_02393C18 src/wmsp_port.c main tu=wmsp_port
+0x02393CA8 0xDC fn_02393CA8 src/wmsp_port.c main tu=wmsp_port
+0x02393D84 0x9C fn_02393D84 src/req_SetEntry.c main
+0x02393E20 0x74 fn_02393E20 src/req_AutoDeAuth.c main
 0x02393E94 0xAC fn_02393E94 src/req_Enable.c main tu=req_enable
 0x02393F40 0x6C fn_02393F40 src/req_Enable.c main tu=req_enable
 0x02393FAC 0x70 fn_02393FAC src/02393FAC.c main
 0x0239401C 0x38 fn_0239401C src/req_PowerOn.c main tu=req_poweron
 0x02394054 0x208 fn_02394054 src/req_PowerOn.c main tu=req_poweron
 0x0239425C 0xB0 fn_0239425C src/req_PowerOn.c main tu=req_poweron
-0x0239430C 0xB8 fn_0239430C src/0239430C.c main
-0x023943C4 0x68 fn_023943C4 src/023943C4.c main
-0x0239442C 0x10 fn_0239442C src/0239442C.c main
+0x0239430C 0xB8 fn_0239430C src/req_PowerOff.c main
+0x023943C4 0x68 fn_023943C4 src/req_SetMPParameter.c main
+0x0239442C 0x10 fn_0239442C src/req_AutoDisconnect.c main
 0x0239443C 0x1F0 WL_InitDriver src/wl_sys.c main tu=wl_sys
 0x0239462C 0x54 WlessLibReboot src/wl_sys.c main tu=wl_sys
-0x02394680 0x40 fn_02394680 src/02394680.c main
-0x023946C0 0x44 fn_023946C0 src/023946C0.c main
-0x02394704 0x78 fn_02394704 src/02394704.c main
-0x0239477C 0xC0 fn_0239477C src/0239477C.c main
-0x0239483C 0xC0 fn_0239483C src/0239483C.c main
-0x023948FC 0x8C fn_023948FC src/023948FC.c main
+0x02394680 0x40 fn_02394680 src/wl_task.c main tu=wl_task
+0x023946C0 0x44 fn_023946C0 src/wl_task.c main tu=wl_task
+0x02394704 0x78 fn_02394704 src/wl_task.c main tu=wl_task
+0x0239477C 0xC0 fn_0239477C src/wl_task.c main tu=wl_task
+0x0239483C 0xC0 fn_0239483C src/wl_task.c main tu=wl_task
+0x023948FC 0x8C fn_023948FC src/wl_task.c main tu=wl_task
 0x02394988 0x54 ReleaseAllHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x023949DC 0x5C ReleaseAllWlHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x02394A38 0x12C InitializeHeapBuf src/wl_heap_buf.c main tu=wl_bufman
