@@ -259,24 +259,24 @@
 0x02387264 0x8C fn_02387264 src/CARD_common.c wram tu=card_common
 0x023872F0 0x120 fn_023872F0 src/CARD_thread.c wram
 0x02387410 0xFC fn_02387410 src/CARD_fifo.c wram
-0x0238750C 0x50 fn_0238750C src/0238750C.c wram
-0x0238755C 0xA0 fn_0238755C src/0238755C.c wram
-0x023875FC 0xD4 fn_023875FC src/023875FC.c wram
-0x023876D0 0xD4 fn_023876D0 src/023876D0.c wram
-0x023877A4 0x68 fn_023877A4 src/023877A4.c wram
-0x0238780C 0x34 fn_0238780C src/0238780C.c wram
-0x02387840 0xA8 fn_02387840 src/02387840.c wram
-0x023878E8 0x44 fn_023878E8 src/023878E8.c wram
-0x0238792C 0x6C fn_0238792C src/0238792C.c wram
-0x02387998 0x50 fn_02387998 src/02387998.c wram
-0x023879E8 0x48 fn_023879E8 src/023879E8.c wram
-0x02387A30 0x9C fn_02387A30 src/02387A30.c wram
-0x02387ACC 0x18 fn_02387ACC src/02387ACC.c wram
-0x02387AE4 0xE0 fn_02387AE4 src/02387AE4.c wram
-0x02387BC4 0x10 fn_02387BC4 src/02387BC4.c wram
-0x02387BD4 0x6C fn_02387BD4 src/02387BD4.c wram
-0x02387C40 0x58 fn_02387C40 src/02387C40.c wram
-0x02387C98 0x30 fn_02387C98 src/02387C98.c wram
+0x0238750C 0x50 fn_0238750C src/CARD_spi.c wram tu=card_spi
+0x0238755C 0xA0 fn_0238755C src/CARD_spi.c wram tu=card_spi
+0x023875FC 0xD4 fn_023875FC src/CARD_spi.c wram tu=card_spi
+0x023876D0 0xD4 fn_023876D0 src/CARD_spi.c wram tu=card_spi
+0x023877A4 0x68 fn_023877A4 src/CARD_spi.c wram tu=card_spi
+0x0238780C 0x34 fn_0238780C src/CARD_spi.c wram tu=card_spi
+0x02387840 0xA8 fn_02387840 src/CARD_spi.c wram tu=card_spi
+0x023878E8 0x44 fn_023878E8 src/CARD_spi.c wram tu=card_spi
+0x0238792C 0x6C fn_0238792C src/CARD_spi.c wram tu=card_spi
+0x02387998 0x50 fn_02387998 src/CARD_spi.c wram tu=card_spi
+0x023879E8 0x48 fn_023879E8 src/CARD_spi.c wram tu=card_spi
+0x02387A30 0x9C fn_02387A30 src/CARD_spi.c wram tu=card_spi
+0x02387ACC 0x18 fn_02387ACC src/CARD_spi.c wram tu=card_spi
+0x02387AE4 0xE0 fn_02387AE4 src/CARD_spi.c wram tu=card_spi
+0x02387BC4 0x10 fn_02387BC4 src/CARD_spi.c wram tu=card_spi
+0x02387BD4 0x6C fn_02387BD4 src/CARD_spi.c wram tu=card_spi
+0x02387C40 0x58 fn_02387C40 src/CARD_spi.c wram tu=card_spi
+0x02387C98 0x30 fn_02387C98 src/CARD_spi.c wram tu=card_spi
 0x02387CC8 0x70 fn_02387CC8 src/CARD_rom.c wram tu=card_rom
 0x02387D38 0x78 fn_02387D38 src/CARD_rom.c wram tu=card_rom
 0x02387DB0 0x58 fn_02387DB0 src/CARD_rom.c wram tu=card_rom
