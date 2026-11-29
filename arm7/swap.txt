@@ -421,21 +421,21 @@
 0x0238DE4C 0x5C fn_0238DE4C src/0238DE4C.c wram
 0x0238DEA8 0x4C fn_0238DEA8 src/0238DEA8.c wram
 0x0238DEF4 0x54 fn_0238DEF4 src/0238DEF4.c wram
-0x0238E088 0x34 fn_0238E088 src/0238E088.c main
-0x0238E0BC 0x28 fn_0238E0BC src/0238E0BC.c main
-0x0238E0E4 0x3C fn_0238E0E4 src/0238E0E4.c main
-0x0238E120 0x38 fn_0238E120 src/0238E120.c main
-0x0238E158 0x2C fn_0238E158 src/0238E158.c main
-0x0238E184 0x1C fn_0238E184 src/0238E184.c main
-0x0238E1A0 0x12C fn_0238E1A0 src/0238E1A0.c main
-0x0238E2CC 0x17C fn_0238E2CC src/0238E2CC.c main
-0x0238E448 0xB8 fn_0238E448 src/0238E448.c main
-0x0238E500 0x7C fn_0238E500 src/0238E500.c main
-0x0238E57C 0x2C fn_0238E57C src/0238E57C.c main
-0x0238E5A8 0x68 fn_0238E5A8 src/0238E5A8.c main
-0x0238E610 0x78 fn_0238E610 src/0238E610.c main
-0x0238E688 0xC fn_0238E688 src/0238E688.c main
-0x0238E694 0x17C fn_0238E694 src/0238E694.c main
+0x0238E088 0x34 fn_0238E088 src/wmsp_system.c main tu=wmsp_system
+0x0238E0BC 0x28 fn_0238E0BC src/wmsp_system.c main tu=wmsp_system
+0x0238E0E4 0x3C fn_0238E0E4 src/wmsp_system.c main tu=wmsp_system
+0x0238E120 0x38 fn_0238E120 src/wmsp_system.c main tu=wmsp_system
+0x0238E158 0x2C fn_0238E158 src/wmsp_system.c main tu=wmsp_system
+0x0238E184 0x1C fn_0238E184 src/wmsp_system.c main tu=wmsp_system
+0x0238E1A0 0x12C fn_0238E1A0 src/wmsp_system.c main tu=wmsp_system
+0x0238E2CC 0x17C fn_0238E2CC src/wmsp_system.c main tu=wmsp_system
+0x0238E448 0xB8 fn_0238E448 src/wmsp_system.c main tu=wmsp_system
+0x0238E500 0x7C fn_0238E500 src/wmsp_system.c main tu=wmsp_system
+0x0238E57C 0x2C fn_0238E57C src/wmsp_system.c main tu=wmsp_system
+0x0238E5A8 0x68 fn_0238E5A8 src/wmsp_system.c main tu=wmsp_system
+0x0238E610 0x78 fn_0238E610 src/wmsp_system.c main tu=wmsp_system
+0x0238E688 0xC fn_0238E688 src/wmsp_system.c main tu=wmsp_system
+0x0238E694 0x17C fn_0238E694 src/wmsp_system.c main tu=wmsp_system
 0x0238E810 0x34 fn_0238E810 src/0238E810.c main
 0x0238E844 0x184 fn_0238E844 src/wmsp_indicate.c main tu=wmsp_indicate
 0x0238E9C8 0x144 fn_0238E9C8 src/wmsp_indicate.c main tu=wmsp_indicate
