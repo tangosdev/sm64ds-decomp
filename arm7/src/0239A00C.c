@@ -1,151 +1,83 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
-// @ 0x0239A00C size 0x224 (runtime 0x027CBF84, main)
-// C tried by: the AC C-only redo round; no C attempt reproduced the bytes (see the notes below).
-/* Hand-asm: two `bx r2` indirect handler calls with `mov lr,pc` plus three
-   shared JUMPOUT tails — unreachable from C.
-   Pool: 0x380FFF4, 0x48080A0, 0x4808032, 0x3B6. */
-extern int *dat_0380FFF4;
+/* storage 0x0239A00C runtime 0x027CBF84 size 0x210 + pool 0x224 main ARM.
+ * TX end task: completes the frames the MAC has sent from the three
+ * priority queues (highest first): updates the heap frame's status and
+ * retry count and calls the queue's callback.  A WEP frame with an empty
+ * ICV resets the TX side (workaround bit 3) and is sent again unless it
+ * timed out. */
+typedef struct {
+    unsigned short status;
+    unsigned short clientBits;
+    unsigned short retry;
+    unsigned short reqRate;
+    unsigned short rate;
+    unsigned short length;
+    unsigned short frameCtrl;
+    unsigned short duration;
+} WlTxFrame;
 
-asm void fn_0239A00C(void)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #4
-    ldr r4, =dat_0380FFF4
-    ldr r0, [r4]
-    add r6, r0, #0x3E4
-    mov r5, #2
-    mov r10, #0
-    mov r9, #0x8000
-    mov r11, #3
-    str r5, [sp]
-    mov r8, r5
-    mov r7, #1
-loc_B4:
-    ldr r0, [r4]
-    add r1, r0, #0x3E4
-    mov r0, #0x14
-    mla r3, r5, r0, r1
-    ldr r0, =0x48080A0
-    add r1, r0, r5, lsl #2
-    ldrh r0, [r1]
-    ands r0, r0, #0x8000
-    bne loc_184
-    ldrh r0, [r3]
-    cmp r0, #0
-    beq loc_184
-    ldr r2, [r3, #0xC]
-    cmp r2, #0
-    beq loc_160
-    ldr r0, [r3, #8]
-    ldrh r0, [r0]
-    strh r0, [r2, #8]
-    ldr r0, [r3, #8]
-    ldrh r2, [r0, #0xC]
-    ldr r0, [r3, #0xC]
-    strh r2, [r0, #0x14]
-    ldr r2, [r3, #8]
-    ldrh r0, [r2, #0xC]
-    ands r0, r0, #0x4000
-    beq loc_128
-    ldr r0, [r4]
-    add r12, r0, #0x600
-    ldrh r12, [r12, #0x1C]
-    ands r12, r12, #8
-    beq loc_104
-    add lr, r2, #0xC
-    ldrh r12, [r2, #0xA]
-    add r12, lr, r12
-    sub r12, r12, #7
-    bic lr, r12, #1
-    ldrh r12, [lr]
-    cmp r12, #0
-    bne loc_104
-    ldrh r12, [lr, #2]
-    cmp r12, #0
-    bne loc_104
-    ldr r2, [r0, #0x3A4]
-    ldr r0, [r3, #0xC]
-    ldrh r0, [r0, #4]
-    sub r0, r2, r0
-    mov r0, r0, lsl #16
-    mov r2, r0, lsr #16
-    ldr r0, =0x4808032
-    strh r10, [r0]
-    strh r9, [r0]
-    ldr r12, [r4]
-    ldr r0, =0x3B6
-    add r0, r12, r0
-    ldrh r12, [r0]
-    add r12, r12, #1
-    strh r12, [r0]
-    ldr r0, [r4]
-    add r0, r0, #0x300
-    ldrh r0, [r0, #0x88]
-    cmp r2, r0
-    bls loc_EC
-    ldr r0, [r3, #0xC]
-    strh r8, [r0, #8]
-    add r1, r3, #4
-    ldrh r0, [r1]
-    add r0, r0, #1
-    strh r0, [r1]
-    add r1, r6, #0xB0
-    ldrh r0, [r1]
-    add r0, r0, #1
-    strh r0, [r1]
-    ldr r0, [r3, #0xC]
-    mov r1, r7
-    ldr r2, [r3, #0x10]
-    mov lr, pc
-    bx r2
-    b loc_184
-loc_EC:
-    ldr r0, [r3, #0xC]
-    strh r10, [r0, #0xC]
-    ldrh r0, [r1]
-    orr r0, r0, #0x8000
-    strh r0, [r1]
-    b loc_184
-loc_104:
-    ldr r0, [r3, #0xC]
-    add r1, r0, #0xC
-    ldrh r0, [r1]
-    ldrh r2, [r2, #4]
-    and r2, r2, #0xFF
-    mov r2, r2, lsl #16
-    add r0, r0, r2, lsr #16
-    strh r0, [r1]
-    b loc_138
-loc_128:
-    ldrh r0, [r2, #4]
-    and r1, r0, #0xFF
-    ldr r0, [r3, #0xC]
-    strh r1, [r0, #0xC]
-loc_138:
-    add r1, r3, #4
-    ldrh r0, [r1]
-    add r0, r0, #1
-    strh r0, [r1]
-    ldr r0, [r3, #0xC]
-    ldr r1, [sp]
-    ldr r2, [r3, #0x10]
-    mov lr, pc
-    bx r2
-    b loc_184
-loc_160:
-    add r1, r3, #4
-    ldrh r0, [r1]
-    add r0, r0, #1
-    strh r0, [r1]
-    ldr r0, [r3, #8]
-    mov r1, r11
-    ldr r2, [r3, #0x10]
-    mov lr, pc
-    bx r2
-loc_184:
-    subs r5, r5, #1
-    bpl loc_B4
-    add sp, sp, #4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+typedef struct {
+    unsigned short deAuthAction;
+    unsigned short station;
+    unsigned short time;
+    unsigned short bodyLength;
+    WlTxFrame frame;
+} WlTxHeapFrame;
+
+typedef struct {
+    unsigned short active;
+    unsigned short pendingCount;
+    unsigned short count;
+    unsigned short unk_06;
+    unsigned char *frame;
+    WlTxHeapFrame *heapFrame;
+    void (*callback)(void *frame, unsigned int result);
+} WlTxDesc;
+
+void fn_0239A00C(void) {
+    char *txqbase = *(char **)0x0380FFF4 + 0x3E4;
+    int i;
+    WlTxDesc *desc;
+    unsigned int diff;
+
+    for (i = 2; i >= 0; i--) {
+        desc = &((WlTxDesc *)(*(char **)0x0380FFF4 + 0x3E4))[i];
+        if (*(volatile unsigned short *)(0x048080A0 + i * 4) & 0x8000)
+            continue;
+        if (!desc->active)
+            continue;
+        if (desc->heapFrame) {
+            desc->heapFrame->frame.status = ((WlTxFrame *)desc->frame)->status;
+            desc->heapFrame->frame.frameCtrl = ((WlTxFrame *)desc->frame)->frameCtrl;
+            if (((WlTxFrame *)desc->frame)->frameCtrl & 0x4000) {
+                WlTxFrame *frame = (WlTxFrame *)desc->frame;
+                if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 8) {
+                    unsigned short *icv = (unsigned short *)(((unsigned int)&frame->frameCtrl + frame->length - 7) & ~1u);
+                    if (icv[0] == 0 && icv[1] == 0) {
+                        diff = (unsigned short)(*(unsigned int *)(*(char **)0x0380FFF4 + 0x3A4) - desc->heapFrame->time);
+                        *(volatile unsigned short *)0x04808032 = 0;
+                        *(volatile unsigned short *)0x04808032 = 0x8000;
+                        *(unsigned short *)(*(char **)0x0380FFF4 + 0x3B6) += 1;
+                        if (diff > *(unsigned short *)(*(char **)0x0380FFF4 + 0x388)) {
+                            desc->heapFrame->frame.status = 2;
+                            desc->count++;
+                            *(unsigned short *)(txqbase + 0xB0) += 1;
+                            desc->callback(desc->heapFrame, 1);
+                            continue;
+                        }
+                        desc->heapFrame->frame.retry = 0;
+                        *(volatile unsigned short *)(0x048080A0 + i * 4) |= 0x8000;
+                        continue;
+                    }
+                }
+                desc->heapFrame->frame.retry += (unsigned short)(frame->retry & 255);
+            } else {
+                desc->heapFrame->frame.retry = ((WlTxFrame *)desc->frame)->retry & 255;
+            }
+            desc->count++;
+            desc->callback(desc->heapFrame, 2);
+        } else {
+            desc->count++;
+            desc->callback(desc->frame, 3);
+        }
+    }
 }
