@@ -565,7 +565,7 @@
 0x02393E20 0x74 fn_02393E20 src/req_AutoDeAuth.c main
 0x02393E94 0xAC fn_02393E94 src/req_Enable.c main tu=req_enable
 0x02393F40 0x6C fn_02393F40 src/req_Enable.c main tu=req_enable
-0x02393FAC 0x70 fn_02393FAC src/02393FAC.c main
+0x02393FAC 0x70 fn_02393FAC src/req_Disable.c main
 0x0239401C 0x38 fn_0239401C src/req_PowerOn.c main tu=req_poweron
 0x02394054 0x208 fn_02394054 src/req_PowerOn.c main tu=req_poweron
 0x0239425C 0xB0 fn_0239425C src/req_PowerOn.c main tu=req_poweron
@@ -591,12 +591,12 @@
 0x02394D84 0x74 MoveHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x02394DF8 0x84 ReleaseHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x02394E7C 0xA8 AllocateHeapBuf src/wl_heap_buf.c main tu=wl_bufman
-0x02394F24 0xA0 fn_02394F24 src/02394F24.c main
-0x02394FC4 0x44 fn_02394FC4 src/02394FC4.c main
-0x02395008 0x10C fn_02395008 src/02395008.c main
-0x02395114 0x4C fn_02395114 src/02395114.c main
-0x02395160 0x44 fn_02395160 src/02395160.c main
-0x023951A4 0x94 fn_023951A4 src/023951A4.c main
+0x02394F24 0xA0 fn_02394F24 src/wl_fatal_err.c main tu=wl_fatal_err
+0x02394FC4 0x44 fn_02394FC4 src/wl_fatal_err.c main tu=wl_fatal_err
+0x02395008 0x10C fn_02395008 src/wl_tx_check.c main tu=wl_tx_check
+0x02395114 0x4C fn_02395114 src/wl_tx_check.c main tu=wl_tx_check
+0x02395160 0x44 fn_02395160 src/wl_tx_check.c main tu=wl_tx_check
+0x023951A4 0x94 fn_023951A4 src/wl_tx_check.c main tu=wl_tx_check
 0x02395238 0x78 fn_02395238 src/wl_random.c main tu=wl_random
 0x023952B0 0x34 fn_023952B0 src/wl_random.c main tu=wl_random
 0x023952E4 0x18 fn_023952E4 src/wl_random.c main tu=wl_random
