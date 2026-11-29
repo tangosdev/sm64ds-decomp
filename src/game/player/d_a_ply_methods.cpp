@@ -2,8 +2,7 @@
 /* Mario, Luigi, Wario and Yoshi. ov002, 0x020bccfc..0x020e6a08, plus
  * the static initializer at 0x021019d0. ~daPly_c() is the key function, so this file
  * emits daPly_c's vtable, typeinfo and type name.
- * defer_codegen stays off except around ~daPly_c(), where it is on so D0
- * lands before D1.
+ * defer_codegen stays off, keeping .text in source order.
  * Local optimization pragmas and some copy/reload forms are load-bearing.
  * Evidence: config/tu_manifest.d/ov002/daPly_c.json, notes/data/class-facts/daPly_c.json; measured limits: notes/experiments/player-readability-1014.json.
  *
@@ -20345,17 +20344,11 @@ void daPly_c::func_ov002_020e6780() {
     mHeadRotMode = 0;
 }
 
-/* Out-of-line ~daPly_c is the key function. defer_codegen on for this
- * definition only: under defer_codegen off the variants come out D1, D0, D2,
- * and the cartridge order is D0 then D1. With deferred codegen they come out
- * D2, D0, D1, and the following function stays after them. The vtable's
- * typeinfo and type name are compared against the cartridge's records. D2
- * is not in the cartridge. */
-#pragma defer_codegen on
-
+/* Out-of-line ~daPly_c is the key function. The variants come out D2, D0,
+ * D1; the cartridge order is D0 then D1, and D2 is not in the cartridge. The
+ * vtable's typeinfo and type name are compared against the cartridge's
+ * records. */
 daPly_c::~daPly_c() {}
-
-#pragma defer_codegen off
 
 /* Every member is built by the compiler. mModels' implicit constructor is
  * inlined with its own `this` (daPly_c + 0xdc), which is the second base
@@ -21263,4 +21256,29 @@ void (daPly_c::*data_ov002_0211075c[7])() = {
     &daPly_c::func_ov002_020c75f0, &daPly_c::func_ov002_020c7350, &daPly_c::func_ov002_020c71e0,
     &daPly_c::func_ov002_020c7194, data_ov002_0210a334.pmf,       &daPly_c::func_ov002_020c70ac,
     &daPly_c::func_ov002_020c6fe4,
+};
+/* Reconstructed source-style name: SM64DS proves daPly_c through RTTI,
+ * allocation size, vtable identity, and the PLAYER registry profile;
+ * later EAD lineage supplies classInit. Exact original spelling is not
+ * preserved. Historical alias: Player_Spawn. Defined last so it ends the
+ * object at 0x020e6c0c under defer_codegen off. */
+daPly_c *daPly_c_classInit() {
+    return new daPly_c;
+}
+
+/* Super Mario 64's sJumboStarKeyframes: the jumbo star flight's path.
+   After the take-off it circles the origin at radius ~4000 for two laps,
+   climbing from y 713 to 2300. AnimSplinePoll blends four consecutive rows
+   and advances by speed / 1000; the three speed-0 rows end the flight. The
+   N64 table is the same but for its first row, {20, 0, 678, -2916}. */
+EndingFlyPoint gJumboStarKeyframes[27] = {
+    {20, 0, 713, -2970},      {30, 0, 680, -3500},      {40, 1000, 700, -4000},
+    {50, 2500, 750, -3500},   {50, 3500, 800, -2000},   {50, 4000, 850, 0},
+    {50, 3500, 900, 2000},    {50, 2000, 950, 3500},    {50, 0, 1000, 4000},
+    {50, -2000, 1050, 3500},  {50, -3500, 1100, 2000},  {50, -4000, 1150, 0},
+    {50, -3500, 1200, -2000}, {50, -2000, 1250, -3500}, {50, 0, 1300, -4000},
+    {50, 2000, 1350, -3500},  {50, 3500, 1400, -2000},  {50, 4000, 1450, 0},
+    {50, 3500, 1500, 2000},   {50, 2000, 1600, 3500},   {50, 0, 1700, 4000},
+    {50, -2000, 1800, 3500},  {50, -3500, 1900, 2000},  {30, -4000, 2000, 0},
+    {0, -3500, 2100, -2000},  {0, -2000, 2200, -3500},  {0, 0, 2300, -4000},
 };

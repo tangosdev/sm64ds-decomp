@@ -1,0 +1,110 @@
+{
+  "id": "arm9/spl_draw",
+  "module": "arm9",
+  "source": "src/engine/particle/spl_draw.c",
+  "promoted_source": "src/engine/particle/spl_draw.c",
+  "status": "promoted",
+  "boundary_confidence": "high",
+  "boundary_evidence": [
+    "libspl spl_draw.c: per-particle draw routines and plane/rotation helpers, matching pret/pokeplatinum lib/spl/src/spl_draw.c.",
+    "ROM adjacency and reverse-emission order match the corresponding pret/pokeplatinum libspl file exactly for the functions present in SM64DS; pokeplatinum lib/spl/meson.build orders the objects manager, emitter, draw, emit, anim, behavior, list, random.",
+    "mwccarm emits deferred bodies in reverse source order; definitions retain the monolithic relative order, so the object occupies the same byte range it did before the split."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0204b028",
+      "end": "0x0204c304"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "SPLDraw_Child_Polygon",
+      "address": "0x0204b028",
+      "size": "0x21c",
+      "legacy_source": "src/SPLDraw_Child_Polygon.c",
+      "ordinal": 0
+    },
+    {
+      "symbol": "SPLDraw_Polygon",
+      "address": "0x0204b244",
+      "size": "0x21c",
+      "legacy_source": "src/SPLDraw_Polygon.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "SPLDraw_Child_DirectionalBillboard",
+      "address": "0x0204b460",
+      "size": "0x3bc",
+      "legacy_source": "src/SPLDraw_Child_DirectionalBillboard.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "SPLDraw_DirectionalBillboard",
+      "address": "0x0204b81c",
+      "size": "0x3bc",
+      "legacy_source": "src/SPLDraw_DirectionalBillboard.c",
+      "ordinal": 3
+    },
+    {
+      "symbol": "SPLDraw_Child_Billboard",
+      "address": "0x0204bbd8",
+      "size": "0x268",
+      "legacy_source": "src/SPLDraw_Child_Billboard.c",
+      "ordinal": 4
+    },
+    {
+      "symbol": "SPLDraw_Billboard",
+      "address": "0x0204be40",
+      "size": "0x268",
+      "legacy_source": "src/SPLDraw_Billboard.c",
+      "ordinal": 5
+    },
+    {
+      "symbol": "SPLUtil_RotateY",
+      "address": "0x0204c0a8",
+      "size": "0x40",
+      "legacy_source": "src/SPLUtil_RotateY.c",
+      "ordinal": 6
+    },
+    {
+      "symbol": "SPLUtil_RotateXYZ",
+      "address": "0x0204c0e8",
+      "size": "0xac",
+      "legacy_source": "src/SPLUtil_RotateXYZ.c",
+      "ordinal": 7
+    },
+    {
+      "symbol": "SPLUtil_DrawXZPlane",
+      "address": "0x0204c194",
+      "size": "0xb8",
+      "legacy_source": "src/SPLUtil_DrawXZPlane.c",
+      "ordinal": 8
+    },
+    {
+      "symbol": "SPLUtil_DrawXYPlane",
+      "address": "0x0204c24c",
+      "size": "0xb8",
+      "legacy_source": "src/SPLUtil_DrawXYPlane.c",
+      "ordinal": 9
+    }
+  ],
+  "notes": [
+    "Split from the former over-merged arm9/SPL translation unit; no function body was reordered within its group.",
+    "SPLUtil_SetTexture and SPLUtil_SetTexture_Stub are in spl_emitter.c because current pret/pokeplatinum places them there and the ROM adjacency agrees; the task brief's alternate spl_draw placement was not used.",
+    "Verification: production rombuild after the split reported 11,405/11,405 reproducing functions, 0 mismatching, and 106/106 exact modules."
+  ],
+  "verification": {
+    "round": "tools/rombuild.py -j8 --no-rom --cache-max-mb 0 after production split",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "comparison": "whole production relocated-byte comparison by rombuild",
+    "functions_matched": 10,
+    "functions_declared": 10,
+    "criteria": {
+      "every_declared_function_bytes_match": "PASS",
+      "functions_occur_in_expected_order": "PASS",
+      "module_fidelity": "PASS (106/106 exact)"
+    }
+  }
+}

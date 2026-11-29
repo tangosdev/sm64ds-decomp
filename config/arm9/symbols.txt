@@ -2706,8 +2706,8 @@ CARD_GetBackupTotalSize kind:function(arm,size=0x14) addr:0x0206045c
 CARD_GetCurrentBackupType kind:function(arm,size=0x14) addr:0x02060470
 func_02060484 kind:function(arm,size=0xd4) addr:0x02060484
 func_02060558 kind:function(arm,size=0xd4) addr:0x02060558
-_Z13func_0206062cP11CARDiCommon kind:function(arm,size=0xf0) addr:0x0206062c
-_Z13func_0206071cP11CARDiCommon kind:function(arm,size=0xcc) addr:0x0206071c
+func_0206062c kind:function(arm,size=0xf0) addr:0x0206062c
+func_0206071c kind:function(arm,size=0xcc) addr:0x0206071c
 func_020607e8 kind:function(arm,size=0x34) addr:0x020607e8
 CARDi_EndTask kind:function(arm,size=0x74) addr:0x0206081c
 CARD_Init kind:function(arm,size=0x7c) addr:0x02060890
@@ -5203,6 +5203,7 @@ data_020a81bc kind:bss addr:0x020a81bc
 cardi_thread_stack kind:bss addr:0x020a8360
 data_020a8760 kind:bss addr:0x020a8760
 data_020a8764 kind:bss addr:0x020a8764
+data_020a8768 kind:bss addr:0x020a8768
 rom_stat kind:bss addr:0x020a8780
 data_020a89a0 kind:bss addr:0x020a89a0
 data_020a89a4 kind:bss addr:0x020a89a4

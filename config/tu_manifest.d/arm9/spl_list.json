@@ -1,0 +1,60 @@
+{
+  "id": "arm9/spl_list",
+  "module": "arm9",
+  "source": "src/engine/particle/spl_list.c",
+  "promoted_source": "src/engine/particle/spl_list.c",
+  "status": "promoted",
+  "boundary_confidence": "high",
+  "boundary_evidence": [
+    "libspl spl_list.c: intrusive list operations, matching the present subset of pret/pokeplatinum lib/spl/src/spl_list.c.",
+    "ROM adjacency places these ranges immediately after Particle_Behavior in list, random, tracker order. The first two are the terminal objects in pokeplatinum lib/spl/meson.build; the tracker has no libspl membership evidence and is separated as game code.",
+    "mwccarm emits deferred bodies in reverse source order; definitions retain the monolithic relative order, so bytes and addresses are unchanged."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0204d8e8",
+      "end": "0x0204d9f0"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "SPLList_Erase",
+      "address": "0x0204d8e8",
+      "size": "0x70",
+      "legacy_source": "src/SPLList_Erase.c",
+      "ordinal": 0
+    },
+    {
+      "symbol": "SPLList_PopFront",
+      "address": "0x0204d958",
+      "size": "0x48",
+      "legacy_source": "src/SPLList_PopFront.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "SPLList_PushFront",
+      "address": "0x0204d9a0",
+      "size": "0x50",
+      "legacy_source": "src/SPLList_PushFront.c",
+      "ordinal": 2
+    }
+  ],
+  "notes": [
+    "Split from the former over-merged arm9/SPLUtil translation unit.",
+    "Verification: production rombuild after the split reported 11,405/11,405 reproducing functions, 0 mismatching, and 106/106 exact modules."
+  ],
+  "verification": {
+    "round": "tools/rombuild.py -j8 --no-rom --cache-max-mb 0 after production split",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "comparison": "whole production relocated-byte comparison by rombuild",
+    "functions_matched": 3,
+    "functions_declared": 3,
+    "criteria": {
+      "every_declared_function_bytes_match": "PASS",
+      "functions_occur_in_expected_order": "PASS",
+      "module_fidelity": "PASS (106/106 exact)"
+    }
+  }
+}

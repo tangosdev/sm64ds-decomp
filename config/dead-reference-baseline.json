@@ -127,6 +127,18 @@
   },
   {
    "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/MTX_Copy33To44_.c"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/MTX_Inverse43.cpp"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
+   "ref": "src/MTX_RotY33_.c"
+  },
+  {
+   "file": "notes/archive/mwccarm-codegen-log.md",
    "ref": "src/dst"
   },
   {
@@ -408,6 +420,14 @@
   {
    "file": "notes/handoff-sphereclsn-detectclsn.md",
    "ref": "src/_ZN7dBgW_Kc10DetectClsnER12dBgCh_SphCrr.cpp"
+  },
+  {
+   "file": "notes/libspl-tu-structure.md",
+   "ref": "lib/spl/meson.build"
+  },
+  {
+   "file": "notes/libspl-tu-structure.md",
+   "ref": "src/cstd.cpp"
   },
   {
    "file": "notes/matching-style.md",

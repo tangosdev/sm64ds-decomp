@@ -1,0 +1,68 @@
+{
+  "id": "arm9/spl_emit",
+  "module": "arm9",
+  "source": "src/engine/particle/spl_emit.c",
+  "promoted_source": "src/engine/particle/spl_emit.c",
+  "status": "promoted",
+  "boundary_confidence": "high",
+  "boundary_evidence": [
+    "libspl spl_emit.c: particle and child emission, matching pret/pokeplatinum lib/spl/src/spl_emit.c.",
+    "ROM adjacency and reverse-emission order match the corresponding pret/pokeplatinum libspl file exactly for the functions present in SM64DS; pokeplatinum lib/spl/meson.build orders the objects manager, emitter, draw, emit, anim, behavior, list, random.",
+    "mwccarm emits deferred bodies in reverse source order; definitions retain the monolithic relative order, so the object occupies the same byte range it did before the split."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0204c304",
+      "end": "0x0204d0b8"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "SPLEmitter_EmitChildren",
+      "address": "0x0204c304",
+      "size": "0x280",
+      "legacy_source": "src/SPLEmitter_EmitChildren.c",
+      "ordinal": 0
+    },
+    {
+      "symbol": "SPLEmitter_EmitParticles",
+      "address": "0x0204c584",
+      "size": "0x7d8",
+      "legacy_source": "src/SPLEmitter_EmitParticles.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "SPLUtil_TiltCoordinates",
+      "address": "0x0204cd5c",
+      "size": "0x160",
+      "legacy_source": "src/SPLEmitter_EmitParticles.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "SPLEmitter_ComputeOrthogonalAxes",
+      "address": "0x0204cebc",
+      "size": "0x1fc",
+      "legacy_source": "src/SPLEmitter_EmitParticles.c",
+      "ordinal": 3
+    }
+  ],
+  "notes": [
+    "Split from the former over-merged arm9/SPL translation unit; no function body was reordered within its group.",
+    "SPLUtil_SetTexture and SPLUtil_SetTexture_Stub are in spl_emitter.c because current pret/pokeplatinum places them there and the ROM adjacency agrees; the task brief's alternate spl_draw placement was not used.",
+    "Verification: production rombuild after the split reported 11,405/11,405 reproducing functions, 0 mismatching, and 106/106 exact modules."
+  ],
+  "verification": {
+    "round": "tools/rombuild.py -j8 --no-rom --cache-max-mb 0 after production split",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "comparison": "whole production relocated-byte comparison by rombuild",
+    "functions_matched": 4,
+    "functions_declared": 4,
+    "criteria": {
+      "every_declared_function_bytes_match": "PASS",
+      "functions_occur_in_expected_order": "PASS",
+      "module_fidelity": "PASS (106/106 exact)"
+    }
+  }
+}
