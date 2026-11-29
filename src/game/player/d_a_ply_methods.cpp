@@ -2069,8 +2069,8 @@ void daPly_c::UpdateCharacterChange() {
             headModel = mModels.mHeadModels[GetHeadModelID((u8)(this->param1), 0)];
             if ((mCapTimer % (flickerPeriod * 2)) == 0) {
                 func_ov002_020e6b74(bodyModel, mModels.mBodyTexParams[this->param1]);
-                func_ov002_020e6b74(
-                    headModel, mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
+                func_ov002_020e6b74(headModel,
+                                    mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
             } else {
                 func_ov002_020e6b3c(bodyModel);
                 func_ov002_020e6b3c(headModel);
@@ -12378,7 +12378,6 @@ int daPly_c::St_BurnLava_Init() {
 
 int daPly_c::TryEnterBurnLavaState() {
 
-
     if (this->IsState(data_ov002_02110304) || this->IsState(data_ov002_02110484) ||
         this->mIsMetal != 0 || this->mIsNoControl != 0)
         return 0;
@@ -12763,7 +12762,6 @@ extern daPly_c::State data_ov002_02110064;
 
 int daPly_c::IsInsideEgg() {
 
-
     if (this->IsState(data_ov002_02110064)) {
         if (this->mStateStep == 3)
             return 1;
@@ -12859,18 +12857,16 @@ int daPly_c::St_InYoshiMouth_Main() {
             this->ChangeState(data_ov002_02110094);
         }
         break;
-    case 3:
-        {
-            int d = CountMashInputs();
-            mStateTimer -= (d << 2);
-            mStateWork = d;
-            if ((s16)mStateTimer <= 0) {
-                mStateTimer = 0;
-                mOpacity = 0x1f;
-                this->ChangeState(data_ov002_0211007c);
-            }
+    case 3: {
+        int d = CountMashInputs();
+        mStateTimer -= (d << 2);
+        mStateWork = d;
+        if ((s16)mStateTimer <= 0) {
+            mStateTimer = 0;
+            mOpacity = 0x1f;
+            this->ChangeState(data_ov002_0211007c);
         }
-        break;
+    } break;
     }
     AdvanceAnims();
     return 1;
@@ -15072,7 +15068,7 @@ int daPly_c::TryGrab(dActor_c &actor_) {
         }
     }
     return 0;
-    }
+}
 
 int daPly_c::StartHolding(dActor_c *actor) {
 
@@ -16860,7 +16856,6 @@ int daPly_c::St_Balloon_Init() {
 
 // local extern: this file's local Vector3/fx32 shadow the shared headers, so it cannot include daPly_c.h and use the member
 
-
 void daPly_c::EndBalloon() {
     mBalloonTimer = 0;
     if (mIsBalloon != 1)
@@ -18614,8 +18609,7 @@ void daPly_c::UpdateAirMovement(int accel, int decel) {
             if (targetSpeed < 0xa000)
                 targetSpeed = 0xa000;
         } else {
-            targetSpeed =
-                ScaleByStickMag(ScaleByCharFactor(0x21000), ScaleByCharFactor(0xa000));
+            targetSpeed = ScaleByStickMag(ScaleByCharFactor(0x21000), ScaleByCharFactor(0xa000));
         }
 
         s16 targetYaw = mDesiredAngleY;
