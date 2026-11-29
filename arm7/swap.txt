@@ -157,14 +157,14 @@
 0x02383940 0x10 fn_02383940 src/02383940.c wram
 0x02383950 0x128 fn_02383950 src/02383950.c wram
 0x02383A78 0x10 fn_02383A78 src/02383A78.c wram
-0x02383A88 0x80 fn_02383A88 src/02383A88.c wram
-0x02383B08 0x4C fn_02383B08 src/02383B08.c wram
-0x02383B54 0x1C fn_02383B54 src/02383B54.c wram
-0x02383B70 0x2C fn_02383B70 src/02383B70.c wram
-0x02383B9C 0x58 fn_02383B9C src/02383B9C.c wram
-0x02383BF4 0x38 fn_02383BF4 src/02383BF4.c wram
-0x02383C2C 0x48 fn_02383C2C src/02383C2C.c wram
-0x02383C74 0x1C fn_02383C74 src/02383C74.c wram
+0x02383A88 0x80 fn_02383A88 src/SND_main.c wram tu=snd_main
+0x02383B08 0x4C fn_02383B08 src/SND_main.c wram tu=snd_main
+0x02383B54 0x1C fn_02383B54 src/SND_main.c wram tu=snd_main
+0x02383B70 0x2C fn_02383B70 src/SND_main.c wram tu=snd_main
+0x02383B9C 0x58 fn_02383B9C src/SND_main.c wram tu=snd_main
+0x02383BF4 0x38 fn_02383BF4 src/SND_main.c wram tu=snd_main
+0x02383C2C 0x48 fn_02383C2C src/SND_main.c wram tu=snd_main
+0x02383C74 0x1C fn_02383C74 src/SND_main.c wram tu=snd_main
 0x02383C90 0x18 fn_02383C90 src/SND_capture.c wram tu=snd_capture
 0x02383CA8 0x58 fn_02383CA8 src/SND_capture.c wram tu=snd_capture
 0x02383D00 0x9C fn_02383D00 src/02383D00.c wram
@@ -283,19 +283,19 @@
 0x0238811C 0x4 fn_0238811C src/0238811C.c wram
 0x02388120 0x10 fn_02388120 src/02388120.c wram
 0x02388130 0x7C pack_02388130 src/02388130.s wram
-0x023881AC 0x70 fn_023881AC src/023881AC.c wram
-0x0238821C 0x6C fn_0238821C src/0238821C.c wram
-0x02388288 0x28 fn_02388288 src/02388288.c wram
-0x023882B0 0xD4 fn_023882B0 src/023882B0.c wram
-0x02388384 0x44 fn_02388384 src/02388384.c wram
-0x023883C8 0x18 fn_023883C8 src/023883C8.c wram
-0x023883E0 0x1C fn_023883E0 src/023883E0.c wram
-0x023883FC 0xD4 fn_023883FC src/023883FC.c wram
-0x023884D0 0x6C fn_023884D0 src/023884D0.c wram
-0x0238853C 0x64 fn_0238853C src/0238853C.c wram
-0x023885A0 0x120 fn_023885A0 src/023885A0.c wram
-0x023886C0 0x60 fn_023886C0 src/023886C0.c wram
-0x02388720 0x78 fn_02388720 src/02388720.c wram
+0x023881AC 0x70 fn_023881AC src/SPI_main.c wram tu=spi_main
+0x0238821C 0x6C fn_0238821C src/SPI_main.c wram tu=spi_main
+0x02388288 0x28 fn_02388288 src/SPI_main.c wram tu=spi_main
+0x023882B0 0xD4 fn_023882B0 src/SPI_main.c wram tu=spi_main
+0x02388384 0x44 fn_02388384 src/SPI_main.c wram tu=spi_main
+0x023883C8 0x18 fn_023883C8 src/SPI_main.c wram tu=spi_main
+0x023883E0 0x1C fn_023883E0 src/SPI_main.c wram tu=spi_main
+0x023883FC 0xD4 fn_023883FC src/SPI_main.c wram tu=spi_main
+0x023884D0 0x6C fn_023884D0 src/SPI_main.c wram tu=spi_main
+0x0238853C 0x64 fn_0238853C src/SPI_main.c wram tu=spi_main
+0x023885A0 0x120 fn_023885A0 src/SPI_main.c wram tu=spi_main
+0x023886C0 0x60 fn_023886C0 src/SPI_main.c wram tu=spi_main
+0x02388720 0x78 fn_02388720 src/SPI_main.c wram tu=spi_main
 0x02388798 0x224 fn_02388798 src/02388798.c wram
 0x023889BC 0x1C4 fn_023889BC src/023889BC.c wram
 0x02388B80 0x158 fn_02388B80 src/02388B80.c wram
