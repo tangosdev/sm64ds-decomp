@@ -3178,7 +3178,7 @@ void GiveVsStars(int idx, int delta) {
 
 int dScStage_c::IsPauseDisabled() {
     daPly_c *p = gPlayers[0];
-    if (p != 0 && p->func_ov002_020bd8ac() == 0)
+    if (p != 0 && p->HasControl() == 0)
         return 1;
     return 0;
 }

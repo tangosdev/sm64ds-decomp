@@ -40,12 +40,6 @@ enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_B
 extern ModelFile gHuwahuwaModelModelFile;
 extern AnimFile gHuwahuwaMoveAnimationFile;
 
-/* A C helper with no shared header:
- * func_ov002_020e10a8, daPly_c::IsState of the state SpinBounce enters. */
-extern "C" {
-extern int func_ov002_020e10a8(void *);
-}
-
 /* dCc_c hitFlags bits this actor tests. 0x10 / 0x2000 / 0x4000 / 0x40000 /
  * 0x400000 are the names in dCc_c.h. 0x20000 is not in that table; this
  * function ORs it with the egg and explosion bits. 0x26fe0 is the attack
@@ -117,7 +111,7 @@ void daHuwa_c::KillWithCoins() {
 }
 
 /* Cylinder hits. Slot 29 is OnAimedAtWithEgg; called through dActor_c so it
- * stays a virtual call. func_ov002_020e10a8 is daPly_c::IsState of the state
+ * stays a virtual call. IsSpinning is daPly_c::IsState of the state
  * SpinBounce enters. */
 void daHuwa_c::HandleCylinderHit() {
     dActor_c *other;
@@ -160,7 +154,7 @@ void daHuwa_c::HandleCylinderHit() {
     }
 
     if ((mdCcAc_c.hitFlags & kHitAttack) != 0) {
-        if ((player)->func_ov002_020e10a8() == 0) {
+        if ((player)->IsSpinning() == 0) {
             KillWithCoins();
             return;
         }

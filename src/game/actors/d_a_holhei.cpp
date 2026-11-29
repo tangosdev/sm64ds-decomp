@@ -50,8 +50,6 @@ struct HolheiState {
 };
 
 extern void func_02012694(unsigned int a, const Vector3 *p);
-extern "C" int func_ov002_020db5f4(daPly_c *c, dActor_c *arg);
-extern "C" void func_ov002_020db54c(void *self, int a, int b, short c);
 extern int gLevelMinY;
 extern dCamera_c *gCamera;
 extern "C" int Math_Function_0203b14c(void *, int, int, int, int);
@@ -613,7 +611,7 @@ int daHolhei_c::St_Throw_Init() {
    animation finishes, clear the cylinder bit and leave. */
 int daHolhei_c::St_Throw_Main() {
     if (mHeld != 0 && mModel.WillHitFrame(0x14)) {
-        (mHeld)->func_ov002_020db54c(0x28000, 0x50000, mAngle.y);
+        (mHeld)->BeThrown(0x28000, 0x50000, mAngle.y);
         mHeld = 0;
         func_02012694(0x126, &mCamSpacePos);
     }
@@ -628,7 +626,7 @@ int daHolhei_c::St_Throw_Main() {
    hitter is a PLAYER (actor 0xbf): with the closest player's bearing more
    than 0x2000 (45 degrees) off Chuckya's facing, hit flag 0x1000 lets the
    hitter try to grab it; within 0x2000, Chuckya tries to grab the hitter
-   (func_ov002_020db5f4). */
+   (GrabbedBy). */
 void daHolhei_c::HandleCylinderHit() {
     u32 id;
     dActor_c *a;
@@ -670,7 +668,7 @@ void daHolhei_c::HandleCylinderHit() {
         ChangeState(&data_ov062_0211dea0);
         return;
     }
-    if ((player)->func_ov002_020db5f4(this) == 0)
+    if ((player)->GrabbedBy(this) == 0)
         return;
     mHeld = player;
     mHorzSpeed = 0;

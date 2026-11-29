@@ -11,7 +11,7 @@
  * that ORs 0x4000 into dBgCh_Actr::mFlags; inlining the or deletes the call.
  * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3
  * (that body is 0x02012664). dCamera_c::func_0200d8c8 shakes the camera.
- * func_ov002_020db54c launches the grabbed player; func_ov002_020db5f4
+ * BeThrown launches the grabbed player; GrabbedBy
  * starts the hold state. func_ov102_0214b384 arms a bob-omb fuse;
  * func_ov102_0214ad14 makes it chase. GetHealth in TickGrabPlayer is
  * called with no receiver: r0 is whatever the previous call left.
@@ -146,10 +146,6 @@ extern int gLevelMinY;
 
 extern void func_02012694(unsigned int a, const Vector3 *p);
 extern "C" void func_02011cfc(void);
-
-extern "C" {
-extern int func_ov002_020db5f4(daPly_c *c, dActor_c *arg);
-}
 
 /* `defer_codegen off` flips .text emission from reversed to source order,
  * which is why this file is written ROM-ASCENDING.
@@ -286,7 +282,7 @@ int daBombking_c::TickThrowPlayer() {
     if (CheckKnockbackHit() == 1) {
         DetonateSpawnedBombs();
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
         }
@@ -294,7 +290,7 @@ int daBombking_c::TickThrowPlayer() {
     }
     if ((&this->mBlendAnmModel)->WillHitFrame(0x14)) {
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0x28000, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0x28000, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
             func_02012694(0x131, &this->mCamSpacePos);
@@ -322,7 +318,7 @@ int daBombking_c::TickCarryPlayer() {
     if (CheckKnockbackHit() == 1) {
         DetonateSpawnedBombs();
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
         }
@@ -378,7 +374,7 @@ int daBombking_c::TickGrabPlayer() {
     if (CheckKnockbackHit() == 1 || (this->mHeldActor != 0 && this->mHeldActor->GetHealth() == 0)) {
         DetonateSpawnedBombs();
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
         }
@@ -1045,7 +1041,7 @@ int daBombking_c::TickChase() {
                                 KingBobOmb_SetState(data_ov078_0212707c);
                             }
                         }
-                    } else if ((player)->func_ov002_020db5f4(this) != 0) {
+                    } else if ((player)->GrabbedBy(this) != 0) {
                         this->mHeldActor = player;
                         this->mHorzSpeed = 0;
                         KingBobOmb_SetState(data_ov078_0212706c);

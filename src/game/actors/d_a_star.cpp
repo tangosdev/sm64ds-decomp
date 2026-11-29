@@ -1131,11 +1131,10 @@ int daStar_c::PickCollectSoundID() {
  * mode 2 for 0), the star jumps to 30.0 above the player, is shown at scale
  * 1.0 (3.0 for a mega player), and plays the pose animation (another one under
  * water); it becomes STATE_COLLECT_HOLD. If the player refuses and
- * func_ov002_020ca0f4 says so, the star hovers 200.0 above the player;
+ * IsStateNoControl says so, the star hovers 200.0 above the player;
  * otherwise, in a VS match, it takes one star off the player's VS count
  * (GiveVsStars -1, when the count is not zero) and bounces away. */
 extern "C" {
-extern int func_ov002_020ca0f4(void *player);
 
 
 }
@@ -1205,7 +1204,7 @@ void daStar_c::StateCollectBegin() {
             Sound::ChangeMusicVolume(0, 0x7f000);
         }
     } else {
-        if ((common)->func_ov002_020ca0f4() != 0) {
+        if ((common)->IsStateNoControl() != 0) {
             int *s = &mPlayer->mPos.x;
             mPos.x = s[0];
             mPos.y = s[1];
@@ -1374,7 +1373,7 @@ LA:
 /* STATE_SAVE_MESSAGE: walks the save prompt one mTalkStep at a time. Step 2
  * waits for the talk to end (answer 1 shows saving message 0x295 and goes to
  * 3, answer 2 ends the talk and skips to 4), 3 and 5 wait for the message box
- * to close (data_0209d660), 4 asks func_ov002_020c6e14 whether there is more
+ * to close (data_0209d660), 4 asks ShowStarCountMessage whether there is more
  * to say, and 6 hides the star and finishes the collection. Kind 9 keeps
  * adjusting the music. */
 void daStar_c::StateSaveMessage() {
@@ -1407,7 +1406,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case 4:
-        if (mPlayer->func_ov002_020c6e14() != 0) {
+        if (mPlayer->ShowStarCountMessage() != 0) {
             mTalkStep++;
         } else {
             mTalkStep += 2;

@@ -32,8 +32,8 @@
  *   handles; it and the four state records (.bss) are defined here.
  *
  * deslop leftovers:
- * - func_ov002_020ad660, func_ov002_020cc16c and func_020105cc are other
- *   TUs' helpers and stay free externs.
+ * - func_ov002_020ad660 and func_020105cc are other TUs' helpers and
+ *   stay free externs.
  * - daShl_c_classInit stays a free factory and the destructor stays
  *   inline (D1-then-D0 cartridge order).
  */
@@ -77,9 +77,6 @@ extern SharedFilePtr *const data_ov102_0214d70c[2] = {
     &gShellGreenModelFile,
     &gShellRedModelFile,
 };
-
-/* -- other modules -- */
-int func_ov002_020cc16c(daPly_c *player, daShl_c *shell);
 }
 int SurfaceInfo_TestFlag0x20(int *si);
 
@@ -444,7 +441,7 @@ void daShl_c::HandlePlayerTouch() {
         return;
     if (hit & 0x26fe0)
         return;
-    if ((player)->func_ov002_020cc16c(this) != 1)
+    if ((player)->StartShellRide(this) != 1)
         return;
     OnJumpedOn(player);
 }
