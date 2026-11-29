@@ -117,7 +117,10 @@
 0x02382B7C 0x3C fn_02382B7C src/OS_reset.c wram tu=os_reset
 0x02382BB8 0x10 fn_02382BB8 src/OS_reset.c wram tu=os_reset
 0x02382BC8 0x40 fn_02382BC8 src/OS_reset.c wram tu=os_reset
-0x02382C08 0x50 fn_02382C08 src/02382C08.c wram
+0x02382C08 0x50 fn_02382C08 src/mi_dma_arm7.c wram tu=mi_dma_arm7
+0x02382C58 0x28 fn_02382C58 src/mi_dma_arm7.c wram tu=mi_dma_arm7
+0x02382C80 0x18 fn_02382C80 src/02382C80.c wram
+0x02382C98 0x1C fn_02382C98 src/02382C98.c wram
 0x02382CB4 0x14 fn_02382CB4 src/02382CB4.c wram
 0x02382CC8 0x18 fn_02382CC8 src/02382CC8.c wram
 0x02382CE0 0x4C fn_02382CE0 src/02382CE0.c wram
