@@ -30,22 +30,22 @@
 0x02380C18 0x8C fn_02380C18 src/02380C18.c wram
 0x02380CA4 0x48 fn_02380CA4 src/02380CA4.c wram
 0x02380CEC 0x80 fn_02380CEC src/02380CEC.c wram
-0x02380D6C 0x4 fn_02380D6C src/02380D6C.c wram
-0x02380D70 0x34 fn_02380D70 src/02380D70.c wram
-0x02380DA4 0xC fn_02380DA4 src/02380DA4.c wram
-0x02380DB0 0x60 fn_02380DB0 src/02380DB0.c wram
-0x02380E10 0xB0 fn_02380E10 src/02380E10.c wram
-0x02380EC0 0xC0 fn_02380EC0 src/02380EC0.c wram
-0x02380F80 0x2C fn_02380F80 src/02380F80.c wram
-0x02380FAC 0x34 fn_02380FAC src/02380FAC.c wram
-0x02380FE0 0x70 fn_02380FE0 src/02380FE0.c wram
-0x02381050 0x68 fn_02381050 src/02381050.c wram
-0x023810B8 0x58 fn_023810B8 src/023810B8.c wram
-0x02381110 0x100 fn_02381110 src/02381110.c wram
-0x02381210 0x12C fn_02381210 src/02381210.c wram
-0x0238133C 0x48 fn_0238133C src/0238133C.c wram
-0x02381384 0x68 fn_02381384 src/02381384.c wram
-0x023813EC 0x34 fn_023813EC src/023813EC.c wram
+0x02380D6C 0x4 fn_02380D6C src/OS_thread.c wram tu=os_thread
+0x02380D70 0x34 fn_02380D70 src/OS_thread.c wram tu=os_thread
+0x02380DA4 0xC fn_02380DA4 src/OS_thread.c wram tu=os_thread
+0x02380DB0 0x60 fn_02380DB0 src/OS_thread.c wram tu=os_thread
+0x02380E10 0xB0 fn_02380E10 src/OS_thread.c wram tu=os_thread
+0x02380EC0 0xC0 fn_02380EC0 src/OS_thread.c wram tu=os_thread
+0x02380F80 0x2C fn_02380F80 src/OS_thread.c wram tu=os_thread
+0x02380FAC 0x34 fn_02380FAC src/OS_thread.c wram tu=os_thread
+0x02380FE0 0x70 fn_02380FE0 src/OS_thread.c wram tu=os_thread
+0x02381050 0x68 fn_02381050 src/OS_thread.c wram tu=os_thread
+0x023810B8 0x58 fn_023810B8 src/OS_thread.c wram tu=os_thread
+0x02381110 0x100 fn_02381110 src/OS_thread.c wram tu=os_thread
+0x02381210 0x12C fn_02381210 src/OS_thread.c wram tu=os_thread
+0x0238133C 0x48 fn_0238133C src/OS_thread.c wram tu=os_thread
+0x02381384 0x68 fn_02381384 src/OS_thread.c wram tu=os_thread
+0x023813EC 0x34 fn_023813EC src/OS_thread.c wram tu=os_thread
 0x02381420 0x64 fn_02381420 src/02381420.c wram
 0x02381484 0x34 fn_02381484 src/02381484.c wram
 0x023814B8 0x2C fn_023814B8 src/023814B8.c wram
