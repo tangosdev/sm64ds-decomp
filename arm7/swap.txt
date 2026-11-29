@@ -138,19 +138,19 @@
 0x02383374 0x48 fn_02383374 src/02383374.c wram
 0x023833BC 0x10 fn_023833BC src/023833BC.c wram
 0x023833CC 0x44 fn_023833CC src/023833CC.c wram
-0x02383410 0x10 fn_02383410 src/02383410.c wram
-0x02383420 0x18 fn_02383420 src/02383420.c wram
-0x02383438 0x18 fn_02383438 src/02383438.c wram
-0x02383450 0x6C fn_02383450 src/02383450.c wram
-0x023834BC 0x64 fn_023834BC src/023834BC.c wram
-0x02383520 0x1C fn_02383520 src/02383520.c wram
-0x0238353C 0x5C fn_0238353C src/0238353C.c wram
-0x02383598 0x18 fn_02383598 src/02383598.c wram
-0x023835B0 0x84 fn_023835B0 src/023835B0.c wram
-0x02383634 0x24 fn_02383634 src/02383634.c wram
-0x02383658 0x88 fn_02383658 src/02383658.c wram
-0x023836E0 0x90 fn_023836E0 src/023836E0.c wram
-0x02383770 0xB8 fn_02383770 src/02383770.c wram
+0x02383410 0x10 fn_02383410 src/SND_channel.c wram tu=snd_channel
+0x02383420 0x18 fn_02383420 src/SND_channel.c wram tu=snd_channel
+0x02383438 0x18 fn_02383438 src/SND_channel.c wram tu=snd_channel
+0x02383450 0x6C fn_02383450 src/SND_channel.c wram tu=snd_channel
+0x023834BC 0x64 fn_023834BC src/SND_channel.c wram tu=snd_channel
+0x02383520 0x1C fn_02383520 src/SND_channel.c wram tu=snd_channel
+0x0238353C 0x5C fn_0238353C src/SND_channel.c wram tu=snd_channel
+0x02383598 0x18 fn_02383598 src/SND_channel.c wram tu=snd_channel
+0x023835B0 0x84 fn_023835B0 src/SND_channel.c wram tu=snd_channel
+0x02383634 0x24 fn_02383634 src/SND_channel.c wram tu=snd_channel
+0x02383658 0x88 fn_02383658 src/SND_channel.c wram tu=snd_channel
+0x023836E0 0x90 fn_023836E0 src/SND_channel.c wram tu=snd_channel
+0x02383770 0xB8 fn_02383770 src/SND_channel.c wram tu=snd_channel
 0x02383828 0x34 fn_02383828 src/02383828.c wram
 0x0238385C 0x6C fn_0238385C src/0238385C.c wram
 0x023838C8 0x78 fn_023838C8 src/023838C8.c wram
