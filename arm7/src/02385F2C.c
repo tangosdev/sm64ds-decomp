@@ -1,3 +1,10 @@
+/* NOTE: this function is genuine C in the reference sources (pret/HG, same
+ * Nitro SDK lineage). The asm here is scaffolding, not a claim about the
+ * original: retail keeps values in call-clobbered r2/r3 across a leaf call,
+ * which mwccarm 1.2/b56 (no IPA) never emits for HG-shaped source. Most
+ * likely the period-correct older-SDK source shape differs from HG, or the
+ * SDK objects were prebuilt with different flags. Unfinished decompilation.
+ */
 // NONMATCHING: closest C attempt, not a byte match (storage 0x02385F2C runtime 0x037FDDC4 NOT matched (AH14 C-only redo: 0/1).).
 // @ 0x02385F2C size 0x90 (runtime 0x037FDDC4, wram). Residue class: see the notes below.
 // Tried by AH14; not enrolled, so the build keeps the original bytes for this range.

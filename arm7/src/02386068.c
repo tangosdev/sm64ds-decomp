@@ -1,3 +1,10 @@
+/* NOTE: this function is genuine C in the reference sources (pret/HG, same
+ * Nitro SDK lineage). The asm here is scaffolding, not a claim about the
+ * original: retail keeps values in call-clobbered r2/r3 across a leaf call,
+ * which mwccarm 1.2/b56 (no IPA) never emits for HG-shaped source. Most
+ * likely the period-correct older-SDK source shape differs from HG, or the
+ * SDK objects were prebuilt with different flags. Unfinished decompilation.
+ */
 // NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
 // @ 0x02386068 size 0x98 (runtime 0x037FDF00, wram)
 // C tried by: AH16; asm taken from the AH16 branch.
