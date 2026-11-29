@@ -38423,19 +38423,19 @@
     },
     "ov071:0x0211f0b4": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f0b4Ev"
+      "name": "_ZN7daSpd_c15TryLeapAtPlayerEv"
     },
     "ov071:0x0211f148": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f148EP10dBgCh_Actr"
+      "name": "_ZN7daSpd_c21UpdateClsnStopAtLedgeEP10dBgCh_Actr"
     },
     "ov071:0x0211f29c": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f29cEv"
+      "name": "_ZN7daSpd_c17CheckInteractionsEv"
     },
     "ov071:0x0211f498": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f498Ev"
+      "name": "_ZN7daSpd_c13KillWithCoinsEv"
     },
     "ov071:0x0211f524": {
       "author": "tangosdev",
@@ -38443,27 +38443,27 @@
     },
     "ov071:0x0211f694": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f694Ev"
+      "name": "_ZN7daSpd_c19St_KnockedAway_MainEv"
     },
     "ov071:0x0211f6f8": {
       "author": "ruspecial",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f6f8Ev"
+      "name": "_ZN7daSpd_c19St_KnockedAway_InitEv"
     },
     "ov071:0x0211f7d4": {
       "author": "lunavyqo",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f7d4Ev"
+      "name": "_ZN7daSpd_c12St_Spit_MainEv"
     },
     "ov071:0x0211f8d0": {
       "author": "lunavyqo",
-      "name": "_ZN10Scuttlebug19func_ov071_0211f8d0Ev"
+      "name": "_ZN7daSpd_c12St_Spit_InitEv"
     },
     "ov071:0x0211fa54": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211fa54Ev"
+      "name": "_ZN7daSpd_c13St_Eaten_MainEv"
     },
     "ov071:0x0211fb0c": {
       "author": "tangosdev",
-      "name": "_ZN10Scuttlebug19func_ov071_0211fb0cEv"
+      "name": "_ZN7daSpd_c13St_Eaten_InitEv"
     },
     "ov071:0x0211fb24": {
       "author": "tangosdev",
