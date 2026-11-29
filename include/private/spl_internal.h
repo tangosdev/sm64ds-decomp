@@ -64,30 +64,41 @@ struct SPLTexture {
 };
 
 extern u32 gSPLRandomState;
-/* The color animation (func_0204d294's ColorRampInit; SPL's SPLColorAnim). */
-typedef struct ColorRampInit {
-    u16 startColor;           /* 0x0 */
-    u16 endColor;             /* 0x2 */
-    u8 pad[4];                /* 0x4 */
-    u16 randomStartColor : 1; /* 0x8 bit 0 */
-    u16 frest : 15;
-} ColorRampInit;
+/* The colour animation (pret's SPL name): a ramp from startColor through
+ * the definition's base colour to endColor, with its three lifetime stops.
+ * The emitter reads randomStartColor, SPLAnim_Color reads interpolate. */
+struct SPLColorAnim {
+    u16 startColor; /* 0x0 */
+    u16 endColor;   /* 0x2 */
+    u8 stop1;       /* 0x4 */
+    u8 stop2;       /* 0x5 */
+    u8 stop3;       /* 0x6 */
+    u8 pad7;        /* 0x7 */
+    union {
+        u16 all;
+        struct {
+            u16 randomStartColor : 1; /* the colour is picked once, not animated */
+            u16 loop : 1;
+            u16 interpolate : 1; /* lerp between the stops, else step */
+            u16 : 13;
+        };
+    } flags; /* 0x8 */
+};
 
-/* The texture animation (func_0204d150's TexAnimInit; SPL's SPLTexAnim). */
-typedef struct TexAnimInit {
-    u8 textures[8];        /* 0x0 */
-    u32 frameCount : 8;    /* 0x8 bits 0-7 */
-    u32 step : 8;          /* bits 8-15 */
-    u32 randomizeInit : 1; /* bit 16 */
-    u32 prest : 15;
-} TexAnimInit;
-
-/* The runtime texture animation record (SPL's SPLTexAnim), shared by the
- * emitter initialisation and the texture animation callback. */
-struct TexAnim {
+/* The texture animation (pret's SPL name): the frames, how many there are
+ * and how long each one shows. */
+struct SPLTexAnim {
     u8 textures[8]; /* 0x0 */
-    u8 frameCount;  /* 0x8 */
-    u8 step;        /* 0x9 */
+    union {
+        u32 all;
+        struct {
+            u32 frameCount : 8;
+            u32 step : 8;
+            u32 randomizeInit : 1; /* the texture is picked once, not animated */
+            u32 loop : 1;
+            u32 : 14;
+        };
+    } param; /* 0x8 */
 };
 
 extern VecFx16 sUpVector;
@@ -121,10 +132,10 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
 void SPLDraw_Polygon(ManagerView *mgr, ParticleElement *ptcl);
 void SPLDraw_Child_Polygon(ManagerView *mgr, ParticleElement *ptcl);
 void SPLUtil_SetTexture(struct SPLTexture *self);
-void SPLUtil_SetTexture_Stub(void *texture);
+void SPLUtil_SetTexture_Stub(struct SPLTexture *texture);
 void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3);
 void SPLEmitter_Update(void *manager, void *self);
-void SPLManager_DoDraw(char *self);
+void SPLManager_DoDraw(void *self);
 void SPLEmitter_Emit(void *self, void *list);
 
 #endif

@@ -33,25 +33,14 @@ void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     }
 }
 
-/* Three-stop RGB555 colour ramp entry (SPL's SPLColorAnim). */
-struct ColorRamp {
-    u16 startColor;
-    u16 endColor;
-    u8 stop1;
-    u8 stop2;
-    u8 stop3;
-    u8 pad7;
-    u16 flags;
-};
-
 /* The colour animation callback: the start colour, then a ramp to the
  * definition's base colour and on to the end colour, stepped or interpolated
- * by flags bit 2. The name is pret's SPL coinage, not a ROM or SDK symbol.
+ * by flags.interpolate. The name is pret's SPL coinage, not a ROM or SDK symbol.
  * age is the particle's animation time, 0..255 (SPLEmitter_Update passes its life
  * rate, or its loop time when the ramp loops). */
 void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     PtclData *header = data->data;
-    struct ColorRamp *ramp = data->colorAnim;
+    struct SPLColorAnim *ramp = data->colorAnim;
     u8 stop1 = ramp->stop1;
     u8 stop2 = ramp->stop2;
     u8 stop3 = ramp->stop3;
@@ -63,7 +52,6 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     if (age < stop2) {
         u16 hiColor = header->color;
         u16 loColor = ramp->startColor;
-        u16 flags = ramp->flags;
         int redHi = hiColor & 0x1f;
         int redLo = loColor & 0x1f;
         int greenHiRaw = hiColor >> 5;
@@ -74,7 +62,7 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
         int blueHi = blueHiRaw & 0x1f;
         int blueLoRaw = loColor >> 10;
         int blueLo = blueLoRaw & 0x1f;
-        int lerp = (((unsigned int)(flags << 29)) >> 31);
+        int lerp = ramp->flags.interpolate;
         int num = age - stop1;
         int denom = stop2 - stop1;
         if (lerp == 0)
@@ -97,7 +85,6 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     if (age < stop3) {
         u16 loColor = header->color;
         u16 hiColor = ramp->endColor;
-        u16 flags = ramp->flags;
         int redLo = loColor & 0x1f;
         int redHi = hiColor & 0x1f;
         int greenLoRaw = loColor >> 5;
@@ -108,7 +95,7 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
         int blueLo = blueLoRaw & 0x1f;
         int blueHiRaw = hiColor >> 10;
         int blueHi = blueHiRaw & 0x1f;
-        int lerp = (((unsigned int)(flags << 29)) >> 31);
+        int lerp = ramp->flags.interpolate;
         int num = age - stop2;
         int denom = stop3 - stop2;
         if (lerp == 0)
@@ -191,10 +178,10 @@ void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
 /* The texture animation callback: picks the frame whose span holds
  * lifeRate. The name is pret's SPL coinage, not a ROM or SDK symbol. */
 void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
-    struct TexAnim *anim = def->texAnim;
+    struct SPLTexAnim *anim = def->texAnim;
     int i;
-    for (i = 0; i < anim->frameCount; i++) {
-        if (lifeRate < anim->step * (i + 1)) {
+    for (i = 0; i < anim->param.frameCount; i++) {
+        if (lifeRate < anim->param.step * (i + 1)) {
             ptcl->texture = anim->textures[i];
             return;
         }
