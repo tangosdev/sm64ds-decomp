@@ -549,7 +549,7 @@ int daPopoi_c::UpdateGrabState() {
                             if (!IsNoControl(a)) {
                                 if (a->GetHurtState() < 0) {
                                     if ((a)->KnockBack(0x28000, 0x70000,
-                                                                 (short)(mAngle.y + 0x8000)) != 0) {
+                                                       (short)(mAngle.y + 0x8000)) != 0) {
                                         mCaughtPlayer = 0;
                                         func_02012694(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
                                     }
