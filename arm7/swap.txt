@@ -572,8 +572,8 @@
 0x0239430C 0xB8 fn_0239430C src/0239430C.c main
 0x023943C4 0x68 fn_023943C4 src/023943C4.c main
 0x0239442C 0x10 fn_0239442C src/0239442C.c main
-0x0239443C 0x1F0 WL_InitDriver src/wl_start.c main tu=wl_sys
-0x0239462C 0x54 WlessLibReboot src/wl_start.c main tu=wl_sys
+0x0239443C 0x1F0 WL_InitDriver src/wl_sys.c main tu=wl_sys
+0x0239462C 0x54 WlessLibReboot src/wl_sys.c main tu=wl_sys
 0x02394680 0x40 fn_02394680 src/02394680.c main
 0x023946C0 0x44 fn_023946C0 src/023946C0.c main
 0x02394704 0x78 fn_02394704 src/02394704.c main
@@ -613,8 +613,8 @@
 0x0239554C 0x58 fn_0239554C src/wl_timeout.c main tu=wl_timeout
 0x023955A4 0x9C fn_023955A4 src/wl_timer.c main tu=wl_timer
 0x02395640 0x1C fn_02395640 src/wl_timer.c main tu=wl_timer
-0x0239565C 0x74 fn_0239565C src/0239565C.c main
-0x023956D0 0x74 fn_023956D0 src/023956D0.c main
+0x0239565C 0x74 fn_0239565C src/wl_timeout_periodic.c main
+0x023956D0 0x74 fn_023956D0 src/wl_wait_loop_waitus.c main
 0x02395744 0x74 fn_02395744 src/wl_device.c main tu=wl_device
 0x023957B8 0xC fn_023957B8 src/wl_device.c main tu=wl_device
 0x023957C4 0x6C fn_023957C4 src/wl_device.c main tu=wl_device
@@ -627,7 +627,7 @@
 0x02395BE0 0x94 fn_02395BE0 src/wl_device.c main tu=wl_device
 0x02395C74 0x44 fn_02395C74 src/wl_device.c main tu=wl_device
 0x02395CB8 0xF0 fn_02395CB8 src/wl_device.c main tu=wl_device
-0x02395DA8 0x648 fn_02395DA8 src/02395DA8.c main
+0x02395DA8 0x648 fn_02395DA8 src/wl_start.c main
 0x023963F0 0x50 fn_023963F0 src/wl_util.c main tu=wl_util
 0x02396440 0xBC fn_02396440 src/wl_util.c main tu=wl_util
 0x023964FC 0xAC fn_023964FC src/wl_util.c main tu=wl_util
@@ -651,7 +651,7 @@
 0x02396F44 0xA4 fn_02396F44 src/wl_state.c main tu=wl_state
 0x02396FE8 0x94 fn_02396FE8 src/wl_state.c main tu=wl_state
 0x0239707C 0x4C fn_0239707C src/wl_state.c main tu=wl_state
-0x023970C8 0x244 fn_023970C8 src/023970C8.c main
+0x023970C8 0x244 fn_023970C8 src/wl_set_channel.c main
 0x0239730C 0x15C WSetDefaultParameters src/wl_param.c main tu=wl_param
 0x02397468 0x40 WSetDTIMPeriod src/wl_param.c main tu=wl_param
 0x023974A8 0x60 WSetBeaconPeriod src/wl_param.c main tu=wl_param
