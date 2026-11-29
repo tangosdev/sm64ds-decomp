@@ -17791,7 +17791,7 @@
     },
     "ov002:0x020f26e0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f26e0Ev"
+      "name": "_ZN8daDemo_c9StaffRoll12DrawSparklesEv"
     },
     "ov002:0x020f2790": {
       "author": "tangosdev",
@@ -17815,7 +17815,7 @@
     },
     "ov002:0x020f2a48": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2a48Ev"
+      "name": "_ZN8daDemo_c9StaffRoll10ShowTheEndEv"
     },
     "ov002:0x020f2a68": {
       "author": "tangosdev",
@@ -17823,7 +17823,7 @@
     },
     "ov002:0x020f2a78": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2a78Ei"
+      "name": "_ZN8daDemo_c9StaffRoll12FinishCreditEi"
     },
     "ov002:0x020f2a88": {
       "author": "tangosdev",
@@ -17831,11 +17831,11 @@
     },
     "ov002:0x020f2aec": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2aecEi"
+      "name": "_ZN8daDemo_c9StaffRoll12FadeInCreditEi"
     },
     "ov002:0x020f2bf4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2bf4Ei"
+      "name": "_ZN8daDemo_c9StaffRoll13FadeOutCreditEi"
     },
     "ov002:0x020f2d0c": {
       "author": "tangosdev",
@@ -17847,7 +17847,7 @@
     },
     "ov002:0x020f2dd4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2dd4Ev"
+      "name": "_ZN8daDemo_c9StaffRoll12UpdateCreditEv"
     },
     "ov002:0x020f2e30": {
       "author": "tangosdev",
@@ -17867,7 +17867,7 @@
     },
     "ov002:0x020f2f64": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2f64Ev"
+      "name": "_ZN8daDemo_c9StaffRoll17AdvanceDollFramesEv"
     },
     "ov002:0x020f2f9c": {
       "author": "tangosdev",
@@ -17879,15 +17879,15 @@
     },
     "ov002:0x020f30f8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f30f8Ei"
+      "name": "_ZN8daDemo_c9StaffRoll11WidenWindowEi"
     },
     "ov002:0x020f32e4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f32e4Ei"
+      "name": "_ZN8daDemo_c9StaffRoll16SetupWidenWindowEi"
     },
     "ov002:0x020f3310": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f3310Ei"
+      "name": "_ZN8daDemo_c9StaffRoll17UpdateWidenWindowEi"
     },
     "ov002:0x020f335c": {
       "author": "tangosdev",
@@ -17895,27 +17895,27 @@
     },
     "ov002:0x020f340c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f340cEi"
+      "name": "_ZN8daDemo_c9StaffRoll15ShrinkWindowTopEi"
     },
     "ov002:0x020f34bc": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f34bcEi"
+      "name": "_ZN8daDemo_c9StaffRoll10GrowWindowEi"
     },
     "ov002:0x020f35e4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f35e4Ei"
+      "name": "_ZN8daDemo_c9StaffRoll15BeginOpenWindowEi"
     },
     "ov002:0x020f3740": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f3740Ei"
+      "name": "_ZN8daDemo_c9StaffRoll16UpdateOpenWindowEi"
     },
     "ov002:0x020f378c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f378cEi"
+      "name": "_ZN8daDemo_c9StaffRoll15ResetWindowStepEi"
     },
     "ov002:0x020f37a0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f37a0Ev"
+      "name": "_ZN8daDemo_c9StaffRoll12UpdateWindowEv"
     },
     "ov002:0x020f37fc": {
       "author": "tangosdev",
@@ -18019,7 +18019,7 @@
     },
     "ov002:0x020f5990": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5990Ev"
+      "name": "_ZN8daDemo_c9StaffRoll11UpdateStarsEv"
     },
     "ov002:0x020f5a6c": {
       "author": "tangosdev",
@@ -18031,11 +18031,11 @@
     },
     "ov002:0x020f5ad4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5ad4Ev"
+      "name": "_ZN8daDemo_c9StaffRoll5ResetEv"
     },
     "ov002:0x020f5b24": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5b24Ev"
+      "name": "_ZN8daDemo_c9StaffRoll12EndStaffRollEv"
     },
     "ov002:0x020f5b7c": {
       "author": "tangosdev",
@@ -18055,7 +18055,7 @@
     },
     "ov002:0x020f5b8c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5b8cEv"
+      "name": "_ZN8daDemo_c9StaffRoll12SetHoldOrbitEv"
     },
     "ov002:0x020f5b98": {
       "author": "tangosdev",
@@ -18063,7 +18063,7 @@
     },
     "ov002:0x020f5bcc": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5bccEv"
+      "name": "_ZN8daDemo_c9StaffRoll14HoldStarFramesEv"
     },
     "ov002:0x020f5bf4": {
       "author": "tangosdev",
@@ -18083,11 +18083,11 @@
     },
     "ov002:0x020f5d34": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5d34Ev"
+      "name": "_ZN8daDemo_c9StaffRoll13ActivateStarsEv"
     },
     "ov002:0x020f5dd8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5dd8Ei"
+      "name": "_ZN8daDemo_c9StaffRoll6SetCueEi"
     },
     "ov002:0x020f5e18": {
       "author": "tangosdev",
@@ -18131,7 +18131,7 @@
     },
     "ov002:0x020f5f0c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5f0cEi"
+      "name": "_ZN8daDemo_c9StaffRoll8ApplyCueEi"
     },
     "ov002:0x020f5f60": {
       "author": "tangosdev",
@@ -18171,23 +18171,23 @@
     },
     "ov002:0x020f64ac": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c10anmModel_c19func_ov002_020f64acEPKNS0_9AnimEntryE"
+      "name": "_ZN8daDemo_c10anmModel_c10UpdateAnimEPKNS0_9AnimEntryE"
     },
     "ov002:0x020f6514": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c10anmModel_c19func_ov002_020f6514EPKNS0_9AnimEntryEh"
+      "name": "_ZN8daDemo_c10anmModel_c12SetAnimEntryEPKNS0_9AnimEntryEh"
     },
     "ov002:0x020f65b8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c10anmModel_c19func_ov002_020f65b8Ev"
+      "name": "_ZN8daDemo_c10anmModel_c12UpdateTexSeqEv"
     },
     "ov002:0x020f65ec": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c10anmModel_c19func_ov002_020f65ecEv"
+      "name": "_ZN8daDemo_c10anmModel_c13AdvanceTexSeqEv"
     },
     "ov002:0x020f6618": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c10anmModel_c19func_ov002_020f6618EP13SharedFilePtriPS2_ihS3_i"
+      "name": "_ZN8daDemo_c10anmModel_c9LoadFilesEP13SharedFilePtriPS2_ihS3_i"
     },
     "ov002:0x020f6778": {
       "author": "tangosdev",
@@ -18199,7 +18199,7 @@
     },
     "ov002:0x020f6960": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c13simpleModel_c19func_ov002_020f6960EP13SharedFilePtri"
+      "name": "_ZN8daDemo_c13simpleModel_c9LoadModelEP13SharedFilePtri"
     },
     "ov002:0x020f69a8": {
       "author": "tangosdev",
@@ -18295,7 +18295,7 @@
     },
     "ov002:0x020f7bb8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c19func_ov002_020f7bb8EPht"
+      "name": "_ZN8daDemo_c16MoveAlongSplinesEPht"
     },
     "ov002:0x020f7d74": {
       "author": "tangosdev",
