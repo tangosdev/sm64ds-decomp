@@ -1,19 +1,29 @@
-/* storage 0x0238B644 runtime 0x038034DC size 0x27C (listed 0x274 + pool) wram ARM.
- * Command dispatch on the high byte of base[0] (v5 = ((v4 & 0xFF00) << 8) >> 16,
- * unsigned shifts: AND/LSL#8/LSR#16). Cases 64/65/66 set up fn_023882B0 /
- * fn_023883FC calls; case 65 validates a (base,len) window and derives tier
- * fields [27] = 0..3, [26] = 0x10000 - (v9 >> shift). The state base stays a
- * global (one hoisted R1 for the call-free first region; per-statement
- * reloads after calls, including the predicated LDRNE/STRNE pair).
- * Halfwords are unsigned (LDRH, never LDRSH). v1 doubles as the zero-loop
- * counter and later v5 (one var, R4); z is copy-initialized from v1, which
- * is what pins MOV R3,R4 ahead of the pool load. Two pools (0x0380986C
- * data, 0x400010E numeric), BLs only to 0x03800148/0x03800294. IDA audit
- * confirms every BL target and pool word. */
+/* ARM7 microphone PXI command handling.
+ * Grouped prototype: MIC_Init followed by MIC_AnalyzeCommand in source order;
+ * mwcc emits the C sections in reverse source order. */
 
 extern int fn_023882B0(int a1, int a2, int a3, ...);
 extern int fn_023883FC(int a1, int a2);
 extern unsigned short word_380986C[];
+
+int fn_0238B8C0(void) {
+    int i;
+    int zero;
+    volatile unsigned short *reg;
+    int result;
+
+    i = 0;
+    ((int *)word_380986C)[8] = i;
+    zero = i;
+    do {
+        word_380986C[i] = (short)zero;
+        i = i + 1;
+    } while (i < 16);
+    reg = (volatile unsigned short *)0x400010E;
+    result = *reg & ~0x80;
+    *reg = (unsigned short)result;
+    return result;
+}
 
 void fn_0238B644(unsigned a1) {
     int v1;
