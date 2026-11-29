@@ -82,12 +82,12 @@ struct daSpd_c : dActor_c {
     int St_Recoil_Main();
     int St_Return_Init();
     int St_Return_Main();
-    int  St_Eaten_Init();
-    int  St_Eaten_Main();
-    int  St_Spit_Init();
-    int  St_Spit_Main();
-    int  St_KnockedAway_Init();
-    int  St_KnockedAway_Main();
+    int St_Eaten_Init();
+    int St_Eaten_Main();
+    int St_Spit_Init();
+    int St_Spit_Main();
+    int St_KnockedAway_Init();
+    int St_KnockedAway_Main();
     void UpdateModelAndShadow();
     void KillWithCoins();
     void CheckInteractions();
