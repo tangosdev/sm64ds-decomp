@@ -1,15 +1,18 @@
-/* storage 0x02389D84 runtime 0x03801C1C linked 0x128 wram ARM.
- * The <4 and tail calls pass v0 / res as the 4th arg. That value already
- * lives in r3, so b56 emits no mov and the call is the ROM's 3-register
- * setup. Dropping the arg parks the entry load in r1. */
+/* ARM7 SPI power-management LED-pattern tail. Split from SPI_pm.c because the
+ * intervening fn_02389D40 veneer is a separate asm-primitive row. Definitions are
+ * in reverse storage order, matching mwccarm's .text emission. */
+
+extern int fn_023882B0(int a1, int a2, int a3, int a4, ...);
+extern int fn_0238D7A0(unsigned int a1, int a2);
 
 extern unsigned int unk_3809518;
+extern unsigned int unk_3809514;
 extern int dword_3805E84;
 extern int unk_3805E88[];
-extern unsigned int unk_3809514;
-extern int fn_023882B0(int a1, ...);
-extern void fn_02389D60(int a1);
-extern int fn_0238D7A0(unsigned int a1, int a2);
+
+void fn_02389D84(void);
+int fn_02389D60(int a1);
+int fn_02389D50(void);
 
 void fn_02389D84(void) {
     int v0;
@@ -44,3 +47,17 @@ void fn_02389D84(void) {
     if (res != dword_3805E84)
         fn_023882B0(3, 0x66, 1, res);
 }
+
+int fn_02389D60(int a1) {
+    if (a1 <= 15) {
+        unk_3809518 = a1;
+        unk_3809514 = 0;
+        a1 = (int)&unk_3809514;
+    }
+    return a1;
+}
+
+int fn_02389D50(void) {
+    return unk_3809518;
+}
+

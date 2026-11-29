@@ -306,23 +306,23 @@
 0x02388CE8 0x25C fn_02388CE8 src/02388CE8.c wram
 0x02388F44 0x344 fn_02388F44 src/02388F44.c wram
 0x02389288 0x1CC fn_02389288 src/02389288.c wram
-0x02389454 0x188 fn_02389454 src/02389454.c wram
-0x023895DC 0x1D4 fn_023895DC src/023895DC.c wram
-0x023897B0 0x3C fn_023897B0 src/023897B0.c wram
-0x023897EC 0x2C fn_023897EC src/023897EC.c wram
-0x02389818 0x30 fn_02389818 src/02389818.c wram
-0x02389848 0x2C fn_02389848 src/02389848.c wram
-0x02389874 0x24 fn_02389874 src/02389874.c wram
-0x02389898 0xC0 fn_02389898 src/02389898.c wram
-0x02389958 0x90 fn_02389958 src/02389958.c wram
-0x023899E8 0x1C fn_023899E8 src/023899E8.c wram
-0x02389A04 0x68 fn_02389A04 src/02389A04.c wram
-0x02389A6C 0x134 fn_02389A6C src/02389A6C.c wram
-0x02389BA0 0x1A0 fn_02389BA0 src/02389BA0.c wram
+0x02389454 0x188 fn_02389454 src/SPI_pm.c wram tu=spi_pm
+0x023895DC 0x1D4 fn_023895DC src/SPI_pm.c wram tu=spi_pm
+0x023897B0 0x3C fn_023897B0 src/SPI_pm.c wram tu=spi_pm
+0x023897EC 0x2C fn_023897EC src/SPI_pm.c wram tu=spi_pm
+0x02389818 0x30 fn_02389818 src/SPI_pm.c wram tu=spi_pm
+0x02389848 0x2C fn_02389848 src/SPI_pm.c wram tu=spi_pm
+0x02389874 0x24 fn_02389874 src/SPI_pm.c wram tu=spi_pm
+0x02389898 0xC0 fn_02389898 src/SPI_pm.c wram tu=spi_pm
+0x02389958 0x90 fn_02389958 src/SPI_pm.c wram tu=spi_pm
+0x023899E8 0x1C fn_023899E8 src/SPI_pm.c wram tu=spi_pm
+0x02389A04 0x68 fn_02389A04 src/SPI_pm.c wram tu=spi_pm
+0x02389A6C 0x134 fn_02389A6C src/SPI_pm.c wram tu=spi_pm
+0x02389BA0 0x1A0 fn_02389BA0 src/SPI_pm.c wram tu=spi_pm
 0x02389D40 0x10 fn_02389D40 src/02389D40.c wram
-0x02389D50 0x10 fn_02389D50 src/02389D50.c wram
-0x02389D60 0x24 fn_02389D60 src/02389D60.c wram
-0x02389D84 0x128 fn_02389D84 src/02389D84.c wram
+0x02389D50 0x10 fn_02389D50 src/SPI_pm_util.c wram tu=spi_pm_util
+0x02389D60 0x24 fn_02389D60 src/SPI_pm_util.c wram tu=spi_pm_util
+0x02389D84 0x128 fn_02389D84 src/SPI_pm_util.c wram tu=spi_pm_util
 0x02389EAC 0x70 fn_02389EAC src/RTC_external.c wram tu=rtc_external
 0x02389F1C 0x14 fn_02389F1C src/RTC_external.c wram tu=rtc_external
 0x02389F30 0xFC fn_02389F30 src/RTC_external.c wram tu=rtc_external
