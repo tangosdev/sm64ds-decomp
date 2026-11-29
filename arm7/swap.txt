@@ -61,13 +61,13 @@
 0x023817E0 0x94 fn_023817E0 src/OS_mutex.c wram tu=os_mutex
 0x02381874 0x14 fn_02381874 src/OS_mutex.c wram tu=os_mutex
 0x02381888 0x38 fn_02381888 src/02381888.c wram
-0x023818C0 0x14 fn_023818C0 src/023818C0.c wram
-0x023818D4 0x14 fn_023818D4 src/023818D4.c wram
-0x023818E8 0x58 fn_023818E8 src/023818E8.c wram
-0x02381940 0x70 fn_02381940 src/02381940.c wram
-0x023819B0 0x14 fn_023819B0 src/023819B0.c wram
-0x023819C4 0x14 fn_023819C4 src/023819C4.c wram
-0x023819D8 0xA4 fn_023819D8 src/023819D8.c wram
+0x023818C0 0x14 fn_023818C0 src/OS_arena.c wram tu=os_arena
+0x023818D4 0x14 fn_023818D4 src/OS_arena.c wram tu=os_arena
+0x023818E8 0x58 fn_023818E8 src/OS_arena.c wram tu=os_arena
+0x02381940 0x70 fn_02381940 src/OS_arena.c wram tu=os_arena
+0x023819B0 0x14 fn_023819B0 src/OS_arena.c wram tu=os_arena
+0x023819C4 0x14 fn_023819C4 src/OS_arena.c wram tu=os_arena
+0x023819D8 0xA4 fn_023819D8 src/OS_arena.c wram tu=os_arena
 0x02381A7C 0xA8 fn_02381A7C src/02381A7C.c wram
 0x02381B24 0xA8 fn_02381B24 src/02381B24.c wram
 0x02381BCC 0x3C fn_02381BCC src/02381BCC.c wram
