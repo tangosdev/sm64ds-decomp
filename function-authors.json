@@ -635,11 +635,11 @@
     },
     "arm9:0x0200d064": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d064Eh"
+      "name": "_ZN9dCamera_c6ZoomInEh"
     },
     "arm9:0x0200d0ac": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d0acEj"
+      "name": "_ZN9dCamera_c7ZoomOutEj"
     },
     "arm9:0x0200d10c": {
       "author": "tangosdev",
@@ -667,11 +667,11 @@
     },
     "arm9:0x0200d438": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d438Eh"
+      "name": "_ZN9dCamera_c20SetInsideCannonStateEh"
     },
     "arm9:0x0200d474": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d474Eh"
+      "name": "_ZN9dCamera_c19SetEnterCannonStateEh"
     },
     "arm9:0x0200d4b0": {
       "author": "tangosdev",
@@ -683,7 +683,7 @@
     },
     "arm9:0x0200d544": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d544Eh"
+      "name": "_ZN9dCamera_c13SetSlideStateEh"
     },
     "arm9:0x0200d580": {
       "author": "tangosdev",
@@ -711,15 +711,15 @@
     },
     "arm9:0x0200d6f0": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d6f0Eh"
+      "name": "_ZN9dCamera_c11SetFlyStateEh"
     },
     "arm9:0x0200d72c": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d72cEh"
+      "name": "_ZN9dCamera_c18SetUnderwaterStateEh"
     },
     "arm9:0x0200d768": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d768Eh"
+      "name": "_ZN9dCamera_c20SetWaterSurfaceStateEh"
     },
     "arm9:0x0200d7a4": {
       "author": "tangosdev",
@@ -731,11 +731,11 @@
     },
     "arm9:0x0200d81c": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d81cEi"
+      "name": "_ZN9dCamera_c15SetDefaultStateEi"
     },
     "arm9:0x0200d858": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d858EPK7Vector3"
+      "name": "_ZN9dCamera_c4WarpEPK7Vector3"
     },
     "arm9:0x0200d890": {
       "author": "tangosdev",
@@ -743,7 +743,7 @@
     },
     "arm9:0x0200d89c": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d89cEv"
+      "name": "_ZN9dCamera_c14StartRollShakeEv"
     },
     "arm9:0x0200d8ac": {
       "author": "tangosdev",
@@ -751,7 +751,7 @@
     },
     "arm9:0x0200d8c8": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d8c8EPK7Vector3i"
+      "name": "_ZN9dCamera_c14ShakeFromPointEPK7Vector3i"
     },
     "arm9:0x0200d954": {
       "author": "tangosdev",

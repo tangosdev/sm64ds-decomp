@@ -2515,7 +2515,7 @@ int daPly_c::func_ov002_020bf40c() {
         off.x = data_ov002_0210a590.x;
         off.y = data_ov002_0210a590.y;
         off.z = data_ov002_0210a590.z;
-        gCamera->func_0200d858(&off);
+        gCamera->Warp(&off);
         dBgCh_Gnd rg;
         {
             int py = this->mPos.y;
@@ -4609,7 +4609,7 @@ int daPly_c::func_ov002_020c4188() {
         if (mEventId >= 7) {
             p->mFlags &= ~8;
         }
-        p->func_0200d81c(mPlayerNo);
+        p->SetDefaultState(mPlayerNo);
         if (mEventId == 6) {
             daSoundObj_c *obj = (daSoundObj_c *)mAttachedActor;
             if (obj->mSoundID == 0x2a) {
@@ -4866,7 +4866,7 @@ int daPly_c::St_Talk_Main() {
             mStateWork = 0;
             mPrevAngle.y = mAngle.y;
             dCamera_c *cam = gCamera;
-            cam->func_0200d81c(mPlayerNo);
+            cam->SetDefaultState(mPlayerNo);
             cam->mFlags &= ~8;
             mHeadRotMode = 4;
         }
@@ -5538,7 +5538,7 @@ int daPly_c::St_DeadHit_Init() {
     this->SetAnim(data_ov002_0210a424[idx], 0x40000000, 0x1000, 0);
     mStateArg = 0;
     mStateWork = 0;
-    gCamera->func_0200d89c();
+    gCamera->StartRollShake();
     return 1;
 }
 
@@ -7736,7 +7736,7 @@ void daPly_c::func_ov002_020ca940() {
 
         switch (mUseFarCamera) {
         case 1:
-            if (h->func_0200d0ac(mPlayerNo) != 0)
+            if (h->ZoomOut(mPlayerNo) != 0)
                 break;
             mUseFarCamera = 2;
         case 2:
@@ -7756,14 +7756,14 @@ void daPly_c::func_ov002_020ca940() {
             }
             mUseFarCamera = 0;
         case 0:
-            h->func_0200d064(mPlayerNo);
+            h->ZoomIn(mPlayerNo);
             if ((u16)(mStateFlags & 4) || IsState(data_ov002_0211064c)) {
                 mUseFarCamera = 2;
             }
             break;
         default:
             mUseFarCamera = 0;
-            h->func_0200d064(mPlayerNo);
+            h->ZoomIn(mPlayerNo);
             break;
         }
     }
@@ -7901,7 +7901,7 @@ int daPly_c::St_CameraZoom_Init() {
     mSpeed.y = 0;
     dCamera_c *cam = gCamera;
     int pid = mPlayerNo;
-    cam->func_0200d064(pid);
+    cam->ZoomIn(pid);
     cam->SetCameraZoomState(mPlayerNo);
     this->SetAnim(0x47, 0, 0x1000, 0);
     data_0209f28c = 0;
@@ -8650,7 +8650,7 @@ int daPly_c::St_HurtWater_Init() {
             func_ov002_020d94cc();
         }
     }
-    gCamera->func_0200d89c();
+    gCamera->StartRollShake();
     return 1;
 }
 
@@ -9356,7 +9356,7 @@ int daPly_c::St_Swim_Init() {
     mVertAccel = 0;
     mTerminalVelocity = -0xc000;
     mIsUnderwater = 1;
-    gCamera->func_0200d768(mPlayerNo);
+    gCamera->SetWaterSurfaceState(mPlayerNo);
     mPrevVertSpeed = mSpeed.y;
     mHorzSpeed = 0;
     mSpeed.y = 0;
@@ -9531,12 +9531,12 @@ void daPly_c::func_ov002_020ceb7c() {
     if (mStateWork & 2) {
         if (gWaterHeight - 0x50000 - mPos.y >= 0x64000)
             return;
-        g->func_0200d768(mPlayerNo);
+        g->SetWaterSurfaceState(mPlayerNo);
         mStateWork ^= 2;
     } else {
         if (gWaterHeight - 0x50000 - mPos.y <= 0x12c000)
             return;
-        g->func_0200d72c(mPlayerNo);
+        g->SetUnderwaterState(mPlayerNo);
         mStateWork |= 2;
     }
 }
@@ -12233,7 +12233,7 @@ int daPly_c::St_Bonk_Main() {
             }
 
             if (mPeakY - mPos.y > 0xbb8000) {
-                gCamera->func_0200d8c8(&mPos, 0x7d0000);
+                gCamera->ShakeFromPoint(&mPos, 0x7d0000);
             }
 
             rate = 0x1800;
@@ -14587,7 +14587,7 @@ int daPly_c::St_Hurt_Init() {
     }
     mIsTakingDamage = 1;
     mPrevVertSpeed = mSpeed.y;
-    gCamera->func_0200d89c();
+    gCamera->StartRollShake();
     mJumpComboTimer = 5;
     return 1;
 }
@@ -16003,7 +16003,7 @@ int daPly_c::St_ButtSlide_Init() {
     this->SetAnim(0x41, 0x40000000, 0x1000, 0);
     mStateStep = 0;
     if (mSlideType) {
-        gCamera->func_0200d544(mPlayerNo);
+        gCamera->SetSlideState(mPlayerNo);
     }
     mStatePhase = 0;
     mStateArg = mSlideType;
@@ -16191,7 +16191,7 @@ int daPly_c::St_StomachSlide_Init() {
     this->SetAnim(0x40, 0x40000000, 0x1000, 0);
     mStateStep = 0;
     if (mSlideType) {
-        gCamera->func_0200d544(mPlayerNo);
+        gCamera->SetSlideState(mPlayerNo);
     }
     mStateWork = 0;
     mStatePhase = 0;
@@ -16552,7 +16552,7 @@ int daPly_c::St_GroundPound_Main() {
                         }
                     }
                 }
-                gCamera->func_0200d8c8(&mPos, 0x578000);
+                gCamera->ShakeFromPoint(&mPos, 0x578000);
                 mStateTimer = 6;
             } else {
                 func_ov002_020dbc94();
@@ -17029,7 +17029,7 @@ int daPly_c::St_Cannon_Main() {
         mOpacity = 0x1f;
         mIsBodyClsnEnabled = 1;
         mdCcAcPos_c.flags |= 0x20;
-        p->func_0200d6f0(mPlayerNo);
+        p->SetFlyState(mPlayerNo);
         func_02012694(0x14f, &mCamSpacePos);
         Sound::PlayBank0(0xb9, mCamSpacePos);
         Sound::PlayCharVoice(mCharacter, 0xc, mCamSpacePos);
@@ -17128,7 +17128,7 @@ int func_ov002_020df300(daPly_c *player) {
     if (player->mStateStep)
         return 0;
     player->mStateStep = 1;
-    gCamera->func_0200d438(player->mPlayerNo);
+    gCamera->SetInsideCannonState(player->mPlayerNo);
     return 1;
 }
 }
@@ -17141,7 +17141,7 @@ int daPly_c::TryEnterCannonState() {
     }
     mStateStep = 0;
     ChangeState(data_ov002_021102d4);
-    gCamera->func_0200d474(mPlayerNo);
+    gCamera->SetEnterCannonState(mPlayerNo);
     return 1;
 }
 
@@ -17546,7 +17546,7 @@ int daPly_c::St_Fly_Init() {
         mVertAccel = 0;
         this->SetAnim(0x49, 0, 0x1000, 0);
     }
-    gCamera->func_0200d6f0(mPlayerNo);
+    gCamera->SetFlyState(mPlayerNo);
     return 1;
 }
 
@@ -18722,7 +18722,7 @@ int daPly_c::CheckFallDamage() {
             return 1;
         }
 
-        gCamera->func_0200d8c8(&mPos, 0x7d0000);
+        gCamera->ShakeFromPoint(&mPos, 0x7d0000);
         mIsFallScreaming = 0;
         Sound::PlayCharVoice(mCharacter, 7, mCamSpacePos);
     } else if (fallHeight > 0x47e000) {
@@ -18742,7 +18742,7 @@ int daPly_c::CheckFallDamage() {
 
             func_ov002_020db8bc(1);
             mSpeed.y = 0;
-            gCamera->func_0200d8c8(&mPos, 0x7d0000);
+            gCamera->ShakeFromPoint(&mPos, 0x7d0000);
             mIsFallScreaming = 0;
             Sound::PlayCharVoice(mCharacter, 7, mCamSpacePos);
         }
@@ -18805,7 +18805,7 @@ void daPly_c::ShakeCameraOnWarioLanding() {
         return;
     if (mPeakY - mPos.y < 0x190000)
         return;
-    gCamera->func_0200d8c8(&mPos, 0x320000);
+    gCamera->ShakeFromPoint(&mPos, 0x320000);
 }
 
 struct Player3078 { char p[0x400]; };
@@ -18919,7 +18919,7 @@ int daPly_c::ChangeState(daPly_c::State &state) {
     func_ov002_020e6780();
 
     if (gCamera != 0) {
-        gCamera->func_0200d81c(mPlayerNo);
+        gCamera->SetDefaultState(mPlayerNo);
     }
 
     {

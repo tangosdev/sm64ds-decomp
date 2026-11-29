@@ -557,7 +557,7 @@ int daHolhei_c::St_Thrown_Main() {
         TriplePoofDust();
         KillAndTrackInDeathTable();
         func_02012694(0x125, &mCamSpacePos);
-        gCamera->func_0200d8c8(&mPos, 0x7d0000);
+        gCamera->ShakeFromPoint(&mPos, 0x7d0000);
         v[0].x = mPos.x;
         v[0].y = mPos.y;
         v[0].z = mPos.z;
