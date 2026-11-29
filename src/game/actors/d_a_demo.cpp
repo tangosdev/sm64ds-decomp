@@ -2038,7 +2038,7 @@ void StaffRoll::UpdateStars() {
         if (i != this->kiraStar)
             continue;
         this->SpawnSparkle((s16)(this->stars[i].x >> 12), (s16)(this->stars[i].y >> 12),
-                                  this->stars[i].kiraDefParam, this->stars[i].kiraSysParam);
+                           this->stars[i].kiraDefParam, this->stars[i].kiraSysParam);
     }
 }
 
@@ -2443,13 +2443,11 @@ void daDemo_c::anmModel_c::SetAnimEntry(const AnimEntry *table, unsigned char en
     }
 }
 
-void daDemo_c::anmModel_c::UpdateTexSeq()
-{
+void daDemo_c::anmModel_c::UpdateTexSeq() {
     if (mTexSeq == 0)
         return;
     mTexSeq->Update(data);
 }
-
 
 void daDemo_c::anmModel_c::AdvanceTexSeq() {
     if (mTexSeq != 0)
@@ -2457,8 +2455,8 @@ void daDemo_c::anmModel_c::AdvanceTexSeq() {
 }
 
 int daDemo_c::anmModel_c::LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePtr **anims,
-                                              int snapToFloor, unsigned char texByte,
-                                              SharedFilePtr **texs, int tsData) {
+                                    int snapToFloor, unsigned char texByte, SharedFilePtr **texs,
+                                    int tsData) {
     int i;
     mModelFile = mdl;
     if (SetFile(dExtSimpleModel_c::LoadFile(*mModelFile), 1, tsData) == 0)
@@ -2528,9 +2526,7 @@ daDemo_c::anmModel_c::~anmModel_c()
     }
 }
 
-
-int daDemo_c::simpleModel_c::LoadModel(SharedFilePtr *fp, int n)
-{
+int daDemo_c::simpleModel_c::LoadModel(SharedFilePtr *fp, int n) {
     mFile = fp;
     BMD_File *f = dExtSimpleModel_c::LoadFile(*mFile);
     return ((dExtModel_c *)this)->SetFile(f, 1, n) != 0;
@@ -3066,9 +3062,7 @@ int daDemo_c::func_ov002_020f79c0(void *unused, int mode)
     return 1;
 }
 
-
-int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id)
-{
+int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id) {
     Vector3 v0, v1;
     Vector3 src;
     fx32 dist;
@@ -3126,7 +3120,7 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
     /* Indexed by the command byte command[6]. The handlers take what they read
        from the command, so each is cast to the table's signature. */
     static PMF3 sCommandTable[24] = {
-        (PMF3)&daDemo_c::MoveAlongSplines, /* 0 */
+        (PMF3)&daDemo_c::MoveAlongSplines,    /* 0 */
         (PMF3)&daDemo_c::func_ov002_020f79c0, /* 1 */
         (PMF3)&daDemo_c::func_ov002_020f7780, /* 2 */
         (PMF3)&daDemo_c::func_ov002_020f7538, /* 3 */
@@ -3292,8 +3286,8 @@ int daDemo_c::InitResources()
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->LoadFiles(&data_ov085_0213074c, 1, data_ov002_0210b60c, 1, 1,
-                                      data_ov002_0210b608, -1) == 0)
+                ->LoadFiles(&data_ov085_0213074c, 1, data_ov002_0210b60c, 1, 1, data_ov002_0210b608,
+                            -1) == 0)
             return 0;
     } else if (param1 == 0x13) {
         this->mAnmModel = new anmModel_c;
@@ -3303,12 +3297,12 @@ int daDemo_c::InitResources()
         if (t == 0) {
             if (((anmModel_c *)this->mAnmModel)
                     ->LoadFiles(&data_ov002_02110b98, 1, data_ov002_0210b610, 1, 1,
-                                          data_ov002_0210b600, 0x16) == 0)
+                                data_ov002_0210b600, 0x16) == 0)
                 return 0;
         } else {
             if (((anmModel_c *)this->mAnmModel)
                     ->LoadFiles(&data_ov002_02110c18, 0xD, data_ov002_0210bcf0, 1, 0xD,
-                                          data_ov002_0210bd24, 0x16) == 0)
+                                data_ov002_0210bd24, 0x16) == 0)
                 return 0;
         }
     } else if (param1 >= 0x14 && param1 <= 0x16) {
@@ -3336,8 +3330,7 @@ int daDemo_c::InitResources()
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->LoadFiles(&data_ov009_02113c20, 1, data_ov002_0210b604, 0, 0, 0, -1) ==
-            0)
+                ->LoadFiles(&data_ov009_02113c20, 1, data_ov002_0210b604, 0, 0, 0, -1) == 0)
             return 0;
     }
     mScale.x = 0x1000;
@@ -3438,7 +3431,7 @@ StaffRollCue data_ov002_02110f9c[22] = {
     &StaffRoll::func_ov002_020f5e38, &StaffRoll::func_ov002_020f5e38,
     &StaffRoll::func_ov002_020f5e38, &StaffRoll::func_ov002_020f5e18};
 StaffRollCue data_ov002_02110f34[13] = {
-    &StaffRoll::ActivateStars, &StaffRoll::func_ov002_020f5cd0,
+    &StaffRoll::ActivateStars,       &StaffRoll::func_ov002_020f5cd0,
     &StaffRoll::func_ov002_020f5c88, &StaffRoll::func_ov002_020f5c40,
     &StaffRoll::func_ov002_020f5bf4, &StaffRoll::HoldStarFrames,
     &StaffRoll::func_ov002_020f5b98, &StaffRoll::SetHoldOrbit,
@@ -3460,18 +3453,15 @@ StaffRollStep data_ov002_02110eec[9] = {
 StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::func_ov002_020f3d38,
                                         &StaffRoll::func_ov002_020f3ba0,
                                         &StaffRoll::func_ov002_020f3ae8};
-StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep,
-                                        &StaffRoll::UpdateOpenWindow,
+StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep, &StaffRoll::UpdateOpenWindow,
                                         &StaffRoll::UpdateWidenWindow};
-StaffRollStep data_ov002_02110e9c[4] = {
-    &StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
-    &StaffRoll::ShrinkWindowTop, &StaffRoll::func_ov002_020f335c};
-StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::SetupWidenWindow,
-                                        &StaffRoll::WidenWindow};
+StaffRollStep data_ov002_02110e9c[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
+                                        &StaffRoll::ShrinkWindowTop,
+                                        &StaffRoll::func_ov002_020f335c};
+StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::SetupWidenWindow, &StaffRoll::WidenWindow};
 StaffRollStep data_ov002_02110ebc[6] = {
-    &StaffRoll::func_ov002_020f2d70, &StaffRoll::func_ov002_020f2d0c,
-    &StaffRoll::FadeOutCredit, &StaffRoll::FadeInCredit,
-    &StaffRoll::func_ov002_020f2a88, &StaffRoll::FinishCredit};
+    &StaffRoll::func_ov002_020f2d70, &StaffRoll::func_ov002_020f2d0c, &StaffRoll::FadeOutCredit,
+    &StaffRoll::FadeInCredit,        &StaffRoll::func_ov002_020f2a88, &StaffRoll::FinishCredit};
 }
 
 /* Initialized data this file is the only complete referrer for.  The three
