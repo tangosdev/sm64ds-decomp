@@ -371,10 +371,10 @@
 0x0238B11C 0xB8 fn_0238B11C src/0238B11C.c wram
 0x0238B1D4 0x214 fn_0238B1D4 src/0238B1D4.c wram
 0x0238B3E8 0x25C fn_0238B3E8 src/0238B3E8.c wram
-0x0238B644 0x27C fn_0238B644 src/MIC_command.c wram tu=mic_command
-0x0238B8C0 0x40 fn_0238B8C0 src/MIC_command.c wram tu=mic_command
-0x0238B900 0x110 fn_0238B900 src/0238B900.c wram
-0x0238BA10 0x110 fn_0238BA10 src/0238BA10.c wram
+0x0238B644 0x27C fn_0238B644 src/SPI_mic.c wram tu=spi_mic
+0x0238B8C0 0x40 fn_0238B8C0 src/SPI_mic.c wram tu=spi_mic
+0x0238B900 0x110 fn_0238B900 src/SPI_mic.c wram tu=spi_mic
+0x0238BA10 0x110 fn_0238BA10 src/SPI_mic.c wram tu=spi_mic
 0x0238BB20 0x184 fn_0238BB20 src/0238BB20.c wram
 0x0238BCA4 0x4C fn_0238BCA4 src/0238BCA4.c wram
 0x0238BCF0 0x6C fn_0238BCF0 src/0238BCF0.c wram

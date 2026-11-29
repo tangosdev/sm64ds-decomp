@@ -1,10 +1,61 @@
-/* ARM7 microphone PXI command handling.
- * Grouped prototype: MIC_Init followed by MIC_AnalyzeCommand in source order;
- * mwcc emits the C sections in reverse source order. */
+/* ARM7 microphone control and PXI command handling. */
 
 extern int fn_023882B0(int a1, int a2, int a3, ...);
 extern int fn_023883FC(int a1, int a2);
+extern int fn_02388CD8(int a1);
 extern unsigned short word_380986C[];
+
+unsigned fn_0238BA10(void) {
+    volatile unsigned short *rC0 = (volatile unsigned short *)0x40001C0;
+    volatile unsigned short *rC2 = (volatile unsigned short *)0x40001C2;
+    int one = 1;
+    int one2;
+    int v4;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one);
+    *rC0 = 0x8A01;
+    *rC2 = 0xEC;
+    one = 1;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one);
+    *rC2 = 0;
+    one = 1;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one);
+    v4 = (int)(((unsigned)((unsigned short)(*rC2 & 0xFF)) << 24) >> 16);
+    *rC0 = 0x8201;
+    *rC2 = 0;
+    one2 = 1;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one2);
+    return (unsigned)((unsigned)((v4 | (unsigned short)(*rC2 & 0xFF)) & 0x7F80) << 9 >> 16);
+}
+
+int fn_0238B900(void) {
+    volatile unsigned short *rC0 = (volatile unsigned short *)0x40001C0;
+    volatile unsigned short *rC2 = (volatile unsigned short *)0x40001C2;
+    int one = 1;
+    int one2;
+    int v4;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one);
+    *rC0 = 0x8A01;
+    *rC2 = 0xE4;
+    one = 1;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one);
+    *rC2 = 0;
+    one = 1;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one);
+    v4 = (int)(((unsigned)((unsigned short)(*rC2 & 0xFF)) << 24) >> 16);
+    *rC0 = 0x8201;
+    *rC2 = 0;
+    one2 = 1;
+    while ((*rC0 & 0x80) != 0)
+        fn_02388CD8(one2);
+    return (unsigned short)(2 * ((v4 | (unsigned short)(*rC2 & 0xFF)) & 0x7FF8));
+}
 
 int fn_0238B8C0(void) {
     int i;
