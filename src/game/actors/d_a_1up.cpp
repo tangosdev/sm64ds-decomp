@@ -274,7 +274,7 @@ void da1up_c::UpdatePhysics() {
 /* -------------------------------------------------------------------------- */
 /* Steering toward the player, called from state 1 of type 7. Takes the closest
    player; if there is one, builds the vector to it -- the aim point is the
-   player's y lowered by 80 units (0x50000) when func_ov002_020d0d2c says the
+   player's y lowered by 80 units (0x50000) when IsHangingFromLedge says the
    player is in one of two daPly_c states and raised by 120 units (0x78000)
    otherwise -- and steps mPrevAngle.y toward the horizontal bearing and
    mPrevAngle.x toward the pitch (cstd::atan2(horizontal length, height
@@ -294,7 +294,7 @@ void da1up_c::SteerTowardPlayer() {
         ppos.y = s->y;
         ppos.z = s->z;
         diff.x = ppos.x - mPos.x;
-        if (p->func_ov002_020d0d2c() != 0)
+        if (p->IsHangingFromLedge() != 0)
             diff.y = ppos.y - mPos.y - 0x50000;
         else
             diff.y = ppos.y - mPos.y + 0x78000;
@@ -373,7 +373,6 @@ int da1up_c::UpdateExpiryCountdown(int n) {
    ordinals 19 and 22 retain the player lookup result and its null test. */
 extern "C" {
 void GiveLives(int count);
-void func_ov002_020bdf8c(daPly_c *player);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -384,7 +383,7 @@ void func_ov002_020bdf8c(daPly_c *player);
    UnlockTargetAndRemove with target 5 and 7, the same hand-off their touch
    handlers make. Otherwise a 1-Up (actorID 276) plays sound 0x6e, gives one
    life, spawns the 1UP logo actor (331) 180 units (0xb4000) above itself and
-   removes itself; any other actor ID calls daPly_c::func_ov002_020bdf8c on
+   removes itself; any other actor ID calls daPly_c::InitMega on
    `player` and removes itself. */
 void da1up_c::OnTurnIntoEgg(daPly_c &player) {
     if (mMushroomType == MUSHROOM_SPIN_TRIGGER_FOR_5) {
@@ -405,7 +404,7 @@ void da1up_c::OnTurnIntoEgg(daPly_c &player) {
         Spawn(ACTOR_OBJ_1UPLOGO, 8, vec, 0, mAreaId, -1);
         KillAndTrackInDeathTable();
     } else {
-        player.func_ov002_020bdf8c();
+        player.InitMega();
         KillAndTrackInDeathTable();
     }
 }
@@ -421,7 +420,7 @@ s32 da1up_c::OnYoshiTryEat()
 /* The touch-collection step, called from every behaviour except types 6, 8, 9,
    10, 11 and 12. Does nothing unless GetTouchingPlayer finds a player touching
    the cylinder. Then: the Mega Mushroom (actorID 277) calls
-   daPly_c::func_ov002_020bdf8c on that player; the 1-Up (actorID 276) plays sound
+   daPly_c::InitMega on that player; the 1-Up (actorID 276) plays sound
    0x6e, gives one life and spawns the 1UP logo actor (331) 180 units (0xb4000)
    above itself; either way the mushroom then removes itself. */
 void da1up_c::CollectOnTouch() {
@@ -433,7 +432,7 @@ void da1up_c::CollectOnTouch() {
     unsigned short h = actorID;
     unsigned is115 = (h == ACTOR_SCALEUP_KINOKO);
     if (is115) {
-        r->func_ov002_020bdf8c();
+        r->InitMega();
     } else {
         unsigned is114 = (h == ACTOR_ONEUPKINOKO);
         if (is114) {

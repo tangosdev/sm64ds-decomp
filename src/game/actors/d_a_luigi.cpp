@@ -154,7 +154,7 @@ int daLuigi_c::Behavior() {
     if (mState->execute)
         (this->*mState->execute)(player);
     Matrix4x3_FromTranslation(&mShadowMatrix, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
-    player->func_ov002_020e4374(&depth, &radius);
+    player->GetShadowSize(&depth, &radius);
     DropShadowRadHeight(mShadowModel, mShadowMatrix, radius, depth, kShadowOpacity);
     /* dCamera_c::mFramedActor; this file does not include dCamera_c.h. */
     gCamera->mFramedActor = this;
