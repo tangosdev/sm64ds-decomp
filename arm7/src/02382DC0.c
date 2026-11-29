@@ -1,6 +1,6 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
+// NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm. The leak-informed NitroSDK/pret ARM7 layout has this as asm, not C.
+// HAND-ASM PRIMITIVE: MI_CpuCopy8.
 // @ 0x02382DC0 size 0x130 (runtime 0x037FAC58, wram)
-// C tried by: AR49; asm taken from the AR49 job.
 /* storage 0x02382DC0 runtime 0x037FAC58 linked 0x130 wram ARM.
  * MI_CpuCopy8. Unaligned head, then a byte-lane shift copy when the
  * two pointers disagree on alignment, otherwise half/word blocks and

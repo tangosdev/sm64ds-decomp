@@ -1,6 +1,6 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
+// NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm. The leak-informed NitroSDK/pret ARM7 layout has this as asm, not C.
+// HAND-ASM PRIMITIVE: OS_InitContext.
 // @ 0x02381420 size 0x64 (runtime 0x037F92B8, wram)
-// C tried by: AR47; asm taken from the AR47 branch.
 /* storage 0x02381420 runtime 0x037F92B8 size 0x64 wram. */
 /* NitroSDK OS_InitContext, predating the tst/subne stack-alignment fix. */
 

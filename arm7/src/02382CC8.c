@@ -1,6 +1,6 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
+// NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm. The leak-informed NitroSDK/pret ARM7 layout has this as asm, not C.
+// HAND-ASM PRIMITIVE: MIi_CpuCopy32.
 // @ 0x02382CC8 size 0x18 (runtime 0x037FAB60, wram)
-// C tried by: the AC C-only redo round; no C attempt reproduced the bytes (see the notes below).
 /* storage 0x02382CC8 runtime 0x037FAB60 size 0x18 wram ARM. No pool, no calls.
  * Word copy. Same hand-asm loop shape as fn_02382CB4 (single CMP, single-
  * register LDM/STM pair, R12 end pointer); inline asm for the same reason.

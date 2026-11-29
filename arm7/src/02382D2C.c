@@ -1,6 +1,6 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
+// NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm. The leak-informed NitroSDK/pret ARM7 layout has this as asm, not C.
+// HAND-ASM PRIMITIVE: MI_CpuFill8.
 // @ 0x02382D2C size 0x94 (runtime 0x037FABC4, wram)
-// C tried by: AR49; asm taken from the AR49 job.
 /* storage 0x02382D2C runtime 0x037FABC4 linked 0x94 wram ARM.
  * MI_CpuFill8. Odd-byte head through a halfword RMW, then half, then
  * words, then a predicated half and an odd tail. No pool. */

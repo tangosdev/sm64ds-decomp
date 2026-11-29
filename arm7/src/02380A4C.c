@@ -1,6 +1,6 @@
-// NONMATCHING (ASM-STANDIN): byte-exact whole-function asm for a function that was C; no matching C yet
+// NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm. The leak-informed NitroSDK/pret ARM7 layout has this as asm, not C.
+// HAND-ASM PRIMITIVE: OS_GetLockID.
 // @ 0x02380A4C size 0x98 (runtime 0x037F88E4, wram)
-// C tried by: the AC C-only redo round; no C attempt reproduced the bytes (see the notes below).
 /* storage 0x02380A4C runtime 0x037F88E4 size 0x90 wram. Hand-asm: the bit
    tests are TST (mwccarm emits ANDS for every flag-only AND) and the mask
    stays a separate MOVs (b56 folds `x | c>>r`/`x & ~(c>>r)` into the
