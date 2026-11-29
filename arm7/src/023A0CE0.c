@@ -1,11 +1,17 @@
-// NONMATCHING: best C 134/158 words match the ROM.
-// @ 0x023A0CE0 size 0x26C (runtime 0x027D2C58, main). Residue class: register allocation / frame shape.
-// Closest C attempt from AH54 (tried, closed); not enrolled, so the build keeps the original bytes for this range.
+/* storage 0x023A0CE0 runtime 0x027D2C58 size 0x26C + pool 0x278 main ARM.
+ * Defrag following-fragment copy: scan the three reassembly slots for the
+ * frame this fragment belongs to, copy the fragment body into place and,
+ * when the frame completes, hand it to the data or management task. */
 extern void fn_02382C98(void *a1, void *a2, int a3) /* =0x037FAB30 */;
 extern int fn_0238D594(int a1, int a2) /* =0x0380542C */;
 extern int fn_02394D84(void *a1, void *a2, unsigned short *node) /* =0x027C6CFC */;
 extern void fn_0239477C(int a1, int a2) /* =0x027C66F4 */;
 extern int fn_02394DF8(void *list, unsigned short *node) /* =0x027C6D70 */;
+
+typedef struct {
+    unsigned short fragNo : 4;
+    unsigned short seqNo : 12;
+} SeqCtrl;
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -70,11 +76,7 @@ void fn_023A0CE0(unsigned short *a1, unsigned short *a2, int a3) {
             v12[8] = (unsigned short)sum;
             r = fn_0238D594(*a1 & 0xF0, 16);
             slot = base + off2;
-            slot16 = slot + 16;
-            cur = *(unsigned short *)slot16;
-            bic = cur & ~0xF;
-            sh = (unsigned int)cur << 28;
-            *(unsigned short *)slot16 = (unsigned short)(bic | ((unsigned short)(r - d2 + (sh >> 28)) & 0xF));
+            ((SeqCtrl *)(slot + 16))->fragNo += r - d2;
             *(int *)((char *)*(char **)0x0380FFF4 + 0x518) += r;
             if ((*a1 & 0x100) == 0) {
                 *(unsigned short *)slot = 0;
