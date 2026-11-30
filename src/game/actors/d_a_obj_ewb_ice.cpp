@@ -87,15 +87,8 @@ extern ClsnFile gEwbIceCCollisionFile; /* clsn, file 0x5ec */
 
 /* The four {enter, update} state records __sinit_d_a_obj_ewb_ice.cpp fills
  * from the PMF literals in .data. */
-typedef int (daObjEwbIce_c::*EwbIceStateFunc)();
-extern EwbIceStateFunc data_ov073_02123134;
-extern EwbIceStateFunc data_ov073_0212312c;
-extern EwbIceStateFunc data_ov073_0212311c;
-extern EwbIceStateFunc data_ov073_0212310c;
-extern EwbIceStateFunc data_ov073_02123114;
-extern EwbIceStateFunc data_ov073_02123124;
-extern EwbIceStateFunc data_ov073_02123144;
-extern EwbIceStateFunc data_ov073_0212313c;
+/* The eight .data member-pointer constants are owned by the state
+ * initializers below. */
 extern daObjEwbIce_State data_ov073_021234b0;
 extern daObjEwbIce_State data_ov073_021234c0;
 extern daObjEwbIce_State data_ov073_021234d0;
@@ -440,7 +433,19 @@ ClsnFile gEwbIceACollisionFile(ASSET_EWB_ICE_A_KCL);
 ClsnFile gEwbIceBCollisionFile(ASSET_EWB_ICE_B_KCL);
 ClsnFile gEwbIceCCollisionFile(ASSET_EWB_ICE_C_KCL);
 
-daObjEwbIce_State data_ov073_021234b0 = {data_ov073_02123134, data_ov073_0212312c};
-daObjEwbIce_State data_ov073_021234c0 = {data_ov073_0212311c, data_ov073_0212310c};
-daObjEwbIce_State data_ov073_021234d0 = {data_ov073_02123114, data_ov073_02123124};
-daObjEwbIce_State data_ov073_021234a0 = {data_ov073_02123144, data_ov073_0212313c};
+daObjEwbIce_State data_ov073_021234b0 = {
+    &daObjEwbIce_c::StateReport_Enter,
+    &daObjEwbIce_c::StateReport_Update,
+};
+daObjEwbIce_State data_ov073_021234c0 = {
+    &daObjEwbIce_c::StateSink_Enter,
+    &daObjEwbIce_c::StateSink_Update,
+};
+daObjEwbIce_State data_ov073_021234d0 = {
+    &daObjEwbIce_c::StateArena_Enter,
+    &daObjEwbIce_c::StateArena_Update,
+};
+daObjEwbIce_State data_ov073_021234a0 = {
+    &daObjEwbIce_c::StateSettled_Enter,
+    &daObjEwbIce_c::StateSettled_Update,
+};

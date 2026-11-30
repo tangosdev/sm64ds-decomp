@@ -63,7 +63,6 @@ struct daBrq_c : dActor_c {
     /* fBase_c::operator new(size_t). No leaf copy: the factory is
        `return new daBrq_c()`. */
 
-private:
     /* These state-machine spellings are inferred aliases. Class ownership,
      * bodies, call graph, and the two-PMF table layout are proven; SetState's
      * signed parameter spelling is not distinguishable from other 32-bit forms. */

@@ -50,19 +50,13 @@ AnimFile data_ov070_021235f4(0x02b2);   // BIRIKYU_ELEC_BCA
 AnimFile data_ov070_0212360c(0x02b5);   // BIRIKYU_ELEC_STOP_BCA
 TexSeqFile data_ov070_021235ec(0x02b4); // BIRIKYU_ELEC_BTP
 
-/* The six ROM PMF descriptors stay ROM-owned; their native copies initialize
- * the cooldown, active and defeated rows in BSS. */
-extern daBrq_c::StateFn data_ov070_0212320c;
-extern daBrq_c::StateFn data_ov070_02123224;
-extern daBrq_c::StateFn data_ov070_02123214;
-extern daBrq_c::StateFn data_ov070_02123234;
-extern daBrq_c::StateFn data_ov070_0212321c;
-extern daBrq_c::StateFn data_ov070_0212322c;
-
+/* Retail stores the six member-pointer constants in .data.brqPmf.
+ * Definition order is the initializer's copy order; the manifest reorders
+ * the equal-sized .data sections to address order. */
 daBrq_c::State data_ov070_02123668[3] = {
-    {data_ov070_0212320c, data_ov070_02123224},
-    {data_ov070_02123214, data_ov070_02123234},
-    {data_ov070_0212321c, data_ov070_0212322c},
+    {&daBrq_c::EnterCooldownState, &daBrq_c::UpdateCooldownState},
+    {&daBrq_c::EnterActiveState, &daBrq_c::UpdateActiveState},
+    {&daBrq_c::EnterDefeatedState, &daBrq_c::UpdateDefeatedState},
 };
 
 Vector3 data_ov070_0212365c(0, -0x28000, 0);

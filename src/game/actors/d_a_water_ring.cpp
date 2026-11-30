@@ -12,8 +12,8 @@
  * through. SetState installs a state; UpdateModel poses the model each frame.
  *
  * What stays:
- * - The data_ov064_* tables and constants keep address names; the profile
- *   rows and .data PMF constants are not owned by this TU.
+ * - The data_ov064_* tables keep address names. The four .data member-pointer
+ *   constants are owned here. The collider offset stays an extern Vector3.
  */
 
 #pragma defer_codegen off
@@ -36,10 +36,6 @@
    single-handler constants it copies. */
 extern daWater_Ring_c::State data_ov064_0211c944; /* passed */
 extern daWater_Ring_c::State data_ov064_0211c954; /* active */
-extern int (daWater_Ring_c::*data_ov064_0211c3b0)();
-extern int (daWater_Ring_c::*data_ov064_0211c3c8)();
-extern int (daWater_Ring_c::*data_ov064_0211c3c0)();
-extern int (daWater_Ring_c::*data_ov064_0211c3b8)();
 extern Vector3 data_ov064_0211c3d0; /* the collider offset */
 extern BTA_File data_ov002_0210d6dc; /* the ring's BTA */
 
@@ -243,7 +239,13 @@ daWater_Ring_c *daWater_Ring_c_classInit() {
 }
 
 /* Static-init globals (was the handwritten __sinit_ov064_0211b518 shard):
- * the two state tables, plain-copied from the ROM constants in retail
- * order. */
-daWater_Ring_c::State data_ov064_0211c954 = {data_ov064_0211c3b0, data_ov064_0211c3c8};
-daWater_Ring_c::State data_ov064_0211c944 = {data_ov064_0211c3c0, data_ov064_0211c3b8};
+ * active, then passed. Retail stores the constants in a different order;
+ * the manifest reorders those equal-sized .data sections. */
+daWater_Ring_c::State data_ov064_0211c954 = {
+    &daWater_Ring_c::InitStateActive,
+    &daWater_Ring_c::StateActive,
+};
+daWater_Ring_c::State data_ov064_0211c944 = {
+    &daWater_Ring_c::InitStatePassed,
+    &daWater_Ring_c::StatePassed,
+};
