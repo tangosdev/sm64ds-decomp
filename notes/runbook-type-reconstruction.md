@@ -123,7 +123,7 @@ It is their *field contents* that nothing has ever checked.
 So `s32 unk_008` -> `Fix12i currInterp` is inert (`Fix12i` is a `typedef` of `s32`;
 renaming and aliasing change nothing). `u16 unk_00c` -> `int` is not: it changes
 truncation at every use. There is a real instance in the tree --
-`func_ov002_020f2aec` only matches with `int` as the last parameter of
+`StaffRoll::FadeInCredit` only matches with `int` as the last parameter of
 `_ZN3G2x13SetBlendAlphaEPVttttt`, and declaring it `u16` forces a truncation at the
 call site that grows the function `0x108 -> 0x110`. **The narrower declaration is the
 broken one**, which is the opposite of the intuition that narrowing is conservative.
