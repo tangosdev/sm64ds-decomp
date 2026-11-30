@@ -666,14 +666,14 @@ int daIwante_c::GetPlayerDepthBand() {
     return -0xa68000;
 }
 
-/* Landing effect. Calls dCamera_c::func_0200d8c8 on the camera (gCamera) with the hand's
+/* Landing effect. Calls dCamera_c::ShakeFromPoint on the camera (gCamera) with the hand's
  * position and `strength` (every caller in this file passes 0x7d0000 = 2000.0). Then, with
  * mPos.x/.z temporarily moved by 0x80000 (128.0) (X by -128.0 for hand 1, +128.0
  * otherwise; Z by +128.0), it spawns the huge landing dust at that shifted spot
  * and plays SE_LANDING at the object's own cached camera-space position
  * (mCamSpacePos, which the shift does not change), and restores the position. */
 void daIwante_c::PoundGround(int strength) {
-    gCamera->func_0200d8c8(&mPos, strength);
+    gCamera->ShakeFromPoint(&mPos, strength);
     Vector3 saved = mPos;
     if (mPartIdx == PART_HAND_1)
         mPos.x -= 0x80000;

@@ -3,16 +3,15 @@
 #include "dExtModel_c.h"
 #include "Ov007Work.h"
 #include "Ov007Model.h"
-#include "math/CalcLib.h"
-/* Vector3 VEC_*: base is the bone's translation as a game Vector3 (#5207). */
+#include "nitro/fx/fx_vec.h"
 
 void func_ov007_020b2454(Vector3 *out, Vector3 *r1) {
     int w;
     struct Ov007Work *m;
     Matrix4x3 *in;
-    Vector3 *base;
-    Vector3 b;
-    Vector3 a;
+    VecFx32 *base;
+    VecFx32 b;
+    VecFx32 a;
 
     m = gMenuWork;
     /* bone 0's transform */
@@ -20,7 +19,7 @@ void func_ov007_020b2454(Vector3 *out, Vector3 *r1) {
     a.z = 0;
     a.y = 0;
     a.x = 0;
-    base = (Vector3 *)&in->t;
+    base = &in->t;
     /* figureIndex is only ever 0 or 1 here; the ROM has no default arm either, so
        any other value would read w uninitialised. */
     switch (m->figureIndex) {

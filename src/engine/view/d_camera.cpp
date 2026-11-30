@@ -158,7 +158,7 @@ extern void MTX_MultVec43(void *dst, const Matrix4x3 *src, void *out);
 }
 
 /* local extern: CalcLib.h clashes with this TU's C Vec3_HorzLen (int) and Vec3_MulScalarInPlace (void *) */
-extern "C" s32 Vec3_Dist(const Vector3 *a, const Vector3 *b);
+extern "C" s32 Vec3_Dist(const VecFx32 *a, const VecFx32 *b);
 extern "C" {
 /* local extern: including math/MtxStack.h renumbers this TU's function-local
    statics (sScriptOps, sPrevTurnInput), whose numbered names symbols.txt
@@ -206,7 +206,7 @@ typedef struct CamMode {
     /* Mode flags. 0x4: func_0200c394 returns early and func_0200c66c keeps
        the record it chose; 0x10: func_0200c66c falls back to mAreaMode and
        mViewObj; 0x20: func_0200c394 skips its framing; 0x40: func_0200bec4
-       uses the fixed rate 0x10000. func_0200d0ac refuses the far start while
+       uses the fixed rate 0x10000. ZoomOut refuses the far start while
        mAreaMode's bit 0 is set. */
     u16 flags; /* 0x26 */
 } CamMode;
@@ -384,7 +384,7 @@ int dCamera_c::InitResources()
     ChangeState(&data_0209b008);
     func_0200cf40();
     if (StartWithFarCamera() != 0)
-        func_0200d0ac(gLocalPlayerId);
+        ZoomOut(gLocalPlayerId);
     return this->Render();
 }
 
@@ -649,7 +649,7 @@ void dCamera_c::SetFovAngle(short arg) {
  * name stays. Here strength is that distance and the amount grows as the
  * point comes closer; there is no magnitude, decay or phase step, and the
  * shake is mShakeY's vertical offset rather than a pitch magnitude. */
-void dCamera_c::func_0200d8c8(const Vector3 *point, int strength) {
+void dCamera_c::ShakeFromPoint(const Vector3 *point, int strength) {
     fx32 dist;
     fx32 offset;
 
@@ -685,7 +685,7 @@ void dCamera_c::SetFovShake(int amplitude, int decay, int shakeSpeed) {
  * set_camera_roll_shake is the candidate, but that takes a magnitude, decay
  * and phase step and only raises the shake; this one sets a fixed magnitude
  * unconditionally, so the address name stays. */
-void dCamera_c::func_0200d89c() {
+void dCamera_c::StartRollShake() {
     mRollShake = 0x180;
 }
 
@@ -697,17 +697,17 @@ int dCamera_c::IsUnderwater() const
 }
 
 /* Moves lookAt and pos by the same offset. Its one caller is the endless
- * stairs warp, where Super Mario 64 calls warp_camera; that also moves
- * Lakitu's goal and transition points and Mario's water level, so the
- * address name stays. */
-void dCamera_c::func_0200d858(const Vector3 *offset) {
+ * stairs warp, where Super Mario 64 calls warp_camera. That one also moves
+ * Lakitu's goal and transition points and Mario's water level; dCamera_c
+ * has none of those, so here the same operation is just these two adds. */
+void dCamera_c::Warp(const Vector3 *offset) {
     VEC_Add(&lookAt, (void *)offset, &lookAt);
     VEC_Add(&pos, (void *)offset, &pos);
 }
 
 /* Requests from the player and the actors around it. Each one is for the
    local player's camera only, and most do nothing but switch state. */
-void dCamera_c::func_0200d81c(int playerID) {
+void dCamera_c::SetDefaultState(int playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b008);
@@ -725,18 +725,18 @@ void dCamera_c::func_0200d7a4(u8 playerID) {
     ChangeState(&data_0209b108);
 }
 
-void dCamera_c::func_0200d768(unsigned char playerID) {
+void dCamera_c::SetWaterSurfaceState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b018);
 }
 
-void dCamera_c::func_0200d72c(unsigned char playerID) {
+void dCamera_c::SetUnderwaterState(unsigned char playerID) {
     if (playerID == gLocalPlayerId)
         ChangeState(&data_0209b028);
 }
 
-void dCamera_c::func_0200d6f0(unsigned char playerID) {
+void dCamera_c::SetFlyState(unsigned char playerID) {
     if (playerID == gLocalPlayerId) {
         ChangeState(&data_0209b038);
     }
@@ -780,7 +780,7 @@ void dCamera_c::SetHeadstandState(int playerID) {
     SetMode(8);
 }
 
-void dCamera_c::func_0200d544(unsigned char playerID) {
+void dCamera_c::SetSlideState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b088);
@@ -803,13 +803,13 @@ void dCamera_c::StartDanceCutscene(unsigned int playerID, int setting) {
     }
 }
 
-void dCamera_c::func_0200d474(unsigned char playerID) {
+void dCamera_c::SetEnterCannonState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b0b8);
 }
 
-void dCamera_c::func_0200d438(unsigned char playerID) {
+void dCamera_c::SetInsideCannonState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b0c8);
@@ -909,7 +909,7 @@ void dCamera_c::SetGrabBowserTailState(unsigned char playerID) {
 
 /* Zoom out to the far view (sound 7). Refused, with 0, where the area's mode
    has flag 1. */
-int dCamera_c::func_0200d0ac(unsigned int playerID) {
+int dCamera_c::ZoomOut(unsigned int playerID) {
     if (playerID == gLocalPlayerId) {
         unsigned short areaFlags = mAreaMode->flags;
         if (areaFlags & 1) {
@@ -922,7 +922,7 @@ int dCamera_c::func_0200d0ac(unsigned int playerID) {
 }
 
 /* ...and back in to the near view (sound 6). */
-void dCamera_c::func_0200d064(unsigned char playerID) {
+void dCamera_c::ZoomIn(unsigned char playerID) {
     if (playerID == gLocalPlayerId) {
         mFlags &= ~CAM_FLAG_ZOOMED_OUT;
         func_02012790(6);
@@ -2713,13 +2713,13 @@ int dCamera_c::func_020095e4() {
     short prevTargetYaw, prevPitch;
 
     FUN_02029ab0();
-    this->func_02008b08();
+    this->UpdateInputScale();
 
     if (data_0209f498[gActivePlayerSlot].mag != 0) {
         step = (data_0209f498[gActivePlayerSlot].mode == 2) ? 0x240 : 0x200;
         prevTargetYaw = this->mTargetAngleY;
         {
-            int a = this->func_02008abc();
+            int a = this->GetScaledInputX();
             this->mTargetAngleY -= FX_MUL(step, a);
         }
         {
@@ -2732,7 +2732,7 @@ int dCamera_c::func_020095e4() {
         }
         this->mAngleY = this->mBehindAngleY + this->mTargetAngleY;
         prevPitch = this->mAngleX;
-        this->mAngleX += FX_MUL(step, this->func_02008a70());
+        this->mAngleX += FX_MUL(step, this->GetScaledInputY());
         {
             int angle = this->mAngleX;
             if (angle < 0)
@@ -2793,7 +2793,7 @@ void dCamera_c::func_020094c0() {
     this->func_02009e70();
 }
 
-int dCamera_c::func_020094a8() {
+int dCamera_c::ResetPathProgress() {
     this->mPathIndex = 0;
     this->mPathProgress = 0;
     return 1;
@@ -2802,7 +2802,7 @@ int dCamera_c::func_020094a8() {
 /* Walk pos along mPosPath and lookAt along mLookAtPath (MovePointAlongSpline,
    sharing one segment index and progress), then re-aim. Returns 0 once
    either path has run out. */
-int dCamera_c::func_02009414() {
+int dCamera_c::MoveAlongPaths() {
     int ok = 1;
     CutsceneSpline *posPath = this->mPosPath;
 
@@ -2941,7 +2941,7 @@ int dCamera_c::KeepPosOutOfWalls() {
         int b = p->actorID;
         b = b == 0xbf;
         if (b != false) {
-            if (((daPly_c *)p)->func_ov002_020ca270() != 0)
+            if (((daPly_c *)p)->IsFallingOutOfLevel() != 0)
                 return 0;
         }
     }
@@ -3095,20 +3095,20 @@ int MovePointAlongSpline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpli
 
 /* Ease mInputScale toward the active player's camera-input entry: slowly
    while it is nonzero, quickly back to 0. */
-int dCamera_c::func_02008b08() {
+int dCamera_c::UpdateInputScale() {
     s16 dest = data_0209f498[gActivePlayerSlot].mag;
     return ApproachLinear2(this->mInputScale, dest, dest != 0 ? 0xa0 : 0x400);
 }
 
 /* The camera's horizontal input axis, scaled by mInputScale. */
-short dCamera_c::func_02008abc() {
+short dCamera_c::GetScaledInputX() {
     short axis = data_0209f498[gActivePlayerSlot].nx;
     short scale = this->mInputScale;
     return FX_MUL(axis, scale);
 }
 
 /* The camera's vertical input axis, scaled by mInputScale. */
-short dCamera_c::func_02008a70() {
+short dCamera_c::GetScaledInputY() {
     short axis = data_0209f498[gActivePlayerSlot].ny;
     short scale = this->mInputScale;
     return FX_MUL(axis, scale);
@@ -3189,33 +3189,33 @@ int RunCameraCommand(dCamera_c *cam, u8 *command, int first, int last) {
 }
 
 /* Script op: set lookAt from three whole-unit shorts. */
-int dCamera_c::func_02008500(u8 *data) {
+int dCamera_c::SetLookAtFromRecord(u8 *data) {
     SetVec(this->lookAt, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
            ReadUnalignedShort(data + 4) << 12);
     return 1;
 }
 
 /* Script op: set pos from three whole-unit shorts. */
-s32 dCamera_c::func_020084b0(u8 *data, int a, int b) {
+s32 dCamera_c::SetPosFromRecord(u8 *data, int a, int b) {
     SetVec(this->pos, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
            ReadUnalignedShort(data + 4) << 12);
     return 1;
 }
 
 /* Script op: set lookAt, then pos. */
-int dCamera_c::func_02008474(u8 *data, int a, int b) {
-    this->func_02008500(data);
-    return this->func_020084b0(data + 6, a, b);
+int dCamera_c::SetLookAtAndPosFromRecord(u8 *data, int a, int b) {
+    this->SetLookAtFromRecord(data);
+    return this->SetPosFromRecord(data + 6, a, b);
 }
 
 /* Script op: set mFovAngle. */
-int dCamera_c::func_02008450(u8 *data) {
+int dCamera_c::SetFovFromRecord(u8 *data) {
     this->mFovAngle = ReadUnalignedUshort(data);
     return 1;
 }
 
 /* Script op: step mFovAngle toward a target by a rate. */
-int dCamera_c::func_0200840c(u8 *data) {
+int dCamera_c::ApproachFov(u8 *data) {
     short v1 = ReadUnalignedShort(data);
     short v2 = ReadUnalignedShort(data + 2);
     ApproachLinear2(this->mFovAngle, v1, v2);
@@ -3224,7 +3224,7 @@ int dCamera_c::func_0200840c(u8 *data) {
 
 /* Script op: grow the viewport from the given rectangle to the full screen
    over frames lo..hi, keeping mAspect in step. */
-int dCamera_c::func_020082f8(u8 *src, int lo, int hi) {
+int dCamera_c::ExpandViewport(u8 *src, int lo, int hi) {
     fx32 slope = FX_Div((gKuppaScriptFrame - lo) << 12, (hi - lo) << 12);
     this->mViewport[0] = (FX_MUL((src[0] << 12), slope) >> 12);
     this->mViewport[1] = (FX_MUL((src[1] << 12), slope) >> 12);
@@ -3237,13 +3237,13 @@ int dCamera_c::func_020082f8(u8 *src, int lo, int hi) {
 
 /* Script op: on its first frame, reset the path walk and take the lookAt
    and pos paths; every frame, walk them. */
-int dCamera_c::func_020082a0(u8 *src, int id) {
+int dCamera_c::FollowPaths(u8 *src, int id) {
     if (id == gKuppaScriptFrame) {
-        this->func_020094a8();
+        this->ResetPathProgress();
         this->mLookAtPath = (CutsceneSpline *)ReadUnalignedInt(src);
         this->mPosPath = (CutsceneSpline *)ReadUnalignedInt(src + 4);
     }
-    this->func_02009414();
+    this->MoveAlongPaths();
     return 1;
 }
 
@@ -3323,7 +3323,7 @@ int dCamera_c::func_02008028() {
     dActor_c *obj;
 
     y = this->pos.y;
-    this->func_02009414();
+    this->MoveAlongPaths();
     obj = KuppaScript::FindDemoActor(0x13);
     Math_Function_0203b0fc(&y, this->pos.y + obj->mPos.y, 0x11e, CAM_NO_STEP_LIMIT);
     this->pos.y = y;
@@ -3331,13 +3331,13 @@ int dCamera_c::func_02008028() {
 }
 
 /* Script op: set mScriptParam. */
-int dCamera_c::func_02008008(u8 *data) {
+int dCamera_c::SetScriptParam(u8 *data) {
     this->mScriptParam = ReadUnalignedSignedInt(data);
     return 1;
 }
 
 /* Script op: step mScriptParam toward a target by a rate. */
-int dCamera_c::func_02007fcc(u8 *data) {
+int dCamera_c::ApproachScriptParam(u8 *data) {
     int v1 = ReadUnalignedSignedInt(data);
     int v2 = ReadUnalignedSignedInt(data + 4);
     ApproachLinear(this->mScriptParam, v1, v2);
@@ -3354,7 +3354,7 @@ static inline void ApproachVecAsymptotic(Vector3 &cur, const Vector3 &goal, cons
 
 /* Script op: step each lookAt axis toward a whole-unit target by its own
    rate. */
-int dCamera_c::func_02007f14(u8 *data) {
+int dCamera_c::ApproachLookAt(u8 *data) {
     Vector3 goal;
     Vector3 rate;
     SetVec(goal, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
@@ -3366,7 +3366,7 @@ int dCamera_c::func_02007f14(u8 *data) {
 }
 
 /* Script op: the same for pos. */
-int dCamera_c::func_02007e5c(u8 *data) {
+int dCamera_c::ApproachPos(u8 *data) {
     Vector3 goal;
     Vector3 rate;
     SetVec(goal, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,

@@ -1,7 +1,8 @@
 /* libspl spl_emit.c: particle and child emission. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
-extern VecFx16 sUpVector;
+/* World up for SPLEmitter_ComputeOrthogonalAxes. Y is one unit in 20.12. */
+VecFx16 sUpVector = {0, 0x1000, 0};
 
 static inline u32 RandVal(void) {
     u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;

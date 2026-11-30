@@ -42,8 +42,8 @@
  *   rotation-plus-translation pair, with no per-axis rows, so the sites that
  *   view a transform, its local copies or a bone builder's int[12] as an
  *   Mtx43 or a Matrix4x3 carry reinterpret casts that emit no code. Its
- *   Vector3 argument is Render's scale (data_02099f88, {1.0, 1.0, 1.0}, when
- *   null), read through a VecFx32 view.
+ *   VecFx32 argument is Render's scale (data_02099f88, {1.0, 1.0, 1.0}, when
+ *   null); callers hand it a Vector3 or a POD snapshot alike.
  * - func_02045074 and func_020453c0 take the BMD file bone (BMD_Bone) and
  *   read it through the local Node view (0x40 bytes, BMD_Bone's stride, so
  *   the child/sibling slots fa/fc step it as `n + n->fa`); BMD_Bone does not
@@ -147,13 +147,16 @@ void func_020458a8(void *src, void *dst);
 void G3_MultMtx33(void *m);
 }
 
-extern VecFx32 data_02099f88;
+/* Unit scale Render copies, and the half-extent steps func_02044b30 copies. */
+#pragma cplusplus off
+VecFx32 data_02099f88 = {0x1000, 0x1000, 0x1000};
+struct Buf8 data_02099f94 = {{4, 8, 16, 32, 64, 128, 256, 512}};
+#pragma cplusplus on
 extern int data_020a4bd4;
 /* Identity, used when Render is given no matrix. */
 extern const int data_02082190[12] = {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0};
 extern void *data_020a4bd0;
 extern u8 data_020a4bbc;
-extern struct Buf8 data_02099f94;
 extern s16 data_020a4bc0;
 extern s16 data_020a4bc4;
 extern "C" {
@@ -420,7 +423,7 @@ struct Entry {
     struct Part* parts;
 };
 
-void ModelComponents::func_0204488c(int index, Vector3 *scale) {
+void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
     Matrix3x3 M;
     MtxFx44 N;
     int i;
@@ -490,10 +493,10 @@ void ModelComponents::func_0204488c(int index, Vector3 *scale) {
     }
 }
 
-void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, Vector3 *scale) {
+void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *scale) {
     int i;
     struct MeshEntry* e;
-    VecFx32 *dir;
+    const VecFx32 *dir;
     struct MeshPart* part;
     int j;
     Mtx43* mp;
@@ -503,7 +506,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, Vector3 *scale) {
     VecFx32 dirv = data_02099f88;
     dir = &dirv;
     if (scale)
-        dir = (VecFx32 *)scale;
+        dir = scale;
     i = 0;
     base = (struct MeshEntry *)modelFile->displayListGroups;
     cnt = base[index].count;
@@ -588,7 +591,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, Vector3 *scale) {
     } while (i < cnt);
 }
 
-void ModelComponents::Render(Matrix4x3 *mat, Vector3 *vec) {
+void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
     data_020a4bd4 = 1u << (modelFile->scaleShift + 12);
     if (!mat) {
         data_020a4bd0 = (void *)data_02082190;

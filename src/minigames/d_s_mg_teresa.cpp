@@ -342,11 +342,15 @@ OamAttr *sTeresaBigBooSprites[] = {
     data_ov006_02135128, data_ov006_02135648, data_ov006_021353a8, data_ov006_02135a48,
     data_ov006_02135d08, data_ov006_021358e8, data_ov006_02135e68,
 };
-extern unsigned char sTeresaBigBooHoverPicks[];
-extern unsigned short sTeresaBigBooFrameTimes[];
-extern unsigned char sTeresaRevealSlideFrames[];
-extern unsigned char sTeresaRevealAnimFrames[];
-extern unsigned short sTeresaBg3FlashTimes[];
+extern const unsigned char sTeresaBigBooHoverPicks[4] = {2, 3, 0, 0};
+extern const unsigned short sTeresaBigBooFrameTimes[2] = {8, 12};
+extern const unsigned char sTeresaRevealSlideFrames[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+extern const unsigned char sTeresaRevealAnimFrames[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+extern const unsigned short sTeresaBg3FlashTimes[8] = {24, 24, 8, 8, 4, 4, 4, 4};
+extern const int sTeresaBooTouchOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
+extern const int sTeresaSpawnCounts[15] = {1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4, 8};
+extern const int sTeresaSpawnKinds[15] = {1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8};
+extern const int sTeresaSpawnBurst[15] = {0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0};
 OamAttr data_ov006_02133a60[2] = {
     {0x80f4, 0x01fc, 0x01ad, 0x0000},
     {0x0004, 0x01fc, 0x01ed, 0xffff},
@@ -675,10 +679,6 @@ void *sTeresaBooFrameSprites[] = {
     data_ov006_0213a85c, data_ov006_0213a88c, data_ov006_0213a924, data_ov006_0213a944,
     data_ov006_0213a8c4, data_ov006_0213a7f4,
 };
-extern int sTeresaBooTouchOffsets[];
-extern int sTeresaSpawnCounts[];
-extern int sTeresaSpawnKinds[];
-extern int sTeresaSpawnBurst[];
 /* PaintSquare's stipple shape: eight rows of eight 4-bit columns. */
 int sTeresaPaintMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111,
                            0x11111111, 0x11111111, 0x01111110, 0x00111100};

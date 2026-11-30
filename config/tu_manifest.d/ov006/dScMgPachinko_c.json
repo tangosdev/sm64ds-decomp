@@ -43,6 +43,12 @@
       "name": ".bss",
       "start": "0x02142604",
       "end": "0x021426cc"
+    },
+    {
+      "name": ".rodata.gap3",
+      "input_section": ".rodata",
+      "start": "0x0212eb0c",
+      "end": "0x0212ebac"
     }
   ],
   "functions": [
@@ -763,6 +769,92 @@
       "evidence": "compiler PMF literal for &dScMgPachinko_c::Pipe_StateRise (0x020fc500), emitted by __sinit_d_s_mg_pachinko.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sPachinkoPipeRiseStartFrames",
+      "address": "0x0212eb0c",
+      "size": "0x4",
+      "evidence": "Four pipe-rise start frame bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeSinkStartFrames",
+      "address": "0x0212eb10",
+      "size": "0x4",
+      "evidence": "Four pipe-sink start frame bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeRiseFrames",
+      "address": "0x0212eb14",
+      "size": "0x8",
+      "evidence": "Eight pipe-rise animation frame bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeSinkFrames",
+      "address": "0x0212eb1c",
+      "size": "0x8",
+      "evidence": "Eight pipe-sink animation frame bytes."
+    },
+    {
+      "symbol": "data_ov006_0212eb24",
+      "address": "0x0212eb24",
+      "size": "0x8",
+      "evidence": "Two pipe X positions, shifted left 12 at use."
+    },
+    {
+      "symbol": "sPachinkoPipeKinds",
+      "address": "0x0212eb2c",
+      "size": "0x8",
+      "evidence": "Two pipe kind ids chosen by the random roll."
+    },
+    {
+      "symbol": "sPachinkoPipeIdleFrames",
+      "address": "0x0212eb34",
+      "size": "0x8",
+      "evidence": "Eight idle-frame sprite bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeIdleTimes",
+      "address": "0x0212eb3c",
+      "size": "0x8",
+      "evidence": "Eight idle-frame durations."
+    },
+    {
+      "symbol": "data_ov006_0212eb44",
+      "address": "0x0212eb44",
+      "size": "0xc",
+      "evidence": "Three row X positions, shifted left 12 at use."
+    },
+    {
+      "symbol": "sPachinkoPipeRiseStops",
+      "address": "0x0212eb50",
+      "size": "0x10",
+      "evidence": "Four rise-stop X positions, indexed i and i + 2."
+    },
+    {
+      "symbol": "sPachinkoPipeSinkStops",
+      "address": "0x0212eb60",
+      "size": "0x10",
+      "evidence": "Four sink-stop X positions, indexed i and i + 2."
+    },
+    {
+      "symbol": "sPachinkoTargetX",
+      "address": "0x0212eb70",
+      "size": "0x10",
+      "evidence": "Four target X positions, shifted left 12 at use."
+    },
+    {
+      "symbol": "sPachinkoWaveColumnX",
+      "address": "0x0212eb80",
+      "size": "0x14",
+      "evidence": "Five wave-column X positions."
+    },
+    {
+      "symbol": "sPachinkoPopSfx",
+      "address": "0x0212eb94",
+      "size": "0x18",
+      "evidence": "Six pop sound ids passed to func_02012718."
+    }
+  ],
   "bss": [
     {
       "symbol": "sPachinkoBobOmbStateTable",
@@ -930,11 +1022,18 @@
           "start": "0x02142604",
           "end": "0x021426cc",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.gap3",
+          "start": "0x0212eb0c",
+          "end": "0x0212ebac",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 109
+          "LICENSED": 123
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -945,95 +1044,130 @@
           {
             "section": ".init",
             "original": [
-              224
+              238
             ],
             "desired": [
-              224
+              238
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              222
+              236
             ],
             "desired": [
-              222
+              236
             ]
           },
           {
             "section": ".data.gap59",
             "original": [
-              148,
-              150,
-              152,
-              154,
-              156,
-              158,
-              161,
-              163,
-              165,
-              167,
-              169,
-              171,
-              173,
-              176,
-              178,
-              180,
-              182,
+              162,
+              164,
+              166,
+              168,
+              170,
+              172,
+              175,
+              177,
+              179,
+              181,
+              183,
               185,
               187,
-              189,
-              191,
-              193,
+              190,
+              192,
+              194,
               196,
-              198,
-              200,
-              202
+              199,
+              201,
+              203,
+              205,
+              207,
+              210,
+              212,
+              214,
+              216
             ],
             "desired": [
+              199,
               185,
-              171,
-              193,
-              191,
-              165,
-              200,
-              150,
-              169,
-              156,
-              161,
-              163,
-              182,
-              173,
-              189,
-              187,
-              152,
-              154,
-              202,
-              158,
-              148,
-              198,
-              167,
+              207,
+              205,
+              179,
+              214,
+              164,
+              183,
+              170,
+              175,
+              177,
               196,
-              176,
-              180,
-              178
+              187,
+              203,
+              201,
+              166,
+              168,
+              216,
+              172,
+              162,
+              212,
+              181,
+              210,
+              190,
+              194,
+              192
             ]
           },
           {
             "section": ".bss",
             "original": [
-              160,
-              175,
-              184,
-              195,
-              204
+              174,
+              189,
+              198,
+              209,
+              218
             ],
             "desired": [
-              204,
-              184,
-              160,
-              195,
-              175
+              218,
+              198,
+              174,
+              209,
+              189
+            ]
+          },
+          {
+            "section": ".rodata.gap3",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "desired": [
+              6,
+              5,
+              11,
+              7,
+              8,
+              12,
+              9,
+              10,
+              13,
+              15,
+              16,
+              14,
+              17,
+              18
             ]
           }
         ],
@@ -1042,116 +1176,167 @@
             {
               "section": ".data.gap59",
               "original": [
-                148,
-                150,
-                152,
-                154,
-                156,
-                158,
-                161,
-                163,
-                165,
-                167,
-                169,
-                171,
-                173,
-                176,
-                178,
-                180,
-                182,
+                162,
+                164,
+                166,
+                168,
+                170,
+                172,
+                175,
+                177,
+                179,
+                181,
+                183,
                 185,
                 187,
-                189,
-                191,
-                193,
+                190,
+                192,
+                194,
                 196,
-                198,
-                200,
-                202
+                199,
+                201,
+                203,
+                205,
+                207,
+                210,
+                212,
+                214,
+                216
               ],
               "desired": [
+                199,
                 185,
-                171,
-                193,
-                191,
-                165,
-                200,
-                150,
-                169,
-                156,
-                161,
-                163,
-                182,
-                173,
-                189,
-                187,
-                152,
-                154,
-                202,
-                158,
-                148,
-                198,
-                167,
+                207,
+                205,
+                179,
+                214,
+                164,
+                183,
+                170,
+                175,
+                177,
                 196,
-                176,
-                180,
-                178
+                187,
+                203,
+                201,
+                166,
+                168,
+                216,
+                172,
+                162,
+                212,
+                181,
+                210,
+                190,
+                194,
+                192
               ],
               "slots": [
-                148,
-                150,
-                152,
-                154,
-                156,
-                158,
-                161,
-                163,
-                165,
-                167,
-                169,
-                171,
-                173,
-                176,
-                178,
-                180,
-                182,
+                162,
+                164,
+                166,
+                168,
+                170,
+                172,
+                175,
+                177,
+                179,
+                181,
+                183,
                 185,
                 187,
-                189,
-                191,
-                193,
+                190,
+                192,
+                194,
                 196,
-                198,
-                200,
-                202
+                199,
+                201,
+                203,
+                205,
+                207,
+                210,
+                212,
+                214,
+                216
               ]
             },
             {
               "section": ".bss",
               "original": [
-                160,
-                175,
-                184,
-                195,
-                204
+                174,
+                189,
+                198,
+                209,
+                218
               ],
               "desired": [
-                204,
-                184,
-                160,
-                195,
-                175
+                218,
+                198,
+                174,
+                209,
+                189
               ],
               "slots": [
-                160,
-                175,
-                184,
-                195,
-                204
+                174,
+                189,
+                198,
+                209,
+                218
+              ]
+            },
+            {
+              "section": ".rodata.gap3",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "desired": [
+                6,
+                5,
+                11,
+                7,
+                8,
+                12,
+                9,
+                10,
+                13,
+                15,
+                16,
+                14,
+                17,
+                18
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
               ]
             }
           ],
-          "symbolIndices": 31,
+          "symbolIndices": 45,
           "sectionLinks": 0,
           "sectionInfos": 26,
           "error": null
@@ -2012,129 +2197,129 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@3269",
-      "to": "pmf_dScMgPachinko_c_Flyer_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x26c loads 0x0213d878 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateWaiting at 0x020fb4e0). Re-keyed from @3267 to @3269 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3257",
-      "to": "pmf_dScMgPachinko_c_Ball_StateSpinAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateSpinAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x250 loads 0x0213d880 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateSpinAway at 0x020fcec4). Re-keyed from @3255 to @3257 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3277",
-      "to": "pmf_dScMgPachinko_c_Flyer_StateLeave",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateLeave, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x27c loads 0x0213d888 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateLeave at 0x020fb0fc). Re-keyed from @3275 to @3277 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
       "from": "@3275",
-      "to": "pmf_dScMgPachinko_c_Flyer_StatePause",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x278 loads 0x0213d890 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StatePause at 0x020fb1c4). Re-keyed from @3273 to @3275 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3251",
-      "to": "pmf_dScMgPachinko_c_Ball_StateDrift",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDrift, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x244 loads 0x0213d898 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDrift at 0x020fd2d8). Re-keyed from @3249 to @3251 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3283",
-      "to": "pmf_dScMgPachinko_c_Bg_StateScroll",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateScroll, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x290 loads 0x0213d8a0 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateScroll at 0x020faac8). Re-keyed from @3281 to @3283 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3237",
-      "to": "pmf_dScMgPachinko_c_BobOmb_StateWaitGrab",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateWaitGrab, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x220 loads 0x0213d8a8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateWaitGrab at 0x020fe2e4). Re-keyed from @3235 to @3237 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3255",
-      "to": "pmf_dScMgPachinko_c_Ball_StateGlide",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateGlide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x24c loads 0x0213d8b0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateGlide at 0x020fd088). Re-keyed from @3253 to @3255 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3243",
-      "to": "pmf_dScMgPachinko_c_BobOmb_StateFallAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFallAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x230 loads 0x0213d8b8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFallAway at 0x020fe90c). Re-keyed from @3241 to @3243 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3247",
-      "to": "pmf_dScMgPachinko_c_Ball_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x238 loads 0x0213d8c0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateWaiting at 0x020fd9cc). Re-keyed from @3245 to @3247 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3249",
-      "to": "pmf_dScMgPachinko_c_Ball_StateFall",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateFall, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x23c loads 0x0213d8c8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateFall at 0x020fd894). Re-keyed from @3247 to @3249 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3267",
-      "to": "pmf_dScMgPachinko_c_Pipe_StateIdle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x264 loads 0x0213d8d0 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateIdle at 0x020fc1f8). Re-keyed from @3265 to @3267 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3259",
-      "to": "pmf_dScMgPachinko_c_Ball_StatePop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StatePop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x254 loads 0x0213d8d8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StatePop at 0x020fce04). Re-keyed from @3257 to @3259 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3273",
-      "to": "pmf_dScMgPachinko_c_Flyer_StateCross",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateCross, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x280 loads 0x0213d8e0 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateCross at 0x020fb230). Re-keyed from @3271 to @3273 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3271",
-      "to": "pmf_dScMgPachinko_c_Flyer_StateDescend",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateDescend, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x270 loads 0x0213d8e8 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateDescend at 0x020fb45c). Re-keyed from @3269 to @3271 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3239",
-      "to": "pmf_dScMgPachinko_c_BobOmb_StateAim",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateAim, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x224 loads 0x0213d8f0 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateAim at 0x020fe394). Re-keyed from @3237 to @3239 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3241",
-      "to": "pmf_dScMgPachinko_c_BobOmb_StateFlying",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFlying, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x22c loads 0x0213d8f8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFlying at 0x020fe750). Re-keyed from @3239 to @3241 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3285",
-      "to": "pmf_dScMgPachinko_c_Bg_StateSinkOut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateSinkOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x284 loads 0x0213d900 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateSinkOut at 0x020fa9c8). Re-keyed from @3283 to @3285 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3245",
-      "to": "pmf_dScMgPachinko_c_BobOmb_StateRemove",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x234 loads 0x0213d908 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateRemove at 0x020fea54). Re-keyed from @3243 to @3245 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3281",
-      "to": "pmf_dScMgPachinko_c_Bg_StateRiseIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateRiseIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x28c loads 0x0213d918 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateRiseIn at 0x020fab70). Re-keyed from @3279 to @3281 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3253",
-      "to": "pmf_dScMgPachinko_c_Ball_StateDive",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDive, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x248 loads 0x0213d920 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDive at 0x020fd17c). Re-keyed from @3251 to @3253 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3279",
-      "to": "pmf_dScMgPachinko_c_Bg_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x288 loads 0x0213d928 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateWaiting at 0x020fac48). Re-keyed from @3277 to @3279 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3261",
-      "to": "pmf_dScMgPachinko_c_Pipe_StatePick",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StatePick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x25c loads 0x0213d930 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StatePick at 0x020fc718). Re-keyed from @3259 to @3261 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@3265",
-      "to": "pmf_dScMgPachinko_c_Pipe_StateSink",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateSink, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x260 loads 0x0213d938 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateSink at 0x020fc2ec). Re-keyed from @3263 to @3265 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "to": "pmf_dScMgPachinko_c_Flyer_StateWaiting",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x26c loads 0x0213d878 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateWaiting at 0x020fb4e0). Re-keyed from @3267 to @3269 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3269 to @3275 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@3263",
+      "to": "pmf_dScMgPachinko_c_Ball_StateSpinAway",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateSpinAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x250 loads 0x0213d880 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateSpinAway at 0x020fcec4). Re-keyed from @3255 to @3257 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3257 to @3263 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3283",
+      "to": "pmf_dScMgPachinko_c_Flyer_StateLeave",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateLeave, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x27c loads 0x0213d888 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateLeave at 0x020fb0fc). Re-keyed from @3275 to @3277 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3277 to @3283 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3281",
+      "to": "pmf_dScMgPachinko_c_Flyer_StatePause",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x278 loads 0x0213d890 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StatePause at 0x020fb1c4). Re-keyed from @3273 to @3275 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3275 to @3281 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3257",
+      "to": "pmf_dScMgPachinko_c_Ball_StateDrift",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDrift, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x244 loads 0x0213d898 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDrift at 0x020fd2d8). Re-keyed from @3249 to @3251 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3251 to @3257 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3289",
+      "to": "pmf_dScMgPachinko_c_Bg_StateScroll",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateScroll, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x290 loads 0x0213d8a0 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateScroll at 0x020faac8). Re-keyed from @3281 to @3283 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3283 to @3289 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3243",
+      "to": "pmf_dScMgPachinko_c_BobOmb_StateWaitGrab",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateWaitGrab, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x220 loads 0x0213d8a8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateWaitGrab at 0x020fe2e4). Re-keyed from @3235 to @3237 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3237 to @3243 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3261",
+      "to": "pmf_dScMgPachinko_c_Ball_StateGlide",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateGlide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x24c loads 0x0213d8b0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateGlide at 0x020fd088). Re-keyed from @3253 to @3255 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3255 to @3261 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3249",
+      "to": "pmf_dScMgPachinko_c_BobOmb_StateFallAway",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFallAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x230 loads 0x0213d8b8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFallAway at 0x020fe90c). Re-keyed from @3241 to @3243 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3243 to @3249 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3253",
+      "to": "pmf_dScMgPachinko_c_Ball_StateWaiting",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x238 loads 0x0213d8c0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateWaiting at 0x020fd9cc). Re-keyed from @3245 to @3247 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3247 to @3253 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3255",
+      "to": "pmf_dScMgPachinko_c_Ball_StateFall",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateFall, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x23c loads 0x0213d8c8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateFall at 0x020fd894). Re-keyed from @3247 to @3249 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3249 to @3255 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3273",
+      "to": "pmf_dScMgPachinko_c_Pipe_StateIdle",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x264 loads 0x0213d8d0 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateIdle at 0x020fc1f8). Re-keyed from @3265 to @3267 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3267 to @3273 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3265",
+      "to": "pmf_dScMgPachinko_c_Ball_StatePop",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StatePop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x254 loads 0x0213d8d8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StatePop at 0x020fce04). Re-keyed from @3257 to @3259 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3259 to @3265 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3279",
+      "to": "pmf_dScMgPachinko_c_Flyer_StateCross",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateCross, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x280 loads 0x0213d8e0 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateCross at 0x020fb230). Re-keyed from @3271 to @3273 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3273 to @3279 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3277",
+      "to": "pmf_dScMgPachinko_c_Flyer_StateDescend",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateDescend, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x270 loads 0x0213d8e8 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateDescend at 0x020fb45c). Re-keyed from @3269 to @3271 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3271 to @3277 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3245",
+      "to": "pmf_dScMgPachinko_c_BobOmb_StateAim",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateAim, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x224 loads 0x0213d8f0 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateAim at 0x020fe394). Re-keyed from @3237 to @3239 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3239 to @3245 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3247",
+      "to": "pmf_dScMgPachinko_c_BobOmb_StateFlying",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFlying, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x22c loads 0x0213d8f8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFlying at 0x020fe750). Re-keyed from @3239 to @3241 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3241 to @3247 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3291",
+      "to": "pmf_dScMgPachinko_c_Bg_StateSinkOut",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateSinkOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x284 loads 0x0213d900 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateSinkOut at 0x020fa9c8). Re-keyed from @3283 to @3285 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3285 to @3291 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3251",
+      "to": "pmf_dScMgPachinko_c_BobOmb_StateRemove",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x234 loads 0x0213d908 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateRemove at 0x020fea54). Re-keyed from @3243 to @3245 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3245 to @3251 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3287",
+      "to": "pmf_dScMgPachinko_c_Bg_StateRiseIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateRiseIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x28c loads 0x0213d918 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateRiseIn at 0x020fab70). Re-keyed from @3279 to @3281 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3281 to @3287 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3259",
+      "to": "pmf_dScMgPachinko_c_Ball_StateDive",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDive, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x248 loads 0x0213d920 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDive at 0x020fd17c). Re-keyed from @3251 to @3253 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3253 to @3259 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3285",
+      "to": "pmf_dScMgPachinko_c_Bg_StateWaiting",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x288 loads 0x0213d928 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateWaiting at 0x020fac48). Re-keyed from @3277 to @3279 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3279 to @3285 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3267",
+      "to": "pmf_dScMgPachinko_c_Pipe_StatePick",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StatePick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x25c loads 0x0213d930 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StatePick at 0x020fc718). Re-keyed from @3259 to @3261 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3261 to @3267 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3271",
+      "to": "pmf_dScMgPachinko_c_Pipe_StateSink",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateSink, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x260 loads 0x0213d938 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateSink at 0x020fc2ec). Re-keyed from @3263 to @3265 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3265 to @3271 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@3269",
       "to": "pmf_dScMgPachinko_c_Pipe_StateRise",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x258 loads 0x0213d940 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateRise at 0x020fc500). Re-keyed from @3261 to @3263 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x258 loads 0x0213d940 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateRise at 0x020fc500). Re-keyed from @3261 to @3263 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3263 to @3269 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

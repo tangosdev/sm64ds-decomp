@@ -37,8 +37,8 @@ typedef struct OSiAlarmQueue {
 
 extern void OSi_SetTimerReserved(int timerNum);
 
-extern u16 OSi_UseAlarm;
-extern OSiAlarmQueue OSi_AlarmQueue;
+u16 OSi_UseAlarm;
+OSiAlarmQueue OSi_AlarmQueue;
 
 void OSi_AlarmHandler(void *arg);
 void OSi_InsertAlarm(OSAlarm *alarm, u64 fire);

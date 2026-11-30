@@ -38,7 +38,7 @@ extern "C" {
 #endif
 
 extern struct VecFx32 data_ov002_0210af00;
-extern Vector3 sMascotWalkerOffset;
+extern const struct VecFx32 sMascotWalkerOffset;
 extern Vector3 data_020755d4;
 extern Vector3 data_ov009_02113d8c[];
 extern Vector3 data_ov009_02113de0[];
@@ -166,8 +166,8 @@ extern int sMgQuitY;
 extern int sMgPlayAgainX;
 extern int gMgCoinsInPlay;
 extern const int sMiniGmGroupBases[];
-extern int sTrmpItemHitWidths[];
-extern int sTrmpRowScreenY[];
+extern const int sTrmpItemHitWidths[];
+extern const int sTrmpRowScreenY[];
 extern struct OamAttr *sMCarloHudSprite;
 extern struct OamAttr *sCardPayoutRowSprites[6];
 extern struct OamAttr *sJumpLifeIconSprite;
@@ -331,12 +331,9 @@ extern int func_ov002_020baa98;
 extern int func_ov002_020bd250(char *, unsigned char *);
 extern int func_ov002_020c51d0(void *, void *);
 extern int func_ov002_020c56f0(struct daPly_c *, unsigned char);
-extern int func_ov002_020cf700(void *);
 extern int func_ov002_020d5ab4(void *);
 extern int func_ov002_020d6dac(struct daPly_c *);
-extern int func_ov002_020de328(void *);
 extern int func_ov002_020df300(struct daPly_c *);
-extern int func_ov002_020e10a8(void *);
 extern int Mg_GetSavedRecord1(void);
 extern int Mg_GetSavedRecord0(void);
 extern void Mg_DrawSpriteListEntry(void *, int, int, struct Matrix2x2 *);
@@ -642,7 +639,6 @@ extern void GXS_LoadBG0Scr(const void *, int, int);
 extern void MI_CpuFill8(void *, unsigned char, unsigned int);
 extern void __cxa_vec_delete(void *, int, int, void (*)(void *));
 
-extern void func_ov002_020bcdf0(struct daPly_c *);
 extern void func_ov002_020cd190(struct daPly_c *);
 extern void func_ov002_020cd2c4(void *);
 extern void func_ov002_020cd308(void *);
@@ -650,7 +646,6 @@ extern void func_ov002_020cd39c(void *);
 extern void func_ov002_020cd3e0(void *);
 extern void func_ov002_020d2e74(void *);
 extern void func_ov002_020d99a4(struct daPly_c *);
-extern void func_ov002_020db54c(void *, int, int, short);
 extern void func_ov002_020db704(void *);
 extern void func_ov002_020dc09c(struct daPly_c *);
 extern void func_ov002_020e3e00(void *, void *, u32);

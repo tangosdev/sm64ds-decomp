@@ -36,7 +36,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "TrmpLine.h"
 #include "TrmpItem.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "dExtSimpleModel_c.h"
 #include "dExtAnmTexSRT_c.h"
 #include "math/Approach.h"
@@ -101,11 +101,12 @@ void *sTrmpJumpers[5];
 /* Other units' data. */
 extern MgCamera *sMgSubCamera;
 extern int sTrmpItemHitsOff; /* d_mg_trmpln2_mario: stops item scoring */
-extern int sTrmpItemPatrolLimits[];
-extern int sTrmpItemPatrolSpeed[];
+extern const unsigned short sTrmpLineDiffuse[4] = {0x7fff, 0x13ff, 0x011f, 0x0000};
+extern const unsigned short sTrmpLineAmbient[4] = {0x3def, 0x018c, 0x318c, 0x0000};
+extern const int sTrmpItemHitWidths[3] = {0x16000, 0x20000, 0x30000};
+extern const int sTrmpItemPatrolLimits[3] = {0x48000, 0x40000, 0x38000};
+extern const int sTrmpItemPatrolSpeed[3] = {0x1200, 0x1000, 0x0e00};
 extern int sTrmpLineFlexWeights[];
-extern unsigned short sTrmpLineDiffuse[];
-extern unsigned short sTrmpLineAmbient[];
 extern int sTrmpLineTexCoords[];
 char sTrmpLinePltt[32] = {
     0x1f, 0x00, 0x3f, 0x00, 0x5f, 0x04, 0x9f, 0x0c, 0xff, 0x14, 0x1f, 0x1d, 0x5f, 0x25, 0x9f, 0x31,
@@ -178,14 +179,14 @@ char sTrmpLineTex[0x400] = {
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
 };
 extern BTA_File sTrmpItemTextureAnim;
-extern int sTrmpLinePushWeakPitchMid;
-extern int sTrmpLinePushWeakPitchEnd;
-extern int sTrmpLinePushStrongPitchMid;
-extern int sTrmpLinePushStrongPitchEnd;
-extern int sTrmpLineWeakPitchEnd;
-extern int sTrmpLineWeakPitchMid;
-extern int sTrmpLineStrongPitchEnd;
-extern int sTrmpLineStrongPitchMid;
+int sTrmpLinePushStrongPitchMid = 0x118;
+int sTrmpLineStrongPitchEnd = 0xfffffeca;
+int sTrmpLineWeakPitchEnd = 0xfffffeca;
+int sTrmpLineWeakPitchMid = 0x118;
+int sTrmpLineStrongPitchMid = 0x118;
+int sTrmpLinePushStrongPitchEnd = 0xfffffeca;
+int sTrmpLinePushWeakPitchMid = 0x118;
+int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
 extern Vector3 data_020a0ebc;
 extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
 extern Quaternion data_02092768; /* identity */
@@ -606,7 +607,7 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     ProjectOnLine(jumper, &currentProjection, &previousProjection);
 
     {
-        int *halfLengths = sTrmpItemHitWidths;
+        const int *halfLengths = sTrmpItemHitWidths;
         lineStart.x = -halfLengths[mSizeIdx];
         lineStart.y = 0;
         lineEnd.x = halfLengths[mSizeIdx];
@@ -614,11 +615,11 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     }
 
     // The projections must straddle the line without lying on it together.
-    Vec2_Sub(&testDirection, &lineEnd, &lineStart);
-    Vec2_Sub(&firstOffset, &currentProjection, &lineStart);
-    Vec2_Sub(&secondOffset, &previousProjection, &lineStart);
-    currentSide = func_0203d524(&testDirection, &firstOffset);
-    previousSide = func_0203d524(&testDirection, &secondOffset);
+    testDirection.SetDiff(&lineEnd, &lineStart);
+    firstOffset.SetDiff(&currentProjection, &lineStart);
+    secondOffset.SetDiff(&previousProjection, &lineStart);
+    currentSide = testDirection.Cross(&firstOffset);
+    previousSide = testDirection.Cross(&secondOffset);
     if (currentSide < -1)
         currentSide = -1;
     else if (currentSide > 1)
@@ -630,14 +631,14 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     if (currentSide * previousSide <= 0 && (currentSide != 0 || previousSide != 0)) {
 
         // Require an intersection strictly between the two line endpoints.
-        Vec2_Sub(&movementDirection, &currentProjection, &previousProjection);
+        movementDirection.SetDiff(&currentProjection, &previousProjection);
         testDirection = movementDirection;
-        Vec2_Sub(&toEnd, &lineEnd, &currentProjection);
+        toEnd.SetDiff(&lineEnd, &currentProjection);
         firstOffset = toEnd;
-        Vec2_Sub(&toStart, &lineStart, &currentProjection);
+        toStart.SetDiff(&lineStart, &currentProjection);
         secondOffset = toStart;
-        endSide = func_0203d524(&testDirection, &firstOffset);
-        startSide = func_0203d524(&testDirection, &secondOffset);
+        endSide = testDirection.Cross(&firstOffset);
+        startSide = testDirection.Cross(&secondOffset);
         if (endSide < -1)
             endSide = -1;
         else if (endSide > 1)
@@ -951,7 +952,7 @@ void TrmpLine::Draw() {
     G3_TexPlttBase((u32)sTrmpLinePlttAddr, GX_TEXFMT_PLTT16);
     {
         int polygonId = mSlotIndex;
-        unsigned short *diffuse = sTrmpLineDiffuse;
+        const unsigned short *diffuse = sTrmpLineDiffuse;
         /* Load-bearing launder: a plain mAlpha read reorders the
            POLYGON_ATTR loads (28 words differ). r63: a const pointer to
            mAlpha, an int or u8 local, and the attribute bits in SDK
@@ -1232,28 +1233,28 @@ int TrmpLine::PushJumper() {
         lineEnd.x = mHalfWidth;
         lineEnd.y = 0;
 
-        Vec2_Sub(&edgeDirection, &lineStart, &lineEnd);
-        Vec2_Sub(&firstOffset, &lineStart, &previousProjection);
-        Vec2_Sub(&secondOffset, &lineStart, &currentProjection);
+        edgeDirection.SetDiff(&lineStart, &lineEnd);
+        firstOffset.SetDiff(&lineStart, &previousProjection);
+        secondOffset.SetDiff(&lineStart, &currentProjection);
 
         crossedLine = 0;
-        previousSide = func_0203d524(&edgeDirection, &firstOffset);
-        currentSide = func_0203d524(&edgeDirection, &secondOffset);
+        previousSide = edgeDirection.Cross(&firstOffset);
+        currentSide = edgeDirection.Cross(&secondOffset);
         previousSide = CLAMP(previousSide, -1, 1);
         currentSide = CLAMP(currentSide, -1, 1);
 
         if (previousSide * currentSide <= 0 && previousSide > currentSide) {
             Vector2 edge, e1, e2;
             int startSide, endSide;
-            Vec2_Sub(&edge, &previousProjection, &currentProjection);
+            edge.SetDiff(&previousProjection, &currentProjection);
             edgeDirection = edge;
-            Vec2_Sub(&e1, &previousProjection, &lineStart);
+            e1.SetDiff(&previousProjection, &lineStart);
             firstOffset = e1;
-            Vec2_Sub(&e2, &previousProjection, &lineEnd);
+            e2.SetDiff(&previousProjection, &lineEnd);
             secondOffset = e2;
 
-            startSide = func_0203d524(&edgeDirection, &firstOffset);
-            endSide = func_0203d524(&edgeDirection, &secondOffset);
+            startSide = edgeDirection.Cross(&firstOffset);
+            endSide = edgeDirection.Cross(&secondOffset);
             startSide = CLAMP(startSide, -1, 1);
             endSide = CLAMP(endSide, -1, 1);
             if (startSide * endSide <= 0)
@@ -1764,7 +1765,7 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
         midpoint.y = y12;
     }
 
-    if (func_0203d434(&direction) == 0)
+    if (direction.Normalize() == 0)
         return 0;
 
     {
@@ -1775,17 +1776,17 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
             return 0;
     }
 
-    if (Vec2_Len(&delta) < 0x30000) {
+    if (delta.Len() < 0x30000) {
         weightedYProduct = (long long)direction.y * 0xc00 + 0x800;
         weightedY = (int)(weightedYProduct >> 12);
         scaledDirection.x = direction.x;
         scaledDirection.y = direction.y;
         scaledDirection.y = weightedY;
-        scaledDirectionLength = Vec2_Len(&scaledDirection);
-        func_0203d630(&direction, FX_Div(0x18000, scaledDirectionLength));
+        scaledDirectionLength = scaledDirection.Len();
+        direction.Scale(FX_Div(0x18000, scaledDirectionLength));
 
-        func_0203d704(&adjustedStart, &midpoint, &direction);
-        Vec2_Sub(&adjustedEnd, &midpoint, &direction);
+        adjustedStart.SetSum(&midpoint, &direction);
+        adjustedEnd.SetDiff(&midpoint, &direction);
 
         startPoint[0] = (s16)(adjustedStart.x >> 12);
         startPoint[1] = (s16)(adjustedStart.y >> 12);

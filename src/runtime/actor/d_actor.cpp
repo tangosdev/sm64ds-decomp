@@ -61,10 +61,14 @@ s16 atan2(s32, s32);
 
 extern Vector3 *data_0209b460;
 extern const Vector3_16 *data_0209b45c;
-extern s16 data_0208e378;
 extern "C" {
 /* local extern: no header declares it. */
 int func_0203b244(void *list, void *node);
+/* Death-table id staged for the constructor, then the cached farthest and
+   closest player distances. The halfword is followed by two zero pad bytes. */
+s16 data_0208e378 = -1;
+int data_0208e37c = (int)0x80000000;
+int data_0208e380 = 0x7fffffff;
 }
 
 /* local extern: no header declares it. The actor registry, indexed by actorID. */
@@ -436,10 +440,6 @@ void dActor_c::DropShadowScaleXYZ(dExtShadowModel_c &shadow, Matrix4x3 &matrix, 
     shadow.InitModel(&matrix, scaleX, scaleY, scaleZ, opacity);
 }
 
-extern int data_0208e380;
-/* distance to the cached closest player */
-extern int data_0208e37c;
-/* distance to the cached farthest player */
 extern unsigned char gNumPlayers;
 /* number of players */
 extern daPly_c *gPlayers[];
@@ -821,7 +821,7 @@ extern dCamera_c *gCamera;
 /* the camera */
 
 void dActor_c::Earthquake(const Vector3 &pos, fx32 magnitude) {
-    gCamera->func_0200d8c8(&pos, magnitude);
+    gCamera->ShakeFromPoint(&pos, magnitude);
 }
 
 int dActor_c::OnYoshiTryEat()

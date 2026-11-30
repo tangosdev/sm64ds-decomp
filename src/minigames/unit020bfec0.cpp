@@ -88,11 +88,13 @@ extern Vector3 data_020a0ebc;
 extern Vector3_16 data_020a0edc;
 /* Per-record constants and tables in arm9. */
 extern Vector3 sPetalUpAxis;
-extern Vector3 sMascotWalkerOffset;
+/* 20.12 point the paused walker aims at. */
+extern "C" const VecFx32 sMascotWalkerOffset = {0, 0x8000, 0x100000};
 extern Vector3 sPresenterScale;
 Matrix4x3 sDealerIdentityMtx = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                 0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
-extern short sDealerLampTimes[];
+/* Lamp blink frames for patterns 0..7. Pattern 0 is unused; the cycle is 1..7. */
+extern "C" const short sDealerLampTimes[8] = {120, 30, 30, 120, 30, 30, 180, 120};
 /* The mascot walker's four routes, each paired with its reverse; 20.12 world
    points the walk cycle visits in order. */
 extern "C" VecFx32 data_ov006_0213ad58[4];

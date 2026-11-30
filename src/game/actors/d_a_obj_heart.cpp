@@ -20,6 +20,7 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #pragma defer_codegen off
 
 #include "common.h"
+#include "SpawnInfo.h"
 #include "daObjHeart_c.h"
 #include "daPly_c.h"
 #include "SharedFilePtr.h"
@@ -109,6 +110,17 @@ s32 daObjHeart_c::InitResources() {
 daObjHeart_c *daObjHeart_c_classInit(void) {
     return new daObjHeart_c();
 }
+
+extern "C" SpawnInfo<daObjHeart_c> g_profile_HEART = {
+    daObjHeart_c_classInit,
+    0x0129,     /* behavior priority */
+    0x00aa,     /* render priority */
+    0x00000003, /* actorFlags */
+    0x00060000,
+    0x00060000,
+    0x01000000,
+    0x01000000,
+};
 
 /* Retail initializer order: model 0x470, then animation 0x471. mwcc emits
  * __sinit_d_a_obj_heart.cpp from these two definitions. */

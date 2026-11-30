@@ -270,9 +270,11 @@ void dScMgPanel_c::EnableOverlayLayer() {
     gSubScreenLayers[0] |= 1;
 }
 
+extern const int sPanelShakeOffsets[5] = {2, -2, 2, -2, 2};
+extern const int data_ov006_0212ed00[5] = {1, -1, 1, -1, 1};
+
 void dScMgPanel_c::Shake_StateLoseTry(int index) {
     extern u8 gSubScreenLayers;
-    extern int data_ov006_0212ed00[];
     mShake[index].timer++;
     if (mShake[index].timer >= 32) {
         mShake[index].timer = 0;
@@ -293,7 +295,6 @@ extern "C" {
 void SetSubBg0Offset(int a, int b);
 }
 void dScMgPanel_c::Shake_StateShake(int index) {
-    extern int sPanelShakeOffsets[];
     mShake[index].timer++;
     if (mShake[index].timer >= 32) {
         mShake[index].timer = 0;

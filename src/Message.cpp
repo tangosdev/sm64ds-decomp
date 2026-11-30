@@ -30,8 +30,8 @@
  * - BG pointer getters are the SDK's G2_ / G2S_ functions
  *   (nitro/gx/gx_bgcnt.h). They return void *, so each call site casts
  *   to the type it computes with.
- * - Address-named helpers stay address-named. The ROM has no English name
- *   for them.
+ * - The ROM has no English name for these helpers. The named ones are
+ *   read off their bodies and callers; the func_ ones have no evidence yet.
  * - Message::SetTextGlobals opens the file: it is first by address
  *   (0x0201cb2c). dScStage_c::UpdateMessage, the stage's per-frame message
  *   driver, follows it.
@@ -232,7 +232,7 @@ void Message::func_0201cd08(int arg) {
     volatile unsigned short ls;
     int p, s;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d668 = 1;
     data_0209d6a8 = 0;
     p = (u32)G2S_GetBG0CharPtr() + 0x4000;
@@ -242,7 +242,7 @@ void Message::func_0201cd08(int arg) {
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
     gCurrentMsgId = arg;
-    func_0201d418(gCurrentMsgId == 0x29a ? 0x105 : 0xc5, 0xb0);
+    DrawCenteredLines(gCurrentMsgId == 0x29a ? 0x105 : 0xc5, 0xb0);
     gCurrentMsgId = 0x293;
     data_0209d6a8 = data_0209d6a8 << 1;
     Message_DrawCenteredLine(0x285, 0xa);
@@ -257,7 +257,7 @@ void Message::DisplaySaveStatusText(unsigned short n)
     int p, s;
     gCurrentMsgId = n;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d668 = 1;
     data_0209d6a8 = 0;
     data_0209d674 = 0;
@@ -267,15 +267,15 @@ void Message::DisplaySaveStatusText(unsigned short n)
     s = (u32)G2S_GetBG0ScrPtr();
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
-    func_0201d418(0x109, 0x70);
+    DrawCenteredLines(0x109, 0x70);
 }
 
-void Message::func_0201cebc(short a0) {
+void Message::DisplayGameOverText(short a0) {
     volatile unsigned short v;
     volatile int z;
     gCurrentMsgId = a0;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d668 = 1;
     data_0209d6a8 = 0;
     data_0209d674 = 0;
@@ -295,7 +295,7 @@ void Message::func_0201cebc(short a0) {
 }
 
 void Message::DisplayLevelClearText(u16 msgID, u8 course) {
-    func_0201d850(course);
+    DrawCourseTitle(course);
     gCurrentMsgId = msgID;
     data_0209d668 = 1;
     func_0201e220(1);
@@ -304,10 +304,10 @@ void Message::DisplayLevelClearText(u16 msgID, u8 course) {
 void Message::func_0201cfb8(int msgID) {
     gCurrentMsgId = msgID;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d668 = 1;
     data_0209d6a8 = 0;
-    func_0201d418(0xcf, 0x68);
+    DrawCenteredLines(0xcf, 0x68);
 }
 
 void Message::DisplayOptionsMenuText(s16 n) {
@@ -323,9 +323,9 @@ void Message::DisplayOptionsMenuText(s16 n) {
     func_0201cfb8(n);
     gCurrentMsgId = 0x287;
     data_0209d6c0 = 1;
-    func_0201d418(0x18f, 0x28);
+    DrawCenteredLines(0x18f, 0x28);
     gCurrentMsgId = gCurrentMsgId + 1;
-    func_0201d418(0x197, 0x28);
+    DrawCenteredLines(0x197, 0x28);
     data_0209d6a8 = data_0209d6a8 << 1;
     gCurrentMsgId = 0x283;
     Message_DrawCenteredLine(0x280, 0x20);
@@ -339,7 +339,7 @@ void LoadControllerModeText(int param0) {
 
     gCurrentMsgId = param0;
     data_0209d660 = 0;
-    Message::func_0201eaac();
+    Message::ResetGlobals();
 
     data_0209d668 = 1;
     data_0209d6a8 = 0;
@@ -408,7 +408,7 @@ void Message::DisplayControllerModeText(unsigned short n)
     int p, s;
     gCurrentMsgId = n;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d668 = 1;
     data_0209d6a8 = 0;
     data_0209d674 = 0;
@@ -418,17 +418,17 @@ void Message::DisplayControllerModeText(unsigned short n)
     s = (u32)G2S_GetBG0ScrPtr();
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
-    func_0201d418(0xa9, 0x70);
+    DrawCenteredLines(0xa9, 0x70);
     gCurrentMsgId = gCurrentMsgId + 1;
-    func_0201d418(0x149, 0x70);
+    DrawCenteredLines(0x149, 0x70);
     gCurrentMsgId = gCurrentMsgId + 1;
-    func_0201d418(0x1e9, 0x70);
+    DrawCenteredLines(0x1e9, 0x70);
     data_0209d6a8 = data_0209d6a8 << 1;
     gCurrentMsgId = gCurrentMsgId + 1;
     Message_DrawCenteredLine(0x280, 0x20);
 }
 
-void Message::func_0201d418(int p0, int p1) {
+void Message::DrawCenteredLines(int p0, int p1) {
     volatile int li;
     int i;
     int idx = gCurrentMsgId;
@@ -439,7 +439,7 @@ void Message::func_0201d418(int p0, int p1) {
                     ((MessageEntry *)(base + idx * 8))->textOffset;
     data_0209d6bc = 0;
     do {
-        func_0201b6f8(0);
+        MeasureLine(0);
         data_0209d65c = (p1 - data_0209d6b0) >> 1;
         {
             int cp = (u32)G2S_GetBG0CharPtr() + 0x4000;
@@ -454,7 +454,7 @@ void Message::func_0201d418(int p0, int p1) {
             }
         }
         Message::LayoutLine();
-        func_0201b388(n);
+        DrawLine(n);
         data_0209d6c0 = 1;
         data_0209d6a8 = data_0209d6a8 + n;
         p0 = (unsigned short)(p0 + 0x40);
@@ -472,7 +472,7 @@ void Message_DrawLineBG2(void) {
     gCurrentMsgEntry = (u8 *)(base + idx * 8);
     data_0209d6f4 = gMessageBankBase + 0x28 + gMessageInfoSection->sectionSize +
                     ((MessageEntry *)(base + idx * 8))->textOffset;
-    Message::func_0201b6f8(1);
+    Message::MeasureLine(1);
     data_0209d65c = 0;
     n = ((data_0209d6b0 + 7) / 8) << 6;
     {
@@ -503,7 +503,7 @@ extern "C" void Message_DrawCenteredLine(int mapPos, int width) {
     gCurrentMsgEntry = (u8 *)(base + idx * 8);
     data_0209d6f4 = gMessageBankBase + 0x28 + gMessageInfoSection->sectionSize +
                     ((MessageEntry *)(base + idx * 8))->textOffset;
-    Message::func_0201b6f8(1);
+    Message::MeasureLine(1);
     old = data_0209d6b0;
     data_0209d65c = ((width * 8 - old) & 0xf) >> 1;
     data_0209d6b0 = old + data_0209d65c;
@@ -530,7 +530,7 @@ extern "C" void Message_DrawCenteredLine(int mapPos, int width) {
    (course < 15) gets its number line, the course name and the star line.
    The star line leads with glyph 0xf0 when the star is collected or
    data_0209f20c is set, and with 0xf1 otherwise. */
-void Message::func_0201d850(u32 course) {
+void Message::DrawCourseTitle(u32 course) {
     u16 tile = 0x200;
     u16 mapPos = 0x80;
     /* The fill values go through the stack, as the cartridge does. */
@@ -539,7 +539,7 @@ void Message::func_0201d850(u32 course) {
     volatile s32 zeroGlyphs;
 
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d6a8 = 0;
     data_0209d65c = 0;
 
@@ -575,7 +575,7 @@ void Message::func_0201d850(u32 course) {
         Message::AddChar(data_0208ee74[num % 10]);
 
         data_0209d6a8 = (data_0209d6b0 + 7) / 8;
-        func_0201b388(data_0209d6a8);
+        DrawLine(data_0209d6a8);
         data_0209d6c0 = 1;
         n = data_0209d6a8;
         p = (u16 *)G2_GetBG3ScrPtr() + (mapPos + ((0x20 - n) >> 1));
@@ -611,7 +611,7 @@ void Message::func_0201d850(u32 course) {
         Message::LayoutLine();
 
         n = (u8)((data_0209d6b0 + 7) / 8);
-        func_0201b388(n);
+        DrawLine(n);
         p = (u16 *)G2_GetBG3ScrPtr() + (mapPos + ((0x20 - n) >> 1));
         /* The counter is set up behind the loop's entry test, as written
            here; a for loop starts it ahead of the test (10 words differ). */
@@ -673,7 +673,7 @@ void Message::func_0201d850(u32 course) {
         data_0209d65c = 0;
 
         n = (u8)((data_0209d6b0 + 7) / 8);
-        func_0201b388(n);
+        DrawLine(n);
         p = (u16 *)G2_GetBG3ScrPtr() + (mapPos + ((0x20 - n) >> 1));
         i = 0;
         if (i < n) {
@@ -708,7 +708,7 @@ void Message::func_0201d850(u32 course) {
         Message::LayoutLine();
 
         n = (u8)((data_0209d6b0 + 7) / 8);
-        func_0201b388(n);
+        DrawLine(n);
         p = (u16 *)G2_GetBG3ScrPtr() + (mapPos + ((0x20 - n) >> 1));
         for (i = 0; i < n; i++) {
             p[i] = (tile + i);
@@ -736,7 +736,7 @@ void Message::func_0201d850(u32 course) {
         Message::LayoutLine();
 
         n = (u8)((data_0209d6b0 + 7) / 8);
-        func_0201b388(n);
+        DrawLine(n);
         p = (u16 *)G2_GetBG3ScrPtr() + ((u16)(mapPos + 0x40) + ((0x20 - n) >> 1));
         for (i = 0; i < n; i++) {
             p[i] = (tile + i);
@@ -750,7 +750,7 @@ void Message::DisplayPauseText(unsigned short n, unsigned char b)
     volatile int li;
     volatile unsigned short ls;
     int p, s;
-    func_0201d850(b);
+    DrawCourseTitle(b);
     gCurrentMsgId = n;
     data_0209d6a8 = 0;
     data_0209d668 = 1;
@@ -775,7 +775,7 @@ void Message::DisplayDontSaveText(unsigned short n)
     volatile unsigned short ls;
     int p, s;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d668 = 1;
     data_0209d6a8 = 0;
     p = (u32)G2S_GetBG0CharPtr() + 0x4000;
@@ -785,7 +785,7 @@ void Message::DisplayDontSaveText(unsigned short n)
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
     gCurrentMsgId = n;
-    func_0201d418(0x105, 0xb0);
+    DrawCenteredLines(0x105, 0xb0);
     gCurrentMsgId = 0x293;
     data_0209d6a8 = data_0209d6a8 << 1;
     Message_DrawCenteredLine(0x285, 0xa);
@@ -822,7 +822,7 @@ void Message::DisplaySaveMenuText(u16 msgID)
 {
     gCurrentMsgId = msgID;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     data_0209d6a8 = 0;
     data_0209d668 = 1;
     func_0201e220(0);
@@ -840,7 +840,7 @@ void Message::DisplayText(int t) {
 
     gCurrentMsgId = t;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
 
     base = gMessageBankBase;
     idx = gCurrentMsgId;
@@ -861,13 +861,13 @@ void Message::DisplayText(int t) {
     MI_CpuFill16((void *)s, ls, 0x800);
 
     if (t != 0x1b3) {
-        func_0201b6f8(0);
+        MeasureLine(0);
         data_0209d6a8 = ((data_0209d6b0 + 7) / 8);
         data_0209d65c = 0;
         mapPos = 0x107;
     } else {
         data_0209d6f4 += 3;
-        func_0201b6f8(0);
+        MeasureLine(0);
         data_0209d65c = ((176 - data_0209d6b0) >> 1);
         data_0209d6a8 = 0x16;
         data_0209d678 = data_0209d65c & 7;
@@ -883,7 +883,7 @@ void Message::DisplayText(int t) {
     }
 
     LayoutLine();
-    func_0201b388(data_0209d6a8);
+    DrawLine(data_0209d6a8);
 }
 
 void Message::Display(unsigned int msg)
@@ -894,7 +894,7 @@ void Message::Display(unsigned int msg)
     volatile unsigned short ls2;
     int p, s;
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
     p = (int)G2_GetBG3CharPtr() + 0x4000;
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
@@ -931,7 +931,7 @@ void Message::DisplayStarNameForStarSelect(unsigned int msg)
 
     gCurrentMsgId = (msg + (SublevelToLevel(gNextSublevel) * 7 + 0x1b4));
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
 
     idx = gCurrentMsgId;
     data_0209d6c0 = 2;
@@ -939,7 +939,7 @@ void Message::DisplayStarNameForStarSelect(unsigned int msg)
     gCurrentMsgEntry = (u8 *)((char *)gMessageEntries + idx * 8);
     data_0209d6f4 = gMessageBankBase + 0x28 + gMessageInfoSection->sectionSize +
                     ((MessageEntry *)((char *)gMessageEntries + idx * 8))->textOffset;
-    func_0201b6f8(0);
+    MeasureLine(0);
 
     data_0209d65c = (256 - data_0209d6b0) / 2;
     data_0209d6a8 = 0x20;
@@ -954,7 +954,7 @@ void Message::DisplayStarNameForStarSelect(unsigned int msg)
     }
 
     LayoutLine();
-    func_0201b388(data_0209d6a8);
+    DrawLine(data_0209d6a8);
 }
 
 /* Shows the course name on the star-select screen (message base + 0x196)
@@ -974,7 +974,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
 
     gCurrentMsgId = (base + 0x196);
     data_0209d660 = 0;
-    func_0201eaac();
+    ResetGlobals();
 
     idx = gCurrentMsgId;
     gCurrentMsgEntry = (u8 *)((char *)gMessageEntries + idx * 8);
@@ -982,7 +982,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
           ((MessageEntry *)((char *)gMessageEntries + idx * 8))->textOffset;
     data_0209d6f4 = sum;
     data_0209d6f4 += 3;
-    func_0201b6f8(0);
+    MeasureLine(0);
 
     data_0209d65c = ((256 - data_0209d6b0) / 2);
     data_0209d6a8 = 0x20;
@@ -1010,7 +1010,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
 
     SetSubBg1Offset(0, 0);
     LayoutLine();
-    func_0201b388(data_0209d6a8);
+    DrawLine(data_0209d6a8);
 
     if (gCurrentMsgId >= 0x1a5)
         return;
@@ -1024,7 +1024,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
         sum += e->textOffset;
         data_0209d6f4 = sum;
     }
-    func_0201b6f8(0);
+    MeasureLine(0);
 
     data_0209d65c = ((210 - data_0209d6b0) / 2);
     data_0209d6a8 = 0x20;
@@ -1040,10 +1040,10 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
         map[j] = j + 0x240;
 
     LayoutLine();
-    func_0201b388(data_0209d6a8);
+    DrawLine(data_0209d6a8);
 }
 
-void Message::func_0201eaac(void) {
+void Message::ResetGlobals(void) {
     data_0209d6c0 = 0;
     data_0209d6b4 = 0;
     data_0209d69c = 0;
@@ -1077,7 +1077,7 @@ void Message::DisplaySaving(unsigned short n)
     MessageEntry *entry;
 
     gCurrentMsgId = n;
-    func_0201eaac();
+    ResetGlobals();
 
     data_0209d67c = 60;
     data_0209d660 = 1;
@@ -1158,7 +1158,7 @@ void Message::func_0201ef38(void) {
 /* Shows a credit text (message arg + 0x24e) on the sub screen's BG0: clears
    all of BG0's character tiles, then lays the message out one 32-tile line
    at a time, centred vertically on the screen. A negative arg only clears. */
-void Message::func_0201ef50(int arg) {
+void Message::DisplayCreditText(int arg) {
     volatile int zero;
     volatile int lineZero;
     int lines;
@@ -1168,7 +1168,7 @@ void Message::func_0201ef50(int arg) {
     char *chars;
     char *line;
 
-    func_0201eaac();
+    ResetGlobals();
     data_0209d660 = 0;
     gMsgBoxStyle = 0;
     data_0209d690 = 1;
@@ -1191,13 +1191,13 @@ void Message::func_0201ef50(int arg) {
     charOffset = (u16)(top << 10);
     data_0209d6e0 = (top << 5);
     while (data_0209d6bc != 8) {
-        func_0201b6f8(0);
+        MeasureLine(0);
         data_0209d65c = (256 - data_0209d6b0) >> 1;
         line = (char *)G2S_GetBG0CharPtr() + charOffset;
         lineZero = 0;
         MI_CpuFill32(line, lineZero, 0x800);
         Message::LayoutLine();
-        func_0201b388(0x20);
+        DrawLine(0x20);
         charOffset = (u16)(charOffset + 0x800);
         data_0209d6e0 = data_0209d6e0 + 0x40;
     }
@@ -1222,7 +1222,7 @@ void Message::func_0201f138(void) {
     u8* bcPtr;
 
     gCurrentMsgId = 0;
-    func_0201eaac();
+    ResetGlobals();
 
     idx = gCurrentMsgId;
     gMsgBoxWinLeft = 0x7f;
@@ -1279,7 +1279,7 @@ static inline int IsGameMode(int mode) {
    screen's text tiles and map, lays the box's tiles out row by row from tile
    0x200 (0x2200 on the sub screen), and pumps Message::Update until the
    open state reaches 4. */
-void Message::func_0201f32c(int msgID) {
+void Message::OpenMessage(int msgID) {
     MessageEntry *entry;
     u8 disp2;
     u8 t;
@@ -1299,7 +1299,7 @@ void Message::func_0201f32c(int msgID) {
         return;
 
     gCurrentMsgId = msgID;
-    func_0201eaac();
+    ResetGlobals();
 
     data_0209d660 = 1;
     gMsgBoxWinLeft = 0x7f;
@@ -1344,7 +1344,7 @@ void Message::func_0201f32c(int msgID) {
         gMsgBoxTop = (0x64 - (((entry->lineCount * 2 + 2) * 8) / 2));
         gMsgBoxWinLeft = 0x7f;
         gMsgBoxWinTop = 0x63;
-        if (func_0201fb4c() != 0)
+        if (ShouldLowerMusic() != 0)
             Sound::ChangeMusicVolume(0x40, 0xc999);
     }
 
@@ -1448,9 +1448,11 @@ void Message::func_0201f32c(int msgID) {
     GX_SetVisiblePlane(gMainScreenLayers);
 }
 
-/* Course ids that must not open the talk window. data_0209d664 is the byte
-   after the shared reset flag at data_0209d660. */
-int Message::func_0201fb4c(void) {
+/* Whether opening this message lowers the music (OpenMessage) and closing it
+   restores it (UpdateWindow). Not while PrepareTalk has already lowered it
+   (data_0209d664, the byte after the shared reset flag at data_0209d660),
+   not in game mode 2, and not for the message ids listed. */
+int Message::ShouldLowerMusic(void) {
     short v;
     unsigned int b;
     if (data_0209d664 != 0) goto no;
@@ -1491,14 +1493,14 @@ extern "C" int ObjectMessageIDToActualMessageID(s16 id) {
     return id;
 }
 
-void Message::func_0201fc88(s16 objectMsgID) {
+void Message::OpenObjectMessage(s16 objectMsgID) {
     s16 id = ObjectMessageIDToActualMessageID(objectMsgID);
-    func_0201f32c(id);
+    OpenMessage(id);
 }
 
 void Message::ResetAllGlobals()
 {
-    func_0201eaac();
+    ResetGlobals();
     data_0209d660 = 0;
 }
 

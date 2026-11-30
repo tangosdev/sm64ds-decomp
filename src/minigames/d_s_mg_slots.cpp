@@ -106,13 +106,12 @@ void Mg_GainCredits(int x);
 extern int Mg_GetSavedRecord0(void);
 extern int sSlot1ReelPos[][2];
 extern OamAttr *sSlot1Sprites[];
-extern unsigned char sSlot1Payouts[];
+unsigned char sSlot1Payouts[8] = {15, 10, 10, 5, 5, 20, 0, 0};
 extern void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx);
 extern void Mg_RenderSubSpritePalMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
 extern void Mg_SaveRecordPair(int a, int b);
 extern void Mg_PlayJingle(void *c);
 extern int sSlotReelScrollSpeeds[];
-extern u8 sSlot1Payouts[];
 extern s16 sSlotMatchBlinkX[][2];
 extern s16 sSlotMatchBlinkY[][2];
 

@@ -61,9 +61,10 @@
  * (notes/model-rtti-names.md); this TU does not emit a homeless _ZTI.
  *
  * deslop leftovers:
- *   func_ov002_020f2aec/2bf4/335c/340c/39ec keep opt_common_subs off
+ *   FadeInCredit, FadeOutCredit, func_ov002_020f335c, ShrinkWindowTop and
+ *   UpdateStarFrame keep opt_common_subs off
  *   brackets. The brackets bind per-member only under defer_codegen off.
- *   func_ov002_020f27e8 and the OAM tail family return a callee's r0 by
+ *   UpdateBurst and the OAM tail family return a callee's r0 by
  *   falling off the end; the callees are declared int so the passthrough
  *   is spelled.
  *   daDemo_c::RunCommand, the dispatcher RunDemoCommand (src/KuppaScript.cpp)
@@ -565,7 +566,7 @@ int daDemo_c::StartScroll() {
     return CreateScroll();
 }
 
-void StaffRoll::func_ov002_020f26e0() {
+void StaffRoll::DrawSparkles() {
     /* The kira callback's tracking records: dPa_c.h keeps them as opaque
        words, so OamEnt views each one as the sparkle sprite it draws. */
     struct OamEnt *e = (struct OamEnt *)this->kira.trackingRecords;
@@ -587,14 +588,14 @@ void StaffRoll::func_ov002_020f26e0() {
     }
 }
 
-void StaffRoll::func_ov002_020f2790(int p1, int p2, int p3, s16 p4) {
+void StaffRoll::SpawnSparkle(int p1, int p2, int p3, s16 p4) {
     kira.unk308 = p3;
     kira.unk30c = p4;
     kiraParticle = Particle::System::New(kiraParticle, kPtclEndingStarSparkle, p1 << 12, p2 << 12,
                                          0, 0, &kira);
 }
 
-int StaffRoll::func_ov002_020f27e8() {
+int StaffRoll::UpdateBurst() {
     if (burstActive == 0)
         return burstActive;
 
@@ -618,8 +619,8 @@ int StaffRoll::func_ov002_020f27e8() {
         }
     }
 
-    func_ov002_020f2790(0x80, 0x60, burstDefParam, burstSysParam);
-    func_ov002_020f2790(0x80, 0x60, burstDefParam, burstSysParam);
+    SpawnSparkle(0x80, 0x60, burstDefParam, burstSysParam);
+    SpawnSparkle(0x80, 0x60, burstDefParam, burstSysParam);
 
     if (burstTimer >= 30) {
         burstTimer = 0;
@@ -627,10 +628,10 @@ int StaffRoll::func_ov002_020f27e8() {
     }
     if (burstPeriods < 0xa)
         return burstPeriods;
-    return func_ov002_020f2984();
+    return StopBurst();
 }
 
-void StaffRoll::func_ov002_020f2958() {
+void StaffRoll::StartBurst() {
     burstActive = 1;
     burstDefParam = 0x199;
     burstSysParam = 0x199;
@@ -638,12 +639,12 @@ void StaffRoll::func_ov002_020f2958() {
     burstPeriods = 0;
 }
 
-int StaffRoll::func_ov002_020f2984() {
+int StaffRoll::StopBurst() {
     burstActive = 0;
     return (int)this;
 }
 
-void StaffRoll::func_ov002_020f2990() {
+void StaffRoll::DrawTheEnd() {
     int x, y;
     int idx;
 
@@ -660,21 +661,21 @@ void StaffRoll::func_ov002_020f2990() {
     OAM::Render(0, data_ov002_0210b988[idx], x, y, -1, 1, 0x1000, 0x1000, 0, -1);
 }
 
-void StaffRoll::func_ov002_020f2a48() {
-    /* 0x1d8/0x1d9 and the position: see func_ov002_020f2990. */
+void StaffRoll::ShowTheEnd() {
+    /* 0x1d8/0x1d9 and the position: see DrawTheEnd. */
     endActive = 1;
     endVisible = 1;
     endX = 524288;
     endY = 393216;
 }
 
-void StaffRoll::func_ov002_020f2a68() {
-    /* 0x1d8/0x1d9: see func_ov002_020f2990. */
+void StaffRoll::HideTheEnd() {
+    /* 0x1d8/0x1d9: see DrawTheEnd. */
     endActive = 0;
     endVisible = 0;
 }
 
-void StaffRoll::func_ov002_020f2a78(int i) {
+void StaffRoll::FinishCredit(int i) {
     this->credit[i].active = 0;
 }
 
@@ -686,7 +687,7 @@ void StaffRoll::func_ov002_020f2a88(int i) {
     this->credit[i].step++;
 }
 
-void StaffRoll::func_ov002_020f2aec(int idx) {
+void StaffRoll::FadeInCredit(int idx) {
 
     if (credit[idx].timer == 0) {
         gSubScreenLayers |= 1;
@@ -709,7 +710,7 @@ void StaffRoll::func_ov002_020f2aec(int idx) {
     G2S_BlendNone();
 }
 
-void StaffRoll::func_ov002_020f2bf4(int idx) {
+void StaffRoll::FadeOutCredit(int idx) {
 
     credit[idx].timer++;
     credit[idx].blendTimer++;
@@ -730,7 +731,7 @@ void StaffRoll::func_ov002_020f2bf4(int idx) {
     credit[idx].blend = 0;
     credit[idx].blendTimer = 0;
     gSubScreenLayers &= ~1;
-    Message::func_0201ef50(credit[idx].message);
+    Message::DisplayCreditText(credit[idx].message);
 }
 
 void StaffRoll::func_ov002_020f2d0c(int i) {
@@ -750,7 +751,7 @@ void StaffRoll::func_ov002_020f2d70(int i) {
 }
 
 extern StaffRollStep data_ov002_02110ebc[];
-void StaffRoll::func_ov002_020f2dd4() {
+void StaffRoll::UpdateCredit() {
     if (this->credit[0].active == 0)
         return;
     (this->*data_ov002_02110ebc[this->credit[0].step])(0);
@@ -771,15 +772,15 @@ void StaffRoll::StartCredit(int n) {
     n = (n - 1) << 1;
     credit[0].message = (unsigned char)n;
     Message::func_0201f108();
-    Message::func_0201ef50(n & 0xff);
+    Message::DisplayCreditText(n & 0xff);
     gSubScreenLayers |= 1;
 }
 
-void StaffRoll::func_ov002_020f2ea0() {
+void StaffRoll::StopCredit() {
     credit[0].active = 0;
 }
 
-void StaffRoll::func_ov002_020f2eac() {
+void StaffRoll::DrawDolls() {
     int i;
     for (i = 0; i < 5; i++) {
         if (dolls[i].visible != 0) {
@@ -789,7 +790,7 @@ void StaffRoll::func_ov002_020f2eac() {
     }
 }
 
-void StaffRoll::func_ov002_020f2f18(int a, int b) {
+void StaffRoll::MoveDolls(int a, int b) {
     int i = 0;
     do {
         if (dolls[i].active != 0) {
@@ -800,7 +801,7 @@ void StaffRoll::func_ov002_020f2f18(int a, int b) {
     } while (i < 5);
 }
 
-void StaffRoll::func_ov002_020f2f64() {
+void StaffRoll::AdvanceDollFrames() {
     int i;
     for (i = 0; i < 5; i++) {
         if (dolls[i].active != 0) {
@@ -809,9 +810,9 @@ void StaffRoll::func_ov002_020f2f64() {
     }
 }
 
-void StaffRoll::func_ov002_020f2f9c(int count) {
+void StaffRoll::PlaceDolls(int count) {
     int i;
-    int idx = func_ov002_020f5a94() - 2;
+    int idx = CountUnlockedCharacters() - 2;
     if (idx < 0) idx = 0;
     for (i = 0; i < count + 1; i++) {
         int ok = 0;
@@ -837,7 +838,7 @@ void StaffRoll::func_ov002_020f2f9c(int count) {
     }
 }
 
-void StaffRoll::func_ov002_020f30d4() {
+void StaffRoll::ClearDolls() {
     int i;
     for (i = 0; i < 5; i++) {
         dolls[i].active = 0;
@@ -845,7 +846,7 @@ void StaffRoll::func_ov002_020f30d4() {
     }
 }
 
-void StaffRoll::func_ov002_020f30f8(int i) {
+void StaffRoll::WidenWindow(int i) {
     unsigned short t;
     int oldA, oldB;
     int cc, dd, ee, ff;
@@ -884,7 +885,7 @@ void StaffRoll::func_ov002_020f30f8(int i) {
         this->window[i].bgY = 0;
 
     cc = this->window[i].bgX - oldA;
-    this->func_ov002_020f2f18(cc, this->window[i].bgY - oldB);
+    this->MoveDolls(cc, this->window[i].bgY - oldB);
 
     ee = this->window[i].right >> 12;
     ff = this->window[i].bottom >> 12;
@@ -895,14 +896,14 @@ void StaffRoll::func_ov002_020f30f8(int i) {
     SetSubBg2Offset(this->window[i].bgX >> 12, this->window[i].bgY >> 12);
 }
 
-void StaffRoll::func_ov002_020f32e4(int i) {
+void StaffRoll::SetupWidenWindow(int i) {
     this->window[i].delay = 0x10;
     this->window[i].stepX = 0x1800;
     this->window[i].stepY = 0x1800;
     this->window[i].step = 1;
 }
 
-void StaffRoll::func_ov002_020f3310(int idx) {
+void StaffRoll::UpdateWidenWindow(int idx) {
     unsigned char sel = this->window[idx].step;
     (this->*data_ov002_02110e24[sel])(idx);
 }
@@ -921,7 +922,7 @@ void StaffRoll::func_ov002_020f335c(int i) {
     G2S_SetWnd1Position(left, top, right, bottom);
 }
 
-void StaffRoll::func_ov002_020f340c(int i) {
+void StaffRoll::ShrinkWindowTop(int i) {
     this->window[i].top += 0x1800;
     if (this->window[i].top >= 0x66000) {
         this->window[i].top = 0x66000;
@@ -935,7 +936,7 @@ void StaffRoll::func_ov002_020f340c(int i) {
     G2S_SetWnd1Position(left, top, right, bottom);
 }
 
-void StaffRoll::func_ov002_020f34bc(int idx) {
+void StaffRoll::GrowWindow(int idx) {
     int flag;
     int a, b, c, d;
     int bs, cs, ds, as_;
@@ -967,7 +968,7 @@ void StaffRoll::func_ov002_020f34bc(int idx) {
     G2S_SetWnd1Position(bs, as_, cs, ds);
 }
 
-void StaffRoll::func_ov002_020f35e4(int i) {
+void StaffRoll::BeginOpenWindow(int i) {
     this->window[i].left = 0xe0000;
     this->window[i].top = 0x66000;
     this->window[i].right = 0xe0000;
@@ -992,30 +993,30 @@ void StaffRoll::func_ov002_020f35e4(int i) {
     this->window[i].step = this->window[i].step + 1;
 }
 
-void StaffRoll::func_ov002_020f3740(int idx) {
+void StaffRoll::UpdateOpenWindow(int idx) {
     unsigned char sel = this->window[idx].step;
     (this->*data_ov002_02110e9c[sel])(idx);
 }
 
-void StaffRoll::func_ov002_020f378c(int idx) {
+void StaffRoll::ResetWindowStep(int idx) {
     this->window[idx].step = 0;
 }
 
 extern StaffRollStep data_ov002_02110e4c[];
-void StaffRoll::func_ov002_020f37a0() {
+void StaffRoll::UpdateWindow() {
     if (this->window[0].active == 0)
         return;
     (this->*data_ov002_02110e4c[this->window[0].kind])(0);
 }
 
-void StaffRoll::func_ov002_020f37fc() {
-    func_ov002_020f3828();
+void StaffRoll::StartWidenWindow() {
+    SetupWindow();
     window[0].active = 1;
     window[0].kind = 2;
     window[0].step = 0;
 }
 
-void StaffRoll::func_ov002_020f3828() {
+void StaffRoll::SetupWindow() {
     window[0].left = 0x80000;
     window[0].top = 0x66000;
     window[0].right = 0xfc000;
@@ -1039,13 +1040,13 @@ void StaffRoll::func_ov002_020f3828() {
     gSubScreenLayers |= 6;
 }
 
-void StaffRoll::func_ov002_020f3954() {
+void StaffRoll::StartOpenWindow() {
     window[0].active = 1;
     window[0].kind = 1;
     window[0].step = 0;
 }
 
-void StaffRoll::func_ov002_020f396c() {
+void StaffRoll::StopWindow() {
     window[0].active = 0;
 }
 
@@ -1054,7 +1055,7 @@ extern "C" {
 extern OamAttr *data_ov002_0210b998[];
 }
 
-void StaffRoll::func_ov002_020f3978() {
+void StaffRoll::DrawStars() {
     Star *star = stars;
     int i;
     for (i = 0; i < 4; i++) {
@@ -1065,7 +1066,7 @@ void StaffRoll::func_ov002_020f3978() {
     }
 }
 
-void StaffRoll::func_ov002_020f39ec(int idx) {
+void StaffRoll::UpdateStarFrame(int idx) {
     stars[idx].frameTimer++;
     if (stars[idx].frameTimer < 4)
         return;
@@ -1245,7 +1246,7 @@ void StaffRoll::func_ov002_020f3de4(int i) {
     this->stars[i].heading += this->stars[i].angSpeed;
     this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
-    if (i != this->func_ov002_020f5a94() - 1)
+    if (i != this->CountUnlockedCharacters() - 1)
         return;
     if ((unsigned int)this->stars[0].orbitTravel < 0x10000)
         return;
@@ -1305,7 +1306,7 @@ void StaffRoll::func_ov002_020f40fc(int i) {
             this->stars[i].speed = 0x2000;
         }
 
-        if (this->func_ov002_020f5a94() != 3)
+        if (this->CountUnlockedCharacters() != 3)
             return;
         if ((unsigned int)this->stars[i].orbitTravel < 0xc000)
             return;
@@ -1346,7 +1347,7 @@ void StaffRoll::func_ov002_020f40fc(int i) {
  * within 2 units (phase++, orbitTravel reset, heading 0xc000) or turns the
  * heading toward atan2(dy,dx) in 0x100 steps. Arrived stars orbit at radius
  * around (0x80000,0x60000) at angSpeed. When the last star
- * (this->func_ov002_020f5a94()-1) has orbited past 0x10000, every active star
+ * (this->CountUnlockedCharacters()-1) has orbited past 0x10000, every active star
  * is re-armed: step bumped, loops/phase/orbitTravel cleared, radius 0x38000,
  * heading from data_ov002_021000b8[j] (0 for j==2 when the unlock count is
  * 3).
@@ -1428,7 +1429,7 @@ void StaffRoll::func_ov002_020f43cc(int idx) {
         this->stars[idx].heading -= this->stars[idx].angSpeed;
         this->stars[idx].orbitTravel += this->stars[idx].angSpeed;
     }
-    if (idx != this->func_ov002_020f5a94() - 1)
+    if (idx != this->CountUnlockedCharacters() - 1)
         return;
     if ((unsigned int)this->stars[0].orbitTravel < 0x10000U)
         return;
@@ -1441,7 +1442,7 @@ void StaffRoll::func_ov002_020f43cc(int idx) {
                 this->stars[j].phase = 0;
                 this->stars[j].radius = 0x38000;
                 this->stars[j].heading = data_ov002_021000b8[j];
-                if (this->func_ov002_020f5a94() == 3) {
+                if (this->CountUnlockedCharacters() == 3) {
                     if (j == 2)
                         this->stars[j].heading = 0;
                 }
@@ -1494,7 +1495,7 @@ void StaffRoll::func_ov002_020f4710(int i) {
             this->stars[i].speed = -0x2000;
         }
 
-        if (this->func_ov002_020f5a94() != 3)
+        if (this->CountUnlockedCharacters() != 3)
             return;
         if (i != 2)
             return;
@@ -1506,7 +1507,7 @@ void StaffRoll::func_ov002_020f4710(int i) {
     this->stars[i].flyTimer++;
     this->stars[i].x += this->stars[i].speed;
 
-    if (this->func_ov002_020f5a94() == 3 && i == 2) {
+    if (this->CountUnlockedCharacters() == 3 && i == 2) {
         this->stars[i].speed += 0x300;
     } else if (i == 0 || i == 3) {
         this->stars[i].speed += 0x300;
@@ -1525,7 +1526,7 @@ void StaffRoll::func_ov002_020f4710(int i) {
         this->stars[i].heading = 0x8000;
         this->stars[i].delay = (u16)(data_ov002_02100110[i] << 6);
 
-        if (this->func_ov002_020f5a94() == 3) {
+        if (this->CountUnlockedCharacters() == 3) {
             if (i == 2)
                 this->stars[i].delay = 0x40;
         }
@@ -1620,7 +1621,7 @@ void StaffRoll::func_ov002_020f4a2c(int i) {
     this->stars[i].heading -= this->stars[i].angSpeed;
     this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
-    if (i != this->func_ov002_020f5a94() - 1)
+    if (i != this->CountUnlockedCharacters() - 1)
         return;
     if ((unsigned int)this->stars[0].orbitTravel < 0x10000)
         return;
@@ -1634,7 +1635,7 @@ void StaffRoll::func_ov002_020f4a2c(int i) {
                 this->stars[j].phase = 0;
                 this->stars[j].radius = 0x38000;
                 this->stars[j].heading = data_ov002_021000c8[j];
-                if (this->func_ov002_020f5a94() == 3) {
+                if (this->CountUnlockedCharacters() == 3) {
                     if (j == 2)
                         this->stars[j].heading = 0;
                 }
@@ -1707,7 +1708,7 @@ void StaffRoll::func_ov002_020f4d70(int i) {
         this->stars[i].loops = 0;
         this->stars[i].delay = data_ov002_021000f0[i] << 6;
 
-        if (this->func_ov002_020f5a94() == 3) {
+        if (this->CountUnlockedCharacters() == 3) {
             if (i == 2)
                 this->stars[i].delay = 0x40;
         }
@@ -1812,7 +1813,7 @@ void StaffRoll::func_ov002_020f5010(int i) {
     this->stars[i].heading += this->stars[i].angSpeed;
     this->stars[i].orbitTravel += this->stars[i].angSpeed;
 
-    if (i != this->func_ov002_020f5a94() - 1)
+    if (i != this->CountUnlockedCharacters() - 1)
         return;
     if ((unsigned int)this->stars[0].orbitTravel < 0x10000)
         return;
@@ -2023,7 +2024,7 @@ void StaffRoll::func_ov002_020f5894(int i) {
     this->stars[i].kiraPeriods++;
 }
 
-void StaffRoll::func_ov002_020f5990() {
+void StaffRoll::UpdateStars() {
     int i;
     this->kiraStar++;
     this->kiraStar &= 3;
@@ -2031,17 +2032,17 @@ void StaffRoll::func_ov002_020f5990() {
         if (this->stars[i].active == 0)
             continue;
         (this->*data_ov002_02110e7c[this->stars[i].state])(i);
-        this->func_ov002_020f39ec(i);
+        this->UpdateStarFrame(i);
         if (this->stars[i].sparkling == 0)
             continue;
         if (i != this->kiraStar)
             continue;
-        this->func_ov002_020f2790((s16)(this->stars[i].x >> 12), (s16)(this->stars[i].y >> 12),
-                                  this->stars[i].kiraDefParam, this->stars[i].kiraSysParam);
+        this->SpawnSparkle((s16)(this->stars[i].x >> 12), (s16)(this->stars[i].y >> 12),
+                           this->stars[i].kiraDefParam, this->stars[i].kiraSysParam);
     }
 }
 
-void StaffRoll::func_ov002_020f5a6c() {
+void StaffRoll::DeactivateStars() {
     Star *star = stars;
     int i;
     for (i = 0; i < 4; i++) {
@@ -2052,7 +2053,7 @@ void StaffRoll::func_ov002_020f5a6c() {
     }
 }
 
-int StaffRoll::func_ov002_020f5a94() {
+int StaffRoll::CountUnlockedCharacters() {
     unsigned char count = 0;
     int i;
     for (i = 0; i < 4; i++) {
@@ -2062,26 +2063,26 @@ int StaffRoll::func_ov002_020f5a94() {
     return count;
 }
 
-void StaffRoll::func_ov002_020f5ad4() {
+void StaffRoll::Reset() {
     unk1f0 = 0;
     unk1f4 = 0;
     kiraStar = 0;
     holdOrbit = 0;
-    this->func_ov002_020f5a6c();
-    this->func_ov002_020f396c();
-    this->func_ov002_020f30d4();
-    this->func_ov002_020f2ea0();
-    this->func_ov002_020f2a68();
-    this->func_ov002_020f2984();
+    this->DeactivateStars();
+    this->StopWindow();
+    this->ClearDolls();
+    this->StopCredit();
+    this->HideTheEnd();
+    this->StopBurst();
 }
 
-void StaffRoll::func_ov002_020f5b24() {
+void StaffRoll::EndStaffRoll() {
     gSubScreenLayers &= ~6;
     gSubScreenLayers |= 8;
-    func_ov002_020f2f64();
+    AdvanceDollFrames();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     this->window[0].active = 0;
-    func_ov002_020f2a48();
+    ShowTheEnd();
 }
 
 void StaffRoll::func_ov002_020f5b7c() {}
@@ -2092,7 +2093,7 @@ void StaffRoll::func_ov002_020f5b84() {}
 
 void StaffRoll::func_ov002_020f5b88() {}
 
-void StaffRoll::func_ov002_020f5b8c() {
+void StaffRoll::SetHoldOrbit() {
     this->holdOrbit = 1;
 }
 
@@ -2109,7 +2110,7 @@ void StaffRoll::func_ov002_020f5b98() {
     }
 }
 
-void StaffRoll::func_ov002_020f5bcc() {
+void StaffRoll::HoldStarFrames() {
     int i;
     for (i = 0; i < 4; i++) {
         if (this->stars[i].active)
@@ -2168,8 +2169,8 @@ void StaffRoll::func_ov002_020f5cd0() {
     }
 }
 
-void StaffRoll::func_ov002_020f5d34() {
-    int n = this->func_ov002_020f5a94();
+void StaffRoll::ActivateStars() {
+    int n = this->CountUnlockedCharacters();
     int i;
     for (i = 0; i < n; i++) {
         /* +0x38 is Star::pad_38: written twice here, read nowhere. */
@@ -2190,54 +2191,54 @@ void StaffRoll::func_ov002_020f5d34() {
         this->stars[i].step = 0;
         this->stars[i].sparkling = 0;
     }
-    this->func_ov002_020f2958();
+    this->StartBurst();
 }
 
 extern StaffRollCue data_ov002_02110f34[];
-void StaffRoll::func_ov002_020f5dd8(int idx) {
+void StaffRoll::SetCue(int idx) {
     (this->*data_ov002_02110f34[idx])();
 }
 
 void StaffRoll::func_ov002_020f5e18() {
-    this->func_ov002_020f37fc();
-    this->func_ov002_020f2f9c(4);
+    this->StartWidenWindow();
+    this->PlaceDolls(4);
 }
 
 void StaffRoll::func_ov002_020f5e38() {
-    this->func_ov002_020f3828();
-    this->func_ov002_020f2f9c(4);
+    this->SetupWindow();
+    this->PlaceDolls(4);
 }
 
 void StaffRoll::func_ov002_020f5e58() {
-    this->func_ov002_020f3828();
-    this->func_ov002_020f2f9c(3);
+    this->SetupWindow();
+    this->PlaceDolls(3);
 }
 
 void StaffRoll::func_ov002_020f5e78() {
-    this->func_ov002_020f3828();
-    this->func_ov002_020f2f9c(2);
+    this->SetupWindow();
+    this->PlaceDolls(2);
 }
 
 void StaffRoll::func_ov002_020f5e98() {
-    this->func_ov002_020f3828();
-    this->func_ov002_020f2f9c(1);
+    this->SetupWindow();
+    this->PlaceDolls(1);
 }
 
 void StaffRoll::func_ov002_020f5eb8() {
-    this->func_ov002_020f3828();
-    this->func_ov002_020f2f9c(0);
+    this->SetupWindow();
+    this->PlaceDolls(0);
 }
 
 void StaffRoll::func_ov002_020f5ed8() {
-    this->func_ov002_020f3828();
+    this->SetupWindow();
 }
 
 void StaffRoll::func_ov002_020f5ee4() {
-    this->func_ov002_020f3828();
+    this->SetupWindow();
 }
 
 void StaffRoll::func_ov002_020f5ef0() {
-    this->func_ov002_020f3954();
+    this->StartOpenWindow();
 }
 
 /* func_ov002_020f5efc @ 0x20f5efc (ov002) -- tail-call veneer to LoadFont (0x201fcd4) with r0=0.
@@ -2246,12 +2247,12 @@ void StaffRoll::func_ov002_020f5efc() {
     LoadFont(0);
 }
 
-void StaffRoll::func_ov002_020f5f0c(int idx) {
+void StaffRoll::ApplyCue(int idx) {
     (this->*data_ov002_02110f9c[idx])();
     this->StartCredit(idx);
 }
 
-void StaffRoll::func_ov002_020f5f60() {
+void StaffRoll::FreeStarChars() {
     void *p = starChars;
     if (p == 0)
         return;
@@ -2259,21 +2260,21 @@ void StaffRoll::func_ov002_020f5f60() {
     starChars = 0;
 }
 
-void StaffRoll::func_ov002_020f5f8c() {
-    func_ov002_020f26e0();
-    func_ov002_020f3978();
-    func_ov002_020f2eac();
-    func_ov002_020f2990();
+void StaffRoll::Draw() {
+    DrawSparkles();
+    DrawStars();
+    DrawDolls();
+    DrawTheEnd();
 }
 
-int StaffRoll::func_ov002_020f5fb8() {
-    func_ov002_020f5990();
-    func_ov002_020f37a0();
-    func_ov002_020f2dd4();
-    return func_ov002_020f27e8();
+int StaffRoll::Update() {
+    UpdateStars();
+    UpdateWindow();
+    UpdateCredit();
+    return UpdateBurst();
 }
 
-void StaffRoll::func_ov002_020f5fe4() {
+void StaffRoll::Init() {
     void *f;
     void *r5;
 
@@ -2375,11 +2376,11 @@ void StaffRoll::func_ov002_020f5fe4() {
     DecompressLZ16(f, starChars);
     Deallocate(f);
 
-    func_ov002_020f5ad4();
+    Reset();
 }
 
 int daDemo_c::FreeStaffRoll() {
-    this->mStaffRoll->func_ov002_020f5f60();
+    this->mStaffRoll->FreeStarChars();
     if (this->mStaffRoll != 0) {
         ::operator delete(this->mStaffRoll);
         this->mStaffRoll = 0;
@@ -2388,19 +2389,19 @@ int daDemo_c::FreeStaffRoll() {
 }
 
 int daDemo_c::UpdateStaffRoll() {
-    this->mStaffRoll->func_ov002_020f5fb8();
-    this->mStaffRoll->func_ov002_020f5f8c();
+    this->mStaffRoll->Update();
+    this->mStaffRoll->Draw();
     return 1;
 }
 
 int daDemo_c::SetStaffRollCue(unsigned char *src) {
     this->mCue = *src;
-    this->mStaffRoll->func_ov002_020f5dd8(this->mCue);
+    this->mStaffRoll->SetCue(this->mCue);
     return 1;
 }
 
 int daDemo_c::ApplyStaffRollCue() {
-    this->mStaffRoll->func_ov002_020f5f0c(this->mCue);
+    this->mStaffRoll->ApplyCue(this->mCue);
     return 1;
 }
 
@@ -2411,21 +2412,21 @@ int daDemo_c::CreateStaffRoll(unsigned char *src) {
     this->mStaffRoll = p;
     if (this->mStaffRoll == 0)
         return 0;
-    this->mStaffRoll->func_ov002_020f5fe4();
+    this->mStaffRoll->Init();
     return ApplyStaffRollCue();
 }
 
-void daDemo_c::anmModel_c::func_ov002_020f64ac(const AnimEntry *table) {
+void daDemo_c::anmModel_c::UpdateAnim(const AnimEntry *table) {
     Advance();
     if (!Finished())
         return;
     s8 next = table[mAnimEntry].next;
     if (next < 0)
         return;
-    func_ov002_020f6514(table, next);
+    SetAnimEntry(table, next);
 }
 
-void daDemo_c::anmModel_c::func_ov002_020f6514(const AnimEntry *table, unsigned char entry) {
+void daDemo_c::anmModel_c::SetAnimEntry(const AnimEntry *table, unsigned char entry) {
     const AnimEntry *e;
     int flags;
     mAnimEntry = entry;
@@ -2442,22 +2443,20 @@ void daDemo_c::anmModel_c::func_ov002_020f6514(const AnimEntry *table, unsigned 
     }
 }
 
-void daDemo_c::anmModel_c::func_ov002_020f65b8()
-{
+void daDemo_c::anmModel_c::UpdateTexSeq() {
     if (mTexSeq == 0)
         return;
     mTexSeq->Update(data);
 }
 
-
-void daDemo_c::anmModel_c::func_ov002_020f65ec() {
+void daDemo_c::anmModel_c::AdvanceTexSeq() {
     if (mTexSeq != 0)
         mTexSeq->Advance();
 }
 
-int daDemo_c::anmModel_c::func_ov002_020f6618(SharedFilePtr *mdl, int nAnims, SharedFilePtr **anims,
-                                              int snapToFloor, unsigned char texByte,
-                                              SharedFilePtr **texs, int tsData) {
+int daDemo_c::anmModel_c::LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePtr **anims,
+                                    int snapToFloor, unsigned char texByte, SharedFilePtr **texs,
+                                    int tsData) {
     int i;
     mModelFile = mdl;
     if (SetFile(dExtSimpleModel_c::LoadFile(*mModelFile), 1, tsData) == 0)
@@ -2527,9 +2526,7 @@ daDemo_c::anmModel_c::~anmModel_c()
     }
 }
 
-
-int daDemo_c::simpleModel_c::func_ov002_020f6960(SharedFilePtr *fp, int n)
-{
+int daDemo_c::simpleModel_c::LoadModel(SharedFilePtr *fp, int n) {
     mFile = fp;
     BMD_File *f = dExtSimpleModel_c::LoadFile(*mFile);
     return ((dExtModel_c *)this)->SetFile(f, 1, n) != 0;
@@ -2635,7 +2632,7 @@ int daDemo_c::SetOpacity(unsigned char *src) {
 
 int daDemo_c::PlayAnimationEntry(unsigned char *src) {
     unsigned char v = *src;
-    ((anmModel_c *)this->mAnmModel)->func_ov002_020f6514(data_ov002_0210bc88, v);
+    ((anmModel_c *)this->mAnmModel)->SetAnimEntry(data_ov002_0210bc88, v);
     return 1;
 }
 
@@ -2765,7 +2762,7 @@ int daDemo_c::UpdateDescent(int a, int arg) {
     {
         anmModel_c *obj = (anmModel_c *)this->mAnmModel;
         if (obj->mAnimEntry == 0 && (this->mGroundFlags & 1)) {
-            obj->func_ov002_020f6514(data_ov002_0210bc88, 1);
+            obj->SetAnimEntry(data_ov002_0210bc88, 1);
         }
     }
     this->mPos.y -= FX_MUL(mRate, 0x199);
@@ -3065,9 +3062,7 @@ int daDemo_c::func_ov002_020f79c0(void *unused, int mode)
     return 1;
 }
 
-
-int daDemo_c::func_ov002_020f7bb8(unsigned char *p, u16 id)
-{
+int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id) {
     Vector3 v0, v1;
     Vector3 src;
     fx32 dist;
@@ -3125,7 +3120,7 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
     /* Indexed by the command byte command[6]. The handlers take what they read
        from the command, so each is cast to the table's signature. */
     static PMF3 sCommandTable[24] = {
-        (PMF3)&daDemo_c::func_ov002_020f7bb8, /* 0 */
+        (PMF3)&daDemo_c::MoveAlongSplines,    /* 0 */
         (PMF3)&daDemo_c::func_ov002_020f79c0, /* 1 */
         (PMF3)&daDemo_c::func_ov002_020f7780, /* 2 */
         (PMF3)&daDemo_c::func_ov002_020f7538, /* 3 */
@@ -3207,7 +3202,7 @@ int daDemo_c::Render() {
         mModel->ApplyOpacity(op, 0);
         mModel->Render(&mScale);
     } else if (mAnmModel != 0) {
-        ((anmModel_c *)mAnmModel)->func_ov002_020f65b8();
+        ((anmModel_c *)mAnmModel)->UpdateTexSeq();
         mAnmModel->ApplyOpacity(mOpacity, 0);
         mAnmModel->Render(&mScale);
     }
@@ -3271,8 +3266,8 @@ int daDemo_c::Behavior()
     }
     if (this->mAnmModel != 0) {
         this->mAnmModel->mat4x3 = gScratchMtx;
-        (((anmModel_c *)this->mAnmModel))->func_ov002_020f64ac(data_ov002_0210bc88);
-        (((anmModel_c *)this->mAnmModel))->func_ov002_020f65ec();
+        (((anmModel_c *)this->mAnmModel))->UpdateAnim(data_ov002_0210bc88);
+        (((anmModel_c *)this->mAnmModel))->AdvanceTexSeq();
     }
     return 1;
 }
@@ -3291,8 +3286,8 @@ int daDemo_c::InitResources()
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->func_ov002_020f6618(&data_ov085_0213074c, 1, data_ov002_0210b60c, 1, 1,
-                                      data_ov002_0210b608, -1) == 0)
+                ->LoadFiles(&data_ov085_0213074c, 1, data_ov002_0210b60c, 1, 1, data_ov002_0210b608,
+                            -1) == 0)
             return 0;
     } else if (param1 == 0x13) {
         this->mAnmModel = new anmModel_c;
@@ -3301,42 +3296,41 @@ int daDemo_c::InitResources()
         t = (gGameMode == 2);
         if (t == 0) {
             if (((anmModel_c *)this->mAnmModel)
-                    ->func_ov002_020f6618(&data_ov002_02110b98, 1, data_ov002_0210b610, 1, 1,
-                                          data_ov002_0210b600, 0x16) == 0)
+                    ->LoadFiles(&data_ov002_02110b98, 1, data_ov002_0210b610, 1, 1,
+                                data_ov002_0210b600, 0x16) == 0)
                 return 0;
         } else {
             if (((anmModel_c *)this->mAnmModel)
-                    ->func_ov002_020f6618(&data_ov002_02110c18, 0xD, data_ov002_0210bcf0, 1, 0xD,
-                                          data_ov002_0210bd24, 0x16) == 0)
+                    ->LoadFiles(&data_ov002_02110c18, 0xD, data_ov002_0210bcf0, 1, 0xD,
+                                data_ov002_0210bd24, 0x16) == 0)
                 return 0;
         }
     } else if (param1 >= 0x14 && param1 <= 0x16) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->func_ov002_020f6960(&data_ov002_02110b70, -1) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b70, -1) == 0)
             return 0;
     } else if (param1 == 0x17) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->func_ov002_020f6960(&data_ov002_02110b50, 0x19) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b50, 0x19) == 0)
             return 0;
     } else if (param1 == 0x18) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->func_ov002_020f6960(&gPowerStarModelFile, -1) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gPowerStarModelFile, -1) == 0)
             return 0;
     } else if (param1 == 0x19) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->func_ov002_020f6960(&data_ov002_02110b78, 0x13) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b78, 0x13) == 0)
             return 0;
     } else if (param1 >= 0x1A && param1 <= 0x2D) {
         this->mAnmModel = new anmModel_c;
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->func_ov002_020f6618(&data_ov009_02113c20, 1, data_ov002_0210b604, 0, 0, 0, -1) ==
-            0)
+                ->LoadFiles(&data_ov009_02113c20, 1, data_ov002_0210b604, 0, 0, 0, -1) == 0)
             return 0;
     }
     mScale.x = 0x1000;
@@ -3411,7 +3405,7 @@ TexSeqFile data_ov002_02110b18(0x3fa);
 ModelFile data_ov002_02110b70(0x461);
 ModelFile data_ov002_02110b78(0x475);
 
-/* One-entry file lists InitResources hands to anmModel_c::func_ov002_020f6618:
+/* One-entry file lists InitResources hands to anmModel_c::LoadFiles:
    the BCA list and the BTP list for param1 0x12 (0x0210b60c, 0x0210b608) and
    0x13 (0x0210b610, 0x0210b600), and the BCA list for 0x1a..0x2d. */
 SharedFilePtr *data_ov002_0210b600[1] = {&data_ov002_02110b10};
@@ -3437,13 +3431,13 @@ StaffRollCue data_ov002_02110f9c[22] = {
     &StaffRoll::func_ov002_020f5e38, &StaffRoll::func_ov002_020f5e38,
     &StaffRoll::func_ov002_020f5e38, &StaffRoll::func_ov002_020f5e18};
 StaffRollCue data_ov002_02110f34[13] = {
-    &StaffRoll::func_ov002_020f5d34, &StaffRoll::func_ov002_020f5cd0,
+    &StaffRoll::ActivateStars,       &StaffRoll::func_ov002_020f5cd0,
     &StaffRoll::func_ov002_020f5c88, &StaffRoll::func_ov002_020f5c40,
-    &StaffRoll::func_ov002_020f5bf4, &StaffRoll::func_ov002_020f5bcc,
-    &StaffRoll::func_ov002_020f5b98, &StaffRoll::func_ov002_020f5b8c,
+    &StaffRoll::func_ov002_020f5bf4, &StaffRoll::HoldStarFrames,
+    &StaffRoll::func_ov002_020f5b98, &StaffRoll::SetHoldOrbit,
     &StaffRoll::func_ov002_020f5b88, &StaffRoll::func_ov002_020f5b84,
     &StaffRoll::func_ov002_020f5b80, &StaffRoll::func_ov002_020f5b7c,
-    &StaffRoll::func_ov002_020f5b24};
+    &StaffRoll::EndStaffRoll};
 StaffRollStep data_ov002_02110e7c[4] = {
     &StaffRoll::func_ov002_020f5894, &StaffRoll::func_ov002_020f5848,
     &StaffRoll::func_ov002_020f562c, &StaffRoll::func_ov002_020f3d98};
@@ -3459,24 +3453,21 @@ StaffRollStep data_ov002_02110eec[9] = {
 StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::func_ov002_020f3d38,
                                         &StaffRoll::func_ov002_020f3ba0,
                                         &StaffRoll::func_ov002_020f3ae8};
-StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::func_ov002_020f378c,
-                                        &StaffRoll::func_ov002_020f3740,
-                                        &StaffRoll::func_ov002_020f3310};
-StaffRollStep data_ov002_02110e9c[4] = {
-    &StaffRoll::func_ov002_020f35e4, &StaffRoll::func_ov002_020f34bc,
-    &StaffRoll::func_ov002_020f340c, &StaffRoll::func_ov002_020f335c};
-StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::func_ov002_020f32e4,
-                                        &StaffRoll::func_ov002_020f30f8};
+StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep, &StaffRoll::UpdateOpenWindow,
+                                        &StaffRoll::UpdateWidenWindow};
+StaffRollStep data_ov002_02110e9c[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
+                                        &StaffRoll::ShrinkWindowTop,
+                                        &StaffRoll::func_ov002_020f335c};
+StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::SetupWidenWindow, &StaffRoll::WidenWindow};
 StaffRollStep data_ov002_02110ebc[6] = {
-    &StaffRoll::func_ov002_020f2d70, &StaffRoll::func_ov002_020f2d0c,
-    &StaffRoll::func_ov002_020f2bf4, &StaffRoll::func_ov002_020f2aec,
-    &StaffRoll::func_ov002_020f2a88, &StaffRoll::func_ov002_020f2a78};
+    &StaffRoll::func_ov002_020f2d70, &StaffRoll::func_ov002_020f2d0c, &StaffRoll::FadeOutCredit,
+    &StaffRoll::FadeInCredit,        &StaffRoll::func_ov002_020f2a88, &StaffRoll::FinishCredit};
 }
 
 /* Initialized data this file is the only complete referrer for.  The three
  * data_ov002_021001b0/200/250 tables are per-language doll placements: five
  * (x, y, priority, frame) rows, the x/y biased by 0xe0/0x66 where they are
- * used.  data_ov002_0210b97c selects one by language (func_ov002_020f5a94 - 2).
+ * used.  data_ov002_0210b97c selects one by language (CountUnlockedCharacters - 2).
  * data_ov002_0210b988 selects the four "THE END" text sprite lists, one per
  * language group, each terminated by attr3 == 0xffff. */
 const unsigned short data_ov002_021000b8[4] = {0xc000, 0x4000, 0x8000, 0x0};

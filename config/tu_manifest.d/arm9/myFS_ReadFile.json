@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "Six checked wrappers, .text 0x02018d48..0x02018ea0, gapless in config/arm9/delinks.txt between func_02018c00.c (0x02018c00..0x02018d48) and d_graph_c_callback.cpp (0x02018ea0..0x02018ec0), and the decoder's kind:function records.",
-    "The TU owns its string: .data 0x0208ecd8..0x0208ecf4 is the 28-byte \"myFS_ConvertPathToFileID\" name myFS_ConvertPathToFileID hands to the crash helper func_02018e68 on failure. The four sibling name strings belong to TUs that do not own them yet and stay extern."
+    "The TU owns .data 0x0208ecc4..0x0208ecf4: the 20-byte myFS_OpenFileDirect name and the 28-byte myFS_ConvertPathToFileID name, both handed to func_02018e68 on failure. The other myFS name strings stay extern."
   ],
   "sections": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "name": ".data",
-      "start": "0x0208ecd8",
+      "start": "0x0208ecc4",
       "end": "0x0208ecf4"
     }
   ],
@@ -67,6 +67,13 @@
   ],
   "data": [
     {
+      "symbol": "data_0208ecc4",
+      "address": "0x0208ecc4",
+      "size": "0x14",
+      "evidence": "Name string myFS_OpenFileDirect passes to func_02018e68 on failure.",
+      "binding": "STB_GLOBAL"
+    },
+    {
       "symbol": "data_0208ecd8",
       "address": "0x0208ecd8",
       "size": "0x1c",
@@ -84,8 +91,8 @@
   "verification": {
     "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
     "linkcheck": {
-      "round": "tools/rombuild.py stock build: strict control from tools/tubuild.py linkcheck --baseline --module arm9 (whole-tree mwccarm, mwldarm, 106/106 modules exact, ROM built) plus this TU's enrolled functions and non-text claims re-verified against the cartridge by tools/tu_production.prepare_intact_object",
-      "result": "scratch-data-verified",
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "data-verified",
       "scratch": "build/tu/arm9-myFS_ReadFile/link (gitignored)",
       "phases": {
         "delink": true,
@@ -112,7 +119,7 @@
         },
         {
           "section": ".data",
-          "start": "0x0208ecd8",
+          "start": "0x0208ecc4",
           "end": "0x0208ecf4",
           "differingBytes": 0,
           "firstDiff": null
@@ -120,12 +127,30 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 2
+          "LICENSED": 8
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".data",
+            "original": [
+              5,
+              6
+            ],
+            "desired": [
+              5,
+              6
+            ]
+          }
+        ],
+        "objisolate": null,
+        "errors": null
+      },
+      "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
       "symbolCheckErrors": [],
       "symbolCheckBaselineErrors": [],
@@ -135,12 +160,7 @@
         "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
         "matchesStockRom": true
       },
-      "linkerOutput": null,
-      "nontextSectionOrder": {
-        "groups": [],
-        "objisolate": null,
-        "errors": null
-      }
+      "linkerOutput": null
     }
   }
 }

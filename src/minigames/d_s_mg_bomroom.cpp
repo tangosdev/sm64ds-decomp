@@ -105,8 +105,14 @@ OamAttr *sBomroomPenGateSprites[] = {
     data_ov006_0213456c, data_ov006_021344c4, data_ov006_0213453c, data_ov006_0213462c,
     data_ov006_021344a4, data_ov006_021345ac,
 };
-extern int sBomroomPenGateX[];
-extern int sBomroomPenGateY[];
+extern const int sBomroomMarkerY[2] = {16, 180};
+extern const int sBomroomPenGateX[2] = {0, 256};
+extern const int sBomroomHatchPanelY[2] = {8, 184};
+extern const int sBomroomHatchPanelX[2] = {128, 128};
+extern const int sBomroomPenGateY[2] = {80, 80};
+extern const u16 sBomroomSpawnDelays[16] = {
+    96, 96, 96, 72, 48, 96, 72, 72, 96, 32, 96, 72, 96, 96, 96, 96,
+};
 OamAttr data_ov006_02134340[6] = {
     {0x00fb, 0x01f8, 0x101c, 0x0000}, {0x00fb, 0x01f0, 0x101c, 0x0000},
     {0x00fb, 0x01e8, 0x101c, 0x0000}, {0x00fb, 0x0000, 0x101c, 0x0000},
@@ -170,8 +176,7 @@ OamAttr *sBomroomTopDoorSprites[] = {
     data_ov006_02134404, data_ov006_021343a0, data_ov006_021343e4,
     data_ov006_021343c4, data_ov006_02134444,
 };
-extern int sBomroomHatchPanelX[];
-extern int sBomroomHatchPanelY[];
+
 extern unsigned char *sBomroomBombFrameTimes[];
 extern unsigned char sBomroomBombFrameCounts[];
 extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
@@ -265,9 +270,7 @@ OamAttr data_ov006_02133ac8[3] = {
 };
 OamAttr *sBomroomMarkerLitSprites[] = {data_ov006_02133ab0, data_ov006_02133a98,
                                        data_ov006_02133a80, data_ov006_02133ac8};
-extern int sBomroomMarkerY[];
 extern int Mg_GetSubmittedScore(void);
-extern u16 sBomroomSpawnDelays[];
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
 

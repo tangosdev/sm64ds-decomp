@@ -79,7 +79,7 @@ s32 daObjDorifu_c::CleanupResources(daObjDorifuResources *resources) {
  * _ZTV10dBgActor_c+0x24 -> 0x02043af0, so this is a real override.
  *
  * Indexes the dExtSimpleModel_c[5] at 0x320 with the byte at 0xdc8 and calls the element's
- * vtable slot 5 with a literal 0 -- dExtSimpleModel_c::Render(const Vector3 *), NULL. */
+ * vtable slot 5 with a literal 0 -- dExtSimpleModel_c::Render(const VecFx32 *), NULL. */
 s32 daObjDorifu_c::Render() {
     mPlankModels[mActivePlank].Render(0);
     return 1;

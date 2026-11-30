@@ -105,8 +105,8 @@ extern AnimFile sTrmpMarioSdownAnimFile;
  * are defined at the bottom of this file. */
 /* .data / .rodata owned by other units */
 extern Vector3 data_020a0ebc;
-extern Vector3 sTrmp2MarioScale;
-extern Vector3 sTrmp3DMarioScale;
+extern const VecFx32 sTrmp2MarioScale = {0x2000, 0x2000, 0x2000};
+extern const VecFx32 sTrmp3DMarioScale = {0x2000, 0x2000, 0x2000};
 extern MgCamera *sMgSubCamera;
 extern int sTrmpRowBaseHeights[2];
 extern short sTrmpGoalRow[];
@@ -171,7 +171,7 @@ Vector3 *dMgTrmpln2Mario_c::GetPos() {
 void dMgTrmpln2Mario_c::Render() {
     if (mVisible == 0)
         return;
-    mAnmModel.Render(&sTrmp2MarioScale);
+    mAnmModel.Render((const Vector3 *)&sTrmp2MarioScale);
 }
 
 void dMgTrmpln2Mario_c::UpdateMatrix() {
@@ -1000,7 +1000,7 @@ Vector3 *dMgTrmpln3DMario_c::GetPos() {
 }
 
 void dMgTrmpln3DMario_c::Render() {
-    mAnmModel.Render(&sTrmp3DMarioScale);
+    mAnmModel.Render((const Vector3 *)&sTrmp3DMarioScale);
 }
 
 void dMgTrmpln3DMario_c::UpdateMatrix() {

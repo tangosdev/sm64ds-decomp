@@ -70,7 +70,13 @@ int Vec3_ApproachHorz(Vector3 *, Vector3 *, int);
 
 short Vec3_HorzAngle(const Vector3 *, const Vector3 *);
 fx32 Vec3_HorzLen(const Vector3 *);
-int Vec3_Dist(const Vector3 *, const Vector3 *);
+/* The distance between two points. A POD VecFx32 snapshot of a position (the
+   ROM's ldm/stm copy-init, which a Vector3 never gives) goes straight in, and
+   so does any Vector3, which is a VecFx32 with constructors. No C source calls
+   it, so only C++ declares it. */
+#ifdef __cplusplus
+int Vec3_Dist(const VecFx32 *, const VecFx32 *);
+#endif
 int Vec3_Equal(const Vector3 *, const Vector3 *);
 int Vec3_HorzDist(const Vector3 *, const Vector3 *);
 

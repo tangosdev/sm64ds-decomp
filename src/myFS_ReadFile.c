@@ -14,8 +14,8 @@
 
 extern int func_0203d7d4(int);
 extern void *data_0209d3c0;
+char data_0208ecc4[20] = "myFS_OpenFileDirect";
 char data_0208ecd8[28] = "myFS_ConvertPathToFileID";
-extern int data_0208ecc4;
 extern char data_0208ec74;
 extern int data_0208eb8c[];
 extern char data_0208eb9c;

@@ -89,7 +89,8 @@ void DecompressLZ16(void *src, void *dst);
 
 int Jump3D_InitPool(void *base, int count);
 
-extern int sJumpLastPick;
+int sJumpLastPick = -1;
+VecFx32 sJumpRenderScale = {0x2800, 0x2800, 0x1000};
 extern u8 gMainScreenLayers;
 extern s16 data_02082614[];
 extern int sJump3DMarioCount;
@@ -460,9 +461,8 @@ s32 dScMgJump_c::Render()
     mModel.mat4x3 = gScratchMtx;
 
     {
-        /* Kept (#821 r77): the ROM copy-initializes the scale with one
-           ldm/stm block move, which only a POD VecFx32 gives; Render takes
-           the game's Vector3, so it casts there. */
+        /* The ROM copy-initializes the scale with one ldm/stm block move,
+           which only a POD VecFx32 gives. */
         VecFx32 t = sJumpRenderScale;
         ModelComponents *obj;
         MaterialState *mat;
@@ -473,7 +473,7 @@ s32 dScMgJump_c::Render()
         obj->func_02045e44(1, 0);
         mat->texTransT = mAccum;
 
-        mModel.Render((Vector3 *)&t);
+        mModel.Render(&t);
     }
 
     Jump3D_DrawAll();

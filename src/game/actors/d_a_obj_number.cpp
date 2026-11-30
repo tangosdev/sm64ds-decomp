@@ -26,10 +26,11 @@
  *   on the FindWithActorID result DIFFs.
  * - SetOwner is a non-virtual member returning this: the only caller,
  *   arm9 dActor_c::SpawnNumber, tail-calls it and returns the result.
- * - g_profile_OBJ_NUMBER is overlay .data, not licensed to this TU.
+ * - g_profile_OBJ_NUMBER is the 0x1c actor descriptor for this class.
  */
 
 #include "daObjNumber_c.h"
+#include "SpawnInfo.h"
 #include "daStar_c.h"
 #include "SharedFilePtr.h"
 #include "Particle__System.h"
@@ -62,6 +63,17 @@ extern u32 gNextActorUpdateMask;
 daObjNumber_c *daObjNumber_c_classInit(void) {
     return new daObjNumber_c();
 }
+
+extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
+    daObjNumber_c_classInit,
+    0x014a,     /* behavior priority */
+    0x014c,     /* render priority */
+    0x04800000, /* actorFlags */
+    0,
+    0x0000a000,
+    0,
+    0,
+};
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

@@ -226,18 +226,17 @@ short EntryMesh::RipplePhase(int dist) {
 /* Store each vertex's flat (z = 0) distance from mRippleCenter. flat is
    copy-initialized from the POD VecFx32, which mwcc block-moves (ldm/stm);
    assigning it after the declaration copies the three words one by one.
-   Kept (#821 r77): both VecFx32s reach the game's Vec3_Dist through
-   `(Vector3 *)` casts. A Vector3 flat built from v->pos grows this function
-   0x78 -> 0x88, and mRippleCenter stays VecFx32 for the reason the header
-   gives (re-measured #821 r111: a Vector3 mRippleCenter makes dEntObj_c's
-   object emit an EntryMesh destructor the ROM does not have). */
+   A Vector3 flat built from v->pos grows this function 0x78 -> 0x88, and
+   mRippleCenter stays VecFx32 for the reason the header gives (re-measured
+   #821 r111: a Vector3 mRippleCenter makes dEntObj_c's object emit an
+   EntryMesh destructor the ROM does not have). */
 void EntryMesh::CalcDistances() {
     int i;
     for (i = 0; i < mNumVertices; i++) {
         EntryMeshVertex *v = &mVertices[i];
         VecFx32 flat = v->pos;
         flat.z = 0;
-        v->dist = Vec3_Dist((Vector3 *)&mRippleCenter, (Vector3 *)&flat);
+        v->dist = Vec3_Dist(&mRippleCenter, &flat);
     }
 }
 

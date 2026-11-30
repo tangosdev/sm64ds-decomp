@@ -504,7 +504,7 @@ void daWanwan_c::HandleCylinderHit() {
     if (mState == 4)
         return;
     if (IsActorID(other, kBobOmbActorId)) {
-        ((daBmb_c *)other)->func_ov102_0214ae1c();
+        ((daBmb_c *)other)->Explode();
         SetState(4);
     }
 }

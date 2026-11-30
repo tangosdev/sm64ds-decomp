@@ -67,7 +67,7 @@ struct ModelFile;
  * virtual calls through it "resolve to unidentified dExtSimpleModel_c vtable slots" and
  * typing it was future work. They were never unidentified. include/dExtSimpleModel_c.h
  * names slot 4 Virtual10(Matrix4x3&) at vtable offset 0x10 and slot 5
- * Render(const Vector3*) at 0x14, and those are exactly the two the ROM
+ * Render(const VecFx32*) at 0x14, and those are exactly the two the ROM
  * dispatches in _ZN8daDoor_c6RenderEv (`ldr r2,[r2,#0x10]`, `ldr r2,[r2,#0x14]`);
  * CleanupResources' third call is slot 1, the deleting destructor. Four
  * independent things agree the object is a dExtSimpleModel_c and not merely dExtSimpleModel_c-shaped:

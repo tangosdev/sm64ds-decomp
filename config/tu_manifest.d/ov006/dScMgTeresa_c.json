@@ -39,6 +39,12 @@
       "end": "0x02142f60"
     },
     {
+      "name": ".rodata.after_sound",
+      "input_section": ".rodata",
+      "start": "0x0212efc4",
+      "end": "0x0212f0c8"
+    },
+    {
       "name": ".data",
       "start": "0x0213f8d4",
       "end": "0x0213fa04"
@@ -1468,6 +1474,62 @@
       "evidence": "PaintSquare's eight-row stipple mask, one nibble per column; no relocations; the eight bytes at 0x0213fa04 are _ZTV13dScMgTeresa_c's ABI header and stay ROM"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sTeresaBigBooHoverPicks",
+      "address": "0x0212efc4",
+      "size": "0x4",
+      "evidence": "Four Big Boo hover-state picks; the random roll uses the first two."
+    },
+    {
+      "symbol": "sTeresaBigBooFrameTimes",
+      "address": "0x0212efc8",
+      "size": "0x4",
+      "evidence": "Two Big Boo frame durations, indexed by state minus 8."
+    },
+    {
+      "symbol": "sTeresaRevealSlideFrames",
+      "address": "0x0212efcc",
+      "size": "0x8",
+      "evidence": "Eight reveal-slide sprite frame bytes."
+    },
+    {
+      "symbol": "sTeresaRevealAnimFrames",
+      "address": "0x0212efd4",
+      "size": "0x8",
+      "evidence": "Eight reveal-animation sprite frame bytes."
+    },
+    {
+      "symbol": "sTeresaBg3FlashTimes",
+      "address": "0x0212efdc",
+      "size": "0x10",
+      "evidence": "Eight BG3 flash durations stepped by mBg3FlashStep."
+    },
+    {
+      "symbol": "sTeresaBooTouchOffsets",
+      "address": "0x0212efec",
+      "size": "0x28",
+      "evidence": "Five touch-test X/Y pixel pairs subtracted from a Boo's position."
+    },
+    {
+      "symbol": "sTeresaSpawnCounts",
+      "address": "0x0212f014",
+      "size": "0x3c",
+      "evidence": "Fifteen Boo spawn counts, one per selector."
+    },
+    {
+      "symbol": "sTeresaSpawnKinds",
+      "address": "0x0212f050",
+      "size": "0x3c",
+      "evidence": "Fifteen Boo kind ids, one per selector."
+    },
+    {
+      "symbol": "sTeresaSpawnBurst",
+      "address": "0x0212f08c",
+      "size": "0x3c",
+      "evidence": "Fifteen Boo burst flags, one per selector."
+    }
+  ],
   "bss": [
     {
       "symbol": "sTeresaRevealStateTable",
@@ -1694,6 +1756,13 @@
           "start": "0x02142e88",
           "end": "0x02142f60",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.after_sound",
+          "start": "0x0212efc4",
+          "end": "0x0212f0c8",
+          "differingBytes": 0,
+          "firstDiff": null
         },
         {
           "section": ".data",
@@ -2041,7 +2110,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 168
+          "LICENSED": 177
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -2052,537 +2121,562 @@
           {
             "section": ".init",
             "original": [
-              279
+              288
             ],
             "desired": [
-              279
+              288
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              277
+              286
             ],
             "desired": [
-              277
+              286
             ]
           },
           {
             "section": ".bss",
             "original": [
-              212,
-              229,
-              240,
-              259
+              221,
+              238,
+              249,
+              268
             ],
             "desired": [
-              240,
-              212,
-              229,
-              259
+              249,
+              221,
+              238,
+              268
+            ]
+          },
+          {
+            "section": ".rodata.after_sound",
+            "original": [
+              5,
+              6,
+              12,
+              15,
+              16,
+              39,
+              46,
+              47,
+              48
+            ],
+            "desired": [
+              6,
+              5,
+              15,
+              12,
+              16,
+              39,
+              46,
+              47,
+              48
             ]
           },
           {
             "section": ".data",
             "original": [
-              17,
-              31,
-              200,
-              202,
-              204,
-              206,
-              208,
-              210,
+              22,
+              34,
+              209,
+              211,
               213,
               215,
               217,
               219,
-              221,
-              223,
-              225,
-              227,
+              222,
+              224,
+              226,
+              228,
               230,
               232,
               234,
               236,
-              238,
+              239,
               241,
               243,
               245,
               247,
-              249,
-              251,
-              253,
-              255,
-              257,
+              250,
+              252,
+              254,
+              256,
+              258,
+              260,
               262,
-              263
+              264,
+              266,
+              271,
+              272
             ],
             "desired": [
-              223,
-              215,
-              221,
-              219,
-              251,
-              247,
-              202,
-              241,
-              210,
-              245,
-              257,
-              204,
-              213,
-              225,
-              249,
-              217,
-              206,
-              243,
-              208,
-              227,
-              200,
-              238,
-              236,
-              234,
               232,
+              224,
               230,
-              255,
-              253,
-              263,
+              228,
+              260,
+              256,
+              211,
+              250,
+              219,
+              254,
+              266,
+              213,
+              222,
+              234,
+              258,
+              226,
+              215,
+              252,
+              217,
+              236,
+              209,
+              247,
+              245,
+              243,
+              241,
+              239,
+              264,
               262,
-              17,
-              31
+              272,
+              271,
+              22,
+              34
             ]
           },
           {
             "section": ".data.sTeresaExclaimSprites",
             "original": [
-              7
+              9
             ],
             "desired": [
-              7
+              9
             ]
           },
           {
             "section": ".data.sTeresaVanishPuffSprites",
             "original": [
-              10
+              13
             ],
             "desired": [
-              10
+              13
             ]
           },
           {
             "section": ".data.sTeresaBigBooSprites",
             "original": [
-              35
+              41
             ],
             "desired": [
-              35
+              41
             ]
           },
           {
             "section": ".data.sTeresaBigBooHoverSprites",
             "original": [
-              25
+              30
             ],
             "desired": [
-              25
+              30
             ]
           },
           {
             "section": ".data.sTeresaMarkerSprites",
             "original": [
-              5
+              7
             ],
             "desired": [
-              5
+              7
             ]
           },
           {
             "section": ".data.sTeresaRevealSprites",
             "original": [
-              15
+              20
             ],
             "desired": [
-              15
+              20
             ]
           },
           {
             "section": ".data.sTeresaBooFrameSprites",
             "original": [
-              38
+              44
             ],
             "desired": [
-              38
+              44
             ]
           },
           {
             "section": ".data.data_ov006_02133a60",
             "original": [
-              13
+              19
             ],
             "desired": [
-              13
+              19
             ]
           },
           {
             "section": ".data.data_ov006_021341f8",
             "original": [
-              9
+              11
             ],
             "desired": [
-              9
+              11
             ]
           },
           {
             "section": ".data.data_ov006_0213424c",
             "original": [
-              34
+              40
             ],
             "desired": [
-              34
+              40
             ]
           },
           {
             "section": ".data.data_ov006_02135128",
             "original": [
-              49
+              57
             ],
             "desired": [
-              49
+              57
             ]
           },
           {
             "section": ".data.data_ov006_02135268",
             "original": [
-              48
+              58
             ],
             "desired": [
-              48
+              58
             ]
           },
           {
             "section": ".data.data_ov006_021353a8",
             "original": [
-              54
+              63
             ],
             "desired": [
-              54
+              63
             ]
           },
           {
             "section": ".data.data_ov006_021354f8",
             "original": [
-              51
+              60
             ],
             "desired": [
-              51
+              60
             ]
           },
           {
             "section": ".data.data_ov006_02135648",
             "original": [
-              53
+              62
             ],
             "desired": [
-              53
+              62
             ]
           },
           {
             "section": ".data.data_ov006_02135798",
             "original": [
-              52
+              61
             ],
             "desired": [
-              52
+              61
             ]
           },
           {
             "section": ".data.data_ov006_021358e8",
             "original": [
-              58
+              67
             ],
             "desired": [
-              58
+              67
             ]
           },
           {
             "section": ".data.data_ov006_02135a48",
             "original": [
-              56
+              65
             ],
             "desired": [
-              56
+              65
             ]
           },
           {
             "section": ".data.data_ov006_02135ba8",
             "original": [
-              55
+              64
             ],
             "desired": [
-              55
+              64
             ]
           },
           {
             "section": ".data.data_ov006_02135d08",
             "original": [
-              57
+              66
             ],
             "desired": [
-              57
+              66
             ]
           },
           {
             "section": ".data.data_ov006_02135e68",
             "original": [
-              59
+              68
             ],
             "desired": [
-              59
+              68
             ]
           },
           {
             "section": ".data.data_ov006_02135fe4",
             "original": [
-              45
+              56
             ],
             "desired": [
-              45
+              56
             ]
           },
           {
             "section": ".data.data_ov006_0213609c",
             "original": [
-              47
+              54
             ],
             "desired": [
-              47
+              54
             ]
           },
           {
             "section": ".data.data_ov006_02136154",
             "original": [
-              46
+              55
             ],
             "desired": [
-              46
+              55
             ]
           },
           {
             "section": ".data.data_ov006_0213620c",
             "original": [
-              50
+              59
             ],
             "desired": [
-              50
+              59
             ]
           },
           {
             "section": ".data.data_ov006_0213635c",
             "original": [
-              60
+              69
             ],
             "desired": [
-              60
+              69
             ]
           },
           {
             "section": ".data.data_ov006_02136524",
             "original": [
-              61
+              70
             ],
             "desired": [
-              61
+              70
             ]
           },
           {
             "section": ".data.data_ov006_0213672c",
             "original": [
-              62
+              71
             ],
             "desired": [
-              62
+              71
             ]
           },
           {
             "section": ".data.data_ov006_0213a5f8",
             "original": [
-              37
+              43
             ],
             "desired": [
-              37
+              43
             ]
           },
           {
             "section": ".data.data_ov006_0213a63c",
             "original": [
-              42
+              52
             ],
             "desired": [
-              42
+              52
             ]
           },
           {
             "section": ".data.data_ov006_0213a694",
             "original": [
-              41
+              51
             ],
             "desired": [
-              41
+              51
             ]
           },
           {
             "section": ".data.data_ov006_0213a6ec",
             "original": [
-              40
+              50
             ],
             "desired": [
-              40
+              50
             ]
           },
           {
             "section": ".data.data_ov006_0213a744",
             "original": [
-              43
+              49
             ],
             "desired": [
-              43
+              49
             ]
           },
           {
             "section": ".data.data_ov006_0213a79c",
             "original": [
-              44
+              53
             ],
             "desired": [
-              44
+              53
             ]
           },
           {
             "section": ".data.data_ov006_0213a7f4",
             "original": [
-              14
+              17
             ],
             "desired": [
-              14
+              17
             ]
           },
           {
             "section": ".data.data_ov006_0213a804",
             "original": [
-              12
+              18
             ],
             "desired": [
-              12
+              18
             ]
           },
           {
             "section": ".data.data_ov006_0213a814",
             "original": [
-              22
+              28
             ],
             "desired": [
-              22
+              28
             ]
           },
           {
             "section": ".data.data_ov006_0213a82c",
             "original": [
-              20
+              24
             ],
             "desired": [
-              20
+              24
             ]
           },
           {
             "section": ".data.data_ov006_0213a844",
             "original": [
-              21
+              25
             ],
             "desired": [
-              21
+              25
             ]
           },
           {
             "section": ".data.data_ov006_0213a85c",
             "original": [
-              23
+              27
             ],
             "desired": [
-              23
+              27
             ]
           },
           {
             "section": ".data.data_ov006_0213a874",
             "original": [
-              24
+              26
             ],
             "desired": [
-              24
+              26
             ]
           },
           {
             "section": ".data.data_ov006_0213a88c",
             "original": [
-              19
+              29
             ],
             "desired": [
-              19
+              29
             ]
           },
           {
             "section": ".data.data_ov006_0213a8a4",
             "original": [
-              27
+              33
             ],
             "desired": [
-              27
+              33
             ]
           },
           {
             "section": ".data.data_ov006_0213a8c4",
             "original": [
-              33
+              38
             ],
             "desired": [
-              33
+              38
             ]
           },
           {
             "section": ".data.data_ov006_0213a8e4",
             "original": [
-              29
+              35
             ],
             "desired": [
-              29
+              35
             ]
           },
           {
             "section": ".data.data_ov006_0213a904",
             "original": [
-              32
+              37
             ],
             "desired": [
-              32
+              37
             ]
           },
           {
             "section": ".data.data_ov006_0213a924",
             "original": [
-              28
+              32
             ],
             "desired": [
-              28
+              32
             ]
           },
           {
             "section": ".data.data_ov006_0213a944",
             "original": [
-              30
+              36
             ],
             "desired": [
-              30
+              36
             ]
           }
         ],
@@ -2591,131 +2685,167 @@
             {
               "section": ".bss",
               "original": [
-                212,
-                229,
-                240,
-                259
+                221,
+                238,
+                249,
+                268
               ],
               "desired": [
-                240,
-                212,
-                229,
-                259
+                249,
+                221,
+                238,
+                268
               ],
               "slots": [
-                212,
-                229,
-                240,
-                259
+                221,
+                238,
+                249,
+                268
+              ]
+            },
+            {
+              "section": ".rodata.after_sound",
+              "original": [
+                5,
+                6,
+                12,
+                15,
+                16,
+                39,
+                46,
+                47,
+                48
+              ],
+              "desired": [
+                6,
+                5,
+                15,
+                12,
+                16,
+                39,
+                46,
+                47,
+                48
+              ],
+              "slots": [
+                5,
+                6,
+                12,
+                15,
+                16,
+                39,
+                46,
+                47,
+                48
               ]
             },
             {
               "section": ".data",
               "original": [
-                17,
-                31,
-                200,
-                202,
-                204,
-                206,
-                208,
-                210,
+                22,
+                34,
+                209,
+                211,
                 213,
                 215,
                 217,
                 219,
-                221,
-                223,
-                225,
-                227,
+                222,
+                224,
+                226,
+                228,
                 230,
                 232,
                 234,
                 236,
-                238,
+                239,
                 241,
                 243,
                 245,
                 247,
-                249,
-                251,
-                253,
-                255,
-                257,
+                250,
+                252,
+                254,
+                256,
+                258,
+                260,
                 262,
-                263
+                264,
+                266,
+                271,
+                272
               ],
               "desired": [
-                223,
-                215,
-                221,
-                219,
-                251,
-                247,
-                202,
-                241,
-                210,
-                245,
-                257,
-                204,
-                213,
-                225,
-                249,
-                217,
-                206,
-                243,
-                208,
-                227,
-                200,
-                238,
-                236,
-                234,
                 232,
+                224,
                 230,
-                255,
-                253,
-                263,
+                228,
+                260,
+                256,
+                211,
+                250,
+                219,
+                254,
+                266,
+                213,
+                222,
+                234,
+                258,
+                226,
+                215,
+                252,
+                217,
+                236,
+                209,
+                247,
+                245,
+                243,
+                241,
+                239,
+                264,
                 262,
-                17,
-                31
+                272,
+                271,
+                22,
+                34
               ],
               "slots": [
-                17,
-                31,
-                200,
-                202,
-                204,
-                206,
-                208,
-                210,
+                22,
+                34,
+                209,
+                211,
                 213,
                 215,
                 217,
                 219,
-                221,
-                223,
-                225,
-                227,
+                222,
+                224,
+                226,
+                228,
                 230,
                 232,
                 234,
                 236,
-                238,
+                239,
                 241,
                 243,
                 245,
                 247,
-                249,
-                251,
-                253,
-                255,
-                257,
+                250,
+                252,
+                254,
+                256,
+                258,
+                260,
                 262,
-                263
+                264,
+                266,
+                271,
+                272
               ]
             }
           ],
-          "symbolIndices": 36,
+          "symbolIndices": 45,
           "sectionLinks": 0,
           "sectionInfos": 30,
           "error": null
@@ -4024,139 +4154,139 @@
   "production_mode": "intact-object",
   "defined_symbol_renames": [
     {
-      "from": "@2457",
+      "from": "@2463",
       "to": "pmf_dScMgTeresa_c_Boo_StateFound",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x27c loads 0x0213f8d4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFound at 0x0211f040). Re-keyed from @2455 to @2457 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2449",
-      "to": "pmf_dScMgTeresa_c_Boo_StateFly",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFly, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x264 loads 0x0213f8dc in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFly at 0x0211f554). Re-keyed from @2447 to @2449 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFound, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x27c loads 0x0213f8d4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFound at 0x0211f040). Re-keyed from @2455 to @2457 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2457 to @2463 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2455",
-      "to": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHiddenTimed, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x278 loads 0x0213f8e4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHiddenTimed at 0x0211f0d0). Re-keyed from @2453 to @2455 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2453",
-      "to": "pmf_dScMgTeresa_c_Boo_StateHidden",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x270 loads 0x0213f8ec in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHidden at 0x0211f1a4). Re-keyed from @2451 to @2453 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2483",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateExit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateExit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b4 loads 0x0213f8f4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateExit at 0x0211cef4). Re-keyed from @2481 to @2483 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2479",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2ac loads 0x0213f8fc in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyRight at 0x0211d0f8). Re-keyed from @2477 to @2479 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2437",
-      "to": "pmf_dScMgTeresa_c_Scene_StateInit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x248 loads 0x0213f904 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateInit at 0x021200cc). Re-keyed from @2435 to @2437 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2473",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateDropIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x29c loads 0x0213f90c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateDropIn at 0x0211d4e8). Re-keyed from @2471 to @2473 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2445",
-      "to": "pmf_dScMgTeresa_c_Scene_StateResult",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x25c loads 0x0213f914 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateResult at 0x0211fd44). Re-keyed from @2443 to @2445 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2477",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a8 loads 0x0213f91c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyLeft at 0x0211d224). Re-keyed from @2475 to @2477 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2489",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateResult",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2c0 loads 0x0213f924 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateResult at 0x0211cd24). Re-keyed from @2487 to @2489 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2439",
-      "to": "pmf_dScMgTeresa_c_Scene_StateReveal",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x24c loads 0x0213f92c in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateReveal at 0x021200a8). Re-keyed from @2437 to @2439 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2447",
-      "to": "pmf_dScMgTeresa_c_Boo_StateAppear",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateAppear, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x260 loads 0x0213f934 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateAppear at 0x0211f5d4). Re-keyed from @2445 to @2447 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2459",
-      "to": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x280 loads 0x0213f93c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeIn at 0x0211ee34). Re-keyed from @2457 to @2459 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2481",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateOffscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b0 loads 0x0213f944 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateOffscreen at 0x0211d018). Re-keyed from @2479 to @2481 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2451",
-      "to": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x26c loads 0x0213f94c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeOut at 0x0211f224). Re-keyed from @2449 to @2451 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2441",
-      "to": "pmf_dScMgTeresa_c_Scene_StatePlay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x254 loads 0x0213f954 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StatePlay at 0x02120008). Re-keyed from @2439 to @2441 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2475",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateHover",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateHover, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a4 loads 0x0213f95c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateHover at 0x0211d368). Re-keyed from @2473 to @2475 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2443",
-      "to": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateRoundEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x258 loads 0x0213f964 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateRoundEnd at 0x0211fe78). Re-keyed from @2441 to @2443 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "to": "pmf_dScMgTeresa_c_Boo_StateFly",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFly, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x264 loads 0x0213f8dc in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFly at 0x0211f554). Re-keyed from @2447 to @2449 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2449 to @2455 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2461",
-      "to": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x284 loads 0x0213f96c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeAway at 0x0211ebdc). Re-keyed from @2459 to @2461 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "to": "pmf_dScMgTeresa_c_Boo_StateHiddenTimed",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHiddenTimed, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x278 loads 0x0213f8e4 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHiddenTimed at 0x0211f0d0). Re-keyed from @2453 to @2455 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2455 to @2461 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@2471",
-      "to": "pmf_dScMgTeresa_c_Reveal_StateFinish",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateFinish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x298 loads 0x0213f97c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateFinish at 0x0211d86c). Re-keyed from @2469 to @2471 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "from": "@2459",
+      "to": "pmf_dScMgTeresa_c_Boo_StateHidden",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x270 loads 0x0213f8ec in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateHidden at 0x0211f1a4). Re-keyed from @2451 to @2453 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2453 to @2459 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@2469",
-      "to": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateDipAndRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x290 loads 0x0213f984 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateDipAndRise at 0x0211d924). Re-keyed from @2467 to @2469 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2467",
-      "to": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x294 loads 0x0213f98c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateAnimate at 0x0211dad0). Re-keyed from @2465 to @2467 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2465",
-      "to": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateSlideIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x288 loads 0x0213f994 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateSlideIn at 0x0211db7c). Re-keyed from @2463 to @2465 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2463",
-      "to": "pmf_dScMgTeresa_c_Reveal_StateStart",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x274 loads 0x0213f99c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateStart at 0x0211dce0). Re-keyed from @2461 to @2463 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2487",
-      "to": "pmf_dScMgTeresa_c_BigBoo_StateGone",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateGone, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2bc loads 0x0213f9a4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateGone at 0x0211ce90). Re-keyed from @2485 to @2487 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "from": "@2489",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateExit",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateExit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b4 loads 0x0213f8f4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateExit at 0x0211cef4). Re-keyed from @2481 to @2483 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2483 to @2489 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2485",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyRight",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyRight, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2ac loads 0x0213f8fc in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyRight at 0x0211d0f8). Re-keyed from @2477 to @2479 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2479 to @2485 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2443",
+      "to": "pmf_dScMgTeresa_c_Scene_StateInit",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateInit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x248 loads 0x0213f904 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateInit at 0x021200cc). Re-keyed from @2435 to @2437 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2437 to @2443 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2479",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateDropIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateDropIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x29c loads 0x0213f90c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateDropIn at 0x0211d4e8). Re-keyed from @2471 to @2473 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2473 to @2479 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2451",
+      "to": "pmf_dScMgTeresa_c_Scene_StateResult",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x25c loads 0x0213f914 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateResult at 0x0211fd44). Re-keyed from @2443 to @2445 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2445 to @2451 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2483",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateFlyLeft",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateFlyLeft, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a8 loads 0x0213f91c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateFlyLeft at 0x0211d224). Re-keyed from @2475 to @2477 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2477 to @2483 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2495",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateResult",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2c0 loads 0x0213f924 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateResult at 0x0211cd24). Re-keyed from @2487 to @2489 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2489 to @2495 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2445",
+      "to": "pmf_dScMgTeresa_c_Scene_StateReveal",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateReveal, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x24c loads 0x0213f92c in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateReveal at 0x021200a8). Re-keyed from @2437 to @2439 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2439 to @2445 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2453",
+      "to": "pmf_dScMgTeresa_c_Boo_StateAppear",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateAppear, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x260 loads 0x0213f934 in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateAppear at 0x0211f5d4). Re-keyed from @2445 to @2447 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2447 to @2453 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2465",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFadeIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x280 loads 0x0213f93c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeIn at 0x0211ee34). Re-keyed from @2457 to @2459 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2459 to @2465 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2487",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateOffscreen",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateOffscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b0 loads 0x0213f944 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateOffscreen at 0x0211d018). Re-keyed from @2479 to @2481 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2481 to @2487 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2457",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFadeOut",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x26c loads 0x0213f94c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeOut at 0x0211f224). Re-keyed from @2449 to @2451 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2451 to @2457 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2447",
+      "to": "pmf_dScMgTeresa_c_Scene_StatePlay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x254 loads 0x0213f954 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StatePlay at 0x02120008). Re-keyed from @2439 to @2441 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2441 to @2447 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2481",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateHover",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateHover, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2a4 loads 0x0213f95c in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateHover at 0x0211d368). Re-keyed from @2473 to @2475 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2475 to @2481 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2449",
+      "to": "pmf_dScMgTeresa_c_Scene_StateRoundEnd",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Scene_StateRoundEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x258 loads 0x0213f964 in the ROM) and by its own relocation target (dScMgTeresa_c::Scene_StateRoundEnd at 0x0211fe78). Re-keyed from @2441 to @2443 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2443 to @2449 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2467",
+      "to": "pmf_dScMgTeresa_c_Boo_StateFadeAway",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Boo_StateFadeAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x284 loads 0x0213f96c in the ROM) and by its own relocation target (dScMgTeresa_c::Boo_StateFadeAway at 0x0211ebdc). Re-keyed from @2459 to @2461 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2461 to @2467 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2477",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateFinish",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateFinish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x298 loads 0x0213f97c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateFinish at 0x0211d86c). Re-keyed from @2469 to @2471 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2471 to @2477 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2475",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateDipAndRise",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateDipAndRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x290 loads 0x0213f984 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateDipAndRise at 0x0211d924). Re-keyed from @2467 to @2469 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2469 to @2475 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2473",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateAnimate",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x294 loads 0x0213f98c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateAnimate at 0x0211dad0). Re-keyed from @2465 to @2467 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2467 to @2473 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2471",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateSlideIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateSlideIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x288 loads 0x0213f994 in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateSlideIn at 0x0211db7c). Re-keyed from @2463 to @2465 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2465 to @2471 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2469",
+      "to": "pmf_dScMgTeresa_c_Reveal_StateStart",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::Reveal_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x274 loads 0x0213f99c in the ROM) and by its own relocation target (dScMgTeresa_c::Reveal_StateStart at 0x0211dce0). Re-keyed from @2461 to @2463 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2463 to @2469 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2493",
+      "to": "pmf_dScMgTeresa_c_BigBoo_StateGone",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateGone, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2bc loads 0x0213f9a4 in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateGone at 0x0211ce90). Re-keyed from @2485 to @2487 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2487 to @2493 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2491",
       "to": "pmf_dScMgTeresa_c_BigBoo_StateRemove",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b8 loads 0x0213f9ac in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateRemove at 0x0211ce94). Re-keyed from @2483 to @2485 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_teresa.cpp assigns &dScMgTeresa_c::BigBoo_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_teresa.cpp+0x2b8 loads 0x0213f9ac in the ROM) and by its own relocation target (dScMgTeresa_c::BigBoo_StateRemove at 0x0211ce94). Re-keyed from @2483 to @2485 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2485 to @2491 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

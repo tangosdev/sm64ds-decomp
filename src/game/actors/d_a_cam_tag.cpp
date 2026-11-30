@@ -17,17 +17,27 @@
  * registry). Retail does not store that spelling. Historical alias
  * daCamTag_c_Spawn.
  *
- * Notes:
- * - g_profile_CAMERA_TAG (ov002 0x02108518) stays outside this TU: defining
- *   it here would emit .data this entry is not licensed to own; the ROM
- *   supplies it.
+ * g_profile_CAMERA_TAG is the 0x1c actor descriptor at ov002 0x02108518.
+ * Retail does not store that spelling.
  */
 
 #include "daCamTag_c.h"
+#include "SpawnInfo.h"
 
 daCamTag_c *daCamTag_c_classInit() {
     return new daCamTag_c();
 }
+
+extern "C" SpawnInfo<daCamTag_c> g_profile_CAMERA_TAG = {
+    daCamTag_c_classInit,
+    0x014d, /* behavior priority */
+    0x0001, /* render priority */
+    0,
+    0,
+    0,
+    0,
+    0,
+};
 
 int daCamTag_c::InitResources() {
     return 1;

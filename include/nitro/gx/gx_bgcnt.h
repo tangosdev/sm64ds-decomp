@@ -6,7 +6,7 @@
 /* NitroSDK's OBJ character base getter (gx_bgcnt.h): a static inline that
  * returns the sub engine's OBJ VRAM. Read through the inline, the base is not
  * folded with an offset added to it, and the ROM builds 0x06602000 as
- * `mov #0x6600000 / add #0x2000` (func_ov002_020f39ec) where a literal
+ * `mov #0x6600000 / add #0x2000` (StaffRoll::UpdateStarFrame) where a literal
  * address would load it from the pool. */
 
 /* The two engines' BG and OBJ character VRAM, under the SDK's memory-map

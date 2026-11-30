@@ -23,7 +23,7 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" void Mg_CommitRecords(void);
@@ -65,10 +65,22 @@ extern OamAttr *sMCarlo2CardSprites[23];
 
 extern unsigned short sMCarlo2CardFrameSprites[];
 
-extern int sMCarlo2StartFaceCounts[];
-/* the starting weights                     */
-extern int sMCarlo2BoardRows[][10];
-/* per-difficulty weight top-ups          */
+extern "C" {
+/* Starting per-face weights, copied into sMCarlo2FaceCounts. */
+extern const int sMCarlo2StartFaceCounts[10] = {8, 8, 8, 8, 8, 0, 0, 0, 0, 0};
+
+/* Weight added to each face, one row per difficulty step. */
+extern const int sMCarlo2BoardRows[10][10] = {
+    {4, 4, 4, 4, 4, 0, 0, 0, 0, 0}, {2, 2, 4, 4, 4, 4, 0, 0, 0, 0}, {2, 2, 2, 2, 4, 4, 4, 0, 0, 0},
+    {2, 2, 2, 2, 2, 2, 4, 4, 0, 0}, {0, 4, 2, 2, 2, 2, 2, 2, 4, 0}, {2, 0, 4, 2, 2, 2, 2, 2, 2, 2},
+    {2, 2, 0, 4, 2, 2, 2, 2, 2, 2}, {2, 2, 2, 0, 4, 2, 2, 2, 2, 2}, {2, 2, 2, 2, 0, 4, 2, 2, 2, 2},
+    {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
+};
+
+/* Card tile file ids, indexed by GetGameLanguage. */
+int sMCarlo2CardNcgByLanguage[5] = {186, 188, 183, 184, 185};
+}
+
 extern int gGlobalTimer;
 
 extern unsigned char gSubScreenLayers;
@@ -354,10 +366,10 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
     mTarget.y = ((slot / 5) * 0x30) << 12;
     mSlot = slot;
 
-    Vec2_Sub(&delta, &mTarget, &mPos);
+    delta.SetDiff(&mTarget, &mPos);
 
     mStep = delta;
-    func_0203d630(&mStep, 0x124);
+    mStep.Scale(0x124);
 
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -465,7 +477,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
         ApproachLinear(mPos.x, mTarget.x, mStep.x);
         ApproachLinear(mPos.y, mTarget.y, mStep.y);
         ApproachLinear(mLift, 0x4000, 0x300);
-        if (func_0203d5dc(&mPos, &mTarget) != 0)
+        if (mPos.Dist(&mTarget) != 0)
             return;
         if (mLift != 0x4000)
             return;

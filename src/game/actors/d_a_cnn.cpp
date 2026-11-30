@@ -45,8 +45,8 @@
  * Leftover: the water bomb's model file handles (data_ov098_0213c91c,
  *   d_a_wbm.cpp's; data_ov002_0210da38, ov002's) and the particle rotation
  *   (data_ov098_0213c63c) are unnamed rows this TU does not own;
- *   func_ov002_020df300 / daPly_c::TryEnterCannonState and func_ov102_0214ae1c
- *   are unnamed daPly_c / Bob-omb helpers.
+ *   func_ov002_020df300 / daPly_c::TryEnterCannonState is an unnamed
+ *   daPly_c helper.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -339,7 +339,7 @@ void daCnn_c::StateFire() {
 /* -------------------------------------------------------------------------- */
 /* State 2, wait: when a player touches the collider, climb them in and start
    the load sequence. A player carrying a Bob-omb has it handed to
-   func_ov102_0214ae1c instead. */
+   daBmb_c::Explode instead. */
 void daCnn_c::StateWaitForRider() {
     u32 id = mdCcAc_c.otherOwner;
     dActor_c *other;
@@ -355,7 +355,7 @@ void daCnn_c::StateWaitForRider() {
         if (held != 0) {
             int isBobOmb = held->actorID == kBobOmbActorID;
             if (isBobOmb) {
-                ((daBmb_c *)held)->func_ov102_0214ae1c();
+                ((daBmb_c *)held)->Explode();
                 return;
             }
         }

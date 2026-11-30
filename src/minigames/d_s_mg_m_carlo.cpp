@@ -27,7 +27,7 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "LevelRng.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 extern "C" void FreeGfxSlotsById(int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" s32 GetGameLanguage(void);
@@ -459,9 +459,9 @@ void dMgMCarloCardObj_c::DealIn(int slot) {
     mTarget.y = ((slot / 5) * 0x30) << 12;
     mSlot = (short)slot;
 
-    Vec2_Sub(&delta, &mTarget, &mPos);
+    delta.SetDiff(&mTarget, &mPos);
     mStep = delta;
-    func_0203d630(&mStep, 0x124);
+    mStep.Scale(0x124);
 
     if (mStep.x < 0) {
         mStep.x = -mStep.x;
@@ -593,7 +593,7 @@ void dMgMCarloCardObj_c::Update(int slot) {
         ApproachLinear(mPos.x, mTarget.x, mStep.x);
         ApproachLinear(mPos.y, mTarget.y, mStep.y);
         ApproachLinear(mLift, 0x4000, 0x300);
-        if (func_0203d5dc(&mPos, &mTarget) != 0)
+        if (mPos.Dist(&mTarget) != 0)
             return;
         if (mLift != 0x4000)
             return;

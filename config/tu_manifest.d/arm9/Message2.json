@@ -19,7 +19,7 @@
     {
       "name": ".data",
       "start": "0x0208ee64",
-      "end": "0x0208ee80"
+      "end": "0x0208eeec"
     }
   ],
   "functions": [
@@ -45,7 +45,7 @@
       "ordinal": 2
     },
     {
-      "symbol": "_ZN7Message13func_0201aca4Ev",
+      "symbol": "_ZN7Message9AddNumberEv",
       "address": "0x0201aca4",
       "size": "0x00000108",
       "legacy_source": "src/unnamed/arm9/0201/func_0201aca4.c",
@@ -59,7 +59,7 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7Message13func_0201adfcEv",
+      "symbol": "_ZN7Message10ScrollTextEv",
       "address": "0x0201adfc",
       "size": "0x00000304",
       "legacy_source": "src/unnamed/arm9/0201/func_0201adfc.c",
@@ -73,7 +73,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "_ZN7Message13func_0201b388Ei",
+      "symbol": "_ZN7Message8DrawLineEi",
       "address": "0x0201b388",
       "size": "0x00000220",
       "legacy_source": "src/unnamed/arm9/0201/func_0201b388.c",
@@ -87,7 +87,7 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN7Message13func_0201b6f8Ei",
+      "symbol": "_ZN7Message11MeasureLineEi",
       "address": "0x0201b6f8",
       "size": "0x000000d4",
       "legacy_source": "src/unnamed/arm9/0201/func_0201b6f8.c",
@@ -133,14 +133,38 @@
       "address": "0x0208ee74",
       "size": "0xc",
       "evidence": "u8[12]: decimal digit characters; Message2.cpp and Message.cpp AddChar them"
+    },
+    {
+      "symbol": "MSG_GEN_TEXT_FUNCS",
+      "address": "0x0208ee80",
+      "size": "0xc",
+      "evidence": "Three Message text-code handlers."
+    },
+    {
+      "symbol": "data_0208ee8c",
+      "address": "0x0208ee8c",
+      "size": "0x20",
+      "evidence": "Growing low-nibble masks the glyph blit indexes."
+    },
+    {
+      "symbol": "data_0208eeac",
+      "address": "0x0208eeac",
+      "size": "0x20",
+      "evidence": "Complementary masks, high bits set."
+    },
+    {
+      "symbol": "data_0208eecc",
+      "address": "0x0208eecc",
+      "size": "0x20",
+      "evidence": "Odd-nibble stripe masks."
     }
   ],
   "bss": [],
   "compiler_only_output": [],
   "notes": [
     "Message2 is the name the talk-window job reserved (tree Name2 style). It is not the menu-text TU src/Message.cpp.",
-    "Definitions are written ROM-ascending under #pragma defer_codegen off, so .text emits in source order. func_0201b388's opt_common_subs off is a push/pop bracket; under deferred codegen it would apply last-wins to the whole file.",
-    "EXTENDED 2026-10-15 through 0x0201cb2c: func_0201adfc, func_0201b100, func_0201b388, Message::AddChar, func_0201b6f8, Message::LayoutLine, Message::UpdateWindow and Message::Update folded in from their per-function shards. The earlier stop note (func_0201adfc.c not reproducing on 2004/b56) was stale: that shard byte-matched on main, and it matches inside this TU as well. The callers keep the byte-forced _ZN7Message7AddCharEc(int) spelling, because a char parameter makes every call site narrow its argument and the ROM's call sites don't."
+    "Definitions are written ROM-ascending under #pragma defer_codegen off, so .text emits in source order. DrawLine's opt_common_subs off is a push/pop bracket; under deferred codegen it would apply last-wins to the whole file.",
+    "EXTENDED 2026-10-15 through 0x0201cb2c: ScrollText, func_0201b100, DrawLine, Message::AddChar, MeasureLine, Message::LayoutLine, Message::UpdateWindow and Message::Update folded in from their per-function shards. The earlier stop note (func_0201adfc.c not reproducing on 2004/b56) was stale: that shard byte-matched on main, and it matches inside this TU as well. The callers keep the byte-forced _ZN7Message7AddCharEc(int) spelling, because a char parameter makes every call site narrow its argument and the ROM's call sites don't."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -165,7 +189,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-data-verified",
+      "result": "data-verified",
       "scratch": "build/tu/arm9-Message2/link (gitignored)",
       "phases": {
         "delink": true,
@@ -193,14 +217,14 @@
         {
           "section": ".data",
           "start": "0x0208ee64",
-          "end": "0x0208ee80",
+          "end": "0x0208eeec",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 16
+          "LICENSED": 20
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -213,41 +237,24 @@
             "original": [
               5,
               6,
-              7
+              7,
+              8,
+              10,
+              11,
+              12
             ],
             "desired": [
-              6,
               5,
-              7
+              6,
+              7,
+              8,
+              10,
+              11,
+              12
             ]
           }
         ],
-        "objisolate": {
-          "reordered": [
-            {
-              "section": ".data",
-              "original": [
-                5,
-                6,
-                7
-              ],
-              "desired": [
-                6,
-                5,
-                7
-              ],
-              "slots": [
-                5,
-                6,
-                7
-              ]
-            }
-          ],
-          "symbolIndices": 3,
-          "sectionLinks": 0,
-          "sectionInfos": 0,
-          "error": null
-        },
+        "objisolate": null,
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -263,5 +270,37 @@
       "linkerOutput": null
     }
   },
-  "production_mode": "intact-object"
+  "production_mode": "intact-object",
+  "relocations": [
+    {
+      "section": ".data",
+      "source": "0x0208ee80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7Message13func_0201aca4Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201aca4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0208ee84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7Message9AddChoiceEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201ab6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0208ee88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7Message11AddCharPairEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201adac"
+    }
+  ]
 }
