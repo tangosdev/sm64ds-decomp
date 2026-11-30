@@ -12,8 +12,8 @@
  * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3
  * (that body is 0x02012664). dCamera_c::ShakeFromPoint shakes the camera.
  * func_ov002_020db54c launches the grabbed player; func_ov002_020db5f4
- * starts the hold state. func_ov102_0214b384 arms a bob-omb fuse;
- * func_ov102_0214ad14 makes it chase. GetHealth in TickGrabPlayer is
+ * starts the hold state. LightFuse arms a bob-omb fuse;
+ * ChaseClosestPlayer makes it chase. GetHealth in TickGrabPlayer is
  * called with no receiver: r0 is whatever the previous call left.
  * The resource handles, the carry offsets and the eighteen state records
  * are this TU's statics; mwcc emits their initializer,
@@ -906,7 +906,7 @@ int daBombking_c::TickThrowBomb() {
             target->mAngle.x = this->mAngle.x;
             target->mAngle.y = this->mAngle.y;
             target->mAngle.z = this->mAngle.z;
-            target->func_ov102_0214b384(0x78);
+            target->LightFuse(0x78);
             if ((&this->mBlendAnmModel)->WillHitFrame(0x13) != 0 || CheckKnockbackHit() == 1) {
                 in.x = 0; in.y = 0; in.z = 0x28000;
                 out.x = 0; out.y = 0; out.z = 0;
@@ -924,7 +924,7 @@ int daBombking_c::TickThrowBomb() {
                     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx,
                                                       (-cstd::atan2(v[0].y, Vec3_HorzLen(&v[0]))));
                     out.y += 0x14000;
-                    target->func_ov102_0214ad14();
+                    target->ChaseClosestPlayer();
                     target->mSpeed.x = out.x;
                     target->mSpeed.y = out.y;
                     target->mSpeed.z = out.z;
