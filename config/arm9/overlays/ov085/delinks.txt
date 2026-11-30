@@ -1,5 +1,6 @@
     .text       start:0x02129020 end:0x0212f27c kind:code align:32
-    .rodata     start:0x0212f27c end:0x0212f2a8 kind:rodata align:4
+    .rodata     start:0x0212f27c end:0x0212f29c kind:rodata align:4
+    .rodata.kanbanOff start:0x0212f29c end:0x0212f2a8 kind:rodata align:4
     .init       start:0x0212f2a8 end:0x0212fdf0 kind:code align:4
     .ctor       start:0x0212fdf0 end:0x0212fe08 kind:rodata align:4
     .data       start:0x0212fe20 end:0x02130480 kind:data align:32
@@ -46,6 +47,7 @@ src/game/actors/d_a_c_jugem.cpp:
 src/game/actors/d_a_obj_kanban.cpp:
     complete
     .text start:0x0212edac end:0x0212f27c
+    .rodata.kanbanOff start:0x0212f29c end:0x0212f2a8
     .init start:0x0212fdb0 end:0x0212fdf0
     .ctor start:0x0212fe04 end:0x0212fe08
     .bss start:0x02130858 end:0x0213086c

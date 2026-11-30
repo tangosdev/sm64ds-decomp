@@ -240,11 +240,12 @@ extern unsigned char data_ov066_0211ae0c;
  * 1 -> hand 1. */
 extern unsigned char data_ov066_0211ae10;
 /* Hands still alive, one bit per hand (HANDS_BOTH at the start; a defeated
- * hand's bit is XORed out). 0 means the fight is won. */
-extern unsigned char data_ov066_0211abe0;
+ * hand's bit is XORed out). 0 means the fight is won. Retail .data is the
+ * byte 3 plus ALIGNALL(4) zeros; the next word is the threshold. */
+unsigned char data_ov066_0211abe0 = HANDS_BOTH;
 /* Threshold for the special pattern: the decision state picks pattern 8 / 9
  * once mPickCount exceeds this + 3. Starts at 1. */
-extern int data_ov066_0211abe4;
+int data_ov066_0211abe4 = 1;
 /* Offset of a hand's hit volume from its position, fx32 x/y/z. One global
  * shared by both hands, rewritten by SetRestHitVolume and
  * SetPoundHitVolume, so it holds whatever the last of those calls left. */

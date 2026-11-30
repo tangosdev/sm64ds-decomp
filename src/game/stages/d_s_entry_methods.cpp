@@ -173,12 +173,18 @@ extern int data_ov075_0211c9b8[];
 extern int *data_ov075_0211c9cc[];
 extern OamAttr *data_ov075_0211c9e0[];
 extern OamAttr *data_ov075_0211c9f4[];
+/* {frame table, frame count} pair OamAnimation::Init reads as int[2]. */
+struct EntryAnim {
+    const OamAnimFrame *frames;
+    s32 count;
+};
+
 extern OamAttr data_ov075_0211c790[];
 extern OamAttr data_ov075_0211c8b0[];
-extern OamAttr data_ov075_0211cb84;
-extern int data_ov075_0211ca64;
-extern int data_ov075_0211ca6c;
-extern int data_ov075_0211ca74;
+extern OamAttr data_ov075_0211cb84[];
+extern EntryAnim data_ov075_0211ca64;
+extern EntryAnim data_ov075_0211ca6c;
+extern EntryAnim data_ov075_0211ca74;
 extern int data_ov075_0211cc44;
 extern int data_ov075_0211cc4c;
 extern int data_ov075_0211cc54;
@@ -1122,7 +1128,7 @@ void dScEntry_c::EnterRematchPrompt() {
 
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
-    OAM::Render(false, &data_ov075_0211cb84, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, data_ov075_0211cb84, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
     RenderPlayerScores();
 
     u8 *p = data_0209b2f0 + id;
@@ -1240,9 +1246,9 @@ void dScEntry_c::EnterResults() {
 
     if (data_0209b2f0[id] != 0) {
         LoadCompressedFileAt(0x8404, G2S_GetBG3ScrPtr());
-        mOamAnimations[0].Init(&data_ov075_0211ca64, 1, 1, 1, 1);
-        mOamAnimations[1].Init(&data_ov075_0211ca6c, 1, 0, 0, 0);
-        mOamAnimations[2].Init(&data_ov075_0211ca74, 1, 1, 1, 1);
+        mOamAnimations[0].Init((int *)&data_ov075_0211ca64, 1, 1, 1, 1);
+        mOamAnimations[1].Init((int *)&data_ov075_0211ca6c, 1, 0, 0, 0);
+        mOamAnimations[2].Init((int *)&data_ov075_0211ca74, 1, 1, 1, 1);
     } else {
         LoadCompressedFileAt(0x8401, G2S_GetBG3ScrPtr());
         mOamAnimations[0].Init(&data_ov075_0211cc44, 1, 1, 1, 1);
@@ -2106,3 +2112,65 @@ void *dScEntry_c_classInit_RESULT(void) {
 OamAnimation::OamAnimation() {}
 
 dScEntry_c::icon_c::icon_c() {}
+
+/* Language glyph lists, file ids, and the two four-sprite templates.
+ * Five languages, so each pointer or id row is five words. The animation
+ * pairs are the {frames, count} records Init copies. Definition order
+ * inside one section is address order: equal sizes keep source order. */
+extern OamAttr data_02098be8[];
+extern OamAttr data_02098c98[];
+extern OamAttr data_02098dd8[];
+extern OamAttr data_02098ef8[];
+extern OamAttr data_020990f8[];
+extern int data_ov001_020abd98[];
+extern int data_ov001_020ac218[];
+extern int data_ov001_020ac64c[];
+extern int data_ov001_020acb68[];
+extern OamAttr data_ov075_0211cc64[];
+extern OamAttr data_ov075_0211cc8c[];
+extern OamAttr data_ov075_0211ccb4[];
+extern OamAttr data_ov075_0211cda4[];
+extern OamAttr data_ov075_0211d014[];
+extern OamAttr data_ov075_0211d04c[];
+extern OamAttr data_ov075_0211d0c4[];
+extern OamAttr data_ov075_0211d104[];
+extern OamAttr data_ov075_0211d264[];
+extern OamAttr data_ov075_0211d2ac[];
+extern OamAnimFrame data_ov075_0211ca4c[];
+extern OamAnimFrame data_ov075_0211cd54[];
+extern OamAnimFrame data_ov075_0211cd7c[];
+
+OamAttr data_ov075_0211c790[1] = {
+    {0x00f8, 0x41f8, 0xf5d2, 0xffff},
+};
+
+OamAttr *data_ov075_0211c968[5] = {data_02098be8, data_02098c98, data_02098dd8, data_02098ef8,
+                                   data_020990f8};
+int data_ov075_0211c97c[5] = {0xa002, 0xa402, 0xa802, 0xac02, 0xb002};
+int data_ov075_0211c990[5] = {0xa008, 0xa408, 0xa808, 0xac08, 0xb008};
+int data_ov075_0211c9a4[5] = {0xa006, 0xa406, 0xa806, 0xac06, 0xb006};
+int data_ov075_0211c9b8[5] = {0xa001, 0xa401, 0xa801, 0xac01, 0xb001};
+int *data_ov075_0211c9cc[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, data_ov001_020acb68,
+                               data_ov001_020ac64c, data_ov001_020ac218, data_ov001_020abd98};
+OamAttr *data_ov075_0211c9e0[5] = {data_ov075_0211cc8c, data_ov075_0211d04c, data_ov075_0211d104,
+                                   data_ov075_0211ccb4, data_ov075_0211d264};
+OamAttr *data_ov075_0211c9f4[5] = {data_ov075_0211cc64, data_ov075_0211d014, data_ov075_0211d0c4,
+                                   data_ov075_0211cda4, data_ov075_0211d2ac};
+int data_ov075_0211ca08[5] = {0xa005, 0xa405, 0xa805, 0xac05, 0xb005};
+
+EntryAnim data_ov075_0211ca64 = {data_ov075_0211cd54, 5};
+EntryAnim data_ov075_0211ca6c = {data_ov075_0211ca4c, 3};
+EntryAnim data_ov075_0211ca74 = {data_ov075_0211cd7c, 5};
+
+OamAttr data_ov075_0211cb84[4] = {
+    {0x40f0, 0xc180, 0x2000, 0x0000},
+    {0x40f0, 0xc1c0, 0x2008, 0x0000},
+    {0x40f0, 0xc000, 0x2010, 0x0000},
+    {0x40f0, 0xc040, 0x2018, 0xffff},
+};
+OamAttr data_ov075_0211cba4[4] = {
+    {0x40f0, 0xc180, 0x0000, 0x0000},
+    {0x40f0, 0xc1c0, 0x0008, 0x0000},
+    {0x40f0, 0xc000, 0x0010, 0x0000},
+    {0x40f0, 0xc040, 0x0018, 0xffff},
+};
