@@ -36,8 +36,8 @@
     {
       "name": ".data.gap55",
       "input_section": ".data",
-      "start": "0x213cb4c",
-      "end": "0x213cb8c"
+      "start": "0x213cb48",
+      "end": "0x213cb98"
     },
     {
       "name": ".bss",
@@ -49,6 +49,12 @@
       "input_section": ".data",
       "start": "0x213cbc8",
       "end": "0x213cbdc"
+    },
+    {
+      "name": ".data.gap56",
+      "input_section": ".data",
+      "start": "0x213cbdc",
+      "end": "0x213cc74"
     }
   ],
   "functions": [
@@ -188,6 +194,20 @@
   ],
   "data": [
     {
+      "symbol": "sJumpLastPick",
+      "address": "0x0213cb48",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Last chosen lane, seeded to -1 so the first draw is never rejected as a repeat"
+    },
+    {
+      "symbol": "sJumpRenderScale",
+      "address": "0x0213cb8c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "VecFx32 scale copied into the jump render transform"
+    },
+    {
       "symbol": "pmf_dScMgJump_c_State_Result",
       "address": "0x0213cb4c",
       "size": "0x8",
@@ -249,6 +269,15 @@
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "five overlay-0 file-table NCG ids in GetGameLanguage order; no relocations"
+    },
+    {
+      "symbol": "_ZTV11dScMgJump_c",
+      "address": "0x0213cbe4",
+      "size": "0x98",
+      "binding": "STB_GLOBAL",
+      "evidence": "native vtable, header at 0x0213cbdc then 36 slots",
+      "emitted_storage_address": "0x0213cbdc",
+      "address_point_bias": "0x8"
     }
   ],
   "bss": [
@@ -391,13 +420,6 @@
       "reason": "Emitted here because this TU homes the class's vtable: include/dScMgJump_c.h defines `virtual ~dScMgJump_c()` in the class body, so the destructor is no longer the key function and the first virtual DECLARED but not defined inline -- InitResources, at ov006:0x020ee690 -- takes that role. It is defined in this translation unit and in no other, so mwccarm puts _ZTI/_ZTS/_ZTV in this object alone. (The destructor has to be defined in the class body: the cartridge keeps D1 at 0x020edec0 BELOW D0 at 0x020edf54, and an out-of-line member definition makes mwccarm emit the group D0-then-D1 plus a homeless D2, which the whole-range link refuses; no _ZN11dScMgJump_cD2Ev exists anywhere in the cartridge.) This entry licenses text only, so the emitted record is still discarded: the cartridge keeps its canonical copy at ov006:0x0213cba4, in ov006's .data (0x02133600-0x021402e0) and outside this entry's only licensed range (.text 0x020edec0-0x020ee994), so dsd supplies that ROM data independently. tools/romdata_check.py compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. The record is the ROM's own spelling of the name: 0x0213cba4 holds the NUL-terminated string 11dScMgJump_c, so the class name in include/dScMgJump_c.h is transcribed from the cartridge, not coined.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213cba4"
-    },
-    {
-      "symbol": "_ZTV11dScMgJump_c",
-      "disposition": "deadstrip-data",
-      "reason": "Emitted here because this TU homes the class's vtable: include/dScMgJump_c.h defines `virtual ~dScMgJump_c()` in the class body, so the destructor is no longer the key function and the first virtual DECLARED but not defined inline -- InitResources, at ov006:0x020ee690 -- takes that role. It is defined in this translation unit and in no other, so mwccarm puts _ZTI/_ZTS/_ZTV in this object alone. (The destructor has to be defined in the class body: the cartridge keeps D1 at 0x020edec0 BELOW D0 at 0x020edf54, and an out-of-line member definition makes mwccarm emit the group D0-then-D1 plus a homeless D2, which the whole-range link refuses; no _ZN11dScMgJump_cD2Ev exists anywhere in the cartridge.) This entry licenses text only, so the emitted record is still discarded: the cartridge keeps its canonical copy at ov006:0x0213cbe4, in ov006's .data (0x02133600-0x021402e0) and outside this entry's only licensed range (.text 0x020edec0-0x020ee994), so dsd supplies that ROM data independently. tools/romdata_check.py compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. SCOPE OF THAT COMPARISON, limited once. 0x0213cbe4 is the vtable's ADDRESS POINT, not the start of the emitted 0x98-byte object: the table begins two words earlier -- 0x0213cbdc holds the offset-to-top 0 and 0x0213cbe0 holds 0x0213cb98, `&_ZTI11dScMgJump_c` -- and those two words lie outside the symbol's extent (they fall inside sJumpNcgByLanguage), so anchoring the comparison at the symbol leaves them uncompared; both were read out of extracted/dsd/arm9_overlays/ov006.bin by hand and hold exactly those values. The slots themselves are covered in full: the next symbol is pmf_dScMgJump2_c_State_Idle, so the _ZTV extent 0x0213cbe4-0x0213cc74 is 0x90 bytes, all 36 slots, exactly the emitted object minus its two preamble words. Slot 0 of that table reads 0x020ee690, which is InitResources -- the same address the key-function argument above rests on, confirmed from the cartridge rather than inferred.",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213cbe4"
     },
     {
       "symbol": "_ZN7Vector3D1Ev",
@@ -724,6 +746,376 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021421a4"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbe0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI11dScMgJump_c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213cb98"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbe4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ee690"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbe8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e70e4"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e70c0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbf0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020edffc"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbf4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e5f0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbf8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6f60"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cbfc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ee27c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7074"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e3c8"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ee034"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7040"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e700c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04e8"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc20",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_cD1Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020edec0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc28",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_cD0Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020edf54"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_c10StartRoundEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ee994"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgJump_c11CanEndStateEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ee8dc"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11OnNewRecordEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2990"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c10OnDealDoneEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b298c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback1Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae198"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback0Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae1a0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c16OnGraphCallback2Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e78"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c16OnGraphCallback3Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e54"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c14GetDisplayModeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e4c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c8OpenMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d98"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c9CloseMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d8c"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c17SaveScreenForMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d24"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c21RestoreScreenFromMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6cac"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c15InitSubScreenBgEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e72c0"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16InitMainScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b27f4"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c11InitEnginesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7124"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11PaintSquareEiiii",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae3b4"
+    },
+    {
+      "section": ".data.gap56",
+      "source": "0x0213cc70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
+      "addend": 0,
+      "target_module": "overlays(2,3,4,7)",
+      "target_address": "0x020ad660"
     }
   ],
   "verification": {
@@ -771,8 +1163,8 @@
         },
         {
           "section": ".data.gap55",
-          "start": "0x0213cb4c",
-          "end": "0x0213cb8c",
+          "start": "0x0213cb48",
+          "end": "0x0213cb98",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -788,11 +1180,18 @@
           "end": "0x0213cbdc",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data.gap56",
+          "start": "0x0213cbdc",
+          "end": "0x0213cc74",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 36
+          "LICENSED": 39
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -803,19 +1202,19 @@
           {
             "section": ".init",
             "original": [
-              89
+              91
             ],
             "desired": [
-              89
+              91
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              87
+              89
             ],
             "desired": [
-              87
+              89
             ]
           },
           {
@@ -823,50 +1222,63 @@
             "original": [
               5,
               7,
-              13,
-              15,
-              17,
-              19,
-              21,
-              23
+              9,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              31
             ],
             "desired": [
-              7,
               5,
-              19,
-              23,
-              15,
-              17,
-              21,
-              13
+              7,
+              24,
+              16,
+              22,
+              9,
+              20,
+              14,
+              18,
+              31
             ]
           },
           {
             "section": ".bss",
             "original": [
-              9,
-              12,
-              36,
-              39,
-              43,
-              47
+              6,
+              13,
+              38,
+              41,
+              45,
+              49
             ],
             "desired": [
-              47,
-              12,
-              9,
-              36,
-              39,
-              43
+              49,
+              6,
+              13,
+              38,
+              41,
+              45
             ]
           },
           {
             "section": ".data.sJumpNcgByLanguage",
             "original": [
-              44
+              46
             ],
             "desired": [
-              44
+              46
+            ]
+          },
+          {
+            "section": ".data.gap56",
+            "original": [
+              47
+            ],
+            "desired": [
+              47
             ]
           }
         ],
@@ -877,63 +1289,69 @@
               "original": [
                 5,
                 7,
-                13,
-                15,
-                17,
-                19,
-                21,
-                23
+                9,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                31
               ],
               "desired": [
-                7,
                 5,
-                19,
-                23,
-                15,
-                17,
-                21,
-                13
+                7,
+                24,
+                16,
+                22,
+                9,
+                20,
+                14,
+                18,
+                31
               ],
               "slots": [
                 5,
                 7,
-                13,
-                15,
-                17,
-                19,
-                21,
-                23
+                9,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                31
               ]
             },
             {
               "section": ".bss",
               "original": [
-                9,
-                12,
-                36,
-                39,
-                43,
-                47
+                6,
+                13,
+                38,
+                41,
+                45,
+                49
               ],
               "desired": [
-                47,
-                12,
-                9,
-                36,
-                39,
-                43
+                49,
+                6,
+                13,
+                38,
+                41,
+                45
               ],
               "slots": [
-                9,
-                12,
-                36,
-                39,
-                43,
-                47
+                6,
+                13,
+                38,
+                41,
+                45,
+                49
               ]
             }
           ],
-          "symbolIndices": 14,
+          "symbolIndices": 16,
           "sectionLinks": 0,
           "sectionInfos": 8,
           "error": null

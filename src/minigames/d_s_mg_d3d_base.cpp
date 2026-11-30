@@ -57,6 +57,9 @@ unsigned int sD3DSubScreenBgByLanguage[5] = {
 unsigned int sD3DCommonNcgByLanguage[5] = {
     194, 196, 191, 192, 193,
 };
+unsigned int sD3DOptionNcgByLanguage[5] = {
+    222, 223, 219, 220, 221,
+};
 
 /* arm9 / ov004 globals with no project header. */
 extern unsigned char gSubScreenLayers;

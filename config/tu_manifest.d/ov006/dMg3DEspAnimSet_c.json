@@ -36,8 +36,8 @@
     {
       "name": ".data.gap54",
       "input_section": ".data",
-      "start": "0x0213c85c",
-      "end": "0x0213c88c"
+      "start": "0x0213c844",
+      "end": "0x0213c954"
     },
     {
       "name": ".rodata.data_ov006_0212e57c",
@@ -670,6 +670,13 @@
   ],
   "data": [
     {
+      "symbol": "sEsp3DTextureAnim",
+      "address": "0x0213c844",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA texture-SRT header: 120 frames, one material record, keys in the scene rodata"
+    },
+    {
       "symbol": "data_ov006_021339fc",
       "address": "0x021339fc",
       "size": "0x8",
@@ -990,6 +997,22 @@
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
+    },
+    {
+      "symbol": "sEsp3DIdentityMtx",
+      "address": "0x0213c88c",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "Identity Matrix4x3 copied onto both models at InitResources"
+    },
+    {
+      "symbol": "_ZTV12dScMg3DEsp_c",
+      "address": "0x0213c8c4",
+      "size": "0x98",
+      "binding": "STB_GLOBAL",
+      "evidence": "native vtable, header at 0x0213c8bc then 36 slots; the public address point is eight bytes into the object",
+      "emitted_storage_address": "0x0213c8bc",
+      "address_point_bias": "0x8"
     }
   ],
   "bss": [
@@ -1372,8 +1395,8 @@
         },
         {
           "section": ".data.gap54",
-          "start": "0x0213c85c",
-          "end": "0x0213c88c",
+          "start": "0x0213c844",
+          "end": "0x0213c954",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -1555,7 +1578,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 147
+          "LICENSED": 151
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1566,27 +1589,24 @@
           {
             "section": ".init",
             "original": [
-              269
+              273
             ],
             "desired": [
-              269
+              273
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              267
+              271
             ],
             "desired": [
-              267
+              271
             ]
           },
           {
             "section": ".bss",
             "original": [
-              176,
-              177,
-              178,
               179,
               180,
               181,
@@ -1604,324 +1624,335 @@
               193,
               194,
               195,
-              202,
-              211,
-              218,
-              225,
-              230,
-              239,
-              246
+              196,
+              197,
+              198,
+              205,
+              214,
+              221,
+              228,
+              233,
+              242,
+              249,
+              250
             ],
             "desired": [
-              181,
-              185,
-              195,
-              193,
-              179,
-              187,
-              191,
-              189,
-              183,
-              177,
-              194,
-              176,
-              178,
-              180,
-              182,
               184,
-              186,
               188,
+              198,
+              196,
+              182,
               190,
+              194,
               192,
-              230,
-              202,
-              246,
-              218,
-              225,
-              239,
-              211
+              186,
+              180,
+              197,
+              179,
+              181,
+              183,
+              185,
+              187,
+              189,
+              191,
+              193,
+              195,
+              233,
+              205,
+              249,
+              221,
+              228,
+              242,
+              214,
+              250
             ]
           },
           {
             "section": ".data.gap54",
             "original": [
-              5
+              5,
+              7,
+              8,
+              251
             ],
             "desired": [
-              5
+              5,
+              7,
+              8,
+              251
             ]
           },
           {
             "section": ".rodata.data_ov006_0212e57c",
             "original": [
-              98
+              101
             ],
             "desired": [
-              98
+              101
             ]
           },
           {
             "section": ".rodata.sEsp3DCardsPerDifficulty",
             "original": [
-              138
+              141
             ],
             "desired": [
-              138
+              141
             ]
           },
           {
             "section": ".rodata.data_ov006_0212e58c",
             "original": [
-              119
+              122
             ],
             "desired": [
-              119
+              122
             ]
           },
           {
             "section": ".rodata.sEsp3DResultSfx",
             "original": [
-              154
+              157
             ],
             "desired": [
-              154
+              157
             ]
           },
           {
             "section": ".data.data_ov006_021339fc",
             "original": [
-              88
+              91
             ],
             "desired": [
-              88
+              91
             ]
           },
           {
             "section": ".data.data_ov006_02133a04",
             "original": [
-              87
+              90
             ],
             "desired": [
-              87
+              90
             ]
           },
           {
             "section": ".data.data_ov006_02133a0c",
             "original": [
-              86
+              89
             ],
             "desired": [
-              86
+              89
             ]
           },
           {
             "section": ".data.data_ov006_02133a14",
             "original": [
-              85
+              88
             ],
             "desired": [
-              85
+              88
             ]
           },
           {
             "section": ".data.data_ov006_02133a1c",
             "original": [
-              84
+              87
             ],
             "desired": [
-              84
+              87
             ]
           },
           {
             "section": ".data.data_ov006_02133a24",
             "original": [
-              83
+              86
             ],
             "desired": [
-              83
+              86
             ]
           },
           {
             "section": ".data.data_ov006_02133a2c",
             "original": [
-              82
+              85
             ],
             "desired": [
-              82
+              85
             ]
           },
           {
             "section": ".data.data_ov006_02133a34",
             "original": [
-              81
+              84
             ],
             "desired": [
-              81
+              84
             ]
           },
           {
             "section": ".data.sEsp3DAnimSetSlotsSprites",
             "original": [
-              89
+              92
             ],
             "desired": [
-              89
+              92
             ]
           },
           {
             "section": ".data.data_ov006_02133f24",
             "original": [
-              127
+              130
             ],
             "desired": [
-              127
+              130
             ]
           },
           {
             "section": ".data.data_ov006_02133f38",
             "original": [
-              125
+              128
             ],
             "desired": [
-              125
+              128
             ]
           },
           {
             "section": ".data.data_ov006_02133f50",
             "original": [
-              124
+              127
             ],
             "desired": [
-              124
+              127
             ]
           },
           {
             "section": ".data.data_ov006_02133f68",
             "original": [
-              123
+              126
             ],
             "desired": [
-              123
+              126
             ]
           },
           {
             "section": ".data.data_ov006_02133f80",
             "original": [
-              122
+              125
             ],
             "desired": [
-              122
+              125
             ]
           },
           {
             "section": ".data.data_ov006_02133f98",
             "original": [
-              126
+              129
             ],
             "desired": [
-              126
+              129
             ]
           },
           {
             "section": ".data.sEsp3DAnimSetRowsSprites",
             "original": [
-              109
+              112
             ],
             "desired": [
-              109
+              112
             ]
           },
           {
             "section": ".data.data_ov006_02136e3c",
             "original": [
-              108
+              111
             ],
             "desired": [
-              108
+              111
             ]
           },
           {
             "section": ".data.pmf_Esp3D_a",
             "original": [
-              196,
-              237
+              199,
+              240
             ],
             "desired": [
-              237,
-              196
+              240,
+              199
             ]
           },
           {
             "section": ".data.pmf_Esp3D_b",
             "original": [
-              32,
-              36,
-              42,
-              198,
-              205,
-              212,
-              216,
+              35,
+              39,
+              45,
+              201,
+              208,
+              215,
               219,
-              221,
-              223,
-              228,
+              222,
+              224,
+              226,
               231,
-              233,
-              235,
-              240,
-              242
+              234,
+              236,
+              238,
+              243,
+              245
             ],
             "desired": [
-              240,
-              219,
-              235,
+              243,
+              222,
+              238,
+              234,
+              201,
+              39,
               231,
-              198,
-              36,
-              228,
-              216,
-              221,
-              242,
-              205,
-              212,
-              223,
-              32,
-              233,
-              42
+              219,
+              224,
+              245,
+              208,
+              215,
+              226,
+              35,
+              236,
+              45
             ]
           },
           {
             "section": ".data.pmf_Esp3D_c",
             "original": [
-              48,
-              54,
-              59,
-              214,
-              244
+              51,
+              57,
+              62,
+              217,
+              247
             ],
             "desired": [
-              48,
-              54,
-              59,
-              214,
-              244
+              51,
+              57,
+              62,
+              217,
+              247
             ]
           },
           {
             "section": ".data.pmf_Esp3D_d",
             "original": [
-              200,
               203,
-              207,
-              209,
-              226
+              206,
+              210,
+              212,
+              229
             ],
             "desired": [
-              209,
-              207,
-              226,
-              203,
-              200
+              212,
+              210,
+              229,
+              206,
+              203
             ]
           }
         ],
@@ -1930,9 +1961,6 @@
             {
               "section": ".bss",
               "original": [
-                176,
-                177,
-                178,
                 179,
                 180,
                 181,
@@ -1950,47 +1978,49 @@
                 193,
                 194,
                 195,
-                202,
-                211,
-                218,
-                225,
-                230,
-                239,
-                246
+                196,
+                197,
+                198,
+                205,
+                214,
+                221,
+                228,
+                233,
+                242,
+                249,
+                250
               ],
               "desired": [
-                181,
-                185,
-                195,
-                193,
-                179,
-                187,
-                191,
-                189,
-                183,
-                177,
-                194,
-                176,
-                178,
-                180,
-                182,
                 184,
-                186,
                 188,
+                198,
+                196,
+                182,
                 190,
+                194,
                 192,
-                230,
-                202,
-                246,
-                218,
-                225,
-                239,
-                211
+                186,
+                180,
+                197,
+                179,
+                181,
+                183,
+                185,
+                187,
+                189,
+                191,
+                193,
+                195,
+                233,
+                205,
+                249,
+                221,
+                228,
+                242,
+                214,
+                250
               ],
               "slots": [
-                176,
-                177,
-                178,
                 179,
                 180,
                 181,
@@ -2008,113 +2038,117 @@
                 193,
                 194,
                 195,
-                202,
-                211,
-                218,
-                225,
-                230,
-                239,
-                246
+                196,
+                197,
+                198,
+                205,
+                214,
+                221,
+                228,
+                233,
+                242,
+                249,
+                250
               ]
             },
             {
               "section": ".data.pmf_Esp3D_a",
               "original": [
-                196,
-                237
+                199,
+                240
               ],
               "desired": [
-                237,
-                196
+                240,
+                199
               ],
               "slots": [
-                196,
-                237
+                199,
+                240
               ]
             },
             {
               "section": ".data.pmf_Esp3D_b",
               "original": [
-                32,
-                36,
-                42,
-                198,
-                205,
-                212,
-                216,
+                35,
+                39,
+                45,
+                201,
+                208,
+                215,
                 219,
-                221,
-                223,
-                228,
+                222,
+                224,
+                226,
                 231,
-                233,
-                235,
-                240,
-                242
+                234,
+                236,
+                238,
+                243,
+                245
               ],
               "desired": [
-                240,
-                219,
-                235,
+                243,
+                222,
+                238,
+                234,
+                201,
+                39,
                 231,
-                198,
-                36,
-                228,
-                216,
-                221,
-                242,
-                205,
-                212,
-                223,
-                32,
-                233,
-                42
+                219,
+                224,
+                245,
+                208,
+                215,
+                226,
+                35,
+                236,
+                45
               ],
               "slots": [
-                32,
-                36,
-                42,
-                198,
-                205,
-                212,
-                216,
+                35,
+                39,
+                45,
+                201,
+                208,
+                215,
                 219,
-                221,
-                223,
-                228,
+                222,
+                224,
+                226,
                 231,
-                233,
-                235,
-                240,
-                242
+                234,
+                236,
+                238,
+                243,
+                245
               ]
             },
             {
               "section": ".data.pmf_Esp3D_d",
               "original": [
-                200,
                 203,
-                207,
-                209,
-                226
+                206,
+                210,
+                212,
+                229
               ],
               "desired": [
-                209,
-                207,
-                226,
-                203,
-                200
+                212,
+                210,
+                229,
+                206,
+                203
               ],
               "slots": [
-                200,
                 203,
-                207,
-                209,
-                226
+                206,
+                210,
+                212,
+                229
               ]
             }
           ],
-          "symbolIndices": 50,
+          "symbolIndices": 51,
           "sectionLinks": 0,
           "sectionInfos": 23,
           "error": null
@@ -2159,13 +2193,6 @@
       "symbol": "_ZN15dMg3DEspModel_cC2Ev",
       "disposition": "deadstrip",
       "reason": "Homeless. One out-of-line constructor emits C1 and C2. The cartridge carries only C1 at 0x020e814c (size 0x58), followed directly by func_ov006_020e81a4. _ZN15dMg3DEspModel_cC2Ev appears in no symbols.txt and no delinks.txt anywhere in the tree, so it has no ROM home at all -- plain deadstrip, and production isolation discards it."
-    },
-    {
-      "symbol": "_ZTV12dScMg3DEsp_c",
-      "disposition": "deadstrip-data",
-      "reason": "The class's own vtable, emitted because this TU owns the key function. config/arm9/overlays/ov006/symbols.txt puts the address point at 0x0213c8c4 and the next row at 0x0213c954, so the slot array is 0x90 = 36 slots (the dScMgBase_c length) and the storage, with its 8-byte offset-to-top/typeinfo preamble, is 0x0213c8bc..0x0213c954 = 0x98. The cartridge keeps its canonical copy at ov006:0x0213c8c4, outside this TU's only licensed range (.text 0x020e7660-0x020ea1f0), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213c8c4"
     },
     {
       "symbol": "_ZTI12dScMg3DEsp_c",
@@ -3667,6 +3694,416 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e989c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c848",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0212e584",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212e584"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c84c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0212e580",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212e580"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c850",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0212e62c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212e62c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c858",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0212e5a8",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212e5a8"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI12dScMg3DEsp_c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213c7c8"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9e70"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b0930"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN19dScMgSingle3DBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210a6e4"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9cec"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e5f0"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN19dScMgSingle3DBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210a608"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9e00"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN19dScMgSingle3DBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210a698"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e3c8"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9d1c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN19dScMgSingle3DBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210a664"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e398"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04e8"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c8fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c900",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c904",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_cD1Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7660"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c908",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_cD0Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e76e4"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c90c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c10StartRoundEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9c20"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c910",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11CanEndStateEi",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2994"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c914",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMg3DEsp_c11OnNewRecordEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e9c10"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c918",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c10OnDealDoneEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b298c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c91c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback1Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae198"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c920",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback0Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae1a0"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c924",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback2Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae140"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c928",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback3Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae128"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c92c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN19dScMgSingle3DBase_c14GetDisplayModeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210a600"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c930",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c8OpenMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020af27c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c934",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c9CloseMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020af04c"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c938",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c17SaveScreenForMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020af094"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c93c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c21RestoreScreenFromMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020aeed8"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c940",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c15InitSubScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2880"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c944",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16InitMainScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b27f4"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c948",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN19dScMgSingle3DBase_c11InitEnginesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0210a708"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c94c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11PaintSquareEiiii",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae3b4"
+    },
+    {
+      "section": ".data.gap54",
+      "source": "0x0213c950",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
+      "addend": 0,
+      "target_module": "overlays(2,3,4,7)",
+      "target_address": "0x020ad660"
     }
   ],
   "defined_symbol_renames": [

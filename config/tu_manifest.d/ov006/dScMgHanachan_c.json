@@ -38,7 +38,7 @@
     {
       "name": ".data.gap54",
       "input_section": ".data",
-      "start": "0x0213c95c",
+      "start": "0x0213c954",
       "end": "0x0213ca7c"
     },
     {
@@ -621,6 +621,20 @@
     }
   ],
   "data": [
+    {
+      "symbol": "data_ov006_0213c954",
+      "address": "0x213c954",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Starting credit count copied into mCredits"
+    },
+    {
+      "symbol": "sHanaFieldWigglerCount",
+      "address": "0x213c958",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Wiggler count for the current field, seeded at 3 and replaced from sHanaFieldWigglerCounts"
+    },
     {
       "symbol": "pmf_Wiggler_StateWait",
       "address": "0x213c95c",
@@ -2014,7 +2028,7 @@
         },
         {
           "section": ".data.gap54",
-          "start": "0x0213c95c",
+          "start": "0x0213c954",
           "end": "0x0213ca7c",
           "differingBytes": 0,
           "firstDiff": null
@@ -2175,7 +2189,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 121
+          "LICENSED": 123
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -2186,296 +2200,300 @@
           {
             "section": ".init",
             "original": [
-              243
+              246
             ],
             "desired": [
-              243
+              246
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              241
+              244
             ],
             "desired": [
-              241
+              244
             ]
           },
           {
             "section": ".data.gap54",
             "original": [
               5,
-              47,
-              55,
-              61,
-              65,
-              74,
-              76,
-              78,
-              80,
-              84,
-              86,
-              88,
-              93,
-              95,
-              97,
-              99,
-              101,
-              105,
-              107,
-              126,
-              132,
-              137,
-              143,
-              151,
-              153,
-              155,
-              157,
-              159,
-              166,
-              170,
-              175,
-              181,
-              185,
-              187,
-              191,
-              197
+              6,
+              7,
+              49,
+              58,
+              64,
+              68,
+              77,
+              79,
+              81,
+              83,
+              87,
+              89,
+              91,
+              96,
+              98,
+              100,
+              102,
+              104,
+              108,
+              110,
+              129,
+              135,
+              140,
+              146,
+              154,
+              156,
+              158,
+              160,
+              162,
+              169,
+              173,
+              178,
+              184,
+              188,
+              190,
+              194,
+              200
             ],
             "desired": [
-              101,
-              197,
-              84,
-              99,
-              47,
-              55,
+              6,
               5,
-              153,
-              76,
-              78,
-              151,
-              74,
-              88,
-              86,
-              191,
-              107,
-              143,
-              97,
-              95,
-              93,
-              80,
-              105,
-              137,
-              132,
-              65,
-              126,
-              159,
-              157,
-              155,
-              61,
-              185,
-              166,
-              170,
-              175,
-              181,
-              187
+              104,
+              200,
+              87,
+              102,
+              49,
+              58,
+              7,
+              156,
+              79,
+              81,
+              154,
+              77,
+              91,
+              89,
+              194,
+              110,
+              146,
+              100,
+              98,
+              96,
+              83,
+              108,
+              140,
+              135,
+              68,
+              129,
+              162,
+              160,
+              158,
+              64,
+              188,
+              169,
+              173,
+              178,
+              184,
+              190
             ]
           },
           {
             "section": ".bss",
             "original": [
-              223
+              226
             ],
             "desired": [
-              223
+              226
             ]
           },
           {
             "section": ".rodata.sHanaRoundPatterns",
             "original": [
-              18
+              20
             ],
             "desired": [
-              18
+              20
             ]
           },
           {
             "section": ".rodata.sHanaFieldWigglerCounts",
             "original": [
-              19
+              21
             ],
             "desired": [
-              19
+              21
             ]
           },
           {
             "section": ".data.data_ov006_021374ac",
             "original": [
-              214
+              217
             ],
             "desired": [
-              214
+              217
             ]
           },
           {
             "section": ".data.data_ov006_021374b0",
             "original": [
-              213
+              216
             ],
             "desired": [
-              213
+              216
             ]
           },
           {
             "section": ".data.data_ov006_021374b8",
             "original": [
-              208
+              211
             ],
             "desired": [
-              208
+              211
             ]
           },
           {
             "section": ".data.data_ov006_021374bc",
             "original": [
-              207
+              210
             ],
             "desired": [
-              207
+              210
             ]
           },
           {
             "section": ".data.data_ov006_021374c4",
             "original": [
-              211
+              214
             ],
             "desired": [
-              211
+              214
             ]
           },
           {
             "section": ".data.data_ov006_021374c8",
             "original": [
-              210
+              213
             ],
             "desired": [
-              210
+              213
             ]
           },
           {
             "section": ".data.data_ov006_021374f4",
             "original": [
-              217
+              220
             ],
             "desired": [
-              217
+              220
             ]
           },
           {
             "section": ".data.data_ov006_021374f8",
             "original": [
-              216
+              219
             ],
             "desired": [
-              216
+              219
             ]
           },
           {
             "section": ".data.data_ov006_02137590",
             "original": [
-              10
+              9
             ],
             "desired": [
-              10
+              9
             ]
           },
           {
             "section": ".data.data_ov006_02137598",
             "original": [
-              11
+              10
             ],
             "desired": [
-              11
+              10
             ]
           },
           {
             "section": ".data.sHanaWigglerFieldSprites",
             "original": [
-              8
+              12
             ],
             "desired": [
-              8
+              12
             ]
           },
           {
             "section": ".data.data_ov006_021375a8",
             "original": [
-              13
+              11
             ],
             "desired": [
-              13
+              11
             ]
           },
           {
             "section": ".data.data_ov006_021375b0",
             "original": [
-              7
+              14
             ],
             "desired": [
-              7
+              14
             ]
           },
           {
             "section": ".data.data_ov006_021375b8",
             "original": [
-              12
+              15
             ],
             "desired": [
-              12
+              15
             ]
           },
           {
             "section": ".data.sHanaWigglerTargetSprites",
             "original": [
-              14
+              16
             ],
             "desired": [
-              14
+              16
             ]
           },
           {
             "section": ".data.data_ov006_021375cc",
             "original": [
-              220
+              223
             ],
             "desired": [
-              220
+              223
             ]
           },
           {
             "section": ".data.data_ov006_021375d4",
             "original": [
-              219
+              222
             ],
             "desired": [
-              219
+              222
             ]
           },
           {
             "section": ".data.sHanaBackgroundPartsB",
             "original": [
-              221
+              224
             ],
             "desired": [
-              221
+              224
             ]
           },
           {
             "section": ".data.sHanaTextSpritesByLanguage",
             "original": [
-              16
+              18
             ],
             "desired": [
-              16
+              18
             ]
           }
         ],
@@ -2485,121 +2503,127 @@
               "section": ".data.gap54",
               "original": [
                 5,
-                47,
-                55,
-                61,
-                65,
-                74,
-                76,
-                78,
-                80,
-                84,
-                86,
-                88,
-                93,
-                95,
-                97,
-                99,
-                101,
-                105,
-                107,
-                126,
-                132,
-                137,
-                143,
-                151,
-                153,
-                155,
-                157,
-                159,
-                166,
-                170,
-                175,
-                181,
-                185,
-                187,
-                191,
-                197
+                6,
+                7,
+                49,
+                58,
+                64,
+                68,
+                77,
+                79,
+                81,
+                83,
+                87,
+                89,
+                91,
+                96,
+                98,
+                100,
+                102,
+                104,
+                108,
+                110,
+                129,
+                135,
+                140,
+                146,
+                154,
+                156,
+                158,
+                160,
+                162,
+                169,
+                173,
+                178,
+                184,
+                188,
+                190,
+                194,
+                200
               ],
               "desired": [
-                101,
-                197,
-                84,
-                99,
-                47,
-                55,
+                6,
                 5,
-                153,
-                76,
-                78,
-                151,
-                74,
-                88,
-                86,
-                191,
-                107,
-                143,
-                97,
-                95,
-                93,
-                80,
-                105,
-                137,
-                132,
-                65,
-                126,
-                159,
-                157,
-                155,
-                61,
-                185,
-                166,
-                170,
-                175,
-                181,
-                187
+                104,
+                200,
+                87,
+                102,
+                49,
+                58,
+                7,
+                156,
+                79,
+                81,
+                154,
+                77,
+                91,
+                89,
+                194,
+                110,
+                146,
+                100,
+                98,
+                96,
+                83,
+                108,
+                140,
+                135,
+                68,
+                129,
+                162,
+                160,
+                158,
+                64,
+                188,
+                169,
+                173,
+                178,
+                184,
+                190
               ],
               "slots": [
                 5,
-                47,
-                55,
-                61,
-                65,
-                74,
-                76,
-                78,
-                80,
-                84,
-                86,
-                88,
-                93,
-                95,
-                97,
-                99,
-                101,
-                105,
-                107,
-                126,
-                132,
-                137,
-                143,
-                151,
-                153,
-                155,
-                157,
-                159,
-                166,
-                170,
-                175,
-                181,
-                185,
-                187,
-                191,
-                197
+                6,
+                7,
+                49,
+                58,
+                64,
+                68,
+                77,
+                79,
+                81,
+                83,
+                87,
+                89,
+                91,
+                96,
+                98,
+                100,
+                102,
+                104,
+                108,
+                110,
+                129,
+                135,
+                140,
+                146,
+                154,
+                156,
+                158,
+                160,
+                162,
+                169,
+                173,
+                178,
+                184,
+                188,
+                190,
+                194,
+                200
               ]
             }
           ],
-          "symbolIndices": 36,
+          "symbolIndices": 38,
           "sectionLinks": 0,
           "sectionInfos": 36,
           "error": null
