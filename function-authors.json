@@ -17827,7 +17827,7 @@
     },
     "ov002:0x020f2a88": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2a88Ei"
+      "name": "_ZN8daDemo_c9StaffRoll22WaitCreditBeforeFinishEi"
     },
     "ov002:0x020f2aec": {
       "author": "tangosdev",
@@ -17839,11 +17839,11 @@
     },
     "ov002:0x020f2d0c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2d0cEi"
+      "name": "_ZN8daDemo_c9StaffRoll23WaitCreditBeforeFadeOutEi"
     },
     "ov002:0x020f2d70": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f2d70Ei"
+      "name": "_ZN8daDemo_c9StaffRoll15WaitCreditStartEi"
     },
     "ov002:0x020f2dd4": {
       "author": "tangosdev",
@@ -17891,7 +17891,7 @@
     },
     "ov002:0x020f335c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f335cEi"
+      "name": "_ZN8daDemo_c9StaffRoll20ShrinkWindowTopAgainEi"
     },
     "ov002:0x020f340c": {
       "author": "tangosdev",
@@ -17943,19 +17943,19 @@
     },
     "ov002:0x020f3ae8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f3ae8Ei"
+      "name": "_ZN8daDemo_c9StaffRoll17OrbitStarAtCenterEi"
     },
     "ov002:0x020f3ba0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f3ba0Ei"
+      "name": "_ZN8daDemo_c9StaffRoll15FlyStarToTargetEi"
     },
     "ov002:0x020f3d38": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f3d38Ei"
+      "name": "_ZN8daDemo_c9StaffRoll15StartStarFlyOffEi"
     },
     "ov002:0x020f3d98": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f3d98Ei"
+      "name": "_ZN8daDemo_c9StaffRoll16UpdateStarFlyOffEi"
     },
     "ov002:0x020f3de4": {
       "author": "tangosdev",
@@ -17991,31 +17991,31 @@
     },
     "ov002:0x020f55b4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f55b4Ei"
+      "name": "_ZN8daDemo_c9StaffRoll14RearmStarOrbitEi"
     },
     "ov002:0x020f562c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f562cEi"
+      "name": "_ZN8daDemo_c9StaffRoll15UpdateStarOrbitEi"
     },
     "ov002:0x020f5678": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5678Ei"
+      "name": "_ZN8daDemo_c9StaffRoll14DimStarSparkleEi"
     },
     "ov002:0x020f569c": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f569cEi"
+      "name": "_ZN8daDemo_c9StaffRoll16MoveStarToTargetEi"
     },
     "ov002:0x020f57c0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f57c0Ei"
+      "name": "_ZN8daDemo_c9StaffRoll14StartStarFlyInEi"
     },
     "ov002:0x020f5848": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5848Ei"
+      "name": "_ZN8daDemo_c9StaffRoll15UpdateStarFlyInEi"
     },
     "ov002:0x020f5894": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5894Ei"
+      "name": "_ZN8daDemo_c9StaffRoll15EaseStarSparkleEi"
     },
     "ov002:0x020f5990": {
       "author": "tangosdev",
@@ -18059,7 +18059,7 @@
     },
     "ov002:0x020f5b98": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5b98Ev"
+      "name": "_ZN8daDemo_c9StaffRoll16OrbitActiveStarsEv"
     },
     "ov002:0x020f5bcc": {
       "author": "tangosdev",
@@ -18067,19 +18067,19 @@
     },
     "ov002:0x020f5bf4": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5bf4Ev"
+      "name": "_ZN8daDemo_c9StaffRoll11CenterStar3Ev"
     },
     "ov002:0x020f5c40": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5c40Ev"
+      "name": "_ZN8daDemo_c9StaffRoll11CenterStar2Ev"
     },
     "ov002:0x020f5c88": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5c88Ev"
+      "name": "_ZN8daDemo_c9StaffRoll11CenterStar1Ev"
     },
     "ov002:0x020f5cd0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5cd0Ev"
+      "name": "_ZN8daDemo_c9StaffRoll11CenterStar0Ev"
     },
     "ov002:0x020f5d34": {
       "author": "tangosdev",
@@ -18091,27 +18091,27 @@
     },
     "ov002:0x020f5e18": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5e18Ev"
+      "name": "_ZN8daDemo_c9StaffRoll22WidenWindowPlaceDolls4Ev"
     },
     "ov002:0x020f5e38": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5e38Ev"
+      "name": "_ZN8daDemo_c9StaffRoll22SetupWindowPlaceDolls4Ev"
     },
     "ov002:0x020f5e58": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5e58Ev"
+      "name": "_ZN8daDemo_c9StaffRoll22SetupWindowPlaceDolls3Ev"
     },
     "ov002:0x020f5e78": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5e78Ev"
+      "name": "_ZN8daDemo_c9StaffRoll22SetupWindowPlaceDolls2Ev"
     },
     "ov002:0x020f5e98": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5e98Ev"
+      "name": "_ZN8daDemo_c9StaffRoll22SetupWindowPlaceDolls1Ev"
     },
     "ov002:0x020f5eb8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5eb8Ev"
+      "name": "_ZN8daDemo_c9StaffRoll22SetupWindowPlaceDolls0Ev"
     },
     "ov002:0x020f5ed8": {
       "author": "tangosdev",
@@ -18123,11 +18123,11 @@
     },
     "ov002:0x020f5ef0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5ef0Ev"
+      "name": "_ZN8daDemo_c9StaffRoll13OpenWindowCueEv"
     },
     "ov002:0x020f5efc": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll19func_ov002_020f5efcEv"
+      "name": "_ZN8daDemo_c9StaffRoll11LoadFontCueEv"
     },
     "ov002:0x020f5f0c": {
       "author": "tangosdev",
@@ -18279,11 +18279,11 @@
     },
     "ov002:0x020f7410": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c19func_ov002_020f7410EPhi"
+      "name": "_ZN8daDemo_c22UpdateViewSpaceMessageEPhi"
     },
     "ov002:0x020f7538": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c19func_ov002_020f7538EPhi"
+      "name": "_ZN8daDemo_c20UpdateViewSpaceSlideEPhi"
     },
     "ov002:0x020f7780": {
       "author": "tangosdev",
@@ -18291,7 +18291,7 @@
     },
     "ov002:0x020f79c0": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c19func_ov002_020f79c0EPvi"
+      "name": "_ZN8daDemo_c11UpdateOrbitEPvi"
     },
     "ov002:0x020f7bb8": {
       "author": "tangosdev",

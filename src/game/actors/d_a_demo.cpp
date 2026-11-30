@@ -61,7 +61,7 @@
  * (notes/model-rtti-names.md); this TU does not emit a homeless _ZTI.
  *
  * deslop leftovers:
- *   FadeInCredit, FadeOutCredit, func_ov002_020f335c, ShrinkWindowTop and
+ *   FadeInCredit, FadeOutCredit, ShrinkWindowTopAgain, ShrinkWindowTop and
  *   UpdateStarFrame keep opt_common_subs off
  *   brackets. The brackets bind per-member only under defer_codegen off.
  *   UpdateBurst and the OAM tail family return a callee's r0 by
@@ -81,7 +81,7 @@
  *   the dispatchers call (this->*table[step])(i) on the credit and window
  *   entries. The {addr, 0} words in .data before the tables are the
  *   compiler's literals for those initializers. Indexed entry fields
- *   are the members. 43cc's speed clamp and 55b4's step add the index
+ *   are the members. 43cc's speed clamp and RearmStarOrbit's step add the index
  *   in bytes to the field address.
  */
 
@@ -679,7 +679,7 @@ void StaffRoll::FinishCredit(int i) {
     this->credit[i].active = 0;
 }
 
-void StaffRoll::func_ov002_020f2a88(int i) {
+void StaffRoll::WaitCreditBeforeFinish(int i) {
     this->credit[i].timer++;
     if (this->credit[i].timer < 57)
         return;
@@ -734,7 +734,7 @@ void StaffRoll::FadeOutCredit(int idx) {
     Message::DisplayCreditText(credit[idx].message);
 }
 
-void StaffRoll::func_ov002_020f2d0c(int i) {
+void StaffRoll::WaitCreditBeforeFadeOut(int i) {
     this->credit[i].timer++;
     if (this->credit[i].timer < 57)
         return;
@@ -742,7 +742,7 @@ void StaffRoll::func_ov002_020f2d0c(int i) {
     this->credit[i].step++;
 }
 
-void StaffRoll::func_ov002_020f2d70(int i) {
+void StaffRoll::WaitCreditStart(int i) {
     this->credit[i].timer++;
     if (this->credit[i].timer < 30)
         return;
@@ -908,7 +908,7 @@ void StaffRoll::UpdateWidenWindow(int idx) {
     (this->*data_ov002_02110e24[sel])(idx);
 }
 
-void StaffRoll::func_ov002_020f335c(int i) {
+void StaffRoll::ShrinkWindowTopAgain(int i) {
     this->window[i].top += 0x1800;
     if (this->window[i].top >= 0x66000) {
         this->window[i].top = 0x66000;
@@ -1089,7 +1089,7 @@ void StaffRoll::UpdateStarFrame(int idx) {
     }
 }
 
-void StaffRoll::func_ov002_020f3ae8(int idx) {
+void StaffRoll::OrbitStarAtCenter(int idx) {
     StaffRoll::Star *arr = this->stars;
     int a;
     int b;
@@ -1105,7 +1105,7 @@ void StaffRoll::func_ov002_020f3ae8(int idx) {
     arr[idx].heading += 0x200;
 }
 
-void StaffRoll::func_ov002_020f3ba0(int i) {
+void StaffRoll::FlyStarToTarget(int i) {
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1154,7 +1154,7 @@ void StaffRoll::func_ov002_020f3ba0(int i) {
     }
 }
 
-void StaffRoll::func_ov002_020f3d38(int i) {
+void StaffRoll::StartStarFlyOff(int i) {
     if (this->stars[i].delay != 0) {
         this->stars[i].delay = this->stars[i].delay - 1;
         return;
@@ -1167,7 +1167,7 @@ void StaffRoll::func_ov002_020f3d38(int i) {
     this->stars[i].step = this->stars[i].step + 1;
 }
 
-void StaffRoll::func_ov002_020f3d98(int idx) {
+void StaffRoll::UpdateStarFlyOff(int idx) {
     unsigned char sel = this->stars[idx].step;
     (this->*data_ov002_02110e34[sel])(idx);
 }
@@ -1904,7 +1904,7 @@ void StaffRoll::func_ov002_020f5328(int i) {
     }
 }
 
-void StaffRoll::func_ov002_020f55b4(int i) {
+void StaffRoll::RearmStarOrbit(int i) {
     if (this->stars[i].frame != 0x10)
         return;
     this->stars[i].step++;
@@ -1918,18 +1918,18 @@ void StaffRoll::func_ov002_020f55b4(int i) {
     this->stars[i].kiraSysParam = 0x200;
 }
 
-void StaffRoll::func_ov002_020f562c(int idx) {
+void StaffRoll::UpdateStarOrbit(int idx) {
     unsigned char sel = this->stars[idx].step;
     (this->*data_ov002_02110eec[sel])(idx);
 }
 
-void StaffRoll::func_ov002_020f5678(int i) {
+void StaffRoll::DimStarSparkle(int i) {
     StaffRoll::Star *e = this->stars + i;
     e->kiraDefParam = 0xccc;
     e->kiraSysParam = 0x155;
 }
 
-void StaffRoll::func_ov002_020f569c(int i) {
+void StaffRoll::MoveStarToTarget(int i) {
     int ax;
     int by;
     int tx;
@@ -1976,7 +1976,7 @@ void StaffRoll::func_ov002_020f569c(int i) {
     }
 }
 
-void StaffRoll::func_ov002_020f57c0(int idx) {
+void StaffRoll::StartStarFlyIn(int idx) {
     StaffRoll::Star *arr = this->stars;
     if (arr[idx].frame != 0)
         return;
@@ -1993,12 +1993,12 @@ void StaffRoll::func_ov002_020f57c0(int idx) {
         arr[idx].delay = 0x20;
 }
 
-void StaffRoll::func_ov002_020f5848(int idx) {
+void StaffRoll::UpdateStarFlyIn(int idx) {
     unsigned char sel = this->stars[idx].step;
     (this->*data_ov002_02110e64[sel])(idx);
 }
 
-void StaffRoll::func_ov002_020f5894(int i) {
+void StaffRoll::EaseStarSparkle(int i) {
     if (i != 0) return;
     this->stars[i].kiraTimer++;
     if (this->stars[i].kiraDefParam != 0x1000) {
@@ -2097,7 +2097,7 @@ void StaffRoll::SetHoldOrbit() {
     this->holdOrbit = 1;
 }
 
-void StaffRoll::func_ov002_020f5b98() {
+void StaffRoll::OrbitActiveStars() {
     StaffRoll::Star *e = this->stars;
     int i;
     for (i = 0; i < 4; i++) {
@@ -2118,7 +2118,7 @@ void StaffRoll::HoldStarFrames() {
     }
 }
 
-void StaffRoll::func_ov002_020f5bf4() {
+void StaffRoll::CenterStar3() {
     if (this->stars[3].active == 0)
         return;
     this->stars[3].x = 0x80000;
@@ -2129,7 +2129,7 @@ void StaffRoll::func_ov002_020f5bf4() {
     this->stars[3].kiraSysParam = 0x155;
 }
 
-void StaffRoll::func_ov002_020f5c40() {
+void StaffRoll::CenterStar2() {
     if (!this->stars[2].active)
         return;
     this->stars[2].x = 0x80000;
@@ -2140,7 +2140,7 @@ void StaffRoll::func_ov002_020f5c40() {
     this->stars[2].kiraSysParam = 0x155;
 }
 
-void StaffRoll::func_ov002_020f5c88() {
+void StaffRoll::CenterStar1() {
     if (this->stars[1].active == 0)
         return;
     this->stars[1].x = 0x80000;
@@ -2151,7 +2151,7 @@ void StaffRoll::func_ov002_020f5c88() {
     this->stars[1].kiraSysParam = 0x155;
 }
 
-void StaffRoll::func_ov002_020f5cd0() {
+void StaffRoll::CenterStar0() {
     StaffRoll::Star *c = this->stars;
     int i;
     if (c->active == 0)
@@ -2199,32 +2199,32 @@ void StaffRoll::SetCue(int idx) {
     (this->*data_ov002_02110f34[idx])();
 }
 
-void StaffRoll::func_ov002_020f5e18() {
+void StaffRoll::WidenWindowPlaceDolls4() {
     this->StartWidenWindow();
     this->PlaceDolls(4);
 }
 
-void StaffRoll::func_ov002_020f5e38() {
+void StaffRoll::SetupWindowPlaceDolls4() {
     this->SetupWindow();
     this->PlaceDolls(4);
 }
 
-void StaffRoll::func_ov002_020f5e58() {
+void StaffRoll::SetupWindowPlaceDolls3() {
     this->SetupWindow();
     this->PlaceDolls(3);
 }
 
-void StaffRoll::func_ov002_020f5e78() {
+void StaffRoll::SetupWindowPlaceDolls2() {
     this->SetupWindow();
     this->PlaceDolls(2);
 }
 
-void StaffRoll::func_ov002_020f5e98() {
+void StaffRoll::SetupWindowPlaceDolls1() {
     this->SetupWindow();
     this->PlaceDolls(1);
 }
 
-void StaffRoll::func_ov002_020f5eb8() {
+void StaffRoll::SetupWindowPlaceDolls0() {
     this->SetupWindow();
     this->PlaceDolls(0);
 }
@@ -2237,13 +2237,13 @@ void StaffRoll::func_ov002_020f5ee4() {
     this->SetupWindow();
 }
 
-void StaffRoll::func_ov002_020f5ef0() {
+void StaffRoll::OpenWindowCue() {
     this->StartOpenWindow();
 }
 
-/* func_ov002_020f5efc @ 0x20f5efc (ov002) -- tail-call veneer to LoadFont (0x201fcd4) with r0=0.
+/* LoadFontCue @ 0x20f5efc (ov002) -- tail-call veneer to LoadFont (0x201fcd4) with r0=0.
  */
-void StaffRoll::func_ov002_020f5efc() {
+void StaffRoll::LoadFontCue() {
     LoadFont(0);
 }
 
@@ -2847,8 +2847,12 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
  * in[1] << 8 (CloseDemoMessage is called when it arrives at 0 with in[1]
  * non-zero) and drives mOpacity and the blend registers at 0x4000050. */
 
-int daDemo_c::func_ov002_020f7410(unsigned char *in, int sel)
-{
+/* UpdateViewSpaceMessage: Kuppa-script command 4: keeps the actor at a view-space point
+ * (multiplied by gInvViewMtx), fades it with mMagnitude and opens the demo message window
+ * on the start frame (Message::OpenDemoMessage) and closes it when the fade reaches 0
+ * (Message::CloseDemoMessage)
+ */
+int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     int a = in[0] << 12;
     int b = in[1] << 8;
     int t;
@@ -2886,7 +2890,11 @@ int daDemo_c::func_ov002_020f7410(unsigned char *in, int sel)
  * test. mPos = that vector times INV_VIEW_MATRIX_ASR_3, then << 3; mMagnitude
  * approaches src[0] << 12 by src[1] << 8 and drives mOpacity. */
 
-int daDemo_c::func_ov002_020f7538(unsigned char *src, int first) {
+/* UpdateViewSpaceSlide: Kuppa-script command 3: keeps the actor at a view-space point that
+ * mRate slides between sViewStart and sViewEnd (sViewIdle when the record's flag is 0),
+ * fading with mMagnitude
+ */
+int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     int a = src[0];
     int b = src[1];
     int f1 = a << 0xc;
@@ -3013,9 +3021,12 @@ int daDemo_c::func_ov002_020f7780(void *unused, int mode)
     return 1;
 }
 
-
-int daDemo_c::func_ov002_020f79c0(void *unused, int mode)
-{
+/* UpdateOrbit: Kuppa-script command 1 (RunCommand table): turns the actor around a fixed
+ * centre (data_ov002_0210b964) with Vec3_RotateYAndTranslate, the yaw mPrevAngle.y growing
+ * 0x200 a frame and the radius mMagnitude easing to 0x64000, bobbing it by the sine of
+ * mPhase
+ */
+int daDemo_c::UpdateOrbit(void *unused, int mode) {
 
     if (mode == gKuppaScriptFrame) {
         this->mMagnitude = 0x578000;
@@ -3119,30 +3130,30 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
     /* Indexed by the command byte command[6]. The handlers take what they read
        from the command, so each is cast to the table's signature. */
     static PMF3 sCommandTable[24] = {
-        (PMF3)&daDemo_c::MoveAlongSplines,    /* 0 */
-        (PMF3)&daDemo_c::func_ov002_020f79c0, /* 1 */
-        (PMF3)&daDemo_c::func_ov002_020f7780, /* 2 */
-        (PMF3)&daDemo_c::func_ov002_020f7538, /* 3 */
-        (PMF3)&daDemo_c::func_ov002_020f7410, /* 4 */
-        (PMF3)&daDemo_c::UpdateRiseOrSink,    /* 5 */
-        (PMF3)&daDemo_c::UpdateSpin,          /* 6 */
-        (PMF3)&daDemo_c::UpdateFadeIn,        /* 7 */
-        (PMF3)&daDemo_c::UpdateDescent,       /* 8 */
-        (PMF3)&daDemo_c::DisableRenderClip,   /* 9 */
-        (PMF3)&daDemo_c::PlaceFromRecord,     /* 10 */
-        (PMF3)&daDemo_c::func_ov002_020f6c60, /* 11 */
-        (PMF3)&daDemo_c::PlayAnimationEntry,  /* 12 */
-        (PMF3)&daDemo_c::SetOpacity,          /* 13 */
-        (PMF3)&daDemo_c::SetPoseFromRecord,   /* 14 */
-        (PMF3)&daDemo_c::FaceTargetAndMove,   /* 15 */
-        (PMF3)&daDemo_c::PlayBank3Sound,      /* 16 */
-        (PMF3)&daDemo_c::PlayLongSound,       /* 17 */
-        (PMF3)&daDemo_c::PlayBank1Sound,      /* 18 */
-        (PMF3)&daDemo_c::Despawn,             /* 19 */
-        (PMF3)&daDemo_c::CreateStaffRoll,     /* 20 */
-        (PMF3)&daDemo_c::SetStaffRollCue,     /* 21 */
-        (PMF3)&daDemo_c::StartScroll,         /* 22 */
-        (PMF3)&daDemo_c::SetCue,              /* 23 */
+        (PMF3)&daDemo_c::MoveAlongSplines,       /* 0 */
+        (PMF3)&daDemo_c::UpdateOrbit,            /* 1 */
+        (PMF3)&daDemo_c::func_ov002_020f7780,    /* 2 */
+        (PMF3)&daDemo_c::UpdateViewSpaceSlide,   /* 3 */
+        (PMF3)&daDemo_c::UpdateViewSpaceMessage, /* 4 */
+        (PMF3)&daDemo_c::UpdateRiseOrSink,       /* 5 */
+        (PMF3)&daDemo_c::UpdateSpin,             /* 6 */
+        (PMF3)&daDemo_c::UpdateFadeIn,           /* 7 */
+        (PMF3)&daDemo_c::UpdateDescent,          /* 8 */
+        (PMF3)&daDemo_c::DisableRenderClip,      /* 9 */
+        (PMF3)&daDemo_c::PlaceFromRecord,        /* 10 */
+        (PMF3)&daDemo_c::func_ov002_020f6c60,    /* 11 */
+        (PMF3)&daDemo_c::PlayAnimationEntry,     /* 12 */
+        (PMF3)&daDemo_c::SetOpacity,             /* 13 */
+        (PMF3)&daDemo_c::SetPoseFromRecord,      /* 14 */
+        (PMF3)&daDemo_c::FaceTargetAndMove,      /* 15 */
+        (PMF3)&daDemo_c::PlayBank3Sound,         /* 16 */
+        (PMF3)&daDemo_c::PlayLongSound,          /* 17 */
+        (PMF3)&daDemo_c::PlayBank1Sound,         /* 18 */
+        (PMF3)&daDemo_c::Despawn,                /* 19 */
+        (PMF3)&daDemo_c::CreateStaffRoll,        /* 20 */
+        (PMF3)&daDemo_c::SetStaffRollCue,        /* 21 */
+        (PMF3)&daDemo_c::StartScroll,            /* 22 */
+        (PMF3)&daDemo_c::SetCue,                 /* 23 */
     };
     (this->*sCommandTable[command[6]])(command + 7, first, last);
 }
@@ -3417,50 +3428,57 @@ int data_ov002_0210b614 = -1;
 OamAttr data_ov002_0210b630[1] = {{0x20f0, 0x81f0, 0x0108, 0xffff}};
 OamAttr data_ov002_0210b638[1] = {{0x20f0, 0x81f0, 0x0110, 0xffff}};
 
-StaffRollCue data_ov002_02110f9c[22] = {
-    &StaffRoll::func_ov002_020f5efc, &StaffRoll::func_ov002_020f5ef0,
-    &StaffRoll::func_ov002_020f5ee4, &StaffRoll::func_ov002_020f5ed8,
-    &StaffRoll::func_ov002_020f5eb8, &StaffRoll::func_ov002_020f5e98,
-    &StaffRoll::func_ov002_020f5e98, &StaffRoll::func_ov002_020f5e98,
-    &StaffRoll::func_ov002_020f5e98, &StaffRoll::func_ov002_020f5e78,
-    &StaffRoll::func_ov002_020f5e78, &StaffRoll::func_ov002_020f5e78,
-    &StaffRoll::func_ov002_020f5e78, &StaffRoll::func_ov002_020f5e58,
-    &StaffRoll::func_ov002_020f5e58, &StaffRoll::func_ov002_020f5e58,
-    &StaffRoll::func_ov002_020f5e58, &StaffRoll::func_ov002_020f5e38,
-    &StaffRoll::func_ov002_020f5e38, &StaffRoll::func_ov002_020f5e38,
-    &StaffRoll::func_ov002_020f5e38, &StaffRoll::func_ov002_020f5e18};
+StaffRollCue data_ov002_02110f9c[22] = {&StaffRoll::LoadFontCue,
+                                        &StaffRoll::OpenWindowCue,
+                                        &StaffRoll::func_ov002_020f5ee4,
+                                        &StaffRoll::func_ov002_020f5ed8,
+                                        &StaffRoll::SetupWindowPlaceDolls0,
+                                        &StaffRoll::SetupWindowPlaceDolls1,
+                                        &StaffRoll::SetupWindowPlaceDolls1,
+                                        &StaffRoll::SetupWindowPlaceDolls1,
+                                        &StaffRoll::SetupWindowPlaceDolls1,
+                                        &StaffRoll::SetupWindowPlaceDolls2,
+                                        &StaffRoll::SetupWindowPlaceDolls2,
+                                        &StaffRoll::SetupWindowPlaceDolls2,
+                                        &StaffRoll::SetupWindowPlaceDolls2,
+                                        &StaffRoll::SetupWindowPlaceDolls3,
+                                        &StaffRoll::SetupWindowPlaceDolls3,
+                                        &StaffRoll::SetupWindowPlaceDolls3,
+                                        &StaffRoll::SetupWindowPlaceDolls3,
+                                        &StaffRoll::SetupWindowPlaceDolls4,
+                                        &StaffRoll::SetupWindowPlaceDolls4,
+                                        &StaffRoll::SetupWindowPlaceDolls4,
+                                        &StaffRoll::SetupWindowPlaceDolls4,
+                                        &StaffRoll::WidenWindowPlaceDolls4};
 StaffRollCue data_ov002_02110f34[13] = {
-    &StaffRoll::ActivateStars,       &StaffRoll::func_ov002_020f5cd0,
-    &StaffRoll::func_ov002_020f5c88, &StaffRoll::func_ov002_020f5c40,
-    &StaffRoll::func_ov002_020f5bf4, &StaffRoll::HoldStarFrames,
-    &StaffRoll::func_ov002_020f5b98, &StaffRoll::SetHoldOrbit,
+    &StaffRoll::ActivateStars,       &StaffRoll::CenterStar0,
+    &StaffRoll::CenterStar1,         &StaffRoll::CenterStar2,
+    &StaffRoll::CenterStar3,         &StaffRoll::HoldStarFrames,
+    &StaffRoll::OrbitActiveStars,    &StaffRoll::SetHoldOrbit,
     &StaffRoll::func_ov002_020f5b88, &StaffRoll::func_ov002_020f5b84,
     &StaffRoll::func_ov002_020f5b80, &StaffRoll::func_ov002_020f5b7c,
     &StaffRoll::EndStaffRoll};
-StaffRollStep data_ov002_02110e7c[4] = {
-    &StaffRoll::func_ov002_020f5894, &StaffRoll::func_ov002_020f5848,
-    &StaffRoll::func_ov002_020f562c, &StaffRoll::func_ov002_020f3d98};
-StaffRollStep data_ov002_02110e64[3] = {&StaffRoll::func_ov002_020f57c0,
-                                        &StaffRoll::func_ov002_020f569c,
-                                        &StaffRoll::func_ov002_020f5678};
+StaffRollStep data_ov002_02110e7c[4] = {&StaffRoll::EaseStarSparkle, &StaffRoll::UpdateStarFlyIn,
+                                        &StaffRoll::UpdateStarOrbit, &StaffRoll::UpdateStarFlyOff};
+StaffRollStep data_ov002_02110e64[3] = {&StaffRoll::StartStarFlyIn, &StaffRoll::MoveStarToTarget,
+                                        &StaffRoll::DimStarSparkle};
 StaffRollStep data_ov002_02110eec[9] = {
-    &StaffRoll::func_ov002_020f55b4, &StaffRoll::func_ov002_020f5328,
+    &StaffRoll::RearmStarOrbit,      &StaffRoll::func_ov002_020f5328,
     &StaffRoll::func_ov002_020f5010, &StaffRoll::func_ov002_020f4d70,
     &StaffRoll::func_ov002_020f4a2c, &StaffRoll::func_ov002_020f4710,
     &StaffRoll::func_ov002_020f43cc, &StaffRoll::func_ov002_020f40fc,
     &StaffRoll::func_ov002_020f3de4};
-StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::func_ov002_020f3d38,
-                                        &StaffRoll::func_ov002_020f3ba0,
-                                        &StaffRoll::func_ov002_020f3ae8};
+StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::StartStarFlyOff, &StaffRoll::FlyStarToTarget,
+                                        &StaffRoll::OrbitStarAtCenter};
 StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep, &StaffRoll::UpdateOpenWindow,
                                         &StaffRoll::UpdateWidenWindow};
 StaffRollStep data_ov002_02110e9c[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
                                         &StaffRoll::ShrinkWindowTop,
-                                        &StaffRoll::func_ov002_020f335c};
+                                        &StaffRoll::ShrinkWindowTopAgain};
 StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::SetupWidenWindow, &StaffRoll::WidenWindow};
 StaffRollStep data_ov002_02110ebc[6] = {
-    &StaffRoll::func_ov002_020f2d70, &StaffRoll::func_ov002_020f2d0c, &StaffRoll::FadeOutCredit,
-    &StaffRoll::FadeInCredit,        &StaffRoll::func_ov002_020f2a88, &StaffRoll::FinishCredit};
+    &StaffRoll::WaitCreditStart, &StaffRoll::WaitCreditBeforeFadeOut, &StaffRoll::FadeOutCredit,
+    &StaffRoll::FadeInCredit,    &StaffRoll::WaitCreditBeforeFinish,  &StaffRoll::FinishCredit};
 }
 
 /* Initialized data this file is the only complete referrer for.  The three
