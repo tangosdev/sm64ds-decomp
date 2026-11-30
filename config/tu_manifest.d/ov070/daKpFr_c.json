@@ -28,6 +28,12 @@
       "end": "0x021230b4"
     },
     {
+      "name": ".data.gap1334",
+      "input_section": ".data",
+      "start": "0x021233ec",
+      "end": "0x0212340c"
+    },
+    {
       "name": ".bss",
       "start": "0x021236ec",
       "end": "0x0212370c"
@@ -182,7 +188,36 @@
       "ordinal": 20
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov070_021233ec",
+      "address": "0x021233ec",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for func_ov070_02121fb0; __sinit copies it into state 0's init slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov070_021233f4",
+      "address": "0x021233f4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for func_ov070_02121ef8; __sinit copies it into state 1's init slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov070_021233fc",
+      "address": "0x021233fc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for func_ov070_02121f18; __sinit copies it into state 0's behavior slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov070_02123404",
+      "address": "0x02123404",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for func_ov070_02121eb0; __sinit copies it into state 1's behavior slot. The adjustment word is zero"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov070_021236ec",
@@ -354,7 +389,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -386,6 +421,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data.gap1334",
+          "start": "0x021233ec",
+          "end": "0x0212340c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x021236ec",
           "end": "0x0212370c",
@@ -394,7 +436,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 24
+          "LICENSED": 28
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -405,28 +447,43 @@
           {
             "section": ".init",
             "original": [
-              61
+              69
             ],
             "desired": [
-              61
+              69
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              59
+              67
             ],
             "desired": [
-              59
+              67
+            ]
+          },
+          {
+            "section": ".data.gap1334",
+            "original": [
+              5,
+              9,
+              11,
+              13
+            ],
+            "desired": [
+              5,
+              9,
+              11,
+              13
             ]
           },
           {
             "section": ".bss",
             "original": [
-              19
+              27
             ],
             "desired": [
-              19
+              27
             ]
           }
         ],
@@ -476,6 +533,52 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "data_ov070_021233ec",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the func_ov070_02121fb0 member-pointer constant local; the configured symbol is the global relocation destination at 0x021233ec"
+    },
+    {
+      "symbol": "data_ov070_021233f4",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the func_ov070_02121ef8 member-pointer constant local; the configured symbol is the global relocation destination at 0x021233f4"
+    },
+    {
+      "symbol": "data_ov070_021233fc",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the func_ov070_02121f18 member-pointer constant local; the configured symbol is the global relocation destination at 0x021233fc"
+    },
+    {
+      "symbol": "data_ov070_02123404",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the func_ov070_02121eb0 member-pointer constant local; the configured symbol is the global relocation destination at 0x02123404"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@675",
+      "to": "data_ov070_021233ec",
+      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant data_ov070_021233ec"
+    },
+    {
+      "from": "@679",
+      "to": "data_ov070_021233f4",
+      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant data_ov070_021233f4"
+    },
+    {
+      "from": "@677",
+      "to": "data_ov070_021233fc",
+      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant data_ov070_021233fc"
+    },
+    {
+      "from": "@681",
+      "to": "data_ov070_02123404",
+      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant data_ov070_02123404"
     }
   ],
   "relocations": [
@@ -538,6 +641,46 @@
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021236ec"
+    },
+    {
+      "section": ".data.gap1334",
+      "source": "0x021233ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daKpFr_c19func_ov070_02121fb0Ev",
+      "addend": 0,
+      "target_module": "ov070",
+      "target_address": "0x02121fb0"
+    },
+    {
+      "section": ".data.gap1334",
+      "source": "0x021233f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daKpFr_c19func_ov070_02121ef8Ev",
+      "addend": 0,
+      "target_module": "ov070",
+      "target_address": "0x02121ef8"
+    },
+    {
+      "section": ".data.gap1334",
+      "source": "0x021233fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daKpFr_c19func_ov070_02121f18Ev",
+      "addend": 0,
+      "target_module": "ov070",
+      "target_address": "0x02121f18"
+    },
+    {
+      "section": ".data.gap1334",
+      "source": "0x02123404",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daKpFr_c19func_ov070_02121eb0Ev",
+      "addend": 0,
+      "target_module": "ov070",
+      "target_address": "0x02121eb0"
     }
   ]
 }

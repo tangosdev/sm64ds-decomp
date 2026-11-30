@@ -602,9 +602,9 @@ void dScEntry_c::RenderSoundSettings() {
     /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
     int arrowY = (mStepWork[1] & 8) ? 172 : 174;
-    OAM::Render(false, &OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-    OAM::Render(false, &OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-    OAM::Render(false, &OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
 void dScEntry_c::UpdateSoundSettings() {

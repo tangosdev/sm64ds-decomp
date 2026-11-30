@@ -31,6 +31,11 @@
       "end": "0x0211b744"
     },
     {
+      "name": ".data",
+      "start": "0x0211be90",
+      "end": "0x0211beb0"
+    },
+    {
       "name": ".bss",
       "start": "0x0211c7b8",
       "end": "0x0211c7d8"
@@ -143,7 +148,36 @@
       "ordinal": 14
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov064_0211be90",
+      "address": "0x0211be90",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for ExecuteFountain; __sinit copies it into the fountain state's execute slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov064_0211be98",
+      "address": "0x0211be98",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for ExecuteJump; __sinit copies it into the jumping state's execute slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov064_0211bea0",
+      "address": "0x0211bea0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterFountain; __sinit copies it into the fountain state's enter slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov064_0211bea8",
+      "address": "0x0211bea8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterJump; __sinit copies it into the jumping state's enter slot. The adjustment word is zero"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov064_0211c7b8",
@@ -247,7 +281,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -279,6 +313,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0211be90",
+          "end": "0x0211beb0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x0211c7b8",
           "end": "0x0211c7d8",
@@ -287,7 +328,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 18
+          "LICENSED": 22
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -298,34 +339,77 @@
           {
             "section": ".init",
             "original": [
-              47
+              56
             ],
             "desired": [
-              47
+              56
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              45
+              54
             ],
             "desired": [
-              45
+              54
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              7,
+              9,
+              13
+            ],
+            "desired": [
+              7,
+              9,
+              5,
+              13
             ]
           },
           {
             "section": ".bss",
             "original": [
-              20,
-              21
+              28,
+              29
             ],
             "desired": [
-              20,
-              21
+              28,
+              29
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                5,
+                7,
+                9,
+                13
+              ],
+              "desired": [
+                7,
+                9,
+                5,
+                13
+              ],
+              "slots": [
+                5,
+                7,
+                9,
+                13
+              ]
+            }
+          ],
+          "symbolIndices": 4,
+          "sectionLinks": 0,
+          "sectionInfos": 4,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -457,6 +541,52 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this local; DSD needs a global symbol at the retail address"
+    },
+    {
+      "symbol": "data_ov064_0211be90",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the ExecuteFountain member-pointer constant local; the configured symbol is the global relocation destination at 0x0211be90"
+    },
+    {
+      "symbol": "data_ov064_0211be98",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the ExecuteJump member-pointer constant local; the configured symbol is the global relocation destination at 0x0211be98"
+    },
+    {
+      "symbol": "data_ov064_0211bea0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterFountain member-pointer constant local; the configured symbol is the global relocation destination at 0x0211bea0"
+    },
+    {
+      "symbol": "data_ov064_0211bea8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterJump member-pointer constant local; the configured symbol is the global relocation destination at 0x0211bea8"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@653",
+      "to": "data_ov064_0211be90",
+      "evidence": "compiler temp for the ExecuteFountain member pointer; retail names that .data constant data_ov064_0211be90"
+    },
+    {
+      "from": "@657",
+      "to": "data_ov064_0211be98",
+      "evidence": "compiler temp for the ExecuteJump member pointer; retail names that .data constant data_ov064_0211be98"
+    },
+    {
+      "from": "@651",
+      "to": "data_ov064_0211bea0",
+      "evidence": "compiler temp for the EnterFountain member pointer; retail names that .data constant data_ov064_0211bea0"
+    },
+    {
+      "from": "@655",
+      "to": "data_ov064_0211bea8",
+      "evidence": "compiler temp for the EnterJump member pointer; retail names that .data constant data_ov064_0211bea8"
     }
   ],
   "relocations": [
@@ -529,6 +659,46 @@
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211b150"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211be90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daBbl_c15ExecuteFountainEv",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x02118760"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211be98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daBbl_c11ExecuteJumpEv",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x02118644"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211bea0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daBbl_c13EnterFountainEv",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x021187d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211bea8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daBbl_c9EnterJumpEv",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x0211873c"
     }
   ],
   "production_mode": "intact-object"

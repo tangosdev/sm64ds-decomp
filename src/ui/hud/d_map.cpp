@@ -24,6 +24,7 @@
  * - GetPosFromMinimapPos and GetPosOnMinimap are static fx32 methods.
  */
 #include "dMap_c.h"
+#include "SpawnInfo.h"
 #include "decl_common.h"
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -90,7 +91,7 @@ extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
 extern u8 gCameraPressState[];
 extern s8 gNextSublevel;
-extern u8   data_0209f204;
+extern u8 data_0209f204;
 extern u8 gVsExitingCourse;
 extern ControllerInput data_0209f498[];
 extern u8 gSubScreenLayers;
@@ -111,7 +112,7 @@ static inline int IsGameMode(int mode) {
 }
 
 extern s32 GetMinimapID(dActor_c *actor, s32 arg);
-extern s32  GetMinimapScale(s32 idx);
+extern s32 GetMinimapScale(s32 idx);
 struct MinimapDesc;
 extern void UpdateMinimap(MinimapDesc *a, u32 b, u32 c, u32 d, u32 e);
 Vector3 *Vec3_DivScalarInPlace(Vector3 *v, int s);
@@ -126,9 +127,7 @@ static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
  * dBase_c's destructor. dMap_c adds no member with a destructor of its own,
  * so the body is empty and the compiler writes the whole thing.
  */
-dMap_c::~dMap_c()
-{
-}
+dMap_c::~dMap_c() {}
 /* The deleting destructor has no text of its own: the single ~dMap_c() above
  * emits D1, D0 and D2 together, and D0 is D1 plus the inline operator
  * delete. The cartridge keeps D1 and D0 only; the manifest deadstrips D2.
@@ -149,9 +148,8 @@ dMap_c::~dMap_c()
  * No `this`: the ROM keeps r0 (the Vector3) in r4 and clobbers r1 before any
  * use, so the only incoming pointer is the argument. See include/dMap_c.h.
  */
-void dMap_c::FixTHIPaintingRoomPos(Vector3 & v_)
-{
-    struct Vector3* v = &v_;
+void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
+    struct Vector3 *v = &v_;
     struct Vector3 p0, p1, out, out2;
 
     p0.x = 0xfee30000;
@@ -175,7 +173,8 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 & v_)
         v->x = p0.x + FX_MUL(out.x, factor);
         v->z = p0.z + FX_MUL(out.z, 0x200);
     } else {
-        if (v->x > p1.x) return;
+        if (v->x > p1.x)
+            return;
         Vec3_Sub(&out2, v, &p1);
         v->x = p1.x + FX_MUL(out2.x, 0x400);
         v->z = p1.z + FX_MUL(out2.z, 0xe00);
@@ -190,15 +189,15 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 & v_)
  * numbers, and only when its condition holds (cases 7 and 8 also need
  * gCurrentStarId >= 2): a star collected, an event bit, or a bit in
  * gSaveBlock. */
-void dMap_c::UpdateLevelSpecific()
-{
+void dMap_c::UpdateLevelSpecific() {
     int sublevel = gCurrentSublevel;
     switch (sublevel) {
     case 7: {
-        u16* p;
+        u16 *p;
         u16 tile;
         int i;
-        if (!IsStarCollected(SublevelToLevel(sublevel), 1)) return;
+        if (!IsStarCollected(SublevelToLevel(sublevel), 1))
+            return;
         if (gCurrentStarId < 2)
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x734);
@@ -216,8 +215,9 @@ void dMap_c::UpdateLevelSpecific()
     case 8: {
         u16 tile;
         int i;
-        u16* p;
-        if (!IsStarCollected(SublevelToLevel(sublevel), 1)) return;
+        u16 *p;
+        if (!IsStarCollected(SublevelToLevel(sublevel), 1))
+            return;
         if (gCurrentStarId < 2)
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x6ea);
@@ -235,7 +235,7 @@ void dMap_c::UpdateLevelSpecific()
     case 0x12: {
         u16 tile;
         int i;
-        u16* p;
+        u16 *p;
         if (!(gSaveBlock.file.flags1 & 0x204))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x748);
@@ -252,7 +252,7 @@ void dMap_c::UpdateLevelSpecific()
     case 1: {
         u16 tile;
         int i;
-        u16* p;
+        u16 *p;
         if (!(gSaveBlock.file.flags2 & 0x80000))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x73a);
@@ -276,7 +276,7 @@ void dMap_c::UpdateLevelSpecific()
     case 4: {
         u16 tile;
         int i;
-        u16* p;
+        u16 *p;
         if (!(gSaveBlock.file.flags2 & 0x80000))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x1ca4);
@@ -308,8 +308,9 @@ void dMap_c::UpdateLevelSpecific()
     case 0x10: {
         u16 tile;
         int i;
-        u16* p;
-        if (!Event::GetBit(0xe)) return;
+        u16 *p;
+        if (!Event::GetBit(0xe))
+            return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x736);
         tile = 0x3de;
         for (i = 0; i < 2; i++) {
@@ -323,8 +324,9 @@ void dMap_c::UpdateLevelSpecific()
     case 0x18: {
         u16 tile;
         int i;
-        u16* p;
-        if (!Event::GetBit(0xe)) return;
+        u16 *p;
+        if (!Event::GetBit(0xe))
+            return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x752);
         tile = 0x3be;
         for (i = 0; i < 3; i++) {
@@ -336,8 +338,9 @@ void dMap_c::UpdateLevelSpecific()
         break;
     }
     case 0x19: {
-        u16* p;
-        if (!Event::GetBit(0xe)) return;
+        u16 *p;
+        if (!Event::GetBit(0xe))
+            return;
         p = (u16 *)((int)G2S_GetBG3CharPtr() - 0x712);
         p[0] = 0x3fe;
         p[1] = 0x3ff;
@@ -350,24 +353,20 @@ void dMap_c::UpdateLevelSpecific()
  * Returns VS_FAIL (1); the minimap holds no SharedFilePtr/heap resources
  * to release on death. dMap_c : dBase_c : fBase_c.
  */
-s32 dMap_c::CleanupResources()
-{
+s32 dMap_c::CleanupResources() {
     return 1;
 }
 
 /* dMap_c::OnPendingDestroy() at 0x020f9e94 (ov002) -- vtable slot 12.
  * Empty override; the minimap does nothing when marked for destruction.
  */
-void dMap_c::OnPendingDestroy()
-{
-}
+void dMap_c::OnPendingDestroy() {}
 
 static inline int IsVsMode(void) {
     return gGameMode == 1;
 }
 
-int dMap_c::Render()
-{
+int dMap_c::Render() {
     u8 flag20c = data_0209f20c;
     u8 flag2c4 = gGamePaused;
     u8 flag294 = gVsExitScreenActive;
@@ -541,8 +540,7 @@ int dMap_c::Render()
 /* One frame of the minimap: pick the map for the focus object, scroll and
  * scale the BG, then project every icon onto the screen.
  */
-s32 dMap_c::Behavior()
-{
+s32 dMap_c::Behavior() {
     dActor_c *focus;
     Vector3 miniPos, focusPos, clampedWorld, playerPos, scrollDelta;
     Vector3 *focusPosSrc;
@@ -833,8 +831,7 @@ static inline int IsKuppaScriptRunning() {
     return gRunningKuppaScript != 0;
 }
 
-int dMap_c::InitResources()
-{
+int dMap_c::InitResources() {
     u16 *p;
     s32 i;
 
@@ -981,3 +978,17 @@ void dMap_c::GetPosOnMinimap(Vector3 *pos, Vector3 *center, fx32 scale, short an
 dMap_c *dMap_c_classInit() {
     return new dMap_c();
 }
+
+extern "C" BaseSpawnInfo<dMap_c> g_profile_MAP = {
+    dMap_c_classInit, 0x014f, /* behavior priority */
+    0x014f,                   /* render priority */
+};
+
+OamAttr *OAM::MM_PLAYER_ICONS[17] = {
+    &OAM::MM_MARIO_ICON,       OAM::MM_MARIO_L_CAP_ICON,  OAM::MM_MARIO_W_CAP_ICON,
+    OAM::MM_MARIO_NO_CAP_ICON, OAM::MM_LUIGI_M_CAP_ICON,  &OAM::MM_LUIGI_ICON,
+    OAM::MM_LUIGI_W_CAP_ICON,  OAM::MM_LUIGI_NO_CAP_ICON, OAM::MM_WARIO_M_CAP_ICON,
+    OAM::MM_WARIO_L_CAP_ICON,  &OAM::MM_WARIO_ICON,       OAM::MM_WARIO_NO_CAP_ICON,
+    OAM::MM_YOSHI_M_CAP_ICON,  OAM::MM_YOSHI_L_CAP_ICON,  OAM::MM_YOSHI_W_CAP_ICON,
+    &OAM::MM_YOSHI_ICON,       &OAM::MM_LUIGI_ICON,
+};

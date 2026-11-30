@@ -91,7 +91,7 @@ u8 data_0208ee6c[8] = {242, 244, 246, 248, 250, 252, 254, 0};
 /* Text-code handlers. Index 0 is reached as (table + idx)[-1] from state 1.
    Declared before the same-sized digit row: mwccarm emits that pair reversed. */
 void (*MSG_GEN_TEXT_FUNCS[3])(void) = {
-    (void (*)(void))&Message::func_0201aca4,
+    (void (*)(void))&Message::AddNumber,
     (void (*)(void))&Message::AddChoice,
     (void (*)(void))&Message::AddCharPair,
 };

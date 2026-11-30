@@ -169,7 +169,7 @@ u8 data_02092818[12] = {
 };
 u8 data_02092824[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
 void (*data_02092830[3])(void) = {
-    (void (*)(void))&Message::func_0203128c,
+    (void (*)(void))&Message::AddNumberVS,
     (void (*)(void))&Message::AddChoiceVS,
     (void (*)(void))&Message::AddCharPairVS,
 };

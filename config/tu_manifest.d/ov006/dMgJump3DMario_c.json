@@ -92,6 +92,12 @@
       "input_section": ".data",
       "start": "0x0213b098",
       "end": "0x0213b0a4"
+    },
+    {
+      "name": ".rodata.before_coin_tables",
+      "input_section": ".rodata",
+      "start": "0x0212ddd0",
+      "end": "0x0212dff8"
     }
   ],
   "functions": [
@@ -553,6 +559,22 @@
       "evidence": "initialized ROM object"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sJump3DMarioScale",
+      "address": "0x0212ddd0",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "VecFx32 scale Render receives; three 0x2000 components"
+    },
+    {
+      "symbol": "sJump3DRoundLayouts",
+      "address": "0x0212dddc",
+      "size": "0x21c",
+      "binding": "STB_GLOBAL",
+      "evidence": "15 layouts of 3 Jump3DLayoutSlot rows; StartRoundLayout indexes one layout"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov006_02140400",
@@ -979,11 +1001,18 @@
           "end": "0x0213b0a4",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".rodata.before_coin_tables",
+          "start": "0x0212ddd0",
+          "end": "0x0212dff8",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 94
+          "LICENSED": 96
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -994,19 +1023,19 @@
           {
             "section": ".init",
             "original": [
-              172
+              174
             ],
             "desired": [
-              172
+              174
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              170
+              172
             ],
             "desired": [
-              170
+              172
             ]
           },
           {
@@ -1026,8 +1055,6 @@
               16,
               17,
               18,
-              145,
-              146,
               147,
               148,
               149,
@@ -1039,7 +1066,9 @@
               155,
               156,
               157,
-              158
+              158,
+              159,
+              160
             ],
             "desired": [
               5,
@@ -1056,20 +1085,20 @@
               13,
               11,
               18,
-              152,
               154,
               156,
               158,
-              150,
-              146,
+              160,
+              152,
               148,
-              149,
+              150,
               151,
               153,
               155,
               157,
-              145,
-              147
+              159,
+              147,
+              149
             ]
           },
           {
@@ -1084,10 +1113,10 @@
           {
             "section": ".data.data_ov006_02134d20",
             "original": [
-              159
+              161
             ],
             "desired": [
-              159
+              161
             ]
           },
           {
@@ -1148,37 +1177,37 @@
             "section": ".data.jump3dpmf",
             "original": [
               43,
-              55,
               57,
-              71,
-              77,
-              84,
-              90,
+              59,
+              73,
+              79,
+              86,
               92,
-              98,
-              102,
+              94,
+              100,
               104,
-              110,
-              116,
-              121,
-              127
+              106,
+              112,
+              118,
+              123,
+              129
             ],
             "desired": [
-              84,
-              77,
-              71,
-              127,
+              86,
+              79,
+              73,
+              129,
               43,
-              121,
-              116,
-              55,
-              110,
-              102,
+              123,
+              118,
               57,
+              112,
               104,
-              98,
-              90,
-              92
+              59,
+              106,
+              100,
+              92,
+              94
             ]
           },
           {
@@ -1188,6 +1217,17 @@
             ],
             "desired": [
               27
+            ]
+          },
+          {
+            "section": ".rodata.before_coin_tables",
+            "original": [
+              51,
+              52
+            ],
+            "desired": [
+              51,
+              52
             ]
           }
         ],
@@ -1210,8 +1250,6 @@
                 16,
                 17,
                 18,
-                145,
-                146,
                 147,
                 148,
                 149,
@@ -1223,7 +1261,9 @@
                 155,
                 156,
                 157,
-                158
+                158,
+                159,
+                160
               ],
               "desired": [
                 5,
@@ -1240,20 +1280,20 @@
                 13,
                 11,
                 18,
-                152,
                 154,
                 156,
                 158,
-                150,
-                146,
+                160,
+                152,
                 148,
-                149,
+                150,
                 151,
                 153,
                 155,
                 157,
-                145,
-                147
+                159,
+                147,
+                149
               ],
               "slots": [
                 5,
@@ -1270,8 +1310,6 @@
                 16,
                 17,
                 18,
-                145,
-                146,
                 147,
                 148,
                 149,
@@ -1283,61 +1321,63 @@
                 155,
                 156,
                 157,
-                158
+                158,
+                159,
+                160
               ]
             },
             {
               "section": ".data.jump3dpmf",
               "original": [
                 43,
-                55,
                 57,
-                71,
-                77,
-                84,
-                90,
+                59,
+                73,
+                79,
+                86,
                 92,
-                98,
-                102,
+                94,
+                100,
                 104,
-                110,
-                116,
-                121,
-                127
+                106,
+                112,
+                118,
+                123,
+                129
               ],
               "desired": [
-                84,
-                77,
-                71,
-                127,
+                86,
+                79,
+                73,
+                129,
                 43,
-                121,
-                116,
-                55,
-                110,
-                102,
+                123,
+                118,
                 57,
+                112,
                 104,
-                98,
-                90,
-                92
+                59,
+                106,
+                100,
+                92,
+                94
               ],
               "slots": [
                 43,
-                55,
                 57,
-                71,
-                77,
-                84,
-                90,
+                59,
+                73,
+                79,
+                86,
                 92,
-                98,
-                102,
+                94,
+                100,
                 104,
-                110,
-                116,
-                121,
-                127
+                106,
+                112,
+                118,
+                123,
+                129
               ]
             }
           ],

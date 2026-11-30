@@ -29,6 +29,11 @@
       "end": "0x0211b74c"
     },
     {
+      "name": ".data",
+      "start": "0x0211c2dc",
+      "end": "0x0211c2ec"
+    },
+    {
       "name": ".bss",
       "start": "0x0211c934",
       "end": "0x0211c944"
@@ -120,7 +125,22 @@
       "ordinal": 11
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov064_0211c2dc",
+      "address": "0x0211c2dc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for State0; __sinit copies it into the state table's mMain slot. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov064_0211c2e4",
+      "address": "0x0211c2e4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for InitState0; __sinit copies it into the state table's mInit slot. The adjustment word is zero"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov064_0211c934",
@@ -217,7 +237,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -249,6 +269,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0211c2dc",
+          "end": "0x0211c2ec",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x0211c934",
           "end": "0x0211c944",
@@ -257,7 +284,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 15
+          "LICENSED": 17
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -268,32 +295,65 @@
           {
             "section": ".init",
             "original": [
-              46
+              51
             ],
             "desired": [
-              46
+              51
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              44
+              49
             ],
             "desired": [
-              44
+              49
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              27,
+              29
+            ],
+            "desired": [
+              29,
+              27
             ]
           },
           {
             "section": ".bss",
             "original": [
-              26
+              31
             ],
             "desired": [
-              26
+              31
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                27,
+                29
+              ],
+              "desired": [
+                29,
+                27
+              ],
+              "slots": [
+                27,
+                29
+              ]
+            }
+          ],
+          "symbolIndices": 2,
+          "sectionLinks": 0,
+          "sectionInfos": 2,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -430,6 +490,30 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "data_ov064_0211c2dc",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the State0 member-pointer constant local; the configured symbol is the global relocation destination at 0x0211c2dc"
+    },
+    {
+      "symbol": "data_ov064_0211c2e4",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitState0 member-pointer constant local; the configured symbol is the global relocation destination at 0x0211c2e4"
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@888",
+      "to": "data_ov064_0211c2dc",
+      "evidence": "compiler temp for the State0 member pointer; retail names that .data constant data_ov064_0211c2dc"
+    },
+    {
+      "from": "@886",
+      "to": "data_ov064_0211c2e4",
+      "evidence": "compiler temp for the InitState0 member pointer; retail names that .data constant data_ov064_0211c2e4"
     }
   ],
   "relocations": [
@@ -472,6 +556,26 @@
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c934"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211c2dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN18daWater_Hakidasi_c6State0Ev",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x021193b4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211c2e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN18daWater_Hakidasi_c10InitState0Ev",
+      "addend": 0,
+      "target_module": "ov064",
+      "target_address": "0x021197fc"
     }
   ]
 }
