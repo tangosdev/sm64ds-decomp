@@ -60,7 +60,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bcd18EPhii",
+      "symbol": "_ZN7daPly_c12SetWalkSpeedEPhii",
       "address": "0x020bcd18",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/ov002/func_ov002_020bcd18.c",
@@ -95,7 +95,7 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bd250EPhii",
+      "symbol": "_ZN7daPly_c9KnockAwayEPhii",
       "address": "0x020bd250",
       "size": "0x00000104",
       "legacy_source": "src/unnamed/ov002/func_ov002_020bd250.cpp",
@@ -137,7 +137,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bd4acEPhii",
+      "symbol": "_ZN7daPly_c17FallAsleepCommandEPhii",
       "address": "0x020bd4ac",
       "size": "0x0000001c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020bd4ac.c",
@@ -340,7 +340,7 @@
       "ordinal": 40
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020beabcEv",
+      "symbol": "_ZN7daPly_c14StartCapChangeEv",
       "address": "0x020beabc",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov002_020beabc.cpp",
@@ -368,14 +368,14 @@
       "ordinal": 44
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bec84Ej",
+      "symbol": "_ZN7daPly_c10IsSignAnimEj",
       "address": "0x020bec84",
       "size": "0x00000018",
       "legacy_source": "src/func_ov002_020bec84.c",
       "ordinal": 45
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bec9cEjiit",
+      "symbol": "_ZN7daPly_c11SetSignAnimEjiit",
       "address": "0x020bec9c",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov002_020bec9c.cpp",
@@ -438,7 +438,7 @@
       "ordinal": 54
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf27cEi",
+      "symbol": "_ZN7daPly_c24ScaleGravityByCharFactorEi",
       "address": "0x020bf27c",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov002_020bf27c.c",
@@ -459,21 +459,21 @@
       "ordinal": 57
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf340EPiii",
+      "symbol": "_ZN7daPly_c10AddClampedEPiii",
       "address": "0x020bf340",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov002_020bf340.c",
       "ordinal": 58
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf36cEP5dCc_c",
+      "symbol": "_ZN7daPly_c26UpdatePosWithSurfaceForcesEP5dCc_c",
       "address": "0x020bf36c",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov002_020bf36c.cpp",
       "ordinal": 59
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf40cEv",
+      "symbol": "_ZN7daPly_c17LoopEndlessStairsEv",
       "address": "0x020bf40c",
       "size": "0x000000d8",
       "legacy_source": "src/func_ov002_020bf40c.c",
@@ -501,14 +501,14 @@
       "ordinal": 63
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf5e0Ev",
+      "symbol": "_ZN7daPly_c17SpawnMegaFootstepEv",
       "address": "0x020bf5e0",
       "size": "0x00000220",
       "legacy_source": "src/func_ov002_020bf5e0.c",
       "ordinal": 64
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf800E11Vector3_16f",
+      "symbol": "_ZN7daPly_c24SpawnCurrentFlowParticleE11Vector3_16f",
       "address": "0x020bf800",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov002_020bf800.cpp",
@@ -529,14 +529,14 @@
       "ordinal": 67
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bf9d4Ev",
+      "symbol": "_ZN7daPly_c20SpawnMegaLandingPuffEv",
       "address": "0x020bf9d4",
       "size": "0x000000a0",
       "legacy_source": "src/func_ov002_020bf9d4.cpp",
       "ordinal": 68
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bfa74Ev",
+      "symbol": "_ZN7daPly_c16ApplyCurrentFlowEv",
       "address": "0x020bfa74",
       "size": "0x0000044c",
       "legacy_source": "src/func_ov002_020bfa74.cpp",
@@ -550,7 +550,7 @@
       "ordinal": 70
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c0108Ei",
+      "symbol": "_ZN7daPly_c18ApplyFloorPathPushEi",
       "address": "0x020c0108",
       "size": "0x00000214",
       "legacy_source": "src/func_ov002_020c0108.c",
@@ -592,7 +592,7 @@
       "ordinal": 76
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c0688Ev",
+      "symbol": "_ZN7daPly_c17SnapToSlideGroundEv",
       "address": "0x020c0688",
       "size": "0x00000074",
       "legacy_source": "src/func_ov002_020c0688.cpp",
@@ -613,35 +613,35 @@
       "ordinal": 79
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c0d90Ei",
+      "symbol": "_ZN7daPly_c15CheckWaterEntryEi",
       "address": "0x020c0d90",
       "size": "0x00000224",
       "legacy_source": "src/func_ov002_020c0d90.c",
       "ordinal": 80
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c0fb4Ev",
+      "symbol": "_ZN7daPly_c17CheckGroundEventsEv",
       "address": "0x020c0fb4",
       "size": "0x00000280",
       "legacy_source": "src/func_ov002_020c0fb4.c",
       "ordinal": 81
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c1234Ev",
+      "symbol": "_ZN7daPly_c20UpdateGroundSubSoundEv",
       "address": "0x020c1234",
       "size": "0x00000108",
       "legacy_source": "src/func_ov002_020c1234.cpp",
       "ordinal": 82
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c133cEv",
+      "symbol": "_ZN7daPly_c17UpdateToxicDamageEv",
       "address": "0x020c133c",
       "size": "0x0000017c",
       "legacy_source": "src/func_ov002_020c133c.c",
       "ordinal": 83
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c14b8Ev",
+      "symbol": "_ZN7daPly_c13ProbeSurfacesEv",
       "address": "0x020c14b8",
       "size": "0x00000234",
       "legacy_source": "src/func_ov002_020c14b8.c",
@@ -655,35 +655,35 @@
       "ordinal": 85
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c179cEi",
+      "symbol": "_ZN7daPly_c13GetSlopeAngleEi",
       "address": "0x020c179c",
       "size": "0x00000114",
       "legacy_source": "src/func_ov002_020c179c.cpp",
       "ordinal": 86
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c18b0Ei",
+      "symbol": "_ZN7daPly_c11TiltToFloorEi",
       "address": "0x020c18b0",
       "size": "0x00000120",
       "legacy_source": "src/func_ov002_020c18b0.c",
       "ordinal": 87
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c19d0Eii",
+      "symbol": "_ZN7daPly_c11IsWallAheadEii",
       "address": "0x020c19d0",
       "size": "0x00000108",
       "legacy_source": "src/func_ov002_020c19d0.cpp",
       "ordinal": 88
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c1ad8Ei",
+      "symbol": "_ZN7daPly_c14TryEnterOnWallEi",
       "address": "0x020c1ad8",
       "size": "0x000001ac",
       "legacy_source": "src/func_ov002_020c1ad8.c",
       "ordinal": 89
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c1c84Ei",
+      "symbol": "_ZN7daPly_c17TryEnterWallSlideEi",
       "address": "0x020c1c84",
       "size": "0x000001c0",
       "legacy_source": "src/func_ov002_020c1c84.c",
@@ -697,63 +697,63 @@
       "ordinal": 91
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c1eb4Ei",
+      "symbol": "_ZN7daPly_c13StartWallBonkEi",
       "address": "0x020c1eb4",
       "size": "0x00000158",
       "legacy_source": "src/func_ov002_020c1eb4.cpp",
       "ordinal": 92
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c200cEi",
+      "symbol": "_ZN7daPly_c11TryWallBonkEi",
       "address": "0x020c200c",
       "size": "0x0000012c",
       "legacy_source": "src/func_ov002_020c200c.c",
       "ordinal": 93
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c2138Ev",
+      "symbol": "_ZN7daPly_c12CheckWallHitEv",
       "address": "0x020c2138",
       "size": "0x00000138",
       "legacy_source": "src/func_ov002_020c2138.cpp",
       "ordinal": 94
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c2270EP7Vector3S1_",
+      "symbol": "_ZN7daPly_c20SnapToFloorAlongLineEP7Vector3S1_",
       "address": "0x020c2270",
       "size": "0x000000ac",
       "legacy_source": "src/func_ov002_020c2270.cpp",
       "ordinal": 95
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c231cEv",
+      "symbol": "_ZN7daPly_c11SnapToFloorEv",
       "address": "0x020c231c",
       "size": "0x0000028c",
       "legacy_source": "src/func_ov002_020c231c.c",
       "ordinal": 96
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c25a8Ei",
+      "symbol": "_ZN7daPly_c19UpdateMeshCollisionEi",
       "address": "0x020c25a8",
       "size": "0x0000042c",
       "legacy_source": "src/func_ov002_020c25a8.c",
       "ordinal": 97
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c29d4Ev",
+      "symbol": "_ZN7daPly_c20ArmQuicksandRunTimerEv",
       "address": "0x020c29d4",
       "size": "0x00000134",
       "legacy_source": "src/func_ov002_020c29d4.cpp",
       "ordinal": 98
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c2b08Ev",
+      "symbol": "_ZN7daPly_c16ArmWaterRunTimerEv",
       "address": "0x020c2b08",
       "size": "0x000002b0",
       "legacy_source": "src/func_ov002_020c2b08.c",
       "ordinal": 99
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c2db8Ev",
+      "symbol": "_ZN7daPly_c21UpdateGroundCollisionEv",
       "address": "0x020c2db8",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov002_020c2db8.c",
@@ -809,7 +809,7 @@
       "ordinal": 107
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c37a4EPK7Vector3",
+      "symbol": "_ZN7daPly_c26SpawnJumboStarFlyParticlesEPK7Vector3",
       "address": "0x020c37a4",
       "size": "0x000000fc",
       "legacy_source": "src/func_ov002_020c37a4.cpp",
@@ -1005,7 +1005,7 @@
       "ordinal": 135
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c51d0EP7Vector3",
+      "symbol": "_ZN7daPly_c17SetTalkLookTargetEP7Vector3",
       "address": "0x020c51d0",
       "size": "0x00000074",
       "legacy_source": "src/func_ov002_020c51d0.cpp",
@@ -1061,7 +1061,7 @@
       "ordinal": 143
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c56f0Eh",
+      "symbol": "_ZN7daPly_c18HitByBowserLandingEh",
       "address": "0x020c56f0",
       "size": "0x00000090",
       "legacy_source": "src/func_ov002_020c56f0.c",
@@ -1327,7 +1327,7 @@
       "ordinal": 181
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c7ff8Ev",
+      "symbol": "_ZN7daPly_c20StartNoControlCameraEv",
       "address": "0x020c7ff8",
       "size": "0x00000130",
       "legacy_source": "src/func_ov002_020c7ff8.c",
@@ -1348,7 +1348,7 @@
       "ordinal": 184
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c84b0Ev",
+      "symbol": "_ZN7daPly_c21UpdateHeadTrackTargetEv",
       "address": "0x020c84b0",
       "size": "0x00000090",
       "legacy_source": "src/func_ov002_020c84b0.c",
@@ -1502,7 +1502,7 @@
       "ordinal": 206
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c97f8Ev",
+      "symbol": "_ZN7daPly_c20StartHeadTrackTargetEv",
       "address": "0x020c97f8",
       "size": "0x00000048",
       "legacy_source": "src/func_ov002_020c97f8.cpp",
@@ -2020,7 +2020,7 @@
       "ordinal": 280
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cd190Ev",
+      "symbol": "_ZN7daPly_c28UpdateMegaWaterSurfaceEffectEv",
       "address": "0x020cd190",
       "size": "0x00000054",
       "legacy_source": "src/func_ov002_020cd190.c",
@@ -2167,7 +2167,7 @@
       "ordinal": 301
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020ceb7cEv",
+      "symbol": "_ZN7daPly_c17UpdateWaterCameraEv",
       "address": "0x020ceb7c",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov002_020ceb7c.c",
@@ -2181,7 +2181,7 @@
       "ordinal": 303
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cedb0Ei",
+      "symbol": "_ZN7daPly_c14ScaleSwimSpeedEi",
       "address": "0x020cedb0",
       "size": "0x00000030",
       "legacy_source": "src/func_ov002_020cedb0.c",
@@ -2475,7 +2475,7 @@
       "ordinal": 345
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d225cEv",
+      "symbol": "_ZN7daPly_c14HasSleepBubbleEv",
       "address": "0x020d225c",
       "size": "0x00000030",
       "legacy_source": "src/func_ov002_020d225c.c",
@@ -2860,7 +2860,7 @@
       "ordinal": 400
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d6c60EPS_",
+      "symbol": "_ZN7daPly_c16TrySwallowPlayerEPS_",
       "address": "0x020d6c60",
       "size": "0x0000014c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d6c60.cpp",
@@ -2874,7 +2874,7 @@
       "ordinal": 402
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d7030EP8dActor_c",
+      "symbol": "_ZN7daPly_c13TakeIntoMouthEP8dActor_c",
       "address": "0x020d7030",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d7030.cpp",
@@ -2888,7 +2888,7 @@
       "ordinal": 404
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d718cEv",
+      "symbol": "_ZN7daPly_c16ClearMouthObjectEv",
       "address": "0x020d718c",
       "size": "0x00000014",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020d718cEv.cpp",
@@ -20274,7 +20274,7 @@
       "source": "0x0210a064",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020bcd18EPhii",
+      "symbol": "_ZN7daPly_c12SetWalkSpeedEPhii",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020bcd18"
@@ -20424,7 +20424,7 @@
       "source": "0x0210a0dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020bd4acEPhii",
+      "symbol": "_ZN7daPly_c17FallAsleepCommandEPhii",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020bd4ac"
@@ -20534,7 +20534,7 @@
       "source": "0x0210a134",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c97f8Ev",
+      "symbol": "_ZN7daPly_c20StartHeadTrackTargetEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c97f8"
@@ -21474,7 +21474,7 @@
       "source": "0x0210a44c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020bd250EPhii",
+      "symbol": "_ZN7daPly_c9KnockAwayEPhii",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020bd250"

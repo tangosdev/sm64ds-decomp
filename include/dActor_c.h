@@ -109,7 +109,7 @@ struct dActor_c : dBase_c {
     u8  pad_0cd[0x1];
     s16 mDeathTableID;      /* 0x0ce -- index into the already-killed bitmap */
     /* The player holding this actor in its mouth (Yoshi) or hands, or null.
-       daPly_c::func_ov002_020d7030 stores itself here through a plain
+       daPly_c::TakeIntoMouth stores itself here through a plain
        dActor_c pointer when it takes any actor into its mouth, and every
        actor class has the word at 0x0d0: a subclass with no fields of its
        own is 0xd4 bytes (StarCamera_Spawn allocates exactly that). */

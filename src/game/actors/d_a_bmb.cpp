@@ -1012,7 +1012,7 @@ void daBmb_c::Explode() {
         w.y = mPos.y;
         w.z = mPos.z;
         mEatingPlayer->Hurt(w, mHurtDamage, 0xc000, 1, 0, 1);
-        mEatingPlayer->func_ov002_020d718c();
+        mEatingPlayer->ClearMouthObject();
         mEatingPlayer = 0;
     }
     BeginRespawn();
