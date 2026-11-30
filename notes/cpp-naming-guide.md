@@ -8,6 +8,9 @@ The compiler (`mwccarm`) uses the standard Itanium C++ ABI for mangling symbols.
 
 *   `_Z` - Mangled name prefix. All C++ symbols start with this.
 *   `N...E` - Nested name sequence (used for classes/namespaces). The `N` begins the nesting, `E` ends it.
+*   `I` - Typeinfo indicator (used for RTTI). (e.g., `_ZTI8dClipper` is the typeinfo for `dClipper`.)
+*   `S` - String compiler deadstrip typeinfo name. (e.g., `_ZTS8dClipper` is the typeinfo name for `dClipper`.)
+*   `V` - Vtable indicator. (e.g., `_ZTV8dClipper` is the vtable for `dClipper`.)
 *   **Length-Prefixed Names:** Identifiers are prefixed by their length in characters (e.g., `6Player` for `daPly_c`).
 
 ### Type Codes (Arguments & Returns)
