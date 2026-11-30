@@ -65,10 +65,22 @@ extern OamAttr *sMCarlo2CardSprites[23];
 
 extern unsigned short sMCarlo2CardFrameSprites[];
 
-extern int sMCarlo2StartFaceCounts[];
-/* the starting weights                     */
-extern int sMCarlo2BoardRows[][10];
-/* per-difficulty weight top-ups          */
+extern "C" {
+/* Starting per-face weights, copied into sMCarlo2FaceCounts. */
+extern const int sMCarlo2StartFaceCounts[10] = {8, 8, 8, 8, 8, 0, 0, 0, 0, 0};
+
+/* Weight added to each face, one row per difficulty step. */
+extern const int sMCarlo2BoardRows[10][10] = {
+    {4, 4, 4, 4, 4, 0, 0, 0, 0, 0}, {2, 2, 4, 4, 4, 4, 0, 0, 0, 0}, {2, 2, 2, 2, 4, 4, 4, 0, 0, 0},
+    {2, 2, 2, 2, 2, 2, 4, 4, 0, 0}, {0, 4, 2, 2, 2, 2, 2, 2, 4, 0}, {2, 0, 4, 2, 2, 2, 2, 2, 2, 2},
+    {2, 2, 0, 4, 2, 2, 2, 2, 2, 2}, {2, 2, 2, 0, 4, 2, 2, 2, 2, 2}, {2, 2, 2, 2, 0, 4, 2, 2, 2, 2},
+    {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
+};
+
+/* Card tile file ids, indexed by GetGameLanguage. */
+int sMCarlo2CardNcgByLanguage[5] = {186, 188, 183, 184, 185};
+}
+
 extern int gGlobalTimer;
 
 extern unsigned char gSubScreenLayers;

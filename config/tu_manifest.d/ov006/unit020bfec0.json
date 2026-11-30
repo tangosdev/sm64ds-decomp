@@ -97,6 +97,12 @@
       "input_section": ".data",
       "start": "0x0213aee8",
       "end": "0x0213af18"
+    },
+    {
+      "name": ".rodata.before_coin_tables",
+      "input_section": ".rodata",
+      "start": "0x0212b890",
+      "end": "0x0212b8ac"
     }
   ],
   "functions": [
@@ -992,6 +998,22 @@
       "evidence": "initialized ROM object"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sMascotWalkerOffset",
+      "address": "0x0212b890",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "20.12 aim point the paused mascot walker turns toward."
+    },
+    {
+      "symbol": "sDealerLampTimes",
+      "address": "0x0212b89c",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "Frame counts for dealer lamp patterns 0 through 7."
+    }
+  ],
   "bss": [
     {
       "symbol": "_ZGVsAxis$543",
@@ -1208,11 +1230,18 @@
           "end": "0x0213af18",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".rodata.before_coin_tables",
+          "start": "0x0212b890",
+          "end": "0x0212b8ac",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 130
+          "LICENSED": 132
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1238,16 +1267,16 @@
             "original": [
               8,
               10,
+              12,
               14,
-              16,
-              18,
               20,
               22,
               24,
               26,
               28,
               30,
-              36,
+              34,
+              38,
               46,
               48,
               50
@@ -1259,84 +1288,84 @@
               48,
               14,
               8,
-              16,
+              12,
               22,
-              36,
+              34,
               26,
               24,
               30,
               10,
-              18,
+              38,
               20
             ]
           },
           {
             "section": ".data.sMascotWalkerPaths",
             "original": [
-              62
+              64
             ],
             "desired": [
-              62
+              64
             ]
           },
           {
             "section": ".data.data_ov006_0213ace0",
             "original": [
-              64
+              66
             ],
             "desired": [
-              64
+              66
             ]
           },
           {
             "section": ".data.data_ov006_0213ad04",
             "original": [
-              65
+              67
             ],
             "desired": [
-              65
+              67
             ]
           },
           {
             "section": ".data.sDealerIdentityMtx",
             "original": [
-              67
+              69
             ],
             "desired": [
-              67
+              69
             ]
           },
           {
             "section": ".data.data_ov006_0213ad58",
             "original": [
-              68
+              70
             ],
             "desired": [
-              68
+              70
             ]
           },
           {
             "section": ".data.data_ov006_0213ad88",
             "original": [
-              69
+              71
             ],
             "desired": [
-              69
+              71
             ]
           },
           {
             "section": ".data.pmf_Presenter",
             "original": [
-              12,
-              34,
+              16,
+              32,
               42,
               44
             ],
             "desired": [
               44,
-              34,
+              16,
               42,
-              12
+              32
             ]
           },
           {
@@ -1351,12 +1380,12 @@
           {
             "section": ".data.pmf_PresenterMiss",
             "original": [
-              32,
-              38
+              18,
+              36
             ],
             "desired": [
-              38,
-              32
+              36,
+              18
             ]
           },
           {
@@ -1379,10 +1408,21 @@
           {
             "section": ".data.data_ov006_0213aee8",
             "original": [
-              66
+              68
             ],
             "desired": [
-              66
+              68
+            ]
+          },
+          {
+            "section": ".rodata.before_coin_tables",
+            "original": [
+              62,
+              63
+            ],
+            "desired": [
+              62,
+              63
             ]
           }
         ],
@@ -1393,16 +1433,16 @@
               "original": [
                 8,
                 10,
+                12,
                 14,
-                16,
-                18,
                 20,
                 22,
                 24,
                 26,
                 28,
                 30,
-                36,
+                34,
+                38,
                 46,
                 48,
                 50
@@ -1414,29 +1454,29 @@
                 48,
                 14,
                 8,
-                16,
+                12,
                 22,
-                36,
+                34,
                 26,
                 24,
                 30,
                 10,
-                18,
+                38,
                 20
               ],
               "slots": [
                 8,
                 10,
+                12,
                 14,
-                16,
-                18,
                 20,
                 22,
                 24,
                 26,
                 28,
                 30,
-                36,
+                34,
+                38,
                 46,
                 48,
                 50
@@ -1445,20 +1485,20 @@
             {
               "section": ".data.pmf_Presenter",
               "original": [
-                12,
-                34,
+                16,
+                32,
                 42,
                 44
               ],
               "desired": [
                 44,
-                34,
+                16,
                 42,
-                12
+                32
               ],
               "slots": [
-                12,
-                34,
+                16,
+                32,
                 42,
                 44
               ]
@@ -1466,16 +1506,16 @@
             {
               "section": ".data.pmf_PresenterMiss",
               "original": [
-                32,
-                38
+                18,
+                36
               ],
               "desired": [
-                38,
-                32
+                36,
+                18
               ],
               "slots": [
-                32,
-                38
+                18,
+                36
               ]
             },
             {

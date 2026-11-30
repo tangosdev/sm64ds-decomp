@@ -38,6 +38,12 @@
       "name": ".bss",
       "start": "0x02143004",
       "end": "0x021430a0"
+    },
+    {
+      "name": ".rodata.after_sound",
+      "input_section": ".rodata",
+      "start": "0x0212f3ac",
+      "end": "0x0212f4c4"
     }
   ],
   "functions": [
@@ -450,6 +456,32 @@
       "evidence": "PMF descriptor for Bit_StateFallStart, copied into sSnowballBitStateTable"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "data_ov006_0212f3ac",
+      "address": "0x0212f3ac",
+      "size": "0x4",
+      "evidence": "Four drift-state bytes; MgRandom(2) reads the first two."
+    },
+    {
+      "symbol": "data_ov006_0212f3b0",
+      "address": "0x0212f3b0",
+      "size": "0x4",
+      "evidence": "Four drift-state bytes; MgRandom(2) reads the first two."
+    },
+    {
+      "symbol": "data_ov006_0212f3b4",
+      "address": "0x0212f3b4",
+      "size": "0x8",
+      "evidence": "Two bit kinds chosen for a falling piece."
+    },
+    {
+      "symbol": "sSnowballCourseTiles",
+      "address": "0x0212f3bc",
+      "size": "0x108",
+      "evidence": "Thirty-three course tile rows of four screen-tile ids."
+    }
+  ],
   "bss": [
     {
       "symbol": "_ZGVsUnitY$1570",
@@ -679,11 +711,18 @@
           "start": "0x02143004",
           "end": "0x021430a0",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.after_sound",
+          "start": "0x0212f3ac",
+          "end": "0x0212f4c4",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 67
+          "LICENSED": 71
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -694,77 +733,92 @@
           {
             "section": ".init",
             "original": [
-              149
+              152
             ],
             "desired": [
-              149
+              152
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              147
+              150
             ],
             "desired": [
-              147
+              150
             ]
           },
           {
             "section": ".data",
             "original": [
-              91,
-              93,
-              95,
-              97,
+              94,
+              96,
+              98,
               100,
-              102,
-              104,
-              106,
+              103,
+              105,
+              107,
               109,
-              111,
-              113,
-              115,
+              112,
+              114,
+              116,
               118,
-              120,
-              122
+              121,
+              123,
+              125
             ],
             "desired": [
-              115,
-              113,
-              111,
-              106,
-              97,
-              104,
-              93,
-              100,
-              102,
+              118,
+              116,
+              114,
               109,
-              120,
-              95,
-              91,
-              122,
-              118
+              100,
+              107,
+              96,
+              103,
+              105,
+              112,
+              123,
+              98,
+              94,
+              125,
+              121
             ]
           },
           {
             "section": ".bss",
             "original": [
-              33,
-              34,
-              35,
-              99,
-              108,
-              117,
-              124
+              36,
+              37,
+              38,
+              102,
+              111,
+              120,
+              127
             ],
             "desired": [
-              33,
-              34,
-              35,
-              124,
-              99,
-              108,
-              117
+              36,
+              37,
+              38,
+              127,
+              102,
+              111,
+              120
+            ]
+          },
+          {
+            "section": ".rodata.after_sound",
+            "original": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "desired": [
+              5,
+              6,
+              7,
+              8
             ]
           }
         ],
@@ -773,85 +827,85 @@
             {
               "section": ".data",
               "original": [
-                91,
-                93,
-                95,
-                97,
+                94,
+                96,
+                98,
                 100,
-                102,
-                104,
-                106,
+                103,
+                105,
+                107,
                 109,
-                111,
-                113,
-                115,
+                112,
+                114,
+                116,
                 118,
-                120,
-                122
+                121,
+                123,
+                125
               ],
               "desired": [
-                115,
-                113,
-                111,
-                106,
-                97,
-                104,
-                93,
-                100,
-                102,
+                118,
+                116,
+                114,
                 109,
-                120,
-                95,
-                91,
-                122,
-                118
+                100,
+                107,
+                96,
+                103,
+                105,
+                112,
+                123,
+                98,
+                94,
+                125,
+                121
               ],
               "slots": [
-                91,
-                93,
-                95,
-                97,
+                94,
+                96,
+                98,
                 100,
-                102,
-                104,
-                106,
+                103,
+                105,
+                107,
                 109,
-                111,
-                113,
-                115,
+                112,
+                114,
+                116,
                 118,
-                120,
-                122
+                121,
+                123,
+                125
               ]
             },
             {
               "section": ".bss",
               "original": [
-                33,
-                34,
-                35,
-                99,
-                108,
-                117,
-                124
+                36,
+                37,
+                38,
+                102,
+                111,
+                120,
+                127
               ],
               "desired": [
-                33,
-                34,
-                35,
-                124,
-                99,
-                108,
-                117
+                36,
+                37,
+                38,
+                127,
+                102,
+                111,
+                120
               ],
               "slots": [
-                33,
-                34,
-                35,
-                99,
-                108,
-                117,
-                124
+                36,
+                37,
+                38,
+                102,
+                111,
+                120,
+                127
               ]
             }
           ],

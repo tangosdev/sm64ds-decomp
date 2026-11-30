@@ -38,7 +38,7 @@ extern "C" {
 #endif
 
 extern struct VecFx32 data_ov002_0210af00;
-extern Vector3 sMascotWalkerOffset;
+extern const struct VecFx32 sMascotWalkerOffset;
 extern Vector3 data_020755d4;
 extern Vector3 data_ov009_02113d8c[];
 extern Vector3 data_ov009_02113de0[];
@@ -166,8 +166,8 @@ extern int sMgQuitY;
 extern int sMgPlayAgainX;
 extern int gMgCoinsInPlay;
 extern const int sMiniGmGroupBases[];
-extern int sTrmpItemHitWidths[];
-extern int sTrmpRowScreenY[];
+extern const int sTrmpItemHitWidths[];
+extern const int sTrmpRowScreenY[];
 extern struct OamAttr *sMCarloHudSprite;
 extern struct OamAttr *sCardPayoutRowSprites[6];
 extern struct OamAttr *sJumpLifeIconSprite;
