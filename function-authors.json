@@ -6127,11 +6127,11 @@
     },
     "arm9:0x0203b958": {
       "author": "tangosdev",
-      "name": "func_0203b958"
+      "name": "_ZN6Short27SetDiffEPKsS1_"
     },
     "arm9:0x0203b98c": {
       "author": "tangosdev",
-      "name": "NoOpDestructor"
+      "name": "_ZN6Short2D1Ev"
     },
     "arm9:0x0203b990": {
       "author": "tangosdev",

@@ -689,18 +689,10 @@ src/Vec3_HorzAngle.cpp:
 
 src/Vec3_ApproachHorz.cpp:
     complete
-    .text start:0x0203b7dc end:0x0203b958
+    .text start:0x0203b7dc end:0x0203b990
     .init start:0x02075054 end:0x020750b4
     .ctor start:0x02086ba0 end:0x02086ba4
     .bss start:0x020a0db8 end:0x020a0dd8
-
-src/unnamed/arm9/0203/func_0203b958.c:
-    complete
-    .text start:0x0203b958 end:0x0203b98c
-
-src/NoOpDestructor.c:
-    complete
-    .text start:0x0203b98c end:0x0203b990
 
 src/RandomIntInternal.c:
     complete

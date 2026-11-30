@@ -37,6 +37,7 @@
 #include "TrmpLine.h"
 #include "TrmpItem.h"
 #include "Vector2.h"
+#include "Short2.h"
 #include "dExtSimpleModel_c.h"
 #include "dExtAnmTexSRT_c.h"
 #include "math/Approach.h"
@@ -1706,19 +1707,19 @@ void TrmpLine::CreateStartLineT1() {
  */
 
 int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
-    s16 deltaPixels[2];
+    Short2 deltaPixels;
     Vector2 delta;
     Vector2 direction;
     Vector2 midpoint;
     Vector2 scaledDirection;
     Vector2 adjustedStart;
     Vector2 adjustedEnd;
-    s16 testDirection[2];
-    s16 firstOffset[2];
-    s16 secondOffset[2];
-    s16 otherDirection[2];
-    s16 firstEndpointOffset[2];
-    s16 secondEndpointOffset[2];
+    Short2 testDirection;
+    Short2 firstOffset;
+    Short2 secondOffset;
+    Short2 otherDirection;
+    Short2 firstEndpointOffset;
+    Short2 secondEndpointOffset;
     s16 startCopy[2];
     s16 endCopy[2];
     s16 deltaX;
@@ -1736,9 +1737,9 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
     int slotOffset;
     TrmpLine *newLine;
 
-    func_0203b958(deltaPixels, startPoint, endPoint);
+    deltaPixels.SetDiff(startPoint, endPoint);
 
-    deltaX = deltaPixels[0];
+    deltaX = deltaPixels.x;
     if (deltaX < 0)
         absoluteX = (s16)(-deltaX);
     else
@@ -1746,7 +1747,7 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
     if (absoluteX < 8)
         return 0;
 
-    deltaY = deltaPixels[1];
+    deltaY = deltaPixels.y;
     delta.x = deltaX << 12;
     delta.y = deltaY << 12;
     direction.x = (deltaX >> 1) << 12;
@@ -1803,42 +1804,42 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
             do {
                 if (slotIndex != otherSlotIndex) {
                     if (p->mStatus == 1) {
-                        func_0203b958(testDirection, endPoint, startPoint);
-                        func_0203b958(firstOffset, p->mStart, startPoint);
-                        func_0203b958(secondOffset, p->mEnd, startPoint);
+                        testDirection.SetDiff(endPoint, startPoint);
+                        firstOffset.SetDiff(p->mStart, startPoint);
+                        secondOffset.SetDiff(p->mEnd, startPoint);
 
                         {
-                            s16 ax = testDirection[0];
-                            s16 ay = testDirection[1];
-                            s16 bx = firstOffset[0];
-                            s16 by = firstOffset[1];
-                            s16 cy = secondOffset[1];
+                            s16 ax = testDirection.x;
+                            s16 ay = testDirection.y;
+                            s16 bx = firstOffset.x;
+                            s16 by = firstOffset.y;
+                            s16 cy = secondOffset.y;
                             firstCross = (int)ax * (int)by - (int)ay * (int)bx;
                             {
-                                s16 cx = secondOffset[0];
+                                s16 cx = secondOffset.x;
                                 secondCross = (int)ax * (int)cy - (int)ay * (int)cx;
                             }
                         }
                         if (firstCross * secondCross <= 0) {
-                            func_0203b958(otherDirection, p->mEnd, p->mStart);
-                            testDirection[0] = otherDirection[0];
-                            testDirection[1] = otherDirection[1];
-                            func_0203b958(firstEndpointOffset, startPoint, p->mStart);
-                            firstOffset[0] = firstEndpointOffset[0];
-                            firstOffset[1] = firstEndpointOffset[1];
-                            func_0203b958(secondEndpointOffset, endPoint, p->mStart);
-                            secondOffset[0] = secondEndpointOffset[0];
-                            secondOffset[1] = secondEndpointOffset[1];
+                            otherDirection.SetDiff(p->mEnd, p->mStart);
+                            testDirection.x = otherDirection.x;
+                            testDirection.y = otherDirection.y;
+                            firstEndpointOffset.SetDiff(startPoint, p->mStart);
+                            firstOffset.x = firstEndpointOffset.x;
+                            firstOffset.y = firstEndpointOffset.y;
+                            secondEndpointOffset.SetDiff(endPoint, p->mStart);
+                            secondOffset.x = secondEndpointOffset.x;
+                            secondOffset.y = secondEndpointOffset.y;
 
                             {
-                                s16 ax = testDirection[0];
-                                s16 ay = testDirection[1];
-                                s16 bx = firstOffset[0];
-                                s16 by = firstOffset[1];
-                                s16 cy = secondOffset[1];
+                                s16 ax = testDirection.x;
+                                s16 ay = testDirection.y;
+                                s16 bx = firstOffset.x;
+                                s16 by = firstOffset.y;
+                                s16 cy = secondOffset.y;
                                 firstCross = (int)ax * (int)by - (int)ay * (int)bx;
                                 {
-                                    s16 cx = secondOffset[0];
+                                    s16 cx = secondOffset.x;
                                     secondCross = (int)ax * (int)cy - (int)ay * (int)cx;
                                 }
                             }

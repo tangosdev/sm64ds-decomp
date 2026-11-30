@@ -16,6 +16,24 @@
  */
 #include "math/Approach.h"
 #include "nitro/fx/fx_cp.h"
+#include "Short2.h"
+
+/* The TU's two Short2 statics come first: their registration is the first user
+   of ~Short2(), so the destructor (0x0203b98c) is the first function mwccarm
+   emits and the last in ROM order. data_020a0dbc is defined before
+   data_020a0db8 because the initializer stores them in that order (and the
+   .bss lays them out in reverse). */
+Short2 data_020a0dbc(0, 0);
+Short2 data_020a0db8(1, 1);
+
+/* *this = a - b: the touch point less a menu item's position in
+   dScMgBase_c::UpdateMenu, and a stroke's end less its start in
+   unit020cd744.cpp. The 2D twin of Vec3_Sub. */
+void Short2::SetDiff(const short *a, const short *b) {
+    int ax = a[0], bx = b[0], ay = a[1], by = b[1];
+    x = ax - bx;
+    y = ay - by;
+}
 
 /* Not types.h's: its inline ~Vector3 adds a _ZN7Vector3D1Ev copy and renumbers the registration nodes (measured). */
 struct Vector3 { int x, y, z; };
@@ -70,16 +88,3 @@ extern "C" int Vec3_ApproachHorz(struct Vector3 *out, struct Vector3 *a, int max
     }
     return 0;
 }
-
-/* (0, 0) is the trampoline touch origin. (1, 1) is the other pair.
-   File-local so the halfword stores stay in order and this TU does not
-   emit a destructor. ~Short2 aliases NoOpDestructor. */
-struct Short2 {
-    short x;
-    short y;
-    Short2(short px, short py) : x(px), y(py) {}
-    ~Short2();
-};
-
-Short2 data_020a0dbc(0, 0);
-Short2 data_020a0db8(1, 1);
