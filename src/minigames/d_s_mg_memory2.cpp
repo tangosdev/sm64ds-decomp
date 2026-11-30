@@ -80,9 +80,12 @@ extern const s32 sMemory2FlyAwayLimitPerMode[3] = {
     6,
     5,
 };
-extern unsigned short sMemory2FlipFrameTimes[];
+extern u16 data_ov006_0213d384[];
+extern u16 data_ov006_0213d3c4[];
+u16 *sMemory2CardPositionsPerDifficulty[] = {data_ov006_0213d384, data_ov006_0213d3c4,
+                                             data_ov006_0213d40c};
+unsigned short sMemory2FlipFrameTimes[6] = {8, 6, 4, 6, 24, 24};
 extern void Mg_SaveRecordPair(int a, int b);
-extern u16 *sMemory2CardPositionsPerDifficulty[];
 extern const int sMemory2ResultRowsPerDifficulty[3] = {
     4,
     3,

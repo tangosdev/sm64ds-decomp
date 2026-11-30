@@ -48,6 +48,14 @@ struct SpriteAttr {
 extern SpriteAttr *data_ov006_0213abe0;
 
 extern "C" {
+char sFlowerBgUpNcgPath[36] = "/MG/d_2d_mg_bg_flower_up_ncg.bin";
+char sFlowerBgDownNcgPath[36] = "/MG/d_2d_mg_bg_flower_down_ncg.bin";
+char sFlowerBgUpNscPath[36] = "/MG/d_2d_mg_bg_flower_up_nsc.bin";
+char sFlowerBgDownNscPath[36] = "/MG/d_2d_mg_bg_flower_down_nsc.bin";
+char sFlowerBgUpNclPath[36] = "/MG/d_2d_mg_bg_flower_up_ncl.bin";
+char sFlowerBgDownNclPath[36] = "/MG/d_2d_mg_bg_flower_down_ncl.bin";
+char sFlowerNcgPath[28] = "/MG/d_2d_mg_flower_ncg.bin";
+char sFlowerNclPath[28] = "/MG/d_2d_mg_flower_ncl.bin";
 extern void Mg_SetTopScreenYOffset(int n);
 void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4, int a5, u16 a6);
