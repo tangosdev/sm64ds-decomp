@@ -32,7 +32,7 @@ extern void fn_02383B54(void);                                       /* SND_Send
 extern void fn_023862C0(int, const void *, u32, void *);             /* SND_StartSeq */
 extern void fn_02386260(int);                                        /* SND_StopSeq */
 extern void fn_02386204(int, BOOL);                                  /* SND_PauseSeq */
-extern void fn_02385FC0(int, u32, u32, int);                         /* SNDi_SetPlayerParam */
+extern void SNDi_SetPlayerParam(int, u32, u32, int);
 extern void fn_02385F2C(int, u32, u32, u32, u8);                     /* SNDi_SetTrackParam */
 extern void fn_02386170(int, u32, BOOL);                             /* SND_SetTrackMute */
 extern void fn_02386100(int, u32, u32);                              /* SND_SetTrackAllocatableChannel */
@@ -57,7 +57,7 @@ extern void fn_023841C4(u32, u32);                                   /* SND_Unlo
 extern void fn_023842F8(u32, u32);                                   /* SND_StopUnlockedChannel */
 extern void fn_02382CC8(void *, void *, u32);                        /* driver-info copy */
 extern void fn_02386068(void *, void *);                             /* SND_InvalidateSeq */
-extern void fn_0238600C(void *, void *);                             /* SND_InvalidateBank */
+extern void SND_InvalidateBank(void *, void *);
 extern void fn_02384148(void *, void *);                             /* SND_InvalidateWave */
 extern void fn_02386758(void);                                       /* SND_UpdateSharedWork */
 
@@ -98,7 +98,7 @@ void fn_02386D08(void) {
                 fn_02386204((int)cmd.arg[0], (BOOL)cmd.arg[1]);
                 break;
             case 3:
-                fn_02385FC0((int)cmd.arg[0], cmd.arg[1], cmd.arg[2], (int)cmd.arg[3]);
+                SNDi_SetPlayerParam((int)cmd.arg[0], cmd.arg[1], cmd.arg[2], (int)cmd.arg[3]);
                 break;
             case 4:
                 fn_02385F2C((int)cmd.arg[0] & 0xFFFFFF,
@@ -189,7 +189,7 @@ void fn_02386D08(void) {
                 fn_02386068((void *)cmd.arg[0], (void *)cmd.arg[1]);
                 break;
             case 28:
-                fn_0238600C((void *)cmd.arg[0], (void *)cmd.arg[1]);
+                SND_InvalidateBank((void *)cmd.arg[0], (void *)cmd.arg[1]);
                 break;
             case 29:
                 fn_02384148((void *)cmd.arg[0], (void *)cmd.arg[1]);
