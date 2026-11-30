@@ -88,10 +88,25 @@ u16 data_0208ee64[4] = {100, 10, 1, 0};
 /* Star-glyph pairs AddCharPair emits for the star-count print. */
 u8 data_0208ee6c[8] = {242, 244, 246, 248, 250, 252, 254, 0};
 /* Digit glyphs the decimal prints index, ten digits and two pad bytes. */
-u8 data_0208ee74[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
-extern int data_0208ee8c[];
-extern int data_0208eeac[];
-extern int data_0208eecc[];
+/* Text-code handlers. Index 0 is reached as (table + idx)[-1] from state 1.
+   Declared before the same-sized digit row: mwccarm emits that pair reversed. */
+void (*MSG_GEN_TEXT_FUNCS[3])(void) = {
+    (void (*)(void))&Message::func_0201aca4,
+    (void (*)(void))&Message::AddChoice,
+    (void (*)(void))&Message::AddCharPair,
+};
+u8 data_0208ee74[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+/* Row masks for the glyph blit: a growing low-nibble mask, its complement
+   shifted down from the top, and the 1/3/5/7/9/b/d/f stripe. */
+int data_0208ee8c[8] = {
+    0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
+};
+int data_0208eeac[8] = {
+    0xffffffff, 0xfffffff0, 0xffffff00, 0xfffff000, 0xffff0000, 0xfff00000, 0xff000000, 0xf0000000,
+};
+int data_0208eecc[8] = {
+    0xffffffff, 0xdddddddd, 0xbbbbbbbb, 0x99999999, 0x77777777, 0x55555555, 0x33333333, 0x11111111,
+};
 extern u8 data_0208f074[];
 extern u8 data_0208f174[];
 extern u32 gNextActorUpdateMask;
@@ -103,8 +118,6 @@ extern struct OamAttr data_ov002_0210c390;
 extern struct OamAttr data_ov002_0210c398;
 extern struct OamAttr data_ov002_0210c3a0;
 extern struct OamAttr data_ov002_0210c3a8;
-extern void (*MSG_GEN_TEXT_FUNCS[])(void);
-
 extern int IsButtonInputValid(void);
 }
 extern u8 NumStars(void);

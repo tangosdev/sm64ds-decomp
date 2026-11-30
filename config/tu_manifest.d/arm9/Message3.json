@@ -25,9 +25,71 @@
       "name": ".bss",
       "start": "0x0209fc6c",
       "end": "0x020a0c5c"
+    },
+    {
+      "name": ".data",
+      "start": "0x02092808",
+      "end": "0x0209289c"
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_02092808",
+      "address": "0x02092808",
+      "size": "0x8",
+      "evidence": "Place values the VS decimal printer divides by.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_02092810",
+      "address": "0x02092810",
+      "size": "0x8",
+      "evidence": "Star-glyph pairs AddCharPairVS emits.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_02092818",
+      "address": "0x02092818",
+      "size": "0xc",
+      "evidence": "Twelve-byte fill row the VS text path indexes.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_02092824",
+      "address": "0x02092824",
+      "size": "0xc",
+      "evidence": "Decimal digit characters, ten digits and two pad bytes.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_02092830",
+      "address": "0x02092830",
+      "size": "0xc",
+      "evidence": "Three VS text-code handlers.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209283c",
+      "address": "0x0209283c",
+      "size": "0x20",
+      "evidence": "Growing low-nibble masks.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209285c",
+      "address": "0x0209285c",
+      "size": "0x20",
+      "evidence": "Odd-nibble stripe masks.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209287c",
+      "address": "0x0209287c",
+      "size": "0x20",
+      "evidence": "Complementary masks, high bits set.",
+      "binding": "STB_GLOBAL"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_0209fc6c",
@@ -430,11 +492,18 @@
           "start": "0x0209fc6c",
           "end": "0x020a0c5c",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x02092808",
+          "end": "0x0209289c",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 84
+          "LICENSED": 92
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -445,12 +514,12 @@
           {
             "section": ".rodata",
             "original": [
-              51,
-              52
+              60,
+              61
             ],
             "desired": [
-              52,
-              51
+              60,
+              61
             ]
           },
           {
@@ -501,77 +570,85 @@
               47,
               48,
               49,
-              50,
-              53
+              59,
+              62
             ],
             "desired": [
-              19,
-              15,
+              23,
               21,
+              27,
+              25,
+              19,
+              29,
+              24,
               20,
-              13,
-              14,
-              8,
-              11,
-              16,
-              9,
               17,
-              18,
-              10,
-              6,
+              11,
+              28,
+              22,
               12,
               7,
+              13,
+              26,
+              14,
+              8,
               5,
+              18,
+              10,
+              15,
+              16,
+              9,
+              6,
               35,
               34,
               33,
               32,
               31,
               30,
-              29,
-              28,
-              27,
-              26,
-              25,
-              24,
-              23,
-              22,
               36,
               37,
               38,
-              39,
-              40,
               42,
               43,
+              44,
               45,
               46,
+              47,
               48,
               49,
+              39,
+              40,
               41,
-              44,
-              47,
+              59,
+              62
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
               50,
-              53
+              51,
+              52,
+              53,
+              54,
+              56,
+              57,
+              58
+            ],
+            "desired": [
+              50,
+              51,
+              52,
+              53,
+              54,
+              56,
+              57,
+              58
             ]
           }
         ],
         "objisolate": {
           "reordered": [
-            {
-              "section": ".rodata",
-              "original": [
-                51,
-                52
-              ],
-              "desired": [
-                52,
-                51
-              ],
-              "slots": [
-                51,
-                52
-              ]
-            },
             {
               "section": ".bss",
               "original": [
@@ -620,57 +697,57 @@
                 47,
                 48,
                 49,
-                50,
-                53
+                59,
+                62
               ],
               "desired": [
-                19,
-                15,
+                23,
                 21,
+                27,
+                25,
+                19,
+                29,
+                24,
                 20,
-                13,
-                14,
-                8,
-                11,
-                16,
-                9,
                 17,
-                18,
-                10,
-                6,
+                11,
+                28,
+                22,
                 12,
                 7,
+                13,
+                26,
+                14,
+                8,
                 5,
+                18,
+                10,
+                15,
+                16,
+                9,
+                6,
                 35,
                 34,
                 33,
                 32,
                 31,
                 30,
-                29,
-                28,
-                27,
-                26,
-                25,
-                24,
-                23,
-                22,
                 36,
                 37,
                 38,
-                39,
-                40,
                 42,
                 43,
+                44,
                 45,
                 46,
+                47,
                 48,
                 49,
+                39,
+                40,
                 41,
-                44,
-                47,
-                50,
-                53
+                59,
+                62
               ],
               "slots": [
                 5,
@@ -718,12 +795,12 @@
                 47,
                 48,
                 49,
-                50,
-                53
+                59,
+                62
               ]
             }
           ],
-          "symbolIndices": 49,
+          "symbolIndices": 47,
           "sectionLinks": 0,
           "sectionInfos": 0,
           "error": null
@@ -1003,6 +1080,38 @@
       "address": "0x02075d14",
       "size": "0x200",
       "evidence": "const u16[256]: VS-mode font character table (single-byte set)"
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".data",
+      "source": "0x02092830",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7Message13func_0203128cEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0203128c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02092834",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7Message11AddChoiceVSEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02031154"
+    },
+    {
+      "section": ".data",
+      "source": "0x02092838",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7Message13AddCharPairVSEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020313d8"
     }
   ]
 }

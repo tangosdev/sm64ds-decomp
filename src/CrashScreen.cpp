@@ -38,8 +38,16 @@ extern u16 gCurrentSpawnID;
 extern u8 gBaseCreationState;
 extern unsigned int gLastUsedFileID;
 extern int data_020a0f38;
-extern char data_0208e538[], data_0208e548[], data_0208e54c[], data_0208e55c[];
-extern char data_0208e56c[], data_0208e57c[], data_0208e58c[], data_0208e59c[];
+extern char data_0208e538[];
+/* These seven are contiguous and nondecreasing in size, so they survive
+   mwccarm's .data sort. The format strings on either side do not. */
+char data_0208e548[4] = "EF ";
+char data_0208e54c[16] = "StageNo %2d:%s";
+char data_0208e55c[16] = "PlayerID %1d";
+char data_0208e56c[16] = "LayerNo  %1d";
+char data_0208e57c[16] = "RoomNo   %1d";
+char data_0208e58c[16] = "LoopProc %1u:%s";
+char data_0208e59c[20] = "ProfName %u:%u:%s";
 extern char data_0208e5b0[], data_0208e5c0[], data_0208e5d4[], data_0208e5e4[];
 extern char data_0208e5f0[], data_0208e5fc[], data_0208e608[], data_0208e610[];
 extern char data_0208e624[], data_0208e634[], data_0208e648[], gBuildTimeString[];

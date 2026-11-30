@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "One contiguous six-function helper run, 0x0206ece0..0x02070348, bounded by cstd4 and cstd6. MSL printf.c keeps parse_format, long2str, longlong2str, the decimal rounding/conversion helpers and float2str in one implementation file; the ROM order is the reverse of that source order under mwcc.",
-    "float2str already owned the shared ctype/null-ptmf rodata at 0x02086a58..0x02086b60, which parse_format also reads; folding resolves that split without moving the layout hack. The special-number string data at 0x0209a5ec..0x0209a61c remains external exactly as in the legacy shards."
+    "float2str already owned the shared ctype/null-ptmf rodata at 0x02086a58..0x02086b60, which parse_format also reads; folding resolves that split without moving the layout hack. float2str owns the four special-number strings at 0x0209a5fc..0x0209a614. The special-number strings outside that run stay external."
   ],
   "sections": [
     {
@@ -20,6 +20,11 @@
       "name": ".rodata",
       "start": "0x02086a58",
       "end": "0x02086b60"
+    },
+    {
+      "name": ".data",
+      "start": "0x0209a5fc",
+      "end": "0x0209a614"
     }
   ],
   "functions": [
@@ -66,7 +71,36 @@
       "ordinal": 5
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_0209a5fc",
+      "address": "0x0209a5fc",
+      "size": "0x4",
+      "evidence": "Positive infinity spelling.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209a600",
+      "address": "0x0209a600",
+      "size": "0x4",
+      "evidence": "Positive infinity spelling, lower case.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209a604",
+      "address": "0x0209a604",
+      "size": "0x8",
+      "evidence": "Negative NaN spelling.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209a60c",
+      "address": "0x0209a60c",
+      "size": "0x8",
+      "evidence": "Negative NaN spelling, lower case.",
+      "binding": "STB_GLOBAL"
+    }
+  ],
   "bss": [],
   "rodata": [
     {
@@ -84,9 +118,9 @@
   "verification": {
     "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
     "linkcheck": {
-      "round": "tools/rombuild.py stock build: strict control plus this TU's enrolled functions and non-text claims re-verified against the cartridge by tools/tu_production.prepare_intact_object",
-      "result": "scratch-data-verified",
-      "scratch": "build/tu/_baseline/link (gitignored) plus build/objcache",
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "data-verified",
+      "scratch": "build/tu/arm9-msl_printf/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,
@@ -116,16 +150,54 @@
           "end": "0x02086b60",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x0209a5fc",
+          "end": "0x0209a614",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 7
+          "LICENSED": 11
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".rodata",
+            "original": [
+              9
+            ],
+            "desired": [
+              9
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "desired": [
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "objisolate": null,
+        "errors": null
+      },
+      "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
       "symbolCheckErrors": [],
       "symbolCheckBaselineErrors": [],
@@ -134,7 +206,8 @@
         "bytes": 16777216,
         "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
         "matchesStockRom": true
-      }
+      },
+      "linkerOutput": null
     }
   }
 }
