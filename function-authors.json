@@ -35959,7 +35959,7 @@
     },
     "ov063:0x021166ac": {
       "author": "tangosdev",
-      "name": "_ZN7daTrs_c19func_ov063_021166acEv"
+      "name": "_ZN7daTrs_c20UpdateModelAndShadowEv"
     },
     "ov063:0x021169c4": {
       "author": "tangosdev",
@@ -35971,7 +35971,7 @@
     },
     "ov063:0x02116bf0": {
       "author": "tangosdev",
-      "name": "_ZN7daTrs_c19func_ov063_02116bf0Ev"
+      "name": "_ZN7daTrs_c23SetSecondaryCameraFocusEv"
     },
     "ov063:0x02116bf4": {
       "author": "andrewboudreau",
@@ -36095,7 +36095,7 @@
     },
     "ov063:0x02119274": {
       "author": "tangosdev",
-      "name": "_ZN7daTrs_c19func_ov063_02119274Ev"
+      "name": "_ZN7daTrs_c16UpdateLeashedBooEv"
     },
     "ov063:0x021192d4": {
       "author": "tangosdev",
@@ -36103,7 +36103,7 @@
     },
     "ov063:0x0211934c": {
       "author": "lunavyqo",
-      "name": "_ZN7daTrs_c19func_ov063_0211934cEv"
+      "name": "_ZN7daTrs_c14UpdateDefeatedEv"
     },
     "ov063:0x0211975c": {
       "author": "tangosdev",
@@ -36115,7 +36115,7 @@
     },
     "ov063:0x02119894": {
       "author": "lunavyqo",
-      "name": "_ZN7daTrs_c19func_ov063_02119894Ev"
+      "name": "_ZN7daTrs_c18UpdateLeashedChaseEv"
     },
     "ov063:0x02119960": {
       "author": "lunavyqo",
@@ -36139,7 +36139,7 @@
     },
     "ov063:0x02119b84": {
       "author": "tangosdev",
-      "name": "_ZN7daTrs_c19func_ov063_02119b84Ev"
+      "name": "_ZN7daTrs_c21UpdateLeashedInactiveEv"
     },
     "ov063:0x02119bb0": {
       "author": "tangosdev",
@@ -36147,7 +36147,7 @@
     },
     "ov063:0x02119c18": {
       "author": "tangosdev",
-      "name": "_ZN7daTrs_c19func_ov063_02119c18Ej"
+      "name": "_ZN7daTrs_c8FindTrapEj"
     },
     "ov063:0x02119c58": {
       "author": "tangosdev",
@@ -36155,7 +36155,7 @@
     },
     "ov063:0x02119cc0": {
       "author": "andrewboudreau",
-      "name": "_ZN7daTrs_c19func_ov063_02119cc0Eisi"
+      "name": "_ZN7daTrs_c17ChaseMarioOnLeashEisi"
     },
     "ov063:0x02119e38": {
       "author": "tangosdev",
