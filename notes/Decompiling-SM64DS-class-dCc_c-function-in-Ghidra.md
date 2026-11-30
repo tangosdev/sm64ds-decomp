@@ -323,7 +323,7 @@ _DAT_02142f64 -> sTrmpFxList
 
 Some compiler generations can result in deadstrip emissions, they're represented in Ghidra as `data_ovxxx`/`data_` labels, alonsgside genuine data symbols. These are generic labels that don't provide much information about the data they represent. To improve the readability of the decompiled code, we can configure these data labels as proper references.
 
-We see in [cpp-naming-guide.md](notes/cpp-naming-guide.md) that three types can exist as a result of compiler behavior:
+We see in [cpp-naming-guide.md](cpp-naming-guide.md) that three types can exist as a result of compiler behavior:
 
 *   `I` - Typeinfo indicator (used for RTTI). (e.g., `_ZTI8dClipper` is the typeinfo for `dClipper`.)
 *   `S` - compiler deadstrip string typeinfo name. (e.g., `_ZTS8dClipper` is the typeinfo name for `dClipper`.)
