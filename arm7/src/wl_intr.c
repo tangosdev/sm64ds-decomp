@@ -1,100 +1,90 @@
-/* Wireless interrupt dispatcher and its small interrupt handlers. */
-#pragma exceptions off
-#pragma dont_inline on
+/* Wireless interrupt control (genuine WlIntr.c-shaped translation unit):
+ * dispatcher, TBTT/TX/RX/MP/ACT handlers, and interrupt-control helpers.
+ * Internal handlers are static per the genuine SDK module shape. */
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef volatile unsigned short vu16;
+
+#define WL_REG(offset) (*(vu16 *)(0x04808000 + (offset)))
+#define WLREG(off) (*(volatile unsigned short *)(0x04808000 + (off)))
+#define WLWORK (*(char **)0x0380FFF4)
+#define GET_TX_BUF_ADDR(p) ((((u32)(p) & 0x3FFF) >> 1) | 0x8000)
+
+/* tx queue descriptor, 0x14 bytes (SM64DS layout) */
+typedef struct {
+    u16 active;
+    u16 pendingCount;
+    u16 count;
+    u16 unk06;
+    u16 *frame;
+    void *heapFrame;
+    void (*callback)(void *frame, u32 result);
+} WlTxDesc;
+
+/* tx control block inside the work area at 0x3e4 (SM64DS layout) */
+typedef struct {
+    WlTxDesc txq[3];
+    WlTxDesc mp;
+    WlTxDesc key[2];
+    u8 pad78[0x2a];
+    u16 aidMask;
+    u8 pada4[2];
+    u16 bkKeyOut;
+} WlTxCtrl;
+
+/* the driver's work area, partial recovery at SM64DS offsets */
+typedef struct {
+    u8 pad000[0x360];
+    u16 bssid[3];
+    u8 pad366[0x396 - 0x366];
+    u16 rxBufSize;
+    u8 pad398[0x3ba - 0x398];
+    u16 notPollTxErrCount;
+    u8 pad3bc[0x3e4 - 0x3bc];
+    WlTxCtrl txCtrl;
+    u8 pad48c[0x61c - (0x3e4 + 0xa8)];
+    u16 wlOperation;
+} WlWork;
+
+#define wlMan (*(WlWork **)0x0380FFF4)
+
+extern int dword_380FFF4[];
+extern u32 fn_02380884(u32);       /* OS_DisableIrqMask */
+extern int fn_023808C0(int);       /* OS_EnableIrqMask */
+extern void fn_02380978(int, int); /* OS_SetIrqFunction */
+extern void fn_0239477C(int, int); /* AddTask */
+extern void fn_02394FC4(int);      /* SetFatalErr */
+extern void fn_02395008(void);     /* WCheckTxBuf */
+extern void fn_02395354(int, int); /* WL_WriteByte */
+extern void fn_023954E8(int, int, int, int); /* timeout setup, SM64DS shape */
+extern void fn_023965A8(void);     /* WUpdateCounter */
+extern void fn_0239FA98(unsigned int); /* ResetTxqPri */
+extern void fn_0239FCD4(int);      /* TxEndKeyData */
+extern void fn_027CEE84(void);     /* IntrCarrierSuppresionSignal */
 
 int WlIntr(void);
-int WlIntrPreTbtt(void);
-void WlIntrTbtt(void);
-int WlIntrActEnd(void);
-unsigned short *WlIntrRfWakeup(void);
-unsigned short *fn_02399448(void);
-unsigned short *fn_0239940C(void);
-int WlIntrTxErr(void);
-void WlIntrRxCntup(void);
-void WlIntrTxEnd(void);
+static int WlIntrPreTbtt(void);
+static void WlIntrTbtt(void);
+static int WlIntrActEnd(void);
+static unsigned short *WlIntrRfWakeup(void);
+static unsigned short *fn_02399448(void);
+static unsigned short *fn_0239940C(void);
+static int WlIntrTxErr(void);
+static void WlIntrRxCntup(void);
+static void WlIntrTxEnd(void);
+static void WlIntrRxEnd(void);
+static void WlIntrMpEnd(int);
+static void WlIntrStartTx(void);
+static void WlIntrStartRx(void);
+static void SetParentTbttTxq(void);
+void MacBugTxMp(void);
+void *AdjustRingPointer(void *p);
+static void MultiPollRevicedClearSeq(void);
+static int CheckKeyTxEnd(void);
+void InitializeIntr(void);
 
-#define SetParentTbttTxq fn_023986F4
-#define WlIntrStartRx fn_02398780
-
-extern void WlIntrStartTx(void);
-extern void WlIntrStartRx(void);
-extern void WlIntrRxEnd(void);
-extern void WlIntrMpEnd(int);
-extern void SetParentTbttTxq(void);
-extern void fn_0239477C(int, int);
-extern void fn_0239FA98(unsigned int);
-extern void fn_02395354(int, int);
-extern void fn_023965A8(void);
-extern void fn_02395008(void);
-extern void fn_0239CF0C(void);
-extern void fn_027CEE84(void);
-extern long long fn_0238D594(int, int);
-
-
-/* 0x023998E0 */
-int WlIntr(void) {
-    unsigned short *v0, *v1;
-    unsigned int v2;
-    int result;
-
-    v0 = (unsigned short *)0x4808010;
-    v1 = (unsigned short *)0x4808012;
-    while (1) {
-        v2 = *v0 & *v1;
-        if (v2 == 0)
-            break;
-        if ((v2 & 0x80) != 0)
-            WlIntrStartTx();
-        if ((v2 & 0x40) != 0)
-            WlIntrStartRx();
-        if ((v2 & 0x8000) != 0)
-            WlIntrPreTbtt();
-        if ((v2 & 0x4000) != 0)
-            WlIntrTbtt();
-        if ((v2 & 0x2000) != 0)
-            WlIntrActEnd();
-        if ((v2 & 0x20) != 0)
-            fn_02399448();
-        if ((v2 & 0x800) != 0)
-            WlIntrRfWakeup();
-        if ((v2 & 8) != 0)
-            WlIntrTxErr();
-        if ((v2 & 4) != 0)
-            WlIntrRxCntup();
-        if ((v2 & 1) != 0)
-            WlIntrRxEnd();
-        if ((v2 & 0x10) != 0)
-            fn_0239940C();
-        if ((v2 & 2) != 0)
-            WlIntrTxEnd();
-        if ((v2 & 0x1000) != 0)
-            WlIntrMpEnd(1);
-    }
-    result = *(int *)0x380FFF8 | 0x1000000;
-    *(int *)0x380FFF8 = result;
-    return result;
-}
-
-/* 0x02399834 */
-int WlIntrPreTbtt(void) {
-    unsigned short *v0;
-    int result;
-
-    v0 = (unsigned short *)(*(int *)0x380FFF4 + 0x308);
-    *(unsigned short *)0x4808010 = 0x8000;
-    if (v0[4] == 0x40 &&
-        v0[57] != 0 &&
-        v0[51] == v0[50] &&
-        (unsigned short)++v0[58] > (unsigned int)v0[57]) {
-        v0[58] = 0;
-        fn_0239477C(1, 13);
-    }
-    result = *(unsigned short *)(*(int *)0x380FFF4 + 0x316) | 2;
-    *(unsigned short *)(*(int *)0x380FFF4 + 0x316) = result;
-    return result;
-}
-
-/* 0x0239951C */
 struct S300_951C {
     unsigned short f0;
 };
@@ -138,7 +128,103 @@ struct Base_951C {
     struct S470_951C s470;
 };
 
-void WlIntrTbtt(void) {
+struct Cmd_9498 {
+    unsigned char pad00[0x10];
+    unsigned short f10;
+    unsigned char pad12[2];
+    unsigned short f14;
+    unsigned short f16lo:6, flag:1, f16hi:9;
+};
+
+struct Sub600_92D8 {
+    unsigned char pad00[0x1C];
+    unsigned short f1C;
+};
+
+struct RxSub_92D8 {
+    unsigned char pad00[0xE4];
+    unsigned short fE4;
+};
+
+struct Ent_92D8 {
+    unsigned char pad00[0x300];
+    struct RxSub_92D8 rx;
+    unsigned char padE6[6];
+    int f3EC;
+};
+
+struct Base_92D8 {
+    unsigned char pad00[0x2FE];
+    unsigned short f2FElo:4, flag4:1, f2FEhi:11;
+    unsigned char pad300[0x300];
+    struct Sub600_92D8 s600;
+};
+
+/* ---- WlIntr ---- */
+int WlIntr(void) {
+    unsigned short *v0, *v1;
+    unsigned int v2;
+    int result;
+
+    v0 = (unsigned short *)0x4808010;
+    v1 = (unsigned short *)0x4808012;
+    while (1) {
+        v2 = *v0 & *v1;
+        if (v2 == 0)
+            break;
+        if ((v2 & 0x80) != 0)
+            WlIntrStartTx();
+        if ((v2 & 0x40) != 0)
+            WlIntrStartRx();
+        if ((v2 & 0x8000) != 0)
+            WlIntrPreTbtt();
+        if ((v2 & 0x4000) != 0)
+            WlIntrTbtt();
+        if ((v2 & 0x2000) != 0)
+            WlIntrActEnd();
+        if ((v2 & 0x20) != 0)
+            fn_02399448();
+        if ((v2 & 0x800) != 0)
+            WlIntrRfWakeup();
+        if ((v2 & 8) != 0)
+            WlIntrTxErr();
+        if ((v2 & 4) != 0)
+            WlIntrRxCntup();
+        if ((v2 & 1) != 0)
+            WlIntrRxEnd();
+        if ((v2 & 0x10) != 0)
+            fn_0239940C();
+        if ((v2 & 2) != 0)
+            WlIntrTxEnd();
+        if ((v2 & 0x1000) != 0)
+            WlIntrMpEnd(1);
+    }
+    result = *(int *)0x380FFF8 | 0x1000000;
+    *(int *)0x380FFF8 = result;
+    return result;
+}
+
+/* ---- WlIntrPreTbtt ---- */
+static int WlIntrPreTbtt(void) {
+    unsigned short *v0;
+    int result;
+
+    v0 = (unsigned short *)(*(int *)0x380FFF4 + 0x308);
+    *(unsigned short *)0x4808010 = 0x8000;
+    if (v0[4] == 0x40 &&
+        v0[57] != 0 &&
+        v0[51] == v0[50] &&
+        (unsigned short)++v0[58] > (unsigned int)v0[57]) {
+        v0[58] = 0;
+        fn_0239477C(1, 13);
+    }
+    result = *(unsigned short *)(*(int *)0x380FFF4 + 0x316) | 2;
+    *(unsigned short *)(*(int *)0x380FFF4 + 0x316) = result;
+    return result;
+}
+
+/* ---- WlIntrTbtt ---- */
+static void WlIntrTbtt(void) {
     int *v0;
     struct Ent_951C *v1;
     int v2;
@@ -222,16 +308,8 @@ void WlIntrTbtt(void) {
     }
 }
 
-/* 0x02399498 */
-struct Cmd_9498 {
-    unsigned char pad00[0x10];
-    unsigned short f10;
-    unsigned char pad12[2];
-    unsigned short f14;
-    unsigned short f16lo:6, flag:1, f16hi:9;
-};
-
-int WlIntrActEnd(void) {
+/* ---- WlIntrActEnd ---- */
+static int WlIntrActEnd(void) {
     int result;
     int v0;
     struct Cmd_9498 *p;
@@ -254,15 +332,15 @@ int WlIntrActEnd(void) {
     return result;
 }
 
-/* 0x02399484 */
-unsigned short *WlIntrRfWakeup(void) {
+/* ---- WlIntrRfWakeup ---- */
+static unsigned short *WlIntrRfWakeup(void) {
     unsigned short *p = (unsigned short *)0x4808010;
     *p = 0x800;
     return p;
 }
 
-/* 0x02399448 */
-unsigned short *fn_02399448(void) {
+/* ---- fn_02399448 ---- */
+static unsigned short *fn_02399448(void) {
     unsigned short *p;
     fn_023965A8();
     *(unsigned short *)0x48081AC = 0xFFFF;
@@ -271,8 +349,8 @@ unsigned short *fn_02399448(void) {
     return p;
 }
 
-/* 0x0239940C */
-unsigned short *fn_0239940C(void) {
+/* ---- fn_0239940C ---- */
+static unsigned short *fn_0239940C(void) {
     unsigned short *p;
     fn_023965A8();
     *(unsigned short *)0x48081AC = 0xFFFF;
@@ -281,32 +359,8 @@ unsigned short *fn_0239940C(void) {
     return p;
 }
 
-/* 0x023992D8 */
-struct Sub600_92D8 {
-    unsigned char pad00[0x1C];
-    unsigned short f1C;
-};
-
-struct RxSub_92D8 {
-    unsigned char pad00[0xE4];
-    unsigned short fE4;
-};
-
-struct Ent_92D8 {
-    unsigned char pad00[0x300];
-    struct RxSub_92D8 rx;
-    unsigned char padE6[6];
-    int f3EC;
-};
-
-struct Base_92D8 {
-    unsigned char pad00[0x2FE];
-    unsigned short f2FElo:4, flag4:1, f2FEhi:11;
-    unsigned char pad300[0x300];
-    struct Sub600_92D8 s600;
-};
-
-int WlIntrTxErr(void) {
+/* ---- WlIntrTxErr ---- */
+static int WlIntrTxErr(void) {
     int *v0;
     unsigned int result;
     unsigned int v2;
@@ -353,11 +407,8 @@ int WlIntrTxErr(void) {
     return result;
 }
 
-/* 0x023990E4 */
-#define WLREG(off) (*(volatile unsigned short *)(0x04808000 + (off)))
-#define WLWORK (*(char **)0x0380FFF4)
-
-void WlIntrRxCntup(void) {
+/* ---- WlIntrRxCntup ---- */
+static void WlIntrRxCntup(void) {
     unsigned int status;
     unsigned int previous;
     unsigned short *txq;
@@ -398,8 +449,8 @@ void WlIntrRxCntup(void) {
     }
 }
 
-/* 0x02398E88 */
-void WlIntrTxEnd(void) {
+/* ---- WlIntrTxEnd ---- */
+static void WlIntrTxEnd(void) {
     int *v0 = (int *)0x380FFF4;
     int v1 = *v0 + 996;
     int v2;
@@ -470,5 +521,288 @@ void WlIntrTxEnd(void) {
     }
 }
 
+/* ---- WlIntrRxEnd ---- */
+static void WlIntrRxEnd(void) {
+    unsigned short *packet;
+    unsigned short *nextp;
+    unsigned short *timestampp;
+    unsigned short *lengthp;
+    unsigned int current, end;
+    unsigned int tick1, tick2, hi1, hi2, ticks;
+    unsigned int len;
+    unsigned int type;
 
-#pragma dont_inline reset
+    WLREG(0x010) = 1;
+    for (;;) {
+        current = *(unsigned short *)(WLWORK + 0x49C);
+        end = WLREG(0x054);
+        if (current == end) {
+            break;
+        }
+        tick1 = WLREG(0x0F8);
+        hi1 = WLREG(0x0FA);
+        tick2 = WLREG(0x0F8);
+        hi2 = WLREG(0x0FA);
+        if (tick1 > tick2) {
+            ticks = (tick2 >> 4) | (hi2 << 12);
+        } else {
+            ticks = (tick1 >> 4) | (hi1 << 12);
+        }
+        packet = (unsigned short *)(0x04804000 + current * 2);
+        nextp = packet + 1;
+        if ((unsigned int)nextp >= 0x04805F60)
+            nextp = (unsigned short *)((unsigned int)nextp - *(unsigned short *)(WLWORK + 0x396));
+        timestampp = nextp + 1;
+        if ((unsigned int)timestampp >= 0x04805F60)
+            timestampp = (unsigned short *)((unsigned int)timestampp - *(unsigned short *)(WLWORK + 0x396));
+        lengthp = timestampp + 2;
+        if ((unsigned int)lengthp >= 0x04805F60)
+            lengthp = (unsigned short *)((unsigned int)lengthp - *(unsigned short *)(WLWORK + 0x396));
+        {
+            unsigned int part = *nextp;
+            packet[0] |= (part << 1) & 0x400;
+        }
+        *timestampp = (unsigned short)ticks;
+        len = *lengthp;
+        current = ((len + (current << 1) + 15) >> 2) * 2;
+        if (current >= 0xFB0) {
+            current -= (unsigned int)*(unsigned short *)(WLWORK + 0x396) >> 1;
+        }
+        if (len > 0x92C) {
+            packet[0] = 0xFFFF;
+            current = end;
+            *(unsigned short *)(WLWORK + 0x3B0) += 1;
+        } else if ((*(unsigned short *)(WLWORK + 0x61C) & 1) && current != end) {
+            unsigned int next = 0x04804000 + current * 2;
+            unsigned int rate;
+            unsigned int status = *(unsigned short *)next;
+            if (next < 0x04805F5A) {
+                rate = (unsigned short)(*(unsigned short *)(next + 6) & 255);
+            } else {
+                rate = *(unsigned short *)(next - *(unsigned short *)(WLWORK + 0x396) + 6);
+            }
+            if ((status & 0x7C00) || (rate != 10 && rate != 20) || len > 0xFFF) {
+                *(unsigned short *)(WLWORK + 0x3B0) += 1;
+                packet[0] = 0xFFFF;
+                *(unsigned short *)(WLWORK + 0x49C) = (unsigned short)end;
+                *nextp = (unsigned short)end;
+                break;
+            }
+        }
+        type = packet[0] & 15;
+        if (type == 12) {
+            if (CheckKeyTxEnd() == 0) {
+                *(unsigned int *)(WLWORK + 0x560) += 1;
+            }
+        }
+        *(unsigned short *)(WLWORK + 0x49C) = (unsigned short)current;
+        *nextp = (unsigned short)current;
+    }
+    if (*(unsigned short *)(WLWORK + 0x61C) & 1) {
+        unsigned int prior = WLREG(0x054);
+        unsigned int key = CheckKeyTxEnd();
+        if (key && prior == WLREG(0x054)) {
+            fn_02394FC4(0x20);
+        }
+    }
+    if (WLREG(0x05A) != WLREG(0x054)) {
+        fn_0239477C(0, 15);
+    }
+}
+
+/* ---- WlIntrMpEnd ---- */
+static void WlIntrMpEnd(int a1) {
+    int *pool = (int *)dword_380FFF4;
+    int v1 = *(int *)pool + 996;
+    unsigned short tB6, t8214;
+    unsigned short *tab;
+    unsigned int bits;
+    int cnt;
+    *(unsigned short *)0x4808010 = 4096;
+    if (*(unsigned short *)(v1 + 60) != 0) {
+        if ((*(unsigned short *)((char *)*(int *)pool + 1564) & 0x10) != 0
+            && a1 != 0
+            && ((tB6 = *(unsigned short *)0x48080B6, t8214 = *(unsigned short *)0x4808214), (t8214 == 3 || t8214 == 5))
+            && tB6 == 0) {
+            tab = *(unsigned short **)(v1 + 68);
+            bits = tab[1];
+            cnt = 0;
+            while (bits != 0) {
+                cnt += bits & 1;
+                bits = (bits << 15) >> 16;
+            }
+            fn_023954E8((unsigned short)(cnt * (tab[18] + 10) + 192 + 4 * tab[5]), (int)(void (*)(void))MacBugTxMp, (int)tab, cnt);
+            ++*(unsigned short *)((char *)*(int **)dword_380FFF4 + 952);
+        } else {
+            fn_0239477C(0, 16);
+        }
+    }
+}
+
+/* ---- WlIntrStartTx ---- */
+static void WlIntrStartTx(void) {
+    int *p;
+    unsigned short t;
+    unsigned v2;
+    unsigned v3;
+    *(unsigned short *)0x4808010 = 0x80;
+    p = *(int **)dword_380FFF4;
+    if ((*(unsigned short *)((char *)p + 0x61C) & 0x20) == 0)
+        return;
+    t = *(unsigned short *)0x4808214 & 0xFF;
+    v2 = t;
+    v3 = *(unsigned short *)0x4808268;
+    if (v2 < 3 || v2 > 5)
+        return;
+    if (v3 < (0xFFF & ((unsigned)p[271] >> 1)))
+        return;
+    if (v3 > (0xFFF & ((unsigned)p[261] >> 1)))
+        return;
+    *(volatile unsigned short *)0x4808244 |= 0x80;
+    *(volatile unsigned short *)0x4808244 &= ~0x80;
+}
+
+/* ---- WlIntrStartRx ---- */
+static void WlIntrStartRx(void) {
+    u32 i, tm;
+    u16 *p;
+    u16 curr, delt;
+
+    WL_REG(0x010) = 0x40;
+    if (!(wlMan->wlOperation & 0x20))
+        return;
+    if (wlMan->txCtrl.bkKeyOut != 0xFFFF)
+        return;
+    if ((WL_REG(0x19C) & 3) != 3)
+        return;
+    if ((int)WL_REG(0x268) < (int)(((u32)WL_REG(0x050) >> 1) & 0xFFF))
+        return;
+    curr = (u16)WL_REG(0x054);
+    p = (u16 *)0x04804000 + curr;
+    p = (u16 *)AdjustRingPointer(p + 4);
+    p = (u16 *)AdjustRingPointer(p + 2);
+    if ((*p & 0xE7FF) != 0x228)
+        return;
+    p = (u16 *)AdjustRingPointer(p + 1);
+    tm = WL_REG(0x0F8) - 0x10000;
+    for (;;) {
+        delt = (u16)(WL_REG(0x268) - curr);
+        if (delt & 0x8000)
+            delt = (u16)(delt + ((u32)wlMan->rxBufSize >> 1));
+        if (delt > 0xE)
+            break;
+        if ((u16)(WL_REG(0x0F8) - tm) > 0x40)
+            return;
+    }
+    p += 4;
+    for (i = 0; i < 3; i++) {
+        p = (u16 *)AdjustRingPointer(p);
+        if (*p++ != wlMan->bssid[i])
+            return;
+    }
+    p = (u16 *)AdjustRingPointer(p + 5);
+    for (;;) {
+        delt = (u16)(WL_REG(0x268) - curr);
+        if (delt & 0x8000)
+            delt = (u16)(delt + ((u32)wlMan->rxBufSize >> 1));
+        if (delt > 0x14)
+            break;
+        if ((u16)(WL_REG(0x0F8) - tm) > 0x70)
+            return;
+    }
+    if (*p & wlMan->txCtrl.aidMask)
+        return;
+    wlMan->txCtrl.bkKeyOut = WL_REG(0x098);
+    WL_REG(0x0B4) = 0x40;
+    ++wlMan->notPollTxErrCount;
+    while ((WL_REG(0x19C) & 3) == 3) {
+    }
+    WL_REG(0x244) |= 0x40;
+    WL_REG(0x244) &= ~0x40;
+    WL_REG(0x228) = 8;
+    WL_REG(0x228) = 0;
+    MultiPollRevicedClearSeq();
+}
+
+/* ---- SetParentTbttTxq ---- */
+static void SetParentTbttTxq(void) {
+    u32 bTask = 0;
+
+    fn_0239FA98(1);
+    fn_0239FA98(0);
+    if (*(u16 *)wlMan->txCtrl.txq[1].frame)
+        bTask = 1;
+    else
+        wlMan->txCtrl.txq[1].active = 0;
+    if (*(u16 *)wlMan->txCtrl.txq[0].frame)
+        bTask = 1;
+    else
+        wlMan->txCtrl.txq[0].active = 0;
+    if (bTask)
+        fn_0239477C(0, 14);
+    fn_0239477C(0, 20);
+}
+
+/* ---- MacBugTxMp ---- */
+void MacBugTxMp(void) {
+    u32 x, i;
+    u16 seqCtrl, seqCtrl2;
+
+    x = fn_02380884(0x1000000);
+    seqCtrl = WL_REG(0x210);
+    WL_REG(0x244) = 0x1000;
+    for (i = 100; i; --i) {
+        seqCtrl2 = WL_REG(0x210);
+        if (seqCtrl != seqCtrl2)
+            break;
+    }
+    WL_REG(0x244) = 0;
+    WlIntrMpEnd(0);
+    fn_023808C0(x);
+}
+
+/* ---- AdjustRingPointer ---- */
+void *AdjustRingPointer(void *p) {
+    if (p >= (void *)0x04805F60)
+        p = (u8 *)p - wlMan->rxBufSize;
+    return p;
+}
+
+/* ---- MultiPollRevicedClearSeq ---- */
+static void MultiPollRevicedClearSeq(void) {
+    u16 bkKeyIn;
+
+    if (wlMan->txCtrl.bkKeyOut != 0xFFFF) {
+        bkKeyIn = WL_REG(0x094);
+        WL_REG(0x094) = wlMan->txCtrl.bkKeyOut;
+        WL_REG(0x030) |= 0x80;
+        WL_REG(0x094) = bkKeyIn;
+        wlMan->txCtrl.bkKeyOut = 0xFFFF;
+    }
+}
+
+/* ---- CheckKeyTxEnd ---- */
+static int CheckKeyTxEnd(void) {
+    WlTxCtrl *pTxCtrl = &wlMan->txCtrl;
+
+    if (pTxCtrl->key[0].active != 0
+        && (*pTxCtrl->key[0].frame & 1) != 0
+        && GET_TX_BUF_ADDR(pTxCtrl->key[0].frame) != WL_REG(0x098)) {
+        fn_0239FCD4((int)&pTxCtrl->key[0]);
+        return 1;
+    }
+    if (pTxCtrl->key[1].active != 0
+        && (*pTxCtrl->key[1].frame & 1) != 0
+        && GET_TX_BUF_ADDR(pTxCtrl->key[1].frame) != WL_REG(0x098)) {
+        fn_0239FCD4((int)&pTxCtrl->key[1]);
+        return 1;
+    }
+    return 0;
+}
+
+/* ---- InitializeIntr ---- */
+void InitializeIntr(void) {
+    fn_02380978(0x1000000, (int)WlIntr);
+    fn_023808C0(0x1000000);
+}
+
