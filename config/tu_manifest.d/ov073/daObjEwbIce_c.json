@@ -29,6 +29,11 @@
       "end": "0x02122f3c"
     },
     {
+      "name": ".data",
+      "start": "0x0212310c",
+      "end": "0x0212314c"
+    },
+    {
       "name": ".bss",
       "start": "0x02123420",
       "end": "0x021234e0"
@@ -201,7 +206,64 @@
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov073_0212310c",
+      "address": "0x0212310c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateSink_Update; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_02123114",
+      "address": "0x02123114",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateArena_Enter; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_0212311c",
+      "address": "0x0212311c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateSink_Enter; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_02123124",
+      "address": "0x02123124",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateArena_Update; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_0212312c",
+      "address": "0x0212312c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateReport_Update; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_02123134",
+      "address": "0x02123134",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateReport_Enter; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_0212313c",
+      "address": "0x0212313c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateSettled_Update; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov073_02123144",
+      "address": "0x02123144",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for StateSettled_Enter; __sinit copies it into the state table. The adjustment word is zero"
+    }
+  ],
   "bss": [
     {
       "symbol": "gEwbIceAModelFile",
@@ -378,9 +440,97 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local collision registration node is a configured initializer relocation destination at 0x02123464"
+    },
+    {
+      "symbol": "data_ov073_0212310c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateSink_Update member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_02123114",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateArena_Enter member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_0212311c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateSink_Enter member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_02123124",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateArena_Update member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_0212312c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateReport_Update member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_02123134",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateReport_Enter member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_0212313c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateSettled_Update member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov073_02123144",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the StateSettled_Enter member-pointer constant local; the configured symbol is the global relocation destination"
     }
   ],
   "defined_symbol_renames": [
+    {
+      "from": "@981",
+      "to": "data_ov073_0212310c",
+      "evidence": "compiler temp for the StateSink_Update member pointer; retail names that .data constant data_ov073_0212310c"
+    },
+    {
+      "from": "@983",
+      "to": "data_ov073_02123114",
+      "evidence": "compiler temp for the StateArena_Enter member pointer; retail names that .data constant data_ov073_02123114"
+    },
+    {
+      "from": "@979",
+      "to": "data_ov073_0212311c",
+      "evidence": "compiler temp for the StateSink_Enter member pointer; retail names that .data constant data_ov073_0212311c"
+    },
+    {
+      "from": "@985",
+      "to": "data_ov073_02123124",
+      "evidence": "compiler temp for the StateArena_Update member pointer; retail names that .data constant data_ov073_02123124"
+    },
+    {
+      "from": "@977",
+      "to": "data_ov073_0212312c",
+      "evidence": "compiler temp for the StateReport_Update member pointer; retail names that .data constant data_ov073_0212312c"
+    },
+    {
+      "from": "@975",
+      "to": "data_ov073_02123134",
+      "evidence": "compiler temp for the StateReport_Enter member pointer; retail names that .data constant data_ov073_02123134"
+    },
+    {
+      "from": "@989",
+      "to": "data_ov073_0212313c",
+      "evidence": "compiler temp for the StateSettled_Update member pointer; retail names that .data constant data_ov073_0212313c"
+    },
+    {
+      "from": "@987",
+      "to": "data_ov073_02123144",
+      "evidence": "compiler temp for the StateSettled_Enter member pointer; retail names that .data constant data_ov073_02123144"
+    },
     {
       "from": "@968",
       "to": "@574",
@@ -802,6 +952,86 @@
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x02122d48"
+    },
+    {
+      "section": ".data",
+      "source": "0x0212310c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c16StateSink_UpdateEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x02122200"
+    },
+    {
+      "section": ".data",
+      "source": "0x02123114",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c16StateArena_EnterEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x021221e0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0212311c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c15StateSink_EnterEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x021222c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02123124",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c17StateArena_UpdateEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x021220c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0212312c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c18StateReport_UpdateEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x021222ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x02123134",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c17StateReport_EnterEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x0212239c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0212313c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c19StateSettled_UpdateEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x0212202c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02123144",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daObjEwbIce_c18StateSettled_EnterEv",
+      "addend": 0,
+      "target_module": "ov073",
+      "target_address": "0x02122034"
     }
   ],
   "notes": [
@@ -932,6 +1162,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0212310c",
+          "end": "0x0212314c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02123420",
           "end": "0x021234e0",
@@ -940,7 +1177,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 41
+          "LICENSED": 49
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -951,19 +1188,42 @@
           {
             "section": ".init",
             "original": [
-              83
+              99
             ],
             "desired": [
-              83
+              99
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              81
+              97
             ],
             "desired": [
-              81
+              97
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              60,
+              62,
+              65,
+              67,
+              70,
+              72,
+              75,
+              77
+            ],
+            "desired": [
+              67,
+              70,
+              65,
+              72,
+              62,
+              60,
+              77,
+              75
             ]
           },
           {
@@ -983,10 +1243,10 @@
               57,
               58,
               59,
-              60,
-              61,
-              62,
-              63
+              64,
+              69,
+              74,
+              79
             ],
             "desired": [
               5,
@@ -1003,15 +1263,48 @@
               52,
               54,
               48,
-              63,
-              60,
-              61,
-              62
+              79,
+              64,
+              69,
+              74
             ]
           }
         ],
         "objisolate": {
           "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                60,
+                62,
+                65,
+                67,
+                70,
+                72,
+                75,
+                77
+              ],
+              "desired": [
+                67,
+                70,
+                65,
+                72,
+                62,
+                60,
+                77,
+                75
+              ],
+              "slots": [
+                60,
+                62,
+                65,
+                67,
+                70,
+                72,
+                75,
+                77
+              ]
+            },
             {
               "section": ".bss",
               "original": [
@@ -1029,10 +1322,10 @@
                 57,
                 58,
                 59,
-                60,
-                61,
-                62,
-                63
+                64,
+                69,
+                74,
+                79
               ],
               "desired": [
                 5,
@@ -1049,10 +1342,10 @@
                 52,
                 54,
                 48,
-                63,
-                60,
-                61,
-                62
+                79,
+                64,
+                69,
+                74
               ],
               "slots": [
                 5,
@@ -1069,16 +1362,16 @@
                 57,
                 58,
                 59,
-                60,
-                61,
-                62,
-                63
+                64,
+                69,
+                74,
+                79
               ]
             }
           ],
-          "symbolIndices": 18,
+          "symbolIndices": 26,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 8,
           "error": null
         },
         "errors": null

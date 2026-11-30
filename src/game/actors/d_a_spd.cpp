@@ -47,7 +47,7 @@ enum Scuttlebug_AssetId {
 /* Flat 0x30-byte matrix block, as UpdateModelAndShadow and the scratch matrix
  * at arm9:0x020a0e68 are used: whole-block assignment, never by field. */
 
-typedef void (daSpd_c::*PMF)();
+typedef int (daSpd_c::*PMF)();
 
 /* One row of the state table at ov071:0x02122fa8: enter handler, then the
  * per-frame run handler. The static initializer copies it from .data words. */
@@ -85,32 +85,13 @@ AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA); /* anim  */
 /* The member pointers the initializer copies into the table
    (0x02122b60..0x02122bec in .data, an unclaimed run). Each record is one
    eight-byte {fn, adj} pair. */
-extern PMF data_ov071_02122b88;
-extern PMF data_ov071_02122b80;
-extern PMF data_ov071_02122b68;
-extern PMF data_ov071_02122b70;
-extern PMF data_ov071_02122b78;
-extern PMF data_ov071_02122b60;
-extern PMF data_ov071_02122be8;
-extern PMF data_ov071_02122be0;
-extern PMF data_ov071_02122bd8;
-extern PMF data_ov071_02122bd0;
-extern PMF data_ov071_02122bc8;
-extern PMF data_ov071_02122bc0;
-extern PMF data_ov071_02122bb8;
-extern PMF data_ov071_02122b90;
-extern PMF data_ov071_02122bb0;
-extern PMF data_ov071_02122ba8;
-extern PMF data_ov071_02122ba0;
-extern PMF data_ov071_02122b98;
-
 PMF data_ov071_02122fa8[18] = {
-    data_ov071_02122b88, data_ov071_02122b80, data_ov071_02122b68,
-    data_ov071_02122b70, data_ov071_02122b78, data_ov071_02122b60,
-    data_ov071_02122be8, data_ov071_02122be0, data_ov071_02122bd8,
-    data_ov071_02122bd0, data_ov071_02122bc8, data_ov071_02122bc0,
-    data_ov071_02122bb8, data_ov071_02122b90, data_ov071_02122bb0,
-    data_ov071_02122ba8, data_ov071_02122ba0, data_ov071_02122b98,
+    &daSpd_c::St_Wait_Init,   &daSpd_c::St_Wait_Main,        &daSpd_c::St_Drop_Init,
+    &daSpd_c::St_Drop_Main,   &daSpd_c::St_Walk_Init,        &daSpd_c::St_Walk_Main,
+    &daSpd_c::St_Leap_Init,   &daSpd_c::St_Leap_Main,        &daSpd_c::St_Recoil_Init,
+    &daSpd_c::St_Recoil_Main, &daSpd_c::St_Return_Init,      &daSpd_c::St_Return_Main,
+    &daSpd_c::St_Eaten_Init,  &daSpd_c::St_Eaten_Main,       &daSpd_c::St_Spit_Init,
+    &daSpd_c::St_Spit_Main,   &daSpd_c::St_KnockedAway_Init, &daSpd_c::St_KnockedAway_Main,
 };
 
 daSpd_c *daSpd_c_classInit(void) {

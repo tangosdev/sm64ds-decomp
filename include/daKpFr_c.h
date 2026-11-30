@@ -31,7 +31,7 @@
  * offset. Deriving from dActor_c is what makes the declarations below honest.
  */
 struct daKpFr_c;
-typedef void (daKpFr_c::*daKpFrStateMethod)();
+typedef int (daKpFr_c::*daKpFrStateMethod)();
 
 struct daKpFrState {
     daKpFrStateMethod init;
