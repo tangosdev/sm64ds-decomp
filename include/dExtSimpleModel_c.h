@@ -15,7 +15,7 @@
  *   slot 2  0x02016bf8  DoSetFile(char *, int, int)
  *   slot 3  0x02016c98  UpdateVerts()
  *   slot 4  0x02016bb8  Virtual10(Matrix4x3 &)
- *   slot 5  0x02016b78  Render(Vector3 const *)
+ *   slot 5  0x02016b78  Render(VecFx32 const *)
  *
  * THE DESTRUCTOR IS DECLARED FIRST. The promoted TU
  * (src/engine/model/d_ext_model.cpp) defines it once; mwcc emits D2/D0/D1 together
@@ -56,7 +56,7 @@ struct dExtSimpleModel_c : dExtModel_c {
     virtual int DoSetFile(char *file, int a, int b);  /* slot 2 */
     virtual void UpdateVerts();                       /* slot 3 */
     virtual void Virtual10(Matrix4x3 &mat);           /* slot 4 */
-    virtual void Render(const Vector3 *scale);        /* slot 5 */
+    virtual void Render(const VecFx32 *scale);        /* slot 5 */
 
     /* --- non-virtual --- */
     void HideMaterial(int boneID, int listIdx);

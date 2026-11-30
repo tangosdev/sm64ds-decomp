@@ -98,7 +98,7 @@ int daObjMaruta_c::CleanupResourcesFrom(ResourceDescriptor *arg) {
 }
 
 /* Dispatches through the dExtSimpleModel_c at 0xd4 (dBgActor_c's mModel, inherited) --
-   dExtSimpleModel_c::Render(const Vector3 *) with a null scale, matching the ROM's
+   dExtSimpleModel_c::Render(const VecFx32 *) with a null scale, matching the ROM's
    literal-0 argument. */
 s32 daObjMaruta_c::Render() {
     mModel.Render(0);

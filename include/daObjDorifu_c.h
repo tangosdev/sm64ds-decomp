@@ -104,7 +104,7 @@ struct daObjDorifu_c : dBgActor_c {
 
     /* Slot 9, ov002 0x020b4bc4. Indexes mPlankModels with mActivePlank and
        calls dExtSimpleModel_c::Render(NULL) -- the shadow-struct recovery's `Base::m(0)`
-       at vtable slot 5, which is dExtSimpleModel_c's own Render(const Vector3*) taking
+       at vtable slot 5, which is dExtSimpleModel_c's own Render(const VecFx32*) taking
        a null scale pointer (spelled 0, matching every other Render(0) call
        in the tree). */
     s32 Render();

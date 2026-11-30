@@ -295,10 +295,10 @@ void dExtSimpleModel_c::Virtual10(Matrix4x3 &mat) {
     data.func_02045074(data.modelFile->bones);
 }
 
-void dExtSimpleModel_c::Render(const Vector3 *scale) {
+void dExtSimpleModel_c::Render(const VecFx32 *scale) {
     Matrix4x3 modelView;
     MTX_Concat43(&mat4x3, &gViewMtx, &modelView);
-    data.Render(&modelView, (Vector3 *)scale);
+    data.Render(&modelView, scale);
 }
 
 void dExtSimpleModel_c::SetMaterialFlags(u32 mask) {
@@ -398,7 +398,7 @@ void dExtAnmModel_c::Virtual10(Matrix4x3 &mat) {
     dExtSimpleModel_c::Virtual10(mat);
 }
 
-void dExtAnmModel_c::Render(const Vector3 *scale) {
+void dExtAnmModel_c::Render(const VecFx32 *scale) {
     UpdateVerts();
     dExtSimpleModel_c::Render(scale);
 }
@@ -494,7 +494,7 @@ void dExtBlendAnmModel_c::Virtual10(Matrix4x3 &mat) {
     }
 }
 
-void dExtBlendAnmModel_c::Render(const Vector3 *scale) {
+void dExtBlendAnmModel_c::Render(const VecFx32 *scale) {
     UpdateVerts();
     dExtSimpleModel_c::Render(scale);
 }
@@ -611,10 +611,10 @@ int dExtCommonModel_c::DoSetFile(char *file, int a, int b) {
     return 1;
 }
 
-void dExtCommonModel_c::Render(const Vector3 *scale) {
+void dExtCommonModel_c::Render(const VecFx32 *scale) {
     Matrix4x3 modelView;
     MTX_Concat43(&mat4x3, &gViewMtx, &modelView);
-    data->Render(&modelView, (Vector3 *)scale);
+    data->Render(&modelView, scale);
 }
 
 /* ORs flags into every material. */

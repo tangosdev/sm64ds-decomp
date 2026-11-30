@@ -2215,7 +2215,7 @@
     },
     "arm9:0x02016104": {
       "author": "tangosdev",
-      "name": "_ZN17dExtCommonModel_c6RenderEPK7Vector3"
+      "name": "_ZN17dExtCommonModel_c6RenderEPK7VecFx32"
     },
     "arm9:0x02016144": {
       "author": "tangosdev",
@@ -2275,7 +2275,7 @@
     },
     "arm9:0x020164e4": {
       "author": "tangosdev",
-      "name": "_ZN19dExtBlendAnmModel_c6RenderEPK7Vector3"
+      "name": "_ZN19dExtBlendAnmModel_c6RenderEPK7VecFx32"
     },
     "arm9:0x02016518": {
       "author": "tangosdev",
@@ -2323,7 +2323,7 @@
     },
     "arm9:0x020167f8": {
       "author": "tangosdev",
-      "name": "_ZN14dExtAnmModel_c6RenderEPK7Vector3"
+      "name": "_ZN14dExtAnmModel_c6RenderEPK7VecFx32"
     },
     "arm9:0x0201682c": {
       "author": "tangosdev",
@@ -2403,7 +2403,7 @@
     },
     "arm9:0x02016b78": {
       "author": "tangosdev",
-      "name": "_ZN17dExtSimpleModel_c6RenderEPK7Vector3"
+      "name": "_ZN17dExtSimpleModel_c6RenderEPK7VecFx32"
     },
     "arm9:0x02016bb8": {
       "author": "tangosdev",
@@ -7387,15 +7387,15 @@
     },
     "arm9:0x020443c8": {
       "author": "andrewboudreau",
-      "name": "_ZN15ModelComponents6RenderEP9Matrix4x3P7Vector3"
+      "name": "_ZN15ModelComponents6RenderEP9Matrix4x3PK7VecFx32"
     },
     "arm9:0x02044534": {
       "author": "tangosdev",
-      "name": "_ZN15ModelComponents13func_02044534EiP9Matrix4x3P7Vector3"
+      "name": "_ZN15ModelComponents13func_02044534EiP9Matrix4x3PK7VecFx32"
     },
     "arm9:0x0204488c": {
       "author": "andrewboudreau",
-      "name": "_ZN15ModelComponents13func_0204488cEiP7Vector3"
+      "name": "_ZN15ModelComponents13func_0204488cEiPK7VecFx32"
     },
     "arm9:0x02044b30": {
       "author": "andrewboudreau",
