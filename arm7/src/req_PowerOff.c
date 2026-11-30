@@ -6,7 +6,6 @@
 #define WMSP_WL_DevShutdown fn_0238FBA0
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
-#define WMSP_PowerOff fn_0239430C
 
 extern void *WMSP_GetWork(void);
 extern unsigned short *WMSP_WL_DevShutdown(unsigned short *buf);

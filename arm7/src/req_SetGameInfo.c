@@ -4,7 +4,7 @@ extern unsigned short *fn_0238FBFC(unsigned short *a1, unsigned short a2, void *
 extern unsigned short *fn_0238DE4C(void);
 extern int fn_0238DEF4(unsigned short *msg);
 
-int fn_02391F54(int *a1) {
+int WMSP_SetGameInfo(int *a1) {
     unsigned short big[256];
     unsigned char small[0x84];
     char *base;

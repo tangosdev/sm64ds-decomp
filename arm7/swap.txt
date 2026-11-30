@@ -523,8 +523,8 @@
 0x02391D0C 0x84 fn_02391D0C src/req_StartDCF.c main tu=req_start_dcf
 0x02391D90 0x104 fn_02391D90 src/req_SetDCFData.c main tu=req_set_dcf_data
 0x02391E94 0x2C fn_02391E94 src/req_EndDCF.c main tu=req_end_dcf
-0x02391EC0 0x94 fn_02391EC0 src/req_SetWEPKey.c main
-0x02391F54 0x104 fn_02391F54 src/req_SetGameInfo.c main
+0x02391EC0 0x94 WMSP_SetWEPKey src/req_SetWEPKey.c main
+0x02391F54 0x104 WMSP_SetGameInfo src/req_SetGameInfo.c main
 0x02392058 0x3C fn_02392058 src/req_SetBeaconTxRxInd.c main tu=req_beacon_txrx
 0x02392094 0x64 fn_02392094 src/req_SetBeaconTxRxInd.c main tu=req_beacon_txrx
 0x023920F8 0x3C fn_023920F8 src/req_StartTestMode.c main tu=req_start_test
@@ -562,17 +562,17 @@
 0x02393A90 0x188 fn_02393A90 src/wmsp_port.c main tu=wmsp_port
 0x02393C18 0x90 fn_02393C18 src/wmsp_port.c main tu=wmsp_port
 0x02393CA8 0xDC fn_02393CA8 src/wmsp_port.c main tu=wmsp_port
-0x02393D84 0x9C fn_02393D84 src/req_SetEntry.c main
-0x02393E20 0x74 fn_02393E20 src/req_AutoDeAuth.c main
+0x02393D84 0x9C WMSP_SetEntry src/req_SetEntry.c main
+0x02393E20 0x74 WMSP_AutoDeAuth src/req_AutoDeAuth.c main
 0x02393E94 0xAC fn_02393E94 src/req_Enable.c main tu=req_enable
 0x02393F40 0x6C fn_02393F40 src/req_Enable.c main tu=req_enable
-0x02393FAC 0x70 fn_02393FAC src/req_Disable.c main
+0x02393FAC 0x70 WMSP_Disable src/req_Disable.c main
 0x0239401C 0x38 fn_0239401C src/req_PowerOn.c main tu=req_poweron
 0x02394054 0x208 fn_02394054 src/req_PowerOn.c main tu=req_poweron
 0x0239425C 0xB0 fn_0239425C src/req_PowerOn.c main tu=req_poweron
-0x0239430C 0xB8 fn_0239430C src/req_PowerOff.c main
-0x023943C4 0x68 fn_023943C4 src/req_SetMPParameter.c main
-0x0239442C 0x10 fn_0239442C src/req_AutoDisconnect.c main
+0x0239430C 0xB8 WMSP_PowerOff src/req_PowerOff.c main
+0x023943C4 0x68 WMSP_SetMPParameter src/req_SetMPParameter.c main
+0x0239442C 0x10 WMSP_AutoDisconnect src/req_AutoDisconnect.c main
 0x0239443C 0x1F0 WL_InitDriver src/wl_sys.c main tu=wl_sys
 0x0239462C 0x54 WlessLibReboot src/wl_sys.c main tu=wl_sys
 0x02394680 0x40 fn_02394680 src/wl_task.c main tu=wl_task

@@ -6,7 +6,6 @@
 #define PM_SetLEDPattern fn_02389D60
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
-#define WMSP_Disable fn_02393FAC
 
 extern void *WMSP_GetWork(void);
 extern void PM_SetLEDPattern(int code);

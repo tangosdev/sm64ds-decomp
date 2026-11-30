@@ -8,7 +8,6 @@
 #define WMSP_WL_ParamSetGameInfo fn_0238FBFC
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
-#define WMSP_SetEntry fn_02393D84
 
 extern void *WMSP_GetWork(void);
 extern void WMSP_CopyParentParam(void *dst, void *src);

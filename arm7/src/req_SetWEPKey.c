@@ -9,7 +9,7 @@ extern void fn_02382DC0(int, char *, int); /* runtime 0x037FAC58 */
 extern unsigned short *fn_0238DE4C(void); /* runtime 0x03805CE4 */
 extern void fn_0238DEF4(void); /* runtime 0x03805D8C */
 
-void fn_02391EC0(char *a1, int a2) {
+void WMSP_SetWEPKey(char *a1, int a2) {
     char *s = *(char **)*(char **)(fn_0238E688(a1, a2) + 0x1610);
     *(unsigned short *)(s + 0x192) = (unsigned short)*(int *)(a1 + 4);
     switch (*(unsigned short *)(s + 0x192)) {

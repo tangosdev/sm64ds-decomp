@@ -7,7 +7,6 @@
 #define WMSP_WL_MlmeDeAuthenticate fn_02390214
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
-#define WMSP_AutoDeAuth fn_02393E20
 
 extern void MI_CpuCopy8(void *src, void *dst, int size);
 extern unsigned short *WMSP_WL_MlmeDeAuthenticate(unsigned short *buf, void *mac, unsigned short reason);
