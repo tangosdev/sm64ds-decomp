@@ -40,15 +40,15 @@
  * collider it touched -- a dBgActor_c -- and deliver one dActor_c event to it.
  * One function per event, written from the top slot down:
  *
- *   func_ov002_020ef2a4  floor    -> OnGroundPounded           (slot 21)
- *   func_ov002_020ef228  wall     -> OnAttacked1               (slot 22)
- *   func_ov002_020ef070  ray      -> OnAttacked2               (slot 23)
- *   func_ov002_020eeeb8  ray      -> OnKicked                  (slot 24)
- *   func_ov002_020eee3c  wall     -> OnPushed                  (slot 25)
- *   func_ov002_020eedc0  wall     -> OnHitByCannonBlastedChar  (slot 26)
- *   func_ov002_020eed24  any      -> OnHitByMegaChar           (slot 27)
- *   func_ov002_020eeca8  ceiling  -> OnHitFromUnderneath       (slot 28)
- *   func_ov002_020eea84  ceiling/wall hazards that hurt the player
+ *   NotifyFloorGroundPounded          floor    -> OnGroundPounded          (slot 21)
+ *   NotifyWallAttacked1               wall     -> OnAttacked1              (slot 22)
+ *   NotifyFrontAttacked2              ray      -> OnAttacked2              (slot 23)
+ *   NotifyFrontKicked                 ray      -> OnKicked                 (slot 24)
+ *   NotifyWallPushed                  wall     -> OnPushed                 (slot 25)
+ *   NotifyWallHitByCannonBlastedChar  wall     -> OnHitByCannonBlastedChar (slot 26)
+ *   NotifyHitByMegaChar               any      -> OnHitByMegaChar          (slot 27)
+ *   NotifyCeilingHitFromUnderneath    ceiling  -> OnHitFromUnderneath      (slot 28)
+ *   CheckHazardSurfaces               ceiling/wall hazards that hurt the player
  *
  * Callers are daPly_c, daBmb_c and daObjBlockS_c. They take the mover as the
  * event's `other'. The two ray functions cast a line from 60 units above the
@@ -80,7 +80,7 @@ static inline int IsActorID(const dActor_c *actor, int id) {
 
 #include "BgChEvt.h"
 
-int BgChEvt::func_ov002_020ef2a4(dActor_c *other) {
+int BgChEvt::NotifyFloorGroundPounded(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     if (clsn->IsOnGround()) {
         dBgPi *hit = clsn->GetFloorResult();
@@ -95,7 +95,7 @@ int BgChEvt::func_ov002_020ef2a4(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020ef228(dActor_c *other) {
+int BgChEvt::NotifyWallAttacked1(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     if (clsn->IsOnWall()) {
         dBgPi *hit = clsn->GetWallResult();
@@ -110,7 +110,7 @@ int BgChEvt::func_ov002_020ef228(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020ef070(dActor_c *mover) {
+int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
     Vector3 start, end;
 
     dBgCh_Lin line;
@@ -149,7 +149,7 @@ int BgChEvt::func_ov002_020ef070(dActor_c *mover) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020eeeb8(dActor_c *mover) {
+int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
     Vector3 start, end;
 
     dBgCh_Lin line;
@@ -192,7 +192,7 @@ int BgChEvt::func_ov002_020eeeb8(dActor_c *mover) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020eee3c(dActor_c *other) {
+int BgChEvt::NotifyWallPushed(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     if (clsn->IsOnWall()) {
         dBgPi *hit = clsn->GetWallResult();
@@ -207,7 +207,7 @@ int BgChEvt::func_ov002_020eee3c(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020eedc0(dActor_c *other) {
+int BgChEvt::NotifyWallHitByCannonBlastedChar(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     if (clsn->IsOnWall()) {
         dBgPi *hit = clsn->GetWallResult();
@@ -222,7 +222,7 @@ int BgChEvt::func_ov002_020eedc0(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020eed24(daPly_c *player) {
+int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dBgPi *hit;
     dActor_c *owner;
@@ -239,7 +239,7 @@ int BgChEvt::func_ov002_020eed24(daPly_c *player) {
     return 0;
 }
 
-int BgChEvt::func_ov002_020eeca8(dActor_c *other) {
+int BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     if (func_02035638(clsn)) {
         dBgPi *hit = clsn->GetSphereResult();
@@ -262,7 +262,7 @@ int BgChEvt::func_ov002_020eeca8(dActor_c *other) {
  * Vector3 scoped to its own branch. The scalar Hurt ABI remains a measured
  * reconstruction boundary. */
 
-int BgChEvt::func_ov002_020eea84(dActor_c *player) {
+int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dActor_c *owner;
 
