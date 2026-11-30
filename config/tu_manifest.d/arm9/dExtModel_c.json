@@ -4,6 +4,7 @@
   "source": "src/engine/model/d_ext_model.cpp",
   "promoted_source": "src/engine/model/d_ext_model.cpp",
   "status": "promoted",
+  "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py does not segment the arm9 `main` module, so the boundary comes from the cartridge's own layout.",
@@ -17,10 +18,50 @@
       "name": ".text",
       "start": "0x0201577c",
       "end": "0x020171c8"
+    },
+    {
+      "name": ".bss",
+      "start": "0x0209cef4",
+      "end": "0x0209d3ac"
+    },
+    {
+      "name": ".data",
+      "start": "0x0208e738",
+      "end": "0x0208e73c"
     }
   ],
-  "data": [],
-  "bss": [],
+  "data": [
+    {
+      "symbol": "data_0208e738",
+      "address": "0x0208e738",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Textures-loaded flag AddToCommonModelDataArr reads. Starts set, so the first insert loads textures."
+    }
+  ],
+  "bss": [
+    {
+      "symbol": "sShadowModelList",
+      "address": "0x0209cef4",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Head of the live dExtShadowModel_c list. InitModel links in, RenderAll walks it, CleanAll empties it."
+    },
+    {
+      "symbol": "sNumCommonModelData",
+      "address": "0x0209cef8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Count of live rows in sCommonModelDataArr."
+    },
+    {
+      "symbol": "sCommonModelDataArr",
+      "address": "0x0209cefc",
+      "size": "0x4b0",
+      "binding": "STB_GLOBAL",
+      "evidence": "100 CommonModelData rows (file, components, buffer), 0xc each."
+    }
+  ],
   "relocations": [],
   "compiler_only_output": [
     {
@@ -1198,9 +1239,6 @@
         "_ZN7Vector3D1Ev"
       ],
       "droppedSections": [
-        5,
-        6,
-        7,
         8,
         9,
         10,
@@ -1253,37 +1291,40 @@
         57,
         58,
         59,
-        66,
-        67,
-        74,
-        75,
-        82,
-        83,
-        90,
-        91,
-        98,
-        99,
-        106,
-        107,
-        140,
-        141,
-        148,
-        149,
-        150,
-        158,
-        159,
-        166,
-        167,
-        176,
-        177,
-        184,
-        185,
-        202,
-        203,
-        210,
-        211,
-        293,
-        294
+        60,
+        61,
+        62,
+        70,
+        71,
+        78,
+        79,
+        86,
+        87,
+        94,
+        95,
+        102,
+        103,
+        110,
+        111,
+        144,
+        145,
+        152,
+        153,
+        154,
+        162,
+        163,
+        170,
+        171,
+        180,
+        181,
+        188,
+        189,
+        206,
+        207,
+        214,
+        215,
+        297,
+        298
       ],
       "data": [
         "_ZTI11dExtModel_c",
@@ -1360,13 +1401,13 @@
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "PASS",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 4 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/arm9-dExtModel_c/link (gitignored)",
       "phases": {
         "delink": true,
@@ -1390,18 +1431,54 @@
           "end": "0x020171c8",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x0209cef4",
+          "end": "0x0209d3ac",
+          "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x0208e738",
+          "end": "0x0208e73c",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 115
+          "LICENSED": 119
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
+        "groups": [
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              63
+            ],
+            "desired": [
+              5,
+              6,
+              63
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              7
+            ],
+            "desired": [
+              7
+            ]
+          }
+        ],
         "objisolate": null,
         "errors": null
       },

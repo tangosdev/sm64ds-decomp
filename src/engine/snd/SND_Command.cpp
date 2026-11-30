@@ -37,20 +37,39 @@ extern "C" {
 /* This SDK's number for pret's SND_CMD_SET_SHARED_WORK (0x1d). */
 #define SND_CMD_SET_SHARED_WORK 0x19
 
-struct SNDSharedWork;
+/* ARM7 status block. 32-byte aligned: SND_CommandInit flushes it and the
+ * readers invalidate the whole block. */
+typedef struct {
+    s16 variable[16];
+    u32 tickCounter;
+} SNDSharedPlayer;
 
-extern SNDCommand *data_020a6484;    /* sFreeList */
-extern u32 data_020a6488;            /* sFinishedTag */
-extern SNDCommand *data_020a648c;    /* sReserveList */
-extern SNDCommand *data_020a6490;    /* sReserveListEnd */
-extern SNDCommand *data_020a6494;    /* sFreeListEnd */
-extern s32 data_020a6498;            /* sWaitingCommandListQueueRead */
-extern s32 data_020a649c;            /* sWaitingCommandListQueueWrite */
-extern s32 data_020a64a0;            /* sWaitingCommandListCount */
-extern u32 data_020a64a4;            /* sCurrentTag */
-extern SNDCommand *data_020a64a8[];  /* sWaitingCommandListQueue */
-extern SNDSharedWork data_020a64e0;  /* sSharedWork */
-extern SNDCommand data_020a6760[];   /* sCommandArray */
+typedef struct {
+    u32 finishCommandTag;
+    u32 playerStatus;
+    u16 channelStatus;
+    u16 captureStatus;
+    u32 padding[5];
+    SNDSharedPlayer player[16];
+    s16 globalVariable[16];
+} SNDSharedWork;
+
+/* C linkage: a C++ definition of these POD objects emits an empty __sinit. */
+#pragma cplusplus off
+SNDCommand *data_020a6484; /* sFreeList */
+u32 data_020a6488;         /* sFinishedTag */
+SNDCommand *data_020a648c; /* sReserveList */
+SNDCommand *data_020a6490; /* sReserveListEnd */
+SNDCommand *data_020a6494; /* sFreeListEnd */
+s32 data_020a6498;         /* sWaitingCommandListQueueRead */
+s32 data_020a649c;         /* sWaitingCommandListQueueWrite */
+s32 data_020a64a0;         /* sWaitingCommandListCount */
+u32 data_020a64a4;         /* sCurrentTag */
+SNDCommand *data_020a64a8[SND_CMD_WAIT_QUEUE_COUNT + 1];
+SNDSharedWork data_020a64e0 __attribute__((aligned(32)));
+SNDCommand data_020a6760[SND_CMD_COUNT];
+#pragma cplusplus on
+
 extern SNDCommand data_020a7f48;     /* sCommandArray[SND_CMD_COUNT - 1] */
 extern SNDSharedWork *data_020a7fc0; /* SNDi_SharedWork */
 

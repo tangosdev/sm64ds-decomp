@@ -548,3 +548,17 @@ void SPLDraw_Child_Polygon(ManagerView *mgr, ParticleElement *ptcl) {
                                                                    child->textureTileCountT);
     }
 }
+
+/* Polygon quads, indexed by the definition's polygon reference plane.
+ * The helpers take int; the table's declared type is the header's. */
+void (*sPlaneDrawingFunctions[])(u8, u8) = {
+    (void (*)(u8, u8))SPLUtil_DrawXYPlane,
+    (void (*)(u8, u8))SPLUtil_DrawXZPlane,
+};
+
+/* Polygon rotations, indexed by the definition's polygon rotation axis.
+ * The helpers take MtxFx43 *; the table's declared type is the header's. */
+void (*sRotationFunctions[])(int, int, void *) = {
+    (void (*)(int, int, void *))SPLUtil_RotateY,
+    (void (*)(int, int, void *))SPLUtil_RotateXYZ,
+};

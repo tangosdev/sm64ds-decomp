@@ -222,6 +222,8 @@ src/engine/collision/d_clipper.cpp:
 src/engine/model/d_ext_model.cpp:
     complete
     .text start:0x0201577c end:0x020171c8
+    .bss start:0x0209cef4 end:0x0209d3ac
+    .data start:0x0208e738 end:0x0208e73c
 
 src/runtime/graphics/fader/d_fader.cpp:
     complete
@@ -450,6 +452,7 @@ src/engine/particle/d_pa.cpp:
 src/engine/particle/Particle.cpp:
     complete
     .text start:0x020226d4 end:0x020233d4
+    .data start:0x0208f668 end:0x0208f670
 
 src/GetActorDebugName.c:
     complete
@@ -876,6 +879,7 @@ src/engine/model/ModelComponents.cpp:
     .text start:0x020443c8 end:0x0204547c
     .bss start:0x020a4bb8 end:0x020a4c48
     .rodata start:0x02082190 end:0x020821c0
+    .data start:0x02099f88 end:0x02099fa4
 
 src/func_0204547c.cpp:
     complete
@@ -948,6 +952,7 @@ src/engine/sound/Sound2.cpp:
     complete
     .text start:0x02048528 end:0x020490b0
     .rodata start:0x020821c0 end:0x02082200
+    .data start:0x02099fa4 end:0x02099fb4
 
 src/engine/sound/CaptureEffect.cpp:
     complete
@@ -966,10 +971,12 @@ src/engine/particle/spl_emitter.c:
 src/engine/particle/spl_draw.c:
     complete
     .text start:0x0204b028 end:0x0204c304
+    .data start:0x02099fb4 end:0x02099fc4
 
 src/engine/particle/spl_emit.c:
     complete
     .text start:0x0204c304 end:0x0204d0b8
+    .data start:0x02099fc4 end:0x02099fcc
 
 src/engine/particle/spl_anim.c:
     complete
@@ -1006,6 +1013,7 @@ src/engine/heap/SolidHeapAllocator.cpp:
 src/engine/sound/SoundEngine.cpp:
     complete
     .text start:0x0204eda4 end:0x020524e4
+    .bss start:0x020a4d44 end:0x020a552c
 
 src/MTX_Rot22_.c:
     complete
@@ -1244,10 +1252,12 @@ src/engine/snd/SND_Interface.cpp:
 src/engine/snd/SND_Command.cpp:
     complete
     .text start:0x0205adf8 end:0x0205b470
+    .bss start:0x020a6484 end:0x020a7f60
 
 src/engine/snd/SND_Alarm.cpp:
     complete
     .text start:0x0205b470 end:0x0205b554
+    .bss start:0x020a7f60 end:0x020a7fc0
 
 src/engine/snd/SND_Work.cpp:
     complete

@@ -22,6 +22,11 @@
       "name": ".rodata",
       "start": "0x020821c0",
       "end": "0x02082200"
+    },
+    {
+      "name": ".data",
+      "start": "0x02099fa4",
+      "end": "0x02099fb4"
     }
   ],
   "functions": [
@@ -187,7 +192,6 @@
       "ordinal": 22
     }
   ],
-  "data": [],
   "bss": [],
   "compiler_only_output": [],
   "notes": [
@@ -196,7 +200,7 @@
     "Folded 2026-10-28: the fourteen sources around the eight thunks (func_02048528..func_02048e94, func_02048f34.c with func_02048fd4, now SetSoundRange, and the root src/func_02049018.c) join the thunks, so the file now covers 0x02048528..0x020490b0.",
     "The shards disagreed on the range words' types (int, u32, volatile u32). One u32 declaration matches every body; volatile does not (it reorders func_02048908's and func_02048d80's loads).",
     "mwccarm emits .text in reverse source order, so the file runs ROM-descending. No pragma: the shards carried none.",
-    "Text-only. The range words, voice slots and the range table data_020821c0 stay ROM-owned and are reached by extern."
+    "The four .data words (pan mask, near range, far range, slot-9 voice count) are defined here. Voice-slot BSS stays extern. data_020821c0 is this file's const range table."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -215,13 +219,13 @@
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "PASS",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 4 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "data-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/arm9-Sound2/link (gitignored)",
       "phases": {
         "delink": true,
@@ -252,11 +256,18 @@
           "end": "0x02082200",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x02099fa4",
+          "end": "0x02099fb4",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 24
+          "LICENSED": 28
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -267,14 +278,57 @@
           {
             "section": ".rodata",
             "original": [
-              5
+              9
             ],
             "desired": [
-              5
+              9
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "desired": [
+              5,
+              7,
+              6,
+              8
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                5,
+                6,
+                7,
+                8
+              ],
+              "desired": [
+                5,
+                7,
+                6,
+                8
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ],
+          "symbolIndices": 4,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -290,6 +344,36 @@
       "linkerOutput": null
     }
   },
+  "data": [
+    {
+      "symbol": "data_02099fa4",
+      "address": "0x02099fa4",
+      "size": "0x2",
+      "binding": "STB_GLOBAL",
+      "evidence": "pan channel mask passed to NNS_SndPlayerSetTrackPan."
+    },
+    {
+      "symbol": "data_02099fa8",
+      "address": "0x02099fa8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "near range: full volume inside this distance. Initial mode-0 value is 90."
+    },
+    {
+      "symbol": "data_02099fac",
+      "address": "0x02099fac",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "far range: silent beyond this distance. Initial mode-0 value is 550."
+    },
+    {
+      "symbol": "data_02099fb0",
+      "address": "0x02099fb0",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "slot-9 voice count. Initial value is 4, which the setters also write."
+    }
+  ],
   "rodata": [
     {
       "symbol": "data_020821c0",

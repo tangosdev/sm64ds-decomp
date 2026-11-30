@@ -4375,7 +4375,7 @@ data_02099fac kind:data(any) addr:0x02099fac
 data_02099fb0 kind:data(any) addr:0x02099fb0
 sPlaneDrawingFunctions kind:data(any) addr:0x02099fb4
 sRotationFunctions kind:data(any) addr:0x02099fbc
-sUpVector kind:data(any) addr:0x02099fc4
+sUpVector kind:data(byte[6]) addr:0x02099fc4
 sIsDispOn kind:data(any) addr:0x02099fcc
 GXi_DmaId kind:data(any) addr:0x02099fd0
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x02099fd4

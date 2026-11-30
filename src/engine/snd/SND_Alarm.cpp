@@ -27,7 +27,11 @@ typedef struct AlarmCallback {
 
 extern "C" {
 
-extern AlarmCallback data_020a7f60[SND_ALARM_COUNT]; /* sCallbackTable */
+/* sCallbackTable: eight {callback, argument, id} rows. C linkage so mwcc
+ * does not emit an empty __sinit for this zero-filled POD array. */
+#pragma cplusplus off
+AlarmCallback data_020a7f60[SND_ALARM_COUNT];
+#pragma cplusplus on
 
 void SND_AlarmInit(void) {
     for (s32 i = 0; i < SND_ALARM_COUNT; i++) {
