@@ -705,3 +705,6 @@ word_38098E4 = 0x038098E4
 word_380FFF4 = 0x0380FFF4
 RateBit2Element = 0x027D6514
 _ll_udiv = 0x03805224
+AllocTrack = 0x037FCA2C
+FinishPlayer = 0x037FD7C4
+UpdatePlayerChannel = 0x037FD634

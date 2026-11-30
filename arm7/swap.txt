@@ -233,15 +233,15 @@
 0x02385E78 0x28 ReadByte src/SND_seq_player.c wram tu=snd_seq_player
 0x02385EA0 0x50 CacheReadByte src/SND_seq_player.c wram tu=snd_seq_player
 0x02385EF0 0x3C InitCache src/SND_seq_player.c wram tu=snd_seq_player
-0x02385FC0 0x4C SNDi_SetPlayerParam src/02385FC0.c wram
-0x0238600C 0x5C SND_InvalidateBank src/0238600C.c wram
+0x02385FC0 0x4C SNDi_SetPlayerParam src/SND_seq_mid.c wram tu=snd_seq_mid
+0x0238600C 0x5C SND_InvalidateBank src/SND_seq_mid.c wram tu=snd_seq_mid
 0x02386068 0x98 fn_02386068 src/02386068.c wram
-0x02386170 0x94 fn_02386170 src/02386170.c wram
-0x02386204 0x5C fn_02386204 src/02386204.c wram
-0x02386260 0x60 fn_02386260 src/02386260.c wram
-0x023862C0 0x130 fn_023862C0 src/023862C0.c wram
-0x023863F0 0x8C fn_023863F0 src/023863F0.c wram
-0x0238647C 0x64 fn_0238647C src/0238647C.c wram
+0x02386170 0x94 SND_SetTrackMute src/SND_seq_api.c wram tu=snd_seq_api
+0x02386204 0x5C SND_PauseSeq src/SND_seq_api.c wram tu=snd_seq_api
+0x02386260 0x60 SND_StopSeq src/SND_seq_api.c wram tu=snd_seq_api
+0x023862C0 0x130 SND_StartSeq src/SND_seq_api.c wram tu=snd_seq_api
+0x023863F0 0x8C SND_SeqMain src/SND_seq_api.c wram tu=snd_seq_api
+0x0238647C 0x64 SND_SeqInit src/SND_seq_api.c wram tu=snd_seq_api
 0x023864E0 0x30 fn_023864E0 src/SND_bank.c wram tu=snd_bank
 0x02386510 0x108 fn_02386510 src/SND_bank.c wram tu=snd_bank
 0x02386618 0x140 fn_02386618 src/SND_bank.c wram tu=snd_bank
