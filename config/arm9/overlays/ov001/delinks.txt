@@ -8,6 +8,58 @@ src/ui/hud/CapIconMgr.cpp:
     .text start:0x020aa420 end:0x020ab110
     .bss start:0x020ad620 end:0x020ad640
 
+src/ui/hud/oam_mm_mario.cpp:
+    complete
+    .data start:0x020ab800 end:0x020ab850
+
+src/ui/hud/oam_mm_luigi.cpp:
+    complete
+    .data start:0x020ab850 end:0x020ab8a0
+
+src/ui/hud/oam_mm_wario.cpp:
+    complete
+    .data start:0x020ab8a0 end:0x020ab8e8
+
+src/ui/hud/oam_mm_yoshi.cpp:
+    complete
+    .data start:0x020ab8e8 end:0x020ab938
+
+src/ui/hud/oam_life.cpp:
+    complete
+    .data start:0x020ab938 end:0x020ab9c8
+
+src/ui/hud/oam_numbers.cpp:
+    complete
+    .data start:0x020ab9c8 end:0x020abac0
+
+src/ui/hud/oam_player_select.cpp:
+    complete
+    .data start:0x020abac0 end:0x020abc34
+
+src/ui/hud/oam_char_icons.cpp:
+    complete
+    .data start:0x020abc34 end:0x020abd78
+
+src/ui/hud/oam_prompts.cpp:
+    complete
+    .data start:0x020abd78 end:0x020ac218
+
+src/ui/hud/oam_mode_text_1.cpp:
+    complete
+    .data start:0x020ac218 end:0x020ac64c
+
+src/ui/hud/oam_mode_text_2.cpp:
+    complete
+    .data start:0x020ac64c end:0x020acb68
+
+src/ui/hud/oam_mode_text_3.cpp:
+    complete
+    .data start:0x020acb68 end:0x020ad04c
+
+src/ui/hud/oam_ctrl_mode.cpp:
+    complete
+    .data start:0x020ad04c end:0x020ad450
+
 src/ui/hud/d_cap_icon.cpp:
     complete
     .text start:0x020ab110 end:0x020ab41c
@@ -16,3 +68,4 @@ src/ui/hud/d_cap_icon.cpp:
 src/ui/hud/d_th_icon.cpp:
     complete
     .text start:0x020ab41c end:0x020ab5f8
+    .data start:0x020ad478 end:0x020ad49c

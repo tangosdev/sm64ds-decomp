@@ -65,8 +65,8 @@ extern OamAttr data_ov001_020ab938;
 extern OamAttr data_ov001_020ab940;
 extern OamAttr *data_ov001_020abb18[];
 extern OamAttr *data_ov001_020abcb4[];
-extern OamAttr data_ov001_020abbb4;
-extern OamAttr data_ov001_020abbf4;
+extern OamAttr data_ov001_020abbb4[];
+extern OamAttr data_ov001_020abbf4[];
 /* SaveData::IsCharacterUnlocked was declared three ways across the legacy
  * shards -- `int (unsigned int)`, the same with the parameter named, and
  * `u32 (u32)`. u32 IS unsigned int here, so the parameter type never
@@ -488,19 +488,19 @@ s32 dScStarSel_c::Render() {
 
         switch (gSaveBlock.file.mCharacter) {
         case 0:
-            OAM::Render(1, &OAM::PLAYER_SELECT_MARIO, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_MARIO, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             break;
         case 1:
-            OAM::Render(1, &OAM::PLAYER_SELECT_LUIGI, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_LUIGI, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             break;
         case 2:
-            OAM::Render(1, &OAM::PLAYER_SELECT_WARIO, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_WARIO, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             break;
         case 3:
-            OAM::Render(1, &OAM::PLAYER_SELECT_YOSHI, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_YOSHI, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             for (i = 0; i < 3; i++) {
                 pressY = 0;
@@ -538,9 +538,9 @@ s32 dScStarSel_c::Render() {
 
         if (mStripMode <= 1 || gSaveBlock.file.mCharacter != 3) {
             if (SublevelToLevel(gNextSublevel) <= 0xe) {
-                OAM::RenderSub(&data_ov001_020abbb4, 128, (mPromptYOffset >> 8) + 160);
+                OAM::RenderSub(data_ov001_020abbb4, 128, (mPromptYOffset >> 8) + 160);
             } else {
-                OAM::RenderSub(&data_ov001_020abbf4, 128, (mPromptYOffset >> 8) + 160);
+                OAM::RenderSub(data_ov001_020abbf4, 128, (mPromptYOffset >> 8) + 160);
             }
         }
     }

@@ -17,6 +17,11 @@
       "name": ".text",
       "start": "0x020ab41c",
       "end": "0x020ab5f8"
+    },
+    {
+      "name": ".data",
+      "start": "0x020ad478",
+      "end": "0x020ad49c"
     }
   ],
   "functions": [
@@ -56,7 +61,31 @@
       "ordinal": 4
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI9dThIcon_c",
+      "address": "0x020ad478",
+      "size": "0x8",
+      "binding": "STB_LOPROC",
+      "evidence": "Compiler-emitted __class_type_info. Retail ov001:0x020ad478 is the __class_type_info vtable at arm9:0x0209a774 (addend 8) and &_ZTS9dThIcon_c."
+    },
+    {
+      "symbol": "_ZTS9dThIcon_c",
+      "address": "0x020ad480",
+      "size": "0xb",
+      "binding": "STB_LOPROC",
+      "evidence": "Type-name string 9dThIcon_c, 11 bytes, at ov001:0x020ad480. One zero byte after it is ALIGNALL(4) before the vtable storage at 0x020ad48c."
+    },
+    {
+      "symbol": "_ZTV9dThIcon_c",
+      "address": "0x020ad494",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "emitted_storage_address": "0x020ad48c",
+      "address_point_bias": 8,
+      "evidence": "Storage is 16 bytes at 0x020ad48c: offset-to-top 0, &_ZTI9dThIcon_c, Behavior, Render. symbols.txt records the public address point 0x020ad494."
+    }
+  ],
   "bss": [],
   "notes": [
     "Reconstructed by tools/tubuild.py create and then reconciled by hand. No pragma is needed anywhere in this unit: both functions reproduced byte-exact on the first compile under the build's stock flags, with codegen left deferred, so the whole file is written in the reverse of ROM address order and mwccarm's end-of-file emission puts the two .text sections back in ROM-ascending order.",
@@ -103,7 +132,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/ov001-dThIcon_c/link (gitignored)",
       "phases": {
         "delink": true,
@@ -111,34 +140,55 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
-        "start": "0x020ab54c",
-        "end": "0x020ab5b0",
+        "start": "0x020ab41c",
+        "end": "0x020ab5f8",
         "differingBytes": 0,
         "firstDiff": null
       },
       "tuRanges": [
         {
           "section": ".text",
-          "start": "0x020ab54c",
-          "end": "0x020ab5b0",
+          "start": "0x020ab41c",
+          "end": "0x020ab5f8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x020ad478",
+          "end": "0x020ad49c",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 2
+          "LICENSED": 8
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
+        "groups": [
+          {
+            "section": ".data",
+            "original": [
+              5,
+              7,
+              8
+            ],
+            "desired": [
+              5,
+              7,
+              8
+            ]
+          }
+        ],
         "objisolate": null,
         "errors": null
       },
@@ -155,28 +205,58 @@
       "linkerOutput": null
     }
   },
-  "compiler_only_output": [
+  "compiler_only_output": [],
+  "production_mode": "intact-object",
+  "relocations": [
     {
-      "symbol": "_ZTV9dThIcon_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov001",
-      "canonical_address": "0x020ad494",
-      "reason": "The vtable this TU is the key function for: dThIcon_c's two virtuals, Behavior and Render, are both defined out of line here and its destructor is inline and nonvirtual, so mwccarm anchors the vague-linkage group in this object. verify's EXTRA line reports size=0x10 for the copy this TU emits -- four words, the two-word RTTI prologue plus the two dispatch slots. The cartridge's copy of those four words is at ov001:0x020ad48c in extracted/dsd/arm9_overlays/ov001.bin: offset-to-top 0, &_ZTI9dThIcon_c (0x020ad478), then slot 0 = _ZN9dThIcon_c8BehaviorEv (0x020ab550) and slot 1 = _ZN9dThIcon_c6RenderEv (0x020ab54c), both inside this TU's licensed run. The _ZTV9dThIcon_c row in config/arm9/overlays/ov001/symbols.txt is at 0x020ad494, which is the table's ADDRESS POINT (&_ZTV[2]) rather than its first word -- that is the value a vptr store writes, and it is why the row's extent to the next symbol is 8 bytes and not 0x10. Production isolation rebinds this TU's relocations to that ROM home and deadstrips the duplicate."
+      "section": ".data",
+      "source": "0x020ad478",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi17__class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a774"
     },
     {
-      "symbol": "_ZTI9dThIcon_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov001",
-      "canonical_address": "0x020ad478",
-      "reason": "This class's own __class_type_info, emitted as a passenger beside the vtable. ROM home ov001:0x020ad478, two words -- the __class_type_info vtable pointer (0x0209a774, the same one dCapIcon_c's record at 0x020ad450 carries) and a pointer to the type-name string below (0x020ad480). That is exactly the size=0x8 verify reports for the copy in this object, and it is the record that proves the class name this TU uses, so no rename is involved."
-    },
-    {
+      "section": ".data",
+      "source": "0x020ad47c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
       "symbol": "_ZTS9dThIcon_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov001",
-      "canonical_address": "0x020ad480",
-      "reason": "Type-name string `9dThIcon_c\\u0000`, 0xb bytes -- the exact size verify reports for the copy in this object, and the exact bytes at ov001:0x020ad480 in the extracted overlay. ROM home ov001:0x020ad480."
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ad480"
+    },
+    {
+      "section": ".data",
+      "source": "0x020ad490",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI9dThIcon_c",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ad478"
+    },
+    {
+      "section": ".data",
+      "source": "0x020ad494",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9dThIcon_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab550"
+    },
+    {
+      "section": ".data",
+      "source": "0x020ad498",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN9dThIcon_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab54c"
     }
-  ],
-  "production_mode": "text-only"
+  ]
 }

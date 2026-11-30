@@ -78,31 +78,18 @@ struct OAM {
     static GXOamAttr bufferMain[];
     static GXOamAttr bufferSub[];
 
-    /* The sprite tables. These are ROM data with no definition in src/; each
-       name is its symbols.txt row (_ZN3OAM<name>E). A single sprite
-       is an OamAttr whose ADDRESS the callers pass to Render; a table is an
-       array of OamAttr pointers that the callers index by digit, character or
-       mode. A data member's type is not part of its mangled name. */
+    /* The sprite tables. Each name is its symbols.txt row. A single sprite
+       is an OamAttr; callers pass its address to Render. A multi-entry list
+       is an OamAttr array that Render walks until attr3 is 0xffff. A table
+       is an array of OamAttr pointers, indexed by digit, character or mode.
+       A data member's type is not part of its mangled name. */
     static OamAttr *LIFE_ICONS[];
     static OamAttr *NUMBERS[];
     static OamAttr *VS_YELLOW_NUMBERS[];
     static OamAttr *CONTROLLER_MODE_TEXTS[];
-    static OamAttr MM_MARIO_ICON;
-    static OamAttr MM_MARIO_W_CAP_ICON;
-    static OamAttr MM_MARIO_L_CAP_ICON;
-    static OamAttr MM_MARIO_NO_CAP_ICON;
-    static OamAttr MM_LUIGI_ICON;
-    static OamAttr MM_LUIGI_W_CAP_ICON;
-    static OamAttr MM_LUIGI_M_CAP_ICON;
-    static OamAttr MM_LUIGI_NO_CAP_ICON;
-    static OamAttr MM_WARIO_ICON;
-    static OamAttr MM_WARIO_NO_CAP_ICON;
-    static OamAttr MM_WARIO_L_CAP_ICON;
-    static OamAttr MM_WARIO_M_CAP_ICON;
-    static OamAttr MM_YOSHI_ICON;
-    static OamAttr MM_YOSHI_L_CAP_ICON;
-    static OamAttr MM_YOSHI_M_CAP_ICON;
-    static OamAttr MM_YOSHI_W_CAP_ICON;
+    static OamAttr TOUCH_MODE_TEXT[];
+    static OamAttr STANDARD_MODE_TEXT[];
+    static OamAttr DUAL_HAND_MODE_TEXT[];
     static OamAttr *MM_PLAYER_ICONS[];
     static OamAttr *MM_VS_PLAYER_ICONS[];
     static OamAttr *MM_VS_PLAYER_ICONS_S[];
@@ -123,20 +110,38 @@ struct OAM {
        2 W); dMap_c::Render picks the VS set when gGameMode is 1. */
     static OamAttr *MM_CAP_ICONS[];
     static OamAttr *MM_VS_CAP_ICONS[];
+    /* Minimap cap icons for each character. One OamAttr, or a 2- or 3-entry
+       list ending in attr3 0xffff. ov001 .data 0x020ab800..0x020ab938. */
+    static OamAttr MM_MARIO_ICON;
+    static OamAttr MM_MARIO_W_CAP_ICON[];
+    static OamAttr MM_MARIO_L_CAP_ICON[];
+    static OamAttr MM_MARIO_NO_CAP_ICON[];
+    static OamAttr MM_LUIGI_ICON;
+    static OamAttr MM_LUIGI_W_CAP_ICON[];
+    static OamAttr MM_LUIGI_M_CAP_ICON[];
+    static OamAttr MM_LUIGI_NO_CAP_ICON[];
+    static OamAttr MM_WARIO_ICON;
+    static OamAttr MM_WARIO_NO_CAP_ICON[];
+    static OamAttr MM_WARIO_L_CAP_ICON[];
+    static OamAttr MM_WARIO_M_CAP_ICON[];
+    static OamAttr MM_YOSHI_ICON;
+    static OamAttr MM_YOSHI_L_CAP_ICON[];
+    static OamAttr MM_YOSHI_M_CAP_ICON[];
+    static OamAttr MM_YOSHI_W_CAP_ICON[];
     static OamAttr TIMES;
     static OamAttr COIN;
     static OamAttr POWER_STAR;
     static OamAttr SMALL_STAR_EMPTY;
     static OamAttr TINY_STAR;
-    static OamAttr BOUNCING_ARROW;
+    static OamAttr BOUNCING_ARROW[];
     /* The star-select screen's sub-screen sprites (dScStarSel_c::Render). The
        PLAYER_SELECT_ faces draw the d_2d_player_select_<name>_8bit graphics that
        InitResources loads for the same character; the pointers mark the
        highlighted star (down) and the character strip or face (right). */
-    static OamAttr PLAYER_SELECT_MARIO;
-    static OamAttr PLAYER_SELECT_LUIGI;
-    static OamAttr PLAYER_SELECT_WARIO;
-    static OamAttr PLAYER_SELECT_YOSHI;
+    static OamAttr PLAYER_SELECT_MARIO[];
+    static OamAttr PLAYER_SELECT_LUIGI[];
+    static OamAttr PLAYER_SELECT_WARIO[];
+    static OamAttr PLAYER_SELECT_YOSHI[];
     static OamAttr POINTER_DOWN;
     static OamAttr POINTER_RIGHT;
     static OamAttr ARROW_POINTING_LEFT;
