@@ -1084,6 +1084,7 @@ src/FX_Init.c:
 src/engine/gx/GX_Init.cpp:
     complete
     .text start:0x02053a90 end:0x02053d9c
+    .data start:0x02099fcc end:0x02099fd0
 
 src/GX_InitGXState.c:
     complete
@@ -1120,11 +1121,13 @@ src/engine/gx/G3i.cpp:
 src/engine/gx/GXS.cpp:
     complete
     .text start:0x02055dec end:0x020568cc
+    .bss start:0x020a60a4 end:0x020a60ac
 
 src/engine/gx/GX.cpp:
     complete
     .text start:0x020568cc end:0x02056c1c
     .rodata start:0x02086314 end:0x02086384
+    .bss start:0x020a60ac end:0x020a60c4
 
 src/GX_SendFifo48B.c:
     complete
@@ -1141,10 +1144,12 @@ src/engine/os/OS_IrqTable.cpp:
 src/engine/os/OS_Interrupt.cpp:
     complete
     .text start:0x02056d64 end:0x02057014
+    .data start:0x02099fe4 end:0x0209a03c
 
 src/engine/os/OS_SpinLock.cpp:
     complete
     .text start:0x02057014 end:0x02057410
+    .bss start:0x020a6124 end:0x020a6128
 
 src/engine/os/OS_Printf.c:
     complete
@@ -1157,6 +1162,7 @@ src/unnamed/arm9/0205/func_02057e30.c:
 src/engine/os/OS_Thread.cpp:
     complete
     .text start:0x02057e34 end:0x02058568
+    .bss start:0x020a6128 end:0x020a621c
 
 src/engine/os/OS_Context.c:
     complete
@@ -1165,6 +1171,7 @@ src/engine/os/OS_Context.c:
 src/engine/os/OS_Emulator.cpp:
     complete
     .text start:0x0205865c end:0x020587e4
+    .data start:0x0209a040 end:0x0209a044
 
 src/engine/os/OS_Message.cpp:
     complete
@@ -1189,6 +1196,7 @@ src/engine/os/OS_Arena.cpp:
 src/engine/os/OS_Alloc.cpp:
     complete
     .text start:0x02059040 end:0x020593a8
+    .bss start:0x020a637c end:0x020a63a0
 
 src/engine/cp15/CP15_TCM.cpp:
     complete
@@ -1205,6 +1213,7 @@ src/engine/cp15/OS_SetProtectionRegion1.cpp:
 src/engine/os/OS_Exception.cpp:
     complete
     .text start:0x020593f4 end:0x02059624
+    .bss start:0x020a63a0 end:0x020a642c
 
 src/OSi_SetTimerReserved.c:
     complete
@@ -1213,6 +1222,7 @@ src/OSi_SetTimerReserved.c:
 src/engine/os/OS_Tick.cpp:
     complete
     .text start:0x02059640 end:0x02059824
+    .bss start:0x020a6430 end:0x020a6440
 
 src/engine/os/OS_Alarm.cpp:
     complete
@@ -1253,6 +1263,7 @@ src/engine/mi/MI_Dma.cpp:
 src/engine/mi/MI_DmaGXCommand.cpp:
     complete
     .text start:0x0205a21c end:0x0205a448
+    .bss start:0x020a6460 end:0x020a6480
 
 src/engine/mi/MI_Memory.c:
     complete
@@ -1308,6 +1319,7 @@ src/engine/fs/FS_CommandDefault.cpp:
     complete
     .text start:0x0205bbdc end:0x0205c5e4
     .rodata start:0x02086758 end:0x0208677c
+    .data start:0x0209a044 end:0x0209a048
 
 src/engine/fs/FS_Command.cpp:
     complete
@@ -1340,6 +1352,7 @@ src/engine/fs/FS_Overlay.c:
     complete
     .text start:0x0205db88 end:0x0205e0f4
     .rodata start:0x0208677c end:0x020867bc
+    .data start:0x0209a04c end:0x0209a054
 
 src/engine/dgt/DGT_Hash2CalcHmac.c:
     complete
@@ -1348,6 +1361,8 @@ src/engine/dgt/DGT_Hash2CalcHmac.c:
 src/engine/dgt/DGT_Hash2.c:
     complete
     .text start:0x0205e280 end:0x0205e91c
+    .data start:0x0209a054 end:0x0209a064
+    .bss start:0x020a80c4 end:0x020a80c8
 
 src/engine/cp/CP_Context.c:
     complete
@@ -1455,6 +1470,7 @@ src/engine/mb/MB_GameInfo.c:
 src/engine/mb/MB_WmBase.c:
     complete
     .text start:0x0206879c end:0x0206a318
+    .data start:0x0209a084 end:0x0209a0a0
 
 src/engine/ctrdg/CTRDG_Common.cpp:
     complete

@@ -18,10 +18,9 @@
  * FX_Init (src/FX_Init.c), which the boot sequence calls just before
  * GX_Init; it belongs to the fixed-point library's fx.c, not to this file.
  *
- * This TU owns .text only: the three variables above stay at their ROM
- * addresses, which is why gx.c's two file statics, sIsDispOn and sDispMode,
- * are declared extern below. Every function has C linkage and pret's GX.c
- * name, and nitro/gx/gx.h declares them all.
+ * sIsDispOn and sDispMode are this file's. GXi_DmaId is shared with the
+ * rest of the GX library and stays declared here. Every function has C
+ * linkage and pret's GX.c name, and nitro/gx/gx.h declares them all.
  */
 
 #include "types.h"
@@ -55,9 +54,10 @@
 
 extern "C" {
 
-extern u16 sIsDispOn; // display on (TRUE until GX_DispOff)
-extern int GXi_DmaId; // GX DMA channel, -1 if none
-extern u16 sDispMode; // display mode parked by GX_DispOff
+extern int GXi_DmaId; // GX DMA channel, -1 if none. Shared with the other GX TUs.
+
+u16 sIsDispOn = 1;    // display on (TRUE until GX_DispOff)
+extern u16 sDispMode; // parked display mode; 2-byte BSS tail cannot be claimed
 
 void GX_InitGXState(void);
 

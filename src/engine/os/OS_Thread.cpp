@@ -57,10 +57,11 @@ extern "C" {
 extern void SDK_SYS_STACKSIZE(void);
 extern void SDK_IRQ_STACKSIZE(void);
 
-extern OSSwitchThreadCallback OSi_SystemCallbackInSwitchThread;
-extern OSThread **OSi_CurrentThreadPtr;
-extern BOOL OSi_IsThreadInitialized;
-extern OSThread OSi_IdleThread;
+OSSwitchThreadCallback OSi_SystemCallbackInSwitchThread;
+BOOL OSi_IsThreadInitialized;
+OSThread **OSi_CurrentThreadPtr;
+OSThreadInfo OSi_ThreadInfo;
+OSThread OSi_IdleThread;
 
 #define OSi_IDLE_CHECKNUM_SIZE     (sizeof(u32) * 2 + HW_SVC_STACK_SIZE)
 #define OSi_IDLE_SVC_SIZE          (sizeof(u32) * 32)

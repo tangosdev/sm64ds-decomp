@@ -4376,13 +4376,13 @@ data_02099fb0 kind:data(any) addr:0x02099fb0
 sPlaneDrawingFunctions kind:data(any) addr:0x02099fb4
 sRotationFunctions kind:data(any) addr:0x02099fbc
 sUpVector kind:data(any) addr:0x02099fc4
-sIsDispOn kind:data(any) addr:0x02099fcc
+sIsDispOn kind:data(short) addr:0x02099fcc
 GXi_DmaId kind:data(any) addr:0x02099fd0
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x02099fd4
 OS_IRQTable kind:data(any) addr:0x02099fe4
 data_0209a03c kind:data(any) addr:0x0209a03c
 data_0209a040 kind:data(any) addr:0x0209a040
-data_0209a044 kind:data(any) addr:0x0209a044
+data_0209a044 kind:data(byte[3]) addr:0x0209a044
 data_0209a048 kind:data(any) addr:0x0209a048
 fsi_digest_key_ptr kind:data(any) addr:0x0209a04c
 fsi_digest_key_len kind:data(any) addr:0x0209a050
