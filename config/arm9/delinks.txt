@@ -1183,6 +1183,7 @@ src/engine/os/OS_Tick.cpp:
 src/engine/os/OS_Alarm.cpp:
     complete
     .text start:0x02059824 end:0x02059cb4
+    .bss start:0x020a6440 end:0x020a644c
 
 src/OS_InitVAlarm.cpp:
     .text start:0x02059cb4 end:0x02059d08
