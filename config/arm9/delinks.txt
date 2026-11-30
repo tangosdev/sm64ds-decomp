@@ -202,6 +202,7 @@ src/CrashScreen.cpp:
     complete
     .text start:0x02013f4c end:0x020147bc
     .bss start:0x0209cdcc end:0x0209cee8
+    .data start:0x0208e548 end:0x0208e5b0
 
 src/engine/collision/d_cc_pos.cpp:
     complete
@@ -259,7 +260,7 @@ src/unnamed/arm9/0201/func_02018c00.c:
 src/myFS_ReadFile.c:
     complete
     .text start:0x02018d48 end:0x02018ea0
-    .data start:0x0208ecd8 end:0x0208ecf4
+    .data start:0x0208ecc4 end:0x0208ecf4
 src/engine/graph/d_graph_c_callback.cpp:
     complete
     .text start:0x02018ea0 end:0x02018ec0
@@ -396,7 +397,7 @@ src/unnamed/arm9/0201/func_0201aaec.cpp:
 src/Message2.cpp:
     complete
     .text start:0x0201ab04 end:0x0201cb2c
-    .data start:0x0208ee64 end:0x0208ee80
+    .data start:0x0208ee64 end:0x0208eeec
 
 src/Message.cpp:
     complete
@@ -542,6 +543,7 @@ src/Message3.cpp:
     .text start:0x02030fa8 end:0x02034a78
     .rodata start:0x02075b14 end:0x02075f14
     .bss start:0x0209fc6c end:0x020a0c5c
+    .data start:0x02092808 end:0x0209289c
 
 src/game/stages/d_s_mb.cpp:
     complete
@@ -1514,11 +1516,13 @@ src/engine/cp15/CP154.cpp:
 src/cstd4.cpp:
     complete
     .text start:0x0206dab4 end:0x0206ece0
+    .data start:0x0209a330 end:0x0209a414
 
 src/lib/msl/printf.c:
     complete
     .text start:0x0206ece0 end:0x02070348
     .rodata start:0x02086a58 end:0x02086b60
+    .data start:0x0209a5fc end:0x0209a614
 
 src/cstd6.cpp:
     complete

@@ -265,7 +265,23 @@ void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags)
    ansi_files.c: walk the three console FILEs of the __files table,
    fflush every one that is not closed, and return -1 (EOF) if any flush
    fails. fflush(NULL) calls it, as MSL's does. */
-extern FILE __files[];
+extern int __read_console(__file_handle, unsigned char *, size_t *, __idle_proc);
+extern int __write_console(__file_handle, unsigned char *, size_t *, __idle_proc);
+extern int __close_console(__file_handle);
+extern unsigned char data_020aa2d4[], data_020aa1d4[], data_020aa0d4[];
+
+/* stdin, stdout, stderr. buffer_mode 1 is line-buffered; stderr is unbuffered. */
+FILE __files[3] = {
+    {0, {0, __read, 1, __console_file, 0, 0}, {0, 0, 0, 0},
+     0, 0, 0, {0, 0}, 0, data_020aa2d4, 256, data_020aa2d4,
+     0, 0, 0, 0, 0, __read_console, __write_console, __close_console, 0},
+    {1, {0, __write, 1, __console_file, 0, 0}, {0, 0, 0, 0},
+     0, 0, 0, {0, 0}, 0, data_020aa1d4, 256, data_020aa1d4,
+     0, 0, 0, 0, 0, __read_console, __write_console, __close_console, 0},
+    {2, {0, __write, 0, __console_file, 0, 0}, {0, 0, 0, 0},
+     0, 0, 0, {0, 0}, 0, data_020aa0d4, 256, data_020aa0d4,
+     0, 0, 0, 0, 0, __read_console, __write_console, __close_console, 0},
+};
 
 int __flush_all(void) {
     int result = 0;

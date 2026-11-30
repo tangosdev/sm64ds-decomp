@@ -96,9 +96,6 @@ int data_0209fd18;
 int data_0209fd1c;
 u8 data_0209fd20[0x3c];
 u32 data_0209fd5c[0x3c0];
-extern u8 data_02092818[];
-extern int data_0209285c[];
-extern void (*data_02092830[])(void);
 extern u8 data_0208f074[];
 extern u8 data_0208f174[];
 extern s32 gFrameStep;
@@ -164,11 +161,27 @@ extern const u16 data_02075d14[256] = {
     0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0,
     0x00a0, 0x00a0, 0x00a0, 0x00a0,
 };
-extern u16 data_02092808[];
-extern u8 data_02092810[];
-extern u8 data_02092824[];
-extern u32 data_0209283c[];
-extern u32 data_0209287c[];
+/* Declared before the place-value row: equal size 8 emits in reverse. */
+u8 data_02092810[8] __attribute__((aligned(2))) = {242, 244, 246, 248, 250, 252, 254, 0};
+u16 data_02092808[4] = {100, 10, 1, 0};
+u8 data_02092818[12] = {
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0,
+};
+u8 data_02092824[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+void (*data_02092830[3])(void) = {
+    (void (*)(void))&Message::func_0203128c,
+    (void (*)(void))&Message::AddChoiceVS,
+    (void (*)(void))&Message::AddCharPairVS,
+};
+u32 data_0209283c[8] = {
+    0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
+};
+int data_0209285c[8] = {
+    0xffffffff, 0xdddddddd, 0xbbbbbbbb, 0x99999999, 0x77777777, 0x55555555, 0x33333333, 0x11111111,
+};
+u32 data_0209287c[8] = {
+    0xffffffff, 0xfffffff0, 0xffffff00, 0xfffff000, 0xffff0000, 0xfff00000, 0xff000000, 0xf0000000,
+};
 
 extern MBUserInfo *func_0203d8a0(int idx);
 extern void DecompressLZ16(void *src, void *dst);
