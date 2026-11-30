@@ -230,7 +230,7 @@ void daYegg_c::HandleWallHit(int arg) {
     }
     if (!IsActorID(actor, ACTOR_BATAN) && !IsActorID(actor, ACTOR_BATANKING))
         return;
-    ((daBtn_c *)actor)->func_ov079_02123804(this);
+    ((daBtn_c *)actor)->OnHitByEgg(this);
 }
 
 /* -------------------------------------------------------------------------- */

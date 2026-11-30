@@ -165,63 +165,63 @@
       "ordinal": 15
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02144f84Ev",
+      "symbol": "_ZN8daDoor_c17IsKuppaMsgBgmOverEv",
       "address": "0x02144f84",
       "size": "0x00000048",
       "legacy_source": "src/func_ov100_02144f84.c",
       "ordinal": 16
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02144fccEv",
+      "symbol": "_ZN8daDoor_c18FadeOutKuppaMsgBgmEv",
       "address": "0x02144fcc",
       "size": "0x00000048",
       "legacy_source": "src/func_ov100_02144fcc.cpp",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02145014Ev",
+      "symbol": "_ZN8daDoor_c17UpdateKuppaMsgBgmEv",
       "address": "0x02145014",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov100_02145014.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02145070Ei",
+      "symbol": "_ZN8daDoor_c16StartKuppaMsgBgmEi",
       "address": "0x02145070",
       "size": "0x00000010",
       "legacy_source": "src/func_ov100_02145070.c",
       "ordinal": 19
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02145080EP7daPly_c",
+      "symbol": "_ZN8daDoor_c15UpdateCharIntroEP7daPly_c",
       "address": "0x02145080",
       "size": "0x000000f0",
       "legacy_source": "src/func_ov100_02145080.c",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02145170EP7daPly_cP7Vector3S3_",
+      "symbol": "_ZN8daDoor_c11PlacePlayerEP7daPly_cP7Vector3S3_",
       "address": "0x02145170",
       "size": "0x00000054",
       "legacy_source": "src/func_ov100_02145170.c",
       "ordinal": 21
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_021451c4EPvP7daPly_c",
+      "symbol": "_ZN8daDoor_c11TryOpenDoorEPvP7daPly_c",
       "address": "0x021451c4",
       "size": "0x00000120",
       "legacy_source": "src/func_ov100_021451c4.cpp",
       "ordinal": 22
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_021452e4EP7daPly_c",
+      "symbol": "_ZN8daDoor_c17IsInFrontOfPlayerEP7daPly_c",
       "address": "0x021452e4",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov100_021452e4.c",
       "ordinal": 23
     },
     {
-      "symbol": "_ZN8daDoor_c19func_ov100_02145370Ev",
+      "symbol": "_ZN8daDoor_c26CalculateRelativePlayerPosEv",
       "address": "0x02145370",
       "size": "0x00000068",
       "legacy_source": "src/func_ov100_02145370.c",
@@ -404,7 +404,7 @@
       "address": "0x0214870c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "guard word of func_ov100_021451c4's function-local static sEnterPos; the function tests and sets bit 0 exactly as retail"
+      "evidence": "guard word of TryOpenDoor's function-local static sEnterPos; the function tests and sets bit 0 exactly as retail"
     },
     {
       "symbol": "_ZGVsDoorOff$1180",
@@ -418,7 +418,7 @@
       "address": "0x02148714",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "guard word of func_ov100_021451c4's function-local static sEnterNeg; the function tests and sets bit 0 exactly as retail"
+      "evidence": "guard word of TryOpenDoor's function-local static sEnterNeg; the function tests and sets bit 0 exactly as retail"
     },
     {
       "symbol": "_ZGVsBackOff$782",
@@ -572,7 +572,7 @@
       "address": "0x021487cc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for sEnterPos; func_ov100_021451c4 passes it to __register_global_object. Emitted @1006, which ov065 already defines, so renamed to the unused same-length @1082"
+      "evidence": "destructor-registration node for sEnterPos; TryOpenDoor passes it to __register_global_object. Emitted @1006, which ov065 already defines, so renamed to the unused same-length @1082"
     },
     {
       "symbol": "@819",
@@ -586,7 +586,7 @@
       "address": "0x021487e4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "func_ov100_021451c4's function-local static Vector3(0, 0, 0x64000)"
+      "evidence": "TryOpenDoor's function-local static Vector3(0, 0, 0x64000)"
     },
     {
       "symbol": "sKeyOff$786",
@@ -600,14 +600,14 @@
       "address": "0x021487fc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for sEnterNeg; func_ov100_021451c4 passes it to __register_global_object. Emitted @1010, which ov080 already defines, so renamed to the unused same-length @1084"
+      "evidence": "destructor-registration node for sEnterNeg; TryOpenDoor passes it to __register_global_object. Emitted @1010, which ov080 already defines, so renamed to the unused same-length @1084"
     },
     {
       "symbol": "sEnterNeg$1012",
       "address": "0x02148808",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "func_ov100_021451c4's function-local static Vector3(0, 0, -0x64000)"
+      "evidence": "TryOpenDoor's function-local static Vector3(0, 0, -0x64000)"
     },
     {
       "symbol": "@558",

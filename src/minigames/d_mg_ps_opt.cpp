@@ -84,7 +84,7 @@ extern unsigned char gBacklightEnabled;
 void PsOpt_PlaceIcon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, short x, short y);
 
 /* One icon's half extents. The destructor is the shared empty arm9 one
-   (NoOpDestructor, 0x0203b98c), so it is declared here and not defined. */
+   (~Short2, 0x0203b98c), so it is declared here and not defined. */
 struct PsOptHalfSize {
     PsOptHalfSize(short w, short h) : mHalfW(w), mHalfH(h) {}
     ~PsOptHalfSize();

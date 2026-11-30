@@ -41,7 +41,7 @@
  *   0x2000/0x4000000 of mdCcAc_c.flags, the global words gNextActorUpdateMask,
  *   data_0209d660, data_0209d6bc and gShowTouchScreenArrows, the daPly_c::Hurt
  *   arguments after the first two, and what the player-side calls
- *   func_ov002_020bec84 and daPly_c::func_ov002_020bec9c test and start.
+ *   daPly_c::IsSignAnim and daPly_c::SetSignAnim test and start.
  * - SignPost_ClsnFile / SignPost_ModelFile keep their coined BSS names
  *   (historical, like the Spawn aliases).
  * - The message/volume tables and g_profile_TATEFUDA are not this TU's data.
@@ -568,9 +568,9 @@ void daObjTatefuda_c::InitTalk()
  * turns the player around to face the sign (0x8000 off the sign's own angle)
  * and then either shows the message straight away or, when mPoundsLeft is
  * exactly 1, goes through a short sequence first (after calling
- * player->func_ov002_020bec9c(0, 0, 0x1000, 0)): when
- * func_ov002_020bec84(player, n) is non-zero for n = 1 or 0 it calls
- * player->func_ov002_020bec9c(2, ...); for n = 2 it calls (3, ...); for
+ * player->SetSignAnim(0, 0, 0x1000, 0)): when
+ * player->IsSignAnim(n) is non-zero for n = 1 or 0 it calls
+ * player->SetSignAnim(2, ...); for n = 2 it calls (3, ...); for
  * n = 3 it shows the message. The last two also wait on daPly_c::FinishedAnim. A talk state other than 0 or 1 sends the sign back to
  * IDLE through SetState.
  *
@@ -665,7 +665,7 @@ void daObjTatefuda_c::Talk()
             } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), 0x800) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
-                player->func_ov002_020bec9c(1, 0, 0x1000, 0);
+                player->SetSignAnim(1, 0, 0x1000, 0);
             }
             break;
         case 1:
@@ -677,18 +677,15 @@ void daObjTatefuda_c::Talk()
         case 2:
             if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
                 if (mPoundsLeft == 1) {
-                    if ((player)->func_ov002_020bec84(1) != 0 ||
-                        (player)->func_ov002_020bec84(0) != 0) {
-                        player->func_ov002_020bec9c(2, 0x40000000, 0x1000, 0);
-                    } else if ((player)->func_ov002_020bec84(2) != 0 &&
-                               player->FinishedAnim() != 0) {
-                        player->func_ov002_020bec9c(3, 0x40000000, 0x1000, 0);
-                    } else if ((player)->func_ov002_020bec84(3) != 0 &&
-                               player->FinishedAnim() != 0) {
+                    if ((player)->IsSignAnim(1) != 0 || (player)->IsSignAnim(0) != 0) {
+                        player->SetSignAnim(2, 0x40000000, 0x1000, 0);
+                    } else if ((player)->IsSignAnim(2) != 0 && player->FinishedAnim() != 0) {
+                        player->SetSignAnim(3, 0x40000000, 0x1000, 0);
+                    } else if ((player)->IsSignAnim(3) != 0 && player->FinishedAnim() != 0) {
                         player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                     }
                 } else {
-                    player->func_ov002_020bec9c(0, 0, 0x1000, 0);
+                    player->SetSignAnim(0, 0, 0x1000, 0);
                     player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                 }
             }

@@ -1346,7 +1346,7 @@
       "source": "0x0211c328",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "NoOpDestructor",
+      "symbol": "_ZN6Short2D1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0203b98c"
@@ -3942,7 +3942,7 @@
   "undefined_symbol_aliases": [
     {
       "symbol": "_ZN9EntryPairD1Ev",
-      "canonical_symbol": "NoOpDestructor",
+      "canonical_symbol": "_ZN6Short2D1Ev",
       "canonical_module": "arm9",
       "canonical_address": "0x0203b98c",
       "evidence": "EntryPair declares its destructor and does not define it; retail registers NoOpDestructor for every halfword pair"

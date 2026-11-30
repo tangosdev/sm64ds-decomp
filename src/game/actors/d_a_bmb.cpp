@@ -11,8 +11,7 @@
  *   model while mVariant is 2; on the carrier it is only tested nonzero.
  * - Behavior's helpers and the state arms are methods: every caller passes
  *   this Bob-omb as the first argument. The cartridge names none of them;
- *   the named ones are read off their bodies and callers, and the two with
- *   no evidence yet keep their address. Their C callees
+ *   the names are read off their bodies and callers. Their C callees
  *   come from extern "C" file-scope declarations (this block, Sound.h,
  *   CalcLib.h): a block-scope extern inside a member gets C++ linkage and the
  *   module stops linking.
@@ -212,7 +211,7 @@ int daBmb_c::Behavior()
     if (UpdateEatenByYoshi()) {
         return 1;
     }
-    if (func_ov102_0214aa18()) {
+    if (UpdateInertVariant()) {
         return 1;
     }
 
@@ -305,7 +304,7 @@ int daBmb_c::Behavior()
         UpdateAttachedPose();
         mdCc_c.Clear();
         mdCc_c.Update();
-        func_ov102_0214ad40();
+        ExplodeWhenFallenBelowHome();
     }
     return 1;
 }
@@ -878,7 +877,7 @@ int daBmb_c::UpdateFuse() {
                 mdCc_c.height = v * 0x50;
                 mWithMeshClsn.SetRadius(v * 0x3c);
                 mWithMeshClsn.SetHeight(v * 0x3c);
-                ((BgChEvt *)&mWithMeshClsn)->func_ov002_020ef228(this);
+                ((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this);
             }
             {
                 mdCc_c.flags &= ~4;
@@ -985,7 +984,7 @@ void daBmb_c::Explode() {
     Particle::System::NewSimple(kPtclBobOmbExplodeC, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeD, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeE, v.x, v.y, v.z);
-    ((BgChEvt *)&mWithMeshClsn)->func_ov002_020ef228(this);
+    ((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this);
     if (mCarrier) {
         Vector3 w;
         mCarrier->DropActor();
@@ -1012,7 +1011,7 @@ void daBmb_c::Explode() {
         w.y = mPos.y;
         w.z = mPos.z;
         mEatingPlayer->Hurt(w, mHurtDamage, 0xc000, 1, 0, 1);
-        mEatingPlayer->func_ov002_020d718c();
+        mEatingPlayer->ClearMouthObject();
         mEatingPlayer = 0;
     }
     BeginRespawn();
@@ -1034,7 +1033,11 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
 /* ==========================================================================
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214ad40() {
+/* ExplodeWhenFallenBelowHome: variant 2 or 3 more than 0x12c000 below mHomePos, with the
+ * fuse not already in its last 4 counts: LightFuse(4), so UpdateFuse detonates it three
+ * frames later; variant 3, BeginWalk(); callers are Behavior and UpdateInertVariant
+ */
+void daBmb_c::ExplodeWhenFallenBelowHome() {
     if ((unsigned char)(mVariant + 0xfe) > 1)
         return;
     if (mPos.y >= mHomePos.y - 0x12c000)
@@ -1134,7 +1137,12 @@ int daBmb_c::UpdateEatenByYoshi() {
 /* ==========================================================================
  * ======================================================================== */
 
-int daBmb_c::func_ov102_0214aa18() {
+/* UpdateInertVariant: runs Behavior's variant-2 branch (the variant that starts inert, per
+ * the file header): follows mCarryMatrix while one is set, otherwise falls with its own
+ * physics and, once on the ground, becomes variant 3 and BeginWalk()s; sole caller
+ * Behavior
+ */
+int daBmb_c::UpdateInertVariant() {
     if (mVariant == 2) {
         if (mCarryMatrix != 0) {
             UpdateAttachedPose();
@@ -1143,7 +1151,7 @@ int daBmb_c::func_ov102_0214aa18() {
         UpdatePos(&mdCc_c);
         UpdateWMClsn(mWithMeshClsn, 0);
         UpdateAttachedPose();
-        func_ov102_0214ad40();
+        ExplodeWhenFallenBelowHome();
         mdCc_c.Clear();
         mdCc_c.dCc_c::Update();
         if (mWithMeshClsn.JustHitGround()) {

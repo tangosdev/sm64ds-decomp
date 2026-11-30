@@ -9,7 +9,7 @@
  * sign model and lays the collider.
  *
  * What stays: Vec3_ApproachHorz / AngleDiff have no shared header.
- * What stays: daPly_c::func_ov002_020bec9c, the player's SetAnim wrapper,
+ * What stays: daPly_c::SetSignAnim, the player's SetAnim wrapper,
  *   is still named by address. Naming belongs to the daPly_c TU.
  * What stays: Behavior copies the player's position through a scoped
  *   `const Vector3 &`. The ROM holds that base pointer, and a plain
@@ -82,12 +82,12 @@ int daObjKanban_c::Behavior() {
                     mState += 1;
                 } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), 0x800)) {
                     mState += 1;
-                    tgt->func_ov002_020bec9c(1, 0, 0x1000, 0);
+                    tgt->SetSignAnim(1, 0, 0x1000, 0);
                 }
                 break;
             case 1:
                 if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
-                    tgt->func_ov002_020bec9c(0, 0, 0x1000, 0);
+                    tgt->SetSignAnim(0, 0, 0x1000, 0);
                     mState += 1;
                 }
                 break;

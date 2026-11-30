@@ -53,70 +53,70 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_02119800Ev",
+      "symbol": "_ZN7daRNk_c13PlayFootstepsEv",
       "address": "0x02119800",
       "size": "0x00000154",
       "legacy_source": "src/func_ov062_02119800.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_02119954Ev",
+      "symbol": "_ZN7daRNk_c9BeginJumpEv",
       "address": "0x02119954",
       "size": "0x00000058",
       "legacy_source": "src/func_ov062_02119954.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_021199acEv",
+      "symbol": "_ZN7daRNk_c17DetectBowlingBallEv",
       "address": "0x021199ac",
       "size": "0x00000144",
       "legacy_source": "src/func_ov062_021199ac.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_02119af0Ev",
+      "symbol": "_ZN7daRNk_c10FollowPathEv",
       "address": "0x02119af0",
       "size": "0x000000f0",
       "legacy_source": "src/func_ov062_02119af0.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_02119be0Ev",
+      "symbol": "_ZN7daRNk_c14StateAfterRaceEv",
       "address": "0x02119be0",
       "size": "0x00000510",
       "legacy_source": "src/func_ov062_02119be0.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a0f0Ev",
+      "symbol": "_ZN7daRNk_c9StateStopEv",
       "address": "0x0211a0f0",
       "size": "0x00000078",
       "legacy_source": "src/func_ov062_0211a0f0.c",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a168Ev",
+      "symbol": "_ZN7daRNk_c15StateDecelerateEv",
       "address": "0x0211a168",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov062_0211a168.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a1f4Ev",
+      "symbol": "_ZN7daRNk_c9StateRaceEv",
       "address": "0x0211a1f4",
       "size": "0x0000054c",
       "legacy_source": "src/func_ov062_0211a1f4.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a740Ev",
+      "symbol": "_ZN7daRNk_c17StateShowInitTextEv",
       "address": "0x0211a740",
       "size": "0x00000284",
       "legacy_source": "src/func_ov062_0211a740.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a9c4Ev",
+      "symbol": "_ZN7daRNk_c19StateWaitBeforeRaceEv",
       "address": "0x0211a9c4",
       "size": "0x000000fc",
       "legacy_source": "src/func_ov062_0211a9c4.c",
@@ -171,42 +171,42 @@
       "address": "0x0211db30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF record for daRNk_c::func_ov062_0211a740"
+      "evidence": "compiler PMF record for daRNk_c::StateShowInitText"
     },
     {
       "symbol": "@119",
       "address": "0x0211db38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF record for daRNk_c::func_ov062_02119be0"
+      "evidence": "compiler PMF record for daRNk_c::StateAfterRace"
     },
     {
       "symbol": "@905",
       "address": "0x0211db40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF record for daRNk_c::func_ov062_0211a0f0"
+      "evidence": "compiler PMF record for daRNk_c::StateStop"
     },
     {
       "symbol": "@897",
       "address": "0x0211db48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF record for daRNk_c::func_ov062_0211a9c4"
+      "evidence": "compiler PMF record for daRNk_c::StateWaitBeforeRace"
     },
     {
       "symbol": "@920",
       "address": "0x0211db50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF record for daRNk_c::func_ov062_0211a168"
+      "evidence": "compiler PMF record for daRNk_c::StateDecelerate"
     },
     {
       "symbol": "@118",
       "address": "0x0211db58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler PMF record for daRNk_c::func_ov062_0211a1f4"
+      "evidence": "compiler PMF record for daRNk_c::StateRace"
     }
   ],
   "bss": [
@@ -1360,7 +1360,7 @@
       "source": "0x0211db30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a740Ev",
+      "symbol": "_ZN7daRNk_c17StateShowInitTextEv",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211a740"
@@ -1370,7 +1370,7 @@
       "source": "0x0211db38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daRNk_c19func_ov062_02119be0Ev",
+      "symbol": "_ZN7daRNk_c14StateAfterRaceEv",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x02119be0"
@@ -1380,7 +1380,7 @@
       "source": "0x0211db40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a0f0Ev",
+      "symbol": "_ZN7daRNk_c9StateStopEv",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211a0f0"
@@ -1390,7 +1390,7 @@
       "source": "0x0211db48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a9c4Ev",
+      "symbol": "_ZN7daRNk_c19StateWaitBeforeRaceEv",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211a9c4"
@@ -1400,7 +1400,7 @@
       "source": "0x0211db50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a168Ev",
+      "symbol": "_ZN7daRNk_c15StateDecelerateEv",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211a168"
@@ -1410,7 +1410,7 @@
       "source": "0x0211db58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daRNk_c19func_ov062_0211a1f4Ev",
+      "symbol": "_ZN7daRNk_c9StateRaceEv",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211a1f4"

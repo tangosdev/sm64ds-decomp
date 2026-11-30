@@ -106,7 +106,7 @@ MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationZ(Matrix4x3 *, short);
 extern "C" {
 int func_01ffa344(int, int);
 void func_ov002_020bcdf0(daPly_c *);
-void func_ov002_020cd190(daPly_c *);
+void UpdateMegaWaterSurfaceEffect(daPly_c *);
 int func_ov002_020cf700(daPly_c *);
 int func_ov002_020d5cec(void *);
 int func_ov002_020d85fc(daPly_c *, daPly_c *, int);
@@ -751,7 +751,7 @@ static inline int IsBeingEaten(dActor_c *actor) {
 
 /* 20.12 offset added before the camera update: (0, -205.0, 410.0). The SDK's
  * POD VecFx32 keeps the literal in .data; Vector3's constructors would make
- * it dynamic. Kept (#821 r77): so func_ov002_020bf40c's VEC_Add, whose
+ * it dynamic. Kept (#821 r77): so LoopEndlessStairs's VEC_Add, whose
  * CalcLib.h overload takes the game's Vector3, casts it at the call. */
 VecFx32 data_ov002_0210a590 = {0, -0xcd000, 0x19a000};
 extern "C" {
@@ -1031,7 +1031,7 @@ extern dFdColor_c gSceneColorFader;
  * be load-bearing.
  * ------------------------------------------------------------------------- */
 namespace Sound { void PlayBank0(unsigned int, const Vector3 &); }
-/* Only ever an opaque pointer: the camera's extern, and func_ov002_020ceb7c's
+/* Only ever an opaque pointer: the camera's extern, and UpdateWaterCamera's
  * parameter, which is a daPly_c (it reads mPos.y, mPlayerNo and mStateWork). */
 struct CameraRaw;
 /* The rest of this block is a hoist, and the tags are unique.  A body may not declare `extern` with a
@@ -1151,7 +1151,11 @@ int daPly_c::Despawn(unsigned char *params, int beginFrame, int endFrame) {
     return 1;
 }
 
-int daPly_c::func_ov002_020bcd18(unsigned char *params, int beginFrame, int endFrame) {
+/* SetWalkSpeed: Kuppa-script command 12 (RunCommand table): stores
+ * ScaleByCharFactor(0xa000) in mHorzSpeed, the per-frame step WalkToPos (command 1)
+ * advances by
+ */
+int daPly_c::SetWalkSpeed(unsigned char *params, int beginFrame, int endFrame) {
     mHorzSpeed = ScaleByCharFactor(0xa000);
     return 1;
 }
@@ -1537,7 +1541,10 @@ int daPly_c::SetAnimScript(unsigned char *params, int beginFrame, int endFrame) 
     return 1;
 }
 
-int daPly_c::func_ov002_020bd250(unsigned char *params, int beginFrame, int endFrame) {
+/* KnockAway: Kuppa-script command 9: faces the record's angle, Hurt()s the player from
+ * 0x50000 ahead, kicks him up (mSpeed.y 0x20000) and, for Luigi (param1 1), spawns kPtclKnockAwayA/B
+ */
+int daPly_c::KnockAway(unsigned char *params, int beginFrame, int endFrame) {
     Vector3 out1, off1, out2, off2, v;
     this->mAngle.y = ReadUnalignedShort(params);
     off1.x = 0;
@@ -1606,7 +1613,9 @@ int daPly_c::PlayVoice(unsigned char *params, int beginFrame, int endFrame) {
     return 1;
 }
 
-int daPly_c::func_ov002_020bd4ac(unsigned char *params, int beginFrame, int endFrame) {
+/* FallAsleepCommand: Kuppa-script command 3: its whole body is FallAsleep()
+ */
+int daPly_c::FallAsleepCommand(unsigned char *params, int beginFrame, int endFrame) {
     FallAsleep();
     return 1;
 }
@@ -1669,16 +1678,16 @@ int daPly_c::RunCommand(unsigned char *cmd, int beginFrame, int endFrame) {
         data_ov002_02110794[0] = &daPly_c::SetPoseFromRecord;
         data_ov002_02110794[1] = &daPly_c::WalkToPos;
         data_ov002_02110794[2] = &daPly_c::func_ov002_020bd4c8;
-        data_ov002_02110794[3] = &daPly_c::func_ov002_020bd4ac;
+        data_ov002_02110794[3] = &daPly_c::FallAsleepCommand;
         data_ov002_02110794[4] = &daPly_c::PlayVoice;
         data_ov002_02110794[5] = &daPly_c::PlayBank0Sound;
         data_ov002_02110794[6] = &daPly_c::PlayBank3Sound;
         data_ov002_02110794[7] = &daPly_c::PressButtons;
         data_ov002_02110794[8] = &daPly_c::func_ov002_020bd354;
-        data_ov002_02110794[9] = &daPly_c::func_ov002_020bd250;
+        data_ov002_02110794[9] = &daPly_c::KnockAway;
         data_ov002_02110794[10] = &daPly_c::SetAnimScript;
         data_ov002_02110794[11] = &daPly_c::TurnToAngle;
-        data_ov002_02110794[12] = &daPly_c::func_ov002_020bcd18;
+        data_ov002_02110794[12] = &daPly_c::SetWalkSpeed;
         data_ov002_02110794[13] = &daPly_c::Despawn;
     }
     return (this->*data_ov002_02110794[cmd[6]])(cmd + 7, beginFrame, endFrame);
@@ -2210,7 +2219,11 @@ int daPly_c::IsCollectingCap() {
     return 0;
 }
 
-void daPly_c::func_ov002_020beabc() {
+/* StartCapChange: sets mCapFlags 5, mCapTimer 47 and the palette blend, then puts the body
+ * and head models into blink polygon mode; the start of the cap change IsChangingCap
+ * reports
+ */
+void daPly_c::StartCapChange() {
     mCapFlags = 5;
     mCapTimer = 47;
     mCapPaletteBlend = 0x1000;
@@ -2258,11 +2271,17 @@ void daPly_c::LoadVsAnimFiles() {
     }
 }
 
-int daPly_c::func_ov002_020bec84(unsigned int i) {
+/* IsSignAnim: IsAnim(data_ov002_020ff220[i]) over the four-entry anim table
+ * {71,72,45,100}; its only callers are the sign actors daObjTatefuda_c and daObjKanban_c
+ */
+int daPly_c::IsSignAnim(unsigned int i) {
     return this->IsAnim(data_ov002_020ff220[i]);
 }
 
-void daPly_c::func_ov002_020bec9c(unsigned int a, int b, fx32 d, u16 e) {
+/* SetSignAnim: SetAnim(data_ov002_020ff220[a], ...), the starting counterpart of
+ * IsSignAnim; callers are daObjKanban_c and daObjTatefuda_c
+ */
+void daPly_c::SetSignAnim(unsigned int a, int b, fx32 d, u16 e) {
     SetAnim(data_ov002_020ff220[a], b, d, e);
 }
 
@@ -2451,7 +2470,10 @@ int daPly_c::ScaleByStickMag(int speed, int minSpeed) {
     return speed;
 }
 
-int daPly_c::func_ov002_020bf27c(int value) {
+/* ScaleGravityByCharFactor: scales a gravity value per character (Yoshi x0.9, param1 1 a
+ * quarter, unchanged while Mega); every caller stores the result in mVertAccel
+ */
+int daPly_c::ScaleGravityByCharFactor(int value) {
     int character = param1;
     int isYoshi;
     if (mIsMega != 0)
@@ -2477,7 +2499,7 @@ fx32 daPly_c::ScaleByCharFactor(fx32 a) {
 }
 
 /* Add delta to *p and clamp it to [-limit, limit]. Does not read the player. */
-void daPly_c::func_ov002_020bf340(int *p, int delta, int limit) {
+void daPly_c::AddClamped(int *p, int delta, int limit) {
     int neg = -limit;
     *p = *p + delta;
     if (*p < neg) {
@@ -2489,13 +2511,17 @@ void daPly_c::func_ov002_020bf340(int *p, int delta, int limit) {
     }
 }
 
-void daPly_c::func_ov002_020bf36c(dCc_c *clsn) {
+/* UpdatePosWithSurfaceForces: runs ApplyCurrentFlow and ApplyFloorPathPush (unless no-
+ * control or off the floor) and then UpdatePos(clsn) with the speed scaled by the floor
+ * normal
+ */
+void daPly_c::UpdatePosWithSurfaceForces(dCc_c *clsn) {
     fx32 saved;
     unsigned char f = this->mIsNoControl;
     if (f == 0)
-        this->func_ov002_020bfa74();
+        this->ApplyCurrentFlow();
     if ((this->mClsnFlags & 1) || this->mIsUnderwater)
-        this->func_ov002_020c0108(1);
+        this->ApplyFloorPathPush(1);
     if (mClimbClsn != 0)
         return;
     saved = this->mHorzSpeed;
@@ -2506,7 +2532,10 @@ void daPly_c::func_ov002_020bf36c(dCc_c *clsn) {
     func_ov002_020ce798();
 }
 
-int daPly_c::func_ov002_020bf40c() {
+/* LoopEndlessStairs: surface type 18 (CheckGroundEvents): below 80 stars shifts player and
+ * camera by one constant offset (dCamera_c::Warp's sole caller) and re-probes the ground
+ */
+int daPly_c::LoopEndlessStairs() {
     extern dCamera_c *gCamera;
     Vector3 pos;
     Vector3 off;
@@ -2569,7 +2598,10 @@ int daPly_c::GetSlopeDecel(int decelCoef) {
     return FX_MUL(decelCoef, factor);
 }
 
-void daPly_c::func_ov002_020bf5e0() {
+/* SpawnMegaFootstep: while Mega on the walk anims 0x9e/0xa4, at frames 0xe/0x1c spawns the
+ * kPtclHeavyStep family; callers UpdateWalkAnim and St_MetalWaterGround_Main
+ */
+void daPly_c::SpawnMegaFootstep() {
     int flag;
     int id;
     Vector3 out;
@@ -2636,7 +2668,10 @@ void daPly_c::func_ov002_020bf5e0() {
     Particle::System::NewSimple(target, out.x, out.y, out.z);
 }
 
-void daPly_c::func_ov002_020bf800(Vector3_16f v) {
+/* SpawnCurrentFlowParticle: starts kPtclCurrentFlow 0x2bc behind the player along the flow
+ * direction; callers ApplyCurrentFlow and func_ov002_020dec70
+ */
+void daPly_c::SpawnCurrentFlowParticle(Vector3_16f v) {
     Vector3 pos(mPos.x - v.x * 0x2bc, mPos.y - v.y * 0x2bc, mPos.z - v.z * 0x2bc);
     mParticle1 = Particle::System::New(mParticle1, kPtclCurrentFlow, pos.x, pos.y, pos.z, &v, 0);
 }
@@ -2667,29 +2702,33 @@ void daPly_c::PlaySlideSoundAndDust() {
                                         &mCamSpacePos, this->mHorzSpeed, 0);
 }
 
-void daPly_c::func_ov002_020bf9d4() {
-  Vector3 v;
-  if (gSubSoundID == 0x2e)
-      return;
-  if (mIsMega == 0){
-      func_0200fccc(0);
-      return;
-  }
-  v.x = this->mPos.x;
-  v.y = this->mPos.y;
-  v.z = this->mPos.z;
-  if (mIsInShallowWater != 0){
-    v.y += 0x19000;
-    Particle::System::NewSimple(kPtclMegaGroundPuffWater, v.x, v.y, v.z);
-  } else {
-    v.y += 0x23000;
-    Particle::System::NewSimple(kPtclMegaGroundPuff, v.x, v.y, v.z);
-  }
+/* SpawnMegaLandingPuff: Mega: kPtclMegaGroundPuff or its water variant at the feet,
+ * otherwise stops the sub sound; callers St_Land_Init, St_Hurt_Main, St_Thrown_Main and
+ * St_PunchKick_Main
+ */
+void daPly_c::SpawnMegaLandingPuff() {
+    Vector3 v;
+    if (gSubSoundID == 0x2e)
+        return;
+    if (mIsMega == 0) {
+        func_0200fccc(0);
+        return;
+    }
+    v.x = this->mPos.x;
+    v.y = this->mPos.y;
+    v.z = this->mPos.z;
+    if (mIsInShallowWater != 0) {
+        v.y += 0x19000;
+        Particle::System::NewSimple(kPtclMegaGroundPuffWater, v.x, v.y, v.z);
+    } else {
+        v.y += 0x23000;
+        Particle::System::NewSimple(kPtclMegaGroundPuff, v.x, v.y, v.z);
+    }
 }
 
 /* daPly_c on a CLPS surface of type 0xb (a current/conveyor tile): the tile's
  * CLPS word names a two-node path whose direction is the push vector. Spawns the
- * flow particle (func_ov002_020bf800), keeps the surface loop sound alive, and
+ * flow particle (SpawnCurrentFlowParticle), keeps the surface loop sound alive, and
  * unless the player is metal, uncontrolled or in a blocked state, pushes the
  * player along the path: grounded states get a position nudge scaled by
  * data_ov002_020ff210[def->unk_004], airborne states get their horizontal
@@ -2697,7 +2736,11 @@ void daPly_c::func_ov002_020bf9d4() {
 #define SIN(a) FX_SinCosTable_[((u16)(a) >> 4) * 2]
 #define COS(a) FX_SinCosTable_[((u16)(a) >> 4) * 2 + 1]
 
-int daPly_c::func_ov002_020bfa74() {
+/* ApplyCurrentFlow: surface type 0xb with a floor path: builds the path's direction,
+ * pushes the player along it by the path's speed class, spawns the flow particle and keeps
+ * the surface loop sound alive
+ */
+int daPly_c::ApplyCurrentFlow() {
     s32 n;
     s32 i;
     u32 idx;
@@ -2724,7 +2767,7 @@ int daPly_c::func_ov002_020bfa74() {
         dir.y = SIN(vert);
         dir.x = FX_MUL(COS(vert), SIN(horz));
         dir.z = FX_MUL(COS(vert), COS(horz));
-        func_ov002_020bf800(dir);
+        SpawnCurrentFlowParticle(dir);
         mSurfaceSoundHandle = Sound::PlayLong(mSurfaceSoundHandle, 3, 0x90, mCamSpacePos, 0);
         if (mIsMetal != 0 || mIsNoControl != 0 || IsFlying() != 0)
             return 0;
@@ -2823,7 +2866,11 @@ int daPly_c::UpdateQuicksand() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c0108(int p1) {
+/* ApplyFloorPathPush: any other floor that carries a path id: the same direction-from-path
+ * push (speed class table data_ov002_020ff200), skipped for metal, no-control, shell and
+ * debug-fly; callers UpdatePosWithSurfaceForces and St_DeadPit_Main
+ */
+int daPly_c::ApplyFloorPathPush(int p1) {
     typedef unsigned char u8;
     typedef unsigned short u16;
     typedef short s16;
@@ -3001,7 +3048,11 @@ int daPly_c::ApplySlopeAccel() {
     }
 }
 
-int daPly_c::func_ov002_020c0688() {
+/* SnapToSlideGround: the slide states (SlideKick, ButtSlide, StomachSlide) call it each
+ * frame: within 0xb4000 (0x28000 when sliding on ground) of the floor it snaps mPos.y to
+ * mGroundY and reports success
+ */
+int daPly_c::SnapToSlideGround() {
     if (mIsAirborne == 0)
         return 1;
     if (mSlideType != 0) {
@@ -3181,7 +3232,11 @@ int daPly_c::FloorIsSlippery() {
   return 0;
 }
 
-int daPly_c::func_ov002_020c0d90(int y) {
+/* CheckWaterEntry: sets mIsInShallowWater from the surface height, splashes (or the Mega
+ * ripple) when it changes while airborne, and sinks into the Swim state once 0x64000 below
+ * the surface; sibling of CheckDeathBarrier and CheckFellOutOfWorld
+ */
+int daPly_c::CheckWaterEntry(int y) {
     int flag = (this->mIsInShallowWater != 0);
 
     this->mIsInShallowWater = 0;
@@ -3227,7 +3282,11 @@ int daPly_c::func_ov002_020c0d90(int y) {
     return 1;
 }
 
-int daPly_c::func_ov002_020c0fb4() {
+/* CheckGroundEvents: the per-frame floor check: death barrier, endless stairs, race timer
+ * start/finish lines, lava burn, quicksand, CheckWaterEntry, ledge grab behind and
+ * slippery floor, each able to change the state; caller UpdateGroundCollision
+ */
+int daPly_c::CheckGroundEvents() {
     int r;
     switch (this->mSurfaceType) {
     case 4:
@@ -3248,7 +3307,7 @@ int daPly_c::func_ov002_020c0fb4() {
         break;
 
     case 18:
-        if ((r = this->func_ov002_020bf40c()) != 0) {
+        if ((r = this->LoopEndlessStairs()) != 0) {
             return r;
         }
         break;
@@ -3304,7 +3363,7 @@ int daPly_c::func_ov002_020c0fb4() {
             return r;
         }
     }
-    if ((r = this->func_ov002_020c0d90(this->mWaterSurfaceY)) != 0) {
+    if ((r = this->CheckWaterEntry(this->mWaterSurfaceY)) != 0) {
         return r;
     }
     if ((r = TryGrabLedgeBehind()) != 0) {
@@ -3313,7 +3372,10 @@ int daPly_c::func_ov002_020c0fb4() {
     return this->FloorIsSlippery();
 }
 
-void daPly_c::func_ov002_020c1234() {
+/* UpdateGroundSubSound: in sublevels 0xc and 0x2e switches the sub sound by
+ * mGroundSoundType (sets mGroundSubSoundActive); caller UpdateGroundCollision
+ */
+void daPly_c::UpdateGroundSubSound() {
     unsigned int a1, a2;
     int fx;
     if (gCurrentSublevel != 0xc && gCurrentSublevel != 0x2e)
@@ -3346,7 +3408,11 @@ void daPly_c::func_ov002_020c1234() {
         mGroundSubSoundActive = 0;
 }
 
-void daPly_c::func_ov002_020c133c() {
+/* UpdateToxicDamage: while more than 0x64000 below mToxicSurfaceY hurts the player on a
+ * timer, with the low-health warning loop at health 2; the header's mToxicSurfaceY comment
+ * says the same
+ */
+void daPly_c::UpdateToxicDamage() {
     typedef unsigned char u8;
     if (mIsMetal != 0) return;
     {
@@ -3381,7 +3447,10 @@ void daPly_c::func_ov002_020c133c() {
     mDamageTickTimer = 0;
 }
 
-void daPly_c::func_ov002_020c14b8() {
+/* ProbeSurfaces: resets mProbedGroundY, mGroundY and mWaterSurfaceY, then casts the ground
+ * and water probes from 0xa0000 above the player; first step of UpdateGroundCollision
+ */
+void daPly_c::ProbeSurfaces() {
     dBgCh_Gnd rg;
     Vector3 pos;
     int savedY;
@@ -3436,7 +3505,7 @@ void daPly_c::func_ov002_020c14b8() {
 
     mStateFlags &= ~1;
     mStateFlags &= ~0x10;
-    func_ov002_020c133c();
+    UpdateToxicDamage();
 
     if (savedY != (int)0x80000000)
         mGroundY = savedY;
@@ -3459,7 +3528,10 @@ void daPly_c::SetFloorSurfaceInfo(const dBgPi &hit) {
     mFloorAngle = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
 }
 
-int daPly_c::func_ov002_020c179c(int angle) {
+/* GetSlopeAngle: samples the ground 5 units ahead and behind along mPrevAngle.y + angle
+ * and returns atan2 of the height difference over 0xa000
+ */
+int daPly_c::GetSlopeAngle(int angle) {
     Vector3 v1;
     Vector3 v2;
     int idx = (unsigned short)(short)(mPrevAngle.y + angle);
@@ -3497,13 +3569,16 @@ int daPly_c::func_ov002_020c179c(int angle) {
     }
 }
 
-void daPly_c::func_ov002_020c18b0(int p1) {
+/* TiltToFloor: on the ground, tilts mAngle.x/z to the floor normal through GetSlopeAngle
+ * (scaled by speed when asked)
+ */
+void daPly_c::TiltToFloor(int p1) {
     if (mIsAirborne != 0)
         return;
     if (mFloorNormal.y == 0)
         return;
     {
-        int a = func_ov002_020c179c(0);
+        int a = GetSlopeAngle(0);
         int idx = (unsigned short)a >> 4;
         int sinv = FX_SinCosTable_[idx * 2 + 1];
         int nx = mFloorNormal.x;
@@ -3524,7 +3599,11 @@ void daPly_c::func_ov002_020c18b0(int p1) {
     }
 }
 
-int daPly_c::func_ov002_020c19d0(int dist, int height) {
+/* IsWallAhead: casts a line dist ahead at the given height and returns 1 only for a
+ * vertical wall (normal.y == 0); callers are the wall states' entry checks, St_Jump_Init
+ * and St_Throw_Main
+ */
+int daPly_c::IsWallAhead(int dist, int height) {
     int angle = (unsigned short)mAngle.y;
     dBgCh_Lin line;
     int k = angle >> 4;
@@ -3544,7 +3623,11 @@ int daPly_c::func_ov002_020c19d0(int dist, int height) {
     return 1;
 }
 
-int daPly_c::func_ov002_020c1ad8(int ang) {
+/* TryEnterOnWall: on the ground, facing a wall within AngleDiff 0x4000, from Walk or
+ * OnWall: sets the step from the angle and ChangeStates into St_OnWall; sole caller
+ * CheckWallHit
+ */
+int daPly_c::TryEnterOnWall(int ang) {
     extern ControllerInput data_0209f498[];
     int d;
     int a = ang;
@@ -3557,7 +3640,8 @@ int daPly_c::func_ov002_020c1ad8(int ang) {
     if (!this->IsState(data_ov002_0211013c)) {
         if (!this->IsState(data_ov002_0211043c)) return 0;
     }
-    if (this->func_ov002_020c19d0(0x50, 0x32) == 0) return 0;
+    if (this->IsWallAhead(0x50, 0x32) == 0)
+        return 0;
 
     a = (int)(a + 0x8000);
     d = AngleDiff(this->mDesiredAngleY, (s16)a);
@@ -3585,7 +3669,11 @@ int daPly_c::func_ov002_020c1ad8(int ang) {
     return 0;
 }
 
-int daPly_c::func_ov002_020c1c84(int arg) {
+/* TryEnterWallSlide: airborne and falling against a wall faster than 0x3000: Mario (param1
+ * 0) ChangeStates into St_WallSlide, the others bounce back into St_Fall; caller
+ * CheckWallHit
+ */
+int daPly_c::TryEnterWallSlide(int arg) {
     int a;
     int p;
 
@@ -3612,10 +3700,10 @@ int daPly_c::func_ov002_020c1c84(int arg) {
     this->mPrevAngle.y = this->mAngle.y;
 
     if (param1 == 0) {
-        if (this->func_ov002_020c19d0(0x3c, 0x78))
+        if (this->IsWallAhead(0x3c, 0x78))
             this->ChangeState(data_ov002_021103ac);
     } else {
-        if (this->func_ov002_020c19d0(0x64, 0x96)) {
+        if (this->IsWallAhead(0x64, 0x96)) {
             this->mHorzSpeed = -0x12000;
             this->ChangeState(data_ov002_021101b4);
         } else {
@@ -3635,7 +3723,10 @@ int func_ov002_020c1e44(daPly_c *p, int x) {
 }
 }
 
-void daPly_c::func_ov002_020c1eb4(int dmg) {
+/* StartWallBonk: flips the heading away from the wall, enters St_Hurt with no damage and
+ * spawns kPtclWallBonk; callers TryWallBonk, St_Shell_Main and St_Cannon_Main
+ */
+void daPly_c::StartWallBonk(int dmg) {
     typedef int Fx12;
     Vector3 out;
     Vector3 offset;
@@ -3672,7 +3763,11 @@ void daPly_c::func_ov002_020c1eb4(int dmg) {
     TakeDamage(0, 1);
 }
 
-int daPly_c::func_ov002_020c200c(int arg) {
+/* TryWallBonk: slide, dive, long-jump, fly and cannon-launch states hitting a wall above
+ * speed 0x10000 call StartWallBonk (on a slide-type 1 floor it reflects the heading
+ * instead); caller CheckWallHit
+ */
+int daPly_c::TryWallBonk(int arg) {
     if (this->mSlideType == 1)
         return func_ov002_020c1e44(this, arg);
 
@@ -3686,33 +3781,42 @@ int daPly_c::func_ov002_020c200c(int arg) {
             return 0;
 
         if (this->IsBeingShotOutOfCannon())
-            ((BgChEvt *)&mMeshClsn)->func_ov002_020eedc0(this);
+            ((BgChEvt *)&mMeshClsn)->NotifyWallHitByCannonBlastedChar(this);
     } else {
         return 0;
     }
 
-    this->func_ov002_020c1eb4(arg);
+    this->StartWallBonk(arg);
     return 1;
 }
 
-int daPly_c::func_ov002_020c2138() {
-int ang;
-if (this->mIsUnderwater || this->mIsBalloon) return 0;
-if (this->mWallNormal.y)
-    return 0;
-if (mClimbClsn || mIsTakingDamage)
-    return 0;
-ang = cstd::atan2(this->mWallNormal.x, this->mWallNormal.z);
-if (AngleDiff(ang, this->mPrevAngle.y) < 0x6000)
-    return 0;
-if (this->func_ov002_020c200c(ang)) return 1;
-if (IsHoldingObject(this) || IsRidingShell(this))
-    return 0;
-if (this->func_ov002_020c1c84(ang)) return 1;
-return this->func_ov002_020c1ad8(ang);
+/* CheckWallHit: the wall-contact dispatcher: TryWallBonk, then TryEnterWallSlide, then
+ * TryEnterOnWall; caller UpdateMeshCollision
+ */
+int daPly_c::CheckWallHit() {
+    int ang;
+    if (this->mIsUnderwater || this->mIsBalloon)
+        return 0;
+    if (this->mWallNormal.y)
+        return 0;
+    if (mClimbClsn || mIsTakingDamage)
+        return 0;
+    ang = cstd::atan2(this->mWallNormal.x, this->mWallNormal.z);
+    if (AngleDiff(ang, this->mPrevAngle.y) < 0x6000)
+        return 0;
+    if (this->TryWallBonk(ang))
+        return 1;
+    if (IsHoldingObject(this) || IsRidingShell(this))
+        return 0;
+    if (this->TryEnterWallSlide(ang))
+        return 1;
+    return this->TryEnterOnWall(ang);
 }
 
-int daPly_c::func_ov002_020c2270(Vector3 *p1, Vector3 *p2) {
+/* SnapToFloorAlongLine: casts a line between the two points and, when it hits a floor of
+ * class 1, moves the player to the hit and sets mSnapToFloor; sole caller SnapToFloor
+ */
+int daPly_c::SnapToFloorAlongLine(Vector3 *p1, Vector3 *p2) {
     dBgCh_Lin line;
     line.SetObjAndLine(*p1, *p2, this);
     if (line.DetectClsn()) {
@@ -3728,7 +3832,10 @@ int daPly_c::func_ov002_020c2270(Vector3 *p1, Vector3 *p2) {
     return 0;
 }
 
-int daPly_c::func_ov002_020c231c() {
+/* SnapToFloor: keeps the player glued to a class-1 floor as he walks over its edge (snap
+ * within 0xc8000, otherwise a probe behind him); caller UpdateGroundCollision
+ */
+int daPly_c::SnapToFloor() {
     Vector3 halfStep;
     Vector3 pos;
     u8 f70f;
@@ -3750,7 +3857,7 @@ int daPly_c::func_ov002_020c231c() {
         halfStep.y >>= 1;
         halfStep.z >>= 1;
         VEC_Add(&mPreClsnPos, &halfStep, &mPos);
-        func_ov002_020c14b8();
+        ProbeSurfaces();
 
         if (mGroundY == (s32)0x80000000)
             return 0;
@@ -3779,7 +3886,7 @@ int daPly_c::func_ov002_020c231c() {
                 pos.x = xx;
                 pos.y = p60;
                 pos.z = zz;
-                if (func_ov002_020c2270(&mPos, &pos))
+                if (SnapToFloorAlongLine(&mPos, &pos))
                     return 1;
             }
         }
@@ -3796,7 +3903,11 @@ int daPly_c::func_ov002_020c231c() {
     return 0;
 }
 
-void daPly_c::func_ov002_020c25a8(int arg1) {
+/* UpdateMeshCollision: runs the player's mMeshClsn (water detection, vanish-surface
+ * handling, floor results), then TryGrabLedge and CheckWallHit; caller
+ * UpdateGroundCollision
+ */
+void daPly_c::UpdateMeshCollision(int arg1) {
     int ret;
     Vector3 v;
     Vector3 wn;
@@ -3841,7 +3952,7 @@ void daPly_c::func_ov002_020c25a8(int arg1) {
     func_020383e4(&mMeshClsn);
 
     if (mIsMega)
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eed24(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyHitByMegaChar(this);
 
     if (mSpeed.y > 0x1e000)
         mMeshClsn.ClearGroundFlag();
@@ -3910,11 +4021,14 @@ void daPly_c::func_ov002_020c25a8(int arg1) {
 
     if (TryGrabLedge() != 0)
         return;
-    if (func_ov002_020c2138() != 0)
+    if (CheckWallHit() != 0)
         return;
 }
 
-void daPly_c::func_ov002_020c29d4() {
+/* ArmQuicksandRunTimer: Luigi (param1 1): at run speed on the ground arms
+ * mQuicksandRunTimer 30, which makes UpdateQuicksand skip sinking
+ */
+void daPly_c::ArmQuicksandRunTimer() {
     if (param1 != 1)
         return;
     if (this->mIsMega != 0) return;
@@ -3942,7 +4056,10 @@ void daPly_c::func_ov002_020c29d4() {
     }
 }
 
-void daPly_c::func_ov002_020c2b08() {
+/* ArmWaterRunTimer: Luigi (param1 1): arms mWaterRunTimer (0x3c or 0x1e) while he runs on
+ * a water floor and latches mWaterRunLatch
+ */
+void daPly_c::ArmWaterRunTimer() {
     Vector3 v;
 
     if (param1 != 1)
@@ -4040,28 +4157,32 @@ void daPly_c::func_ov002_020c2b08() {
     return;
 }
 
-void daPly_c::func_ov002_020c2db8() {
-    func_ov002_020c14b8();
+/* UpdateGroundCollision: the whole ground step: ProbeSurfaces, slide type, SnapToFloor,
+ * UpdateMeshCollision, ground sub sound, CheckGroundEvents, fell-out-of-world, squish, the
+ * BgChEvt update and the two run timers
+ */
+void daPly_c::UpdateGroundCollision() {
+    ProbeSurfaces();
     mClsnFlags = 0;
     if (mSkipGroundUpdate != 0)
         return;
     mSlideType = 0;
     if (mFloorClass == 5)
         mSlideType = 1;
-    if (func_ov002_020c231c() == 0) {
+    if (SnapToFloor() == 0) {
         func_02035798(&mMeshClsn, 0x1000);
-        func_ov002_020c25a8(0);
+        UpdateMeshCollision(0);
     } else {
         func_02035798(&mMeshClsn, 0);
-        func_ov002_020c25a8(1);
+        UpdateMeshCollision(1);
     }
-    func_ov002_020c1234();
-    func_ov002_020c0fb4();
+    UpdateGroundSubSound();
+    CheckGroundEvents();
     CheckFellOutOfWorld();
     TryEnterSquishState();
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eea84(this);
-    func_ov002_020c2b08();
-    func_ov002_020c29d4();
+    ((BgChEvt *)&mMeshClsn)->CheckHazardSurfaces(this);
+    ArmWaterRunTimer();
+    ArmQuicksandRunTimer();
 }
 
 void daPly_c::CheckWarpRequest() {
@@ -4237,7 +4358,10 @@ void daPly_c::SplineGetWeights(fx32 *out) {
     }
 }
 
-void daPly_c::func_ov002_020c37a4(const Vector3 *offset) {
+/* SpawnJumboStarFlyParticles: transforms body bone 8 by the offset and starts
+ * kPtclJumboStarFlyA/B there; the jumbo-star flight cutscene's emitter
+ */
+void daPly_c::SpawnJumboStarFlyParticles(const Vector3 *offset) {
     unsigned int id = this->GetBodyModelID(param1 & 0xff, 0);
     Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[8];
     unsigned int id2 = this->GetBodyModelID(param1 & 0xff, 0);
@@ -4263,7 +4387,7 @@ void daPly_c::JumboStarCutsceneFlying() {
     particleOffset.x = 0;
     particleOffset.y = 0;
     particleOffset.z = 0x60000;
-    func_ov002_020c37a4(&particleOffset);
+    SpawnJumboStarFlyParticles(&particleOffset);
     splinePos.x = 0;
     splinePos.y = 0;
     splinePos.z = 0;
@@ -4326,7 +4450,7 @@ int daPly_c::JumboStarCutsceneTakingOff() {
         particleOffset.x = 0;
         particleOffset.y = 0;
         particleOffset.z = 0;
-        func_ov002_020c37a4(&particleOffset);
+        SpawnJumboStarFlyParticles(&particleOffset);
         dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
         r5 = (unsigned int)(anim.currFrame << 4) >> 0x10;
         if (r5 == 0x6d || r5 == 0x8d) {
@@ -4543,7 +4667,7 @@ int daPly_c::St_Respawn_Init() {
     mIsBodyClsnEnabled = 1;
     mSkipGroundUpdate = 0;
     if (mPlayerNo == gLocalPlayerId) {
-        gCamera->func_0200cf40();
+        gCamera->ResetCamera();
     }
     this->SetAnim(0x54, 0x40000000, 0x1000, 0);
     mStateStep = 0;
@@ -4572,7 +4696,7 @@ int daPly_c::UpdateEvent() {
             mEventStep++;
         } else {
             if (mEventId < 7) {
-                p->func_0200d3f8(mPlayerNo, 0);
+                p->SetLookTargetState(mPlayerNo, 0);
             } else {
                 p->SetFlag_3();
             }
@@ -4698,8 +4822,8 @@ int daPly_c::func_ov002_020c44c4() {
             static Vector3 sLevelIntroOff(0, 0x96000, 0x64000);
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
             this->ShowMessage(*this, 0x177, &pos, 2, 2);
-            daDoor_c::func_ov100_02145070(0x1e);
-            daDoor_c::func_ov100_02145014();
+            daDoor_c::StartKuppaMsgBgm(0x1e);
+            daDoor_c::UpdateKuppaMsgBgm();
             func_02012694(0xb8, &mCamSpacePos);
             mPlayMusicAfterTalk = 1;
             return 1;
@@ -4829,10 +4953,10 @@ int daPly_c::St_Talk_Main() {
             dCamera_c *cam = gCamera;
             switch ((mStateArg >> 2) & 3) {
             case 0:
-                cam->func_0200d3f8(mPlayerNo, &mStateTarget);
+                cam->SetLookTargetState(mPlayerNo, &mStateTarget);
                 break;
             case 1:
-                cam->func_0200d7a4(mPlayerNo);
+                cam->SetTalkState(mPlayerNo);
                 break;
             }
         }
@@ -4853,7 +4977,7 @@ int daPly_c::St_Talk_Main() {
         }
         break;
     case 8:
-        if (daDoor_c::func_ov100_02144fcc() != 0)
+        if (daDoor_c::FadeOutKuppaMsgBgm() != 0)
             mStateStep = 4;
         break;
     case 4:
@@ -5065,9 +5189,12 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
     return 0;
 }
 
-/* The look-at target: daTrs_c passes its own mPos with x negated and y raised
-   by 0xc8000, and daHanachan_c passes the segment it wants Mario to face. */
-int daPly_c::func_ov002_020c51d0(Vector3 *st) {
+/* SetTalkLookTarget: in St_Talk before its first step, stores the look-at target *st in
+ * mStateTarget and sets mStateWork 1 so the talk keeps facing it. Callers are daTrs_c,
+ * passing its own mPos with x negated and y raised by 0xc8000, and daHanachan_c, passing
+ * the segment it wants the player to face
+ */
+int daPly_c::SetTalkLookTarget(Vector3 *st) {
     if (!this->IsState(data_ov002_0211046c))
         return 0;
     if (this->mStateStep != 0)
@@ -5212,7 +5339,10 @@ int daPly_c::St_BowserEarthquake_Init() {
     return 1;
 }
 
-int daPly_c::func_ov002_020c56f0(unsigned char arg) {
+/* HitByBowserLanding: its caller is Bowser's landing (daKpa_c::BowserLand); a vulnerable
+ * player takes 0x300 damage and enters St_DeadHit at step 0, otherwise St_BowserEarthquake
+ */
+int daPly_c::HitByBowserLanding(unsigned char arg) {
     if (this->IsVulnerable() == 0)
         return 0;
     this->mStateStep = arg;
@@ -5260,7 +5390,7 @@ int daPly_c::St_DeadPit_Main() {
         }
         break;
     case 3: {
-        func_ov002_020c0108(0);
+        ApplyFloorPathPush(0);
         u32 snd = Sound::PlayLong(mLoopingSoundHandle, 0, 0x10a, mCamSpacePos, 0);
         int *p = &mSinkDepth;
         mLoopingSoundHandle = snd;
@@ -5908,7 +6038,7 @@ int daPly_c::St_Teleport_Main() {
             mWaterSurfaceY = 0x80000000;
             func_02035860(&mMeshClsn, &mPos);
             mOpacity = 0;
-            gCamera->func_0200d1e4();
+            gCamera->SnapToPlayer();
             Sound::PlayCharVoice(mCharacter, 0x19, mCamSpacePos);
             Sound::PlayBank0(0x19, mCamSpacePos);
             mStateStep = 1;
@@ -6500,7 +6630,7 @@ int daPly_c::func_ov002_020c7f10() {
                 this->mVertAccel = 0;
                 mIsUnderwater = 1;
                 mStateArg = 1;
-                func_ov002_020c7ff8();
+                StartNoControlCamera();
                 return 1;
             }
         } else if (v == 8) {
@@ -6514,7 +6644,11 @@ int daPly_c::func_ov002_020c7f10() {
     return 0;
 }
 
-void daPly_c::func_ov002_020c7ff8() {
+/* StartNoControlCamera: picks the camera cutscene by mNoCtrlKind: StartDanceCutscene for
+ * kinds 0/1/0x11 (and 3), otherwise dCamera_c::SetNoControlState; called from the no-control
+ * step handlers
+ */
+void daPly_c::StartNoControlCamera() {
     extern dCamera_c *gCamera;
     u8 s = mNoCtrlKind;
     dCamera_c *g = gCamera;
@@ -6523,7 +6657,7 @@ void daPly_c::func_ov002_020c7ff8() {
     } else if (s == 3) {
         g->StartDanceCutscene(mPlayerNo, 5);
     } else {
-        g->func_0200d508(mPlayerNo);
+        g->SetNoControlState(mPlayerNo);
     }
     if (mIsUnderwater != 0) {
         this->SetAnim(0xac, 0x40000000, 0x1000, 0);
@@ -6663,7 +6797,7 @@ int daPly_c::St_NoControl_Main() {
             return 1;
         break;
     case 26:
-        if (func_ov002_020c84b0() != 0)
+        if (UpdateHeadTrackTarget() != 0)
             return 1;
         break;
     }
@@ -6672,7 +6806,10 @@ int daPly_c::St_NoControl_Main() {
     return 1;
 }
 
-unsigned char daPly_c::func_ov002_020c84b0() {
+/* UpdateHeadTrackTarget: St_NoControl step 26: eases mAngleYSpeed toward the vertical
+ * angle to mStateTarget (0x64000 up) and turns the head with it
+ */
+unsigned char daPly_c::UpdateHeadTrackTarget() {
     Vector3 v;
     short ang;
     v.x = this->mPos.x;
@@ -6787,7 +6924,7 @@ int daPly_c::func_ov002_020c8714() {
             daStar_c *st;
             this->mSpeed.y = 0;
             mAttachOffsetY = 0x187;
-            func_ov002_020c7ff8();
+            StartNoControlCamera();
             st = (daStar_c *)Spawn(0xb2, 0x6f, mPos, &mAngle, this->mAreaId, -1);
             if (st != 0)
                 st->CollectNoPose(this);
@@ -7084,7 +7221,7 @@ int daPly_c::func_ov002_020c92fc() {
                     mPrevCharacter == 3) {
                     mStateStep = 0xa;
                     mStatePhase = 0;
-                    gCamera->func_0200d3f8(mPlayerNo, 0);
+                    gCamera->SetLookTargetState(mPlayerNo, 0);
                     return 0;
                 }
             }
@@ -7160,7 +7297,7 @@ int daPly_c::func_ov002_020c965c() {
         this->mSpeed.y = 0;
         st = mNoCtrlKind;
         if (st == 0 || st == 1 || st == 0x11 || (u8)(st + 0xfe) <= 1) {
-            func_ov002_020c7ff8();
+            StartNoControlCamera();
         } else if (st == 8) {
             this->SetAnim(0x6b, 0x40000000, 0x1000, 0);
             mStateStep = 9;
@@ -7204,7 +7341,11 @@ void daPly_c::func_ov002_020c97e0() {
     this->mSpeed.y = 0;
 }
 
-void daPly_c::func_ov002_020c97f8() {
+/* StartHeadTrackTarget: the no-control kind 18 init (daC_Jugem_c asks for
+ * SetNoControlState(0x12)): sets step 0x1a, stands the player still in anim 0x47 so
+ * UpdateHeadTrackTarget can follow mStateTarget
+ */
+void daPly_c::StartHeadTrackTarget() {
     mStateStep = 0x1a;
     mAngleYSpeed = 0;
     this->SetAnim(0x47, 0, 0x1000, 0);
@@ -7232,7 +7373,7 @@ void daPly_c::func_ov002_020c98a4() {
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     mStateArg = 0;
-    gCamera->func_0200d148(mPlayerNo);
+    gCamera->SetFocusPlayerState(mPlayerNo);
 }
 
 void daPly_c::func_ov002_020c990c() {
@@ -8169,7 +8310,7 @@ int daPly_c::St_Climb_Main() {
                     if (av < 0)
                         av = -av;
                     s32 fx = FX_MUL(mag, av);
-                    func_ov002_020bf340(&this->mSpeed.y, 0x800, fx);
+                    AddClamped(&this->mSpeed.y, 0x800, fx);
                     this->SetAnim(0x24, 0, 0x1000, 0);
                     s32 fx2 = FX_MUL(fx, 0x500);
                     if (fx2 >= 0x4000)
@@ -8192,7 +8333,7 @@ int daPly_c::St_Climb_Main() {
                     }
                     s16 val = data_0209f498[gActivePlayerSlot].ny;
                     s32 fx = FX_MUL(mag, val);
-                    func_ov002_020bf340(&this->mSpeed.y, -0x800, fx);
+                    AddClamped(&this->mSpeed.y, -0x800, fx);
                 }
                 mAngleYSpeed -= 0x40;
                 {
@@ -8468,7 +8609,7 @@ int daPly_c::St_Shell_Main() {
             dActor_c *a = dActor_c::FindWithID(res->GetClsnID());
             if (a) {
                 if (IsActorID(a, 0x14) || IsActorID(a, 0x15)) {
-                    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+                    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
                     flag = 0;
                 }
             }
@@ -8485,7 +8626,7 @@ int daPly_c::St_Shell_Main() {
     }
 
     if (flag) {
-        func_ov002_020c1eb4((s16)(mAngle.y + 0x8000));
+        StartWallBonk((s16)(mAngle.y + 0x8000));
         return 1;
     }
 
@@ -8628,7 +8769,7 @@ int daPly_c::St_HurtWater_Main() {
             mSpeed.y = 0;
         }
     }
-    func_ov002_020ceb7c();
+    UpdateWaterCamera();
     AdvanceAnims();
     return 1;
 }
@@ -8677,7 +8818,7 @@ int daPly_c::St_MetalWaterWater_Main() {
         return 1;
     }
     if (f != 0)
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
 
     if (mStateWork == 0) {
         v = 0;
@@ -8769,7 +8910,7 @@ int daPly_c::St_MetalWaterGround_Main() {
         this->ChangeState(data_ov002_0211067c);
         return 1;
     }
-    (this)->func_ov002_020cd190();
+    (this)->UpdateMegaWaterSurfaceEffect();
     int approach = 0;
     if (data_0209f498[gActivePlayerSlot].mag != 0) {
         ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 8, 0x1000, 0x80);
@@ -8790,7 +8931,7 @@ int daPly_c::St_MetalWaterGround_Main() {
             int v = data_0209f498[gActivePlayerSlot].mag;
             if(v != 0){
                 this->SetAnim(0x9e, 0, v * 2, 0);
-                func_ov002_020bf5e0();
+                SpawnMegaFootstep();
             }else{
                 this->SetAnim(0x9d, 0x40000000, 0x1000, 0);
             }
@@ -8832,7 +8973,10 @@ int daPly_c::St_MetalWaterGround_Init() {
     return 1;
 }
 
-void daPly_c::func_ov002_020cd190() {
+/* UpdateMegaWaterSurfaceEffect: while Mega within 0x180000 of the water height, spawns the
+ * surface effect at the current speed; caller St_MetalWaterGround_Main
+ */
+void daPly_c::UpdateMegaWaterSurfaceEffect() {
     if (this->mIsMega == 0)
         return;
     if (this->mPos.y + 0x180000 <= gWaterHeight)
@@ -8903,7 +9047,7 @@ void daPly_c::func_ov002_020cd448() {
             short before;
             mAngle.x = mPrevAngle.x;
             before = mAngle.x;
-            func_ov002_020c18b0(0);
+            TiltToFloor(0);
             if (before >= mAngle.x)
                 ApproachLinear2(mPrevAngle.x, mAngle.x, 0x200);
         } else if (fl & 2) {
@@ -9160,7 +9304,7 @@ int daPly_c::St_Swim_Main() {
             strokeStep = 0x1800;
         else
             strokeStep = 0;
-        ApproachLinear(mPrevVertSpeed, func_ov002_020cedb0(0x10000), strokeStep);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(0x10000), strokeStep);
         if (mStateTimer < 10 && t4 == 0) {
             mStateWork |= 1;
         }
@@ -9173,7 +9317,7 @@ int daPly_c::St_Swim_Main() {
         }
         break;
     case 3:
-        ApproachLinear(mPrevVertSpeed, func_ov002_020cedb0(0xc000), 0x200);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(0xc000), 0x200);
         if (TryEnterWaterJumpState() != 0)
             return 1;
         if (t4 != 0) {
@@ -9204,7 +9348,7 @@ int daPly_c::St_Swim_Main() {
         break;
     case 6:
         SetFirstPunchAttackClsn();
-        targetSpeed = func_ov002_020cedb0(0x10000);
+        targetSpeed = ScaleSwimSpeed(0x10000);
         a4 = mStateTimer;
         if (a4 >= 5)
             speedStep = 0x1000;
@@ -9245,7 +9389,7 @@ int daPly_c::St_Swim_Main() {
         }
         break;
     case 8:
-        ApproachLinear(mPrevVertSpeed, func_ov002_020cedb0(0x1e000), 0x400);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(0x1e000), 0x400);
         if ((data_0209f498[gActivePlayerSlot].pressed) & 1) {
             this->SetAnim(0xb1, 0x40000000, 0x1000, 0);
             mStateStep = 9;
@@ -9404,7 +9548,7 @@ int daPly_c::func_ov002_020ce5f8() {
     } else {
         mStateArg = 0;
     }
-    func_ov002_020ceb7c();
+    UpdateWaterCamera();
 
     {
         u32 idx = GetBodyModelID(param1 & 0xff, 0);
@@ -9524,7 +9668,10 @@ int daPly_c::IsHeadUnderwater() {
     return gWaterHeight - 0x50000 >= mPos.y + 0x3c000;
 }
 
-void daPly_c::func_ov002_020ceb7c() {
+/* UpdateWaterCamera: hysteresis for the swim camera: SetWaterSurfaceState within 0x64000
+ * of the surface, SetUnderwaterState past 0x12c000, toggling mStateWork bit 2
+ */
+void daPly_c::UpdateWaterCamera() {
     extern dCamera_c *gCamera;
     dCamera_c *g = gCamera;
 
@@ -9592,7 +9739,10 @@ int daPly_c::UpdateSwimHealth() {
     return 0;
 }
 
-fx32 daPly_c::func_ov002_020cedb0(fx32 a) {
+/* ScaleSwimSpeed: FX_MUL(speed, data_ov002_020ff158[param1]), the per-character swim
+ * factor; every caller is a St_Swim_Main speed target
+ */
+fx32 daPly_c::ScaleSwimSpeed(fx32 a) {
     fx32 t = data_ov002_020ff158[param1];
     return FX_MUL(a, t);
 }
@@ -9719,7 +9869,7 @@ int daPly_c::GetCeilingGrateY() {
             ::Vector3 clsnPos = line.GetClsnPos();
             dCamera_c *cam = gCamera;
             int t = line.surface.clps.GetCameraBehavior();
-            cam->func_0200ca14(mPlayerNo, t);
+            cam->SetRiseSlopeFlag(mPlayerNo, t);
             int ret = clsnPos.y;
             return ret;
         }
@@ -9875,7 +10025,7 @@ int daPly_c::St_OnWall_Main() {
         ApproachLinear(mAngle.y, (s16)a, 0x800);
         mPrevAngle.y = a;
         mHorzSpeed = ScaleByStickMag(0xa000, 0x2000);
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eee3c(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyWallPushed(this);
     } else {
         if (data_0209f498[gActivePlayerSlot].mag != 0) {
             int ang = cstd::atan2(mWallNormal.x, mWallNormal.z);
@@ -10538,7 +10688,7 @@ int daPly_c::St_Crawl_Main() {
             b = 0x1000;
             ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 0x10, 0x2000, 0x100);
             mAngle.y = mPrevAngle.y;
-            func_ov002_020c18b0(0);
+            TiltToFloor(0);
         } else {
             mHorzSpeed = 0;
             mStateStep = 5;
@@ -11068,7 +11218,10 @@ int daPly_c::St_WaitQuicksand_Init() {
     return 1;
 }
 
-int daPly_c::func_ov002_020d225c() {
+/* HasSleepBubble: Yoshi (param1 3) in sleep stage 2 with mStatePhase 0; Render and the
+ * bubble push test it
+ */
+int daPly_c::HasSleepBubble() {
 
     if (param1 == 3 && mSleepStage == 2 && mStatePhase == 0)
         return 1;
@@ -11905,7 +12058,7 @@ int daPly_c::UpdateWalkingSpeed() {
         }
     }
     UpdateGroundSpeed(targetSpeed, acc);
-    func_ov002_020c18b0(1);
+    TiltToFloor(1);
     mAngle.z = 0;
     return 0;
 }
@@ -12093,7 +12246,7 @@ void daPly_c::UpdateWalkAnim() {
 
     if (this->mIsMega != 0) {
         short v;
-        this->func_ov002_020bf5e0();
+        this->SpawnMegaFootstep();
         if (this->IsAnim(0x9f) != 0)
             return;
         v = data_0209f498[gActivePlayerSlot].mag;
@@ -13085,7 +13238,7 @@ int daPly_c::func_ov002_020d6998() {
                 if (IsCollectingCap() == 0 && other->OnYoshiTryEat() != 0) {
                     if (IsPlayerActor(other)) {
                         if (other->param1 == 3) {
-                            if (func_ov002_020d6c60((daPly_c *)other) != 0)
+                            if (TrySwallowPlayer((daPly_c *)other) != 0)
                                 return 1;
                         } else {
                             Vector3 out;
@@ -13114,7 +13267,7 @@ int daPly_c::func_ov002_020d6998() {
                         }
                     } else {
                         int r;
-                        if (func_ov002_020d7030(other) != 0) {
+                        if (TakeIntoMouth(other) != 0) {
                             r = other->OnYoshiTryEat();
                             if (r == 4)
                                 DisableInteraction();
@@ -13136,9 +13289,12 @@ int daPly_c::func_ov002_020d6998() {
     return 0;
 }
 
-/* Yoshi (this) tries to swallow another player (other, already checked to be
- * actor 0xbf by func_ov002_020d6998). */
-int daPly_c::func_ov002_020d6c60(daPly_c *other) {
+/* TrySwallowPlayer: Yoshi (this) tries to swallow another player (other, already checked
+ * to be actor 0xbf by func_ov002_020d6998): checks IsVulnerable and that nobody is in the
+ * mouth, then either swallows a spawned cap actor 0x10d (other's mCharacter differs from
+ * its param1) or EatenByYoshi
+ */
+int daPly_c::TrySwallowPlayer(daPly_c *other) {
     Vector3 v;
     int b;
     int y;
@@ -13154,7 +13310,7 @@ int daPly_c::func_ov002_020d6c60(daPly_c *other) {
         v.y = y + 0x64000;
         sp = dActor_c::Spawn(0x10d, (other->param1 << 8) | 5, v, &mAngle, mAreaId, -1);
         if (sp != 0) {
-            func_ov002_020d7030(sp);
+            TakeIntoMouth(sp);
             other->SetNewHatCharacter(mCharacter, 0, 0);
             DisableInteraction();
             return 1;
@@ -13230,7 +13386,11 @@ int daPly_c::TongueWallProbe() {
     return 1;
 }
 
-int daPly_c::func_ov002_020d7030(dActor_c *b) {
+/* TakeIntoMouth: refuses actors with flags 0x60000, sets the yoshi-mouth flag 0x20000 on
+ * the actor, stores mEatingPlayer/mObjInMouth and starts the mouth anim; callers are
+ * TrySwallowPlayer and the Yoshi eat routine
+ */
+int daPly_c::TakeIntoMouth(dActor_c *b) {
     if (IsFlagSet(b, 0x60000))
         return 0;
     b->mFlags |= 0x20000;
@@ -13276,7 +13436,11 @@ dActor_c *daPly_c::FindEatTarget() {
     return best;
 }
 
-void daPly_c::func_ov002_020d718c() {
+/* ClearMouthObject: zeroes mObjInMouth and resets the mouth model; callers are
+ * daBmb_c::Explode, daStar_c::Behavior and St_YoshiPower_Cleanup when the swallowed object
+ * goes
+ */
+void daPly_c::ClearMouthObject() {
 
     this->mObjInMouth = 0;
     func_ov002_020d71a0();
@@ -13342,7 +13506,7 @@ int daPly_c::St_YoshiPower_Cleanup() {
     if (eaten != 0) {
         if (IsBeingEaten(eaten)) {
             eaten->mFlags &= ~0xe0000;
-            func_ov002_020d718c();
+            ClearMouthObject();
             return 1;
         }
         eaten->mFlags &= ~0x20000;
@@ -13351,7 +13515,7 @@ int daPly_c::St_YoshiPower_Cleanup() {
         if (mObjInMouth != 0 && !IsPlayerActor(mObjInMouth)) {
             func_ov002_020d6790();
         } else {
-            func_ov002_020d718c();
+            ClearMouthObject();
         }
     } else {
         if (mObjInMouth == 0 && mFireBreaths == 0)
@@ -13378,7 +13542,7 @@ void func_ov002_020d7430(daPly_c &player) {
     if (player.IsState(data_ov002_02110034)) {
         player.ChangeState(data_ov002_0211013c);
     }
-    player.func_ov002_020d718c();
+    player.ClearMouthObject();
     Sound::PlayCharVoice(0, 0xfd, player.mCamSpacePos);
 }
 }
@@ -13453,7 +13617,7 @@ int daPly_c::St_YoshiPower_Main() {
                 if (IsPlayerActor(o)) {
                     o->mFlags &= ~0x20000;
                     if (((daPly_c *)mObjInMouth)->func_ov002_020d5ed0() == 0) {
-                        func_ov002_020d718c();
+                        ClearMouthObject();
                     }
                 } else {
                     (o)->mFlags |= 0x40000;
@@ -14057,11 +14221,11 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     switch (which) {
     case 0:
     case 1:
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020ef070(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyFrontAttacked2(this);
         break;
     case 2:
     case 3:
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eeeb8(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyFrontKicked(this);
         break;
     }
 
@@ -14433,7 +14597,7 @@ int daPly_c::St_Hurt_Main() {
             mHurtDamage = 0;
         }
         if (mIsInShallowWater == 0) {
-            func_ov002_020bf9d4();
+            SpawnMegaLandingPuff();
         }
         mStatePhase = 1;
         break;
@@ -15125,7 +15289,7 @@ int daPly_c::St_Throw_Main() {
         int id = this->GetBodyModelID(param1 & 0xff, 0);
         dExtAnmModel_c *anim = mModels.mBodyModels[id];
         if (anim->WillHitFrame(0)) {
-            if (func_ov002_020c19d0(0x40, 0x32))
+            if (IsWallAhead(0x40, 0x32))
                 r4 = 0;
         }
         dActor_c *q = mHeldObj;
@@ -15193,7 +15357,7 @@ int daPly_c::St_Thrown_Main() {
             }
             int r5 = CheckFallDamage();
             if (r5 != 2 && mIsInShallowWater == 0) {
-                func_ov002_020bf9d4();
+                SpawnMegaLandingPuff();
             }
             if (r5 != 0) {
                 return 1;
@@ -15772,7 +15936,7 @@ int daPly_c::St_SlideKick_Main() {
             }
         }
     } else {
-        if (func_ov002_020c0688() != 0) {
+        if (SnapToSlideGround() != 0) {
             if (mStateWork == 0) {
                 if (mPrevVertSpeed < 0) {
                     u16 bit = mStateFlags & 1;
@@ -15928,7 +16092,7 @@ int daPly_c::St_ButtSlide_Main() {
         } else {
             mSlideStoppedTimer = 0;
         }
-        if (func_ov002_020c0688() != 0) {
+        if (SnapToSlideGround() != 0) {
             if ((data_0209f498[gActivePlayerSlot].pressed & 2) != 0 && mStateWaitTimer == 0) {
                 mJumpComboStage = 0;
                 this->ChangeState(data_ov002_0211019c);
@@ -15947,7 +16111,7 @@ int daPly_c::St_ButtSlide_Main() {
             mLandSoundPlayed = 0;
             break;
         }
-        func_ov002_020c18b0(0);
+        TiltToFloor(0);
         TiltBodyButtSlide();
         break;
     case 1:
@@ -16079,7 +16243,7 @@ int daPly_c::St_StomachSlide_Main() {
             mSlideStoppedTimer = 0;
         }
 
-        if (func_ov002_020c0688()) {
+        if (SnapToSlideGround()) {
             if (TryEnterBigFallLanding()) {
                 return 1;
             }
@@ -16094,7 +16258,7 @@ int daPly_c::St_StomachSlide_Main() {
                     }
                 }
             }
-            func_ov002_020c18b0(0);
+            TiltToFloor(0);
         } else {
             if (this->IsState(data_ov002_0211031c)) {
                 mStatePhase = 1;
@@ -16314,7 +16478,7 @@ int daPly_c::St_PunchKick_Main() {
                 }
 
                 if (mPunchKickStep == 2 && mIsInShallowWater == 0)
-                    func_ov002_020bf9d4();
+                    SpawnMegaLandingPuff();
             }
         }
     }
@@ -16475,7 +16639,7 @@ int daPly_c::St_GroundPound_Main() {
         }
     } else if (timer == 0) {
         u16 st;
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020ef2a4(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyFloorGroundPounded(this);
         st = mStateTimer;
         if (st != 0) {
             if (st == 1) {
@@ -16954,7 +17118,7 @@ int daPly_c::func_ov002_020dec70() {
         v.z = 0;
         v.y = 0x1000;
         v.x = v.z;
-        func_ov002_020bf800(v);
+        SpawnCurrentFlowParticle(v);
     }
     mSurfaceSoundHandle = Sound::PlayLong(mSurfaceSoundHandle, 3, 0x90, mCamSpacePos, 0);
     if (IsState(data_ov002_02110274) || IsState(data_ov002_021102d4) || IsState(daPly_c::ST_OWL) ||
@@ -17034,7 +17198,7 @@ int daPly_c::St_Cannon_Main() {
     }
     case 2:
         if ((mClsnFlags & 6) != 0) {
-            func_ov002_020c1eb4((short)(mAngle.y + 0x8000));
+            StartWallBonk((short)(mAngle.y + 0x8000));
             return 1;
         }
         if (mIsAirborne == 0) {
@@ -17194,7 +17358,7 @@ int daPly_c::St_Owl_Main() {
             if (mAttachOffsetY - 0xed8000 > mPos.y) {
                 mOwlFarCamera = 1;
                 Message::OpenMessage(0xa3);
-                gCamera->func_0200d3f8(mPlayerNo, 0);
+                gCamera->SetLookTargetState(mPlayerNo, 0);
                 mVertAccel = 0;
                 DisableInteraction();
                 mStateStep = 2;
@@ -17718,7 +17882,7 @@ int daPly_c::St_Land_Init() {
 
     mStateTimer = 2;
     if (CheckFallDamage() != 2 && mIsInShallowWater == 0) {
-        this->func_ov002_020bf9d4();
+        this->SpawnMegaLandingPuff();
     }
 
     return 1;
@@ -17841,7 +18005,7 @@ int daPly_c::St_CrazedCrate_Main() {
                 pos.y = mPos.y;
                 pos.z = mPos.z;
                 this->SpawnCoins(pos, 5, 0xf000, 0);
-                func_ov002_020d718c();
+                ClearMouthObject();
             } else {
                 ReleaseHeldActor();
             }
@@ -18001,7 +18165,7 @@ int daPly_c::St_LongJump_Init() {
 int daPly_c::St_SideFlip_Main() {
     extern u16 data_0209f49e[];
     extern u16 data_0209f49c[];
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
 
     if (IsState(data_ov002_02110694)) {
         if (mSpeed.y < 0) {
@@ -18092,7 +18256,7 @@ int daPly_c::St_HeadstandJump_Init() {
 int daPly_c::St_WallJump_Main() {
     extern unsigned short data_0209f49e[];
     extern void (daPly_c::*data_ov002_0211073c[])();
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
     UpdateAirMovement(0x1800, 0x800);
     if (mIsAirborne == 0) {
         this->ChangeState(data_ov002_02110424);
@@ -18279,11 +18443,11 @@ void daPly_c::func_ov002_020e1c20() {
         return;
     }
 
-    mVertAccel = func_ov002_020bf27c(-0x4000);
+    mVertAccel = ScaleGravityByCharFactor(-0x4000);
     if ((mSpeed.y) >= 0) {
         mVertAccel = -0x8000;
         if ((data_0209f498[gActivePlayerSlot].held) & 2) {
-            mVertAccel = func_ov002_020bf27c(-0x3000);
+            mVertAccel = ScaleGravityByCharFactor(-0x3000);
         }
         return;
     }
@@ -18326,10 +18490,10 @@ void func_ov002_020e1e70(daPly_c *player) {
         player->mLoopingSoundHandle = func_02012120(player->mLoopingSoundHandle, player->mCharacter,
                                                     0x18, &player->mCamSpacePos, 0);
         if ((player->mHasWings) != 0) {
-            player->mVertAccel = player->func_ov002_020bf27c(-0x4000) >> 1;
+            player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000) >> 1;
             player->mTerminalVelocity = -0x25800;
         } else {
-            player->mVertAccel = player->func_ov002_020bf27c(-0x4000);
+            player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000);
         }
     } else if (player->IsAnim(0x3f) != 0) {
         player->SetAnim(0x54, 0, 0x1000, 0);
@@ -18341,7 +18505,7 @@ void func_ov002_020e1e70(daPly_c *player) {
 extern "C" {
 void func_ov002_020e200c(daPly_c *player) {
     extern unsigned char data_0209f49c[];
-    player->mVertAccel = player->func_ov002_020bf27c(-0x4000);
+    player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000);
     player->mTerminalVelocity = -0x4b000;
     if (player->mSpeed.y >= 0) {
         player->mVertAccel = -0x8000;
@@ -18364,7 +18528,7 @@ void func_ov002_020e200c(daPly_c *player) {
 int daPly_c::St_Jump_Main() {
     extern u16 data_0209f49e[];
     extern void (daPly_c::*data_ov002_0211073c[])();
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
     UpdateAirMovement(0xd00, 0x800);
 
     if (mIsAirborne == 0) {
@@ -18491,7 +18655,7 @@ int daPly_c::St_Jump_Init() {
         mHorzSpeed >>= 2;
     }
 
-    if (func_ov002_020c19d0(0x64, 0x32) != 0) {
+    if (IsWallAhead(0x64, 0x32) != 0) {
         mStateFlags |= 0x200;
         mHorzSpeed = 0;
     }
@@ -19207,7 +19371,7 @@ int daPly_c::Render() {
                 }
                 func_ov002_020e3e00((dExtSimpleModel_c *)(char *)mModels.mHeadModels[i], &mScale,
                                     mOpacity);
-                if (func_ov002_020d225c()) {
+                if (HasSleepBubble()) {
                     mModels.mSleepBubbleModel->Render(&mSleepBubbleScale);
                 }
             }
@@ -19428,7 +19592,7 @@ void daPly_c::func_ov002_020e444c() {
             }
         }
 
-        if (func_ov002_020d225c() != 0) {
+        if (HasSleepBubble() != 0) {
             int z = FX_MUL(mSleepBubbleScale.z, 0x2400) + 0xc000;
             Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x7000, z);
             mModels.mSleepBubbleModel->mat4x3 = gScratchMtx;
@@ -19761,7 +19925,7 @@ int daPly_c::Behavior() {
         mModels.mAnmModel2.Advance();
 
     mPreClsnPos = mPos;
-    func_ov002_020bf36c(&mdCcAcPos_c);
+    UpdatePosWithSurfaceForces(&mdCcAcPos_c);
     func_ov002_020bf13c();
 
     {
@@ -19789,7 +19953,7 @@ int daPly_c::Behavior() {
     v1.y = v0.y;
     v1.z = v0.z;
     mdCcAcPos_c.SetPosRelativeToActor(v1);
-    func_ov002_020c2db8();
+    UpdateGroundCollision();
 
     if (mIsInShallowWater != 0)
         mGroundSoundType = 3;
@@ -19905,7 +20069,7 @@ s32 daPly_c::InitResources() {
     }
     func_ov002_020e5948();
     if (changed != 0)
-        func_ov002_020beabc();
+        StartCapChange();
     mTrailPos = daPly_AllocTrailPositions();
     mTrailFlags = (u8 *)::operator new[](0x32);
     mHeldObjQueue = (dActor_c **)::operator new[](5 * sizeof(dActor_c *));
@@ -21244,7 +21408,7 @@ void (daPly_c::*data_ov002_02110884[20])() = {
     &daPly_c::func_ov002_020c9b7c, &daPly_c::func_ov002_020c9b5c, &daPly_c::func_ov002_020c9ac0,
     &daPly_c::func_ov002_020c9b10, &daPly_c::func_ov002_020c9a04, &daPly_c::func_ov002_020c9998,
     &daPly_c::func_ov002_020c990c, &daPly_c::func_ov002_020c98a4, &daPly_c::func_ov002_020c9840,
-    &daPly_c::func_ov002_020c97f8, &daPly_c::func_ov002_020c97e0,
+    &daPly_c::StartHeadTrackTarget, &daPly_c::func_ov002_020c97e0,
 };
 void (daPly_c::*data_ov002_0211075c[7])() = {
     &daPly_c::func_ov002_020c75f0, &daPly_c::func_ov002_020c7350, &daPly_c::func_ov002_020c71e0,

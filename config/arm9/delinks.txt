@@ -98,23 +98,23 @@ src/init_cp15.c:
     complete
     .text start:0x020049f0 end:0x02004ad8
 
-src/unnamed/arm9/0200/func_02005000.cpp:
+src/_ZN9dCamera_c24GrabBowserTailState_MainEv.cpp:
     complete
     .text start:0x02005000 end:0x02005060
 
-src/unnamed/arm9/0200/func_02005060.cpp:
+src/_ZN9dCamera_c24GrabBowserTailState_InitEv.cpp:
     complete
     .text start:0x02005060 end:0x02005098
 
-src/unnamed/arm9/0200/func_02005098.cpp:
+src/_ZN9dCamera_c24GoBehindPlayerState_MainEv.cpp:
     complete
     .text start:0x02005098 end:0x020050dc
 
-src/unnamed/arm9/0200/func_020050dc.cpp:
+src/_ZN9dCamera_c24GoBehindPlayerState_InitEv.cpp:
     complete
     .text start:0x020050dc end:0x02005110
 
-src/unnamed/arm9/0200/func_02005110.cpp:
+src/_ZN9dCamera_c20LookTargetState_MainEv.cpp:
     complete
     .text start:0x02005110 end:0x02005324
 
@@ -689,18 +689,10 @@ src/Vec3_HorzAngle.cpp:
 
 src/Vec3_ApproachHorz.cpp:
     complete
-    .text start:0x0203b7dc end:0x0203b958
+    .text start:0x0203b7dc end:0x0203b990
     .init start:0x02075054 end:0x020750b4
     .ctor start:0x02086ba0 end:0x02086ba4
     .bss start:0x020a0db8 end:0x020a0dd8
-
-src/unnamed/arm9/0203/func_0203b958.c:
-    complete
-    .text start:0x0203b958 end:0x0203b98c
-
-src/NoOpDestructor.c:
-    complete
-    .text start:0x0203b98c end:0x0203b990
 
 src/RandomIntInternal.c:
     complete
@@ -733,7 +725,7 @@ src/unnamed/arm9/0203/func_0203bb60.c:
 src/unnamed/arm9/0203/func_0203bbc0.c:
     complete
     .text start:0x0203bbc0 end:0x0203bc50
-    .bss start:0x020a0df8 end:0x020a0eb0
+    .bss start:0x020a0df8 end:0x020a0e40
 
 src/unnamed/arm9/0203/func_0203bc50.c:
     complete

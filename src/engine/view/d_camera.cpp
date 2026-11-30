@@ -11,7 +11,7 @@
  * (CutsceneGrandStarFlyMarioOffscreen..Mode8DirectionsCamera). They share this file's .data block
  * (0x02086bc0..0x0208747c: the script-op member-function constants, the
  * mode records and the offset triples) and the controller records at
- * 0x0209f498 with func_0200bec4 and up.
+ * 0x0209f498 with UpdateFollowLookAt and up.
  *
  * leftovers:
  * - The func_0200* handlers whose names are not recovered keep their
@@ -24,7 +24,7 @@
  *   rather than a body edit; it is left for a separate pass.
  * - The PMF class is the CamPmfHost shadow below: it exists only to give
  *   `int (Host::*)()` a class for those .data words.
- * - func_02009e70 keeps r4..r7, fp and sb: each holds several unrelated
+ * - UpdateDefaultCamera keeps r4..r7, fp and sb: each holds several unrelated
  *   values in turn, and that reuse is what places them in registers.
  * - The mode records are still compared by address; the SetMode numbers are
  *   their indices in the table at 0x02086fcc.
@@ -175,37 +175,37 @@ typedef struct Entry3 {
 } Entry3; /* data_02086f58: max distance, max distance with mFlags 0xc00, fraction */
 extern Entry3 data_02086f58[];
 /* The 0x28-byte mode record dCamera_c::mMode and mAreaMode point at, entry N
-   of the table at 0x02086fcc (SetMode). func_02009e70 calls it CamMode.
+   of the table at 0x02086fcc (SetMode). UpdateDefaultCamera calls it CamMode.
    Only the fields this file reads are named. */
 typedef struct CamMode {
-    /* func_02009e70: below nearDist (ScaleDistByFov-scaled) of horizontal
+    /* UpdateDefaultCamera: below nearDist (ScaleDistByFov-scaled) of horizontal
        travel the camera turns toward the player's facing; within farDist of
        lookAt it swings faster. */
     s32 nearDist; /* 0x00 */
     s32 farDist;  /* 0x04 */
     /* The least and greatest rise of pos over lookAt per unit of distance
-       (func_02009e70, adjusted by func_0200c9e0). */
+       (UpdateDefaultCamera, adjusted by ApplyRiseSlopeFlags). */
     s32 minRiseSlope; /* 0x08 */
     s32 maxRiseSlope; /* 0x0c */
     /* Scaled by ScaleHeightByFov and added to the target's y to place lookAt;
-       func_0200bec4 triples it while mFlags 0x20000 is set. */
+       UpdateFollowLookAt triples it while mFlags 0x20000 is set. */
     s32 lookAtHeight; /* 0x10 */
     /* Scaled by ScaleDistByFov; the z of the offset that, turned by the
        player's yaw, places lookAt from the target. */
     s32 lookAtDist; /* 0x14 */
-    /* func_0200bec4 moves lookAt.y linearly toward its goal while the rise
+    /* UpdateFollowLookAt moves lookAt.y linearly toward its goal while the rise
        is below this (ScaleHeightByFov-scaled), and lets it lag otherwise. */
     s32 followRise; /* 0x18 */
-    /* The orbit distance func_02009e70 keeps pos beyond. */
+    /* The orbit distance UpdateDefaultCamera keeps pos beyond. */
     s32 minDist; /* 0x1c */
-    /* The z of the offset that places pos from lookAt (func_0200d1e4,
+    /* The z of the offset that places pos from lookAt (SnapToPlayer,
        func_0200cce4). */
     s32 posDist; /* 0x20 */
     /* UpdateState eases mFovAngle toward it. */
     s16 fovAngle; /* 0x24 */
-    /* Mode flags. 0x4: func_0200c394 returns early and func_0200c66c keeps
-       the record it chose; 0x10: func_0200c66c falls back to mAreaMode and
-       mViewObj; 0x20: func_0200c394 skips its framing; 0x40: func_0200bec4
+    /* Mode flags. 0x4: ChooseModeForAreaType returns early and ChooseAreaMode keeps
+       the record it chose; 0x10: ChooseAreaMode falls back to mAreaMode and
+       mViewObj; 0x20: ChooseModeForAreaType skips its framing; 0x40: UpdateFollowLookAt
        uses the fixed rate 0x10000. ZoomOut refuses the far start while
        mAreaMode's bit 0 is set. */
     u16 flags; /* 0x26 */
@@ -345,7 +345,7 @@ enum {
     CAM_FLAG_FOV_BLEND = 0x2000,  /* ease mFovBlend up to 1.0 rather than back to 0 */
     CAM_FLAG_TALK_SAVED = 0x4000, /* SaveCameraStateBeforeTalk has run */
     CAM_FLAG_TALK_RESTORE = 0x8000,  /* easing back to the saved view */
-    CAM_FLAG_SLOPE_LOW = 0x10000,    /* floor asks for the low rise slope (func_0200ca14) */
+    CAM_FLAG_SLOPE_LOW = 0x10000,    /* floor asks for the low rise slope (SetRiseSlopeFlag) */
     CAM_FLAG_SLOPE_HIGH = 0x20000,   /* ...or the high one, with a tripled lookAt height */
     CAM_FLAG_WALL_HIT = 0x40000,     /* this frame's wall was hit at a glancing angle */
     CAM_FLAG_WALL_REVERSE = 0x80000, /* swinging round to the other side of a wall */
@@ -382,7 +382,7 @@ int dCamera_c::InitResources()
     this->mFramedActor = 0;
     this->mFocusActor = 0;
     ChangeState(&data_0209b008);
-    func_0200cf40();
+    ResetCamera();
     if (StartWithFarCamera() != 0)
         ZoomOut(gLocalPlayerId);
     return this->Render();
@@ -719,7 +719,9 @@ void dCamera_c::SetCameraZoomState(int playerID) {
     ChangeState(&data_0209b098);
 }
 
-void dCamera_c::func_0200d7a4(u8 playerID) {
+/* Enters data_0209b108, whose init saves the camera for the talk
+ * (SaveCameraStateBeforeTalk); sole caller is daPly_c::St_Talk_Main (talk variant 1). */
+void dCamera_c::SetTalkState(u8 playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b108);
@@ -786,7 +788,9 @@ void dCamera_c::SetSlideState(unsigned char playerID) {
     ChangeState(&data_0209b088);
 }
 
-void dCamera_c::func_0200d508(unsigned char playerID) {
+/* Enters data_0209b0a8; sole caller is daPly_c::StartNoControlCamera, for every
+ * no-control kind except the dance cutscenes. */
+void dCamera_c::SetNoControlState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b0a8);
@@ -815,7 +819,11 @@ void dCamera_c::SetInsideCannonState(unsigned char playerID) {
     ChangeState(&data_0209b0c8);
 }
 
-void dCamera_c::func_0200d3f8(unsigned char playerID, Vector3 *target) {
+/* Stores the look target and enters data_0209b0d8, the follow state whose main aims at
+ * the midpoint to mLookTarget. Callers are daPly_c::St_Talk_Main (variant 0, target
+ * mStateTarget) and, with target 0 for the plain follow, daPly_c::UpdateEvent,
+ * daPly_c::St_Owl_Main and daPly_c::func_ov002_020c92fc. */
+void dCamera_c::SetLookTargetState(unsigned char playerID, Vector3 *target) {
     unsigned char localID = gLocalPlayerId;
     if (playerID != localID)
         return;
@@ -838,7 +846,7 @@ void dCamera_c::GoBehindPlayer(unsigned int j)
 
     slot4 = (int)mMode;
     slotc = 0;
-    func_0200c66c(&mTargetPlayer->mPos, &slot8, &slot4, &slotc);
+    ChooseAreaMode(&mTargetPlayer->mPos, &slot8, &slot4, &slotc);
     if (slot4 == (int)&data_020873dc)
         return;
     if (slot4 == (int)&data_0208742c)
@@ -847,9 +855,10 @@ void dCamera_c::GoBehindPlayer(unsigned int j)
 }
 
 /* Put the camera behind the target player at once: lookAt ahead of the
-   player by the mode's distance and height, pos behind lookAt, then take
-   the camera area the player stands in. */
-void dCamera_c::func_0200d1e4() {
+   player by the mode's distance and height, pos behind lookAt, mLookAtOffset
+   cleared, then take the camera area the player stands in (ChangeArea).
+   Sole caller is daPly_c::St_Teleport_Main. */
+void dCamera_c::SnapToPlayer() {
     unsigned int lookAtDist;
     Vector3 lookAtOffset;
     unsigned int lookAtHeight;
@@ -895,7 +904,9 @@ void dCamera_c::LookAtExit(dActor_c &actor)
     mFlags |= CAM_FLAG_STATE_LOCKED;
 }
 
-void dCamera_c::func_0200d148(unsigned char playerID) {
+/* Enters data_0209b118, whose main sets mFocusActor to the target player; sole caller
+ * is the daPly_c no-control step that stands the player still (func_ov002_020c98a4). */
+void dCamera_c::SetFocusPlayerState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b118);
@@ -941,10 +952,12 @@ void dCamera_c::SetFlag_3()
     ((void (*)(u32))FUN_02029a68)(v);
 }
 
-/* Set the camera up when it is created. With param1 0xf it starts in mode 9
-   behind the player; any other param1 names a view object, and the camera
-   starts in mode 10 at that object's position, facing the way it faces. */
-void dCamera_c::func_0200cf40() {
+/* Set the camera up when it is created (InitResources) or the player respawns
+   (daPly_c::St_Respawn_Init): the viewport, aspect, near and far take their
+   start values. With param1 0xf it starts in mode 9 behind the player; any
+   other param1 names a view object, and the camera starts in mode 10 at that
+   object's position, facing the way it faces. */
+void dCamera_c::ResetCamera() {
     mViewport[0] = 0;
     mViewport[1] = 0;
     mViewport[2] = 0xff;
@@ -972,7 +985,7 @@ void dCamera_c::func_0200cf40() {
 }
 
 /* Place lookAt and pos behind the target player with no easing, as
-   func_0200d1e4 does, but keep pos under the ceiling, the mode's height
+   SnapToPlayer does, but keep pos under the ceiling, the mode's height
    over the floor below it, and within 0x3e8000 of lookAt's height. */
 void dCamera_c::func_0200cce4() {
     Vector3 above;
@@ -1138,8 +1151,9 @@ int dCamera_c::UpdateState() {
 }
 
 /* The floor under the player asks for a rise slope, for this frame only:
-   behaviour 0 the high one, anything else the low one. */
-void dCamera_c::func_0200ca14(unsigned char playerID, int clpsBehavior) {
+   CLPS behaviour 0 the high one (CAM_FLAG_SLOPE_HIGH), anything else the low
+   one (CAM_FLAG_SLOPE_LOW). Sole caller is daPly_c::GetCeilingGrateY. */
+void dCamera_c::SetRiseSlopeFlag(unsigned char playerID, int clpsBehavior) {
     if (playerID != gLocalPlayerId)
         return;
 
@@ -1149,8 +1163,9 @@ void dCamera_c::func_0200ca14(unsigned char playerID, int clpsBehavior) {
         mFlags |= CAM_FLAG_SLOPE_LOW;
 }
 
-/* Replace both rise-slope limits when func_0200ca14 asked this frame. */
-void dCamera_c::func_0200c9e0(s32 *minRise, s32 *maxRise) {
+/* Replace both rise-slope limits (0xfffffd39 or 0xd1b) when SetRiseSlopeFlag
+   asked this frame; callers are UpdateDefaultCamera and Mode8DirectionsCamera. */
+void dCamera_c::ApplyRiseSlopeFlags(s32 *minRise, s32 *maxRise) {
     unsigned int v = mFlags;
     if (v & CAM_FLAG_SLOPE_LOW) {
         *minRise = 0xfffffd39;
@@ -1167,8 +1182,9 @@ void dCamera_c::func_0200c9e0(s32 *minRise, s32 *maxRise) {
  * target player's own floor record when it is the player (except in level
  * 0x1c), otherwise a ground check from up to 0x100 units above pos. Records
  * the choice in mAreaMode and mViewObj. Returns the player's ground height,
- * or the floor height when a type-4 view object takes over. */
-int dCamera_c::func_0200c66c(Vector3 *pos, int *viewArg, int *modeArg, int *outFramed) {
+ * or the floor height when a type-4 view object takes over. Callers are
+ * UpdateDefaultCamera and GoBehindPlayer. */
+int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *outFramed) {
     void **outView = (void **)viewArg;
     void **outMode = (void **)modeArg;
     Vector3 above;
@@ -1224,7 +1240,7 @@ int dCamera_c::func_0200c66c(Vector3 *pos, int *viewArg, int *modeArg, int *outF
     } else {
         if (viewId != 0x3f)
             *outView = GetViewObj(viewId);
-        if (func_0200c394(areaType, *outView, pos, outMode, outFramed) == 0) {
+        if (ChooseModeForAreaType(areaType, *outView, pos, outMode, outFramed) == 0) {
             if ((u32)mMode <= (u32)&data_02086ff4 || *outMode == &data_02087274) {
                 if (*outView != 0 && ((CamViewObj *)*outView)->type == 6)
                     *outMode = &data_0208742c;
@@ -1269,9 +1285,10 @@ int dCamera_c::func_0200c66c(Vector3 *pos, int *viewArg, int *modeArg, int *outF
  * camera behaviour) and its view object. Type 7, or an actor to frame, aims
  * mLookTargetPos midway between that point and pos at half their distance.
  * Otherwise the default follow mode maps the other area types to their modes.
- * Returns 0 when the current mode (flag 0x20) or mFlags 0x100 holds the mode. */
-int dCamera_c::func_0200c394(int areaType, void *viewArg, Vector3 *pos, void **outMode,
-                             int *outFramed) {
+ * Returns 0 when the current mode (flag 0x20) or mFlags 0x100 holds the mode.
+ * Sole caller is ChooseAreaMode. */
+int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, void **outMode,
+                                     int *outFramed) {
     CamViewObj *view = (CamViewObj *)viewArg;
     CamMode *mode = mMode;
     Vector3 toFocus;
@@ -1341,8 +1358,9 @@ int dCamera_c::func_0200c394(int areaType, void *viewArg, Vector3 *pos, void **o
 /* Places lookAt for the follow modes: mode's look-at point ahead of the
  * target player, pulled in by walls and ceilings and lifted onto the ground,
  * eases mLookAtOffset toward it at speed, then moves lookAt.y within the
- * mode's followRise. Returns the ground height under that point. */
-int dCamera_c::func_0200bec4(Vector3 *target, int baseY, char *modeArg, int speed) {
+ * mode's followRise. Returns the ground height under that point. Callers are
+ * UpdateDefaultCamera and GoBehindPlayerState_Main. */
+int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int speed) {
     Vector3 goal;
     Vector3 to;
     Vector3 from;
@@ -1469,7 +1487,7 @@ dActor_c *KuppaScript::FindDemoActor(u32 param1);
    which this file's VecFx32 callers cannot pass; only these two are taken
    from it. */
 /* int target: a short parameter sign-extends and ApproachLookAtAndAngles /
-   func_02009e70 no longer reproduce. C linkage matches the definition. */
+   UpdateDefaultCamera no longer reproduce. C linkage matches the definition. */
 extern "C" s32 ApproachAngle(s16 *cur, s32 target, s32 div, s32 band, s32 step);
 extern "C" {
 extern unsigned short DecIfAbove0_Short(unsigned short *p);
@@ -1599,7 +1617,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
 
     tbl = (mFlags & CAM_FLAG_ZOOMED_OUT) ? data_02086d50 : data_02086cc8;
     riseSlope = tbl[1];
-    func_0200c9e0(&riseSlope, &riseSlope);
+    ApplyRiseSlopeFlags(&riseSlope, &riseSlope);
     height = FX_MUL(tbl[0], riseSlope);
     vsrc.x = 0;
     vsrc.z = 0;
@@ -2057,12 +2075,14 @@ void dCamera_c::func_0200af20(Vector3 *v1, Vector3 *v2, short *out) {
     mFlags &= ~CAM_FLAG_UNDERWATER;
 }
 
-int dCamera_c::func_0200af0c() {
+/* Entry of the state SetDefaultState enters (data_0209b008): mode data_0208715c,
+ * the area-chosen mode. */
+int dCamera_c::DefaultState_Init() {
     mMode = &data_0208715c;
     return 1;
 }
 
-/* func_02009e70's helper. */
+/* UpdateDefaultCamera's helper. */
 static inline int CheckMode(void) {
     return gGameMode == 1;
 }
@@ -2101,17 +2121,19 @@ static inline s32 LimitMidpointCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 c
     return ceiling;
 }
 
-/* The per-frame follow: track the target player, pick the mode record and
-   view object for its area (func_0200c66c), hand the four special modes to
-   their handlers, and otherwise orbit pos around lookAt at the mode's
-   distances, turning from walls and keeping pos between the ground and the
-   ceiling.
+/* The per-frame follow (Super Mario 64's update_default_camera), the main of
+   the default state and of the water, underwater, fly, spin, slide, climb,
+   cannon-entry and bowser-tail states: track the target player, pick the
+   mode record and view object for its area (ChooseAreaMode), hand the four
+   special modes to their handlers, and otherwise orbit pos around lookAt at
+   the mode's distances, turning from walls and keeping pos between the
+   ground and the ceiling.
  *
  * Register-shaped locals keep their ROM register names. The compiler ranks a
  * reused local's later live ranges by the order the local was first assigned,
  * so the near limit reuses the mode-flags local and the far limit reuses the
  * rate/near-distance local; that reuse is what places them in fp and sl. */
-s32 dCamera_c::func_02009e70() {
+s32 dCamera_c::UpdateDefaultCamera() {
     /* Last frame's turn buttons (turnInput at the bottom): func_02012790(0xe) fires
        only on the frame they go from released to held. */
     static s32 sPrevTurnInput;
@@ -2158,7 +2180,7 @@ s32 dCamera_c::func_02009e70() {
             mLookTargetPos = mFocusActor->mPos;
             mFocusDist = CAM_FRAMING_DIST;
         }
-        r6 = func_0200c66c(&mTargetPos, (int *)&view, (int *)&mode, &framing);
+        r6 = ChooseAreaMode(&mTargetPos, (int *)&view, (int *)&mode, &framing);
         r4 = 0;
         if (framing != 0) {
             r4 = 0x1000;
@@ -2193,7 +2215,7 @@ s32 dCamera_c::func_02009e70() {
                 r5 = -r5;
             r4 = ScaleDistByFov(r5);
         }
-        lookAtGroundY = func_0200bec4(&mTargetPos, r6, (char *)mode, r7);
+        lookAtGroundY = UpdateFollowLookAt(&mTargetPos, r6, (char *)mode, r7);
         turnInput =
             data_0209f498[gActivePlayerSlot].pressed & (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
         if (mFocusActor != 0) {
@@ -2431,7 +2453,7 @@ s32 dCamera_c::func_02009e70() {
                             }
                             minRise = mode->minRiseSlope;
                             maxRise = mode->maxRiseSlope;
-                            func_0200c9e0(&minRise, &maxRise);
+                            ApplyRiseSlopeFlags(&minRise, &maxRise);
                             offset.y = goalY - lookAt.y;
                             if (mode == &data_0208706c && targetMove.y < 0)
                                 t0 = 0xa49;
@@ -2481,18 +2503,21 @@ s32 dCamera_c::func_02009e70() {
 }
 
 /* The states' entry ops: each switches to mode record N of the table at
-   0x02086fcc. */
-int dCamera_c::func_02009e50() {
+   0x02086fcc. This one is the entry of the state SetWaterSurfaceState enters
+   (data_0209b018). */
+int dCamera_c::WaterSurfaceState_Init() {
     SetMode(1);
     return 1;
 }
 
-int dCamera_c::func_02009e30() {
+/* Entry of the state SetUnderwaterState enters (data_0209b028). */
+int dCamera_c::UnderwaterState_Init() {
     this->SetMode(0);
     return 1;
 }
 
-int dCamera_c::func_02009e10() {
+/* Entry of the state SetFlyState enters (data_0209b038). */
+int dCamera_c::FlyState_Init() {
     this->SetMode(6);
     return 1;
 }
@@ -2502,7 +2527,8 @@ int dCamera_c::func_02009df0() {
     return 1;
 }
 
-int dCamera_c::func_02009dd0() {
+/* Entry of the state SetSpinState enters (data_0209b058). */
+int dCamera_c::SpinState_Init() {
     this->SetMode(3);
     return 1;
 }
@@ -2517,14 +2543,16 @@ int dCamera_c::func_02009d90() {
     return 1;
 }
 
-int dCamera_c::func_02009d70() {
+/* Entry of the state SetSlideState enters (data_0209b088). */
+int dCamera_c::SlideState_Init() {
     this->SetMode(0x10);
     return 1;
 }
 
-/* Entry to the behind-the-player state: mode data_0208729c, turning to the
-   yaw behind the target player. */
-int dCamera_c::func_02009d30() {
+/* Entry of the camera-zoom state (data_0209b098), which daPly_c::St_CameraZoom_Init
+   enters after ZoomIn; TalkState_Init also runs it after saving the camera.
+   Mode data_0208729c, turning to the yaw behind the target player. */
+int dCamera_c::CameraZoomState_Init() {
     mMode = &data_0208729c;
     mTurningToTarget = 1;
     mTargetAngleY = mTargetPlayer->mAngle.y + 0x8000;
@@ -2532,11 +2560,12 @@ int dCamera_c::func_02009d30() {
     return 1;
 }
 
-/* The behind-the-player state: while mTurningToTarget is set, carry lookAt
-   and pos along with the player and turn to data_02086e90 behind it;
+/* The camera-zoom state: while mTurningToTarget is set, carry lookAt and pos
+   along with the player and turn to the point data_02086e90 off it;
    afterwards follow its facing, with the stylus axes adding up to 0x2000 of
-   yaw (the rest turns the player) and 0x1c00 of pitch. */
-int dCamera_c::func_02009aa8() {
+   yaw (the rest turns the player) and 0x1c00 of pitch. The eye eases to
+   0x48000 (ScaleDistByFov). */
+int dCamera_c::CameraZoomState_Main() {
     Vector3 lookAtGoal;
     Vector3 delta;
     Vector3 src;
@@ -2612,15 +2641,16 @@ int dCamera_c::func_02009aa8() {
     return 1;
 }
 
-int dCamera_c::func_02009a8c() {
+/* Entry of the state SetTalkState enters (data_0209b108). */
+int dCamera_c::TalkState_Init() {
     SaveCameraStateBeforeTalk();
-    return func_02009d30();
+    return CameraZoomState_Init();
 }
 
-/* The look-around state: turn to data_02086e9c first, then let the stylus
-   axes swing mAngleY up to 0x5000 off mTargetAngleY and the pitch up to
-   0x1c00. */
-int dCamera_c::func_020098e0() {
+/* The talk state (data_0209b108): turn to the point data_02086e9c off the
+   player first, then let the stylus axes swing mAngleY up to 0x5000 off
+   mTargetAngleY and the pitch up to 0x1c00. */
+int dCamera_c::TalkState_Main() {
     if (mTurningToTarget != 0) {
         Vector3 goal;
         Vector3 offset = data_02086e9c;
@@ -2670,29 +2700,32 @@ int dCamera_c::func_020098e0() {
     return 1;
 }
 
-/* Entry to state 0x13: arm mStateTimer, which func_0200987c counts down. */
-int dCamera_c::func_020098b8() {
+/* Entry of the state SetNoControlState enters (data_0209b0a8): mode 0x13, and
+   arm mStateTimer, which NoControlState_Main counts down. */
+int dCamera_c::NoControlState_Init() {
     this->SetMode(0x13);
     this->mStateTimer = 28;
     return 1;
 }
 
-/* State 0x13: follow until mStateTimer runs out, then switch to state
-   0x14. */
-void dCamera_c::func_0200987c() {
+/* Mode 0x13: follow (UpdateDefaultCamera) until mStateTimer runs out, then
+   switch to mode 0x14. */
+void dCamera_c::NoControlState_Main() {
     if (DecIfAbove0_Short(&this->mStateTimer) == 0) {
         this->SetMode(0x14);
     }
-    this->func_02009e70();
+    this->UpdateDefaultCamera();
 }
 
-int dCamera_c::func_0200985c() {
+/* Entry of the state SetEnterCannonState enters (data_0209b0b8). */
+int dCamera_c::EnterCannonState_Init() {
     this->SetMode(0x17);
     return 1;
 }
 
-/* Entry to the first-person state: pos at the player, facing its way. */
-int dCamera_c::func_020097ec() {
+/* Entry to the first-person cannon-aim state (data_0209b0c8): mode 0x18, pos
+   at the player, facing its way. */
+int dCamera_c::InsideCannonState_Init() {
     this->SetMode(0x18);
     this->pos = this->mTargetPlayer->mPos;
     this->mBehindAngleY = this->mTargetPlayer->mAngle.y + 0x8000;
@@ -2703,11 +2736,11 @@ int dCamera_c::func_020097ec() {
     return 1;
 }
 
-/* The first-person state: the camera-input axes turn mTargetAngleY (held
-   within 0x4000 of mBehindAngleY) and the pitch, with the turning sound, and
+/* The first-person cannon-aim state: the camera-input axes turn
+   mTargetAngleY (held within 0x4000 of mBehindAngleY) and the pitch, with the turning sound, and
    lookAt is rebuilt 0x280000 in front of pos. The player faces away from the
    camera. */
-int dCamera_c::func_020095e4() {
+int dCamera_c::InsideCannonState_Main() {
     Vector3 v;
     int step;
     short prevTargetYaw, prevPitch;
@@ -2755,7 +2788,8 @@ int dCamera_c::func_020095e4() {
     return 1;
 }
 
-int dCamera_c::func_020095c4() {
+/* Entry of the state LookAtExit enters (data_0209b0f8). */
+int dCamera_c::LookAtExitState_Init() {
     this->SetMode(0x1d);
     return 1;
 }
@@ -2763,7 +2797,7 @@ int dCamera_c::func_020095c4() {
 /* The exit-viewing state: turn toward mLookTargetPos, carry it toward
    data_02086ea8 turned by mTargetAngleY around mLookTarget, and orbit at
    0x300000. */
-int dCamera_c::func_02009540() {
+int dCamera_c::LookAtExitState_Main() {
     this->ApproachLookAtAndAngles(&this->mLookTargetPos, this->mTargetAngleY, 0);
 
     Vector3 goal;
@@ -2778,7 +2812,9 @@ int dCamera_c::func_02009540() {
     return 1;
 }
 
-int dCamera_c::func_020094e4() {
+/* Entry of the state SetFocusPlayerState enters (data_0209b118): mode 0x1f, pos
+ * at the offset data_02086eb4 from mTargetPos, turned by the player's yaw. */
+int dCamera_c::FocusPlayerState_Init() {
     this->SetMode(0x1f);
     Vector3 offset = data_02086eb4;
     Vec3_RotateYAndTranslate(&this->pos, &this->mTargetPos, this->mTargetPlayer->mAngle.y, &offset);
@@ -2786,11 +2822,11 @@ int dCamera_c::func_020094e4() {
 }
 
 /* Frame the target player as the focus actor for this frame (Behavior
-   clears it again) and follow. */
-void dCamera_c::func_020094c0() {
+   clears it again), snap pos (CAM_FLAG_SNAP_POS) and follow. */
+void dCamera_c::FocusPlayerState_Main() {
     this->mFocusActor = this->mTargetPlayer;
     this->mFlags |= CAM_FLAG_SNAP_POS;
-    this->func_02009e70();
+    this->UpdateDefaultCamera();
 }
 
 int dCamera_c::ResetPathProgress() {
@@ -3286,7 +3322,7 @@ int dCamera_c::func_0200814c() {
 }
 
 /* Script op: ease pos.y and lookAt.y toward heights above demo actor 0x13. */
-int dCamera_c::func_020080f0() {
+int dCamera_c::ApproachHeightsAboveDemoActor() {
     dActor_c *actor = KuppaScript::FindDemoActor(0x13);
     Vector3 *pos = &actor->mPos;
     int v1 = pos->y;
@@ -3297,7 +3333,7 @@ int dCamera_c::func_020080f0() {
 }
 
 /* Script op: lookAt at demo actor 0x13, mScriptParam above it. */
-int dCamera_c::func_020080b0() {
+int dCamera_c::SetLookAtAboveDemoActor() {
     dActor_c *obj = KuppaScript::FindDemoActor(0x13);
     Vector3 *base = &obj->mPos;
 
@@ -3306,7 +3342,7 @@ int dCamera_c::func_020080b0() {
 }
 
 /* Script op: raise pos by demo actor 0x13's height. */
-int dCamera_c::func_02008080() {
+int dCamera_c::AddDemoActorHeightToPos() {
     dActor_c *a;
     int *dst;
 
@@ -3444,7 +3480,7 @@ extern "C" void Vec3fSetDistAndAngle(Vector3 *res, const Vector3 *trans, fx32 ma
 
 /* Script op: step lookAt toward the target player's position plus a
    whole-unit offset. */
-int dCamera_c::func_02007b98(u8 *data) {
+int dCamera_c::ApproachLookAtFromPlayer(u8 *data) {
     struct Vector3 v;
     int b;
     SetVec(v, ReadUnalignedShort(data) << 12, ReadUnalignedShort(data + 2) << 12,
@@ -3472,9 +3508,9 @@ int FocusInFrontOfMario(dCamera_c *cam, u8 *rec) {
     return 1;
 }
 
-/* Script op: orbit pos around the target player (func_020070e8); a yaw of
-   -1 means mOrbitTargetYaw. */
-int dCamera_c::func_02007a8c(u8 *data) {
+/* Script op: orbit pos around the target player (func_020070e8) toward the
+   record's distance, pitch and yaw; a yaw of -1 means mOrbitTargetYaw. */
+int dCamera_c::ApproachOrbit(u8 *data) {
     fx32 distTarget = ReadUnalignedShort(data) << 12;
     int distStep = data[2] << 4;
     short vertTarget = ReadUnalignedShort(data + 3);
@@ -3523,8 +3559,9 @@ int RotateAndMoveVec3f(dCamera_c *cam, u8 *p) {
     return 1;
 }
 
-/* Script op: turn mFovAngle toward a target. */
-int dCamera_c::func_020078c4(u8 *data) {
+/* Script op: turn mFovAngle toward the record's target by its rate with
+   ApproachAngle (ApproachFov steps it linearly). */
+int dCamera_c::ApproachFovAngle(u8 *data) {
     short v = ReadUnalignedShort(data);
     unsigned char b = data[2];
     ApproachAngle(&this->mFovAngle, v, b, 0x4000, 0);

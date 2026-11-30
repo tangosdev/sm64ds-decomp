@@ -625,7 +625,7 @@ int daStar_c::Behavior()
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
         int state = mState;
         if (state >= STATE_COLLECT_BEGIN && state <= STATE_COLLECT_TALK && mEatingPlayer != 0) {
-            mEatingPlayer->func_ov002_020d718c();
+            mEatingPlayer->ClearMouthObject();
             mEatingPlayer = 0;
             mFlags &= ~0xe0000;
             UpdateModelMatrix();

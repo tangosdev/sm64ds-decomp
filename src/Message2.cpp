@@ -329,7 +329,12 @@ void Message::ScrollText(void) {
     data_0209d6a0 += 3;
 }
 
-void Message::func_0201b100(int mode) {
+/* DrawGlyphRun: walks the message bytes at data_0209d6f4 (0xfd and 0xff end the run, 0xfe
+ * skips a record) and blits each character's 8x16 tiles into BG2 (mode 1) or sub BG0 (mode
+ * 0) char memory, shifting by the pixel column when it is not tile-aligned and advancing
+ * by the glyph width table data_0208f174; callers are both halves of DrawCenteredLines
+ */
+void Message::DrawGlyphRun(int mode) {
     int base;
     int opcode;
     unsigned int acc;

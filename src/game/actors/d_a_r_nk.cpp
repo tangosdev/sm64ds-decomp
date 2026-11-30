@@ -6,8 +6,9 @@
  * destructor is inline, so D1 then D0 come from daRNk_c.h.
  */
 // leftovers:
-// - The helpers keep their addresses as method names. The State enum in
-//   daRNk_c.h says which handler is which.
+// - The six state handlers and DetectBowlingBall carry the SM64 koopa.inc.c
+//   names (koopa_the_quick_act_*); the State enum keeps its older names.
+//   FollowPath, BeginJump and PlayFootsteps are coined.
 // - daPly_c::Unk_020c4f40(0x5a), the 0x1f PlaySub pairs, sounds 0x4d and
 //   0xec, and DropShadowRadHeight's last argument 0xf are named only by
 //   when this TU uses them.
@@ -127,15 +128,14 @@ typedef void (daRNk_c::*StateFunc)();
 #define SET_ANIM(this, bca, flags) \
     (this)->mAnmModel.SetAnim((BCA_File *)(bca), (flags), 0x1000, 0)
 
-
-/* func_ov062_02119af0's result. */
+/* FollowPath's result. */
 enum {
     PATH_DONE = -1,             /* reached the last node: the path is finished */
     PATH_TRAVELLING = 0,
     PATH_NODE_REACHED = 1       /* reached a node and turned to the next */
 };
 
-/* func_ov062_021199ac's result: what the rolling ball asks of Koopa. */
+/* DetectBowlingBall's result: what the rolling ball asks of Koopa. */
 enum {
     BALL_BEHIND_STOP_AND_JUMP = -1, /* ball in the rear half and faster: stop and jump */
     BALL_NONE = 0,
@@ -289,8 +289,7 @@ void daRNk_c::UpdateModelAndShadow() {
    the race flag, remember its ID, arm it (mHasTouchedFlag = 0; the flag
    starts at 0xff, disarmed), turn
    toward the player and go to STATE_OFFER_RACE. */
-void daRNk_c::func_ov062_0211a9c4()
-{
+void daRNk_c::StateWaitBeforeRace() {
     unsigned short val;
     struct Vector3 v;
     daRFlag_c *flag;
@@ -342,8 +341,7 @@ void daRNk_c::func_ov062_0211a9c4()
  *           the idle animation. An answer other than 1 or 2 from Mario
  *           changes neither state nor animation. In every case step returns
  *           to 0, mHorzSpeed to 0, and the course timer is reset. */
-void daRNk_c::func_ov062_0211a740()
-{
+void daRNk_c::StateShowInitText() {
     switch (this->mStep) {
     case 0:
         if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0) {
@@ -421,7 +419,7 @@ void daRNk_c::func_ov062_0211a740()
  *           talk to finish (talk state -1); then the race starts: sound,
  *           race music, mIsRacing, the run-start animation, the course timer
  *           shown and started
- *   step 2  run the path (func_ov062_02119af0). When it reports the end, find
+ *   step 2  run the path (FollowPath). When it reports the end, find
  *           the flag, stop the timer and go to STATE_PULL_UP, recording in
  *           mPlayerWon whether the flag was already touched, then touch it
  *           himself. Otherwise: pick a target speed, accelerate toward it,
@@ -431,9 +429,8 @@ void daRNk_c::func_ov062_0211a740()
  *   step 3  in the air: keep turning toward the path; land (back to step 2,
  *           landing dust) when the mesh collision says he is on the ground,
  *           or finish the race if the path ends mid-air */
-void daRNk_c::func_ov062_0211a1f4()
-{
-        int progress;
+void daRNk_c::StateRace() {
+    int progress;
     int speedMul;
     int status;
     int speedScale;
@@ -458,9 +455,9 @@ void daRNk_c::func_ov062_0211a1f4()
         func_0201267c(kSfx4D, &this->mCamSpacePos);
         return;
     case 2:
-        progress = func_ov062_02119af0();
+        progress = FollowPath();
         if (this->mAnmModel.file == (BCA_File *)ANIM_RUN)
-            func_ov062_02119800();
+            PlayFootsteps();
         if (progress == PATH_DONE) {
             daRFlag_c *flag;
             if (this->mFlagID == 0)
@@ -475,7 +472,7 @@ void daRNk_c::func_ov062_0211a1f4()
             flag->mHasTouchedFlag = 1;
             return;
         }
-        status = func_ov062_021199ac();
+        status = DetectBowlingBall();
         /* Uphill slowdown: when the angle between his heading and the way the
            floor tilts (atan2 of the floor normal's x and z) is at least 0x6000
            (135 degrees), scale by normalY * 7 - 6 (1.0 on level ground, less
@@ -519,7 +516,7 @@ void daRNk_c::func_ov062_0211a1f4()
                 SET_ANIM(this, ANIM_RUN, kAnimLoop);
         }
         if (progress == PATH_NODE_REACHED && (this->mCurPathPt == this->mPathPtToJumpAt1 || this->mCurPathPt == this->mPathPtToJumpAt2)) {
-            func_ov062_02119954();
+            BeginJump();
             return;
         }
         if (status != 0) {
@@ -527,7 +524,7 @@ void daRNk_c::func_ov062_0211a1f4()
                 this->mHorzSpeed = 0;
             if (status == 0)
                 return;
-            func_ov062_02119954();
+            BeginJump();
             return;
         }
         if (this->mWithMeshClsn.IsOnGround() != 0)
@@ -540,7 +537,7 @@ void daRNk_c::func_ov062_0211a1f4()
         this->mStep = 3;
         return;
     case 3:
-        if (func_ov062_02119af0() == PATH_DONE) {
+        if (FollowPath() == PATH_DONE) {
             daRFlag_c *flag;
             this->mState = daRNk_c::STATE_PULL_UP;
             this->mStep = 0;
@@ -572,7 +569,7 @@ void daRNk_c::func_ov062_0211a1f4()
 /* STATE_PULL_UP: ease the speed toward 3 units a frame (1 unit a frame
    step); when the current animation is about to hit its last frame, fix the
    speed at 3 units, play ANIM_BRAKE once and go to STATE_STOP. */
-void daRNk_c::func_ov062_0211a168(){
+void daRNk_c::StateDecelerate() {
     ApproachLinear(this->mHorzSpeed, 0x3000, 0x1000);
     if (this->mAnmModel.WillHitFrame((unsigned short)(this->mAnmModel.GetFrameCount() - 1)) == 0)
         return;
@@ -585,8 +582,7 @@ void daRNk_c::func_ov062_0211a168(){
 /* STATE_STOP: brake to a standstill (4 units a frame step); when the brake
    animation finishes, go back to the idle animation and on to
    STATE_POST_RACE_TALK. */
-void daRNk_c::func_ov062_0211a0f0()
-{
+void daRNk_c::StateStop() {
     ApproachLinear(this->mHorzSpeed, 0, 0x4000);
     if (!this->mAnmModel.Finished())
         return;
@@ -612,7 +608,7 @@ void daRNk_c::func_ov062_0211a0f0()
  *           another talk, go on
  *   steps 5-8  turn to face the player, show a chatter message, and return
  *           to step 4 when it ends */
-void daRNk_c::func_ov062_02119be0() {
+void daRNk_c::StateAfterRace() {
     Vector3 playerPos;
     Vector3 msgPos;
     Vector3 starPos;
@@ -766,7 +762,7 @@ void daRNk_c::func_ov062_02119be0() {
    it; he then makes the target the previous node, steps to the next index
    (wrapping to 0 at the end of the path) and returns PATH_NODE_REACHED, or
    PATH_DONE when the index wrapped. Returns PATH_TRAVELLING otherwise. */
-int daRNk_c::func_ov062_02119af0() {
+int daRNk_c::FollowPath() {
     daRNk_c *p = this;
     int dxc;
     int dzc;
@@ -820,8 +816,7 @@ int daRNk_c::func_ov062_02119af0() {
      inside 300 units:
        BALL_BEHIND_STOP_AND_JUMP if it is moving along his heading faster than
        he is; else BALL_NONE */
-int daRNk_c::func_ov062_021199ac()
-{
+int daRNk_c::DetectBowlingBall() {
     daIbl_c *other;
     s16 angle;
     s32 dist;
@@ -860,8 +855,7 @@ int daRNk_c::func_ov062_021199ac()
 
 /* Start a jump: ANIM_JUMP, 45 units a frame up, gravity 4 units a frame
    squared (InitResources' is 2), and the in-the-air step of STATE_RACE. */
-void daRNk_c::func_ov062_02119954()
-{
+void daRNk_c::BeginJump() {
     SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
     this->mSpeed.y = 0x2d000;
     this->mVertAccel = -0x4000;
@@ -873,8 +867,7 @@ void daRNk_c::func_ov062_02119954()
    a dust puff 30 units to one side (opposite sides in the two ranges) and 30
    units above his position, once; mFootstepDone holds the latch until the
    animation leaves both ranges. */
-void daRNk_c::func_ov062_02119800()
-{
+void daRNk_c::PlayFootsteps() {
     unsigned int kind = ((unsigned int)(this->mAnmModel.currFrame << 4)) >> 16;
 
     if ((kind >= 2 && kind <= 8) || (kind >= 0x13 && kind <= 0x19)) {
@@ -911,12 +904,8 @@ void daRNk_c::func_ov062_02119800()
    records land in .data and the stores copy them into .bss), then the model
    handle, then the seven animation handles in the initializer's call order. */
 StateFunc data_ov062_0211e0a4[6] = {
-    &daRNk_c::func_ov062_0211a9c4,
-    &daRNk_c::func_ov062_0211a740,
-    &daRNk_c::func_ov062_0211a1f4,
-    &daRNk_c::func_ov062_0211a168,
-    &daRNk_c::func_ov062_0211a0f0,
-    &daRNk_c::func_ov062_02119be0,
+    &daRNk_c::StateWaitBeforeRace, &daRNk_c::StateShowInitText, &daRNk_c::StateRace,
+    &daRNk_c::StateDecelerate,     &daRNk_c::StateStop,         &daRNk_c::StateAfterRace,
 };
 ModelFile gdaRNkNokonokoModelFile(ASSET_NOKONOKO_BMD);
 AnimFile data_ov062_0211e014(ASSET_NOKONOKO_WALK_ST_BCA);

@@ -152,9 +152,9 @@ struct daBmb_c : dEnemyBase_c {
        carrier's height while it is held. */
     void UpdateShadow();
     /* Behavior's per-frame helpers; called from Behavior and from each other. */
-    int func_ov102_0214aa18();
+    int UpdateInertVariant();
     int UpdateEatenByYoshi();
-    void func_ov102_0214ad40();
+    void ExplodeWhenFallenBelowHome();
     void CheckInteractions();
     void UpdateAttachedPose();
 

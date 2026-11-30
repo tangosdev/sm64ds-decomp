@@ -133,10 +133,10 @@ struct daDemo_c : dActor_c {
             s32 x; /* 0x00 - fix12 screen position */
             s32 y; /* 0x04 */
             /* Speed along heading while approaching the target; the x
-               velocity while flying off (x += speed); 569c steps x by it
+               velocity while flying off (x += speed); MoveStarToTarget steps x by it
                and y by speedY. */
             s32 speed;       /* 0x08 */
-            s32 speedY;      /* 0x0c - only 569c (and 57c0, which sets it) */
+            s32 speedY;      /* 0x0c - only MoveStarToTarget (and StartStarFlyIn, which sets it) */
             s32 radius;      /* 0x10 - orbit radius around (0x80, 0x60) */
             u8 pad_14[8];    /* 0x14 */
             s32 targetX;     /* 0x1c - approach target, fix12 */
@@ -150,7 +150,7 @@ struct daDemo_c : dActor_c {
             u16 heading;      /* 0x2e - angle stepped toward the target */
             u16 delay;        /* 0x30 - frames before the state handler runs */
             u16 frameTimer;   /* 0x32 - UpdateStarFrame advances frame every 4 frames */
-            u16 kiraTimer;    /* 0x34 - 5894 counts it to 0x1e */
+            u16 kiraTimer;    /* 0x34 - EaseStarSparkle counts it to 0x1e */
             u16 flyTimer;     /* 0x36 - frames since the fly-off began */
             u16 pad_38;       /* 0x38 - ActivateStars clears it; nothing reads it */
             u16 frame;        /* 0x3a - index into data_ov002_021002a0 */
@@ -266,11 +266,11 @@ struct daDemo_c : dActor_c {
         void ShowTheEnd();
         void HideTheEnd();
         void FinishCredit(int);
-        void func_ov002_020f2a88(int);
+        void WaitCreditBeforeFinish(int);
         void FadeInCredit(int);
         void FadeOutCredit(int);
-        void func_ov002_020f2d0c(int);
-        void func_ov002_020f2d70(int);
+        void WaitCreditBeforeFadeOut(int);
+        void WaitCreditStart(int);
         void UpdateCredit();
         void StopCredit();
         void DrawDolls();
@@ -281,7 +281,7 @@ struct daDemo_c : dActor_c {
         void WidenWindow(int);
         void SetupWidenWindow(int);
         void UpdateWidenWindow(int);
-        void func_ov002_020f335c(int);
+        void ShrinkWindowTopAgain(int);
         void ShrinkWindowTop(int);
         void GrowWindow(int);
         void BeginOpenWindow(int);
@@ -294,10 +294,10 @@ struct daDemo_c : dActor_c {
         void StopWindow();
         void DrawStars();
         void UpdateStarFrame(int idx);
-        void func_ov002_020f3ae8(int);
-        void func_ov002_020f3ba0(int);
-        void func_ov002_020f3d38(int);
-        void func_ov002_020f3d98(int);
+        void OrbitStarAtSwoopEnd(int);
+        void FlyStarToTarget(int);
+        void StartStarSwoop(int);
+        void UpdateStarSwoop(int);
         void func_ov002_020f3de4(int);
         void func_ov002_020f40fc(int);
         void func_ov002_020f43cc(int);
@@ -306,13 +306,13 @@ struct daDemo_c : dActor_c {
         void func_ov002_020f4d70(int);
         void func_ov002_020f5010(int);
         void func_ov002_020f5328(int);
-        void func_ov002_020f55b4(int);
-        void func_ov002_020f562c(int);
-        void func_ov002_020f5678(int);
-        void func_ov002_020f569c(int);
-        void func_ov002_020f57c0(int);
-        void func_ov002_020f5848(int);
-        void func_ov002_020f5894(int);
+        void RearmStarOrbit(int);
+        void UpdateStarOrbit(int);
+        void DimStarSparkle(int);
+        void MoveStarToTarget(int);
+        void StartStarFlyIn(int);
+        void UpdateStarFlyIn(int);
+        void EaseStarSparkle(int);
         void UpdateStars();
         void DeactivateStars();
         int CountUnlockedCharacters();
@@ -323,24 +323,24 @@ struct daDemo_c : dActor_c {
         void func_ov002_020f5b84();
         void func_ov002_020f5b88();
         void SetHoldOrbit();
-        void func_ov002_020f5b98();
+        void OrbitActiveStars();
         void HoldStarFrames();
-        void func_ov002_020f5bf4();
-        void func_ov002_020f5c40();
-        void func_ov002_020f5c88();
-        void func_ov002_020f5cd0();
+        void CenterStar3();
+        void CenterStar2();
+        void CenterStar1();
+        void CenterStar0();
         void ActivateStars();
         void SetCue(int);
-        void func_ov002_020f5e18();
-        void func_ov002_020f5e38();
-        void func_ov002_020f5e58();
-        void func_ov002_020f5e78();
-        void func_ov002_020f5e98();
-        void func_ov002_020f5eb8();
+        void WidenWindowPlaceDolls4();
+        void SetupWindowPlaceDolls4();
+        void SetupWindowPlaceDolls3();
+        void SetupWindowPlaceDolls2();
+        void SetupWindowPlaceDolls1();
+        void SetupWindowPlaceDolls0();
         void func_ov002_020f5ed8();
         void func_ov002_020f5ee4();
-        void func_ov002_020f5ef0();
-        void func_ov002_020f5efc();
+        void OpenWindowCue();
+        void LoadFontCue();
         void ApplyCue(int);
         void FreeStarChars();
         void Draw();
@@ -425,10 +425,10 @@ struct daDemo_c : dActor_c {
     int UpdateFadeIn(int a, int arg);
     int UpdateSpin();
     int UpdateRiseOrSink(unsigned char *flag, int val);
-    int func_ov002_020f7410(unsigned char *in, int sel);
-    int func_ov002_020f7538(unsigned char *src, int first);
+    int UpdateViewSpaceMessage(unsigned char *in, int sel);
+    int UpdateViewSpaceSlide(unsigned char *src, int first);
     int func_ov002_020f7780(void *unused, int mode);
-    int func_ov002_020f79c0(void *unused, int mode);
+    int UpdateOrbit(void *unused, int mode);
     int MoveAlongSplines(unsigned char *p, u16 id);
 };
 
