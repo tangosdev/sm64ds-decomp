@@ -11668,3 +11668,20 @@ arm7	0x027D568C	fn_023A3714	RxMpAckFrame	genuine NitroSDK wl_arm7 source lineage
 arm7	0x027D57C0	fn_023A3848	RxKeyDataFrame	genuine NitroSDK wl_arm7 source lineage (ntrtwl leak-derived); byte-exact membership proof
 arm7	0x027D59B4	fn_023A3A3C	RxMpFrame	genuine NitroSDK wl_arm7 source lineage (ntrtwl leak-derived); byte-exact membership proof
 arm7	0x023A3CAC	fn_023A3CAC	RxDataFrameTask	genuine NitroSDK wl_arm7 source lineage (ntrtwl leak-derived); byte-exact membership proof
+arm7	0x02391EC0	fn_02391EC0	WMSP_SetWEPKey	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x02391F54	fn_02391F54	WMSP_SetGameInfo	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x02393D84	fn_02393D84	WMSP_SetEntry	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x02393E20	fn_02393E20	WMSP_AutoDeAuth	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x02393FAC	fn_02393FAC	WMSP_Disable	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x0239430C	fn_0239430C	WMSP_PowerOff	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x023943C4	fn_023943C4	WMSP_SetMPParameter	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x0239442C	fn_0239442C	WMSP_AutoDisconnect	genuine NitroSDK wm library file structure and names (ntrtwl leak-derived)
+arm7	0x02394680	fn_02394680	ExecuteMessage	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x023946C0	fn_023946C0	LowestIdleTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027C667C	fn_02394704	DeleteTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027C66F4	fn_0239477C	AddTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027C67B4	fn_0239483C	MainTaskRoutine	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027C6874	fn_023948FC	InitializeTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027D2C58	fn_023A0CE0	MoreDefragment	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
+arm7	0x027D2ED0	fn_023A0F58	NewDefragment	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
+arm7	0x023A11E0	fn_023A11E0	DefragTask	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
