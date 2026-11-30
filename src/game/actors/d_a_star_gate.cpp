@@ -16,9 +16,6 @@
  * compiler-ordered.
  *
  * deslop
- * Leftover: func_ov100_02144fcc / 02145014 / 02145070 / 02144f84 stay those
- *   ROM labels. 02144fcc keeps the ellipsis: St_StayClosed_Main passes
- *   (this, player); the body is 0-arg.
  * Leftover: func_02012694 sound at mCamSpacePos (TalkingToPlayer_Init,
  *   OpenClose_Init / Main).
  * Leftover: POD VecFx32 for data_ov100_02148948 -- Vector3's inline
@@ -245,7 +242,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
                 Vector3 messagePos(mPos.x, mPos.y + 0xb4000, mPos.z);
 
                 if (!(isMario && !isSpecial && !notEnoughStars)) {
-                    if (daDoor_c::func_ov100_02144f84() == 0)
+                    if (daDoor_c::IsKuppaMsgBgmOver() == 0)
                         return true;
                     messageID = isMario ? entry->notEnoughStarsMsgID : entry->notMarioMsgID;
                     if (player->ShowMessage(*this, messageID, &messagePos, 0, 2) != 0) {
@@ -270,14 +267,14 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
     func_02012694(0xb8, &mCamSpacePos);
-    daDoor_c::func_ov100_02145070(0x87);
+    daDoor_c::StartKuppaMsgBgm(0x87);
     return true;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Main(daPly_c *player) {
-    daDoor_c::func_ov100_02145014();
+    daDoor_c::UpdateKuppaMsgBgm();
     if (player->GetTalkState() == -1) {
         if (data_ov100_02148390[param1].numStars == 0x50) {
             TryOpenDoor(player);
@@ -325,7 +322,7 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
     Vector3 vec;
     int gy, gz, vd;
 
-    ready = daDoor_c::func_ov100_02144fcc();
+    ready = daDoor_c::FadeOutKuppaMsgBgm();
     if (ApproachLinear(mHorzSpeed, mTerminalVelocity, 0x8000) != 0) {
         if (mTerminalVelocity != 0) {
             if (mCloseDoorTimer == 0) {
@@ -365,7 +362,7 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_StayClosed_Main(daPly_c *player) {
-    if (daDoor_c::func_ov100_02144fcc())
+    if (daDoor_c::FadeOutKuppaMsgBgm())
         ChangeState(&ST_WAIT, player);
     return true;
 }

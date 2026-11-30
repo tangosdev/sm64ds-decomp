@@ -4698,8 +4698,8 @@ int daPly_c::func_ov002_020c44c4() {
             static Vector3 sLevelIntroOff(0, 0x96000, 0x64000);
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
             this->ShowMessage(*this, 0x177, &pos, 2, 2);
-            daDoor_c::func_ov100_02145070(0x1e);
-            daDoor_c::func_ov100_02145014();
+            daDoor_c::StartKuppaMsgBgm(0x1e);
+            daDoor_c::UpdateKuppaMsgBgm();
             func_02012694(0xb8, &mCamSpacePos);
             mPlayMusicAfterTalk = 1;
             return 1;
@@ -4853,7 +4853,7 @@ int daPly_c::St_Talk_Main() {
         }
         break;
     case 8:
-        if (daDoor_c::func_ov100_02144fcc() != 0)
+        if (daDoor_c::FadeOutKuppaMsgBgm() != 0)
             mStateStep = 4;
         break;
     case 4:

@@ -44811,39 +44811,39 @@
     },
     "ov100:0x02144f84": {
       "author": "tangosdev",
-      "name": "_Z19func_ov100_02144f84v"
+      "name": "_ZN8daDoor_c17IsKuppaMsgBgmOverEv"
     },
     "ov100:0x02144fcc": {
       "author": "tangosdev",
-      "name": "_Z19func_ov100_02144fccv"
+      "name": "_ZN8daDoor_c18FadeOutKuppaMsgBgmEv"
     },
     "ov100:0x02145014": {
       "author": "tangosdev",
-      "name": "_Z19func_ov100_02145014v"
+      "name": "_ZN8daDoor_c17UpdateKuppaMsgBgmEv"
     },
     "ov100:0x02145070": {
       "author": "tangosdev",
-      "name": "_Z19func_ov100_02145070i"
+      "name": "_ZN8daDoor_c16StartKuppaMsgBgmEi"
     },
     "ov100:0x02145080": {
       "author": "ruspecial",
-      "name": "_ZN8daDoor_c19func_ov100_02145080EP6Player"
+      "name": "_ZN8daDoor_c15UpdateCharIntroEP7daPly_c"
     },
     "ov100:0x02145170": {
       "author": "tangosdev",
-      "name": "_ZN8daDoor_c19func_ov100_02145170EP6PlayerP7Vector3S3_"
+      "name": "_ZN8daDoor_c11PlacePlayerEP7daPly_cP7Vector3S3_"
     },
     "ov100:0x021451c4": {
       "author": "tangosdev",
-      "name": "_ZN8daDoor_c19func_ov100_021451c4EPvP6Player"
+      "name": "_ZN8daDoor_c11TryOpenDoorEPvP7daPly_c"
     },
     "ov100:0x021452e4": {
       "author": "tangosdev",
-      "name": "_ZN8daDoor_c19func_ov100_021452e4EP6Player"
+      "name": "_ZN8daDoor_c17IsInFrontOfPlayerEP7daPly_c"
     },
     "ov100:0x02145370": {
       "author": "tangosdev",
-      "name": "_ZN8daDoor_c19func_ov100_02145370Ev"
+      "name": "_ZN8daDoor_c26CalculateRelativePlayerPosEv"
     },
     "ov100:0x021453d8": {
       "author": "tangosdev",
