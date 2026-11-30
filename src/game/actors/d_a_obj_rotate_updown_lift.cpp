@@ -60,15 +60,12 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 
-/* A 12-byte point. The table is plain words: a Vector3 array would register
-   an exit-time destructor the retail .init does not have. */
-struct UpdownNode {
-    s32 x, y, z;
-};
-
-/* Ten nodes, 0x78 bytes. Three of these sit at data_ov091_02134cdc. */
+/* Ten nodes, 0x78 bytes. Three of these sit at data_ov091_02134cdc. The nodes
+   are the SDK's plain VecFx32 words: a Vector3 array would register an
+   exit-time destructor the retail .init does not have, and MTX_MultVec43 and
+   Vec3_Add take the VecFx32 as it is. */
 struct UpdownPath {
-    UpdownNode node[10];
+    VecFx32 node[10];
 };
 
 /* Node 5's Y, one word per path, stride 0x78. The symbol is 0x40 bytes
@@ -205,7 +202,7 @@ void daObjRotateUpdownLift_c::ResetToHome() {
     mPos.z = mBasePos.z;
     mWaypointIndex = (param1 & 15);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43((Vector3 *)&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx,
+    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx,
                   &offset);
     Vec3_Add(&pos, &mBasePos, &offset);
     mPos.x = pos.x;
@@ -418,9 +415,9 @@ int daObjRotateUpdownLift_c::Behavior()
     if (prevIndex < 0)
         prevIndex = 9;
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43((Vector3 *)&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx,
+    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx,
                   &cur);
-    MTX_MultVec43((Vector3 *)&data_ov091_02134cdc[mVariant].node[prevIndex], &gScratchMtx, &prev);
+    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[prevIndex], &gScratchMtx, &prev);
     Vec3_Add(&target, &mBasePos, &cur);
     Vec3_Sub(&remain, &mPos, &target);
     Vec3_Sub(&edge, &cur, &prev);
@@ -504,13 +501,13 @@ int daObjRotateUpdownLift_c::InitResources()
     mWaypointIndex = (param1 & 15);
 
     if (mWaypointIndex == 2) {
-        Vec3_Add(&spawnAt, &mBasePos, (Vector3 *)&data_ov091_02134cdc[mVariant].node[0]);
+        Vec3_Add(&spawnAt, &mBasePos, &data_ov091_02134cdc[mVariant].node[0]);
         spawnAt.y += data_ov091_02134d1c[mVariant].y;
         Spawn(0x1d, 0xffff, spawnAt, 0, mAreaId, -1);
     }
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43((Vector3 *)&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx,
+    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx,
                   &rotated);
     Vec3_Add(&placed, &mBasePos, &rotated);
     mPos.x = placed.x;

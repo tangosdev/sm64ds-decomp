@@ -814,7 +814,7 @@ src/Vec3_Sub.c:
     complete
     .text start:0x0203d2fc end:0x0203d340
 
-src/Vec3_Add.c:
+src/Vec3_Add.cpp:
     complete
     .text start:0x0203d340 end:0x0203d384
 
