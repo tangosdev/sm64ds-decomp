@@ -8,14 +8,14 @@
   "boundary_evidence": [
     "ApproachLinear(Vector3&, const Vector3&, Fix12i) at 0x0203b89c joins Vec3_ApproachHorz. The scalar ApproachLinear overloads are a different run.",
     "TOP EDGE: Vec3_HorzAngle ends at 0x0203b7dc and is the previous file.",
-    "BOTTOM EDGE: func_0203b958 begins at 0x0203b958 and is the next file.",
-    "INIT: __sinit_02075054 (0x02075054..0x020750b4) stores two short pairs, data_020a0dbc = (0, 0) then data_020a0db8 = (1, 1), and registers NoOpDestructor for each. This is the last arm9 C++ TU before that destructor, and it had no initializer. The trampoline scenes read data_020a0dbc as their touch origin."
+    "BOTTOM EDGE: RandomIntInternal begins at 0x0203b990 and is the next file. Short2::SetDiff (0x0203b958) and ~Short2() (0x0203b98c) are this TU's: the statics' registration is the first user of ~Short2(), so the destructor is the first function emitted and the last in ROM order.",
+    "INIT: __sinit_02075054 (0x02075054..0x020750b4) stores two short pairs, data_020a0dbc = (0, 0) then data_020a0db8 = (1, 1), and registers ~Short2() (0x0203b98c, this TU's own destructor) for each. This is the last arm9 C++ TU before that destructor, and it had no initializer. The trampoline scenes read data_020a0dbc as their touch origin."
   ],
   "sections": [
     {
       "name": ".text",
       "start": "0x0203b7dc",
-      "end": "0x0203b958"
+      "end": "0x0203b990"
     },
     {
       "name": ".init",
@@ -47,6 +47,20 @@
       "size": "0x000000bc",
       "legacy_source": "src/_Z14ApproachLinearR7Vector3RKS_5Fix12IiE.cpp",
       "ordinal": 1
+    },
+    {
+      "symbol": "_ZN6Short27SetDiffEPKsS1_",
+      "address": "0x0203b958",
+      "size": "0x00000034",
+      "legacy_source": "src/unnamed/arm9/0203/func_0203b958.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "_ZN6Short2D1Ev",
+      "address": "0x0203b98c",
+      "size": "0x00000004",
+      "legacy_source": "src/NoOpDestructor.c",
+      "ordinal": 3
     }
   ],
   "data": [],
@@ -70,14 +84,14 @@
       "address": "0x020a0dc0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for data_020a0dbc. mwcc emits @59, which is renamed to the unused same-length @20."
+      "evidence": "destructor-registration node for data_020a0dbc. mwcc emits @21, which is renamed to the unused same-length @20."
     },
     {
       "symbol": "@19",
       "address": "0x020a0dcc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for data_020a0db8. mwcc emits @60, which ov056 already defines, so it is renamed to the unused same-length @19. The next symbol is data_020a0dd8."
+      "evidence": "destructor-registration node for data_020a0db8. mwcc emits @22, which ov002 already defines, so it is renamed to the unused same-length @19. The next symbol is data_020a0dd8."
     }
   ],
   "init": [
@@ -99,15 +113,7 @@
     }
   ],
   "compiler_only_output": [],
-  "undefined_symbol_aliases": [
-    {
-      "symbol": "_ZN6Short2D1Ev",
-      "canonical_symbol": "NoOpDestructor",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0203b98c",
-      "evidence": "file-local destructor. Retail registers NoOpDestructor (arm9 0x0203b98c, four bytes, bx lr) for both pairs. Defining ~Short2 here would emit that body into this object."
-    }
-  ],
+  "undefined_symbol_aliases": [],
   "symbol_binding_rewrites": [
     {
       "symbol": "__sinit_Vec3_ApproachHorz.cpp",
@@ -136,14 +142,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@59",
+      "from": "@21",
       "to": "@20",
-      "evidence": "mwcc numbers data_020a0dbc's node @59, a name other modules also use. @20 is unused in every symbols.txt and the same length. @18 is the RNG fold's node."
+      "evidence": "mwcc numbers data_020a0dbc's node @21, a name ov002 also defines (0x02109740). @20 is unused in every symbols.txt and the same length. @18 is the RNG fold's node."
     },
     {
-      "from": "@60",
+      "from": "@22",
       "to": "@19",
-      "evidence": "ov056 defines @60 as a global. @19 is unused in every symbols.txt and the same length."
+      "evidence": "ov002 defines @22 as a global (0x0210a990). @19 is unused in every symbols.txt and the same length."
     }
   ],
   "relocations": [
@@ -182,7 +188,7 @@
       "source": "0x020750a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "NoOpDestructor",
+      "symbol": "_ZN6Short2D1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0203b98c"
@@ -230,7 +236,7 @@
   ],
   "notes": [
     "Vec3_ApproachHorz matched as extern \"C\" inside this C++ file. ApproachLinear is a real C++ definition; its step is a scalar Fix12i (mangled i), not Fix12<int> (notes/mwccarm-codegen.md 6az).",
-    "Static initializer folded: data_020a0dbc (0, 0) and data_020a0db8 (1, 1) are file-scope Short2 values. mwcc emits __sinit_Vec3_ApproachHorz.cpp. ~Short2 is aliased to NoOpDestructor. The nodes move from @59 and @60 to @20 and @19."
+    "Static initializer folded: data_020a0dbc (0, 0) and data_020a0db8 (1, 1) are file-scope Short2 values (include/Short2.h). mwcc emits __sinit_Vec3_ApproachHorz.cpp. ~Short2() is the empty inline destructor, emitted here at 0x0203b98c as _ZN6Short2D1Ev (formerly NoOpDestructor; dMgPsOpt_c's PsOptHalfSize and dScEntry_c's EntryPair, same {short, short} shape with a declared-only destructor, alias this body). Short2::SetDiff (formerly func_0203b958) joins the TU. The nodes move from @21 and @22 to @20 and @19."
   ],
   "production_mode": "intact-object",
   "verification": {
@@ -239,8 +245,8 @@
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
     "object": "build/tu/arm9-Vec3_ApproachHorz/Vec3_ApproachHorz.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
-    "functions_matched": 2,
-    "functions_declared": 2,
+    "functions_matched": 4,
+    "functions_declared": 4,
     "compilerOnlyOutput": {
       "requested": [],
       "deadstripped": [],
@@ -269,7 +275,7 @@
       },
       "tuRange": {
         "start": "0x0203b7dc",
-        "end": "0x0203b958",
+        "end": "0x0203b990",
         "differingBytes": 0,
         "firstDiff": null
       },
@@ -277,7 +283,7 @@
         {
           "section": ".text",
           "start": "0x0203b7dc",
-          "end": "0x0203b958",
+          "end": "0x0203b990",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -304,7 +310,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 8
+          "LICENSED": 10
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -315,19 +321,19 @@
           {
             "section": ".init",
             "original": [
-              15
+              16
             ],
             "desired": [
-              15
+              16
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              13
+              14
             ],
             "desired": [
-              13
+              14
             ]
           },
           {

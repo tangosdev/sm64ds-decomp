@@ -606,7 +606,6 @@ extern void func_02039db8(void *, struct Vector3 *, struct Vector3 *);
 extern void func_0203aa10(void *, Vector3 *, Vector3 *);
 extern void func_0203aa74(void *, Vector3 *, Vector3 *);
 extern int func_0203b27c(void *, void *);
-extern void func_0203b958(short *, short *, short *);
 extern void func_0203c178(void *, int, int, int);
 extern void func_0203ce80(struct Vector3 *, struct Vector3 *);
 extern void func_0203cebc(struct Vector3 *, struct Vector3 *, struct Vector3 *, struct Vector3 *);

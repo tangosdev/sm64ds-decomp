@@ -55,6 +55,7 @@
 #include "nitro/mi/memory.h"
 #include "dScMgD3DBase_c.h"
 #include "Vector2.h"
+#include "Short2.h"
 
 #pragma defer_codegen off
 
@@ -1806,9 +1807,6 @@ extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2
 }
 }
 
-extern "C" {
-extern void func_0203b958(short* o, short* a, short* b);
-}
 extern void func_02012dd0(void *a);
 
 static inline short Abs(short v) {
@@ -1820,7 +1818,7 @@ static inline short Abs(short v) {
 /* The overlay menu's frame while it is open: slides the items in and, on
    a new touch with nothing highlighted, highlights the touched item in
    mMenuCursor (within 0x60 x 0x18 of item 0, 0x40 x 0x13 of the others, by
-   func_0203b958's offsets) and sets the pick delay (0x10 for
+   Short2::SetDiff's offsets) and sets the pick delay (0x10 for
    item 0, else 0). Once mMenuCursorPhase reaches 0x10000 and that timer
    reaches 0, item 0 (and any other value) calls CloseMenu
    (slot 28), item 1 starts a scene fade, and item 2 calls
@@ -1830,9 +1828,9 @@ void dScMgBase_c::UpdateMenu() {
     unsigned short flags = data_020a0e5a[idx * 2];
     int unlocked;
     short touchPos[2];
-    short d0[2];
-    short d1[2];
-    short d2[2];
+    Short2 d0;
+    Short2 d1;
+    Short2 d2;
 
     if ((flags & 0x40) || (flags & 0x80) || (flags & 0x20) || (flags & 0x10)) {
         func_02012790(0xe);
@@ -1852,19 +1850,19 @@ void dScMgBase_c::UpdateMenu() {
     if (unlocked != 0 && mMenuCursor < 0) {
         touchPos[0] = gTouchInfo[idx].x;
         touchPos[1] = gTouchInfo[idx].y;
-        func_0203b958(d0, touchPos, &mMenuItem0X);
-        func_0203b958(d1, touchPos, &mMenuItem1X);
-        func_0203b958(d2, touchPos, &mMenuItem2X);
-        if (Abs(d0[0]) < 0x60 && Abs(d0[1]) < 0x18) {
+        d0.SetDiff(touchPos, &mMenuItem0X);
+        d1.SetDiff(touchPos, &mMenuItem1X);
+        d2.SetDiff(touchPos, &mMenuItem2X);
+        if (Abs(d0.x) < 0x60 && Abs(d0.y) < 0x18) {
             func_02012790(0x62);
             mMenuCursor = 0;
             /* 0x10 for item 0 and 0 for the others */
             mMenuPickDelay = 16;
-        } else if (Abs(d1[0]) < 0x40 && Abs(d1[1]) < 0x13) {
+        } else if (Abs(d1.x) < 0x40 && Abs(d1.y) < 0x13) {
             func_02012790(0x63);
             mMenuCursor = 1;
             mMenuPickDelay = 0;
-        } else if (Abs(d2[0]) < 0x40 && Abs(d2[1]) < 0x13) {
+        } else if (Abs(d2.x) < 0x40 && Abs(d2.y) < 0x13) {
             func_02012790(0x62);
             mMenuCursor = 2;
             mMenuPickDelay = 0;

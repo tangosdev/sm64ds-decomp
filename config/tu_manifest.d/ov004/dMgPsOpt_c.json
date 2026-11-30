@@ -401,7 +401,7 @@
       "source": "0x020b9d5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "NoOpDestructor",
+      "symbol": "_ZN6Short2D1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0203b98c"
@@ -1259,7 +1259,7 @@
   "undefined_symbol_aliases": [
     {
       "symbol": "_ZN13PsOptHalfSizeD1Ev",
-      "canonical_symbol": "NoOpDestructor",
+      "canonical_symbol": "_ZN6Short2D1Ev",
       "canonical_module": "arm9",
       "canonical_address": "0x0203b98c",
       "evidence": "PsOptHalfSize declares its destructor and does not define it; retail registers the shared empty arm9 destructor for every element (the __sinit_02075054 shape)"
