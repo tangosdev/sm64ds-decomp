@@ -4670,7 +4670,7 @@ int daPly_c::St_Respawn_Init() {
     mIsBodyClsnEnabled = 1;
     mSkipGroundUpdate = 0;
     if (mPlayerNo == gLocalPlayerId) {
-        gCamera->func_0200cf40();
+        gCamera->ResetCamera();
     }
     this->SetAnim(0x54, 0x40000000, 0x1000, 0);
     mStateStep = 0;
@@ -4699,7 +4699,7 @@ int daPly_c::UpdateEvent() {
             mEventStep++;
         } else {
             if (mEventId < 7) {
-                p->func_0200d3f8(mPlayerNo, 0);
+                p->SetLookTargetState(mPlayerNo, 0);
             } else {
                 p->SetFlag_3();
             }
@@ -4956,10 +4956,10 @@ int daPly_c::St_Talk_Main() {
             dCamera_c *cam = gCamera;
             switch ((mStateArg >> 2) & 3) {
             case 0:
-                cam->func_0200d3f8(mPlayerNo, &mStateTarget);
+                cam->SetLookTargetState(mPlayerNo, &mStateTarget);
                 break;
             case 1:
-                cam->func_0200d7a4(mPlayerNo);
+                cam->SetTalkState(mPlayerNo);
                 break;
             }
         }
@@ -6042,7 +6042,7 @@ int daPly_c::St_Teleport_Main() {
             mWaterSurfaceY = 0x80000000;
             func_02035860(&mMeshClsn, &mPos);
             mOpacity = 0;
-            gCamera->func_0200d1e4();
+            gCamera->SnapToPlayer();
             Sound::PlayCharVoice(mCharacter, 0x19, mCamSpacePos);
             Sound::PlayBank0(0x19, mCamSpacePos);
             mStateStep = 1;
@@ -6661,7 +6661,7 @@ void daPly_c::StartNoControlCamera() {
     } else if (s == 3) {
         g->StartDanceCutscene(mPlayerNo, 5);
     } else {
-        g->func_0200d508(mPlayerNo);
+        g->SetNoControlState(mPlayerNo);
     }
     if (mIsUnderwater != 0) {
         this->SetAnim(0xac, 0x40000000, 0x1000, 0);
@@ -7225,7 +7225,7 @@ int daPly_c::func_ov002_020c92fc() {
                     mPrevCharacter == 3) {
                     mStateStep = 0xa;
                     mStatePhase = 0;
-                    gCamera->func_0200d3f8(mPlayerNo, 0);
+                    gCamera->SetLookTargetState(mPlayerNo, 0);
                     return 0;
                 }
             }
@@ -7377,7 +7377,7 @@ void daPly_c::func_ov002_020c98a4() {
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     mStateArg = 0;
-    gCamera->func_0200d148(mPlayerNo);
+    gCamera->SetFocusPlayerState(mPlayerNo);
 }
 
 void daPly_c::func_ov002_020c990c() {
@@ -9873,7 +9873,7 @@ int daPly_c::GetCeilingGrateY() {
             ::Vector3 clsnPos = line.GetClsnPos();
             dCamera_c *cam = gCamera;
             int t = line.surface.clps.GetCameraBehavior();
-            cam->func_0200ca14(mPlayerNo, t);
+            cam->SetRiseSlopeFlag(mPlayerNo, t);
             int ret = clsnPos.y;
             return ret;
         }
@@ -17363,7 +17363,7 @@ int daPly_c::St_Owl_Main() {
             if (mAttachOffsetY - 0xed8000 > mPos.y) {
                 mOwlFarCamera = 1;
                 Message::OpenMessage(0xa3);
-                gCamera->func_0200d3f8(mPlayerNo, 0);
+                gCamera->SetLookTargetState(mPlayerNo, 0);
                 mVertAccel = 0;
                 DisableInteraction();
                 mStateStep = 2;

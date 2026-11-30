@@ -75,7 +75,7 @@ int CutsceneGrandStarFlyAppCvars(dCamera_c *cam) {
     Vector3 va, vb;
     int dist;
     short ang, angY;
-    /* mScriptParam is a speed here; func_020080b0 reads it as a height. */
+    /* mScriptParam is a speed here; SetLookAtAboveDemoActor reads it as a height. */
     ApproachLinear(cam->mScriptParam, 0x5a000, 0x2800);
     {
         dActor_c *o = reinterpret_cast<dActor_c *>(cam->mTargetPlayer);
