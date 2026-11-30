@@ -2145,7 +2145,7 @@ matched: yes</title></rect><rect x="309.93" y="162.45" width="6.65" height="8.88
 module: arm9
 addr: 0x020160ac
 size: 88 bytes
-matched: yes</title></rect><rect x="316.58" y="162.45" width="4.84" height="8.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN17dExtCommonModel_c6RenderEPK7Vector3
+matched: yes</title></rect><rect x="316.58" y="162.45" width="4.84" height="8.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN17dExtCommonModel_c6RenderEPK7VecFx32
 module: arm9
 addr: 0x02016104
 size: 64 bytes
@@ -2205,7 +2205,7 @@ matched: yes</title></rect><rect x="106.16" y="171.33" width="6.01" height="5.81
 module: arm9
 addr: 0x020164b0
 size: 52 bytes
-matched: yes</title></rect><rect x="112.17" y="171.33" width="6.01" height="5.81" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN19dExtBlendAnmModel_c6RenderEPK7Vector3
+matched: yes</title></rect><rect x="112.17" y="171.33" width="6.01" height="5.81" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN19dExtBlendAnmModel_c6RenderEPK7VecFx32
 module: arm9
 addr: 0x020164e4
 size: 52 bytes
@@ -2253,7 +2253,7 @@ matched: yes</title></rect><rect x="197.16" y="171.33" width="6.01" height="5.81
 module: arm9
 addr: 0x020167c4
 size: 52 bytes
-matched: yes</title></rect><rect x="203.17" y="171.33" width="6.01" height="5.81" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN14dExtAnmModel_c6RenderEPK7Vector3
+matched: yes</title></rect><rect x="203.17" y="171.33" width="6.01" height="5.81" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN14dExtAnmModel_c6RenderEPK7VecFx32
 module: arm9
 addr: 0x020167f8
 size: 52 bytes
@@ -2333,7 +2333,7 @@ matched: yes</title></rect><rect x="296.94" y="171.33" width="9.70" height="5.81
 module: arm9
 addr: 0x02016b24
 size: 84 bytes
-matched: yes</title></rect><rect x="306.64" y="171.33" width="7.39" height="5.81" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN17dExtSimpleModel_c6RenderEPK7Vector3
+matched: yes</title></rect><rect x="306.64" y="171.33" width="7.39" height="5.81" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN17dExtSimpleModel_c6RenderEPK7VecFx32
 module: arm9
 addr: 0x02016b78
 size: 64 bytes
@@ -6549,59 +6549,59 @@ matched: yes</title></rect><rect x="60.69" y="510.46" width="0.63" height="4.24"
 module: arm9
 addr: 0x0203d384
 size: 4 bytes
-matched: yes</title></rect><rect x="61.32" y="510.46" width="27.21" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d388
+matched: yes</title></rect><rect x="61.32" y="510.46" width="27.21" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector26RotateEs
 module: arm9
 addr: 0x0203d388
 size: 172 bytes
-matched: yes</title></rect><rect x="88.53" y="510.46" width="11.39" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d434
+matched: yes</title></rect><rect x="88.53" y="510.46" width="11.39" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector29NormalizeEv
 module: arm9
 addr: 0x0203d434
 size: 72 bytes
-matched: yes</title></rect><rect x="99.93" y="510.46" width="0.63" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>NullDestructor_0203d47c
+matched: yes</title></rect><rect x="99.93" y="510.46" width="0.63" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector2D1Ev
 module: arm9
 addr: 0x0203d47c
 size: 4 bytes
-matched: yes</title></rect><rect x="100.56" y="510.46" width="12.66" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d480
+matched: yes</title></rect><rect x="100.56" y="510.46" width="12.66" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector213SetNormalizedEPS_
 module: arm9
 addr: 0x0203d480
 size: 80 bytes
-matched: yes</title></rect><rect x="113.22" y="510.46" width="13.29" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d4d0
+matched: yes</title></rect><rect x="113.22" y="510.46" width="13.29" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_Z13func_0203d4d0PvPiS0_
 module: arm9
 addr: 0x0203d4d0
 size: 84 bytes
-matched: yes</title></rect><rect x="126.50" y="510.46" width="12.02" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d524
+matched: yes</title></rect><rect x="126.50" y="510.46" width="12.02" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZNK7Vector25CrossEPKS_
 module: arm9
 addr: 0x0203d524
 size: 76 bytes
-matched: yes</title></rect><rect x="138.53" y="510.46" width="12.02" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d570
+matched: yes</title></rect><rect x="138.53" y="510.46" width="12.02" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZNK7Vector23DotEPKS_
 module: arm9
 addr: 0x0203d570
 size: 76 bytes
-matched: yes</title></rect><rect x="150.55" y="510.46" width="5.06" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d5bc
+matched: yes</title></rect><rect x="150.55" y="510.46" width="5.06" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector25LenSqEv
 module: arm9
 addr: 0x0203d5bc
 size: 32 bytes
-matched: yes</title></rect><rect x="155.62" y="510.46" width="8.86" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_Z13func_0203d5dcPK7Vector2S1_
+matched: yes</title></rect><rect x="155.62" y="510.46" width="8.86" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZNK7Vector24DistEPKS_
 module: arm9
 addr: 0x0203d5dc
 size: 56 bytes
-matched: yes</title></rect><rect x="164.48" y="510.46" width="4.43" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>Vec2_Len
+matched: yes</title></rect><rect x="164.48" y="510.46" width="4.43" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZNK7Vector23LenEv
 module: arm9
 addr: 0x0203d614
 size: 28 bytes
-matched: yes</title></rect><rect x="168.91" y="510.46" width="12.66" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d630
+matched: yes</title></rect><rect x="168.91" y="510.46" width="12.66" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector25ScaleEi
 module: arm9
 addr: 0x0203d630
 size: 80 bytes
-matched: yes</title></rect><rect x="181.56" y="510.46" width="12.66" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d680
+matched: yes</title></rect><rect x="181.56" y="510.46" width="12.66" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector29SetScaledEPKS_i
 module: arm9
 addr: 0x0203d680
 size: 80 bytes
-matched: yes</title></rect><rect x="194.22" y="510.46" width="8.23" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>Vec2_Sub
+matched: yes</title></rect><rect x="194.22" y="510.46" width="8.23" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector27SetDiffEPS_S0_
 module: arm9
 addr: 0x0203d6d0
 size: 52 bytes
-matched: yes</title></rect><rect x="202.45" y="510.46" width="8.23" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_0203d704
+matched: yes</title></rect><rect x="202.45" y="510.46" width="8.23" height="4.24" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Vector26SetSumEPS_S0_
 module: arm9
 addr: 0x0203d704
 size: 52 bytes
@@ -7313,15 +7313,15 @@ matched: yes</title></rect><rect x="241.53" y="568.60" width="23.09" height="4.3
 module: arm9
 addr: 0x02044334
 size: 148 bytes
-matched: yes</title></rect><rect x="264.63" y="568.60" width="56.79" height="4.30" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN15ModelComponents6RenderEP9Matrix4x3P7Vector3
+matched: yes</title></rect><rect x="264.63" y="568.60" width="56.79" height="4.30" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN15ModelComponents6RenderEP9Matrix4x3PK7VecFx32
 module: arm9
 addr: 0x020443c8
 size: 364 bytes
-matched: yes</title></rect><rect x="5.00" y="572.90" width="50.12" height="11.46" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN15ModelComponents13func_02044534EiP9Matrix4x3P7Vector3
+matched: yes</title></rect><rect x="5.00" y="572.90" width="50.12" height="11.46" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN15ModelComponents13func_02044534EiP9Matrix4x3PK7VecFx32
 module: arm9
 addr: 0x02044534
 size: 856 bytes
-matched: yes</title></rect><rect x="55.12" y="572.90" width="39.58" height="11.46" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN15ModelComponents13func_0204488cEiP7Vector3
+matched: yes</title></rect><rect x="55.12" y="572.90" width="39.58" height="11.46" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN15ModelComponents13func_0204488cEiPK7VecFx32
 module: arm9
 addr: 0x0204488c
 size: 676 bytes
@@ -12249,7 +12249,7 @@ matched: yes</title></rect><rect x="309.91" y="974.43" width="11.50" height="3.0
 module: arm9
 addr: 0x020750b8
 size: 52 bytes
-matched: yes</title></rect><rect x="309.03" y="977.46" width="5.95" height="5.41" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>__sinit_Vec2_Len.cpp
+matched: yes</title></rect><rect x="309.03" y="977.46" width="5.95" height="5.41" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>__sinit_Vector2.cpp
 module: arm9
 addr: 0x020750ec
 size: 48 bytes
@@ -14197,7 +14197,7 @@ matched: yes</title></rect><rect x="460.09" y="189.97" width="3.42" height="9.35
 module: ov002
 addr: 0x020bcccc
 size: 48 bytes
-matched: yes</title></rect><rect x="463.51" y="189.97" width="1.99" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bccfcEPhii
+matched: yes</title></rect><rect x="463.51" y="189.97" width="1.99" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c7DespawnEPhii
 module: ov002
 addr: 0x020bccfc
 size: 28 bytes
@@ -14205,19 +14205,19 @@ matched: yes</title></rect><rect x="465.51" y="189.97" width="2.28" height="9.35
 module: ov002
 addr: 0x020bcd18
 size: 32 bytes
-matched: yes</title></rect><rect x="467.79" y="189.97" width="13.10" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bcd38EPhii
+matched: yes</title></rect><rect x="467.79" y="189.97" width="13.10" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c11TurnToAngleEPhii
 module: ov002
 addr: 0x020bcd38
 size: 184 bytes
-matched: yes</title></rect><rect x="480.89" y="189.97" width="45.30" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bcdf0Ev
+matched: yes</title></rect><rect x="480.89" y="189.97" width="45.30" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16UpdateAnimScriptEv
 module: ov002
 addr: 0x020bcdf0
 size: 636 bytes
-matched: yes</title></rect><rect x="526.19" y="189.97" width="29.63" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd06cEj
+matched: yes</title></rect><rect x="526.19" y="189.97" width="29.63" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16ChangeAnimScriptEj
 module: ov002
 addr: 0x020bd06c
 size: 416 bytes
-matched: yes</title></rect><rect x="555.81" y="189.97" width="4.84" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd20cEPhii
+matched: yes</title></rect><rect x="555.81" y="189.97" width="4.84" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13SetAnimScriptEPhii
 module: ov002
 addr: 0x020bd20c
 size: 68 bytes
@@ -14229,19 +14229,19 @@ matched: yes</title></rect><rect x="579.17" y="189.97" width="5.41" height="9.35
 module: ov002
 addr: 0x020bd354
 size: 76 bytes
-matched: yes</title></rect><rect x="584.59" y="189.97" width="10.83" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd3a0EPhii
+matched: yes</title></rect><rect x="584.59" y="189.97" width="10.83" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12PressButtonsEPhii
 module: ov002
 addr: 0x020bd3a0
 size: 152 bytes
-matched: yes</title></rect><rect x="595.41" y="189.97" width="2.56" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd438EPhii
+matched: yes</title></rect><rect x="595.41" y="189.97" width="2.56" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14PlayBank3SoundEPhii
 module: ov002
 addr: 0x020bd438
 size: 36 bytes
-matched: yes</title></rect><rect x="597.97" y="189.97" width="2.56" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd45cEPhii
+matched: yes</title></rect><rect x="597.97" y="189.97" width="2.56" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14PlayBank0SoundEPhii
 module: ov002
 addr: 0x020bd45c
 size: 36 bytes
-matched: yes</title></rect><rect x="600.54" y="189.97" width="3.13" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd480EPhii
+matched: yes</title></rect><rect x="600.54" y="189.97" width="3.13" height="9.35" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9PlayVoiceEPhii
 module: ov002
 addr: 0x020bd480
 size: 44 bytes
@@ -14253,15 +14253,15 @@ matched: yes</title></rect><rect x="354.12" y="199.32" width="1.93" height="8.25
 module: ov002
 addr: 0x020bd4c8
 size: 24 bytes
-matched: yes</title></rect><rect x="356.06" y="199.32" width="23.22" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd4e0EPhii
+matched: yes</title></rect><rect x="356.06" y="199.32" width="23.22" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9WalkToPosEPhii
 module: ov002
 addr: 0x020bd4e0
 size: 288 bytes
-matched: yes</title></rect><rect x="379.28" y="199.32" width="8.06" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd600EPhii
+matched: yes</title></rect><rect x="379.28" y="199.32" width="8.06" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17SetPoseFromRecordEPhii
 module: ov002
 addr: 0x020bd600
 size: 100 bytes
-matched: yes</title></rect><rect x="387.34" y="199.32" width="36.44" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd664EPhii
+matched: yes</title></rect><rect x="387.34" y="199.32" width="36.44" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10RunCommandEPhii
 module: ov002
 addr: 0x020bd664
 size: 452 bytes
@@ -14269,7 +14269,7 @@ matched: yes</title></rect><rect x="423.78" y="199.32" width="10.64" height="8.2
 module: ov002
 addr: 0x020bd828
 size: 132 bytes
-matched: yes</title></rect><rect x="434.42" y="199.32" width="1.61" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bd8acEv
+matched: yes</title></rect><rect x="434.42" y="199.32" width="1.61" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10HasControlEv
 module: ov002
 addr: 0x020bd8ac
 size: 20 bytes
@@ -14289,7 +14289,7 @@ matched: yes</title></rect><rect x="460.22" y="199.32" width="7.42" height="8.25
 module: ov002
 addr: 0x020bd9ec
 size: 92 bytes
-matched: yes</title></rect><rect x="467.64" y="199.32" width="6.45" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bda48Ev
+matched: yes</title></rect><rect x="467.64" y="199.32" width="6.45" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14EndAllPowerupsEv
 module: ov002
 addr: 0x020bda48
 size: 80 bytes
@@ -14301,7 +14301,7 @@ matched: yes</title></rect><rect x="488.92" y="199.32" width="16.12" height="8.2
 module: ov002
 addr: 0x020bdb50
 size: 200 bytes
-matched: yes</title></rect><rect x="505.05" y="199.32" width="5.16" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bdc18Ev
+matched: yes</title></rect><rect x="505.05" y="199.32" width="5.16" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17ClearHeldObjQueueEv
 module: ov002
 addr: 0x020bdc18
 size: 64 bytes
@@ -14309,11 +14309,11 @@ matched: yes</title></rect><rect x="510.21" y="199.32" width="17.09" height="8.2
 module: ov002
 addr: 0x020bdc58
 size: 212 bytes
-matched: yes</title></rect><rect x="527.30" y="199.32" width="9.03" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bdd2cEv
+matched: yes</title></rect><rect x="527.30" y="199.32" width="9.03" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c7EndMegaEv
 module: ov002
 addr: 0x020bdd2c
 size: 112 bytes
-matched: yes</title></rect><rect x="536.33" y="199.32" width="9.67" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bdd9cEv
+matched: yes</title></rect><rect x="536.33" y="199.32" width="9.67" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8EndMetalEv
 module: ov002
 addr: 0x020bdd9c
 size: 120 bytes
@@ -14321,7 +14321,7 @@ matched: yes</title></rect><rect x="546.00" y="199.32" width="17.74" height="8.2
 module: ov002
 addr: 0x020bde14
 size: 220 bytes
-matched: yes</title></rect><rect x="563.74" y="199.32" width="7.42" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bdef0Ev
+matched: yes</title></rect><rect x="563.74" y="199.32" width="7.42" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9EndVanishEv
 module: ov002
 addr: 0x020bdef0
 size: 92 bytes
@@ -14329,7 +14329,7 @@ matched: yes</title></rect><rect x="571.16" y="199.32" width="5.16" height="8.25
 module: ov002
 addr: 0x020bdf4c
 size: 64 bytes
-matched: yes</title></rect><rect x="576.32" y="199.32" width="10.00" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bdf8cEv
+matched: yes</title></rect><rect x="576.32" y="199.32" width="10.00" height="8.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8InitMegaEv
 module: ov002
 addr: 0x020bdf8c
 size: 124 bytes
@@ -14353,7 +14353,7 @@ matched: yes</title></rect><rect x="393.95" y="207.57" width="99.57" height="11.
 module: ov002
 addr: 0x020be3b0
 size: 1740 bytes
-matched: yes</title></rect><rect x="493.51" y="207.57" width="1.37" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bea7cEv
+matched: yes</title></rect><rect x="493.51" y="207.57" width="1.37" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13IsChangingCapEv
 module: ov002
 addr: 0x020bea7c
 size: 24 bytes
@@ -14365,15 +14365,15 @@ matched: yes</title></rect><rect x="497.17" y="207.57" width="7.10" height="11.6
 module: ov002
 addr: 0x020beabc
 size: 124 bytes
-matched: yes</title></rect><rect x="504.27" y="207.57" width="8.93" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020beb38Ev
+matched: yes</title></rect><rect x="504.27" y="207.57" width="8.93" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15CountMashInputsEv
 module: ov002
 addr: 0x020beb38
 size: 156 bytes
-matched: yes</title></rect><rect x="513.20" y="207.57" width="5.04" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bebd4Ev
+matched: yes</title></rect><rect x="513.20" y="207.57" width="5.04" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c18ReleaseVsAnimFilesEv
 module: ov002
 addr: 0x020bebd4
 size: 88 bytes
-matched: yes</title></rect><rect x="518.23" y="207.57" width="5.04" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bec2cEv
+matched: yes</title></rect><rect x="518.23" y="207.57" width="5.04" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15LoadVsAnimFilesEv
 module: ov002
 addr: 0x020bec2c
 size: 88 bytes
@@ -14389,7 +14389,7 @@ matched: yes</title></rect><rect x="527.16" y="207.57" width="2.52" height="11.6
 module: ov002
 addr: 0x020becc8
 size: 44 bytes
-matched: yes</title></rect><rect x="529.68" y="207.57" width="9.38" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020becf4Eii
+matched: yes</title></rect><rect x="529.68" y="207.57" width="9.38" height="11.63" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14GetHeadModelIDEii
 module: ov002
 addr: 0x020becf4
 size: 164 bytes
@@ -14413,7 +14413,7 @@ matched: yes</title></rect><rect x="592.39" y="207.57" width="13.28" height="11.
 module: ov002
 addr: 0x020bf13c
 size: 232 bytes
-matched: yes</title></rect><rect x="354.12" y="219.20" width="23.15" height="2.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bf224Eii
+matched: yes</title></rect><rect x="354.12" y="219.20" width="23.15" height="2.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15ScaleByStickMagEii
 module: ov002
 addr: 0x020bf224
 size: 88 bytes
@@ -14477,7 +14477,7 @@ matched: yes</title></rect><rect x="421.43" y="221.73" width="63.17" height="11.
 module: ov002
 addr: 0x020bfa74
 size: 1100 bytes
-matched: yes</title></rect><rect x="484.60" y="221.73" width="33.54" height="11.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020bfec0Ev
+matched: yes</title></rect><rect x="484.60" y="221.73" width="33.54" height="11.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15UpdateQuicksandEv
 module: ov002
 addr: 0x020bfec0
 size: 584 bytes
@@ -14485,7 +14485,7 @@ matched: yes</title></rect><rect x="518.14" y="221.73" width="30.55" height="11.
 module: ov002
 addr: 0x020c0108
 size: 532 bytes
-matched: yes</title></rect><rect x="548.69" y="221.73" width="4.13" height="11.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c031cEv
+matched: yes</title></rect><rect x="548.69" y="221.73" width="4.13" height="11.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13GetFloorClassEv
 module: ov002
 addr: 0x020c031c
 size: 72 bytes
@@ -14601,7 +14601,7 @@ matched: yes</title></rect><rect x="573.48" y="249.39" width="10.96" height="11.
 module: ov002
 addr: 0x020c2db8
 size: 192 bytes
-matched: yes</title></rect><rect x="584.44" y="249.39" width="6.85" height="11.66" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c2e78Ev
+matched: yes</title></rect><rect x="584.44" y="249.39" width="6.85" height="11.66" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16CheckWarpRequestEv
 module: ov002
 addr: 0x020c2e78
 size: 120 bytes
@@ -14657,7 +14657,7 @@ matched: yes</title></rect><rect x="558.58" y="261.05" width="4.73" height="11.2
 module: ov002
 addr: 0x020c3d6c
 size: 80 bytes
-matched: yes</title></rect><rect x="563.31" y="261.05" width="1.18" height="11.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c3dbcEv
+matched: yes</title></rect><rect x="563.31" y="261.05" width="1.18" height="11.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14StartEndingFlyEv
 module: ov002
 addr: 0x020c3dbc
 size: 20 bytes
@@ -14665,7 +14665,7 @@ matched: yes</title></rect><rect x="564.49" y="261.05" width="11.12" height="11.
 module: ov002
 addr: 0x020c3dd0
 size: 188 bytes
-matched: yes</title></rect><rect x="575.61" y="261.05" width="1.18" height="11.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c3e8cEv
+matched: yes</title></rect><rect x="575.61" y="261.05" width="1.18" height="11.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9StartWalkEv
 module: ov002
 addr: 0x020c3e8c
 size: 20 bytes
@@ -14681,7 +14681,7 @@ matched: yes</title></rect><rect x="583.90" y="261.05" width="1.18" height="11.2
 module: ov002
 addr: 0x020c3f18
 size: 20 bytes
-matched: yes</title></rect><rect x="585.08" y="261.05" width="1.18" height="11.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c3f2cEv
+matched: yes</title></rect><rect x="585.08" y="261.05" width="1.18" height="11.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c18StartOpeningWakeUpEv
 module: ov002
 addr: 0x020c3f2c
 size: 20 bytes
@@ -14693,11 +14693,11 @@ matched: yes</title></rect><rect x="354.12" y="272.30" width="14.18" height="12.
 module: ov002
 addr: 0x020c4088
 size: 256 bytes
-matched: yes</title></rect><rect x="368.30" y="272.30" width="31.69" height="12.01" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c4188Ev
+matched: yes</title></rect><rect x="368.30" y="272.30" width="31.69" height="12.01" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c11UpdateEventEv
 module: ov002
 addr: 0x020c4188
 size: 572 bytes
-matched: yes</title></rect><rect x="400.00" y="272.30" width="14.18" height="12.01" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c43c4Ej
+matched: yes</title></rect><rect x="400.00" y="272.30" width="14.18" height="12.01" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10StartEventEj
 module: ov002
 addr: 0x020c43c4
 size: 256 bytes
@@ -14793,11 +14793,11 @@ matched: yes</title></rect><rect x="600.93" y="284.31" width="4.74" height="7.30
 module: ov002
 addr: 0x020c5cd8
 size: 52 bytes
-matched: yes</title></rect><rect x="354.12" y="291.61" width="4.94" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c5d0cEv
+matched: yes</title></rect><rect x="354.12" y="291.61" width="4.94" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17CheckDeathBarrierEv
 module: ov002
 addr: 0x020c5d0c
 size: 84 bytes
-matched: yes</title></rect><rect x="359.06" y="291.61" width="8.23" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c5d60Ev
+matched: yes</title></rect><rect x="359.06" y="291.61" width="8.23" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19CheckFellOutOfWorldEv
 module: ov002
 addr: 0x020c5d60
 size: 140 bytes
@@ -14817,7 +14817,7 @@ matched: yes</title></rect><rect x="405.84" y="291.61" width="17.87" height="11.
 module: ov002
 addr: 0x020c607c
 size: 304 bytes
-matched: yes</title></rect><rect x="423.71" y="291.61" width="42.32" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c61acEv
+matched: yes</title></rect><rect x="423.71" y="291.61" width="42.32" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19TryEnterSquishStateEv
 module: ov002
 addr: 0x020c61ac
 size: 720 bytes
@@ -14849,7 +14849,7 @@ matched: yes</title></rect><rect x="549.95" y="291.61" width="11.99" height="11.
 module: ov002
 addr: 0x020c6a10
 size: 204 bytes
-matched: yes</title></rect><rect x="561.94" y="291.61" width="5.64" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c6adcEv
+matched: yes</title></rect><rect x="561.94" y="291.61" width="5.64" height="11.32" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c21TryEnterTeleportStateEv
 module: ov002
 addr: 0x020c6adc
 size: 96 bytes
@@ -14861,7 +14861,7 @@ matched: yes</title></rect><rect x="354.12" y="302.94" width="14.17" height="3.7
 module: ov002
 addr: 0x020c6dc4
 size: 80 bytes
-matched: yes</title></rect><rect x="368.29" y="302.94" width="51.02" height="3.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c6e14Ev
+matched: yes</title></rect><rect x="368.29" y="302.94" width="51.02" height="3.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c20ShowStarCountMessageEv
 module: ov002
 addr: 0x020c6e14
 size: 288 bytes
@@ -14909,7 +14909,7 @@ matched: yes</title></rect><rect x="474.03" y="306.70" width="13.72" height="13.
 module: ov002
 addr: 0x020c7cbc
 size: 276 bytes
-matched: yes</title></rect><rect x="487.75" y="306.70" width="8.95" height="13.39" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c7dd0Ei
+matched: yes</title></rect><rect x="487.75" y="306.70" width="8.95" height="13.39" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15StartLevelEntryEi
 module: ov002
 addr: 0x020c7dd0
 size: 180 bytes
@@ -15089,7 +15089,7 @@ matched: yes</title></rect><rect x="590.93" y="330.43" width="6.39" height="5.42
 module: ov002
 addr: 0x020c9de4
 size: 52 bytes
-matched: yes</title></rect><rect x="597.31" y="330.43" width="4.91" height="5.42" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020c9e18Ev
+matched: yes</title></rect><rect x="597.31" y="330.43" width="4.91" height="5.42" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14ClearNoControlEv
 module: ov002
 addr: 0x020c9e18
 size: 40 bytes
@@ -15101,7 +15101,7 @@ matched: yes</title></rect><rect x="354.12" y="335.85" width="59.91" height="7.3
 module: ov002
 addr: 0x020c9e5c
 size: 664 bytes
-matched: yes</title></rect><rect x="414.03" y="335.85" width="1.80" height="7.38" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ca0f4Ev
+matched: yes</title></rect><rect x="414.03" y="335.85" width="1.80" height="7.38" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16IsStateNoControlEv
 module: ov002
 addr: 0x020ca0f4
 size: 20 bytes
@@ -15121,7 +15121,7 @@ matched: yes</title></rect><rect x="431.71" y="335.85" width="16.60" height="7.3
 module: ov002
 addr: 0x020ca1b8
 size: 184 bytes
-matched: yes</title></rect><rect x="448.31" y="335.85" width="5.41" height="7.38" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ca270Ev
+matched: yes</title></rect><rect x="448.31" y="335.85" width="5.41" height="7.38" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19IsFallingOutOfLevelEv
 module: ov002
 addr: 0x020ca270
 size: 60 bytes
@@ -15177,11 +15177,11 @@ matched: yes</title></rect><rect x="599.17" y="335.85" width="6.50" height="7.38
 module: ov002
 addr: 0x020ca8f8
 size: 72 bytes
-matched: yes</title></rect><rect x="354.12" y="343.23" width="65.52" height="6.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ca940Ev
+matched: yes</title></rect><rect x="354.12" y="343.23" width="65.52" height="6.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16UpdateCameraModeEv
 module: ov002
 addr: 0x020ca940
 size: 672 bytes
-matched: yes</title></rect><rect x="419.64" y="343.23" width="6.24" height="6.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020cabe0Ev
+matched: yes</title></rect><rect x="419.64" y="343.23" width="6.24" height="6.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c23TryEnterCameraZoomStateEv
 module: ov002
 addr: 0x020cabe0
 size: 64 bytes
@@ -15209,7 +15209,7 @@ matched: yes</title></rect><rect x="449.28" y="343.23" width="24.96" height="6.8
 module: ov002
 addr: 0x020cad10
 size: 256 bytes
-matched: yes</title></rect><rect x="474.24" y="343.23" width="22.23" height="6.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020cae10Ev
+matched: yes</title></rect><rect x="474.24" y="343.23" width="22.23" height="6.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12LookAtCameraEv
 module: ov002
 addr: 0x020cae10
 size: 228 bytes
@@ -15273,7 +15273,7 @@ matched: yes</title></rect><rect x="525.08" y="350.05" width="2.11" height="13.8
 module: ov002
 addr: 0x020cc140
 size: 44 bytes
-matched: yes</title></rect><rect x="527.19" y="350.05" width="6.52" height="13.87" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020cc16cEP7daShl_c
+matched: yes</title></rect><rect x="527.19" y="350.05" width="6.52" height="13.87" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14StartShellRideEP7daShl_c
 module: ov002
 addr: 0x020cc16c
 size: 136 bytes
@@ -15373,7 +15373,7 @@ matched: yes</title></rect><rect x="354.12" y="375.77" width="111.44" height="15
 module: ov002
 addr: 0x020cd94c
 size: 2520 bytes
-matched: yes</title></rect><rect x="465.56" y="375.77" width="24.59" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ce324Ev
+matched: yes</title></rect><rect x="465.56" y="375.77" width="24.59" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c22TryEnterWaterJumpStateEv
 module: ov002
 addr: 0x020ce324
 size: 556 bytes
@@ -15389,11 +15389,11 @@ matched: yes</title></rect><rect x="515.98" y="375.77" width="12.91" height="15.
 module: ov002
 addr: 0x020ce798
 size: 292 bytes
-matched: yes</title></rect><rect x="528.89" y="375.77" width="11.85" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ce8bcEi
+matched: yes</title></rect><rect x="528.89" y="375.77" width="11.85" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c23SpawnWaterSurfaceEffectEi
 module: ov002
 addr: 0x020ce8bc
 size: 268 bytes
-matched: yes</title></rect><rect x="540.75" y="375.77" width="13.27" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ce9c8Ev
+matched: yes</title></rect><rect x="540.75" y="375.77" width="13.27" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16SpawnWaterSplashEv
 module: ov002
 addr: 0x020ce9c8
 size: 300 bytes
@@ -15401,7 +15401,7 @@ matched: yes</title></rect><rect x="554.01" y="375.77" width="4.25" height="15.0
 module: ov002
 addr: 0x020ceaf4
 size: 96 bytes
-matched: yes</title></rect><rect x="558.26" y="375.77" width="1.77" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020ceb54Ev
+matched: yes</title></rect><rect x="558.26" y="375.77" width="1.77" height="15.05" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16IsHeadUnderwaterEv
 module: ov002
 addr: 0x020ceb54
 size: 40 bytes
@@ -15425,7 +15425,7 @@ matched: yes</title></rect><rect x="354.12" y="390.82" width="45.48" height="9.4
 module: ov002
 addr: 0x020cef84
 size: 648 bytes
-matched: yes</title></rect><rect x="399.60" y="390.82" width="16.56" height="9.48" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020cf20cEv
+matched: yes</title></rect><rect x="399.60" y="390.82" width="16.56" height="9.48" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16GetCeilingGrateYEv
 module: ov002
 addr: 0x020cf20c
 size: 236 bytes
@@ -15433,7 +15433,7 @@ matched: yes</title></rect><rect x="416.16" y="390.82" width="9.83" height="9.48
 module: ov002
 addr: 0x020cf2f8
 size: 140 bytes
-matched: yes</title></rect><rect x="425.99" y="390.82" width="1.40" height="9.48" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020cf384Ev
+matched: yes</title></rect><rect x="425.99" y="390.82" width="1.40" height="9.48" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10StopMovingEv
 module: ov002
 addr: 0x020cf384
 size: 20 bytes
@@ -15445,7 +15445,7 @@ matched: yes</title></rect><rect x="483.82" y="390.82" width="4.77" height="9.48
 module: ov002
 addr: 0x020cf6bc
 size: 68 bytes
-matched: yes</title></rect><rect x="488.60" y="390.82" width="1.40" height="9.48" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020cf700Ev
+matched: yes</title></rect><rect x="488.60" y="390.82" width="1.40" height="9.48" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c20IsHangingFromCeilingEv
 module: ov002
 addr: 0x020cf700
 size: 20 bytes
@@ -15473,15 +15473,15 @@ matched: yes</title></rect><rect x="372.20" y="400.30" width="45.44" height="10.
 module: ov002
 addr: 0x020cfea4
 size: 724 bytes
-matched: yes</title></rect><rect x="417.63" y="400.30" width="64.77" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d0178Eii
+matched: yes</title></rect><rect x="417.63" y="400.30" width="64.77" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9FindLedgeEii
 module: ov002
 addr: 0x020d0178
 size: 1032 bytes
-matched: yes</title></rect><rect x="482.40" y="400.30" width="20.08" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d0580Ev
+matched: yes</title></rect><rect x="482.40" y="400.30" width="20.08" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12TryGrabLedgeEv
 module: ov002
 addr: 0x020d0580
 size: 320 bytes
-matched: yes</title></rect><rect x="502.49" y="400.30" width="22.34" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d06c0Ev
+matched: yes</title></rect><rect x="502.49" y="400.30" width="22.34" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c18TryGrabLedgeBehindEv
 module: ov002
 addr: 0x020d06c0
 size: 356 bytes
@@ -15497,7 +15497,7 @@ matched: yes</title></rect><rect x="541.40" y="400.30" width="1.76" height="10.6
 module: ov002
 addr: 0x020d092c
 size: 28 bytes
-matched: yes</title></rect><rect x="543.16" y="400.30" width="15.82" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d0948Ev
+matched: yes</title></rect><rect x="543.16" y="400.30" width="15.82" height="10.60" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13DropFromLedgeEv
 module: ov002
 addr: 0x020d0948
 size: 252 bytes
@@ -15509,7 +15509,7 @@ matched: yes</title></rect><rect x="592.11" y="400.30" width="13.56" height="10.
 module: ov002
 addr: 0x020d0c54
 size: 216 bytes
-matched: yes</title></rect><rect x="354.12" y="410.91" width="5.77" height="8.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d0d2cEv
+matched: yes</title></rect><rect x="354.12" y="410.91" width="5.77" height="8.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c18IsHangingFromLedgeEv
 module: ov002
 addr: 0x020d0d2c
 size: 76 bytes
@@ -15537,7 +15537,7 @@ matched: yes</title></rect><rect x="448.30" y="410.91" width="13.06" height="8.7
 module: ov002
 addr: 0x020d1204
 size: 172 bytes
-matched: yes</title></rect><rect x="461.36" y="410.91" width="12.46" height="8.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d12b0Ev
+matched: yes</title></rect><rect x="461.36" y="410.91" width="12.46" height="8.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15TryCrouchAttackEv
 module: ov002
 addr: 0x020d12b0
 size: 164 bytes
@@ -15585,11 +15585,11 @@ matched: yes</title></rect><rect x="449.53" y="419.67" width="2.17" height="14.7
 module: ov002
 addr: 0x020d225c
 size: 48 bytes
-matched: yes</title></rect><rect x="451.70" y="419.67" width="4.34" height="14.73" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d228cEv
+matched: yes</title></rect><rect x="451.70" y="419.67" width="4.34" height="14.73" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10FallAsleepEv
 module: ov002
 addr: 0x020d228c
 size: 96 bytes
-matched: yes</title></rect><rect x="456.04" y="419.67" width="6.32" height="14.73" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d22ecEi
+matched: yes</title></rect><rect x="456.04" y="419.67" width="6.32" height="14.73" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c16CheckWaitCancelsEi
 module: ov002
 addr: 0x020d22ec
 size: 140 bytes
@@ -15609,7 +15609,7 @@ matched: yes</title></rect><rect x="589.40" y="419.67" width="7.95" height="14.7
 module: ov002
 addr: 0x020d2e74
 size: 176 bytes
-matched: yes</title></rect><rect x="597.35" y="419.67" width="8.31" height="14.73" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d2f24Ev
+matched: yes</title></rect><rect x="597.35" y="419.67" width="8.31" height="14.73" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17UpdateSleepBubbleEv
 module: ov002
 addr: 0x020d2f24
 size: 184 bytes
@@ -15621,7 +15621,7 @@ matched: yes</title></rect><rect x="393.05" y="434.40" width="25.18" height="12.
 module: ov002
 addr: 0x020d32bc
 size: 476 bytes
-matched: yes</title></rect><rect x="418.22" y="434.40" width="1.90" height="12.58" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d3498Ev
+matched: yes</title></rect><rect x="418.22" y="434.40" width="1.90" height="12.58" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10TurnAroundEv
 module: ov002
 addr: 0x020d3498
 size: 36 bytes
@@ -15657,7 +15657,7 @@ matched: yes</title></rect><rect x="406.71" y="446.99" width="0.88" height="9.11
 module: ov002
 addr: 0x020d4540
 size: 12 bytes
-matched: yes</title></rect><rect x="407.59" y="446.99" width="8.47" height="9.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d454cEv
+matched: yes</title></rect><rect x="407.59" y="446.99" width="8.47" height="9.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12StartBrakingEv
 module: ov002
 addr: 0x020d454c
 size: 116 bytes
@@ -15665,7 +15665,7 @@ matched: yes</title></rect><rect x="416.06" y="446.99" width="28.63" height="9.1
 module: ov002
 addr: 0x020d45c0
 size: 392 bytes
-matched: yes</title></rect><rect x="444.69" y="446.99" width="91.74" height="9.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d4748Ev
+matched: yes</title></rect><rect x="444.69" y="446.99" width="91.74" height="9.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14UpdateWalkAnimEv
 module: ov002
 addr: 0x020d4748
 size: 1256 bytes
@@ -15697,7 +15697,7 @@ matched: yes</title></rect><rect x="394.76" y="456.10" width="9.11" height="11.4
 module: ov002
 addr: 0x020d529c
 size: 156 bytes
-matched: yes</title></rect><rect x="403.87" y="456.10" width="6.77" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d5338Ev
+matched: yes</title></rect><rect x="403.87" y="456.10" width="6.77" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c21TryEnterBurnLavaStateEv
 module: ov002
 addr: 0x020d5338
 size: 116 bytes
@@ -15753,7 +15753,7 @@ matched: yes</title></rect><rect x="595.62" y="456.10" width="3.50" height="11.4
 module: ov002
 addr: 0x020d600c
 size: 60 bytes
-matched: yes</title></rect><rect x="599.13" y="456.10" width="3.50" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d6048Ev
+matched: yes</title></rect><rect x="599.13" y="456.10" width="3.50" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c11IsInsideEggEv
 module: ov002
 addr: 0x020d6048
 size: 60 bytes
@@ -15769,11 +15769,11 @@ matched: yes</title></rect><rect x="387.75" y="467.50" width="3.50" height="11.4
 module: ov002
 addr: 0x020d62f8
 size: 60 bytes
-matched: yes</title></rect><rect x="391.26" y="467.50" width="3.04" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d6334EP8dActor_c
+matched: yes</title></rect><rect x="391.26" y="467.50" width="3.04" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17AddToHeldObjQueueEP8dActor_c
 module: ov002
 addr: 0x020d6334
 size: 52 bytes
-matched: yes</title></rect><rect x="394.29" y="467.50" width="15.65" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d6368Ev
+matched: yes</title></rect><rect x="394.29" y="467.50" width="15.65" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8SpawnEggEv
 module: ov002
 addr: 0x020d6368
 size: 268 bytes
@@ -15813,7 +15813,7 @@ matched: yes</title></rect><rect x="585.35" y="467.50" width="5.37" height="11.4
 module: ov002
 addr: 0x020d7030
 size: 92 bytes
-matched: yes</title></rect><rect x="590.72" y="467.50" width="14.95" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d708cEv
+matched: yes</title></rect><rect x="590.72" y="467.50" width="14.95" height="11.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13FindEatTargetEv
 module: ov002
 addr: 0x020d708c
 size: 256 bytes
@@ -15845,11 +15845,11 @@ matched: yes</title></rect><rect x="541.29" y="478.90" width="28.22" height="12.
 module: ov002
 addr: 0x020d7ed0
 size: 512 bytes
-matched: yes</title></rect><rect x="569.51" y="478.90" width="3.97" height="12.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d80d0Ev
+matched: yes</title></rect><rect x="569.51" y="478.90" width="3.97" height="12.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c7EndFireEv
 module: ov002
 addr: 0x020d80d0
 size: 72 bytes
-matched: yes</title></rect><rect x="573.48" y="478.90" width="3.53" height="12.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d8118Ev
+matched: yes</title></rect><rect x="573.48" y="478.90" width="3.53" height="12.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8InitFireEv
 module: ov002
 addr: 0x020d8118
 size: 64 bytes
@@ -15873,7 +15873,7 @@ matched: yes</title></rect><rect x="597.51" y="478.90" width="1.98" height="12.0
 module: ov002
 addr: 0x020d82cc
 size: 36 bytes
-matched: yes</title></rect><rect x="599.49" y="478.90" width="6.17" height="12.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d82f0Ev
+matched: yes</title></rect><rect x="599.49" y="478.90" width="6.17" height="12.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12IsVulnerableEv
 module: ov002
 addr: 0x020d82f0
 size: 112 bytes
@@ -15901,15 +15901,15 @@ matched: yes</title></rect><rect x="435.99" y="490.97" width="15.50" height="10.
 module: ov002
 addr: 0x020d8854
 size: 240 bytes
-matched: yes</title></rect><rect x="451.48" y="490.97" width="17.30" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d8944EPS_S0_
+matched: yes</title></rect><rect x="451.48" y="490.97" width="17.30" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12ClashAttacksEPS_S0_
 module: ov002
 addr: 0x020d8944
 size: 268 bytes
-matched: yes</title></rect><rect x="468.79" y="490.97" width="45.45" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d8a50Ei
+matched: yes</title></rect><rect x="468.79" y="490.97" width="45.45" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c21UpdatePunchKickAttackEi
 module: ov002
 addr: 0x020d8a50
 size: 704 bytes
-matched: yes</title></rect><rect x="514.24" y="490.97" width="22.73" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d8d10EP7Vector3
+matched: yes</title></rect><rect x="514.24" y="490.97" width="22.73" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c20SpawnAttackHitEffectEP7Vector3
 module: ov002
 addr: 0x020d8d10
 size: 352 bytes
@@ -15917,15 +15917,15 @@ matched: yes</title></rect><rect x="536.97" y="490.97" width="54.23" height="10.
 module: ov002
 addr: 0x020d8e70
 size: 840 bytes
-matched: yes</title></rect><rect x="591.20" y="490.97" width="2.58" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d91b8Ei
+matched: yes</title></rect><rect x="591.20" y="490.97" width="2.58" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13PlayHurtVoiceEi
 module: ov002
 addr: 0x020d91b8
 size: 40 bytes
-matched: yes</title></rect><rect x="593.79" y="490.97" width="11.88" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d91e0Eii
+matched: yes</title></rect><rect x="593.79" y="490.97" width="11.88" height="10.31" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10TakeDamageEii
 module: ov002
 addr: 0x020d91e0
 size: 184 bytes
-matched: yes</title></rect><rect x="354.12" y="501.28" width="11.04" height="8.92" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d9298Ev
+matched: yes</title></rect><rect x="354.12" y="501.28" width="11.04" height="8.92" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c15BounceOffPlayerEv
 module: ov002
 addr: 0x020d9298
 size: 148 bytes
@@ -15933,11 +15933,11 @@ matched: yes</title></rect><rect x="365.16" y="501.28" width="9.55" height="8.92
 module: ov002
 addr: 0x020d932c
 size: 128 bytes
-matched: yes</title></rect><rect x="374.71" y="501.28" width="21.48" height="8.92" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d93acEv
+matched: yes</title></rect><rect x="374.71" y="501.28" width="21.48" height="8.92" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10BlowOffCapEv
 module: ov002
 addr: 0x020d93ac
 size: 288 bytes
-matched: yes</title></rect><rect x="396.19" y="501.28" width="29.24" height="8.92" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020d94ccEv
+matched: yes</title></rect><rect x="396.19" y="501.28" width="29.24" height="8.92" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8DropStarEv
 module: ov002
 addr: 0x020d94cc
 size: 392 bytes
@@ -16017,7 +16017,7 @@ matched: yes</title></rect><rect x="511.70" y="510.20" width="9.79" height="10.8
 module: ov002
 addr: 0x020da9d4
 size: 160 bytes
-matched: yes</title></rect><rect x="521.49" y="510.20" width="9.79" height="10.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020daa74Ev
+matched: yes</title></rect><rect x="521.49" y="510.20" width="9.79" height="10.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12ThrowHeldObjEv
 module: ov002
 addr: 0x020daa74
 size: 160 bytes
@@ -16029,7 +16029,7 @@ matched: yes</title></rect><rect x="539.84" y="510.20" width="16.88" height="10.
 module: ov002
 addr: 0x020daba0
 size: 276 bytes
-matched: yes</title></rect><rect x="556.73" y="510.20" width="26.92" height="10.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dacb4EP8dActor_c
+matched: yes</title></rect><rect x="556.73" y="510.20" width="26.92" height="10.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12StartHoldingEP8dActor_c
 module: ov002
 addr: 0x020dacb4
 size: 440 bytes
@@ -16065,15 +16065,15 @@ matched: yes</title></rect><rect x="453.07" y="521.08" width="8.94" height="8.64
 module: ov002
 addr: 0x020db4d8
 size: 116 bytes
-matched: yes</title></rect><rect x="462.01" y="521.08" width="12.95" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020db54cEiis
+matched: yes</title></rect><rect x="462.01" y="521.08" width="12.95" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8BeThrownEiis
 module: ov002
 addr: 0x020db54c
 size: 168 bytes
-matched: yes</title></rect><rect x="474.96" y="521.08" width="9.86" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020db5f4EP8dActor_c
+matched: yes</title></rect><rect x="474.96" y="521.08" width="9.86" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9GrabbedByEP8dActor_c
 module: ov002
 addr: 0x020db5f4
 size: 128 bytes
-matched: yes</title></rect><rect x="484.83" y="521.08" width="11.10" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020db674Eiii
+matched: yes</title></rect><rect x="484.83" y="521.08" width="11.10" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c9KnockBackEiii
 module: ov002
 addr: 0x020db674
 size: 144 bytes
@@ -16081,7 +16081,7 @@ matched: yes</title></rect><rect x="495.92" y="521.08" width="33.91" height="8.6
 module: ov002
 addr: 0x020db704
 size: 440 bytes
-matched: yes</title></rect><rect x="529.83" y="521.08" width="2.16" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020db8bcEh
+matched: yes</title></rect><rect x="529.83" y="521.08" width="2.16" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14StartScaleAnimEh
 module: ov002
 addr: 0x020db8bc
 size: 28 bytes
@@ -16089,31 +16089,31 @@ matched: yes</title></rect><rect x="531.99" y="521.08" width="23.74" height="8.6
 module: ov002
 addr: 0x020db8d8
 size: 308 bytes
-matched: yes</title></rect><rect x="555.73" y="521.08" width="17.26" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dba0cEv
+matched: yes</title></rect><rect x="555.73" y="521.08" width="17.26" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c25SetStomachSlideAttackClsnEv
 module: ov002
 addr: 0x020dba0c
 size: 224 bytes
-matched: yes</title></rect><rect x="572.99" y="521.08" width="16.34" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dbaecEv
+matched: yes</title></rect><rect x="572.99" y="521.08" width="16.34" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c22SetSlideKickAttackClsnEv
 module: ov002
 addr: 0x020dbaec
 size: 212 bytes
-matched: yes</title></rect><rect x="589.33" y="521.08" width="16.34" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dbbc0Ev
+matched: yes</title></rect><rect x="589.33" y="521.08" width="16.34" height="8.64" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c22SetSweepKickAttackClsnEv
 module: ov002
 addr: 0x020dbbc0
 size: 212 bytes
-matched: yes</title></rect><rect x="354.12" y="529.72" width="48.06" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dbc94Ev
+matched: yes</title></rect><rect x="354.12" y="529.72" width="48.06" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c24SetGroundPoundAttackClsnEv
 module: ov002
 addr: 0x020dbc94
 size: 256 bytes
-matched: yes</title></rect><rect x="402.18" y="529.72" width="41.30" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dbd94Ev
+matched: yes</title></rect><rect x="402.18" y="529.72" width="41.30" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17SetKickAttackClsnEv
 module: ov002
 addr: 0x020dbd94
 size: 220 bytes
-matched: yes</title></rect><rect x="443.48" y="529.72" width="41.30" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dbe70Ev
+matched: yes</title></rect><rect x="443.48" y="529.72" width="41.30" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c24SetSecondPunchAttackClsnEv
 module: ov002
 addr: 0x020dbe70
 size: 220 bytes
-matched: yes</title></rect><rect x="484.77" y="529.72" width="39.80" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dbf4cEv
+matched: yes</title></rect><rect x="484.77" y="529.72" width="39.80" height="3.55" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c23SetFirstPunchAttackClsnEv
 module: ov002
 addr: 0x020dbf4c
 size: 212 bytes
@@ -16201,7 +16201,7 @@ matched: yes</title></rect><rect x="419.19" y="545.42" width="8.99" height="10.0
 module: ov002
 addr: 0x020dd79c
 size: 136 bytes
-matched: yes</title></rect><rect x="428.18" y="545.42" width="9.79" height="10.06" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020dd824Ev
+matched: yes</title></rect><rect x="428.18" y="545.42" width="9.79" height="10.06" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c23TryEnterDizzyStarsStateEv
 module: ov002
 addr: 0x020dd824
 size: 148 bytes
@@ -16241,7 +16241,7 @@ matched: yes</title></rect><rect x="354.12" y="555.49" width="8.67" height="10.4
 module: ov002
 addr: 0x020de2a0
 size: 136 bytes
-matched: yes</title></rect><rect x="362.79" y="555.49" width="1.28" height="10.44" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020de328Ev
+matched: yes</title></rect><rect x="362.79" y="555.49" width="1.28" height="10.44" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c17IsTornadoSpinningEv
 module: ov002
 addr: 0x020de328
 size: 20 bytes
@@ -16269,7 +16269,7 @@ matched: yes</title></rect><rect x="452.85" y="555.49" width="11.99" height="10.
 module: ov002
 addr: 0x020de8ac
 size: 188 bytes
-matched: yes</title></rect><rect x="464.84" y="555.49" width="9.69" height="10.44" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020de968Ev
+matched: yes</title></rect><rect x="464.84" y="555.49" width="9.69" height="10.44" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10EndBalloonEv
 module: ov002
 addr: 0x020de968
 size: 152 bytes
@@ -16337,7 +16337,7 @@ matched: yes</title></rect><rect x="428.34" y="565.92" width="6.00" height="11.9
 module: ov002
 addr: 0x020df740
 size: 108 bytes
-matched: yes</title></rect><rect x="434.34" y="565.92" width="4.00" height="11.98" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020df7acEv
+matched: yes</title></rect><rect x="434.34" y="565.92" width="4.00" height="11.98" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10ReleaseOwlEv
 module: ov002
 addr: 0x020df7ac
 size: 72 bytes
@@ -16345,7 +16345,7 @@ matched: yes</title></rect><rect x="438.34" y="565.92" width="4.22" height="11.9
 module: ov002
 addr: 0x020df7f4
 size: 76 bytes
-matched: yes</title></rect><rect x="442.56" y="565.92" width="9.78" height="11.98" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020df840EP8dActor_cP7Vector3
+matched: yes</title></rect><rect x="442.56" y="565.92" width="9.78" height="11.98" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c7GrabOwlEP8dActor_cP7Vector3
 module: ov002
 addr: 0x020df840
 size: 176 bytes
@@ -16361,7 +16361,7 @@ matched: yes</title></rect><rect x="588.11" y="565.92" width="9.78" height="11.9
 module: ov002
 addr: 0x020e027c
 size: 176 bytes
-matched: yes</title></rect><rect x="597.89" y="565.92" width="7.78" height="11.98" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e032cEv
+matched: yes</title></rect><rect x="597.89" y="565.92" width="7.78" height="11.98" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8EndWingsEv
 module: ov002
 addr: 0x020e032c
 size: 140 bytes
@@ -16369,7 +16369,7 @@ matched: yes</title></rect><rect x="354.12" y="577.90" width="12.78" height="10.
 module: ov002
 addr: 0x020e03b8
 size: 192 bytes
-matched: yes</title></rect><rect x="366.90" y="577.90" width="2.93" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e0478Ev
+matched: yes</title></rect><rect x="366.90" y="577.90" width="2.93" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c8IsFlyingEv
 module: ov002
 addr: 0x020e0478
 size: 44 bytes
@@ -16385,7 +16385,7 @@ matched: yes</title></rect><rect x="436.37" y="577.90" width="31.41" height="10.
 module: ov002
 addr: 0x020e088c
 size: 472 bytes
-matched: yes</title></rect><rect x="467.78" y="577.90" width="4.53" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e0a64Ev
+matched: yes</title></rect><rect x="467.78" y="577.90" width="4.53" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c14GetLandingAnimEv
 module: ov002
 addr: 0x020e0a64
 size: 68 bytes
@@ -16405,7 +16405,7 @@ matched: yes</title></rect><rect x="495.47" y="577.90" width="13.31" height="10.
 module: ov002
 addr: 0x020e0c04
 size: 200 bytes
-matched: yes</title></rect><rect x="508.77" y="577.90" width="6.12" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e0cccEP8dActor_c
+matched: yes</title></rect><rect x="508.77" y="577.90" width="6.12" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c24TryEnterCrazedCrateStateEP8dActor_c
 module: ov002
 addr: 0x020e0ccc
 size: 92 bytes
@@ -16429,7 +16429,7 @@ matched: yes</title></rect><rect x="565.47" y="577.90" width="9.05" height="10.0
 module: ov002
 addr: 0x020e1020
 size: 136 bytes
-matched: yes</title></rect><rect x="574.52" y="577.90" width="2.93" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e10a8Ev
+matched: yes</title></rect><rect x="574.52" y="577.90" width="2.93" height="10.00" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c10IsSpinningEv
 module: ov002
 addr: 0x020e10a8
 size: 44 bytes
@@ -16585,7 +16585,7 @@ matched: yes</title></rect><rect x="380.08" y="617.38" width="64.64" height="10.
 module: ov002
 addr: 0x020e3f90
 size: 996 bytes
-matched: yes</title></rect><rect x="444.72" y="617.38" width="14.02" height="10.26" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e4374EPiS0_
+matched: yes</title></rect><rect x="444.72" y="617.38" width="14.02" height="10.26" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c13GetShadowSizeEPiS0_
 module: ov002
 addr: 0x020e4374
 size: 216 bytes
@@ -16629,7 +16629,7 @@ matched: yes</title></rect><rect x="357.04" y="642.57" width="7.66" height="7.30
 module: ov002
 addr: 0x020e6350
 size: 84 bytes
-matched: yes</title></rect><rect x="364.69" y="642.57" width="9.48" height="7.30" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e63a4Ev
+matched: yes</title></rect><rect x="364.69" y="642.57" width="9.48" height="7.30" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c12InitBodyClsnEv
 module: ov002
 addr: 0x020e63a4
 size: 104 bytes
@@ -16637,7 +16637,7 @@ matched: yes</title></rect><rect x="374.17" y="642.57" width="80.57" height="7.3
 module: ov002
 addr: 0x020e640c
 size: 884 bytes
-matched: yes</title></rect><rect x="454.74" y="642.57" width="3.65" height="7.30" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c19func_ov002_020e6780Ev
+matched: yes</title></rect><rect x="454.74" y="642.57" width="3.65" height="7.30" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daPly_c20ResetHeadAndSpineRotEv
 module: ov002
 addr: 0x020e6780
 size: 40 bytes
@@ -17693,39 +17693,39 @@ matched: yes</title></rect><rect x="483.30" y="757.30" width="1.12" height="7.14
 module: ov002
 addr: 0x020f26d4
 size: 12 bytes
-matched: yes</title></rect><rect x="484.42" y="757.30" width="16.41" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f26e0Ev
+matched: yes</title></rect><rect x="484.42" y="757.30" width="16.41" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12DrawSparklesEv
 module: ov002
 addr: 0x020f26e0
 size: 176 bytes
-matched: yes</title></rect><rect x="500.84" y="757.30" width="8.21" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2790Eiiis
+matched: yes</title></rect><rect x="500.84" y="757.30" width="8.21" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12SpawnSparkleEiiis
 module: ov002
 addr: 0x020f2790
 size: 88 bytes
-matched: yes</title></rect><rect x="509.04" y="757.30" width="34.32" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f27e8Ev
+matched: yes</title></rect><rect x="509.04" y="757.30" width="34.32" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll11UpdateBurstEv
 module: ov002
 addr: 0x020f27e8
 size: 368 bytes
-matched: yes</title></rect><rect x="543.37" y="757.30" width="4.10" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2958Ev
+matched: yes</title></rect><rect x="543.37" y="757.30" width="4.10" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10StartBurstEv
 module: ov002
 addr: 0x020f2958
 size: 44 bytes
-matched: yes</title></rect><rect x="547.47" y="757.30" width="1.12" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2984Ev
+matched: yes</title></rect><rect x="547.47" y="757.30" width="1.12" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll9StopBurstEv
 module: ov002
 addr: 0x020f2984
 size: 12 bytes
-matched: yes</title></rect><rect x="548.59" y="757.30" width="17.16" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2990Ev
+matched: yes</title></rect><rect x="548.59" y="757.30" width="17.16" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10DrawTheEndEv
 module: ov002
 addr: 0x020f2990
 size: 184 bytes
-matched: yes</title></rect><rect x="565.75" y="757.30" width="2.98" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2a48Ev
+matched: yes</title></rect><rect x="565.75" y="757.30" width="2.98" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10ShowTheEndEv
 module: ov002
 addr: 0x020f2a48
 size: 32 bytes
-matched: yes</title></rect><rect x="568.73" y="757.30" width="1.49" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2a68Ev
+matched: yes</title></rect><rect x="568.73" y="757.30" width="1.49" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10HideTheEndEv
 module: ov002
 addr: 0x020f2a68
 size: 16 bytes
-matched: yes</title></rect><rect x="570.23" y="757.30" width="1.49" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2a78Ei
+matched: yes</title></rect><rect x="570.23" y="757.30" width="1.49" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12FinishCreditEi
 module: ov002
 addr: 0x020f2a78
 size: 16 bytes
@@ -17733,11 +17733,11 @@ matched: yes</title></rect><rect x="571.72" y="757.30" width="9.33" height="7.14
 module: ov002
 addr: 0x020f2a88
 size: 100 bytes
-matched: yes</title></rect><rect x="581.04" y="757.30" width="24.62" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2aecEi
+matched: yes</title></rect><rect x="581.04" y="757.30" width="24.62" height="7.14" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12FadeInCreditEi
 module: ov002
 addr: 0x020f2aec
 size: 264 bytes
-matched: yes</title></rect><rect x="369.52" y="764.43" width="7.34" height="25.38" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2bf4Ei
+matched: yes</title></rect><rect x="369.52" y="764.43" width="7.34" height="25.38" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll13FadeOutCreditEi
 module: ov002
 addr: 0x020f2bf4
 size: 280 bytes
@@ -17749,7 +17749,7 @@ matched: yes</title></rect><rect x="369.52" y="798.87" width="7.34" height="9.06
 module: ov002
 addr: 0x020f2d70
 size: 100 bytes
-matched: yes</title></rect><rect x="369.52" y="807.94" width="7.34" height="8.34" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2dd4Ev
+matched: yes</title></rect><rect x="369.52" y="807.94" width="7.34" height="8.34" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12UpdateCreditEv
 module: ov002
 addr: 0x020f2dd4
 size: 92 bytes
@@ -17757,39 +17757,39 @@ matched: yes</title></rect><rect x="369.52" y="816.27" width="7.34" height="10.1
 module: ov002
 addr: 0x020f2e30
 size: 112 bytes
-matched: yes</title></rect><rect x="369.52" y="826.43" width="7.34" height="1.09" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2ea0Ev
+matched: yes</title></rect><rect x="369.52" y="826.43" width="7.34" height="1.09" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10StopCreditEv
 module: ov002
 addr: 0x020f2ea0
 size: 12 bytes
-matched: yes</title></rect><rect x="369.52" y="827.51" width="7.34" height="9.79" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2eacEv
+matched: yes</title></rect><rect x="369.52" y="827.51" width="7.34" height="9.79" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll9DrawDollsEv
 module: ov002
 addr: 0x020f2eac
 size: 108 bytes
-matched: yes</title></rect><rect x="369.52" y="837.30" width="7.34" height="6.89" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2f18Eii
+matched: yes</title></rect><rect x="369.52" y="837.30" width="7.34" height="6.89" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll9MoveDollsEii
 module: ov002
 addr: 0x020f2f18
 size: 76 bytes
-matched: yes</title></rect><rect x="369.52" y="844.19" width="7.34" height="5.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2f64Ev
+matched: yes</title></rect><rect x="369.52" y="844.19" width="7.34" height="5.08" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll17AdvanceDollFramesEv
 module: ov002
 addr: 0x020f2f64
 size: 56 bytes
-matched: yes</title></rect><rect x="369.52" y="849.26" width="7.34" height="28.28" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f2f9cEi
+matched: yes</title></rect><rect x="369.52" y="849.26" width="7.34" height="28.28" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10PlaceDollsEi
 module: ov002
 addr: 0x020f2f9c
 size: 312 bytes
-matched: yes</title></rect><rect x="369.52" y="877.54" width="7.34" height="3.26" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f30d4Ev
+matched: yes</title></rect><rect x="369.52" y="877.54" width="7.34" height="3.26" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10ClearDollsEv
 module: ov002
 addr: 0x020f30d4
 size: 36 bytes
-matched: yes</title></rect><rect x="369.52" y="880.80" width="7.34" height="44.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f30f8Ei
+matched: yes</title></rect><rect x="369.52" y="880.80" width="7.34" height="44.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll11WidenWindowEi
 module: ov002
 addr: 0x020f30f8
 size: 492 bytes
-matched: yes</title></rect><rect x="369.52" y="925.40" width="7.34" height="3.99" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f32e4Ei
+matched: yes</title></rect><rect x="369.52" y="925.40" width="7.34" height="3.99" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll16SetupWidenWindowEi
 module: ov002
 addr: 0x020f32e4
 size: 44 bytes
-matched: yes</title></rect><rect x="369.52" y="929.38" width="7.34" height="6.89" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f3310Ei
+matched: yes</title></rect><rect x="369.52" y="929.38" width="7.34" height="6.89" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll17UpdateWidenWindowEi
 module: ov002
 addr: 0x020f3310
 size: 76 bytes
@@ -17797,51 +17797,51 @@ matched: yes</title></rect><rect x="369.52" y="936.27" width="7.34" height="15.9
 module: ov002
 addr: 0x020f335c
 size: 176 bytes
-matched: yes</title></rect><rect x="369.52" y="952.22" width="7.34" height="15.95" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f340cEi
+matched: yes</title></rect><rect x="369.52" y="952.22" width="7.34" height="15.95" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll15ShrinkWindowTopEi
 module: ov002
 addr: 0x020f340c
 size: 176 bytes
-matched: yes</title></rect><rect x="369.52" y="968.17" width="7.34" height="26.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f34bcEi
+matched: yes</title></rect><rect x="369.52" y="968.17" width="7.34" height="26.83" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10GrowWindowEi
 module: ov002
 addr: 0x020f34bc
 size: 296 bytes
-matched: yes</title></rect><rect x="376.87" y="764.43" width="38.88" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f35e4Ei
+matched: yes</title></rect><rect x="376.87" y="764.43" width="38.88" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll15BeginOpenWindowEi
 module: ov002
 addr: 0x020f35e4
 size: 348 bytes
-matched: yes</title></rect><rect x="415.74" y="764.43" width="8.49" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f3740Ei
+matched: yes</title></rect><rect x="415.74" y="764.43" width="8.49" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll16UpdateOpenWindowEi
 module: ov002
 addr: 0x020f3740
 size: 76 bytes
-matched: yes</title></rect><rect x="424.23" y="764.43" width="2.23" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f378cEi
+matched: yes</title></rect><rect x="424.23" y="764.43" width="2.23" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll15ResetWindowStepEi
 module: ov002
 addr: 0x020f378c
 size: 20 bytes
-matched: yes</title></rect><rect x="426.47" y="764.43" width="10.28" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f37a0Ev
+matched: yes</title></rect><rect x="426.47" y="764.43" width="10.28" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12UpdateWindowEv
 module: ov002
 addr: 0x020f37a0
 size: 92 bytes
-matched: yes</title></rect><rect x="436.75" y="764.43" width="4.92" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f37fcEv
+matched: yes</title></rect><rect x="436.75" y="764.43" width="4.92" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll16StartWidenWindowEv
 module: ov002
 addr: 0x020f37fc
 size: 44 bytes
-matched: yes</title></rect><rect x="441.66" y="764.43" width="33.52" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f3828Ev
+matched: yes</title></rect><rect x="441.66" y="764.43" width="33.52" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll11SetupWindowEv
 module: ov002
 addr: 0x020f3828
 size: 300 bytes
-matched: yes</title></rect><rect x="475.18" y="764.43" width="2.68" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f3954Ev
+matched: yes</title></rect><rect x="475.18" y="764.43" width="2.68" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll15StartOpenWindowEv
 module: ov002
 addr: 0x020f3954
 size: 24 bytes
-matched: yes</title></rect><rect x="477.86" y="764.43" width="1.34" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f396cEv
+matched: yes</title></rect><rect x="477.86" y="764.43" width="1.34" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll10StopWindowEv
 module: ov002
 addr: 0x020f396c
 size: 12 bytes
-matched: yes</title></rect><rect x="479.20" y="764.43" width="12.96" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f3978Ev
+matched: yes</title></rect><rect x="479.20" y="764.43" width="12.96" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll9DrawStarsEv
 module: ov002
 addr: 0x020f3978
 size: 116 bytes
-matched: yes</title></rect><rect x="492.16" y="764.43" width="28.15" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f39ecEi
+matched: yes</title></rect><rect x="492.16" y="764.43" width="28.15" height="5.96" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll15UpdateStarFrameEi
 module: ov002
 addr: 0x020f39ec
 size: 252 bytes
@@ -17921,23 +17921,23 @@ matched: yes</title></rect><rect x="497.78" y="770.39" width="35.22" height="4.7
 module: ov002
 addr: 0x020f5894
 size: 252 bytes
-matched: yes</title></rect><rect x="533.00" y="770.39" width="30.74" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5990Ev
+matched: yes</title></rect><rect x="533.00" y="770.39" width="30.74" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll11UpdateStarsEv
 module: ov002
 addr: 0x020f5990
 size: 220 bytes
-matched: yes</title></rect><rect x="563.74" y="770.39" width="5.59" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5a6cEv
+matched: yes</title></rect><rect x="563.74" y="770.39" width="5.59" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll15DeactivateStarsEv
 module: ov002
 addr: 0x020f5a6c
 size: 40 bytes
-matched: yes</title></rect><rect x="569.33" y="770.39" width="8.94" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5a94Ev
+matched: yes</title></rect><rect x="569.33" y="770.39" width="8.94" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll23CountUnlockedCharactersEv
 module: ov002
 addr: 0x020f5a94
 size: 64 bytes
-matched: yes</title></rect><rect x="578.28" y="770.39" width="11.18" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5ad4Ev
+matched: yes</title></rect><rect x="578.28" y="770.39" width="11.18" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll5ResetEv
 module: ov002
 addr: 0x020f5ad4
 size: 80 bytes
-matched: yes</title></rect><rect x="589.46" y="770.39" width="12.30" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5b24Ev
+matched: yes</title></rect><rect x="589.46" y="770.39" width="12.30" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12EndStaffRollEv
 module: ov002
 addr: 0x020f5b24
 size: 88 bytes
@@ -17957,7 +17957,7 @@ matched: yes</title></rect><rect x="603.43" y="770.39" width="0.56" height="4.76
 module: ov002
 addr: 0x020f5b88
 size: 4 bytes
-matched: yes</title></rect><rect x="603.99" y="770.39" width="1.68" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5b8cEv
+matched: yes</title></rect><rect x="603.99" y="770.39" width="1.68" height="4.76" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll12SetHoldOrbitEv
 module: ov002
 addr: 0x020f5b8c
 size: 12 bytes
@@ -17965,7 +17965,7 @@ matched: yes</title></rect><rect x="394.93" y="775.15" width="9.96" height="3.47
 module: ov002
 addr: 0x020f5b98
 size: 52 bytes
-matched: yes</title></rect><rect x="404.89" y="775.15" width="7.66" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5bccEv
+matched: yes</title></rect><rect x="404.89" y="775.15" width="7.66" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll14HoldStarFramesEv
 module: ov002
 addr: 0x020f5bcc
 size: 40 bytes
@@ -17985,11 +17985,11 @@ matched: yes</title></rect><rect x="454.70" y="775.15" width="19.16" height="3.4
 module: ov002
 addr: 0x020f5cd0
 size: 100 bytes
-matched: yes</title></rect><rect x="473.86" y="775.15" width="31.42" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5d34Ev
+matched: yes</title></rect><rect x="473.86" y="775.15" width="31.42" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll13ActivateStarsEv
 module: ov002
 addr: 0x020f5d34
 size: 164 bytes
-matched: yes</title></rect><rect x="505.28" y="775.15" width="12.26" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5dd8Ei
+matched: yes</title></rect><rect x="505.28" y="775.15" width="12.26" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll6SetCueEi
 module: ov002
 addr: 0x020f5dd8
 size: 64 bytes
@@ -18033,23 +18033,23 @@ matched: yes</title></rect><rect x="561.22" y="775.15" width="3.07" height="3.47
 module: ov002
 addr: 0x020f5efc
 size: 16 bytes
-matched: yes</title></rect><rect x="564.28" y="775.15" width="16.09" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5f0cEi
+matched: yes</title></rect><rect x="564.28" y="775.15" width="16.09" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll8ApplyCueEi
 module: ov002
 addr: 0x020f5f0c
 size: 84 bytes
-matched: yes</title></rect><rect x="580.38" y="775.15" width="8.43" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5f60Ev
+matched: yes</title></rect><rect x="580.38" y="775.15" width="8.43" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll13FreeStarCharsEv
 module: ov002
 addr: 0x020f5f60
 size: 44 bytes
-matched: yes</title></rect><rect x="588.81" y="775.15" width="8.43" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5f8cEv
+matched: yes</title></rect><rect x="588.81" y="775.15" width="8.43" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll4DrawEv
 module: ov002
 addr: 0x020f5f8c
 size: 44 bytes
-matched: yes</title></rect><rect x="597.24" y="775.15" width="8.43" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5fb8Ev
+matched: yes</title></rect><rect x="597.24" y="775.15" width="8.43" height="3.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll6UpdateEv
 module: ov002
 addr: 0x020f5fb8
 size: 44 bytes
-matched: yes</title></rect><rect x="394.93" y="778.63" width="64.24" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll19func_ov002_020f5fe4Ev
+matched: yes</title></rect><rect x="394.93" y="778.63" width="64.24" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c9StaffRoll4InitEv
 module: ov002
 addr: 0x020f5fe4
 size: 956 bytes
@@ -18073,23 +18073,23 @@ matched: yes</title></rect><rect x="470.46" y="778.63" width="6.72" height="9.90
 module: ov002
 addr: 0x020f6448
 size: 100 bytes
-matched: yes</title></rect><rect x="477.18" y="778.63" width="6.99" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c19func_ov002_020f64acEPKNS0_9AnimEntryE
+matched: yes</title></rect><rect x="477.18" y="778.63" width="6.99" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c10UpdateAnimEPKNS0_9AnimEntryE
 module: ov002
 addr: 0x020f64ac
 size: 104 bytes
-matched: yes</title></rect><rect x="484.17" y="778.63" width="11.02" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c19func_ov002_020f6514EPKNS0_9AnimEntryEh
+matched: yes</title></rect><rect x="484.17" y="778.63" width="11.02" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c12SetAnimEntryEPKNS0_9AnimEntryEh
 module: ov002
 addr: 0x020f6514
 size: 164 bytes
-matched: yes</title></rect><rect x="495.19" y="778.63" width="3.49" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c19func_ov002_020f65b8Ev
+matched: yes</title></rect><rect x="495.19" y="778.63" width="3.49" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c12UpdateTexSeqEv
 module: ov002
 addr: 0x020f65b8
 size: 52 bytes
-matched: yes</title></rect><rect x="498.68" y="778.63" width="2.96" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c19func_ov002_020f65ecEv
+matched: yes</title></rect><rect x="498.68" y="778.63" width="2.96" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c13AdvanceTexSeqEv
 module: ov002
 addr: 0x020f65ec
 size: 44 bytes
-matched: yes</title></rect><rect x="501.64" y="778.63" width="23.65" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c19func_ov002_020f6618EP13SharedFilePtriPS2_ihS3_i
+matched: yes</title></rect><rect x="501.64" y="778.63" width="23.65" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c10anmModel_c9LoadFilesEP13SharedFilePtriPS2_ihS3_i
 module: ov002
 addr: 0x020f6618
 size: 352 bytes
@@ -18101,7 +18101,7 @@ matched: yes</title></rect><rect x="541.96" y="778.63" width="16.13" height="9.9
 module: ov002
 addr: 0x020f6870
 size: 240 bytes
-matched: yes</title></rect><rect x="558.09" y="778.63" width="4.84" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c13simpleModel_c19func_ov002_020f6960EP13SharedFilePtri
+matched: yes</title></rect><rect x="558.09" y="778.63" width="4.84" height="9.90" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c13simpleModel_c9LoadModelEP13SharedFilePtri
 module: ov002
 addr: 0x020f6960
 size: 72 bytes
@@ -18197,7 +18197,7 @@ matched: yes</title></rect><rect x="482.94" y="788.53" width="34.98" height="9.5
 module: ov002
 addr: 0x020f79c0
 size: 504 bytes
-matched: yes</title></rect><rect x="517.93" y="788.53" width="30.82" height="9.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c19func_ov002_020f7bb8EPht
+matched: yes</title></rect><rect x="517.93" y="788.53" width="30.82" height="9.59" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN8daDemo_c16MoveAlongSplinesEPht
 module: ov002
 addr: 0x020f7bb8
 size: 444 bytes
@@ -38153,19 +38153,19 @@ matched: yes</title></rect><rect x="1079.01" y="543.66" width="0.96" height="3.8
 module: ov071
 addr: 0x0211f0ac
 size: 8 bytes
-matched: yes</title></rect><rect x="1079.97" y="543.66" width="17.77" height="3.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f0b4Ev
+matched: yes</title></rect><rect x="1079.97" y="543.66" width="17.77" height="3.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c15TryLeapAtPlayerEv
 module: ov071
 addr: 0x0211f0b4
 size: 148 bytes
-matched: yes</title></rect><rect x="1097.74" y="543.66" width="40.83" height="3.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f148EP10dBgCh_Actr
+matched: yes</title></rect><rect x="1097.74" y="543.66" width="40.83" height="3.88" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c21UpdateClsnStopAtLedgeEP10dBgCh_Actr
 module: ov071
 addr: 0x0211f148
 size: 340 bytes
-matched: yes</title></rect><rect x="1058.35" y="547.54" width="25.66" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f29cEv
+matched: yes</title></rect><rect x="1058.35" y="547.54" width="25.66" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c17CheckInteractionsEv
 module: ov071
 addr: 0x0211f29c
 size: 508 bytes
-matched: yes</title></rect><rect x="1084.02" y="547.54" width="7.07" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f498Ev
+matched: yes</title></rect><rect x="1084.02" y="547.54" width="7.07" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c13KillWithCoinsEv
 module: ov071
 addr: 0x0211f498
 size: 140 bytes
@@ -38173,27 +38173,27 @@ matched: yes</title></rect><rect x="1091.09" y="547.54" width="18.59" height="9.
 module: ov071
 addr: 0x0211f524
 size: 368 bytes
-matched: yes</title></rect><rect x="1109.68" y="547.54" width="5.05" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f694Ev
+matched: yes</title></rect><rect x="1109.68" y="547.54" width="5.05" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19St_KnockedAway_MainEv
 module: ov071
 addr: 0x0211f694
 size: 100 bytes
-matched: yes</title></rect><rect x="1114.73" y="547.54" width="11.11" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f6f8Ev
+matched: yes</title></rect><rect x="1114.73" y="547.54" width="11.11" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19St_KnockedAway_InitEv
 module: ov071
 addr: 0x0211f6f8
 size: 220 bytes
-matched: yes</title></rect><rect x="1125.85" y="547.54" width="12.73" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f7d4Ev
+matched: yes</title></rect><rect x="1125.85" y="547.54" width="12.73" height="9.23" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c12St_Spit_MainEv
 module: ov071
 addr: 0x0211f7d4
 size: 252 bytes
-matched: yes</title></rect><rect x="1058.35" y="556.77" width="6.40" height="28.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211f8d0Ev
+matched: yes</title></rect><rect x="1058.35" y="556.77" width="6.40" height="28.25" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c12St_Spit_InitEv
 module: ov071
 addr: 0x0211f8d0
 size: 388 bytes
-matched: yes</title></rect><rect x="1058.35" y="585.02" width="6.40" height="13.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211fa54Ev
+matched: yes</title></rect><rect x="1058.35" y="585.02" width="6.40" height="13.40" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c13St_Eaten_MainEv
 module: ov071
 addr: 0x0211fa54
 size: 184 bytes
-matched: yes</title></rect><rect x="1058.35" y="598.42" width="6.40" height="1.75" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c19func_ov071_0211fb0cEv
+matched: yes</title></rect><rect x="1058.35" y="598.42" width="6.40" height="1.75" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daSpd_c13St_Eaten_InitEv
 module: ov071
 addr: 0x0211fb0c
 size: 24 bytes
@@ -45005,11 +45005,11 @@ matched: yes</title></rect><rect x="1510.39" y="911.30" width="9.53" height="13.
 module: ov102
 addr: 0x0214aa18
 size: 260 bytes
-matched: yes</title></rect><rect x="1510.39" y="925.14" width="9.53" height="26.84" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214ab1cEv
+matched: yes</title></rect><rect x="1510.39" y="925.14" width="9.53" height="26.84" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c18UpdateEatenByYoshiEv
 module: ov102
 addr: 0x0214ab1c
 size: 504 bytes
-matched: yes</title></rect><rect x="1510.39" y="951.98" width="9.53" height="2.34" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214ad14Ev
+matched: yes</title></rect><rect x="1510.39" y="951.98" width="9.53" height="2.34" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c18ChaseClosestPlayerEv
 module: ov102
 addr: 0x0214ad14
 size: 44 bytes
@@ -45021,15 +45021,15 @@ matched: yes</title></rect><rect x="1510.39" y="961.56" width="9.53" height="4.4
 module: ov102
 addr: 0x0214adc8
 size: 84 bytes
-matched: yes</title></rect><rect x="1510.39" y="966.03" width="9.53" height="28.97" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214ae1cEv
+matched: yes</title></rect><rect x="1510.39" y="966.03" width="9.53" height="28.97" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c7ExplodeEv
 module: ov102
 addr: 0x0214ae1c
 size: 544 bytes
-matched: yes</title></rect><rect x="1519.92" y="911.30" width="13.84" height="8.65" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214b03cEv
+matched: yes</title></rect><rect x="1519.92" y="911.30" width="13.84" height="8.65" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c11UpdateStateEv
 module: ov102
 addr: 0x0214b03c
 size: 236 bytes
-matched: yes</title></rect><rect x="1533.76" y="911.30" width="16.89" height="8.65" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214b128Ev
+matched: yes</title></rect><rect x="1533.76" y="911.30" width="16.89" height="8.65" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c17CheckInteractionsEv
 module: ov102
 addr: 0x0214b128
 size: 288 bytes
@@ -45037,7 +45037,7 @@ matched: yes</title></rect><rect x="1550.66" y="911.30" width="18.54" height="8.
 module: ov102
 addr: 0x0214b248
 size: 316 bytes
-matched: yes</title></rect><rect x="1569.19" y="911.30" width="3.05" height="8.65" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214b384Ej
+matched: yes</title></rect><rect x="1569.19" y="911.30" width="3.05" height="8.65" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c9LightFuseEj
 module: ov102
 addr: 0x0214b384
 size: 52 bytes
@@ -45057,7 +45057,7 @@ matched: yes</title></rect><rect x="1519.92" y="919.95" width="11.93" height="46
 module: ov102
 addr: 0x0214b53c
 size: 1100 bytes
-matched: yes</title></rect><rect x="1519.92" y="966.75" width="11.93" height="7.15" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214b988Ev
+matched: yes</title></rect><rect x="1519.92" y="966.75" width="11.93" height="7.15" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c12NoticePlayerEv
 module: ov102
 addr: 0x0214b988
 size: 168 bytes
@@ -45065,7 +45065,7 @@ matched: yes</title></rect><rect x="1519.92" y="973.90" width="11.93" height="4.
 module: ov102
 addr: 0x0214ba30
 size: 112 bytes
-matched: yes</title></rect><rect x="1519.92" y="978.66" width="11.93" height="13.27" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214baa0Ev
+matched: yes</title></rect><rect x="1519.92" y="978.66" width="11.93" height="13.27" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c12BeginRespawnEv
 module: ov102
 addr: 0x0214baa0
 size: 312 bytes
@@ -45093,7 +45093,7 @@ matched: yes</title></rect><rect x="1570.22" y="919.95" width="11.48" height="6.
 module: ov102
 addr: 0x0214be1c
 size: 152 bytes
-matched: yes</title></rect><rect x="1581.71" y="919.95" width="13.29" height="6.72" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214beb4Ev
+matched: yes</title></rect><rect x="1581.71" y="919.95" width="13.29" height="6.72" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c9BeginTurnEv
 module: ov102
 addr: 0x0214beb4
 size: 176 bytes
@@ -45101,7 +45101,7 @@ matched: yes</title></rect><rect x="1531.85" y="926.67" width="14.79" height="11
 module: ov102
 addr: 0x0214bf64
 size: 340 bytes
-matched: yes</title></rect><rect x="1546.64" y="926.67" width="5.04" height="11.67" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c19func_ov102_0214c0b8Ev
+matched: yes</title></rect><rect x="1546.64" y="926.67" width="5.04" height="11.67" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7daBmb_c9BeginWalkEv
 module: ov102
 addr: 0x0214c0b8
 size: 116 bytes
