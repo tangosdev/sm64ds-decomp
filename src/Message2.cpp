@@ -13,8 +13,8 @@
  *   the cursor arithmetic it does there. This TU only reads bytes.
  * - MsgTextChar is local. The bytes at data_0209d6f4 are the text cursor,
  *   and no header describes them.
- * - Address-named helpers stay address-named. The ROM has no English name
- *   for them.
+ * - The ROM has no English name for these helpers. The named ones are
+ *   read off their bodies and callers; the func_ ones have no evidence yet.
  */
 
 #pragma defer_codegen off
@@ -107,7 +107,6 @@ extern void (*MSG_GEN_TEXT_FUNCS[])(void);
 
 extern int IsButtonInputValid(void);
 }
-extern int func_0201fb4c(void);
 extern u8 NumStars(void);
 extern int func_020138dc(void);
 
@@ -178,7 +177,7 @@ void Message::AddChoice() {
     }
 }
 
-void Message::func_0201aca4(void) {
+void Message::AddNumber(void) {
 
     struct MsgTextChar {
         u8 unk0;
@@ -242,7 +241,7 @@ void Message::AddCharPair() {
     AddChar((data_0208ee6c[idx] + 1) & 0xff);
 }
 
-void Message::func_0201adfc(void) {
+void Message::ScrollText(void) {
     int n;
     int i;
     int j;
@@ -411,7 +410,7 @@ void Message::func_0201b100(int mode) {
 /* Kept (#821 r79): a glyph-word pointer local, the commuted index i * 16 + j, mask pointer
    locals, and inline GlyphWord/LeftMask/RightMask accessors are 0x218 to 0x224 against 0x220. */
 #pragma opt_common_subs off
-void Message::func_0201b388(int a0) {
+void Message::DrawLine(int a0) {
     int start;
     int *sl;
     int j;
@@ -505,7 +504,7 @@ void Message::AddChar(u8 c) {
     }
 }
 
-void Message::func_0201b6f8(int mode) {
+void Message::MeasureLine(int mode) {
     int i;
     u8 *p = data_0209d6f4;
     data_0209d6a4 = 0;
@@ -722,7 +721,7 @@ int Message::UpdateWindow() {
     }
 
     gNextActorUpdateMask &= ~0x80000000;
-    if (func_0201fb4c() != 0) {
+    if (ShouldLowerMusic() != 0) {
         Sound::ChangeMusicVolume(0x7f, 0x000064cc);
     }
     data_0209d660 = 0;
@@ -751,20 +750,20 @@ void Message::Update() {
         if (!IsCastleFallCutsceneRunning()) {
             data_0209d65c = 0;
         } else {
-            func_0201b6f8(0);
+            MeasureLine(0);
             data_0209d65c = (u8)((((MessageEntry *)gCurrentMsgEntry)->width - data_0209d6b0) >> 1);
         }
         LayoutLine();
         return;
     }
     case 2: {
-        func_0201b388(data_0209d6a8);
+        DrawLine(data_0209d6a8);
         data_0209d6bc = 1;
         return;
     }
     case 3: {
         data_0209d65c = 0;
-        func_0201adfc();
+        ScrollText();
         data_0209d6a0 += 1;
         if (data_0209d6a0 != 16) {
             return;

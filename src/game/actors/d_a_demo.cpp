@@ -730,7 +730,7 @@ void StaffRoll::func_ov002_020f2bf4(int idx) {
     credit[idx].blend = 0;
     credit[idx].blendTimer = 0;
     gSubScreenLayers &= ~1;
-    Message::func_0201ef50(credit[idx].message);
+    Message::DisplayCreditText(credit[idx].message);
 }
 
 void StaffRoll::func_ov002_020f2d0c(int i) {
@@ -771,7 +771,7 @@ void StaffRoll::StartCredit(int n) {
     n = (n - 1) << 1;
     credit[0].message = (unsigned char)n;
     Message::func_0201f108();
-    Message::func_0201ef50(n & 0xff);
+    Message::DisplayCreditText(n & 0xff);
     gSubScreenLayers |= 1;
 }
 

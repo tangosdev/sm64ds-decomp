@@ -623,7 +623,7 @@ struct daPly_c : dActor_c {
        (once per save, via a bit in gSaveBlock.file.flags2) and zeroes the step;
        func_ov002_020c4188 then walks mEventStep 0..4, holding mEventWait
        ticks before handing data_ov002_020ff26c[mEventId - 1] to
-       func_0201f32c. */
+       OpenMessage. */
     u8 mEventId;                /* 0x71e */
     u8 mEventStep;              /* 0x71f */
     u8 mEventWait;              /* 0x720 */
@@ -638,7 +638,7 @@ struct daPly_c : dActor_c {
        player at its first tick and clears it at tick 0x82. */
     u8 mMuteSleepVoice; /* 0x723 */
     /* St_Owl_Main sets it in step 1 once mPos.y is below mAttachOffsetY -
-       0xed8000, calls func_0201f32c(0xa3) and hands the camera to
+       0xed8000, calls OpenMessage(0xa3) and hands the camera to
        func_0200d3f8 with no look target; it clears it in step 3 once camera
        flag 0x8000 is clear. That camera state's main, func_02005110, pulls
        the eye out to 0xd0000 instead of 0x48000 while it is set. */

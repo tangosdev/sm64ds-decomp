@@ -4593,7 +4593,7 @@ int daPly_c::func_ov002_020c4188() {
             mEventWait--;
             break;
         }
-        Message::func_0201f32c(data_ov002_020ff26c[mEventId - 1]);
+        Message::OpenMessage(data_ov002_020ff26c[mEventId - 1]);
         if (mEventId == 6) {
             mAttachedActor = SpawnSoundObj(5);
         }
@@ -4822,9 +4822,9 @@ int daPly_c::St_Talk_Main() {
         }
         mStateStep = 2;
         if (mStateWork == 0)
-            Message::func_0201fc88(mAttachOffsetY);
+            Message::OpenObjectMessage(mAttachOffsetY);
         else
-            Message::func_0201f32c((short)mAttachOffsetY);
+            Message::OpenMessage((short)mAttachOffsetY);
         {
             dCamera_c *cam = gCamera;
             switch ((mStateArg >> 2) & 3) {
@@ -6716,7 +6716,7 @@ int daPly_c::func_ov002_020c8540() {
                 ((dActor_c *)o)->mFlags &= ~0x800000;
             }
             gNextActorUpdateMask |= 0x800000;
-            Message::func_0201f32c(data_ov002_020ff108[this->param1]);
+            Message::OpenMessage(data_ov002_020ff108[this->param1]);
             mStateArg = 1;
             return 1;
         }
@@ -7030,7 +7030,7 @@ int daPly_c::func_ov002_020c91bc() {
 
 int daPly_c::func_ov002_020c924c() {
     if (mStateTimer == 0) {
-        Message::func_0201f32c((short)mAttachOffsetY);
+        Message::OpenMessage((short)mAttachOffsetY);
         mStateStep = 0x15;
     }
     return 0;
@@ -17198,7 +17198,7 @@ int daPly_c::St_Owl_Main() {
         if (mStateStep == 1) {
             if (mAttachOffsetY - 0xed8000 > mPos.y) {
                 mOwlFarCamera = 1;
-                Message::func_0201f32c(0xa3);
+                Message::OpenMessage(0xa3);
                 gCamera->func_0200d3f8(mPlayerNo, 0);
                 mVertAccel = 0;
                 DisableInteraction();

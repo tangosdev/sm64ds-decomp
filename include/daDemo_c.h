@@ -208,7 +208,7 @@ struct daDemo_c : dActor_c {
             u8 priority;  /* 0x13 - OAM::RenderSub priority */
         };
 
-        /* The credit text on sub BG0: func_0201ef50 shows message
+        /* The credit text on sub BG0: DisplayCreditText shows message
            `message`, and the step handlers fade it with the BG0 blend at
            0x4001050. */
         struct Credit {
@@ -217,7 +217,7 @@ struct daDemo_c : dActor_c {
             u8 active;      /* 0x04 - func_ov002_020f2dd4 does nothing while 0 */
             u8 step;        /* 0x05 - index into data_ov002_02110ebc */
             u8 blend;       /* 0x06 - blend weight, 0..0x10 */
-            u8 message;     /* 0x07 - func_0201ef50's argument */
+            u8 message;     /* 0x07 - DisplayCreditText's argument */
         };
 
         Star stars[4];    /* 0x000 */

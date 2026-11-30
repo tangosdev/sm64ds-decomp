@@ -1161,7 +1161,7 @@
       "address": "0x0209f228",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Read here by StartFile. Read outside this TU by daStar_c::Collect and func_0201d850 (arm9, ov002), so global."
+      "evidence": "u8. Read here by StartFile. Read outside this TU by daStar_c::Collect and DrawCourseTitle (arm9, ov002), so global."
     },
     {
       "symbol": "sMenuWaitTimer",
