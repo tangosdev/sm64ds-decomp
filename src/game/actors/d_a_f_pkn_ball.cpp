@@ -22,6 +22,7 @@
 #pragma defer_codegen off
 
 #include "common.h"
+#include "SpawnInfo.h"
 #include "daPly_c.h"
 #include "SaveData.h"
 #include "Sound.h"
@@ -350,3 +351,14 @@ s32 daFPknBall_c::OnYoshiTryEat() {
 daFPknBall_c *daFPknBall_c_classInit() {
     return new daFPknBall_c();
 }
+
+extern "C" SpawnInfo<daFPknBall_c> g_profile_FPAKUN_BALL = {
+    daFPknBall_c_classInit,
+    0x00fe,     /* behavior priority */
+    0x0070,     /* render priority */
+    0x00000002, /* actorFlags */
+    0x00050000,
+    0x00050000,
+    0x01000000,
+    0x00500000,
+};

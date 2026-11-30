@@ -20,10 +20,11 @@
  *   this TU's stored area, angle and Fog instance; gLocalPlayerId, gPlayers, 020a0ebc, 0209caa0,
  *   gCamera, 0208e434 and gCurrentAreaId are arm9 scene state this TU does
  *   not own.
- * - g_profile_MUGEN_BGM lives outside this TU.
+ * - g_profile_MUGEN_BGM is the 0x1c actor descriptor for this class.
  */
 
 #include "daMugenBGM_c.h"
+#include "SpawnInfo.h"
 #include "types.h"
 #include "Fog.h"
 #include "decl_common.h"
@@ -50,6 +51,17 @@ u8 NumStars(void);
 daMugenBGM_c *daMugenBGM_c_classInit(void) {
     return new daMugenBGM_c;
 }
+
+extern "C" SpawnInfo<daMugenBGM_c> g_profile_MUGEN_BGM = {
+    daMugenBGM_c_classInit,
+    0x015f, /* behavior priority */
+    0x015f, /* render priority */
+    0,
+    0,
+    0,
+    0,
+    0,
+};
 
 /* -------------------------------------------------------------------------- */
 int daMugenBGM_c::InitResources() {

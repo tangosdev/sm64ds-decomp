@@ -31,6 +31,11 @@
       "name": ".bss",
       "start": "0x02110a9c",
       "end": "0x02110ac4"
+    },
+    {
+      "name": ".data",
+      "start": "0x0210b168",
+      "end": "0x0210b228"
     }
   ],
   "functions": [
@@ -91,7 +96,34 @@
       "ordinal": 7
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI14daObj1UpLogo_c",
+      "address": "0x0210b168",
+      "size": "0xc",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTS14daObj1UpLogo_c",
+      "address": "0x0210b174",
+      "size": "0x11",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "g_profile_OBJ_1UPLOGO",
+      "address": "0x0210b188",
+      "size": "0x1c",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTV14daObj1UpLogo_c",
+      "address": "0x0210b1ac",
+      "size": "0x84",
+      "emitted_storage_address": "0x0210b1a4",
+      "address_point_bias": "0x8",
+      "evidence": "compiler storage includes the two-word vtable preamble; the configured public address point is eight bytes later"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov002_02110a9c",
@@ -203,7 +235,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -239,11 +271,18 @@
           "start": "0x02110a9c",
           "end": "0x02110ac4",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x0210b168",
+          "end": "0x0210b228",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 14
+          "LICENSED": 18
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -254,34 +293,49 @@
           {
             "section": ".init",
             "original": [
-              43
+              45
             ],
             "desired": [
-              43
+              45
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              41
+              43
             ],
             "desired": [
-              41
+              43
             ]
           },
           {
             "section": ".bss",
             "original": [
-              23,
-              24,
               25,
-              26
+              26,
+              27,
+              28
             ],
             "desired": [
+              28,
               26,
-              24,
+              25,
+              27
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
               23,
-              25
+              29,
+              31,
+              32
+            ],
+            "desired": [
+              32,
+              31,
+              23,
+              29
             ]
           }
         ],
@@ -290,28 +344,49 @@
             {
               "section": ".bss",
               "original": [
-                23,
-                24,
                 25,
-                26
+                26,
+                27,
+                28
               ],
               "desired": [
+                28,
                 26,
-                24,
+                25,
+                27
+              ],
+              "slots": [
+                25,
+                26,
+                27,
+                28
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
                 23,
-                25
+                29,
+                31,
+                32
+              ],
+              "desired": [
+                32,
+                31,
+                23,
+                29
               ],
               "slots": [
                 23,
-                24,
-                25,
-                26
+                29,
+                31,
+                32
               ]
             }
           ],
-          "symbolIndices": 4,
+          "symbolIndices": 8,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 3,
           "error": null
         },
         "errors": null
@@ -431,32 +506,11 @@
       "reason": "Inherited vague-linkage RTTI; the canonical copy is arm9:0x02086e78."
     },
     {
-      "symbol": "_ZTI14daObj1UpLogo_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x0210b168",
-      "reason": "The out-of-line destructor is the key function, so this TU emits the class RTTI. The ROM record is ov002:0x0210b168."
-    },
-    {
-      "symbol": "_ZTS14daObj1UpLogo_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x0210b174",
-      "reason": "Key-function emission of the ROM type-name string at ov002:0x0210b174."
-    },
-    {
       "symbol": "_ZTI8dActor_c",
       "disposition": "deadstrip-data",
       "canonical_module": "arm9",
       "canonical_address": "0x0208e390",
       "reason": "Immediate-base vague-linkage RTTI; the canonical copy is arm9:0x0208e390."
-    },
-    {
-      "symbol": "_ZTV14daObj1UpLogo_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x0210b1ac",
-      "reason": "Key-function emission of the class vtable. symbols.txt address point is ov002:0x0210b1ac; mwcc storage includes the 8-byte preamble."
     }
   ],
   "externalized_output": [],
@@ -614,6 +668,366 @@
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110ab8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b16c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS14daObj1UpLogo_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210b174"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b170",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b168",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b188",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z24daObj1UpLogo_c_classInitv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f1170"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI14daObj1UpLogo_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210b168"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b224",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b220",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b21c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b218",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b214",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b210",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b20c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b208",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b204",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b200",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObj1UpLogo_cD0Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f0e08"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObj1UpLogo_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f0ea8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObj1UpLogo_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f0f08"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObj1UpLogo_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f0e78"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObj1UpLogo_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f107c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210b1ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObj1UpLogo_cD1Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f0dd0"
     }
   ],
   "defined_symbol_renames": [

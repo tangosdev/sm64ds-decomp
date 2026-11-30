@@ -30,11 +30,15 @@
  */
 
 #include "daSetSE_c.h"
+#include "SpawnInfo.h"
 #include "dCamera_c.h"
 #include "Sound.h"
 #include "SaveData.h"
 
-extern int data_ov002_0210b498[];  /* sound-ID table, 11 entries: 0x18d, 0x100-0x103, 0x81, 0x89, 0x9c-0x9e, 0; the _ZTV9daSetSE_c header follows it, so spawn params stay 0-10 */
+/* Sound ids indexed by param1. Ten entries; a following zero word is the vtable preamble. */
+int data_ov002_0210b498[] = {
+    0x18d, 0x100, 0x101, 0x102, 0x103, 0x81, 0x89, 0x9c, 0x9d, 0x9e,
+};
 extern int gWaterfallSoundsDisabled[];
 extern int gCurrentMusicID;        /* current music ID */
 extern dCamera_c *gCamera;         /* CAMERA */
@@ -59,6 +63,17 @@ static inline int IsKuppaScriptRunning() {
 daSetSE_c *daSetSE_c_classInit() {
     return new daSetSE_c();
 }
+
+extern "C" SpawnInfo<daSetSE_c> g_profile_SET_SE = {
+    daSetSE_c_classInit,
+    0x015e,     /* behavior priority */
+    0x015e,     /* render priority */
+    0x64800000, /* actorFlags */
+    0,
+    0x00001000,
+    0,
+    0,
+};
 
 int daSetSE_c::InitResources()
 {
