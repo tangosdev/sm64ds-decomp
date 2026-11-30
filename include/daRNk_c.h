@@ -67,7 +67,7 @@ struct daRNk_c : dEnemyBase_c {
        the race runs. A player who wins after that gets a different message
        and no star. */
     u8              mHasPlayerUsedCannon;            /* 0x3ac */
-    /* Path node numbers where Koopa jumps (see func_ov062_02119954). Each is
+    /* Path node numbers where Koopa jumps (see BeginJump). Each is
        (a six-bit param1 field + 1) & 0x3f and is compared with mCurPathPt just
        after he reaches a node, i.e. after the increment, so it is the index of
        the NEXT node when he jumps. A field of 0 or 0x3f gives 1 or 0 and
@@ -85,7 +85,7 @@ struct daRNk_c : dEnemyBase_c {
        takes from the low nibble of mAngle.x. */
     s8              mTrackedStar;                    /* 0x3b0 */
     u8              mStarID;                         /* 0x3b1 */
-    /* Latch for the stride effects in func_ov062_02119800: 1 once the
+    /* Latch for the stride effects in PlayFootsteps: 1 once the
        footstep sound and dust for the current foot-down have been made, back
        to 0 when the animation leaves the foot-down frames. */
     u8              mFootstepDone;                   /* 0x3b2 */
@@ -117,16 +117,16 @@ struct daRNk_c : dEnemyBase_c {
     int InitResources();
     int Render();
 
-    void func_ov062_02119800();      /* footstep sound and dust on the foot-down frames */
-    void func_ov062_02119954();      /* start a jump */
-    int  func_ov062_021199ac();      /* react to the rolling iron ball (BALL_*) */
-    int  func_ov062_02119af0();      /* follow the path (PATH_*) */
-    void func_ov062_02119be0();      /* STATE_POST_RACE_TALK */
-    void func_ov062_0211a0f0();      /* STATE_STOP */
-    void func_ov062_0211a168();      /* STATE_PULL_UP */
-    void func_ov062_0211a1f4();      /* STATE_RACE */
-    void func_ov062_0211a740();      /* STATE_OFFER_RACE */
-    void func_ov062_0211a9c4();      /* STATE_WAIT_FOR_PLAYER */
+    void PlayFootsteps();            /* footstep sound and dust on the foot-down frames */
+    void BeginJump();                /* start a jump */
+    int DetectBowlingBall();         /* react to the rolling iron ball (BALL_*) */
+    int FollowPath();                /* follow the path (PATH_*) */
+    void StateAfterRace();           /* STATE_POST_RACE_TALK */
+    void StateStop();                /* STATE_STOP */
+    void StateDecelerate();          /* STATE_PULL_UP */
+    void StateRace();                /* STATE_RACE */
+    void StateShowInitText();        /* STATE_OFFER_RACE */
+    void StateWaitBeforeRace();      /* STATE_WAIT_FOR_PLAYER */
     void UpdateModelAndShadow();     /* model matrix and drop shadow, every frame */
 
     /* mState: which handler Behavior runs this frame. Behavior indexes a table
@@ -136,12 +136,18 @@ struct daRNk_c : dEnemyBase_c {
        it is declined (or the player is not Mario); 2 -> 3 -> 4 -> 5; 5 is
        never left. */
     enum State {
-        STATE_WAIT_FOR_PLAYER = 0,  /* func_ov062_0211a9c4: idle until the player is close, then start the talk */
-        STATE_OFFER_RACE = 1,       /* func_ov062_0211a740: turn to the player, ask the question, read the answer */
-        STATE_RACE = 2,             /* func_ov062_0211a1f4: run the path to the flag */
-        STATE_PULL_UP = 3,          /* func_ov062_0211a168: slow down after the flag until the animation ends */
-        STATE_STOP = 4,             /* func_ov062_0211a0f0: brake to a halt and go back to the idle animation */
-        STATE_POST_RACE_TALK = 5    /* func_ov062_02119be0: talk about who won; repeatable chat afterwards */
+        /* StateWaitBeforeRace: idle until the player is close, then start the talk */
+        STATE_WAIT_FOR_PLAYER = 0,
+        /* StateShowInitText: turn to the player, ask the question, read the answer */
+        STATE_OFFER_RACE = 1,
+        /* StateRace: run the path to the flag */
+        STATE_RACE = 2,
+        /* StateDecelerate: slow down after the flag until the animation ends */
+        STATE_PULL_UP = 3,
+        /* StateStop: brake to a halt and go back to the idle animation */
+        STATE_STOP = 4,
+        /* StateAfterRace: talk about who won; repeatable chat afterwards */
+        STATE_POST_RACE_TALK = 5
     };
 };
 

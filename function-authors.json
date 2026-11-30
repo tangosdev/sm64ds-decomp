@@ -35695,43 +35695,43 @@
     },
     "ov062:0x02119800": {
       "author": "lunavyqo",
-      "name": "_ZN7daRNk_c19func_ov062_02119800Ev"
+      "name": "_ZN7daRNk_c13PlayFootstepsEv"
     },
     "ov062:0x02119954": {
       "author": "tangosdev",
-      "name": "_ZN7daRNk_c19func_ov062_02119954Ev"
+      "name": "_ZN7daRNk_c9BeginJumpEv"
     },
     "ov062:0x021199ac": {
       "author": "andrewboudreau",
-      "name": "_ZN7daRNk_c19func_ov062_021199acEv"
+      "name": "_ZN7daRNk_c17DetectBowlingBallEv"
     },
     "ov062:0x02119af0": {
       "author": "lunavyqo",
-      "name": "_ZN7daRNk_c19func_ov062_02119af0Ev"
+      "name": "_ZN7daRNk_c10FollowPathEv"
     },
     "ov062:0x02119be0": {
       "author": "tangosdev",
-      "name": "_ZN7daRNk_c19func_ov062_02119be0Ev"
+      "name": "_ZN7daRNk_c14StateAfterRaceEv"
     },
     "ov062:0x0211a0f0": {
       "author": "tangosdev",
-      "name": "_ZN7daRNk_c19func_ov062_0211a0f0Ev"
+      "name": "_ZN7daRNk_c9StateStopEv"
     },
     "ov062:0x0211a168": {
       "author": "tangosdev",
-      "name": "_ZN7daRNk_c19func_ov062_0211a168Ev"
+      "name": "_ZN7daRNk_c15StateDecelerateEv"
     },
     "ov062:0x0211a1f4": {
       "author": "tangosdev",
-      "name": "_ZN7daRNk_c19func_ov062_0211a1f4Ev"
+      "name": "_ZN7daRNk_c9StateRaceEv"
     },
     "ov062:0x0211a740": {
       "author": "lunavyqo",
-      "name": "_ZN7daRNk_c19func_ov062_0211a740Ev"
+      "name": "_ZN7daRNk_c17StateShowInitTextEv"
     },
     "ov062:0x0211a9c4": {
       "author": "lunavyqo",
-      "name": "_ZN7daRNk_c19func_ov062_0211a9c4Ev"
+      "name": "_ZN7daRNk_c19StateWaitBeforeRaceEv"
     },
     "ov062:0x0211aac0": {
       "author": "tangosdev",
