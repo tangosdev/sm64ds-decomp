@@ -275,8 +275,8 @@ struct daTrs_c : dCapEnemy_c {
        appears, waits for the player, flies to fixed coordinates, then fades
        (4) or vanishes (0xb) (02116a1c/02116fac),
        5 star-gated cage carrier (02116d38), 7 trio spawner (0211ab68),
-       8 (02119274), 0xc/0xd/0xe Big Boo (021189f4), 0xf the Big Boo that
-       leaves the OBJ_KEY (021172a8). */
+       8 leashed to its home (02119274), 0xc/0xd/0xe Big Boo (021189f4),
+       0xf the Big Boo that leaves the OBJ_KEY (021172a8). */
     u8  mVariant;              /* 0x5cf */
     /* Home area: the IsAreaShowing index and the spawn area. */
     s8  mAreaIdx;              /* 0x5d0 */
@@ -324,9 +324,9 @@ struct daTrs_c : dCapEnemy_c {
     void BeginDefeat();
     unsigned char IsTrapOccupied();
     void UpdatePose();
-    void          func_ov063_021166ac();
+    void UpdateModelAndShadow();
     void UpdateStarGatedPathBoo();
-    void          func_ov063_02116bf0();
+    void SetSecondaryCameraFocus();
     void UpdateChildSpawner();
     void UpdateCageBoo();
     void UpdateCageNonlethalHit();
@@ -356,22 +356,22 @@ struct daTrs_c : dCapEnemy_c {
     void UpdateBigBooBouncedOn();
     void UpdateBigBooChase();
     void UpdateBigBooInactive();
-    void          func_ov063_02119274();
+    void UpdateLeashedBoo();
     void UpdateBoo();
-    void          func_ov063_0211934c();
+    void UpdateDefeated();
     void UpdateDying();
     void UpdateBouncedOn();
-    void          func_ov063_02119894();
+    void UpdateLeashedChase();
     void UpdateChase();
     void UpdateNonlethalHit();
     void UpdateEmerge();
     void UpdateCarriedItemPos();
     void HandleAttackStatus();
-    void          func_ov063_02119b84();
+    void UpdateLeashedInactive();
     void UpdateInactive();
-    void          func_ov063_02119c18(unsigned int id);
+    void FindTrap(unsigned int id);
     void FindParentBigBoo();
-    void          func_ov063_02119cc0(int unused, s16 a2, int a3);
+    void ChaseMarioOnLeash(int unused, s16 a2, int a3);
     void ChaseMario(int a1, short a2, int a3);
     void SetVelFromPlayerVel(int a, int b);
     int DeadbandStep(int a1, int a2, int a3, int a4);

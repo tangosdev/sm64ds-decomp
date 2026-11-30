@@ -31,7 +31,7 @@
  *   Bounce/Hurt, KillByInvincibleChar and the Sound/Particle/dCamera_c calls
  *   retain scalar or opaque boundaries. UpdateCapPos has a shared reference
  *   declaration, but the direct call currently changes two argument-address
- *   setup instructions in 021166ac; that source-shape reconstruction remains open.
+ *   setup instructions in UpdateModelAndShadow; that source-shape reconstruction remains open.
  * - `*(u16 *)&member` puns stay on mStateTimer and the angle fields: the
  *   header declares s16 but the retail code loads those sites unsigned
  *   (ldrh), and the signed member spelling emits ldrsh.
@@ -345,7 +345,10 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void daTrs_c::func_ov063_021166ac() {
+/* Per frame, last in Behavior: pose the carried item, the model (bone-driven
+   while dying, state 3) and the drop shadow, then the cap and the collider
+   offset. Variant 0xf uses UpdatePose instead. */
+void daTrs_c::UpdateModelAndShadow() {
 
     Vector3_16 rot;
     Vector3 t1;
@@ -485,10 +488,11 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     Oscillate(1);
 }
 
-void daTrs_c::func_ov063_02116bf0() {
-
-}
-
+/* N64: obj_set_secondary_camera_focus (gSecondCameraFocus = o). Empty here.
+   Its one caller is UpdateBigBooInactive's branch for variants 0xc and 0xf,
+   which then sets the kill count to 10, as N64 big_boo_act_0 does for the
+   balcony Big Boo. */
+void daTrs_c::SetSecondaryCameraFocus() {}
 
 /* Behavior handler for variant 3: spawns TERESA children (param 0xfff1)
    while fewer than two are alive, five at most. */
@@ -498,7 +502,7 @@ void daTrs_c::UpdateChildSpawner() {
 
     this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
     this->mdCcAcPos_c.flags = this->mdCcAcPos_c.flags | 1;
-    func_ov063_02119c18(TRS_ID_MERRYGOROUND);
+    FindTrap(TRS_ID_MERRYGOROUND);
 
     st = this->mState;
     switch (st) {
@@ -1573,12 +1577,12 @@ void daTrs_c::UpdateBigBooInactive() {
     /* ROM: beq body on ==0xc; bne after on !=0xf  =>  body when 0xc OR 0xf */
     if (this->mVariant == 0xc ||
         this->mVariant == 0xf) {
-        func_ov063_02116bf0();
+        SetSecondaryCameraFocus();
         this->mBooDefeatCount = 0xa;
     }
 
     if (this->mVariant == 0xd)
-        func_ov063_02119c18(TRS_ID_MERRYGOROUND);
+        FindTrap(TRS_ID_MERRYGOROUND);
 
     this->mBigBooID = 0;
     this->mOpacity = 0x28;
@@ -1631,21 +1635,26 @@ void daTrs_c::UpdateBigBooInactive() {
     }
 }
 
-/* Behavior handler for variant 8. */
-void daTrs_c::func_ov063_02119274() {
+/* Behavior handler for variant 8, the leashed Boo: UpdateBoo's states 0..4,
+   with the leashed inactive and chase states. */
+void daTrs_c::UpdateLeashedBoo() {
 
     switch(this->mState){
-        case 0: func_ov063_02119b84(); break;
-        case 1: func_ov063_02119894(); break;
-        case 2:
-            UpdateBouncedOn();
-            break;
-        case 3:
-            UpdateDying();
-            break;
-        case 4:
-            UpdateNonlethalHit();
-            break;
+    case 0:
+        UpdateLeashedInactive();
+        break;
+    case 1:
+        UpdateLeashedChase();
+        break;
+    case 2:
+        UpdateBouncedOn();
+        break;
+    case 3:
+        UpdateDying();
+        break;
+    case 4:
+        UpdateNonlethalHit();
+        break;
     }
     ApproachTargetOpacityAndUpdateScale();
 }
@@ -1671,7 +1680,7 @@ void daTrs_c::UpdateBoo() {
         UpdateNonlethalHit();
         break;
     case 5:
-        func_ov063_0211934c();
+        UpdateDefeated();
         break;
     case 6:
         UpdateEmerge();
@@ -1680,7 +1689,13 @@ void daTrs_c::UpdateBoo() {
     ApproachTargetOpacityAndUpdateScale();
 }
 
-void daTrs_c::func_ov063_0211934c() {
+/* UpdateBoo's state 5, entered after the death spin. A variant 2 Boo with a
+   talk player talks first, as N64 boo_act_4's Ghost Hunt Boo does: it counts
+   the kill on its Big Boo, shows message 0xb5 at the fifth kill and 0xb4
+   before that, and at five has the Big Boo spawn its star marker and plays
+   the secret sound. Any other Boo is killed into the death table. Then a
+   Boo carrying a cap (mCapId below 6) is put back at home with the cap. */
+void daTrs_c::UpdateDefeated() {
 
     void *r4;
     u8 st;
@@ -1857,7 +1872,8 @@ void daTrs_c::UpdateBouncedOn() {
         this->mState = 1;
 }
 
-void daTrs_c::func_ov063_02119894() {
+/* Variant 8's state 1: UpdateChase, moving by ChaseMarioOnLeash. */
+void daTrs_c::UpdateLeashedChase() {
 
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mStateTimer == 0) {
@@ -1870,7 +1886,7 @@ void daTrs_c::func_ov063_02119894() {
         }
     }
     if (this->mChaseDelay == 0) {
-        func_ov063_02119cc0(-100,(short)(this->mTurnJitter + 0x180),0xc00);
+        ChaseMarioOnLeash(-100, (short)(this->mTurnJitter + 0x180), 0xc00);
     }
     HandleAttackStatus();
 }
@@ -1940,7 +1956,8 @@ void daTrs_c::HandleAttackStatus() {
     BeginDefeat();
 }
 
-void daTrs_c::func_ov063_02119b84() {
+/* Variant 8's state 0: stop and start chasing at once. */
+void daTrs_c::UpdateLeashedInactive() {
 
     Stop();
     this->mState = 1;
@@ -1961,7 +1978,9 @@ void daTrs_c::UpdateInactive() {
     this->mTargetOpacity = 0xff;
 }
 
-void daTrs_c::func_ov063_02119c18(unsigned int id) {
+/* Resolve the trap (MERRYGOROUND) once into mCachedActorID, which
+   IsTrapOccupied and AwardStarAndArmTrap read. */
+void daTrs_c::FindTrap(unsigned int id) {
 
     void* r = (void*)this->mCachedActorID;
     if (r != 0) return;
@@ -1990,7 +2009,10 @@ void daTrs_c::FindParentBigBoo() {
     this->mBigBooID = a->uniqueID;
 }
 
-void daTrs_c::func_ov063_02119cc0(int unused, s16 a2, int a3) {
+/* ChaseMario on the mLeashDist leash. Past the leash, head home. With the
+   player inside the leash, turn to the player. Otherwise wander, picking a
+   new heading every 90..153 frames. */
+void daTrs_c::ChaseMarioOnLeash(int unused, s16 a2, int a3) {
     if (VanishOrAppear() != 0) {
         if (Vec3_HorzDist(&this->mPos, &this->mHomePos) >= this->mLeashDist) {
             this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &this->mHomePos);
@@ -2709,7 +2731,7 @@ int daTrs_c::Behavior()
                     break;
                 }
             }
-            func_ov063_021166ac();
+            UpdateModelAndShadow();
             mdCcAcPos_c.Clear();
             return 1;
         }
@@ -2763,7 +2785,7 @@ int daTrs_c::Behavior()
         UpdateKeyBigBoo();
         break;
     case 8:
-        func_ov063_02119274();
+        UpdateLeashedBoo();
         break;
     case 9:
         UpdateBoo();
@@ -2825,7 +2847,7 @@ int daTrs_c::Behavior()
     }
     if ((((mState != 3) && (mState != 3)) && (mState != 3)) && (mState != 3))
         mAnmModel.Advance();
-    func_ov063_021166ac();
+    UpdateModelAndShadow();
     mdCcAcPos_c.Clear();
     if (mOpacity == 0xff) {
         mdCcAcPos_c.SetPosRelativeToActor(mClsnOff);
