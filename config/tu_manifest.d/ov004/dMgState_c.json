@@ -2384,259 +2384,259 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "sEnterTable$207",
+      "from": "sEnterTable$213",
       "to": "sEnterTable$170",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, and retiring the TU-local FaderCallView view freed its four named parameters, shifting it again from $191 to $187, and including dScMgBase_c.h in place of the TU-local Base view shifts it from $187 to $216; licensed under the existing pin Re-keyed from sEnterTable$216 to sEnterTable$209 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, and retiring the TU-local FaderCallView view freed its four named parameters, shifting it again from $191 to $187, and including dScMgBase_c.h in place of the TU-local Base view shifts it from $187 to $216; licensed under the existing pin Re-keyed from sEnterTable$216 to sEnterTable$209 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from sEnterTable$207 to sEnterTable$213 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "_ZGVsEnterTable$207",
+      "from": "_ZGVsEnterTable$213",
       "to": "_ZGVsEnterTable$170",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, and retiring the TU-local FaderCallView view freed its four named parameters, shifting it again from $191 to $187, and including dScMgBase_c.h in place of the TU-local Base view shifts it from $187 to $216; licensed under the existing pin Re-keyed from _ZGVsEnterTable$216 to _ZGVsEnterTable$209 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, and retiring the TU-local FaderCallView view freed its four named parameters, shifting it again from $191 to $187, and including dScMgBase_c.h in place of the TU-local Base view shifts it from $187 to $216; licensed under the existing pin Re-keyed from _ZGVsEnterTable$216 to _ZGVsEnterTable$209 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from _ZGVsEnterTable$207 to _ZGVsEnterTable$213 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@317",
+      "from": "@323",
       "to": "pmf_dMgState_c_NextRound_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::NextRound_Enter assigns &dMgState_c::NextRound_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::NextRound_Enter+0x20 loads 0x020bc8bc in the ROM) and by its own relocation target (dMgState_c::NextRound_Update at 0x020b841c)."
+      "evidence": "Compiler PMF literal: dMgState_c::NextRound_Enter assigns &dMgState_c::NextRound_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::NextRound_Enter+0x20 loads 0x020bc8bc in the ROM) and by its own relocation target (dMgState_c::NextRound_Update at 0x020b841c). Re-keyed from @317 to @323 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@339",
+      "from": "@345",
       "to": "pmf_dMgState_c_RoundBanner5_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::RoundBanner5_Enter assigns &dMgState_c::RoundBanner5_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RoundBanner5_Enter+0x6c loads 0x020bc8c4 in the ROM) and by its own relocation target (dMgState_c::RoundBanner5_Update at 0x020b8284)."
+      "evidence": "Compiler PMF literal: dMgState_c::RoundBanner5_Enter assigns &dMgState_c::RoundBanner5_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RoundBanner5_Enter+0x6c loads 0x020bc8c4 in the ROM) and by its own relocation target (dMgState_c::RoundBanner5_Update at 0x020b8284). Re-keyed from @339 to @345 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@567",
+      "from": "@573",
       "to": "pmf_dMgState_c_DrawScore",
-      "evidence": "Compiler PMF literal: dMgState_c::ScoreThenRound_Enter assigns &dMgState_c::DrawScore, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ScoreThenRound_Enter+0x4c loads 0x020bc8cc in the ROM) and by its own relocation target (dMgState_c::DrawScore at 0x020b6ad8)."
+      "evidence": "Compiler PMF literal: dMgState_c::ScoreThenRound_Enter assigns &dMgState_c::DrawScore, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ScoreThenRound_Enter+0x4c loads 0x020bc8cc in the ROM) and by its own relocation target (dMgState_c::DrawScore at 0x020b6ad8). Re-keyed from @567 to @573 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@365",
+      "from": "@371",
       "to": "pmf_dMgState_c_RetryPrompt_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::RetryPrompt_Enter assigns &dMgState_c::RetryPrompt_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPrompt_Enter+0x88 loads 0x020bc8d4 in the ROM) and by its own relocation target (dMgState_c::RetryPrompt_Update at 0x020b8098)."
+      "evidence": "Compiler PMF literal: dMgState_c::RetryPrompt_Enter assigns &dMgState_c::RetryPrompt_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPrompt_Enter+0x88 loads 0x020bc8d4 in the ROM) and by its own relocation target (dMgState_c::RetryPrompt_Update at 0x020b8098). Re-keyed from @365 to @371 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@374",
+      "from": "@380",
       "to": "pmf_dMgState_c_UpdateRetryFadeOut",
-      "evidence": "Compiler PMF literal: dMgState_c::RetryPrompt_Update assigns &dMgState_c::UpdateRetryFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPrompt_Update+0x148 loads 0x020bc8dc in the ROM) and by its own relocation target (dMgState_c::UpdateRetryFadeOut at 0x020b7fec)."
+      "evidence": "Compiler PMF literal: dMgState_c::RetryPrompt_Update assigns &dMgState_c::UpdateRetryFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPrompt_Update+0x148 loads 0x020bc8dc in the ROM) and by its own relocation target (dMgState_c::UpdateRetryFadeOut at 0x020b7fec). Re-keyed from @374 to @380 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@647",
+      "from": "@653",
       "to": "pmf_dMgState_c_Results_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::Results_Enter assigns &dMgState_c::Results_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Results_Enter+0x8c loads 0x020bc8e4 in the ROM) and by its own relocation target (dMgState_c::Results_Update at 0x020b6f88)."
+      "evidence": "Compiler PMF literal: dMgState_c::Results_Enter assigns &dMgState_c::Results_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Results_Enter+0x8c loads 0x020bc8e4 in the ROM) and by its own relocation target (dMgState_c::Results_Update at 0x020b6f88). Re-keyed from @647 to @653 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@400",
+      "from": "@406",
       "to": "pmf_dMgState_c_Win_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::Win_Enter assigns &dMgState_c::Win_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Win_Enter+0x8c loads 0x020bc8ec in the ROM) and by its own relocation target (dMgState_c::Win_Update at 0x020b7eac)."
+      "evidence": "Compiler PMF literal: dMgState_c::Win_Enter assigns &dMgState_c::Win_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Win_Enter+0x8c loads 0x020bc8ec in the ROM) and by its own relocation target (dMgState_c::Win_Update at 0x020b7eac). Re-keyed from @400 to @406 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@419",
+      "from": "@425",
       "to": "pmf_dMgState_c_Lose_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::Lose_Enter assigns &dMgState_c::Lose_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Lose_Enter+0x70 loads 0x020bc8f4 in the ROM) and by its own relocation target (dMgState_c::Lose_Update at 0x020b7cd0)."
+      "evidence": "Compiler PMF literal: dMgState_c::Lose_Enter assigns &dMgState_c::Lose_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Lose_Enter+0x70 loads 0x020bc8f4 in the ROM) and by its own relocation target (dMgState_c::Lose_Update at 0x020b7cd0). Re-keyed from @419 to @425 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@593",
+      "from": "@599",
       "to": "pmf_dMgState_c_UpdateRetryPrompt",
-      "evidence": "Compiler PMF literal: dMgState_c::RetryPromptWideB_Enter assigns &dMgState_c::UpdateRetryPrompt, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPromptWideB_Enter+0x20 loads 0x020bc8fc in the ROM) and by its own relocation target (dMgState_c::UpdateRetryPrompt at 0x020b72d4)."
+      "evidence": "Compiler PMF literal: dMgState_c::RetryPromptWideB_Enter assigns &dMgState_c::UpdateRetryPrompt, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPromptWideB_Enter+0x20 loads 0x020bc8fc in the ROM) and by its own relocation target (dMgState_c::UpdateRetryPrompt at 0x020b72d4). Re-keyed from @593 to @599 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@439",
+      "from": "@445",
       "to": "pmf_dMgState_c_UpdateGameOverToMenu",
-      "evidence": "Compiler PMF literal: dMgState_c::Lose_Update assigns &dMgState_c::UpdateGameOverToMenu, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Lose_Update+0x164 loads 0x020bc904 in the ROM) and by its own relocation target (dMgState_c::UpdateGameOverToMenu at 0x020b7c04)."
+      "evidence": "Compiler PMF literal: dMgState_c::Lose_Update assigns &dMgState_c::UpdateGameOverToMenu, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Lose_Update+0x164 loads 0x020bc904 in the ROM) and by its own relocation target (dMgState_c::UpdateGameOverToMenu at 0x020b7c04). Re-keyed from @439 to @445 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@465",
+      "from": "@471",
       "to": "pmf_dMgState_c_LoseResume_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::LoseResume_Enter assigns &dMgState_c::LoseResume_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::LoseResume_Enter+0x70 loads 0x020bc90c in the ROM) and by its own relocation target (dMgState_c::LoseResume_Update at 0x020b7b20)."
+      "evidence": "Compiler PMF literal: dMgState_c::LoseResume_Enter assigns &dMgState_c::LoseResume_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::LoseResume_Enter+0x70 loads 0x020bc90c in the ROM) and by its own relocation target (dMgState_c::LoseResume_Update at 0x020b7b20). Re-keyed from @465 to @471 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@603",
+      "from": "@609",
       "to": "pmf_dMgState_c_UpdateRetryFadeOut_2",
-      "evidence": "Compiler PMF literal: dMgState_c::UpdateRetryPrompt assigns &dMgState_c::UpdateRetryFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::UpdateRetryPrompt+0x150 loads 0x020bc914 in the ROM) and by its own relocation target (dMgState_c::UpdateRetryFadeOut at 0x020b7fec)."
+      "evidence": "Compiler PMF literal: dMgState_c::UpdateRetryPrompt assigns &dMgState_c::UpdateRetryFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::UpdateRetryPrompt+0x150 loads 0x020bc914 in the ROM) and by its own relocation target (dMgState_c::UpdateRetryFadeOut at 0x020b7fec). Re-keyed from @603 to @609 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@649",
+      "from": "@655",
       "to": "pmf_dMgState_c_DrawRecordTable",
-      "evidence": "Compiler PMF literal: dMgState_c::Results_Enter assigns &dMgState_c::DrawRecordTable, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Results_Enter+0x90 loads 0x020bc91c in the ROM) and by its own relocation target (dMgState_c::DrawRecordTable at 0x020b68e8)."
+      "evidence": "Compiler PMF literal: dMgState_c::Results_Enter assigns &dMgState_c::DrawRecordTable, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Results_Enter+0x90 loads 0x020bc91c in the ROM) and by its own relocation target (dMgState_c::DrawRecordTable at 0x020b68e8). Re-keyed from @649 to @655 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@702",
+      "from": "@708",
       "to": "pmf_dMgState_c_GameOver_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::GameOver_Enter assigns &dMgState_c::GameOver_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::GameOver_Enter+0x6c loads 0x020bc924 in the ROM) and by its own relocation target (dMgState_c::GameOver_Update at 0x020b6c9c)."
-    },
-    {
-      "from": "@223",
-      "to": "pmf_dMgState_c_Draw_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Draw_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x264 loads 0x020bc92c in the ROM) and by its own relocation target (dMgState_c::Draw_Enter at 0x020b79b0)."
-    },
-    {
-      "from": "@225",
-      "to": "pmf_dMgState_c_Tie_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Tie_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x25c loads 0x020bc934 in the ROM) and by its own relocation target (dMgState_c::Tie_Enter at 0x020b798c)."
-    },
-    {
-      "from": "@476",
-      "to": "pmf_dMgState_c_UpdateAfterHidden",
-      "evidence": "Compiler PMF literal: dMgState_c::LoseResume_Update assigns &dMgState_c::UpdateAfterHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::LoseResume_Update+0x64 loads 0x020bc93c in the ROM) and by its own relocation target (dMgState_c::UpdateAfterHidden at 0x020b7a18)."
-    },
-    {
-      "from": "@221",
-      "to": "pmf_dMgState_c_LoseResume_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::LoseResume_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x260 loads 0x020bc944 in the ROM) and by its own relocation target (dMgState_c::LoseResume_Enter at 0x020b7b90)."
-    },
-    {
-      "from": "@219",
-      "to": "pmf_dMgState_c_Lose_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Lose_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x254 loads 0x020bc94c in the ROM) and by its own relocation target (dMgState_c::Lose_Enter at 0x020b7e38)."
-    },
-    {
-      "from": "@217",
-      "to": "pmf_dMgState_c_Win_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Win_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x24c loads 0x020bc954 in the ROM) and by its own relocation target (dMgState_c::Win_Enter at 0x020b7f5c)."
-    },
-    {
-      "from": "@215",
-      "to": "pmf_dMgState_c_RetryPrompt_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPrompt_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x248 loads 0x020bc95c in the ROM) and by its own relocation target (dMgState_c::RetryPrompt_Enter at 0x020b81f8)."
-    },
-    {
-      "from": "@213",
-      "to": "pmf_dMgState_c_RoundBanner5_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RoundBanner5_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x244 loads 0x020bc964 in the ROM) and by its own relocation target (dMgState_c::RoundBanner5_Enter at 0x020b83ac)."
-    },
-    {
-      "from": "@211",
-      "to": "pmf_dMgState_c_NextRound_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::NextRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x240 loads 0x020bc96c in the ROM) and by its own relocation target (dMgState_c::NextRound_Enter at 0x020b853c)."
-    },
-    {
-      "from": "@209",
-      "to": "pmf_dMgState_c_RoundClear_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RoundClear_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x238 loads 0x020bc974 in the ROM) and by its own relocation target (dMgState_c::RoundClear_Enter at 0x020b8688)."
-    },
-    {
-      "from": "@227",
-      "to": "pmf_dMgState_c_RoundClearTop_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RoundClearTop_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x250 loads 0x020bc97c in the ROM) and by its own relocation target (dMgState_c::RoundClearTop_Enter at 0x020b7854)."
+      "evidence": "Compiler PMF literal: dMgState_c::GameOver_Enter assigns &dMgState_c::GameOver_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::GameOver_Enter+0x6c loads 0x020bc924 in the ROM) and by its own relocation target (dMgState_c::GameOver_Update at 0x020b6c9c). Re-keyed from @702 to @708 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@229",
-      "to": "pmf_dMgState_c_RetryPromptB_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPromptB_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x258 loads 0x020bc984 in the ROM) and by its own relocation target (dMgState_c::RetryPromptB_Enter at 0x020b7744)."
-    },
-    {
-      "from": "@490",
-      "to": "pmf_dMgState_c_UpdateGameOverToMenu_2",
-      "evidence": "Compiler PMF literal: dMgState_c::UpdateAfterHidden assigns &dMgState_c::UpdateGameOverToMenu, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::UpdateAfterHidden+0x104 loads 0x020bc98c in the ROM) and by its own relocation target (dMgState_c::UpdateGameOverToMenu at 0x020b7c04)."
-    },
-    {
-      "from": "@615",
-      "to": "pmf_dMgState_c_UpdateFadeThenResume",
-      "evidence": "Compiler PMF literal: dMgState_c::DigitsThenRound_Enter assigns &dMgState_c::UpdateFadeThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::DigitsThenRound_Enter+0x80 loads 0x020bc994 in the ROM) and by its own relocation target (dMgState_c::UpdateFadeThenResume at 0x020b7124)."
+      "to": "pmf_dMgState_c_Draw_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Draw_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x264 loads 0x020bc92c in the ROM) and by its own relocation target (dMgState_c::Draw_Enter at 0x020b79b0). Re-keyed from @223 to @229 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@231",
-      "to": "pmf_dMgState_c_ScoreThenRound_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::ScoreThenRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x268 loads 0x020bc99c in the ROM) and by its own relocation target (dMgState_c::ScoreThenRound_Enter at 0x020b7594)."
+      "to": "pmf_dMgState_c_Tie_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Tie_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x25c loads 0x020bc934 in the ROM) and by its own relocation target (dMgState_c::Tie_Enter at 0x020b798c). Re-keyed from @225 to @231 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@482",
+      "to": "pmf_dMgState_c_UpdateAfterHidden",
+      "evidence": "Compiler PMF literal: dMgState_c::LoseResume_Update assigns &dMgState_c::UpdateAfterHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::LoseResume_Update+0x64 loads 0x020bc93c in the ROM) and by its own relocation target (dMgState_c::UpdateAfterHidden at 0x020b7a18). Re-keyed from @476 to @482 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@227",
+      "to": "pmf_dMgState_c_LoseResume_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::LoseResume_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x260 loads 0x020bc944 in the ROM) and by its own relocation target (dMgState_c::LoseResume_Enter at 0x020b7b90). Re-keyed from @221 to @227 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@225",
+      "to": "pmf_dMgState_c_Lose_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Lose_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x254 loads 0x020bc94c in the ROM) and by its own relocation target (dMgState_c::Lose_Enter at 0x020b7e38). Re-keyed from @219 to @225 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@223",
+      "to": "pmf_dMgState_c_Win_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Win_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x24c loads 0x020bc954 in the ROM) and by its own relocation target (dMgState_c::Win_Enter at 0x020b7f5c). Re-keyed from @217 to @223 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@221",
+      "to": "pmf_dMgState_c_RetryPrompt_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPrompt_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x248 loads 0x020bc95c in the ROM) and by its own relocation target (dMgState_c::RetryPrompt_Enter at 0x020b81f8). Re-keyed from @215 to @221 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@219",
+      "to": "pmf_dMgState_c_RoundBanner5_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RoundBanner5_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x244 loads 0x020bc964 in the ROM) and by its own relocation target (dMgState_c::RoundBanner5_Enter at 0x020b83ac). Re-keyed from @213 to @219 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@217",
+      "to": "pmf_dMgState_c_NextRound_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::NextRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x240 loads 0x020bc96c in the ROM) and by its own relocation target (dMgState_c::NextRound_Enter at 0x020b853c). Re-keyed from @211 to @217 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@215",
+      "to": "pmf_dMgState_c_RoundClear_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RoundClear_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x238 loads 0x020bc974 in the ROM) and by its own relocation target (dMgState_c::RoundClear_Enter at 0x020b8688). Re-keyed from @209 to @215 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@233",
-      "to": "pmf_dMgState_c_RetryPromptWide_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPromptWide_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x26c loads 0x020bc9a4 in the ROM) and by its own relocation target (dMgState_c::RetryPromptWide_Enter at 0x020b7460)."
-    },
-    {
-      "from": "@500",
-      "to": "pmf_dMgState_c_UpdateWaitThenResume",
-      "evidence": "Compiler PMF literal: dMgState_c::Draw_Enter assigns &dMgState_c::UpdateWaitThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Draw_Enter+0x64 loads 0x020bc9ac in the ROM) and by its own relocation target (dMgState_c::UpdateWaitThenResume at 0x020b78f4)."
-    },
-    {
-      "from": "@506",
-      "to": "pmf_dMgState_c_UpdateWaitThenResume_2",
-      "evidence": "Compiler PMF literal: dMgState_c::Tie_Enter assigns &dMgState_c::UpdateWaitThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Tie_Enter+0x20 loads 0x020bc9b4 in the ROM) and by its own relocation target (dMgState_c::UpdateWaitThenResume at 0x020b78f4)."
-    },
-    {
-      "from": "@237",
-      "to": "pmf_dMgState_c_DigitsThenRound_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::DigitsThenRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x274 loads 0x020bc9bc in the ROM) and by its own relocation target (dMgState_c::DigitsThenRound_Enter at 0x020b724c)."
-    },
-    {
-      "from": "@617",
-      "to": "pmf_dMgState_c_DrawScoreDigits",
-      "evidence": "Compiler PMF literal: dMgState_c::DigitsThenRound_Enter assigns &dMgState_c::DrawScoreDigits, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::DigitsThenRound_Enter+0x84 loads 0x020bc9c4 in the ROM) and by its own relocation target (dMgState_c::DrawScoreDigits at 0x020b6948)."
-    },
-    {
-      "from": "@668",
-      "to": "pmf_dMgState_c_ResultsNewRecord_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::ResultsNewRecord_Enter assigns &dMgState_c::ResultsNewRecord_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ResultsNewRecord_Enter+0x6c loads 0x020bc9cc in the ROM) and by its own relocation target (dMgState_c::ResultsNewRecord_Update at 0x020b6ddc)."
-    },
-    {
-      "from": "@239",
-      "to": "pmf_dMgState_c_BannerEThenRound_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::BannerEThenRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x278 loads 0x020bc9d4 in the ROM) and by its own relocation target (dMgState_c::BannerEThenRound_Enter at 0x020b70b4)."
-    },
-    {
-      "from": "@241",
-      "to": "pmf_dMgState_c_Results_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Results_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x27c loads 0x020bc9dc in the ROM) and by its own relocation target (dMgState_c::Results_Enter at 0x020b7020)."
-    },
-    {
-      "from": "@526",
-      "to": "pmf_dMgState_c_RoundClearTop_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::RoundClearTop_Enter assigns &dMgState_c::RoundClearTop_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RoundClearTop_Enter+0x9c loads 0x020bc9e4 in the ROM) and by its own relocation target (dMgState_c::RoundClearTop_Update at 0x020b77b4)."
-    },
-    {
-      "from": "@243",
-      "to": "pmf_dMgState_c_ResultsNewRecord_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::ResultsNewRecord_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x280 loads 0x020bc9ec in the ROM) and by its own relocation target (dMgState_c::ResultsNewRecord_Enter at 0x020b6f14)."
-    },
-    {
-      "from": "@245",
-      "to": "pmf_dMgState_c_GameOver_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::GameOver_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x284 loads 0x020bc9f4 in the ROM) and by its own relocation target (dMgState_c::GameOver_Enter at 0x020b6d6c)."
-    },
-    {
-      "from": "@543",
-      "to": "pmf_dMgState_c_RetryPromptB_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::RetryPromptB_Enter assigns &dMgState_c::RetryPromptB_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPromptB_Enter+0x6c loads 0x020bc9fc in the ROM) and by its own relocation target (dMgState_c::RetryPromptB_Update at 0x020b75e4)."
-    },
-    {
-      "from": "@639",
-      "to": "pmf_dMgState_c_UpdateFadeThenResume_2",
-      "evidence": "Compiler PMF literal: dMgState_c::BannerEThenRound_Enter assigns &dMgState_c::UpdateFadeThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::BannerEThenRound_Enter+0x6c loads 0x020bca04 in the ROM) and by its own relocation target (dMgState_c::UpdateFadeThenResume at 0x020b7124)."
-    },
-    {
-      "from": "@247",
-      "to": "pmf_dMgState_c_Finished_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Finished_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x288 loads 0x020bca0c in the ROM) and by its own relocation target (dMgState_c::Finished_Enter at 0x020b6c10)."
-    },
-    {
-      "from": "@552",
-      "to": "pmf_dMgState_c_UpdateRetryFadeOut_3",
-      "evidence": "Compiler PMF literal: dMgState_c::RetryPromptB_Update assigns &dMgState_c::UpdateRetryFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPromptB_Update+0x148 loads 0x020bca14 in the ROM) and by its own relocation target (dMgState_c::UpdateRetryFadeOut at 0x020b7fec)."
-    },
-    {
-      "from": "@295",
-      "to": "pmf_dMgState_c_RoundClear_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::RoundClear_Enter assigns &dMgState_c::RoundClear_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RoundClear_Enter+0x88 loads 0x020bca1c in the ROM) and by its own relocation target (dMgState_c::RoundClear_Update at 0x020b8560)."
-    },
-    {
-      "from": "@565",
-      "to": "pmf_dMgState_c_ScoreThenRound_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::ScoreThenRound_Enter assigns &dMgState_c::ScoreThenRound_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ScoreThenRound_Enter+0x48 loads 0x020bca24 in the ROM) and by its own relocation target (dMgState_c::ScoreThenRound_Update at 0x020b746c)."
-    },
-    {
-      "from": "@670",
-      "to": "pmf_dMgState_c_DrawRecordTable_2",
-      "evidence": "Compiler PMF literal: dMgState_c::ResultsNewRecord_Enter assigns &dMgState_c::DrawRecordTable, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ResultsNewRecord_Enter+0x70 loads 0x020bca2c in the ROM) and by its own relocation target (dMgState_c::DrawRecordTable at 0x020b68e8)."
-    },
-    {
-      "from": "@731",
-      "to": "pmf_dMgState_c_Finished_Update",
-      "evidence": "Compiler PMF literal: dMgState_c::Finished_Enter assigns &dMgState_c::Finished_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Finished_Enter+0x88 loads 0x020bca34 in the ROM) and by its own relocation target (dMgState_c::Finished_Update at 0x020b6b40)."
+      "to": "pmf_dMgState_c_RoundClearTop_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RoundClearTop_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x250 loads 0x020bc97c in the ROM) and by its own relocation target (dMgState_c::RoundClearTop_Enter at 0x020b7854). Re-keyed from @227 to @233 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@235",
+      "to": "pmf_dMgState_c_RetryPromptB_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPromptB_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x258 loads 0x020bc984 in the ROM) and by its own relocation target (dMgState_c::RetryPromptB_Enter at 0x020b7744). Re-keyed from @229 to @235 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@496",
+      "to": "pmf_dMgState_c_UpdateGameOverToMenu_2",
+      "evidence": "Compiler PMF literal: dMgState_c::UpdateAfterHidden assigns &dMgState_c::UpdateGameOverToMenu, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::UpdateAfterHidden+0x104 loads 0x020bc98c in the ROM) and by its own relocation target (dMgState_c::UpdateGameOverToMenu at 0x020b7c04). Re-keyed from @490 to @496 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@621",
+      "to": "pmf_dMgState_c_UpdateFadeThenResume",
+      "evidence": "Compiler PMF literal: dMgState_c::DigitsThenRound_Enter assigns &dMgState_c::UpdateFadeThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::DigitsThenRound_Enter+0x80 loads 0x020bc994 in the ROM) and by its own relocation target (dMgState_c::UpdateFadeThenResume at 0x020b7124). Re-keyed from @615 to @621 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@237",
+      "to": "pmf_dMgState_c_ScoreThenRound_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::ScoreThenRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x268 loads 0x020bc99c in the ROM) and by its own relocation target (dMgState_c::ScoreThenRound_Enter at 0x020b7594). Re-keyed from @231 to @237 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@239",
+      "to": "pmf_dMgState_c_RetryPromptWide_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPromptWide_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x26c loads 0x020bc9a4 in the ROM) and by its own relocation target (dMgState_c::RetryPromptWide_Enter at 0x020b7460). Re-keyed from @233 to @239 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@506",
+      "to": "pmf_dMgState_c_UpdateWaitThenResume",
+      "evidence": "Compiler PMF literal: dMgState_c::Draw_Enter assigns &dMgState_c::UpdateWaitThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Draw_Enter+0x64 loads 0x020bc9ac in the ROM) and by its own relocation target (dMgState_c::UpdateWaitThenResume at 0x020b78f4). Re-keyed from @500 to @506 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@512",
+      "to": "pmf_dMgState_c_UpdateWaitThenResume_2",
+      "evidence": "Compiler PMF literal: dMgState_c::Tie_Enter assigns &dMgState_c::UpdateWaitThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Tie_Enter+0x20 loads 0x020bc9b4 in the ROM) and by its own relocation target (dMgState_c::UpdateWaitThenResume at 0x020b78f4). Re-keyed from @506 to @512 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@243",
+      "to": "pmf_dMgState_c_DigitsThenRound_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::DigitsThenRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x274 loads 0x020bc9bc in the ROM) and by its own relocation target (dMgState_c::DigitsThenRound_Enter at 0x020b724c). Re-keyed from @237 to @243 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@623",
+      "to": "pmf_dMgState_c_DrawScoreDigits",
+      "evidence": "Compiler PMF literal: dMgState_c::DigitsThenRound_Enter assigns &dMgState_c::DrawScoreDigits, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::DigitsThenRound_Enter+0x84 loads 0x020bc9c4 in the ROM) and by its own relocation target (dMgState_c::DrawScoreDigits at 0x020b6948). Re-keyed from @617 to @623 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@674",
+      "to": "pmf_dMgState_c_ResultsNewRecord_Update",
+      "evidence": "Compiler PMF literal: dMgState_c::ResultsNewRecord_Enter assigns &dMgState_c::ResultsNewRecord_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ResultsNewRecord_Enter+0x6c loads 0x020bc9cc in the ROM) and by its own relocation target (dMgState_c::ResultsNewRecord_Update at 0x020b6ddc). Re-keyed from @668 to @674 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@245",
+      "to": "pmf_dMgState_c_BannerEThenRound_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::BannerEThenRound_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x278 loads 0x020bc9d4 in the ROM) and by its own relocation target (dMgState_c::BannerEThenRound_Enter at 0x020b70b4). Re-keyed from @239 to @245 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@247",
+      "to": "pmf_dMgState_c_Results_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Results_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x27c loads 0x020bc9dc in the ROM) and by its own relocation target (dMgState_c::Results_Enter at 0x020b7020). Re-keyed from @241 to @247 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@532",
+      "to": "pmf_dMgState_c_RoundClearTop_Update",
+      "evidence": "Compiler PMF literal: dMgState_c::RoundClearTop_Enter assigns &dMgState_c::RoundClearTop_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RoundClearTop_Enter+0x9c loads 0x020bc9e4 in the ROM) and by its own relocation target (dMgState_c::RoundClearTop_Update at 0x020b77b4). Re-keyed from @526 to @532 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@249",
+      "to": "pmf_dMgState_c_ResultsNewRecord_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::ResultsNewRecord_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x280 loads 0x020bc9ec in the ROM) and by its own relocation target (dMgState_c::ResultsNewRecord_Enter at 0x020b6f14). Re-keyed from @243 to @249 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@251",
+      "to": "pmf_dMgState_c_GameOver_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::GameOver_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x284 loads 0x020bc9f4 in the ROM) and by its own relocation target (dMgState_c::GameOver_Enter at 0x020b6d6c). Re-keyed from @245 to @251 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@549",
+      "to": "pmf_dMgState_c_RetryPromptB_Update",
+      "evidence": "Compiler PMF literal: dMgState_c::RetryPromptB_Enter assigns &dMgState_c::RetryPromptB_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPromptB_Enter+0x6c loads 0x020bc9fc in the ROM) and by its own relocation target (dMgState_c::RetryPromptB_Update at 0x020b75e4). Re-keyed from @543 to @549 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@645",
+      "to": "pmf_dMgState_c_UpdateFadeThenResume_2",
+      "evidence": "Compiler PMF literal: dMgState_c::BannerEThenRound_Enter assigns &dMgState_c::UpdateFadeThenResume, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::BannerEThenRound_Enter+0x6c loads 0x020bca04 in the ROM) and by its own relocation target (dMgState_c::UpdateFadeThenResume at 0x020b7124). Re-keyed from @639 to @645 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@253",
+      "to": "pmf_dMgState_c_Finished_Enter",
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::Finished_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x288 loads 0x020bca0c in the ROM) and by its own relocation target (dMgState_c::Finished_Enter at 0x020b6c10). Re-keyed from @247 to @253 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@558",
+      "to": "pmf_dMgState_c_UpdateRetryFadeOut_3",
+      "evidence": "Compiler PMF literal: dMgState_c::RetryPromptB_Update assigns &dMgState_c::UpdateRetryFadeOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RetryPromptB_Update+0x148 loads 0x020bca14 in the ROM) and by its own relocation target (dMgState_c::UpdateRetryFadeOut at 0x020b7fec). Re-keyed from @552 to @558 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@301",
+      "to": "pmf_dMgState_c_RoundClear_Update",
+      "evidence": "Compiler PMF literal: dMgState_c::RoundClear_Enter assigns &dMgState_c::RoundClear_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::RoundClear_Enter+0x88 loads 0x020bca1c in the ROM) and by its own relocation target (dMgState_c::RoundClear_Update at 0x020b8560). Re-keyed from @295 to @301 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@571",
+      "to": "pmf_dMgState_c_ScoreThenRound_Update",
+      "evidence": "Compiler PMF literal: dMgState_c::ScoreThenRound_Enter assigns &dMgState_c::ScoreThenRound_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ScoreThenRound_Enter+0x48 loads 0x020bca24 in the ROM) and by its own relocation target (dMgState_c::ScoreThenRound_Update at 0x020b746c). Re-keyed from @565 to @571 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@676",
+      "to": "pmf_dMgState_c_DrawRecordTable_2",
+      "evidence": "Compiler PMF literal: dMgState_c::ResultsNewRecord_Enter assigns &dMgState_c::DrawRecordTable, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::ResultsNewRecord_Enter+0x70 loads 0x020bca2c in the ROM) and by its own relocation target (dMgState_c::DrawRecordTable at 0x020b68e8). Re-keyed from @670 to @676 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@737",
+      "to": "pmf_dMgState_c_Finished_Update",
+      "evidence": "Compiler PMF literal: dMgState_c::Finished_Enter assigns &dMgState_c::Finished_Update, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::Finished_Enter+0x88 loads 0x020bca34 in the ROM) and by its own relocation target (dMgState_c::Finished_Update at 0x020b6b40). Re-keyed from @731 to @737 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@241",
       "to": "pmf_dMgState_c_RetryPromptWideB_Enter",
-      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPromptWideB_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x270 loads 0x020bca3c in the ROM) and by its own relocation target (dMgState_c::RetryPromptWideB_Enter at 0x020b743c)."
+      "evidence": "Compiler PMF literal: dMgState_c::SetState assigns &dMgState_c::RetryPromptWideB_Enter, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dMgState_c::SetState+0x270 loads 0x020bca3c in the ROM) and by its own relocation target (dMgState_c::RetryPromptWideB_Enter at 0x020b743c). Re-keyed from @235 to @241 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }
