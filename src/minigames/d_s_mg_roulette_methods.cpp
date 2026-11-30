@@ -164,10 +164,15 @@ extern const int sRouletteTileBounds[7] = {
 extern const int sRouletteRowEdgesY[8] = {
     0x10, 0x30, 0x40, 0x58, 0x68, 0x80, 0x90, 0xb0,
 };
-/* The numbers each pair tile (0xc..0x1c) and each group-of-four tile
-   (0x1d..0x22) covers. */
-extern short sRoulettePairNumbers[17][2];
-extern short sRouletteQuadNumbers[6][4];
+/* The numbers each group-of-four tile (0x1d..0x22) covers. */
+extern const short sRouletteQuadNumbers[6][4] = {
+    {0, 1, 3, 4}, {1, 2, 4, 5}, {3, 4, 6, 7}, {4, 5, 7, 8}, {6, 7, 9, 10}, {7, 8, 10, 11},
+};
+/* The numbers each pair tile (0xc..0x1c) covers. */
+extern const short sRoulettePairNumbers[17][2] = {
+    {0, 1}, {1, 2}, {3, 4}, {4, 5}, {6, 7}, {7, 8}, {9, 10}, {10, 11}, {0, 3},
+    {1, 4}, {2, 5}, {3, 6}, {4, 7}, {5, 8}, {6, 9}, {7, 10}, {8, 11},
+};
 extern s32 sMgCoinRiseFrames;
 extern u16 gMgCoinsStatus;
 extern u8 gMainScreenLayers;

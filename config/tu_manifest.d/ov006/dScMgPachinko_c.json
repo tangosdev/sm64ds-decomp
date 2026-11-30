@@ -43,6 +43,12 @@
       "name": ".bss",
       "start": "0x02142604",
       "end": "0x021426cc"
+    },
+    {
+      "name": ".rodata.gap3",
+      "input_section": ".rodata",
+      "start": "0x0212eb0c",
+      "end": "0x0212ebac"
     }
   ],
   "functions": [
@@ -763,6 +769,92 @@
       "evidence": "compiler PMF literal for &dScMgPachinko_c::Pipe_StateRise (0x020fc500), emitted by __sinit_d_s_mg_pachinko.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sPachinkoPipeRiseStartFrames",
+      "address": "0x0212eb0c",
+      "size": "0x4",
+      "evidence": "Four pipe-rise start frame bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeSinkStartFrames",
+      "address": "0x0212eb10",
+      "size": "0x4",
+      "evidence": "Four pipe-sink start frame bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeRiseFrames",
+      "address": "0x0212eb14",
+      "size": "0x8",
+      "evidence": "Eight pipe-rise animation frame bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeSinkFrames",
+      "address": "0x0212eb1c",
+      "size": "0x8",
+      "evidence": "Eight pipe-sink animation frame bytes."
+    },
+    {
+      "symbol": "data_ov006_0212eb24",
+      "address": "0x0212eb24",
+      "size": "0x8",
+      "evidence": "Two pipe X positions, shifted left 12 at use."
+    },
+    {
+      "symbol": "sPachinkoPipeKinds",
+      "address": "0x0212eb2c",
+      "size": "0x8",
+      "evidence": "Two pipe kind ids chosen by the random roll."
+    },
+    {
+      "symbol": "sPachinkoPipeIdleFrames",
+      "address": "0x0212eb34",
+      "size": "0x8",
+      "evidence": "Eight idle-frame sprite bytes."
+    },
+    {
+      "symbol": "sPachinkoPipeIdleTimes",
+      "address": "0x0212eb3c",
+      "size": "0x8",
+      "evidence": "Eight idle-frame durations."
+    },
+    {
+      "symbol": "data_ov006_0212eb44",
+      "address": "0x0212eb44",
+      "size": "0xc",
+      "evidence": "Three row X positions, shifted left 12 at use."
+    },
+    {
+      "symbol": "sPachinkoPipeRiseStops",
+      "address": "0x0212eb50",
+      "size": "0x10",
+      "evidence": "Four rise-stop X positions, indexed i and i + 2."
+    },
+    {
+      "symbol": "sPachinkoPipeSinkStops",
+      "address": "0x0212eb60",
+      "size": "0x10",
+      "evidence": "Four sink-stop X positions, indexed i and i + 2."
+    },
+    {
+      "symbol": "sPachinkoTargetX",
+      "address": "0x0212eb70",
+      "size": "0x10",
+      "evidence": "Four target X positions, shifted left 12 at use."
+    },
+    {
+      "symbol": "sPachinkoWaveColumnX",
+      "address": "0x0212eb80",
+      "size": "0x14",
+      "evidence": "Five wave-column X positions."
+    },
+    {
+      "symbol": "sPachinkoPopSfx",
+      "address": "0x0212eb94",
+      "size": "0x18",
+      "evidence": "Six pop sound ids passed to func_02012718."
+    }
+  ],
   "bss": [
     {
       "symbol": "sPachinkoBobOmbStateTable",
@@ -930,11 +1022,18 @@
           "start": "0x02142604",
           "end": "0x021426cc",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.gap3",
+          "start": "0x0212eb0c",
+          "end": "0x0212ebac",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 109
+          "LICENSED": 123
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -945,95 +1044,130 @@
           {
             "section": ".init",
             "original": [
-              224
+              238
             ],
             "desired": [
-              224
+              238
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              222
+              236
             ],
             "desired": [
-              222
+              236
             ]
           },
           {
             "section": ".data.gap59",
             "original": [
-              148,
-              150,
-              152,
-              154,
-              156,
-              158,
-              161,
-              163,
-              165,
-              167,
-              169,
-              171,
-              173,
-              176,
-              178,
-              180,
-              182,
+              162,
+              164,
+              166,
+              168,
+              170,
+              172,
+              175,
+              177,
+              179,
+              181,
+              183,
               185,
               187,
-              189,
-              191,
-              193,
+              190,
+              192,
+              194,
               196,
-              198,
-              200,
-              202
+              199,
+              201,
+              203,
+              205,
+              207,
+              210,
+              212,
+              214,
+              216
             ],
             "desired": [
+              199,
               185,
-              171,
-              193,
-              191,
-              165,
-              200,
-              150,
-              169,
-              156,
-              161,
-              163,
-              182,
-              173,
-              189,
-              187,
-              152,
-              154,
-              202,
-              158,
-              148,
-              198,
-              167,
+              207,
+              205,
+              179,
+              214,
+              164,
+              183,
+              170,
+              175,
+              177,
               196,
-              176,
-              180,
-              178
+              187,
+              203,
+              201,
+              166,
+              168,
+              216,
+              172,
+              162,
+              212,
+              181,
+              210,
+              190,
+              194,
+              192
             ]
           },
           {
             "section": ".bss",
             "original": [
-              160,
-              175,
-              184,
-              195,
-              204
+              174,
+              189,
+              198,
+              209,
+              218
             ],
             "desired": [
-              204,
-              184,
-              160,
-              195,
-              175
+              218,
+              198,
+              174,
+              209,
+              189
+            ]
+          },
+          {
+            "section": ".rodata.gap3",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "desired": [
+              6,
+              5,
+              11,
+              7,
+              8,
+              12,
+              9,
+              10,
+              13,
+              15,
+              16,
+              14,
+              17,
+              18
             ]
           }
         ],
@@ -1042,116 +1176,167 @@
             {
               "section": ".data.gap59",
               "original": [
-                148,
-                150,
-                152,
-                154,
-                156,
-                158,
-                161,
-                163,
-                165,
-                167,
-                169,
-                171,
-                173,
-                176,
-                178,
-                180,
-                182,
+                162,
+                164,
+                166,
+                168,
+                170,
+                172,
+                175,
+                177,
+                179,
+                181,
+                183,
                 185,
                 187,
-                189,
-                191,
-                193,
+                190,
+                192,
+                194,
                 196,
-                198,
-                200,
-                202
+                199,
+                201,
+                203,
+                205,
+                207,
+                210,
+                212,
+                214,
+                216
               ],
               "desired": [
+                199,
                 185,
-                171,
-                193,
-                191,
-                165,
-                200,
-                150,
-                169,
-                156,
-                161,
-                163,
-                182,
-                173,
-                189,
-                187,
-                152,
-                154,
-                202,
-                158,
-                148,
-                198,
-                167,
+                207,
+                205,
+                179,
+                214,
+                164,
+                183,
+                170,
+                175,
+                177,
                 196,
-                176,
-                180,
-                178
+                187,
+                203,
+                201,
+                166,
+                168,
+                216,
+                172,
+                162,
+                212,
+                181,
+                210,
+                190,
+                194,
+                192
               ],
               "slots": [
-                148,
-                150,
-                152,
-                154,
-                156,
-                158,
-                161,
-                163,
-                165,
-                167,
-                169,
-                171,
-                173,
-                176,
-                178,
-                180,
-                182,
+                162,
+                164,
+                166,
+                168,
+                170,
+                172,
+                175,
+                177,
+                179,
+                181,
+                183,
                 185,
                 187,
-                189,
-                191,
-                193,
+                190,
+                192,
+                194,
                 196,
-                198,
-                200,
-                202
+                199,
+                201,
+                203,
+                205,
+                207,
+                210,
+                212,
+                214,
+                216
               ]
             },
             {
               "section": ".bss",
               "original": [
-                160,
-                175,
-                184,
-                195,
-                204
+                174,
+                189,
+                198,
+                209,
+                218
               ],
               "desired": [
-                204,
-                184,
-                160,
-                195,
-                175
+                218,
+                198,
+                174,
+                209,
+                189
               ],
               "slots": [
-                160,
-                175,
-                184,
-                195,
-                204
+                174,
+                189,
+                198,
+                209,
+                218
+              ]
+            },
+            {
+              "section": ".rodata.gap3",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "desired": [
+                6,
+                5,
+                11,
+                7,
+                8,
+                12,
+                9,
+                10,
+                13,
+                15,
+                16,
+                14,
+                17,
+                18
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
               ]
             }
           ],
-          "symbolIndices": 31,
+          "symbolIndices": 45,
           "sectionLinks": 0,
           "sectionInfos": 26,
           "error": null

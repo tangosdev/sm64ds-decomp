@@ -184,6 +184,12 @@
       "input_section": ".data",
       "start": "0x02134f28",
       "end": "0x02134f30"
+    },
+    {
+      "name": ".rodata.after_sound",
+      "input_section": ".rodata",
+      "start": "0x0212f0c8",
+      "end": "0x0212f0f0"
     }
   ],
   "functions": [
@@ -1520,6 +1526,20 @@
       "target_address": "0x02134df4"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sTrmpRowScreenY",
+      "address": "0x0212f0c8",
+      "size": "0x8",
+      "evidence": "Two int screen Y positions, indexes 0 and 1, read by the row marker and the scroll."
+    },
+    {
+      "symbol": "sTrmpBrushPltt",
+      "address": "0x0212f0d0",
+      "size": "0x20",
+      "evidence": "32-byte BG palette passed to GX_LoadBGPltt at offset 0xe0. Color 2 is 0x7fff; the rest is zero."
+    }
+  ],
   "bss": [],
   "notes": [
     "Merged #5263 (scene members) with #5384 (TrmpLine methods) 2026-11-13: including TrmpLine.h renumbers the five PMF registration nodes +4 (@538/@559/@632/@642/@659 -> @542/@563/@636/@646/@663; paired by canonical target, every non-strtab section byte-identical).",
@@ -1675,7 +1695,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -1700,23 +1720,37 @@
           "firstDiff": null
         },
         {
-          "section": ".data.sTrmpDoorSignSprites",
-          "start": "0x02134f00",
-          "end": "0x02134f08",
+          "section": ".data.sTrmpPuffItalian",
+          "start": "0x02134d28",
+          "end": "0x02134d34",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.sTrmpArrowSprite",
-          "start": "0x02134f08",
-          "end": "0x02134f0c",
+          "section": ".data.sTrmpPuffGerman",
+          "start": "0x02134d34",
+          "end": "0x02134d40",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.sTrmpRowMarkerSprite",
-          "start": "0x02134f24",
-          "end": "0x02134f28",
+          "section": ".data.sTrmpPuffEnglish",
+          "start": "0x02134d40",
+          "end": "0x02134d4c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTrmpPuffSpanish",
+          "start": "0x02134d4c",
+          "end": "0x02134d58",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTrmpPuffFrench",
+          "start": "0x02134d58",
+          "end": "0x02134d64",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -1826,41 +1860,6 @@
           "firstDiff": null
         },
         {
-          "section": ".data.sTrmpPuffItalian",
-          "start": "0x02134d28",
-          "end": "0x02134d34",
-          "differingBytes": 0,
-          "firstDiff": null
-        },
-        {
-          "section": ".data.sTrmpPuffGerman",
-          "start": "0x02134d34",
-          "end": "0x02134d40",
-          "differingBytes": 0,
-          "firstDiff": null
-        },
-        {
-          "section": ".data.sTrmpPuffEnglish",
-          "start": "0x02134d40",
-          "end": "0x02134d4c",
-          "differingBytes": 0,
-          "firstDiff": null
-        },
-        {
-          "section": ".data.sTrmpPuffSpanish",
-          "start": "0x02134d4c",
-          "end": "0x02134d58",
-          "differingBytes": 0,
-          "firstDiff": null
-        },
-        {
-          "section": ".data.sTrmpPuffFrench",
-          "start": "0x02134d58",
-          "end": "0x02134d64",
-          "differingBytes": 0,
-          "firstDiff": null
-        },
-        {
           "section": ".data.data_ov006_02134ef0",
           "start": "0x02134ef0",
           "end": "0x02134ef8",
@@ -1875,9 +1874,30 @@
           "firstDiff": null
         },
         {
+          "section": ".data.sTrmpDoorSignSprites",
+          "start": "0x02134f00",
+          "end": "0x02134f08",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTrmpArrowSprite",
+          "start": "0x02134f08",
+          "end": "0x02134f0c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".data.data_ov006_02134f0c",
           "start": "0x02134f0c",
           "end": "0x02134f24",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.sTrmpRowMarkerSprite",
+          "start": "0x02134f24",
+          "end": "0x02134f28",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -1887,11 +1907,18 @@
           "end": "0x02134f30",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".rodata.after_sound",
+          "start": "0x0212f0c8",
+          "end": "0x0212f0f0",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 56
+          "LICENSED": 86
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1903,31 +1930,287 @@
             "section": ".data",
             "original": [
               5,
-              7,
-              9,
               11,
               15,
               17,
-              26,
-              34,
-              36,
-              38,
-              39,
-              40
+              19,
+              21,
+              23,
+              45,
+              55,
+              56,
+              57,
+              59,
+              78
             ],
             "desired": [
-              9,
-              11,
-              17,
-              15,
               5,
-              7,
-              26,
-              39,
-              38,
-              34,
-              36,
-              40
+              17,
+              21,
+              23,
+              11,
+              19,
+              15,
+              45,
+              56,
+              55,
+              57,
+              59,
+              78
+            ]
+          },
+          {
+            "section": ".data.sTrmpPuffItalian",
+            "original": [
+              47
+            ],
+            "desired": [
+              47
+            ]
+          },
+          {
+            "section": ".data.sTrmpPuffGerman",
+            "original": [
+              35
+            ],
+            "desired": [
+              35
+            ]
+          },
+          {
+            "section": ".data.sTrmpPuffEnglish",
+            "original": [
+              37
+            ],
+            "desired": [
+              37
+            ]
+          },
+          {
+            "section": ".data.sTrmpPuffSpanish",
+            "original": [
+              39
+            ],
+            "desired": [
+              39
+            ]
+          },
+          {
+            "section": ".data.sTrmpPuffFrench",
+            "original": [
+              43
+            ],
+            "desired": [
+              43
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134d64",
+            "original": [
+              66
+            ],
+            "desired": [
+              66
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134d7c",
+            "original": [
+              67
+            ],
+            "desired": [
+              67
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134d94",
+            "original": [
+              68
+            ],
+            "desired": [
+              68
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134dac",
+            "original": [
+              69
+            ],
+            "desired": [
+              69
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134dc4",
+            "original": [
+              70
+            ],
+            "desired": [
+              70
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134ddc",
+            "original": [
+              71
+            ],
+            "desired": [
+              71
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134df4",
+            "original": [
+              72
+            ],
+            "desired": [
+              72
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e0c",
+            "original": [
+              73
+            ],
+            "desired": [
+              73
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e24",
+            "original": [
+              74
+            ],
+            "desired": [
+              74
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e3c",
+            "original": [
+              75
+            ],
+            "desired": [
+              75
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e54",
+            "original": [
+              76
+            ],
+            "desired": [
+              76
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e6c",
+            "original": [
+              61
+            ],
+            "desired": [
+              61
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e84",
+            "original": [
+              62
+            ],
+            "desired": [
+              62
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134e9c",
+            "original": [
+              63
+            ],
+            "desired": [
+              63
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134eb4",
+            "original": [
+              64
+            ],
+            "desired": [
+              64
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134ef0",
+            "original": [
+              25
+            ],
+            "desired": [
+              25
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134ef8",
+            "original": [
+              28
+            ],
+            "desired": [
+              28
+            ]
+          },
+          {
+            "section": ".data.sTrmpDoorSignSprites",
+            "original": [
+              26
+            ],
+            "desired": [
+              26
+            ]
+          },
+          {
+            "section": ".data.sTrmpArrowSprite",
+            "original": [
+              6
+            ],
+            "desired": [
+              6
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134f0c",
+            "original": [
+              65
+            ],
+            "desired": [
+              65
+            ]
+          },
+          {
+            "section": ".data.sTrmpRowMarkerSprite",
+            "original": [
+              8
+            ],
+            "desired": [
+              8
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134f28",
+            "original": [
+              10
+            ],
+            "desired": [
+              10
+            ]
+          },
+          {
+            "section": ".rodata.after_sound",
+            "original": [
+              29,
+              77
+            ],
+            "desired": [
+              29,
+              77
             ]
           }
         ],
@@ -1937,49 +2220,52 @@
               "section": ".data",
               "original": [
                 5,
-                7,
-                9,
                 11,
                 15,
                 17,
-                26,
-                34,
-                36,
-                38,
-                39,
-                40
+                19,
+                21,
+                23,
+                45,
+                55,
+                56,
+                57,
+                59,
+                78
               ],
               "desired": [
-                9,
-                11,
-                17,
-                15,
                 5,
-                7,
-                26,
-                39,
-                38,
-                34,
-                36,
-                40
+                17,
+                21,
+                23,
+                11,
+                19,
+                15,
+                45,
+                56,
+                55,
+                57,
+                59,
+                78
               ],
               "slots": [
                 5,
-                7,
-                9,
                 11,
                 15,
                 17,
-                26,
-                34,
-                36,
-                38,
-                39,
-                40
+                19,
+                21,
+                23,
+                45,
+                55,
+                56,
+                57,
+                59,
+                78
               ]
             }
           ],
-          "symbolIndices": 12,
+          "symbolIndices": 13,
           "sectionLinks": 0,
           "sectionInfos": 10,
           "error": null

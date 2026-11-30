@@ -82,10 +82,10 @@ extern const u8 sSoundPop00Dirs[3] = {0, 0, 1};
 /* SpawnPops consumes the first three selectors. The other two stored values
  * are retained; their original grouping is unknown. */
 extern const u8 sSoundPopSpawnKinds[5] = {0, 1, 2, 2, 1};
-extern int sSoundRowLengthAlt[];
-extern int sSoundRowLength[];
-extern int sSoundScrollRowLengthAlt[];
-extern int sSoundScrollRowLength[];
+extern const int sSoundScrollRowLengthAlt[4] = {4, 4, 5, 5};
+extern const int sSoundScrollRowLength[4] = {3, 4, 4, 4};
+extern const int sSoundRowLengthAlt[4] = {4, 4, 5, 5};
+extern const int sSoundRowLength[4] = {3, 4, 4, 4};
 /* Note frames use indices 0 through 6. The final stored timing value in each
  * array is retained without asserting its original purpose or declared bound. */
 extern const u16 sSoundNoteClosingTimes[8] = {2, 2, 3, 4, 4, 4, 4, 4};
@@ -1404,13 +1404,38 @@ void dScMgSound_c::DrawPops() {
     }
 }
 
-extern OamAttr data_ov006_02133c58[];
-extern OamAttr data_ov006_02133c40[];
-extern OamAttr data_ov006_02133c10[];
-extern OamAttr data_ov006_02133c28[];
-extern OamAttr data_ov006_02133bf0[];
-extern OamAttr data_ov006_02133be0[];
-extern OamAttr data_ov006_02133c00[];
+OamAttr data_ov006_02133be0[2] = {
+    {0x4000, 0xc1e8, 0x3017, 0x0000},
+    {0x00e0, 0x8000, 0x4012, 0xffff},
+};
+OamAttr data_ov006_02133bf0[2] = {
+    {0x4000, 0xc1e0, 0x3016, 0x0000},
+    {0x40e0, 0xc1e0, 0x4097, 0xffff},
+};
+OamAttr data_ov006_02133c00[2] = {
+    {0x4000, 0xc1e8, 0x3017, 0x0000},
+    {0x40e0, 0xc1e8, 0x408f, 0xffff},
+};
+OamAttr data_ov006_02133c10[3] = {
+    {0x4000, 0xc1e0, 0x3016, 0x0000},
+    {0x00e0, 0x81e8, 0x4081, 0x0000},
+    {0x80e0, 0x8008, 0x4085, 0xffff},
+};
+OamAttr data_ov006_02133c28[3] = {
+    {0x4000, 0xc1e0, 0x3016, 0x0000},
+    {0x00e0, 0x81e8, 0x4101, 0x0000},
+    {0x80e0, 0x8008, 0x4105, 0xffff},
+};
+OamAttr data_ov006_02133c40[3] = {
+    {0x40f0, 0x81e0, 0x4040, 0x0000},
+    {0x40f0, 0x8000, 0x4044, 0x0000},
+    {0x4000, 0xc1e0, 0x3016, 0xffff},
+};
+OamAttr data_ov006_02133c58[3] = {
+    {0x40f0, 0x81e0, 0x4000, 0x0000},
+    {0x40f0, 0x8000, 0x4004, 0x0000},
+    {0x4000, 0xc1e0, 0x3016, 0xffff},
+};
 OamAttr *sSoundNotesSprites[7] = {data_ov006_02133c58, data_ov006_02133c40, data_ov006_02133c10,
                                   data_ov006_02133c28, data_ov006_02133bf0, data_ov006_02133be0,
                                   data_ov006_02133c00};

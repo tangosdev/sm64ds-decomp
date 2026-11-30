@@ -101,11 +101,12 @@ void *sTrmpJumpers[5];
 /* Other units' data. */
 extern MgCamera *sMgSubCamera;
 extern int sTrmpItemHitsOff; /* d_mg_trmpln2_mario: stops item scoring */
-extern int sTrmpItemPatrolLimits[];
-extern int sTrmpItemPatrolSpeed[];
+extern const unsigned short sTrmpLineDiffuse[4] = {0x7fff, 0x13ff, 0x011f, 0x0000};
+extern const unsigned short sTrmpLineAmbient[4] = {0x3def, 0x018c, 0x318c, 0x0000};
+extern const int sTrmpItemHitWidths[3] = {0x16000, 0x20000, 0x30000};
+extern const int sTrmpItemPatrolLimits[3] = {0x48000, 0x40000, 0x38000};
+extern const int sTrmpItemPatrolSpeed[3] = {0x1200, 0x1000, 0x0e00};
 extern int sTrmpLineFlexWeights[];
-extern unsigned short sTrmpLineDiffuse[];
-extern unsigned short sTrmpLineAmbient[];
 extern int sTrmpLineTexCoords[];
 char sTrmpLinePltt[32] = {
     0x1f, 0x00, 0x3f, 0x00, 0x5f, 0x04, 0x9f, 0x0c, 0xff, 0x14, 0x1f, 0x1d, 0x5f, 0x25, 0x9f, 0x31,
@@ -178,14 +179,14 @@ char sTrmpLineTex[0x400] = {
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
 };
 extern BTA_File sTrmpItemTextureAnim;
-extern int sTrmpLinePushWeakPitchMid;
-extern int sTrmpLinePushWeakPitchEnd;
-extern int sTrmpLinePushStrongPitchMid;
-extern int sTrmpLinePushStrongPitchEnd;
-extern int sTrmpLineWeakPitchEnd;
-extern int sTrmpLineWeakPitchMid;
-extern int sTrmpLineStrongPitchEnd;
-extern int sTrmpLineStrongPitchMid;
+int sTrmpLinePushStrongPitchMid = 0x118;
+int sTrmpLineStrongPitchEnd = 0xfffffeca;
+int sTrmpLineWeakPitchEnd = 0xfffffeca;
+int sTrmpLineWeakPitchMid = 0x118;
+int sTrmpLineStrongPitchMid = 0x118;
+int sTrmpLinePushStrongPitchEnd = 0xfffffeca;
+int sTrmpLinePushWeakPitchMid = 0x118;
+int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
 extern Vector3 data_020a0ebc;
 extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
 extern Quaternion data_02092768; /* identity */
@@ -606,7 +607,7 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     ProjectOnLine(jumper, &currentProjection, &previousProjection);
 
     {
-        int *halfLengths = sTrmpItemHitWidths;
+        const int *halfLengths = sTrmpItemHitWidths;
         lineStart.x = -halfLengths[mSizeIdx];
         lineStart.y = 0;
         lineEnd.x = halfLengths[mSizeIdx];
@@ -951,7 +952,7 @@ void TrmpLine::Draw() {
     G3_TexPlttBase((u32)sTrmpLinePlttAddr, GX_TEXFMT_PLTT16);
     {
         int polygonId = mSlotIndex;
-        unsigned short *diffuse = sTrmpLineDiffuse;
+        const unsigned short *diffuse = sTrmpLineDiffuse;
         /* Load-bearing launder: a plain mAlpha read reorders the
            POLYGON_ATTR loads (28 words differ). r63: a const pointer to
            mAlpha, an int or u8 local, and the attribute bits in SDK

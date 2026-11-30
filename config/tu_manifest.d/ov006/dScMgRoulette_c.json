@@ -46,6 +46,12 @@
       "start": "0x0212ed14",
       "end": "0x0212ed88",
       "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap9b",
+      "start": "0x0212ed88",
+      "end": "0x0212edfc",
+      "input_section": ".rodata"
     }
   ],
   "functions": [
@@ -365,6 +371,20 @@
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "Roulette table read by index. Declared length matches this symbol's window."
+    },
+    {
+      "symbol": "sRouletteQuadNumbers",
+      "address": "0x0212ed88",
+      "size": "0x30",
+      "binding": "STB_GLOBAL",
+      "evidence": "Six groups of four wheel numbers. Interior labels at +2, +4 and +6 are columns of the first row."
+    },
+    {
+      "symbol": "sRoulettePairNumbers",
+      "address": "0x0212edb8",
+      "size": "0x44",
+      "binding": "STB_GLOBAL",
+      "evidence": "Seventeen number pairs. The label at +2 is the second column of the first pair."
     }
   ],
   "data": [
@@ -883,11 +903,18 @@
           "end": "0x0212ed88",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap9b",
+          "start": "0x0212ed88",
+          "end": "0x0212edfc",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 94
+          "LICENSED": 96
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -898,32 +925,32 @@
           {
             "section": ".init",
             "original": [
-              160
+              162
             ],
             "desired": [
-              160
+              162
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              158
+              160
             ],
             "desired": [
-              158
+              160
             ]
           },
           {
             "section": ".data",
             "original": [
-              8,
               11,
+              13,
               15
             ],
             "desired": [
-              15,
-              8,
-              11
+              13,
+              11,
+              15
             ]
           },
           {
@@ -933,12 +960,12 @@
               6,
               7,
               10,
-              20,
-              23,
+              24,
+              25,
               26,
               27,
               28,
-              31,
+              29,
               34,
               35,
               36,
@@ -972,53 +999,53 @@
               66,
               67,
               69,
-              79
+              81
             ],
             "desired": [
               6,
               7,
               5,
               10,
-              39,
-              35,
-              51,
-              50,
+              40,
+              54,
               53,
+              52,
               55,
               57,
               59,
               26,
-              60,
-              47,
-              61,
-              42,
-              23,
-              40,
-              41,
-              20,
-              62,
-              64,
-              43,
-              52,
-              49,
-              48,
-              31,
-              34,
-              44,
-              66,
-              28,
-              54,
-              67,
-              56,
-              38,
-              58,
-              65,
-              27,
-              37,
-              36,
               63,
+              58,
+              51,
+              49,
+              60,
+              64,
+              42,
+              44,
+              24,
+              35,
+              56,
+              61,
+              48,
+              47,
+              50,
+              43,
+              62,
+              66,
+              41,
+              25,
+              29,
+              28,
+              34,
+              39,
+              27,
+              67,
+              36,
+              38,
+              37,
+              65,
               69,
-              79
+              81
             ]
           },
           {
@@ -1037,6 +1064,17 @@
               75,
               76
             ]
+          },
+          {
+            "section": ".rodata.gap9b",
+            "original": [
+              77,
+              78
+            ],
+            "desired": [
+              77,
+              78
+            ]
           }
         ],
         "objisolate": {
@@ -1044,18 +1082,18 @@
             {
               "section": ".data",
               "original": [
-                8,
                 11,
+                13,
                 15
               ],
               "desired": [
-                15,
-                8,
-                11
+                13,
+                11,
+                15
               ],
               "slots": [
-                8,
                 11,
+                13,
                 15
               ]
             },
@@ -1066,12 +1104,12 @@
                 6,
                 7,
                 10,
-                20,
-                23,
+                24,
+                25,
                 26,
                 27,
                 28,
-                31,
+                29,
                 34,
                 35,
                 36,
@@ -1105,65 +1143,65 @@
                 66,
                 67,
                 69,
-                79
+                81
               ],
               "desired": [
                 6,
                 7,
                 5,
                 10,
-                39,
-                35,
-                51,
-                50,
+                40,
+                54,
                 53,
+                52,
                 55,
                 57,
                 59,
                 26,
-                60,
-                47,
-                61,
-                42,
-                23,
-                40,
-                41,
-                20,
-                62,
-                64,
-                43,
-                52,
-                49,
-                48,
-                31,
-                34,
-                44,
-                66,
-                28,
-                54,
-                67,
-                56,
-                38,
-                58,
-                65,
-                27,
-                37,
-                36,
                 63,
+                58,
+                51,
+                49,
+                60,
+                64,
+                42,
+                44,
+                24,
+                35,
+                56,
+                61,
+                48,
+                47,
+                50,
+                43,
+                62,
+                66,
+                41,
+                25,
+                29,
+                28,
+                34,
+                39,
+                27,
+                67,
+                36,
+                38,
+                37,
+                65,
                 69,
-                79
+                81
               ],
               "slots": [
                 5,
                 6,
                 7,
                 10,
-                20,
-                23,
+                24,
+                25,
                 26,
                 27,
                 28,
-                31,
+                29,
                 34,
                 35,
                 36,
@@ -1197,7 +1235,7 @@
                 66,
                 67,
                 69,
-                79
+                81
               ]
             },
             {
