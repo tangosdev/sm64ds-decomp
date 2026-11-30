@@ -1395,10 +1395,10 @@ src/unnamed/arm9/01ff/func_01ffdd98.c	PURE-C					0		None		not-in-delinks
 src/MI_SendGXCommand.c	PURE-C					0		None		not-in-delinks
 src/MIi_UncompressBackward.c	PURE-C	arm9				1		None		-
 src/do_autoload.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
-src/unnamed/arm9/0200/func_02005000.cpp	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02005060.cpp	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_02005098.cpp	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0200/func_020050dc.cpp	PURE-C	arm9				1		None		-
+src/_ZN9dCamera_c24GrabBowserTailState_MainEv.cpp	PURE-C	arm9				1		None		-
+src/_ZN9dCamera_c24GrabBowserTailState_InitEv.cpp	PURE-C	arm9				1		None		-
+src/_ZN9dCamera_c24GoBehindPlayerState_MainEv.cpp	PURE-C	arm9				1		None		-
+src/_ZN9dCamera_c24GoBehindPlayerState_InitEv.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02005110.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_02005324.c	WEAK-refs-only	arm9				1		None		-
 src/func_02005348.c	WEAK-refs-only	arm9				1		None		-

@@ -98,23 +98,23 @@ src/init_cp15.c:
     complete
     .text start:0x020049f0 end:0x02004ad8
 
-src/unnamed/arm9/0200/func_02005000.cpp:
+src/_ZN9dCamera_c24GrabBowserTailState_MainEv.cpp:
     complete
     .text start:0x02005000 end:0x02005060
 
-src/unnamed/arm9/0200/func_02005060.cpp:
+src/_ZN9dCamera_c24GrabBowserTailState_InitEv.cpp:
     complete
     .text start:0x02005060 end:0x02005098
 
-src/unnamed/arm9/0200/func_02005098.cpp:
+src/_ZN9dCamera_c24GoBehindPlayerState_MainEv.cpp:
     complete
     .text start:0x02005098 end:0x020050dc
 
-src/unnamed/arm9/0200/func_020050dc.cpp:
+src/_ZN9dCamera_c24GoBehindPlayerState_InitEv.cpp:
     complete
     .text start:0x020050dc end:0x02005110
 
-src/unnamed/arm9/0200/func_02005110.cpp:
+src/_ZN9dCamera_c20LookTargetState_MainEv.cpp:
     complete
     .text start:0x02005110 end:0x02005324
 
