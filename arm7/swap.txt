@@ -398,8 +398,7 @@
 0x0238BFF0 0x58 fn_0238BFF0 src/CTRDG.c wram tu=ctrdg
 0x0238C048 0x40 fn_0238C048 src/CTRDG.c wram tu=ctrdg
 0x0238C088 0x10 fn_0238C088 src/0238C088.c wram
-0x0238C098 0x10 fn_0238C098 src/CTRDG_sp.c wram tu=ctrdg_sp
-0x0238C0A8 0xC fn_0238C0A8 src/CTRDG_sp.c wram tu=ctrdg_sp
+0x0238C098 0x1C CTRDGi_TerminateARM7 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C0B4 0x114 fn_0238C0B4 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C1C8 0xAC fn_0238C1C8 src/CTRDG_sp.c wram tu=ctrdg_sp
 0x0238C274 0x2C fn_0238C274 src/CTRDG_sp.c wram tu=ctrdg_sp

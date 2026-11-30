@@ -1,21 +1,3 @@
-/* CTRDGi_TerminateARM7: sound shutdown hook plus OS terminate, with the
- * epilogue as a fall-through tail. */
-extern void fn_023833CC(void); /* =0x037FB264 */
-extern void fn_02382B38(void);  /* =0x037FA9D0 */
-
-asm void fn_0238C098(void) {
-    STMDB SP!, {LR}
-    SUB SP, SP, #4
-    BL fn_023833CC
-    BL fn_02382B38
-}
-
-asm void fn_0238C0A8(void) {
-    ADD SP, SP, #4
-    LDMIA SP!, {LR}
-    BX LR
-}
-
 /* CTRDG save/flash polling and verification helpers.
  * mwccarm emits the functions in reverse source order. */
 
@@ -169,4 +151,12 @@ void fn_0238C0B4(void) {
         while (fn_02383024(13, 17, 0) != 0)
             fn_02380DB0(100);
     }
+}
+
+/* CTRDGi_TerminateARM7: sound shutdown hook then OS terminate; retail is one
+ * plain C function whose frame epilogue the linker-visible fall-through in
+ * the old split transcription mimicked. */
+void CTRDGi_TerminateARM7(void) {
+    fn_023833CC();
+    fn_02382B38();
 }
