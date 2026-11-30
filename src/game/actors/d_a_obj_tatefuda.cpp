@@ -41,7 +41,7 @@
  *   0x2000/0x4000000 of mdCcAc_c.flags, the global words gNextActorUpdateMask,
  *   data_0209d660, data_0209d6bc and gShowTouchScreenArrows, the daPly_c::Hurt
  *   arguments after the first two, and what the player-side calls
- *   IsSignAnim and daPly_c::SetSignAnim test and start.
+ *   daPly_c::IsSignAnim and daPly_c::SetSignAnim test and start.
  * - SignPost_ClsnFile / SignPost_ModelFile keep their coined BSS names
  *   (historical, like the Spawn aliases).
  * - The message/volume tables and g_profile_TATEFUDA are not this TU's data.
@@ -569,7 +569,7 @@ void daObjTatefuda_c::InitTalk()
  * and then either shows the message straight away or, when mPoundsLeft is
  * exactly 1, goes through a short sequence first (after calling
  * player->SetSignAnim(0, 0, 0x1000, 0)): when
- * IsSignAnim(player, n) is non-zero for n = 1 or 0 it calls
+ * player->IsSignAnim(n) is non-zero for n = 1 or 0 it calls
  * player->SetSignAnim(2, ...); for n = 2 it calls (3, ...); for
  * n = 3 it shows the message. The last two also wait on daPly_c::FinishedAnim. A talk state other than 0 or 1 sends the sign back to
  * IDLE through SetState.

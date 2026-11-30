@@ -304,7 +304,7 @@ int daBmb_c::Behavior()
         UpdateAttachedPose();
         mdCc_c.Clear();
         mdCc_c.Update();
-        WakeWhenFallenBelowHome();
+        ExplodeWhenFallenBelowHome();
     }
     return 1;
 }
@@ -1033,11 +1033,11 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
 /* ==========================================================================
  * ======================================================================== */
 
-/* WakeWhenFallenBelowHome: variant 2 or 3 more than 0x12c000 below mHomePos with the fuse
- * unlit (mFuse 0 or above 4): LightFuse(4), variant 3, BeginWalk(); callers are Behavior
- * and UpdateInertVariant
+/* ExplodeWhenFallenBelowHome: variant 2 or 3 more than 0x12c000 below mHomePos, with the
+ * fuse not already in its last 4 counts: LightFuse(4), so UpdateFuse detonates it three
+ * frames later; variant 3, BeginWalk(); callers are Behavior and UpdateInertVariant
  */
-void daBmb_c::WakeWhenFallenBelowHome() {
+void daBmb_c::ExplodeWhenFallenBelowHome() {
     if ((unsigned char)(mVariant + 0xfe) > 1)
         return;
     if (mPos.y >= mHomePos.y - 0x12c000)
@@ -1151,7 +1151,7 @@ int daBmb_c::UpdateInertVariant() {
         UpdatePos(&mdCc_c);
         UpdateWMClsn(mWithMeshClsn, 0);
         UpdateAttachedPose();
-        WakeWhenFallenBelowHome();
+        ExplodeWhenFallenBelowHome();
         mdCc_c.Clear();
         mdCc_c.dCc_c::Update();
         if (mWithMeshClsn.JustHitGround()) {

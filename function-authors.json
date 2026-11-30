@@ -17943,7 +17943,7 @@
     },
     "ov002:0x020f3ae8": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll17OrbitStarAtCenterEi"
+      "name": "_ZN8daDemo_c9StaffRoll19OrbitStarAtSwoopEndEi"
     },
     "ov002:0x020f3ba0": {
       "author": "tangosdev",
@@ -17951,11 +17951,11 @@
     },
     "ov002:0x020f3d38": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll15StartStarFlyOffEi"
+      "name": "_ZN8daDemo_c9StaffRoll14StartStarSwoopEi"
     },
     "ov002:0x020f3d98": {
       "author": "tangosdev",
-      "name": "_ZN8daDemo_c9StaffRoll16UpdateStarFlyOffEi"
+      "name": "_ZN8daDemo_c9StaffRoll15UpdateStarSwoopEi"
     },
     "ov002:0x020f3de4": {
       "author": "tangosdev",
@@ -45327,7 +45327,7 @@
     },
     "ov102:0x0214ad40": {
       "author": "tangosdev",
-      "name": "_ZN7daBmb_c23WakeWhenFallenBelowHomeEv"
+      "name": "_ZN7daBmb_c26ExplodeWhenFallenBelowHomeEv"
     },
     "ov102:0x0214adc8": {
       "author": "tangosdev",

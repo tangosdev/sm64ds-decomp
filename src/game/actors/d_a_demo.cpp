@@ -1089,7 +1089,7 @@ void StaffRoll::UpdateStarFrame(int idx) {
     }
 }
 
-void StaffRoll::OrbitStarAtCenter(int idx) {
+void StaffRoll::OrbitStarAtSwoopEnd(int idx) {
     StaffRoll::Star *arr = this->stars;
     int a;
     int b;
@@ -1154,7 +1154,7 @@ void StaffRoll::FlyStarToTarget(int i) {
     }
 }
 
-void StaffRoll::StartStarFlyOff(int i) {
+void StaffRoll::StartStarSwoop(int i) {
     if (this->stars[i].delay != 0) {
         this->stars[i].delay = this->stars[i].delay - 1;
         return;
@@ -1167,7 +1167,11 @@ void StaffRoll::StartStarFlyOff(int i) {
     this->stars[i].step = this->stars[i].step + 1;
 }
 
-void StaffRoll::UpdateStarFlyOff(int idx) {
+/* Steps stars[idx] through its swoop: StartStarSwoop parks it off-screen at
+ * (-16, -16), FlyStarToTarget accelerates it in toward (0xe0, 0x46), then
+ * OrbitStarAtSwoopEnd circles it around (0xe0, 0x66), spiralling in from radius
+ * 0x20 to 0x18. */
+void StaffRoll::UpdateStarSwoop(int idx) {
     unsigned char sel = this->stars[idx].step;
     (this->*data_ov002_02110e34[sel])(idx);
 }
@@ -2840,18 +2844,13 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     return 1;
 }
 
-/* Script handler 4. On the record's start frame, when in[0] is non-zero, it
- * stores a fixed vector at mModel + 0x50 (the param_c tail base), sets fixed
- * angles and calls Message::OpenDemoMessage. Every frame mPos = that vector times
- * INV_VIEW_MATRIX_ASR_3, then << 3; mMagnitude approaches in[0] << 12 by
- * in[1] << 8 (CloseDemoMessage is called when it arrives at 0 with in[1]
+/* Script handler 4: keeps the actor at a fixed view-space point and opens and
+ * closes the demo message window. On the record's start frame, when in[0] is
+ * non-zero, it stores the point in the model's mScale (the param_c tail base),
+ * sets fixed angles and calls Message::OpenDemoMessage. Every frame mPos = that
+ * point times gInvViewMtx, then << 3; mMagnitude approaches in[0] << 12 by
+ * in[1] << 8 (Message::CloseDemoMessage is called when it arrives at 0 with in[1]
  * non-zero) and drives mOpacity and the blend registers at 0x4000050. */
-
-/* UpdateViewSpaceMessage: Kuppa-script command 4: keeps the actor at a view-space point
- * (multiplied by gInvViewMtx), fades it with mMagnitude and opens the demo message window
- * on the start frame (Message::OpenDemoMessage) and closes it when the fade reaches 0
- * (Message::CloseDemoMessage)
- */
 int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     int a = in[0] << 12;
     int b = in[1] << 8;
@@ -2882,18 +2881,13 @@ int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     return 1;
 }
 
-/* Script handler 3. On the start frame, when src[0] is non-zero, it sets
- * fixed angles and clears mRate. Every frame Math_Function_0203b0fc moves
- * mRate toward 1.0 (src[0] non-zero) or 0, and the vector at mAnmModel +
- * 0x64 (the param_c tail base) becomes base + (sViewEnd - base) *
- * mRate, with base sViewStart or sViewIdle by the same
- * test. mPos = that vector times INV_VIEW_MATRIX_ASR_3, then << 3; mMagnitude
- * approaches src[0] << 12 by src[1] << 8 and drives mOpacity. */
-
-/* UpdateViewSpaceSlide: Kuppa-script command 3: keeps the actor at a view-space point that
- * mRate slides between sViewStart and sViewEnd (sViewIdle when the record's flag is 0),
- * fading with mMagnitude
- */
+/* Script handler 3: keeps the actor at a view-space point that mRate slides
+ * toward sViewEnd. On the start frame, when src[0] is non-zero, it sets fixed
+ * angles and clears mRate. Every frame Math_Function_0203b0fc moves mRate
+ * toward 1.0 (src[0] non-zero) or 0, and the anim model's mScale (the param_c
+ * tail base) becomes base + (sViewEnd - base) * mRate, with base sViewStart or
+ * sViewIdle by the same test. mPos = that point times gInvViewMtx, then << 3;
+ * mMagnitude approaches src[0] << 12 by src[1] << 8 and drives mOpacity. */
 int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     int a = src[0];
     int b = src[1];
@@ -3021,10 +3015,9 @@ int daDemo_c::func_ov002_020f7780(void *unused, int mode)
     return 1;
 }
 
-/* UpdateOrbit: Kuppa-script command 1 (RunCommand table): turns the actor around a fixed
- * centre (data_ov002_0210b964) with Vec3_RotateYAndTranslate, the yaw mPrevAngle.y growing
- * 0x200 a frame and the radius mMagnitude easing to 0x64000, bobbing it by the sine of
- * mPhase
+/* Script handler 1: turns the actor around a fixed centre (data_ov002_0210b964)
+ * with Vec3_RotateYAndTranslate, the yaw mPrevAngle.y growing 0x200 a frame and
+ * the radius mMagnitude easing to 0x64000, bobbing it by the cosine of mPhase
  */
 int daDemo_c::UpdateOrbit(void *unused, int mode) {
 
@@ -3459,7 +3452,7 @@ StaffRollCue data_ov002_02110f34[13] = {
     &StaffRoll::func_ov002_020f5b80, &StaffRoll::func_ov002_020f5b7c,
     &StaffRoll::EndStaffRoll};
 StaffRollStep data_ov002_02110e7c[4] = {&StaffRoll::EaseStarSparkle, &StaffRoll::UpdateStarFlyIn,
-                                        &StaffRoll::UpdateStarOrbit, &StaffRoll::UpdateStarFlyOff};
+                                        &StaffRoll::UpdateStarOrbit, &StaffRoll::UpdateStarSwoop};
 StaffRollStep data_ov002_02110e64[3] = {&StaffRoll::StartStarFlyIn, &StaffRoll::MoveStarToTarget,
                                         &StaffRoll::DimStarSparkle};
 StaffRollStep data_ov002_02110eec[9] = {
@@ -3468,8 +3461,8 @@ StaffRollStep data_ov002_02110eec[9] = {
     &StaffRoll::func_ov002_020f4a2c, &StaffRoll::func_ov002_020f4710,
     &StaffRoll::func_ov002_020f43cc, &StaffRoll::func_ov002_020f40fc,
     &StaffRoll::func_ov002_020f3de4};
-StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::StartStarFlyOff, &StaffRoll::FlyStarToTarget,
-                                        &StaffRoll::OrbitStarAtCenter};
+StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::StartStarSwoop, &StaffRoll::FlyStarToTarget,
+                                        &StaffRoll::OrbitStarAtSwoopEnd};
 StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep, &StaffRoll::UpdateOpenWindow,
                                         &StaffRoll::UpdateWidenWindow};
 StaffRollStep data_ov002_02110e9c[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,

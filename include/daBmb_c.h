@@ -154,7 +154,7 @@ struct daBmb_c : dEnemyBase_c {
     /* Behavior's per-frame helpers; called from Behavior and from each other. */
     int UpdateInertVariant();
     int UpdateEatenByYoshi();
-    void WakeWhenFallenBelowHome();
+    void ExplodeWhenFallenBelowHome();
     void CheckInteractions();
     void UpdateAttachedPose();
 

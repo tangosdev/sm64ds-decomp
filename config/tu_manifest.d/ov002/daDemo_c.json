@@ -419,7 +419,7 @@
       "ordinal": 49
     },
     {
-      "symbol": "_ZN8daDemo_c9StaffRoll17OrbitStarAtCenterEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll19OrbitStarAtSwoopEndEi",
       "address": "0x020f3ae8",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov002_020f3ae8.c",
@@ -433,14 +433,14 @@
       "ordinal": 51
     },
     {
-      "symbol": "_ZN8daDemo_c9StaffRoll15StartStarFlyOffEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll14StartStarSwoopEi",
       "address": "0x020f3d38",
       "size": "0x00000060",
       "legacy_source": "src/func_ov002_020f3d38.c",
       "ordinal": 52
     },
     {
-      "symbol": "_ZN8daDemo_c9StaffRoll16UpdateStarFlyOffEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll15UpdateStarSwoopEi",
       "address": "0x020f3d98",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov002_020f3d98.cpp",
@@ -7748,7 +7748,7 @@
       "source": "0x0210b700",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daDemo_c9StaffRoll16UpdateStarFlyOffEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll15UpdateStarSwoopEi",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f3d98"
@@ -8058,7 +8058,7 @@
       "source": "0x0210b800",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daDemo_c9StaffRoll17OrbitStarAtCenterEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll19OrbitStarAtSwoopEndEi",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f3ae8"
@@ -8078,7 +8078,7 @@
       "source": "0x0210b810",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daDemo_c9StaffRoll15StartStarFlyOffEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll14StartStarSwoopEi",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f3d38"

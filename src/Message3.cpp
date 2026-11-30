@@ -244,7 +244,7 @@ s32 GetLanguageIndexVS(void) {
 
 /* LoadPlayerNameVS: reads the MBUserInfo name of the player in data_0209fc84 and
  * translates each character through the two code tables into the message buffer; callers
- * are the VS name display
+ * are AddNumberVS, DrawGlyphRunVS, MeasureLineVS, DisplayPlayerNameVS and func_02033464
  */
 void Message::LoadPlayerNameVS(int arg) {
     MBUserInfo *p;
@@ -1512,8 +1512,8 @@ void Message::DisplayVsExitText(unsigned short n) {
 }
 
 /* DisplayCenteredMessageVS: sets the VS message id, resets the VS globals and calls
- * DrawCenteredLinesVS(0xcf, 0x68); no caller in the decompiled sources, the twin of
- * DisplayCenteredMessage
+ * DrawCenteredLinesVS(0xcf, 0x68); the VS twin of DisplayCenteredMessage, and its sole
+ * caller is DisplayOptionsMenuTextVS
  */
 void Message::DisplayCenteredMessageVS(int msgID) {
     data_0209fce8 = msgID;

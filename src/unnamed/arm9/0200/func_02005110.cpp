@@ -9,13 +9,9 @@ extern "C" {
 
 }
 
-/* LookTargetState_Main: main handler of the record SetLookTargetState enters
- * (data_0209b0d8): follows the player from 0x48000 or 0xd0000 away and, with mLookTarget
- * set, aims between the two
- */
-/* Camera state main for following the player. The eye target is the
- * player's position raised by 0x64000. With no mLookTarget the camera looks
- * there along the player's facing, from 0x48000 away, or 0xd0000 while the
+/* Main of the state SetLookTargetState enters (data_0209b0d8), following the
+ * player. The eye target is the player's position raised by 0x64000. With no
+ * mLookTarget the camera looks there along the player's facing, from 0x48000 away, or 0xd0000 while the
  * player's mOwlFarCamera is set. With one, it aims at the midpoint between the
  * two (pulled back to at most 0x30000 from the eye), and turns off the line
  * to the target by up to 0x2000, less as the target gets farther than 0x200000

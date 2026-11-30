@@ -294,10 +294,10 @@ struct daDemo_c : dActor_c {
         void StopWindow();
         void DrawStars();
         void UpdateStarFrame(int idx);
-        void OrbitStarAtCenter(int);
+        void OrbitStarAtSwoopEnd(int);
         void FlyStarToTarget(int);
-        void StartStarFlyOff(int);
-        void UpdateStarFlyOff(int);
+        void StartStarSwoop(int);
+        void UpdateStarSwoop(int);
         void func_ov002_020f3de4(int);
         void func_ov002_020f40fc(int);
         void func_ov002_020f43cc(int);

@@ -82,7 +82,7 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7daBmb_c23WakeWhenFallenBelowHomeEv",
+      "symbol": "_ZN7daBmb_c26ExplodeWhenFallenBelowHomeEv",
       "address": "0x0214ad40",
       "size": "0x00000088",
       "legacy_source": "src/func_ov102_0214ad40.c",

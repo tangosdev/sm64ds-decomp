@@ -228,8 +228,7 @@ void dScStage_c::UpdateMessage() {
 }
 
 /* DisplayBootConfirmText: its only callers are dScBoot_c's confirm states (message 0x29a,
- * then 0x29b in STATE_OPEN_FINAL_CONFIRM); clears sub BG0 and draws the message centred;
- * house spelling Display*Text
+ * then 0x29b in STATE_OPEN_FINAL_CONFIRM); clears sub BG0 and draws the message centred
  */
 void Message::DisplayBootConfirmText(int arg) {
     volatile int li;
@@ -306,8 +305,7 @@ void Message::DisplayLevelClearText(u16 msgID, u8 course) {
 }
 
 /* DisplayCenteredMessage: sets gCurrentMsgId, resets the globals and calls
- * DrawCenteredLines(0xcf, 0x68); no caller in the decompiled sources, named from the body
- * and from its VS twin DisplayCenteredMessageVS
+ * DrawCenteredLines(0xcf, 0x68); sole caller is DisplayOptionsMenuText
  */
 void Message::DisplayCenteredMessage(int msgID) {
     gCurrentMsgId = msgID;

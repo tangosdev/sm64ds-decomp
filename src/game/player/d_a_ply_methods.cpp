@@ -1542,7 +1542,7 @@ int daPly_c::SetAnimScript(unsigned char *params, int beginFrame, int endFrame) 
 }
 
 /* KnockAway: Kuppa-script command 9: faces the record's angle, Hurt()s the player from
- * 0x50000 ahead, kicks him up (mSpeed.y 0x20000) and, for Mario, spawns kPtclKnockAwayA/B
+ * 0x50000 ahead, kicks him up (mSpeed.y 0x20000) and, for Luigi (param1 1), spawns kPtclKnockAwayA/B
  */
 int daPly_c::KnockAway(unsigned char *params, int beginFrame, int endFrame) {
     Vector3 out1, off1, out2, off2, v;
@@ -1613,8 +1613,7 @@ int daPly_c::PlayVoice(unsigned char *params, int beginFrame, int endFrame) {
     return 1;
 }
 
-/* FallAsleepCommand: Kuppa-script command 3: its whole body is FallAsleep(); Command keeps
- * it apart from FallAsleep()
+/* FallAsleepCommand: Kuppa-script command 3: its whole body is FallAsleep()
  */
 int daPly_c::FallAsleepCommand(unsigned char *params, int beginFrame, int endFrame) {
     FallAsleep();
@@ -2472,8 +2471,7 @@ int daPly_c::ScaleByStickMag(int speed, int minSpeed) {
 }
 
 /* ScaleGravityByCharFactor: scales a gravity value per character (Yoshi x0.9, param1 1 a
- * quarter, unchanged while Mega); every caller stores the result in mVertAccel; spelling
- * follows ScaleByCharFactor
+ * quarter, unchanged while Mega); every caller stores the result in mVertAccel
  */
 int daPly_c::ScaleGravityByCharFactor(int value) {
     int character = param1;
@@ -2500,7 +2498,6 @@ fx32 daPly_c::ScaleByCharFactor(fx32 a) {
     return FX_MUL(a, t);
 }
 
-/* AddClamped: adds delta to *p and clamps it to [-limit, limit] without reading the player */
 /* Add delta to *p and clamp it to [-limit, limit]. Does not read the player. */
 void daPly_c::AddClamped(int *p, int delta, int limit) {
     int neg = -limit;
@@ -2602,7 +2599,7 @@ int daPly_c::GetSlopeDecel(int decelCoef) {
 }
 
 /* SpawnMegaFootstep: while Mega on the walk anims 0x9e/0xa4, at frames 0xe/0x1c spawns the
- * kPtclHeavyStep family; caller UpdateWalkAnim
+ * kPtclHeavyStep family; callers UpdateWalkAnim and St_MetalWaterGround_Main
  */
 void daPly_c::SpawnMegaFootstep() {
     int flag;
@@ -2672,7 +2669,7 @@ void daPly_c::SpawnMegaFootstep() {
 }
 
 /* SpawnCurrentFlowParticle: starts kPtclCurrentFlow 0x2bc behind the player along the flow
- * direction; caller ApplyCurrentFlow
+ * direction; callers ApplyCurrentFlow and func_ov002_020dec70
  */
 void daPly_c::SpawnCurrentFlowParticle(Vector3_16f v) {
     Vector3 pos(mPos.x - v.x * 0x2bc, mPos.y - v.y * 0x2bc, mPos.z - v.z * 0x2bc);
@@ -2706,7 +2703,8 @@ void daPly_c::PlaySlideSoundAndDust() {
 }
 
 /* SpawnMegaLandingPuff: Mega: kPtclMegaGroundPuff or its water variant at the feet,
- * otherwise stops the sub sound; sole caller St_Land_Init
+ * otherwise stops the sub sound; callers St_Land_Init, St_Hurt_Main, St_Thrown_Main and
+ * St_PunchKick_Main
  */
 void daPly_c::SpawnMegaLandingPuff() {
     Vector3 v;
@@ -2870,7 +2868,7 @@ int daPly_c::UpdateQuicksand() {
 
 /* ApplyFloorPathPush: any other floor that carries a path id: the same direction-from-path
  * push (speed class table data_ov002_020ff200), skipped for metal, no-control, shell and
- * debug-fly; caller UpdatePosWithSurfaceForces
+ * debug-fly; callers UpdatePosWithSurfaceForces and St_DeadPit_Main
  */
 int daPly_c::ApplyFloorPathPush(int p1) {
     typedef unsigned char u8;
@@ -3726,7 +3724,7 @@ int func_ov002_020c1e44(daPly_c *p, int x) {
 }
 
 /* StartWallBonk: flips the heading away from the wall, enters St_Hurt with no damage and
- * spawns kPtclWallBonk; sole caller TryWallBonk
+ * spawns kPtclWallBonk; callers TryWallBonk, St_Shell_Main and St_Cannon_Main
  */
 void daPly_c::StartWallBonk(int dmg) {
     typedef int Fx12;
@@ -4028,8 +4026,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
 }
 
 /* ArmQuicksandRunTimer: Luigi (param1 1): at run speed on the ground arms
- * mQuicksandRunTimer 30, which makes UpdateQuicksand skip sinking; the header's
- * mWaterRunTimer comment names it
+ * mQuicksandRunTimer 30, which makes UpdateQuicksand skip sinking
  */
 void daPly_c::ArmQuicksandRunTimer() {
     if (param1 != 1)
@@ -4060,7 +4057,7 @@ void daPly_c::ArmQuicksandRunTimer() {
 }
 
 /* ArmWaterRunTimer: Luigi (param1 1): arms mWaterRunTimer (0x3c or 0x1e) while he runs on
- * a water floor and latches mWaterRunLatch; the header's mWaterRunTimer comment names it
+ * a water floor and latches mWaterRunLatch
  */
 void daPly_c::ArmWaterRunTimer() {
     Vector3 v;
@@ -5192,12 +5189,11 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
     return 0;
 }
 
-/* SetTalkLookTarget: in St_Talk before its first step, stores the actor's position in
- * mStateTarget and flags mStateWork 1 so the talk keeps facing it; callers are
- * daHanachan_c and daTrs_c while they talk
+/* SetTalkLookTarget: in St_Talk before its first step, stores the look-at target *st in
+ * mStateTarget and sets mStateWork 1 so the talk keeps facing it. Callers are daTrs_c,
+ * passing its own mPos with x negated and y raised by 0xc8000, and daHanachan_c, passing
+ * the segment it wants the player to face
  */
-/* The look-at target: daTrs_c passes its own mPos with x negated and y raised
-   by 0xc8000, and daHanachan_c passes the segment it wants Mario to face. */
 int daPly_c::SetTalkLookTarget(Vector3 *st) {
     if (!this->IsState(data_ov002_0211046c))
         return 0;
@@ -13293,12 +13289,11 @@ int daPly_c::func_ov002_020d6998() {
     return 0;
 }
 
-/* TrySwallowPlayer: Yoshi swallowing another player: checks IsVulnerable and that nobody
- * is in the mouth, then either swallows a spawned cap actor 0x10d (other's character
- * differs) or EatenByYoshi; the comment above it says so
+/* TrySwallowPlayer: Yoshi (this) tries to swallow another player (other, already checked
+ * to be actor 0xbf by func_ov002_020d6998): checks IsVulnerable and that nobody is in the
+ * mouth, then either swallows a spawned cap actor 0x10d (other's mCharacter differs from
+ * its param1) or EatenByYoshi
  */
-/* Yoshi (this) tries to swallow another player (other, already checked to be
- * actor 0xbf by func_ov002_020d6998). */
 int daPly_c::TrySwallowPlayer(daPly_c *other) {
     Vector3 v;
     int b;
