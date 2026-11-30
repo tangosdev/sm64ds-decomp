@@ -789,7 +789,7 @@ void dCamera_c::SetSlideState(unsigned char playerID) {
     ChangeState(&data_0209b088);
 }
 
-/* SetNoControlState: enters data_0209b0a8; its sole caller is func_ov002_020c7ff8, for
+/* SetNoControlState: enters data_0209b0a8; its sole caller is daPly_c::StartNoControlCamera, for
  * every no-control kind except the dance cutscenes
  */
 void dCamera_c::SetNoControlState(unsigned char playerID) {

@@ -6649,7 +6649,7 @@ int daPly_c::func_ov002_020c7f10() {
 }
 
 /* StartNoControlCamera: picks the camera cutscene by mNoCtrlKind: StartDanceCutscene for
- * kinds 0/1/0x11 (and 3), otherwise dCamera_c::func_0200d508; called from the no-control
+ * kinds 0/1/0x11 (and 3), otherwise dCamera_c::SetNoControlState; called from the no-control
  * step handlers
  */
 void daPly_c::StartNoControlCamera() {

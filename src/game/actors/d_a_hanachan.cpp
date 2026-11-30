@@ -90,7 +90,6 @@ extern int data_ov034_02114488[];
 extern ModelFile *const data_ov034_02113838[];
 extern TexSeqFile *const data_ov034_0211384c[];
 extern AnimFile *const data_ov034_02113874[];
-extern int func_ov002_020c51d0(void *, void *);
 extern unsigned char data_ov034_0211433c[];
 extern const s32 data_ov034_021138d8[];
 extern int func_020092c4(void *arg0, void *out, void *target);

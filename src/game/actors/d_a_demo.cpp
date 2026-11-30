@@ -2842,7 +2842,7 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
 
 /* Script handler 4. On the record's start frame, when in[0] is non-zero, it
  * stores a fixed vector at mModel + 0x50 (the param_c tail base), sets fixed
- * angles and calls func_0201f138. Every frame mPos = that vector times
+ * angles and calls Message::OpenDemoMessage. Every frame mPos = that vector times
  * INV_VIEW_MATRIX_ASR_3, then << 3; mMagnitude approaches in[0] << 12 by
  * in[1] << 8 (CloseDemoMessage is called when it arrives at 0 with in[1]
  * non-zero) and drives mOpacity and the blend registers at 0x4000050. */
