@@ -119,6 +119,7 @@ enum daObjMarioCap_c_AssetId {
 #include "cstd.h"
 #include "nitro/fx/fx.h"
 #include "daObjMarioCap_c.h"
+#include "SpawnInfo.h"
 #include "decl_common.h"
 #include "daPly_c.h"
 #include "SharedFilePtr.h"
@@ -263,6 +264,17 @@ int func_ov002_020f030c(int x);
 daObjMarioCap_c *daObjMarioCap_c_classInit(void) {
     return new daObjMarioCap_c();
 }
+
+extern "C" SpawnInfo<daObjMarioCap_c> g_profile_OBJ_MARIO_CAP = {
+    daObjMarioCap_c_classInit,
+    0x010d,     /* behavior priority */
+    0x0061,     /* render priority */
+    0x00800002, /* actorFlags */
+    0x00032000,
+    0x00032000,
+    0x01000000,
+    0x01000000,
+};
 
 /* InitResources rewrites param1 in place twice (case 14's type fix-up and
    the final 0xfff mask) with a read through this accessor. Spelt plainly

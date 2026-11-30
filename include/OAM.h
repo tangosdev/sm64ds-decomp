@@ -87,12 +87,37 @@ struct OAM {
     static OamAttr *NUMBERS[];
     static OamAttr *VS_YELLOW_NUMBERS[];
     static OamAttr *CONTROLLER_MODE_TEXTS[];
+    static OamAttr MM_MARIO_ICON;
+    static OamAttr MM_MARIO_W_CAP_ICON;
+    static OamAttr MM_MARIO_L_CAP_ICON;
+    static OamAttr MM_MARIO_NO_CAP_ICON;
+    static OamAttr MM_LUIGI_ICON;
+    static OamAttr MM_LUIGI_W_CAP_ICON;
+    static OamAttr MM_LUIGI_M_CAP_ICON;
+    static OamAttr MM_LUIGI_NO_CAP_ICON;
+    static OamAttr MM_WARIO_ICON;
+    static OamAttr MM_WARIO_NO_CAP_ICON;
+    static OamAttr MM_WARIO_L_CAP_ICON;
+    static OamAttr MM_WARIO_M_CAP_ICON;
+    static OamAttr MM_YOSHI_ICON;
+    static OamAttr MM_YOSHI_L_CAP_ICON;
+    static OamAttr MM_YOSHI_M_CAP_ICON;
+    static OamAttr MM_YOSHI_W_CAP_ICON;
     static OamAttr *MM_PLAYER_ICONS[];
     static OamAttr *MM_VS_PLAYER_ICONS[];
     static OamAttr *MM_VS_PLAYER_ICONS_S[];
     static OamAttr *MM_STAR_MARKERS[];
     static OamAttr *MM_STAR_KEYS[];
     /* HEALTH_METER_0..8, indexed by the health shown. */
+    static OamAttr HEALTH_METER_0;
+    static OamAttr HEALTH_METER_1;
+    static OamAttr HEALTH_METER_2;
+    static OamAttr HEALTH_METER_3;
+    static OamAttr HEALTH_METER_4;
+    static OamAttr HEALTH_METER_5;
+    static OamAttr HEALTH_METER_6;
+    static OamAttr HEALTH_METER_7;
+    static OamAttr HEALTH_METER_8;
     static OamAttr *HEALTH_METERS[];
     /* The minimap cap icons, indexed by the cap's character (0 M, 1 L,
        2 W); dMap_c::Render picks the VS set when gGameMode is 1. */
