@@ -11,5 +11,4 @@ void Vec3_Add(VecFx32 *out, const VecFx32 *a, const VecFx32 *b) {
     out->y = ay + by;
     out->z = az + bz;
 }
-
 }
