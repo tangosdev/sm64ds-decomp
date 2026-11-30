@@ -9,3 +9,7 @@ void FixtureBad(void* self)
     actor->unk_74 = 0;
     actor = nullptr;
 }
+
+typedef struct {
+    unsigned int w[3];
+} Lay0;

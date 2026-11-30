@@ -134,9 +134,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@49",
+      "from": "@55",
       "to": "@18",
-      "evidence": "mwcc numbers the registration node @49 (@27 until private/watchdog_alarm.h, which brings in types.h, replaced the file's own watchdog externs). @18 is unused in every config symbols.txt and is the same length."
+      "evidence": "mwcc numbers the registration node @49 (@27 until private/watchdog_alarm.h, which brings in types.h, replaced the file's own watchdog externs). @18 is unused in every config symbols.txt and is the same length. Re-keyed from @49 to @55 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

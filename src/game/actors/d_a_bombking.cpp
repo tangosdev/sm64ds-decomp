@@ -10,7 +10,7 @@
  * dBgCh_Actr::SetWaterTrackFlag is the call
  * that ORs 0x4000 into dBgCh_Actr::mFlags; inlining the or deletes the call.
  * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3
- * (that body is 0x02012664). dCamera_c::func_0200d8c8 shakes the camera.
+ * (that body is 0x02012664). dCamera_c::ShakeFromPoint shakes the camera.
  * func_ov002_020db54c launches the grabbed player; func_ov002_020db5f4
  * starts the hold state. func_ov102_0214b384 arms a bob-omb fuse;
  * func_ov102_0214ad14 makes it chase. GetHealth in TickGrabPlayer is
@@ -1250,7 +1250,7 @@ int daBombking_c::EnterInactive() {
 
 /* -------------------------------------------------------------------------- */
 void daBombking_c::ShakeScreen(int strength) {
-    gCamera->func_0200d8c8(&mPos, strength);
+    gCamera->ShakeFromPoint(&mPos, strength);
 }
 
 /* -------------------------------------------------------------------------- */

@@ -218,28 +218,28 @@
       "ordinal": 59
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02007e5cEPh",
+      "symbol": "_ZN9dCamera_c11ApproachPosEPh",
       "address": "0x02007e5c",
       "size": "0x000000b8",
       "legacy_source": "src/unnamed/arm9/0200/func_02007e5c.c",
       "ordinal": 60
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02007f14EPh",
+      "symbol": "_ZN9dCamera_c14ApproachLookAtEPh",
       "address": "0x02007f14",
       "size": "0x000000b8",
       "legacy_source": "src/unnamed/arm9/0200/func_02007f14.c",
       "ordinal": 61
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02007fccEPh",
+      "symbol": "_ZN9dCamera_c19ApproachScriptParamEPh",
       "address": "0x02007fcc",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0200/func_02007fcc.cpp",
       "ordinal": 62
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008008EPh",
+      "symbol": "_ZN9dCamera_c14SetScriptParamEPh",
       "address": "0x02008008",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0200/func_02008008.c",
@@ -288,49 +288,49 @@
       "ordinal": 69
     },
     {
-      "symbol": "_ZN9dCamera_c13func_020082a0EPhi",
+      "symbol": "_ZN9dCamera_c11FollowPathsEPhi",
       "address": "0x020082a0",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/arm9/0200/func_020082a0.c",
       "ordinal": 70
     },
     {
-      "symbol": "_ZN9dCamera_c13func_020082f8EPhii",
+      "symbol": "_ZN9dCamera_c14ExpandViewportEPhii",
       "address": "0x020082f8",
       "size": "0x00000114",
       "legacy_source": "src/unnamed/arm9/0200/func_020082f8.cpp",
       "ordinal": 71
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200840cEPh",
+      "symbol": "_ZN9dCamera_c11ApproachFovEPh",
       "address": "0x0200840c",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/arm9/0200/func_0200840c.cpp",
       "ordinal": 72
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008450EPh",
+      "symbol": "_ZN9dCamera_c16SetFovFromRecordEPh",
       "address": "0x02008450",
       "size": "0x00000024",
       "legacy_source": "src/unnamed/arm9/0200/func_02008450.c",
       "ordinal": 73
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008474EPhii",
+      "symbol": "_ZN9dCamera_c25SetLookAtAndPosFromRecordEPhii",
       "address": "0x02008474",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0200/func_02008474.c",
       "ordinal": 74
     },
     {
-      "symbol": "_ZN9dCamera_c13func_020084b0EPhii",
+      "symbol": "_ZN9dCamera_c16SetPosFromRecordEPhii",
       "address": "0x020084b0",
       "size": "0x00000050",
       "legacy_source": "src/unnamed/arm9/0200/func_02008474.c",
       "ordinal": 75
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008500EPh",
+      "symbol": "_ZN9dCamera_c19SetLookAtFromRecordEPh",
       "address": "0x02008500",
       "size": "0x00000050",
       "legacy_source": "src/unnamed/arm9/0200/func_02008474.c",
@@ -365,21 +365,21 @@
       "ordinal": 80
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008a70Ev",
+      "symbol": "_ZN9dCamera_c15GetScaledInputYEv",
       "address": "0x02008a70",
       "size": "0x0000004c",
       "legacy_source": "src/unnamed/arm9/0200/func_02008a70.c",
       "ordinal": 81
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008abcEv",
+      "symbol": "_ZN9dCamera_c15GetScaledInputXEv",
       "address": "0x02008abc",
       "size": "0x0000004c",
       "legacy_source": "src/unnamed/arm9/0200/func_02008abc.c",
       "ordinal": 82
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008b08Ev",
+      "symbol": "_ZN9dCamera_c16UpdateInputScaleEv",
       "address": "0x02008b08",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/arm9/0200/func_02008b08.cpp",
@@ -449,14 +449,14 @@
       "ordinal": 92
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02009414Ev",
+      "symbol": "_ZN9dCamera_c14MoveAlongPathsEv",
       "address": "0x02009414",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0200/func_02009414.c",
       "ordinal": 93
     },
     {
-      "symbol": "_ZN9dCamera_c13func_020094a8Ev",
+      "symbol": "_ZN9dCamera_c17ResetPathProgressEv",
       "address": "0x020094a8",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0200/func_020094a8.c",
@@ -778,14 +778,14 @@
       "ordinal": 139
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d064Eh",
+      "symbol": "_ZN9dCamera_c6ZoomInEh",
       "address": "0x0200d064",
       "size": "0x00000048",
       "legacy_source": "src/func_0200d064.c",
       "ordinal": 140
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d0acEj",
+      "symbol": "_ZN9dCamera_c7ZoomOutEj",
       "address": "0x0200d0ac",
       "size": "0x00000060",
       "legacy_source": "src/func_0200d0ac.c",
@@ -834,14 +834,14 @@
       "ordinal": 147
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d438Eh",
+      "symbol": "_ZN9dCamera_c20SetInsideCannonStateEh",
       "address": "0x0200d438",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d438.c",
       "ordinal": 148
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d474Eh",
+      "symbol": "_ZN9dCamera_c19SetEnterCannonStateEh",
       "address": "0x0200d474",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d474.c",
@@ -862,7 +862,7 @@
       "ordinal": 151
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d544Eh",
+      "symbol": "_ZN9dCamera_c13SetSlideStateEh",
       "address": "0x0200d544",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d544.c",
@@ -911,21 +911,21 @@
       "ordinal": 158
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d6f0Eh",
+      "symbol": "_ZN9dCamera_c11SetFlyStateEh",
       "address": "0x0200d6f0",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d6f0.c",
       "ordinal": 159
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d72cEh",
+      "symbol": "_ZN9dCamera_c18SetUnderwaterStateEh",
       "address": "0x0200d72c",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d72c.c",
       "ordinal": 160
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d768Eh",
+      "symbol": "_ZN9dCamera_c20SetWaterSurfaceStateEh",
       "address": "0x0200d768",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d768.c",
@@ -946,14 +946,14 @@
       "ordinal": 163
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d81cEi",
+      "symbol": "_ZN9dCamera_c15SetDefaultStateEi",
       "address": "0x0200d81c",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d81c.c",
       "ordinal": 164
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d858EPK7Vector3",
+      "symbol": "_ZN9dCamera_c4WarpEPK7Vector3",
       "address": "0x0200d858",
       "size": "0x00000038",
       "legacy_source": "src/func_0200d858.c",
@@ -967,7 +967,7 @@
       "ordinal": 166
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d89cEv",
+      "symbol": "_ZN9dCamera_c14StartRollShakeEv",
       "address": "0x0200d89c",
       "size": "0x00000010",
       "legacy_source": "src/func_0200d89c.c",
@@ -981,7 +981,7 @@
       "ordinal": 168
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d8c8EPK7Vector3i",
+      "symbol": "_ZN9dCamera_c14ShakeFromPointEPK7Vector3i",
       "address": "0x0200d8c8",
       "size": "0x0000008c",
       "legacy_source": "src/func_0200d8c8.c",
@@ -1253,19 +1253,19 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "sPrevTurnInput$1903",
+      "from": "sPrevTurnInput$1911",
       "to": "sPrevTurnInput$1927",
-      "evidence": "compiler temp; turning the camera's free helpers into dCamera_c members drops their per-file forward declarations and named-parameter signatures from d_camera.cpp, lowering this uniquifier (paired with the base object by shape, section and size) Re-keyed when the local OAM, G3i and G2x shadows were retired for include/OAM.h, include/G3i.h and include/G2x.h (#4570). Re-keyed from sPrevTurnInput$1929 to sPrevTurnInput$1928 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). | re-keyed -1 when IsTargetNearStarMarker, UpdateParallelTrackingCamera, UpdateSpiralStairsCamera and Mode8DirectionsCamera became dCamera_c members (measured in the compiled object: sPrevTurnInput$1917, sScriptOps$2619 and _ZGVsScriptOps$2619, each the only symbol of its name and size) Re-keyed from sPrevTurnInput$1917 to sPrevTurnInput$1912 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from sPrevTurnInput$1917 to sPrevTurnInput$1853 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from sPrevTurnInput$1848 to sPrevTurnInput$1840 when d_camera.cpp took nitro/fx/fx_trig.h for FX_SinIdx/FX_CosIdx in place of its local FX_SinCosTable_ declaration, read the controller records as ControllerInput fields, and Behavior, Render, func_0200bec4, func_0200c394, func_0200c66c and func_02009e70 traded their m2c temporaries for named locals and file-local inlines (measured from the compiled object). Re-keyed from sPrevTurnInput$1840 to sPrevTurnInput$1857 when the state-entry/helper definitions left the extern \"C\" block and their C-linkage declarations joined the sibling block, which moved the compiler-numbered statics with the added declarations (measured from the compiled object). Re-keyed from sPrevTurnInput$1857 to sPrevTurnInput$1947 when the camera took NitroSDK's G3_ViewPort from nitro/gx/g3imm_cmd.h in place of a raw VIEWPORT write (measured from the compiled object). Re-keyed from sPrevTurnInput$1947 to sPrevTurnInput$1946 when dCamera_c::State moved up beside the CamPmfHost shadow so UpdateState reads mState->exec (measured from the compiled object: the only symbol of its name and size). Re-keyed when three unused volatile int dummies left StartDanceCutscene, func_0200d064 and func_02009d90. The compiled object now emits sPrevTurnInput$1946, sScriptOps$2643 and _ZGVsScriptOps$2643. Those three functions still match. Re-keyed from sPrevTurnInput$1946 to sPrevTurnInput$1954 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sPrevTurnInput$1923 to sPrevTurnInput$1920 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sPrevTurnInput$1920 to sPrevTurnInput$1922 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sPrevTurnInput$1926 to sPrevTurnInput$1925 func_0200c66c's Vector3 *pos alias local folded into the parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from sPrevTurnInput$1925 to sPrevTurnInput$1903 when the folded free helpers became dCamera_c methods (measured from the compiled object)."
+      "evidence": "compiler temp; turning the camera's free helpers into dCamera_c members drops their per-file forward declarations and named-parameter signatures from d_camera.cpp, lowering this uniquifier (paired with the base object by shape, section and size) Re-keyed when the local OAM, G3i and G2x shadows were retired for include/OAM.h, include/G3i.h and include/G2x.h (#4570). Re-keyed from sPrevTurnInput$1929 to sPrevTurnInput$1928 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). | re-keyed -1 when IsTargetNearStarMarker, UpdateParallelTrackingCamera, UpdateSpiralStairsCamera and Mode8DirectionsCamera became dCamera_c members (measured in the compiled object: sPrevTurnInput$1917, sScriptOps$2619 and _ZGVsScriptOps$2619, each the only symbol of its name and size) Re-keyed from sPrevTurnInput$1917 to sPrevTurnInput$1912 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from sPrevTurnInput$1917 to sPrevTurnInput$1853 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from sPrevTurnInput$1848 to sPrevTurnInput$1840 when d_camera.cpp took nitro/fx/fx_trig.h for FX_SinIdx/FX_CosIdx in place of its local FX_SinCosTable_ declaration, read the controller records as ControllerInput fields, and Behavior, Render, func_0200bec4, func_0200c394, func_0200c66c and func_02009e70 traded their m2c temporaries for named locals and file-local inlines (measured from the compiled object). Re-keyed from sPrevTurnInput$1840 to sPrevTurnInput$1857 when the state-entry/helper definitions left the extern \"C\" block and their C-linkage declarations joined the sibling block, which moved the compiler-numbered statics with the added declarations (measured from the compiled object). Re-keyed from sPrevTurnInput$1857 to sPrevTurnInput$1947 when the camera took NitroSDK's G3_ViewPort from nitro/gx/g3imm_cmd.h in place of a raw VIEWPORT write (measured from the compiled object). Re-keyed from sPrevTurnInput$1947 to sPrevTurnInput$1946 when dCamera_c::State moved up beside the CamPmfHost shadow so UpdateState reads mState->exec (measured from the compiled object: the only symbol of its name and size). Re-keyed when three unused volatile int dummies left StartDanceCutscene, func_0200d064 and func_02009d90. The compiled object now emits sPrevTurnInput$1946, sScriptOps$2643 and _ZGVsScriptOps$2643. Those three functions still match. Re-keyed from sPrevTurnInput$1946 to sPrevTurnInput$1954 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sPrevTurnInput$1923 to sPrevTurnInput$1920 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sPrevTurnInput$1920 to sPrevTurnInput$1922 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sPrevTurnInput$1926 to sPrevTurnInput$1925 func_0200c66c's Vector3 *pos alias local folded into the parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from sPrevTurnInput$1925 to sPrevTurnInput$1903 when the folded free helpers became dCamera_c methods (measured from the compiled object). Re-keyed from sPrevTurnInput$1903 to sPrevTurnInput$1911 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "_ZGVsScriptOps$2583",
+      "from": "_ZGVsScriptOps$2589",
       "to": "_ZGVsScriptOps$2629",
-      "evidence": "compiler temp; turning the camera's free helpers into dCamera_c members drops their per-file forward declarations and named-parameter signatures from d_camera.cpp, lowering this uniquifier (paired with the base object by shape, section and size) Re-keyed when the local OAM, G3i and G2x shadows were retired for include/OAM.h, include/G3i.h and include/G2x.h (#4570). Re-keyed from _ZGVsScriptOps$2633 to _ZGVsScriptOps$2632 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from _ZGVsScriptOps$2632 to _ZGVsScriptOps$2630 when d_camera.cpp's two anonymous path typedefs (CamPathPoint, CamPathTable) were retired for include/CutsceneSpline.h (two fewer compiler-numbered types). | re-keyed -1 when IsTargetNearStarMarker, UpdateParallelTrackingCamera, UpdateSpiralStairsCamera and Mode8DirectionsCamera became dCamera_c members (measured in the compiled object: sPrevTurnInput$1917, sScriptOps$2619 and _ZGVsScriptOps$2619, each the only symbol of its name and size) Re-keyed from _ZGVsScriptOps$2619 to _ZGVsScriptOps$2614 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2619 to _ZGVsScriptOps$2555 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2550 to _ZGVsScriptOps$2532 when d_camera.cpp took nitro/fx/fx_trig.h for FX_SinIdx/FX_CosIdx in place of its local FX_SinCosTable_ declaration, read the controller records as ControllerInput fields, and Behavior, Render, func_0200bec4, func_0200c394, func_0200c66c and func_02009e70 traded their m2c temporaries for named locals and file-local inlines (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2532 to _ZGVsScriptOps$2549 when the state-entry/helper definitions left the extern \"C\" block and their C-linkage declarations joined the sibling block, which moved the compiler-numbered statics with the added declarations (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2549 to _ZGVsScriptOps$2639 when the camera took NitroSDK's G3_ViewPort from nitro/gx/g3imm_cmd.h in place of a raw VIEWPORT write (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2639 to _ZGVsScriptOps$2638 when dCamera_c::State moved up beside the CamPmfHost shadow so UpdateState reads mState->exec (measured from the compiled object: the only symbol of its name and size). Re-keyed from _ZGVsScriptOps$2652 to _ZGVsScriptOps$2646 when the dual-name union fields and locals of #5404 went back to one name and a visible cast at the use site (measured from the compiled object, paired by relocation reference sites). Re-keyed when three unused volatile int dummies left StartDanceCutscene, func_0200d064 and func_02009d90. The compiled object now emits sPrevTurnInput$1946, sScriptOps$2643 and _ZGVsScriptOps$2643. Those three functions still match. Re-keyed from _ZGVsScriptOps$2643 to _ZGVsScriptOps$2651 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsScriptOps$2651 to _ZGVsScriptOps$2648 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsScriptOps$2604 to _ZGVsScriptOps$2601 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsScriptOps$2601 to _ZGVsScriptOps$2603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to _ZGVsScriptOps$2602 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from _ZGVsScriptOps$2606 to _ZGVsScriptOps$2605 func_0200c66c's Vector3 *pos alias local folded into the parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2605 to _ZGVsScriptOps$2583 when the folded free helpers became dCamera_c methods (measured from the compiled object)."
+      "evidence": "compiler temp; turning the camera's free helpers into dCamera_c members drops their per-file forward declarations and named-parameter signatures from d_camera.cpp, lowering this uniquifier (paired with the base object by shape, section and size) Re-keyed when the local OAM, G3i and G2x shadows were retired for include/OAM.h, include/G3i.h and include/G2x.h (#4570). Re-keyed from _ZGVsScriptOps$2633 to _ZGVsScriptOps$2632 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from _ZGVsScriptOps$2632 to _ZGVsScriptOps$2630 when d_camera.cpp's two anonymous path typedefs (CamPathPoint, CamPathTable) were retired for include/CutsceneSpline.h (two fewer compiler-numbered types). | re-keyed -1 when IsTargetNearStarMarker, UpdateParallelTrackingCamera, UpdateSpiralStairsCamera and Mode8DirectionsCamera became dCamera_c members (measured in the compiled object: sPrevTurnInput$1917, sScriptOps$2619 and _ZGVsScriptOps$2619, each the only symbol of its name and size) Re-keyed from _ZGVsScriptOps$2619 to _ZGVsScriptOps$2614 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2619 to _ZGVsScriptOps$2555 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2550 to _ZGVsScriptOps$2532 when d_camera.cpp took nitro/fx/fx_trig.h for FX_SinIdx/FX_CosIdx in place of its local FX_SinCosTable_ declaration, read the controller records as ControllerInput fields, and Behavior, Render, func_0200bec4, func_0200c394, func_0200c66c and func_02009e70 traded their m2c temporaries for named locals and file-local inlines (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2532 to _ZGVsScriptOps$2549 when the state-entry/helper definitions left the extern \"C\" block and their C-linkage declarations joined the sibling block, which moved the compiler-numbered statics with the added declarations (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2549 to _ZGVsScriptOps$2639 when the camera took NitroSDK's G3_ViewPort from nitro/gx/g3imm_cmd.h in place of a raw VIEWPORT write (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2639 to _ZGVsScriptOps$2638 when dCamera_c::State moved up beside the CamPmfHost shadow so UpdateState reads mState->exec (measured from the compiled object: the only symbol of its name and size). Re-keyed from _ZGVsScriptOps$2652 to _ZGVsScriptOps$2646 when the dual-name union fields and locals of #5404 went back to one name and a visible cast at the use site (measured from the compiled object, paired by relocation reference sites). Re-keyed when three unused volatile int dummies left StartDanceCutscene, func_0200d064 and func_02009d90. The compiled object now emits sPrevTurnInput$1946, sScriptOps$2643 and _ZGVsScriptOps$2643. Those three functions still match. Re-keyed from _ZGVsScriptOps$2643 to _ZGVsScriptOps$2651 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsScriptOps$2651 to _ZGVsScriptOps$2648 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsScriptOps$2604 to _ZGVsScriptOps$2601 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from _ZGVsScriptOps$2601 to _ZGVsScriptOps$2603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to _ZGVsScriptOps$2602 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from _ZGVsScriptOps$2606 to _ZGVsScriptOps$2605 func_0200c66c's Vector3 *pos alias local folded into the parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2605 to _ZGVsScriptOps$2583 when the folded free helpers became dCamera_c methods (measured from the compiled object). Re-keyed from _ZGVsScriptOps$2583 to _ZGVsScriptOps$2589 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "sScriptOps$2583",
+      "from": "sScriptOps$2589",
       "to": "sScriptOps$2629",
-      "evidence": "compiler temp; turning the camera's free helpers into dCamera_c members drops their per-file forward declarations and named-parameter signatures from d_camera.cpp, lowering this uniquifier (paired with the base object by shape, section and size) Re-keyed when the local OAM, G3i and G2x shadows were retired for include/OAM.h, include/G3i.h and include/G2x.h (#4570). Re-keyed from sScriptOps$2633 to sScriptOps$2632 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from sScriptOps$2632 to sScriptOps$2630 when d_camera.cpp's two anonymous path typedefs (CamPathPoint, CamPathTable) were retired for include/CutsceneSpline.h (two fewer compiler-numbered types). | re-keyed -1 when IsTargetNearStarMarker, UpdateParallelTrackingCamera, UpdateSpiralStairsCamera and Mode8DirectionsCamera became dCamera_c members (measured in the compiled object: sPrevTurnInput$1917, sScriptOps$2619 and _ZGVsScriptOps$2619, each the only symbol of its name and size) Re-keyed from sScriptOps$2619 to sScriptOps$2614 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from sScriptOps$2619 to sScriptOps$2555 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from sScriptOps$2550 to sScriptOps$2532 when d_camera.cpp took nitro/fx/fx_trig.h for FX_SinIdx/FX_CosIdx in place of its local FX_SinCosTable_ declaration, read the controller records as ControllerInput fields, and Behavior, Render, func_0200bec4, func_0200c394, func_0200c66c and func_02009e70 traded their m2c temporaries for named locals and file-local inlines (measured from the compiled object). Re-keyed from sScriptOps$2532 to sScriptOps$2549 when the state-entry/helper definitions left the extern \"C\" block and their C-linkage declarations joined the sibling block, which moved the compiler-numbered statics with the added declarations (measured from the compiled object). Re-keyed from sScriptOps$2549 to sScriptOps$2639 when the camera took NitroSDK's G3_ViewPort from nitro/gx/g3imm_cmd.h in place of a raw VIEWPORT write (measured from the compiled object). Re-keyed from sScriptOps$2639 to sScriptOps$2638 when dCamera_c::State moved up beside the CamPmfHost shadow so UpdateState reads mState->exec (measured from the compiled object: the only symbol of its name and size). Re-keyed from sScriptOps$2652 to sScriptOps$2646 when the dual-name union fields and locals of #5404 went back to one name and a visible cast at the use site (measured from the compiled object, paired by relocation reference sites). Re-keyed when three unused volatile int dummies left StartDanceCutscene, func_0200d064 and func_02009d90. The compiled object now emits sPrevTurnInput$1946, sScriptOps$2643 and _ZGVsScriptOps$2643. Those three functions still match. Re-keyed from sScriptOps$2643 to sScriptOps$2651 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sScriptOps$2651 to sScriptOps$2648 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sScriptOps$2604 to sScriptOps$2601 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sScriptOps$2601 to sScriptOps$2603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to sScriptOps$2602 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from sScriptOps$2606 to sScriptOps$2605 func_0200c66c's Vector3 *pos alias local folded into the parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from sScriptOps$2605 to sScriptOps$2583 when the folded free helpers became dCamera_c methods (measured from the compiled object)."
+      "evidence": "compiler temp; turning the camera's free helpers into dCamera_c members drops their per-file forward declarations and named-parameter signatures from d_camera.cpp, lowering this uniquifier (paired with the base object by shape, section and size) Re-keyed when the local OAM, G3i and G2x shadows were retired for include/OAM.h, include/G3i.h and include/G2x.h (#4570). Re-keyed from sScriptOps$2633 to sScriptOps$2632 when the file-local POD vector twin was retired for NitroSDK VecFx32 (one fewer compiler-numbered type) and shifted this local number (#4570). Re-keyed from sScriptOps$2632 to sScriptOps$2630 when d_camera.cpp's two anonymous path typedefs (CamPathPoint, CamPathTable) were retired for include/CutsceneSpline.h (two fewer compiler-numbered types). | re-keyed -1 when IsTargetNearStarMarker, UpdateParallelTrackingCamera, UpdateSpiralStairsCamera and Mode8DirectionsCamera became dCamera_c members (measured in the compiled object: sPrevTurnInput$1917, sScriptOps$2619 and _ZGVsScriptOps$2619, each the only symbol of its name and size) Re-keyed from sScriptOps$2619 to sScriptOps$2614 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from sScriptOps$2619 to sScriptOps$2555 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from sScriptOps$2550 to sScriptOps$2532 when d_camera.cpp took nitro/fx/fx_trig.h for FX_SinIdx/FX_CosIdx in place of its local FX_SinCosTable_ declaration, read the controller records as ControllerInput fields, and Behavior, Render, func_0200bec4, func_0200c394, func_0200c66c and func_02009e70 traded their m2c temporaries for named locals and file-local inlines (measured from the compiled object). Re-keyed from sScriptOps$2532 to sScriptOps$2549 when the state-entry/helper definitions left the extern \"C\" block and their C-linkage declarations joined the sibling block, which moved the compiler-numbered statics with the added declarations (measured from the compiled object). Re-keyed from sScriptOps$2549 to sScriptOps$2639 when the camera took NitroSDK's G3_ViewPort from nitro/gx/g3imm_cmd.h in place of a raw VIEWPORT write (measured from the compiled object). Re-keyed from sScriptOps$2639 to sScriptOps$2638 when dCamera_c::State moved up beside the CamPmfHost shadow so UpdateState reads mState->exec (measured from the compiled object: the only symbol of its name and size). Re-keyed from sScriptOps$2652 to sScriptOps$2646 when the dual-name union fields and locals of #5404 went back to one name and a visible cast at the use site (measured from the compiled object, paired by relocation reference sites). Re-keyed when three unused volatile int dummies left StartDanceCutscene, func_0200d064 and func_02009d90. The compiled object now emits sPrevTurnInput$1946, sScriptOps$2643 and _ZGVsScriptOps$2643. Those three functions still match. Re-keyed from sScriptOps$2643 to sScriptOps$2651 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sScriptOps$2651 to sScriptOps$2648 when #5487's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sScriptOps$2604 to sScriptOps$2601 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from sScriptOps$2601 to sScriptOps$2603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to sScriptOps$2602 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from sScriptOps$2606 to sScriptOps$2605 func_0200c66c's Vector3 *pos alias local folded into the parameter (#821 r11) shifted the uniquifier counter (measured from the compiled object). Re-keyed from sScriptOps$2605 to sScriptOps$2583 when the folded free helpers became dCamera_c methods (measured from the compiled object). Re-keyed from sScriptOps$2583 to sScriptOps$2589 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

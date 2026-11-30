@@ -249,19 +249,19 @@ matched: yes</title></rect><rect x="75.80" y="46.39" width="31.30" height="5.57"
 module: arm9
 addr: 0x02007d58
 size: 260 bytes
-matched: yes</title></rect><rect x="107.10" y="46.39" width="22.15" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02007e5cEPh
+matched: yes</title></rect><rect x="107.10" y="46.39" width="22.15" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c11ApproachPosEPh
 module: arm9
 addr: 0x02007e5c
 size: 184 bytes
-matched: yes</title></rect><rect x="129.26" y="46.39" width="22.15" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02007f14EPh
+matched: yes</title></rect><rect x="129.26" y="46.39" width="22.15" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c14ApproachLookAtEPh
 module: arm9
 addr: 0x02007f14
 size: 184 bytes
-matched: yes</title></rect><rect x="151.41" y="46.39" width="7.22" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02007fccEPh
+matched: yes</title></rect><rect x="151.41" y="46.39" width="7.22" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c19ApproachScriptParamEPh
 module: arm9
 addr: 0x02007fcc
 size: 60 bytes
-matched: yes</title></rect><rect x="158.63" y="46.39" width="3.85" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008008EPh
+matched: yes</title></rect><rect x="158.63" y="46.39" width="3.85" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c14SetScriptParamEPh
 module: arm9
 addr: 0x02008008
 size: 32 bytes
@@ -289,31 +289,31 @@ matched: yes</title></rect><rect x="219.32" y="46.39" width="19.26" height="5.57
 module: arm9
 addr: 0x02008200
 size: 160 bytes
-matched: yes</title></rect><rect x="238.58" y="46.39" width="10.60" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_020082a0EPhi
+matched: yes</title></rect><rect x="238.58" y="46.39" width="10.60" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c11FollowPathsEPhi
 module: arm9
 addr: 0x020082a0
 size: 88 bytes
-matched: yes</title></rect><rect x="249.18" y="46.39" width="33.23" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_020082f8EPhii
+matched: yes</title></rect><rect x="249.18" y="46.39" width="33.23" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c14ExpandViewportEPhii
 module: arm9
 addr: 0x020082f8
 size: 276 bytes
-matched: yes</title></rect><rect x="282.41" y="46.39" width="8.19" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200840cEPh
+matched: yes</title></rect><rect x="282.41" y="46.39" width="8.19" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c11ApproachFovEPh
 module: arm9
 addr: 0x0200840c
 size: 68 bytes
-matched: yes</title></rect><rect x="290.60" y="46.39" width="4.33" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008450EPh
+matched: yes</title></rect><rect x="290.60" y="46.39" width="4.33" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c16SetFovFromRecordEPh
 module: arm9
 addr: 0x02008450
 size: 36 bytes
-matched: yes</title></rect><rect x="294.93" y="46.39" width="7.22" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008474EPhii
+matched: yes</title></rect><rect x="294.93" y="46.39" width="7.22" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c25SetLookAtAndPosFromRecordEPhii
 module: arm9
 addr: 0x02008474
 size: 60 bytes
-matched: yes</title></rect><rect x="302.15" y="46.39" width="9.63" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_020084b0EPhii
+matched: yes</title></rect><rect x="302.15" y="46.39" width="9.63" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c16SetPosFromRecordEPhii
 module: arm9
 addr: 0x020084b0
 size: 80 bytes
-matched: yes</title></rect><rect x="311.79" y="46.39" width="9.63" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008500EPh
+matched: yes</title></rect><rect x="311.79" y="46.39" width="9.63" height="5.57" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c19SetLookAtFromRecordEPh
 module: arm9
 addr: 0x02008500
 size: 80 bytes
@@ -333,15 +333,15 @@ matched: yes</title></rect><rect x="80.92" y="51.96" width="7.64" height="10.53"
 module: arm9
 addr: 0x020089f8
 size: 120 bytes
-matched: yes</title></rect><rect x="88.56" y="51.96" width="4.84" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008a70Ev
+matched: yes</title></rect><rect x="88.56" y="51.96" width="4.84" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c15GetScaledInputYEv
 module: arm9
 addr: 0x02008a70
 size: 76 bytes
-matched: yes</title></rect><rect x="93.40" y="51.96" width="4.84" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008abcEv
+matched: yes</title></rect><rect x="93.40" y="51.96" width="4.84" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c15GetScaledInputXEv
 module: arm9
 addr: 0x02008abc
 size: 76 bytes
-matched: yes</title></rect><rect x="98.24" y="51.96" width="4.33" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02008b08Ev
+matched: yes</title></rect><rect x="98.24" y="51.96" width="4.33" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c16UpdateInputScaleEv
 module: arm9
 addr: 0x02008b08
 size: 68 bytes
@@ -381,11 +381,11 @@ matched: yes</title></rect><rect x="243.72" y="51.96" width="2.04" height="10.53
 module: arm9
 addr: 0x020093f4
 size: 32 bytes
-matched: yes</title></rect><rect x="245.75" y="51.96" width="9.43" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_02009414Ev
+matched: yes</title></rect><rect x="245.75" y="51.96" width="9.43" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c14MoveAlongPathsEv
 module: arm9
 addr: 0x02009414
 size: 148 bytes
-matched: yes</title></rect><rect x="255.18" y="51.96" width="1.53" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_020094a8Ev
+matched: yes</title></rect><rect x="255.18" y="51.96" width="1.53" height="10.53" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c17ResetPathProgressEv
 module: arm9
 addr: 0x020094a8
 size: 24 bytes
@@ -569,11 +569,11 @@ matched: yes</title></rect><rect x="86.84" y="90.80" width="2.64" height="7.11" 
 module: arm9
 addr: 0x0200d048
 size: 28 bytes
-matched: yes</title></rect><rect x="89.48" y="90.80" width="6.79" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d064Eh
+matched: yes</title></rect><rect x="89.48" y="90.80" width="6.79" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c6ZoomInEh
 module: arm9
 addr: 0x0200d064
 size: 72 bytes
-matched: yes</title></rect><rect x="96.27" y="90.80" width="9.05" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d0acEj
+matched: yes</title></rect><rect x="96.27" y="90.80" width="9.05" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c7ZoomOutEj
 module: arm9
 addr: 0x0200d0ac
 size: 96 bytes
@@ -601,11 +601,11 @@ matched: yes</title></rect><rect x="175.84" y="90.80" width="6.03" height="7.11"
 module: arm9
 addr: 0x0200d3f8
 size: 64 bytes
-matched: yes</title></rect><rect x="181.88" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d438Eh
+matched: yes</title></rect><rect x="181.88" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c20SetInsideCannonStateEh
 module: arm9
 addr: 0x0200d438
 size: 60 bytes
-matched: yes</title></rect><rect x="187.53" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d474Eh
+matched: yes</title></rect><rect x="187.53" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c19SetEnterCannonStateEh
 module: arm9
 addr: 0x0200d474
 size: 60 bytes
@@ -617,7 +617,7 @@ matched: yes</title></rect><rect x="201.49" y="90.80" width="5.66" height="7.11"
 module: arm9
 addr: 0x0200d508
 size: 60 bytes
-matched: yes</title></rect><rect x="207.15" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d544Eh
+matched: yes</title></rect><rect x="207.15" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13SetSlideStateEh
 module: arm9
 addr: 0x0200d544
 size: 60 bytes
@@ -645,15 +645,15 @@ matched: yes</title></rect><rect x="241.84" y="90.80" width="5.66" height="7.11"
 module: arm9
 addr: 0x0200d6b4
 size: 60 bytes
-matched: yes</title></rect><rect x="247.50" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d6f0Eh
+matched: yes</title></rect><rect x="247.50" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c11SetFlyStateEh
 module: arm9
 addr: 0x0200d6f0
 size: 60 bytes
-matched: yes</title></rect><rect x="253.16" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d72cEh
+matched: yes</title></rect><rect x="253.16" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c18SetUnderwaterStateEh
 module: arm9
 addr: 0x0200d72c
 size: 60 bytes
-matched: yes</title></rect><rect x="258.81" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d768Eh
+matched: yes</title></rect><rect x="258.81" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c20SetWaterSurfaceStateEh
 module: arm9
 addr: 0x0200d768
 size: 60 bytes
@@ -665,11 +665,11 @@ matched: yes</title></rect><rect x="270.13" y="90.80" width="5.66" height="7.11"
 module: arm9
 addr: 0x0200d7e0
 size: 60 bytes
-matched: yes</title></rect><rect x="275.79" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d81cEi
+matched: yes</title></rect><rect x="275.79" y="90.80" width="5.66" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c15SetDefaultStateEi
 module: arm9
 addr: 0x0200d81c
 size: 60 bytes
-matched: yes</title></rect><rect x="281.44" y="90.80" width="5.28" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d858EPK7Vector3
+matched: yes</title></rect><rect x="281.44" y="90.80" width="5.28" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c4WarpEPK7Vector3
 module: arm9
 addr: 0x0200d858
 size: 56 bytes
@@ -677,7 +677,7 @@ matched: yes</title></rect><rect x="286.72" y="90.80" width="1.13" height="7.11"
 module: arm9
 addr: 0x0200d890
 size: 12 bytes
-matched: yes</title></rect><rect x="287.85" y="90.80" width="1.51" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d89cEv
+matched: yes</title></rect><rect x="287.85" y="90.80" width="1.51" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c14StartRollShakeEv
 module: arm9
 addr: 0x0200d89c
 size: 16 bytes
@@ -685,7 +685,7 @@ matched: yes</title></rect><rect x="289.36" y="90.80" width="2.64" height="7.11"
 module: arm9
 addr: 0x0200d8ac
 size: 28 bytes
-matched: yes</title></rect><rect x="292.00" y="90.80" width="13.20" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c13func_0200d8c8EPK7Vector3i
+matched: yes</title></rect><rect x="292.00" y="90.80" width="13.20" height="7.11" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN9dCamera_c14ShakeFromPointEPK7Vector3i
 module: arm9
 addr: 0x0200d8c8
 size: 140 bytes

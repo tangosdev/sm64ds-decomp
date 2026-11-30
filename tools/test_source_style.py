@@ -113,6 +113,18 @@ class Exceptions(unittest.TestCase):
         with self.assertRaises(S.StyleError):
             self.load([self.row(extra='not supported')])
 
+    def test_handspelled_member_exception_rejected_on_c_file(self):
+        with self.assertRaises(S.StyleError):
+            self.load([self.row(path='src/data_arm9.c', rule='handspelled-member',
+                                match='_ZN3OAM13MM_MARIO_ICONE')])
+
+    def test_opaque_data_struct_pattern_rejects_raw_word_wrappers(self):
+        bad = 'typedef struct {\n    u32 w[3];\n} Lay0;\n'
+        found = S.source_findings(bad)
+        self.assertEqual(['opaque-data-struct'], [f.rule for f in found])
+        ok = 'typedef struct { u32 id; u32 flags; } RealEntry;\n'
+        self.assertEqual([], S.source_findings(ok))
+
     def test_missing_config_does_not_skip(self):
         with self.assertRaises(S.StyleError):
             S.load_exceptions(ROOT / 'build/definitely-missing-style-exceptions.json')
@@ -167,6 +179,30 @@ class GitScope(unittest.TestCase):
             json.dumps(dict(schema=1, exceptions=[row])))
         (self.root / 'src/old.cpp').write_text('//cpp\nvoid f(){_ZN1A1fEv(); _ZN1A1fEv();}\n')
         self.assertEqual(1, len(self.check()['findings']))
+
+    def test_bulk_exception_growth_is_rejected(self):
+        rows = [dict(path='src/old.cpp', rule='raw-offset', match=f'(int*)(p+0x{i:x})',
+                     count=1, reason='Bulk waiver', evidence='generated')
+                for i in range(S.MAX_NEW_EXCEPTIONS + 1)]
+        (self.root / 'config/source-style-exceptions.json').write_text(
+            json.dumps(dict(schema=1, exceptions=rows)))
+        with self.assertRaises(S.StyleError):
+            self.check()
+
+    def test_relocated_exceptions_from_deleted_file_do_not_consume_budget(self):
+        old_rows = [dict(path='src/old.cpp', rule='raw-offset', match=f'(int*)(p+0x{i:x})',
+                         count=1, reason='Preexisting', evidence='base')
+                    for i in range(S.MAX_NEW_EXCEPTIONS + 5)]
+        (self.root / 'config/source-style-exceptions.json').write_text(
+            json.dumps(dict(schema=1, exceptions=old_rows)))
+        self.run_git('add', '.')
+        self.run_git('commit', '-qm', 'seed exceptions')
+        base = self.run_git('rev-parse', 'HEAD').strip()
+        self.run_git('mv', 'src/old.cpp', 'src/moved.cpp')
+        new_rows = [dict(row, path='src/moved.cpp') for row in old_rows]
+        (self.root / 'config/source-style-exceptions.json').write_text(
+            json.dumps(dict(schema=1, exceptions=new_rows)))
+        self.assertEqual([], self.check(base)['findings'])
 
     def test_deleted_file_is_not_opened(self):
         self.run_git('rm', '-q', 'src/old.cpp')
@@ -430,7 +466,7 @@ class CommandLine(unittest.TestCase):
             code = S.main(['--files', 'tools/style_fixtures/bad.cpp', '--patterns-only'])
         self.assertEqual(1, code)
         self.assertIn('PATTERNS ONLY', output.getvalue())
-        self.assertIn('6 finding(s)', output.getvalue())
+        self.assertIn('7 finding(s)', output.getvalue())
 
 
 if __name__ == '__main__':

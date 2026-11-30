@@ -821,7 +821,7 @@ extern dCamera_c *gCamera;
 /* the camera */
 
 void dActor_c::Earthquake(const Vector3 &pos, fx32 magnitude) {
-    gCamera->func_0200d8c8(&pos, magnitude);
+    gCamera->ShakeFromPoint(&pos, magnitude);
 }
 
 int dActor_c::OnYoshiTryEat()
