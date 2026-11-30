@@ -11,7 +11,7 @@
  * - StateDemoWaitInit, UpdateSegmentModels and InitResources walk
  *   segment rows through char* bases. Indexing mSegmentPos[seg] /
  *   &mAnmModels[i].mat4x3 changes those sizes.
- * - func_ov002_020c51d0 is ov002's.
+ * - SetTalkLookTarget is ov002's.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -300,7 +300,7 @@ void daHanachan_c::StateDamageMain() {
 
     ApproachLinear(mPlayer->mAngle.y, Vec3_HorzAngle(&mSegmentPos[0], &mPlayer->mPos), 0x100);
 
-    (talk)->func_ov002_020c51d0(&st);
+    (talk)->SetTalkLookTarget(&st);
 
     if (!mAnmModels[0].Finished())
         return;
