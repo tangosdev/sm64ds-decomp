@@ -71,8 +71,8 @@ extern void fn_023952E4(unsigned short value);
 extern u8 fn_02395334();
 extern int fn_02395354();
 extern void fn_023954C4();
-extern void fn_02396440(unsigned char *a1, unsigned short *a2);
-extern unsigned int fn_023964FC(unsigned int a1, unsigned char *a2);
+extern void WElement2RateSet(unsigned char *a1, unsigned short *a2);
+extern unsigned int WCheckSSID(unsigned int a1, unsigned char *a2);
 extern void fn_023969D8();
 extern void fn_023969F4(int a1);
 extern void fn_02396A98(void);
@@ -102,7 +102,7 @@ extern int fn_0239F9AC(int a1);
 extern unsigned short *fn_0239E9C0(short *a1, int a2);
 extern void fn_023A07BC(int which);
 extern void MLME_IssueBeaconRecvIndication();
-extern void fn_023A40DC();
+extern void UpdateApList();
 
 /* ---- wl_rx_data.c local environment (first four members) ---- */
 #define CAM_Search fn_0239AD50
@@ -915,7 +915,7 @@ void RxBeaconFrame(pFrm)
         MLME_IssueBeaconRecvIndication((BEACON_FRAME *)pFrm);
 tail:
     if (elementCheck.ssid != 0)
-        fn_023A40DC(elementCheck.channel, (BEACON_FRAME *)pFrm, (void *)elementCheck.ssid);
+        UpdateApList(elementCheck.channel, (BEACON_FRAME *)pFrm, (void *)elementCheck.ssid);
 }
 
 /* ---- RxDisAssFrame (from wl_rx_man.c) ---- */
@@ -1698,7 +1698,7 @@ void ElementChecker(a1)
                     a1->fA |= 1;
                 } else {
                     a1->fA &= ~1;
-                    if (fn_023964FC((unsigned short)len, v2) != 0)
+                    if (WCheckSSID((unsigned short)len, v2) != 0)
                         a1->fA |= 1;
                 }
             } else {
@@ -1724,7 +1724,7 @@ void ElementChecker(a1)
                 unsigned int x;
                 unsigned int y;
                 a1->fC |= 4;
-                fn_02396440(v2 - 2, &a1->f14);
+                WElement2RateSet(v2 - 2, &a1->f14);
                 q = *(char **)dword_380FFF4;
                 t14 = a1->f14;
                 q += 0x300;
