@@ -4,6 +4,7 @@
   "source": "src/engine/collision/d_clipper.cpp",
   "promoted_source": "src/engine/collision/d_clipper.cpp",
   "status": "promoted",
+  "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports the arm9 `main` module as UNDER-SEGMENTED, so there is no tu_map boundary or `tubuild.py create` candidate id here; every line below is hand-derived and independently checkable.",
@@ -17,6 +18,11 @@
       "name": ".text",
       "start": "0x020150e8",
       "end": "0x0201577c"
+    },
+    {
+      "name": ".data",
+      "start": "0x0208e714",
+      "end": "0x0208e738"
     }
   ],
   "functions": [
@@ -70,7 +76,28 @@
       "ordinal": 6
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI8dClipper",
+      "address": "0x0208e714",
+      "size": "0x8",
+      "evidence": "compiler-emitted root __class_type_info: kind word to the class vtable, name word to _ZTS8dClipper"
+    },
+    {
+      "symbol": "_ZTS8dClipper",
+      "address": "0x0208e71c",
+      "size": "0xa",
+      "evidence": "compiler-emitted type-name string 8dClipper"
+    },
+    {
+      "symbol": "_ZTV8dClipper",
+      "address": "0x0208e730",
+      "emitted_storage_address": "0x0208e728",
+      "address_point_bias": "0x8",
+      "size": "0x10",
+      "evidence": "compiler storage includes the two-word ABI preamble at 0x0208e728; the public address point is eight bytes later. Slots are D1 0x02015720 then D0 0x020156fc"
+    }
+  ],
   "bss": [],
   "compiler_only_output": [
     {
@@ -87,27 +114,6 @@
       "symbol": "_ZN8dClipperC2Ev",
       "disposition": "deadstrip",
       "reason": "Homeless. dClipper() is written once, out of line, and mwccarm emits C2 then C1 from it; the cartridge kept only C1 (0x02015730, 0x4c, licensed here; __sinit_02074e84 calls it). No symbols.txt row anywhere under config/ names a C2 for dClipper and nothing relocates to it, so the disposition is the plain deadstrip. Emitted between the licensed D1 and C1 sections."
-    },
-    {
-      "symbol": "_ZTS8dClipper",
-      "disposition": "deadstrip-data",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0208e71c",
-      "reason": "compiler-emitted type-name string '8dClipper'. The inline ~dClipper leaves the class with no key function, so the vtable and RTTI are vague linkage and emitted here (the retired D1/D0 shards emitted the same records); canonical bytes verified, contribution is gap data"
-    },
-    {
-      "symbol": "_ZTI8dClipper",
-      "disposition": "deadstrip-data",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0208e714",
-      "reason": "compiler-emitted root __class_type_info (vptr+8, name 0x0208e71c); canonical bytes verified, contribution is gap data"
-    },
-    {
-      "symbol": "_ZTV8dClipper",
-      "disposition": "deadstrip-data",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0208e730",
-      "reason": "compiler-emitted vtable (two-word ABI preamble at 0x0208e728, then slots D1 0x02015720 and D0 0x020156fc); canonical bytes verified, contribution is gap data"
     }
   ],
   "notes": [
@@ -117,9 +123,61 @@
     "TransformAndClip is an inferred descriptive name for arm9:0x02015560, not a recovered ROM identifier. Its native member uses scalar Fix12i radius, transforms the position with MulVec3Mat4x3, then passes the transformed vector and radius to ClipSphere with a null hint.",
     "HISTORY, SUPERSEDED BY THE DESTRUCTOR FOLD (last boundary_evidence entry): The file is written ROM-descending because mwccarm emits .text in reverse source order under default deferred codegen; the emitted object carries the four methods ascending 0x020150e8..0x020156fc.",
     "HISTORY, SUPERSEDED BY THE DESTRUCTOR FOLD (last boundary_evidence entry): The destructor pair and C1 (0x020156fc..0x0201577c) remain enrolled per-function shards: the cartridge's D0-below-D1 order is not producible by any single destructor body (see the daObjKuruma_c manifest note), and the dtor-defining shard stays dClipper's vtable-emitting key function so _ZTV8dClipper/_ZTI8dClipper/_ZTS8dClipper keep their existing owners.",
-    "ClipSphere is an inferred descriptive name for arm9:0x020150e8, not a recovered ROM name. Scalar Fix12i radius expands near/far bounds and is compared to the four normalized frustum-plane distances. The optional hint supplies the first side-plane index and caches a rejecting side plane. The native member retains opt_propagation off, the goto-shaped arithmetic, return -viewZ or INT_MAX, and the full 0x478-byte body; no claim that existing scalar-view/layout debt in Actor is solved."
+    "ClipSphere is an inferred descriptive name for arm9:0x020150e8, not a recovered ROM name. Scalar Fix12i radius expands near/far bounds and is compared to the four normalized frustum-plane distances. The optional hint supplies the first side-plane index and caches a rejecting side plane. The native member retains opt_propagation off, the goto-shaped arithmetic, return -viewZ or INT_MAX, and the full 0x478-byte body; no claim that existing scalar-view/layout debt in Actor is solved.",
+    "INTACT-OBJECT .data 0x0208e714..0x0208e738 is this TU own root RTTI: _ZTI (0x8), _ZTS (0xa), and _ZTV (public 0x0208e730, storage 0x0208e728, bias 8, slots D1 then D0)."
   ],
-  "relocations": [],
+  "relocations": [
+    {
+      "section": ".data",
+      "source": "0x0208e714",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi17__class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a774"
+    },
+    {
+      "section": ".data",
+      "source": "0x0208e718",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS8dClipper",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e71c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0208e72c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dClipper",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e714"
+    },
+    {
+      "section": ".data",
+      "source": "0x0208e730",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dClipperD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02015720"
+    },
+    {
+      "section": ".data",
+      "source": "0x0208e734",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dClipperD0Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020156fc"
+    }
+  ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
@@ -170,6 +228,125 @@
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
     },
-    "object": "build/tu/arm9-dClipper/dClipper.o (gitignored)"
-  }
+    "object": "build/tu/arm9-dClipper/dClipper.o (gitignored)",
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/arm9-dClipper/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": true,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x020150e8",
+        "end": "0x0201577c",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x020150e8",
+          "end": "0x0201577c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x0208e714",
+          "end": "0x0208e738",
+          "differingBytes": 0,
+          "firstDiff": null
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 10
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".data",
+            "original": [
+              22,
+              24,
+              25
+            ],
+            "desired": [
+              25,
+              24,
+              22
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                22,
+                24,
+                25
+              ],
+              "desired": [
+                25,
+                24,
+                22
+              ],
+              "slots": [
+                22,
+                24,
+                25
+              ]
+            }
+          ],
+          "symbolIndices": 3,
+          "sectionLinks": 0,
+          "sectionInfos": 2,
+          "error": null
+        },
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
+    }
+  },
+  "symbol_binding_rewrites": [
+    {
+      "symbol": "_ZTI8dClipper",
+      "from": "STB_LOPROC",
+      "to": "STB_GLOBAL",
+      "evidence": "vague-linkage RTTI is STB_LOPROC because ~dClipper is inline; DSD requires the owned record to be STB_GLOBAL"
+    },
+    {
+      "symbol": "_ZTS8dClipper",
+      "from": "STB_LOPROC",
+      "to": "STB_GLOBAL",
+      "evidence": "vague-linkage RTTI is STB_LOPROC because ~dClipper is inline; DSD requires the owned record to be STB_GLOBAL"
+    },
+    {
+      "symbol": "_ZTV8dClipper",
+      "from": "STB_LOPROC",
+      "to": "STB_GLOBAL",
+      "evidence": "vague-linkage RTTI is STB_LOPROC because ~dClipper is inline; DSD requires the owned record to be STB_GLOBAL"
+    }
+  ]
 }

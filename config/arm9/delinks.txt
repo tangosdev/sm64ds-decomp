@@ -164,6 +164,7 @@ src/runtime/actor/d_actor.cpp:
     .text start:0x0200f658 end:0x02011654
     .init start:0x02074d90 end:0x02074da8
     .ctor start:0x02086b68 end:0x02086b6c
+    .data start:0x0208e378 end:0x0208e420
     .bss start:0x0209b2e4 end:0x0209b470
     .rodata start:0x02075230 end:0x02075250
 
@@ -219,6 +220,7 @@ src/engine/collision/d_cc.cpp:
 src/engine/collision/d_clipper.cpp:
     complete
     .text start:0x020150e8 end:0x0201577c
+    .data start:0x0208e714 end:0x0208e738
 
 src/engine/model/d_ext_model.cpp:
     complete
@@ -230,6 +232,7 @@ src/runtime/graphics/fader/d_fader.cpp:
     complete
     .text start:0x020171c8 end:0x0201787c
     .data start:0x0208ea50 end:0x0208eb54
+    .bss start:0x0209d3ac end:0x0209d3b0
 
 src/SharedFilePtr.cpp:
     complete
@@ -502,7 +505,7 @@ src/runtime/graphics/fader/d_wipe.cpp:
     .text start:0x0202ec9c end:0x0202fc98
     .init start:0x02074f80 end:0x02074fb8
     .ctor start:0x02086b90 end:0x02086b94
-    .data start:0x020926d0 end:0x02092718
+    .data start:0x020926c8 end:0x02092718
     .bss start:0x0209f5f8 end:0x0209fc48
 
 src/engine/view/d_view.cpp:
@@ -564,11 +567,12 @@ src/engine/collision/d_bg_ch.cpp:
 src/engine/collision/d_bg_ch_actr.cpp:
     complete
     .text start:0x0203553c end:0x02037464
+    .data start:0x020991e0 end:0x0209920c
 
 src/engine/collision/d_bg_ch_gnd.cpp:
     complete
     .text start:0x02037464 end:0x020375d0
-    .data start:0x02099224 end:0x0209927c
+    .data start:0x0209920c end:0x0209927c
 
 src/engine/collision/d_bg_ch_lin.cpp:
     complete
@@ -595,6 +599,7 @@ src/engine/collision/d_bg_w_kc.cpp:
     .text start:0x020396d8 end:0x020398fc
     .init start:0x02074fe4 end:0x0207501c
     .ctor start:0x02086b98 end:0x02086b9c
+    .data start:0x020993bc end:0x02099410
     .bss start:0x020a0ce0 end:0x020a0d00
 
 src/engine/collision/d_bg_w_kc_mbg.cpp:
@@ -602,6 +607,7 @@ src/engine/collision/d_bg_w_kc_mbg.cpp:
     .text start:0x020398fc end:0x0203a4dc
     .init start:0x0207501c end:0x02075054
     .ctor start:0x02086b9c end:0x02086ba0
+    .data start:0x02099410 end:0x02099468
     .bss start:0x020a0d00 end:0x020a0d84
 
 src/engine/collision/d_bg_w_kc_mbg_scl_y.cpp:
@@ -865,6 +871,7 @@ src/engine/save/SaveData2.cpp:
 src/runtime/actor/ActorBase.cpp:
     complete
     .text start:0x02042fe4 end:0x020440e8
+    .data start:0x02099e70 end:0x02099f24
     .bss start:0x020a4b48 end:0x020a4b6c
 
 src/fListNode.cpp:
@@ -1003,6 +1010,7 @@ src/engine/particle/Particle_Tracker.c:
 src/engine/heap/NestedHeapIterator.cpp:
     complete
     .text start:0x0204dcfc end:0x0204e084
+    .bss start:0x020a4d34 end:0x020a4d44
 
 src/engine/heap/ExpandingHeapAllocator.cpp:
     complete

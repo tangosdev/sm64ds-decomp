@@ -19,7 +19,7 @@
     },
     {
       "name": ".data",
-      "start": "0x02099224",
+      "start": "0x0209920c",
       "end": "0x0209927c"
     }
   ],
@@ -90,6 +90,24 @@
   ],
   "data": [
     {
+      "symbol": "_ZTS5dBgPi",
+      "address": "0x0209920c",
+      "size": "0x7",
+      "evidence": "compiler-emitted type-name string 5dBgPi; this TU keeps the cartridge copy"
+    },
+    {
+      "symbol": "_ZTS5dBgPc",
+      "address": "0x02099214",
+      "size": "0x7",
+      "evidence": "compiler-emitted type-name string 5dBgPc; this TU keeps the cartridge copy"
+    },
+    {
+      "symbol": "_ZTI5dBgPc",
+      "address": "0x0209921c",
+      "size": "0x8",
+      "evidence": "compiler-emitted root __class_type_info for dBgPc: kind word to the class vtable, name word to _ZTS5dBgPc"
+    },
+    {
       "symbol": "_ZTS9dBgCh_Gnd",
       "address": "0x02099224",
       "size": "0xb",
@@ -149,28 +167,6 @@
   ],
   "externalized_output": [
     {
-      "symbol": "_ZTS5dBgPi",
-      "disposition": "canonical-import",
-      "section": ".data",
-      "binding": "STB_LOPROC",
-      "size": "0x7",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0209920c",
-      "reason": "inherited vague-linkage RTTI copy; the cartridge's canonical dBgPi type-name lives at arm9:0x0209920c, outside this TU's claimed band",
-      "relocations": []
-    },
-    {
-      "symbol": "_ZTS5dBgPc",
-      "disposition": "canonical-import",
-      "section": ".data",
-      "binding": "STB_LOPROC",
-      "size": "0x7",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02099214",
-      "reason": "inherited vague-linkage RTTI copy; canonical definition is the cartridge's arm9:0x02099214 record",
-      "relocations": []
-    },
-    {
       "symbol": "_ZTS5dBgCh",
       "disposition": "canonical-import",
       "section": ".data",
@@ -180,36 +176,6 @@
       "canonical_address": "0x020991c0",
       "reason": "inherited vague-linkage RTTI copy; canonical definition is the cartridge's arm9:0x020991c0 record",
       "relocations": []
-    },
-    {
-      "symbol": "_ZTI5dBgPc",
-      "disposition": "canonical-import",
-      "section": ".data",
-      "binding": "STB_LOPROC",
-      "size": "0x8",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0209921c",
-      "reason": "inherited vague-linkage RTTI copy, pulled in as dBgPi's base record; canonical definition is arm9:0x0209921c",
-      "relocations": [
-        {
-          "offset": 0,
-          "type": "R_ARM_ABS32",
-          "kind": "load",
-          "symbol": "_ZTVN3abi17__class_type_infoE",
-          "addend": 8,
-          "target_module": "arm9",
-          "target_address": "0x0209a774"
-        },
-        {
-          "offset": 4,
-          "type": "R_ARM_ABS32",
-          "kind": "load",
-          "symbol": "_ZTS5dBgPc",
-          "addend": 0,
-          "target_module": "arm9",
-          "target_address": "0x02099214"
-        }
-      ]
     },
     {
       "symbol": "_ZTI5dBgCh",
@@ -243,6 +209,26 @@
     }
   ],
   "relocations": [
+    {
+      "section": ".data",
+      "source": "0x0209921c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi17__class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a774"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099220",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS5dBgPc",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02099214"
+    },
     {
       "section": ".data",
       "source": "0x02099230",
@@ -379,7 +365,8 @@
     "No D2/C2 in the ROM: nothing derives from dBgCh_Gnd, so the emitted siblings deadstrip.",
     "INTACT-OBJECT on arm9, the first one. The MI vtable (dBgCh primary + dBgPi secondary) is claimed in .data 0x02099224..0x0209927c with emitted_storage_address 0x0209925c and address_point_bias 8; the secondary sub-vtable's slots carry the separately configured VTable_dBgPi_dBgCh_GndThunk partition at 0x02099274. _ZTI5dBgPi at 0x02099230 is the vague-linkage copy the cartridge kept inside this band; the five foreign _ZTS/_ZTI copies are canonical-imports at their configured arm9 homes. The secondary vptr store in .text binds _ZTV9dBgCh_Gnd+0x10 == the thunk table exactly, which is why the text-only isolate path cannot represent it.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
-    "absorb/dBgCh_Gnd absorbs the lead hit-record reset helper as a real member call (dBgPi.h arrives via dBgCh_Gnd.h, no new includes or externs); it verifies byte-identical in place (prepush_linkcheck carries the proof; the banked verify round predates the absorb)."
+    "absorb/dBgCh_Gnd absorbs the lead hit-record reset helper as a real member call (dBgPi.h arrives via dBgCh_Gnd.h, no new includes or externs); it verifies byte-identical in place (prepush_linkcheck carries the proof; the banked verify round predates the absorb).",
+    "INTACT-OBJECT .data now starts at 0x0209920c. The strict size prefix is _ZTS5dBgPi (0x7), _ZTS5dBgPc (0x7) and _ZTI5dBgPc (0x8). The previously verified records from _ZTS9dBgCh_Gnd stay at 0x02099224."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -427,7 +414,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -446,7 +433,7 @@
         },
         {
           "section": ".data",
-          "start": "0x02099224",
+          "start": "0x0209920c",
           "end": "0x0209927c",
           "differingBytes": 0,
           "firstDiff": null
@@ -454,7 +441,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 14
+          "LICENSED": 17
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -465,12 +452,18 @@
           {
             "section": ".data",
             "original": [
+              5,
+              6,
+              8,
               12,
               13,
               15,
               17
             ],
             "desired": [
+              5,
+              6,
+              8,
               12,
               13,
               15,
@@ -506,7 +499,7 @@
                 "section": "ARM9"
               }
             },
-            "baselineElfSha256": "e5b91eb7d3629f7aa81a255d8742dc51e506f22c44c6cafa8fd7ed12bdecf0dd",
+            "baselineElfSha256": "bbdfaa2157a2fdcc7a17ba41017eafb2fe816516b75c3cefd2d9b3ddd312bc3b",
             "exact": true
           }
         ],

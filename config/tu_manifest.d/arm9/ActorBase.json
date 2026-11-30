@@ -22,6 +22,11 @@
       "end": "0x020440e8"
     },
     {
+      "name": ".data",
+      "start": "0x02099e70",
+      "end": "0x02099f24"
+    },
+    {
       "name": ".bss",
       "start": "0x020a4b48",
       "end": "0x020a4b6c"
@@ -316,7 +321,94 @@
       "ordinal": 40
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZN7fBase_c14m_rootUniqueIDE",
+      "address": "0x02099e70",
+      "size": "0x4",
+      "evidence": "next unique id handed out by the constructor; the stored word is 1"
+    },
+    {
+      "symbol": "data_02099e74",
+      "address": "0x02099e74",
+      "size": "0x8",
+      "evidence": "virtual member pointer for BeforeRender: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099e7c",
+      "address": "0x02099e7c",
+      "size": "0x8",
+      "evidence": "virtual member pointer for BeforeCleanupResources: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099e84",
+      "address": "0x02099e84",
+      "size": "0x8",
+      "evidence": "virtual member pointer for AfterCleanupResources: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099e8c",
+      "address": "0x02099e8c",
+      "size": "0x8",
+      "evidence": "virtual member pointer for CleanupResources: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099e94",
+      "address": "0x02099e94",
+      "size": "0x8",
+      "evidence": "virtual member pointer for AfterInitResources: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099e9c",
+      "address": "0x02099e9c",
+      "size": "0x8",
+      "evidence": "virtual member pointer for AfterRender: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099ea4",
+      "address": "0x02099ea4",
+      "size": "0x8",
+      "evidence": "virtual member pointer for Behavior: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099eac",
+      "address": "0x02099eac",
+      "size": "0x8",
+      "evidence": "virtual member pointer for BeforeBehavior: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099eb4",
+      "address": "0x02099eb4",
+      "size": "0x8",
+      "evidence": "virtual member pointer for AfterBehavior: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099ebc",
+      "address": "0x02099ebc",
+      "size": "0x8",
+      "evidence": "virtual member pointer for InitResources: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099ec4",
+      "address": "0x02099ec4",
+      "size": "0x8",
+      "evidence": "virtual member pointer for BeforeInitResources: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "data_02099ecc",
+      "address": "0x02099ecc",
+      "size": "0x8",
+      "evidence": "virtual member pointer for Render: vtable offset, then adjustment 1"
+    },
+    {
+      "symbol": "_ZTV7fBase_c",
+      "address": "0x02099edc",
+      "emitted_storage_address": "0x02099ed4",
+      "address_point_bias": "0x8",
+      "size": "0x50",
+      "evidence": "compiler storage includes the two-word ABI preamble at 0x02099ed4; the public address point is eight bytes later. Eighteen slots, InitResources through D0"
+    }
+  ],
   "bss": [
     {
       "symbol": "_ZN7fBase_c16m_tmpCtGroupTypeE",
@@ -392,27 +484,6 @@
       "symbol": "_ZN7fBase_c7ManagerD1Ev",
       "disposition": "deadstrip",
       "reason": "mwccarm emits the inline Manager cleanup helper while lowering fBase_c's constructor; it has no configured ROM home and no surviving reference"
-    },
-    {
-      "symbol": "_ZTI7fBase_c",
-      "disposition": "deadstrip-data",
-      "reason": "Native InitResources key-function emission: complete emitted metadata including vtable preamble and canonical references matches retail. Verify before externalizing to unchanged ROM storage outside this TU owned text.",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02086d70"
-    },
-    {
-      "symbol": "_ZTS7fBase_c",
-      "disposition": "deadstrip-data",
-      "reason": "Native InitResources key-function emission: complete emitted metadata including vtable preamble and canonical references matches retail. Verify before externalizing to unchanged ROM storage outside this TU owned text.",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02086e60"
-    },
-    {
-      "symbol": "_ZTV7fBase_c",
-      "disposition": "deadstrip-data",
-      "reason": "Native InitResources key-function emission: complete emitted metadata including vtable preamble and canonical references matches retail. Verify before externalizing to unchanged ROM storage outside this TU owned text.",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02099edc"
     }
   ],
   "notes": [
@@ -424,7 +495,8 @@
     "All 41 functions, including _ZN7fBase_c21AfterCleanupResourcesEj, are production-enrolled by the complete .text range 0x02042fe4..0x020440e8 in config/arm9/delinks.txt. The retired per-function enrollment no longer describes this build.",
     "Process is a real nonvirtual fBase_c method using the configured int/bool/u32 member-function callback signature. The complete emitted object is unchanged from the prior bridge. Three guard families still declare int returns and their four raw-PMF callers remain unchanged; reconciling those interfaces is tracked by issue #3012. No original bool contract or completed caller migration is claimed.",
     "Folded 2026-10-28: func_02042fe4..func_0204335c (0x02042fe4..0x020433b8, eleven functions) from their one-function sources under src/unnamed/arm9/0204/. They keep their linker names under C linkage; ActorDerived.cpp and d_scene.cpp call them by those names. The bodies use fBase_c's real manager.sceneNode and the existing global spellings; the local fBaseActorInfo's first word is now classInit, as include/SpawnInfo.h names it. The member-pointer triples and hook pointers stay ROM-owned and are reached by extern.",
-    "LOCAL WORKER NOTE: this machine builds the EU-dump control ROM ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to its strict stock control; verification.linkcheck.rom.sha256 is normalized to the fleet-canonical hash per #3691."
+    "LOCAL WORKER NOTE: this machine builds the EU-dump control ROM ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to its strict stock control; verification.linkcheck.rom.sha256 is normalized to the fleet-canonical hash per #3691.",
+    "INTACT-OBJECT .data 0x02099e70..0x02099f24 is m_rootUniqueID, the twelve pack member pointers, and _ZTV7fBase_c (public 0x02099edc, storage 0x02099ed4, bias 8, size 0x50). The type name and typeinfo stay canonical-import at 0x02086e60 and 0x02086d70."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -501,6 +573,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x02099e70",
+          "end": "0x02099f24",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x020a4b48",
           "end": "0x020a4b6c",
@@ -509,7 +588,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 50
+          "LICENSED": 64
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -517,6 +596,41 @@
       },
       "nontextSectionOrder": {
         "groups": [
+          {
+            "section": ".data",
+            "original": [
+              12,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              30
+            ],
+            "desired": [
+              12,
+              18,
+              17,
+              16,
+              19,
+              23,
+              24,
+              26,
+              27,
+              15,
+              20,
+              25,
+              28,
+              30
+            ]
+          },
           {
             "section": ".bss",
             "original": [
@@ -527,24 +641,75 @@
               9,
               10,
               11,
-              12,
-              13
+              13,
+              14
             ],
             "desired": [
               6,
               5,
-              8,
               7,
+              8,
               10,
-              9,
+              14,
               11,
-              12,
+              9,
               13
             ]
           }
         ],
         "objisolate": {
           "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                12,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                30
+              ],
+              "desired": [
+                12,
+                18,
+                17,
+                16,
+                19,
+                23,
+                24,
+                26,
+                27,
+                15,
+                20,
+                25,
+                28,
+                30
+              ],
+              "slots": [
+                12,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                30
+              ]
+            },
             {
               "section": ".bss",
               "original": [
@@ -555,18 +720,18 @@
                 9,
                 10,
                 11,
-                12,
-                13
+                13,
+                14
               ],
               "desired": [
                 6,
                 5,
-                8,
                 7,
+                8,
                 10,
-                9,
+                14,
                 11,
-                12,
+                9,
                 13
               ],
               "slots": [
@@ -577,14 +742,14 @@
                 9,
                 10,
                 11,
-                12,
-                13
+                13,
+                14
               ]
             }
           ],
-          "symbolIndices": 9,
+          "symbolIndices": 23,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 1,
           "error": null
         },
         "errors": null
@@ -602,5 +767,240 @@
       "linkerOutput": null
     }
   },
-  "production_mode": "intact-object"
+  "production_mode": "intact-object",
+  "externalized_output": [
+    {
+      "symbol": "_ZTS7fBase_c",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x9",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02086e60",
+      "reason": "key-function type name; its canonical record is arm9:0x02086e60, outside this contribution",
+      "relocations": []
+    },
+    {
+      "symbol": "_ZTI7fBase_c",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x8",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02086d70",
+      "reason": "key-function root typeinfo; its canonical record is arm9:0x02086d70, outside this contribution",
+      "relocations": [
+        {
+          "offset": 0,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTVN3abi17__class_type_infoE",
+          "addend": 8,
+          "target_module": "arm9",
+          "target_address": "0x0209a774"
+        },
+        {
+          "offset": 4,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTS7fBase_c",
+          "addend": 0,
+          "target_module": "arm9",
+          "target_address": "0x02086e60"
+        }
+      ]
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".data",
+      "source": "0x02099ed8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI7fBase_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02086d70"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099edc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043c80"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099ee0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043c78"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099ee4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043bf8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099ee8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043bf0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099eec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043bac"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099ef0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043b2c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099ef4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043b24"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099ef8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043afc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099efc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043af8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c6RenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043af0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_cD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043dbc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099f20",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_cD0Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043d78"
+    }
+  ]
 }

@@ -679,49 +679,65 @@ void fBase_c::runCreate() {
 
 /* The four Process wrappers below 0x020433b8. Each runs Process with one
  * triple of fBase_c member-function pointers from .data; the triples are
- * ROM-owned constants and stay extern. The wrappers are fBase_c members:
+ * ROM-owned constants defined below. The wrappers are fBase_c members:
  * the process lists call them through the ProcessFunction constants
  * data_02099f70, f50, f48 and f68. Each triple's vtable offsets pick one
  * do/before/after group (0/4/8, 0xc/0x10/0x14, 0x18/0x1c/0x20,
  * 0x24/0x28/0x2c), so the wrappers are NSMBW's createPack, deletePack,
  * executePack and drawPack. */
 
-extern fBase_c::ProcessFunction data_02099ebc;
-extern fBase_c::BeforeProcessFunction data_02099ec4;
-extern fBase_c::AfterProcessFunction data_02099e94;
-extern fBase_c::ProcessFunction data_02099e8c;
-extern fBase_c::BeforeProcessFunction data_02099e7c;
-extern fBase_c::AfterProcessFunction data_02099e84;
-extern fBase_c::ProcessFunction data_02099ea4;
-extern fBase_c::BeforeProcessFunction data_02099eac;
-extern fBase_c::AfterProcessFunction data_02099eb4;
-extern fBase_c::ProcessFunction data_02099ecc;
-extern fBase_c::BeforeProcessFunction data_02099e74;
-extern fBase_c::AfterProcessFunction data_02099e9c;
+/* MWCC stores a virtual member pointer as (vtable offset, adjustment 1).
+   A typed &fBase_c::Method is copied from a pool at startup, so these are
+   the two words themselves and the calls cast them back. */
+typedef struct {
+    u32 offset;
+    u32 adjust;
+} FBaseSlot;
+u32 fBase_c::m_rootUniqueID = 1;
+FBaseSlot data_02099e74 = {0x28, 1}; /* BeforeRender */
+FBaseSlot data_02099e7c = {0x10, 1}; /* BeforeCleanupResources */
+FBaseSlot data_02099e84 = {0x14, 1}; /* AfterCleanupResources */
+FBaseSlot data_02099e8c = {0x0c, 1}; /* CleanupResources */
+FBaseSlot data_02099e94 = {0x08, 1}; /* AfterInitResources */
+FBaseSlot data_02099e9c = {0x2c, 1}; /* AfterRender */
+FBaseSlot data_02099ea4 = {0x18, 1}; /* Behavior */
+FBaseSlot data_02099eac = {0x1c, 1}; /* BeforeBehavior */
+FBaseSlot data_02099eb4 = {0x20, 1}; /* AfterBehavior */
+FBaseSlot data_02099ebc = {0x00, 1}; /* InitResources */
+FBaseSlot data_02099ec4 = {0x04, 1}; /* BeforeInitResources */
+FBaseSlot data_02099ecc = {0x24, 1}; /* Render */
 /* Defined below; the calls are emitted first. */
 extern void func_0204302c(int actorID);
 extern int func_02043060(int actorID);
 
 int fBase_c::createPack() {
-    return Process(data_02099ebc, data_02099ec4, data_02099e94);
+    return Process((fBase_c::ProcessFunction &)data_02099ebc,
+                   (fBase_c::BeforeProcessFunction &)data_02099ec4,
+                   (fBase_c::AfterProcessFunction &)data_02099e94);
 }
 
 int fBase_c::deletePack() {
     /* The actor ID is read before Process runs and handed to the
      * func_0204302c hook on a result of 1. */
     unsigned short id = actorID;
-    int r = Process(data_02099e8c, data_02099e7c, data_02099e84);
+    int r = Process((fBase_c::ProcessFunction &)data_02099e8c,
+                    (fBase_c::BeforeProcessFunction &)data_02099e7c,
+                    (fBase_c::AfterProcessFunction &)data_02099e84);
     if (r == 1)
         func_0204302c(id);
     return r;
 }
 
 int fBase_c::executePack() {
-    return Process(data_02099ea4, data_02099eac, data_02099eb4);
+    return Process((fBase_c::ProcessFunction &)data_02099ea4,
+                   (fBase_c::BeforeProcessFunction &)data_02099eac,
+                   (fBase_c::AfterProcessFunction &)data_02099eb4);
 }
 
 int fBase_c::drawPack() {
-    return Process(data_02099ecc, data_02099e74, data_02099e9c);
+    return Process((fBase_c::ProcessFunction &)data_02099ecc,
+                   (fBase_c::BeforeProcessFunction &)data_02099e74,
+                   (fBase_c::AfterProcessFunction &)data_02099e9c);
 }
 
 /* Scene-tree walk: func_0203b394 steps to the first child or, failing

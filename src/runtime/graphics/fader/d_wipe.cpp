@@ -35,6 +35,10 @@
 void Wipe_HBlankHandler(void);
 
 extern "C" {
+/* White backdrop colours the circle and star wipes load. Each symbol runs
+   four bytes, up to _ZTS7dWipe_c. */
+u8 data_020926c8[4] = {0xff, 0x7f, 0x00, 0x00};
+u8 data_020926cc[4] = {0xff, 0x7f, 0x00, 0x00};
 u8 data_0209f5f8[0x18]; /* display engine, fresh-line flag, and the two table cursors */
 }
 extern volatile u8  data_0209f5fc;   /* the next HBlank has a fresh line */
