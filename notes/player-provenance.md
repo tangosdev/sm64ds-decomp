@@ -39,7 +39,7 @@ countdown block. Where a row cites "Behavior" that is the file meant.
 | 0x630 | `mParticle3` | Same `Particle::System::New` handle shape, in `St_Swim_Main` (via `System::NewCheckWater`) and `St_Electrocute_Main`; `ChangeState` zeroes it and copies it back into `mParticle2`. Third of the three consecutive handles 0x628/0x62c/0x630. |
 | 0x6a2 | `mPrevAreaId` | Behavior: `if (mPrevAreaId != mAreaId) { mPrevAreaId = mAreaId; mMouthHoldTimer = 0; }`. `InitResources` seeds it from `mAreaId`. Compare-then-store against a base field is a previous-value latch. |
 | 0x6aa | `mPunchKickCooldown` | `St_PunchKick_Main` gates on `== 0` at the top and re-arms it to 0x10 on the way out; Behavior decrements it with `DecIfAbove0_Short`. Only that state touches it. |
-| 0x6ae | `mPowerupTimer` | `InitMetalWario` and `InitVanishLuigi` both arm it to 0x258 (600 frames, the cap duration); Behavior counts it down and, on reaching 0, calls the three teardown helpers [func_ov002_020e032c](../src/game/player/d_a_ply_methods.cpp) / [_020bdef0](../src/game/player/d_a_ply_methods.cpp), (func 14 used to assemble TU) / [_020bdd9c](../src/game/player/d_a_ply_methods.cpp), (func 12 used to assemble TU) -- the same three `CleanupResources` calls to drop the powerup. |
+| 0x6ae | `mPowerupTimer` | `InitMetalWario` and `InitVanishLuigi` both arm it to 0x258 (600 frames, the cap duration); Behavior counts it down and, on reaching 0, calls the three teardown helpers [EndWings](../src/game/player/d_a_ply_methods.cpp) / [_020bdef0](../src/game/player/d_a_ply_methods.cpp), (func 14 used to assemble TU) / [_020bdd9c](../src/game/player/d_a_ply_methods.cpp), (func 12 used to assemble TU) -- the same three `CleanupResources` calls to drop the powerup. |
 | 0x6b0 | `mCrouchTimer` | Armed to 0xa by `St_Crouch_Main` and by nothing else; Behavior decrements. |
 | 0x6b4 | `mHoldHeavyTimer` | Armed to 0xa by `St_HoldHeavy_Main` and by nothing else; Behavior decrements. |
 | 0x6b8 | `mWalkTimer` | Armed to 0x10 by `St_Walk_Init` and by nothing else; Behavior decrements. What it gates is not in matched code, so the name claims only ownership and shape, both of which are witnessed. |
@@ -123,7 +123,7 @@ nothing matched allocates or fills either run, so what the word means is unread.
 Naming the shape was possible; naming the meaning was not.
 
 `unk_154`'s index range has one wrinkle worth writing down before someone
-"fixes" it. `Render` indexes it with [func_ov002_020becf4](../src/game/player/d_a_ply_methods.cpp)`(mBodyModelId, 1)`(func 31 used to assemble TU), and that helper can return 8 or 9 -- the "no model" sentinels. `Render` loads the slot
+"fixes" it. `Render` indexes it with [GetHeadModelID](../src/game/player/d_a_ply_methods.cpp)`(mBodyModelId, 1)`(func 31 used to assemble TU), and that helper can return 8 or 9 -- the "no model" sentinels. `Render` loads the slot
 *first* and only then tests `i != 9 && i != 8`, so the ROM itself reads one or two
 words past the array, into `mModelAnim4`, and discards the result. That is
 reproduced as written; it is what the cartridge does.

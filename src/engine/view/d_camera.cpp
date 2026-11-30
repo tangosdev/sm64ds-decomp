@@ -2941,7 +2941,7 @@ int dCamera_c::KeepPosOutOfWalls() {
         int b = p->actorID;
         b = b == 0xbf;
         if (b != false) {
-            if (((daPly_c *)p)->func_ov002_020ca270() != 0)
+            if (((daPly_c *)p)->IsFallingOutOfLevel() != 0)
                 return 0;
         }
     }

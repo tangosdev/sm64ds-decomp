@@ -444,7 +444,7 @@ void daShl_c::HandlePlayerTouch() {
         return;
     if (hit & 0x26fe0)
         return;
-    if ((player)->func_ov002_020cc16c(this) != 1)
+    if ((player)->StartShellRide(this) != 1)
         return;
     OnJumpedOn(player);
 }
