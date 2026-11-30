@@ -109,12 +109,12 @@ extern "C" int func_0203d890(void);
 extern "C" u32 LoadCompressedFileAt(int, void *);
 int Sound_PlayIfNotActive(int, int, int, short);
 
-void func_020338b0(int, int, short, int);
+void DisplayMessageVS(int, int, short, int);
 void func_02033464(int, int, int);
 extern "C" void func_02030a38(void);
 extern "C" void func_02030a78(void);
 extern "C" void func_02030a6c(void);
-void func_020337ec(void);
+void DisplayRecruitTextVS(void);
 
 extern u8 data_0208f274;
 extern OamAttr *data_0208a0f8[];
@@ -190,7 +190,7 @@ extern int OVERLAY_102_ID;
 
 extern "C" int GetLanguageIndex(void);
 extern "C" void SetBg1Offset(int a, int b);
-void func_02033390(int a);
+void ClearTextLayerVS(int a);
 void func_02032f9c(int a);
 extern "C" int func_02030958(int val);
 extern "C" void func_0200f13c(void);
@@ -200,12 +200,12 @@ extern "C" void SetSoundMode(int mode);
 extern "C" void TurnBacklightOn(void);
 extern "C" void TurnBacklightOff(void);
 void SetControllerMode(unsigned char mode);
-void func_02033bb8(int a);
+void DisplayControlSettingsTextVS(int a);
 extern "C" void UnloadOverlay(int id);
 extern "C" void func_02030994(void);
 void func_0202048c(OamAnimation *dst, int a, int b);
 extern "C" void func_02020768(OamAnimation *anim);
-void func_020331fc(int a, int b, int c);
+void DisplayPlayerNameVS(int a, int b, int c);
 void PrepareVsMode(void);
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode);
 extern u8 data_02092778;
@@ -414,7 +414,7 @@ s32 dScEntry_c::InitResultResources() {
     if (found >= 0) {
         Message::func_02032f9c((s8)(u8)found);
     } else {
-        Message::func_02033390(1);
+        Message::ClearTextLayerVS(1);
     }
 
     k = 0;
@@ -573,7 +573,7 @@ void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~1;
     sEntryGraphCallback.SetBg2ScreenBase(6);
-    Message::func_020338b0(0x145, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
     gSubScreenLayers |= 5;
     mIconCount = 0;
     SetLocalPlayerReady();
@@ -858,7 +858,7 @@ void dScEntry_c::EnterControlSettings() {
     else
         SetBg2Offset(0, 256);
 
-    Message::func_02033bb8(5);
+    Message::DisplayControlSettingsTextVS(5);
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= 5;
     G2_SetBlendBrightness(0xb, ~5);
@@ -872,7 +872,7 @@ void dScEntry_c::EnterQuitMessage() {
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     gSubScreenLayers = gSubScreenLayers & (~1);
     sEntryGraphCallback.SetBg2ScreenBase(6);
-    Message::func_020338b0(0x145, 0xb0, 0x17, -1);
+    Message::DisplayMessageVS(0x145, 0xb0, 0x17, -1);
     gSubScreenLayers = gSubScreenLayers | 5;
     mIconCount = 0;
     G2_SetBlendBrightness(0x1f, ~5);
@@ -997,7 +997,7 @@ void dScEntry_c::UpdateRematchSync() {
 void dScEntry_c::EnterRematchSync() {
     gSubScreenLayers &= ~1;
     sEntryGraphCallback.SetBg2ScreenBase(6);
-    Message::func_020338b0(0x145, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
     gSubScreenLayers |= 5;
     mIconCount = 0;
     if (data_0209fc58 == 0) {
@@ -1260,9 +1260,9 @@ void dScEntry_c::EnterResults() {
         MI_CpuFill32(bg0, zero, 0x800);
     }
 
-    Message::func_02033390(0);
+    Message::ClearTextLayerVS(0);
 
-    Message::func_020331fc(0x40, 0x20, GetLocalPlayerId() << 24 >> 24);
+    Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24);
 
     gSubScreenLayers |= 1;
 
@@ -1424,9 +1424,9 @@ void dScEntry_c::EnterCourseSelect() {
     LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
 
     if (func_0203d9b4() != 0)
-        Message::func_020338b0(0x205, 0xb0, 0x21, -1);
+        Message::DisplayMessageVS(0x205, 0xb0, 0x21, -1);
     else
-        Message::func_020338b0(0x225, 0xb0, 0x1d, -1);
+        Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
 
     gSubScreenLayers |= 5;
 
@@ -1568,7 +1568,7 @@ void dScEntry_c::EnterPlayerSync() {
         gSubScreenLayers &= ~5;
         void *screen = LoadFile(0x8409);
         sEntryGraphCallback.QueueBg2Screen(screen);
-        Message::func_020338b0(0x225, 0xb0, 0x1d, -1);
+        Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
         gSubScreenLayers |= 5;
         mIconCount = 0;
         mWaiting.wavePhase = 0;
@@ -1646,7 +1646,7 @@ void dScEntry_c::EnterSessionStart() {
     gSubScreenLayers &= ~5;
     sEntryGraphCallback.QueueBg2Screen(data_0209b2e8);
     data_0209b2e8 = 0;
-    Message::func_020338b0(0x225, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
     gSubScreenLayers |= 5;
     mIconCount = 0;
     mWaiting.wavePhase = 0;
@@ -1797,7 +1797,7 @@ void dScEntry_c::UpdateRecruit() {
 void dScEntry_c::EnterRecruit() {
     gSubScreenLayers &= ~1;
     sEntryGraphCallback.SetBg2ScreenBase(1);
-    Message::func_020337ec();
+    Message::DisplayRecruitTextVS();
     gSubScreenLayers |= 5;
     mIcons[0].Place(0xa, 0, 128, 168);
     mIconCount = 1;
@@ -1859,11 +1859,11 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         {
             if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == data_ov075_0211d920) {
                 if (GetOwnerLanguage() == 3)
-                    Message::func_020338b0(0xa5, 0xb0, 0x15, -1);
+                    Message::DisplayMessageVS(0xa5, 0xb0, 0x15, -1);
                 else
-                    Message::func_020338b0(0xc5, 0xb0, 0x15, -1);
+                    Message::DisplayMessageVS(0xc5, 0xb0, 0x15, -1);
             } else {
-                Message::func_020338b0(0xc5, 0xb0, 0x13, -1);
+                Message::DisplayMessageVS(0xc5, 0xb0, 0x13, -1);
             }
         }
         mBehaviorStep = 0;
@@ -1880,9 +1880,9 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         if ((func_0203d974() && data_0209fc5c[0] == 0) ||
             (func_0203d9b4() && activePeerMask == 0)) {
             if (func_0203d974())
-                Message::func_020338b0(0x125, 0xb0, 0x1b, 0);
+                Message::DisplayMessageVS(0x125, 0xb0, 0x1b, 0);
             else
-                Message::func_020338b0(0x125, 0xb0, 0x1a, -1);
+                Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
             func_02030a78();
             ChangeStepsAfterDelay(&data_ov075_0211d930, 180);
             gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
@@ -1894,7 +1894,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             for (player = 0; player < 4; player++) {
                 int bit = 1 << player;
                 if (disconnectFlags & bit) {
-                    Message::func_020338b0(0x125, 0xb0, 0x1c, (s8)(u8)player);
+                    Message::DisplayMessageVS(0x125, 0xb0, 0x1c, (s8)(u8)player);
                     data_0209fc58 = data_0209fc58 & ~bit;
                     ChangeStepsAfterDelay(resumeSteps, 120);
                     func_02012790(0x12a);

@@ -4013,7 +4013,7 @@ int dScStage_c::Render() {
     return 1;
 }
 
-void func_02032f54();
+void UpdateOpenMessageVS();
 void func_02011c24();
 void OpenMessageVS(int a);
 extern "C" {
@@ -4050,7 +4050,7 @@ int dScStage_c::Behavior() {
         } else {
             u8 c9c = data_0209fc9c;
             if (c9c != 0) {
-                Message::func_02032f54();
+                Message::UpdateOpenMessageVS();
                 if (data_0209fcc8 >= 7u)
                     func_020199a4();
                 return 1;

@@ -829,7 +829,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "_ZN7Message13func_02031028Ei",
+      "symbol": "_ZN7Message16LoadPlayerNameVSEi",
       "address": "0x02031028",
       "size": "0x0000012c",
       "legacy_source": "src/unnamed/arm9/0203/func_02031028.c",
@@ -864,14 +864,14 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7Message13func_020316d8EiijPv",
+      "symbol": "_ZN7Message11BlitGlyphVSEiijPv",
       "address": "0x020316d8",
       "size": "0x000001cc",
       "legacy_source": "src/unnamed/arm9/0203/func_020316d8.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN7Message13func_020318a4Ei",
+      "symbol": "_ZN7Message14DrawGlyphRunVSEi",
       "address": "0x020318a4",
       "size": "0x00000158",
       "legacy_source": "src/unnamed/arm9/0203/func_020318a4.c",
@@ -927,7 +927,7 @@
       "ordinal": 14
     },
     {
-      "symbol": "_ZN7Message13func_02032f54Ev",
+      "symbol": "_ZN7Message19UpdateOpenMessageVSEv",
       "address": "0x02032f54",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0203/func_02032f54.c",
@@ -941,14 +941,14 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN7Message13func_020331fcEiii",
+      "symbol": "_ZN7Message19DisplayPlayerNameVSEiii",
       "address": "0x020331fc",
       "size": "0x00000194",
       "legacy_source": "src/unnamed/arm9/0203/func_020331fc.c",
       "ordinal": 17
     },
     {
-      "symbol": "_ZN7Message13func_02033390Ei",
+      "symbol": "_ZN7Message16ClearTextLayerVSEi",
       "address": "0x02033390",
       "size": "0x000000d4",
       "legacy_source": "src/unnamed/arm9/0203/func_02033390.cpp",
@@ -962,14 +962,14 @@
       "ordinal": 19
     },
     {
-      "symbol": "_ZN7Message13func_020337ecEv",
+      "symbol": "_ZN7Message20DisplayRecruitTextVSEv",
       "address": "0x020337ec",
       "size": "0x000000c4",
       "legacy_source": "src/unnamed/arm9/0203/func_020337ec.c",
       "ordinal": 20
     },
     {
-      "symbol": "_ZN7Message13func_020338b0Eiisi",
+      "symbol": "_ZN7Message16DisplayMessageVSEiisi",
       "address": "0x020338b0",
       "size": "0x00000110",
       "legacy_source": "src/unnamed/arm9/0203/func_020338b0.cpp",
@@ -983,7 +983,7 @@
       "ordinal": 22
     },
     {
-      "symbol": "_ZN7Message13func_02033a80Ei",
+      "symbol": "_ZN7Message24DisplayCenteredMessageVSEi",
       "address": "0x02033a80",
       "size": "0x00000060",
       "legacy_source": "src/unnamed/arm9/0203/func_02033a80.c",
@@ -997,7 +997,7 @@
       "ordinal": 24
     },
     {
-      "symbol": "_ZN7Message13func_02033bb8Ei",
+      "symbol": "_ZN7Message28DisplayControlSettingsTextVSEi",
       "address": "0x02033bb8",
       "size": "0x00000298",
       "legacy_source": "src/unnamed/arm9/0203/func_02033bb8.c",

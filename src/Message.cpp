@@ -21,7 +21,7 @@
  *   handed to an MI_CpuFill16 / MI_CpuFill32. The ROM stores each constant
  *   to the stack and loads it back before the call; plain locals fold it,
  *   and by-value, const-reference and the SDK's two-level inline wrappers
- *   do not reproduce the spill either (#821, measured on func_0201cd08:
+ *   do not reproduce the spill either (#821, measured on DisplayBootConfirmText:
  *   0xf0 / 0xfc against 0x108). Kept (#821 r80): getter tried -> a fill-value
  *   accessor taking the local by reference or pointer is 0xf0 too.
  * - IsStarCollected and Message::DisplayText stay local externs. The header
@@ -227,7 +227,11 @@ void dScStage_c::UpdateMessage() {
     }
 }
 
-void Message::func_0201cd08(int arg) {
+/* DisplayBootConfirmText: its only callers are dScBoot_c's confirm states (message 0x29a,
+ * then 0x29b in STATE_OPEN_FINAL_CONFIRM); clears sub BG0 and draws the message centred;
+ * house spelling Display*Text
+ */
+void Message::DisplayBootConfirmText(int arg) {
     volatile int li;
     volatile unsigned short ls;
     int p, s;
@@ -298,10 +302,14 @@ void Message::DisplayLevelClearText(u16 msgID, u8 course) {
     DrawCourseTitle(course);
     gCurrentMsgId = msgID;
     data_0209d668 = 1;
-    func_0201e220(1);
+    DisplayThreeLines(1);
 }
 
-void Message::func_0201cfb8(int msgID) {
+/* DisplayCenteredMessage: sets gCurrentMsgId, resets the globals and calls
+ * DrawCenteredLines(0xcf, 0x68); no caller in the decompiled sources, named from the body
+ * and from its VS twin DisplayCenteredMessageVS
+ */
+void Message::DisplayCenteredMessage(int msgID) {
     gCurrentMsgId = msgID;
     data_0209d660 = 0;
     ResetGlobals();
@@ -320,7 +328,7 @@ void Message::DisplayOptionsMenuText(s16 n) {
     s = (u32)G2S_GetBG0ScrPtr();
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
-    func_0201cfb8(n);
+    DisplayCenteredMessage(n);
     gCurrentMsgId = 0x287;
     data_0209d6c0 = 1;
     DrawCenteredLines(0x18f, 0x28);
@@ -480,7 +488,7 @@ void Message_DrawLineBG2(void) {
         li = 0;
         MI_CpuFill32((void *)p, li, n);
     }
-    Message::func_0201b100(1);
+    Message::DrawGlyphRun(1);
     data_0209d674 = data_0209d674 + (u8)(((data_0209d6b0 + 7) / 8) << 1);
 }
 
@@ -518,7 +526,7 @@ extern "C" void Message_DrawCenteredLine(int mapPos, int width) {
         (&map[i])[0x20] = data_0209d6a8 + 0x200 + (data_0209d6b0 + 7) / 8 + i;
     }
 
-    Message::func_0201b100(0);
+    Message::DrawGlyphRun(0);
     data_0209d6a8 += (u8)((data_0209d6b0 + 7) / 8 * 2);
 }
 
@@ -793,7 +801,11 @@ void Message::DisplayDontSaveText(unsigned short n)
     Message_DrawCenteredLine(0x291, 0xa);
 }
 
-void Message::func_0201e220(int arg) {
+/* DisplayThreeLines: clears sub BG0 and draws three centred lines in two possible orders
+ * (arg 0: 0x160, 0x200, 0xc0; otherwise 0xc0, 0x160, 0x200), bumping gCurrentMsgId between
+ * them; DisplayLevelClearText calls it with 1
+ */
+void Message::DisplayThreeLines(int arg) {
     volatile int li;
     volatile unsigned short ls;
     int p, s;
@@ -825,7 +837,7 @@ void Message::DisplaySaveMenuText(u16 msgID)
     ResetGlobals();
     data_0209d6a8 = 0;
     data_0209d668 = 1;
-    func_0201e220(0);
+    DisplayThreeLines(0);
 }
 
 void Message::DisplayText(int t) {
@@ -1151,7 +1163,11 @@ void Message::DisplaySaving(unsigned short n)
     GX_SetVisiblePlane(gMainScreenLayers);
 }
 
-void Message::func_0201ef38(void) {
+/* CloseDemoMessage: clears DISPLAY_LAYER_BG3 from gMainScreenLayers; daDemo_c's script op
+ * calls it when the message box's opacity has faded to 0 (the counterpart of
+ * OpenDemoMessage)
+ */
+void Message::CloseDemoMessage(void) {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
 }
 
@@ -1203,7 +1219,10 @@ void Message::DisplayCreditText(int arg) {
     }
 }
 
-void Message::func_0201f108(void) {
+/* ResetSubBg0ScreenMap: writes scr[i] = i over the 1024 entries of sub BG0's screen, an
+ * identity tile map; daDemo_c's StaffRoll::StartCredit runs it before DisplayCreditText
+ */
+void Message::ResetSubBg0ScreenMap(void) {
     u16 *scr = (u16 *)G2S_GetBG0ScrPtr();
     int i = 0;
     do {
@@ -1212,7 +1231,11 @@ void Message::func_0201f108(void) {
     } while (i < 1024);
 }
 
-void Message::func_0201f138(void) {
+/* OpenDemoMessage: opens message entry 0 with a fixed window (gMsgBoxWinLeft 0x7f,
+ * gMsgBoxWinTop 0x87) and style 1, as OpenMessage does for a given id; called by the
+ * daDemo_c script op that places the box in the scene
+ */
+void Message::OpenDemoMessage(void) {
     volatile int li;
     volatile unsigned short ls;
     int idx;
