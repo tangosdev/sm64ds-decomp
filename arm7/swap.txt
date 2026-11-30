@@ -575,12 +575,12 @@
 0x0239442C 0x10 WMSP_AutoDisconnect src/req_AutoDisconnect.c main
 0x0239443C 0x1F0 WL_InitDriver src/wl_sys.c main tu=wl_sys
 0x0239462C 0x54 WlessLibReboot src/wl_sys.c main tu=wl_sys
-0x02394680 0x40 fn_02394680 src/wl_task.c main tu=wl_task
-0x023946C0 0x44 fn_023946C0 src/wl_task.c main tu=wl_task
-0x02394704 0x78 fn_02394704 src/wl_task.c main tu=wl_task
-0x0239477C 0xC0 fn_0239477C src/wl_task.c main tu=wl_task
-0x0239483C 0xC0 fn_0239483C src/wl_task.c main tu=wl_task
-0x023948FC 0x8C fn_023948FC src/wl_task.c main tu=wl_task
+0x02394680 0x40 ExecuteMessage src/wl_task.c main tu=wl_task
+0x023946C0 0x44 LowestIdleTask src/wl_task.c main tu=wl_task
+0x02394704 0x78 DeleteTask src/wl_task.c main tu=wl_task
+0x0239477C 0xC0 AddTask src/wl_task.c main tu=wl_task
+0x0239483C 0xC0 MainTaskRoutine src/wl_task.c main tu=wl_task
+0x023948FC 0x8C InitializeTask src/wl_task.c main tu=wl_task
 0x02394988 0x54 ReleaseAllHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x023949DC 0x5C ReleaseAllWlHeapBuf src/wl_heap_buf.c main tu=wl_bufman
 0x02394A38 0x12C InitializeHeapBuf src/wl_heap_buf.c main tu=wl_bufman

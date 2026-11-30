@@ -15,12 +15,6 @@
 #define OS_DisableIrqMask fn_02380884
 #define OS_EnableIrqMask fn_023808C0
 #define NewHeapBuf fn_02394D08
-#define ExecuteMessage fn_02394680
-#define LowestIdleTask fn_023946C0
-#define DeleteTask fn_02394704
-#define AddTask fn_0239477C
-#define MainTaskRoutine fn_0239483C
-#define InitializeTask fn_023948FC
 #define pTaskFunc unk_27D6498
 
 typedef unsigned char u8;
