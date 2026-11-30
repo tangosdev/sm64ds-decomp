@@ -3,37 +3,37 @@
 extern int dword_3807084;
 extern int unk_3807088[];
 
-extern int fn_02381FE8(void);
-extern unsigned fn_0238245C(void);
-extern int *fn_0238244C(int *);
-extern long long fn_02381EB0(void);
-extern void fn_0238222C(int *, long long, long long, void *(*)(void), int);
-extern int fn_02383210(int);
+extern int OS_IsTickAvailable(void);
+extern unsigned OS_IsAlarmAvailable(void);
+extern int *OS_CreateAlarm(int *);
+extern long long OS_GetTick(void);
+extern void OS_SetPeriodicAlarm(int *, long long, long long, void *(*)(void), int);
+extern int EXIi_SelectRcnt(int);
 
-int fn_0238328C(int a1);
-void *fn_0238324C(void);
+int PAD_InitXYButton(int a1);
+void *PADi_XYButton_Callback(void);
 
 /* 0x0238328C */
-int fn_0238328C(int a1) {
+int PAD_InitXYButton(int a1) {
     long long tick;
-    if (fn_02381FE8() != 0 && fn_0238245C() != 0)
+    if (OS_IsTickAvailable() != 0 && OS_IsAlarmAvailable() != 0)
         goto cont;
     return 0;
 cont:
     if (dword_3807084 != 0)
         return 0;
-    fn_0238244C(unk_3807088);
-    tick = fn_02381EB0();
-    fn_0238222C(unk_3807088, tick + 0x82E, 0x82E, fn_0238324C, 0);
+    OS_CreateAlarm(unk_3807088);
+    tick = OS_GetTick();
+    OS_SetPeriodicAlarm(unk_3807088, tick + 0x82E, 0x82E, PADi_XYButton_Callback, 0);
     dword_3807084 = 1;
     return 1;
 }
 
 /* 0x0238324C */
-void *fn_0238324C(void) {
+void *PADi_XYButton_Callback(void) {
     int v0 = 0;
     unsigned short reg;
-    fn_02383210(0x8000);
+    EXIi_SelectRcnt(0x8000);
     reg = *(volatile unsigned short *)0x4000136;
     if ((reg & 0x80) != 0)
         v0 = 0x8000;

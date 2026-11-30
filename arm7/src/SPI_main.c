@@ -15,38 +15,38 @@ extern short unk_38093C4[];
 extern int word_380941C[];
 extern int word_3809424[];
 
-extern int fn_02380FE0(int *);
-extern int fn_02380FAC(int *);
-extern void fn_02381050(short *);
-extern int fn_02381110(int *, void *, int, int *, int, int);
-extern int fn_023814E4(int *, int **, int);
-extern void fn_0238155C(int *, int **, int);
-extern int fn_02381600(int *, int *, int);
-extern int fn_02381698(int *, int *, int);
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
+extern int OS_WakeupThread(int *);
+extern int OS_WakeupThreadDirect(int *);
+extern void OS_SleepThread(short *);
+extern int OS_CreateThread(int *, void *, int, int *, int, int);
+extern int OS_ReadMessage(int *, int **, int);
+extern void OS_ReceiveMessage(int *, int **, int);
+extern int OS_SendMessage(int *, int *, int);
+extern int OS_InitMessageQueue(int *, int *, int);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
 extern int fn_02382D2C(void *, int, unsigned int);
 extern void fn_02382EF8(int);
-extern int fn_02383024(int, int, int);
-extern void fn_023830C8(int, void *);
+extern int PXI_SendWordByFifo(int, int, int);
+extern void PXI_SetFifoRecvCallback(int, void *);
 extern int fn_023889BC(int);
-extern int fn_02389454(int *);
-extern int fn_023895DC(int);
-extern int fn_023897B0(int);
+extern int PM_ExecuteProcess(int *);
+extern int PMi_SetRegister(int);
+extern int PM_Init(int);
 extern int fn_0238B3E8(int *);
 extern int fn_0238B644(int);
 extern int fn_0238B8C0(int);
-extern int fn_0238C484(int *);
-extern int fn_0238C70C(int);
-extern int fn_0238C8A0(int);
+extern int NVRAM_ExecuteProcess(int *);
+extern int NVRAM_AnalyzeCommand(int);
+extern int NVRAM_Init(int);
 extern int fn_02388B80(void);
 extern int fn_02388798(int *);
 
 void fn_02388720(int a1);
 void fn_023886C0(int a1, int a2);
-void fn_023885A0(int a1);
-void fn_0238853C(int a1);
-void fn_023884D0(int result);
+void SPI_Init(int a1);
+void SPI_Lock(int a1);
+void SPI_Unlock(int result);
 void fn_023883FC(int a1, int a2);
 int fn_023883E0(int owner);
 void fn_023883C8(int result);
@@ -92,8 +92,8 @@ void fn_023886C0(int a1, int a2)
     fn_023883FC(3, 0);
 }
 
-/* fn_023885A0: one-shot SPI server initialization. */
-void fn_023885A0(int a1)
+/* SPI_Init: one-shot SPI server initialization. */
+void SPI_Init(int a1)
 {
     int result;
     int v8;
@@ -104,15 +104,15 @@ void fn_023885A0(int a1)
         dword_3808FC4[0] = 0;
         dword_3808FC4[1] = 5;
         result = fn_02388B80();
-        result = fn_0238C8A0(result);
+        result = NVRAM_Init(result);
         result = fn_0238B8C0(result);
-        result = fn_023897B0(result);
+        result = PM_Init(result);
         fn_02382EF8(result);
-        fn_023830C8(6, (void *)fn_023881AC);
-        fn_023830C8(9, (void *)fn_023881AC);
-        fn_023830C8(8, (void *)fn_023881AC);
-        fn_023830C8(4, (void *)fn_023881AC);
-        fn_02381698(unk_3809244, unk_3809258, 16);
+        PXI_SetFifoRecvCallback(6, (void *)fn_023881AC);
+        PXI_SetFifoRecvCallback(9, (void *)fn_023881AC);
+        PXI_SetFifoRecvCallback(8, (void *)fn_023881AC);
+        PXI_SetFifoRecvCallback(4, (void *)fn_023881AC);
+        OS_InitMessageQueue(unk_3809244, unk_3809258, 16);
         v8 = 0;
         v9 = (char *)unk_3809298;
         do {
@@ -121,39 +121,39 @@ void fn_023885A0(int a1)
         } while (v8 < 16);
         dword_3808FC4[277] = 0;
         unk_38093C4[44] = 0;
-        result = fn_02381110(unk_3808FCC, (void *)fn_0238821C, 0,
+        result = OS_CreateThread(unk_3808FCC, (void *)fn_0238821C, 0,
                              unk_3809244, 0x200, a1);
-        fn_02380FAC(unk_3808FCC);
+        OS_WakeupThreadDirect(unk_3808FCC);
     }
 }
 
-/* fn_0238853C: acquire the SPI lock. */
-void fn_0238853C(int a1)
+/* SPI_Lock: acquire the SPI lock. */
+void SPI_Lock(int a1)
 {
     int v5;
     for (;;) {
-        v5 = fn_02382AC4();
+        v5 = OS_DisableInterrupts();
         if (dword_3808FC4[0] == 0)
             break;
-        fn_02382AD8(v5);
-        fn_02381050((short *)word_380941C);
+        OS_RestoreInterrupts(v5);
+        OS_SleepThread((short *)word_380941C);
     }
     fn_023883C8(4);
     dword_3808FC4[279] = a1;
-    fn_02382AD8(v5);
+    OS_RestoreInterrupts(v5);
 }
 
-/* fn_023884D0: release the SPI lock when the owner matches. */
-void fn_023884D0(int result)
+/* SPI_Unlock: release the SPI lock when the owner matches. */
+void SPI_Unlock(int result)
 {
     int v1;
     if (dword_3808FC4[0] != 0 && dword_3808FC4[1] == 4 && dword_3808FC4[279] == result) {
-        v1 = fn_02382AC4();
+        v1 = OS_DisableInterrupts();
         dword_3808FC4[1] = 5;
         dword_3808FC4[0] = 0;
         dword_3808FC4[279] = 0;
-        fn_02382AD8(v1);
-        fn_02380FE0(word_380941C);
+        OS_RestoreInterrupts(v1);
+        OS_WakeupThread(word_380941C);
     }
 }
 
@@ -187,7 +187,7 @@ void fn_023883FC(int a1, int a2)
     v6 = ((a1 & 0xFF | 0x80) << 8) | 0x3000000 | (a2 & 0xFF);
     do {
         v5 = 0;
-        result = fn_02383024(v4, v6, v5);
+        result = PXI_SendWordByFifo(v4, v6, v5);
     } while (result < 0);
 }
 
@@ -211,7 +211,7 @@ void fn_02388384(int result)
     if (dword_3808FC4[1] == result) {
         dword_3808FC4[1] = 5;
         dword_3808FC4[0] = 0;
-        fn_02380FE0(word_380941C);
+        OS_WakeupThread(word_380941C);
     }
 }
 
@@ -224,7 +224,7 @@ int fn_023882B0(int a1, int a2, unsigned short a3, ...)
 
     if (a3 > 4u)
         return 0;
-    v5 = fn_02382AC4();
+    v5 = OS_DisableInterrupts();
     unk_3809298[dword_3808FC4[277]][0] = a1;
     unk_3809298[dword_3808FC4[277]][1] = a2;
     va_start(v7, a3);
@@ -232,15 +232,15 @@ int fn_023882B0(int a1, int a2, unsigned short a3, ...)
         (((int (*)[6])dword_3808FC4)[dword_3808FC4[277]] + i)[183] = va_arg(v7, int);
     v4 = dword_3808FC4[277];
     dword_3808FC4[277] = (v4 + 1) & 0xF;
-    fn_02382AD8(v5);
-    return fn_02381600(unk_3809244, unk_3809298[v4], 0);
+    OS_RestoreInterrupts(v5);
+    return OS_SendMessage(unk_3809244, unk_3809298[v4], 0);
 }
 
 /* fn_02388288: check whether a command entry is pending. */
 int fn_02388288(void)
 {
     int *v0;
-    return fn_023814E4(unk_3809244, &v0, 0);
+    return OS_ReadMessage(unk_3809244, &v0, 0);
 }
 
 /* fn_0238821C: service loop for queued module commands. */
@@ -248,7 +248,7 @@ void fn_0238821C(void)
 {
     int *v0;
     for (;;) {
-        fn_0238155C(unk_3809244, &v0, 1);
+        OS_ReceiveMessage(unk_3809244, &v0, 1);
         switch (*v0) {
         case 0:
             fn_02388798(v0);
@@ -257,10 +257,10 @@ void fn_0238821C(void)
             fn_0238B3E8(v0);
             break;
         case 3:
-            fn_02389454(v0);
+            PM_ExecuteProcess(v0);
             break;
         case 1:
-            fn_0238C484(v0);
+            NVRAM_ExecuteProcess(v0);
             break;
         }
     }
@@ -279,10 +279,10 @@ void fn_023881AC(int result, int a2, int a3)
             fn_0238B644(a2);
             break;
         case 4:
-            fn_023895DC(a2);
+            PMi_SetRegister(a2);
             break;
         case 0:
-            fn_0238C70C(a2);
+            NVRAM_AnalyzeCommand(a2);
             break;
         }
     }

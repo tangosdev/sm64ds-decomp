@@ -57,10 +57,10 @@ typedef struct WlWork {
 
 #define wlWorkPlain (*(WlWork **)0x0380FFF4)
 
-extern void fn_0238853C(u32 id);                         /* SPI_Lock */
-extern void fn_023884D0(u32 id);                         /* SPI_Unlock */
-extern void fn_0238D084(u32 address, u32 length, void *out); /* NVRAM_ReadDataBytes */
-extern void fn_0238D1FC(u8 *out);                        /* NVRAM_ReadStatusRegister */
+extern void SPI_Lock(u32 id);                         /* SPI_Lock */
+extern void SPI_Unlock(u32 id);                         /* SPI_Unlock */
+extern void NVRAM_ReadDataBytes(u32 address, u32 length, void *out); /* NVRAM_ReadDataBytes */
+extern void NVRAM_ReadStatusRegister(u8 *out);                        /* NVRAM_ReadStatusRegister */
 extern void *fn_02384E7C(WlHeapBufMan *man, u32 size);   /* AllocateHeapBuf */
 extern void fn_02395354(void *dest, u32 value);          /* WL_WriteByte */
 extern u8 fn_02395334(const void *src);                  /* WL_ReadByte */
@@ -98,7 +98,7 @@ u32 fn_023A43D8(u32 *out) {
 void fn_023A43A0(void) {
     vu32 status = 2;
     while (status & 2)
-        fn_0238D1FC((u8 *)&status);
+        NVRAM_ReadStatusRegister((u8 *)&status);
 }
 
 /* 0x023A4340: FLASH_Read */
@@ -120,11 +120,11 @@ void fn_023A4340(u32 offset, u32 size, void *destination) {
 int fn_023A424C(void) {
     u32 size;
 
-    fn_0238853C(wlWorkPlain->lockId);
+    SPI_Lock(wlWorkPlain->lockId);
     fn_023A43A0();
     size = 0;
-    fn_0238D084(0x2C, 2, &size);
-    fn_023884D0(wlWorkPlain->lockId);
+    NVRAM_ReadDataBytes(0x2C, 2, &size);
+    SPI_Unlock(wlWorkPlain->lockId);
     if (size < 0xA4 || size > 0x1D6)
         return 0;
 
@@ -134,9 +134,9 @@ int fn_023A424C(void) {
         return 0;
 
     wlWorkPlain->flashImage = (u8 *)wlWorkPlain->flashImage + 0xC;
-    fn_0238853C(wlWorkPlain->lockId);
+    SPI_Lock(wlWorkPlain->lockId);
     fn_023A43A0();
-    fn_0238D084(0x2A, size, wlWorkPlain->flashImage);
-    fn_023884D0(wlWorkPlain->lockId);
+    NVRAM_ReadDataBytes(0x2A, size, wlWorkPlain->flashImage);
+    SPI_Unlock(wlWorkPlain->lockId);
     return 1;
 }

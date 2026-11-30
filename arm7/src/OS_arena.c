@@ -5,30 +5,30 @@ extern int SDK_IRQ_STACKSIZE;
 extern int SDK_SYS_STACKSIZE;
 extern int dword_3806FA4;
 
-int fn_023819D8(void);
-int fn_023819C4(int a1);
-int fn_023819B0(int a1);
-int fn_02381940(int a1);
-int fn_023818E8(int a1);
-int fn_023818D4(int a1, int a2);
-int fn_023818C0(int a1, int a2);
+int OS_InitArena(void);
+int OS_GetArenaHi(int a1);
+int OS_GetArenaLo(int a1);
+int OS_GetInitArenaHi(int a1);
+int OS_GetInitArenaLo(int a1);
+int OS_SetArenaHi(int a1, int a2);
+int OS_SetArenaLo(int a1, int a2);
 
 /* 0x023819D8 */
-int fn_023819D8(void) {
+int OS_InitArena(void) {
     int result = dword_3806FA4;
     if (result != 0)
         return result;
     dword_3806FA4 = 1;
-    fn_023818D4(1, fn_02381940(1));
-    fn_023818C0(1, fn_023818E8(1));
-    fn_023818D4(7, fn_02381940(7));
-    fn_023818C0(7, fn_023818E8(7));
-    fn_023818D4(8, fn_02381940(8));
-    return fn_023818C0(8, fn_023818E8(8));
+    OS_SetArenaHi(1, OS_GetInitArenaHi(1));
+    OS_SetArenaLo(1, OS_GetInitArenaLo(1));
+    OS_SetArenaHi(7, OS_GetInitArenaHi(7));
+    OS_SetArenaLo(7, OS_GetInitArenaLo(7));
+    OS_SetArenaHi(8, OS_GetInitArenaHi(8));
+    return OS_SetArenaLo(8, OS_GetInitArenaLo(8));
 }
 
 /* 0x023819C4 */
-int fn_023819C4(int a1) {
+int OS_GetArenaHi(int a1) {
     int *p = (int *)(a1 << 2);
     int *q = p + 0x9C0000;
     q += 0x3FC00;
@@ -36,14 +36,14 @@ int fn_023819C4(int a1) {
 }
 
 /* 0x023819B0 */
-int fn_023819B0(int a1) {
+int OS_GetArenaLo(int a1) {
     char *p = (char *)0x2700000 + (a1 << 2);
     p += 0xFF000;
     return *(int *)(p + 0xDA0);
 }
 
 /* 0x02381940 */
-int fn_02381940(int a1) {
+int OS_GetInitArenaHi(int a1) {
     int irqStackLo;
     int size;
     switch (a1) {
@@ -65,7 +65,7 @@ int fn_02381940(int a1) {
 }
 
 /* 0x023818E8 */
-int fn_023818E8(int a1) {
+int OS_GetInitArenaLo(int a1) {
     unsigned value;
     switch (a1) {
     case 1:
@@ -86,7 +86,7 @@ int fn_023818E8(int a1) {
 }
 
 /* 0x023818D4 */
-int fn_023818D4(int a1, int a2) {
+int OS_SetArenaHi(int a1, int a2) {
     int *p = (int *)(a1 << 2);
     int *q = p + 0x9C0000;
     q += 0x3FC00;
@@ -95,7 +95,7 @@ int fn_023818D4(int a1, int a2) {
 }
 
 /* 0x023818C0 */
-int fn_023818C0(int a1, int a2) {
+int OS_SetArenaLo(int a1, int a2) {
     int *p = (int *)(a1 << 2);
     int *q = p + 0x9C0000;
     q += 0x3FC00;

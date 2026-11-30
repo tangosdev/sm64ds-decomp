@@ -13,15 +13,15 @@ extern int fn_0238DEF4(void *);
 extern void fn_0238DEA8(void);
 extern int fn_0238E810(unsigned char *);
 
-extern int fn_02381600(void *, void *, int);
-extern void *fn_02381C7C(int, int, int);
-extern void fn_02381C08(int, int, void *);
-extern void fn_02381C5C(void *, void *, int);
-extern int fn_02381D00(void *, void *, int);
-extern void fn_0238219C(void *);
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
-extern void fn_023822A8(void *, int, int, void *, int);
+extern int OS_SendMessage(void *, void *, int);
+extern void *OS_AllocFromHeap(int, int, int);
+extern void OS_FreeToHeap(int, int, void *);
+extern void OS_ReceiveMessage(void *, void *, int);
+extern int OS_SendMessage(void *, void *, int);
+extern void OS_CancelAlarm(void *);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
+extern void OS_SetAlarm(void *, int, int, void *, int);
 extern void fn_02382C98(void *, void *, int);
 extern void fn_02382DC0(void *, void *, unsigned int);
 extern int fn_0237CF84(int);
@@ -77,14 +77,14 @@ void fn_0238F93C(void) {
     r7 = (char *)base + 0xC8;
     while (1) {
         char *r6 = (char *)base + 0x34;
-        fn_02381C5C(r6, &v1, 1);
+        OS_ReceiveMessage(r6, &v1, 1);
         v0 = *(unsigned short *)(v1 + 12);
         lo = (unsigned short)(v0 & 0xFF);
         hi = (unsigned short)(v0 & 0xFF00);
         if ((hi == 0 || hi == 0x100) && (lo & 0x80) != 0)
             fn_0238F7B4((unsigned char *)v1);
         else
-            fn_02381D00(r7, v1, 1);
+            OS_SendMessage(r7, v1, 1);
     }
 }
 
@@ -149,9 +149,9 @@ void fn_0238F7B4(unsigned char *a1) {
 
 int fn_0238F778(unsigned char *a1) {
     int *base = fn_0238E688();
-    int saved = fn_02382AC4();
-    fn_02381C08(*(int *)((char *)base + 0x1608), *(int *)((char *)base + 0x160C), a1);
-    return fn_02382AD8(saved);
+    int saved = OS_DisableInterrupts();
+    OS_FreeToHeap(*(int *)((char *)base + 0x1608), *(int *)((char *)base + 0x160C), a1);
+    return OS_RestoreInterrupts(saved);
 }
 
 void fn_0238F774(unsigned char *a1) {
@@ -180,7 +180,7 @@ void fn_0238F62C(unsigned char *a1) {
         if (((unsigned short *)*v2)[91] != *(unsigned short *)(a60 + 8)) {
             unk_27D80B0 = 36;
             (&unk_27D80B0)[1] = 1;
-            r = fn_02381D00((char *)fn_0238E688() + 0x15C, &unk_27D80B0, 0);
+            r = OS_SendMessage((char *)fn_0238E688() + 0x15C, &unk_27D80B0, 0);
             if (r == 0) {
                 v7 = (unsigned short *)fn_0238DE4C();
                 v7[0] = 128;
@@ -259,7 +259,7 @@ void fn_0238F388(unsigned char *a1) {
         if (((unsigned short *)a1)[9] != 0 && ((unsigned short *)v2)[109] == 0) {
             unk_27D80C0 = 36;
             (&unk_27D80C0)[1] = ((unsigned short *)a1)[9];
-            if (fn_02381D00((char *)fn_0238E688() + 0x15C, &unk_27D80C0, 0) == 0) {
+            if (OS_SendMessage((char *)fn_0238E688() + 0x15C, &unk_27D80C0, 0) == 0) {
                 short *m2 = fn_0238DE4C();
                 m2[0] = 128;
                 m2[1] = 8;
@@ -270,12 +270,12 @@ void fn_0238F388(unsigned char *a1) {
         }
         *(unsigned short *)(v2 + 66) ^= 1;
         {
-            int v12 = fn_02382AC4();
+            int v12 = OS_DisableInterrupts();
             int v13;
             if (v3 == 0)
                 --*(unsigned short *)(v2 + 62);
             v13 = *(unsigned short *)(v2 + 62) != 0;
-            fn_02382AD8(v12);
+            OS_RestoreInterrupts(v12);
             if (v13) {
                 int *v15;
                 if (v3 == 1)
@@ -285,7 +285,7 @@ void fn_0238F388(unsigned char *a1) {
                 v15 = fn_0238E688();
                 unk_27D80B8 = 37;
                 (&unk_27D80B8)[1] = v3;
-                if (fn_02381D00((char *)v15 + 0x15C, &unk_27D80B8, 0) == 0 && v15[1412] != 0) {
+                if (OS_SendMessage((char *)v15 + 0x15C, &unk_27D80B8, 0) == 0 && v15[1412] != 0) {
                     short *m3 = fn_0238DE4C();
                     m3[0] = 128;
                     m3[1] = 8;
@@ -356,11 +356,11 @@ void fn_0238F050(unsigned char *a1) {
     *(unsigned short *)(s + 0x42) ^= 1;
     p = *(unsigned char **)(s + *(unsigned short *)(s + 0x42) * 4 + 0x48);
     fn_02382DC0(a1 + 0x10, p, *(unsigned short *)(s + 0x46));
-    r6 = fn_02382AC4();
+    r6 = OS_DisableInterrupts();
     r5 = 0;
     if (*(unsigned short *)(s + 0x84) == 1) {
         r5 = 1;
-        fn_0238219C(s + 0x58);
+        OS_CancelAlarm(s + 0x58);
     }
     sb = 1;
     *(unsigned short *)(s + 0x84) = sb;
@@ -373,7 +373,7 @@ void fn_0238F050(unsigned char *a1) {
     v = v * 0x82EA;
     v = fn_0238D594(v, 0x40);
     v = fn_0238D594(v, 0x3E8);
-    fn_023822A8(s + 0x58, v, v >> 31, fn_0238EFCC, 0);
+    OS_SetAlarm(s + 0x58, v, v >> 31, fn_0238EFCC, 0);
     f = *(unsigned short *)(a1 + 0x18);
     b1 = (f & 0x2800) == 0x2800;
     b2 = (f & 0x6000) == 0x6000;
@@ -381,7 +381,7 @@ void fn_0238F050(unsigned char *a1) {
         *(unsigned short *)(s + 0x8A) = 0;
     *(unsigned short *)(s + 0x8E) = b1 != 0;
     *(unsigned short *)(s + 0x8C) = b2 != 0;
-    fn_02382AD8(r6);
+    OS_RestoreInterrupts(r6);
     if (r5 != 0) {
         if (r4 == 1)
             fn_02393128(r5, 0);
@@ -424,10 +424,10 @@ void fn_0238F050(unsigned char *a1) {
 
 void fn_0238EFCC(void) {
     int *o = fn_0238E688();
-    char *p = fn_02381C7C(*(int *)((char *)o + 0x1608), *(int *)((char *)o + 0x160C), 0x40);
+    char *p = OS_AllocFromHeap(*(int *)((char *)o + 0x1608), *(int *)((char *)o + 0x160C), 0x40);
     *(short *)(p + 0xC) = 0x185;
     *(short *)(p + 0xE) = 0;
-    if (fn_02381600((char *)o + 0x34, p, 0) != 0)
+    if (OS_SendMessage((char *)o + 0x34, p, 0) != 0)
         return;
     if (*(int *)((char *)o + 0x1610) == 0)
         return;
@@ -471,15 +471,15 @@ void fn_0238ED04(unsigned char *a1) {
     } else {
         flag = t;
     }
-    av2 = fn_02382AC4();
+    av2 = OS_DisableInterrupts();
     if (*(unsigned short *)(s + 0x84) == 0) {
-        fn_02382AD8(av2);
+        OS_RestoreInterrupts(av2);
         return;
     }
     *(unsigned short *)(s + 0x84) = 0;
     r5 = *(unsigned short *)(s + 0x90);
-    fn_0238219C(s + 0x58);
-    fn_02382AD8(av2);
+    OS_CancelAlarm(s + 0x58);
+    OS_RestoreInterrupts(av2);
     ok = 1;
     if (*(unsigned short *)(s + 0x8C) != 0 &&
         (flag != 0 ||
@@ -523,7 +523,7 @@ void fn_0238ED04(unsigned char *a1) {
         *(unsigned short *)(s + 0x38) = 0;
         *(unsigned short *)(s + 0x3A) = 0;
         *(unsigned short *)(s + 0x88) = 0;
-        if (fn_02381600(a1 + 0x15C, unk_27D80AC, 0) != 0)
+        if (OS_SendMessage(a1 + 0x15C, unk_27D80AC, 0) != 0)
             return;
         if (*(int *)(a1 + 0x1610) == 0)
             return;
@@ -578,7 +578,7 @@ void fn_0238EB74(unsigned char *a1) {
     else if (v == 0xA || v == 8)
         unk_27D80C8[1] = 1;
     o = fn_0238E688();
-    if (fn_02381600((char *)o + 0x15C, unk_27D80C8, 0) != 0)
+    if (OS_SendMessage((char *)o + 0x15C, unk_27D80C8, 0) != 0)
         return;
     {
         short *msg = fn_0238DE4C();
@@ -616,7 +616,7 @@ void fn_0238E9C8(unsigned char *a1) {
         unsigned short *v4;
         dat_27D80D0 = 0x22;
         fn_023B2C98(a1 + 0x10, &dat_27D80D4, 6);
-        if (fn_02381600((char *)fn_0238E688() + 0x15C, &dat_27D80D0, 0) == 0) {
+        if (OS_SendMessage((char *)fn_0238E688() + 0x15C, &dat_27D80D0, 0) == 0) {
             v4 = fn_0238DE4C();
             v4[0] = 128;
             v4[1] = 8;

@@ -1,11 +1,11 @@
 /* PXI FIFO transport (ARM7). */
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
 extern int unk_3807004[];
 extern unsigned short word_3807000;
-extern unsigned int fn_02380978(unsigned int, int);
-extern int fn_023808C0(int);
-extern int fn_02382B28(int);
+extern unsigned int OS_SetIrqFunction(unsigned int, int);
+extern int OS_EnableIrqMask(int);
+extern int OS_SpinWait(int);
 
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
@@ -40,26 +40,26 @@ static inline int PXIi_SetToFifo(u32 data) {
         *(vu16 *)0x4000184 |= 0xC000;
         return -1;
     }
-    enabled = fn_02382AC4();
+    enabled = OS_DisableInterrupts();
     if (*(vu16 *)0x4000184 & 2) {
-        fn_02382AD8(enabled);
+        OS_RestoreInterrupts(enabled);
         return -2;
     }
     *(vu32 *)0x4000188 = data;
-    fn_02382AD8(enabled);
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 
 
-int fn_0238313C(void);
-int fn_023830C8(int a1, int a2);
-int fn_02383024(int fifotag, u32 data, int err);
+int PXI_Init(void);
+int PXI_SetFifoRecvCallback(int a1, int a2);
+int PXI_SendWordByFifo(int fifotag, u32 data, int err);
 
-void fn_02382F04(void);
+void PXIi_HandlerRecvFifoNotEmpty(void);
 
 /* 0x0238313C */
-int fn_0238313C(void) {
-    int v0 = fn_02382AC4();
+int PXI_Init(void) {
+    int v0 = OS_DisableInterrupts();
     if (word_3807000 == 0) {
         int v1;
         int *p;
@@ -72,36 +72,36 @@ int fn_0238313C(void) {
         do
             unk_3807004[v1++] = 0;
         while (v1 < 32);
-        fn_02380978(0x40000, (int)&fn_02382F04);
-        fn_023808C0(0x40000);
+        OS_SetIrqFunction(0x40000, (int)&PXIi_HandlerRecvFifoNotEmpty);
+        OS_EnableIrqMask(0x40000);
         *(volatile unsigned short *)0x4000184 = 0xC408;
         v3 = 8;
         v4 = (volatile unsigned short *)0x4000180;
         while (v3 >= 0) {
             *v4 = v3 << 8;
-            fn_02382B28(0x3E8);
+            OS_SpinWait(0x3E8);
             if ((*v4 & 0xF) != v3)
                 v3 = 8;
             --v3;
         }
     }
-    return fn_02382AD8(v0);
+    return OS_RestoreInterrupts(v0);
 }
 
 /* 0x023830C8 */
-int fn_023830C8(int a1, int a2) {
-    int v = fn_02382AC4();
+int PXI_SetFifoRecvCallback(int a1, int a2) {
+    int v = OS_DisableInterrupts();
     int *p = (int *)0x27FFC00;
     unk_3807004[a1] = a2;
     if (a2 != 0)
         p[227] |= 1 << a1;
     else
         p[227] &= ~(1 << a1);
-    return fn_02382AD8(v);
+    return OS_RestoreInterrupts(v);
 }
 
 /* 0x02383024 */
-int fn_02383024(int fifotag, u32 data, int err) {
+int PXI_SendWordByFifo(int fifotag, u32 data, int err) {
     PXIFifoMessage fifomsg;
 
     fifomsg.e.tag = fifotag;
@@ -111,7 +111,7 @@ int fn_02383024(int fifotag, u32 data, int err) {
 }
 
 /* 0x02382F04 */
-void fn_02382F04(void) {
+void PXIi_HandlerRecvFifoNotEmpty(void) {
     irq_word_t v;
     int v2;
     while (1) {
@@ -119,13 +119,13 @@ void fn_02382F04(void) {
             *(volatile unsigned short *)0x4000184 |= 0xC000;
             v2 = -3;
         } else {
-            int lk = fn_02382AC4();
+            int lk = OS_DisableInterrupts();
             if (*(volatile unsigned short *)0x4000184 & 0x100) {
-                fn_02382AD8(lk);
+                OS_RestoreInterrupts(lk);
                 v2 = -4;
             } else {
                 v.w = *(volatile unsigned int *)0x4100000;
-                fn_02382AD8(lk);
+                OS_RestoreInterrupts(lk);
                 v2 = 0;
             }
         }
@@ -150,13 +150,13 @@ void fn_02382F04(void) {
             continue;
         }
         {
-            int lk = fn_02382AC4();
+            int lk = OS_DisableInterrupts();
             if (*(volatile unsigned short *)0x4000184 & 2) {
-                fn_02382AD8(lk);
+                OS_RestoreInterrupts(lk);
                 continue;
             }
             *(volatile unsigned int *)0x4000188 = v.w;
-            fn_02382AD8(lk);
+            OS_RestoreInterrupts(lk);
         }
     }
 }

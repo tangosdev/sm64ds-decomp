@@ -19,16 +19,16 @@ typedef union TpSample {
 } TpSample;
 
 extern u16 unk_38094D8;
-extern void fn_02383210(int a1);
+extern void EXIi_SelectRcnt(int a1);
 extern void fn_02388CD8(int a1);
-extern void fn_02382B38(void);
+extern void OS_Terminate(void);
 
 int fn_02389288(void);
 int fn_02388F44(u16 *out, s32 range, s32 count, s32 axis);
 void fn_02388CE8(TpSample *sample, s32 range, s32 count);
 
 int fn_02389288(void) {
-    fn_02383210(0x8000);
+    EXIi_SelectRcnt(0x8000);
     {
         volatile unsigned short *p = (volatile unsigned short *)0x40001C0;
         int lo = 1;
@@ -261,7 +261,7 @@ void fn_02388CE8(TpSample *sample, s32 range, s32 count) {
         unk_38094D8 = 0;
         break;
     default:
-        fn_02382B38();
+        OS_Terminate();
         break;
     }
 }

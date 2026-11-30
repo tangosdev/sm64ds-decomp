@@ -50,12 +50,12 @@ typedef struct CardCommon {
 extern CardCommon dword_38087A0;
 extern CardCommandFunc dat_03805A30[];
 
-extern OSIntrMode fn_02382AC4(void);
-extern int fn_02382AD8(OSIntrMode);
-extern int fn_02381050(OSThreadQueue *);
-extern int fn_02380FE0(OSThreadQueue *);
-extern int fn_02380FAC(OSThread *);
-extern int fn_02383024(int, u32, int);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(OSIntrMode);
+extern int OS_SleepThread(OSThreadQueue *);
+extern int OS_WakeupThread(OSThreadQueue *);
+extern int OS_WakeupThreadDirect(OSThread *);
+extern int PXI_SendWordByFifo(int, u32, int);
 
 #define CARD_STAT_BUSY 0x04
 #define CARD_STAT_TASK 0x08
@@ -64,13 +64,13 @@ extern int fn_02383024(int, u32, int);
 #define PXI_FIFO_TAG_FS 11
 #define CARD_PXI_COMMAND_TERMINATE 1
 
-void fn_023872F0(void *argument) {
+void CARDi_TaskThread(void *argument) {
     CardCommon *const p = &dword_38087A0;
     (void)argument;
 
     for (;;) {
         int remote = 0;
-        OSIntrMode irq = fn_02382AC4();
+        OSIntrMode irq = OS_DisableInterrupts();
 
         for (;;) {
             if (!(p->flag & CARD_STAT_BUSY)) {
@@ -84,22 +84,22 @@ void fn_023872F0(void *argument) {
                 break;
             }
             p->cur_th = &p->thread;
-            fn_02381050(0);
+            OS_SleepThread(0);
         }
-        fn_02382AD8(irq);
+        OS_RestoreInterrupts(irq);
 
         if (remote) {
             p->cmd->result = 0;
             dat_03805A30[p->command](p);
-            while (fn_02383024(PXI_FIFO_TAG_FS, CARD_PXI_COMMAND_TERMINATE, 1) < 0) {
+            while (PXI_SendWordByFifo(PXI_FIFO_TAG_FS, CARD_PXI_COMMAND_TERMINATE, 1) < 0) {
             }
-            irq = fn_02382AC4();
+            irq = OS_DisableInterrupts();
             p->flag &= ~(CARD_STAT_BUSY | CARD_STAT_TASK);
-            fn_02380FE0(&p->busy_q);
+            OS_WakeupThread(&p->busy_q);
             if (p->flag & CARD_STAT_RECV) {
-                fn_02380FAC(&p->thread);
+                OS_WakeupThreadDirect(&p->thread);
             }
-            fn_02382AD8(irq);
+            OS_RestoreInterrupts(irq);
         } else {
             p->task_func(p);
         }

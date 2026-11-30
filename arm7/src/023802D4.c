@@ -5,7 +5,7 @@
  * multiplier is never reloaded from R6 after the call. v10 is volatile so
  * the 0 is stored and reloaded around the fill call, as in the ROM. */
 
-extern int fn_0238D084(int a1, int a2, int *a3);
+extern int NVRAM_ReadDataBytes(int a1, int a2, int *a3);
 extern int fn_02382DC0(int *a1, int *a2, int a3);
 extern int fn_02380214(int *a1);
 extern int fn_02382CC8(int *s, int *d, int n);
@@ -21,10 +21,10 @@ int fn_023802D4(void) {
     int v11[29];
     char v12[116];
     int v3, i, two = 2;
-    fn_0238D084(32, 2, &v7);
+    NVRAM_ReadDataBytes(32, 2, &v7);
     v7 *= 8;
-    fn_0238D084(v7, 116, v11);
-    fn_0238D084(v7 + 256, 116, (int *)v12);
+    NVRAM_ReadDataBytes(v7, 116, v11);
+    NVRAM_ReadDataBytes(v7 + 256, 116, (int *)v12);
     v3 = fn_02380214(v11);
     if (v3 != 0)
         fn_02382CC8((int *)((char *)v11 + 116 * (v3 - 1)), buf_27FFC80, 116);
@@ -32,7 +32,7 @@ int fn_023802D4(void) {
         v10 = 0;
         fn_02382CB4(v10, buf_27FFC80, 116);
     }
-    fn_0238D084(54, 6, (int *)v8);
+    NVRAM_ReadDataBytes(54, 6, (int *)v8);
     i = 0;
     do {
         long long r = fn_0238D594(i, two);

@@ -16,22 +16,22 @@ typedef struct {
     int slot;
 } Cur17E0;
 
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
-extern void fn_02381050(int);
-extern void fn_02380FE0(int);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
+extern void OS_SleepThread(int);
+extern void OS_WakeupThread(int);
 extern int dword_3806E60[];
 
-int fn_02381874(int result);
-int fn_023817E0(int a1);
-int fn_0238176C(int a1);
-void fn_0238172C(int a1);
-int fn_02381704(int result, int a2);
-int fn_023816E0(int result, int a2);
-int fn_023816B8(int *a1);
+int OS_InitMutex(int result);
+int OS_LockMutex(int a1);
+int OS_UnlockMutex(int a1);
+void OSi_UnlockAllMutex(int a1);
+int OSi_EnqueueTail(int result, int a2);
+int OSi_DequeueItem(int result, int a2);
+int OSi_DequeueHead(int *a1);
 
 /* 0x02381874 */
-int fn_02381874(int result) {
+int OS_InitMutex(int result) {
     *(short *)result = 0;
     *(int *)(result + 4) = 0;
     *(int *)(result + 8) = 0;
@@ -39,9 +39,9 @@ int fn_02381874(int result) {
 }
 
 /* 0x023817E0 */
-int fn_023817E0(int a1) {
+int OS_LockMutex(int a1) {
     Obj17E0 *obj = (Obj17E0 *)a1;
-    int saved = fn_02382AC4();
+    int saved = OS_DisableInterrupts();
     Cur17E0 *cur = (Cur17E0 *)dword_3806E60[2];
     int zero = 0;
     for (;;) {
@@ -49,7 +49,7 @@ int fn_023817E0(int a1) {
         if (owner == 0) {
             obj->owner = (int)cur;
             ++obj->count;
-            fn_02381704((int)cur, a1);
+            OSi_EnqueueTail((int)cur, a1);
             break;
         }
         if (owner == (int)cur) {
@@ -57,41 +57,41 @@ int fn_023817E0(int a1) {
             break;
         }
         cur->slot = a1;
-        fn_02381050(a1);
+        OS_SleepThread(a1);
         cur->slot = zero;
     }
-    return fn_02382AD8(saved);
+    return OS_RestoreInterrupts(saved);
 }
 
 /* 0x0238176C */
-int fn_0238176C(int a1) {
-    int saved = fn_02382AC4();
+int OS_UnlockMutex(int a1) {
+    int saved = OS_DisableInterrupts();
     int cur = dword_3806E60[2];
     if (*(int *)(a1 + 4) == cur) {
         --*(int *)(a1 + 8);
         if (*((int *)a1 + 2) == 0) {
-            fn_023816E0(cur, a1);
+            OSi_DequeueItem(cur, a1);
             *(int *)(a1 + 4) = 0;
-            fn_02380FE0(a1);
+            OS_WakeupThread(a1);
         }
     }
-    return fn_02382AD8(saved);
+    return OS_RestoreInterrupts(saved);
 }
 
 /* 0x0238172C */
-void fn_0238172C(int a1) {
+void OSi_UnlockAllMutex(int a1) {
     List172C *list = (List172C *)a1;
     int zero = 0;
     while (list->head != 0) {
-        int node = fn_023816B8((int *)a1);
+        int node = OSi_DequeueHead((int *)a1);
         *(int *)(node + 8) = zero;
         *(int *)(node + 4) = zero;
-        fn_02380FE0(node);
+        OS_WakeupThread(node);
     }
 }
 
 /* 0x02381704 */
-int fn_02381704(int result, int a2) {
+int OSi_EnqueueTail(int result, int a2) {
     int tail = *(int *)(result + 100);
     if (tail == 0)
         *(int *)(result + 96) = a2;
@@ -104,7 +104,7 @@ int fn_02381704(int result, int a2) {
 }
 
 /* 0x023816E0 */
-int fn_023816E0(int result, int a2) {
+int OSi_DequeueItem(int result, int a2) {
     int next = *(int *)(a2 + 16);
     int prev = *(int *)(a2 + 12);
     if (next == 0)
@@ -119,7 +119,7 @@ int fn_023816E0(int result, int a2) {
 }
 
 /* 0x023816B8 */
-int fn_023816B8(int *a1) {
+int OSi_DequeueHead(int *a1) {
     int *node;
     int next;
 

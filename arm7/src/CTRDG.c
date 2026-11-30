@@ -2,27 +2,27 @@
  * mwccarm emits the functions in reverse source order. */
 
 extern int fn_02388CD8(int);
-extern int fn_02383024(int, int, int);
+extern int PXI_SendWordByFifo(int, int, int);
 extern void fn_02380A40(int);
-extern int fn_02382AD8(int);
-extern int fn_02382AC4(void);
+extern int OS_RestoreInterrupts(int);
+extern int OS_DisableInterrupts(void);
 extern int fn_02380B24(int);
 extern int fn_02380B34(int);
 extern void fn_0238C088(int, int, int);
 extern int fn_02380A4C(void);
 extern unsigned short unk_38098B8[];
 
-void fn_0238BD84(int);
-int fn_0238BDCC(int, int *);
-int fn_0238BDF4(int, int *);
-int fn_0238BE64(volatile int *);
-int fn_0238BE98(int *);
+void CTRDGi_SendtoPxi(int);
+int CTRDGi_UnlockByProcessor(int, int *);
+int CTRDGi_LockByProcessor(int, int *);
+int CTRDGi_RestoreAccessCycle(volatile int *);
+int CTRDGi_ChangeLatestAccessCycle(int *);
 int fn_0238BEE0(void);
 int fn_0238BFF0(void);
-int fn_0238C048(void);
+int CTRDGi_InitModuleInfo(void);
 
 /* 0x0238C048 */
-int fn_0238C048(void) {
+int CTRDGi_InitModuleInfo(void) {
     int slot;
     int result;
 
@@ -70,8 +70,8 @@ int fn_0238BEE0(void) {
     bit >>= 31;
     if (bit == 1)
         return 0;
-    fn_0238BDF4((int)unk_38098B8[1], state);
-    fn_0238BE98(fields);
+    CTRDGi_LockByProcessor((int)unk_38098B8[1], state);
+    CTRDGi_ChangeLatestAccessCycle(fields);
     rom = (unsigned char *)0x08000000;
     kind = rom[0xB2];
     if (kind == 0x96) {
@@ -99,13 +99,13 @@ fail:
     }
     result = 0;
 restore:
-    fn_0238BE64(fields);
-    fn_0238BDCC((int)unk_38098B8[1], state);
+    CTRDGi_RestoreAccessCycle(fields);
+    CTRDGi_UnlockByProcessor((int)unk_38098B8[1], state);
     return result;
 }
 
 /* 0x0238BE98 */
-int fn_0238BE98(int *fields) {
+int CTRDGi_ChangeLatestAccessCycle(int *fields) {
     volatile unsigned short *reg;
     int value;
 
@@ -122,7 +122,7 @@ int fn_0238BE98(int *fields) {
 }
 
 /* 0x0238BE64 */
-int fn_0238BE64(volatile int *fields) {
+int CTRDGi_RestoreAccessCycle(volatile int *fields) {
     volatile unsigned short *reg;
     int field0;
     int field1;
@@ -141,7 +141,7 @@ int fn_0238BE64(volatile int *fields) {
 }
 
 /* 0x0238BDF4 */
-int fn_0238BDF4(int arg, int *state) {
+int CTRDGi_LockByProcessor(int arg, int *state) {
     int one;
     int port;
     int status;
@@ -149,7 +149,7 @@ int fn_0238BDF4(int arg, int *state) {
     one = 1;
     port = 0x027FFFE8;
     while (1) {
-        state[1] = fn_02382AC4();
+        state[1] = OS_DisableInterrupts();
         state[0] = fn_02380B24(port) & 0x80;
         status = state[0];
         if (status != 0)
@@ -157,24 +157,24 @@ int fn_0238BDF4(int arg, int *state) {
         status = fn_02380B34(arg);
         if (status == 0)
             break;
-        fn_02382AD8(state[1]);
+        OS_RestoreInterrupts(state[1]);
         fn_02388CD8(one);
     }
     return status;
 }
 
 /* 0x0238BDCC */
-int fn_0238BDCC(int arg, int *state) {
+int CTRDGi_UnlockByProcessor(int arg, int *state) {
     if (state[0] == 0)
         fn_02380A40(arg);
-    return fn_02382AD8(state[1]);
+    return OS_RestoreInterrupts(state[1]);
 }
 
 /* 0x0238BD84 */
-void fn_0238BD84(int a1) {
+void CTRDGi_SendtoPxi(int a1) {
     int zero = 0;
     int thirteen = 13;
     int one = 1;
-    while (fn_02383024(thirteen, a1, zero) != 0)
+    while (PXI_SendWordByFifo(thirteen, a1, zero) != 0)
         fn_02388CD8(one);
 }

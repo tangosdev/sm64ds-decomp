@@ -3,7 +3,6 @@
  * success drops the WM state back to WM_STATE_READY(0). */
 
 #define WMSP_GetWork fn_0238E688
-#define PM_SetLEDPattern fn_02389D60
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
 

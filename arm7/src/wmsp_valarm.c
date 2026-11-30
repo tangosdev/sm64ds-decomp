@@ -1,10 +1,6 @@
 /* wmsp_valarm.c candidate: recovered names, retail link symbols preserved by macros. */
 
 #define WMSP_GetWork fn_0238E688
-#define OS_CreateVAlarm fn_0238299C
-#define OS_CancelVAlarm fn_02382724
-#define OS_SetVAlarm fn_02382810
-#define OS_SendMessage fn_02381600
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
 #define wmspVAlarmMpRequest dat_27D80DC
@@ -22,10 +18,10 @@
 #define WMSP_InitVAlarm fn_02392C58
 
 extern void *fn_0238E688(void);
-extern int fn_0238299C(int alarm);
-extern int fn_02382724(int alarm);
-extern int fn_02382810(int alarm, int count, int handler, int arg);
-extern int fn_02381600(int queue, int message, int flags);
+extern int OS_CreateVAlarm(int alarm);
+extern int OS_CancelVAlarm(int alarm);
+extern int OS_SetVAlarm(int alarm, int count, int handler, int arg);
+extern int OS_SendMessage(int queue, int message, int flags);
 extern unsigned short *fn_0238DE4C(void);
 extern int fn_0238DEF4(int msg);
 extern int dat_27D80DC;

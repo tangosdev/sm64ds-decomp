@@ -28,20 +28,20 @@ extern u8 dat_27D8098[];
 extern long long fn_0238D594(int a, int b);
 extern u16 *fn_0238DE4C(void);
 extern int fn_0238DEF4(int a1);
-extern void fn_02381698(void *a1, void *a2, int a3);
-extern void fn_02381874(void *a1);
-extern void fn_02381110(void *a1, void *a2, int a3, void *a4, int a5, int a6);
-extern void fn_02380FAC(void *a1);
+extern void OS_InitMessageQueue(void *a1, void *a2, int a3);
+extern void OS_InitMutex(void *a1);
+extern void OS_CreateThread(void *a1, void *a2, int a3, void *a4, int a5, int a6);
+extern void OS_WakeupThreadDirect(void *a1);
 extern void fn_02382EF8(int *a1);
-extern void fn_023830C8(int a1, void *a2);
+extern void PXI_SetFifoRecvCallback(int a1, void *a2);
 extern void fn_0237E13C(void);
 extern void fn_0237E1BC(void);
 extern void fn_0237CDA8(void);
 extern int fn_0238E43C(int *a1);
-extern int fn_02381600(int a1, int a2, int a3);
-extern int fn_0238155C(int a1, int **a2, int a3);
+extern int OS_SendMessage(int a1, int a2, int a3);
+extern int OS_ReceiveMessage(int a1, int **a2, int a3);
 extern void fn_023833CC(void);
-extern void fn_02382B38(void);
+extern void OS_Terminate(void);
 extern int fn_02382C80(int a1, int a2, int a3);
 extern int fn_02382DC0(int a1, int a2, int a3);
 extern u16 *fn_0238FE18(u16 *a2);
@@ -85,17 +85,17 @@ void WM_sp_init(int *a1, int *a2) {
     dat_27D7A84[386] = a1[9];
     dat_27D7A84[387] = a1[10];
     dat_27D7A84[388] = 0;
-    fn_02381698(dat_27D6A84, dat_27D6A98, 8);
-    fn_02381698(dat_27D6AB8, dat_27D6ACC, 32);
-    fn_02381698(dat_27D6B4C, dat_27D6B60, 32);
-    fn_02381698(dat_27D6BE0, dat_27D6BF4, 32);
+    OS_InitMessageQueue(dat_27D6A84, dat_27D6A98, 8);
+    OS_InitMessageQueue(dat_27D6AB8, dat_27D6ACC, 32);
+    OS_InitMessageQueue(dat_27D6B4C, dat_27D6B60, 32);
+    OS_InitMessageQueue(dat_27D6BE0, dat_27D6BF4, 32);
     a1[4] = (int)dat_27D6A84;
     a1[5] = (int)dat_27D6AB8;
-    fn_02381874(dat_27D8074);
-    fn_02381110(unk_3805C6C, fn_0237E13C, 0, dat_27D8074, 1024, a2[1]);
-    fn_02380FAC(unk_3805C6C);
-    fn_02381110(unk_3805BF4, fn_0237E1BC, 0, dat_27D7C74, 4096, a2[2]);
-    fn_02380FAC(unk_3805BF4);
+    OS_InitMutex(dat_27D8074);
+    OS_CreateThread(unk_3805C6C, fn_0237E13C, 0, dat_27D8074, 1024, a2[1]);
+    OS_WakeupThreadDirect(unk_3805C6C);
+    OS_CreateThread(unk_3805BF4, fn_0237E1BC, 0, dat_27D7C74, 4096, a2[2]);
+    OS_WakeupThreadDirect(unk_3805BF4);
     i = 0;
     do {
         p = dat_27D6A84 + i;
@@ -105,7 +105,7 @@ void WM_sp_init(int *a1, int *a2) {
     } while (i < 16);
     dat_27D7A84[393] = 0;
     fn_02382EF8(dat_27D7A84);
-    fn_023830C8(10, fn_0237CDA8);
+    PXI_SetFifoRecvCallback(10, fn_0237CDA8);
     a1[6] = 2;
     fn_0238E43C(a1);
 }
@@ -118,8 +118,8 @@ void *WMSP_WlRequest(void *request) {
     int *slot;
     u16 *v0;
     u16 index;
-    fn_02381600((int)dat_27D6A84, (int)request, 1);
-    fn_0238155C(0x27D6B4C, &slot, 1);
+    OS_SendMessage((int)dat_27D6A84, (int)request, 1);
+    OS_ReceiveMessage(0x27D6B4C, &slot, 1);
     index = *(u16 *)((char *)slot + 0xE);
     if (*(u16 *)((char *)slot + (index << 1) + 0x14) == 14) {
         v0 = fn_0238DE4C();
@@ -127,7 +127,7 @@ void *WMSP_WlRequest(void *request) {
         v0[1] = 19;
         fn_0238DEF4((int)v0);
         fn_023833CC();
-        fn_02382B38();
+        OS_Terminate();
     }
     return slot;
 }
@@ -135,7 +135,7 @@ void *WMSP_WlRequest(void *request) {
 void WmspPxiCallback(int a1, u16 *a2, int a3) {
     u16 *v5;
     if (a3 == 0) {
-        if (fn_02381600(0x27D6BE0, (int)a2, 0) == 0 && dat_27D7A84[388] != 0) {
+        if (OS_SendMessage(0x27D6BE0, (int)a2, 0) == 0 && dat_27D7A84[388] != 0) {
             v5 = fn_0238DE4C();
             v5[0] = *a2;
             v5[1] = 8;

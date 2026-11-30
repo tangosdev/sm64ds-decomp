@@ -160,11 +160,10 @@ typedef struct {
 
 extern char *dat_0380FFF4;
 extern unsigned short unk_27D6A7C[];
-extern int fn_02380884(int);
-extern int fn_023808C0(int);
+extern int OS_DisableIrqMask(int);
+extern int OS_EnableIrqMask(int);
 extern void fn_02382CB4(int v, void *dst, int n);
 extern void fn_02382CC8(char *src, char *dst, unsigned int count);
-extern void fn_023833C8(char *dst, char *src, int len);
 extern char *fn_02383C7C(char *list, int size);
 extern void fn_02383DC4(int code);
 extern int fn_02385334(unsigned char *p);
@@ -264,11 +263,11 @@ void fn_023A07BC(int chan) {
     base = (char *)dat_0380FFF4;
     if (*(unsigned short *)(base + chan * 12 + 0x160) == 0)
         return;
-    token = fn_02380884(0x1000000);
+    token = OS_DisableIrqMask(0x1000000);
     stride = chan * 20;
     base = (char *)dat_0380FFF4;
     if (*(unsigned short *)(base + stride + 0x3E4) != 0) {
-        fn_023808C0(token);
+        OS_EnableIrqMask(token);
         return;
     }
     node = *(int *)(base + chan * 12 + 0x158);
@@ -276,7 +275,7 @@ void fn_023A07BC(int chan) {
     arg = 0;
     for (;;) {
         if (node == -1) {
-            fn_023808C0(token);
+            OS_EnableIrqMask(token);
             return;
         }
         prev = node;
@@ -333,7 +332,7 @@ void fn_023A07BC(int chan) {
             POST(0x9000);
         else
             POST(0x8000);
-        fn_023808C0(token);
+        OS_EnableIrqMask(token);
         return;
     }
 }
@@ -349,12 +348,12 @@ int fn_023A06F0(void) {
         int v3;
         char **w;
         char *q;
-        v3 = fn_02380884(0x1000000);
+        v3 = OS_DisableIrqMask(0x1000000);
         w = &dat_0380FFF4;
         q = (char *)(*w);
         q += 0x400;
         if (*(unsigned short *)(q + 0xC) != 0)
-            return fn_023808C0(v3);
+            return OS_EnableIrqMask(v3);
         *(unsigned short *)(q + 0xC) = 1;
         ++*(unsigned short *)((int)(*w) + 0x40E);
         v5 = *(unsigned *)((char *)dat_0380FFF4 + 0x170);
@@ -364,7 +363,7 @@ int fn_023A06F0(void) {
         if (v1 > 1)
             *(unsigned short *)(v6 + 12) |= 0x2000;
         *(unsigned short *)0x48080A8 = (unsigned short)(((v6 & 0x3FFF) >> 1) | 0x8000);
-        return fn_023808C0(v3);
+        return OS_EnableIrqMask(v3);
     }
     return (int)p;
 }
@@ -659,22 +658,22 @@ int fn_0239FCD4(int a1)
 int fn_0239FC90(void)
 {
     int v0 = (int)dat_0380FFF4 + 0x3E4;
-    int v1 = fn_02380884(0x1000000);
+    int v1 = OS_DisableIrqMask(0x1000000);
     *(unsigned short *)0x48080B4 = 0xC0;
     *(unsigned short *)(v0 + 0x50) = 0;
     *(unsigned short *)(v0 + 0x64) = 0;
-    return fn_023808C0(v1);
+    return OS_EnableIrqMask(v1);
 }
 
 /* ---- member fn_0239FC40 from arm7/src/clean_wl_tx_ctrl.c ---- */
 
 int fn_0239FC40(void)
 {
-    int v0 = fn_02380884(0x1000000);
+    int v0 = OS_DisableIrqMask(0x1000000);
     *(unsigned short *)0x48080B4 = 2;
     if (((unsigned short *)((int)dat_0380FFF4 + 0x400))[0x10] != 0)
         fn_02399B30();
-    return fn_023808C0(v0);
+    return OS_EnableIrqMask(v0);
 }
 
 /* ---- member fn_0239FB90 from arm7/src/clean_wl_tx_ctrl.c ---- */
@@ -682,7 +681,7 @@ int fn_0239FC40(void)
 int fn_0239FB90(void)
 {
     unsigned short *v0 = (unsigned short *)((int)dat_0380FFF4 + 0x3E4);
-    int v1 = fn_02380884(0x1000000);
+    int v1 = OS_DisableIrqMask(0x1000000);
     if (((unsigned short *)((int)dat_0380FFF4 + 0x300))[0xA] == 1) {
         *(unsigned short *)0x48080B4 = 9;
         if (v0[20] != 0)
@@ -694,7 +693,7 @@ int fn_0239FB90(void)
     if (*v0 != 0)
         fn_0239FB20(0);
     fn_0239F7F8(0, 1);
-    return fn_023808C0(v1);
+    return OS_EnableIrqMask(v1);
 }
 
 /* ---- member fn_0239FB20 from arm7/src/clean_wl_tx_ctrl.c ---- */
@@ -726,14 +725,14 @@ int fn_0239FA98(int a1)
     int v3;
     int v2 = 20 * a1;
     v3 = (int)dat_0380FFF4 + 0x3E4 + v2;
-    int v4 = fn_02380884(0x1000000);
+    int v4 = OS_DisableIrqMask(0x1000000);
     *(unsigned short *)0x48080B4 = unk_27D6A7C[a1];
     if (((unsigned short *)((int)dat_0380FFF4 + v2 + 0x300))[0x72] != 0) {
         int v5 = *(int *)(v3 + 0xC);
         if ((*(unsigned short *)(v5 + 0x14) & 0x4000) == 0)
             *(unsigned short *)(v5 + 0xC) = *(unsigned short *)(*(int *)(v3 + 8) + 4);
     }
-    return fn_023808C0(v4);
+    return OS_EnableIrqMask(v4);
 }
 
 /* ---- member fn_0239F9AC from arm7/src/clean_wl_tx_ctrl.c ---- */
@@ -1170,7 +1169,7 @@ int fn_0239EDE0(int a1, int a2, char *a3) {
     } else {
         v9 = 0;
     }
-    fn_023833C8(*(char **)0x0380FFF4 + 0x64C, v8, 44);
+    fn_02382CC8(*(char **)0x0380FFF4 + 0x64C, v8, 44);
     *(unsigned short *)(v8 + 44) = *(unsigned short *)(*(char **)0x0380FFF4 + 888);
     *(unsigned short *)(v8 + 46) = (unsigned short)a2;
     *(unsigned short *)(v8 + 48) = (unsigned short)v9;
@@ -1224,7 +1223,7 @@ int fn_0239EC48(int a1, int a2, char *a3) {
     } else {
         v6 = 0;
     }
-    fn_023833C8(*(char **)0x0380FFF4 + 0x64C, v8, 44);
+    fn_02382CC8(*(char **)0x0380FFF4 + 0x64C, v8, 44);
     *(unsigned short *)(v8 + 44) = *(unsigned short *)(*(char **)0x0380FFF4 + 888);
     *(unsigned short *)(v8 + 46) = (unsigned short)a2;
     *(unsigned short *)(v8 + 48) = (unsigned short)(v6 | 0xC000);
@@ -1270,7 +1269,7 @@ unsigned short *fn_0239EB98(short *a1) {
     }
     *(unsigned short *)(mem + 12) = 0xFFFF;
     v4 = (unsigned short *)(mem + 16);
-    fn_023833C8(*(char **)0x0380FFF4 + 0x64C, (char *)v4, 44);
+    fn_02382CC8(*(char **)0x0380FFF4 + 0x64C, (char *)v4, 44);
     v5 = fn_0239E83C((int)(v4 + 22));
     v6 = v5 + fn_0239E784((u8 *)((char *)(v4 + 22) + v5));
     v4[3] = (unsigned short)v6;
@@ -1298,7 +1297,7 @@ unsigned short *fn_0239EA94(short *a1) {
     }
     *(unsigned short *)(mem + 12) = 0xFFFF;
     v4 = (unsigned short *)(mem + 16);
-    fn_023833C8(*(char **)0x0380FFF4 + 0x64C, (char *)v4, 44);
+    fn_02382CC8(*(char **)0x0380FFF4 + 0x64C, (char *)v4, 44);
     v4[26] = *(unsigned short *)(*(char **)0x0380FFF4 + 0x300 + 0x6A);
     v4[27] = *(unsigned short *)(*(char **)0x0380FFF4 + 0x300 + 0x78);
     v6 = fn_0239E83C((int)(v4 + 28));
@@ -1328,7 +1327,7 @@ unsigned short *fn_0239E9C0(short *a1, int a2) {
     *(unsigned short *)(mem + 12) = 0xFFFF;
     v6 = (unsigned short *)(mem + 16);
     base = *(char **)0x0380FFF4;
-    fn_023833C8(base + 0x64C, (char *)v6, 44);
+    fn_02382CC8(base + 0x64C, (char *)v6, 44);
     if (v3 != 0) {
         fn_02395354((unsigned int)((int)((char *)v6 + 50)), 16);
         fn_02395354((unsigned int)((int)((char *)v6 + 51)), v3 & 0xFF);
@@ -1357,7 +1356,7 @@ unsigned short *fn_0239E91C(short *a1, short a2) {
     *(unsigned short *)(mem + 12) = 0xFFFF;
     v6 = (unsigned short *)(mem + 16);
     base = *(char **)0x0380FFF4;
-    fn_023833C8(base + 0x64C, (char *)v6, 44);
+    fn_02382CC8(base + 0x64C, (char *)v6, 44);
     v6[22] = (unsigned short)a2;
     v6[3] = 2;
     v6[9] = (unsigned short)(v6[3] + 28);

@@ -3,46 +3,46 @@
 
 extern int fn_0238BFF0(void);
 extern int fn_0238BEE0(void);
-extern void fn_02380DB0(int);
-extern int fn_02383024(int, int, int);
+extern void OS_Sleep(int);
+extern int PXI_SendWordByFifo(int, int, int);
 extern int dword_3805F1C;
 extern int dword_3805F18;
 extern int dword_38098BC;
 extern int dword_38098C0;
-extern int fn_0238104C(void);
-extern void fn_02381174(int);
-extern void fn_02381040(int);
-extern void fn_023810E4(int);
+extern int OS_GetLockID(void);
+extern void OS_LockCartridge(int);
+extern void OS_UnLockCartridge(int);
+extern void OS_ReleaseLockID(int);
 extern void fn_0238C098(void);
-extern void fn_02382B38(void);
+extern void OS_Terminate(void);
 extern int dword_38098CC[];
 extern int dword_38098C4;
-extern int fn_023808F8(int);
+extern int OS_SetIrqMask(int);
 extern int fn_02388CD8(int);
-extern void fn_0238BD84(int);
+extern void CTRDGi_SendtoPxi(int);
 extern int dword_38098C8;
-extern int fn_0238C048(void);
+extern int CTRDGi_InitModuleInfo(void);
 extern void fn_02382EF8(void);
-extern int fn_023830C8(int, int);
+extern int PXI_SetFifoRecvCallback(int, int);
 
-void fn_0238C0B4(void);
+void CTRDG_CheckPullOut_Polling(void);
 int fn_0238C1C8(int);
 void fn_0238C274(int, int);
 void fn_0238C2A0(int, int);
 int fn_0238C2D8(void);
-int fn_0238C3C4(void);
+int CTRDG_Init(void);
 
 /* 0x0238C3C4 */
-int fn_0238C3C4(void) {
+int CTRDG_Init(void) {
     int *flag = &dword_38098C8;
     if (*flag != 0)
         return (int)flag;
     *flag = 1;
-    fn_0238C048();
+    CTRDGi_InitModuleInfo();
     fn_02382EF8();
-    fn_023830C8(0xD, (int)fn_0238C2A0);
+    PXI_SetFifoRecvCallback(0xD, (int)fn_0238C2A0);
     fn_0238C2D8();
-    return fn_023830C8(0xD, (int)fn_0238C274);
+    return PXI_SetFifoRecvCallback(0xD, (int)fn_0238C274);
 }
 
 /* 0x0238C2D8 */
@@ -53,7 +53,7 @@ int fn_0238C2D8(void) {
     int bit = *(volatile unsigned short *)0x04000300 & 1;
     if (bit == 0)
         return bit;
-    int saved = fn_023808F8(0x40000);
+    int saved = OS_SetIrqMask(0x40000);
     volatile unsigned short *reg = (volatile unsigned short *)0x04000208;
     unsigned short old = *reg;
     *reg = 1;
@@ -68,10 +68,10 @@ int fn_0238C2D8(void) {
     unsigned char *byte = (unsigned char *)0x027FFC30;
     byte = (unsigned char *)(unsigned)((long long)(byte + 5) & 0xFFFFFFFFFFFFFFFFLL);
     *byte = (*byte & ~1) | ((unsigned char)got & 1);
-    fn_0238BD84(1);
+    CTRDGi_SendtoPxi(1);
     (void)*reg;
     *reg = old;
-    return fn_023808F8(saved);
+    return OS_SetIrqMask(saved);
 }
 
 /* 0x0238C2A0 */
@@ -80,7 +80,7 @@ void fn_0238C2A0(int a1, int a2) {
         dword_38098CC[0] = a2;
         dword_38098CC[4] = 1;
     } else {
-        fn_02382B38();
+        OS_Terminate();
     }
 }
 
@@ -89,7 +89,7 @@ void fn_0238C274(int unused, int flags) {
     if ((flags & 0x3F) == 2)
         fn_0238C098();
     else
-        fn_02382B38();
+        OS_Terminate();
 }
 
 /* 0x0238C1C8 */
@@ -100,8 +100,8 @@ int fn_0238C1C8(int a1) {
     int v;
     int ok;
     ok = 1;
-    v = (unsigned short)fn_0238104C();
-    fn_02381174(v);
+    v = (unsigned short)OS_GetLockID();
+    OS_LockCartridge(v);
     int i;
     for (i = 0; i < 0x4E; ++i) {
         unsigned short m = 0xFFFF;
@@ -114,14 +114,14 @@ int fn_0238C1C8(int a1) {
             break;
         }
     }
-    fn_02381040(v);
-    fn_023810E4(v);
+    OS_UnLockCartridge(v);
+    OS_ReleaseLockID(v);
     return ok;
 }
 #pragma opt_propagation reset
 
 /* 0x0238C0B4 */
-void fn_0238C0B4(void) {
+void CTRDG_CheckPullOut_Polling(void) {
     int saved;
     unsigned int counter;
 
@@ -148,8 +148,8 @@ void fn_0238C0B4(void) {
     }
     dword_3805F18 = 0;
     if (dword_38098C0 != 0) {
-        while (fn_02383024(13, 17, 0) != 0)
-            fn_02380DB0(100);
+        while (PXI_SendWordByFifo(13, 17, 0) != 0)
+            OS_Sleep(100);
     }
 }
 
@@ -158,5 +158,5 @@ void fn_0238C0B4(void) {
  * the old split transcription mimicked. */
 void CTRDGi_TerminateARM7(void) {
     fn_023833CC();
-    fn_02382B38();
+    OS_Terminate();
 }

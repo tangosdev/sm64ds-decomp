@@ -26,33 +26,33 @@ struct Nib {
     short hi:12;
 };
 
-extern void fn_02383210(unsigned int);
+extern void EXIi_SelectRcnt(unsigned int);
 
-void fn_0238A77C(u32 command, u32 reg, void *data, u32 size);
+void RtcGpioTransfer(u32 command, u32 reg, void *data, u32 size);
 void fn_0238A7E0(int *alarm);
 void fn_0238A8F8(int *alarm);
-void fn_0238AA20(const void *data);
-void fn_0238AA4C(void *data);
-void fn_0238AA78(const void *data);
-void fn_0238AAA4(void *data);
-void fn_0238AAD0(const void *data);
-void fn_0238AAFC(void *data);
-void fn_0238AB28(const void *data);
-void fn_0238AB54(void *data);
-int fn_0238AB80(const void *data);
-int fn_0238ABCC(void *data);
-int fn_0238AC18(const void *data);
-int fn_0238AC68(void *data);
-int fn_0238ACB8(const void *data);
-int fn_0238AD0C(void *data);
-void fn_0238AD60(const void *data);
-void fn_0238AD8C(void *data);
+void RTC_WriteFree(const void *data);
+void RTC_ReadFree(void *data);
+void RTC_WriteAdjust(const void *data);
+void RTC_ReadAdjust(void *data);
+void RTC_WriteStatus2(const void *data);
+void RTC_ReadStatus2(void *data);
+void RTC_WriteStatus1(const void *data);
+void RTC_ReadStatus1(void *data);
+int RTC_WriteAlarm2(const void *data);
+int RTC_ReadAlarm2(void *data);
+int RTC_WriteAlarm1(const void *data);
+int RTC_ReadAlarm1(void *data);
+int RTC_WritePulse(const void *data);
+int RTC_ReadPulse(void *data);
+void RTC_WriteTime(const void *data);
+void RTC_ReadTime(void *data);
 void fn_0238ADB8(const void *data);
-void fn_0238ADE4(void *data);
-void fn_0238AE10(const void *data);
-void fn_0238AE3C(void *data);
-void fn_0238AE68(int format);
-void fn_0238AF68(void);
+void RTC_ReadDate(void *data);
+void RTC_WriteDateTime(const void *data);
+void RTC_ReadDateTime(void *data);
+void RTC_SetHourFormat(int format);
+void RTC_Reset(void);
 void fn_0238AFA8(void);
 void fn_0238AFE8(void);
 void fn_0238B01C(u32 command, u32 reg);
@@ -60,16 +60,16 @@ void fn_0238B08C(const void *data, u32 size);
 void fn_0238B11C(void *data, u32 size);
 
 /* 0x0238AF68 */
-void fn_0238AF68(void) {
+void RTC_Reset(void) {
     unsigned short value;
 
-    fn_02383210(0x8000);
+    EXIi_SelectRcnt(0x8000);
     value = (unsigned short)((value & ~1) | 1);
-    fn_0238A77C(6, 0, &value, 1);
+    RtcGpioTransfer(6, 0, &value, 1);
 }
 
 /* 0x0238AE68 */
-void fn_0238AE68(int format) {
+void RTC_SetHourFormat(int format) {
     u32 alarm;
     RtcStatus1 status;
 
@@ -78,193 +78,193 @@ void fn_0238AE68(int format) {
         return;
     }
 
-    fn_0238AB54(&status);
+    RTC_ReadStatus1(&status);
     if (status.hour24 == (u16)format) {
         return;
     }
 
     status.hour24 = (u16)format;
-    fn_0238AB28(&status);
+    RTC_WriteStatus1(&status);
 
-    fn_0238A77C(0x86, 0x10, &alarm, 3);
+    RtcGpioTransfer(0x86, 0x10, &alarm, 3);
     if ((u16)format == 0) {
         fn_0238A8F8((int *)&alarm);
     } else {
         fn_0238A7E0((int *)&alarm);
     }
-    fn_0238A77C(6, 0x10, &alarm, 3);
+    RtcGpioTransfer(6, 0x10, &alarm, 3);
 
-    fn_0238A77C(0x86, 0x50, &alarm, 3);
+    RtcGpioTransfer(0x86, 0x50, &alarm, 3);
     if ((u16)format == 0) {
         fn_0238A8F8((int *)&alarm);
     } else {
         fn_0238A7E0((int *)&alarm);
     }
-    fn_0238A77C(6, 0x50, &alarm, 3);
+    RtcGpioTransfer(6, 0x50, &alarm, 3);
 }
 
 /* 0x0238AE3C */
-void fn_0238AE3C(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0x20, data, 7);
+void RTC_ReadDateTime(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0x20, data, 7);
 }
 
 /* 0x0238AE10 */
-void fn_0238AE10(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0x20, (void *)data, 7);
+void RTC_WriteDateTime(const void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0x20, (void *)data, 7);
 }
 
 /* 0x0238ADE4 */
-void fn_0238ADE4(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0x20, data, 4);
+void RTC_ReadDate(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0x20, data, 4);
 }
 
 /* 0x0238ADB8 */
 void fn_0238ADB8(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0x20, (void *)data, 4);
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0x20, (void *)data, 4);
 }
 
 /* 0x0238AD8C */
-void fn_0238AD8C(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0x60, data, 3);
+void RTC_ReadTime(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0x60, data, 3);
 }
 
 /* 0x0238AD60 */
-void fn_0238AD60(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0x60, (void *)data, 3);
+void RTC_WriteTime(const void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0x60, (void *)data, 3);
 }
 
 /* 0x0238AD0C */
-int fn_0238AD0C(void *data) {
+int RTC_ReadPulse(void *data) {
     unsigned short buf[4];
     int v;
 
-    fn_0238AAFC(buf);
+    RTC_ReadStatus2(buf);
     v = ((struct Nib *)buf)->lo & 0xB;
     if (v != 1)
         return 0;
-    fn_0238A77C(134, 16, data, 1);
+    RtcGpioTransfer(134, 16, data, 1);
     return 1;
 }
 
 /* 0x0238ACB8 */
-int fn_0238ACB8(const void *data) {
+int RTC_WritePulse(const void *data) {
     unsigned short buf[4];
     int v;
 
-    fn_0238AAFC(buf);
+    RTC_ReadStatus2(buf);
     v = ((struct Nib *)buf)->lo & 0xB;
     if (v != 1)
         return 0;
-    fn_0238A77C(6, 16, (void *)data, 1);
+    RtcGpioTransfer(6, 16, (void *)data, 1);
     return 1;
 }
 
 /* 0x0238AC68 */
-int fn_0238AC68(void *data) {
+int RTC_ReadAlarm1(void *data) {
     unsigned short buf[4];
     unsigned int w;
-    fn_0238AAFC(buf);
+    RTC_ReadStatus2(buf);
     w = (unsigned int)buf[0] << 28;
     w = w >> 28;
     if (w != 4)
         return 0;
-    fn_0238A77C(0x86, 0x10, data, 3);
+    RtcGpioTransfer(0x86, 0x10, data, 3);
     return 1;
 }
 
 /* 0x0238AC18 */
-int fn_0238AC18(const void *data) {
+int RTC_WriteAlarm1(const void *data) {
     unsigned short buf[4];
     unsigned int w;
-    fn_0238AAFC(buf);
+    RTC_ReadStatus2(buf);
     w = (unsigned int)buf[0] << 28;
     w = w >> 28;
     if (w != 4)
         return 0;
-    fn_0238A77C(6, 0x10, (void *)data, 3);
+    RtcGpioTransfer(6, 0x10, (void *)data, 3);
     return 1;
 }
 
 /* 0x0238ABCC */
-int fn_0238ABCC(void *data) {
+int RTC_ReadAlarm2(void *data) {
     unsigned short buf[4];
     unsigned int w;
-    fn_0238AAFC(buf);
+    RTC_ReadStatus2(buf);
     w = buf[0];
     w <<= 25;
     w >>= 31;
     if (w == 0)
         return 0;
-    fn_0238A77C(0x86, 0x50, data, 3);
+    RtcGpioTransfer(0x86, 0x50, data, 3);
     return 1;
 }
 
 /* 0x0238AB80 */
-int fn_0238AB80(const void *data) {
+int RTC_WriteAlarm2(const void *data) {
     unsigned short buf[4];
     unsigned int w;
-    fn_0238AAFC(buf);
+    RTC_ReadStatus2(buf);
     w = buf[0];
     w <<= 25;
     w >>= 31;
     if (w == 0)
         return 0;
-    fn_0238A77C(6, 0x50, (void *)data, 3);
+    RtcGpioTransfer(6, 0x50, (void *)data, 3);
     return 1;
 }
 
 /* 0x0238AB54 */
-void fn_0238AB54(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0, data, 1);
+void RTC_ReadStatus1(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0, data, 1);
 }
 
 /* 0x0238AB28 */
-void fn_0238AB28(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0, (void *)data, 1);
+void RTC_WriteStatus1(const void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0, (void *)data, 1);
 }
 
 /* 0x0238AAFC */
-void fn_0238AAFC(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0x40, data, 1);
+void RTC_ReadStatus2(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0x40, data, 1);
 }
 
 /* 0x0238AAD0 */
-void fn_0238AAD0(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0x40, (void *)data, 1);
+void RTC_WriteStatus2(const void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0x40, (void *)data, 1);
 }
 
 /* 0x0238AAA4 */
-void fn_0238AAA4(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0x30, data, 1);
+void RTC_ReadAdjust(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0x30, data, 1);
 }
 
 /* 0x0238AA78 */
-void fn_0238AA78(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0x30, (void *)data, 1);
+void RTC_WriteAdjust(const void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0x30, (void *)data, 1);
 }
 
 /* 0x0238AA4C */
-void fn_0238AA4C(void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(0x86, 0x70, data, 1);
+void RTC_ReadFree(void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(0x86, 0x70, data, 1);
 }
 
 /* 0x0238AA20 */
-void fn_0238AA20(const void *data) {
-    fn_02383210(0x8000);
-    fn_0238A77C(6, 0x70, (void *)data, 1);
+void RTC_WriteFree(const void *data) {
+    EXIi_SelectRcnt(0x8000);
+    RtcGpioTransfer(6, 0x70, (void *)data, 1);
 }
 
 /* 0x0238A8F8 */
@@ -372,7 +372,7 @@ void fn_0238A7E0(int *result) {
 }
 
 /* 0x0238A77C */
-void fn_0238A77C(u32 command, u32 reg, void *data, u32 size) {
+void RtcGpioTransfer(u32 command, u32 reg, void *data, u32 size) {
     fn_0238AFA8();
     fn_0238B01C(command, reg);
     if (command != 6) {

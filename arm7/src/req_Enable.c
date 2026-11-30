@@ -2,23 +2,20 @@
 
 #define WMSP_GetWork fn_0238E688
 #define WMSPi_CommonInit fn_02393E94
-#define PM_SetLEDPattern fn_02389D60
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
 #define MIi_CpuClear16 fn_02382C80
-#define OS_CreateAlarm fn_0238244C
-#define OS_InitMutex fn_02381874
 #define WMSP_InitVAlarm fn_02392C58
 #define WMSP_Enable fn_02393F40
 
 extern void *fn_0238E688(void);
 extern void fn_02393E94(void);
-extern void fn_02389D60(int code);
+extern void PM_SetLEDPattern(int code);
 extern unsigned short *fn_0238DE4C(void);
 extern int fn_0238DEF4(unsigned short *msg);
 extern void fn_02382C80(unsigned short count, void *dst, int n);
-extern void fn_0238244C(void *p);
-extern void fn_02381874(void *p);
+extern void OS_CreateAlarm(void *p);
+extern void OS_InitMutex(void *p);
 extern void fn_02392C58(void);
 #pragma scheduling off
 #pragma opt_propagation off

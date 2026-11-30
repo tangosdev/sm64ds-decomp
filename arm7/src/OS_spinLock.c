@@ -22,18 +22,13 @@ typedef volatile struct OSLockWord {
 
 /* Harness aliases: the enrolled ARM7 tree still uses storage names for these. */
 extern u32 dat_03806E50;
-extern void fn_02382B28(u32 cycle);              /* OS_SpinWait */
-extern s32 fn_02382AC4(void);                    /* OS_DisableInterrupts */
-extern s32 fn_02382AD8(s32 state);               /* OS_RestoreInterrupts */
-extern s32 fn_02382AF0(void);                    /* OS_DisableInterrupts_IrqAndFiq */
-extern s32 fn_02382B04(s32 state);               /* OS_RestoreInterrupts_IrqAndFiq */
+extern void OS_SpinWait(u32 cycle);              /* OS_SpinWait */
+extern s32 OS_DisableInterrupts(void);                    /* OS_DisableInterrupts */
+extern s32 OS_RestoreInterrupts(s32 state);               /* OS_RestoreInterrupts */
+extern s32 OS_DisableInterrupts_IrqAndFiq(void);                    /* OS_DisableInterrupts_IrqAndFiq */
+extern s32 OS_RestoreInterrupts_IrqAndFiq(s32 state);               /* OS_RestoreInterrupts_IrqAndFiq */
 extern u32 fn_02382EF0(u32 data, u32 *dst);      /* MI_SwapWord */
 
-#define OS_SpinWait fn_02382B28
-#define OS_DisableInterrupts fn_02382AC4
-#define OS_RestoreInterrupts fn_02382AD8
-#define OS_DisableInterrupts_IrqAndFiq fn_02382AF0
-#define OS_RestoreInterrupts_IrqAndFiq fn_02382B04
 #define MI_SwapWord fn_02382EF0
 #define isInitialized dat_03806E50
 

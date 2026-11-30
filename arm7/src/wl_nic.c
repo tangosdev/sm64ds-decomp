@@ -148,25 +148,25 @@ extern int word_380FFF4;                 /* the same pointer, scalar spelling */
 extern unsigned short half_4808004;      /* W_MODE_RST MMIO as data */
 
 /* wl_util.c static inline helper (byte-proven shape; inlines at its one use). */
-extern int fn_023830B4(int value, void *dst, int len); /* MIi_CpuClear32 */
+extern int fn_02382CB4(int value, void *dst, int len); /* MIi_CpuClear32 */
 static inline int MI_CpuClear32(void *dst, int len) {
     vu32 zero = 0;
-    return fn_023830B4(zero, dst, len);
+    return fn_02382CB4(zero, dst, len);
 }
 
 /* ---- unified no-prototype extern block: non-member callees ----
  * No-prototype spellings are compile shims, codegen-neutral for the
  * byte-proven call shapes (RxCtrl proof pattern); they also absorb the
- * fn_0238219C (OS_CancelAlarm) arity conflict: wl_mac_memory's ClearTimeOut
+ * OS_CancelAlarm (OS_CancelAlarm) arity conflict: wl_mac_memory's ClearTimeOut
  * calls it with 2 args, wl_timer's ClearPeriodicTimeOut with 1. */
-extern void fn_0238219C();  /* OS_CancelAlarm */
-extern int fn_0238222C(int *, int, int, unsigned long long, int, int);  /* OS_SetPeriodicAlarm: production shape load-bearing */
-extern int fn_023822A8(OSAlarm *alarm, u64 tick, OSAlarmHandler handler, void *arg);  /* OS_SetAlarm: u64 prototype load-bearing */
-extern unsigned long long fn_02381EB0(void);  /* OS_GetTick */
-extern int fn_0238244C();  /* OS_CreateAlarm */
-extern int fn_0238245C();  /* OS_IsAlarmAvailable */
-extern int fn_02380884();  /* OS_DisableIrqMask */
-extern void fn_023808C0();  /* OS_EnableIrqMask */
+extern void OS_CancelAlarm();  /* OS_CancelAlarm */
+extern int OS_SetPeriodicAlarm(int *, int, int, unsigned long long, int, int);  /* OS_SetPeriodicAlarm: production shape load-bearing */
+extern int OS_SetAlarm(OSAlarm *alarm, u64 tick, OSAlarmHandler handler, void *arg);  /* OS_SetAlarm: u64 prototype load-bearing */
+extern unsigned long long OS_GetTick(void);  /* OS_GetTick */
+extern int OS_CreateAlarm();  /* OS_CreateAlarm */
+extern int OS_IsAlarmAvailable();  /* OS_IsAlarmAvailable */
+extern int OS_DisableIrqMask();  /* OS_DisableIrqMask */
+extern void OS_EnableIrqMask();  /* OS_EnableIrqMask */
 extern unsigned long long fn_0238D38C();  /* 64-bit division runtime */
 extern int fn_0238D594();  /* _s32_div_f runtime */
 extern int fn_0238D7A0();  /* _u32_div runtime */
@@ -196,8 +196,6 @@ extern int fn_023A4340();  /* FLASH_Read */
 #define CopyTxFrmToMacBuf fn_023A05A4
 #define MakeBeaconFrame fn_0239F228
 #define MakePsPollFrame fn_0239E8C8
-#define OS_DisableIrqMask fn_02380884
-#define OS_EnableIrqMask fn_023808C0
 #define AddTask fn_0239477C
 #define AllocateHeapBuf fn_02394E7C
 #define SendMessageToWmDirect fn_0239AE84
@@ -1601,9 +1599,9 @@ int InitRF(void) {
 int InitializeAlarm(void) {
     int result;
 
-    if (fn_0238245C() != 0) {
-        fn_0238244C((OSAlarm *)((char *)wlWorkPlain + 0x5C0));
-        result = fn_0238244C((OSAlarm *)((char *)wlWorkPlain + 0x5EC));
+    if (OS_IsAlarmAvailable() != 0) {
+        OS_CreateAlarm((OSAlarm *)((char *)wlWorkPlain + 0x5C0));
+        result = OS_CreateAlarm((OSAlarm *)((char *)wlWorkPlain + 0x5EC));
     } else {
         u16 *errors = (u16 *)((char *)wlWorkPlain + 0x302);
         result = *errors | 0x40;
@@ -1623,7 +1621,7 @@ int WWait(u32 us) {
 
     waiting = 1;
     tick = fn_0238D594((int)us * 0x82EA, 0x40);
-    fn_023822A8(&wlWorkPlain->timeOutAlarm, (u64)tick, TimeoutDummy, (void *)&waiting);
+    OS_SetAlarm(&wlWorkPlain->timeOutAlarm, (u64)tick, TimeoutDummy, (void *)&waiting);
     do {
         r = waiting;
     } while (r != 0);
@@ -1637,7 +1635,7 @@ int WWaitus(int a1)
     volatile int v3;
     int r;
     v3 = 1;
-    fn_023822A8((OSAlarm *)((char *)dat_0380FFF4 + 0x5EC),
+    OS_SetAlarm((OSAlarm *)((char *)dat_0380FFF4 + 0x5EC),
                 (u64)(u32)fn_0238D7A0((unsigned int)(a1 * 0x82EA) >> 6, 1000),
                 TimeoutDummy, (void *)&v3);
     do {
@@ -1651,11 +1649,11 @@ int SetupPeriodicTimeOut(int a1, int a2) {
     unsigned long long now;
     unsigned long long start;
 
-    fn_0238219C(*(int *)0x0380FFF4 + 0x5C0);
+    OS_CancelAlarm(*(int *)0x0380FFF4 + 0x5C0);
     v4 = ((unsigned)a1 * 0x82EA) >> 6;
-    now = fn_02381EB0();
+    now = OS_GetTick();
     start = (unsigned long long)v4 + now;
-    return fn_0238222C((int *)(*(int *)0x0380FFF4 + 0x5C0), (unsigned)start,
+    return OS_SetPeriodicAlarm((int *)(*(int *)0x0380FFF4 + 0x5C0), (unsigned)start,
                        (unsigned)(start >> 32), (unsigned long long)v4, a2, 0);
 }
 
@@ -1663,7 +1661,7 @@ int SetupPeriodicTimeOut(int a1, int a2) {
 #define wlWorkPlain (*(WlWorkTmr **)0x0380FFF4)
 
 void ClearPeriodicTimeOut(void) {
-    fn_0238219C(&wlWorkPlain->periodicTimeOutAlarm);
+    OS_CancelAlarm(&wlWorkPlain->periodicTimeOutAlarm);
 }
 
 void WIntervalTimer(void) {
@@ -1682,7 +1680,7 @@ void WIntervalTimer(void) {
 
 void SetupTimeOut(u32 ms, OSAlarmHandler handler) {
     ClearTimeOut();
-    fn_023822A8(&wlWorkPlain->timeOutAlarm, (ms * 33514) >> 6, handler, 0);
+    OS_SetAlarm(&wlWorkPlain->timeOutAlarm, (ms * 33514) >> 6, handler, 0);
 }
 
 void SetupUsTimeOut(u32 us, OSAlarmHandler handler) {
@@ -1691,7 +1689,7 @@ void SetupUsTimeOut(u32 us, OSAlarmHandler handler) {
     ClearTimeOut();
     tick = (us * 33514) >> 6;
     tick = tick / 1000;
-    fn_023822A8(&wlWorkPlain->timeOutAlarm, tick, handler, 0);
+    OS_SetAlarm(&wlWorkPlain->timeOutAlarm, tick, handler, 0);
 }
 
 #undef wlWorkPlain
@@ -1700,7 +1698,7 @@ void ClearTimeOut(void) {
     int base;
 
     base = *(int *)0x0380FFF4;
-    fn_0238219C(base + 0x5EC, base);
+    OS_CancelAlarm(base + 0x5EC, base);
 }
 
 void DMA_Read(unsigned short *dst, unsigned short *src, int count) {

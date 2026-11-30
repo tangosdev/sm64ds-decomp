@@ -27,38 +27,38 @@ extern int unk_3806F2C[];
 extern int SDK_SYS_STACKSIZE;
 extern int SDK_IRQ_STACKSIZE;
 
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
-extern int fn_02382B1C(void);
-extern void fn_02382B38(void);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
+extern int OS_GetProcessorMode(void);
+extern void OS_Terminate(void);
 extern void fn_02382CB4(int, int, int);
 extern int fn_02381484(int *);
 extern int fn_023814B8(int);
 extern void fn_02381420(int, int, int);
-extern void fn_0238172C(int);
-extern void fn_0238244C(void *);
-extern void fn_023822A8(void *, unsigned, int, void *, int);
+extern void OSi_UnlockAllMutex(int);
+extern void OS_CreateAlarm(void *);
+extern void OS_SetAlarm(void *, unsigned, int, void *, int);
 extern void sub_37F8000(void);
 
-int fn_023813EC(void);
-int *fn_02381384(int *);
-int *fn_0238133C(int *);
-void fn_02381210(void);
-int fn_02381110(int, int, int, int, int, int);
-int fn_023810B8(void);
-int fn_02381050(unsigned short *);
-int fn_02380FE0(unsigned short *);
-int fn_02380FAC(int *);
-int *fn_02380F80(void);
-int fn_02380EC0(void);
-int fn_02380E10(int *, int);
-int fn_02380DB0(int);
-void fn_02380DA4(int);
-int fn_02380D70(int);
+int OSi_SearchFreeEntry(void);
+int *OSi_InsertThreadToList(int *);
+int *OSi_RemoveThreadFromList(int *);
+void OS_InitThread(void);
+int OS_CreateThread(int, int, int, int, int, int);
+int OSi_ExitThread(void);
+int OS_SleepThread(unsigned short *);
+int OS_WakeupThread(unsigned short *);
+int OS_WakeupThreadDirect(int *);
+int *OS_SelectThread(void);
+int OSi_RescheduleThread(void);
+int OS_SetThreadPriority(int *, int);
+int OS_Sleep(int);
+void OSi_SleepAlarmCallback(int);
+int OS_SetSwitchThreadCallback(int);
 void fn_02380D6C(void);
 
 /* 0x023813EC */
-int fn_023813EC(void) {
+int OSi_SearchFreeEntry(void) {
     int i;
     for (i = 0; i < 16; i++) {
         if (dat_03806E60.info.entry[i] == 0)
@@ -68,7 +68,7 @@ int fn_023813EC(void) {
 }
 
 /* 0x02381384 */
-int *fn_02381384(int *node) {
+int *OSi_InsertThreadToList(int *node) {
     int *cur;
     int *prev;
 
@@ -90,7 +90,7 @@ int *fn_02381384(int *node) {
 }
 
 /* 0x0238133C */
-int *fn_0238133C(int *node) {
+int *OSi_RemoveThreadFromList(int *node) {
     int *base;
     int *cur;
     int *prev;
@@ -114,7 +114,7 @@ int *fn_0238133C(int *node) {
 }
 
 /* 0x02381210 */
-void fn_02381210(void) {
+void OS_InitThread(void) {
     int i;
     int stackLo;
     int sysSize;
@@ -156,26 +156,26 @@ void fn_02381210(void) {
     *(unsigned short *)((char *)&dat_03806E60 + 0) = 0;
     *(unsigned short *)((char *)&dat_03806E60 + 4) = 0;
     *(int *)0x027FFFA4 = (int)&dat_03806E60;
-    fn_02380D70(0);
+    OS_SetSwitchThreadCallback(0);
 }
 
 /* 0x02381110 */
-int fn_02381110(int a1, int a2, int a3, int a4, int a5, int a6) {
+int OS_CreateThread(int a1, int a2, int a3, int a4, int a5, int a6) {
     int tok;
     int slot;
     int span;
     int zero;
 
-    tok = fn_02382AC4();
-    slot = fn_023813EC();
+    tok = OS_DisableInterrupts();
+    slot = OSi_SearchFreeEntry();
     if (slot < 0)
-        return fn_02382AD8(tok);
+        return OS_RestoreInterrupts(tok);
     *(int *)(a1 + 84) = a6;
     *(int *)(a1 + 80) = slot;
     *(int *)(a1 + 72) = 0;
     *(int *)(a1 + 88) = 0;
     dat_03806E60.info.entry[slot] = a1;
-    fn_02381384((int *)a1);
+    OSi_InsertThreadToList((int *)a1);
     *(volatile int *)((char *)a1 + 108) = a4;
     span = a4 - a5;
     *(volatile int *)((char *)a1 + 104) = span;
@@ -186,7 +186,7 @@ int fn_02381110(int a1, int a2, int a3, int a4, int a5, int a6) {
     *(short *)(a1 + 116) = (short)zero;
     fn_02381420(a1, a2, a4 - 4);
     *(int *)(a1 + 4) = a3;
-    *(int *)(a1 + 60) = (int)fn_023810B8;
+    *(int *)(a1 + 60) = (int)OSi_ExitThread;
     {
         volatile int arg0;
 
@@ -196,38 +196,38 @@ int fn_02381110(int a1, int a2, int a3, int a4, int a5, int a6) {
     *(int *)(a1 + 92) = 0;
     *(int *)(a1 + 96) = 0;
     *(int *)(a1 + 100) = 0;
-    return fn_02382AD8(tok);
+    return OS_RestoreInterrupts(tok);
 }
 
 /* 0x023810B8 */
-int fn_023810B8(void) {
+int OSi_ExitThread(void) {
     int *obj;
 
-    fn_02382AC4();
+    OS_DisableInterrupts();
     obj = (int *)*dat_03806E58;
-    fn_0238172C((int)obj);
-    fn_0238133C(obj);
+    OSi_UnlockAllMutex((int)obj);
+    OSi_RemoveThreadFromList(obj);
     dat_03806E60.info.entry[obj[20]] = 0;
     obj[18] = 2;
-    fn_02380FE0((unsigned short *)((char *)obj + 0x74));
-    return fn_02380EC0();
+    OS_WakeupThread((unsigned short *)((char *)obj + 0x74));
+    return OSi_RescheduleThread();
 }
 
 /* 0x02381050 */
-int fn_02381050(unsigned short *a1) {
-    int v2 = fn_02382AC4();
+int OS_SleepThread(unsigned short *a1) {
+    int v2 = OS_DisableInterrupts();
     int *v3 = *dat_03806E58;
 
     if (a1 != 0)
         *a1 |= (unsigned short)(1 << v3[0x14]);
     v3[0x12] = 0;
-    fn_02380EC0();
-    return fn_02382AD8(v2);
+    OSi_RescheduleThread();
+    return OS_RestoreInterrupts(v2);
 }
 
 /* 0x02380FE0 */
-int fn_02380FE0(unsigned short *a1) {
-    int v2 = fn_02382AC4();
+int OS_WakeupThread(unsigned short *a1) {
+    int v2 = OS_DisableInterrupts();
     unsigned int v3 = *a1;
     int *i;
 
@@ -239,22 +239,22 @@ int fn_02380FE0(unsigned short *a1) {
             i = (int *)i[0x13];
         }
         *a1 = 0;
-        fn_02380EC0();
+        OSi_RescheduleThread();
     }
-    return fn_02382AD8(v2);
+    return OS_RestoreInterrupts(v2);
 }
 
 /* 0x02380FAC */
-int fn_02380FAC(int *a1) {
-    int v2 = fn_02382AC4();
+int OS_WakeupThreadDirect(int *a1) {
+    int v2 = OS_DisableInterrupts();
 
     a1[0x12] = 1;
-    fn_02380EC0();
-    return fn_02382AD8(v2);
+    OSi_RescheduleThread();
+    return OS_RestoreInterrupts(v2);
 }
 
 /* 0x02380F80 */
-int *fn_02380F80(void) {
+int *OS_SelectThread(void) {
     int *node;
 
     for (node = (int *)dat_03806E60.words[3]; node != 0 && node[0x12] != 1; node = (int *)node[0x13])
@@ -263,18 +263,18 @@ int *fn_02380F80(void) {
 }
 
 /* 0x02380EC0 */
-int fn_02380EC0(void) {
+int OSi_RescheduleThread(void) {
     OSThreadInfo *w = &dat_03806E60.info;
     int *v2;
     int v3;
     int r;
 
-    if (w->irqDepth != 0 || fn_02382B1C() == 0x12) {
+    if (w->irqDepth != 0 || OS_GetProcessorMode() == 0x12) {
         w->isNeedRescheduling = 1;
         return 1;
     }
     v2 = *dat_03806E58;
-    v3 = (int)fn_02380F80();
+    v3 = (int)OS_SelectThread();
     if (v2 == (int *)v3)
         return v3;
     if (v3 == 0)
@@ -291,10 +291,10 @@ int fn_02380EC0(void) {
 }
 
 /* 0x02380E10 */
-int fn_02380E10(int *a1, int a2) {
+int OS_SetThreadPriority(int *a1, int a2) {
     int *v4 = (int *)dat_03806E60.words[3];
     int *v5 = 0;
-    int v6 = fn_02382AC4();
+    int v6 = OS_DisableInterrupts();
 
     while (v4 != 0 && v4 != a1) {
         v5 = v4;
@@ -302,7 +302,7 @@ int fn_02380E10(int *a1, int a2) {
     }
     if (v4 != 0 && v4 != &dat_03806EB4)
         goto work;
-    fn_02382AD8(v6);
+    OS_RestoreInterrupts(v6);
     return 0;
 work:
     if (v4[0x15] != a2) {
@@ -311,35 +311,35 @@ work:
         else
             v5[0x13] = a1[0x13];
         a1[0x15] = a2;
-        fn_02381384((int *)a1);
-        fn_02380EC0();
+        OSi_InsertThreadToList((int *)a1);
+        OSi_RescheduleThread();
     }
-    fn_02382AD8(v6);
+    OS_RestoreInterrupts(v6);
     return 1;
 }
 
 /* 0x02380DB0 */
-int fn_02380DB0(int a1) {
+int OS_Sleep(int a1) {
     char v3[44];
 
-    fn_0238244C(v3);
-    fn_023822A8(v3, ((unsigned)(a1 * 0x82EA)) >> 6, 0,
-                (void *)fn_02380DA4, (int)*dat_03806E58);
-    return fn_02381050(0);
+    OS_CreateAlarm(v3);
+    OS_SetAlarm(v3, ((unsigned)(a1 * 0x82EA)) >> 6, 0,
+                (void *)OSi_SleepAlarmCallback, (int)*dat_03806E58);
+    return OS_SleepThread(0);
 }
 
 /* 0x02380DA4 */
-void fn_02380DA4(int a1) {
-    fn_02380FAC((int *)a1);
+void OSi_SleepAlarmCallback(int a1) {
+    OS_WakeupThreadDirect((int *)a1);
 }
 
 /* 0x02380D70 */
-int fn_02380D70(int a1) {
-    int v2 = fn_02382AC4();
+int OS_SetSwitchThreadCallback(int a1) {
+    int v2 = OS_DisableInterrupts();
     int v3 = dat_03806E60.words[4];
 
     dat_03806E60.words[4] = a1;
-    fn_02382AD8(v2);
+    OS_RestoreInterrupts(v2);
     return v3;
 }
 

@@ -20,8 +20,6 @@
 #define WMSP_GetWork fn_0238E688
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
-#define OS_LockMutex fn_023817E0
-#define OS_UnlockMutex fn_0238176C
 #define MIi_CpuClear16 fn_02382C80
 #define MI_CpuCopy8 fn_02382C98
 #define WMSP_WL_MaMp fn_0238FE74

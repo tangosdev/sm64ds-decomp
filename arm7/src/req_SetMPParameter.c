@@ -5,8 +5,6 @@
  * unconditionally. */
 
 #define WMSP_GetWork fn_0238E688
-#define OS_DisableInterrupts fn_02382AC4
-#define OS_RestoreInterrupts fn_02382AD8
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
 

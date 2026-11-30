@@ -25,12 +25,12 @@ extern int fn_023882B0(int a1, int a2, int a3, ...);
 extern int fn_023883FC(int a1, int a2);
 extern int fn_02388CD8(int a1);
 extern int fn_02388288(void);
-extern int fn_02382AC4(void);
-extern void fn_02382AD8(int irq);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int irq);
 extern int fn_023883E0(int module);
 extern void fn_023883C8(int module);
 extern void fn_02388384(int module);
-extern int fn_023808C0(int a1);
+extern int OS_EnableIrqMask(int a1);
 extern unsigned fn_0238BD5C(unsigned a1, int a2);
 extern void *fn_0238BCF0(int a1);
 extern void *fn_0238BCA4(int a1);
@@ -201,15 +201,15 @@ void fn_0238B644(unsigned a1) {
 void fn_0238B3E8(int *a1) {
     switch (a1[1]) {
     case 0x40: {
-        int v3 = fn_02382AC4();
+        int v3 = OS_DisableInterrupts();
         if (fn_023883E0(2) == 0) {
-            fn_02382AD8(v3);
+            OS_RestoreInterrupts(v3);
             fn_023883FC((unsigned short)a1[1], 4);
             return;
         } else {
             int v4;
             fn_023883C8(2);
-            fn_02382AD8(v3);
+            OS_RestoreInterrupts(v3);
             if ((a1[2] & 1) == 1) {
                 v4 = fn_0238B900();
                 if ((a1[2] & 2) != 0)
@@ -234,10 +234,10 @@ void fn_0238B3E8(int *a1) {
             int v9;
             ((unsigned short *)&word_380986C)[29] = 0;
             ((unsigned short *)&word_380986C)[28] = 0;
-            v9 = fn_02382AC4();
-            fn_023808C0(64);
+            v9 = OS_DisableInterrupts();
+            OS_EnableIrqMask(64);
             fn_0238BCF0((int)fn_0238BD5C(64, (int)fn_0238B1D4));
-            fn_02382AD8(v9);
+            OS_RestoreInterrupts(v9);
             *(volatile unsigned short *)0x400010C = ((unsigned short *)&word_380986C)[26];
             *(volatile unsigned short *)0x400010E = ((unsigned short *)&word_380986C)[27] | 0xC0;
             fn_023883FC((unsigned short)a1[1], 0);
@@ -252,9 +252,9 @@ void fn_0238B3E8(int *a1) {
         if ((unsigned)(w8 - 3) <= 1) {
             int v12;
             *(volatile unsigned short *)0x400010E &= ~0x80;
-            v12 = fn_02382AC4();
+            v12 = OS_DisableInterrupts();
             fn_0238BCA4((int)fn_0238BD5C(64, 0));
-            fn_02382AD8(v12);
+            OS_RestoreInterrupts(v12);
             if (((int *)&word_380986C)[8] == 3)
                 fn_023883FC(0x42, 0);
             else
@@ -277,12 +277,12 @@ void fn_0238B3E8(int *a1) {
 /* 0x0238B1D4 */
 void fn_0238B1D4(void) {
     if (!fn_02388288()) {
-        int irq = fn_02382AC4();
+        int irq = OS_DisableInterrupts();
         if (!fn_023883E0(2)) {
-            fn_02382AD8(irq);
+            OS_RestoreInterrupts(irq);
         } else {
             fn_023883C8(2);
-            fn_02382AD8(irq);
+            OS_RestoreInterrupts(irq);
             if ((word_380986C.flags & 1) == 1) {
                 word_380986C.sample12 = fn_0238B900();
                 if (word_380986C.flags & 2) {

@@ -5,7 +5,7 @@ extern void fn_0238E610(unsigned short *a1);
 extern int fn_0238D594(int, int);
 extern void fn_02382C98(void *src, void *dst, unsigned int n);
 extern void fn_02393E94(void);
-extern void fn_02389D60(int code);
+extern void PM_SetLEDPattern(int code);
 extern int fn_02394054(unsigned short *a, unsigned short *b);
 extern unsigned short *fn_0238DE4C(void);
 extern int fn_0238DEF4(unsigned short *msg);
@@ -59,7 +59,7 @@ void fn_02390518(int *a1) {
     obj[0] = a1[2];
     obj[2] = a1[3];
     fn_02393E94();
-    fn_02389D60(0xF);
+    PM_SetLEDPattern(0xF);
     *(unsigned short *)obj[0] = 1;
     if (fn_02394054(&tmp[0], &tmp[1]) == 0) {
         unsigned short *msg = fn_0238DE4C();

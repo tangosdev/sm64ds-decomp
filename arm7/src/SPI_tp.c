@@ -35,22 +35,22 @@ typedef struct TpRequest {
 
 extern TpWork word_3809424;
 
-extern int fn_02382AC4(void);
-extern void fn_02382AD8(int irq);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int irq);
 extern int fn_023883E0(int module);
 extern void fn_023883C8(int module);
 extern void fn_02388384(int module);
 extern void fn_023883FC(int command, int result);
 extern void fn_02388CE8(TpSample *sample, int range, int count);
-extern void fn_023827AC(u32 *alarm, int line, int shot, void (*handler)(void *), void *arg);
-extern void fn_02382568(u32 tag);
+extern void OS_SetPeriodicVAlarm(u32 *alarm, int line, int shot, void (*handler)(void *), void *arg);
+extern void OS_CancelVAlarms(u32 tag);
 extern void fn_02388720(void *arg);
 extern int fn_023882B0(int, int, int, ...);
 extern int fn_023886C0(unsigned short, unsigned short);
-extern int fn_023829B0(void);
-extern void fn_023829C0(void);
-extern void fn_0238299C(u32 *);
-extern int fn_023825DC(u32 *, int);
+extern int OS_IsVAlarmAvailable(void);
+extern void OS_InitVAlarm(void);
+extern void OS_CreateVAlarm(u32 *);
+extern int OS_SetVAlarmTag(u32 *, int);
 extern void fn_02388CD8(int);
 
 void fn_02388B80(void);
@@ -69,12 +69,12 @@ void fn_02388B80(void)
         word_3809424.command[v2] = 0;
         ++v2;
     } while (v2 < 16);
-    if (fn_023829B0() == 0)
-        fn_023829C0();
+    if (OS_IsVAlarmAvailable() == 0)
+        OS_InitVAlarm();
     v2 = 0;
     do {
-        fn_0238299C(&word_3809424.alarms[8 * v2]);
-        fn_023825DC(&word_3809424.alarms[8 * v2], v4);
+        OS_CreateVAlarm(&word_3809424.alarms[8 * v2]);
+        OS_SetVAlarmTag(&word_3809424.alarms[8 * v2], v4);
         ++v2;
     } while (v2 < 4);
     while (*(volatile unsigned short *)0x40001C0 & 0x80)
@@ -168,14 +168,14 @@ void fn_02388798(TpRequest *request) {
             break;
         }
     case 0: {
-        int irq = fn_02382AC4();
+        int irq = OS_DisableInterrupts();
         if (!fn_023883E0(0)) {
-            fn_02382AD8(irq);
+            OS_RestoreInterrupts(irq);
             fn_023883FC((u16)request->command, 4);
             break;
         }
         fn_023883C8(0);
-        fn_02382AD8(irq);
+        OS_RestoreInterrupts(irq);
         {
             TpSample result;
             fn_02388CE8(&result, word_3809424.range, word_3809424.count);
@@ -196,7 +196,7 @@ void fn_02388798(TpRequest *request) {
             for (i = 0; i < request->count; i++) {
                 u16 line = (u16)((request->start + i * 263u / request->count) % 263u);
                 word_3809424.lines[i] = (s16)line;
-                fn_023827AC(&word_3809424.alarms[i * 8], word_3809424.lines[i], 0,
+                OS_SetPeriodicVAlarm(&word_3809424.alarms[i * 8], word_3809424.lines[i], 0,
                             fn_02388720, (void *)i);
             }
             fn_023883FC((u16)request->command, 0);
@@ -207,7 +207,7 @@ void fn_02388798(TpRequest *request) {
         break;
     case 2:
         if (word_3809424.state == 3) {
-            fn_02382568(0x54505641);
+            OS_CancelVAlarms(0x54505641);
             fn_023883FC((u16)request->command, 0);
             word_3809424.state = 0;
         } else {

@@ -51,9 +51,9 @@ typedef struct {
 #define wlMan (*(WlWork **)0x0380FFF4)
 
 extern int dword_380FFF4[];
-extern u32 fn_02380884(u32);       /* OS_DisableIrqMask */
-extern int fn_023808C0(int);       /* OS_EnableIrqMask */
-extern void fn_02380978(int, int); /* OS_SetIrqFunction */
+extern u32 OS_DisableIrqMask(u32);       /* OS_DisableIrqMask */
+extern int OS_EnableIrqMask(int);       /* OS_EnableIrqMask */
+extern void OS_SetIrqFunction(int, int); /* OS_SetIrqFunction */
 extern void fn_0239477C(int, int); /* AddTask */
 extern void fn_02394FC4(int);      /* SetFatalErr */
 extern void fn_02395008(void);     /* WCheckTxBuf */
@@ -748,7 +748,7 @@ void MacBugTxMp(void) {
     u32 x, i;
     u16 seqCtrl, seqCtrl2;
 
-    x = fn_02380884(0x1000000);
+    x = OS_DisableIrqMask(0x1000000);
     seqCtrl = WL_REG(0x210);
     WL_REG(0x244) = 0x1000;
     for (i = 100; i; --i) {
@@ -758,7 +758,7 @@ void MacBugTxMp(void) {
     }
     WL_REG(0x244) = 0;
     WlIntrMpEnd(0);
-    fn_023808C0(x);
+    OS_EnableIrqMask(x);
 }
 
 /* ---- AdjustRingPointer ---- */
@@ -802,7 +802,7 @@ static int CheckKeyTxEnd(void) {
 
 /* ---- InitializeIntr ---- */
 void InitializeIntr(void) {
-    fn_02380978(0x1000000, (int)WlIntr);
-    fn_023808C0(0x1000000);
+    OS_SetIrqFunction(0x1000000, (int)WlIntr);
+    OS_EnableIrqMask(0x1000000);
 }
 

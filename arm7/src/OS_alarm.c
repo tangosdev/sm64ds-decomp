@@ -3,39 +3,39 @@
 extern int dword_3806FE4[2];
 extern unsigned short word_3806FE0;
 
-extern unsigned long long fn_02381EB0(void);
-extern void fn_02381E94(int);
-extern void *fn_0238092C(int a1, int a2, int a3);
-extern int fn_02380884(int);
-extern int fn_023808C0(int a1);
+extern unsigned long long OS_GetTick(void);
+extern void OSi_SetTimerReserved(int);
+extern void *OSi_EnterDmaCallback(int a1, int a2, int a3);
+extern int OS_DisableIrqMask(int);
+extern int OS_EnableIrqMask(int a1);
 extern unsigned long long fn_0238D38C(unsigned, unsigned, unsigned, unsigned);
-extern void fn_02382B38(void);
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
+extern void OS_Terminate(void);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
 
 struct S12 { int a, b, c; long long v; };
 
-int fn_023824BC(int a1);
-int fn_0238246C(void);
-unsigned fn_0238245C(void);
-int *fn_0238244C(int *a1);
-int *fn_0238231C(int *a1, long long st);
-int fn_023822A8(int *a1, unsigned long long stamp, int a4, int a5);
-int fn_0238222C(int *a1, int a2, int a3, int a4, int a5, int a6, int a7);
-int fn_0238219C(int *a1);
-int fn_0238209C(void);
+int OSi_SetTimer(int a1);
+int OS_InitAlarm(void);
+unsigned OS_IsAlarmAvailable(void);
+int *OS_CreateAlarm(int *a1);
+int *OSi_InsertAlarm(int *a1, long long st);
+int OS_SetAlarm(int *a1, unsigned long long stamp, int a4, int a5);
+int OS_SetPeriodicAlarm(int *a1, int a2, int a3, int a4, int a5, int a6, int a7);
+int OS_CancelAlarm(int *a1);
+int OSi_AlarmHandler(void);
 void fn_0238208C(void);
 
 /* 0x023824BC */
-int fn_023824BC(int a1) {
+int OSi_SetTimer(int a1) {
     unsigned long long v2;
     long long v3;
     unsigned int v4;
 
-    v2 = fn_02381EB0();
+    v2 = OS_GetTick();
     *(unsigned short *)0x4000106 = 0;
     v3 = ((struct S12 *)a1)->v - v2;
-    fn_0238092C(1, (int)fn_0238208C, 0);
+    OSi_EnterDmaCallback(1, (int)fn_0238208C, 0);
     v4 = 0;
     if (v3 - v4 < 0)
         v4 = 0xFFFE;
@@ -43,38 +43,38 @@ int fn_023824BC(int a1) {
         v4 = (unsigned short)~(unsigned)v3;
     *(unsigned short *)0x4000104 = (unsigned short)v4;
     *(unsigned short *)0x4000106 = 0xC1;
-    return fn_023808C0(16);
+    return OS_EnableIrqMask(16);
 }
 
 /* 0x0238246C */
-int fn_0238246C(void) {
+int OS_InitAlarm(void) {
     unsigned r = word_3806FE0;
     if (r == 0) {
         word_3806FE0 = 1;
-        fn_02381E94(1);
+        OSi_SetTimerReserved(1);
         dword_3806FE4[0] = 0;
         dword_3806FE4[1] = 0;
-        return fn_02380884(16);
+        return OS_DisableIrqMask(16);
     }
     return r;
 }
 
 /* 0x0238245C */
-unsigned fn_0238245C(void) {
+unsigned OS_IsAlarmAvailable(void) {
     return word_3806FE0;
 }
 
 /* 0x0238244C */
-int *fn_0238244C(int *a1) {
+int *OS_CreateAlarm(int *a1) {
     *a1 = 0;
     a1[2] = 0;
     return a1;
 }
 
 /* 0x0238231C */
-int *fn_0238231C(int *a1, long long st) {
+int *OSi_InsertAlarm(int *a1, long long st) {
     if (*(unsigned long long *)((int *)a1 + 7) != 0) {
-        unsigned long long v6 = fn_02381EB0();
+        unsigned long long v6 = OS_GetTick();
         st = *(unsigned long long *)((int *)a1 + 9);
         if (st < v6) {
             unsigned long long vv = *(unsigned long long *)((int *)a1 + 7);
@@ -103,7 +103,7 @@ int *fn_0238231C(int *a1, long long st) {
                         return r;
                     } else {
                         dword_3806FE4[0] = (int)a1;
-                        return (int *)fn_023824BC((int)a1);
+                        return (int *)OSi_SetTimer((int)a1);
                     }
                 }
             }
@@ -120,48 +120,48 @@ int *fn_0238231C(int *a1, long long st) {
             } else {
                 dword_3806FE4[1] = (int)a1;
                 dword_3806FE4[0] = (int)a1;
-                return (int *)fn_023824BC((int)a1);
+                return (int *)OSi_SetTimer((int)a1);
             }
         }
     }
 }
 
 /* 0x023822A8 */
-int fn_023822A8(int *a1, unsigned long long stamp, int a4, int a5) {
+int OS_SetAlarm(int *a1, unsigned long long stamp, int a4, int a5) {
     int lock;
     if (a1 == 0 || *a1 != 0)
-        fn_02382B38();
-    lock = fn_02382AC4();
+        OS_Terminate();
+    lock = OS_DisableInterrupts();
     a1[7] = 0;
     a1[8] = 0;
     *a1 = a4;
     a1[1] = a5;
-    fn_0238231C(a1, fn_02381EB0() + stamp);
-    return fn_02382AD8(lock);
+    OSi_InsertAlarm(a1, OS_GetTick() + stamp);
+    return OS_RestoreInterrupts(lock);
 }
 
 /* 0x0238222C */
-int fn_0238222C(int *a1, int a2, int a3, int a4, int a5, int a6, int a7) {
+int OS_SetPeriodicAlarm(int *a1, int a2, int a3, int a4, int a5, int a6, int a7) {
     int t5 = a5;
     int v11;
     if (a1 == 0 || (t5 = a5, *a1 != 0))
-        fn_02382B38();
-    v11 = fn_02382AC4();
+        OS_Terminate();
+    v11 = OS_DisableInterrupts();
     a1[7] = a4;
     a1[8] = t5;
     a1[9] = a2;
     a1[10] = a3;
     *a1 = a6;
     a1[1] = a7;
-    fn_0238231C(a1, 0);
-    return fn_02382AD8(v11);
+    OSi_InsertAlarm(a1, 0);
+    return OS_RestoreInterrupts(v11);
 }
 
 /* 0x0238219C */
-int fn_0238219C(int *a1) {
-    int v3 = fn_02382AC4();
+int OS_CancelAlarm(int *a1) {
+    int v3 = OS_DisableInterrupts();
     if (*a1 == 0)
-        return fn_02382AD8(v3);
+        return OS_RestoreInterrupts(v3);
     {
         int v5 = a1[6];
         if (v5 == 0)
@@ -175,30 +175,30 @@ int fn_0238219C(int *a1) {
             } else {
                 dword_3806FE4[0] = v5;
                 if (v5 != 0)
-                    fn_023824BC(v5);
+                    OSi_SetTimer(v5);
             }
         }
         a1[0] = 0;
         a1[7] = 0;
         a1[8] = 0;
-        return fn_02382AD8(v3);
+        return OS_RestoreInterrupts(v3);
     }
 }
 
 /* 0x0238209C */
-int fn_0238209C(void) {
+int OSi_AlarmHandler(void) {
     unsigned long long v0;
     *(volatile unsigned short *)0x4000106 = 0;
-    fn_02380884(16);
+    OS_DisableIrqMask(16);
     *(int *)0x0380FFF8 |= 0x10;
-    v0 = fn_02381EB0();
+    v0 = OS_GetTick();
     {
         int *v2 = (int *)dword_3806FE4[0];
         int *v1 = dword_3806FE4;
         if (v2 == 0)
             return (int)v0;
     if (v0 < *(unsigned long long *)(v2 + 3))
-        return fn_023824BC((int)v2);
+        return OSi_SetTimer((int)v2);
     {
         int v3 = v2[6];
         v1[0] = v3;
@@ -214,13 +214,13 @@ int fn_0238209C(void) {
                 ((void (*)(int))v4)(v2[1]);
             if (*(unsigned long long *)(v2 + 7) != 0) {
                 *v2 = v4;
-                fn_0238231C(v2, 0);
+                OSi_InsertAlarm(v2, 0);
             }
         }
         {
             int h = dword_3806FE4[0];
             if (h != 0)
-                return fn_023824BC(h);
+                return OSi_SetTimer(h);
             return h;
         }
     }
@@ -230,7 +230,7 @@ int fn_0238209C(void) {
 /* 0x0238208C */
 asm void fn_0238208C(void) {
     stmfd sp!, {lr}
-    bl fn_0238209C
+    bl OSi_AlarmHandler
     ldmfd sp!, {lr}
     bx lr
 }

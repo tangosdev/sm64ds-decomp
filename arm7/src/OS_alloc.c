@@ -1,20 +1,20 @@
 /* OS heap allocation (ARM7). */
 
 extern int *unk_3806FA8[];
-extern int fn_02382AC4(void);
-extern int fn_02382AD8(int);
+extern int OS_DisableInterrupts(void);
+extern int OS_RestoreInterrupts(int);
 
-int *fn_02381E78(int *a1, int *a2);
-int fn_02381E50(int a1, int *a2);
-int *fn_02381D94(int *result, int *a2);
-int *fn_02381C7C(int a1, int a2, int a3);
-int fn_02381C08(int a1, int a2, int a3);
-int fn_02381BCC(int a1, int a2);
-int fn_02381B24(int a1, int *a2, int a3, int a4);
-int fn_02381A7C(int a1, int a2, int a3);
+int *DLAddFront(int *a1, int *a2);
+int DLExtract(int a1, int *a2);
+int *DLInsert(int *result, int *a2);
+int *OS_AllocFromHeap(int a1, int a2, int a3);
+int OS_FreeToHeap(int a1, int a2, int a3);
+int OS_SetCurrentHeap(int a1, int a2);
+int OS_InitAlloc(int a1, int *a2, int a3, int a4);
+int OS_CreateHeap(int a1, int a2, int a3);
 
 /* 0x02381E78 */
-int *fn_02381E78(int *a1, int *a2) {
+int *DLAddFront(int *a1, int *a2) {
     a2[1] = (int)a1;
     *a2 = 0;
     if (a1 != 0)
@@ -23,7 +23,7 @@ int *fn_02381E78(int *a1, int *a2) {
 }
 
 /* 0x02381E50 */
-int fn_02381E50(int a1, int *a2) {
+int DLExtract(int a1, int *a2) {
     int *v2 = (int *)a2[1];
     if (v2 != 0)
         *v2 = *a2;
@@ -34,7 +34,7 @@ int fn_02381E50(int a1, int *a2) {
 }
 
 /* 0x02381D94 */
-int *fn_02381D94(int *result, int *a2) {
+int *DLInsert(int *result, int *a2) {
     int *v3;
     int *v2;
     v2 = result;
@@ -72,16 +72,16 @@ int *fn_02381D94(int *result, int *a2) {
 }
 
 /* 0x02381C7C */
-int *fn_02381C7C(int a1, int a2, int a3) {
+int *OS_AllocFromHeap(int a1, int a2, int a3) {
     int v10;
     int *i;
     int v6;
     int *v8;
     int *head;
-    v6 = fn_02382AC4();
+    v6 = OS_DisableInterrupts();
     v8 = unk_3806FA8[a1];
     if (v8 == 0) {
-        fn_02382AD8(v6);
+        OS_RestoreInterrupts(v6);
         return 0;
     }
     if (a2 < 0)
@@ -96,13 +96,13 @@ int *fn_02381C7C(int a1, int a2, int a3) {
         i = (int *)i[1];
     }
     if (i == 0) {
-        fn_02382AD8(v6);
+        OS_RestoreInterrupts(v6);
         return 0;
     }
     {
         unsigned int v13 = i[2] - a3;
         if (v13 < 0x40) {
-            *(int *)(v10 + 4) = (int)fn_02381E50((int)head, i);
+            *(int *)(v10 + 4) = (int)DLExtract((int)head, i);
         } else {
             int *v14;
             int *v15;
@@ -119,41 +119,41 @@ int *fn_02381C7C(int a1, int a2, int a3) {
             else
                 *(int *)(v10 + 4) = (int)v14;
         }
-        *(int *)(v10 + 8) = (int)fn_02381E78(*(int **)(v10 + 8), i);
-        fn_02382AD8(v6);
+        *(int *)(v10 + 8) = (int)DLAddFront(*(int **)(v10 + 8), i);
+        OS_RestoreInterrupts(v6);
         return i + 8;
     }
 }
 
 /* 0x02381C08 */
-int fn_02381C08(int a1, int a2, int a3) {
+int OS_FreeToHeap(int a1, int a2, int a3) {
     int v8;
     int *v7;
     int v6;
-    v6 = fn_02382AC4();
+    v6 = OS_DisableInterrupts();
     v7 = unk_3806FA8[a1];
     if (a2 < 0)
         a2 = *v7;
     v8 = a3 - 32;
     a1 = v7[4] + 12 * a2;
-    *(int *)(a1 + 8) = fn_02381E50(*(int *)(a1 + 8), (int *)v8);
-    *(int *)(a1 + 4) = (int)fn_02381D94(*(int **)(a1 + 4), (int *)v8);
-    return fn_02382AD8(v6);
+    *(int *)(a1 + 8) = DLExtract(*(int *)(a1 + 8), (int *)v8);
+    *(int *)(a1 + 4) = (int)DLInsert(*(int **)(a1 + 4), (int *)v8);
+    return OS_RestoreInterrupts(v6);
 }
 
 /* 0x02381BCC */
-int fn_02381BCC(int a1, int a2) {
-    int v4 = fn_02382AC4();
+int OS_SetCurrentHeap(int a1, int a2) {
+    int v4 = OS_DisableInterrupts();
     int *v5 = unk_3806FA8[a1];
     int v6 = *v5;
     *v5 = a2;
-    fn_02382AD8(v4);
+    OS_RestoreInterrupts(v4);
     return v6;
 }
 
 /* 0x02381B24 */
-int fn_02381B24(int a1, int *a2, int a3, int a4) {
-    int v8 = fn_02382AC4();
+int OS_InitAlloc(int a1, int *a2, int a3, int a4) {
+    int v8 = OS_DisableInterrupts();
     int i;
     int v;
     unk_3806FA8[a1] = a2;
@@ -169,13 +169,13 @@ int fn_02381B24(int a1, int *a2, int a3, int a4) {
     *a2 = -1;
     a2[2] = (a2[4] + v + 31) & ~0x1f;
     a2[3] = a3 & ~0x1f;
-    fn_02382AD8(v8);
+    OS_RestoreInterrupts(v8);
     return a2[2];
 }
 
 /* 0x02381A7C */
-int fn_02381A7C(int a1, int a2, int a3) {
-    int v6 = fn_02382AC4();
+int OS_CreateHeap(int a1, int a2, int a3) {
+    int v6 = OS_DisableInterrupts();
     int *v7 = unk_3806FA8[a1];
     int *v8 = (int *)((a2 + 31) & ~0x1f);
     int v9 = a3 & ~0x1f;
@@ -189,11 +189,11 @@ int fn_02381A7C(int a1, int a2, int a3) {
             v8[2] = *v11;
             v11[1] = (int)v8;
             v11[2] = 0;
-            fn_02382AD8(v6);
+            OS_RestoreInterrupts(v6);
             return a1;
         }
     }
-    fn_02382AD8(v6);
+    OS_RestoreInterrupts(v6);
     return -1;
 }
 

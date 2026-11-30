@@ -22,12 +22,12 @@ extern struct OSMessageQueue sMsgQueue;              /* 0x03808744 */
 extern struct SNDSharedWork *SNDi_SharedWork;        /* 0x038075C0 */
 extern unsigned char SNDi_Work[];                    /* 0x038075C4 */
 
-extern int fn_0238155C(struct OSMessageQueue *, OSMessage *, s32);   /* OS_ReceiveMessage */
-extern int fn_02381600(struct OSMessageQueue *, OSMessage, s32);     /* OS_SendMessage */
-extern void fn_02381698(struct OSMessageQueue *, void *, s32);       /* OS_InitMessageQueue */
-extern int fn_02382AC4(void);                                        /* OS_DisableInterrupts */
-extern void fn_02382AD8(int);                                        /* OS_RestoreInterrupts */
-extern void fn_023830C8(int, void (*)(int, u32, BOOL));              /* PXI_SetFifoRecvCallback */
+extern int OS_ReceiveMessage(struct OSMessageQueue *, OSMessage *, s32);   /* OS_ReceiveMessage */
+extern int OS_SendMessage(struct OSMessageQueue *, OSMessage, s32);     /* OS_SendMessage */
+extern void OS_InitMessageQueue(struct OSMessageQueue *, void *, s32);       /* OS_InitMessageQueue */
+extern int OS_DisableInterrupts(void);                                        /* OS_DisableInterrupts */
+extern void OS_RestoreInterrupts(int);                                        /* OS_RestoreInterrupts */
+extern void PXI_SetFifoRecvCallback(int, void (*)(int, u32, BOOL));              /* PXI_SetFifoRecvCallback */
 extern void fn_02383B54(void);                                       /* SND_SendWakeupMessage */
 extern void fn_023862C0(int, const void *, u32, void *);             /* SND_StartSeq */
 extern void fn_02386260(int);                                        /* SND_StopSeq */
@@ -70,7 +70,7 @@ static void fn_02386C9C(void);
 static void fn_02386CB4(int tag, u32 data, BOOL error);
 
 void fn_02387144(void) {
-    fn_02381698(&sMsgQueue, (void *)0x03808758, 8);
+    OS_InitMessageQueue(&sMsgQueue, (void *)0x03808758, 8);
     fn_02386C9C();
     SNDi_SharedWork = 0;
 }
@@ -80,7 +80,7 @@ void fn_02386D08(void) {
     struct SNDCommand *cmd_ptr;
     OSMessage msg;
 
-    while (fn_0238155C(&sMsgQueue, &msg, 0)) {
+    while (OS_ReceiveMessage(&sMsgQueue, &msg, 0)) {
         cmd_ptr = (struct SNDCommand *)msg;
 
         while (cmd_ptr) {
@@ -215,16 +215,16 @@ static void fn_02386CB4(int tag, u32 data, BOOL error) {
     (void)tag;
     (void)error;
 
-    tok = fn_02382AC4();
+    tok = OS_DisableInterrupts();
     if (data >= 0x2000000)
-        (void)fn_02381600(&sMsgQueue, (OSMessage)data, 0);
+        (void)OS_SendMessage(&sMsgQueue, (OSMessage)data, 0);
     else if (data == 0)
         fn_02383B54();
-    fn_02382AD8(tok);
+    OS_RestoreInterrupts(tok);
 }
 
 static void fn_02386C9C(void) {
-    fn_023830C8(7, fn_02386CB4);
+    PXI_SetFifoRecvCallback(7, fn_02386CB4);
 }
 
 static void fn_02386C54(u32 channelMask, int timer) {
@@ -270,7 +270,7 @@ static void fn_02386ABC(u32 channelMask, u32 captureMask, u32 alarmMask, s32 unu
 
     (void)unused;
 
-    tok = fn_02382AC4();
+    tok = OS_DisableInterrupts();
     base = (unsigned char *)0x04000403;
     i = 0;
     while (i < 16 && channelMask != 0) {
@@ -294,7 +294,7 @@ static void fn_02386ABC(u32 channelMask, u32 captureMask, u32 alarmMask, s32 unu
         i = i + 1;
         alarmMask >>= 1;
     }
-    fn_02382AD8(tok);
+    OS_RestoreInterrupts(tok);
     fn_02386758();
 }
 
@@ -302,7 +302,7 @@ static void fn_023869F8(u32 channelMask, u32 captureMask, u32 alarmMask, s32 hol
     int tok;
     int i;
 
-    tok = fn_02382AC4();
+    tok = OS_DisableInterrupts();
     i = 0;
     while (i < 8 && alarmMask != 0) {
         if ((alarmMask & 1) != 0)
@@ -321,6 +321,6 @@ static void fn_023869F8(u32 channelMask, u32 captureMask, u32 alarmMask, s32 hol
         *(volatile unsigned char *)0x04000508 = 0;
     if ((captureMask & 2) != 0)
         *(volatile unsigned char *)0x04000509 = 0;
-    fn_02382AD8(tok);
+    OS_RestoreInterrupts(tok);
     fn_02386758();
 }

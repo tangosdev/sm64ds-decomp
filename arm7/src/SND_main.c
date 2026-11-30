@@ -3,15 +3,15 @@
 typedef int BOOL;
 typedef unsigned long long OSTick;
 
-extern int fn_02381600(int, int, int);                       /* OS_SendMessage */
-extern void fn_0238155C(int *, int *, int);                  /* OS_ReceiveMessage */
-extern long long fn_02381EB0(void);                          /* OS_GetTick */
-extern void fn_0238222C(int *alarm, unsigned long long start, unsigned long long period,
+extern int OS_SendMessage(int, int, int);                       /* OS_SendMessage */
+extern void OS_ReceiveMessage(int *, int *, int);                  /* OS_ReceiveMessage */
+extern long long OS_GetTick(void);                          /* OS_GetTick */
+extern void OS_SetPeriodicAlarm(int *alarm, unsigned long long start, unsigned long long period,
                         void (*handler)(void *), void *arg); /* OS_SetPeriodicAlarm */
-extern void fn_02381698(int *, int *, int);                  /* OS_InitMessageQueue */
-extern void fn_0238244C(int *);                              /* OS_CreateAlarm */
-extern void fn_02381110(int *, void (*)(void *), void *, int *, int, int); /* OS_CreateThread */
-extern void fn_02380FAC(int *);                              /* OS_WakeupThreadDirect */
+extern void OS_InitMessageQueue(int *, int *, int);                  /* OS_InitMessageQueue */
+extern void OS_CreateAlarm(int *);                              /* OS_CreateAlarm */
+extern void OS_CreateThread(int *, void (*)(void *), void *, int *, int, int); /* OS_CreateThread */
+extern void OS_WakeupThreadDirect(int *);                              /* OS_WakeupThreadDirect */
 extern void fn_02387144(void);                               /* SND_CommandInit */
 
 extern void fn_02384B2C(void);                               /* SND_ExChannelInit */
@@ -45,35 +45,35 @@ void fn_02383C74(int priority)
 
 void fn_02383C2C(int priority)
 {
-    fn_02381110(&dat_03807128, fn_02383A88, 0, &dat_038075A0, 0x400, priority);
-    fn_02380FAC(&dat_03807128);
+    OS_CreateThread(&dat_03807128, fn_02383A88, 0, &dat_038075A0, 0x400, priority);
+    OS_WakeupThreadDirect(&dat_03807128);
 }
 
 void fn_02383BF4(void)
 {
-    fn_02381698(&dat_038070C8, &dat_038070DC, 8);
-    fn_0238244C(&dat_038070FC);
+    OS_InitMessageQueue(&dat_038070C8, &dat_038070DC, 8);
+    OS_CreateAlarm(&dat_038070FC);
 }
 
 void fn_02383B9C(void) {
-    unsigned long long tick = fn_02381EB0();
-    fn_0238222C(&dat_038070FC, tick + 0x10000, 2728, fn_02383B08, 0);
+    unsigned long long tick = OS_GetTick();
+    OS_SetPeriodicAlarm(&dat_038070FC, tick + 0x10000, 2728, fn_02383B08, 0);
 }
 
 int fn_02383B70(void)
 {
     int v;
-    fn_0238155C(&dat_038070C8, &v, 1);
+    OS_ReceiveMessage(&dat_038070C8, &v, 1);
     return v;
 }
 
 void fn_02383B54(void) {
-    (void)fn_02381600((int)&unk_38070C8, 2, 0);
+    (void)OS_SendMessage((int)&unk_38070C8, 2, 0);
 }
 
 static void fn_02383B08(void *arg) {
     (void)arg;
-    if (fn_02381600((int)&unk_38070C8, 1, 0) == 0)
+    if (OS_SendMessage((int)&unk_38070C8, 1, 0) == 0)
         off_3805E58(aFailed_3805E60);
 }
 

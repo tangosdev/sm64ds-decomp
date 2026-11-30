@@ -25,8 +25,8 @@ typedef struct WlWork {
 extern char *dat_0380FFF4;
 extern unsigned short unk_27D680C[];
 
-extern int fn_02380884(int);
-extern int fn_023808C0(int);
+extern int OS_DisableIrqMask(int);
+extern int OS_EnableIrqMask(int);
 extern int fn_02382C80(int value, void *dst, int len);
 extern int fn_02394D84(void *a, void *b, void *c);
 extern unsigned int fn_02395334(unsigned int addr);
@@ -155,11 +155,11 @@ int fn_0239AC04(unsigned short *a1) {
 int fn_0239ABA0(int arg1, int arg2) {
     int token;
 
-    token = fn_02380884(0x1000000);
+    token = OS_DisableIrqMask(0x1000000);
     if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x100 + 0x78) == 0)
         fn_0239A6FC(0);
     fn_02394D84((void *)arg1, *(char **)0x0380FFF4 + 0x170, (void *)arg2);
-    return fn_023808C0(token);
+    return OS_EnableIrqMask(token);
 }
 
 /* 0x0239AB20 */
@@ -172,13 +172,13 @@ int fn_0239AB20(unsigned short *arg) {
 
     index = arg[1];
     entry = (char *)(*(int *)(*(char **)0x0380FFF4 + 0x2E0) + index * 0x1C);
-    token = fn_02380884(0x1000000);
+    token = OS_DisableIrqMask(0x1000000);
     if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x300 + 0x14) == 1
         && *(unsigned short *)(entry + 0x16) == 0)
         fn_0239A6FC(index);
     count = (unsigned short *)(entry + 0x16);
     *count = (unsigned short)(*count + 1);
-    fn_023808C0(token);
+    OS_EnableIrqMask(token);
     result = *(unsigned short *)(entry + 0x1A);
     *(unsigned short *)(entry + 0x18) = result;
     return result;
@@ -193,13 +193,13 @@ int fn_0239AAA8(unsigned short *arg) {
 
     index = arg[1];
     entry = (char *)(*(int *)(*(char **)0x0380FFF4 + 0x2E0) + index * 0x1C);
-    token = fn_02380884(0x1000000);
+    token = OS_DisableIrqMask(0x1000000);
     if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x300 + 0x14) == 1
         && *(unsigned short *)(entry + 0x16) == 1)
         fn_0239A650(index);
     count = (unsigned short *)(entry + 0x16);
     *count = (unsigned short)(*count - 1);
-    return fn_023808C0(token);
+    return OS_EnableIrqMask(token);
 }
 
 /* 0x0239A98C */
@@ -211,7 +211,7 @@ int fn_0239A98C(unsigned short index, unsigned int value) {
     unsigned int mask;
     unsigned int bit;
 
-    token = fn_02380884(0x1000000);
+    token = OS_DisableIrqMask(0x1000000);
     if (value < 0x40) {
         bit = 1u << index;
         pp = (char **)0x0380FFF4;
@@ -240,7 +240,7 @@ int fn_0239A98C(unsigned short index, unsigned int value) {
     }
     base = *(char **)0x0380FFF4;
     *(unsigned short *)(*(int *)(base + 0x2E0) + index * 0x1C) = (unsigned short)value;
-    return fn_023808C0(token);
+    return OS_EnableIrqMask(token);
 }
 
 /* 0x0239A96C */
@@ -273,7 +273,7 @@ int fn_0239A830(int a1)
     unsigned short *q;
     unsigned short *e;
 
-    h = fn_02380884(0x1000000);
+    h = OS_DisableIrqMask(0x1000000);
     i = 1;
     m = 2;
     w = (int **)&dat_0380FFF4;
@@ -288,13 +288,13 @@ int fn_0239A830(int a1)
             e = (unsigned short *)((char *)*(int *)((int)dat_0380FFF4 + 0x2E0)
                                    + 0x1C * a1);
             e[1] = i;
-            fn_023808C0(h);
+            OS_EnableIrqMask(h);
             return i;
         }
         ++i;
         m <<= 1;
     }
-    fn_023808C0(h);
+    OS_EnableIrqMask(h);
     return 0;
 }
 
@@ -334,7 +334,7 @@ int fn_0239A6FC(int a1) {
 
     off = *(unsigned short *)((char *)dat_0380FFF4 + 0x390);
     base = off + 0x480425C;
-    saved = fn_02380884(0x1000000);
+    saved = OS_DisableIrqMask(0x1000000);
     if (a1 == 0) {
         unsigned int b = fn_02395334(base + 4) | 1;
         fn_02395354(base + 4, b & 0xFF);
@@ -349,14 +349,14 @@ int fn_0239A6FC(int a1) {
         b = fn_02395334(addr) | (1 << (half & 7));
         fn_02395354(addr, b & 0xFF);
     }
-    return fn_023808C0(saved);
+    return OS_EnableIrqMask(saved);
 }
 
 /* 0x0239A650 */
 int fn_0239A650(int a1) {
     unsigned short *q = (unsigned short *)((char *)dat_0380FFF4 + 0x300);
     unsigned base = q[0x48] + 0x0480425Cu;
-    int saved = fn_02380884(0x1000000);
+    int saved = OS_DisableIrqMask(0x1000000);
 
     if (a1 == 0) {
         unsigned v = fn_02395334(base + 4) & 0xFEu;
@@ -368,7 +368,7 @@ int fn_0239A650(int a1) {
         unsigned v = fn_02395334(addr) & ~(1u << (idx & 7));
         fn_02395354(addr, (unsigned char)v);
     }
-    return fn_023808C0(saved);
+    return OS_EnableIrqMask(saved);
 }
 
 /* 0x0239A4FC */

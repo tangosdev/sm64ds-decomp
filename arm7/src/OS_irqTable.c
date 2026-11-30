@@ -13,19 +13,8 @@ extern unsigned short tab_3805DE0[];
 extern OSIrqCallbackInfo tab_3806DE4[];
 extern int cnt_27FFC3C;
 extern int flg_380FFF8;
-extern int fn_02380884(int a1);
+extern int OS_DisableIrqMask(int a1);
 
-#define OSi_IrqVBlank fn_02380714
-#define OSi_IrqTimer3 fn_0238076C
-#define OSi_IrqTimer2 fn_0238077C
-#define OSi_IrqTimer1 fn_0238078C
-#define OSi_IrqTimer0 fn_0238079C
-#define OSi_IrqDma3 fn_023807AC
-#define OSi_IrqDma2 fn_023807BC
-#define OSi_IrqDma1 fn_023807CC
-#define OSi_IrqDma0 fn_023807DC
-#define OSi_IrqCallback fn_023807EC
-#define OS_IrqDummy fn_02380880
 
 #define OSi_IrqCallbackInfoIndex tab_3805DE0
 #define OSi_IrqCallbackInfo tab_3806DE4
@@ -43,7 +32,7 @@ int OSi_IrqCallback(int index) {
     *(volatile int *)0x380FFF8 |= imask;
     result = OSi_IrqCallbackInfo[index].enable;
     if (result == 0)
-        result = fn_02380884(imask);
+        result = OS_DisableIrqMask(imask);
     return result;
 }
 

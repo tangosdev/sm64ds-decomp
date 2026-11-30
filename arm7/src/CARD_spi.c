@@ -58,7 +58,7 @@ extern CardSpiParam dat_03808D84;
 extern const CardBackupType dat_03805990[];
 extern const u8 dat_0380598C[];
 
-extern void fn_02382B28(unsigned int);
+extern void OS_SpinWait(unsigned int);
 
 #define cardi_common dat_038087A0
 #define cardi_backup_type dword_3808D80
@@ -67,24 +67,6 @@ extern void fn_02382B28(unsigned int);
 #define card_read_status_command dat_0380598C
 #define CARD_WRITE_ENABLE_COMMAND ((const u8 *)0x03805988)
 
-#define CARDi_EraseBackupSectorCore fn_0238750C
-#define CARDi_VerifyBackupCore fn_0238755C
-#define CARDi_WriteBackupCore fn_023875FC
-#define CARDi_ProgramBackupCore fn_023876D0
-#define CARDi_ReadBackupCore fn_023877A4
-#define CARDi_IdentifyBackupCore fn_0238780C
-#define CARDi_SendSpiAddressingCommand fn_02387840
-#define CARDi_WriteEnable fn_023878E8
-#define CARDi_CommVerifyCore fn_0238792C
-#define CARDi_CommWriteCore fn_02387998
-#define CARDi_CommReadCore fn_023879E8
-#define CARDi_CommArray fn_02387A30
-#define CARDi_WaitPrevCommand fn_02387ACC
-#define CARDi_CommandEnd fn_02387AE4
-#define CARDi_CommandBegin fn_02387BC4
-#define CARDi_CommandCheckBusy fn_02387BD4
-#define CARDi_CheckSpiTimer fn_02387C40
-#define CARDi_FindBackupType fn_02387C98
 
 const CardBackupType *CARDi_FindBackupType(u32 type);
 int CARDi_CheckSpiTimer(CardSpiTimer *timer);
@@ -164,7 +146,7 @@ void CARDi_CommandEnd(s32 initial, s32 limit)
             timer.vcount = REG_VCOUNT;
             timer.remaining = initial;
             while (CARDi_CheckSpiTimer(&timer))
-                fn_02382B28(0);
+                OS_SpinWait(0);
         }
         if (limit != 0) {
             CardSpiTimer timer;
@@ -173,7 +155,7 @@ void CARDi_CommandEnd(s32 initial, s32 limit)
             timer.remaining = limit - initial;
             ready = 0;
             while (ready == 0 && CARDi_CheckSpiTimer(&timer)) {
-                fn_02382B28(0);
+                OS_SpinWait(0);
                 ready = CARDi_CommandCheckBusy();
             }
         } else {

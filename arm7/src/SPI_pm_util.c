@@ -10,11 +10,11 @@ extern unsigned int unk_3809514;
 extern int dword_3805E84;
 extern int unk_3805E88[];
 
-void fn_02389D84(void);
-int fn_02389D60(int a1);
-int fn_02389D50(void);
+void PMi_SwitchUtilityProc(void);
+int PM_SetLEDPattern(int a1);
+int PM_GetLEDPattern(void);
 
-void fn_02389D84(void) {
+void PMi_SwitchUtilityProc(void) {
     int v0;
     char *base;
     char *rec;
@@ -25,7 +25,7 @@ void fn_02389D84(void) {
     v0 = unk_3809518;
     if (v0 == 0) {
         if (fn_023882B0(3, 0x66, 1, 1) != 0)
-            fn_02389D60(1);
+            PM_SetLEDPattern(1);
         return;
     }
     if (v0 < 4) {
@@ -48,7 +48,7 @@ void fn_02389D84(void) {
         fn_023882B0(3, 0x66, 1, res);
 }
 
-int fn_02389D60(int a1) {
+int PM_SetLEDPattern(int a1) {
     if (a1 <= 15) {
         unk_3809518 = a1;
         unk_3809514 = 0;
@@ -57,7 +57,7 @@ int fn_02389D60(int a1) {
     return a1;
 }
 
-int fn_02389D50(void) {
+int PM_GetLEDPattern(void) {
     return unk_3809518;
 }
 

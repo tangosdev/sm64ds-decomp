@@ -2,8 +2,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern int fn_02382AC4(void);
-extern void fn_02382AD8(int);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int);
 extern int fn_023882B0(int, int, int, int, int, u32);
 extern void fn_02388384(int);
 extern void fn_023883C8(int);
@@ -20,24 +20,24 @@ typedef struct NvramRequest {
     void *data;
 } NvramRequest;
 
-void fn_0238D31C(void);
-void fn_0238D2AC(void);
-u8 fn_0238D1FC(u8 *);
-void fn_0238D084(u32, u32, u8 *);
-void fn_0238CEE0(u32, u32, u8 *);
-void fn_0238CD60(u32, u16, const u8 *);
-void fn_0238CBE0(u32, u16, const u8 *);
-void fn_0238CAC4(u32);
-void fn_0238C9A8(u32);
-void fn_0238C938(void);
-void fn_0238C8C8(void);
-void fn_0238C8A0(void);
-void fn_0238C70C(u32);
-void fn_0238C484(NvramRequest *);
-int fn_0238C458(void);
-int fn_0238C420(void);
+void NVRAM_WriteEnable(void);
+void NVRAM_WriteDisable(void);
+u8 NVRAM_ReadStatusRegister(u8 *);
+void NVRAM_ReadDataBytes(u32, u32, u8 *);
+void NVRAM_ReadDataBytesAtHigherSpeed(u32, u32, u8 *);
+void NVRAM_PageWrite(u32, u16, const u8 *);
+void NVRAM_PageProgram(u32, u16, const u8 *);
+void NVRAM_SectorErase(u32);
+void NVRAM_PageErase(u32);
+void NVRAM_DeepPowerDown(void);
+void NVRAM_ReleaseFromDeepPowerDown(void);
+void NVRAM_Init(void);
+void NVRAM_AnalyzeCommand(u32);
+void NVRAM_ExecuteProcess(NvramRequest *);
+int NvramCheckReadyToRead(void);
+int NvramCheckReadyToWrite(void);
 
-void fn_0238D31C(void) {
+void NVRAM_WriteEnable(void) {
     while (*(volatile u16 *)0x040001C0 & 0x80)
         fn_02388CD8(1);
     *(volatile u16 *)0x040001C0 = 0x8100;
@@ -46,7 +46,7 @@ void fn_0238D31C(void) {
         fn_02388CD8(1);
 }
 
-void fn_0238D2AC(void) {
+void NVRAM_WriteDisable(void) {
     while (*(volatile u16 *)0x040001C0 & 0x80)
         fn_02388CD8(1);
     *(volatile u16 *)0x040001C0 = 0x8100;
@@ -55,7 +55,7 @@ void fn_0238D2AC(void) {
         fn_02388CD8(1);
 }
 
-u8 fn_0238D1FC(u8 *out) {
+u8 NVRAM_ReadStatusRegister(u8 *out) {
     while (*(volatile u16 *)0x040001C0 & 0x80)
         fn_02388CD8(1);
     *(volatile u16 *)0x040001C0 = 0x8900;
@@ -71,7 +71,7 @@ u8 fn_0238D1FC(u8 *out) {
     return value;
 }
 
-void fn_0238D084(u32 addr, u32 len, u8 *dst) {
+void NVRAM_ReadDataBytes(u32 addr, u32 len, u8 *dst) {
     if (len >= 1) {
         u16 parts[3];
         int j;
@@ -111,7 +111,7 @@ void fn_0238D084(u32 addr, u32 len, u8 *dst) {
     }
 }
 
-void fn_0238CEE0(u32 addr, u32 len, u8 *dst) {
+void NVRAM_ReadDataBytesAtHigherSpeed(u32 addr, u32 len, u8 *dst) {
     if (len >= 1) {
         u16 parts[3];
         int j;
@@ -154,7 +154,7 @@ void fn_0238CEE0(u32 addr, u32 len, u8 *dst) {
     }
 }
 
-void fn_0238CD60(u32 addr, u16 len, const u8 *src) {
+void NVRAM_PageWrite(u32 addr, u16 len, const u8 *src) {
     if (len >= 1) {
         u16 parts[3];
         int j;
@@ -202,7 +202,7 @@ void fn_0238CD60(u32 addr, u16 len, const u8 *src) {
     }
 }
 
-void fn_0238CBE0(u32 addr, u16 len, const u8 *src) {
+void NVRAM_PageProgram(u32 addr, u16 len, const u8 *src) {
     if (len >= 1) {
         u16 parts[3];
         int j;
@@ -250,7 +250,7 @@ void fn_0238CBE0(u32 addr, u16 len, const u8 *src) {
     }
 }
 
-void fn_0238CAC4(u32 addr) {
+void NVRAM_SectorErase(u32 addr) {
     u16 hi = (addr & 0xFF0000) >> 16;
     u16 mid = (addr & 0xFF00) >> 8;
     u16 lo = addr & 0xFF;
@@ -277,7 +277,7 @@ void fn_0238CAC4(u32 addr) {
         fn_02388CD8(1);
 }
 
-void fn_0238C9A8(u32 a1) {
+void NVRAM_PageErase(u32 a1) {
     u16 hi = (u16)((a1 & 0xFF0000) >> 16);
     u32 mid = ((a1 & 0xFF00) << 8) >> 16;
     u16 lo = (u16)(a1 & 0xFF);
@@ -310,7 +310,7 @@ void fn_0238C9A8(u32 a1) {
         fn_02388CD8(1);
 }
 
-void fn_0238C938(void) {
+void NVRAM_DeepPowerDown(void) {
     volatile u16 *status = (volatile u16 *)0x040001C0;
     while (*status & 0x80)
         fn_02388CD8(1);
@@ -320,7 +320,7 @@ void fn_0238C938(void) {
         fn_02388CD8(1);
 }
 
-void fn_0238C8C8(void) {
+void NVRAM_ReleaseFromDeepPowerDown(void) {
     volatile u16 *status = (volatile u16 *)0x040001C0;
     while (*status & 0x80)
         fn_02388CD8(1);
@@ -330,7 +330,7 @@ void fn_0238C8C8(void) {
         fn_02388CD8(1);
 }
 
-void fn_0238C8A0(void) {
+void NVRAM_Init(void) {
     int i = 0;
     int zero = i;
     do {
@@ -339,7 +339,7 @@ void fn_0238C8A0(void) {
     } while (i < 16);
 }
 
-void fn_0238C70C(u32 a1) {
+void NVRAM_AnalyzeCommand(u32 a1) {
     u16 *table;
     u16 hw;
     u32 op;
@@ -409,78 +409,78 @@ void fn_0238C70C(u32 a1) {
         fn_023883FC((int)op, 4);
 }
 
-void fn_0238C484(NvramRequest *request) {
-    int irq = fn_02382AC4();
+void NVRAM_ExecuteProcess(NvramRequest *request) {
+    int irq = OS_DisableInterrupts();
     if (fn_023883E0(1) == 0) {
-        fn_02382AD8(irq);
+        OS_RestoreInterrupts(irq);
         fn_023883FC((u16)request->command, 4);
         return;
     }
     fn_023883C8(1);
-    fn_02382AD8(irq);
+    OS_RestoreInterrupts(irq);
     switch (request->command) {
     case 0x20:
-        fn_0238D31C();
+        NVRAM_WriteEnable();
         break;
     case 0x21:
-        fn_0238D2AC();
+        NVRAM_WriteDisable();
         break;
     case 0x22:
-        fn_0238D1FC((u8 *)request->data);
+        NVRAM_ReadStatusRegister((u8 *)request->data);
         break;
     case 0x23:
-        if (fn_0238C458() == 0) {
+        if (NvramCheckReadyToRead() == 0) {
             fn_023883FC((u16)request->command, 3);
             fn_02388384(1);
             return;
         }
-        fn_0238D084(request->address, request->length, (u8 *)request->data);
+        NVRAM_ReadDataBytes(request->address, request->length, (u8 *)request->data);
         break;
     case 0x24:
-        if (fn_0238C458() == 0) {
+        if (NvramCheckReadyToRead() == 0) {
             fn_023883FC((u16)request->command, 3);
             fn_02388384(1);
             return;
         }
-        fn_0238CEE0(request->address, request->length, (u8 *)request->data);
+        NVRAM_ReadDataBytesAtHigherSpeed(request->address, request->length, (u8 *)request->data);
         break;
     case 0x25:
-        if (fn_0238C420() == 0) {
+        if (NvramCheckReadyToWrite() == 0) {
             fn_023883FC((u16)request->command, 3);
             fn_02388384(1);
             return;
         }
-        fn_0238CD60(request->address, (u16)request->length, (const u8 *)request->data);
+        NVRAM_PageWrite(request->address, (u16)request->length, (const u8 *)request->data);
         break;
     case 0x26:
-        if (fn_0238C420() == 0) {
+        if (NvramCheckReadyToWrite() == 0) {
             fn_023883FC((u16)request->command, 3);
             fn_02388384(1);
             return;
         }
-        fn_0238CBE0(request->address, (u16)request->length, (const u8 *)request->data);
+        NVRAM_PageProgram(request->address, (u16)request->length, (const u8 *)request->data);
         break;
     case 0x27:
-        if (fn_0238C420() == 0) {
+        if (NvramCheckReadyToWrite() == 0) {
             fn_023883FC((u16)request->command, 3);
             fn_02388384(1);
             return;
         }
-        fn_0238CAC4(request->address);
+        NVRAM_SectorErase(request->address);
         break;
     case 0x28:
-        if (fn_0238C420() == 0) {
+        if (NvramCheckReadyToWrite() == 0) {
             fn_023883FC((u16)request->command, 3);
             fn_02388384(1);
             return;
         }
-        fn_0238C9A8(request->address);
+        NVRAM_PageErase(request->address);
         break;
     case 0x29:
-        fn_0238C938();
+        NVRAM_DeepPowerDown();
         break;
     case 0x2A:
-        fn_0238C8C8();
+        NVRAM_ReleaseFromDeepPowerDown();
         break;
     default:
         fn_02388384(1);
@@ -491,15 +491,15 @@ void fn_0238C484(NvramRequest *request) {
     fn_02388384(1);
 }
 
-int fn_0238C458(void) {
+int NvramCheckReadyToRead(void) {
     u16 value;
-    fn_0238D1FC((u8 *)&value);
+    NVRAM_ReadStatusRegister((u8 *)&value);
     return (value & 1) == 0;
 }
 
-int fn_0238C420(void) {
+int NvramCheckReadyToWrite(void) {
     u16 value;
-    fn_0238D1FC((u8 *)&value);
+    NVRAM_ReadStatusRegister((u8 *)&value);
     if (value & 1)
         return 0;
     return (value & 2) != 0;

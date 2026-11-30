@@ -27,8 +27,6 @@
 #define WSetDefaultParameters fn_0239730C
 #define WShutdown fn_02396E6C
 #define MainTaskRoutine fn_0239483C
-#define OS_CreateThread fn_02381110
-#define OS_WakeupThreadDirect fn_02380FAC
 #define InitializeIntr fn_02398500
 #define ClearTimeOut fn_023954C4
 

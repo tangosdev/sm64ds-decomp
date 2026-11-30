@@ -6,10 +6,6 @@
 /* Cross-TU SDK destinations are still enrolled under their storage names in
  * this tree.  Keep the SDK spelling in the code and the storage symbol in the
  * generated object until those modules are renamed. */
-#define OS_AllocFromHeap fn_02381C7C
-#define OS_FreeToHeap fn_02381C08
-#define OS_DisableIrqMask fn_02380884
-#define OS_EnableIrqMask fn_023808C0
 
 extern void *OS_AllocFromHeap(u32 arena, u32 heap, u32 size);
 extern void OS_FreeToHeap(u32 arena, u32 heap, void *ptr);

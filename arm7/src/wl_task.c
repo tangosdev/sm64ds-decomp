@@ -10,10 +10,6 @@
 
 
 /* Cross-TU destinations still enrolled under storage names. */
-#define OS_ReceiveMessage fn_0238155C
-#define OS_SendMessage fn_02381600
-#define OS_DisableIrqMask fn_02380884
-#define OS_EnableIrqMask fn_023808C0
 #define NewHeapBuf fn_02394D08
 #define pTaskFunc unk_27D6498
 

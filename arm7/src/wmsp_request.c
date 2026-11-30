@@ -4,7 +4,7 @@
  * loop tail, not a separate function. */
 
 extern int *fn_0238E688(void);
-extern int fn_0238155C(int *obj, int *out, int flags);
+extern int OS_ReceiveMessage(int *obj, int *out, int flags);
 extern void (*dat_27D63FC[])(unsigned int);
 
 struct W { char pad0[0x15C]; int queue; char pad1[0x14B0]; unsigned char **reply; };
@@ -17,7 +17,7 @@ void fn_0238F9BC(void) {
 
     w = (struct W *)fn_0238E688();
     for (;;) {
-        fn_0238155C(&w->queue, (int *)&msg, 1);
+        OS_ReceiveMessage(&w->queue, (int *)&msg, 1);
         id = *(unsigned short *)msg;
         if (id >= 0x27)
             continue;

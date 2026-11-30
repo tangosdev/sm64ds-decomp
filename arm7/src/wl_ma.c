@@ -281,20 +281,20 @@ int fn_0239D720(WlMaMpReq *req, WlCmdCfm *cfm) {
         v25 = *(unsigned short *)(req_bytes + 20) * poll_count + 904;
         v25 = v22 + v25 + 50;
         v22 = fn_0238D7A0(v25, 10);
-        v23 = fn_02382AC4();
+        v23 = OS_DisableInterrupts();
         *(unsigned short *)0x04808118 = v22;
         *(unsigned short *)0x04808090 = ((frame_addr & 0x3FFF) >> 1) | 0x8000 | tx_command_flags;
-        fn_02382AD8(v23);
+        OS_RestoreInterrupts(v23);
     } else {
-        v24 = fn_02382AC4();
+        v24 = OS_DisableInterrupts();
         v25 = fn_0238D7A0((time_delta + *(unsigned short *)0x048080F8) & 0xFFFF, 10);
         period = *(unsigned short *)(req_bytes + 24);
         if (v25 + 3 < period) {
             *(unsigned short *)0x04808118 = period - v25 - 1;
             *(unsigned short *)0x04808090 = ((frame_addr & 0x3FFF) >> 1) | 0x8000 | tx_command_flags;
-            fn_02382AD8(v24);
+            OS_RestoreInterrupts(v24);
         } else {
-            fn_02382AD8(v24);
+            OS_RestoreInterrupts(v24);
             fn_02394DF8((WlHeapBufMan *)(*(int *)0x0380FFF4 + 332), (void *)*(int *)(txctrl_bytes + 144));
             *(unsigned short *)(txctrl_bytes + 60) = 0;
             --*(unsigned short *)(txctrl_bytes + 62);

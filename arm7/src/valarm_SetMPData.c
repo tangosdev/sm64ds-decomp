@@ -3,8 +3,6 @@
 #define WMSP_GetWork fn_0238E688
 #define WMSP_AddRssiToList fn_0238E158
 #define WMSP_GetAverageLinkLevel fn_0238E0E4
-#define OS_DisableInterrupts fn_02382AC4
-#define OS_RestoreInterrupts fn_02382AD8
 #define WMSP_SendMaMP fn_02393A90
 #define WMSP_SendMaKeyData fn_02393C18
 #define WMSP_VAlarmSetMPData fn_02392CF0
@@ -14,8 +12,8 @@
 extern int *fn_0238E688(void);
 extern void fn_0238E158(int);
 extern int fn_0238E0E4(void);
-extern int fn_02382AC4(void);
-extern void fn_02382AD8(int);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int);
 extern void fn_02393A90(int);
 extern void fn_02393C18(void);
 

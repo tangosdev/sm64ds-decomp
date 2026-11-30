@@ -19,7 +19,6 @@ typedef struct WMCallback {
     u16 wlResult;
 } WMCallback;
 
-#define OS_CancelVAlarm fn_02382724
 #define WMSP_EndMP fn_02391C98
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_GetWork fn_0238E688

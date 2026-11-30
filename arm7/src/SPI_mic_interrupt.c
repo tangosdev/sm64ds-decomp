@@ -1,7 +1,7 @@
 /* ARM7 microphone multiple-interrupt support. */
 
-extern int fn_02382AC4(void);
-extern void *fn_02382AD8(int a1);
+extern int OS_DisableInterrupts(void);
+extern void *OS_RestoreInterrupts(int a1);
 extern int dword_38098A8[];
 extern int unk_3805DF4[];
 
@@ -122,18 +122,18 @@ void *fn_0238BCF0(void) {
         v2[1] = 0x0380FE80;
         v2[2] = 64;
         v2[3] = v0;
-        int v3 = fn_02382AC4();
+        int v3 = OS_DisableInterrupts();
         *(int *)0x0380FFFC = 0x038039B8;
-        return fn_02382AD8(v3);
+        return OS_RestoreInterrupts(v3);
     }
     return (void *)0x038039B8;
 }
 
 void *fn_0238BCA4(void) {
     if (*(void **)0x0380FFFC == (void *)0x038039B8) {
-        int v1 = fn_02382AC4();
+        int v1 = OS_DisableInterrupts();
         *(int *)0x0380FFFC = dword_38098A8[3];
-        return fn_02382AD8(v1);
+        return OS_RestoreInterrupts(v1);
     }
     return (void *)0x038039B8;
 }

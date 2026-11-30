@@ -36,7 +36,6 @@ enum {
     DEV_SHUTDOWN_REQ_CMD = 0x301
 };
 
-#define PM_SetLEDPattern fn_02389D60
 #define WMSP_End fn_0239081C
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_GetWork fn_0238E688

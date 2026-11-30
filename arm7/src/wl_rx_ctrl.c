@@ -53,9 +53,9 @@ void InitRxCtrl();
  * disagreed in codegen-neutral ways (pointer types, param names, ignored
  * int results) the no-prototype spelling keeps every proven call site
  * compiling with identical argument passing. ---- */
-extern int fn_02382AC4(void);
-extern void fn_02382AD8(int mask);
-extern void fn_02382C58(int);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int mask);
+extern void MIi_WaitDma(int);
 extern void fn_02382C80(int val, void *dst, int n);
 extern int fn_02382C98();
 extern void fn_02382CB4(int val, void *dst, int n);
@@ -865,7 +865,7 @@ void RxBeaconFrame(pFrm)
 
         if ((((u32)pWork[7] << 25) >> 31) != 0) {
             lltsf -= n;
-            n = fn_02382AC4();
+            n = OS_DisableInterrupts();
             t1[0] = W16(0x048080F8);
             t1[1] = W16(0x048080FA);
             t1[2] = W16(0x048080FC);
@@ -874,7 +874,7 @@ void RxBeaconFrame(pFrm)
             t2[1] = W16(0x048080FA);
             t2[2] = W16(0x048080FC);
             t2[3] = W16(0x048080FE);
-            fn_02382AD8(n);
+            OS_RestoreInterrupts(n);
             if (t1[0] < t2[0])
                 n = (u32)((*(u64 *)t1 - lltsf) >> 10);
             else
@@ -2125,7 +2125,7 @@ void NewDefragment(a1, a2)
         defrag[free].buf = buf;
         frame = buf + 8;
         fn_02382C98(a1, frame + 4, a1[4] + 0xC);
-        fn_02382C58(*(int *)(WLWORK + 0x2D0));
+        MIi_WaitDma(*(int *)(WLWORK + 0x2D0));
         fragCount = fn_0238D594(frame[4] & 0xF0, 16);
         slot->key.seqCtrl.fragNo = (unsigned short)fragCount;
         *(int *)(WLWORK + 0x518) += fragCount;

@@ -2,8 +2,8 @@
  * Mode-change callback (.registered for event 11): latch a2, run the dense
  * mode switch (b56 B-table), then rearm or advance the sub-state. */
 extern int dword_38087A0[];
-extern int fn_02380FAC(int);
-int fn_02387410(int result, int a2, int a3) {
+extern int OS_WakeupThreadDirect(int);
+int CARDi_OnFifoRecv(int result, int a2, int a3) {
     if (result == 11 && a3 != 0) {
         int *v3 = dword_38087A0;
         if (v3[2] == 0)
@@ -39,8 +39,8 @@ int fn_02387410(int result, int a2, int a3) {
         }
         v3[2] = 0;
         if ((v3[14] & 4) != 0)
-            return fn_02380FAC(v3[46]);
-        return fn_02380FAC((int)(v3 + 16));
+            return OS_WakeupThreadDirect(v3[46]);
+        return OS_WakeupThreadDirect((int)(v3 + 16));
     }
     return result;
 }

@@ -2,24 +2,24 @@
  * r0 chains through every call — each callee gets the previous return in r0,
  * so no mov r0 is ever emitted. */
 
-extern int fn_023819D8(void);
+extern int OS_InitArena(void);
 extern int fn_02382EF8(int);
 extern int fn_02380CEC(void);
-extern int fn_02380A20(void);
-extern int fn_02381FF8(int);
-extern int fn_0238246C(int);
-extern int fn_02381210(void);
-extern int fn_02382BC8(int);
-extern int fn_0238C3C4(int);
+extern int OS_InitIrqTable(void);
+extern int OS_InitTick(int);
+extern int OS_InitAlarm(int);
+extern int OS_InitThread(void);
+extern int OS_InitReset(int);
+extern int CTRDG_Init(int);
 
-int fn_02381888(void) {
-    int v0 = fn_023819D8();
+int OS_Init(void) {
+    int v0 = OS_InitArena();
     fn_02382EF8(v0);
     fn_02380CEC();
-    v0 = fn_02380A20();
-    v0 = fn_02381FF8(v0);
-    fn_0238246C(v0);
-    v0 = fn_02381210();
-    v0 = fn_02382BC8(v0);
-    return fn_0238C3C4(v0);
+    v0 = OS_InitIrqTable();
+    v0 = OS_InitTick(v0);
+    OS_InitAlarm(v0);
+    v0 = OS_InitThread();
+    v0 = OS_InitReset(v0);
+    return CTRDG_Init(v0);
 }
