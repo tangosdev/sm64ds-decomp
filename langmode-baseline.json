@@ -66,7 +66,7 @@
     "unmigrated_total": 0
   },
   "shadow_decls": {
-    "header_shadows": 1,
+    "header_shadows": 0,
     "local_body_no_include": 7,
     "local_body_no_include_cpp": 2,
     "local_struct_body": 158,
