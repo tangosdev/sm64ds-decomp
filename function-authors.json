@@ -3263,7 +3263,7 @@
     },
     "arm9:0x0201b100": {
       "author": "tangosdev",
-      "name": "_Z13func_0201b100i"
+      "name": "_ZN7Message12DrawGlyphRunEi"
     },
     "arm9:0x0201b388": {
       "author": "ruspecial",
@@ -3299,7 +3299,7 @@
     },
     "arm9:0x0201cd08": {
       "author": "tangosdev",
-      "name": "func_0201cd08"
+      "name": "_ZN7Message22DisplayBootConfirmTextEi"
     },
     "arm9:0x0201ce10": {
       "author": "tangosdev",
@@ -3315,7 +3315,7 @@
     },
     "arm9:0x0201cfb8": {
       "author": "tangosdev",
-      "name": "func_0201cfb8"
+      "name": "_ZN7Message22DisplayCenteredMessageEi"
     },
     "arm9:0x0201d018": {
       "author": "tangosdev",
@@ -3355,7 +3355,7 @@
     },
     "arm9:0x0201e220": {
       "author": "tangosdev",
-      "name": "func_0201e220"
+      "name": "_ZN7Message17DisplayThreeLinesEi"
     },
     "arm9:0x0201e314": {
       "author": "tangosdev",
@@ -3387,7 +3387,7 @@
     },
     "arm9:0x0201ef38": {
       "author": "tangosdev",
-      "name": "_Z13func_0201ef38v"
+      "name": "_ZN7Message16CloseDemoMessageEv"
     },
     "arm9:0x0201ef50": {
       "author": "natbree",
@@ -3395,11 +3395,11 @@
     },
     "arm9:0x0201f108": {
       "author": "tangosdev",
-      "name": "_Z13func_0201f108v"
+      "name": "_ZN7Message20ResetSubBg0ScreenMapEv"
     },
     "arm9:0x0201f138": {
       "author": "tangosdev",
-      "name": "_Z13func_0201f138v"
+      "name": "_ZN7Message15OpenDemoMessageEv"
     },
     "arm9:0x0201f32c": {
       "author": "andrewboudreau",
@@ -4667,7 +4667,7 @@
     },
     "arm9:0x02031028": {
       "author": "tangosdev",
-      "name": "_Z13func_02031028i"
+      "name": "_ZN7Message16LoadPlayerNameVSEi"
     },
     "arm9:0x02031154": {
       "author": "tangosdev",
@@ -4687,11 +4687,11 @@
     },
     "arm9:0x020316d8": {
       "author": "andrewboudreau",
-      "name": "_Z13func_020316d8iijPv"
+      "name": "_ZN7Message11BlitGlyphVSEiijPv"
     },
     "arm9:0x020318a4": {
       "author": "tangosdev",
-      "name": "_Z13func_020318a4i"
+      "name": "_ZN7Message14DrawGlyphRunVSEi"
     },
     "arm9:0x020319fc": {
       "author": "andrewboudreau",
@@ -4723,7 +4723,7 @@
     },
     "arm9:0x02032f54": {
       "author": "tangosdev",
-      "name": "_Z13func_02032f54v"
+      "name": "_ZN7Message19UpdateOpenMessageVSEv"
     },
     "arm9:0x02032f9c": {
       "author": "tangosdev",
@@ -4731,11 +4731,11 @@
     },
     "arm9:0x020331fc": {
       "author": "ruspecial",
-      "name": "_Z13func_020331fciii"
+      "name": "_ZN7Message19DisplayPlayerNameVSEiii"
     },
     "arm9:0x02033390": {
       "author": "tangosdev",
-      "name": "_Z13func_02033390i"
+      "name": "_ZN7Message16ClearTextLayerVSEi"
     },
     "arm9:0x02033464": {
       "author": "tangosdev",
@@ -4743,11 +4743,11 @@
     },
     "arm9:0x020337ec": {
       "author": "tangosdev",
-      "name": "_Z13func_020337ecv"
+      "name": "_ZN7Message20DisplayRecruitTextVSEv"
     },
     "arm9:0x020338b0": {
       "author": "andrewboudreau",
-      "name": "_Z13func_020338b0iisi"
+      "name": "_ZN7Message16DisplayMessageVSEiisi"
     },
     "arm9:0x020339c0": {
       "author": "tangosdev",
@@ -4755,7 +4755,7 @@
     },
     "arm9:0x02033a80": {
       "author": "tangosdev",
-      "name": "_Z13func_02033a80i"
+      "name": "_ZN7Message24DisplayCenteredMessageVSEi"
     },
     "arm9:0x02033ae0": {
       "author": "ruspecial",
@@ -4763,7 +4763,7 @@
     },
     "arm9:0x02033bb8": {
       "author": "andrewboudreau",
-      "name": "_Z13func_02033bb8i"
+      "name": "_ZN7Message28DisplayControlSettingsTextVSEi"
     },
     "arm9:0x02033e50": {
       "author": "andrewboudreau",

@@ -771,7 +771,7 @@ void StaffRoll::StartCredit(int n) {
     credit[0].blend = 0;
     n = (n - 1) << 1;
     credit[0].message = (unsigned char)n;
-    Message::func_0201f108();
+    Message::ResetSubBg0ScreenMap();
     Message::DisplayCreditText(n & 0xff);
     gSubScreenLayers |= 1;
 }
@@ -2844,7 +2844,7 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
  * stores a fixed vector at mModel + 0x50 (the param_c tail base), sets fixed
  * angles and calls func_0201f138. Every frame mPos = that vector times
  * INV_VIEW_MATRIX_ASR_3, then << 3; mMagnitude approaches in[0] << 12 by
- * in[1] << 8 (func_0201ef38 is called when it arrives at 0 with in[1]
+ * in[1] << 8 (CloseDemoMessage is called when it arrives at 0 with in[1]
  * non-zero) and drives mOpacity and the blend registers at 0x4000050. */
 
 int daDemo_c::func_ov002_020f7410(unsigned char *in, int sel)
@@ -2860,12 +2860,12 @@ int daDemo_c::func_ov002_020f7410(unsigned char *in, int sel)
         this->mAngle.x = 0;
         this->mAngle.y = -0x4c40;
         this->mAngle.z = 0;
-        Message::func_0201f138();
+        Message::OpenDemoMessage();
     }
     MTX_MultVec43(((simpleModel_c *)this->mModel)->mScale, &gInvViewMtx, (&this->mPos));
     Vec3_LslInPlace(&this->mPos, 3);
     if (ApproachLinear(this->mMagnitude, a, b) != 0 && a == 0 && b != 0)
-        Message::func_0201ef38();
+        Message::CloseDemoMessage();
     this->mOpacity = this->mMagnitude >> 12;
     {
         unsigned char r = *(&this->mOpacity);
