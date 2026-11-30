@@ -727,8 +727,6 @@ extern void func_ov030_02111734(char*);
 extern void func_ov036_02111cc4(void *dBgW, void *self, void *clsn);
 extern void func_ov060_021183f4();
 extern void func_ov062_02116edc(void *);
-extern void func_ov062_02119800(void *);
-extern void func_ov062_02119954(void *);
 
 extern void func_ov065_02115ff0(char *);
 extern void func_ov065_0211696c(char *);
@@ -849,9 +847,6 @@ extern void TrmpFx_UpdateAll(void);
 extern void UnloadKeyModels(int);
 extern void UnloadSilverStarAndNumber(void);
 extern unsigned int func_02045a50(const void *, unsigned int);
-extern int func_ov002_020eee3c(char *, char *);
-extern int func_ov002_020eeeb8(void *, char *);
-extern int func_ov002_020ef070(void *, char *);
 extern int func_ov002_020f02c8(int);
 extern int func_ov002_020f035c(u32, int);
 extern int func_ov007_020b6f4c(void);
@@ -860,10 +855,6 @@ extern void func_ov092_02131a88(char *);
 extern void func_ov100_0214344c(struct daWanwan2_c *);
 extern void func_ov100_021435e8(struct daWanwan2_c *);
 extern void func_ov100_021437d4(struct daWanwan2_c *);
-extern int func_ov100_02144f84(void);
-extern int func_ov100_02144fcc(void);
-extern int func_ov100_02145014(void);
-extern void func_ov100_02145070(int);
 #endif
 
 #endif

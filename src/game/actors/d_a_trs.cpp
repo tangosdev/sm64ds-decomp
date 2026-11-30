@@ -1635,8 +1635,8 @@ void daTrs_c::UpdateBigBooInactive() {
     }
 }
 
-/* Behavior handler for variant 8, the leashed Boo: UpdateBoo's states 0..4,
-   with the leashed inactive and chase states. */
+/* Behavior handler for variant 8, the leashed Boo: its own inactive (0) and
+   chase (1) states, then UpdateBoo's states 2..4. */
 void daTrs_c::UpdateLeashedBoo() {
 
     switch(this->mState){
