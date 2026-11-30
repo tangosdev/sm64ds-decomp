@@ -639,8 +639,8 @@ struct daPly_c : dActor_c {
     u8 mMuteSleepVoice; /* 0x723 */
     /* St_Owl_Main sets it in step 1 once mPos.y is below mAttachOffsetY -
        0xed8000, calls OpenMessage(0xa3) and hands the camera to
-       func_0200d3f8 with no look target; it clears it in step 3 once camera
-       flag 0x8000 is clear. That camera state's main, func_02005110, pulls
+       SetLookTargetState with no look target; it clears it in step 3 once camera
+       flag 0x8000 is clear. That camera state's main, LookTargetState_Main, pulls
        the eye out to 0xd0000 instead of 0x48000 while it is set. */
     u8 mOwlFarCamera; /* 0x724 */
     /* func_ov002_020c44c4 sets it when it opens the one-time message 0x177;

@@ -28,7 +28,7 @@
  *   (w0 >> 6)  & 0x3f    CLPS::GetViewID         dCamera_c passes it to GetViewObj;
  *                                                0x3f is "no view"
  *   (w0 >> 12) & 0x7     CLPS::GetFloorClass     daPly_c.h's slipperiness class
- *   (w0 >> 15) & 0xf     CLPS::GetCameraBehavior dCamera_c::func_0200c394 picks
+ *   (w0 >> 15) & 0xf     CLPS::GetCameraBehavior dCamera_c::ChooseModeForAreaType picks
  *                                                its framing by it; 0 is none
  *   (w0 >> 19) & 0x1f    CLPS::GetSurfaceType    dBgCh::ShouldPassThrough
  *                                                Impl special-cases 0x11 and 0x14

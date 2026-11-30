@@ -28,7 +28,7 @@ struct dCamera_c : dView_c {
     Vector3 lookAt;            /* 0x080 */
     Vector3 pos;            /* 0x08c */
     /* UpdateTargetPos copies mTargetPlayer's position here every frame and
-       stores lookAt minus it in mLookAtOffset; func_0200bec4 rebuilds lookAt
+       stores lookAt minus it in mLookAtOffset; UpdateFollowLookAt rebuilds lookAt
        as mTargetPos plus mLookAtOffset. */
     Vector3 mTargetPos;    /* 0x098 */
     Vector3 mLookAtOffset; /* 0x0a4 */
@@ -50,14 +50,14 @@ struct dCamera_c : dView_c {
        0x1000. */
     Vector3 mPrevLookAt; /* 0x0c8 */
     Vector3 mPrevPos;    /* 0x0d4 */
-    /* The wall func_02009e70's line from above mTargetPos to pos last hit:
+    /* The wall UpdateDefaultCamera's line from above mTargetPos to pos last hit:
        the hit point, and the surface normal CopyNormalTo returns.
        KeepPosOutOfWalls ignores a later hit whose normal faces the same way as
        mWallNormal or which lies within 0x80000 of mWallPos. */
     Vector3 mWallPos;    /* 0x0e0 */
     Vector3 mWallNormal; /* 0x0ec */
     /* Render passes these three as G3i_PerspectiveW_'s aspect, near and far
-       arguments; func_0200cf40 seeds them with 0x1555, 0x1000 and 0x1388000. */
+       arguments; ResetCamera seeds them with 0x1555, 0x1000 and 0x1388000. */
     s32 mAspect; /* 0x0f8 */
     s32 mNear;   /* 0x0fc */
     s32 mFar;    /* 0x100 */
@@ -75,11 +75,11 @@ struct dCamera_c : dView_c {
     dActor_c *mTargetPlayer; /* 0x110 */
     /* King Bob-omb, King Whomp, Chief Chilly, Goomboss, Bowser and the
        mirror-room Luigi store themselves here every frame; Behavior clears it
-       at the end of each frame. In a type-7 camera area func_0200c394 aims
+       at the end of each frame. In a type-7 camera area ChooseModeForAreaType aims
        mLookTargetPos midway between it and mTargetPos. */
     dActor_c *mFramedActor; /* 0x114 */
     /* The Chain Chomp's release steps and the player's level-entry steps
-       store themselves here. While it is set, func_02009e70 aims
+       store themselves here. While it is set, UpdateDefaultCamera aims
        mLookTargetPos at it and drops mFramedActor; Behavior clears it and
        sets mFlags bit 4. */
     dActor_c *mFocusActor; /* 0x118 */
@@ -88,8 +88,8 @@ struct dCamera_c : dView_c {
     Vector3 *mLookTarget;   /* 0x11c */
     Vector3 mLookTargetPos; /* 0x120 */
     /* The camera distance used while framing mLookTargetPos: half the
-       player-to-mFramedActor distance (func_0200c394, clamped), or 0xdfe60
-       for mFocusActor. func_02009e70 eases mFocusBlend toward 0x1000 while
+       player-to-mFramedActor distance (ChooseModeForAreaType, clamped), or 0xdfe60
+       for mFocusActor. UpdateDefaultCamera eases mFocusBlend toward 0x1000 while
        framing and toward 0 otherwise, and blends the normal near distance
        toward mFocusDist by it. */
     s32 mFocusDist;  /* 0x12c */
@@ -107,12 +107,12 @@ struct dCamera_c : dView_c {
        The record is CamMode, defined in d_camera.cpp; consumers that never
        read it see only the tag. */
     struct CamMode *mMode; /* 0x13c */
-    /* The mode record func_0200c66c last chose from the floor's camera
-       behaviour and view object (it skips data_02087094); func_0200cf40 seeds
+    /* The mode record ChooseAreaMode last chose from the floor's camera
+       behaviour and view object (it skips data_02087094); ResetCamera seeds
        it with entry 10. Behavior clears mFlags 0x60 unless it is
        data_0208733c, and ZoomOut tests its +0x26 bit 0. */
     struct CamMode *mAreaMode; /* 0x140 */
-    /* The view object func_0200c66c last chose (GetViewObj's record).
+    /* The view object ChooseAreaMode last chose (GetViewObj's record).
        Mode8DirectionsCamera re-reads the base angle only when the object differs. */
     void *mViewObj; /* 0x144 */
     /* Owned; CleanupResources deletes it. */
@@ -127,7 +127,7 @@ struct dCamera_c : dView_c {
        that the pre-talk save has been taken. */
     u32 mFlags;            /* 0x154 */
     /* The handle Sound_PlayIfNotActive returns for the turning sound
-       (func_020095e4). */
+       (InsideCannonState_Main). */
     s32 mTurnSound; /* 0x158 */
     /* Behavior passes each back to Particle::System::NewWeather and keeps the
        handle it returns; the second is used only with weather 0x86. */
@@ -143,7 +143,7 @@ struct dCamera_c : dView_c {
        ResetPathProgress clears it with mPathIndex. */
     s32 mPathProgress; /* 0x16c */
     /* Set (SetScriptParam) and eased (ApproachScriptParam) by script ops. The
-       states read it differently: func_020080b0 as a height, CutsceneGrandStarFlyAppCvars
+       states read it differently: SetLookAtAboveDemoActor as a height, CutsceneGrandStarFlyAppCvars
        as a speed. */
     s32 mScriptParam; /* 0x170 */
     /* CutsceneGrandStarFlyStart zeroes it; CutsceneGrandStarFlyMarioOffscreen
@@ -165,18 +165,18 @@ struct dCamera_c : dView_c {
     s16 mAngleX;            /* 0x17e */
     /* Yaw as base plus offset. Mode8DirectionsCamera eases mEasedAngleY toward
        mBaseAngleY + mBaseAngleOffset and copies it to mAngleY. mBaseAngleY
-       comes from a type-2 view object's angle + 0x8000 (also func_0200cf40),
-       and the offset steps by 0x2000. func_02005060 seeds the offset with the
-       yaw behind the player minus mAngleY; func_02005000 eases it to 0. */
+       comes from a type-2 view object's angle + 0x8000 (also ResetCamera),
+       and the offset steps by 0x2000. GrabBowserTailState_Init seeds the offset with the
+       yaw behind the player minus mAngleY; GrabBowserTailState_Main eases it to 0. */
     s16 mEasedAngleY;     /* 0x180 */
     s16 mBaseAngleY;      /* 0x182 */
     s16 mBaseAngleOffset; /* 0x184 */
-    /* The yaw ApproachLookAtAndAngles and func_02009e70 turn mAngleY toward while
+    /* The yaw ApproachLookAtAndAngles and UpdateDefaultCamera turn mAngleY toward while
        mTurningToTarget is set. */
     s16 mTargetAngleY; /* 0x186 */
     /* Behavior hands mAngleY + mInputYawLag to func_0203dafc, which stores it
        at +0x10 of the pad-input record data_020a1040, then eases the lag to 0
-       by 0x400 a frame. func_02009e70 subtracts each orbit swing of mAngleY
+       by 0x400 a frame. UpdateDefaultCamera subtracts each orbit swing of mAngleY
        from it, so the yaw the input sees catches up instead of jumping. */
     s16 mInputYawLag; /* 0x188 */
     /* Phase of the roll shake: Behavior steps it by 0x3000 while mRollShake
@@ -194,14 +194,14 @@ struct dCamera_c : dView_c {
     s16 mFovShakeDecay;     /* 0x190 */
     s16 mFovShakePhase;     /* 0x192 */
     s16 mFovShakePhaseStep; /* 0x194 */
-    /* Countdown. func_020098b8 arms it (0x1c) and func_0200987c switches to
+    /* Countdown. NoControlState_Init arms it (0x1c) and NoControlState_Main switches to
        state 0x14 when it runs out; Mode8DirectionsCamera reuses it as the repeat
        delay (0x14) between turn-button steps. */
     u16 mStateTimer; /* 0x196 */
     /* The path segment MovePointAlongSpline is in; ResetPathProgress clears it. */
     s16 mPathIndex; /* 0x198 */
     /* The yaw func_020070e8 orbits pos toward: CutsceneDanceCloseupFlyAbove always passes
-       it, and func_02007a8c passes it when the script's yaw is -1. Seeded from
+       it, and ApproachOrbit passes it when the script's yaw is -1. Seeded from
        mFixedViewPos or per level (CutsceneDanceFlyAwayStart) and from mAngleY
        (StartDanceCutscene). */
     s16 mOrbitTargetYaw; /* 0x19a */
@@ -210,7 +210,7 @@ struct dCamera_c : dView_c {
     s16 mInputScale; /* 0x19c */
     /* The yaw behind the player (its facing + 0x8000), taken when turn
        button 0x4000 is pressed. mRecentering stays nonzero while
-       ApproachAngle is still swinging the camera to it (func_02009e70,
+       ApproachAngle is still swinging the camera to it (UpdateDefaultCamera,
        Mode8DirectionsCamera). */
     s16 mBehindAngleY; /* 0x19e */
     u16 mRecentering;  /* 0x1a0 */
@@ -218,8 +218,8 @@ struct dCamera_c : dView_c {
        yaw it orbits lookAt by; CutsceneDanceFlyAwayStart zeroes both. */
     s16 mPitchOffset; /* 0x1a2 */
     s16 mYawOffset;   /* 0x1a4 */
-    /* Set when a new mTargetAngleY is chosen (func_02009d30 on entry,
-       func_02009e70 on a view-object yaw or a wall). While set, the camera
+    /* Set when a new mTargetAngleY is chosen (CameraZoomState_Init on entry,
+       UpdateDefaultCamera on a view-object yaw or a wall). While set, the camera
        turns toward it; it clears on arrival. ChangeState, turn input and
        KeepPosOutOfWalls's push-in also clear it. */
     u8 mTurningToTarget; /* 0x1a6 */
@@ -251,7 +251,7 @@ struct dCamera_c : dView_c {
        parameter in this header renumbers @NNN in every includer. */
     void SetDefaultState(int);
     void SetCameraZoomState(int);
-    void func_0200d7a4(u8);
+    void SetTalkState(u8);
     void SetWaterSurfaceState(unsigned char);
     void SetUnderwaterState(unsigned char);
     void SetFlyState(unsigned char);
@@ -262,11 +262,11 @@ struct dCamera_c : dView_c {
     void func_0200d5c0(unsigned char);
     void SetHeadstandState(int);
     void SetSlideState(unsigned char);
-    void func_0200d508(unsigned char);
+    void SetNoControlState(unsigned char);
     void SetEnterCannonState(unsigned char);
     void SetInsideCannonState(unsigned char);
-    void func_0200d3f8(unsigned char, Vector3 *);
-    void func_0200d148(unsigned char);
+    void SetLookTargetState(unsigned char, Vector3 *);
+    void SetFocusPlayerState(unsigned char);
     void SetGrabBowserTailState(unsigned char);
     /* Follow, placement and state helpers. The follow modes are named for the
        Super Mario 64 camera functions they port and the placement helpers for
@@ -281,17 +281,17 @@ struct dCamera_c : dView_c {
     int IsTargetNearStarMarker();
     unsigned int ScaleHeightByFov(int);
     unsigned int ScaleDistByFov(int);
-    int func_020078c4(u8 *);
-    int func_02007a8c(u8 *);
-    int func_02007b98(u8 *);
+    int ApproachFovAngle(u8 *);
+    int ApproachOrbit(u8 *);
+    int ApproachLookAtFromPlayer(u8 *);
     int ApproachPos(u8 *);
     int ApproachLookAt(u8 *);
     int ApproachScriptParam(u8 *);
     int SetScriptParam(u8 *);
     int func_02008028();
-    int func_02008080();
-    int func_020080b0();
-    int func_020080f0();
+    int AddDemoActorHeightToPos();
+    int SetLookAtAboveDemoActor();
+    int ApproachHeightsAboveDemoActor();
     int func_0200814c();
     int func_02008200(u8 *, int);
     int FollowPaths(u8 *, int);
@@ -306,49 +306,49 @@ struct dCamera_c : dView_c {
     int UpdateInputScale();
     int MoveAlongPaths();
     int ResetPathProgress();
-    void func_020094c0();
-    int func_020094e4();
-    int func_02009540();
-    int func_020095c4();
-    int func_020095e4();
-    int func_020097ec();
-    int func_0200985c();
-    void func_0200987c();
-    int func_020098b8();
-    int func_020098e0();
-    int func_02009a8c();
-    int func_02009aa8();
-    int func_02009d30();
-    int func_02009d70();
+    void FocusPlayerState_Main();
+    int FocusPlayerState_Init();
+    int LookAtExitState_Main();
+    int LookAtExitState_Init();
+    int InsideCannonState_Main();
+    int InsideCannonState_Init();
+    int EnterCannonState_Init();
+    void NoControlState_Main();
+    int NoControlState_Init();
+    int TalkState_Main();
+    int TalkState_Init();
+    int CameraZoomState_Main();
+    int CameraZoomState_Init();
+    int SlideState_Init();
     int func_02009d90();
     int func_02009db0();
-    int func_02009dd0();
+    int SpinState_Init();
     int func_02009df0();
-    int func_02009e10();
-    int func_02009e30();
-    int func_02009e50();
-    s32 func_02009e70();
-    int func_0200af0c();
+    int FlyState_Init();
+    int UnderwaterState_Init();
+    int WaterSurfaceState_Init();
+    s32 UpdateDefaultCamera();
+    int DefaultState_Init();
     void func_0200af20(Vector3 *, Vector3 *, short *);
     void UpdateParallelTrackingCamera(CamViewObj *, int);
     void UpdateSpiralStairsCamera(CamViewObj *, int);
     void UpdateFixedCamera(CamViewObj *, int);
     void UpdateRadialCamera(CamViewObj *, int);
     void Mode8DirectionsCamera(CamViewObj *);
-    int func_0200bec4(Vector3 *, int, char *, int);
-    int func_0200c394(int, void *, Vector3 *, void **, int *);
-    int func_0200c66c(Vector3 *, int *, int *, int *);
-    void func_0200c9e0(s32 *, s32 *);
+    int UpdateFollowLookAt(Vector3 *, int, char *, int);
+    int ChooseModeForAreaType(int, void *, Vector3 *, void **, int *);
+    int ChooseAreaMode(Vector3 *, int *, int *, int *);
+    void ApplyRiseSlopeFlags(s32 *, s32 *);
     int UpdateState();
     int EnterState();
     void SetMode(int);
     void RestoreCameraStateAfterTalk();
     void func_0200cce4();
-    void func_0200cf40();
-    void func_0200ca14(unsigned char, int);
+    void ResetCamera();
+    void SetRiseSlopeFlag(unsigned char, int);
     void ZoomIn(unsigned char);
     int ZoomOut(unsigned int);
-    void func_0200d1e4();
+    void SnapToPlayer();
     void StartDanceCutscene(unsigned int, int);
     void Warp(const Vector3 *);
     void StartRollShake();
@@ -356,11 +356,11 @@ struct dCamera_c : dView_c {
     void SetFovAngle(short);
     /* Super Mario 64's set_fov_shake. */
     void SetFovShake(int, int, int);
-    void func_02005000();
-    int func_02005060();
-    int func_02005098();
-    int func_020050dc();
-    int func_02005110();
+    void GrabBowserTailState_Main();
+    int GrabBowserTailState_Init();
+    int GoBehindPlayerState_Main();
+    int GoBehindPlayerState_Init();
+    int LookTargetState_Main();
 };
 
 typedef char Camera_size_must_be_0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -1];
