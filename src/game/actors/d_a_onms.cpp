@@ -152,7 +152,7 @@ int daOnms_c::StateBounce()
 
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
-        if ((player)->func_ov002_020de328() != 0) {
+        if ((player)->IsTornadoSpinning() != 0) {
             mdCcAcPos_c.vulnFlags |= 0x400000;
             mdCcAcPos_c.flags |= 4;
         } else {

@@ -73,8 +73,8 @@ obvious unseen case; refusing costs one function, guessing corrupts a module.
 (The other 6 local references are ordinary PC-relative branches carrying ARM's
 standard `-8` pipeline addend. Those need nothing.)
 
-**4. Isolation applied where it is unsound.** func_ov002_020bd664 (then a one-function shard, since folded
-into [d_a_ply_methods.cpp](../src/game/player/d_a_ply_methods.cpp) as `daPly_c::func_ov002_020bd664`) had a
+**4. Isolation applied where it is unsound.** RunCommand (then a one-function shard, since folded
+into [d_a_ply_methods.cpp](../src/game/player/d_a_ply_methods.cpp) as `daPly_c::RunCommand`) had a
 function-local static — `table$8` and its guard `_ZGVtable$8`, both **STB_LOCAL** in
 `.bss`, both addressed by the kept function. Zeroing the section while leaving them
 defined pointed those loads at offset 0 of an empty section, which the lcf still

@@ -4,7 +4,7 @@
  * The original source boundary remains an inference.
  *
  * daECreate_c spawns actor 0xce when its event bit rises and hands it to
- * daBmb_c::func_ov102_0214ad14, the Bob-omb's chase start (src/game/actors/
+ * daBmb_c::ChaseClosestPlayer, the Bob-omb's chase start (src/game/actors/
  * d_a_bmb.cpp).
  * gBombheiModelFile is the ov002 model handle daECreate_c loads.
  */
@@ -77,7 +77,7 @@ int daECreate_c::Behavior() {
         daBmb_c *actor =
             (daBmb_c *)dActor_c::Spawn(mActorToSpawn, 4, mPos, &mPrevAngle, mAreaId, -1);
         if (actor != 0)
-            actor->func_ov102_0214ad14();
+            actor->ChaseClosestPlayer();
     }
     mPreviousEventBit = Event::GetBit(mEventBit);
     return 1;

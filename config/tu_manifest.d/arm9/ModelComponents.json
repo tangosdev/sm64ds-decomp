@@ -29,21 +29,21 @@
   ],
   "functions": [
     {
-      "symbol": "_ZN15ModelComponents6RenderEP9Matrix4x3P7Vector3",
+      "symbol": "_ZN15ModelComponents6RenderEP9Matrix4x3PK7VecFx32",
       "address": "0x020443c8",
       "size": "0x0000016c",
-      "legacy_source": "src/_ZN15ModelComponents6RenderEP9Matrix4x3P7Vector3.cpp",
+      "legacy_source": "src/_ZN15ModelComponents6RenderEP9Matrix4x3PK7VecFx32.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "_ZN15ModelComponents13func_02044534EiP9Matrix4x3P7Vector3",
+      "symbol": "_ZN15ModelComponents13func_02044534EiP9Matrix4x3PK7VecFx32",
       "address": "0x02044534",
       "size": "0x00000358",
       "legacy_source": "src/unnamed/arm9/0204/func_02044534.c",
       "ordinal": 1
     },
     {
-      "symbol": "_ZN15ModelComponents13func_0204488cEiP7Vector3",
+      "symbol": "_ZN15ModelComponents13func_0204488cEiPK7VecFx32",
       "address": "0x0204488c",
       "size": "0x000002a4",
       "legacy_source": "src/unnamed/arm9/0204/func_0204488c.c",

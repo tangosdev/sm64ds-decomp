@@ -180,7 +180,7 @@ enum BowserTail_State {
 };
 
 /* dActor_c::mFlags bit daPly_c sets on the actor it releases
- * (d_a_ply_methods.cpp func_ov002_020daa74); the tail tests it to release
+ * (d_a_ply_methods.cpp ThrowHeldObj); the tail tests it to release
  * Bowser at once. */
 enum BowserTail_Flag { BOWSER_TAIL_RELEASED = 0x400 };
 
@@ -539,7 +539,7 @@ int daKpa_c::Render()
     if (mOpacity < 8) return 1;
     mTextureSequence.Advance();
     mTextureSequence.Update(mAnmModel.data);
-    /* dExtAnmModel_c's slot-5 Render(const Vector3 *) takes the scale vector;
+    /* dExtAnmModel_c's slot-5 Render(const VecFx32 *) takes the scale vector;
      * daKpa2Bg_c::Render makes the same call on its mModel2. */
     mAnmModel.Render(&mScale);
     return 1;

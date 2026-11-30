@@ -70,7 +70,7 @@ struct daBmb_c : dEnemyBase_c {
        is allowed only at 0. 0214b03c dispatches arms 0..5. */
     s32                          mState;                /* 0x3dc */
     /* Hurt damage: the third argument of the daPly_c::Hurt calls in
-       func_ov102_0214ae1c. InitResources stores 2. ov078/daBombking_c
+       Explode. InitResources stores 2. ov078/daBombking_c
        writes 0 for its own bob-ombs. */
     s32 mHurtDamage; /* 0x3e0 */
     /* Sound::PlayLong handle for the fuse tick. */
@@ -92,7 +92,7 @@ struct daBmb_c : dEnemyBase_c {
     u8                           unk_3f4;               /* 0x3f4 */
     /* param1 & 7. 2 starts inert, 4 starts clear, anything else starts live. */
     u8                           mVariant;              /* 0x3f5 */
-    /* Non-zero: Behavior detonates (func_ov102_0214ae1c) and returns.
+    /* Non-zero: Behavior detonates (Explode) and returns.
        InitResources stores 0; ov078/daBombking_c sets 1. */
     u8 mDetonate;                                       /* 0x3f6 */
     u8                           pad_3f7;               /* 0x3f7 */
@@ -124,7 +124,7 @@ struct daBmb_c : dEnemyBase_c {
     int Render();
 
     /* Five of the six arms of the mState state machine.  The NUMBER is what the
-       cartridge proves: func_ov102_0214b03c switches on mState (+0x3dc) and
+       cartridge proves: UpdateState switches on mState (+0x3dc) and
        dispatches exactly six bodies for 0..5, one each, and nothing else reads the
        field to choose between them.  State0/1/3/4/5 are coined -- ov102 carries
        these addresses and no identifier -- so they claim the index and nothing
@@ -137,12 +137,12 @@ struct daBmb_c : dEnemyBase_c {
     int  State4();
     void State5();
     void State2();
-    void func_ov102_0214beb4();
-    void func_ov102_0214b03c();
-    void func_ov102_0214b988();
+    void BeginTurn();
+    void UpdateState();
+    void NoticePlayer();
 
     /* Returns to arm 0: walk animation, mTurnTimer 0x200, gravity back on. */
-    void func_ov102_0214c0b8();
+    void BeginWalk();
     /* Counts mFuse down with the fuse-tick sound, swells the body over the
        last four frames, and detonates at 1 (returns 0 then, else 1). */
     int UpdateFuse();
@@ -153,9 +153,9 @@ struct daBmb_c : dEnemyBase_c {
     void UpdateShadow();
     /* Behavior's per-frame helpers; called from Behavior and from each other. */
     int func_ov102_0214aa18();
-    int func_ov102_0214ab1c();
+    int UpdateEatenByYoshi();
     void func_ov102_0214ad40();
-    void func_ov102_0214b128();
+    void CheckInteractions();
     void UpdateAttachedPose();
 
     /* The arm entries and the fuse. bd20 enters arm 3 (held), bc20 arm 4
@@ -167,10 +167,10 @@ struct daBmb_c : dEnemyBase_c {
        spawned. */
     void BeginCarried();
     void BeginThrown();
-    void func_ov102_0214baa0();
-    void func_ov102_0214b384(unsigned int);
-    void func_ov102_0214ae1c();
-    void func_ov102_0214ad14();
+    void BeginRespawn();
+    void LightFuse(unsigned int);
+    void Explode();
+    void ChaseClosestPlayer();
 };
 
 typedef char daBmb_c_size_must_be_0x400[sizeof(daBmb_c) == 0x400 ? 1 : -1];

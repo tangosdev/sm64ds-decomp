@@ -951,7 +951,7 @@ void daDoor_c::OnPendingDestroy() {}
  *                   transforms at +0x0c).
  *
  * The two virtual calls are dExtSimpleModel_c's slot 4 Virtual10(Matrix4x3&) and slot
- * 5 Render(const Vector3*), exactly what the ROM dispatches. */
+ * 5 Render(const VecFx32*), exactly what the ROM dispatches. */
 s32 daDoor_c::Render() {
     if (IsAreaShowing((char)mAngle.x) != 0 || IsAreaShowing((char)mAngle.z) != 0) {
         dExtSimpleModel_c *key;

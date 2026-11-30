@@ -50,7 +50,6 @@ enum dScMgRoulette_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
 #include "SpawnInfo.h"
-#include "Vector2Math.h"
 
 /* The scene's profile. Its factory follows this unit's .text in the ROM and
    is kept in d_s_mg_roulette.cpp, but the profile itself sits in this unit's
@@ -610,8 +609,8 @@ void RouletteRacer_SetVelocityToward(RouletteRacer *racer, Vector2 *target, int 
     Vector2 step;
     racer->target.x = target->x;
     racer->target.y = target->y;
-    Vec2_Sub(&delta, &racer->target, &racer->pos);
-    func_0203d680(&step, &delta, scale);
+    delta.SetDiff(&racer->target, &racer->pos);
+    step.SetScaled(&delta, scale);
     racer->step.x = step.x;
     racer->step.y = step.y;
     if (racer->step.x < 0)
@@ -624,11 +623,11 @@ void RouletteRacer_SetTarget(RouletteRacer *racer, Vector2 *target) {
     Vector2 delta;
     racer->target.x = target->x;
     racer->target.y = target->y;
-    Vec2_Sub(&delta, &racer->target, &racer->pos);
+    delta.SetDiff(&racer->target, &racer->pos);
     racer->step.x = delta.x;
     racer->step.y = delta.y;
-    if (func_0203d434(&racer->step)) {
-        func_0203d630(&racer->step, 0x18000);
+    if (racer->step.Normalize()) {
+        racer->step.Scale(0x18000);
     }
     if (racer->step.x < 0)
         racer->step.x = -racer->step.x;
@@ -731,7 +730,7 @@ void RouletteRacer_Update(RouletteRacer *racer) {
         Vector2 out;
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
-        Vec2_Sub(&out, &racer->target, &racer->pos);
+        out.SetDiff(&racer->target, &racer->pos);
         if (out.x != 0)
             return;
         if (out.y != 0)
@@ -742,7 +741,7 @@ void RouletteRacer_Update(RouletteRacer *racer) {
         Vector2 out;
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
-        Vec2_Sub(&out, &racer->target, &racer->pos);
+        out.SetDiff(&racer->target, &racer->pos);
         if (out.x != 0)
             return;
         if (out.y == 0) {

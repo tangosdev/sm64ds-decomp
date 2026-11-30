@@ -154,7 +154,7 @@ struct daPly_c : dActor_c {
            mat4x3, SetPolygonMode, Render. CleanupResources
            destroys `i < 4` and then `i + 4` over this one base, TurnOffToonShading
            indexes it at `j` and `j + 4`, and Render indexes it with
-           func_ov002_020becf4(mBodyModelId, 1). That helper can also return 8 or 9,
+           GetHeadModelID(mBodyModelId, 1). That helper can also return 8 or 9,
            which are "no model" sentinels -- Render loads the slot FIRST and only then
            tests `i != 9 && i != 8`, so the ROM itself reads one word past this run in
            those two cases. Kept as written; the read lands in mAnmModel2 below and
@@ -261,8 +261,8 @@ struct daPly_c : dActor_c {
      * that store was disassembled, exactly as 0x554/0x55c were. */
     Vector3 mWallNormal; /* 0x560 */
     /* The sleep bubble's scale, fx12, the Vector3 Render passes to the bubble
-       model's draw. func_ov002_020d228c and St_Wait_Main zero all three as
-       they enter sleep stage 2; func_ov002_020d2f24 (Yoshi only) shrinks it by 0x180
+       model's draw. FallAsleep and St_Wait_Main zero all three as
+       they enter sleep stage 2; UpdateSleepBubble (Yoshi only) shrinks it by 0x180
        over breath frames 6..0x1c and grows it over 0x24..0x3a, clamped to
        0x400..0x4000. St_Wait_Main wakes the player once X reaches 0x3000, and
        func_ov002_020e444c pushes the bubble out by Z * 0x2400. */
@@ -299,11 +299,11 @@ struct daPly_c : dActor_c {
     s32 mParticle1;            /* 0x628 */
     s32 mParticle2;            /* 0x62c */
     s32 mParticle3;            /* 0x630 */
-    /* Particle handles at the water surface. func_ov002_020ce8bc passes each
+    /* Particle handles at the water surface. SpawnWaterSurfaceEffect passes each
        back to Particle::System::NewFitWater at x/z of the player and
        y = gWaterHeight + 0x3000: the first when its speed argument (mHorzSpeed
        or mPrevVertSpeed) is nonzero, the second when it is zero. Leaving Mega
-       (func_ov002_020bdd2c) zeroes both along with mParticle1. */
+       (EndMega) zeroes both along with mParticle1. */
     s32 mWaterMoveParticle;       /* 0x634 */
     s32 mWaterStillParticle;      /* 0x638 */
     u32 mCharFileBase;            /* 0x63c */
@@ -371,7 +371,7 @@ struct daPly_c : dActor_c {
     s32 mSinkDepth;            /* 0x68c */
     /* Body model offset from mPos. func_ov002_020e444c builds the model
        matrix from (0, mModelOffsetY - mSinkDepth, mModelOffsetZ) rotated by
-       mAngle.y, and func_ov002_020e4374 adds mModelOffsetY to the shadow
+       mAngle.y, and GetShadowSize adds mModelOffsetY to the shadow
        height. States set them (balloon 0x64000, swim from mAngle.x, the
        water-run sink); ChangeState zeroes both. */
     s32 mModelOffsetY;           /* 0x690 */
@@ -431,9 +431,9 @@ struct daPly_c : dActor_c {
        quicksand handler skips sinking. */
     u16 mWaterRunTimer;     /* 0x6ba */
     u16 mQuicksandRunTimer; /* 0x6bc */
-    /* Fire Yoshi: func_ov002_020d8118 sets it to 0x258 with mIsFire and the
+    /* Fire Yoshi: InitFire sets it to 0x258 with mIsFire and the
        power-up music 0x32; Behavior counts it down and, at 0, calls
-       func_ov002_020d80d0, which clears all three. While it runs,
+       EndFire, which clears all three. While it runs,
        St_YoshiPower_Init refills mFireBreaths to 2. */
     u16 mFireTimer; /* 0x6be */
     /* u16, not s16: every READ of this slot in the ROM is an ldrh --
@@ -445,12 +445,12 @@ struct daPly_c : dActor_c {
        Behavior counts it down, St_Balloon_Main exits when it reaches 0, and
        020e4bb8 blinks the balloon below 0x3f. */
     u16 mBalloonTimer;            /* 0x6c0 */
-    /* Mega: func_ov002_020bdf8c sets mIsMega and this to 0x258 (with the
+    /* Mega: InitMega sets mIsMega and this to 0x258 (with the
        power-up music 0x31), func_ov002_020c8d14 resets it to 0x258, and
-       when Behavior has counted it down to 0 it calls func_ov002_020bdd2c,
+       when Behavior has counted it down to 0 it calls EndMega,
        which shrinks the player back and ends the music. */
     u16 mMegaTimer; /* 0x6c2 */
-    /* Set to 2 by the quicksand handler func_ov002_020bfec0 in the land
+    /* Set to 2 by the quicksand handler UpdateQuicksand in the land
        state (0x02110424) unless the previous state was 0x021104cc; Behavior
        counts it down. ApplyQuicksandToJump, run by the jump inits, damps the
        jump out of quicksand only once it is 0; before that it just keeps
@@ -478,7 +478,7 @@ struct daPly_c : dActor_c {
     u8  mHatCharacter;            /* 0x6dd */
     u8  mIsAirborne;            /* 0x6de */
     u8  mLandSoundPlayed;            /* 0x6df */
-    /* Set by func_ov002_020d454c when the stick is let go above walking
+    /* Set by StartBraking when the stick is let go above walking
        speed 0x10000 (anim 0x36, speed capped); while set, St_Walk_Main plays
        the ground-type sound 0xe2 + mGroundSoundType and UpdateWalkingSpeed
        decelerates. Stick input, anim 0x37 ending and ChangeState clear it
@@ -520,28 +520,28 @@ struct daPly_c : dActor_c {
        held, the faster the player swings round. */
     u16 mTurnRamp; /* 0x6f0 */
     /* A squash-and-stretch on mScale, run each frame by UpdateScaleAnim
-       and started by func_ov002_020db8bc(kind), which sets the step to 1 and
+       and started by StartScaleAnim(kind), which sets the step to 1 and
        zeroes mScaleAnimTimer. Kinds 0 and 1 step mScale.y through the tables
        data_ov002_020ff2c0 / data_ov002_020ff230 with X and Z set to
        (0x1000 - Y) / 2 + 0x1000: 0 after a stomp (func_ov002_020d869c),
        1 after St_Squish and a long fall (CheckFallDamage). Kind 2 grows
        the scale to 0x3000, kind 3 shrinks it to 0x1000 (leaving Mega,
-       func_ov002_020bdd2c). Step 0 is idle; starting Mega
-       (func_ov002_020bdf8c), func_ov002_020c61ac and Unk_020c6a10 reset it. */
+       EndMega). Step 0 is idle; starting Mega
+       (InitMega), TryEnterSquishState and Unk_020c6a10 reset it. */
     u8 mScaleAnimStep; /* 0x6f2 */
     u8 mScaleAnimKind; /* 0x6f3 */
     /* Fire breaths Yoshi has left: St_YoshiPower_Init plays the breath
        (anim 0x6d, voice 0x101) instead of the tongue while it is nonzero and
        takes one. Swallowing a type-5 object leaves one (func_ov002_020d6790,
        St_YoshiPower_Main), InitFireYoshi's func_ov002_020d8158 sets 1, and
-       mFireTimer refills it to 2; func_ov002_020d80d0 and the cap change
+       mFireTimer refills it to 2; EndFire and the cap change
        clear it. */
     u8 mFireBreaths;         /* 0x6f4 */
     u8  mOpacity;            /* 0x6f5 */
     u8  mIsControlDisabled;            /* 0x6f6 */
     u8  mSwimMusicPushed;            /* 0x6f7 */
-    /* Fire Yoshi is on: func_ov002_020d8118 sets it with mFireTimer, and
-       func_ov002_020d80d0 does nothing unless it is 1, then clears it,
+    /* Fire Yoshi is on: InitFire sets it with mFireTimer, and
+       EndFire does nothing unless it is 1, then clears it,
        mFireTimer and mFireBreaths and ends the music. */
     u8 mIsFire;              /* 0x6f8 */
     u8  mIsMetal;            /* 0x6f9 */
@@ -549,7 +549,7 @@ struct daPly_c : dActor_c {
        mIsBalloon, mHasWings and HasNoCap() here after the update (mIsVanish
        goes to mPlayerTexFrame), dropping the power-ups on the off frames of
        the blink when mPowerupTimer or mBalloonTimer is below 0x3f; Render,
-       GetBodyModelID(id, true) and func_ov002_020becf4(id, 1) read these
+       GetBodyModelID(id, true) and GetHeadModelID(id, 1) read these
        copies rather than the live flags. */
     u8 mDrawnIsMetal;         /* 0x6fa */
     u8  mIsVanish;            /* 0x6fb */
@@ -568,8 +568,8 @@ struct daPly_c : dActor_c {
     u8  pad_705[0x1];
     u8  mIsUnderwater;            /* 0x706 */
     u8  mIsInShallowWater;            /* 0x707 */
-    /* u8, not s8: every read of this slot is an ldrb (func_ov002_020d0580,
-       func_ov002_020d06c0, daKuriKing, and the raw +0x708 tests). Declared
+    /* u8, not s8: every read of this slot is an ldrb (TryGrabLedge,
+       TryGrabLedgeBehind, daKuriKing, and the raw +0x708 tests). Declared
        signed, those two functions load it with ldrsb and miss. */
     u8 mIsTakingDamage;          /* 0x708 */
     u8  mIsNoControl;            /* 0x709 */
@@ -583,7 +583,7 @@ struct daPly_c : dActor_c {
        window. Cleared on every other exit. */
     u8 mSnapToFloor;        /* 0x70f */
     /* 1 while the move input asks for a walk rather than a run:
-       func_ov002_020d4748 sets it each frame from the stick magnitude
+       UpdateWalkAnim sets it each frame from the stick magnitude
        against 0xdc7 (0xe00 in input mode 2) plus 0x80 while it is already
        set, or, in input mode 0, from input flag 0x800 not being held. It
        picks animation 0x48 there, and St_Walk_Main lowers its stop
@@ -619,9 +619,9 @@ struct daPly_c : dActor_c {
     /* func_ov002_020c133c's damage cadence: 0x40 after each Hurt, counted
        down one per call while the hazard persists, cleared when it ends. */
     u8 mDamageTickTimer; /* 0x71d */
-    /* A one-shot event sequence. func_ov002_020c43c4(id) latches the id
+    /* A one-shot event sequence. StartEvent(id) latches the id
        (once per save, via a bit in gSaveBlock.file.flags2) and zeroes the step;
-       func_ov002_020c4188 then walks mEventStep 0..4, holding mEventWait
+       UpdateEvent then walks mEventStep 0..4, holding mEventWait
        ticks before handing data_ov002_020ff26c[mEventId - 1] to
        OpenMessage. */
     u8 mEventId;                /* 0x71e */
@@ -647,26 +647,26 @@ struct daPly_c : dActor_c {
        St_Talk_Cleanup then calls Sound::LoadAndSetMusic_Layer1(0x39) and
        clears it. */
     u8 mPlayMusicAfterTalk; /* 0x725 */
-    /* Set on both players when their attacks meet: func_ov002_020d8944
+    /* Set on both players when their attacks meet: ClashAttacks
        (two facing players, actor 0xbf) knocks both back and spawns clash
        particles 0x12a/0x12b, and func_ov002_020d8360/func_ov002_020d8854
        latch it on both sides. While it is set, func_ov002_020d8360 ignores
-       that player's hit and func_ov002_020d8a50 skips the attack update.
+       that player's hit and UpdatePunchKickAttack skips the attack update.
        St_PunchKick_Init, St_SweepKick_Init and ChangeState clear it. */
     u8 mAttackClashed; /* 0x726 */
     /* The scripted animation sequence the Kuppa script started. Command
-       func_ov002_020bd20c stores its parameter byte here (1-based, 0 for
-       none) and zeroes mAnimScriptStep, after func_ov002_020bd06c has
-       closed the old one; func_ov002_020bcdf0 plays entry mAnimScriptStep of
+       SetAnimScript stores its parameter byte here (1-based, 0 for
+       none) and zeroes mAnimScriptStep, after ChangeAnimScript has
+       closed the old one; UpdateAnimScript plays entry mAnimScriptStep of
        data_ov002_0210a7a0[mAnimScriptId - 1] (anim id, parameter) and steps
        to the next when the animation finishes, until an id of 0. */
     u8 mAnimScriptId;   /* 0x727 */
     u8 mAnimScriptStep; /* 0x728 */
     u8 pad_729[0x3];
     /* A cap (actor 0x10d, the actor daMky_c spawns as the lost cap).
-       func_ov002_020bd06c spawns it when animation script 8, 9 or 10 starts
+       ChangeAnimScript spawns it when animation script 8, 9 or 10 starts
        (param 0x14..0x16 | param1 << 8) and destroys it when one of those
-       scripts is left; func_ov002_020bcdf0 keeps it on mPos and the
+       scripts is left; UpdateAnimScript keeps it on mPos and the
        player's angles. */
     dActor_c *mCapActor; /* 0x72c */
     /* Super Mario 64's spline animation state (anim_spline_init/poll),
@@ -689,14 +689,14 @@ struct daPly_c : dActor_c {
     u16 mCapPaletteBlend; /* 0x740 */
     /* How func_ov002_020e640c applies mHeadRot to body bone 15 (face_1):
        0 off, 1 add, 2 set, 3 set swizzled (and mSpineRot to bone 8),
-       4 ease back to the animated pose. func_ov002_020e6780 zeroes it. */
+       4 ease back to the animated pose. ResetHeadAndSpineRot zeroes it. */
     u8 mHeadRotMode; /* 0x742 */
     /* Root motion for body bone 1, run by func_ov002_020e640c: 0 off; an odd
        value (1 horizontal, 3 with Y) latches the bone's translation into
        mStateTarget and mStateAnchor and steps to the even value, which then
        moves mPos by the bone's per-frame delta rotated by mAngle.y and zeroes
        the bone. Armed by scripted animations (event case 14 in
-       func_ov002_020bd06c, JumboStarCutsceneFalling, func_ov002_020c9ac0,
+       ChangeAnimScript, JumboStarCutsceneFalling, func_ov002_020c9ac0,
        func_ov002_020c9c4c) and cleared when they end. */
     u8 mRootMotionMode; /* 0x743 */
     /* A point the current state works with, written per state rather than
@@ -1026,30 +1026,30 @@ struct daPly_c : dActor_c {
     void TurnOffToonShading(const u32 j);
 
     /* daPly_c commands of the Kuppa script (ov002 0x020bccfc..0x020bd828).
-       func_ov002_020bd664 dispatches a command record to one of fourteen of
+       RunCommand dispatches a command record to one of fourteen of
        these through a table of pointers to members, all of one signature:
        the command's parameter bytes and its begin and end frame.
-       func_ov002_020bd06c is the step change func_ov002_020bd20c makes.
+       ChangeAnimScript is the step change SetAnimScript makes.
        The parameters are left unnamed on purpose: each NAMED parameter here
        advances mwccarm's @NNN counter in every file that includes this
        header (measured: 33 of 258 consumers renumbered their @NNN locals),
        and unnamed they leave all 258 objects byte-identical. */
-    int func_ov002_020bccfc(u8 *, const int, const int);
+    int Despawn(u8 *, const int, const int);
     int func_ov002_020bcd18(u8 *, const int, const int);
-    int func_ov002_020bcd38(u8 *, const int, const int);
-    void func_ov002_020bd06c(const u32);
-    int func_ov002_020bd20c(u8 *, const int, const int);
+    int TurnToAngle(u8 *, const int, const int);
+    void ChangeAnimScript(const u32);
+    int SetAnimScript(u8 *, const int, const int);
     int func_ov002_020bd250(u8 *, const int, const int);
     int func_ov002_020bd354(u8 *, const int, const int);
-    int func_ov002_020bd3a0(u8 *, const int, const int);
-    int func_ov002_020bd438(u8 *, const int, const int);
-    int func_ov002_020bd45c(u8 *, const int, const int);
-    int func_ov002_020bd480(u8 *, const int, const int);
+    int PressButtons(u8 *, const int, const int);
+    int PlayBank3Sound(u8 *, const int, const int);
+    int PlayBank0Sound(u8 *, const int, const int);
+    int PlayVoice(u8 *, const int, const int);
     int func_ov002_020bd4ac(u8 *, const int, const int);
     int func_ov002_020bd4c8(u8 *, const int, const int);
-    int func_ov002_020bd4e0(u8 *, const int, const int);
-    int func_ov002_020bd600(u8 *, const int, const int);
-    int func_ov002_020bd664(u8 *, const int, const int);
+    int WalkToPos(u8 *, const int, const int);
+    int SetPoseFromRecord(u8 *, const int, const int);
+    int RunCommand(u8 *, const int, const int);
 
     /* The two music layers documented at mPowerupMusic. The argument is the
        layer id being started or ended. Ending always clears the layer; with
@@ -1065,19 +1065,19 @@ struct daPly_c : dActor_c {
        020d2f24-020db8d8). Address-named daPly_c methods, verified against the
        ROM bodies; parameters stay unnamed so the 258 daPly_c.h consumers keep
        byte-identical objects (see the Kuppa note above). */
-    void func_ov002_020d4748();
+    void UpdateWalkAnim();
     int func_ov002_020d5ed0();
-    int func_ov002_020d5338();
+    int TryEnterBurnLavaState();
     int func_ov002_020d5f98(u8 *, u8 *);
-    int func_ov002_020d6048();
+    int IsInsideEgg();
     int func_ov002_020d6998();
-    dActor_c *func_ov002_020d708c();
+    dActor_c *FindEatTarget();
     void func_ov002_020d718c();
     void func_ov002_020d71a0();
-    int func_ov002_020d93ac();
-    int func_ov002_020d94cc();
+    int BlowOffCap();
+    int DropStar();
     void func_ov002_020d98b4();
-    int func_ov002_020daa74();
+    int ThrowHeldObj();
     void func_ov002_020db8d8();
 
     /* Non-virtual helpers that were free functions taking the player as `self`.
@@ -1099,18 +1099,18 @@ struct daPly_c : dActor_c {
     int TryEnterBigFallLanding();        /* func_ov002_020e2ea0 */
     void PlayCharacterSound();           /* func_ov002_020e6330 */
 
-    void func_ov002_020bda48();
+    void EndAllPowerups();
     void func_ov002_020bdb50(const int);
-    void func_ov002_020bdc18();
-    void func_ov002_020bdd2c();
-    void func_ov002_020bdd9c();
-    void func_ov002_020bdef0();
-    void func_ov002_020bdf8c();
+    void ClearHeldObjQueue();
+    void EndMega();
+    void EndMetal();
+    void EndVanish();
+    void InitMega();
     void UpdateCharacterChange();
-    int func_ov002_020bea7c();
+    int IsChangingCap();
     void func_ov002_020beabc();
-    int func_ov002_020beb38();
-    int func_ov002_020becf4(const int, const int);
+    int CountMashInputs();
+    int GetHeadModelID(const int, const int);
     void func_ov002_020bf13c();
     void SetVertSpeedByCharFactor(const fx32);
     void func_ov002_020bf36c(dCc_c *);
@@ -1120,9 +1120,9 @@ struct daPly_c : dActor_c {
     void PlaySlideSoundAndDust();
     void func_ov002_020bf9d4();
     int func_ov002_020bfa74();
-    int func_ov002_020bfec0();
+    int UpdateQuicksand();
     int func_ov002_020c0108(const int);
-    int func_ov002_020c031c();
+    int GetFloorClass();
     void BeginSliding(const u32);
     int ShouldBeginSliding();
     int IsFacingDownhill();
@@ -1149,7 +1149,7 @@ struct daPly_c : dActor_c {
     void func_ov002_020c29d4();
     void func_ov002_020c2b08();
     void func_ov002_020c2db8();
-    void func_ov002_020c2e78();
+    void CheckWarpRequest();
     void PlayLandingSoundOnce();
     int AnimSplinePoll(int *);
     void AnimSplineInit();
@@ -1159,20 +1159,20 @@ struct daPly_c : dActor_c {
     void JumboStarCutsceneFalling();
     void AdvanceCutsceneStep();
     int func_ov002_020c3ea0();
-    int func_ov002_020c4188();
-    void func_ov002_020c43c4(const u32);
+    int UpdateEvent();
+    void StartEvent(const u32);
     int func_ov002_020c44c4();
     int func_ov002_020c47f4();
     void func_ov002_020c5444();
-    int func_ov002_020c5d0c();
-    void func_ov002_020c5d60();
+    int CheckDeathBarrier();
+    void CheckFellOutOfWorld();
     int Die(const int);
     int func_ov002_020c607c(const int, const int, int *);
-    int func_ov002_020c61ac();
+    int TryEnterSquishState();
     int func_ov002_020c647c(const int);
     int func_ov002_020c6538();
     int func_ov002_020c6908();
-    int func_ov002_020c6adc();
+    int TryEnterTeleportState();
     void func_ov002_020c6fe4();
 
     void func_ov002_020c70ac();
@@ -1181,7 +1181,7 @@ struct daPly_c : dActor_c {
     void func_ov002_020c7350();
     void func_ov002_020c75f0();
     int func_ov002_020c7cbc();
-    void func_ov002_020c7dd0(const int);
+    void StartLevelEntry(const int);
     int func_ov002_020c7f10();
     void func_ov002_020c7ff8();
     u8 func_ov002_020c84b0();
@@ -1221,12 +1221,12 @@ struct daPly_c : dActor_c {
     void func_ov002_020c9cc0();
     void func_ov002_020c9d1c();
     void func_ov002_020c9d68();
-    void func_ov002_020c9e18();
+    void ClearNoControl();
     void func_ov002_020ca108();
     int func_ov002_020cede0();
     void func_ov002_020de428();
-    int func_ov002_020df7ac();
-    int func_ov002_020df840(dActor_c *, Vector3 *);
+    int ReleaseOwl();
+    int GrabOwl(dActor_c *, Vector3 *);
 
     /* Helpers that were free functions taking the player as their first
        argument. A melonDS `this` sweep saw only the player in r0, and each
@@ -1236,13 +1236,13 @@ struct daPly_c : dActor_c {
        recovered; each keeps its address (ScaleByCharFactor was
        Player_ScaleByCharFactor). Parameters unnamed (see the Kuppa note
        above). */
-    int func_ov002_020bd8ac();
+    int HasControl();
     void func_ov002_020be008();
-    void func_ov002_020bebd4();
-    void func_ov002_020bec2c();
+    void ReleaseVsAnimFiles();
+    void LoadVsAnimFiles();
     void func_ov002_020bec9c(const u32, const int, const fx32, const u16);
     void AdvanceAnims();
-    int func_ov002_020bf224(const int, const int);
+    int ScaleByStickMag(const int, const int);
     int func_ov002_020bf27c(const int);
     fx32 ScaleByCharFactor(const fx32);
     void func_ov002_020bf340(int *, const int, const int);
@@ -1252,13 +1252,13 @@ struct daPly_c : dActor_c {
     void func_ov002_020c18b0(const int);
     int func_ov002_020c2270(Vector3 *, Vector3 *);
     int func_ov002_020c5244();
-    int func_ov002_020c6e14();
+    int ShowStarCountMessage();
     void DisableInteraction();
-    int func_ov002_020ca270();
-    void func_ov002_020ca940();
-    void func_ov002_020cabe0();
+    int IsFallingOutOfLevel();
+    void UpdateCameraMode();
+    void TryEnterCameraZoomState();
     int func_ov002_020cac60();
-    void func_ov002_020cae10();
+    void LookAtCamera();
     int func_ov002_020cb354();
     int func_ov002_020cb400();
     void func_ov002_020cb474();
@@ -1271,101 +1271,101 @@ struct daPly_c : dActor_c {
     void func_ov002_020cd448();
     void func_ov002_020cd550();
     void func_ov002_020cd71c();
-    int func_ov002_020ce324();
+    int TryEnterWaterJumpState();
     int func_ov002_020ce5f8();
     void func_ov002_020ce798();
-    void func_ov002_020ce8bc(const int);
-    void func_ov002_020ce9c8();
+    void SpawnWaterSurfaceEffect(const int);
+    void SpawnWaterSplash();
     int func_ov002_020ceaf4();
-    int func_ov002_020ceb54();
+    int IsHeadUnderwater();
     void func_ov002_020ceb7c();
     int UpdateSwimHealth();
     fx32 func_ov002_020cedb0(const fx32);
     int func_ov002_020cef84();
-    int func_ov002_020cf20c();
+    int GetCeilingGrateY();
     void func_ov002_020cf2f8();
-    void func_ov002_020cf384();
+    void StopMoving();
     int func_ov002_020cfaf0();
     int func_ov002_020cfbdc();
     int func_ov002_020cfd84(Vector3 *, Vector3 *);
     int func_ov002_020cfea4();
-    int func_ov002_020d0178(const int, const int);
-    int func_ov002_020d0580();
-    int func_ov002_020d06c0();
-    void func_ov002_020d0948();
-    int func_ov002_020d0d2c();
+    int FindLedge(const int, const int);
+    int TryGrabLedge();
+    int TryGrabLedgeBehind();
+    void DropFromLedge();
+    int IsHangingFromLedge();
     int HasLowCeiling();
     int CheckCrouchJump();
-    int func_ov002_020d12b0();
+    int TryCrouchAttack();
     void func_ov002_020d1f78(const u32);
     int func_ov002_020d225c();
-    void func_ov002_020d228c();
-    int func_ov002_020d22ec(const int);
+    void FallAsleep();
+    int CheckWaitCancels(const int);
     int func_ov002_020d2da0();
-    void func_ov002_020d2f24();
+    void UpdateSleepBubble();
     int func_ov002_020d2fdc();
-    void func_ov002_020d3498();
+    void TurnAround();
     int CheckGroundCancels(const int);
     int UpdateWalkingSpeed();
     void TiltBodyWalking(const int);
     void ClearBraking();
-    void func_ov002_020d454c();
+    void StartBraking();
     void UpdateRunDust();
     int UpdateGroundSpeed(const int, const int);
     int func_ov002_020d5c6c();
-    int func_ov002_020d6334(dActor_c *);
-    void func_ov002_020d6368();
+    int AddToHeldObjQueue(dActor_c *);
+    void SpawnEgg();
     int func_ov002_020d674c();
     int func_ov002_020d6790();
     int func_ov002_020d6c60(daPly_c *);
     int func_ov002_020d7030(dActor_c *);
     void func_ov002_020d71ec(const int);
-    void func_ov002_020d80d0();
-    void func_ov002_020d8118();
+    void EndFire();
+    void InitFire();
     void func_ov002_020d8158();
-    int func_ov002_020d82f0();
+    int IsVulnerable();
     int func_ov002_020d8360(daPly_c *, const u32);
     int func_ov002_020d853c(dActor_c *);
     int func_ov002_020d869c();
     void func_ov002_020d8854();
-    int func_ov002_020d8944(daPly_c *, daPly_c *);
-    void func_ov002_020d8a50(const int);
-    void func_ov002_020d8d10(Vector3 *);
-    void func_ov002_020d91b8(const int);
-    int func_ov002_020d91e0(const int, const int);
+    int ClashAttacks(daPly_c *, daPly_c *);
+    void UpdatePunchKickAttack(const int);
+    void SpawnAttackHitEffect(Vector3 *);
+    void PlayHurtVoice(const int);
+    int TakeDamage(const int, const int);
     void func_ov002_020d9a4c();
     void func_ov002_020d9aac();
     void func_ov002_020d9c70();
     int func_ov002_020d9dcc();
     int func_ov002_020da95c();
     int ReleaseHeldActor();
-    int func_ov002_020dacb4(dActor_c *);
-    void func_ov002_020db8bc(const u8);
-    void func_ov002_020dba0c();
-    void func_ov002_020dbaec();
-    void func_ov002_020dbbc0();
-    void func_ov002_020dbc94();
-    void func_ov002_020dbd94();
-    void func_ov002_020dbe70();
-    void func_ov002_020dbf4c();
+    int StartHolding(dActor_c *);
+    void StartScaleAnim(const u8);
+    void SetStomachSlideAttackClsn();
+    void SetSlideKickAttackClsn();
+    void SetSweepKickAttackClsn();
+    void SetGroundPoundAttackClsn();
+    void SetKickAttackClsn();
+    void SetSecondPunchAttackClsn();
+    void SetFirstPunchAttackClsn();
     void func_ov002_020dc020();
     void SetAttackClsn(const Vector3 *, const fx32, const fx32, const u32, const u32);
     void func_ov002_020dc560();
     void TiltBodyButtSlide();
     int DeflectSlideOffWall();
     void func_ov002_020dd5ec();
-    int func_ov002_020dd824();
+    int TryEnterDizzyStarsState();
     void func_ov002_020dd8f4();
     void func_ov002_020dd908();
     int BeginAttack();
     void func_ov002_020de3d0(s16 *, s16 *);
-    void func_ov002_020de968();
+    void EndBalloon();
     int func_ov002_020dec70();
-    void func_ov002_020e032c();
-    int func_ov002_020e0478();
+    void EndWings();
+    int IsFlying();
     void func_ov002_020e04a4();
-    int func_ov002_020e0a64();
-    int func_ov002_020e0ccc(dActor_c *);
+    int GetLandingAnim();
+    int TryEnterCrazedCrateState(dActor_c *);
     void func_ov002_020e0f38(const int);
     void func_ov002_020e1c20();
     void PlayJumpSound(const int);
@@ -1379,45 +1379,45 @@ struct daPly_c : dActor_c {
     void ShakeCameraOnWarioLanding();
     int WasState(void *);
     int func_ov002_020e3f90();
-    void func_ov002_020e4374(int *, int *);
+    void GetShadowSize(int *, int *);
     void func_ov002_020e444c();
     void func_ov002_020e4768();
     int func_ov002_020e4990();
     void func_ov002_020e4bb8();
     void func_ov002_020e5948();
     void func_ov002_020e6350();
-    void func_ov002_020e63a4();
+    void InitBodyClsn();
     void func_ov002_020e640c();
-    void func_ov002_020e6780();
+    void ResetHeadAndSpineRot();
 
-    void func_ov002_020bcdf0();
+    void UpdateAnimScript();
     int func_ov002_020bec84(unsigned int);
-    void func_ov002_020c3dbc();
-    void func_ov002_020c3e8c();
-    void func_ov002_020c3f2c();
+    void StartEndingFly();
+    void StartWalk();
+    void StartOpeningWakeUp();
     int func_ov002_020c51d0(Vector3 *);
     int func_ov002_020c56f0(unsigned char);
-    int func_ov002_020ca0f4();
+    int IsStateNoControl();
     int func_ov002_020ca78c();
-    int func_ov002_020cc16c(daShl_c *);
+    int StartShellRide(daShl_c *);
     void func_ov002_020cd190();
     int func_ov002_020cd28c();
-    int func_ov002_020cf700();
+    int IsHangingFromCeiling();
     void func_ov002_020d2e74();
     int func_ov002_020d5ab4();
     int func_ov002_020d5cec();
     int func_ov002_020d600c();
     int func_ov002_020d85fc(daPly_c *, int);
     void func_ov002_020d8838();
-    int func_ov002_020d9298();
-    void func_ov002_020db54c(int, int, short);
-    int func_ov002_020db5f4(dActor_c *);
-    int func_ov002_020db674(int, int, int);
+    int BounceOffPlayer();
+    void BeThrown(int, int, short);
+    int GrabbedBy(dActor_c *);
+    int KnockBack(int, int, int);
     void func_ov002_020dc09c();
-    int func_ov002_020de328();
+    int IsTornadoSpinning();
     int func_ov002_020df7f4();
     void func_ov002_020df8f0();
-    int func_ov002_020e10a8();
+    int IsSpinning();
     void func_ov002_020e25d4();
 };
 

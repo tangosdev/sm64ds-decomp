@@ -633,7 +633,7 @@
       "ordinal": 41
     },
     {
-      "symbol": "_ZN17dExtCommonModel_c6RenderEPK7Vector3",
+      "symbol": "_ZN17dExtCommonModel_c6RenderEPK7VecFx32",
       "address": "0x02016104",
       "size": "0x00000040",
       "legacy_source": "src/engine/model/d_ext_common_model.cpp",
@@ -738,7 +738,7 @@
       "ordinal": 56
     },
     {
-      "symbol": "_ZN19dExtBlendAnmModel_c6RenderEPK7Vector3",
+      "symbol": "_ZN19dExtBlendAnmModel_c6RenderEPK7VecFx32",
       "address": "0x020164e4",
       "size": "0x00000034",
       "legacy_source": "src/engine/model/d_ext_blend_anm_model.cpp",
@@ -822,7 +822,7 @@
       "ordinal": 68
     },
     {
-      "symbol": "_ZN14dExtAnmModel_c6RenderEPK7Vector3",
+      "symbol": "_ZN14dExtAnmModel_c6RenderEPK7VecFx32",
       "address": "0x020167f8",
       "size": "0x00000034",
       "legacy_source": "src/engine/model/d_ext_anm_model.cpp",
@@ -962,7 +962,7 @@
       "ordinal": 88
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c6RenderEPK7Vector3",
+      "symbol": "_ZN17dExtSimpleModel_c6RenderEPK7VecFx32",
       "address": "0x02016b78",
       "size": "0x00000040",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",

@@ -55,7 +55,6 @@
 #include "nitro/mi/memory.h"
 #include "dScMgD3DBase_c.h"
 #include "Vector2.h"
-#include "Vector2Math.h"
 
 #pragma defer_codegen off
 
@@ -1239,11 +1238,11 @@ void MgFx::UpdateFlyTo() {
     }
 }
 
-/* State 0's update: counts mTimer down, passes mVecA to func_0203d630 with
+/* State 0's update: counts mTimer down, passes mVecA to Vector2::Scale with
    0xff8, then adds mVecB into mVecA and mVecA into mPos. */
 void MgFx::UpdateDrift() {
     ApproachLinear2(mTimer, 0, 1);
-    func_0203d630(&mVecA, 0xff8);
+    mVecA.Scale(0xff8);
     mVecA.x += mVecB.x;
     mVecA.y += mVecB.y;
     mPos.x += mVecA.x;

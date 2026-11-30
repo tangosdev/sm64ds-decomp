@@ -10,12 +10,13 @@
  * - dActor_c::mCarryMatrix (0xc8) is the matrix 0214b53c copies into the
  *   model while mVariant is 2; on the carrier it is only tested nonzero.
  * - Behavior's helpers and the state arms are methods: every caller passes
- *   this Bob-omb as the first argument. Members whose purpose nothing in the
- *   cartridge names keep their address as the method name. Their C callees
+ *   this Bob-omb as the first argument. The cartridge names none of them;
+ *   the named ones are read off their bodies and callers, and the two with
+ *   no evidence yet keep their address. Their C callees
  *   come from extern "C" file-scope declarations (this block, Sound.h,
  *   CalcLib.h): a block-scope extern inside a member gets C++ linkage and the
  *   module stops linking.
- * - func_ov102_0214ad14, 0214ae1c and 0214b384 are called from other overlays
+ * - ChaseClosestPlayer, Explode and LightFuse are called from other overlays
  *   too, as members on a Bob-omb the caller holds or spawned.
  * - The two animation handles are AnimFiles; the loaded BCA is their filePtr.
  * - mWithMeshClsn.SetRadius / SetHeight are out of line. Storing mRadius /
@@ -157,7 +158,7 @@ int daBmb_c::InitResources()
 
     mVariant = (unsigned char)(param1 & 7);
     mNoticeAngle = 0x2000;
-    func_ov102_0214c0b8();
+    BeginWalk();
     mdCc_c.Init(this, 0x3c000, 0x50000, 0x200004, 0xa6d380);
     mTerminalVelocity = -0x37000;
 
@@ -205,10 +206,10 @@ int daBmb_c::Behavior()
     void *other;
 
     if (mDetonate != 0) {
-        func_ov102_0214ae1c();
+        Explode();
         return 1;
     }
-    if (func_ov102_0214ab1c()) {
+    if (UpdateEatenByYoshi()) {
         return 1;
     }
     if (func_ov102_0214aa18()) {
@@ -218,14 +219,14 @@ int daBmb_c::Behavior()
     killResult = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 0);
     if (killResult != 0) {
         if (killResult == 2) {
-            func_ov102_0214ae1c();
+            Explode();
         }
         return 1;
     }
 
     if (mDeathState != 0) {
         UpdateDeath(mWithMeshClsn);
-        func_ov102_0214b128();
+        CheckInteractions();
         flag = mFlags & 0x100;
         flag = flag != 0;
         if (flag != false) {
@@ -238,7 +239,7 @@ int daBmb_c::Behavior()
         }
     }
 
-    func_ov102_0214b03c();
+    UpdateState();
     if (mState != 5) {
         if (mVertAccel != 0) {
             if ((mdCc_c.hitFlags & 0x10) != 0) {
@@ -267,11 +268,11 @@ int daBmb_c::Behavior()
 
             if (mWithMeshClsn.IsOnGround()) {
                 if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface)) {
-                    func_ov102_0214ae1c();
+                    Explode();
                     return 1;
                 }
                 if (mWithMeshClsn.IsOnWall() && mState == 0) {
-                    func_ov102_0214beb4();
+                    BeginTurn();
                 }
             }
         }
@@ -283,7 +284,7 @@ int daBmb_c::Behavior()
 
         if (mdCc_c.otherOwner != 0) {
             if ((mdCc_c.hitFlags & 0x4000) != 0) {
-                func_ov102_0214b384(4);
+                LightFuse(4);
             }
             if (mState == 4) {
                 unsigned char b = mVariant;
@@ -293,7 +294,7 @@ int daBmb_c::Behavior()
                         int flag2 = ((dActor_c *)other)->actorID;
                         flag2 = flag2 == 0xbd;
                         if (flag2 != false) {
-                            func_ov102_0214b384(2);
+                            LightFuse(2);
                             mdCc_c.flags |= 0x4000;
                         }
                     }
@@ -343,7 +344,7 @@ int daBmb_c::CleanupResources()
  * mTurnTimer 0x200, gravity on, no carrier.
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214c0b8() {
+void daBmb_c::BeginWalk() {
     mState = 0;
     if (mVariant == 1)
         mHorzSpeed = 0;
@@ -358,7 +359,7 @@ void daBmb_c::func_ov102_0214c0b8() {
 /* ==========================================================================
  *
  * mState arm 0 (COINED NAME -- ov102 carries this address and no identifier;
- * func_ov102_0214b03c switching on mState is what proves the index): the walk.
+ * UpdateState switching on mState is what proves the index): the walk.
  * With nobody to chase, variant 5 steers toward home and the others hand off
  * to arm 1 when mTurnTimer runs out or they stray 0x500000 from home.  A
  * player inside the notice window starts a hop (arm 2); while chasing, it
@@ -375,7 +376,7 @@ void daBmb_c::State0() {
     if (mVariant != 1) {
         if (mChasePlayer == 0) {
             ApproachLinear(mHorzSpeed, 0x5000, 0x2aa);
-            func_ov102_0214b988();
+            NoticePlayer();
             if (mChasePlayer != 0) {
                 mHorzSpeed = 0;
                 mSpeed.y = 0x14000;
@@ -388,7 +389,7 @@ void daBmb_c::State0() {
                 } else {
                     if (mTurnTimer == 0 || Vec3_Dist(&mPos, &mHomePos) >= 0x500000) {
                         mHorzSpeed = 0x5000;
-                        func_ov102_0214beb4();
+                        BeginTurn();
                     }
                 }
             }
@@ -413,7 +414,7 @@ void daBmb_c::State0() {
 
 extern "C" {
 
-void daBmb_c::func_ov102_0214beb4() {
+void daBmb_c::BeginTurn() {
     extern int data_0209e650;
 
     mState = 1;
@@ -434,10 +435,10 @@ void daBmb_c::func_ov102_0214beb4() {
 /* ==========================================================================
  *
  * mState arm 1 (COINED NAME -- ov102 carries this address and no identifier;
- * func_ov102_0214b03c switching on mState is what proves the index): turns the facing angle (+0x94) toward the stored target angle (+0x3ee) at 0x400 a
+ * UpdateState switching on mState is what proves the index): turns the facing angle (+0x94) toward the stored target angle (+0x3ee) at 0x400 a
  * frame with no target actor and 0x800 with one, mirrors it into +0x8e, advances
  * the animation, and once the two angles meet -- and only while mState is not 2 --
- * hands off to func_ov102_0214c0b8.
+ * hands off to BeginWalk.
  * ======================================================================== */
 
 void daBmb_c::State1() {
@@ -453,7 +454,7 @@ void daBmb_c::State1() {
     if (mState == 2) return;
     if (mPrevAngle.y != mTargetAngY)
         return;
-    func_ov102_0214c0b8();
+    BeginWalk();
 }
 
 /* ==========================================================================
@@ -474,7 +475,7 @@ void daBmb_c::State2() {
         if (mChasePlayer == 0) {
             mHorzSpeed = 0x5000;
         }
-        func_ov102_0214beb4();
+        BeginTurn();
     } else {
         State1();
     }
@@ -488,7 +489,7 @@ void daBmb_c::BeginCarried() {
     mVertAccel = 0;
     mHorzSpeed = 0;
     mAnmModel.SetAnim((BCA_File *)gBmbCarryAnimFile.filePtr, 0, 0x1000, 0);
-    func_ov102_0214b384(0x96);
+    LightFuse(0x96);
     mdCc_c.flags |= 2;
     mdCc_c.flags &= ~4;
 }
@@ -496,10 +497,10 @@ void daBmb_c::BeginCarried() {
 /* ==========================================================================
  *
  * mState arm 3 (COINED NAME -- ov102 carries this address and no identifier;
- * func_ov102_0214b03c switching on mState is what proves the index): the held arm: on mFlags bit 0x400 it runs Throw (which checks
+ * UpdateState switching on mState is what proves the index): the held arm: on mFlags bit 0x400 it runs Throw (which checks
  * mState == 3, runs BeginThrown, copies the carrier's facing angle and
  * clears mCarrier), on bit 0x100 it does nothing at all, and otherwise it hands off
- * to func_ov102_0214c0b8.  Always advances the animation.
+ * to BeginWalk.  Always advances the animation.
  * ======================================================================== */
 
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
@@ -518,7 +519,7 @@ void daBmb_c::State3()
         Throw();
     } else if (IsFlagSet(this, 0x100)) {
     } else {
-        func_ov102_0214c0b8();
+        BeginWalk();
     }
     mAnmModel.dExtFrameCtrl_c::Advance();
 }
@@ -558,8 +559,8 @@ void daBmb_c::BeginThrown() {
 /* ==========================================================================
  *
  * mState arm 4 (COINED NAME -- ov102 carries this address and no identifier;
- * func_ov102_0214b03c switching on mState is what proves the index): the thrown arm: unless the collision actor reports neither ground nor wall contact
- * it calls func_ov102_0214b384(4) and zeroes the forward speed.
+ * UpdateState switching on mState is what proves the index): the thrown arm: unless the collision actor reports neither ground nor wall contact
+ * it calls LightFuse(4) and zeroes the forward speed.
  * ======================================================================== */
 
 int daBmb_c::State4() {
@@ -567,14 +568,14 @@ int daBmb_c::State4() {
         int r = mWithMeshClsn.IsOnWall();
         if (r == 0) return r;
     }
-    func_ov102_0214b384(4);
+    LightFuse(4);
     mHorzSpeed = 0;
     return 0;
 }
 
 /* Void on purpose. An int return keeps r0 live, so the final param1 = 0
    lands in r1 and the function no longer matches. */
-void daBmb_c::func_ov102_0214baa0() {
+void daBmb_c::BeginRespawn() {
     u8 variant;
 
     mFlags &= ~0x10000000;
@@ -626,9 +627,9 @@ void daBmb_c::func_ov102_0214baa0() {
 /* ==========================================================================
  *
  * mState arm 5 (COINED NAME -- ov102 carries this address and no identifier;
- * func_ov102_0214b03c switching on mState is what proves the index): the dormant arm, which func_ov102_0214baa0 puts the actor into after clearing
+ * UpdateState switching on mState is what proves the index): the dormant arm, which BeginRespawn puts the actor into after clearing
  * mShouldRender: once the camera player is at least 0x7d0000 away -- or the actor is
- * off-camera and gGameMode is 1 -- it runs func_ov102_0214c0b8, sets mFlags
+ * off-camera and gGameMode is 1 -- it runs BeginWalk, sets mFlags
  * 0x10000001 and turns rendering back on.
  * ======================================================================== */
 
@@ -644,7 +645,7 @@ void daBmb_c::State5()
         if (!IsVsMode())
             return;
     }
-    func_ov102_0214c0b8();
+    BeginWalk();
     mFlags |= 0x10000001;
     mShouldRender = 1;
 }
@@ -652,7 +653,7 @@ void daBmb_c::State5()
 /* ==========================================================================
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214b988() {
+void daBmb_c::NoticePlayer() {
     daPly_c *pl;
     struct Vector3 v;
 
@@ -668,7 +669,7 @@ void daBmb_c::func_ov102_0214b988() {
     if (AngleDiff(Vec3_HorzAngle(&mPos, &v), mAngle.y) >= mNoticeAngle)
         return;
     mChasePlayer = pl;
-    func_ov102_0214b384(0x96);
+    LightFuse(0x96);
 }
 
 /* ==========================================================================
@@ -839,7 +840,7 @@ void daBmb_c::Throw() {
  * daObjHatenaBlock_c run at 0x02149278.
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214b384(unsigned int count) {
+void daBmb_c::LightFuse(unsigned int count) {
     unsigned int cur = mFuse;
     if (cur == 0 || cur > count) {
         mFuse = (unsigned short)count;
@@ -852,7 +853,7 @@ void daBmb_c::func_ov102_0214b384(unsigned int count) {
  * The fuse.  Each frame it counts mFuse down and keeps the fuse-tick sound
  * going.  Over the last four counts it swells the body, the hit cylinder and
  * the mesh-collision size; at 1 it detonates and returns 0.  With no fuse lit it
- * hands the frame to the hit reactions (func_ov102_0214b128).
+ * hands the frame to the hit reactions (CheckInteractions).
  * ======================================================================== */
 
 int daBmb_c::UpdateFuse() {
@@ -865,7 +866,7 @@ int daBmb_c::UpdateFuse() {
         if (st != 0 && st <= 4) {
             mdCc_c.flags &= ~0x8000;
             if (mFuse == 1) {
-                func_ov102_0214ae1c();
+                Explode();
                 return 0;
             }
             {
@@ -886,7 +887,7 @@ int daBmb_c::UpdateFuse() {
                 }
             }
         } else {
-            func_ov102_0214b128();
+            CheckInteractions();
         }
     }
     return 1;
@@ -895,7 +896,7 @@ int daBmb_c::UpdateFuse() {
 /* ==========================================================================
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214b128() {
+void daBmb_c::CheckInteractions() {
     int t;
     if (FindEgg(mdCc_c) || (mdCc_c.hitFlags & 0x20000)) {
         mFuse = 4;
@@ -910,7 +911,7 @@ void daBmb_c::func_ov102_0214b128() {
     }
     t = mdCc_c.hitFlags;
     if (t & 0x40000) {
-        func_ov102_0214b384(4);
+        LightFuse(4);
         return;
     }
     if (!(t & 0x380)) return;
@@ -930,7 +931,7 @@ void daBmb_c::func_ov102_0214b128() {
 /* ==========================================================================
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214b03c() {
+void daBmb_c::UpdateState() {
     if (mState < 2 && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
         if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(0x10) != 0) {
             func_0201267c(0x132, &mCamSpacePos);
@@ -963,7 +964,7 @@ void daBmb_c::func_ov102_0214b03c() {
  * CALLED FROM OUTSIDE THIS TU: ov014 0x021122c0 and ov098 0x0213ad80.
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214ae1c() {
+void daBmb_c::Explode() {
     Vector3 v;
     int y, z, w;
     mdCc_c.flags &= ~0x8000;
@@ -1014,7 +1015,7 @@ void daBmb_c::func_ov102_0214ae1c() {
         mEatingPlayer->func_ov002_020d718c();
         mEatingPlayer = 0;
     }
-    func_ov102_0214baa0();
+    BeginRespawn();
 }
 
 /* ==========================================================================
@@ -1027,7 +1028,7 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
         GiveCoins(player.mPlayerNo, 1);
         player.Heal(0x100);
     }
-    func_ov102_0214baa0();
+    BeginRespawn();
 }
 
 /* ==========================================================================
@@ -1045,10 +1046,10 @@ void daBmb_c::func_ov102_0214ad40() {
         else if (v != 0)
             return;
     }
-    func_ov102_0214b384(4);
+    LightFuse(4);
     mVariant = 3;
     mdCc_c.flags &= ~2;
-    func_ov102_0214c0b8();
+    BeginWalk();
 }
 
 /* ==========================================================================
@@ -1057,16 +1058,16 @@ void daBmb_c::func_ov102_0214ad40() {
  * ov102's own daObjHatenaBlock_c run at 0x0214926c.
  * ======================================================================== */
 
-void daBmb_c::func_ov102_0214ad14() {
-    func_ov102_0214b384(0x96);
+void daBmb_c::ChaseClosestPlayer() {
+    LightFuse(0x96);
     mChasePlayer = ClosestPlayer();
-    func_ov102_0214c0b8();
+    BeginWalk();
 }
 
 /* ==========================================================================
  * ======================================================================== */
 
-int daBmb_c::func_ov102_0214ab1c() {
+int daBmb_c::UpdateEatenByYoshi() {
     daPly_c *player;
 
     int eatState = UpdateYoshiEat(mWithMeshClsn);
@@ -1082,7 +1083,7 @@ int daBmb_c::func_ov102_0214ab1c() {
                     return 1;
                 }
             } else {
-                func_ov102_0214b384(3);
+                LightFuse(3);
             }
         }
 
@@ -1096,7 +1097,7 @@ int daBmb_c::func_ov102_0214ab1c() {
         }
 
         if (eatState == 2) {
-            func_ov102_0214b384(0x50);
+            LightFuse(0x50);
         }
 
         if (eatState == 3) {
@@ -1113,7 +1114,7 @@ int daBmb_c::func_ov102_0214ab1c() {
 
         if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0 ||
             (eatState == 3 && mWithMeshClsn.IsOnGround() != 0)) {
-            func_ov102_0214b384(4);
+            LightFuse(4);
             mEatenByYoshi = 0;
             return 1;
         }
@@ -1156,7 +1157,7 @@ int daBmb_c::func_ov102_0214aa18() {
             return 1;
         mdCc_c.flags &= ~2;
         mVariant = 3;
-        func_ov102_0214c0b8();
+        BeginWalk();
         return 1;
     }
     return 0;

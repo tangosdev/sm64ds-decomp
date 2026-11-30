@@ -451,10 +451,9 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "dMgMCarlo2CardObj_c's position, target and step pairs are Vector2 members, so its out-of-line destructor runs Vector2's empty inline destructor and mwccarm emits this 4-byte vague-linkage copy. It is the same body as the ARM9 NullDestructor_0203d47c at 0x0203d47c, as for the other Vector2-using TUs (ov006/dScMgMCarlo_c); the inlined calls leave no relocation to it, and all 26 licensed functions reproduce unchanged."
+      "reason": "dMgMCarlo2CardObj_c's position, target and step pairs are Vector2 members, so its out-of-line destructor runs Vector2's empty inline destructor and mwccarm emits this 4-byte vague-linkage copy. It is the same body as the ARM9 _ZN7Vector2D1Ev at 0x0203d47c, as for the other Vector2-using TUs (ov006/dScMgMCarlo_c); the inlined calls leave no relocation to it, and all 26 licensed functions reproduce unchanged."
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_cC2Ev",

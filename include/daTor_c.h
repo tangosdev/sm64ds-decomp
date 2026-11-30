@@ -104,7 +104,7 @@ struct daTor_c : dActor_c {
                                      player comes within 0x5dc000 and only
                                      spins up while it is non-zero; state 1
                                      bumps it when mCaughtActor satisfies
-                                     func_ov002_020de328 and stops chasing the
+                                     IsTornadoSpinning and stops chasing the
                                      player once it is non-zero. */
     u8  pad_361[0x3];
     s32 mParticleHandle0;        /* 0x364 -- the handle Particle::System::New

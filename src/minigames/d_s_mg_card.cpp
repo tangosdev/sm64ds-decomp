@@ -26,7 +26,6 @@
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
-#include "Vector2Math.h"
 
 /* By-value five-card ordering table. */
 typedef struct 
@@ -1136,7 +1135,7 @@ void dScMgCard_c::SettleHand(dMgCardObj_c *hand) {
 
 /* dMgCardObj_c::DealIn -- deal one fresh card in: park it at the {x, y} the
  * source pair names, then retarget the approach steps off GetOffscreenY's
- * start height through the Vec2_Sub/func_0203d680 transform pair (the same
+ * start height through the Vector2::SetDiff/Vector2::SetScaled transform pair (the same
  * 1:256 fixed-point rounding both hands use), reset the raise state, and
  * draw its face. The mid-body alias reads the just-stored position back
  * out through memory into the target -- spelled exactly so, because a
@@ -1155,8 +1154,8 @@ void dMgCardObj_c::DealIn(const s32 *src)
     }
     mPos.y = GetOffscreenY();
     mPos.x = 0x80000;
-    Vec2_Sub(&delta, &mTarget, &mPos);
-    func_0203d680(&step, &delta, 0x100);
+    delta.SetDiff(&mTarget, &mPos);
+    step.SetScaled(&delta, 0x100);
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -1177,8 +1176,8 @@ void dMgCardObj_c::Redeal()
     mPos = mTarget;
     mPos.y = GetOffscreenY();
     mPos.x = 0x80000;
-    Vec2_Sub(&delta, &mTarget, &mPos);
-    func_0203d680(&step, &delta, 0x100);
+    delta.SetDiff(&mTarget, &mPos);
+    step.SetScaled(&delta, 0x100);
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;

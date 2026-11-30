@@ -177,7 +177,7 @@ void daOwl_c::TryPickUpRider() {
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
-    if (mRider->func_ov002_020df840(this, &st) != 1) {
+    if (mRider->GrabOwl(this, &st) != 1) {
         mRider = 0;
         return;
     }
@@ -261,7 +261,7 @@ int daOwl_c::UpdateCarrying() {
 
     if (mWithMeshClsn.IsOnWall() != 0 || func_02035638(&mWithMeshClsn) != 0) {
         rider = mRider;
-        if (rider != 0 && rider->func_ov002_020df7ac() != 0) {
+        if (rider != 0 && rider->ReleaseOwl() != 0) {
             mWithMeshClsn.Unk_0203589c();
             mRider = 0;
             unk_3e8 = 0;

@@ -820,52 +820,18 @@ src/Vec3_Add.c:
 
 src/unnamed/arm9/0203/func_0203d384.c:
     complete
-    .text start:0x0203d384 end:0x0203d47c
-src/NullDestructor_0203d47c.c:
-    complete
-    .text start:0x0203d47c end:0x0203d480
+    .text start:0x0203d384 end:0x0203d388
 
-src/unnamed/arm9/0203/func_0203d480.cpp:
+src/Vector2.cpp:
     complete
-    .text start:0x0203d480 end:0x0203d4d0
-
-src/unnamed/arm9/0203/func_0203d4d0.c:
-    complete
-    .text start:0x0203d4d0 end:0x0203d524
-
-src/unnamed/arm9/0203/func_0203d524.c:
-    complete
-    .text start:0x0203d524 end:0x0203d570
-
-src/unnamed/arm9/0203/func_0203d570.c:
-    complete
-    .text start:0x0203d570 end:0x0203d5bc
-
-src/unnamed/arm9/0203/func_0203d5bc.c:
-    complete
-    .text start:0x0203d5bc end:0x0203d5dc
-
-src/unnamed/arm9/0203/func_0203d5dc.cpp:
-    complete
-    .text start:0x0203d5dc end:0x0203d614
-
-src/Vec2_Len.cpp:
-    complete
-    .text start:0x0203d614 end:0x0203d630
+    .text start:0x0203d388 end:0x0203d738
     .init start:0x020750ec end:0x0207511c
     .ctor start:0x02086bac end:0x02086bb0
     .bss start:0x020a0ec8 end:0x020a0edc
 
-src/unnamed/arm9/0203/func_0203d630.c:
+src/unnamed/arm9/0203/func_0203d738.cpp:
     complete
-    .text start:0x0203d630 end:0x0203d6d0
-src/Vec2_Sub.c:
-    complete
-    .text start:0x0203d6d0 end:0x0203d704
-
-src/unnamed/arm9/0203/func_0203d704.cpp:
-    complete
-    .text start:0x0203d704 end:0x0203d744
+    .text start:0x0203d738 end:0x0203d744
 src/cstd_sqrt.cpp:
     complete
     .text start:0x0203d744 end:0x0203d7b8

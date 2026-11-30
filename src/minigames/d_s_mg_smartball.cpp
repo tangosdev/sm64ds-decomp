@@ -55,7 +55,6 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "math/CalcLib.h"
 #include "LevelRng.h"
 #include "nitro/gx/gxcommon.h"
-#include "Vector2Math.h"
 #include "Vector2.h"
 #include "nitro/gx/gx_bgcnt.h"
 
@@ -95,8 +94,6 @@ extern OamAttr *sSmartballSlotReelLowerSprite;
 extern OamAttr *sSmartballSlotReelUpperSprite;
 extern OamAttr *sSmartballDokanSprites[];
 extern OamAttr *sSmartballAnaSprites[];
-extern int func_0203d570(const Vector2 *a, const Vector2 *b);
-extern int func_0203d4d0(void *p, int *a, int *b);
 extern OamAttr *sSmartballSparkSpritesAlt[];
 extern OamAttr *sSmartballSparkSprites[];
 extern void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6);
@@ -271,14 +268,14 @@ void cMgSmartball_wing_c::RebuildVerts() {
     mVertices[7].x = 0x4000;
     mVertices[7].y = -0x18000;
 
-    func_0203d388((Vector2 *)&mVertices[0], (s16)-mAngle);
-    func_0203d388((Vector2 *)&mVertices[1], (s16)-mAngle);
-    func_0203d388((Vector2 *)&mVertices[2], (s16)-mAngle);
-    func_0203d388((Vector2 *)&mVertices[3], (s16)-mAngle);
-    func_0203d388((Vector2 *)&mVertices[4], mAngle);
-    func_0203d388((Vector2 *)&mVertices[5], mAngle);
-    func_0203d388((Vector2 *)&mVertices[6], mAngle);
-    func_0203d388((Vector2 *)&mVertices[7], mAngle);
+    ((Vector2 *)&mVertices[0])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[1])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[2])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[3])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[4])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[5])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[6])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[7])->Rotate(mAngle);
 
     mVertices[0].x += mCurrent.x - 0x10000;
     mVertices[0].y += mCurrent.y + 0x28000;
@@ -311,7 +308,7 @@ int cMgSmartball_wing_c::HitTest(Vector2 *point) {
         bodyOffset.x -= mCurrent.x;
         bodyOffset.y -= mCurrent.y;
         bodyOffset.y -= 0x8000;
-        if (func_0203d5bc(&bodyOffset) < 0x100000)
+        if (bodyOffset.LenSq() < 0x100000)
             return 1;
     }
 
@@ -425,7 +422,7 @@ int cMgSmartball_pushswitch_c::BallsClear() {
             delta = pos;
             delta.x -= mCurrent.x;
             delta.y -= mCurrent.y;
-            if (Vec2_Len(&delta) < 0x12000)
+            if (delta.Len() < 0x12000)
                 return 0;
         }
     }
@@ -442,14 +439,14 @@ int cMgSmartball_pushswitch_c::CheckBall(int *p) {
         if (p[1] >= mCurrent.y + 0x8000)
             return 0;
         d.y -= 0x8000;
-        return func_0203d5bc(&d) < 0x40000;
+        return d.LenSq() < 0x40000;
     }
     if (p[1] > mCurrent.y) {
         if (p[0] >= mCurrent.x - 0x8000 && p[0] < mCurrent.x + 0x8000 && p[1] < mCurrent.y + 0xa000)
             return 1;
         return 0;
     }
-    if (func_0203d5bc(&d) >= 0x40000)
+    if (d.LenSq() >= 0x40000)
         return 0;
     if (p[0] >= mCurrent.x - 0x4000 && p[0] < mCurrent.x + 0x4000) {
         mpManager->mpSlot->StartSpin();
@@ -1300,9 +1297,9 @@ int cMgSmartball_pakkun_c::CheckBall(int *pos) {
     if (mActionTimer <= 0) {
         t = mCurrent.y;
         if (v->y >= t) {
-            if (func_0203d5bc(&d) >= 0x190000)
+            if (d.LenSq() >= 0x190000)
                 return 0;
-            return func_0203d5bc(&d) >= 0xc4000;
+            return d.LenSq() >= 0xc4000;
         }
         if (v->x >= mCurrent.x - 0x14000 && v->x < mCurrent.x + 0x14000 && v->y >= t - 0xc000) {
             if (v->x >= mCurrent.x - 0x14000 && v->x < mCurrent.x - 0xa000) {
@@ -1349,9 +1346,9 @@ int cMgSmartball_pakkun_c::CheckBall(int *pos) {
         }
         return 0;
     }
-    if (func_0203d5bc(&d) < 0x100000)
+    if (d.LenSq() < 0x100000)
         return 0;
-    return func_0203d5bc(&d) < 0x190000;
+    return d.LenSq() < 0x190000;
 }
 
 /* Slot 1: draws the chewing frames while biting, otherwise the idle pair. */
@@ -1422,8 +1419,8 @@ void cMgSmartball_pakkun_c::SaveSnapshot() {
     }
     for (i = 0; i < mpManager->mBallCount; i++) {
         CopyObjectPos(&ballPos, GetObjPakkun(mpManager, i));
-        Vec2_Sub(&toBall, &mCurrent, &ballPos);
-        b = Vec2_Len(&toBall) < 0x4000;
+        toBall.SetDiff(&mCurrent, &ballPos);
+        b = toBall.Len() < 0x4000;
         if (b) {
             mActionTimer = 97;
             mTriggered = 0;
@@ -1545,7 +1542,7 @@ int cMgSmartball_propeller_c::HitTest(Vector2 *p) {
     d.y = p->y;
     d.x -= mCurrent.x;
     d.y -= mCurrent.y;
-    if (func_0203d5bc(&d) >= 0x400000)
+    if (d.LenSq() >= 0x400000)
         return 0;
 
     s0.x = p->x;
@@ -1610,14 +1607,14 @@ void cMgSmartball_propeller_c::RebuildVerts() {
     mVertices[7].x = 0;
     mVertices[7].y = -0x20000;
 
-    func_0203d388((Vector2 *)&mVertices[0], mAngle);
-    func_0203d388((Vector2 *)&mVertices[1], mAngle);
-    func_0203d388((Vector2 *)&mVertices[2], mAngle);
-    func_0203d388((Vector2 *)&mVertices[3], mAngle);
-    func_0203d388((Vector2 *)&mVertices[4], mAngle);
-    func_0203d388((Vector2 *)&mVertices[5], mAngle);
-    func_0203d388((Vector2 *)&mVertices[6], mAngle);
-    func_0203d388((Vector2 *)&mVertices[7], mAngle);
+    ((Vector2 *)&mVertices[0])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[1])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[2])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[3])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[4])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[5])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[6])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[7])->Rotate(mAngle);
 
     mVertices[0].x += mCurrent.x;
     mVertices[0].y += mCurrent.y;
@@ -1917,8 +1914,8 @@ void cMgSmartball_kinoko_c::SaveSnapshot() {
                         cMgSmartball_ball_c *m = (i >= 0xd) ? 0 : obj->mpBalls[i];
                         int hit;
                         CopyObjectPos(&bufA, m);
-                        Vec2_Sub(&bufB, &mCurrent, &bufA);
-                        hit = Vec2_Len(&bufB) < 0x11000;
+                        bufB.SetDiff(&mCurrent, &bufA);
+                        hit = bufB.Len() < 0x11000;
                         if (hit != 0) {
                             mHitTimer = 4;
                             break;
@@ -1966,8 +1963,8 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
     }
     {
         Vector2 v;
-        Vec2_Sub(&v, &mVel, vel);
-        spd = Vec2_Len(&v);
+        v.SetDiff(&mVel, vel);
+        spd = v.Len();
     }
     if (spd < 0x1000)
         return;
@@ -2178,7 +2175,7 @@ int cMgSmartball_ball_c::HitKinokos(Vector2 *pos) {
                     CopyObjectPos(out, i >= mpManager->mKinokoCount ? 0 : mpManager->mpKinokos[i]);
                     delta.x = delta.x - out[0];
                     delta.y = delta.y - out[1];
-                    if (func_0203d5bc(&delta) < r7) {
+                    if (delta.LenSq() < r7) {
                         void *e = i >= mpManager->mKinokoCount ? 0 : mpManager->mpKinokos[i];
                         ((cMgSmartball_kinoko_c *)e)->mWasHit = 1;
                         return 1;
@@ -2503,7 +2500,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                               probeIndex >= mgr->mKinokoCount ? 0 : mgr->mpKinokos[probeIndex]);
                 dist.x -= kinokoPos.x;
                 dist.y -= kinokoPos.y;
-                if (func_0203d5bc(&dist) <= 0x900000LL) {
+                if (dist.LenSq() <= 0x900000LL) {
                     nearby[probeIndex] = 1;
                     nearKinoko = 1;
                 }
@@ -2523,8 +2520,8 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             work.x = 0;
             work.y = 0;
             work.y += mRadius;
-            func_0203d388(&work, angle);
-            dot = func_0203d570(&work, &mVel);
+            work.Rotate(angle);
+            dot = work.Dot(&mVel);
             if (dot >= 0) {
                 work.x += mCurrent.x;
                 work.y += mCurrent.y;
@@ -2664,9 +2661,9 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                             if (((cMgSmartball_object_c *)other)->mIsActive != 0) {
                                 other = GetObjBoard(mpManager, entityLoopIndex);
                                 CopyObjectPos(&entityPos, other);
-                                Vec2_Sub(&entityDelta, &mCurrent, &entityPos);
+                                entityDelta.SetDiff(&mCurrent, &entityPos);
                                 delta = entityDelta;
-                                if (func_0203d5bc(&delta) <= 0x100000LL) {
+                                if (delta.LenSq() <= 0x100000LL) {
                                     angle = 0;
                                     mgr = mpManager;
                                     other = GetObjBoard(mgr, entityLoopIndex);
@@ -2677,12 +2674,12 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                                         do {
                                             work.y = mRadius;
                                             work.x = 0;
-                                            func_0203d388(&work, angle);
+                                            work.Rotate(angle);
                                             work.x += mCurrent.x;
                                             work.y += mCurrent.y;
-                                            Vec2_Sub(&radialDelta, &work, &otherPos);
+                                            radialDelta.SetDiff(&work, &otherPos);
                                             delta = radialDelta;
-                                            if (func_0203d5bc(&delta) < 0x40000LL) {
+                                            if (delta.LenSq() < 0x40000LL) {
                                                 targetIndex = entityLoopIndex;
                                                 hit[i] = 1;
                                                 hitA[i] = 1;
@@ -2710,21 +2707,21 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             if (hit[i] == 1) {
                 unit.x = 0;
                 unit.y = 0x800;
-                func_0203d388(&unit, angle);
+                unit.Rotate(angle);
                 normal.x += unit.x;
                 normal.y += unit.y;
             }
             angle += 0x800;
             i++;
         } while (i < 32);
-        func_0203d434(&normal);
-        func_0203d630(&normal, 0x800);
+        normal.Normalize();
+        normal.Scale(0x800);
         {
             mCurrent.x -= normal.x;
             mCurrent.y -= normal.y;
-            Vec2_Sub(&moveDelta, &mCurrent, &mSnapshot);
+            moveDelta.SetDiff(&mCurrent, &mSnapshot);
         }
-        dot = Vec2_Len(&moveDelta);
+        dot = moveDelta.Len();
         depth += 0x80;
         pass++;
     } while (blocked == 1 && pass < 0x21 && depth <= dot);
@@ -2737,7 +2734,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             if (hitB[i] == 1) {
                 radial.x = 0;
                 radial.y = 0x1000;
-                func_0203d388(&radial, i * 0x10000 / 32);
+                radial.Rotate(i * 0x10000 / 32);
                 response.x -= radial.x;
                 response.y -= radial.y;
             }
@@ -2748,7 +2745,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             if (hitA[i] == 1 && hitC[i] == 0) {
                 radial.x = 0;
                 radial.y = 0x1000;
-                func_0203d388(&radial, i * 0x10000 / 32);
+                radial.Rotate(i * 0x10000 / 32);
                 response.x -= radial.x;
                 response.y -= radial.y;
             }
@@ -2757,7 +2754,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     }
 
     if (response.x != 0 || response.y != 0) {
-        func_0203d480(&normalized, &response);
+        normalized.SetNormalized(&response);
         dot = FX_MUL(mVel.x, response.x) + FX_MUL(mVel.y, response.y);
         if (onSpring == 1) {
             responseScale = FX_MUL(dot, 0x1800);
@@ -2770,7 +2767,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                  << 12);
             responseScale += FIX_MUL_SU(responseScale, randomScale >> 6);
             randomAngle = RandomIntInternal(&data_0209d4b8.value);
-            func_0203d388(&response, (s16)(((((randomAngle >> 16) & 0x7fff) << 12) >> 15) - 0x800));
+            response.Rotate((s16)(((((randomAngle >> 16) & 0x7fff) << 12) >> 15) - 0x800));
         } else if (hitKinoko == 1) {
             u32 randomScale;
             u32 randomAngle;
@@ -2782,7 +2779,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                  << 12);
             responseScale += FIX_MUL_US(randomScale >> 5, -0x2000);
             randomAngle = RandomIntInternal(&data_0209d4b8.value);
-            func_0203d388(&response, (s16)(((((randomAngle >> 16) & 0x7fff) << 12) >> 15) - 0x800));
+            response.Rotate((s16)(((((randomAngle >> 16) & 0x7fff) << 12) >> 15) - 0x800));
         } else if (hitExit == 1) {
             u32 randomScale;
             responseScale = FX_MUL(dot, 0x1a00);
@@ -2881,8 +2878,8 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             hazardDelta.x -= hazardPos.x;
             hazardDelta.y -= hazardPos.y;
             hazardDelta.y *= 2;
-            if (func_0203d5bc(&hazardDelta) < square) {
-                dot = mRadius + 0x10000 - Vec2_Len(&hazardDelta);
+            if (hazardDelta.LenSq() < square) {
+                dot = mRadius + 0x10000 - hazardDelta.Len();
                 if (mRadius < dot) {
                     other = i >= mpManager->mAnaCount ? 0 : mpManager->mpAnas[i];
                     CopyObjectPos(&hazardPos2, other);
@@ -2895,7 +2892,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                     return;
                 }
                 correction = hazardDelta;
-                func_0203d434(&correction);
+                correction.Normalize();
                 correction.x = FX_MUL(correction.x, dot);
                 correction.x /= 64;
                 correction.y = FX_MUL(correction.y, dot);
@@ -2946,7 +2943,7 @@ void cMgSmartball_ball_c::DrawMarker() {
                 s[0].x = s[0].x - s[2].x;
                 s[0].y = s[0].y - s[2].y;
                 s[0].y = s[0].y * 2;
-                if (func_0203d5bc(&s[0]) < sq)
+                if (s[0].LenSq() < sq)
                     return;
             }
         }
@@ -2985,8 +2982,8 @@ void cMgSmartball_ball_c::Update() {
 /* Leaves `pos - last` in *delta; true when the ball has moved less than
  * 0x8000 since the last check. */
 static inline int HasBarelyMoved(Vector2 *delta, Vector2 *pos, Vector2 *last) {
-    Vec2_Sub(delta, pos, last);
-    return Vec2_Len(delta) < 0x8000;
+    delta->SetDiff(pos, last);
+    return delta->Len() < 0x8000;
 }
 
 /* Slot 0: the ball's frame -- expiry, freeze, goal zone, bounce and physics. */
@@ -3111,11 +3108,11 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         }
     }
     if (mVel.x != 0 || mVel.y != 0) {
-        spd = Vec2_Len(&mVel);
+        spd = mVel.Len();
         if (spd >= 0x8000)
             spd = 0x8000;
-        if (func_0203d434(&mVel) != 0)
-            func_0203d630(&mVel, spd);
+        if (mVel.Normalize() != 0)
+            mVel.Scale(spd);
     }
     mCurrent.x += mVel.x;
     mCurrent.y += mVel.y;
@@ -3126,29 +3123,29 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         if (mExitGateOpen == 0) {
             vc.x = 0x20000;
             vc.y = -0x8000;
-            func_0203d480(&v5c, &vc);
+            v5c.SetNormalized(&vc);
             {
                 int dz = mCurrent.y + 0x80000;
                 int dx = mCurrent.x - 0xd8000;
                 vd.x = dx;
                 vd.y = dz;
             }
-            if (func_0203d524(&vc, &vd) < -mRadius)
+            if (vc.Cross(&vd) < -mRadius)
                 mExitGateOpen = 1;
         }
     }
-    mag = Vec2_Len(&mVel);
-    Vec2_Sub(&d2, &mCurrent, &mSnapshot);
-    dist = Vec2_Len(&d2);
+    mag = mVel.Len();
+    d2.SetDiff(&mCurrent, &mSnapshot);
+    dist = d2.Len();
     if (specialHit != 0)
         return;
     if (mag < dist)
         return;
     if (mag < 0x800)
         return;
-    if (func_0203d434(&mVel) == 0)
+    if (mVel.Normalize() == 0)
         return;
-    func_0203d630(&mVel, dist);
+    mVel.Scale(dist);
 }
 
 /* Slot 2: resets the ball and every hit-test array. */
@@ -3204,13 +3201,13 @@ int cMgSmartball_object_c::PointInTriangle(Vector2 *p, Vector2 *q0, Vector2 *q1,
     int v0[2], v1[2], v2[2];
     Vector2 t0, t1, t2;
     long long d0, d1, d2;
-    Vec2_Sub(&t0, p, q0);
+    t0.SetDiff(p, q0);
     v0[0] = t0.x;
     v0[1] = t0.y;
-    Vec2_Sub(&t1, p, q1);
+    t1.SetDiff(p, q1);
     v1[0] = t1.x;
     v1[1] = t1.y;
-    Vec2_Sub(&t2, p, q2);
+    t2.SetDiff(p, q2);
     v2[0] = t2.x;
     v2[1] = t2.y;
     d0 = func_0203d4d0(p, v0, v1);
@@ -3237,7 +3234,7 @@ void CopyObjectVel(void *a, void *b) {
 }
 
 void GetObjectDelta(Vector2 *a, cMgSmartball_object_c *b) {
-    Vec2_Sub(a, &b->mCurrent, &b->mSnapshot);
+    a->SetDiff(&b->mCurrent, &b->mSnapshot);
 }
 
 // leftover: member form DIFFs
@@ -3314,7 +3311,7 @@ void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
         r = RandomIntInternal(&data_0209d4b8.value);
         mSparks[i].mPos[0] = 0;
         mSparks[i].mPos[1] = (((r >> 16) & 0x7fff) * 0x10000) >> 15;
-        func_0203d388((Vector2 *)mSparks[i].mPos, (u16)(SPARK_RAND * 2));
+        ((Vector2 *)mSparks[i].mPos)->Rotate((u16)(SPARK_RAND * 2));
         mSparks[i].mPos[1] *= 2;
         mSparks[i].mPos[0] += mSparks[i].mOrigin[0];
         mSparks[i].mPos[1] += mSparks[i].mOrigin[1];
@@ -3336,7 +3333,7 @@ void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
         r = RandomIntInternal(&data_0209d4b8.value);
         mSparks[i].mPos[0] = 0;
         mSparks[i].mPos[1] = (((r >> 16) & 0x7fff) * 0xc000) >> 15;
-        func_0203d388((Vector2 *)mSparks[i].mPos, (u16)(SPARK_RAND * 2));
+        ((Vector2 *)mSparks[i].mPos)->Rotate((u16)(SPARK_RAND * 2));
         mSparks[i].mPos[1] *= 2;
         mSparks[i].mPos[0] += mSparks[i].mOrigin[0];
         mSparks[i].mPos[1] += mSparks[i].mOrigin[1];
@@ -3380,10 +3377,10 @@ void dScMgSmartball_c::UpdateSparks() {
         if (mSparks[i].mActive) {
             mSparks[i].mPos[0] += mSparks[i].mVel[0];
             mSparks[i].mPos[1] += mSparks[i].mVel[1];
-            len = Vec2_Len((const Vector2 *)mSparks[i].mVel);
+            len = ((const Vector2 *)mSparks[i].mVel)->Len();
             len = len * 7 / 8;
-            if (func_0203d434((Vector2 *)mSparks[i].mVel))
-                func_0203d630((Vector2 *)mSparks[i].mVel, len);
+            if (((Vector2 *)mSparks[i].mVel)->Normalize())
+                ((Vector2 *)mSparks[i].mVel)->Scale(len);
             mSparks[i].mFrame++;
             if (mSparks[i].mFrame >= 0x10) {
                 mSparks[i].mFrame = 0;
@@ -3394,7 +3391,7 @@ void dScMgSmartball_c::UpdateSparks() {
                     r = RandomIntInternal(&data_0209d4b8.value);
                     mSparks[i].mPos[0] = 0;
                     mSparks[i].mPos[1] = (((r >> 16) & 0x7fff) * 0x10000) >> 15;
-                    func_0203d388((Vector2 *)mSparks[i].mPos, (u16)(SPARK_RAND * 2));
+                    ((Vector2 *)mSparks[i].mPos)->Rotate((u16)(SPARK_RAND * 2));
                     mSparks[i].mPos[1] *= 2;
                     mSparks[i].mPos[0] += mSparks[i].mOrigin[0];
                     mSparks[i].mPos[1] += mSparks[i].mOrigin[1];
@@ -3510,10 +3507,10 @@ void dScMgSmartball_c::UpdateDust() {
             mDustPos[i].x += mDustVel[i].x;
             mDustPos[i].y += mDustVel[i].y;
             Vector2 &vel = mDustVel[i];
-            int speed = Vec2_Len(&vel);
+            int speed = vel.Len();
             speed = speed * 6 / 8;
-            if (func_0203d434(&vel)) {
-                func_0203d630(&vel, speed);
+            if (vel.Normalize()) {
+                vel.Scale(speed);
             }
             mDustAge[i]++;
             if (mDustAge[i] >= 0xf) {
@@ -3739,7 +3736,7 @@ void dScMgSmartball_c::ResolveBallPair(int firstIndex, int secondIndex, u8 *firs
     ((cMgSmartball_ball_c *)secondObject)->mCollisionCooldown = 3;
     CopyObjectPos(&firstPos.x, firstObject);
     CopyObjectPos(&secondPos.x, secondObject);
-    Vec2_Sub(&positionDelta, &firstPos, &secondPos);
+    positionDelta.SetDiff(&firstPos, &secondPos);
     delta.x = positionDelta.x;
     delta.y = positionDelta.y;
     collisionAngle = cstd::atan2(delta.y, delta.x);
@@ -3758,15 +3755,15 @@ void dScMgSmartball_c::ResolveBallPair(int firstIndex, int secondIndex, u8 *firs
         secondVelocity = secondSavedVelocity;
     }
     // Rotate into the ball-to-ball line, swap the shared component, rotate back.
-    func_0203d388(&firstVelocity, -collisionAngle);
-    func_0203d388(&secondVelocity, -collisionAngle);
+    firstVelocity.Rotate(-collisionAngle);
+    secondVelocity.Rotate(-collisionAngle);
     {
         int normalVelocity = firstVelocity.x;
         firstVelocity.x = secondVelocity.x;
         secondVelocity.x = normalVelocity;
     }
-    func_0203d388(&firstVelocity, collisionAngle);
-    func_0203d388(&secondVelocity, collisionAngle);
+    firstVelocity.Rotate(collisionAngle);
+    secondVelocity.Rotate(collisionAngle);
     firstResult = firstVelocity;
     ((cMgSmartball_ball_c *)firstObject)->SetVel(&firstResult);
     secondResult = secondVelocity;
