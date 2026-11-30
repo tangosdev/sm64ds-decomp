@@ -110,15 +110,15 @@ struct dCamera_c : dView_c {
     /* The mode record func_0200c66c last chose from the floor's camera
        behaviour and view object (it skips data_02087094); func_0200cf40 seeds
        it with entry 10. Behavior clears mFlags 0x60 unless it is
-       data_0208733c, and func_0200d0ac tests its +0x26 bit 0. */
+       data_0208733c, and ZoomOut tests its +0x26 bit 0. */
     struct CamMode *mAreaMode; /* 0x140 */
     /* The view object func_0200c66c last chose (GetViewObj's record).
        Mode8DirectionsCamera re-reads the base angle only when the object differs. */
     void *mViewObj; /* 0x144 */
     /* Owned; CleanupResources deletes it. */
     void* mFixedViewPos;            /* 0x148 */
-    /* The paths func_02009414 walks with MovePointAlongSpline: lookAt along
-       mLookAtPath, pos along mPosPath. The func_020082a0 script op sets
+    /* The paths MoveAlongPaths walks with MovePointAlongSpline: lookAt along
+       mLookAtPath, pos along mPosPath. The FollowPaths script op sets
        both. */
     CutsceneSpline *mLookAtPath; /* 0x14c */
     CutsceneSpline *mPosPath;    /* 0x150 */
@@ -140,9 +140,9 @@ struct dCamera_c : dView_c {
        otherwise; Render blends the field of view toward 0xaaa by it. */
     s32 mFovBlend; /* 0x168 */
     /* Progress within the current path segment (MovePointAlongSpline);
-       func_020094a8 clears it with mPathIndex. */
+       ResetPathProgress clears it with mPathIndex. */
     s32 mPathProgress; /* 0x16c */
-    /* Set (func_02008008) and eased (func_02007fcc) by script ops. The
+    /* Set (SetScriptParam) and eased (ApproachScriptParam) by script ops. The
        states read it differently: func_020080b0 as a height, CutsceneGrandStarFlyAppCvars
        as a speed. */
     s32 mScriptParam; /* 0x170 */
@@ -185,7 +185,7 @@ struct dCamera_c : dView_c {
     /* Shake amplitudes. Render adds mRollShake times the sine of
        mRollShakePhase to the roll, and mFovShake times the cosine of
        mFovShakePhase to the field of view; Behavior decays both.
-       func_0200d89c sets mRollShake to 0x180; SetFovShake raises mFovShake
+       StartRollShake sets mRollShake to 0x180; SetFovShake raises mFovShake
        and sets its decay step and phase step together. */
     s16 mRollShake; /* 0x18c */
     s16 mFovShake;  /* 0x18e */
@@ -198,15 +198,15 @@ struct dCamera_c : dView_c {
        state 0x14 when it runs out; Mode8DirectionsCamera reuses it as the repeat
        delay (0x14) between turn-button steps. */
     u16 mStateTimer; /* 0x196 */
-    /* The path segment MovePointAlongSpline is in; func_020094a8 clears it. */
+    /* The path segment MovePointAlongSpline is in; ResetPathProgress clears it. */
     s16 mPathIndex; /* 0x198 */
     /* The yaw func_020070e8 orbits pos toward: CutsceneDanceCloseupFlyAbove always passes
        it, and func_02007a8c passes it when the script's yaw is -1. Seeded from
        mFixedViewPos or per level (CutsceneDanceFlyAwayStart) and from mAngleY
        (StartDanceCutscene). */
     s16 mOrbitTargetYaw; /* 0x19a */
-    /* func_02008b08 eases it toward the active player's camera-input entry;
-       func_02008abc and func_02008a70 scale the input axes by it. */
+    /* UpdateInputScale eases it toward the active player's camera-input entry;
+       GetScaledInputX and GetScaledInputY scale the input axes by it. */
     s16 mInputScale; /* 0x19c */
     /* The yaw behind the player (its facing + 0x8000), taken when turn
        button 0x4000 is pressed. mRecentering stays nonzero while
@@ -249,22 +249,22 @@ struct dCamera_c : dView_c {
 
     /* State changes. Parameter names stay off the declarations: a named
        parameter in this header renumbers @NNN in every includer. */
-    void func_0200d81c(int);
+    void SetDefaultState(int);
     void SetCameraZoomState(int);
     void func_0200d7a4(u8);
-    void func_0200d768(unsigned char);
-    void func_0200d72c(unsigned char);
-    void func_0200d6f0(unsigned char);
+    void SetWaterSurfaceState(unsigned char);
+    void SetUnderwaterState(unsigned char);
+    void SetFlyState(unsigned char);
     void func_0200d6b4(unsigned char);
     void SetSpinState(unsigned char);
     void func_0200d63c(unsigned char);
     void func_0200d5fc(int);
     void func_0200d5c0(unsigned char);
     void SetHeadstandState(int);
-    void func_0200d544(unsigned char);
+    void SetSlideState(unsigned char);
     void func_0200d508(unsigned char);
-    void func_0200d474(unsigned char);
-    void func_0200d438(unsigned char);
+    void SetEnterCannonState(unsigned char);
+    void SetInsideCannonState(unsigned char);
     void func_0200d3f8(unsigned char, Vector3 *);
     void func_0200d148(unsigned char);
     void SetGrabBowserTailState(unsigned char);
@@ -284,28 +284,28 @@ struct dCamera_c : dView_c {
     int func_020078c4(u8 *);
     int func_02007a8c(u8 *);
     int func_02007b98(u8 *);
-    int func_02007e5c(u8 *);
-    int func_02007f14(u8 *);
-    int func_02007fcc(u8 *);
-    int func_02008008(u8 *);
+    int ApproachPos(u8 *);
+    int ApproachLookAt(u8 *);
+    int ApproachScriptParam(u8 *);
+    int SetScriptParam(u8 *);
     int func_02008028();
     int func_02008080();
     int func_020080b0();
     int func_020080f0();
     int func_0200814c();
     int func_02008200(u8 *, int);
-    int func_020082a0(u8 *, int);
-    int func_020082f8(u8 *, int, int);
-    int func_0200840c(u8 *);
-    int func_02008450(u8 *);
-    int func_02008474(u8 *, int, int);
-    s32 func_020084b0(u8 *, int, int);
-    int func_02008500(u8 *);
-    short func_02008a70();
-    short func_02008abc();
-    int func_02008b08();
-    int func_02009414();
-    int func_020094a8();
+    int FollowPaths(u8 *, int);
+    int ExpandViewport(u8 *, int, int);
+    int ApproachFov(u8 *);
+    int SetFovFromRecord(u8 *);
+    int SetLookAtAndPosFromRecord(u8 *, int, int);
+    s32 SetPosFromRecord(u8 *, int, int);
+    int SetLookAtFromRecord(u8 *);
+    short GetScaledInputY();
+    short GetScaledInputX();
+    int UpdateInputScale();
+    int MoveAlongPaths();
+    int ResetPathProgress();
     void func_020094c0();
     int func_020094e4();
     int func_02009540();
@@ -346,13 +346,13 @@ struct dCamera_c : dView_c {
     void func_0200cce4();
     void func_0200cf40();
     void func_0200ca14(unsigned char, int);
-    void func_0200d064(unsigned char);
-    int func_0200d0ac(unsigned int);
+    void ZoomIn(unsigned char);
+    int ZoomOut(unsigned int);
     void func_0200d1e4();
     void StartDanceCutscene(unsigned int, int);
-    void func_0200d858(const Vector3 *);
-    void func_0200d89c();
-    void func_0200d8c8(const Vector3 *, int);
+    void Warp(const Vector3 *);
+    void StartRollShake();
+    void ShakeFromPoint(const Vector3 *, int);
     void SetFovAngle(short);
     /* Super Mario 64's set_fov_shake. */
     void SetFovShake(int, int, int);

@@ -153,7 +153,7 @@ s32 daObjKi_Hasira_c::Behavior() {
             Particle::System::NewSimple(0x107, crashPos.x, crashPos.y, crashPos.z);
             dustPos = crashPos;
             LandingDustAt(dustPos, true);
-            gCamera->func_0200d8c8(&mPos, 0x5dc000);
+            gCamera->ShakeFromPoint(&mPos, 0x5dc000);
             Sound::PlayBank3(0x41, mCamSpacePos);
             MarkForDestruction();
         }
