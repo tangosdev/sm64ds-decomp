@@ -93,19 +93,22 @@ struct MtxStack {
 };
 
 /* NitroSDK's MTX_MultVec33 / MTX_MultVec43 / MTX_Inverse43 take the SDK's
- * VecFx32 and MtxFx33 / MtxFx43 (nitro/fx/fx_mtx33.h, fx_mtx43.h). The game's Vector3,
- * Matrix3x3 and Matrix4x3 hold the same words but are distinct types, so
- * their pointers do not convert; these overloads take the game's types and
+ * VecFx32 and MtxFx33 / MtxFx43 (nitro/fx/fx_mtx33.h, fx_mtx43.h). The game's
+ * Matrix3x3 and Matrix4x3 hold the same words but are distinct types, so their
+ * pointers do not convert; these overloads take the game's matrices and
  * forward to the C functions, the cast written once here rather than at every
- * call (issue #5207, as math/CalcLib.h does for VEC_*).
+ * call (issue #5207, as math/CalcLib.h does for VEC_*). The vectors are the
+ * SDK's VecFx32: a Vector3 is one with constructors and converts to it, and a
+ * statically initialized POD VecFx32 (a .data table row, a bone's translation)
+ * goes in without a cast.
  *
  * Each definition costs every C++ includer one compiler @NNN number per
  * parameter plus three, named or not. */
-inline void MTX_MultVec33(const Vector3 *vec, const Matrix3x3 *m, Vector3 *dst) {
-    MTX_MultVec33((const VecFx32 *)vec, (const MtxFx33 *)m, (VecFx32 *)dst);
+inline void MTX_MultVec33(const VecFx32 *vec, const Matrix3x3 *m, VecFx32 *dst) {
+    MTX_MultVec33(vec, (const MtxFx33 *)m, dst);
 }
-inline void MTX_MultVec43(const Vector3 *vec, const Matrix4x3 *m, Vector3 *dst) {
-    MTX_MultVec43((const VecFx32 *)vec, (const MtxFx43 *)m, (VecFx32 *)dst);
+inline void MTX_MultVec43(const VecFx32 *vec, const Matrix4x3 *m, VecFx32 *dst) {
+    MTX_MultVec43(vec, (const MtxFx43 *)m, dst);
 }
 inline int MTX_Inverse43(const Matrix4x3 *src, Matrix4x3 *dst) {
     return MTX_Inverse43((const MtxFx43 *)src, (MtxFx43 *)dst);

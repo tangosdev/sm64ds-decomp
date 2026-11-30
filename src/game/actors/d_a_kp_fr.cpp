@@ -103,10 +103,6 @@ int daKpFr_c::CleanupResources()
 extern daKpFrState data_ov070_021236ec[];
 /* The ROM PMF constants the state table copies from (unlicensed .data):
  * the init/behavior halves of the two states, in retail copy order. */
-extern daKpFrStateMethod data_ov070_021233ec;
-extern daKpFrStateMethod data_ov070_021233fc;
-extern daKpFrStateMethod data_ov070_021233f4;
-extern daKpFrStateMethod data_ov070_02123404;
 
 void daKpFr_c::SetState(int idx) {
     mStateMethods = &data_ov070_021236ec[idx];
@@ -276,6 +272,6 @@ int daKpFr_c::OnYoshiTryEat()
  * The two-entry state table plain-copied from the ROM PMF constants, in
  * retail copy order: state 0's init/behavior halves, then state 1's. */
 daKpFrState data_ov070_021236ec[2] = {
-    {data_ov070_021233ec, data_ov070_021233fc},
-    {data_ov070_021233f4, data_ov070_02123404},
+    {&daKpFr_c::func_ov070_02121fb0, &daKpFr_c::func_ov070_02121f18},
+    {&daKpFr_c::func_ov070_02121ef8, &daKpFr_c::func_ov070_02121eb0},
 };

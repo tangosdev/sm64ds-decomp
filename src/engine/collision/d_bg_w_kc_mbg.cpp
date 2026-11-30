@@ -34,11 +34,10 @@ dBgW_KcMbg::~dBgW_KcMbg() {}
  * SetFile is 0x260 of 0x240.
  * The scale and angY parameters shadow the members of the same name, so
  * those stores and the scale reload are spelled through this->.
- * Kept (#821 r111): `up` stays the SDK's VecFx32 and is cast at
- * WorldToLocalDirection's Vector3 parameter. A Vector3 `up` member matches
- * SetFile byte for byte but gives Scratch its own destructor
- * (Scratch$329...D1Ev), a body the ROM does not have; a separate Vector3
- * local does not match SetFile.
+ * `up` stays the SDK's VecFx32, which WorldToLocalDirection takes as it is. A
+ * Vector3 `up` member matches SetFile byte for byte but gives Scratch its own
+ * destructor (Scratch$329...D1Ev), a body the ROM does not have; a separate
+ * Vector3 local does not match SetFile.
  */
 void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 angY,
                          CLPS_Block &clps) {
@@ -77,7 +76,7 @@ void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 a
     scratch.up.x = 0;
     scratch.up.y = 0x1000;
     scratch.up.z = 0;
-    WorldToLocalDirection(*(Vector3 *)&scratch.up, upAxis);
+    WorldToLocalDirection(scratch.up, upAxis);
     filterByMoveDir = false;
 }
 
@@ -174,7 +173,7 @@ void dBgW_KcMbg::LocalToWorldPosition(const Vector3 &position, Vector3 &result) 
     MTX_MultVec43(&position, &newScaledMat, &result);
 }
 
-void dBgW_KcMbg::WorldToLocalDirection(const Vector3 &direction, Vector3 &result) {
+void dBgW_KcMbg::WorldToLocalDirection(const VecFx32 &direction, Vector3 &result) {
     MTX_MultVec43(&direction, &invRotMat, &result);
 }
 

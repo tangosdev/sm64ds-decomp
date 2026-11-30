@@ -24,6 +24,7 @@ src/game/actors/d_a_brq.cpp:
     complete
     .text start:0x02120570 end:0x02121118
     .data.brqBta start:0x021231e4 end:0x0212320c
+    .data.brqPmf start:0x0212320c end:0x0212323c
     .data.brqMain start:0x0212323c end:0x021232f4
     .rodata.brqBta start:0x02122244 end:0x021222e0
     .rodata start:0x021222e0 end:0x021222e8
@@ -47,4 +48,5 @@ src/game/actors/d_a_kp_fr.cpp:
     .text start:0x02121b48 end:0x02122244
     .init start:0x02123030 end:0x021230a4
     .ctor start:0x021230b0 end:0x021230b4
+    .data.gap1334 start:0x021233ec end:0x0212340c
     .bss start:0x021236ec end:0x0212370c
