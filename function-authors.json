@@ -45319,7 +45319,7 @@
     },
     "ov102:0x0214ab1c": {
       "author": "andrewboudreau",
-      "name": "func_ov102_0214ab1c"
+      "name": "_ZN7daBmb_c18UpdateEatenByYoshiEv"
     },
     "ov102:0x0214ad14": {
       "author": "tangosdev",
@@ -45343,7 +45343,7 @@
     },
     "ov102:0x0214b128": {
       "author": "tangosdev",
-      "name": "func_ov102_0214b128"
+      "name": "_ZN7daBmb_c17CheckInteractionsEv"
     },
     "ov102:0x0214b248": {
       "author": "lunavyqo",
@@ -45415,7 +45415,7 @@
     },
     "ov102:0x0214c0b8": {
       "author": "tangosdev",
-      "name": "func_ov102_0214c0b8"
+      "name": "_ZN7daBmb_c9BeginWalkEv"
     },
     "ov102:0x0214c12c": {
       "author": "tangosdev",
