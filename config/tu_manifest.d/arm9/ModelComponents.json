@@ -25,6 +25,11 @@
       "name": ".rodata",
       "start": "0x02082190",
       "end": "0x020821c0"
+    },
+    {
+      "name": ".data",
+      "start": "0x02099f88",
+      "end": "0x02099fa4"
     }
   ],
   "functions": [
@@ -127,7 +132,22 @@
       "ordinal": 13
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_02099f88",
+      "address": "0x02099f88",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "VecFx32 unit scale {0x1000, 0x1000, 0x1000} that Render copies when no scale is passed."
+    },
+    {
+      "symbol": "data_02099f94",
+      "address": "0x02099f94",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "Eight half-extents, 4 through 512, that func_02044b30 block-copies into halfSizes."
+    }
+  ],
   "rodata": [
     {
       "symbol": "data_02082190",
@@ -149,7 +169,7 @@
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
-    "ModelComponents is the bone/skeleton half of a loaded model; the file takes the class name already used in the tree (include/dExtModel_c.h), per Juan 2026-10-11. No vtable, RTTI, or emitted data.",
+    "ModelComponents is the bone/skeleton half of a loaded model; the file takes the class name already used in the tree (include/dExtModel_c.h), per Juan 2026-10-11. No vtable or RTTI. data_02099f88 and data_02099f94 are this file's .data.",
     "mwccarm emits .text in reverse source order here, so the file runs from the highest address (func_020453c0) down to the lowest (Render). Descending order defines every in-span callee before its callers, so only out-of-span callees need extern declarations.",
     "No helper is promoted: none has ROM method evidence, so all eleven stay extern \"C\" under their existing names. The two struct Node layouts are one shared definition (exact prefix, identical accessed offsets); the func_02044efc Matrix4x3 typedef is include/dExtModel_c.h's."
   ],
@@ -170,7 +190,7 @@
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "PASS",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 2 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
     },
@@ -213,11 +233,18 @@
           "end": "0x020821c0",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x02099f88",
+          "end": "0x02099fa4",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 16
+          "LICENSED": 18
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -228,19 +255,30 @@
           {
             "section": ".bss",
             "original": [
-              6
+              8
             ],
             "desired": [
-              6
+              8
             ]
           },
           {
             "section": ".rodata",
             "original": [
-              5
+              7
             ],
             "desired": [
-              5
+              7
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              6
+            ],
+            "desired": [
+              5,
+              6
             ]
           }
         ],

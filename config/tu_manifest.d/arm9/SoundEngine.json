@@ -14,6 +14,11 @@
       "name": ".text",
       "start": "0x0204eda4",
       "end": "0x020524e4"
+    },
+    {
+      "name": ".bss",
+      "start": "0x020a4d44",
+      "end": "0x020a552c"
     }
   ],
   "functions": [
@@ -986,12 +991,69 @@
   ],
   "data": [],
   "rodata": [],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_020a4d44",
+      "address": "0x020a4d44",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Init flag NNS_SndInit sets once the sound engine is up."
+    },
+    {
+      "symbol": "sCaptureLock",
+      "address": "0x020a4d48",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Capture-channel lock mask."
+    },
+    {
+      "symbol": "sAlarmLock",
+      "address": "0x020a4d4c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Alarm lock mask."
+    },
+    {
+      "symbol": "sChannelLock",
+      "address": "0x020a4d50",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Channel lock mask."
+    },
+    {
+      "symbol": "sFreeList",
+      "address": "0x020a4d54",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Free list of the 16 sequence players."
+    },
+    {
+      "symbol": "sPrioList",
+      "address": "0x020a4d60",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Priority list of the 16 sequence players."
+    },
+    {
+      "symbol": "sPlayer",
+      "address": "0x020a4d6c",
+      "size": "0x380",
+      "binding": "STB_GLOBAL",
+      "evidence": "32 SoundPlayerRecord rows. data_020a4d84 is the first row's playable-sequence count, interior to this array."
+    },
+    {
+      "symbol": "sSeqPlayer",
+      "address": "0x020a50ec",
+      "size": "0x440",
+      "binding": "STB_GLOBAL",
+      "evidence": "16 NNSSndSeqPlayer rows."
+    }
+  ],
   "compiler_only_output": [],
   "notes": [
-    "Text-only. The module state (0x020a4d48..0x020a5bd4: the resource locks, sound-player records, iterators and heap pointers) is all .bss: no initialized bytes exist for this TU to own, and the .rodata it reads (SDAT info tables reached through pointers) is produced by other TUs."
+    "The BSS claim is the monotonic prefix: init flag, three locks, two lists, 32 player records, and 16 sequence players, through 0x020a552c. The stream, thread, and command objects after that drop back to smaller sizes, so they stay extern."
   ],
-  "production_mode": "text-only",
+  "production_mode": "intact-object",
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
@@ -1009,9 +1071,132 @@
     "criteria": {
       "every_declared_function_defined": "PASS",
       "every_declared_function_bytes_match": "PASS",
-      "declared_function_set_equals_defined_function_set": "PASS",
+      "declared_function_set_equals_defined_function_set": "FAIL-BY-DESIGN -- 8 unlicensed section/symbol(s), 0 compiler-only policy error(s)",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
+    },
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/arm9-SoundEngine/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": true,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x0204eda4",
+        "end": "0x020524e4",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x0204eda4",
+          "end": "0x020524e4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x020a4d44",
+          "end": "0x020a552c",
+          "comparison": "NOBITS -- symbol/module gates"
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 146
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "desired": [
+              8,
+              7,
+              5,
+              6,
+              10,
+              9,
+              11,
+              12
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".bss",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "desired": [
+                8,
+                7,
+                5,
+                6,
+                10,
+                9,
+                11,
+                12
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "symbolIndices": 8,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
     }
   },
   "promoted_source": "src/engine/sound/SoundEngine.cpp"

@@ -35,6 +35,11 @@ extern u32 sParticlePalVramLowCursor;
 extern u32 sParticlePalVramHighCursor;
 extern signed char gCurrentSublevel;
 
+/* Magic Initialise compares against a resource file. The last four bytes stay zero. */
+#pragma cplusplus off
+unsigned char data_0208f668[8] = {'L', 'Z', '7', '7'};
+#pragma cplusplus on
+
 dPa_c::dPa_c() {
     gParticleControl = this;
     mManager = 0;
