@@ -1,5 +1,10 @@
-/* Access-point list management (wireless library). */
-
+/* Access-point list management, genuine ApList.c-shaped translation unit
+ * (SDK lineage: source order UpdateApList, InitApList, UpdateApListTask).
+ * UpdateApListTask's aging loop never advances the entry pointer — the pass
+ * decrements entry 0 up to four times per call; whether the original was a
+ * buggy scan missing the pointer bump or intentional cannot be told from
+ * bytes, and the simple reproducing shape is what is enrolled.
+ */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -81,8 +86,8 @@ static inline int MI_CpuClear16(void *dst, int len) {
     return fn_02382C80(zero, dst, len);
 }
 
-/* 0x023A40DC */
-void fn_023A40DC(u16 channel, BEACON_FRAME *pFrm, SSID_ELEMENT *pSSID)
+
+void UpdateApList(u16 channel, BEACON_FRAME *pFrm, SSID_ELEMENT *pSSID)
 {
     WlApElement *pApList = wlMan->ApList;
     u32 i, j;
@@ -138,7 +143,19 @@ lbl:
     pApList->capaInfo = pFrm->Body.CapaInfo.Data;
 }
 
-/* 0x023A40A4 */
-int fn_023A40A4(void) {
+int InitApList(void) {
     return MI_CpuClear16(wlMan->ApList, sizeof(wlMan->ApList));
 }
+
+void UpdateApListTask(void) {
+    unsigned short *ap = (unsigned short *)(*(char **)0x0380FFF4 + 0x200);
+    unsigned int i;
+    for (i = 0; i < 4; i++) {
+        if (ap[0x18] != 0) {
+            ap[0x18] -= 1;
+            if (ap[0x18] == 0)
+                ap[0] = 0;
+        }
+    }
+}
+

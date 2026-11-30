@@ -848,8 +848,9 @@
 0x023A3848 0x1F4 RxKeyDataFrame src/wl_rx_ctrl.c main tu=wl_rx_ctrl
 0x023A3A3C 0x270 RxMpFrame src/wl_rx_ctrl.c main tu=wl_rx_ctrl
 0x023A3CAC 0x3A8 RxDataFrameTask src/wl_rx_ctrl.c main tu=wl_rx_ctrl
-0x023A40A4 0x38 fn_023A40A4 src/wl_ap_list.c main tu=wl_ap_list
-0x023A40DC 0x170 fn_023A40DC src/wl_ap_list.c main tu=wl_ap_list
+0x023A4054 0x50 UpdateApListTask src/wl_ap_list.c main tu=wl_ap_list
+0x023A40A4 0x38 InitApList src/wl_ap_list.c main tu=wl_ap_list
+0x023A40DC 0x170 UpdateApList src/wl_ap_list.c main tu=wl_ap_list
 0x023A424C 0xF4 fn_023A424C src/wl_flash.c main tu=wl_flash
 0x023A4340 0x60 fn_023A4340 src/wl_flash.c main tu=wl_flash
 0x023A43A0 0x38 fn_023A43A0 src/wl_flash.c main tu=wl_flash
