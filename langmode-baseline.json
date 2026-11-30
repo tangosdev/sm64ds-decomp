@@ -44,7 +44,7 @@
       },
       "D1": {
         "draft": 0,
-        "migrated": 440,
+        "migrated": 441,
         "unmigrated": 0
       },
       "D2": {
@@ -54,14 +54,14 @@
       },
       "method": {
         "draft": 0,
-        "migrated": 8036,
+        "migrated": 8048,
         "unmigrated": 0
       }
     },
     "cpp_still_handspelled": 0,
     "mangled_c": 0,
-    "mangled_cpp": 9021,
-    "mangled_total": 9021,
+    "mangled_cpp": 9034,
+    "mangled_total": 9034,
     "nonmatching_drafts": 0,
     "unmigrated_total": 0
   },
@@ -69,13 +69,13 @@
     "header_shadows": 0,
     "local_body_no_include": 7,
     "local_body_no_include_cpp": 2,
-    "local_struct_body": 158,
-    "local_struct_body_cpp": 142,
+    "local_struct_body": 157,
+    "local_struct_body_cpp": 141,
     "pad_layout": 9
   },
   "totals": {
-    "c_extension": 502,
-    "cpp_extension": 646,
-    "src_files": 1148
+    "c_extension": 495,
+    "cpp_extension": 644,
+    "src_files": 1139
   }
 }
