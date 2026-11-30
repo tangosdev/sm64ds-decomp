@@ -30,6 +30,12 @@
       "input_section": ".data",
       "start": "0x0213b814",
       "end": "0x0213b9ac"
+    },
+    {
+      "name": ".rodata.before_coin_tables",
+      "input_section": ".rodata",
+      "start": "0x0212e1a8",
+      "end": "0x0212e2c0"
     }
   ],
   "functions": [
@@ -282,6 +288,15 @@
       "address_point_bias": "0x8"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sAmidaPatterns",
+      "address": "0x0212e1a8",
+      "size": "0x118",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ten AmidaPattern records indexed by mPatternIndex; interior linker names are fields of the first record"
+    }
+  ],
   "bss": [],
   "compiler_only_output": [
     {
@@ -472,11 +487,18 @@
           "end": "0x0213b9ac",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".rodata.before_coin_tables",
+          "start": "0x0212e1a8",
+          "end": "0x0212e2c0",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 36
+          "LICENSED": 37
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -487,24 +509,33 @@
           {
             "section": ".data.w13b814",
             "original": [
-              62,
               63,
               64,
               65,
               66,
-              68,
-              70,
-              71
+              67,
+              69,
+              71,
+              72
             ],
             "desired": [
-              66,
+              67,
+              72,
               71,
-              70,
-              62,
               63,
               64,
               65,
-              68
+              66,
+              69
+            ]
+          },
+          {
+            "section": ".rodata.before_coin_tables",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
             ]
           }
         ],
@@ -513,34 +544,34 @@
             {
               "section": ".data.w13b814",
               "original": [
-                62,
                 63,
                 64,
                 65,
                 66,
-                68,
-                70,
-                71
+                67,
+                69,
+                71,
+                72
               ],
               "desired": [
-                66,
+                67,
+                72,
                 71,
-                70,
-                62,
                 63,
                 64,
                 65,
-                68
+                66,
+                69
               ],
               "slots": [
-                62,
                 63,
                 64,
                 65,
                 66,
-                68,
-                70,
-                71
+                67,
+                69,
+                71,
+                72
               ]
             }
           ],

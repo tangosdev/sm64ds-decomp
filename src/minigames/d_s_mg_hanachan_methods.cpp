@@ -77,8 +77,8 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "Vector2Math.h"
 
-extern int data_ov006_0213c954;
-extern int sHanaFieldWigglerCount;
+int data_ov006_0213c954 = 10;
+int sHanaFieldWigglerCount = 3;
 
 void *dScMgHanachan_c_classInit();
 extern "C" BaseSpawnInfo<void> g_profile_MG_HANACHAN = {dScMgHanachan_c_classInit, 0x182, 0x182};

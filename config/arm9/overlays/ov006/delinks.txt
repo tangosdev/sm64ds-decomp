@@ -472,6 +472,7 @@ src/minigames/d_mg_trmpln2_mario.cpp:
     .bss start:0x0214053c end:0x02140808
     .data.trmpmariopmf start:0x0213b0f4 end:0x0213b22c
     .data.sTrmpBounceAnimTable start:0x0213b22c end:0x0213b238
+    .rodata.before_coin_tables start:0x0212e02c end:0x0212e044
 
 src/minigames/unit020cd744.cpp:
     complete
@@ -486,6 +487,7 @@ src/minigames/d_s_mg_amida.cpp:
     complete
     .text start:0x020d1018 end:0x020d5a54
     .data.w13b814 start:0x0213b814 end:0x0213b9ac
+    .rodata.before_coin_tables start:0x0212e1a8 end:0x0212e2c0
 
 src/minigames/d_s_mg_bomroom.cpp:
     complete
@@ -494,6 +496,7 @@ src/minigames/d_s_mg_bomroom.cpp:
     .ctor start:0x02133580 end:0x02133584
     .bss start:0x02141660 end:0x02141774
     .data.w13b814 start:0x0213b9ec end:0x0213bafc
+    .rodata.before_coin_tables start:0x0212e2c0 end:0x0212e308
     .data.sBomroomMarkerLitSprites start:0x02133a70 end:0x02133a80
     .data.sBomroomMarkerPlainSprites start:0x02133ae0 end:0x02133af0
     .data.sBomroomHatchPanelSprites start:0x021342bc end:0x021342d0
@@ -551,7 +554,7 @@ src/minigames/d_s_mg_coin.cpp:
     .text start:0x020dbe40 end:0x020de988
     .init start:0x0213014c end:0x021303d0
     .ctor start:0x02133588 end:0x0213358c
-    .data.w13b814 start:0x0213be44 end:0x0213bf48
+    .data.w13b814 start:0x0213be44 end:0x0213bfe0
     .bss start:0x021417b0 end:0x02141870
     .data.data_ov006_02133f00 start:0x02133f00 end:0x02133f08
     .data.data_ov006_02133f08 start:0x02133f08 end:0x02133f10
@@ -612,6 +615,7 @@ src/minigames/d_s_mg_curling.cpp:
     .ctor start:0x02133590 end:0x02133594
     .data.w13b814 start:0x0213c1e4 end:0x0213c2c4
     .bss start:0x021418b0 end:0x02141978
+    .rodata.gap0 start:0x0212e450 end:0x0212e4f4
 
 src/minigames/d_s_mg_curling2.cpp:
     complete
@@ -620,6 +624,7 @@ src/minigames/d_s_mg_curling2.cpp:
     .ctor start:0x02133594 end:0x02133598
     .data.w13b814 start:0x0213c3d4 end:0x0213c4bc
     .bss start:0x02141978 end:0x02141a40
+    .rodata.gap0 start:0x0212e4f4 end:0x0212e574
 
 src/minigames/d_s_mg_d3d_base.cpp:
     complete
@@ -628,7 +633,7 @@ src/minigames/d_s_mg_d3d_base.cpp:
     .ctor start:0x02133598 end:0x0213359c
     .bss start:0x02141a40 end:0x02141e54
     .rodata.sD3DSoundPanOffsets start:0x0212e574 end:0x0212e57c
-    .data.w13b814 start:0x0213c5e8 end:0x0213c610
+    .data.w13b814 start:0x0213c5e8 end:0x0213c6bc
 
 src/minigames/d_mg3d_esp_anim_set.cpp:
     complete
@@ -640,7 +645,7 @@ src/minigames/d_mg3d_esp_anim_set.cpp:
     .rodata.sEsp3DCardsPerDifficulty start:0x0212e588 end:0x0212e58c
     .rodata.data_ov006_0212e58c start:0x0212e58c end:0x0212e594
     .rodata.sEsp3DResultSfx start:0x0212e594 end:0x0212e5a8
-    .data.gap54 start:0x0213c85c end:0x0213c88c
+    .data.gap54 start:0x0213c844 end:0x0213c954
     .data.data_ov006_021339fc start:0x021339fc end:0x02133a04
     .data.data_ov006_02133a04 start:0x02133a04 end:0x02133a0c
     .data.data_ov006_02133a0c start:0x02133a0c end:0x02133a14
@@ -668,7 +673,7 @@ src/minigames/d_s_mg_hanachan_methods.cpp:
     .text start:0x020ea280 end:0x020ede18
     .init start:0x02130df8 end:0x02130e9c
     .ctor start:0x021335a0 end:0x021335a4
-    .data.gap54 start:0x0213c95c end:0x0213ca7c
+    .data.gap54 start:0x0213c954 end:0x0213ca7c
     .data.sHanaTextSpritesByLanguage start:0x0213ca9c end:0x0213cab0
     .bss start:0x02142018 end:0x02142044
     .rodata.sHanaRoundPatterns start:0x0212e80c end:0x0212e820
@@ -701,8 +706,9 @@ src/minigames/d_s_mg_jump_methods.cpp:
     .text start:0x020edec0 end:0x020eebe8
     .init start:0x02130e9c end:0x02130f00
     .ctor start:0x021335a4 end:0x021335a8
-    .data.gap55 start:0x0213cb4c end:0x0213cb8c
+    .data.gap55 start:0x0213cb48 end:0x0213cb98
     .data.sJumpNcgByLanguage start:0x0213cbc8 end:0x0213cbdc
+    .data.gap56 start:0x0213cbdc end:0x0213cc74
     .bss start:0x02142044 end:0x021421c4
 
 
@@ -713,6 +719,7 @@ src/minigames/d_s_mg_jump2.cpp:
     .ctor start:0x021335a8 end:0x021335ac
     .data.gap56 start:0x0213cc74 end:0x0213cca4
     .data.sJump2NcgByLanguage start:0x0213cce0 end:0x0213ccf4
+    .data.gap57 start:0x0213ccf4 end:0x0213cd8c
     .bss start:0x021421c4 end:0x021421ec
 
 src/minigames/d_s_mg_luigi.cpp:
@@ -722,6 +729,7 @@ src/minigames/d_s_mg_luigi.cpp:
     .ctor start:0x021335ac end:0x021335b0
     .data.gap57 start:0x0213cd8c end:0x0213ce54
     .data.sLuigiPlaceLimits start:0x0213cee0 end:0x0213cf08
+    .data.gap58 start:0x0213cf08 end:0x0213cfa0
     .bss start:0x021421ec end:0x021422a4
     .rodata.sLuigiTouchSfx start:0x0212e848 end:0x0212e850
     .rodata.sLuigiCurtainX start:0x0212e850 end:0x0212e858
@@ -996,7 +1004,7 @@ src/minigames/d_s_mg_bsc.cpp:
     .init start:0x0213326c end:0x021333e0
     .ctor start:0x021335e0 end:0x021335e4
     .bss start:0x02142f94 end:0x02143004
-    .data start:0x0213fd0c end:0x0213fec0
+    .data start:0x0213fd0c end:0x0213ff58
 
 src/minigames/d_s_mg_snowball.cpp:
     complete

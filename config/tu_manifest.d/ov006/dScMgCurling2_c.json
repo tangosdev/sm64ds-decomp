@@ -38,6 +38,12 @@
       "end": "0x0213c4bc"
     },
     {
+      "name": ".rodata.gap0",
+      "input_section": ".rodata",
+      "start": "0x0212e4f4",
+      "end": "0x0212e574"
+    },
+    {
       "name": ".bss",
       "start": "0x02141978",
       "end": "0x02141a40"
@@ -621,6 +627,57 @@
       "evidence": "compiler PMF literal for &dScMgCurling2_c::DragBegin (0x020e4ed4), emitted by __sinit_d_s_mg_curling2.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sCurling2StepXPicks",
+      "address": "0x0212e4f4",
+      "size": "0x2",
+      "binding": "STB_GLOBAL",
+      "evidence": "Two step-x picks for a normal step"
+    },
+    {
+      "symbol": "sCurling2StepXFastPicks",
+      "address": "0x0212e4f8",
+      "size": "0x2",
+      "binding": "STB_GLOBAL",
+      "evidence": "Two step-x picks for a fast step"
+    },
+    {
+      "symbol": "sCurling2StepModes",
+      "address": "0x0212e4fc",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Two step modes, mode 1 on one roll in eight"
+    },
+    {
+      "symbol": "data_ov006_0212e504",
+      "address": "0x0212e504",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "Six stone columns shifted left by 12 into stone x"
+    },
+    {
+      "symbol": "data_ov006_0212e51c",
+      "address": "0x0212e51c",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "Six stone rows, each plus 0x20, shifted left by 12 into stone y"
+    },
+    {
+      "symbol": "sCurling2ScrollX",
+      "address": "0x0212e534",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "Four bg2/bg0 scroll-x pairs"
+    },
+    {
+      "symbol": "sCurling2ScrollY",
+      "address": "0x0212e554",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "Four bg2/bg0 scroll-y pairs"
+    }
+  ],
   "bss": [
     {
       "symbol": "sCurling2DragTable",
@@ -904,6 +961,13 @@
           "firstDiff": null
         },
         {
+          "section": ".rodata.gap0",
+          "start": "0x0212e4f4",
+          "end": "0x0212e574",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02141978",
           "end": "0x02141a40",
@@ -912,7 +976,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 91
+          "LICENSED": 98
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -923,105 +987,126 @@
           {
             "section": ".init",
             "original": [
-              184
+              191
             ],
             "desired": [
-              184
+              191
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              182
+              189
             ],
             "desired": [
-              182
+              189
             ]
           },
           {
             "section": ".data.w13b814",
             "original": [
-              5,
-              6,
               7,
-              106,
-              108,
-              110,
-              112,
-              114,
-              116,
+              8,
+              10,
+              113,
+              115,
+              117,
               119,
               121,
               123,
-              125,
+              126,
               128,
               130,
-              133,
+              132,
               135,
               137,
               140,
               142,
               144,
-              146,
+              147,
               149,
               151,
               153,
-              155,
+              156,
               158,
               160,
-              162
+              162,
+              165,
+              167,
+              169
             ],
             "desired": [
+              130,
+              128,
+              126,
+              132,
               123,
-              121,
+              7,
               119,
-              125,
-              116,
-              6,
-              112,
-              142,
-              110,
+              149,
+              117,
+              165,
+              121,
+              140,
+              113,
+              160,
               158,
-              114,
-              133,
-              106,
+              10,
+              8,
               153,
               151,
-              5,
-              7,
-              146,
+              169,
+              147,
+              115,
+              167,
               144,
+              142,
+              156,
               162,
-              140,
-              108,
-              160,
               137,
-              135,
-              149,
-              155,
-              130,
-              128
+              135
+            ]
+          },
+          {
+            "section": ".rodata.gap0",
+            "original": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14
+            ],
+            "desired": [
+              5,
+              6,
+              9,
+              11,
+              12,
+              13,
+              14
             ]
           },
           {
             "section": ".bss",
             "original": [
-              118,
-              127,
-              132,
+              125,
+              134,
               139,
-              148,
-              157,
-              164
+              146,
+              155,
+              164,
+              171
             ],
             "desired": [
-              132,
               139,
+              146,
+              171,
+              155,
+              134,
               164,
-              148,
-              127,
-              157,
-              118
+              125
             ]
           }
         ],
@@ -1030,127 +1115,127 @@
             {
               "section": ".data.w13b814",
               "original": [
-                5,
-                6,
                 7,
-                106,
-                108,
-                110,
-                112,
-                114,
-                116,
+                8,
+                10,
+                113,
+                115,
+                117,
                 119,
                 121,
                 123,
-                125,
+                126,
                 128,
                 130,
-                133,
+                132,
                 135,
                 137,
                 140,
                 142,
                 144,
-                146,
+                147,
                 149,
                 151,
                 153,
-                155,
+                156,
                 158,
                 160,
-                162
+                162,
+                165,
+                167,
+                169
               ],
               "desired": [
+                130,
+                128,
+                126,
+                132,
                 123,
-                121,
+                7,
                 119,
-                125,
-                116,
-                6,
-                112,
-                142,
-                110,
+                149,
+                117,
+                165,
+                121,
+                140,
+                113,
+                160,
                 158,
-                114,
-                133,
-                106,
+                10,
+                8,
                 153,
                 151,
-                5,
-                7,
-                146,
+                169,
+                147,
+                115,
+                167,
                 144,
+                142,
+                156,
                 162,
-                140,
-                108,
-                160,
                 137,
-                135,
-                149,
-                155,
-                130,
-                128
+                135
               ],
               "slots": [
-                5,
-                6,
                 7,
-                106,
-                108,
-                110,
-                112,
-                114,
-                116,
+                8,
+                10,
+                113,
+                115,
+                117,
                 119,
                 121,
                 123,
-                125,
+                126,
                 128,
                 130,
-                133,
+                132,
                 135,
                 137,
                 140,
                 142,
                 144,
-                146,
+                147,
                 149,
                 151,
                 153,
-                155,
+                156,
                 158,
                 160,
-                162
+                162,
+                165,
+                167,
+                169
               ]
             },
             {
               "section": ".bss",
               "original": [
-                118,
-                127,
-                132,
+                125,
+                134,
                 139,
-                148,
-                157,
-                164
+                146,
+                155,
+                164,
+                171
               ],
               "desired": [
-                132,
                 139,
+                146,
+                171,
+                155,
+                134,
                 164,
-                148,
-                127,
-                157,
-                118
+                125
               ],
               "slots": [
-                118,
-                127,
-                132,
+                125,
+                134,
                 139,
-                148,
-                157,
-                164
+                146,
+                155,
+                164,
+                171
               ]
             }
           ],

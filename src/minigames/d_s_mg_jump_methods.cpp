@@ -89,7 +89,8 @@ void DecompressLZ16(void *src, void *dst);
 
 int Jump3D_InitPool(void *base, int count);
 
-extern int sJumpLastPick;
+int sJumpLastPick = -1;
+VecFx32 sJumpRenderScale = {0x2800, 0x2800, 0x1000};
 extern u8 gMainScreenLayers;
 extern s16 data_02082614[];
 extern int sJump3DMarioCount;

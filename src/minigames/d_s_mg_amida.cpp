@@ -128,7 +128,11 @@ struct AmidaPattern {
     s32 speedUp;       /* 0x18 sAmidaPatternSpeedUp */
 };
 typedef char AmidaPattern_size_must_be_0x1c[sizeof(AmidaPattern) == 0x1c ? 1 : -1];
-extern AmidaPattern sAmidaPatterns[];
+extern const AmidaPattern sAmidaPatterns[10] = {
+    {1, 1, 1, 1, 0, 0, 1}, {1, 1, 3, 2, 0, 0, 1}, {2, 2, 1, 1, 0, 3, 1}, {1, 1, 4, 2, 1, 0, 0},
+    {3, 3, 3, 1, 0, 2, 1}, {2, 2, 3, 2, 0, 2, 1}, {1, 1, 6, 2, 1, 0, 1}, {3, 3, 4, 1, 0, 1, 1},
+    {2, 1, 1, 1, 0, 3, 1}, {3, 2, 4, 2, 0, 4, 0},
+};
 extern OamAttr *sAmidaWalkerSprite;
 extern OamAttr *sAmidaSideSprite;
 extern OamAttr *sAmidaHurryButtonSprite;
