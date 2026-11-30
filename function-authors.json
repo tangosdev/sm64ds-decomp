@@ -45315,7 +45315,7 @@
     },
     "ov102:0x0214aa18": {
       "author": "tangosdev",
-      "name": "func_ov102_0214aa18"
+      "name": "_ZN7daBmb_c18UpdateInertVariantEv"
     },
     "ov102:0x0214ab1c": {
       "author": "andrewboudreau",
@@ -45327,7 +45327,7 @@
     },
     "ov102:0x0214ad40": {
       "author": "tangosdev",
-      "name": "func_ov102_0214ad40"
+      "name": "_ZN7daBmb_c23WakeWhenFallenBelowHomeEv"
     },
     "ov102:0x0214adc8": {
       "author": "tangosdev",
