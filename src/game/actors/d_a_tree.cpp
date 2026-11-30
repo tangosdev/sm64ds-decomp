@@ -25,6 +25,7 @@
  */
 
 #include "daTree_c.h"
+#include "SpawnInfo.h"
 #include "dCcPos_c.h"
 #include "dCamera_c.h"
 #include "dClipper.h"
@@ -62,8 +63,8 @@ enum {
     kOpacityFull = 31,
 };
 
-extern TreeNode *data_ov002_02110a48[kNumVariants];
-extern u16 data_ov002_0210abb8[];
+TreeNode *data_ov002_02110a48[kNumVariants];
+u16 data_ov002_0210abb8[] = {0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10};
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern dCamera_c *gCamera;
@@ -71,6 +72,17 @@ extern dCamera_c *gCamera;
 daTree_c *daTree_c_classInit() {
     return new daTree_c();
 }
+
+extern "C" SpawnInfo<daTree_c> g_profile_TREE = {
+    daTree_c_classInit,
+    0x011e, /* behavior priority */
+    0x0098, /* render priority */
+    0,
+    0,
+    0,
+    0,
+    0,
+};
 
 /* First tree of a variant loads that variant's dExtSimpleModel_c; every tree appends
  * a node to its variant's list. Returns 1 when this tree was first. */

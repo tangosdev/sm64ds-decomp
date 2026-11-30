@@ -15,8 +15,8 @@
  * What stays:
  * - dBgCh_Actr_UpdateContinuous_Veneer: named UpdateContinuous misses the
  *   veneer dest (Behavior).
- * - data_ov002_0210d7b4 CLPS: this TU consumes it, overlay .data owns it.
- *   S14: g_profile_PUSHBLOCK stays outside the licensed .text.
+ * - data_ov002_0210d7b4 CLPS: this TU consumes it.
+ * - g_profile_PUSHBLOCK is the 0x1c actor descriptor for this class.
  * - daSCoin_c::Collect linked-actor helper (Behavior).
  * - OnPushed fall-off-the-end return: adding `return 0;` emits mov r0,#0
  *   and DIFFs (measured 2026-08-22).
@@ -29,6 +29,7 @@ enum daObjPushblock_c_AssetId {
 };
 
 #include "daObjPushblock_c.h"
+#include "SpawnInfo.h"
 #include "Sound.h"
 #include "daPly_c.h"
 #include "SharedFilePtr.h"
@@ -57,6 +58,17 @@ extern ClsnFile data_ov002_0210df94;
 daObjPushblock_c *daObjPushblock_c_classInit() {
     return new daObjPushblock_c();
 }
+
+extern "C" SpawnInfo<daObjPushblock_c> g_profile_PUSHBLOCK = {
+    daObjPushblock_c_classInit,
+    0x00c0,     /* behavior priority */
+    0x001f,     /* render priority */
+    0x00000002, /* actorFlags */
+    0x00096000,
+    0x0012c000,
+    0x01000000,
+    0,
+};
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

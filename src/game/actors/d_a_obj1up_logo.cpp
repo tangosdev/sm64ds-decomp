@@ -23,6 +23,7 @@ enum daObj1UpLogo_c_AssetId {
 };
 
 #include "common.h"
+#include "SpawnInfo.h"
 #include "decl_common.h"
 #include "daObj1UpLogo_c.h"
 #include "SharedFilePtr.h"
@@ -155,6 +156,17 @@ s32 daObj1UpLogo_c::InitResources() {
 daObj1UpLogo_c *daObj1UpLogo_c_classInit() {
     return new daObj1UpLogo_c();
 }
+
+extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
+    daObj1UpLogo_c_classInit,
+    0x014b,     /* behavior priority */
+    0x014d,     /* render priority */
+    0x04800000, /* actorFlags */
+    0,
+    0x0000a000,
+    0,
+    0,
+};
 
 /* Static-init globals (was the handwritten __sinit_ov002_02107298 shard).
  * Definition order is the retail initializer's construction order: the

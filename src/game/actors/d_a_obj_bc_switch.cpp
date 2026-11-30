@@ -100,6 +100,7 @@ enum d_a_obj_bc_switch_AssetId {
 };
 
 #include "daObjBC_Switch_c.h"
+#include "SpawnInfo.h"
 #include "daPly_c.h"
 #include "SharedFilePtr.h"
 #include "decl_common.h"
@@ -135,6 +136,17 @@ static inline int IsPlayerActor(dActor_c *actor) {
 daObjBC_Switch_c *daObjBC_Switch_c_classInit(void) {
     return new daObjBC_Switch_c();
 }
+
+extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_BC_SWITCH = {
+    daObjBC_Switch_c_classInit,
+    0x000a,     /* behavior priority */
+    0x014b,     /* render priority */
+    0x00000002, /* actorFlags */
+    0x000c8000,
+    0x000c8000,
+    0x01000000,
+    0x01000000,
+};
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

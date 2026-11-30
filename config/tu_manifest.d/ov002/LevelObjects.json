@@ -4,6 +4,7 @@
   "source": "src/game/stages/LevelObjects.cpp",
   "promoted_source": "src/game/stages/LevelObjects.cpp",
   "status": "promoted",
+  "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x020fe190..0x020fea4c, seventeen functions abutting exactly with no foreign symbol inside the span",
@@ -24,6 +25,12 @@
       "name": ".text",
       "start": "0x020fe190",
       "end": "0x020fea4c"
+    },
+    {
+      "name": ".data.w10bb7c",
+      "start": "0x0210cb5c",
+      "end": "0x0210ce80",
+      "input_section": ".data"
     }
   ],
   "functions": [
@@ -147,7 +154,38 @@
       "ordinal": 16
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "sEntranceWipes",
+      "address": "0x0210cb5c",
+      "size": "0x14",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "sDoorVariants",
+      "address": "0x0210cb70",
+      "size": "0x18",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "sDoorActorIds",
+      "address": "0x0210cb88",
+      "size": "0x30",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "sObjectLoaders",
+      "address": "0x0210cbb8",
+      "size": "0x3c",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "sObjToActorIdTable",
+      "address": "0x0210cbf4",
+      "size": "0x28c",
+      "evidence": "compiler-emitted object at its configured address"
+    }
+  ],
   "bss": [],
   "compiler_only_output": [
     {
@@ -198,7 +236,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/ov002-LevelObjects/link (gitignored)",
       "phases": {
         "delink": true,
@@ -206,7 +244,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -222,18 +260,43 @@
           "end": "0x020fea4c",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data.w10bb7c",
+          "start": "0x0210cb5c",
+          "end": "0x0210ce80",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 17
+          "LICENSED": 22
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
+        "groups": [
+          {
+            "section": ".data.w10bb7c",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "desired": [
+              5,
+              6,
+              7,
+              8,
+              10
+            ]
+          }
+        ],
         "objisolate": null,
         "errors": null
       },
@@ -400,5 +463,157 @@
     "state": "partial-link-verified",
     "stateMeaning": "contribution-equivalent, AND a scratch link with the N derived objects substituted at the N per-function object paths reproduces the module (and the ROM) byte-for-byte, with config/**/delinks.txt UNCHANGED",
     "axisNote": "Orthogonal to `status` (plan sec 6). This entry's `status` describes whole-range linking; this block describes a source consolidation whose linker contribution stays per-function."
-  }
+  },
+  "relocations": [
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbf0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z21LoadStarCameraObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe3cc"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z23LoadUnusedType13ObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe3e4"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbe8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z23LoadMinimapScaleObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe3f8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbe4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z22LoadMinimapTileObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe40c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbe0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z15LoadExitObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe420"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbdc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z15LoadDoorObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe4f0"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbd8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z14LoadFogObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe5cc"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbd4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z23LoadTeleportDestObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe5e0"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z25LoadTeleportSourceObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe5f4"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbcc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z17LoadSimpleObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe960"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z15LoadViewObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe690"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbc4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z15LoadPathObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe6a4"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z19LoadPathNodeObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe6b8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbbc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z19LoadEntranceObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe6c8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210cbb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z19LoadStandardObjectsRN11LVL_Overlay11ObjSubTableEaj",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fe8ac"
+    }
+  ]
 }
