@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "TEXT: _ZN4cstd4sqrtEy is the whole run 0x0203d744..0x0203d7b8. func_0203d704.c ends at 0x0203d744 and func_0203d7b8.c begins at 0x0203d7b8.",
+    "TEXT: _ZN4cstd4sqrtEy is the whole run 0x0203d744..0x0203d7b8. _ZN7Vector26SetSumEPS_S0_.c ends at 0x0203d744 and func_0203d7b8.c begins at 0x0203d7b8.",
     "INIT: __sinit_0207511c (0x0207511c..0x02075150) zeroes data_020a0edc and registers _ZN8Vector3sD1Ev on the node at 0x020a0ee4. The readers are ov006 unit020bfec0 and ov102 d_a_obj_hatena_block; an overlay cannot emit an arm9 __sinit. This is the next arm9 C++ TU after the Vector3s constructor at 0x0203d73c, and it had no initializer.",
     "BSS: data_020a0edc is the 6-byte object; the node is 0xc and the next symbol is data_020a0ef0, so the claim is 0x020a0edc..0x020a0ef0. data_020a0ec8 belongs to the previous sinit and is not claimed."
   ],

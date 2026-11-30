@@ -70,17 +70,7 @@
       ],
       "data": [],
       "dataExternalized": [],
-      "canonicalDuplicates": [
-        {
-          "symbol": "_ZN7Vector2D1Ev",
-          "canonicalSymbol": "NullDestructor_0203d47c",
-          "module": "arm9",
-          "address": "0x0203d47c",
-          "size": 4,
-          "bodySha256": "379bec29dccd0a93c94826144d7ef6e42fab64ef195a3b8313a16926f66f388f",
-          "relocations": 0
-        }
-      ]
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -109,7 +99,6 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
       "reason": "RouletteRacer's step is a Vector2 member (include/dScMgRoulette_c.h), so the out-of-line RouletteRacer constructor here names ~Vector2() for its member. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."

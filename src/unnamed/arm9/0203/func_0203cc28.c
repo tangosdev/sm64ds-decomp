@@ -32,7 +32,7 @@ void func_0203ccd4(Vector3 *v, short angle) {
 }
 
 /* The same about the Z axis: x and y turn, z is kept. Vector2.h's
-   func_0203d388 has the same body over a Vector2. The trampoline minigame
+   Vector2::Rotate has the same body over a Vector2. The trampoline minigame
    turns its vectors with it. */
 void func_0203cc28(Vector3 *v, int angle) {
     int i = (unsigned short)angle >> 4;

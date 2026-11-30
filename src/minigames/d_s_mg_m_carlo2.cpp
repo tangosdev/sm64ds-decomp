@@ -23,7 +23,7 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" void Mg_CommitRecords(void);
@@ -354,10 +354,10 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
     mTarget.y = ((slot / 5) * 0x30) << 12;
     mSlot = slot;
 
-    Vec2_Sub(&delta, &mTarget, &mPos);
+    delta.SetDiff(&mTarget, &mPos);
 
     mStep = delta;
-    func_0203d630(&mStep, 0x124);
+    mStep.Scale(0x124);
 
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -465,7 +465,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
         ApproachLinear(mPos.x, mTarget.x, mStep.x);
         ApproachLinear(mPos.y, mTarget.y, mStep.y);
         ApproachLinear(mLift, 0x4000, 0x300);
-        if (func_0203d5dc(&mPos, &mTarget) != 0)
+        if (mPos.Dist(&mTarget) != 0)
             return;
         if (mLift != 0x4000)
             return;

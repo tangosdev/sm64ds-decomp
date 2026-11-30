@@ -90,7 +90,6 @@
 #include "Sound.h"
 #include "math/Approach.h"
 #include "Vector2.h"
-#include "Vector2Math.h"
 
 /* One of the twenty records at sMgCoins. Positions are fx32
    screen pixels (Draw puts the sprite at mPos >> 12). */
@@ -773,7 +772,7 @@ void Sprite::MoveThenBank() {
     Vector2 out;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
     ApproachLinear(mPos.y, mTarget.y, mStep.y);
-    Vec2_Sub(&out, &mTarget, &mPos);
+    out.SetDiff(&mTarget, &mPos);
     if (out.x != 0)
         return;
     if (out.y != 0)
@@ -798,8 +797,8 @@ void Sprite::Launch(Vector2 *in) {
     mPos.y = 0xc000;
     mTarget.x = in->x;
     mTarget.y = in->y;
-    Vec2_Sub(&loc0, &mTarget, &mPos);
-    func_0203d680(&loc2, &loc0, 0x100);
+    loc0.SetDiff(&mTarget, &mPos);
+    loc2.SetScaled(&loc0, 0x100);
     mStep.x = loc2.x;
     mStep.y = loc2.y;
     {
@@ -823,8 +822,8 @@ void Sprite::SendOff() {
     Vector2 a;
     Vector2 b;
     mTarget.x = 0x80000;
-    Vec2_Sub(&a, &mTarget, &mPos);
-    func_0203d680(&b, &a, 0xc0);
+    a.SetDiff(&mTarget, &mPos);
+    b.SetScaled(&a, 0xc0);
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -847,7 +846,7 @@ void Sprite::MoveThenRise() {
     Vector2 v;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
     ApproachLinear(mPos.y, mTarget.y, mStep.y);
-    Vec2_Sub(&v, &mTarget, &mPos);
+    v.SetDiff(&mTarget, &mPos);
     if (v.x != 0)
         return;
     if (v.y == 0)
@@ -880,8 +879,8 @@ void Sprite::Spend() {
     mPos.y = 0xc000;
     mTarget.x = 0x80000;
     mTarget.y = ((-Mg_GetTopScreenYOffset()) - 0x10) << 12;
-    Vec2_Sub(&a, &mTarget, &mPos);
-    func_0203d680(&b, &a, 0xc0);
+    a.SetDiff(&mTarget, &mPos);
+    b.SetScaled(&a, 0xc0);
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -904,7 +903,7 @@ void Sprite::MoveThenRiseSpent() {
     Vector2 v;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
     ApproachLinear(mPos.y, mTarget.y, mStep.y);
-    Vec2_Sub(&v, &mTarget, &mPos);
+    v.SetDiff(&mTarget, &mPos);
     if (v.x != 0)
         return;
     if (v.y == 0)
@@ -930,8 +929,8 @@ void Sprite::Return() {
     int a, b;
     mTarget.x = 0xc000;
     mTarget.y = 0xc000;
-    Vec2_Sub(&v1, &mTarget, &mPos);
-    func_0203d680(&v2, &v1, 0xc0);
+    v1.SetDiff(&mTarget, &mPos);
+    v2.SetScaled(&v1, 0xc0);
     mStep.x = v2.x;
     mStep.y = v2.y;
     a = mStep.x;
@@ -950,7 +949,7 @@ void Sprite::MoveThenRefund() {
     Vector2 v;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
     ApproachLinear(mPos.y, mTarget.y, mStep.y);
-    Vec2_Sub(&v, &mTarget, &mPos);
+    v.SetDiff(&mTarget, &mPos);
     if (v.x != 0)
         return;
     if (v.y != 0)
@@ -971,8 +970,8 @@ void Sprite::PlacePayout(Vector2 *in) {
     mVisible = 1;
     mTarget.x = 0xc000;
     mTarget.y = 0xc000;
-    Vec2_Sub(&a, &mTarget, &mPos);
-    func_0203d680(&b, &a, 0x100);
+    a.SetDiff(&mTarget, &mPos);
+    b.SetScaled(&a, 0x100);
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -998,7 +997,7 @@ void Sprite::FlyToCounter() {
         return;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
     ApproachLinear(mPos.y, mTarget.y, mStep.y);
-    Vec2_Sub(&t, &mTarget, &mPos);
+    t.SetDiff(&mTarget, &mPos);
     if (t.x != 0)
         return;
     if (t.y != 0)

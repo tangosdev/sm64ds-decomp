@@ -45,7 +45,7 @@ enum d_s_mg_trampoline_AssetId {
 #include "nitro/fx/fx.h"
 #include "LevelRng.h"
 #include "decl_common.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "dMgTrmplnShared.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
@@ -1024,7 +1024,7 @@ void TrmpScorePopup::Update() {
     }
     x += speed.x;
     ApproachLinear(y, targetY, 0x1800);
-    func_0203d630(&speed, 0xf00);
+    speed.Scale(0xf00);
 }
 
 void TrmpScorePopup::Render() {
