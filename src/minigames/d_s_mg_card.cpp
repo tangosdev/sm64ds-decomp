@@ -41,7 +41,6 @@ typedef struct OamAttrTmpl {
 } OamAttrTmpl;
 
 extern "C" {
-extern unsigned short sCardFaceSprites[36];
 extern OamAttr *sCardObjSprites[];
 extern OamAttr *sMgCardSprites[];
 extern void Hud_RenderSprite(OamAttr *sprite, int x, int y, int a3, int a4);
@@ -51,7 +50,14 @@ extern "C" void *data_ov006_02136974[];
 extern "C" void *data_ov006_0213509c[];
 extern "C" void *data_ov006_02135018[];
 extern "C" void *data_ov006_02134fdc[];
-extern OamAttr **sCardPayoutHighlightSprites[];
+int sCardFaceWeights[6] = {5, 5, 5, 5, 5, 5};
+OamAttr **sCardPayoutHighlightSprites[] = {
+    (OamAttr **)data_ov006_021369ec, (OamAttr **)data_ov006_021369b0,
+    (OamAttr **)data_ov006_02136974, (OamAttr **)data_ov006_0213509c,
+    (OamAttr **)data_ov006_02135018, (OamAttr **)data_ov006_02134fdc};
+int sCardHandPayouts[7] = {0, 2, 3, 4, 6, 8, 16};
+unsigned short sCardFaceSprites[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
+                                       8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
 extern "C" OamAttr data_ov006_02134074[];
 extern "C" OamAttr data_ov006_02134124[];
 OamAttr *sCardHudSprites[] = {data_ov006_02134074, data_ov006_02134124};
@@ -59,7 +65,6 @@ extern int sCardSelectLocked[];
 extern int sCardSwapRequested;
 extern int data_ov006_02141770;
 extern const Five sCardHandOrder;
-extern int sCardFaceWeights[6];
 extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern void Mg_DrawScoreTally(void *a0, int a1, int a2, int a3);
 extern "C" OamAttr data_ov006_0213402c[];
@@ -71,7 +76,6 @@ extern void Mg_SetSharedState(int v);
 extern int sMgCoinsBetPlaced;
 extern int sCardDrawsLeft;
 extern int gMgCoinsInPlay;
-extern int sCardHandPayouts[7];
 extern void FreeGfxSlotsById(int arg);
 extern s16 gMgCoinsStatus;
 extern u8 gMainScreenLayers;

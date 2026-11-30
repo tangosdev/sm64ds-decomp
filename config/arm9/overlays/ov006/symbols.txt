@@ -3469,7 +3469,7 @@ _ZTS19dScMgSingle3DBase_c kind:data(any) addr:0x0213bd00
 sCardFaceWeights kind:data(any) addr:0x0213bd18
 sCardPayoutHighlightSprites kind:data(any) addr:0x0213bd30
 sCardHandPayouts kind:data(any) addr:0x0213bd48
-sCardFaceSprites kind:data(any) addr:0x0213bd64
+sCardFaceSprites kind:data(byte[0x48]) addr:0x0213bd64
 _ZTV11dScMgCard_c kind:data(any) addr:0x0213bdb4
 pmf_dScMgCoin_c_Bag_StateIdle kind:data(any) addr:0x0213be44
 pmf_dScMgCoin_c_Bag_StateRise kind:data(any) addr:0x0213be4c
