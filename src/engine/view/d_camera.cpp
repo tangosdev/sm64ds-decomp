@@ -158,7 +158,7 @@ extern void MTX_MultVec43(void *dst, const Matrix4x3 *src, void *out);
 }
 
 /* local extern: CalcLib.h clashes with this TU's C Vec3_HorzLen (int) and Vec3_MulScalarInPlace (void *) */
-extern "C" s32 Vec3_Dist(const Vector3 *a, const Vector3 *b);
+extern "C" s32 Vec3_Dist(const VecFx32 *a, const VecFx32 *b);
 extern "C" {
 /* local extern: including math/MtxStack.h renumbers this TU's function-local
    statics (sScriptOps, sPrevTurnInput), whose numbered names symbols.txt

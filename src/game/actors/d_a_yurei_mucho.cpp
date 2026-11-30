@@ -373,13 +373,10 @@ int daYurei_Mucho_c::UpdateChase() {
     short pitch = 0;
     daPly_c *p = ClosestNonVanishPlayer();
     if (p != 0) {
-        /* POD: the ROM copy-inits with ldm/stm; a Vector3 copy is memberwise. */
-        /* Measured (#821 r68): copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
-        /* Kept (#821 r77): the snapshot reads through `*(VecFx32 *)&` and goes
-           back to Vec3_Dist as `const Vector3 *`. `Vector3 playerPos = p->mPos;`
-           gives 0x150 (ROM 0x154); passing the Vector3 copy b instead of playerPos
-           gives 0x14c. */
-        VecFx32 playerPos = *(VecFx32 *)&p->mPos;
+        /* POD: the ROM copy-inits with ldm/stm; a Vector3 copy is memberwise.
+           `Vector3 playerPos = p->mPos;` gives 0x150 (ROM 0x154); passing the
+           Vector3 copy b to Vec3_Dist instead of playerPos gives 0x14c. */
+        VecFx32 playerPos = p->mPos;
         Vector3 v;
         Vector3 a;
         a.x = playerPos.x;
@@ -391,7 +388,7 @@ int daYurei_Mucho_c::UpdateChase() {
         b.y = playerPos.y;
         b.z = playerPos.z;
         pitch = Vec3_VertAngle(&mPos, &b);
-        if (Vec3_Dist(&mPos, (const Vector3 *)&playerPos) >= 0x1f4000) {
+        if (Vec3_Dist(&mPos, &playerPos) >= 0x1f4000) {
             mSpeed.x = 0;
             mSpeed.y = 0;
             mSpeed.z = 0;

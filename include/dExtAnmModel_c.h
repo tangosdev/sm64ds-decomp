@@ -21,7 +21,7 @@
  *                                             redeclared here
  *   slot 3  0x0201686c  UpdateVerts
  *   slot 4  0x0201682c  Virtual10(Matrix4x3 &)
- *   slot 5  0x020167f8  Render(Vector3 const *)
+ *   slot 5  0x020167f8  Render(VecFx32 const *)
  *   slot 6  0x020167c4  Virtual18(u32, Vector3 const *)
  *
  * Secondary (dExtFrameCtrl_c-in-dExtAnmModel_c) vtable at _ZTV14dExtAnmModel_c
@@ -72,7 +72,7 @@ struct dExtAnmModel_c : dExtSimpleModel_c, dExtFrameCtrl_c {
     virtual ~dExtAnmModel_c();                            /* slots 0 (D1), 1 (D0) */
     virtual void UpdateVerts();                           /* slot 3 */
     virtual void Virtual10(Matrix4x3 &mat);               /* slot 4 */
-    virtual void Render(const Vector3 *scale);            /* slot 5 */
+    virtual void Render(const VecFx32 *scale);            /* slot 5 */
     virtual void Virtual18(u32 mat, const Vector3 *scale);/* slot 6 */
 
     /* DECLARED, defined out of line in src/engine/model/d_ext_model.cpp as real C++

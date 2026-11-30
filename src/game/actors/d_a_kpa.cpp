@@ -539,7 +539,7 @@ int daKpa_c::Render()
     if (mOpacity < 8) return 1;
     mTextureSequence.Advance();
     mTextureSequence.Update(mAnmModel.data);
-    /* dExtAnmModel_c's slot-5 Render(const Vector3 *) takes the scale vector;
+    /* dExtAnmModel_c's slot-5 Render(const VecFx32 *) takes the scale vector;
      * daKpa2Bg_c::Render makes the same call on its mModel2. */
     mAnmModel.Render(&mScale);
     return 1;

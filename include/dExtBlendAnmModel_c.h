@@ -36,7 +36,7 @@ struct dExtBlendAnmModel_c : dExtAnmModel_c {
     virtual int DoSetFile(char *file, int a, int b);      /* slot 2 */
     virtual void UpdateVerts();                           /* slot 3 */
     virtual void Virtual10(Matrix4x3 &mat);               /* slot 4 */
-    virtual void Render(const Vector3 *scale);            /* slot 5 */
+    virtual void Render(const VecFx32 *scale);            /* slot 5 */
     virtual void Virtual18(u32 mat, const Vector3 *scale);/* slot 6 */
 
     /* DECLARED, defined out of line in src/engine/model/d_ext_model.cpp

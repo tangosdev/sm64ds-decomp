@@ -380,9 +380,8 @@ s32 dScMgJump2_c::Render() {
     Matrix4x3_FromTranslation(&gScratchMtx, 0, 0xffead000, -0xa0000);
     mModel.mat4x3 = gScratchMtx;
 
-    /* Kept (#821 r77): the ROM copy-initializes the scale with one ldm/stm
-       block move, which only a POD VecFx32 gives (a Vector3 copy is
-       memberwise); Render takes the game's Vector3, so it casts there. */
+    /* The ROM copy-initializes the scale with one ldm/stm block move, which
+       only a POD VecFx32 gives (a Vector3 copy is memberwise). */
     VecFx32 scale = sJump2RenderScale;
 
     {
@@ -391,7 +390,7 @@ s32 dScMgJump2_c::Render() {
         components->func_02045e44(1, 0);
     }
     material->textureOffsetT = mTextureOffsetT;
-    mModel.Render((Vector3 *)&scale);
+    mModel.Render(&scale);
 
     Jump3D_DrawAll();
     Heyho_DrawAll();
