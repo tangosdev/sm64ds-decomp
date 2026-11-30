@@ -878,7 +878,7 @@ int daBmb_c::UpdateFuse() {
                 mdCc_c.height = v * 0x50;
                 mWithMeshClsn.SetRadius(v * 0x3c);
                 mWithMeshClsn.SetHeight(v * 0x3c);
-                ((BgChEvt *)&mWithMeshClsn)->func_ov002_020ef228(this);
+                ((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this);
             }
             {
                 mdCc_c.flags &= ~4;
@@ -985,7 +985,7 @@ void daBmb_c::Explode() {
     Particle::System::NewSimple(kPtclBobOmbExplodeC, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeD, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeE, v.x, v.y, v.z);
-    ((BgChEvt *)&mWithMeshClsn)->func_ov002_020ef228(this);
+    ((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this);
     if (mCarrier) {
         Vector3 w;
         mCarrier->DropActor();

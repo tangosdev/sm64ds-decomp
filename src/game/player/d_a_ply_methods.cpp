@@ -3686,7 +3686,7 @@ int daPly_c::func_ov002_020c200c(int arg) {
             return 0;
 
         if (this->IsBeingShotOutOfCannon())
-            ((BgChEvt *)&mMeshClsn)->func_ov002_020eedc0(this);
+            ((BgChEvt *)&mMeshClsn)->NotifyWallHitByCannonBlastedChar(this);
     } else {
         return 0;
     }
@@ -3841,7 +3841,7 @@ void daPly_c::func_ov002_020c25a8(int arg1) {
     func_020383e4(&mMeshClsn);
 
     if (mIsMega)
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eed24(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyHitByMegaChar(this);
 
     if (mSpeed.y > 0x1e000)
         mMeshClsn.ClearGroundFlag();
@@ -4059,7 +4059,7 @@ void daPly_c::func_ov002_020c2db8() {
     func_ov002_020c0fb4();
     CheckFellOutOfWorld();
     TryEnterSquishState();
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eea84(this);
+    ((BgChEvt *)&mMeshClsn)->CheckHazardSurfaces(this);
     func_ov002_020c2b08();
     func_ov002_020c29d4();
 }
@@ -8468,7 +8468,7 @@ int daPly_c::St_Shell_Main() {
             dActor_c *a = dActor_c::FindWithID(res->GetClsnID());
             if (a) {
                 if (IsActorID(a, 0x14) || IsActorID(a, 0x15)) {
-                    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+                    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
                     flag = 0;
                 }
             }
@@ -8677,7 +8677,7 @@ int daPly_c::St_MetalWaterWater_Main() {
         return 1;
     }
     if (f != 0)
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
 
     if (mStateWork == 0) {
         v = 0;
@@ -9875,7 +9875,7 @@ int daPly_c::St_OnWall_Main() {
         ApproachLinear(mAngle.y, (s16)a, 0x800);
         mPrevAngle.y = a;
         mHorzSpeed = ScaleByStickMag(0xa000, 0x2000);
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eee3c(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyWallPushed(this);
     } else {
         if (data_0209f498[gActivePlayerSlot].mag != 0) {
             int ang = cstd::atan2(mWallNormal.x, mWallNormal.z);
@@ -14057,11 +14057,11 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     switch (which) {
     case 0:
     case 1:
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020ef070(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyFrontAttacked2(this);
         break;
     case 2:
     case 3:
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020eeeb8(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyFrontKicked(this);
         break;
     }
 
@@ -16475,7 +16475,7 @@ int daPly_c::St_GroundPound_Main() {
         }
     } else if (timer == 0) {
         u16 st;
-        ((BgChEvt *)&mMeshClsn)->func_ov002_020ef2a4(this);
+        ((BgChEvt *)&mMeshClsn)->NotifyFloorGroundPounded(this);
         st = mStateTimer;
         if (st != 0) {
             if (st == 1) {
@@ -18001,7 +18001,7 @@ int daPly_c::St_LongJump_Init() {
 int daPly_c::St_SideFlip_Main() {
     extern u16 data_0209f49e[];
     extern u16 data_0209f49c[];
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
 
     if (IsState(data_ov002_02110694)) {
         if (mSpeed.y < 0) {
@@ -18092,7 +18092,7 @@ int daPly_c::St_HeadstandJump_Init() {
 int daPly_c::St_WallJump_Main() {
     extern unsigned short data_0209f49e[];
     extern void (daPly_c::*data_ov002_0211073c[])();
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
     UpdateAirMovement(0x1800, 0x800);
     if (mIsAirborne == 0) {
         this->ChangeState(data_ov002_02110424);
@@ -18364,7 +18364,7 @@ void func_ov002_020e200c(daPly_c *player) {
 int daPly_c::St_Jump_Main() {
     extern u16 data_0209f49e[];
     extern void (daPly_c::*data_ov002_0211073c[])();
-    ((BgChEvt *)&mMeshClsn)->func_ov002_020eeca8(this);
+    ((BgChEvt *)&mMeshClsn)->NotifyCeilingHitFromUnderneath(this);
     UpdateAirMovement(0xd00, 0x800);
 
     if (mIsAirborne == 0) {

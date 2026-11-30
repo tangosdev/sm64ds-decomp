@@ -17351,39 +17351,39 @@
     },
     "ov002:0x020eea84": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eea84P10dBgCh_ActrP8dActor_c"
+      "name": "_ZN7BgChEvt19CheckHazardSurfacesEP8dActor_c"
     },
     "ov002:0x020eeca8": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eeca8P10dBgCh_ActrP8dActor_c"
+      "name": "_ZN7BgChEvt30NotifyCeilingHitFromUnderneathEP8dActor_c"
     },
     "ov002:0x020eed24": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eed24P10dBgCh_ActrP7daPly_c"
+      "name": "_ZN7BgChEvt19NotifyHitByMegaCharEP7daPly_c"
     },
     "ov002:0x020eedc0": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eedc0P10dBgCh_ActrP8dActor_c"
+      "name": "_ZN7BgChEvt32NotifyWallHitByCannonBlastedCharEP8dActor_c"
     },
     "ov002:0x020eee3c": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eee3cPcS_"
+      "name": "_ZN7BgChEvt16NotifyWallPushedEP8dActor_c"
     },
     "ov002:0x020eeeb8": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eeeb8PvPc"
+      "name": "_ZN7BgChEvt17NotifyFrontKickedEP8dActor_c"
     },
     "ov002:0x020ef070": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020ef070PvPc"
+      "name": "_ZN7BgChEvt20NotifyFrontAttacked2EP8dActor_c"
     },
     "ov002:0x020ef228": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020ef228P10dBgCh_ActrP8dActor_c"
+      "name": "_ZN7BgChEvt19NotifyWallAttacked1EP8dActor_c"
     },
     "ov002:0x020ef2a4": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020ef2a4P10dBgCh_ActrP8dActor_c"
+      "name": "_ZN7BgChEvt24NotifyFloorGroundPoundedEP8dActor_c"
     },
     "ov002:0x020ef320": {
       "author": "tangosdev",

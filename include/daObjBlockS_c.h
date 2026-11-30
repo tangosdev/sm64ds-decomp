@@ -88,7 +88,9 @@ struct daObjBlockS_c : dBgActor_c {
     u32 mParticleHandle1;       /* 0x5fc */
     u32 mParticleHandle2;       /* 0x600 */
     u8  mBounceCount;           /* 0x604 -- bounces left in STATE_BOUNCING; scales the launch speeds */
-    u8  mWallCooldown;          /* 0x605 -- set to 3 when func_ov002_020ef228 returns nonzero; the wall test returns early until DecIfAbove0_Byte has counted it to 0 */
+    /* Set to 3 when NotifyWallAttacked1 returns nonzero; the wall test returns
+       early until DecIfAbove0_Byte has counted it to 0. */
+    u8 mWallCooldown;           /* 0x605 */
     u8  mBreakTimer;            /* 0x606 */
     u8  mCoinsPaid;             /* 0x607 -- read/written by OnTurnIntoEgg (slot 19) */
 
