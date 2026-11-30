@@ -98,7 +98,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN10dBgW_KcMbg21WorldToLocalDirectionERK7Vector3RS0_",
+      "symbol": "_ZN10dBgW_KcMbg21WorldToLocalDirectionERK7VecFx32R7Vector3",
       "address": "0x02039e18",
       "size": "0x00000018",
       "legacy_source": "src/func_02039e18.c",
