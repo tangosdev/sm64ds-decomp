@@ -69,8 +69,8 @@
     "header_shadows": 0,
     "local_body_no_include": 7,
     "local_body_no_include_cpp": 2,
-    "local_struct_body": 157,
-    "local_struct_body_cpp": 141,
+    "local_struct_body": 155,
+    "local_struct_body_cpp": 139,
     "pad_layout": 9
   },
   "totals": {
