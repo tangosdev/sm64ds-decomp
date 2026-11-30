@@ -1088,7 +1088,7 @@
       "source": "0x02092830",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7Message13func_0203128cEv",
+      "symbol": "_ZN7Message11AddNumberVSEv",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0203128c"
