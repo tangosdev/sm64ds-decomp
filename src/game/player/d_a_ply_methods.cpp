@@ -24,11 +24,11 @@
  *   data_ov002_0210a760, which has no recovered name.
  * - The byte at 0x6da is pad_6da. InitResources writes it and nothing reads
  *   it; it has no honest name.
- * - Kept (#821 r79a): the eight `MTX_MultVec43((Vector3 *)&bone->t, ...)`
- *   calls read a bone matrix's translation row t, which is the SDK's POD
- *   VecFx32 (math/Matrix.h). The MTX_MultVec43 overload these calls take
- *   (math/MtxStack.h) is the game-type one, const Vector3 *, so the row is
- *   cast at that boundary.
+ * - The eight `MTX_MultVec43(&bone->t, ...)` calls read a bone matrix's
+ *   translation row t, which is the SDK's POD VecFx32 (math/Matrix.h), and
+ *   write a Vector3 local. The file's own MTX_MultVec43 declaration takes
+ *   the SDK's VecFx32 for both vectors, so the row passes as it is and the
+ *   Vector3 destination converts to its VecFx32 base.
  * - daPly_c:: methods with no body-local externs carry no extern "C"
  *   wrapper (288 definitions); the remaining 212 keep it: the block gives C
  *   linkage to body-local externs. Externs declared once at file scope below
@@ -96,7 +96,7 @@
  * this TU's local gScratchMtx views. */
 #define MTX_C_DECL extern "C"
 MTX_C_DECL void MTX_Concat43(const Matrix4x3 *, const Matrix4x3 *, Matrix4x3 *);
-MTX_C_DECL void MTX_MultVec43(Vector3 *, Matrix4x3 *, Vector3 *);
+MTX_C_DECL void MTX_MultVec43(VecFx32 *, Matrix4x3 *, VecFx32 *);
 MTX_C_DECL void Matrix4x3_FromTranslation(Matrix4x3 *, int, int, int);
 MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationX(Matrix4x3 *, short);
 MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *, short);
@@ -2511,7 +2511,7 @@ int daPly_c::func_ov002_020bf40c() {
     Vector3 pos;
     Vector3 off;
     if (NumStars() < 0x50 || param1 != 0) {
-        VEC_Add(&mPos, (Vector3 *)&data_ov002_0210a590, &mPos);
+        VEC_Add(&mPos, &data_ov002_0210a590, &mPos);
         off.x = data_ov002_0210a590.x;
         off.y = data_ov002_0210a590.y;
         off.z = data_ov002_0210a590.z;
@@ -4243,7 +4243,7 @@ void daPly_c::func_ov002_020c37a4(const Vector3 *offset) {
     unsigned int id2 = this->GetBodyModelID(param1 & 0xff, 0);
     Vector3 v;
     Vector3 s;
-    MTX_MultVec43((Vector3 *)&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
+    MTX_MultVec43(&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
     Vec3_MulScalar(&s, &v, 0x8000);
     v = s;
     Vec3_RotateYAndTranslate(&v, &v, this->mAngle.y, offset);
@@ -9415,7 +9415,7 @@ int daPly_c::func_ov002_020ce5f8() {
         base = &m1->data.transforms[15];
         idx2 = GetBodyModelID(param1 & 0xff, 0);
         m2 = mModels.mBodyModels[idx2];
-        MTX_MultVec43((Vector3 *)&base->t, &m2->mat4x3, &pos);
+        MTX_MultVec43(&base->t, &m2->mat4x3, &pos);
     }
     Vec3_LslInPlace(&pos, 3);
 
@@ -13190,7 +13190,7 @@ int daPly_c::TongueWallProbe() {
         int model;
         Matrix4x3 *m1 = mModels.mHeadModels[(b << 2) + 3]->data.transforms;
         model = GetBodyModelID(param1 & 0xff, 0);
-        MTX_MultVec43((Vector3 *)&m1->t, &mModels.mBodyModels[model]->mat4x3, &p1);
+        MTX_MultVec43(&m1->t, &mModels.mBodyModels[model]->mat4x3, &p1);
         Vec3_MulScalarInPlace(&p1, 0x8000);
     }
 
@@ -13438,7 +13438,7 @@ int daPly_c::St_YoshiPower_Main() {
                     flag = 0;
                 if (flag != 0) {
                     int id1 = this->GetBodyModelID(this->param1 & 0xff, 0);
-                    MTX_MultVec43((Vector3 *)&t4->t, &mModels.mBodyModels[id1]->mat4x3, &jointPos);
+                    MTX_MultVec43(&t4->t, &mModels.mBodyModels[id1]->mat4x3, &jointPos);
                     Vec3_MulScalarInPlace(&jointPos, 0x8000);
                     dp = mObjInMouth;
                     dp->mPos.x = jointPos.x;
@@ -14505,7 +14505,7 @@ void daPly_c::func_ov002_020d98b4() {
         unsigned int id2 = this->GetBodyModelID(param1 & 0xff, 0);
         Vector3 v;
         Vector3 s;
-        MTX_MultVec43((Vector3 *)&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
+        MTX_MultVec43(&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
         Vec3_MulScalar(&s, &v, 0x8000);
         s.y += 0x50000;
         mParticle1 = (s32)Particle::System::New(mParticle1, kPtclDizzyStars, s.x, s.y, s.z, 0, 0);
@@ -15472,7 +15472,7 @@ void daPly_c::func_ov002_020db8d8() {
     b = this->mUseAltBodyModel;
     m = &mModels.mHeadModels[(b << 2) + 3]->data.transforms[3];
     model = this->GetBodyModelID(param1 & 0xff, 0);
-    MTX_MultVec43((Vector3 *)&m->t, &mModels.mBodyModels[model]->mat4x3, &jointPos);
+    MTX_MultVec43(&m->t, &mModels.mBodyModels[model]->mat4x3, &jointPos);
     Vec3_MulScalar(&scaled, &jointPos, 0x8000);
     mPos = scaled;
     dir.x = 0;
@@ -17496,7 +17496,7 @@ int daPly_c::St_Fly_Main() {
                          ->data.transforms[14];
                 dExtAnmModel_c *m2 =
                     mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)];
-                MTX_MultVec43((Vector3 *)&bone->t, &m2->mat4x3, &jointPos);
+                MTX_MultVec43(&bone->t, &m2->mat4x3, &jointPos);
                 Vec3_MulScalarInPlace(&jointPos, 0x8000);
                 mParticle2 = Particle::System::New(mParticle2, 0xd0, jointPos.x, jointPos.y,
                                                    jointPos.z, (const Vector3_16f *)(&dir), 0);
@@ -17507,7 +17507,7 @@ int daPly_c::St_Fly_Main() {
                          ->data.transforms[11];
                 dExtAnmModel_c *m2 =
                     mModels.mBodyModels[this->GetBodyModelID(this->param1 & 0xff, 0)];
-                MTX_MultVec43((Vector3 *)&bone->t, &m2->mat4x3, &jointPos);
+                MTX_MultVec43(&bone->t, &m2->mat4x3, &jointPos);
                 Vec3_MulScalarInPlace(&jointPos, 0x8000);
                 mParticle3 = Particle::System::New(mParticle3, 0xd0, jointPos.x, jointPos.y,
                                                    jointPos.z, (const Vector3_16f *)(&dir), 0);
