@@ -174,10 +174,10 @@ extern int *data_ov075_0211c9cc[];
 extern OamAttr *data_ov075_0211c9e0[];
 extern OamAttr *data_ov075_0211c9f4[];
 /* {frame table, frame count} pair OamAnimation::Init reads as int[2]. */
-struct EntryAnim {
+typedef struct {
     const OamAnimFrame *frames;
     s32 count;
-};
+} EntryAnim;
 
 extern OamAttr data_ov075_0211c790[];
 extern OamAttr data_ov075_0211c8b0[];
