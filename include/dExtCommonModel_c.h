@@ -48,7 +48,7 @@ struct dExtCommonModel_c : dExtModel_c {
     virtual int DoSetFile(char *file, int a, int b);  /* slot 2 */
 
     /* --- non-virtual --- */
-    void Render(const Vector3 *scale);
+    void Render(const VecFx32 *scale);
     void SetPolygonID(u32 id);
     void SetMaterialFlags(u32 flags); /* ORs flags into every material */
 };

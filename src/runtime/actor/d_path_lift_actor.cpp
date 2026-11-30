@@ -355,12 +355,11 @@ void dPathLiftActor_c::RenderPathModels()
     if (Param12ModeIs1() == 0) return;
     if (mState == 2) return;
     for (int i = 0; i < 3; i++) {
-        /* Kept (#821 r77): the ROM copy-initializes the scale with one
-           ldm/stm block move, which only a POD VecFx32 gives (and keeps the
-           global's literal in .data); Render takes the game's Vector3, so it
-           casts there. */
+        /* The ROM copy-initializes the scale with one ldm/stm block move,
+           which only a POD VecFx32 gives (and keeps the global's literal in
+           .data). */
         VecFx32 local = data_ov002_0210af00;
-        mModels[i].Render((Vector3 *)&local);
+        mModels[i].Render(&local);
     }
 }
 
