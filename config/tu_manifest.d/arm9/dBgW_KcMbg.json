@@ -30,6 +30,11 @@
       "end": "0x02086ba0"
     },
     {
+      "name": ".data",
+      "start": "0x02099410",
+      "end": "0x02099468"
+    },
+    {
       "name": ".bss",
       "start": "0x020a0d00",
       "end": "0x020a0d84"
@@ -184,7 +189,28 @@
       "ordinal": 20
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI10dBgW_KcMbg",
+      "address": "0x02099410",
+      "size": "0xc",
+      "evidence": "compiler-emitted __si_class_type_info for dBgW_KcMbg: kind word to the si-class vtable, name word to _ZTS10dBgW_KcMbg, base word to _ZTI7dBgW_Kc"
+    },
+    {
+      "symbol": "_ZTS10dBgW_KcMbg",
+      "address": "0x0209941c",
+      "size": "0xd",
+      "evidence": "compiler-emitted type-name string 10dBgW_KcMbg"
+    },
+    {
+      "symbol": "_ZTV10dBgW_KcMbg",
+      "address": "0x02099434",
+      "emitted_storage_address": "0x0209942c",
+      "address_point_bias": "0x8",
+      "size": "0x3c",
+      "evidence": "compiler storage includes the two-word ABI preamble at 0x0209942c; the public address point is eight bytes later. Thirteen slots, ending at _ZTI14dBgW_KcMbgSclY"
+    }
+  ],
   "bss": [
     {
       "symbol": "@260",
@@ -209,48 +235,14 @@
     "#pragma opt_common_subs off wraps DetectClsn(dBgCh_SphCrr&) and nothing else: the six FMULs against `scale` are deliberately not CSE'd, and the pragma is restored before DetectClsn(dBgCh_Lin&) which was compiled without it.",
     "Static initializer folded: data_020a0d0c, the shared dBgCh_Lin scratch line, is now defined in this TU (it was an extern, built by the handwritten src/unnamed/arm9/0207/__sinit_0207501c.c). mwcc emits __sinit_d_bg_w_kc_mbg.cpp, its .ctor word and a registration node, which defined_symbol_renames pins as @260; all of it plus the object's .bss is byte- and relocation-identical to retail. The object keeps its address name because dBgW_KcMbgSclY declares it by that name; the interior names data_020a0d1c and data_020a0d60 stay as configured labels inside it.",
     "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (34 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
-    "Moving-mesh coordinate members replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (34 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-transforms-1031.md."
+    "Moving-mesh coordinate members replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (34 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-transforms-1031.md.",
+    "INTACT-OBJECT .data 0x02099410..0x02099468 is this key function own RTTI: _ZTI (0xc), _ZTS (0xd), and _ZTV (public 0x02099434, storage 0x0209942c, bias 8, size 0x3c). Base dBgW and dBgW_Kc records stay canonical-import."
   ],
   "compiler_only_output": [
     {
       "symbol": "_ZN7Vector3D1Ev",
       "disposition": "deadstrip-duplicate",
       "reason": "Vague-linkage copy of Vector3's empty destructor, instantiated by the members that hold Vector3 locals (DetectClsn, Transform's RawVector3 spellings dodge it; the typed query vectors do not). The cartridge keeps canonical copies at arm9:0x020072c0 and arm9:0x02011508; this one is discarded."
-    },
-    {
-      "symbol": "_ZTV10dBgW_KcMbg",
-      "disposition": "deadstrip-data",
-      "reason": "Key function is the out-of-line destructor, so this TU emits the vtable. symbols.txt names the address point arm9:0x02099434; the emitted copy is licensed deadstrip-data against that canonical home."
-    },
-    {
-      "symbol": "_ZTI10dBgW_KcMbg",
-      "disposition": "deadstrip-data",
-      "reason": "Typeinfo emitted with the vtable by the key function. Canonical home arm9:0x02099410 per symbols.txt."
-    },
-    {
-      "symbol": "_ZTS10dBgW_KcMbg",
-      "disposition": "deadstrip-data",
-      "reason": "RTTI name string emitted with the vtable by the key function. Canonical home arm9:0x0209941c per symbols.txt."
-    },
-    {
-      "symbol": "_ZTI7dBgW_Kc",
-      "disposition": "deadstrip-data",
-      "reason": "Base-class typeinfo emitted as vague linkage alongside the derived RTTI (the base's key function is invisible here). Canonical home is dBgW_Kc's own .data rows."
-    },
-    {
-      "symbol": "_ZTS7dBgW_Kc",
-      "disposition": "deadstrip-data",
-      "reason": "Base-class RTTI name string, same vague-linkage emission as _ZTI7dBgW_Kc."
-    },
-    {
-      "symbol": "_ZTI4dBgW",
-      "disposition": "deadstrip-data",
-      "reason": "Grandbase typeinfo emitted as vague linkage in the same chain."
-    },
-    {
-      "symbol": "_ZTS4dBgW",
-      "disposition": "deadstrip-data",
-      "reason": "Grandbase RTTI name string, same vague-linkage emission as _ZTI4dBgW."
     }
   ],
   "verification": {
@@ -350,6 +342,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x02099410",
+          "end": "0x02099468",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x020a0d00",
           "end": "0x020a0d84",
@@ -358,7 +357,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 25
+          "LICENSED": 28
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -369,19 +368,32 @@
           {
             "section": ".init",
             "original": [
-              60
+              59
             ],
             "desired": [
-              60
+              59
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              58
+              57
             ],
             "desired": [
-              58
+              57
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              11,
+              14,
+              15
+            ],
+            "desired": [
+              11,
+              14,
+              15
             ]
           },
           {
@@ -519,6 +531,269 @@
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0207501c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099410",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099414",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS10dBgW_KcMbg",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0209941c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099418",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI7dBgW_Kc",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020993c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099430",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgW_KcMbg",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02099410"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099434",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbgD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0203a470"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099438",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbgD0Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0203a444"
+    },
+    {
+      "section": ".data",
+      "source": "0x0209943c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg9Virtual08Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0203a1dc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099440",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7dBgW_Kc14GetSurfaceInfoEsR11SurfaceInfo",
+      "addend": 0,
+      "target_module": "itcm",
+      "target_address": "0x01ffd920"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099444",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg9GetNormalEsR7Vector3",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039ec0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099448",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg17GetTriangleOriginEsR7Vector3",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039e60"
+    },
+    {
+      "section": ".data",
+      "source": "0x0209944c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg10DetectClsnER9dBgCh_Gnd",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039cb8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099450",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg10DetectClsnER9dBgCh_Lin",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039970"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099454",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg10DetectClsnER12dBgCh_SphCrr",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039a3c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099458",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN4dBgW10BeforeClsnER5dBgPiP8dActor_cR7Vector3P10Vector3_16S7_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039438"
+    },
+    {
+      "section": ".data",
+      "source": "0x0209945c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg12TransformPosERK7Vector3RS0_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039930"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099460",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg14GetAngularVelYEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039924"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099464",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgW_KcMbg11GetVelocityER7Vector3",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02039908"
+    }
+  ],
+  "externalized_output": [
+    {
+      "symbol": "_ZTS4dBgW",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x6",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02099370",
+      "reason": "inherited vague-linkage RTTI copy; canonical definition is arm9:0x02099370",
+      "relocations": []
+    },
+    {
+      "symbol": "_ZTS7dBgW_Kc",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x9",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020993bc",
+      "reason": "inherited vague-linkage RTTI copy; canonical definition is the dBgW_Kc record at arm9:0x020993bc",
+      "relocations": []
+    },
+    {
+      "symbol": "_ZTI4dBgW",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x8",
+      "canonical_module": "arm9",
+      "canonical_address": "0x02099378",
+      "reason": "inherited vague-linkage RTTI copy; canonical definition is arm9:0x02099378",
+      "relocations": [
+        {
+          "offset": 0,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTVN3abi17__class_type_infoE",
+          "addend": 8,
+          "target_module": "arm9",
+          "target_address": "0x0209a774"
+        },
+        {
+          "offset": 4,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTS4dBgW",
+          "addend": 0,
+          "target_module": "arm9",
+          "target_address": "0x02099370"
+        }
+      ]
+    },
+    {
+      "symbol": "_ZTI7dBgW_Kc",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0xc",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020993c8",
+      "reason": "inherited vague-linkage RTTI copy; canonical definition is the dBgW_Kc record at arm9:0x020993c8",
+      "relocations": [
+        {
+          "offset": 0,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTVN3abi20__si_class_type_infoE",
+          "addend": 8,
+          "target_module": "arm9",
+          "target_address": "0x0209a764"
+        },
+        {
+          "offset": 4,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTS7dBgW_Kc",
+          "addend": 0,
+          "target_module": "arm9",
+          "target_address": "0x020993bc"
+        },
+        {
+          "offset": 8,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTI4dBgW",
+          "addend": 0,
+          "target_module": "arm9",
+          "target_address": "0x02099378"
+        }
+      ]
     }
   ]
 }

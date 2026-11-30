@@ -4,6 +4,7 @@
   "source": "src/engine/collision/d_bg_ch_actr.cpp",
   "promoted_source": "src/engine/collision/d_bg_ch_actr.cpp",
   "status": "promoted",
+  "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
     "CONTIGUOUS AND EXHAUSTIVE: 0x0203553c..0x02037464 is covered by exactly 59 config/arm9/symbols.txt function symbols with no gap and no overlap, all carrying `complete` in config/arm9/delinks.txt with a .text section and nothing else. The run starts immediately after dBgCh's own constructor (which ends at 0x0203553c) and stops at _ZN10dBgCh_ActrC1Ev's end; func_02037464 sits past the boundary and is dBgCh_Gnd's own worker (called by Gnd members).",
@@ -16,6 +17,11 @@
       "name": ".text",
       "start": "0x0203553c",
       "end": "0x02037464"
+    },
+    {
+      "name": ".data",
+      "start": "0x020991e0",
+      "end": "0x0209920c"
     }
   ],
   "functions": [
@@ -433,12 +439,34 @@
       "ordinal": 58
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI10dBgCh_Actr",
+      "address": "0x020991e0",
+      "size": "0xc",
+      "evidence": "compiler-emitted __si_class_type_info for dBgCh_Actr: kind word to the si-class vtable, name word to _ZTS10dBgCh_Actr, base word to _ZTI5dBgCh"
+    },
+    {
+      "symbol": "_ZTS10dBgCh_Actr",
+      "address": "0x020991ec",
+      "size": "0xd",
+      "evidence": "compiler-emitted type-name string 10dBgCh_Actr; the class spelling is already in include/dBgCh_Actr.h"
+    },
+    {
+      "symbol": "_ZTV10dBgCh_Actr",
+      "address": "0x02099204",
+      "emitted_storage_address": "0x020991fc",
+      "address_point_bias": "0x8",
+      "size": "0x10",
+      "evidence": "compiler storage includes the two-word ABI preamble at 0x020991fc; the public address point is eight bytes later. Slots are D1 0x020373f8 then D0 0x020373b8"
+    }
+  ],
   "bss": [],
   "notes": [
     "Cartridge RTTI names the class dBgCh_Actr (_ZTS10dBgCh_Actr at arm9 0x020991ec, _ZTI at 0x020991e0, vtable address point 0x02099204). The licensed run is .text 0x0203553c..0x02037464 (59 functions): the flag/query accessors on mFlags, the water-detection fan-outs over mRaycastLine/mSphereClsn, the three schedule-sensitive Update* bodies, the two discrete variants, the ground-snap helpers, Init (a Fix12-wall free def spelling its own mangled name), and the lifecycle trio -- one TU the way the original engine file was almost certainly shaped.",
     "The four #pragma opt_common_subs off bodies (UpdateExtraContinous, UpdateContinuousNoLava, UpdateContinuous, UpdateContinuousExceptSlot0) hold their hit records as real dBgPi locals: declared after the GetFloorResult hand-off and before the line endpoints, they take the low stack slots the cartridge gives them and the compiler emits the ROM's constructor and destructor calls. The wall-result copy in UpdateExtraContinous is dBgPi's implicit copy constructor. Init keeps the Fix12i-by-value free-definition spelling (wall 6az). The mSphereClsn SetObjAndSphere call sites are member calls through dBgCh_SphCrr's scalar Fix12i declaration.",
-    "func_02037464 is dBgCh_Gnd's worker (called by Gnd members) and stays in its own shard run, as do the named veneers that tail-call into this TU's members from another region."
+    "func_02037464 is dBgCh_Gnd's worker (called by Gnd members) and stays in its own shard run, as do the named veneers that tail-call into this TU's members from another region.",
+    "INTACT-OBJECT .data 0x020991e0..0x0209920c is this key function TU own RTTI: _ZTI (0xc, si-class, base _ZTI5dBgCh), _ZTS (0xd), and _ZTV (public 0x02099204, storage 0x020991fc, bias 8, slots D1 then D0). The base dBgCh records stay canonical-import at 0x020991c0 and 0x020991c8."
   ],
   "compiler_only_output": [
     {
@@ -457,34 +485,114 @@
       "reason": "Vague-linkage copy of Vector3's empty destructor, instantiated by the Vector3 locals inside the Update* bodies. The cartridge keeps a canonical copy at arm9:0x020072c0; this one is discarded."
     },
     {
-      "symbol": "_ZTV10dBgCh_Actr",
-      "disposition": "deadstrip-data",
-      "reason": "Key function is the out-of-line destructor, so this TU emits the vtable. symbols.txt names the address point arm9:0x02099204; the emitted copy is licensed deadstrip-data against that canonical home."
-    },
-    {
-      "symbol": "_ZTI10dBgCh_Actr",
-      "disposition": "deadstrip-data",
-      "reason": "Typeinfo emitted with the vtable by the key function. Canonical home arm9:0x020991e0 per symbols.txt."
-    },
-    {
-      "symbol": "_ZTS10dBgCh_Actr",
-      "disposition": "deadstrip-data",
-      "reason": "RTTI name string emitted with the vtable by the key function. Canonical home arm9:0x020991ec per symbols.txt."
-    },
-    {
-      "symbol": "_ZTI5dBgCh",
-      "disposition": "deadstrip-data",
-      "reason": "Base-class typeinfo emitted as vague linkage alongside the derived RTTI (the base's key function is invisible here). Canonical home arm9:0x020991c8 per symbols.txt."
-    },
-    {
-      "symbol": "_ZTS5dBgCh",
-      "disposition": "deadstrip-data",
-      "reason": "Base-class RTTI name string, same vague-linkage emission as _ZTI5dBgCh. Canonical home arm9:0x020991c0 per symbols.txt."
-    },
-    {
       "symbol": "_ZN11SurfaceInfoD1Ev",
       "disposition": "deadstrip",
       "reason": "Vague-linkage copy of SurfaceInfo's compiler-generated destructor, dragged in now that its Vector3 member is non-trivially constructed after the types.h three-argument constructor. No canonical owner in the cartridge run -- discarded."
+    }
+  ],
+  "externalized_output": [
+    {
+      "symbol": "_ZTS5dBgCh",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x7",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020991c0",
+      "reason": "inherited vague-linkage RTTI copy; canonical definition is the dBgCh TU record at arm9:0x020991c0",
+      "relocations": []
+    },
+    {
+      "symbol": "_ZTI5dBgCh",
+      "disposition": "canonical-import",
+      "section": ".data",
+      "binding": "STB_LOPROC",
+      "size": "0x8",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020991c8",
+      "reason": "inherited vague-linkage RTTI copy, the primary base record; canonical definition is arm9:0x020991c8",
+      "relocations": [
+        {
+          "offset": 0,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTVN3abi17__class_type_infoE",
+          "addend": 8,
+          "target_module": "arm9",
+          "target_address": "0x0209a774"
+        },
+        {
+          "offset": 4,
+          "type": "R_ARM_ABS32",
+          "kind": "load",
+          "symbol": "_ZTS5dBgCh",
+          "addend": 0,
+          "target_module": "arm9",
+          "target_address": "0x020991c0"
+        }
+      ]
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".data",
+      "source": "0x020991e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x020991e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS10dBgCh_Actr",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020991ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x020991e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI5dBgCh",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020991c8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099200",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgCh_Actr",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020991e0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099204",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgCh_ActrD1Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020373f8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02099208",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgCh_ActrD0Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020373b8"
     }
   ],
   "verification": {
@@ -545,6 +653,80 @@
       "declared_function_set_equals_defined_function_set": "PASS",
       "functions_occur_in_expected_order": "PASS",
       "relocation_destinations_verified": "PASS"
+    },
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/arm9-dBgCh_Actr/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": true,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x0203553c",
+        "end": "0x02037464",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x0203553c",
+          "end": "0x02037464",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x020991e0",
+          "end": "0x0209920c",
+          "differingBytes": 0,
+          "firstDiff": null
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 62
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".data",
+            "original": [
+              8,
+              10,
+              11
+            ],
+            "desired": [
+              8,
+              10,
+              11
+            ]
+          }
+        ],
+        "objisolate": null,
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
     }
   }
 }
