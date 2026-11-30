@@ -105,8 +105,6 @@ extern struct MgCamera *sMgMainCamera;
 extern MgCamera *sMgCurCamera;
 extern "C" OamAttr data_ov006_02134d20[1];
 OamAttr *data_ov006_02134d1c = data_ov006_02134d20;
-extern Vector3 sJump3DMarioScale;
-extern char sJump3DRoundLayouts[];
 
 extern fBase_c *gCurrentScene;
 
@@ -238,6 +236,86 @@ struct Jump3DLayoutSlot {
 };
 typedef char Jump3DLayoutSlot_size_must_be_0xc[sizeof(Jump3DLayoutSlot) == 0xc ? 1 : -1];
 
+extern "C" const VecFx32 sJump3DMarioScale = {0x2000, 0x2000, 0x2000};
+
+extern "C" const Jump3DLayoutSlot sJump3DRoundLayouts[15][3] = {
+    {
+        {0, 0, 0},
+        {128, -0x20000, -0x1000},
+        {256, 0x20000, 0x1000},
+    },
+    {
+        {0, 0, 0x1000},
+        {64, 0x18000, 0},
+        {128, 0x30000, -0x1000},
+    },
+    {
+        {0, -0x20000, 0x1000},
+        {32, -0x10000, 0x800},
+        {64, 0, 0},
+    },
+    {
+        {0, 0, 0},
+        {0, -0xc000, -0x1000},
+        {0, -0x18000, -0x2000},
+    },
+    {
+        {0, -0x10000, -0x800},
+        {0, 0x10000, 0x800},
+        {0, 0, 0},
+    },
+    {
+        {0, -0x40000, -0x800},
+        {0, 0, -0x800},
+        {0, 0x40000, 0x800},
+    },
+    {
+        {0, 0, 0},
+        {32, -0x20000, 0x800},
+        {64, -0x40000, 0x1000},
+    },
+    {
+        {0, -0x20000, 0x1000},
+        {32, -0x10000, 0x800},
+        {64, 0, 0},
+    },
+    {
+        {0, 0, 0},
+        {0, -0xc000, -0x1000},
+        {0, -0x18000, -0x2000},
+    },
+    {
+        {0, -0x10000, -0x800},
+        {0, 0x10000, 0x800},
+        {0, 0, 0},
+    },
+    {
+        {0, 0, 0},
+        {0, -0x20000, -0x1000},
+        {0, 0x20000, 0x1000},
+    },
+    {
+        {0, 0, 0},
+        {0, -0x18000, 0},
+        {0, -0x30000, 0},
+    },
+    {
+        {0, 0, 0},
+        {96, -0x20000, -0x800},
+        {96, 0x20000, 0x800},
+    },
+    {
+        {0, -0x5c000, 0},
+        {64, 0x5c000, 0},
+        {128, -0x5c000, 0},
+    },
+    {
+        {0, -0x20000, -0x1000},
+        {0, 0x20000, 0x1000},
+        {48, 0, 0},
+    },
+};
+
 void Jump3D_StartRoundLayout(void) {
     int i;
     int eoff;
@@ -250,7 +328,7 @@ void Jump3D_StartRoundLayout(void) {
     ooff = 0;
     do {
         Jump3DLayoutSlot *e =
-            (Jump3DLayoutSlot *)(sJump3DRoundLayouts + sJump3DLayout * 0x24 + eoff);
+            (Jump3DLayoutSlot *)((char *)sJump3DRoundLayouts + sJump3DLayout * 0x24 + eoff);
         s16 windUp = e->windUpTimer;
         ((dMgJump3DMario_c *)(sJump3DMarioPool + ooff))->StartWindUp(windUp);
         ((dMgJump3DMario_c *)(sJump3DMarioPool + ooff))->mPos.x = e->x;

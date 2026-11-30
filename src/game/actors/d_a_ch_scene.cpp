@@ -24,6 +24,7 @@
 #include "Sound.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "SpawnInfo.h"
 
 extern "C" {
 /* local extern: these three have no shared header yet. LoadLevel takes the
@@ -53,6 +54,17 @@ extern dFdColor_c gSceneColorFader;
 daChScene_c *daChScene_c_classInit() {
     return new daChScene_c();
 }
+
+extern "C" SpawnInfo<daChScene_c> g_profile_CH_SCENE = {
+    daChScene_c_classInit,
+    0x015d, /* behavior priority */
+    0x015d, /* render priority */
+    0,      /* actorFlags */
+    0,
+    0,
+    0,
+    0,
+};
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

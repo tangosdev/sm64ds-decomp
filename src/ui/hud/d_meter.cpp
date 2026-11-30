@@ -78,6 +78,7 @@ enum dMeter_c_AssetId {
 #include "SaveData.h"
 #include "private/controller_input.h"
 #include "Sound.h"
+#include "SpawnInfo.h"
 #include "Event.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "Link.h"
@@ -96,10 +97,6 @@ extern "C" {
    Quick race (daRNk_c). InitResources clears it. */
 extern unsigned char gShowRaceTimer;
 extern Timer gRaceTimer;
-/* Kept (#821 r79): with the table plain (here and in decl_common.h), an inline DigitPlace(i)
-   returning int or unsigned short, for both reads or the modulo only, and `value %=`, are 0x94
-   against 0x8c. */
-extern volatile unsigned short data_ov002_0210c208[];
 extern unsigned char gLocalPlayerId;
 extern unsigned char gMeterCounterSlideState;
 extern signed char gNumLives;
@@ -165,6 +162,68 @@ static inline int StarCountVisible(void) {
 dMeter_c *dMeter_c_classInit() {
     return new dMeter_c();
 }
+
+extern "C" BaseSpawnInfo<dMeter_c> g_profile_METER = {
+    dMeter_c_classInit, 0x014e, /* behavior priority */
+    0x014e,                     /* render priority */
+};
+
+/* Place values CalculateDigits divides by. Volatile so each iteration reloads
+   the divisor instead of folding it across the division call. */
+extern "C" volatile unsigned short data_ov002_0210c208[4] = {100, 10, 1, 0};
+
+OamAttr *OAM::HEALTH_METERS[9] = {
+    &OAM::HEALTH_METER_0, &OAM::HEALTH_METER_1, &OAM::HEALTH_METER_2,
+    &OAM::HEALTH_METER_3, &OAM::HEALTH_METER_4, &OAM::HEALTH_METER_5,
+    &OAM::HEALTH_METER_6, &OAM::HEALTH_METER_7, &OAM::HEALTH_METER_8,
+};
+
+extern "C" {
+extern OamAttr data_ov002_0210d588;
+extern OamAttr data_ov002_0210d558;
+extern OamAttr data_ov002_0210d548;
+extern OamAttr data_ov002_0210d5b8;
+extern OamAttr data_ov002_0210d528;
+extern OamAttr data_ov002_0210d570;
+extern OamAttr data_ov002_0210d518;
+extern OamAttr data_ov002_0210d5a0;
+extern OamAttr data_ov002_0210d538;
+extern OamAttr data_ov002_0210d4a8;
+extern OamAttr data_ov002_0210d478;
+extern OamAttr data_ov002_0210d468;
+extern OamAttr data_ov002_0210d4d8;
+extern OamAttr data_ov002_0210d448;
+extern OamAttr data_ov002_0210d490;
+extern OamAttr data_ov002_0210d438;
+extern OamAttr data_ov002_0210d4c0;
+extern OamAttr data_ov002_0210d458;
+}
+
+OamAttr *OAM::HEALTH_METERS_ES[9] = {
+    &data_ov002_0210d588, &data_ov002_0210d558, &data_ov002_0210d548,
+    &data_ov002_0210d5b8, &data_ov002_0210d528, &data_ov002_0210d570,
+    &data_ov002_0210d518, &data_ov002_0210d5a0, &data_ov002_0210d538,
+};
+
+OamAttr *OAM::HEALTH_METERS_FR_IT[9] = {
+    &data_ov002_0210d4a8, &data_ov002_0210d478, &data_ov002_0210d468,
+    &data_ov002_0210d4d8, &data_ov002_0210d448, &data_ov002_0210d490,
+    &data_ov002_0210d438, &data_ov002_0210d4c0, &data_ov002_0210d458,
+};
+
+/* Palette-bank offsets indexed by the health shown. */
+extern "C" int data_ov002_0210c29c[9] = {
+    0x30, 0x30, 0x30, 0x20, 0x20, 0x10, 0x10, 0, 0,
+};
+
+extern "C" short data_ov002_0210c310[64] = {
+    0x2ebf, 0x29f1, 0x2884, 0x3cc3, 0x60c1, 0x6ce1, 0x5942, 0x7d01, 0x6d61, 0x7d61, 0x79a1,
+    0x7e01, 0x7e61, 0x7ec1, 0x7fe5, 0x7fec, 0x2ebf, 0x29aa, 0x04e1, 0x0501, 0x0541, 0x09a2,
+    0x0e23, 0x0681, 0x0aa4, 0x06e1, 0x0b22, 0x0761, 0x07a1, 0x07c1, 0x07e1, 0x1b87, 0x2ebf,
+    0x1d6d, 0x0464, 0x0485, 0x04a6, 0x04c7, 0x04e9, 0x052a, 0x096d, 0x0dd1, 0x0eb6, 0x0b39,
+    0x0b9c, 0x07bd, 0x07de, 0x07ff, 0x2ebf, 0x256c, 0x0423, 0x0425, 0x0426, 0x0826, 0x0428,
+    0x082a, 0x042d, 0x084d, 0x0432, 0x1095, 0x043b, 0x149b, 0x14bf, 0x18df,
+};
 
 /* ROM ordinal 18 -- dMeter_c::InitResources(), 0x020fda04, size 0x750 */
 int dMeter_c::InitResources() {

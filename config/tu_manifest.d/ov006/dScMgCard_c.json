@@ -87,6 +87,12 @@
       "input_section": ".data",
       "start": "0x021341e4",
       "end": "0x021341ec"
+    },
+    {
+      "name": ".data.w13b814",
+      "input_section": ".data",
+      "start": "0x0213bd18",
+      "end": "0x0213bdac"
     }
   ],
   "functions": [
@@ -406,6 +412,34 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "single-sprite list that follows the play-field lists"
+    },
+    {
+      "symbol": "sCardFaceWeights",
+      "address": "0x0213bd18",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "six face weights, each starting at 5 and rewritten while a hand is filled"
+    },
+    {
+      "symbol": "sCardPayoutHighlightSprites",
+      "address": "0x0213bd30",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "six payout-highlight sprite lists, one per winning rank"
+    },
+    {
+      "symbol": "sCardHandPayouts",
+      "address": "0x0213bd48",
+      "size": "0x1c",
+      "binding": "STB_GLOBAL",
+      "evidence": "payout for each hand rank from nothing through five of a kind"
+    },
+    {
+      "symbol": "sCardFaceSprites",
+      "address": "0x0213bd64",
+      "size": "0x48",
+      "binding": "STB_GLOBAL",
+      "evidence": "frame index for each face and lift step; the following eight bytes are the scene vtable prefix"
     }
   ],
   "bss": [
@@ -591,7 +625,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -683,11 +717,18 @@
           "end": "0x021341ec",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data.w13b814",
+          "start": "0x0213bd18",
+          "end": "0x0213bdac",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 40
+          "LICENSED": 52
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -698,32 +739,147 @@
           {
             "section": ".init",
             "original": [
-              100
+              126
             ],
             "desired": [
-              100
+              126
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              98
+              124
             ],
             "desired": [
-              98
+              124
             ]
           },
           {
             "section": ".bss",
             "original": [
-              33
+              44
             ],
             "desired": [
-              33
+              44
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134028",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          },
+          {
+            "section": ".data.data_ov006_0213402c",
+            "original": [
+              45
+            ],
+            "desired": [
+              45
+            ]
+          },
+          {
+            "section": ".data.sCardHudSprites",
+            "original": [
+              7
+            ],
+            "desired": [
+              7
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134074",
+            "original": [
+              49
+            ],
+            "desired": [
+              49
+            ]
+          },
+          {
+            "section": ".data.data_ov006_02134124",
+            "original": [
+              50
+            ],
+            "desired": [
+              50
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021341d4",
+            "original": [
+              12
+            ],
+            "desired": [
+              12
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021341dc",
+            "original": [
+              9
+            ],
+            "desired": [
+              9
+            ]
+          },
+          {
+            "section": ".data.data_ov006_021341e4",
+            "original": [
+              13
+            ],
+            "desired": [
+              13
+            ]
+          },
+          {
+            "section": ".data.w13b814",
+            "original": [
+              40,
+              42,
+              43,
+              46
+            ],
+            "desired": [
+              42,
+              40,
+              43,
+              46
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data.w13b814",
+              "original": [
+                40,
+                42,
+                43,
+                46
+              ],
+              "desired": [
+                42,
+                40,
+                43,
+                46
+              ],
+              "slots": [
+                40,
+                42,
+                43,
+                46
+              ]
+            }
+          ],
+          "symbolIndices": 4,
+          "sectionLinks": 0,
+          "sectionInfos": 1,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -1079,6 +1235,66 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134074"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bd30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021369ec",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021369ec"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bd34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021369b0",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021369b0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bd38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02136974",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02136974"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bd3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213509c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213509c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bd40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135018",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135018"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bd44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02134fdc",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02134fdc"
     }
   ]
 }

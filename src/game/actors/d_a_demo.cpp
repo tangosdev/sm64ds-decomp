@@ -2670,11 +2670,10 @@ int daDemo_c::func_ov002_020f6c60(void *src, int first, int last) {
         static __attribute__((aligned(8))) Vector3 sLookTarget(0xffdd6000, 0xbe4000, 0x2ae000);
         SteerTowardPoint(&sLookTarget, 0x20);
     } else {
-        /* Kept (#821 r77): data_ov002_0210b958 is a statically initialized
-         .data VecFx32 (a Vector3, which declares constructors, would be
-         built by __sinit instead), and MtxStack.h's MTX_MultVec43 overload
-         takes the game's Vector3. */
-        MTX_MultVec43((Vector3 *)&data_ov002_0210b958, &gInvViewMtx, &v);
+        /* data_ov002_0210b958 is a statically initialized .data VecFx32 (a
+         Vector3, which declares constructors, would be built by __sinit
+         instead); MtxStack.h's MTX_MultVec43 takes the SDK's VecFx32. */
+        MTX_MultVec43(&data_ov002_0210b958, &gInvViewMtx, &v);
         Vec3_LslInPlace(&v, 3);
         SteerTowardPoint(&v, 8);
     }

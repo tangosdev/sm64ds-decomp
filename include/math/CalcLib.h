@@ -58,8 +58,13 @@ fx32 VEC_DotProduct(const Vector3 *, const Vector3 *);
 void VEC_CrossProduct(const Vector3 *, const Vector3 *, Vector3 *);
 void VEC_Normalize(const Vector3 *, Vector3 *);
 #endif
-/* The same two add/subtract routines under the name the newer TUs use. */
-void Vec3_Add(Vector3 *, const Vector3 *, const Vector3 *);
+/* The same two add/subtract routines under the name the newer TUs use. Vec3_Add
+   takes the SDK's VecFx32, so a statically initialized POD table row goes in
+   as it is and any Vector3 converts to its base; no C source calls it, so only
+   C++ declares it. */
+#ifdef __cplusplus
+void Vec3_Add(VecFx32 *, const VecFx32 *, const VecFx32 *);
+#endif
 void Vec3_Sub(Vector3 *, const Vector3 *, const Vector3 *);
 
 /* out = trans + v turned about the Y axis by angle; y is not rotated. */

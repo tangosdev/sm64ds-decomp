@@ -28,8 +28,8 @@
  *   field by field without them changes the function's size (measured).
  * - The ring-spawn test reads mStateTimer as u16; the s16 test is one word
  *   off.
- * - The state table is two plain copies of the ROM's pointer-to-member
- *   constants (HakPmfSlot), so InitResources casts it to State.
+ * - The state table is two plain copies of the .data member-pointer
+ *   constants, so InitResources casts it to State.
  * - The empty member at 0x0211987c keeps its address name: Behavior calls it
  *   where sibling actors rebuild their model matrix, but its body is empty and
  *   says nothing about its role.
@@ -49,23 +49,10 @@
 
 #pragma defer_codegen off
 
-
-/* The ROM member-function-pointer constants the state table copies from
- * (unlicensed .data), and the table itself (defined at the end of this
- * file). Each slot is one 8-byte handler; the table is the two slots side
- * by side. The names are TU-unique on purpose: PMF as a type name is
- * redefined differently all over the tree, and naming it in new
- * declarations would drag every one of those spellings into the decl
- * gate's scope. InitResources hands the table to SetState as a State. */
-struct HakPmfSlot {
-    int w[2];
-};
-struct HakPmfTable {
-    HakPmfSlot a, b;
-};
-extern HakPmfSlot data_ov064_0211c2e4;
-extern HakPmfSlot data_ov064_0211c2dc;
-extern HakPmfTable data_ov064_0211c934;
+/* The state table (defined at the end of this file). Its initializer names
+ * the two non-virtual handlers; mwcc emits those as .data constants and
+ * __sinit copies them here. InitResources hands the table to SetState. */
+extern daWater_Hakidasi_c::State data_ov064_0211c934;
 
 extern "C" {
 extern int SublevelToLevel(int);
@@ -310,6 +297,10 @@ daWater_Hakidasi_c *daWater_Hakidasi_c_classInit() {
 }
 
 /* Static-init global (was the handwritten __sinit_ov064_0211b4dc shard):
- * the two state handlers, plain-copied from the ROM constants in retail
- * order. */
-HakPmfTable data_ov064_0211c934 = {data_ov064_0211c2e4, data_ov064_0211c2dc};
+ * InitState0 then State0, plain-copied from the .data member-pointer
+ * constants. Retail stores State0's constant first; the manifest reorders
+ * the two equal-sized .data sections to that address order. */
+daWater_Hakidasi_c::State data_ov064_0211c934 = {
+    &daWater_Hakidasi_c::InitState0,
+    &daWater_Hakidasi_c::State0,
+};

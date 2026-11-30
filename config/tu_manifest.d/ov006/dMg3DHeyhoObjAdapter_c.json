@@ -35,6 +35,12 @@
       "input_section": ".data"
     },
     {
+      "name": ".rodata.before_coin_tables",
+      "input_section": ".rodata",
+      "start": "0x0212c9f0",
+      "end": "0x0212ddd0"
+    },
+    {
       "name": ".bss",
       "start": "0x021402fc",
       "end": "0x02140400"
@@ -555,6 +561,29 @@
       "evidence": "compiler PMF literal for &Heyho::StateIdle (0x020c4d1c), emitted by _Z15Heyho_SettleAllv; paired by its consumer relocation and by its own {fn, 0} relocation target"
     }
   ],
+  "rodata": [
+    {
+      "symbol": "sHeyhoFlyInPaths",
+      "address": "0x0212c9f0",
+      "size": "0x300",
+      "binding": "STB_GLOBAL",
+      "evidence": "4 by 4 HeyhoPath fly-in records; Heyho_SpawnAll indexes a row"
+    },
+    {
+      "symbol": "sHeyhoSettlePaths",
+      "address": "0x0212ccf0",
+      "size": "0x870",
+      "binding": "STB_GLOBAL",
+      "evidence": "9 by 5 HeyhoPath settle records; Heyho_SettleAll picks one"
+    },
+    {
+      "symbol": "sHeyhoLayoutFlyInPaths",
+      "address": "0x0212d560",
+      "size": "0x870",
+      "binding": "STB_GLOBAL",
+      "evidence": "15 by 3 HeyhoPath layout fly-in records"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov006_021402fc",
@@ -865,6 +894,13 @@
           "firstDiff": null
         },
         {
+          "section": ".rodata.before_coin_tables",
+          "start": "0x0212c9f0",
+          "end": "0x0212ddd0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x021402fc",
           "end": "0x02140400",
@@ -873,7 +909,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 105
+          "LICENSED": 109
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -884,26 +920,25 @@
           {
             "section": ".init",
             "original": [
-              194
+              198
             ],
             "desired": [
-              194
+              198
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              192
+              196
             ],
             "desired": [
-              192
+              196
             ]
           },
           {
-            "section": ".data",
+            "section": ".data.pmf_Heyho",
             "original": [
-              17,
-              19,
+              18,
               21,
               23,
               26,
@@ -923,33 +958,47 @@
               54,
               56,
               58,
-              61,
-              63
+              60,
+              62,
+              64
             ],
             "desired": [
               46,
               42,
-              36,
-              28,
-              30,
-              40,
-              32,
               34,
-              54,
-              38,
-              61,
+              30,
+              28,
+              62,
+              32,
               26,
-              19,
+              54,
+              36,
+              23,
+              38,
               44,
+              40,
               48,
+              50,
               52,
               56,
+              21,
               58,
-              23,
-              17,
-              50,
-              63,
-              21
+              60,
+              64,
+              18
+            ]
+          },
+          {
+            "section": ".rodata.before_coin_tables",
+            "original": [
+              82,
+              83,
+              84
+            ],
+            "desired": [
+              82,
+              83,
+              84
             ]
           },
           {
@@ -967,9 +1016,9 @@
               14,
               15,
               16,
+              17,
+              20,
               25,
-              60,
-              65,
               66,
               67,
               68,
@@ -984,34 +1033,36 @@
               77,
               78,
               79,
-              80
+              80,
+              81
             ],
             "desired": [
+              12,
               6,
-              14,
               8,
-              16,
+              14,
+              9,
+              5,
+              13,
+              17,
+              11,
               10,
+              16,
               15,
               7,
-              11,
-              13,
-              12,
-              5,
-              9,
               25,
-              60,
-              79,
+              20,
               80,
-              65,
+              81,
+              79,
               66,
-              67,
               68,
+              69,
               70,
               71,
               72,
               73,
-              69,
+              67,
               75,
               76,
               77,
@@ -1023,10 +1074,9 @@
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".data.pmf_Heyho",
               "original": [
-                17,
-                19,
+                18,
                 21,
                 23,
                 26,
@@ -1046,37 +1096,37 @@
                 54,
                 56,
                 58,
-                61,
-                63
+                60,
+                62,
+                64
               ],
               "desired": [
                 46,
                 42,
-                36,
-                28,
-                30,
-                40,
-                32,
                 34,
-                54,
-                38,
-                61,
+                30,
+                28,
+                62,
+                32,
                 26,
-                19,
+                54,
+                36,
+                23,
+                38,
                 44,
+                40,
                 48,
+                50,
                 52,
                 56,
+                21,
                 58,
-                23,
-                17,
-                50,
-                63,
-                21
+                60,
+                64,
+                18
               ],
               "slots": [
-                17,
-                19,
+                18,
                 21,
                 23,
                 26,
@@ -1096,8 +1146,9 @@
                 54,
                 56,
                 58,
-                61,
-                63
+                60,
+                62,
+                64
               ]
             },
             {
@@ -1115,9 +1166,9 @@
                 14,
                 15,
                 16,
+                17,
+                20,
                 25,
-                60,
-                65,
                 66,
                 67,
                 68,
@@ -1132,34 +1183,36 @@
                 77,
                 78,
                 79,
-                80
+                80,
+                81
               ],
               "desired": [
+                12,
                 6,
-                14,
                 8,
-                16,
+                14,
+                9,
+                5,
+                13,
+                17,
+                11,
                 10,
+                16,
                 15,
                 7,
-                11,
-                13,
-                12,
-                5,
-                9,
                 25,
-                60,
-                79,
+                20,
                 80,
-                65,
+                81,
+                79,
                 66,
-                67,
                 68,
+                69,
                 70,
                 71,
                 72,
                 73,
-                69,
+                67,
                 75,
                 76,
                 77,
@@ -1179,9 +1232,9 @@
                 14,
                 15,
                 16,
+                17,
+                20,
                 25,
-                60,
-                65,
                 66,
                 67,
                 68,
@@ -1196,11 +1249,12 @@
                 77,
                 78,
                 79,
-                80
+                80,
+                81
               ]
             }
           ],
-          "symbolIndices": 53,
+          "symbolIndices": 54,
           "sectionLinks": 0,
           "sectionInfos": 23,
           "error": null
