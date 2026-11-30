@@ -725,7 +725,7 @@ src/unnamed/arm9/0203/func_0203bb60.c:
 src/unnamed/arm9/0203/func_0203bbc0.c:
     complete
     .text start:0x0203bbc0 end:0x0203bc50
-    .bss start:0x020a0df8 end:0x020a0eb0
+    .bss start:0x020a0df8 end:0x020a0e40
 
 src/unnamed/arm9/0203/func_0203bc50.c:
     complete

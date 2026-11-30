@@ -2,7 +2,7 @@
 #include "nitro/os/system.h"
 
 extern TPCalibrateParam data_020a0de0;
-extern volatile TPData data_020a0df8[];
+extern volatile TPData data_020a0df8[9];
 
 /* Touch-panel setup at boot (func_0201a054): TP_Init, TP_GetUserInfo and
    TP_SetCalibrateParam on the calibration data_020a0de0, then the SDK's
@@ -20,6 +20,7 @@ void func_0203bbc0(void)
         OS_Terminate();
 }
 
-/* The nine-entry auto-sampling ring func_0203b9bc reads. One object; the
-   player-slot and heap words the ROM keeps after it are interior labels. */
-volatile TPData data_020a0df8[23];
+/* The nine-entry auto-sampling ring func_0203b9bc reads: nine TPData,
+   0x48 bytes. The words the ROM keeps right after it (0x020a0e40 on) are
+   the player-slot, pad and heap data of other translation units. */
+volatile TPData data_020a0df8[9];
