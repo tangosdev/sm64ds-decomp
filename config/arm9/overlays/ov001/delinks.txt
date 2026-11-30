@@ -32,25 +32,9 @@ src/ui/hud/oam_numbers.cpp:
     complete
     .data start:0x020ab9c8 end:0x020abac0
 
-src/ui/hud/oam_player_icons.cpp:
+src/ui/hud/oam_player_select.cpp:
     complete
-    .data start:0x020abac0 end:0x020abae0
-
-src/ui/hud/oam_player_marks.cpp:
-    complete
-    .data start:0x020abae0 end:0x020abb18
-
-src/ui/hud/oam_player_strip.cpp:
-    complete
-    .data start:0x020abb18 end:0x020abb34
-
-src/ui/hud/oam_player_faces.cpp:
-    complete
-    .data start:0x020abb34 end:0x020abbb4
-
-src/ui/hud/oam_player_banners.cpp:
-    complete
-    .data start:0x020abbb4 end:0x020abc34
+    .data start:0x020abac0 end:0x020abc34
 
 src/ui/hud/oam_char_icons.cpp:
     complete
