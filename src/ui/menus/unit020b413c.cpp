@@ -79,7 +79,7 @@ typedef struct Ov007ItemRow {
 
 /* Which of items 0x16 / 0x17 was picked: 1 while the choice is open,
  * 2 for 0x16, 3 for 0x17. */
-extern int data_ov007_02103428;
+int data_ov007_02103428;
 
 extern const Ov007ItemRow data_ov007_020d77d8[];
 extern const Ov007ItemLayout data_ov007_020d76e8[];

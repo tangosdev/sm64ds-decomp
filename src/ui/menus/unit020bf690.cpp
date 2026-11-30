@@ -63,7 +63,7 @@ typedef struct Ov007Fade {
 
 typedef char Ov007Fade_size_must_be_0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
 
-extern Ov007Fade *sScreenFade;
+Ov007Fade *sScreenFade;
 
 extern "C" void InitialiseVramGlobals(void);
 extern "C" void func_ov007_020b3edc(int size);

@@ -22,6 +22,11 @@
       "input_section": ".rodata",
       "start": "0x20d75e0",
       "end": "0x20d7a24"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02103428",
+      "end": "0x0210342c"
     }
   ],
   "functions": [
@@ -240,9 +245,17 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_ov007_02103428",
+      "address": "0x02103428",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "item 0x16/0x17 choice word read by func_ov007_020b43dc, func_ov007_020b4438 and func_ov007_020b50e8; single owner unit020b413c"
+    }
+  ],
   "notes": [
-    "Text only: the .rodata tables, the work block gMenuWork and the choice word data_ov007_02103428 stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "The .rodata tables and gMenuWork stay reached by extern. The choice word data_ov007_02103428 is this unit's .bss.",
     "Folded from 13 sources (10 C, 3 C++). Their shadow layouts are merged into one Ov007ItemView / Ov007Item / Ov007ItemLayout / Ov007HitBox set, and the number sprites, pad and settings words are read through Ov007Work.h's typed fields; func_ov007_020b413c's int-laundered address macros and func_ov007_020b5068's int return turned out unnecessary in the unit.",
     "The unit is compiled under one file-level #pragma opt_loop_invariants off, which func_ov007_020b413c needs (four bytes short without) and the other twelve functions tolerate; there is no per-function pragma bracket."
   ],
@@ -300,11 +313,17 @@
           "end": "0x020d7a24",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02103428",
+          "end": "0x0210342c",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 33
+          "LICENSED": 34
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -316,7 +335,6 @@
             "section": ".rodata.menu",
             "original": [
               5,
-              6,
               7,
               8,
               9,
@@ -334,29 +352,39 @@
               21,
               22,
               23,
-              24
+              24,
+              25
             ],
             "desired": [
-              6,
-              5,
-              8,
               7,
-              9,
+              5,
               11,
               10,
               12,
+              9,
+              8,
               13,
               14,
               15,
               16,
-              18,
               17,
               19,
+              18,
               20,
               21,
               22,
               23,
-              24
+              24,
+              25
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              6
+            ],
+            "desired": [
+              6
             ]
           }
         ],
@@ -366,7 +394,6 @@
               "section": ".rodata.menu",
               "original": [
                 5,
-                6,
                 7,
                 8,
                 9,
@@ -384,33 +411,33 @@
                 21,
                 22,
                 23,
-                24
+                24,
+                25
               ],
               "desired": [
-                6,
-                5,
-                8,
                 7,
-                9,
+                5,
                 11,
                 10,
                 12,
+                9,
+                8,
                 13,
                 14,
                 15,
                 16,
-                18,
                 17,
                 19,
+                18,
                 20,
                 21,
                 22,
                 23,
-                24
+                24,
+                25
               ],
               "slots": [
                 5,
-                6,
                 7,
                 8,
                 9,
@@ -428,7 +455,8 @@
                 21,
                 22,
                 23,
-                24
+                24,
+                25
               ]
             }
           ],

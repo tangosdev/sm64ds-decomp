@@ -21,6 +21,11 @@
       "name": ".data",
       "start": "0x2102dd0",
       "end": "0x2102dd8"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02103434",
+      "end": "0x02103458"
     }
   ],
   "functions": [
@@ -110,9 +115,66 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_ov007_02103434",
+      "address": "0x02103434",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "effect slot cursor; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_02103438",
+      "address": "0x02103438",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "effect slot cursor; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_0210343c",
+      "address": "0x0210343c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "palette VRAM cursor; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_02103440",
+      "address": "0x02103440",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "texture VRAM cursor; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_02103444",
+      "address": "0x02103444",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "effect heap bump; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_02103448",
+      "address": "0x02103448",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "effect heap base; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_0210344c",
+      "address": "0x0210344c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Particle::Manager allocated by func_ov007_020b782c; single owner unit020b7658"
+    },
+    {
+      "symbol": "data_ov007_02103450",
+      "address": "0x02103450",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "two Particle::System slots cleared by func_ov007_020b782c; single owner unit020b7658"
+    }
+  ],
   "notes": [
-    "Text only: the bss block 0x02103434..0x02103458 and the \"Effect\" string stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "The bss block 0x02103434..0x02103458 is defined here. The Effect string stays this unit's .data.",
     "Folded from 11 one-function sources. Their extern declarations disagreed on type for data_ov007_02103448 and data_ov007_0210344c and for the SPLManager_UploadTexturesEx / SPLManager_UploadPalettesEx parameters; the unit picks one type each and the bodies cast to match.",
     "No optimizer pragma: func_ov007_020b78d0, once written as the plain bump allocator, matches under the default options with the other ten functions (#821)."
   ],
@@ -129,7 +191,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "data-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/ov007-unit020b7658/link (gitignored)",
       "phases": {
         "delink": true,
@@ -160,11 +222,17 @@
           "end": "0x02102dd8",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02103434",
+          "end": "0x02103458",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 12
+          "LICENSED": 20
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -175,14 +243,77 @@
           {
             "section": ".data",
             "original": [
-              5
+              13
             ],
             "desired": [
-              5
+              13
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "desired": [
+              5,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              12
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".bss",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "desired": [
+                5,
+                11,
+                10,
+                9,
+                8,
+                7,
+                6,
+                12
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "symbolIndices": 8,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,

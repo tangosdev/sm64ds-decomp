@@ -22,6 +22,11 @@
       "input_section": ".rodata",
       "start": "0x20d7b54",
       "end": "0x20d7c28"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02104b9c",
+      "end": "0x02104ba0"
     }
   ],
   "functions": [
@@ -215,9 +220,17 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "sPickerSprites",
+      "address": "0x02104b9c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ov007PickerSprites * allocated by func_ov007_020b9880; single owner unit020b8f50"
+    }
+  ],
   "notes": [
-    "Text only: the bss words stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "sPickerSprites is this unit's .bss. data_ov007_02104b98 stays extern: it is an s16 and the next symbol is 4 bytes later. sPickerScene is also read by func_ov007_020bbe60.",
     "Folded from 24 sources. They declared 17 partial views of the scene record (14 of them named Ov007PickerScene), 10 of the picker and 7 of the sprite record, and reached the records through char *, int * and u8 [] spellings; the unit has one Ov007PickerScene (0x4c), one Ov007Picker (the 0xd0 picker's named slots) and one Ov007PickerSprites (0x14).",
     "func_ov007_020bb4b0's source needed #pragma opt_propagation off and func_ov007_020b9880's #pragma opt_strength_reduction off; six other functions break under the first. Neither pragma is needed: func_ov007_020bb4b0 matches without it once its third block declares amp before dir2, and func_ov007_020b9880 matches as is.",
     "Where the sources disagreed on a callee's extern, the unit uses one spelling some source already used and casts at the call site."
@@ -276,11 +289,17 @@
           "end": "0x020d7c28",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02104b9c",
+          "end": "0x02104ba0",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 27
+          "LICENSED": 28
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -291,14 +310,23 @@
           {
             "section": ".rodata.menu",
             "original": [
-              5,
               6,
-              7
+              7,
+              8
             ],
             "desired": [
-              5,
               6,
-              7
+              7,
+              8
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
             ]
           }
         ],

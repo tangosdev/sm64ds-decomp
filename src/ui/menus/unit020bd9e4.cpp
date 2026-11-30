@@ -51,13 +51,13 @@ extern "C" int NNS_SndArcPlayerStartSeqArc(void *, unsigned int, int);
 extern int data_ov007_02103134[];
 extern char data_ov007_02103218[]; /* "sound" */
 extern char data_ov007_02103220[]; /* "sound request" */
-extern int data_ov007_02104ba4;
-extern int data_ov007_02104ba8;
-extern int data_ov007_02104bac;
-extern int data_ov007_02104bb0;
-extern int data_ov007_02104bb4;
-extern int *data_ov007_02104bb8;
-extern NNSSndHandle *data_ov007_02104bbc;
+int data_ov007_02104ba4;
+int data_ov007_02104ba8;
+int data_ov007_02104bac;
+int data_ov007_02104bb0;
+int data_ov007_02104bb4;
+int *data_ov007_02104bb8;
+NNSSndHandle *data_ov007_02104bbc;
 
 int func_ov007_020be098(int idx) {
     NNS_SndHandleInit(&data_ov007_02104bbc[idx]);

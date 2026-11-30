@@ -49,7 +49,7 @@
 
 /* set once the bring-up or a frame's drawing is done; cleared as the
  * bring-up, the frame's logic and the teardown start */
-extern int sFrameReady;
+int sFrameReady;
 
 void func_02045d9c(void);
 extern void func_ov007_020aed98(void);

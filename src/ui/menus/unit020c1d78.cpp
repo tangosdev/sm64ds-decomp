@@ -25,10 +25,10 @@
  * the reverse of source order, so the highest-address function is written
  * first here and the functions come out in ROM order.
  *
- * Text only: the table stays ROM-owned and is reached by extern.
+ * sInputLocks is the ten-flag table defined in this unit.
  */
 
-extern int sInputLocks[10];
+int sInputLocks[10];
 
 int func_ov007_020c1da0(int index) {
     return sInputLocks[index];

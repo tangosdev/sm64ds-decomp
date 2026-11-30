@@ -49,7 +49,7 @@ typedef int (*Ov007QueryHook)(void);
 typedef void (*Ov007FreeHook)(void *);
 typedef void *(*Ov007AllocHook)(unsigned int size);
 
-extern Ov007QueryHook data_ov007_02104c14;
+Ov007QueryHook data_ov007_02104c14;
 extern Ov007FreeHook data_ov007_02103254;
 extern Ov007AllocHook data_ov007_02103258;
 

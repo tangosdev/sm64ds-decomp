@@ -76,8 +76,8 @@ typedef struct Ov007Cursor {
 
 typedef char Ov007Cursor_size_must_be_0x1c[sizeof(Ov007Cursor) == 0x1c ? 1 : -1];
 
-extern Ov007Cursor *sCursor;
-extern int data_ov007_02103364;
+Ov007Cursor *sCursor;
+int data_ov007_02103364;
 
 extern unsigned char data_ov007_020d7dc0[];
 extern unsigned char data_ov007_020d7dc8[];

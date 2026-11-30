@@ -11,11 +11,17 @@
     "module shape: func_ov007_020bf428 builds the scene, func_ov007_020bf304 tears it down and func_ov007_020beeb0 runs it each frame; func_ov007_020bf428 calls func_ov007_020beeb0 and func_ov007_020bf57c, func_ov007_020beeb0 calls func_ov007_020bed60 and func_ov007_020bf57c.",
     "start edge: func_ov007_020beb80 references no ov007 data and is called only from func_ov007_020be9ac. End edge: ScreenFade_Update begins the screen-fade module (bss 0x02104bd8)."
   ],
+  "production_mode": "intact-object",
   "sections": [
     {
       "name": ".text",
       "start": "0x020bed60",
       "end": "0x020bf690"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02104bd4",
+      "end": "0x02104bd8"
     }
   ],
   "functions": [
@@ -70,9 +76,17 @@
     }
   ],
   "data": [],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "sMeshScene",
+      "address": "0x02104bd4",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ov007MeshScene * allocated by func_ov007_020bf428"
+    }
+  ],
   "notes": [
-    "Text only: the bss word 0x02104bd4 and the .data templates 0x020d7c98..0x020d7d60 stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "sMeshScene is this unit's .bss. The .rodata.menu templates 0x020d7c98..0x020d7d60 stay extern: they sit in the shared menu section after the claimed key run.",
     "Folded from 7 one-function sources. They spelled sMeshScene as int, int *, char * and u8[] with offset arithmetic; the unit declares it Ov007MeshScene * (no file outside the unit names it) and drops its stale include/decl_common.h line, with those of func_ov007_020ca5f0, func_ov007_020cb3dc and data_ov007_020d7d60, whose only decl_common consumer was func_ov007_020bee14.c.",
     "Two of the sources needed file-scope #pragma opt_strength_reduction off (and one opt_common_subs off); in the unit every function matches with neither pragma.",
     "func_ov007_020bf57c's sprite copy is the copy-initialisation of a local Ov007Sprite, a block move now that Ov007Sprite holds VecFx32s and is POD. func_ov007_020bee14's point is a VecFx32 local copy-initialised from data_ov007_020d7d60, also a block move. func_ov007_020bf630's point is a VecFx32, so the unit emits no ~Vector3.",
@@ -101,7 +115,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-data-verified",
+      "result": "data-verified",
       "scratch": "build/tu/ov007-unit020bed60/link (gitignored)",
       "phases": {
         "delink": true,
@@ -127,16 +141,15 @@
           "firstDiff": null
         },
         {
-          "section": ".rodata.menu",
-          "start": "0x020d7c98",
-          "end": "0x020d7d60",
-          "differingBytes": 0,
-          "firstDiff": null
+          "section": ".bss",
+          "start": "0x02104bd4",
+          "end": "0x02104bd8",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 12
+          "LICENSED": 8
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -145,20 +158,12 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".rodata.menu",
+            "section": ".bss",
             "original": [
-              5,
-              6,
-              7,
-              8,
-              9
+              5
             ],
             "desired": [
-              5,
-              6,
-              7,
-              8,
-              9
+              5
             ]
           }
         ],
