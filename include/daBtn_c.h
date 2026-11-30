@@ -46,14 +46,14 @@ struct daBtn_c : dEnemyBase_c {
     dExtAnmModel_c mAnmModel;                         /* 0x2cc */
     dExtAnmTexPat_c mTextureSequence;                 /* 0x330 */
     dExtShadowModel_c                  mShadowModel;          /* 0x344 */
-    /* The drop shadow's matrix: func_ov079_02124188 builds it every frame
+    /* The drop shadow's matrix: UpdateModelAndShadow builds it every frame
        and hands it to dActor_c::DropShadowScaleXYZ. */
     Matrix4x3 mShadowMatrix; /* 0x36c */
     /* InitResources zeroes all four and then refills as many as gNumPlayers
        says from gPlayers, the live player list. TrackNearestPlayers
        measures each one's distance and bearing. */
     daPly_c *mPlayers[4]; /* 0x39c */
-    /* The player whose touch counted as a hit this frame: func_ov079_02125058
+    /* The player whose touch counted as a hit this frame: OnStoodOn
        records it when daPly_c::IsGroundPounding accepts the contact. The king's
        lying-down handler bursts a particle at it, and the defeat talk
        (state 8) is addressed to it. */
@@ -62,7 +62,7 @@ struct daBtn_c : dEnemyBase_c {
        pointer-to-member table data_ov079_02128280, and the king path skips its
        camera-target update while it reads 9. */
     s32                          mState;                /* 0x3b0 */
-    /* The state a hit interrupted (func_ov079_02123804 saves it), put back by
+    /* The state a hit interrupted (OnHitByEgg saves it), put back by
        the wobble (state 10) and by the get-up in state 6. */
     s32                          mResumeState;          /* 0x3b4 */
     /* TrackNearestPlayers: the bearing to the nearest watched player. */
@@ -80,7 +80,7 @@ struct daBtn_c : dEnemyBase_c {
        case it restores the position FROM them instead. */
     Vector3 mSafePos; /* 0x3d4 */
     /* The model's first bone's rotation, read back every frame by
-       func_ov079_02124188; the collision mesh is posed with it. */
+       UpdateModelAndShadow; the collision mesh is posed with it. */
     s16                          mBodyPitch;            /* 0x3e0 */
     s16                          mBodyYaw;              /* 0x3e2 */
     s16                          mBodyRoll;             /* 0x3e4 */
@@ -102,7 +102,7 @@ struct daBtn_c : dEnemyBase_c {
     u8                           mWobbleTimer;          /* 0x400 */
     /* Ground-pounds left: 3 for the king, 1 otherwise. */
     u8                           mHitPoints;            /* 0x401 */
-    /* A ground-pound landed this frame (func_ov079_02125058). */
+    /* A ground-pound landed this frame (OnStoodOn). */
     u8                           mPounded;              /* 0x402 */
     /* A player touched the body this frame; cleared by InitResources AND by
        the last statement of every Behavior frame. */
@@ -140,7 +140,7 @@ struct daBtn_c : dEnemyBase_c {
     u8                           mIsKing;               /* 0x414 */
     u8  pad_415[0x3];
     dBgW_KcMbg           mMovingMeshCollider;   /* 0x418 */
-    /* The collision mesh's matrix, rebuilt every frame by func_ov079_02124008
+    /* The collision mesh's matrix, rebuilt every frame by UpdateClsnMatrix
        from the model's, with the body position written into its translation. */
     Matrix4x3 mMeshMatrix; /* 0x5e0 */
 
@@ -179,28 +179,29 @@ struct daBtn_c : dEnemyBase_c {
     void UpdateKnockedOver();   /* 11: knocked over from behind */
 
     /* The king shoves the nearest player aside; returns 1 when it did. */
-    int func_ov079_02123bcc();
+    int PushNearestPlayer();
     /* Keeps the collision mesh on while an actor of ID 9 stands near the
        egg-aim point; returns 1 then. */
-    int func_ov079_02123a8c();
-    /* A hit judged by where `other` stood a frame ago against the body's
-       facing: wobbles from the front, knocked over from behind. */
-    void func_ov079_02123804(dActor_c *other);
+    int EnableClsnNearEgg();
+    /* A Yoshi egg's hit (daYegg_c::HandleWallHit), judged by where `other`
+       stood a frame ago against the body's facing: wobbles from the front, knocked over from behind. */
+    void OnHitByEgg(dActor_c *other);
     /* Surveys the watched players: nearest overall and nearest in front. */
     void TrackNearestPlayers();
     /* Rebuilds the collision mesh's matrix from the model's. */
-    void func_ov079_02124008();
+    void UpdateClsnMatrix();
     /* Rebuilds the drop shadow's matrix and hands it to DropShadowScaleXYZ. */
-    void func_ov079_02124188();
-    /* daPly_c survey helper used by Behavior. */
-    int func_ov079_021243e0(int range);
+    void UpdateModelAndShadow();
+    /* Keeps the collision mesh on only while the closest player is within
+       `range`; returns 1 when it was left off. */
+    int IsClsnOutOfRange(int range);
     /* Contact while the body lies flat: hits arm mPounded, other touches
        pay out one coin apiece while mCoinsLeft lasts. */
-    void func_ov079_02125058(dActor_c *other);
+    void OnStoodOn(dActor_c *other);
     static void StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other);
-    void func_ov079_02124dec();
-    void func_ov079_02124ed4();
-    void func_ov079_02125504();
+    void OnGround();
+    void KingOnGround();
+    void PlaySfxFromPoundAnimation();
 };
 
 typedef char daBtn_c_size_must_be_0x610[sizeof(daBtn_c) == 0x610 ? 1 : -1];

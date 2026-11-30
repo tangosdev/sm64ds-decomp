@@ -43,7 +43,7 @@ enum ParticleId {
     kPtclOneUpTrail = 0x000,            /* da1up_c::func_ov002_020aeee4 */
     kPtclAbukuBubble = 0x001,           /* daObjAbuku_c::Behavior */
     kPtclAbukuPop = 0x002,              /* daObjAbuku_c::Pop */
-    kPtclWhompPounded = 0x003,          /* daBtn_c::func_ov079_02124ed4 */
+    kPtclWhompPounded = 0x003,          /* daBtn_c::KingOnGround */
     kPtclWhompKingDefeat = 0x004,       /* daBtn_c::UpdateDefeated */
     kPtclWhompDefeat = 0x005,           /* daBtn_c::UpdateDefeated */
     kPtclBattaBlockBreak = 0x006,       /* daBttBk_c::HandleCollision */
