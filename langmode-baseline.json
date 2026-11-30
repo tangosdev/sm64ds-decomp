@@ -44,7 +44,7 @@
       },
       "D1": {
         "draft": 0,
-        "migrated": 441,
+        "migrated": 442,
         "unmigrated": 0
       },
       "D2": {
@@ -54,14 +54,14 @@
       },
       "method": {
         "draft": 0,
-        "migrated": 8048,
+        "migrated": 8049,
         "unmigrated": 0
       }
     },
     "cpp_still_handspelled": 0,
     "mangled_c": 0,
-    "mangled_cpp": 9034,
-    "mangled_total": 9034,
+    "mangled_cpp": 9036,
+    "mangled_total": 9036,
     "nonmatching_drafts": 0,
     "unmigrated_total": 0
   },
@@ -74,8 +74,8 @@
     "pad_layout": 9
   },
   "totals": {
-    "c_extension": 494,
+    "c_extension": 492,
     "cpp_extension": 658,
-    "src_files": 1152
+    "src_files": 1150
   }
 }
