@@ -386,7 +386,7 @@ struct daPly_c : dActor_c {
     s16 mFloorAngle;            /* 0x69a */
     s16 mAngleYSpeed;            /* 0x69c */
     /* X-axis counterpart of mAngleYSpeed. St_Fly_Init zeroes both, and
-       UpdateFlySteering eases this one toward a stick-times-speed target
+       UpdateFlyMotion eases this one toward a stick-times-speed target
        and adds it to mPrevAngle.x (clamped to +-0x2aaa) as mAngleYSpeed is
        added to mPrevAngle.y. St_Balloon_Init sets both to 0x100, and
        St_Balloon_Main runs (mAngle.x, mAngleXSpeed) and (mAngle.z,
@@ -600,7 +600,7 @@ struct daPly_c : dActor_c {
        everything that reacts to it (slide type, floor snap, wall push,
        ground sounds, the lava and water-run checks) while this is set.
        Talk, DeadPit, Squish, Grabbed and the scripted sequences
-       (JumboStarCutsceneFalling, StartTalkToKeyDoor and its siblings) set it;
+       (JumboStarCutsceneFalling, StartUnlockKeyDoor and its siblings) set it;
        ChangeState and St_Respawn_Init clear it. */
     u8 mSkipGroundUpdate; /* 0x716 */
     /* func_ov002_020e444c skips DropShadowRadHeight while it is set. The
@@ -628,7 +628,7 @@ struct daPly_c : dActor_c {
     u8 mEventStep;              /* 0x71f */
     u8 mEventWait;              /* 0x720 */
     u8  mSleepStage;            /* 0x721 */
-    /* UpdateTalkToDoor holds the music at volume 0x14 while its animation
+    /* UpdateUnlockStarDoor holds the music at volume 0x14 while its animation
        runs, then sets this and opens message 0x188 (0x29); St_Talk_Main
        calls Sound::ChangeMusicVolume(0x7f, ...) each frame while it is set
        and clears it once the volume is back. */
@@ -696,7 +696,7 @@ struct daPly_c : dActor_c {
        mStateTarget and mStateAnchor and steps to the even value, which then
        moves mPos by the bone's per-frame delta rotated by mAngle.y and zeroes
        the bone. Armed by scripted animations (event case 14 in
-       ChangeAnimScript, JumboStarCutsceneFalling, StartTalkToKeyDoor,
+       ChangeAnimScript, JumboStarCutsceneFalling, StartUnlockKeyDoor,
        StartEnterDoor) and cleared when they end. */
     u8 mRootMotionMode; /* 0x743 */
     /* A point the current state works with, written per state rather than
@@ -1187,10 +1187,10 @@ struct daPly_c : dActor_c {
     u8 UpdateHeadTrackTarget();
     int func_ov002_020c8540();
     int func_ov002_020c8714();
-    int UpdateTalkToKeyDoor();
+    int UpdateUnlockKeyDoor();
     int UpdateWalkIntoStarDoor();
     int UpdateWaitBeforeWalk();
-    int UpdateTalkToDoor();
+    int UpdateUnlockStarDoor();
     int UpdateEnterDoor();
     int UpdateMegaGrow();
     int UpdateBooCageFall();
@@ -1209,10 +1209,10 @@ struct daPly_c : dActor_c {
     void StartHeadTrackTarget();
     void func_ov002_020c9840();
     void func_ov002_020c98a4();
-    void StartCapTaken();
-    void StartTalkToDoor();
+    void StartPutOnCap();
+    void StartUnlockStarDoor();
     void StartMegaGrow();
-    void StartTalkToKeyDoor();
+    void StartUnlockKeyDoor();
     void StartWaitBeforeWalk();
     void StartEnterStarDoor();
     void StartBooCageJump();
@@ -1416,7 +1416,7 @@ struct daPly_c : dActor_c {
     void func_ov002_020dc09c();
     int IsTornadoSpinning();
     int func_ov002_020df7f4();
-    void UpdateFlySteering();
+    void UpdateFlyMotion();
     int IsSpinning();
     void func_ov002_020e25d4();
 };

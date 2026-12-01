@@ -6218,10 +6218,11 @@ void daPly_c::func_ov002_020c7194() {
     this->ChangeState(data_ov002_02110214);
 }
 
-/* Level-enter step 2, the last of St_LevelEnter: sets mLevelEntryDone, and when mStateWaitTimer
- * is 0 goes to the swim state (entrance step 1) or the walk state, offering the star-count
- * message after a key return and TryStartLevelEntryEvent first; ends with
- * ApplyPendingHatCharacter. */
+/* Level-enter step 2, slot 2 of the 7-entry table St_LevelEnter_Main dispatches: sets
+ * mLevelEntryDone and returns early while data_0209f2bc is set; when mStateWaitTimer is 0 it
+ * goes to the swim state (entrance step 1) or the walk state, and for the walk state offers the
+ * star-count message after a star return without a key (mKeyModelId < 0 and gPrevReturnState 1)
+ * and then TryStartLevelEntryEvent; ends with ApplyPendingHatCharacter. */
 void daPly_c::FinishLevelEnter() {
     extern unsigned char gPrevReturnState[];
     mLevelEntryDone = 1;
@@ -6340,10 +6341,11 @@ void daPly_c::UpdateLevelEnterLanding() {
     mStateWork = 2;
 }
 
-/* Level-enter step 0: while airborne it plays sound 6 at frame 0 of anim 0x56 and effect 0x28
- * when mStateWaitTimer hits 1 for entrance steps 0xb, 0xc and 0x12; on landing it plays the
- * landing sound, heals 0x880 after a course return (gPrevReturnState 1 or 2), picks the landing
- * anim by entrance step and moves to step 1. */
+/* Level-enter step 0: plays sound 6 at frame 0 of anim 0x56 (airborne or not); while still
+ * airborne it also plays sound 0x28 (func_02012694, at mCamSpacePos) when mStateWaitTimer hits 1
+ * for entrance steps 0xb, 0xc and 0x12; on landing it plays the landing sound, heals 0x880 after
+ * a course return (gPrevReturnState 1 or 2), picks the landing anim by entrance step and moves
+ * to step 1. */
 void daPly_c::UpdateLevelEnterFall() {
     extern void func_02012694(unsigned int id, const Vector3 *);
     extern u8 gPrevReturnState;
@@ -6760,13 +6762,13 @@ int daPly_c::St_NoControl_Main() {
         UpdateWalkIntoStarDoor();
         break;
     case 16:
-        UpdateTalkToKeyDoor();
+        UpdateUnlockKeyDoor();
         break;
     case 17:
         UpdateMegaGrow();
         break;
     case 18:
-        UpdateTalkToDoor();
+        UpdateUnlockStarDoor();
         break;
     case 19:
         if (mIsOpeningBigDoor == 0)
@@ -6930,10 +6932,10 @@ int daPly_c::func_ov002_020c8714() {
     return 0;
 }
 
-/* NoControl step 0x10 of kind 0xb (TryTalkToKeyDoor, started by StartTalkToKeyDoor): plays sound
- * 0x3b at frame 0x5f and 0x42 at 0x3c of the animation, and when it ends runs FinishDoorSequence
- * and goes back to anim 0x47. */
-int daPly_c::UpdateTalkToKeyDoor() {
+/* NoControl step 0x10 of kind 0xb (TryTalkToKeyDoor, started by StartUnlockKeyDoor; daDoor_c's
+ * St_UnlockingWithKey): plays sound 0x3b at frame 0x5f and 0x42 at 0x3c of the animation, and
+ * when it ends runs FinishDoorSequence and goes back to anim 0x47. */
+int daPly_c::UpdateUnlockKeyDoor() {
     extern void func_02012694(unsigned int a, const Vector3 *);
     int id;
 
@@ -6985,10 +6987,11 @@ int daPly_c::UpdateWaitBeforeWalk() {
     return 0;
 }
 
-/* NoControl step 0x12 of kind 0xe (TryTalkToDoor, started by StartTalkToDoor): dims the music to
- * volume 0x14, plays sound 0x3a at frame 0x40, and when the anim ends shows the door message
- * (0x188, or 0x29 when mStateArg is set) in front of the player. */
-int daPly_c::UpdateTalkToDoor() {
+/* NoControl step 0x12 of kind 0xe (TryTalkToDoor, started by StartUnlockStarDoor; daDoor_c's
+ * St_UnlockingWithStar): dims the music to volume 0x14, plays sound 0x3a at frame 0x40, and when
+ * the anim ends shows the door message (0x188, or 0x29 when mStateArg is set) in front of the
+ * player. */
+int daPly_c::UpdateUnlockStarDoor() {
     Vector3 v;
     Sound::ChangeMusicVolume(0x14, 0x15666);
     {
@@ -7034,8 +7037,10 @@ int daPly_c::UpdateEnterDoor() {
 }
 
 /* NoControl step 0x11 (started by StartMegaGrow): grows mScale by 0xf0 a frame up to 0x3000,
- * sparkles at anim frames 4 and 2 (kPtclMegaGrowA/B), clears the no-control state and starts the
- * 600 frame Mega timer at frame 0x2f, and returns to its normal state when the anim ends. */
+ * sparkles at anim frames 4 and 2 (kPtclMegaGrowA/B) and at frame 0x2f calls ClearNoControl
+ * (only mIsNoControl and collider flag 4) and starts the 600 frame Mega timer; from that frame a
+ * player not underwater may leave through CheckWaitCancels, and when the anim ends it returns to
+ * the walk state, or to MetalWaterGround underwater. */
 int daPly_c::UpdateMegaGrow() {
     Vector3 v;
     int val;
@@ -7406,9 +7411,11 @@ void daPly_c::func_ov002_020c98a4() {
     gCamera->SetFocusPlayerState(mPlayerNo);
 }
 
-/* NoControl kind 0xf init (daObjMarioCap_c's taken step asks for it): sets mHasNoCap; airborne
- * goes to step 0x16 with anim 0x54, otherwise step 0x17 with anim 0x98; plays voice 0x29. */
-void daPly_c::StartCapTaken() {
+/* NoControl kind 0xf init: daObjMarioCap_c::Taken asks for it (SetNoControlState(0xf), then
+ * SetNewHatCharacter). Sets mHasNoCap; airborne goes to step 0x16 with anim 0x54, otherwise step
+ * 0x17 with anim 0x98, which clears mHasNoCap again at frame 0x1c, so the player puts the cap
+ * on; plays voice 0x29. */
+void daPly_c::StartPutOnCap() {
     this->mHasNoCap = 1;
     if (this->mIsAirborne) {
         this->mStateStep = 0x16;
@@ -7422,9 +7429,10 @@ void daPly_c::StartCapTaken() {
     Sound::PlayCharVoice(this->mCharacter, 0x29, this->mCamSpacePos);
 }
 
-/* NoControl kind 0xe init (TryTalkToDoor): step 0x12, anim 0x92, spawns actor 0xb2 at the player
- * and stands still; UpdateTalkToDoor runs from there. */
-void daPly_c::StartTalkToDoor() {
+/* NoControl kind 0xe init (TryTalkToDoor, daDoor_c's St_UnlockingWithStar): step 0x12, anim
+ * 0x92, spawns actor 0xb2 (daStar_c) at the player and stands still; UpdateUnlockStarDoor runs
+ * from there. */
+void daPly_c::StartUnlockStarDoor() {
     this->mStateStep = 0x12;
     this->SetAnim(0x92, 0x40000000, 0x1000, 0);
     dActor_c::Spawn(0xb2, 0xffff, this->mPos, &this->mAngle, this->mAreaId, -1);
@@ -7453,9 +7461,9 @@ void daPly_c::StartMegaGrow() {
     Particle::System::NewSimple(kPtclMegaGrowStartB, v.x, v.y, v.z);
 }
 
-/* NoControl kind 0xb init (TryTalkToKeyDoor): root motion on, ground update and body collision
- * off, no gravity, step 0x10, anim 0x93. */
-void daPly_c::StartTalkToKeyDoor() {
+/* NoControl kind 0xb init (TryTalkToKeyDoor, daDoor_c's St_UnlockingWithKey): root motion on,
+ * ground update and body collision off, no gravity, step 0x10, anim 0x93. */
+void daPly_c::StartUnlockKeyDoor() {
     mRootMotionMode = 1;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
@@ -7544,9 +7552,9 @@ void daPly_c::func_ov002_020c9d1c() {
     this->mSpeed.y = 0;
 }
 
-/* NoControl kind 4 init (daWanwan's stump asks for it): turns the player to face the camera
- * (GetAngleToCamera), clears step and mStateArg and stands still, starting anim 0x54 first if
- * airborne or riding a shell. */
+/* NoControl kind 4 init (daWanwan's stump asks for it; func_ov002_020c9de4 calls it too): turns
+ * the player to face the camera (GetAngleToCamera), clears step and mStateArg and stands still,
+ * starting anim 0x54 first if airborne or riding a shell. */
 void daPly_c::StartNoControlFacingCamera() {
     if (mIsAirborne != 0 || IsRidingShell(this)) {
         this->SetAnim(0x54, 0x40000000, 0x1000, 0);
@@ -9575,8 +9583,8 @@ inline u32 Particle::System::NewBubble(const Vector3 &pos) {
 
 /* St_Swim_Main: holds the player at gWaterHeight - 0x50000 (clamps a rising player to it, and
  * leaves the water for the walk state when standing on the floor above it), plays sound 0x17 and
- * the surface effect while the head is out, and drips bubbles with sound 0xb while the chest
- * joint is under water. */
+ * the surface effect while the head is out, and drips bubbles with sound 0xb while body
+ * transform 15 is under water. */
 int daPly_c::UpdateSwimWaterSurface() {
     int y, threshold;
     Vector3 pos;
@@ -13221,9 +13229,10 @@ void daPly_c::RegisterEggCoinCount(unsigned int count, bool b2, bool b3) {
         mEggParams |= 0x80;
 }
 
-/* True when the object in Yoshi's mouth answers OnYoshiTryEat() with 6. CheckAirCancels,
- * CheckGroundCancels and the Fly, Shell and CeilingGrate mains use it to choose St_Swallow over
- * St_GroundPound when the 0x400 button is pressed. */
+/* True when the object in Yoshi's mouth answers OnYoshiTryEat() with 6, so the 0x400 button
+ * swallows instead of the usual action. Used by CheckAirCancels and the Fly and CeilingGrate
+ * mains (pressed 0x400, otherwise St_GroundPound) and by St_Shell_Main and CheckGroundCancels
+ * (held 0x400, otherwise St_Crouch). */
 int daPly_c::HasSwallowableMouthObj() {
     dActor_c *o = mObjInMouth;
     if (o == 0)
@@ -16989,9 +16998,9 @@ void daPly_c::UpdateBalloonWobble(short *r1, short *r2) {
     *r1 = *r1 + *r2;
 }
 
-/* Balloon bounce sound: St_Balloon_Main calls it on a bounce and counts mStateArg
- * (0x70c) down; it plays sound 0xbd at mCamSpacePos (0x74) and arms a 0x1e frame
- * cooldown there. */
+/* Balloon bounce sound: St_Balloon_Main calls it on a bounce; unless the mStateArg cooldown
+ * (which St_Balloon_Main counts down) is still running it plays sound 0xbd at mCamSpacePos and
+ * arms a 0x1e frame cooldown. */
 void daPly_c::PlayBalloonBounceSound() {
     if (mStateArg)
         return;
@@ -17547,11 +17556,14 @@ int daPly_c::GrabOwl(dActor_c *obj, Vector3 *pos) {
     return 1;
 }
 
-/* St_Fly_Main steering: stores the speed magnitude sqrt(speed.y^2 + horz^2) in mPrevVertSpeed,
- * turns the stick's Y into the pitch rate mAngleXSpeed (scaled by that speed / 5) and X into the
- * yaw rate mAngleYSpeed (speed / 4), each eased with ApproachLinear2, and adds the yaw to
- * mPrevAngle.y while rolling mPrevAngle.z by 0x14 times it. */
-void daPly_c::UpdateFlySteering() {
+/* St_Fly_Main's motion update: stores the speed magnitude sqrt(speed.y^2 + horz^2) in
+ * mPrevVertSpeed; eases the pitch rate mAngleXSpeed (stick Y, scaled by that speed / 5) and the
+ * yaw rate mAngleYSpeed (stick X, speed / 4) with ApproachLinear2; adds the yaw rate to
+ * mPrevAngle.y and sets the roll mPrevAngle.z = -mAngleYSpeed * 0x14; decays the speed with the
+ * pitch and turn, drifts the pitch with the speed and clamps it to +-0x2aaa, derives mSpeed.y
+ * and mHorzSpeed from speed * sin/cos of the pitch, and copies the angles to mAngle with the
+ * visual pitch clamped by speed. */
+void daPly_c::UpdateFlyMotion() {
     typedef unsigned long long u64;
     int vb = this->mSpeed.y;
     int va = this->mHorzSpeed;
@@ -17731,10 +17743,10 @@ int daPly_c::St_Fly_Main() {
         } else {
             mVertAccel = 0;
             mTerminalVelocity = -0x4b000;
-            (this)->UpdateFlySteering();
+            (this)->UpdateFlyMotion();
         }
     } else {
-        (this)->UpdateFlySteering();
+        (this)->UpdateFlyMotion();
     }
 
     Vector3_16f dir;
@@ -18523,7 +18535,7 @@ int daPly_c::St_Fall_Init() {
 }
 
 /* Yoshi's flutter jump, entry 3 of the per-character air table data_ov002_0211073c that
- * St_Jump_Main and St_WallJump_Main index by param1. A wall or ceiling hit drops to St_Fall; it
+ * St_Jump_Main and St_WallJump_Main index by param1. A ceiling or head-bonk hit (mClsnFlags & 0xc) drops to St_Fall; it
  * starts (step 1, anim 0x3f) when button 2 is held while falling faster than -0x8000 with
  * mStateWork 1, then holds with loop sound 0x18 and lift while held, and ends in anim 0x54 when
  * speed.y passes 0x11000 or the button is released. */
@@ -21531,11 +21543,11 @@ void (daPly_c::*data_ov002_02110884[20])() = {
     &daPly_c::func_ov002_020c9c00,
     &daPly_c::StartBooCageJump,
     &daPly_c::StartEnterStarDoor,
-    &daPly_c::StartTalkToKeyDoor,
+    &daPly_c::StartUnlockKeyDoor,
     &daPly_c::StartWaitBeforeWalk,
     &daPly_c::StartMegaGrow,
-    &daPly_c::StartTalkToDoor,
-    &daPly_c::StartCapTaken,
+    &daPly_c::StartUnlockStarDoor,
+    &daPly_c::StartPutOnCap,
     &daPly_c::func_ov002_020c98a4,
     &daPly_c::func_ov002_020c9840,
     &daPly_c::StartHeadTrackTarget,

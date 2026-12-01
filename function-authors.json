@@ -15043,7 +15043,7 @@
     },
     "ov002:0x020c897c": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19UpdateTalkToKeyDoorEv"
+      "name": "_ZN7daPly_c19UpdateUnlockKeyDoorEv"
     },
     "ov002:0x020c8a4c": {
       "author": "tangosdev",
@@ -15055,7 +15055,7 @@
     },
     "ov002:0x020c8b78": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c16UpdateTalkToDoorEv"
+      "name": "_ZN7daPly_c20UpdateUnlockStarDoorEv"
     },
     "ov002:0x020c8cb0": {
       "author": "tangosdev",
@@ -15131,11 +15131,11 @@
     },
     "ov002:0x020c990c": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c13StartCapTakenEv"
+      "name": "_ZN7daPly_c13StartPutOnCapEv"
     },
     "ov002:0x020c9998": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c15StartTalkToDoorEv"
+      "name": "_ZN7daPly_c19StartUnlockStarDoorEv"
     },
     "ov002:0x020c9a04": {
       "author": "andrewboudreau",
@@ -15143,7 +15143,7 @@
     },
     "ov002:0x020c9ac0": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c18StartTalkToKeyDoorEv"
+      "name": "_ZN7daPly_c18StartUnlockKeyDoorEv"
     },
     "ov002:0x020c9b10": {
       "author": "tangosdev",
@@ -16443,7 +16443,7 @@
     },
     "ov002:0x020df8f0": {
       "author": "lunavyqo",
-      "name": "_ZN7daPly_c17UpdateFlySteeringEv"
+      "name": "_ZN7daPly_c15UpdateFlyMotionEv"
     },
     "ov002:0x020dfdf0": {
       "author": "tangosdev",

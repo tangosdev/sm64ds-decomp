@@ -1369,7 +1369,7 @@
       "ordinal": 187
     },
     {
-      "symbol": "_ZN7daPly_c19UpdateTalkToKeyDoorEv",
+      "symbol": "_ZN7daPly_c19UpdateUnlockKeyDoorEv",
       "address": "0x020c897c",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov002_020c897c.c",
@@ -1390,7 +1390,7 @@
       "ordinal": 190
     },
     {
-      "symbol": "_ZN7daPly_c16UpdateTalkToDoorEv",
+      "symbol": "_ZN7daPly_c20UpdateUnlockStarDoorEv",
       "address": "0x020c8b78",
       "size": "0x00000138",
       "legacy_source": "src/func_ov002_020c8b78.cpp",
@@ -1523,14 +1523,14 @@
       "ordinal": 209
     },
     {
-      "symbol": "_ZN7daPly_c13StartCapTakenEv",
+      "symbol": "_ZN7daPly_c13StartPutOnCapEv",
       "address": "0x020c990c",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov002_020c990c.c",
       "ordinal": 210
     },
     {
-      "symbol": "_ZN7daPly_c15StartTalkToDoorEv",
+      "symbol": "_ZN7daPly_c19StartUnlockStarDoorEv",
       "address": "0x020c9998",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov002_020c9998.c",
@@ -1544,7 +1544,7 @@
       "ordinal": 212
     },
     {
-      "symbol": "_ZN7daPly_c18StartTalkToKeyDoorEv",
+      "symbol": "_ZN7daPly_c18StartUnlockKeyDoorEv",
       "address": "0x020c9ac0",
       "size": "0x00000050",
       "legacy_source": "src/func_ov002_020c9ac0.cpp",
@@ -3819,7 +3819,7 @@
       "ordinal": 537
     },
     {
-      "symbol": "_ZN7daPly_c17UpdateFlySteeringEv",
+      "symbol": "_ZN7daPly_c15UpdateFlyMotionEv",
       "address": "0x020df8f0",
       "size": "0x00000500",
       "legacy_source": "src/unnamed/ov002/func_ov002_020df8f0.c",
@@ -19934,7 +19934,7 @@
       "source": "0x02109f44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c13StartCapTakenEv",
+      "symbol": "_ZN7daPly_c13StartPutOnCapEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c990c"
@@ -20614,7 +20614,7 @@
       "source": "0x0210a174",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c15StartTalkToDoorEv",
+      "symbol": "_ZN7daPly_c19StartUnlockStarDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9998"
@@ -20694,7 +20694,7 @@
       "source": "0x0210a1b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c18StartTalkToKeyDoorEv",
+      "symbol": "_ZN7daPly_c18StartUnlockKeyDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9ac0"
