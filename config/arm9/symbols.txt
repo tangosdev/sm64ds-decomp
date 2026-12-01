@@ -770,7 +770,7 @@ func_02019a58 kind:function(arm,size=0x6c) addr:0x02019a58
 func_02019ac4 kind:function(arm,size=0x338) addr:0x02019ac4
 func_02019dfc kind:function(arm,size=0x64) addr:0x02019dfc
 func_02019e60 kind:function(arm,size=0x5c) addr:0x02019e60
-func_02019ebc kind:function(arm,size=0x14) addr:0x02019ebc
+RegisterCardPulledOutCallback kind:function(arm,size=0x14) addr:0x02019ebc
 func_02019ed0 kind:function(arm,size=0x40) addr:0x02019ed0
 func_02019f10 kind:function(arm,size=0x54) addr:0x02019f10
 _Z13func_02019f64Pv kind:function(arm,size=0x90) addr:0x02019f64
@@ -784,7 +784,7 @@ func_0201a2f8 kind:function(arm,size=0xec) addr:0x0201a2f8
 _Z13func_0201a3e4v kind:function(arm,size=0x44) addr:0x0201a3e4
 func_0201a428 kind:function(arm,size=0x30) addr:0x0201a428
 func_0201a458 kind:function(arm,size=0x38) addr:0x0201a458
-func_0201a490 kind:function(arm,size=0x2c) addr:0x0201a490
+PutStartupNewlines kind:function(arm,size=0x2c) addr:0x0201a490
 func_0201a4bc kind:function(arm,size=0x14) addr:0x0201a4bc
 func_0201a4d0 kind:function(arm,size=0x14) addr:0x0201a4d0
 _Z13func_0201a4e4v kind:function(arm,size=0x50) addr:0x0201a4e4
@@ -1762,7 +1762,7 @@ func_02040c34 kind:function(arm,size=0x2fc) addr:0x02040c34
 WFSi_OnChildSystemCallback kind:function(arm,size=0x2f4) addr:0x02040f30
 WFSi_ReallocBitmap kind:function(arm,size=0xcc) addr:0x02041224
 WFSi_OnParentSystemCallback kind:function(arm,size=0x46c) addr:0x020412f0
-func_0204175c kind:function(arm,size=0x74) addr:0x0204175c
+WFSi_ForceWakeupCard kind:function(arm,size=0x74) addr:0x0204175c
 WFSi_PortCallback kind:function(arm,size=0x120) addr:0x020417d0
 WFSi_OnSetMPDataDone kind:function(arm,size=0x40) addr:0x020418f0
 WFSi_SetMPData kind:function(arm,size=0xd0) addr:0x02041930
@@ -2390,7 +2390,7 @@ OS_SPrintf kind:function(arm,size=0x30) addr:0x02057d00
 string_put_string kind:function(arm,size=0x64) addr:0x02057d30
 string_fill_char kind:function(arm,size=0x6c) addr:0x02057d94
 string_put_char kind:function(arm,size=0x30) addr:0x02057e00
-func_02057e30 kind:function(arm,size=0x4) addr:0x02057e30
+OS_PutStringInit kind:function(arm,size=0x4) addr:0x02057e30
 OSi_IdleThreadProc kind:function(arm,size=0x14) addr:0x02057e34
 OS_SetSwitchThreadCallback kind:function(arm,size=0x34) addr:0x02057e48
 OS_GetThreadPriority kind:function(arm,size=0x8) addr:0x02057e7c
@@ -2723,9 +2723,9 @@ CARDi_ReadEnd kind:function(arm,size=0x84) addr:0x02060e38 local
 CARDi_ReadFromCache kind:function(arm,size=0xa4) addr:0x02060ebc local
 CARDi_Request kind:function(arm,size=0x14c) addr:0x02060f60
 _ZN3IRQ21GameCardIREQMCHandlerEv kind:function(arm,size=0x50) addr:0x020610ac
-func_020610fc kind:function(arm,size=0x2c) addr:0x020610fc
-func_02061128 kind:function(arm,size=0x10) addr:0x02061128
-func_02061138 kind:function(arm,size=0x34) addr:0x02061138
+CARD_TerminateForPulledOut kind:function(arm,size=0x2c) addr:0x020610fc
+CARD_SetPulledOutCallback kind:function(arm,size=0x10) addr:0x02061128
+CARD_InitPulledOutCallback kind:function(arm,size=0x34) addr:0x02061138
 WmClearFifoRecvFlag kind:function(arm,size=0x1c) addr:0x0206116c
 WmReceiveFifo kind:function(arm,size=0x2a0) addr:0x02061188
 WM_CheckStateEx kind:function(arm,size=0xa8) addr:0x02061428
@@ -4380,7 +4380,7 @@ sIsDispOn kind:data(short) addr:0x02099fcc
 GXi_DmaId kind:data(any) addr:0x02099fd0
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x02099fd4
 OS_IRQTable kind:data(any) addr:0x02099fe4
-data_0209a03c kind:data(any) addr:0x0209a03c
+OS_PutString kind:data(any) addr:0x0209a03c
 data_0209a040 kind:data(any) addr:0x0209a040
 data_0209a044 kind:data(byte[3]) addr:0x0209a044
 data_0209a048 kind:data(any) addr:0x0209a048

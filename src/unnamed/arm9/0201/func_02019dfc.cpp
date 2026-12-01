@@ -9,6 +9,7 @@
 #include "nitro/os/system.h"
 #include "nitro/pad/pad.h"
 #include "nitro/spi/pm.h"
+#include "nitro/card/card_pullOut.h"
 #include "dScene_c.h"
 #include "nitro/hw/registers.h"
 #include "private/controller_input.h"
@@ -64,7 +65,6 @@ extern "C" void func_02011db4(void);
 extern "C" void func_0201a4d0(void);
 extern "C" void func_02030838(void);
 extern "C" void func_0201a4bc(void);
-extern "C" void func_02061128(int (*callback)(void));
 extern "C" int func_02019f10(void);
 
 extern "C" {
@@ -78,11 +78,11 @@ void func_02019ed0(void) {
     data_0209d4e4 = 0;
 }
 
-/* Register func_02019f10 as the card pull-out callback (func_02061128),
-   during boot (NitroStartUp). func_02019f10 starts the thread that shuts
-   the game down. */
-void func_02019ebc(void) {
-    func_02061128(func_02019f10);
+/* Register func_02019f10 as the card pull-out callback, during boot
+   (NitroStartUp). func_02019f10 starts the thread that shuts the game
+   down and returns 0, so the SDK leaves the shutdown to it. */
+void RegisterCardPulledOutCallback(void) {
+    CARD_SetPulledOutCallback(func_02019f10);
 }
 
 /* Turn both backlights off for a closed lid, once: keep their states

@@ -8,9 +8,9 @@
    ]
   },
   "arm9:0x02019ebc": {
-   "name": "func_02019ebc",
+   "name": "RegisterCardPulledOutCallback",
    "missing": [
-    "func_02061128"
+    "CARD_SetPulledOutCallback"
    ]
   },
   "arm9:0x0201a2f8": {

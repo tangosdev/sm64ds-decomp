@@ -66,7 +66,7 @@
       "ordinal": 5
     },
     {
-      "symbol": "func_02019ebc",
+      "symbol": "RegisterCardPulledOutCallback",
       "address": "0x02019ebc",
       "size": "0x00000014",
       "legacy_source": "src/unnamed/arm9/0201/func_02019ebc.c",
