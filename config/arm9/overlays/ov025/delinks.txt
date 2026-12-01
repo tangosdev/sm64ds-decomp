@@ -14,6 +14,7 @@ src/game/actors/d_a_dgr.cpp:
     .text start:0x021111a0 end:0x021118c8
     .init start:0x02112970 end:0x021129dc
     .ctor start:0x02112b18 end:0x02112b1c
+    .data start:0x02113724 end:0x021137e0
     .bss start:0x02113a60 end:0x02113a88
 
 src/game/actors/d_a_dkk.cpp:
@@ -29,6 +30,7 @@ src/game/actors/d_a_obj_dp_brock.cpp:
     .text start:0x02111d40 end:0x021120e4
     .init start:0x02112a44 end:0x02112aac
     .ctor start:0x02112b20 end:0x02112b24
+    .data start:0x021138d0 end:0x02113994
     .bss start:0x02113ab0 end:0x02113ad8
 
 src/game/actors/d_a_dp_lift.cpp:
