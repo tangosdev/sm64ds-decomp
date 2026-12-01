@@ -238,7 +238,7 @@ extern StaffRollStep data_ov002_02110e9c[];
 }
 
 extern "C" {
-extern int data_ov002_021002a0[];
+extern const int data_ov002_021002a0[];
 extern StaffRollStep data_ov002_02110e34[];
 extern const unsigned short data_ov002_021000c0[];
 extern const int data_ov002_02100120[];
@@ -3506,6 +3506,11 @@ const int data_ov002_02100200[20] = {
 };
 const int data_ov002_02100250[20] = {
     -12, 40, 1, 0, 11, 40, 1, 2, 23, 32, 2, 4, -24, 32, 2, 6, 0, 32, 2, 8,
+};
+/* Staff-roll star tile column for frame 0..31: 0..15 then back to 0. */
+const int data_ov002_021002a0[32] = {
+    0,  1,  2,  3,  4,  5,  6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5,  4,  3,  2,  1,  0,
 };
 VecFx32 data_ov002_0210b958 = {-0x29dc00, 0x0, -0x650c00};
 int data_ov002_0210b964[3] = {-0x468000, 0x230000, 0x1a08000};
