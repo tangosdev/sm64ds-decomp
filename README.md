@@ -25,6 +25,7 @@ MATCHED    ███████████████████████
            of which 107 are byte-exact assembly (hand-written in the original, not C)
 LINKED     ██████████████████████████████  100.0%   11,388 / 11,388 functions
 DATA       ████████████████████████░░░░░░  81.3%   16,176 / 19,902
+NAMED      6,967 / 11,388 functions, 1,152 / 19,902 data
 ```
 <!-- tiers:end -->
 

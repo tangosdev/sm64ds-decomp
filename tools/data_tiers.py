@@ -24,9 +24,9 @@ This tool does not duplicate them.
 
 No ROM, compiler or linker is used here. ``--rom-report`` is the optional
 ``rombuild.py`` report; without it the byte-verification lines are unavailable.
-``--write-readme`` rewrites the single DATA line from the inventory. When the
-function progress fence is present, the line goes inside that fence so the
-README renders one tile.
+``--write-readme`` rewrites the single DATA line from the inventory, and the
+NAMED row from ``symbols/actor_renames.tsv``. When the function progress fence
+is present, both lines go inside that fence so the README renders one tile.
 """
 from __future__ import annotations
 
@@ -379,6 +379,84 @@ def bar(done, total, width=30):
     return "█" * filled + "░" * (width - filled)
 
 
+# A live ledger name still spelled as a placeholder has not been named.
+# symbols/actor_renames.tsv is an append log; the last row at an address is
+# the live one. Names that never passed through that file are not counted.
+UNNAMED_NAME = re.compile(r"(?:func|data|reg)_(?:ov[0-9]+_)?[0-9a-fA-F]+$")
+LEDGER_PATH = "symbols/actor_renames.tsv"
+
+
+def is_recorded_name(name):
+    """True when the ledger's live spelling is no longer a placeholder."""
+    return bool(name) and UNNAMED_NAME.fullmatch(name) is None
+
+
+def live_names(path):
+    """``module:0xaddress`` -> live name. The last row at an address wins."""
+    names = {}
+    path = pathlib.Path(path)
+    if not path.is_file():
+        return names
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        parts = line.split("\t")
+        if len(parts) < 4 or parts[0] == "module":
+            continue
+        try:
+            key = canonical_id(parts[0], parts[1])
+        except ValueError:
+            continue
+        names[key] = parts[3]
+    return names
+
+
+def function_ids(path):
+    """The function universe, the same keys LINKED counts."""
+    path = pathlib.Path(path)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    functions = data.get("functions")
+    if not isinstance(functions, dict) or not functions:
+        return None
+    ids = set()
+    for key in functions:
+        module, _, addr = key.rpartition(":")
+        if not module or not addr:
+            continue
+        try:
+            ids.add(canonical_id(module, addr))
+        except ValueError:
+            continue
+    return ids or None
+
+
+def named_totals(function_ids, data_ids, names):
+    """Named / universe for functions and for data items."""
+    def count(ids):
+        return sum(1 for key in ids if is_recorded_name(names.get(key)))
+    return (count(function_ids), len(function_ids),
+            count(data_ids), len(data_ids))
+
+
+def format_named(fn_named, fn_total, data_named, data_total):
+    return (f"NAMED      {fn_named:,} / {fn_total:,} functions, "
+            f"{data_named:,} / {data_total:,} data")
+
+
+def named_line(report, repo):
+    """The README NAMED row, or None when the ledger or function list is absent."""
+    repo = pathlib.Path(repo)
+    functions = function_ids(repo / "function-authors.json")
+    if functions is None:
+        return None
+    data_ids = [row["id"] for row in report.get("items", [])]
+    totals = named_totals(functions, data_ids, live_names(repo / LEDGER_PATH))
+    return format_named(*totals)
+
+
 def data_line(report):
     """One DATA line. BSS is included; it is not its own bar."""
     c = report["counts"]
@@ -400,44 +478,88 @@ def readme_block(report):
     ])
 
 
-def _with_data_line(body, line):
-    """Put ``line`` inside the function fence. Replace an existing DATA row."""
-    rows = body.splitlines()
-    for i, row in enumerate(rows):
-        if row.startswith("DATA"):
-            rows[i] = line
-            break
-    else:
-        for i in range(len(rows) - 1, -1, -1):
-            if rows[i].strip() == "```":
-                rows.insert(i, line)
-                break
-        else:
-            rows.append(line)
+def _join_rows(body, rows):
     out = "\n".join(rows)
     if body.endswith("\n"):
         out += "\n"
     return out
 
 
+def _with_data_line(body, line):
+    """Put ``line`` inside the function fence. Replace an existing DATA row.
+
+    A NAMED row stays under DATA. Inserting at the closing fence would place
+    DATA under a NAMED row that was already there.
+    """
+    rows = body.splitlines()
+    for i, row in enumerate(rows):
+        if row.startswith("DATA"):
+            rows[i] = line
+            break
+    else:
+        at = None
+        for i, row in enumerate(rows):
+            if row.startswith("NAMED"):
+                at = i
+                break
+        if at is None:
+            for i in range(len(rows) - 1, -1, -1):
+                if rows[i].strip() == "```":
+                    at = i
+                    break
+        if at is None:
+            rows.append(line)
+        else:
+            rows.insert(at, line)
+    return _join_rows(body, rows)
+
+
+def _with_named_line(body, line):
+    """Replace the NAMED row, or place it directly under DATA."""
+    rows = body.splitlines()
+    for i, row in enumerate(rows):
+        if row.startswith("NAMED"):
+            rows[i] = line
+            break
+    else:
+        at = None
+        for i, row in enumerate(rows):
+            if row.startswith("DATA"):
+                at = i + 1
+        if at is None:
+            for i in range(len(rows) - 1, -1, -1):
+                if rows[i].strip() == "```":
+                    at = i
+                    break
+        if at is None:
+            rows.append(line)
+        else:
+            rows.insert(at, line)
+    return _join_rows(body, rows)
+
+
 def _note_block():
     return README_START + "\n" + DATA_NOTE + "\n" + README_END
 
 
-def write_readme(path, report):
+def write_readme(path, report, repo=None):
     path = pathlib.Path(path)
     text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
     line = data_line(report)
+    named = named_line(report, repo) if repo is not None else None
     has_tiers = TIERS_START in text and TIERS_END in text
     tiers_body = ""
     if has_tiers:
         tiers_body = text.split(TIERS_START, 1)[1].split(TIERS_END, 1)[0]
-    # One GitHub tile: the DATA row shares the function fence. The note stays
+    # One GitHub tile: DATA and NAMED share the function fence. The note stays
     # outside it, because a second fence renders as a second tile.
     if has_tiers and "```" in tiers_body:
         pre, rest = text.split(TIERS_START, 1)
         body, post = rest.split(TIERS_END, 1)
-        text = pre + TIERS_START + _with_data_line(body, line) + TIERS_END + post
+        body = _with_data_line(body, line)
+        if named:
+            body = _with_named_line(body, named)
+        text = pre + TIERS_START + body + TIERS_END + post
         note = _note_block()
         if README_START in text and README_END in text:
             before, rest = text.split(README_START, 1)
@@ -463,6 +585,13 @@ def write_readme(path, report):
     return line
 
 
+def _named_summary(report):
+    line = named_line(report, REPO)
+    if line is None:
+        return "(no rename ledger)"
+    return line[len("NAMED"):].strip()
+
+
 def _summary(report):
     c = report["counts"]
     v = report["verification"]
@@ -470,6 +599,7 @@ def _summary(report):
         "Data tracking",
         f"  data:          {c['claimed']:,} / {c['items']:,} "
         f"({_pct(c['claimed'], c['items']):.1f}%)",
+        "  named:         " + _named_summary(report),
         f"  verified:      {c['verified']:,}"
         + (f", {v['verifiedBytes']:,} B exact" if v["available"] else " (no romData report)"),
         f"  differs:       {c['differs']:,}",
@@ -496,7 +626,7 @@ def main(argv=None):
         verification = load_verification(args.rom_report)
         report = summarize(inventory, verification)
         if args.write_readme:
-            write_readme(README, report)
+            write_readme(README, report, repo=REPO)
             print(f"updated {README} data block")
         if args.json:
             path = pathlib.Path(args.json)
