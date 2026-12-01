@@ -47,7 +47,7 @@
     {
       "name": ".data.sJumpNcgByLanguage",
       "input_section": ".data",
-      "start": "0x213cbc8",
+      "start": "0x213cbb4",
       "end": "0x213cbdc"
     },
     {
@@ -262,6 +262,13 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler PMF literal for &dScMgJump_c::State_Play (0x020ee508), emitted by dScMgJump_c::BeginPlay; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    },
+    {
+      "symbol": "sJumpTextSpritesByLanguage",
+      "address": "0x0213cbb4",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "five OamAttr tables in GetGameLanguage order; each word relocates to that language's text sprites"
     },
     {
       "symbol": "sJumpNcgByLanguage",
@@ -748,6 +755,56 @@
       "target_address": "0x021421a4"
     },
     {
+      "section": ".data.sJumpNcgByLanguage",
+      "source": "0x0213cbb4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesEnglish",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021373a4"
+    },
+    {
+      "section": ".data.sJumpNcgByLanguage",
+      "source": "0x0213cbb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesSpanish",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021373fc"
+    },
+    {
+      "section": ".data.sJumpNcgByLanguage",
+      "source": "0x0213cbbc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesFrench",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213734c"
+    },
+    {
+      "section": ".data.sJumpNcgByLanguage",
+      "source": "0x0213cbc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesGerman",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021372f4"
+    },
+    {
+      "section": ".data.sJumpNcgByLanguage",
+      "source": "0x0213cbc4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesItalian",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02137454"
+    },
+    {
       "section": ".data.gap56",
       "source": "0x0213cbe0",
       "type": "R_ARM_ABS32",
@@ -1176,7 +1233,7 @@
         },
         {
           "section": ".data.sJumpNcgByLanguage",
-          "start": "0x0213cbc8",
+          "start": "0x0213cbb4",
           "end": "0x0213cbdc",
           "differingBytes": 0,
           "firstDiff": null
@@ -1191,7 +1248,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 39
+          "LICENSED": 40
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1202,19 +1259,19 @@
           {
             "section": ".init",
             "original": [
-              91
+              93
             ],
             "desired": [
-              91
+              93
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              89
+              91
             ],
             "desired": [
-              89
+              91
             ]
           },
           {
@@ -1229,7 +1286,7 @@
               20,
               22,
               24,
-              31
+              33
             ],
             "desired": [
               5,
@@ -1241,7 +1298,7 @@
               20,
               14,
               18,
-              31
+              33
             ]
           },
           {
@@ -1251,34 +1308,36 @@
               13,
               38,
               41,
-              45,
-              49
+              46,
+              51
             ],
             "desired": [
-              49,
+              51,
               6,
               13,
               38,
               41,
-              45
+              46
             ]
           },
           {
             "section": ".data.sJumpNcgByLanguage",
             "original": [
-              46
+              45,
+              47
             ],
             "desired": [
-              46
+              47,
+              45
             ]
           },
           {
             "section": ".data.gap56",
             "original": [
-              47
+              49
             ],
             "desired": [
-              47
+              49
             ]
           }
         ],
@@ -1296,7 +1355,7 @@
                 20,
                 22,
                 24,
-                31
+                33
               ],
               "desired": [
                 5,
@@ -1308,7 +1367,7 @@
                 20,
                 14,
                 18,
-                31
+                33
               ],
               "slots": [
                 5,
@@ -1320,7 +1379,7 @@
                 20,
                 22,
                 24,
-                31
+                33
               ]
             },
             {
@@ -1330,30 +1389,45 @@
                 13,
                 38,
                 41,
-                45,
-                49
+                46,
+                51
               ],
               "desired": [
-                49,
+                51,
                 6,
                 13,
                 38,
                 41,
-                45
+                46
               ],
               "slots": [
                 6,
                 13,
                 38,
                 41,
+                46,
+                51
+              ]
+            },
+            {
+              "section": ".data.sJumpNcgByLanguage",
+              "original": [
                 45,
-                49
+                47
+              ],
+              "desired": [
+                47,
+                45
+              ],
+              "slots": [
+                45,
+                47
               ]
             }
           ],
-          "symbolIndices": 16,
+          "symbolIndices": 18,
           "sectionLinks": 0,
-          "sectionInfos": 8,
+          "sectionInfos": 9,
           "error": null
         },
         "errors": null

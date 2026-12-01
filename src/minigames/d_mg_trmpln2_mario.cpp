@@ -108,7 +108,7 @@ extern Vector3 data_020a0ebc;
 extern const VecFx32 sTrmp2MarioScale = {0x2000, 0x2000, 0x2000};
 extern const VecFx32 sTrmp3DMarioScale = {0x2000, 0x2000, 0x2000};
 extern MgCamera *sMgSubCamera;
-extern int sTrmpRowBaseHeights[2];
+extern const volatile int sTrmpRowBaseHeights[2];
 extern short sTrmpGoalRow[];
 extern int sTrmp2Lives;
 extern int sTrmp3DLives;
@@ -2059,19 +2059,20 @@ int sTrmpItemHitsOff;
 int sTrmp2MarioTarget;
 int sTrmp2MarioCount;
 
-/* Definition order is the retail __sinit order. The rodata words are copied
- * at startup, so these stay dynamic. */
-extern int data_ov006_0212e000;
-extern int data_ov006_0212e020;
-extern int data_ov006_0212dffc;
-extern int data_ov006_0212e008;
-extern int data_ov006_0212e004;
-extern int data_ov006_0212e010;
-extern int data_ov006_0212e00c;
-extern int data_ov006_0212e018;
-extern int data_ov006_0212e014;
-extern int data_ov006_0212dff8;
-extern int data_ov006_0212e01c;
+/* Tuning words copied into the pools at startup. Address order is not
+ * declaration order: mwcc sorts equal sizes with a heapsort. */
+extern const volatile int data_ov006_0212dff8 = 0x6000;
+extern const volatile int data_ov006_0212dffc = 0xc00;
+extern const volatile int data_ov006_0212e000 = -0x2400;
+extern const volatile int data_ov006_0212e004 = 0x5400;
+extern const volatile int data_ov006_0212e008 = 0x4800;
+extern const volatile int data_ov006_0212e00c = 0xc0;
+extern const volatile int data_ov006_0212e010 = -0x1c00;
+extern const volatile int data_ov006_0212e014 = 0x5800;
+extern const volatile int data_ov006_0212e018 = 0xe00;
+extern const volatile int data_ov006_0212e01c = 0x180;
+extern const volatile int data_ov006_0212e020 = 0xe0;
+extern const volatile int sTrmpRowBaseHeights[2] = {0x28000, -0x98000};
 
 ModelFileA sTrmpMarioModelFile(0x216);
 AnimFile sTrmpMarioJumpAnimFile(0x8078);
