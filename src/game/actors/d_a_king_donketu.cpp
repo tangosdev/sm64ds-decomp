@@ -213,7 +213,7 @@ struct BCA_File;
 extern ModelFile gScaleUpKinokoModelFile;
 extern short Vec3_HorzAngle(const Vector3 *a, const Vector3 *b);
 extern void Matrix4x3_FromRotationY(Matrix4x3 *m, int angle);
-extern void MTX_MultVec43(const Vector3 *in, const Matrix4x3 *m, Vector3 *out);
+extern void MTX_MultVec43(const VecFx32 *in, const Matrix4x3 *m, VecFx32 *out);
 extern void MTX_Concat43(void *dst, void *a, void *b);
 extern void Vec3_Lsl(void *d, void *s, int sh);
 extern dCamera_c *gCamera;
@@ -285,7 +285,7 @@ void daKing_Donketu_c::RenewLoopedParticles() {
     }
 }
 
-/* Called where the boss lands or steps (a reading from the callers). Shakes the camera by `strength` (dCamera_c::func_0200d8c8; callers pass
+/* Called where the boss lands or steps (a reading from the callers). Shakes the camera by `strength` (dCamera_c::ShakeFromPoint; callers pass
    0x3e8000 to 0x1388000), then takes the translation of bone mStepBoneIdx
    times the model matrix, shifted left by 3 (the matrix words are held >> 3),
    and flips mStepBoneIdx between 2 and 3 for the next call. In the chase
@@ -300,7 +300,7 @@ void daKing_Donketu_c::SpawnLandingEffects(int strength) {
     Vector3 rotated;
     Vector3 shifted;
     Vector3 dustPos;
-    gCamera->func_0200d8c8(&mPos, strength);
+    gCamera->ShakeFromPoint(&mPos, strength);
     gScratchMtx = mBlendAnmModel.mat4x3;
     MTX_Concat43(&mBlendAnmModel.data.transforms[mStepBoneIdx], &gScratchMtx, &gScratchMtx);
     mStepBoneIdx ^= 1;

@@ -269,7 +269,7 @@ s32 dScGameOver_c::InitResources() {
     DecompressLZ16(f, G2S_GetBG2ScrPtr());
     Deallocate(f);
 
-    Message::func_0201cebc(0x27d);
+    Message::DisplayGameOverText(0x27d);
     UpdateButtonPalettes(1);
 
     mCursorState = 0;

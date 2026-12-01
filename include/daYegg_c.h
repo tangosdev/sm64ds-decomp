@@ -34,8 +34,8 @@
  *   1  enter EnterSeek, execute ExecuteSeek: picks the nearest
  *      actor not yet targeted and flies at it, speed 100 units/frame.
  *   2  enter EnterWobble, execute ExecuteWobble: speed zero; sets
- *      the X/Z tilt from a pair func_ov002_020d5f98 reads off the daPly_c, then
- *      damps it back to level, and destroys the egg once func_ov002_020d6048
+ *      the X/Z tilt from a pair GetEggWobble reads off the daPly_c, then
+ *      damps it back to level, and destroys the egg once IsInsideEgg
  *      says no for the daPly_c.
  *   3  enter EnterDrop, execute ExecuteDrop: speed zero with
  *      gravity on; bursts as soon as it is on the ground.

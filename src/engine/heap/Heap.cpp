@@ -4,7 +4,8 @@
    from it). TU claims .text 0x0203c1b4..0x0203cc28, and .data
    0x02099d28..0x02099e18 -- SolidHeap_t's type-name string and the three
    vtables; the rest of the family's type_info, below it, is emitted here too
-   and checked against the ROM's copy. Memory's five wrappers sit at the
+   and checked against the ROM's copy. .bss 0x020a0e98..0x020a0ec8 is the
+   heap globals and the zero Vector3. Memory's five wrappers sit at the
    low end; the class's own contiguous run in delinks order: the game-heap
    bootstrap, the four tail-call veneers, the scratch-heap push/pop pair and
    the default-heap setter; then the dispatch run, where each public Heap
@@ -43,25 +44,29 @@
    checks before it constructs. Spelled out, that test emitted twice. */
 inline void* operator new(size_t, void* p) { return p; }
 
-/* 0x020a0eac, already named in config/arm9/symbols.txt. */
-extern "C" mHeap::Heap_t *GAME_HEAP_PTR;
+/* The heap globals, .bss 0x020a0e98..0x020a0eb0. This TU's code is the only
+   code that touches all six, and the image places them directly below the
+   registration node and zero Vector3 this TU defines further down. mwccarm
+   lays out a TU's .data and .bss by a heapsort on object size over the
+   reversed definition order: the byte heapDamaged comes first, then the five
+   words, then the two 12-byte objects. The order of equal sizes depends on
+   where each definition sits; of the 120 orders of the five words, this one
+   alone gives the image's rootHeapPtr, defaultHeapPtr, ROOT_HEAP_ARENA_ID,
+   tmpHeapPtr, GAME_HEAP_PTR. */
+u8 Memory::heapDamaged;
 
 extern "C" {
-/* `extern' is load-bearing here, and specifically because the declaration
-       sits inside a BRACED linkage block. Written `extern "C" u32 X;' on its own
-       line the extern specifier is implied and the line is a declaration.
-       Written `extern "C" { u32 X; }' mwccarm emits a DEFINITION, which
-       collides with the ROM's own bss. The root-heap pointer (now
-       Memory::rootHeapPtr, declared in Memory.h) was declared here once and
-       hit exactly that:
+/* GAME_HEAP_PTR is the actor heap, 0x020a0eac. */
+mHeap::Heap_t *GAME_HEAP_PTR;
+/* ROOT_HEAP_ARENA_ID is an arena id, 0x020a0ea4; see SetupRootHeap. */
+u32 ROOT_HEAP_ARENA_ID;
+}
 
-         mwldarm.exe: Multiply-defined: "data_020a0e9c" in ...SetupRootHeapEv.o
-         mwldarm.exe: Previously defined in _dsd_gap@main_40.o
+Heap *Memory::rootHeapPtr;
+Heap *Memory::defaultHeapPtr;
+Heap *Memory::tmpHeapPtr;
 
-       build_pin.verify compiles a single file and never links, so it returned
-       (True, '2004/b56') on the broken spelling. Only rombuild.py caught it. */
-extern u32 ROOT_HEAP_ARENA_ID; /* 0x020a0ea4 */
-
+extern "C" {
 unsigned int OS_GetArenaLo(s32 arena);
 unsigned int OS_GetArenaHi(s32 arena);
 void *OS_InitAlloc(s32 arena, void *lo, void *hi, int maxHeaps);

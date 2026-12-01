@@ -34,6 +34,7 @@
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_load.h"
 #include "types.h"
+#include "private/BTA_File.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/g2_oam.h"
@@ -65,7 +66,6 @@ void Mg_SetNextBanner(int);
 
 struct BMD_File;
 struct BTP_File;
-struct BTA_File;
 struct ModelComponents;
 
 /* The file handles: word 1 of a SharedFilePtr is its loaded file. */
@@ -105,7 +105,14 @@ void DecompressLZ16(void *src, void *dst);
 
 extern BMA_File sEsp3DMaterialAnim;
 
-extern BTA_File sEsp3DTextureAnim;
+extern "C" {
+extern fx32 data_ov006_0212e584[];
+extern u16 data_ov006_0212e580[];
+extern fx32 data_ov006_0212e62c[];
+extern BTAMaterialRecord data_ov006_0212e5a8[];
+}
+BTA_File sEsp3DTextureAnim = {120, 0, data_ov006_0212e584, data_ov006_0212e580, data_ov006_0212e62c,
+                              1,   0, data_ov006_0212e5a8};
 
 extern unsigned char gMainScreenLayers;
 
@@ -120,7 +127,7 @@ Matrix4x3 data_ov006_0213c85c = {0x1000, 0x0, 0x0,    0x0,     0x1000,  0x0,
 
 /* Both models' starting matrix. InitResources copies it through a stack
    temporary; copying it without the temporary removes 32 bytes. */
-extern Matrix4x3 sEsp3DIdentityMtx;
+Matrix4x3 sEsp3DIdentityMtx = {0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0};
 
 /* ---- dScMg3DEsp_c: the destructor (key function) ---------------------- */
 

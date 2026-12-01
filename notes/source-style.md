@@ -145,6 +145,7 @@ source, with comments and string/character literals masked:
 | `handspelled-member` | `_ZN...` member/namespace bindings in declarations, definitions, or calls |
 | `unknown-field` | `unk_` followed by hexadecimal digits |
 | `modern-nullptr` | The `nullptr` token |
+| `opaque-data-struct` | Single-field struct wrapping a raw fixed-size scalar array (`typedef struct { u32 w[N]; } Lay0;`) |
 
 Existing occurrences are compared per file, rule, normalized matched spelling,
 and multiplicity against the base. Whitespace alone does not change that spelling;
@@ -160,6 +161,9 @@ When a newly introduced recognized pattern is required, add a reviewed entry to
 positive total-occurrence cap `count`, `reason`, and `evidence`. Old occurrences
 consume that cap even when already banked in the base, so it cannot authorize an
 extra occurrence on every PR. No path globs or rule-wide suppression.
+`handspelled-member` exceptions are rejected on `.c` files (mangled C++ bindings
+belong in `.cpp`), and `--base` rejects bulk additions of more than 20 new
+non-relocated exceptions per PR.
 Use the actual repo-relative path and normalized spelling from the diagnostic,
 with evidence for the specific retained source form.
 

@@ -33,7 +33,7 @@
  *    a camera vector toward a target (d_camera.cpp); func_0200fa04 spawns the
  *    boss landing dust (d_actor.cpp); func_02038408 is the
  *    UpdateContinuousExceptSlot0 veneer; func_02011d50 / func_02011cfc are the
- *    Sound.cpp init/cleanup veneers; func_ov002_020c56f0 is a daPly_c state
+ *    Sound.cpp init/cleanup veneers; HitByBowserLanding is a daPly_c state
  *    transition. The unnamed arguments of daPly_c::Hurt and
  *    Sound::ChangeMusicVolume and the KOOPAFIRE spawn-parameter bits are still
  *    numbers where no name is proven.
@@ -180,7 +180,7 @@ enum BowserTail_State {
 };
 
 /* dActor_c::mFlags bit daPly_c sets on the actor it releases
- * (d_a_ply_methods.cpp func_ov002_020daa74); the tail tests it to release
+ * (d_a_ply_methods.cpp ThrowHeldObj); the tail tests it to release
  * Bowser at once. */
 enum BowserTail_Flag { BOWSER_TAIL_RELEASED = 0x400 };
 
@@ -539,7 +539,7 @@ int daKpa_c::Render()
     if (mOpacity < 8) return 1;
     mTextureSequence.Advance();
     mTextureSequence.Update(mAnmModel.data);
-    /* dExtAnmModel_c's slot-5 Render(const Vector3 *) takes the scale vector;
+    /* dExtAnmModel_c's slot-5 Render(const VecFx32 *) takes the scale vector;
      * daKpa2Bg_c::Render makes the same call on its mModel2. */
     mAnmModel.Render(&mScale);
     return 1;
@@ -1505,7 +1505,7 @@ int daKpa_c::SetAnimJump() {
 /*
 Jump landing check. If the floor collider says he is on the ground: zero both
 speeds, call func_0200fa04 with his position, play animation 0xc once, play sound
-0xb6; for variant 0 also call func_ov002_020c56f0 with the target daPly_c and
+0xb6; for variant 0 also call HitByBowserLanding with the target daPly_c and
 (mDistToTarget >= 0x352000, 850 units) when that daPly_c is not in the air; return
 1. Otherwise return 0. */
 int daKpa_c::BowserLand() {
@@ -1523,7 +1523,7 @@ int daKpa_c::BowserLand() {
         if(this->mVariantID == 0){
             b = (this->mDistToTarget >= 0x352000);
             if (!this->mTargetPlayer->IsInAir())
-                (this->mTargetPlayer)->func_ov002_020c56f0(b);
+                (this->mTargetPlayer)->HitByBowserLanding(b);
         }
         return 1;
     }

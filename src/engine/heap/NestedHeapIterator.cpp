@@ -17,9 +17,8 @@
  *   NNSi_FndFinalizeHeap -- unlinks a heap from that list.
  *
  * The two files are folded into one translation unit here. heapcommon.c's
- * .bss (sRootListInitialized, sRootList at 0x020a4d34) is declared rather
- * than defined: no arm9 .bss range is enrolled to a TU yet, and defining
- * them here would add storage the build has nowhere to place. pret's
+ * root list is this TU's .bss: sRootListInitialized (4) then sRootList (12)
+ * at 0x020a4d34, which is the size order mwccarm emits. pret's
  * FindContainHeap, FindListContainHeap and SetFirstObject are static; here
  * they have external linkage, as the FS_Archive TU's static helpers do,
  * because dsd cannot record a local symbol in symbols.txt.
@@ -30,8 +29,8 @@ extern "C" {
 
 /* ---- NNS_FND_heapcommon.c ---- */
 
-extern int sRootListInitialized;
-extern NNSFndList sRootList;
+int sRootListInitialized;
+NNSFndList sRootList;
 
 #define OBJ_TO_LINK(list, obj) ((NNSFndLink *)((char *)(obj) + (list)->offset))
 

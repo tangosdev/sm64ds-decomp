@@ -33,7 +33,6 @@
 #include "nitro/gx/g2.h"
 #include "PlayerInput.h"
 #include "Vector2.h"
-#include "Vector2Math.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/os/cache.h"
 #include "nitro/gx/gx_load.h"
@@ -49,6 +48,14 @@ struct SpriteAttr {
 extern SpriteAttr *data_ov006_0213abe0;
 
 extern "C" {
+char sFlowerBgUpNcgPath[36] = "/MG/d_2d_mg_bg_flower_up_ncg.bin";
+char sFlowerBgDownNcgPath[36] = "/MG/d_2d_mg_bg_flower_down_ncg.bin";
+char sFlowerBgUpNscPath[36] = "/MG/d_2d_mg_bg_flower_up_nsc.bin";
+char sFlowerBgDownNscPath[36] = "/MG/d_2d_mg_bg_flower_down_nsc.bin";
+char sFlowerBgUpNclPath[36] = "/MG/d_2d_mg_bg_flower_up_ncl.bin";
+char sFlowerBgDownNclPath[36] = "/MG/d_2d_mg_bg_flower_down_ncl.bin";
+char sFlowerNcgPath[28] = "/MG/d_2d_mg_flower_ncg.bin";
+char sFlowerNclPath[28] = "/MG/d_2d_mg_flower_ncl.bin";
 extern void Mg_SetTopScreenYOffset(int n);
 void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4, int a5, u16 a6);
@@ -146,7 +153,7 @@ void dScMgFlower_c::DealPetals() {
         mPetals[petalIndex].angle = baseAngle + petalIndex * 0x10000 / mPetalsLeft;
         mPetals[petalIndex].pos.x = 0;
         mPetals[petalIndex].pos.y = 0x30000;
-        func_0203d388(&mPetals[petalIndex].pos, mPetals[petalIndex].angle);
+        mPetals[petalIndex].pos.Rotate(mPetals[petalIndex].angle);
         mPetals[petalIndex].pos.x += 0x80000;
         mPetals[petalIndex].pos.y += 0x60000;
         mPetals[petalIndex].active = 1;
@@ -292,8 +299,8 @@ s32 dScMgFlower_c::Behavior() {
                     if (mPetals[attachedIndex].active != 0 && mPetals[attachedIndex].held != 1 &&
                         mPetals[attachedIndex].released != 1) {
                         int withinGrabRadius;
-                        Vec2_Sub(&toCursor, &mPetals[attachedIndex].pos, &mCursor);
-                        withinGrabRadius = Vec2_Len(&toCursor) < 0x18000;
+                        toCursor.SetDiff(&mPetals[attachedIndex].pos, &mCursor);
+                        withinGrabRadius = toCursor.Len() < 0x18000;
                         if (withinGrabRadius != 0) {
                             Sound::PlayBank2_2D(0x109);
                             mPetals[attachedIndex].held = 1;
@@ -313,8 +320,8 @@ s32 dScMgFlower_c::Behavior() {
                     for (freeIndex = 0; freeIndex < PETAL_NUM; freeIndex++) {
                         if (mPetals[freeIndex].active != 0 && mPetals[freeIndex].held != 1) {
                             int withinGrabRadius2;
-                            Vec2_Sub(&toCursor2, &mPetals[freeIndex].pos, &mCursor);
-                            withinGrabRadius2 = Vec2_Len(&toCursor2) < 0x18000;
+                            toCursor2.SetDiff(&mPetals[freeIndex].pos, &mCursor);
+                            withinGrabRadius2 = toCursor2.Len() < 0x18000;
                             if (withinGrabRadius2 != 0) {
                                 mPetals[freeIndex].held = 1;
                                 mPetals[freeIndex].driftX = 0;
@@ -331,7 +338,7 @@ s32 dScMgFlower_c::Behavior() {
         } else {
             newlyCounted = 0;
             if (gTouchInfo[playerSlot].held != 0) {
-                Vec2_Sub(&drag, &mCursor, &mPrevCursor);
+                drag.SetDiff(&mCursor, &mPrevCursor);
                 Vector2 *pos = &mPetals[mHeldPetal].pos;
                 pos->x += drag.x;
                 pos->y += drag.y;

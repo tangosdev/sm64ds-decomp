@@ -31,6 +31,11 @@
       "end": "0x02122b34"
     },
     {
+      "name": ".data",
+      "start": "0x02122b60",
+      "end": "0x02122bf0"
+    },
+    {
       "name": ".bss",
       "start": "0x02122f80",
       "end": "0x02123038"
@@ -66,28 +71,28 @@
       "ordinal": 3
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f0b4Ev",
+      "symbol": "_ZN7daSpd_c15TryLeapAtPlayerEv",
       "address": "0x0211f0b4",
       "size": "0x00000094",
       "legacy_source": "src/func_ov071_0211f0b4.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f148EP10dBgCh_Actr",
+      "symbol": "_ZN7daSpd_c21UpdateClsnStopAtLedgeEP10dBgCh_Actr",
       "address": "0x0211f148",
       "size": "0x00000154",
       "legacy_source": "src/func_ov071_0211f148.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f29cEv",
+      "symbol": "_ZN7daSpd_c17CheckInteractionsEv",
       "address": "0x0211f29c",
       "size": "0x000001fc",
       "legacy_source": "src/func_ov071_0211f29c.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f498Ev",
+      "symbol": "_ZN7daSpd_c13KillWithCoinsEv",
       "address": "0x0211f498",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov071_0211f498.c",
@@ -101,42 +106,42 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f694Ev",
+      "symbol": "_ZN7daSpd_c19St_KnockedAway_MainEv",
       "address": "0x0211f694",
       "size": "0x00000064",
       "legacy_source": "src/func_ov071_0211f694.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f6f8Ev",
+      "symbol": "_ZN7daSpd_c19St_KnockedAway_InitEv",
       "address": "0x0211f6f8",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov071_0211f6f8.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f7d4Ev",
+      "symbol": "_ZN7daSpd_c12St_Spit_MainEv",
       "address": "0x0211f7d4",
       "size": "0x000000fc",
       "legacy_source": "src/func_ov071_0211f7d4.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211f8d0Ev",
+      "symbol": "_ZN7daSpd_c12St_Spit_InitEv",
       "address": "0x0211f8d0",
       "size": "0x00000184",
       "legacy_source": "src/func_ov071_0211f8d0.cpp",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211fa54Ev",
+      "symbol": "_ZN7daSpd_c13St_Eaten_MainEv",
       "address": "0x0211fa54",
       "size": "0x000000b8",
       "legacy_source": "src/func_ov071_0211fa54.c",
       "ordinal": 13
     },
     {
-      "symbol": "_ZN7daSpd_c19func_ov071_0211fb0cEv",
+      "symbol": "_ZN7daSpd_c13St_Eaten_InitEv",
       "address": "0x0211fb0c",
       "size": "0x00000018",
       "legacy_source": "src/func_ov071_0211fb0c.c",
@@ -297,7 +302,134 @@
       "ordinal": 36
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov071_02122b60",
+      "address": "0x02122b60",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Walk_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b68",
+      "address": "0x02122b68",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Drop_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b70",
+      "address": "0x02122b70",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Drop_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b78",
+      "address": "0x02122b78",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Walk_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b80",
+      "address": "0x02122b80",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Wait_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b88",
+      "address": "0x02122b88",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Wait_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b90",
+      "address": "0x02122b90",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Eaten_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122b98",
+      "address": "0x02122b98",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_KnockedAway_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122ba0",
+      "address": "0x02122ba0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_KnockedAway_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122ba8",
+      "address": "0x02122ba8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Spit_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122bb0",
+      "address": "0x02122bb0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Spit_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122bb8",
+      "address": "0x02122bb8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Eaten_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122bc0",
+      "address": "0x02122bc0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Return_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122bc8",
+      "address": "0x02122bc8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Return_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122bd0",
+      "address": "0x02122bd0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Recoil_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122bd8",
+      "address": "0x02122bd8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Recoil_Init; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122be0",
+      "address": "0x02122be0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Leap_Main; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov071_02122be8",
+      "address": "0x02122be8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for St_Leap_Init; __sinit copies it into the state table. The adjustment word is zero"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov071_02122f80",
@@ -440,7 +572,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -472,6 +604,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x02122b60",
+          "end": "0x02122bf0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02122f80",
           "end": "0x02123038",
@@ -480,7 +619,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 44
+          "LICENSED": 62
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -491,69 +630,151 @@
           {
             "section": ".init",
             "original": [
-              82
+              130
             ],
             "desired": [
-              82
+              130
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              80
+              128
             ],
             "desired": [
-              80
+              128
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              22,
+              24,
+              26,
+              28,
+              33,
+              35,
+              37,
+              39,
+              41,
+              43
+            ],
+            "desired": [
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              19,
+              22,
+              24,
+              26,
+              28,
+              17,
+              33,
+              35,
+              37,
+              39,
+              41,
+              43
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              6,
-              7,
-              8,
-              11
+              21,
+              30,
+              49,
+              56,
+              59
             ],
             "desired": [
-              5,
-              6,
-              8,
-              7,
-              11
+              21,
+              30,
+              49,
+              56,
+              59
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".data",
               "original": [
                 5,
-                6,
                 7,
-                8,
-                11
+                9,
+                11,
+                13,
+                15,
+                17,
+                19,
+                22,
+                24,
+                26,
+                28,
+                33,
+                35,
+                37,
+                39,
+                41,
+                43
               ],
               "desired": [
                 5,
-                6,
-                8,
                 7,
-                11
+                9,
+                11,
+                13,
+                15,
+                19,
+                22,
+                24,
+                26,
+                28,
+                17,
+                33,
+                35,
+                37,
+                39,
+                41,
+                43
               ],
               "slots": [
                 5,
-                6,
                 7,
-                8,
-                11
+                9,
+                11,
+                13,
+                15,
+                17,
+                19,
+                22,
+                24,
+                26,
+                28,
+                33,
+                35,
+                37,
+                39,
+                41,
+                43
               ]
             }
           ],
-          "symbolIndices": 5,
+          "symbolIndices": 18,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 18,
           "error": null
         },
         "errors": null
@@ -577,7 +798,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "Vague-linkage Vector3 destructor. Vector3 carries a user-declared ~Vector3() (include/types.h), and this TU odr-uses four of them as function locals -- pos/normal/wallnormal in func_ov071_0211f148 and v in func_ov071_0211f8d0. One row however many objects: the emitted symbol is the single vague copy. arm9 owns the kept copy at 0x020072c0, four bytes of bx lr."
+      "reason": "Vague-linkage Vector3 destructor. Vector3 carries a user-declared ~Vector3() (include/types.h), and this TU odr-uses four of them as function locals -- pos/normal/wallnormal in UpdateClsnStopAtLedge and v in St_Spit_Init. One row however many objects: the emitted symbol is the single vague copy. arm9 owns the kept copy at 0x020072c0, four bytes of bx lr."
     },
     {
       "symbol": "_ZTV7daSpd_c",
@@ -961,6 +1182,186 @@
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x021226ac"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Walk_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fee4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Drop_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02120130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Drop_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02120028"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Walk_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211ff84"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Wait_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x021201b4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Wait_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x02120200"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c13St_Eaten_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fa54"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122b98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c19St_KnockedAway_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211f694"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122ba0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c19St_KnockedAway_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211f6f8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122ba8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Spit_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211f7d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122bb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Spit_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211f8d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122bb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c13St_Eaten_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fb0c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122bc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c14St_Return_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fb24"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122bc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c14St_Return_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fbf4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122bd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c14St_Recoil_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fc60"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122bd8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c14St_Recoil_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fcd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122be0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Leap_MainEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fd58"
+    },
+    {
+      "section": ".data",
+      "source": "0x02122be8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daSpd_c12St_Leap_InitEv",
+      "addend": 0,
+      "target_module": "ov071",
+      "target_address": "0x0211fe38"
     }
   ],
   "symbol_binding_rewrites": [
@@ -987,18 +1388,216 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02122f90"
+    },
+    {
+      "symbol": "data_ov071_02122b60",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Walk_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b60"
+    },
+    {
+      "symbol": "data_ov071_02122b68",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Drop_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b68"
+    },
+    {
+      "symbol": "data_ov071_02122b70",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Drop_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b70"
+    },
+    {
+      "symbol": "data_ov071_02122b78",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Walk_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b78"
+    },
+    {
+      "symbol": "data_ov071_02122b80",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Wait_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b80"
+    },
+    {
+      "symbol": "data_ov071_02122b88",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Wait_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b88"
+    },
+    {
+      "symbol": "data_ov071_02122b90",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Eaten_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b90"
+    },
+    {
+      "symbol": "data_ov071_02122b98",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_KnockedAway_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b98"
+    },
+    {
+      "symbol": "data_ov071_02122ba0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_KnockedAway_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122ba0"
+    },
+    {
+      "symbol": "data_ov071_02122ba8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Spit_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122ba8"
+    },
+    {
+      "symbol": "data_ov071_02122bb0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Spit_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bb0"
+    },
+    {
+      "symbol": "data_ov071_02122bb8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Eaten_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bb8"
+    },
+    {
+      "symbol": "data_ov071_02122bc0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Return_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bc0"
+    },
+    {
+      "symbol": "data_ov071_02122bc8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Return_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bc8"
+    },
+    {
+      "symbol": "data_ov071_02122bd0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Recoil_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bd0"
+    },
+    {
+      "symbol": "data_ov071_02122bd8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Recoil_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bd8"
+    },
+    {
+      "symbol": "data_ov071_02122be0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Leap_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122be0"
+    },
+    {
+      "symbol": "data_ov071_02122be8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the St_Leap_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122be8"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@620",
-      "to": "@502",
-      "evidence": "mwcc numbers the model handle's destructor-registration node @539 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @502 at 0x02122f9c. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte model registration node to @557; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @557 to @556 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @556 to @564 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @564 to @505 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @505 to @499 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @499 to @501 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @501 to @505 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @505 to @622 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @622 to @620 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "from": "@639",
+      "to": "data_ov071_02122b60",
+      "evidence": "compiler temp for the St_Walk_Main member pointer; retail names that .data constant data_ov071_02122b60"
     },
     {
-      "from": "@621",
+      "from": "@633",
+      "to": "data_ov071_02122b68",
+      "evidence": "compiler temp for the St_Drop_Init member pointer; retail names that .data constant data_ov071_02122b68"
+    },
+    {
+      "from": "@635",
+      "to": "data_ov071_02122b70",
+      "evidence": "compiler temp for the St_Drop_Main member pointer; retail names that .data constant data_ov071_02122b70"
+    },
+    {
+      "from": "@637",
+      "to": "data_ov071_02122b78",
+      "evidence": "compiler temp for the St_Walk_Init member pointer; retail names that .data constant data_ov071_02122b78"
+    },
+    {
+      "from": "@631",
+      "to": "data_ov071_02122b80",
+      "evidence": "compiler temp for the St_Wait_Main member pointer; retail names that .data constant data_ov071_02122b80"
+    },
+    {
+      "from": "@629",
+      "to": "data_ov071_02122b88",
+      "evidence": "compiler temp for the St_Wait_Init member pointer; retail names that .data constant data_ov071_02122b88"
+    },
+    {
+      "from": "@655",
+      "to": "data_ov071_02122b90",
+      "evidence": "compiler temp for the St_Eaten_Main member pointer; retail names that .data constant data_ov071_02122b90"
+    },
+    {
+      "from": "@663",
+      "to": "data_ov071_02122b98",
+      "evidence": "compiler temp for the St_KnockedAway_Main member pointer; retail names that .data constant data_ov071_02122b98"
+    },
+    {
+      "from": "@661",
+      "to": "data_ov071_02122ba0",
+      "evidence": "compiler temp for the St_KnockedAway_Init member pointer; retail names that .data constant data_ov071_02122ba0"
+    },
+    {
+      "from": "@659",
+      "to": "data_ov071_02122ba8",
+      "evidence": "compiler temp for the St_Spit_Main member pointer; retail names that .data constant data_ov071_02122ba8"
+    },
+    {
+      "from": "@657",
+      "to": "data_ov071_02122bb0",
+      "evidence": "compiler temp for the St_Spit_Init member pointer; retail names that .data constant data_ov071_02122bb0"
+    },
+    {
+      "from": "@653",
+      "to": "data_ov071_02122bb8",
+      "evidence": "compiler temp for the St_Eaten_Init member pointer; retail names that .data constant data_ov071_02122bb8"
+    },
+    {
+      "from": "@651",
+      "to": "data_ov071_02122bc0",
+      "evidence": "compiler temp for the St_Return_Main member pointer; retail names that .data constant data_ov071_02122bc0"
+    },
+    {
+      "from": "@649",
+      "to": "data_ov071_02122bc8",
+      "evidence": "compiler temp for the St_Return_Init member pointer; retail names that .data constant data_ov071_02122bc8"
+    },
+    {
+      "from": "@647",
+      "to": "data_ov071_02122bd0",
+      "evidence": "compiler temp for the St_Recoil_Main member pointer; retail names that .data constant data_ov071_02122bd0"
+    },
+    {
+      "from": "@645",
+      "to": "data_ov071_02122bd8",
+      "evidence": "compiler temp for the St_Recoil_Init member pointer; retail names that .data constant data_ov071_02122bd8"
+    },
+    {
+      "from": "@643",
+      "to": "data_ov071_02122be0",
+      "evidence": "compiler temp for the St_Leap_Main member pointer; retail names that .data constant data_ov071_02122be0"
+    },
+    {
+      "from": "@641",
+      "to": "data_ov071_02122be8",
+      "evidence": "compiler temp for the St_Leap_Init member pointer; retail names that .data constant data_ov071_02122be8"
+    },
+    {
+      "from": "@626",
+      "to": "@502",
+      "evidence": "mwcc numbers the model handle's destructor-registration node @539 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @502 at 0x02122f9c. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte model registration node to @557; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @557 to @556 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @556 to @564 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @564 to @505 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @505 to @499 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @499 to @501 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @501 to @505 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @505 to @622 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @622 to @620 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @620 to @626 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@627",
       "to": "@503",
-      "evidence": "mwcc numbers the animation handle's destructor-registration node @540 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @503 at 0x02122f90. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte animation registration node to @558; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @558 to @557 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @557 to @565 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @565 to @506 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @506 to @500 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @500 to @502 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @502 to @506 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @506 to @623 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @623 to @621 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers the animation handle's destructor-registration node @540 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @503 at 0x02122f90. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte animation registration node to @558; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @558 to @557 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @557 to @565 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @565 to @506 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @506 to @500 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @500 to @502 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @502 to @506 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @506 to @623 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @623 to @621 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @621 to @627 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "production_mode": "intact-object"

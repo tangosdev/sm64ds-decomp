@@ -67,7 +67,7 @@ struct ModelFile;
  * virtual calls through it "resolve to unidentified dExtSimpleModel_c vtable slots" and
  * typing it was future work. They were never unidentified. include/dExtSimpleModel_c.h
  * names slot 4 Virtual10(Matrix4x3&) at vtable offset 0x10 and slot 5
- * Render(const Vector3*) at 0x14, and those are exactly the two the ROM
+ * Render(const VecFx32*) at 0x14, and those are exactly the two the ROM
  * dispatches in _ZN8daDoor_c6RenderEv (`ldr r2,[r2,#0x10]`, `ldr r2,[r2,#0x14]`);
  * CleanupResources' third call is slot 1, the deleting destructor. Four
  * independent things agree the object is a dExtSimpleModel_c and not merely dExtSimpleModel_c-shaped:
@@ -127,7 +127,7 @@ struct daDoor_c : dActor_c {
        +0x8, on this daDoor_c. [src/game/actors/d_a_door.cpp] */
     void *mState;                 /* 0x140 -- the state pair, see SIZE above */
     s8   mKeyModelIdx;            /* 0x144 -- key-model index */
-    /* A countdown/phase byte. St_CharChange_Main and func_ov100_02145080 tick
+    /* A countdown/phase byte. St_CharChange_Main and UpdateCharIntro tick
        it with DecIfAbove0_Byte and also set it directly (0x40 and 0x78 ticks,
        or the 0/1 result of daPly_c::TryExitWhiteDoorWithStar), and it is zeroed
        when a swing starts. The comments in src/game/actors/d_a_door.cpp say what
@@ -164,8 +164,14 @@ struct daDoor_c : dActor_c {
        is the same 0x10 two-PTMF record driven the same way, and each name is
        earned from the body in src/game/actors/d_a_door.cpp. Nine state
        records, so a state with two entry points (021488f4 and 02148914 share
-       one Main) carries two Inits. The ten still-address-named members below
-       are the ones no state record, caller or callee names. */
+       one Main) carries two Inits.
+
+       The helpers after the states are coined from their bodies.
+       TryOpenDoor, IsInFrontOfPlayer and CalculateRelativePlayerPos have the
+       same bodies as daStarGate_c's members of those names and take them.
+       The four static *KuppaMsgBgm members time sub sequence 0x24, which
+       the ROM's sound_data.sdat names NCS_BGM_KUPPAMSG: the music Bowser's
+       locked-door and castle-entry messages play over. */
     int St_CharIntro_Main(int p);                   /* state 021488a4 execute */
     int St_Wait_Main(int a1);                       /* state 02148924 execute */
     int St_CharChange_Main(daPly_c *pl);            /* state 02148904 execute */
@@ -180,16 +186,16 @@ struct daDoor_c : dActor_c {
     int St_TalkingToPlayer_Main(daPly_c *r1);       /* state 021488c4 execute */
     int St_TalkingToPlayer_Init();                  /* state 021488c4 enter */
     int St_StayClosed_Main(daPly_c *b);             /* state 021488b4 execute */
-    static int func_ov100_02144f84();
-    static int func_ov100_02144fcc();
-    static int func_ov100_02145014();
-    static void func_ov100_02145070(int v);
-    int func_ov100_02145080(daPly_c *player);                      /* the exit timing */
-    void func_ov100_02145170(daPly_c *pl, Vector3 *a, Vector3 *b); /* place the player */
-    int func_ov100_021451c4(void *r5, daPly_c *r4);                /* send the player through */
-    int func_ov100_021452e4(daPly_c *r1);     /* player inside the door's box */
-    daPly_c *func_ov100_02145370();           /* the current player */
-    int SetState(void *p, int a2);            /* the state installer */
+    static int IsKuppaMsgBgmOver();                 /* message music done, volumes back */
+    static int FadeOutKuppaMsgBgm();                /* end the message music */
+    static int UpdateKuppaMsgBgm();                 /* keep it playing while timed */
+    static void StartKuppaMsgBgm(int v);            /* time it for v frames */
+    int UpdateCharIntro(daPly_c *player);           /* the exit timing */
+    void PlacePlayer(daPly_c *pl, Vector3 *a, Vector3 *b); /* place the player */
+    int TryOpenDoor(void *r5, daPly_c *r4);                /* send the player through */
+    int IsInFrontOfPlayer(daPly_c *r1);                    /* player inside the door's box */
+    daPly_c *CalculateRelativePlayerPos();                 /* the current player */
+    int SetState(void *p, int a2);                         /* the state installer */
 };
 
 /* Holds the chain to the size daDoor_c_classInit's operator new(0x148) call

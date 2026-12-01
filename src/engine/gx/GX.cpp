@@ -23,16 +23,17 @@ typedef struct {
 } GXTexStartAddr;
 
 extern int GXi_DmaId;                        // RENDER_DMA_CHANNEL: DMA channel number, -1 if none
-extern u32 data_020a60ac;                    // texture slots' first LCDC block
-extern u32 data_020a60b0;                    // texture-palette slots' LCDC block
-extern int data_020a60b4;                    // texture-palette banks taken by BeginLoadTexPltt
-extern int data_020a60b8;                    // texture banks taken by BeginLoadTex
-extern u32 data_020a60bc;                    // texture slots' second LCDC block, 0 if contiguous
-extern u32 data_020a60c0;                    // size of the first block
 extern const u16 data_02086314[8];           // texture-palette LCDC block, by bank combination
 extern const GXTexStartAddr data_02086324[]; // texture blocks, by bank combination
 
 extern "C" {
+
+u32 data_020a60ac; // texture slots' first LCDC block
+u32 data_020a60c0; // size of the first block
+u32 data_020a60bc; // texture slots' second LCDC block, 0 if contiguous
+u32 data_020a60b8; // texture banks taken by BeginLoadTex
+int data_020a60b4; // texture-palette banks taken by BeginLoadTexPltt
+u32 data_020a60b0; // texture-palette slots' LCDC block
 
 void GX_BeginLoadTex() {
     data_020a60b8 = GX_ResetBankForTex();

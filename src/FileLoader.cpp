@@ -37,7 +37,6 @@ extern unsigned char *func_0204ede8(struct S82 *archive, unsigned int i);
 extern int func_0204ee10(struct S82 *archive);
 extern int func_0204ee40(struct S82 *archive, char *name, char *narc);
 extern s32 GetOwnerLanguage(void);
-extern void *data_020a0ea0;
 extern int data_0208edf8[];
 
 /* Bodies run ROM-descending for the reverse-emission order, so the two
@@ -128,7 +127,7 @@ void func_02018908(struct S82 *archive, void *heap) {
 int LoadArchive(int idx) {
     ArchiveTableEntry *e = &gArchiveTable[idx];
     if (e->archive == 0) {
-        e->heap = data_020a0ea0;
+        e->heap = Memory::defaultHeapPtr;
         e->archive = func_02018934(e->name, e->path, e->heap);
     }
     return e->archive != 0;

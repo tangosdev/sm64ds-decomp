@@ -87,7 +87,7 @@ enum dScMgAmida_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 #include "dScMgAmida_c.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "SpawnInfo.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -128,7 +128,11 @@ struct AmidaPattern {
     s32 speedUp;       /* 0x18 sAmidaPatternSpeedUp */
 };
 typedef char AmidaPattern_size_must_be_0x1c[sizeof(AmidaPattern) == 0x1c ? 1 : -1];
-extern AmidaPattern sAmidaPatterns[];
+extern const AmidaPattern sAmidaPatterns[10] = {
+    {1, 1, 1, 1, 0, 0, 1}, {1, 1, 3, 2, 0, 0, 1}, {2, 2, 1, 1, 0, 3, 1}, {1, 1, 4, 2, 1, 0, 0},
+    {3, 3, 3, 1, 0, 2, 1}, {2, 2, 3, 2, 0, 2, 1}, {1, 1, 6, 2, 1, 0, 1}, {3, 3, 4, 1, 0, 1, 1},
+    {2, 1, 1, 1, 0, 3, 1}, {3, 2, 4, 2, 0, 4, 0},
+};
 extern OamAttr *sAmidaWalkerSprite;
 extern OamAttr *sAmidaSideSprite;
 extern OamAttr *sAmidaHurryButtonSprite;
@@ -176,7 +180,7 @@ extern AmidaRenderPeriods sAmidaRenderPeriods;
 /* Empty: the compiler tears the four member arrays down in reverse
    declaration order through __cxa_vec_cleanup -- the 0x80 pieces (with
    dScMgAmida_c_Piece's destructor), then the lane velocities, the lane
-   positions and the cells (with Vector2's, NullDestructor_0203d47c). D1
+   positions and the cells (with Vector2's, Vector2::~Vector2). D1
    stores the vptr and ends in dScMgBase_c's D2; D0 repeats the same body and
    adds the delete. */
 dScMgAmida_c::~dScMgAmida_c() {}
@@ -1935,10 +1939,10 @@ s32 dScMgAmida_c::Behavior() {
                    implicit, mwcc strength-reduces &mPieces[piece].vel into a
                    second induction register for this call and Behavior
                    grows from 0x774 to 0x77c (measured 2026-11-19). */
-                speed = Vec2_Len((const Vector2 *)&mPieces[piece].vel);
+                speed = ((const Vector2 *)&mPieces[piece].vel)->Len();
                 speed = speed * 7 / 8;
-                if (func_0203d434(&mPieces[piece].vel) != 0)
-                    func_0203d630(&mPieces[piece].vel, speed);
+                if (mPieces[piece].vel.Normalize() != 0)
+                    mPieces[piece].vel.Scale(speed);
                 mPieces[piece].timer += 1;
                 if (mPieces[piece].timer >= 16)
                     mPieces[piece].active = 0;

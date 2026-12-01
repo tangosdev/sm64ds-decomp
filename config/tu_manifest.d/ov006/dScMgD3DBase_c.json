@@ -43,7 +43,7 @@
       "name": ".data.w13b814",
       "input_section": ".data",
       "start": "0x0213c5e8",
-      "end": "0x0213c610"
+      "end": "0x0213c6bc"
     }
   ],
   "functions": [
@@ -260,6 +260,22 @@
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "Five common NCG file ids, one per language."
+    },
+    {
+      "symbol": "sD3DOptionNcgByLanguage",
+      "address": "0x0213c610",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "Five option NCG file ids, one per language, indexed by GetGameLanguage."
+    },
+    {
+      "symbol": "_ZTV14dScMgD3DBase_c",
+      "address": "0x0213c62c",
+      "size": "0x98",
+      "binding": "STB_GLOBAL",
+      "evidence": "native vtable, header at 0x0213c624 then 36 slots; the public address point is eight bytes into the object",
+      "emitted_storage_address": "0x0213c624",
+      "address_point_bias": "0x8"
     }
   ],
   "init": [
@@ -388,6 +404,376 @@
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020bd698"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c628",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI14dScMgD3DBase_c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213c5c8"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c62c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043c80"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c630",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e70e4"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c634",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e70c0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c638",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043bf0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c63c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e5f0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c640",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6f60"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c644",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b0618"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c648",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7074"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c64c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e3c8"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c650",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04ec"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c654",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7040"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c658",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e700c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c65c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04e8"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c660",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c664",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c668",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c66c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_cD1Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6c28"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c670",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_cD0Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6c60"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c674",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c10StartRoundEi",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b299c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c678",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11CanEndStateEi",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2994"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c67c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11OnNewRecordEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2990"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c680",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c10OnDealDoneEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b298c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c684",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback1Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae198"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c688",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback0Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae1a0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c68c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c16OnGraphCallback2Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e78"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c690",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c16OnGraphCallback3Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e54"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c694",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c14GetDisplayModeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e4c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c698",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c8OpenMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d98"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c69c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c9CloseMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d8c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c17SaveScreenForMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d24"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c21RestoreScreenFromMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6cac"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c15InitSubScreenBgEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e72c0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16InitMainScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b27f4"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c11InitEnginesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7124"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11PaintSquareEiiii",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae3b4"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213c6b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
+      "addend": 0,
+      "target_module": "overlays(2,3,4,7)",
+      "target_address": "0x020ad660"
     },
     {
       "section": ".ctor",
@@ -542,14 +928,14 @@
         {
           "section": ".data.w13b814",
           "start": "0x0213c5e8",
-          "end": "0x0213c610",
+          "end": "0x0213c6bc",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 38
+          "LICENSED": 40
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -560,19 +946,19 @@
           {
             "section": ".init",
             "original": [
-              87
+              88
             ],
             "desired": [
-              87
+              88
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              85
+              86
             ],
             "desired": [
-              85
+              86
             ]
           },
           {
@@ -583,35 +969,39 @@
               7,
               8,
               9,
-              31
+              32
             ],
             "desired": [
-              7,
-              6,
               9,
+              6,
               5,
+              7,
               8,
-              31
+              32
             ]
           },
           {
             "section": ".rodata.sD3DSoundPanOffsets",
             "original": [
-              12
+              10
             ],
             "desired": [
-              12
+              10
             ]
           },
           {
             "section": ".data.w13b814",
             "original": [
               26,
-              28
+              28,
+              29,
+              30
             ],
             "desired": [
               26,
-              28
+              28,
+              29,
+              30
             ]
           }
         ],
@@ -625,15 +1015,15 @@
                 7,
                 8,
                 9,
-                31
+                32
               ],
               "desired": [
-                7,
-                6,
                 9,
+                6,
                 5,
+                7,
                 8,
-                31
+                32
               ],
               "slots": [
                 5,
@@ -641,7 +1031,7 @@
                 7,
                 8,
                 9,
-                31
+                32
               ]
             }
           ],
@@ -735,13 +1125,6 @@
       "reason": "This class's own typeinfo name, emitted here because this TU defines dScMgD3DBase_c's key function (BeforeInitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function) -- which is the point: the emission is real, compiler-generated, and byte-compared against retail. The cartridge keeps its canonical copy at ov006:0x0213c5d4, outside this TU's only licensed range (.text 0x020e6c28-0x020e7660), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it.",
       "canonical_module": "ov006",
       "canonical_address": "0x0213c5d4"
-    },
-    {
-      "symbol": "_ZTV14dScMgD3DBase_c",
-      "disposition": "deadstrip-data",
-      "reason": "This class's own vtable, emitted here because this TU defines dScMgD3DBase_c's key function (BeforeInitResources, the first DECLARED non-inline virtual -- the destructor is declared before it but is defined inline in the class body and so cannot be the key function) -- which is the point: the emission is real, compiler-generated, and byte-compared against retail. The cartridge keeps its canonical copy at ov006:0x0213c62c, outside this TU's only licensed range (.text 0x020e6c28-0x020e7660), so dsd delinks it from the cartridge independently and discarding this object's copy cannot cost the image a byte. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. THE EXTENT IS PROVEN, not inferred. mwcc emits 0x98 bytes here, and the scout's ROM read (notes/data/class-facts/dScMgD3DBase_c.json, `vtable`) walks the cartridge's own table: header words at 0x0213c624, address point 0x0213c62c, 36 consecutive code pointers through the last slot at 0x0213c6b8, ending at 0x0213c6bc -- where the next word is 0x6f6d6168, the start of the non-RTTI string \"hamon\", so it is not a 37th slot and there are no trailing null slots to hide a declaration. 0x0213c6bc - 0x0213c624 = 0x98. The emitted table is therefore the WHOLE table and not a prefix, which is what you get now that include/dScMgBase_c.h declares all eighteen of its own new slots (18-35) and include/dScMgD3DBase_c.h declares the nine of them this class overrides. MEASURED SEPARATELY: `python tools/romdata_check.py --files src/minigames/d_s_mg_d3d_base.cpp` reports 11 symbols, 6 VERIFIED (200 bytes equal), 5 PARTIAL (52 bytes equal), 0 DIFFERS -- nothing this TU emits disagrees with the cartridge. The CLI prints only bucket totals, so the builder recovered the per-symbol verdicts by calling tools/romdata_check.py check_object() directly: THIS VTABLE IS VERIFIED, all 144 emitted body bytes equal to the cartridge, and the 5 PARTIAL are the five _ZTS strings, none of them this table. The extent argument above never rested on that, and still does not; it is now corroborated by it. Note the tool's own romExtent for this symbol reads 0x50, not 0x90, because ov006's symbols.txt carries an interior phantom `data_ov006_0213c67c` at slot 20 that truncates the extent lookup -- the comparison still covered all 144 emitted bytes, but do not read that 0x50 as the table's size. Note also that the ROM's _ZTV symbol IS the address point, so the manifest address is 8 bytes above the emitted section's start.",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213c62c"
     }
   ]
 }

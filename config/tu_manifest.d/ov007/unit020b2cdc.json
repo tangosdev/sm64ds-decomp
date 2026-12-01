@@ -22,6 +22,11 @@
       "input_section": ".data",
       "start": "0x20d7dc0",
       "end": "0x20d7e00"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02103360",
+      "end": "0x02103368"
     }
   ],
   "functions": [
@@ -142,7 +147,22 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "sCursor",
+      "address": "0x02103360",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ov007Cursor * allocated by func_ov007_020b30b0; single owner unit020b2cdc"
+    },
+    {
+      "symbol": "data_ov007_02103364",
+      "address": "0x02103364",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "confirm toggle read and written only by this unit"
+    }
+  ],
   "notes": [
     "Text only: the bss words 0x02103360 / 0x02103364 and the .data tables stay ROM-owned and are reached by extern, as the one-function sources did.",
     "Folded from 12 one-function sources. Each had its own partial Ov007Cursor and Ov007Pad and its own spelling of sCursor (char *, int *, int[], two local structs); the unit has one full 0x1c-byte Ov007Cursor and one 0x70-byte Ov007Pad, and declares sCursor as Ov007Cursor *, which no file outside this unit names.",
@@ -202,11 +222,17 @@
           "end": "0x020d7e00",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02103360",
+          "end": "0x02103368",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 17
+          "LICENSED": 19
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -217,22 +243,64 @@
           {
             "section": ".data.cursor",
             "original": [
-              5,
-              6,
               7,
               8,
-              9
+              9,
+              10,
+              11
+            ],
+            "desired": [
+              8,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6
             ],
             "desired": [
               5,
-              6,
-              7,
-              8,
-              9
+              6
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data.cursor",
+              "original": [
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "desired": [
+                8,
+                7,
+                9,
+                10,
+                11
+              ],
+              "slots": [
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ],
+          "symbolIndices": 5,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,

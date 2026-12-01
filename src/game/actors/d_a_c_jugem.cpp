@@ -191,7 +191,7 @@ int daC_Jugem_c::StateIntroMain() {
             mAngle.x = 0;
             daPly_c *player = ClosestPlayer();
             if (player != 0) {
-                (player)->func_ov002_020c3e8c();
+                (player)->StartWalk();
                 gSaveBlock.file.flags2 |= FILE_FLAGS2_INTRO_DONE;
             }
             SetState(data_ov085_021307e0);
@@ -348,16 +348,16 @@ int daC_Jugem_c::StateGuideMain()
     mTimer += 1;
     switch (mTimer) {
     case 1:
-        Message::func_0201f32c(2);
+        Message::OpenMessage(2);
         break;
     case 20:
-        (p)->func_ov002_020c3f2c();
+        (p)->StartOpeningWakeUp();
         break;
     case 40:
         data_0209d66c = 1;
         break;
     case 140:
-        Message::func_0201f32c(3);
+        Message::OpenMessage(3);
         break;
     case 238:
         data_0209d66c = 1;
@@ -457,7 +457,7 @@ int daC_Jugem_c::StateArriveMain()
         p->mMuteSleepVoice = 1;
         break;
     case 120:
-        Message::func_0201f32c(1);
+        Message::OpenMessage(1);
         break;
     case 130:
         p->mMuteSleepVoice = 0;
@@ -483,7 +483,7 @@ int daC_Jugem_c::StateArriveInit()
     player = ClosestPlayer();
     if (player) {
         mSavedAngleY = player->mAngle.y;
-        player->func_ov002_020d228c();
+        player->FallAsleep();
     }
     cam = gCamera;
     cam->SetFlag_3();
@@ -789,7 +789,7 @@ void daC_Jugem_c::UpdateShadowPlayer()
     p.z = p.z + off.z;
     Matrix4x3_FromTranslation(&gScratchMtx, p.x >> 3, p.y >> 3, p.z >> 3);
 
-    pl->func_ov002_020e4374(&p1, &p2);
+    pl->GetShadowSize(&p1, &p2);
 
     mShadowMat2 = gScratchMtx;
     DropShadowRadHeight(mShadowModel2, mShadowMat2, p2, p1, 0xf);

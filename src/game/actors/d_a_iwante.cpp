@@ -240,11 +240,12 @@ extern unsigned char data_ov066_0211ae0c;
  * 1 -> hand 1. */
 extern unsigned char data_ov066_0211ae10;
 /* Hands still alive, one bit per hand (HANDS_BOTH at the start; a defeated
- * hand's bit is XORed out). 0 means the fight is won. */
-extern unsigned char data_ov066_0211abe0;
+ * hand's bit is XORed out). 0 means the fight is won. Retail .data is the
+ * byte 3 plus ALIGNALL(4) zeros; the next word is the threshold. */
+unsigned char data_ov066_0211abe0 = HANDS_BOTH;
 /* Threshold for the special pattern: the decision state picks pattern 8 / 9
  * once mPickCount exceeds this + 3. Starts at 1. */
-extern int data_ov066_0211abe4;
+int data_ov066_0211abe4 = 1;
 /* Offset of a hand's hit volume from its position, fx32 x/y/z. One global
  * shared by both hands, rewritten by SetRestHitVolume and
  * SetPoundHitVolume, so it holds whatever the last of those calls left. */
@@ -666,14 +667,14 @@ int daIwante_c::GetPlayerDepthBand() {
     return -0xa68000;
 }
 
-/* Landing effect. Calls dCamera_c::func_0200d8c8 on the camera (gCamera) with the hand's
+/* Landing effect. Calls dCamera_c::ShakeFromPoint on the camera (gCamera) with the hand's
  * position and `strength` (every caller in this file passes 0x7d0000 = 2000.0). Then, with
  * mPos.x/.z temporarily moved by 0x80000 (128.0) (X by -128.0 for hand 1, +128.0
  * otherwise; Z by +128.0), it spawns the huge landing dust at that shifted spot
  * and plays SE_LANDING at the object's own cached camera-space position
  * (mCamSpacePos, which the shift does not change), and restores the position. */
 void daIwante_c::PoundGround(int strength) {
-    gCamera->func_0200d8c8(&mPos, strength);
+    gCamera->ShakeFromPoint(&mPos, strength);
     Vector3 saved = mPos;
     if (mPartIdx == PART_HAND_1)
         mPos.x -= 0x80000;

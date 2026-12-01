@@ -22,6 +22,11 @@
       "input_section": ".rodata",
       "start": "0x20d7584",
       "end": "0x20d75e0"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02103368",
+      "end": "0x02103428"
     }
   ],
   "functions": [
@@ -63,9 +68,31 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_ov007_02103368",
+      "address": "0x02103368",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ov007FileLoad installed by func_ov007_020b4100; single owner unit020b3edc"
+    },
+    {
+      "symbol": "data_ov007_0210336c",
+      "address": "0x0210336c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ov007FileRelease installed by func_ov007_020b4100; single owner unit020b3edc"
+    },
+    {
+      "symbol": "data_ov007_02103370",
+      "address": "0x02103370",
+      "size": "0xb8",
+      "binding": "STB_GLOBAL",
+      "evidence": "46 file slots filled by func_ov007_020b4100; single owner unit020b3edc"
+    }
+  ],
   "notes": [
-    "Text only: the bss block and the file-id table stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "File-id table data_ov007_020d7584 is this unit's .rodata.menu. The bss block 0x02103368..0x02103428 is the load callback, the release callback, and 46 file slots.",
     "Folded from 4 sources. Three declared the callbacks and slots as int / int []; the unit types them as the load and release callbacks (Ov007FileLoad, Ov007FileRelease) and a void * slot array. func_ov007_020b4100 keeps its (int, int) parameters for its caller and casts on the store."
   ],
   "verification": {
@@ -112,11 +139,17 @@
           "end": "0x020d75e0",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02103368",
+          "end": "0x02103428",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 5
+          "LICENSED": 8
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -127,10 +160,23 @@
           {
             "section": ".rodata.menu",
             "original": [
-              5
+              7
             ],
             "desired": [
-              5
+              7
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              8
+            ],
+            "desired": [
+              5,
+              6,
+              8
             ]
           }
         ],

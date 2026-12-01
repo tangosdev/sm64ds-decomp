@@ -6,11 +6,11 @@
  * D1 then D0 and no D2.
  */
 /* Notes: the state tables at 0x0211c7b8 and 0x0211c7c8 are filled from
- * this file's static initializer, which copies the four pointer-to-member
- * constants at 0x0211be90..0x0211beb0; those .data words are not claimed by
- * this TU, so the tables stay {ptr, adj} pairs. ExecuteFountain's spawn
- * point is a constructed Vector3: the constructor's arguments are what put
- * the stores in y, z, x order.
+ * this file's static initializer, which copies the four .data member-pointer
+ * constants at 0x0211be90..0x0211beb0. Retail stores each execute constant
+ * before its enter constant; the manifest reorders those equal-sized .data
+ * sections. ExecuteFountain's spawn point is a constructed Vector3: the
+ * constructor's arguments are what put the stores in y, z, x order.
  */
 
 #include "daBbl_c.h"
@@ -20,18 +20,10 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* Eight-byte pointer-to-member records. The cartridge stores the four
- * constants in .data and copies them into the two .bss tables below. */
-struct BblPmfPair {
-    int ptr;
-    int adj;
-};
-extern BblPmfPair data_ov064_0211bea0;
-extern BblPmfPair data_ov064_0211be90;
-extern BblPmfPair data_ov064_0211bea8;
-extern BblPmfPair data_ov064_0211be98;
-extern BblPmfPair data_ov064_0211c7b8[2];
-extern BblPmfPair data_ov064_0211c7c8[2];
+/* The two .bss state tables. __sinit copies the .data member-pointer
+ * constants into them. */
+extern daBbl_c::State data_ov064_0211c7b8;
+extern daBbl_c::State data_ov064_0211c7c8;
 
 /* The BUBBLE profile's factory. `new` alone reproduces the body: the 0x31c
  * fBase_c::operator new call, the base C2, the vptr store and the two member
@@ -73,9 +65,9 @@ int daBbl_c::InitResources() {
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     if (mJumps != 0) {
-        SetState((State *)data_ov064_0211c7c8);
+        SetState(&data_ov064_0211c7c8);
     } else {
-        SetState((State *)data_ov064_0211c7b8);
+        SetState(&data_ov064_0211c7b8);
     }
     return 1;
 }
@@ -227,6 +219,12 @@ int daBbl_c::ExecuteJump() {
 }
 
 /* Declaration order is the retail __sinit order: the fountain table, then
- * the jumping table. Each entry is one pointer-to-member pair. */
-BblPmfPair data_ov064_0211c7b8[2] = {data_ov064_0211bea0, data_ov064_0211be90};
-BblPmfPair data_ov064_0211c7c8[2] = {data_ov064_0211bea8, data_ov064_0211be98};
+ * the jumping table. */
+daBbl_c::State data_ov064_0211c7b8 = {
+    &daBbl_c::EnterFountain,
+    &daBbl_c::ExecuteFountain,
+};
+daBbl_c::State data_ov064_0211c7c8 = {
+    &daBbl_c::EnterJump,
+    &daBbl_c::ExecuteJump,
+};

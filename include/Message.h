@@ -52,10 +52,10 @@ struct Message {
     /* The rest of the display entry points. `Et` is u16, `Eth` is (u16, u8),
        `Ej` is u32 -- all read off the mangled name.
 
-       The func_0201d850 disagreement this used to record is SETTLED. Both callers
+       The DrawCourseTitle disagreement this used to record is SETTLED. Both callers
        declared that one function locally and differently -- `signed char` here,
        `unsigned char` in DisplayPauseText, both returning `int` -- and neither matched
-       its definition, `void func_0201d850(u32)`. Each local declaration had been shaped
+       its definition, `void DrawCourseTitle(u32)`. Each local declaration had been shaped
        to its own call site's argument, so no conversion was ever emitted: all five
        spellings tested byte-match at both sites, and the byte gate could not decide it.
        Settled on the definition instead, and moved to decl_common.h so there is one.
@@ -78,49 +78,49 @@ struct Message {
     static void DisplayCourseNameForStarSelect(u32 course);
     static void LoadTextVS();
 
-    /* Address-named helpers. Static, like the rest of Message: the bodies
-       drive the message globals and do not read this. Parameters are unnamed
+    /* Helpers; the func_ ones have no name yet. Static, like the rest of
+       Message: the bodies drive the message globals and do not read this. Parameters are unnamed
        so this declaration does not renumber @NNN in includers. */
-    static void func_0201cd08(int);
-    static void func_0201cebc(short);
-    static void func_0201cfb8(int);
-    static void func_0201d418(int, int);
-    static void func_0201d850(u32);
-    static void func_0201e220(int);
-    static void func_0201eaac();
-    static void func_0201ef38();
-    static void func_0201ef50(int);
-    static void func_0201f108();
-    static void func_0201f138();
-    static void func_0201f32c(int);
-    static int func_0201fb4c();
-    static void func_0201fc88(s16);
-    static void func_0201aca4();
-    static void func_0201adfc();
-    static void func_0201b100(int);
-    static void func_0201b388(int);
-    static void func_0201b6f8(int);
-    static void func_02031028(int);
-    static void func_0203128c();
-    static void func_02031428();
-    static void func_020316d8(int, int, u32, void *);
-    static void func_020318a4(int);
-    static void func_020319fc(int);
-    static void func_02031cd4(void *);
-    static int func_020321fc();
-    static void func_020326ac();
-    static void func_02032f54();
+    static void DisplayBootConfirmText(int);
+    static void DisplayGameOverText(short);
+    static void DisplayCenteredMessage(int);
+    static void DrawCenteredLines(int, int);
+    static void DrawCourseTitle(u32);
+    static void DisplayThreeLines(int);
+    static void ResetGlobals();
+    static void CloseDemoMessage();
+    static void DisplayCreditText(int);
+    static void ResetSubBg0ScreenMap();
+    static void OpenDemoMessage();
+    static void OpenMessage(int);
+    static int ShouldLowerMusic();
+    static void OpenObjectMessage(s16);
+    static void AddNumber();
+    static void ScrollText();
+    static void DrawGlyphRun(int);
+    static void DrawLine(int);
+    static void MeasureLine(int);
+    static void LoadPlayerNameVS(int);
+    static void AddNumberVS();
+    static void ScrollTextVS();
+    static void BlitGlyphVS(int, int, u32, void *);
+    static void DrawGlyphRunVS(int);
+    static void DrawLineVS(int);
+    static void MeasureLineVS(void *);
+    static int UpdateWindowVS();
+    static void UpdateVS();
+    static void UpdateOpenMessageVS();
     static void func_02032f9c(int);
-    static void func_020331fc(int, int, int);
-    static void func_02033390(int);
+    static void DisplayPlayerNameVS(int, int, int);
+    static void ClearTextLayerVS(int);
     static void func_02033464(int, int, int);
-    static void func_020337ec();
-    static void func_020338b0(int, int, short, int);
-    static void func_02033a80(int);
-    static void func_02033bb8(int);
-    static void func_02033e50(int, int);
-    static void func_02034504();
-    static void func_020345b0(int);
+    static void DisplayRecruitTextVS();
+    static void DisplayMessageVS(int, int, short, int);
+    static void DisplayCenteredMessageVS(int);
+    static void DisplayControlSettingsTextVS(int);
+    static void DrawCenteredLinesVS(int, int);
+    static void ResetGlobalsVS();
+    static void OpenMessageVS(int);
 #endif
 };
 

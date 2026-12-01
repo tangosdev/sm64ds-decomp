@@ -3,6 +3,7 @@
   "module": "ov006",
   "source": "src/minigames/d_s_mg_flower.cpp",
   "promoted_source": "src/minigames/d_s_mg_flower.cpp",
+  "production_mode": "intact-object",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -21,6 +22,11 @@
       "name": ".text",
       "start": "0x0212a554",
       "end": "0x0212b890"
+    },
+    {
+      "name": ".data",
+      "start": "0x021401d0",
+      "end": "0x021402e0"
     }
   ],
   "functions": [
@@ -102,7 +108,64 @@
       "ordinal": 10
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "sFlowerBgUpNcgPath",
+      "address": "0x021401d0",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the upper background graphics"
+    },
+    {
+      "symbol": "sFlowerBgDownNcgPath",
+      "address": "0x021401f4",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the lower background graphics"
+    },
+    {
+      "symbol": "sFlowerBgUpNscPath",
+      "address": "0x02140218",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the upper background screen map"
+    },
+    {
+      "symbol": "sFlowerBgDownNscPath",
+      "address": "0x0214023c",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the lower background screen map"
+    },
+    {
+      "symbol": "sFlowerBgUpNclPath",
+      "address": "0x02140260",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the upper background palette"
+    },
+    {
+      "symbol": "sFlowerBgDownNclPath",
+      "address": "0x02140284",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the lower background palette"
+    },
+    {
+      "symbol": "sFlowerNcgPath",
+      "address": "0x021402a8",
+      "size": "0x1c",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the flower graphics"
+    },
+    {
+      "symbol": "sFlowerNclPath",
+      "address": "0x021402c4",
+      "size": "0x1c",
+      "binding": "STB_GLOBAL",
+      "evidence": "NUL-terminated path of the flower palette"
+    }
+  ],
   "bss": [],
   "compiler_only_output": [
     {
@@ -113,10 +176,9 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "The Vector2 locals in dScMgFlower_c::Behavior reproduce all eleven licensed TU functions unchanged; mwccarm also emits this 4-byte vague-linkage copy of Vector2's empty destructor. It is the same body as the ARM9 NullDestructor_0203d47c at 0x0203d47c, as established for other Vector2-using TUs, and no relocation from this module targets the duplicate."
+      "reason": "The Vector2 locals in dScMgFlower_c::Behavior reproduce all eleven licensed TU functions unchanged; mwccarm also emits this 4-byte vague-linkage copy of Vector2's empty destructor. It is the same body as the ARM9 _ZN7Vector2D1Ev at 0x0203d47c, as established for other Vector2-using TUs, and no relocation from this module targets the duplicate."
     },
     {
       "symbol": "_ZN19dScMgSingle3DBase_cD2Ev",
@@ -317,7 +379,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "scratch-link-verified",
+      "result": "scratch-data-verified",
       "scratch": "build/tu/ov006-dScMgFlower_c/link (gitignored)",
       "phases": {
         "delink": true,
@@ -325,12 +387,12 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
         "start": "0x0212a554",
-        "end": "0x0212b7f8",
+        "end": "0x0212b890",
         "differingBytes": 0,
         "firstDiff": null
       },
@@ -338,22 +400,93 @@
         {
           "section": ".text",
           "start": "0x0212a554",
-          "end": "0x0212b7f8",
+          "end": "0x0212b890",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x021401d0",
+          "end": "0x021402e0",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 9
+          "LICENSED": 19
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
-        "objisolate": null,
+        "groups": [
+          {
+            "section": ".data",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "desired": [
+              11,
+              10,
+              9,
+              8,
+              12,
+              7,
+              5,
+              6
+            ]
+          }
+        ],
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "desired": [
+                11,
+                10,
+                9,
+                8,
+                12,
+                7,
+                5,
+                6
+              ],
+              "slots": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "symbolIndices": 8,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,

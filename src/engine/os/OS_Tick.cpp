@@ -24,9 +24,9 @@ extern "C" {
 
 extern void OSi_SetTimerReserved(int timerNum);
 
-extern u16 data_020a6430;          /* OSi_UseTick */
-extern int data_020a6434;          /* OSi_NeedResetTimer */
-extern volatile u64 data_020a6438; /* OSi_TickCounter */
+u16 data_020a6430;          /* OSi_UseTick */
+int data_020a6434;          /* OSi_NeedResetTimer */
+volatile u64 data_020a6438; /* OSi_TickCounter */
 
 void OSi_CountUpTick(void);
 

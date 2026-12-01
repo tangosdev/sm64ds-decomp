@@ -9,7 +9,7 @@
  * sign model and lays the collider.
  *
  * What stays: Vec3_ApproachHorz / AngleDiff have no shared header.
- * What stays: daPly_c::func_ov002_020bec9c, the player's SetAnim wrapper,
+ * What stays: daPly_c::SetSignAnim, the player's SetAnim wrapper,
  *   is still named by address. Naming belongs to the daPly_c TU.
  * What stays: Behavior copies the player's position through a scoped
  *   `const Vector3 &`. The ROM holds that base pointer, and a plain
@@ -31,8 +31,14 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
  * at the end of this file so the constructor does not enter .text. */
 extern ModelFile data_ov085_02130858;
 
-/* the collider's offset, in .rodata */
-extern Vector3 data_ov085_0212f29c;
+/* Collider offset in .rodata: fx32 0, -40.0 (20.12), 0. A Vector3 global
+ * would register ~Vector3() and leave the words for __sinit to store. */
+typedef struct {
+    fx32 x;
+    fx32 y;
+    fx32 z;
+} KanbanColliderOffset;
+extern const KanbanColliderOffset data_ov085_0212f29c = {0, -0x28000, 0};
 
 /* local extern: no shared header declares these. */
 extern "C" {
@@ -82,12 +88,12 @@ int daObjKanban_c::Behavior() {
                     mState += 1;
                 } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), 0x800)) {
                     mState += 1;
-                    tgt->func_ov002_020bec9c(1, 0, 0x1000, 0);
+                    tgt->SetSignAnim(1, 0, 0x1000, 0);
                 }
                 break;
             case 1:
                 if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
-                    tgt->func_ov002_020bec9c(0, 0, 0x1000, 0);
+                    tgt->SetSignAnim(0, 0, 0x1000, 0);
                     mState += 1;
                 }
                 break;

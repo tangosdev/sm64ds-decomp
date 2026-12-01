@@ -19,6 +19,7 @@
  * this ROM.
  */
 #include "nitro/card/card_rom.h"
+#include "nitro/card/card_pullOut.h"
 #include "nitro/hw/registers.h"
 #include "nitro/os/cache.h"
 #include "nitro/os/interrupt.h"
@@ -54,9 +55,6 @@
 /* The ITCM's start address, relocated: the ROM points it at 0x01ff8000,
  * where the symbol table names the first function autoloaded there. */
 extern char func_01ff8000;
-/* local extern: card_pullOut.c's CARD_InitPulledOutCallback in pret, still
- * unnamed in src/engine/card/CARD_PullOut.cpp, which no header declares. */
-extern void func_02061138(void);
 
 /* The card's read state: the installed read function, ROMCTRL, the cached
    page pointer and the page cache itself (CARDRomStat, card_rom.h). */
@@ -341,6 +339,6 @@ void CARD_Init(void) {
 
         rom_stat.read_func = CARDi_ReadCard;
 
-        func_02061138();
+        CARD_InitPulledOutCallback();
     }
 }

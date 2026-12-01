@@ -49,7 +49,7 @@ struct BCA_File;
 extern "C" void Vec3_Lsl(Vector3 *out, const Vector3 *in, int n);
 extern "C" void Vec3_Asr(void *dst, void *src, int n);
 /* local extern: CalcLib.h clashes with this TU's C Vec3_Asr (void *) and Vec3_Lsl (non-const source) */
-extern "C" int Vec3_Dist(const Vector3 *a, const Vector3 *b);
+extern "C" int Vec3_Dist(const VecFx32 *a, const VecFx32 *b);
 /* local extern: CalcLib.h clashes with this TU's C Vec3_Asr (void *) and Vec3_Lsl (non-const source) */
 extern "C" int Vec3_HorzDist(const Vector3 *a, const Vector3 *b);
 /* local extern: CalcLib.h clashes with this TU's C Vec3_Asr (void *) and Vec3_Lsl (non-const source) */

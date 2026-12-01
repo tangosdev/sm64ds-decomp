@@ -778,12 +778,12 @@ void dScStage_c::RenderBouncingArrows() {
     A = gGamePaused;
     if ((A == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
         (A != 0 && (unsigned char)(sPauseState + 0xf7) <= 2u)) {
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 64, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 128, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 192, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 64, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 128, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 192, r4, -1, -1, 0x1000, 0x1000, 0, -1);
     } else {
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 12, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, &OAM::BOUNCING_ARROW, 244, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 12, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 244, r4, -1, -1, 0x1000, 0x1000, 0, -1);
     }
 }
 void dScStage_c::LC_Render() {
@@ -3178,7 +3178,7 @@ void GiveVsStars(int idx, int delta) {
 
 int dScStage_c::IsPauseDisabled() {
     daPly_c *p = gPlayers[0];
-    if (p != 0 && p->func_ov002_020bd8ac() == 0)
+    if (p != 0 && p->HasControl() == 0)
         return 1;
     return 0;
 }
@@ -4013,9 +4013,9 @@ int dScStage_c::Render() {
     return 1;
 }
 
-void func_02032f54();
+void UpdateOpenMessageVS();
 void func_02011c24();
-void func_020345b0(int a);
+void OpenMessageVS(int a);
 extern "C" {
 void func_020199a4();
 void func_02019a58();
@@ -4050,7 +4050,7 @@ int dScStage_c::Behavior() {
         } else {
             u8 c9c = data_0209fc9c;
             if (c9c != 0) {
-                Message::func_02032f54();
+                Message::UpdateOpenMessageVS();
                 if (data_0209fcc8 >= 7u)
                     func_020199a4();
                 return 1;
@@ -4062,7 +4062,7 @@ int dScStage_c::Behavior() {
                         func_02012790(0x123);
                         func_02011c24();
                         func_02030a78();
-                        Message::func_020345b0(0x13);
+                        Message::OpenMessageVS(0x13);
                     }
                     return 1;
                 }

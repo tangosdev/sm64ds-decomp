@@ -49,10 +49,12 @@ extern double fabs(double x);
 extern const unsigned short data_02086a58[132];
 extern char data_0209a5ec[];
 extern char data_0209a5f4[];
-extern char data_0209a5fc[];
-extern char data_0209a600[];
-extern char data_0209a604[];
-extern char data_0209a60c[];
+/* The four specials whose sizes ascend. The signed forms on either side
+   are shorter or longer and would sort out of address order. */
+char data_0209a5fc[4] = "INF";
+char data_0209a600[4] = "inf";
+char data_0209a604[8] = "-NAN";
+char data_0209a60c[8] = "-nan";
 extern char data_0209a614[];
 extern char data_0209a618[];
 extern char data_0209a61c[];

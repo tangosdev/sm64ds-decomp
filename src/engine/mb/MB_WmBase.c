@@ -67,9 +67,10 @@ extern WmWork *sWmWork;
 extern WMScanParam sScanParam;
 /* The smallest frame a parent sends (6), the SDK's MB_COMM_P_SENDLEN_MIN
  * side of MBi_SendMP. */
-extern int data_0209a088;
-/* MB_Init's cursor over the parent name, a static in the SDK's MB_Init. */
-extern u16 *data_0209a084;
+extern u16 data_0209a08c[];
+int data_0209a088 = 6;
+u16 *data_0209a084 = data_0209a08c;
+u16 data_0209a08c[] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
 
 /* nitro/math.h's round-up, which MB_Init uses to align the caller's work
  * buffer to a cache line before carving it. */

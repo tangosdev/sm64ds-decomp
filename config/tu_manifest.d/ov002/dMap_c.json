@@ -33,6 +33,12 @@
       "name": ".bss",
       "start": "0x02111160",
       "end": "0x02111178"
+    },
+    {
+      "name": ".data.w10bb7c",
+      "start": "0x0210c158",
+      "end": "0x0210c208",
+      "input_section": ".data"
     }
   ],
   "functions": [
@@ -121,7 +127,40 @@
       "ordinal": 11
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTS6dMap_c",
+      "address": "0x0210c158",
+      "size": "0x8",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "g_profile_MAP",
+      "address": "0x0210c160",
+      "size": "0x8",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTI6dMap_c",
+      "address": "0x0210c168",
+      "size": "0xc",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZN3OAM15MM_PLAYER_ICONSE",
+      "address": "0x0210c174",
+      "size": "0x44",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTV6dMap_c",
+      "address": "0x0210c1c0",
+      "emitted_storage_address": "0x0210c1b8",
+      "address_point_bias": "0x8",
+      "size": "0x50",
+      "evidence": "compiler storage includes the two-word vtable preamble; the configured public address point is eight bytes later"
+    }
+  ],
   "bss": [
     {
       "symbol": "@528",
@@ -183,27 +222,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x02086e78",
       "reason": "Typeinfo for dBase_c. ROM home arm9:0x02086e78."
-    },
-    {
-      "symbol": "_ZTS6dMap_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x0210c158",
-      "reason": "This class's type-name string. ov002:0x0210c158 holds 6dMap_c (8 bytes with the NUL)."
-    },
-    {
-      "symbol": "_ZTI6dMap_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x0210c168",
-      "reason": "This class's typeinfo. ROM home ov002:0x0210c168; its base word resolves to _ZTI7dBase_c."
-    },
-    {
-      "symbol": "_ZTV6dMap_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x0210c1c0",
-      "reason": "Vtable for the key function. ROM home ov002:0x0210c1c0 is the address point; the object also holds the 8-byte RTTI preamble. Production isolation rebinds references and discards this copy."
     }
   ],
   "notes": [
@@ -346,11 +364,18 @@
           "start": "0x02111160",
           "end": "0x02111178",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data.w10bb7c",
+          "start": "0x0210c158",
+          "end": "0x0210c208",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 16
+          "LICENSED": 21
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -361,19 +386,19 @@
           {
             "section": ".init",
             "original": [
-              47
+              51
             ],
             "desired": [
-              47
+              51
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              45
+              49
             ],
             "desired": [
-              45
+              49
             ]
           },
           {
@@ -386,9 +411,57 @@
               5,
               6
             ]
+          },
+          {
+            "section": ".data.w10bb7c",
+            "original": [
+              34,
+              36,
+              38,
+              40,
+              41
+            ],
+            "desired": [
+              40,
+              34,
+              41,
+              36,
+              38
+            ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data.w10bb7c",
+              "original": [
+                34,
+                36,
+                38,
+                40,
+                41
+              ],
+              "desired": [
+                40,
+                34,
+                41,
+                36,
+                38
+              ],
+              "slots": [
+                34,
+                36,
+                38,
+                40,
+                41
+              ]
+            }
+          ],
+          "symbolIndices": 5,
+          "sectionLinks": 0,
+          "sectionInfos": 4,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -451,9 +524,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@548",
+      "from": "@554",
       "to": "@528",
-      "evidence": "compiler temp: mwcc numbers sMapScreenCenter's registration node @511, which ov091 already defines; this row maps it to the unused same-length @528. No bytes or relocations change. Re-keyed from @547 to @562 (symtab index 30, the only renamed symbol; every non-strtab section byte-identical) when d_map.cpp included dFdBrightness_c.h to read data_0209f5bc as the scene fader instead of the file-local VtblOwner slice. Re-keyed from @562 to @570 when Re-keyed from @562 to @570 when d_map.cpp included nitro/fx/fx_trig.h (#821).. Re-keyed from @570 to @573 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @570 to @511 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @514 to @517 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @517 to @514 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @514 to @551 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @551 to @553 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @557 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @557 to @552 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @552 to @548 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object)."
+      "evidence": "compiler temp: mwcc numbers sMapScreenCenter's registration node @511, which ov091 already defines; this row maps it to the unused same-length @528. No bytes or relocations change. Re-keyed from @547 to @562 (symtab index 30, the only renamed symbol; every non-strtab section byte-identical) when d_map.cpp included dFdBrightness_c.h to read data_0209f5bc as the scene fader instead of the file-local VtblOwner slice. Re-keyed from @562 to @570 when Re-keyed from @562 to @570 when d_map.cpp included nitro/fx/fx_trig.h (#821).. Re-keyed from @570 to @573 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @570 to @511 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @514 to @517 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @517 to @514 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @514 to @551 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @551 to @553 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @557 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @557 to @552 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @552 to @548 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @548 to @554 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -506,6 +579,406 @@
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210804c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c160",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z16dMap_c_classInitv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fb8bc"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c168",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c16c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS6dMap_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210c158"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c170",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI7dBase_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02086e78"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c174",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM13MM_MARIO_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab800"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c178",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_MARIO_L_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab820"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c17c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_MARIO_W_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab808"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c180",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM20MM_MARIO_NO_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab838"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c184",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_LUIGI_M_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab870"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c188",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM13MM_LUIGI_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab850"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c18c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_LUIGI_W_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab858"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c190",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM20MM_LUIGI_NO_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab888"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c194",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_WARIO_M_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab8d0"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c198",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_WARIO_L_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab8b8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c19c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM13MM_WARIO_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab8a0"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM20MM_WARIO_NO_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab8a8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_YOSHI_M_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab908"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_YOSHI_L_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab8f0"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM19MM_YOSHI_W_CAP_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab920"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM13MM_YOSHI_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab8e8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN3OAM13MM_LUIGI_ICONE",
+      "addend": 0,
+      "target_module": "ov001",
+      "target_address": "0x020ab850"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI6dMap_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210c168"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fb38c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043c78"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7dBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02013ef4"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f9e8c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043bac"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043b2c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020fa690"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043afc"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043af8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f9e98"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac8"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac4"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f9e94"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c1fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c200",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_cD1Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f975c"
+    },
+    {
+      "section": ".data.w10bb7c",
+      "source": "0x0210c204",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN6dMap_cD0Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020f978c"
     }
   ]
 }

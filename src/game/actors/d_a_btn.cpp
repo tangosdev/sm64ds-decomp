@@ -18,8 +18,9 @@
  *    9 UpdateKingBeaten  the king beaten, waiting to go
  *   10 UpdateWobbling  wobbling from a hit in front
  *   11 UpdateKnockedOver  knocked over from behind
- * The handlers are daBtn_c methods; their original names are unknown, so they
- * keep the address spellings.
+ * The handler names are coined; EAD's are unknown. Where the N64 Whomp has
+ * the same routine (whomp.inc.c in the public n64decomp/sm64), the helper
+ * takes its N64 name: PlaySfxFromPoundAnimation, OnGround, KingOnGround.
  *
  * The file tables: data_ov079_021275ec holds the plain Whomp's five
  * animation handles and, from data_ov079_02127600 on, the king's six, read
@@ -28,8 +29,8 @@
  * king's face texture 02128178, the collision meshes data_ov079_02127bf0[2].
  *
  * Known limits:
- * - func_ov079_02123804 reacts to a hit but nothing in the cartridge's
- *   relocations calls it.
+ * - OnHitByEgg's one caller is daYegg_c::HandleWallHit, a Yoshi egg hitting
+ *   the body; the call's relocation is ambiguous across ov077..ov080.
  * - func_ov079_02123d4c is really a Vector3-by-value member of daBtn_c, but
  *   that spelling gives the named return local its own stack home (no NRVO,
  *   +0xc): it stays a free function and callers use the vecret view.
@@ -257,8 +258,8 @@ int daBtn_c::InitResources() {
         mHitPoints = 1;
     }
 
-    func_ov079_02124188();
-    func_ov079_02124008();
+    UpdateModelAndShadow();
+    UpdateClsnMatrix();
 
     idx = mIsKing;
     if (idx == 0) {
@@ -401,10 +402,10 @@ int daBtn_c::Behavior() {
         }
     }
 
-    func_ov079_02124188();
+    UpdateModelAndShadow();
 
-    if (func_ov079_021243e0(0) == 0 || func_ov079_02123a8c() != 0) {
-        func_ov079_02124008();
+    if (IsClsnOutOfRange(0) == 0 || EnableClsnNearEgg() != 0) {
+        UpdateClsnMatrix();
     }
 
     mTouched = 0;
@@ -520,7 +521,7 @@ void daBtn_c::UpdateWaiting() {
                               0);
             break;
         }
-        func_ov079_02125504();
+        PlaySfxFromPoundAnimation();
     } else {
         if (mNearestDist < 0x3e8000) {
             mState = 1;
@@ -608,7 +609,7 @@ void daBtn_c::UpdateWalking() {
 }
 
 /* State 2, the king's walk: turn toward the nearest player and shove them
-   aside (func_ov079_02123bcc), speed up within 0x5dc000 and lean (state 3)
+   aside (PushNearestPlayer), speed up within 0x5dc000 and lean (state 3)
    at a non-mega player dead ahead within 0x190000. If the nearest player
    ends up more than 0x37f000 below, give up: restore the music and put the
    king back where and how it spawned, waiting (state 0). */
@@ -624,7 +625,7 @@ void daBtn_c::UpdateKingWalking() {
 
     mHorzSpeed = data_ov079_021275dc[mIsKing];
     mAnmModel.speed = 0x1000;
-    func_ov079_02123bcc();
+    PushNearestPlayer();
 
     ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
     mAngle.y = mPrevAngle.y;
@@ -644,7 +645,7 @@ void daBtn_c::UpdateKingWalking() {
         }
     }
 
-    func_ov079_02125504();
+    PlaySfxFromPoundAnimation();
     mAnmModel.Advance();
 
     r = mPlayers[mNearestPlayer];
@@ -688,11 +689,11 @@ void daBtn_c::UpdateKingWalking() {
     }
 }
 
-/* The walk cycle's footfalls: on the walk animation, frames 0..7 and
+/* N64: whomp_play_sfx_from_pound_animation. The walk cycle's footfalls: on the walk animation, frames 0..7 and
    0x1e..0x26 are a foot coming down -- stop, and once per footfall play the
    step, shake the camera (unless flag 0x800000 of gNextActorUpdateMask is set) and
    kick up dust beside the body, left or right by the frame. */
-void daBtn_c::func_ov079_02125504() {
+void daBtn_c::PlaySfxFromPoundAnimation() {
     unsigned int frame;
     Vector3 v[2];
     s16 t;
@@ -844,7 +845,7 @@ void daBtn_c::UpdateSlammingDown() {
    because it is positional. */
 #pragma long_calls on
 void daBtn_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daBtn_c *>(owner)->func_ov079_02125058(other);
+    static_cast<daBtn_c *>(owner)->OnStoodOn(other);
 }
 #pragma long_calls off
 
@@ -858,7 +859,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
    other touch pays out one coin per contact while mCoinsLeft lasts -- for
    the king only when the player stands at least 0x2bc000 above it in
    states 1 and 2. */
-void daBtn_c::func_ov079_02125058(dActor_c *other) {
+void daBtn_c::OnStoodOn(dActor_c *other) {
     /* v1/v2 take the player's position; w1/w2 are the copies handed to
        SpawnCoins. All four are stored, as in the ROM. */
     Vector3 v1, v2;
@@ -904,12 +905,12 @@ void daBtn_c::func_ov079_02125058(dActor_c *other) {
     }
 }
 
-/* The king's lying-down phase of state 6. A ground-pound on its back
+/* N64: king_whomp_on_ground. The king's lying-down phase of state 6. A ground-pound on its back
    (mPounded) costs a hit point, with a sound and a burst at the player's
    feet: the last one defeats it (state 8), any other swaps the face texture
    and moves on to the hurt shake -- ten frames of bobbing -- before phase
    10 gets it up. */
-void daBtn_c::func_ov079_02124ed4() {
+void daBtn_c::KingOnGround() {
     mAnmModel.Advance();
     mCoinGiven = 0;
     if (mSubState == 0) {
@@ -950,10 +951,10 @@ void daBtn_c::func_ov079_02124ed4() {
     }
 }
 
-/* The plain Whomp's lying-down phase of state 6: a ground-pound on its
+/* N64: whomp_on_ground. The plain Whomp's lying-down phase of state 6: a ground-pound on its
    back (mPounded) pays out five coins and defeats it (state 8); a plain
    touch only advances the phase, and letting go resets it. */
-void daBtn_c::func_ov079_02124dec() {
+void daBtn_c::OnGround() {
     /* v1 is a second copy of the coin point that the ROM also stores;
        dropping it shrinks the function 0xe8 -> 0xd8. */
     Vector3 v1;
@@ -1005,9 +1006,9 @@ void daBtn_c::UpdateGettingUp() {
         unk_3cc = 0;
         unk_3d0 = 0;
         if (mIsKing != 0)
-            func_ov079_02124ed4();
+            KingOnGround();
         else
-            func_ov079_02124dec();
+            OnGround();
 
         {
             int lim = mIsKing * 20 + 100;
@@ -1244,7 +1245,7 @@ void daBtn_c::UpdateKnockedOver() {
    body it is off, for the king outside state 0 it is on, otherwise it is on
    while the closest player is within `range` (default: eight clip radii
    from the clip centre). Returns 1 when the collider was left off. */
-int daBtn_c::func_ov079_021243e0(int range) {
+int daBtn_c::IsClsnOutOfRange(int range) {
     Vector3 v;
     daPly_c *player;
     int dist;
@@ -1289,7 +1290,7 @@ int daBtn_c::func_ov079_021243e0(int range) {
    bone's rotation back into mBodyPitch/Yaw/Roll, and drop the shadow: its
    matrix sits under the body's centre, pushed out along the tilt, turned
    to the body's heading. */
-void daBtn_c::func_ov079_02124188() {
+void daBtn_c::UpdateModelAndShadow() {
     Vector3 pos;
     Vector3 asr;
     int shadowRad;
@@ -1346,7 +1347,7 @@ void daBtn_c::func_ov079_02124188() {
    rotation (yaw always; pitch and half the roll except while walking,
    states 1 and 7), squashed vertically as the body tilts, and placed at the
    actor, raised by mTipLift and lowered again by the squash. */
-void daBtn_c::func_ov079_02124008() {
+void daBtn_c::UpdateClsnMatrix() {
     s16 a = (mAngle.x + mBodyPitch);
     int s;
     u8 n = mIsKing;
@@ -1479,7 +1480,7 @@ extern "C" void func_ov079_02123d4c(Vector3 *out, daBtn_c *self) {
    sideways and 0xe1000 along the line to them, measured on the bearing
    mTargetAngle), move them 5 units along the body's heading. Returns 1 when
    it did. */
-int daBtn_c::func_ov079_02123bcc() {
+int daBtn_c::PushNearestPlayer() {
     int v[6];
     int dist, rangle, idx, hc, hs, idx2, nx, nz;
     daPly_c *player;
@@ -1546,7 +1547,7 @@ Vector3 daBtn_c::OnAimedAtWithEggReturnVec() {
 
 /* The mesh collider also stays on while the nearest actor of ID 9 is within
    eight clip radii of the egg-aim point. Returns 1 when it did. */
-int daBtn_c::func_ov079_02123a8c() {
+int daBtn_c::EnableClsnNearEgg() {
     Vector3 v;
 
     if (mShouldRender == 0)
@@ -1583,8 +1584,9 @@ inline s32 daBtn_c::GetState() const {
    a coin at the attacker and is knocked over (state 11). Only a walking or
    turning body reacts (states 1, 2, 7, 10), or a waiting one (0) -- for the
    king only before its introduction starts. The interrupted state is saved
-   for resuming. Nothing in the cartridge's relocations calls this. */
-void daBtn_c::func_ov079_02123804(dActor_c *other) {
+   for resuming. The one caller is daYegg_c::HandleWallHit: `other` is the
+   Yoshi egg that hit the body. */
+void daBtn_c::OnHitByEgg(dActor_c *other) {
     Vector3 v;
     s16 sinv, cosv;
     int ang;

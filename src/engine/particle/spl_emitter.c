@@ -20,7 +20,7 @@ void SPLUtil_SetTexture(struct SPLTexture *self) {
    definition does not animate its texture. The name is pret's SPL's, for
    the same role (SPLManager_DrawParticles' `hasTexAnim ? SPLUtil_SetTexture
    : SPLUtil_SetTexture_Stub`). */
-void SPLUtil_SetTexture_Stub(void *texture) {}
+void SPLUtil_SetTexture_Stub(struct SPLTexture *texture) {}
 
 /* recovered: shared common types */
 struct H2 {
@@ -461,36 +461,36 @@ void SPLEmitter_Update(void *manager, void *self) {
  * texture rebind each particle's own before drawing it
  * (SPLUtil_SetTexture_Stub is the no-op). pret's SPL splits this into SPLManager_DrawParticles and
  * SPLManager_DrawChildParticles. */
-void SPLManager_DoDraw(char *self) {
-    ManagerView *mgr = (ManagerView *)self;
+void SPLManager_DoDraw(void *self) {
+    ManagerView *mgr = self;
     ParticleSystem *system = mgr->mCurrentSystem;
     PtclDef *def = system->mDefinition;
     ParticleElement *n;
     PtclData *data = def->data;
-    void (*draw)(void *, void *) = 0;
-    void (*setTexture)(void *);
+    void (*draw)(ManagerView *, ParticleElement *) = 0;
+    void (*setTexture)(struct SPLTexture *);
 
-    SPLUtil_SetTexture((struct SPLTexture *)&mgr->mTextures[data->texture]);
+    SPLUtil_SetTexture(&mgr->mTextures[data->texture]);
 
     switch (data->drawType) {
     case 0:
-        draw = (void (*)(void *, void *))SPLDraw_Billboard;
+        draw = SPLDraw_Billboard;
         break;
     case 1:
-        draw = (void (*)(void *, void *))SPLDraw_DirectionalBillboard;
+        draw = SPLDraw_DirectionalBillboard;
         break;
     case 2:
-        draw = (void (*)(void *, void *))SPLDraw_Polygon;
+        draw = SPLDraw_Polygon;
         break;
     }
 
-    setTexture = data->hasTexAnim ? (void (*)(void *))SPLUtil_SetTexture : SPLUtil_SetTexture_Stub;
+    setTexture = data->hasTexAnim ? SPLUtil_SetTexture : SPLUtil_SetTexture_Stub;
 
     n = system->particles.head;
     if (n != 0) {
         do {
             setTexture(&mgr->mTextures[n->texture]);
-            draw(self, n);
+            draw(mgr, n);
             n = n->next;
         } while (n != 0);
     }
@@ -498,17 +498,17 @@ void SPLManager_DoDraw(char *self) {
     if (!data->hasChildResource)
         return;
 
-    SPLUtil_SetTexture((struct SPLTexture *)&mgr->mTextures[def->child->texture]);
+    SPLUtil_SetTexture(&mgr->mTextures[def->child->texture]);
 
     switch (def->child->flags.drawType) {
     case 0:
-        draw = (void (*)(void *, void *))SPLDraw_Child_Billboard;
+        draw = SPLDraw_Child_Billboard;
         break;
     case 1:
-        draw = (void (*)(void *, void *))SPLDraw_Child_DirectionalBillboard;
+        draw = SPLDraw_Child_DirectionalBillboard;
         break;
     case 2:
-        draw = (void (*)(void *, void *))SPLDraw_Child_Polygon;
+        draw = SPLDraw_Child_Polygon;
         break;
     }
 
@@ -516,7 +516,7 @@ void SPLManager_DoDraw(char *self) {
     if (n == 0)
         return;
     do {
-        draw(self, n);
+        draw(mgr, n);
         n = n->next;
     } while (n != 0);
 }

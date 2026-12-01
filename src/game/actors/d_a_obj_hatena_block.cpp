@@ -71,7 +71,7 @@
  * descriptors. Their address labels remain configuration identities.
  *
  * NOT OWNED BY THIS TU (named where they live, not here):
- *   func_ov102_0214ad14 / 0214b384 -- daBmb_c helpers, called by
+ *   ChaseClosestPlayer / LightFuse -- daBmb_c helpers, called by
  *     SpawnPrizeBobOmb on the Bob-omb it spawns.
  *   daSCoin_c::Collect -- ov002; the bounce end calls it on a held
  *     SECRET_COIN (actorID 0x149).
@@ -981,8 +981,8 @@ void daObjHatenaBlock_c::SpawnPrizePowerUpItem() {
 }
 
 /* Bob-omb prize: spawns a BOMBHEI (param 4) at the prize point; if it
-   spawned, func_ov102_0214ad14 (daBmb_c: stores ClosestPlayer as its chase
-   target) and func_ov102_0214b384(0x3c) (daBmb_c.h: only shortens the
+   spawned, ChaseClosestPlayer (daBmb_c: stores ClosestPlayer as its chase
+   target) and LightFuse(0x3c) (daBmb_c.h: only shortens the
    fuse). Callers discard the result of that helper. */
 void daObjHatenaBlock_c::SpawnPrizeBobOmb() {
     Vector3 v;
@@ -990,8 +990,8 @@ void daObjHatenaBlock_c::SpawnPrizeBobOmb() {
     daBmb_c *a = (daBmb_c *)dActor_c::Spawn(ACTOR_BOMBHEI, 4, v, 0, mAreaId, -1);
     if (a == 0)
         return;
-    a->func_ov102_0214ad14();
-    a->func_ov102_0214b384(60);
+    a->ChaseClosestPlayer();
+    a->LightFuse(60);
 }
 
 /* Spawns n COINs (param 2) at *pos. Each coin gets a heading baseAngle + dir

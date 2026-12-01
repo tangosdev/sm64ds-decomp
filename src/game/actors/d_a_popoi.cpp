@@ -7,7 +7,7 @@
  * spot it spawned at; when the daPly_c comes within 1000 units of that spot (and
  * is not Metal or Mega and GetHurtState() is negative) it chases; when its
  * sensor touches the daPly_c it enters the Grab state, which launches them
- * (func_ov002_020db674 sets the daPly_c's heading, horizontal speed 0x28000 and
+ * (KnockBack sets the daPly_c's heading, horizontal speed 0x28000 and
  * vertical speed 0x70000, then calls daPly_c::ChangeState with
  * data_ov002_02110094, which symbols/verified.tsv names _ZN7daPly_c7ST_HURTE).
  * It is driven by a five-record state table of {enter, update} PMF pairs on
@@ -524,7 +524,7 @@ int daPopoi_c::EnterGrabState() {
  * sensor (mdCcAcPos_c) at the (0, 0, 44 units) offset data_ov077_02127a5c; then,
  * if the sensor's otherOwner names an actor, and that actor is the caught daPly_c, and
  * the daPly_c is not Metal, not Mega, not mIsNoControl and has a negative
- * GetHurtState(), launch them with func_ov002_020db674 (horizontal speed 0x28000 = 40
+ * GetHurtState(), launch them with KnockBack (horizontal speed 0x28000 = 40
  * units/frame, vertical speed 0x70000 = 112 units/frame, heading argument mAngle.y +
  * 0x8000; the callee stores that argument as the daPly_c's mPrevAngle.y and the argument
  * + 0x8000 as the daPly_c's mAngle.y, so the daPly_c ends up facing this actor's heading,
@@ -548,8 +548,8 @@ int daPopoi_c::UpdateGrabState() {
                         if (a->mIsMega == 0) {
                             if (!IsNoControl(a)) {
                                 if (a->GetHurtState() < 0) {
-                                    if ((a)->func_ov002_020db674(0x28000, 0x70000,
-                                                                 (short)(mAngle.y + 0x8000)) != 0) {
+                                    if ((a)->KnockBack(0x28000, 0x70000,
+                                                       (short)(mAngle.y + 0x8000)) != 0) {
                                         mCaughtPlayer = 0;
                                         func_02012694(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
                                     }

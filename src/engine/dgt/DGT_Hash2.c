@@ -9,7 +9,7 @@
  * function skip each overlay-table entry's file_id (SHA1ProcessMessageBlock), and
  * return the previous setting. FS_AttachOverlayTable turns it on around the
  * overlay table's digest check. */
-extern int data_020a80c4;
+int data_020a80c4;
 
 int DGT_SetOverlayTableMode(int flag) {
     int prev = data_020a80c4;
@@ -120,7 +120,7 @@ typedef struct {
     unsigned int w[4];
 } T4;
 
-extern T4 data_0209a054;
+T4 data_0209a054 = {{0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6}};
 
 #define SHA1CircularShift(bits, word) (((word) << (bits)) | ((word) >> (32 - (bits))))
 

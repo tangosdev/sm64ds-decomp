@@ -37,6 +37,11 @@
       "name": ".rodata",
       "start": "0x020ff0a0",
       "end": "0x020ff0d0"
+    },
+    {
+      "name": ".data",
+      "start": "0x021095ac",
+      "end": "0x0210966c"
     }
   ],
   "functions": [
@@ -258,7 +263,34 @@
       "ordinal": 30
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTI15daObjMarioCap_c",
+      "address": "0x021095ac",
+      "size": "0xc",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTS15daObjMarioCap_c",
+      "address": "0x021095b8",
+      "size": "0x12",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "g_profile_OBJ_MARIO_CAP",
+      "address": "0x021095cc",
+      "size": "0x1c",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTV15daObjMarioCap_c",
+      "address": "0x021095f0",
+      "emitted_storage_address": "0x021095e8",
+      "address_point_bias": "0x8",
+      "size": "0x84",
+      "evidence": "compiler storage includes the two-word vtable preamble; the configured public address point is eight bytes later"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov002_0210de00",
@@ -634,7 +666,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -677,11 +709,18 @@
           "end": "0x020ff0d0",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x021095ac",
+          "end": "0x0210966c",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 68
+          "LICENSED": 76
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -692,26 +731,24 @@
           {
             "section": ".init",
             "original": [
-              113
+              123
             ],
             "desired": [
-              113
+              123
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              111
+              121
             ],
             "desired": [
-              111
+              121
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              6,
               7,
               8,
               9,
@@ -721,67 +758,99 @@
               13,
               14,
               15,
+              16,
+              17,
               18,
               19,
-              23,
-              24,
-              27,
-              30,
-              31,
-              32,
-              35,
+              33,
               36,
-              37,
+              39,
               40,
               41,
               42,
               43,
+              44,
               45,
               46,
-              47,
-              48,
               49,
               50,
               51,
-              52,
-              53
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
             ],
             "desired": [
-              7,
-              9,
               14,
-              19,
-              11,
-              8,
-              15,
-              5,
-              18,
-              13,
-              6,
-              12,
               10,
-              36,
-              37,
-              43,
-              41,
-              42,
-              23,
-              24,
-              27,
-              30,
-              32,
-              31,
+              15,
+              13,
+              12,
+              9,
+              7,
+              18,
+              11,
+              17,
+              16,
+              8,
+              19,
               40,
-              35,
-              51,
-              47,
-              52,
-              53,
-              48,
+              42,
+              43,
               45,
-              49,
               46,
-              50
+              49,
+              50,
+              41,
+              39,
+              36,
+              51,
+              33,
+              44,
+              55,
+              60,
+              56,
+              57,
+              61,
+              58,
+              53,
+              59,
+              54
+            ]
+          },
+          {
+            "section": ".rodata",
+            "original": [
+              23,
+              25,
+              29,
+              31
+            ],
+            "desired": [
+              23,
+              25,
+              29,
+              31
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              47,
+              62,
+              63,
+              65
+            ],
+            "desired": [
+              47,
+              62,
+              63,
+              65
             ]
           }
         ],
@@ -790,8 +859,6 @@
             {
               "section": ".bss",
               "original": [
-                5,
-                6,
                 7,
                 8,
                 9,
@@ -801,71 +868,71 @@
                 13,
                 14,
                 15,
+                16,
+                17,
                 18,
                 19,
-                23,
-                24,
-                27,
-                30,
-                31,
-                32,
-                35,
+                33,
                 36,
-                37,
+                39,
                 40,
                 41,
                 42,
                 43,
+                44,
                 45,
                 46,
-                47,
-                48,
                 49,
                 50,
                 51,
-                52,
-                53
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61
               ],
               "desired": [
-                7,
-                9,
                 14,
-                19,
-                11,
-                8,
-                15,
-                5,
-                18,
-                13,
-                6,
-                12,
                 10,
-                36,
-                37,
-                43,
-                41,
-                42,
-                23,
-                24,
-                27,
-                30,
-                32,
-                31,
+                15,
+                13,
+                12,
+                9,
+                7,
+                18,
+                11,
+                17,
+                16,
+                8,
+                19,
                 40,
-                35,
-                51,
-                47,
-                52,
-                53,
-                48,
+                42,
+                43,
                 45,
-                49,
                 46,
-                50
+                49,
+                50,
+                41,
+                39,
+                36,
+                51,
+                33,
+                44,
+                55,
+                60,
+                56,
+                57,
+                61,
+                58,
+                53,
+                59,
+                54
               ],
               "slots": [
-                5,
-                6,
                 7,
                 8,
                 9,
@@ -875,30 +942,32 @@
                 13,
                 14,
                 15,
+                16,
+                17,
                 18,
                 19,
-                23,
-                24,
-                27,
-                30,
-                31,
-                32,
-                35,
+                33,
                 36,
-                37,
+                39,
                 40,
                 41,
                 42,
                 43,
+                44,
                 45,
                 46,
-                47,
-                48,
                 49,
                 50,
                 51,
-                52,
-                53
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61
               ]
             }
           ],
@@ -985,27 +1054,6 @@
       "canonical_module": "ov002",
       "canonical_address": "0x021081cc",
       "reason": "Inherited vague-linkage type-name string; romdata_check proves the natural compiler copy at its canonical ov002 home before text-only isolation discards it."
-    },
-    {
-      "symbol": "_ZTI15daObjMarioCap_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021095ac",
-      "reason": "OnYoshiTryEat is the key function, so it naturally emits the ROM-proven daObjMarioCap_c single-inheritance RTTI. romdata_check proves its complete record and its base relocation to _ZTI12dEnemyBase_c before text-only isolation discards the copy."
-    },
-    {
-      "symbol": "_ZTS15daObjMarioCap_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021095b8",
-      "reason": "OnYoshiTryEat naturally emits the ROM-proven daObjMarioCap_c type-name string. romdata_check proves its exact payload before text-only isolation discards the copy."
-    },
-    {
-      "symbol": "_ZTV15daObjMarioCap_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021095f0",
-      "reason": "OnYoshiTryEat is the key function and emits the complete 0x84-byte class vtable storage (two header words plus 31 slots, the dActor_c-derived table length). romdata_check applies the measured eight-byte public-address-point bias and proves every slot before text-only isolation discards the copy."
     }
   ],
   "externalized_output": [],
@@ -2050,73 +2098,433 @@
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS15daObjMarioCap_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021095b8"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI12dEnemyBase_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021081c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z25daObjMarioCap_c_classInitv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b8b98"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI15daObjMarioCap_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021095ac"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b86d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b8284"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109600",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109604",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109608",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b84a8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210960c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109610",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109614",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b83c4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109618",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210961c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109620",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b8394"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109624",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109628",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210962c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109630",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_cD1Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b6f18"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109634",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_cD0Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b6f68"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109638",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b8270"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210963c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b81e0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109640",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109644",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109648",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210964c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109650",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109654",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109658",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210965c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109660",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109664",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109668",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@1133",
-      "to": "@1119",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1081 to @1078 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1078 to @1014 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1014 to @1021 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1018 to @1019 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1019 to @1013 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1013 to @1011 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1011 to @1013 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1016 to @1020 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1022 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1024 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1027 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1030 to @1027 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1027 to @1135 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1135 to @1134 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1134 to @1133 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1134",
-      "to": "@2703",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1082 to @1079 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1079 to @1015 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1015 to @1022 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1019 to @1020 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1020 to @1014 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1014 to @1012 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1012 to @1014 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1017 to @1021 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1023 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1025 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1028 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1031 to @1028 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1028 to @1136 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1136 to @1135 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1135 to @1134 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1135",
-      "to": "@1121",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1083 to @1080 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1080 to @1016 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1016 to @1023 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1020 to @1021 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1021 to @1015 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1015 to @1013 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1013 to @1015 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1018 to @1022 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1024 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1026 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1029 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1032 to @1029 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1029 to @1137 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1137 to @1136 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1136 to @1135 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1136",
-      "to": "@2704",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1084 to @1081 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1081 to @1017 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1017 to @1024 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1021 to @1022 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1022 to @1016 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1016 to @1014 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1014 to @1016 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1019 to @1023 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1025 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1027 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1033 to @1030 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1030 to @1138 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1138 to @1137 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1137 to @1136 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1137",
-      "to": "@1123",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1085 to @1082 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1082 to @1018 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1018 to @1025 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1022 to @1023 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1023 to @1017 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1017 to @1015 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1015 to @1017 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1020 to @1024 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1026 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1028 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1034 to @1031 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1031 to @1139 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1139 to @1138 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1138 to @1137 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1138",
-      "to": "@2705",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1086 to @1083 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1083 to @1019 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1019 to @1026 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1023 to @1024 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1024 to @1018 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1018 to @1016 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1016 to @1018 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1021 to @1025 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1027 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1029 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1035 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1035 to @1032 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1032 to @1140 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1140 to @1139 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1139 to @1138 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1139",
-      "to": "@1125",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1087 to @1084 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1084 to @1020 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1020 to @1027 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1024 to @1025 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1025 to @1019 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1019 to @1017 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1017 to @1019 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1022 to @1026 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1028 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1036 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1036 to @1033 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1033 to @1141 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1141 to @1140 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1140 to @1139 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@1140",
-      "to": "@2706",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1088 to @1085 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1085 to @1021 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1021 to @1028 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1025 to @1026 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1026 to @1020 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1020 to @1018 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1018 to @1020 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1023 to @1027 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1029 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1037 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1037 to @1034 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1034 to @1142 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1142 to @1141 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1141 to @1140 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
       "from": "@1141",
-      "to": "@1127",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1089 to @1086 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1086 to @1022 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1022 to @1029 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1026 to @1027 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1027 to @1021 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1021 to @1019 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1019 to @1021 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1024 to @1028 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1035 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1038 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1038 to @1035 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1035 to @1143 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1143 to @1142 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1142 to @1141 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@1119",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1081 to @1078 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1078 to @1014 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1014 to @1021 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1018 to @1019 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1019 to @1013 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1013 to @1011 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1011 to @1013 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1016 to @1020 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1022 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1024 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1027 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1030 to @1027 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1027 to @1135 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1135 to @1134 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1134 to @1133 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1133 to @1141 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1142",
-      "to": "@2716",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1090 to @1087 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1087 to @1023 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1023 to @1030 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1027 to @1028 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1028 to @1022 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1022 to @1020 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1020 to @1022 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1025 to @1029 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1036 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1039 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1039 to @1036 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1036 to @1144 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1144 to @1143 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1143 to @1142 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@2703",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1082 to @1079 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1079 to @1015 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1015 to @1022 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1019 to @1020 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1020 to @1014 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1014 to @1012 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1012 to @1014 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1017 to @1021 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1023 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1025 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1028 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1031 to @1028 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1028 to @1136 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1136 to @1135 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1135 to @1134 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1134 to @1142 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1143",
-      "to": "@2717",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1091 to @1088 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1088 to @1024 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1024 to @1031 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1028 to @1029 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1029 to @1023 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1023 to @1021 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1021 to @1023 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1026 to @1030 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1037 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1040 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1040 to @1037 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1037 to @1145 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1145 to @1144 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1144 to @1143 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@1121",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1083 to @1080 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1080 to @1016 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1016 to @1023 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1020 to @1021 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1021 to @1015 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1015 to @1013 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1013 to @1015 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1018 to @1022 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1024 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1026 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1029 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1032 to @1029 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1029 to @1137 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1137 to @1136 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1136 to @1135 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1135 to @1143 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1144",
-      "to": "@2707",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1092 to @1089 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1089 to @1025 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1025 to @1032 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1029 to @1030 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1030 to @1024 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1024 to @1022 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1022 to @1024 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1027 to @1031 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1035 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1038 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1041 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1041 to @1038 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1038 to @1146 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1146 to @1145 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1145 to @1144 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@2704",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1084 to @1081 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1081 to @1017 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1017 to @1024 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1021 to @1022 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1022 to @1016 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1016 to @1014 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1014 to @1016 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1019 to @1023 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1025 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1027 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1033 to @1030 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1030 to @1138 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1138 to @1137 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1137 to @1136 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1136 to @1144 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1145",
+      "to": "@1123",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1085 to @1082 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1082 to @1018 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1018 to @1025 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1022 to @1023 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1023 to @1017 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1017 to @1015 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1015 to @1017 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1020 to @1024 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1026 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1028 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1034 to @1031 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1031 to @1139 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1139 to @1138 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1138 to @1137 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1137 to @1145 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1146",
+      "to": "@2705",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1086 to @1083 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1083 to @1019 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1019 to @1026 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1023 to @1024 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1024 to @1018 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1018 to @1016 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1016 to @1018 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1021 to @1025 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1027 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1029 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1035 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1035 to @1032 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1032 to @1140 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1140 to @1139 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1139 to @1138 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1138 to @1146 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1147",
+      "to": "@1125",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1087 to @1084 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1084 to @1020 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1020 to @1027 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1024 to @1025 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1025 to @1019 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1019 to @1017 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1017 to @1019 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1022 to @1026 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1028 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1036 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1036 to @1033 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1033 to @1141 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1141 to @1140 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1140 to @1139 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1139 to @1147 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1148",
+      "to": "@2706",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1088 to @1085 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1085 to @1021 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1021 to @1028 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1025 to @1026 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1026 to @1020 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1020 to @1018 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1018 to @1020 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1023 to @1027 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1029 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1037 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1037 to @1034 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1034 to @1142 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1142 to @1141 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1141 to @1140 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1140 to @1148 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1149",
+      "to": "@1127",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1089 to @1086 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1086 to @1022 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1022 to @1029 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1026 to @1027 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1027 to @1021 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1021 to @1019 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1019 to @1021 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1024 to @1028 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1030 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1035 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1038 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1038 to @1035 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1035 to @1143 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1143 to @1142 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1142 to @1141 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1141 to @1149 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1150",
+      "to": "@2716",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1090 to @1087 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1087 to @1023 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1023 to @1030 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1027 to @1028 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1028 to @1022 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1022 to @1020 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1020 to @1022 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1025 to @1029 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1031 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1036 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1039 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1039 to @1036 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1036 to @1144 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1144 to @1143 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1143 to @1142 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1142 to @1150 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1151",
+      "to": "@2717",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1091 to @1088 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1088 to @1024 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1024 to @1031 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1028 to @1029 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1029 to @1023 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1023 to @1021 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1021 to @1023 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1026 to @1030 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1032 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1037 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1040 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1040 to @1037 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1037 to @1145 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1145 to @1144 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1144 to @1143 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1143 to @1151 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1152",
+      "to": "@2707",
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1092 to @1089 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1089 to @1025 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1025 to @1032 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1029 to @1030 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1030 to @1024 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1024 to @1022 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1022 to @1024 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1027 to @1031 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1033 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1035 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1038 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1041 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1041 to @1038 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1038 to @1146 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1146 to @1145 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1145 to @1144 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1144 to @1152 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@1153",
       "to": "@2718",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1093 to @1090 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1090 to @1026 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1026 to @1033 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1030 to @1031 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1031 to @1025 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1025 to @1023 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1023 to @1025 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1028 to @1032 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1036 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1039 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1042 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1042 to @1039 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1039 to @1147 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1147 to @1146 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1146 to @1145 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az); replaced the local unsigned V16 angle triple with Vector3_16; baseline/candidate .bss records paired by section index, offset, size, binding and type, so the compiler-local label shifts down one Re-keyed from @1093 to @1090 when InitSlide's pointer launder became a plain |= on mdCcAc_c.vulnFlags, dropping three named locals (#821). Re-keyed from @1090 to @1026 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @1026 to @1033 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @1030 to @1031 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @1031 to @1025 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @1025 to @1023 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @1023 to @1025 after mHomePos became a Vector3 member and the wall normal and shadow probe Vector3 locals (measured from the compiled object). Re-keyed from @1028 to @1032 when InitResources' two param1 rewrites read through daObjMarioCap_c::GetParam1() instead of (u32) casts (#821 r81) (measured from the compiled object). Re-keyed to @1034 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1036 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1039 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @1042 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1042 to @1039 #821 r95: daObjMarioCap_c UpdateMatrix neg goto -> switch on mModelIndex; literal pool renumbered (measured from the compiled object). Re-keyed from @1039 to @1147 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1147 to @1146 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @1146 to @1145 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1145 to @1153 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "rodata": [

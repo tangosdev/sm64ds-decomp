@@ -230,7 +230,7 @@ void daYegg_c::HandleWallHit(int arg) {
     }
     if (!IsActorID(actor, ACTOR_BATAN) && !IsActorID(actor, ACTOR_BATANKING))
         return;
-    ((daBtn_c *)actor)->func_ov079_02123804(this);
+    ((daBtn_c *)actor)->OnHitByEgg(this);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -357,10 +357,10 @@ void daYegg_c::EnterDrop() {
 /* State 2 (WOBBLE), execute. While mWobbling is set it steps the X and Z tilt
  * (mAngle.x, mAngle.z) toward 0 by 0x400 a frame (a 64th of a turn) and clears
  * mWobbling once the X tilt and the Y angle are both 0. Otherwise it asks
- * func_ov002_020d5f98 about the daPly_c; on a yes, it sets the tilt from
+ * GetEggWobble about the daPly_c; on a yes, it sets the tilt from
  * the answer (b times two entries of the s16 table at 0x021000a8, indexed by
  * a*2) and sets mWobbling. Then, every frame: destroys the egg if
- * func_ov002_020d6048 says no for the daPly_c, clears and updates the
+ * IsInsideEgg says no for the daPly_c, clears and updates the
  * cylinder, moves the egg when it is not on the ground, and runs the ground
  * collision. */
 void daYegg_c::ExecuteWobble() {
@@ -373,7 +373,7 @@ void daYegg_c::ExecuteWobble() {
         }
     } else {
         unsigned char a, b;
-        if (mPlayer->func_ov002_020d5f98(&a, &b)) {
+        if (mPlayer->GetEggWobble(&a, &b)) {
             unsigned char ip;
             a = a * 2;
             ip = a;
@@ -382,7 +382,7 @@ void daYegg_c::ExecuteWobble() {
             mWobbling = 1;
         }
     }
-    if (!mPlayer->func_ov002_020d6048())
+    if (!mPlayer->IsInsideEgg())
         MarkForDestruction();
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
@@ -634,7 +634,7 @@ void daYegg_c::EnterSeek() {
  *    call) rebuilds the hold target and the goal angles. The target is the
  *    daPly_c's position plus the vector (0, 0, mHoldOffsetZ = -104 units)
  *    rotated by the egg's eased angles. If the daPly_c's word at +0x37c or
- *    func_ov002_020cf700 or func_ov002_020d0d2c is nonzero, the goal X/Z
+ *    IsHangingFromCeiling or IsHangingFromLedge is nonzero, the goal X/Z
  *    angles are the daPly_c's when the egg is on the ground and -0x4000 (a
  *    quarter turn) and 0 when it is not. Otherwise they are the daPly_c's, and
  *    the goal Y angle becomes the direction from the daPly_c's previous to its
@@ -680,8 +680,8 @@ void daYegg_c::ExecuteFollowPlayer() {
         Matrix4x3_FromRotationZXYExt(&gScratchMtx, mEasedAngleX, mEasedAngleY, mEasedAngleZ);
         MTX_MultVec43(&in, &gScratchMtx, &out);
 
-        if (mPlayer->mClimbClsn != 0 || (mPlayer)->func_ov002_020cf700() != 0 ||
-            mPlayer->func_ov002_020d0d2c() != 0) {
+        if (mPlayer->mClimbClsn != 0 || (mPlayer)->IsHangingFromCeiling() != 0 ||
+            mPlayer->IsHangingFromLedge() != 0) {
             if (mWithMeshClsn.IsOnGround() != 0) {
                 mGoalAngleX = mPlayer->mAngle.x;
                 mGoalAngleZ = mPlayer->mAngle.z;
@@ -920,7 +920,7 @@ void daYegg_c::UpdateTilt() {
  * draws the shadow, cylinder or cuboid by the variant bit, unless the egg's
  * flags have 0x40000 (dActor_c.h lists 0x020000 / 0x040000 as yoshi-mouth
  * states written by actor code), or the daPly_c's word at +0x37c is nonzero, or either of
- * func_ov002_020cf700 / func_ov002_020d0d2c says so for the daPly_c. */
+ * IsHangingFromCeiling / IsHangingFromLedge says so for the daPly_c. */
 void daYegg_c::UpdateShadow() {
     Vector3 v;
     int r5;
@@ -946,8 +946,8 @@ void daYegg_c::UpdateShadow() {
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
-    if (!IsInYoshiMouth(this) && mPlayer->mClimbClsn == 0 && !(mPlayer)->func_ov002_020cf700() &&
-        !mPlayer->func_ov002_020d0d2c()) {
+    if (!IsInYoshiMouth(this) && mPlayer->mClimbClsn == 0 && !(mPlayer)->IsHangingFromCeiling() &&
+        !mPlayer->IsHangingFromLedge()) {
         if (func_ov002_020ec654() == 0) {
             DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + 0x28000, 0xf);
         } else {

@@ -21,7 +21,7 @@
 
 extern "C" {
 
-extern int data_0209a040; /* OSi_ConsoleTypeCache, initialised to -1 */
+int data_0209a040 = (int)OSi_CONSOLE_NOT_DETECT; /* OSi_ConsoleTypeCache */
 
 int OSi_GetDeviceType(void);
 int OSi_IsRunOnDebugger(void);

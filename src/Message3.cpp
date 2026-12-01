@@ -6,7 +6,7 @@
  * mode, against its own globals. With relocations masked, nine functions here
  * are word-identical to their single-player twins, in the same order:
  * GetLanguageIndexVS, AddChoiceVS, AddCharPairVS, AddCharVS, LayoutLineVS,
- * SetTextGlobalsVS, func_02033a80 (func_0201cfb8), Message_DrawLineBG2VS and
+ * SetTextGlobalsVS, DisplayCenteredMessageVS (DisplayCenteredMessage), Message_DrawLineBG2VS and
  * Message_DrawCenteredLineVS. The other functions are VS variants of other
  * sizes. Twins take the single-player name plus `VS` where that name exists.
  *
@@ -18,14 +18,14 @@
  * - LayoutLineVS calls the handler as (data_02092830 + idx)[-1](), the
  *   spelling of its single-player twin; data_02092830[idx - 1]() subtracts
  *   first, a 6-word DIFF.
- * - func_020319fc writes the spill-over store as (&dst[wordIdx])[8] and keeps
+ * - DrawLineVS writes the spill-over store as (&dst[wordIdx])[8] and keeps
  *   the char-cast data_0209fd5c read: dst[wordIdx + 8] grows the function by
  *   4 bytes, and indexing data_0209fd5c shrinks it by 8.
  *   Kept (#821 r82): data_0209fd5c[i + j * 16], *(data_0209fd5c + ...) and
  *   (data_0209fd5c + j * 16)[i] -> 0x180 or 55 words off of 0x188.
  * - SetTextGlobalsVS keeps the r2/r3 temps. One expression reorders the load
  *   of *(r2 + 4) against the store of r3.
- * - Address-named helpers stay address-named.
+ * - The func_ helpers have no evidenced name yet.
  */
 
 #pragma defer_codegen off
@@ -96,9 +96,6 @@ int data_0209fd18;
 int data_0209fd1c;
 u8 data_0209fd20[0x3c];
 u32 data_0209fd5c[0x3c0];
-extern u8 data_02092818[];
-extern int data_0209285c[];
-extern void (*data_02092830[])(void);
 extern u8 data_0208f074[];
 extern u8 data_0208f174[];
 extern s32 gFrameStep;
@@ -164,11 +161,27 @@ extern const u16 data_02075d14[256] = {
     0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0,
     0x00a0, 0x00a0, 0x00a0, 0x00a0,
 };
-extern u16 data_02092808[];
-extern u8 data_02092810[];
-extern u8 data_02092824[];
-extern u32 data_0209283c[];
-extern u32 data_0209287c[];
+/* Declared before the place-value row: equal size 8 emits in reverse. */
+u8 data_02092810[8] __attribute__((aligned(2))) = {242, 244, 246, 248, 250, 252, 254, 0};
+u16 data_02092808[4] = {100, 10, 1, 0};
+u8 data_02092818[12] = {
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0,
+};
+u8 data_02092824[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+void (*data_02092830[3])(void) = {
+    (void (*)(void))&Message::AddNumberVS,
+    (void (*)(void))&Message::AddChoiceVS,
+    (void (*)(void))&Message::AddCharPairVS,
+};
+u32 data_0209283c[8] = {
+    0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
+};
+int data_0209285c[8] = {
+    0xffffffff, 0xdddddddd, 0xbbbbbbbb, 0x99999999, 0x77777777, 0x55555555, 0x33333333, 0x11111111,
+};
+u32 data_0209287c[8] = {
+    0xffffffff, 0xfffffff0, 0xffffff00, 0xfffff000, 0xffff0000, 0xfff00000, 0xff000000, 0xf0000000,
+};
 
 extern MBUserInfo *func_0203d8a0(int idx);
 extern void DecompressLZ16(void *src, void *dst);
@@ -181,21 +194,7 @@ extern ControllerInput data_0209f498[];
 }
 extern u8 NumStars(void);
 extern int func_020138dc(void);
-int func_020321fc(void);
-void func_020326ac(void);
-void func_02032f54(void);
-void func_02032f9c(int a);
-void func_020331fc(int a0, int a1, int a2);
-void func_02033390(int sub);
-void func_02033464(int arg0, int arg1, int arg2);
-void func_020337ec(void);
-void func_020338b0(int a, int b, short c, int d);
-void func_02033a80(int arg0);
-void func_02033bb8(int param0);
-void func_02033e50(int p0, int p1);
 void Message_DrawLineBG2VS(void);
-void func_020345b0(int arg0);
-void LoadFont3D(void);
 
 /* The text cursor's current control record (data_0209fd0c). Bytes 3 and 4 are
  * a big-endian argument; 5 and 6 are the number-format mode and base. */
@@ -229,7 +228,11 @@ s32 GetLanguageIndexVS(void) {
     }
 }
 
-void Message::func_02031028(int arg) {
+/* LoadPlayerNameVS: reads the MBUserInfo name of the player in data_0209fc84 and
+ * translates each character through the two code tables into the message buffer; callers
+ * are AddNumberVS, DrawGlyphRunVS, MeasureLineVS, DisplayPlayerNameVS and func_02033464
+ */
+void Message::LoadPlayerNameVS(int arg) {
     MBUserInfo *p;
     int i;
     int j;
@@ -305,7 +308,7 @@ void Message::AddChoiceVS() {
     }
 }
 
-void Message::func_0203128c(void) {
+void Message::AddNumberVS(void) {
     u8 *g;
     int mode;
     int sub;
@@ -341,7 +344,7 @@ void Message::func_0203128c(void) {
         }
         break;
     case 1:
-        func_02031028(-1);
+        LoadPlayerNameVS(-1);
         n2 = 0;
         if ((int)data_0209fca0 > 0) {
             u8 *pp = data_02092818;
@@ -370,7 +373,7 @@ void Message::AddCharPairVS() {
 /* Kept (#821 r79): rolled k loops over the four words and a u32 *src row pointer are 0x1ec and
    0x22c against 0x2b0. */
 #pragma opt_common_subs off
-void Message::func_02031428(void) {
+void Message::ScrollTextVS(void) {
     int cnt;
     int i;
     int j;
@@ -446,7 +449,11 @@ void Message::func_02031428(void) {
 }
 #pragma pop
 
-void Message::func_020316d8(int screen, int c, u32 x, void *buf) {
+/* BlitGlyphVS: copies one 8x16 glyph c from the font buffer into BG2, sub BG0 or BG3 char
+ * memory (by screen) at pixel column x, shifting when x is not tile-aligned; VS twin of
+ * DrawGlyphRun's inner blit
+ */
+void Message::BlitGlyphVS(int screen, int c, u32 x, void *buf) {
     u32 *chr;
     int pitch;
     if (screen == 1)
@@ -507,7 +514,10 @@ void Message::func_020316d8(int screen, int c, u32 x, void *buf) {
     }
 }
 
-void Message::func_020318a4(int sl) {
+/* DrawGlyphRunVS: the VS twin of DrawGlyphRun: the same 0xfd/0xfe/0xff walk over
+ * data_0209fd0c; callers are both halves of DrawCenteredLinesVS
+ */
+void Message::DrawGlyphRunVS(int sl) {
     int base;
     int acc;
     int m;
@@ -533,12 +543,12 @@ void Message::func_020318a4(int sl) {
             data_0209fd18 = param;
             val = (u16)(cmd[4] | (cmd[3] << 8));
             if (param == 1 && val == 1) {
-                func_02031028(m);
+                LoadPlayerNameVS(m);
                 i = z;
                 if (i < data_0209fca0) {
                     u8 *p = data_02092818;
                     do {
-                        func_020316d8(sl, *p, acc, (void *)base);
+                        BlitGlyphVS(sl, *p, acc, (void *)base);
                         acc = (acc + data_0208f174[*p]) & 0xff;
                         p++;
                         i++;
@@ -551,7 +561,7 @@ void Message::func_020318a4(int sl) {
         case 0xff:
             return;
         default:
-            func_020316d8(sl, op, acc, (void *)base);
+            BlitGlyphVS(sl, op, acc, (void *)base);
             acc = (acc + data_0208f174[op]) & 0xff;
             data_0209fd0c = data_0209fd0c + 1;
             break;
@@ -559,7 +569,7 @@ void Message::func_020318a4(int sl) {
     }
 }
 
-void Message::func_020319fc(int n) {
+void Message::DrawLineVS(int n) {
     u32 *dst;
     int i;
     u32 col;
@@ -644,7 +654,7 @@ void Message::AddCharVS(u8 c) {
     }
 }
 
-void Message::func_02031cd4(void *arg) {
+void Message::MeasureLineVS(void *arg) {
     int i;
     u8 *base;
     u8 cmd;
@@ -669,7 +679,7 @@ void Message::func_02031cd4(void *arg) {
             data_0209fd18 = type;
             v = entry[4] | (entry[3] << 8);
             if (type == 1 && v == 1)
-                func_02031028((int)arg);
+                LoadPlayerNameVS((int)arg);
             entry = data_0209fd0c + i;
             i += entry[1];
             break;
@@ -804,7 +814,7 @@ void Message::LayoutLineVS() {
     }
 }
 
-int Message::func_020321fc(void) {
+int Message::UpdateWindowVS(void) {
     if (data_0209fcb8 == 0) {
         if (data_0209fc8c > data_0209fc6c && data_0209fc74 > data_0209fce0) {
             int t;
@@ -893,7 +903,7 @@ int Message::func_020321fc(void) {
     return 0;
 }
 
-void Message::func_020326ac(void) {
+void Message::UpdateVS(void) {
     switch (data_0209fcc8) {
     case 0:
     case 8:
@@ -904,13 +914,13 @@ void Message::func_020326ac(void) {
         return;
     }
     case 2: {
-        func_020319fc(data_0209fc78);
+        DrawLineVS(data_0209fc78);
         data_0209fcc8 = 1;
         return;
     }
     case 3: {
         data_0209fc7c = 0;
-        func_02031428();
+        ScrollTextVS();
         data_0209fc70 += 1;
         if (data_0209fc70 != 16) {
             return;
@@ -1101,12 +1111,15 @@ void Message::SetTextGlobalsVS() {
     data_0209fd08 = bankBase + 0x30;
 }
 
-void Message::func_02032f54(void) {
+/* UpdateOpenMessageVS: per-frame hook from dScStage_c::Behavior: while a VS message is
+ * open (data_0209fc9c != 0), UpdateWindowVS and then UpdateVS
+ */
+void Message::UpdateOpenMessageVS(void) {
     if (data_0209fc9c == 0)
         return;
-    if (func_020321fc() == 0)
+    if (UpdateWindowVS() == 0)
         return;
-    func_020326ac();
+    UpdateVS();
 }
 
 void Message::func_02032f9c(int a) {
@@ -1124,7 +1137,7 @@ void Message::func_02032f9c(int a) {
 
     data_0209fce8 = 0x20;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
 
     idx = data_0209fce8;
     v = data_0209fd14;
@@ -1148,7 +1161,7 @@ void Message::func_02032f9c(int a) {
     }
 
     data_0209fc84 = a;
-    func_02031cd4(0);
+    MeasureLineVS(0);
 
     w = 256 - data_0209fc88;
     data_0209fc7c = ((w >> 1) & 7);
@@ -1176,14 +1189,18 @@ void Message::func_02032f9c(int a) {
     Message::LayoutLineVS();
 
     data_0209fc88 = data_0209fc88 + data_0209fc7c;
-    func_020319fc((u8)((data_0209fc88 + 7) >> 3));
+    DrawLineVS((u8)((data_0209fc88 + 7) >> 3));
 
     data_0209fc94 = old94;
     data_0209fcd4 = 0;
     data_0209fcdc = (((data_0209fc88 + 7) >> 3) << 1);
 }
 
-void Message::func_020331fc(int a0, int a1, int a2) {
+/* DisplayPlayerNameVS: clears sub BG0 and centres the player's name (LoadPlayerNameVS)
+ * into a1 tiles at screen offset a0; sole caller is dScEntry_c::EnterResults with the
+ * local player's id
+ */
+void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
     volatile int li;
     short *scr;
     int base;
@@ -1204,7 +1221,7 @@ void Message::func_020331fc(int a0, int a1, int a2) {
         MI_CpuFill32((void *)(cp + (data_0209fc78 << 5)), li, 0x800);
     }
     scr = (short *)((u32)G2S_GetBG0ScrPtr() + a0 * 2);
-    func_02031028(1);
+    LoadPlayerNameVS(1);
 
     old = data_0209fc88;
     data_0209fc7c = (((a1 << 3) - old) >> 1) & 7;
@@ -1215,7 +1232,7 @@ void Message::func_020331fc(int a0, int a1, int a2) {
     if (i < data_0209fca0) {
         p = data_02092818;
         do {
-            func_020316d8(0, *p, acc, (void *)base);
+            BlitGlyphVS(0, *p, acc, (void *)base);
             acc = (acc + data_0208f174[*p]) & 0xff;
             p++;
             i++;
@@ -1239,9 +1256,12 @@ void Message::func_020331fc(int a0, int a1, int a2) {
     }
 }
 
-void Message::func_02033390(int sub) {
+/* ClearTextLayerVS: resets the VS globals and clears the char and screen memory of main
+ * BG3 (sub != 0) or sub BG0 (sub == 0)
+ */
+void Message::ClearTextLayerVS(int sub) {
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
 
@@ -1304,7 +1324,7 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
         MI_CpuFill16(d, sv0, 0x80);
         if (arg1 < 0)
             return;
-        func_02031028(0);
+        LoadPlayerNameVS(0);
         data_0209fc7c = ((256 - data_0209fc88) >> 1);
         n = data_0209fca0;
         data_0209fccc = data_0209fc7c & 7;
@@ -1343,13 +1363,13 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
         data_0209fc7c &= 7;
         data_0209fc78 = (data_0209fc78 >> 1);
         data_0209fcb0 = 1;
-        func_020319fc(12);
+        DrawLineVS(12);
     } else {
         data_0209fc94 = 0;
         d = (char *)G2_GetBG3ScrPtr() + (arg0 << 1);
         sv2 = 0x2ff;
         MI_CpuFill16(d, sv2, 0x80);
-        func_02031028(0);
+        LoadPlayerNameVS(0);
         n = data_0209fca0;
         data_0209fc7c = 4;
         data_0209fccc = 4;
@@ -1388,16 +1408,19 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
         data_0209fc7c &= 7;
         data_0209fc78 = (data_0209fc78 >> 1);
         data_0209fcb0 = 1;
-        func_020319fc(12);
+        DrawLineVS(12);
     }
 }
 #undef data_0209fc78
 
-void Message::func_020337ec(void) {
+/* DisplayRecruitTextVS: clears sub BG0, draws message 0x18 centred and hands over to the
+ * recruit list builder func_02033464; sole caller is dScEntry_c::EnterRecruit
+ */
+void Message::DisplayRecruitTextVS(void) {
     volatile unsigned short v;
     volatile int z;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
     {
@@ -1416,13 +1439,17 @@ void Message::func_020337ec(void) {
     func_02033464(0, 0, 0);
 }
 
-void Message::func_020338b0(int a, int b, short c, int d) {
+/* DisplayMessageVS: sets the VS message id c and clears sub BG0 (0x3000 bytes for messages
+ * 0x13 and 0x15, else 0x2000) before drawing it; callers are dScEntry_c's settings-sync,
+ * quit, rematch and course-select entries
+ */
+void Message::DisplayMessageVS(int a, int b, short c, int d) {
     int p, s;
     volatile int li0, li1;
     volatile unsigned short ls0, ls1;
     data_0209fce8 = c;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
     if (d >= 0)
@@ -1446,7 +1473,7 @@ void Message::func_020338b0(int a, int b, short c, int d) {
         MI_CpuFill16((void *)s, ls1, 0x800);
         break;
     }
-    func_02033e50(a, b);
+    DrawCenteredLinesVS(a, b);
 }
 
 void Message::DisplayVsExitText(unsigned short n) {
@@ -1455,7 +1482,7 @@ void Message::DisplayVsExitText(unsigned short n) {
     int p, s;
     data_0209fce8 = n;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
     data_0209fcdc = 0;
@@ -1470,13 +1497,17 @@ void Message::DisplayVsExitText(unsigned short n) {
     Message_DrawCenteredLineVS(0x1c0, 0x20);
 }
 
-void Message::func_02033a80(int msgID) {
+/* DisplayCenteredMessageVS: sets the VS message id, resets the VS globals and calls
+ * DrawCenteredLinesVS(0xcf, 0x68); the VS twin of DisplayCenteredMessage, and its sole
+ * caller is DisplayOptionsMenuTextVS
+ */
+void Message::DisplayCenteredMessageVS(int msgID) {
     data_0209fce8 = msgID;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
-    func_02033e50(0xcf, 0x68);
+    DrawCenteredLinesVS(0xcf, 0x68);
 }
 
 /* The VS twin of Message::DisplayOptionsMenuText: the same two option lines and
@@ -1491,19 +1522,22 @@ void Message::DisplayOptionsMenuTextVS(s16 arg) {
     s = (u32)G2S_GetBG0ScrPtr();
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
-    func_02033a80(arg);
+    DisplayCenteredMessageVS(arg);
     data_0209fce8 = 0xc;
     data_0209fcb0 = 1;
-    func_02033e50(0x18f, 0x28);
+    DrawCenteredLinesVS(0x18f, 0x28);
     data_0209fce8 = data_0209fce8 + 1;
-    func_02033e50(0x197, 0x28);
+    DrawCenteredLinesVS(0x197, 0x28);
     data_0209fc78 = data_0209fc78 << 1;
     data_0209fce8 = 8;
     Message_DrawCenteredLineVS(0x280, 0x20);
 }
 
+/* DisplayControlSettingsTextVS: clears sub BG0 and lays out the VS message param0 line by
+ * line; sole caller is dScEntry_c::EnterControlSettings (message 5)
+ */
 /* n holds the line's character count, a u8 like data_0209fc88 it is read from. */
-void Message::func_02033bb8(int param0) {
+void Message::DisplayControlSettingsTextVS(int param0) {
     volatile int li;
     volatile unsigned short sv;
     u8 n;
@@ -1512,7 +1546,7 @@ void Message::func_02033bb8(int param0) {
 
     data_0209fce8 = param0;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
 
     data_0209fc94 = 1;
     data_0209fc78 = 0;
@@ -1544,7 +1578,7 @@ void Message::func_02033bb8(int param0) {
             i++;
         } while (i < m);
     }
-    func_02033e50(0xa9, 0x70);
+    DrawCenteredLinesVS(0xa9, 0x70);
 
     data_0209fce8++;
     Message_DrawLineBG2VS();
@@ -1565,7 +1599,7 @@ void Message::func_02033bb8(int param0) {
             i++;
         } while (i < mm);
     }
-    func_02033e50(0x149, 0x70);
+    DrawCenteredLinesVS(0x149, 0x70);
 
     data_0209fce8++;
     Message_DrawLineBG2VS();
@@ -1586,14 +1620,14 @@ void Message::func_02033bb8(int param0) {
             i++;
         } while (i < mm);
     }
-    func_02033e50(0x1e9, 0x70);
+    DrawCenteredLinesVS(0x1e9, 0x70);
 
     data_0209fc78 = (data_0209fc78 << 1);
     data_0209fce8++;
     Message_DrawCenteredLineVS(0x280, 0x20);
 }
 
-void Message::func_02033e50(int p0, int p1) {
+void Message::DrawCenteredLinesVS(int p0, int p1) {
     int i;
     int idx = data_0209fce8;
     char *base = (char *)data_0209fd08;
@@ -1607,7 +1641,7 @@ void Message::func_02033e50(int p0, int p1) {
     data_0209fcc8 = 0;
 
     do {
-        func_02031cd4(0);
+        MeasureLineVS(0);
         idx = data_0209fce8;
         if (idx == 0x13 || idx == 0x15) {
             volatile int li;
@@ -1634,7 +1668,7 @@ void Message::func_02033e50(int p0, int p1) {
                 }
             }
             Message::LayoutLineVS();
-            func_020319fc(n);
+            DrawLineVS(n);
             data_0209fcb0 = 1;
             data_0209fc78 = data_0209fc78 + n;
             p0 = (unsigned short)(p0 + 0x40);
@@ -1663,7 +1697,7 @@ void Message::func_02033e50(int p0, int p1) {
                 }
             }
             Message::LayoutLineVS();
-            func_020319fc(n);
+            DrawLineVS(n);
             data_0209fcb0 = 1;
             data_0209fc78 = data_0209fc78 + n;
             p0 = (unsigned short)(p0 + 0x40);
@@ -1682,7 +1716,7 @@ void Message_DrawLineBG2VS(void) {
         (u8 *)(data_0209fd14 + (sizeof(MessageBankHeader) + sizeof(MessageDataSection)) +
                ((MessageInfoSection *)data_0209fcf8)->sectionSize +
                ((MessageEntry *)(base + idx * 8))->textOffset);
-    Message::func_02031cd4((void *)1);
+    Message::MeasureLineVS((void *)1);
     data_0209fc7c = 0;
     n = ((data_0209fc88 + 7) / 8) << 6;
     {
@@ -1690,7 +1724,7 @@ void Message_DrawLineBG2VS(void) {
         li = 0;
         MI_CpuFill32((void *)p, li, n);
     }
-    Message::func_020318a4(1);
+    Message::DrawGlyphRunVS(1);
     data_0209fcdc = data_0209fcdc + (u8)(((data_0209fc88 + 7) / 8) << 1);
 }
 
@@ -1705,7 +1739,7 @@ extern "C" void Message_DrawCenteredLineVS(int mapPos, int width) {
         (u8 *)(data_0209fd14 + (sizeof(MessageBankHeader) + sizeof(MessageDataSection)) +
                ((MessageInfoSection *)data_0209fcf8)->sectionSize +
                ((MessageEntry *)(base + idx * 8))->textOffset);
-    Message::func_02031cd4((void *)1);
+    Message::MeasureLineVS((void *)1);
     oldc = data_0209fc88;
     data_0209fc7c = (((width << 3) - oldc) & 0xf) >> 1;
     data_0209fc88 = oldc + data_0209fc7c;
@@ -1723,7 +1757,7 @@ extern "C" void Message_DrawCenteredLineVS(int mapPos, int width) {
         scr[i] = data_0209fc78 + 0x200 + i;
         (&scr[i])[32] = data_0209fc78 + 0x200 + (data_0209fc88 + 7) / 8 + i;
     }
-    Message::func_020318a4(0);
+    Message::DrawGlyphRunVS(0);
     data_0209fc78 = data_0209fc78 + (u8)(((data_0209fc88 + 7) / 8) << 1);
 }
 
@@ -1754,7 +1788,7 @@ void Message::DisplayDontSaveTextVS(unsigned short n) {
     volatile unsigned short ls;
     int p, s;
     data_0209fc9c = 0;
-    func_02034504();
+    ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
     p = (u32)G2S_GetBG0CharPtr() + 0x4000;
@@ -1764,7 +1798,7 @@ void Message::DisplayDontSaveTextVS(unsigned short n) {
     ls = 0x2ff;
     MI_CpuFill16((void *)s, ls, 0x800);
     data_0209fce8 = n;
-    func_02033e50(0x105, 0xb0);
+    DrawCenteredLinesVS(0x105, 0xb0);
     data_0209fce8 = 0xf;
     data_0209fc78 = data_0209fc78 << 1;
     Message_DrawCenteredLineVS(0x285, 0xa);
@@ -1772,7 +1806,7 @@ void Message::DisplayDontSaveTextVS(unsigned short n) {
     Message_DrawCenteredLineVS(0x291, 0xa);
 }
 
-void Message::func_02034504(void) {
+void Message::ResetGlobalsVS(void) {
     data_0209fcb0 = 0;
     data_0209fcbc = 0;
     data_0209fcc4 = 0 * 0;
@@ -1787,7 +1821,7 @@ void Message::func_02034504(void) {
     data_0209fc7c = 0;
 }
 
-void Message::func_020345b0(int msgID) {
+void Message::OpenMessageVS(int msgID) {
     u16 *scr;
     s32 i;
     s32 cols;
@@ -1801,7 +1835,7 @@ void Message::func_020345b0(int msgID) {
     }
 
     data_0209fce8 = msgID;
-    func_02034504();
+    ResetGlobalsVS();
 
     data_0209fc9c = 1;
     data_0209fc8c = 0x7f;
@@ -1855,7 +1889,7 @@ void Message::func_020345b0(int msgID) {
     t = data_0209fcc8;
     if (t < 4) {
         do {
-            func_020326ac();
+            UpdateVS();
             t = data_0209fcc8;
         } while (t < 4);
     }

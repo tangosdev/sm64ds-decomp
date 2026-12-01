@@ -75,16 +75,10 @@ int func_020469e0(void *ptr);
 /* local extern: no header declares it; dExtModel_c's destructor frees the file.
    decl_common.h's copy is the same spelling; that catch-all does not count. */
 extern "C" void Deallocate(void *ptr);
-/* local extern: game heap pointer TrimModelFile reads */
-extern void *data_020a0ea0;
 /* local extern: no header declares it; CleanCommonModelDataArr clears it.
    int, not void *: the other readers declare int, and the store of 0 is
    the same word. */
 extern int data_0209cef0;
-/* local extern: AddToCommonModelDataArr's "textures already loaded" flag.
-   A scalar, matching the other reader; [0] on an int[] is the same word
-   but flips the declaration plurality onto this shorter path. */
-extern int data_0208e738;
 u32 TrimModelFile(void *ptr);
 /* int frame: a short parameter sign-extends func_020162a4 and that function
    no longer reproduces. C linkage matches Model4.cpp. */
@@ -100,7 +94,9 @@ extern "C" int func_020462bc(void *file);
 void func_020462b4(int *data, int buf);
 /* local extern: dExtShadowModel_c's live list head, and the flag RenderAll
    sets once it has drawn the list (InitModel stops linking until CleanAll) */
-extern dExtShadowModel_c *sShadowModelList;
+/* sShadowModelList is defined with the common-model pool below.
+   sShadowModelsRendered stays extern: the shared word data_0209cef0 sits
+   between it and the pool, so one .bss claim cannot cover both. */
 extern u8 sShadowModelsRendered;
 /* The two shadow model files live in the shared overlay-0/1 region: arm9's own
  * symbols.txt rows for 0x020ad524/0x020ad560 sit past .bss and name nothing
@@ -131,9 +127,14 @@ struct CommonModelData {
     void *buffer;                /* 0x08 */
 };
 
-/* The pool and its count; no other file reads them. */
-extern int sNumCommonModelData;
-extern CommonModelData sCommonModelDataArr[];
+/* Shadow-list head, pool count, and the textures-loaded flag (starts set).
+   The row array is C linkage: a C++ file-scope struct emits an empty __sinit. */
+dExtShadowModel_c *sShadowModelList;
+int sNumCommonModelData;
+int data_0208e738 = 1;
+#pragma cplusplus off
+struct CommonModelData sCommonModelDataArr[100];
+#pragma cplusplus on
 
 /* ---------------------------------------------------------------------------
    dExtModel_c and dExtSimpleModel_c, 0x020169d8..0x02017168: the
@@ -159,10 +160,10 @@ dExtModel_c::~dExtModel_c() {
 u32 TrimModelFile(void *ptr) {
     if (!ptr)
         return 0;
-    void *heap = data_020a0ea0;
-    ((Heap *)heap)->_Sizeof(ptr);
+    Heap *heap = Memory::defaultHeapPtr;
+    heap->_Sizeof(ptr);
     u32 newSize = func_020469e0(ptr);
-    return ((Heap *)heap)->Reallocate(ptr, newSize);
+    return heap->Reallocate(ptr, newSize);
 }
 
 /* Loads the file offsets, calls the object's DoSetFile through vtable slot 2,
@@ -295,10 +296,10 @@ void dExtSimpleModel_c::Virtual10(Matrix4x3 &mat) {
     data.func_02045074(data.modelFile->bones);
 }
 
-void dExtSimpleModel_c::Render(const Vector3 *scale) {
+void dExtSimpleModel_c::Render(const VecFx32 *scale) {
     Matrix4x3 modelView;
     MTX_Concat43(&mat4x3, &gViewMtx, &modelView);
-    data.Render(&modelView, (Vector3 *)scale);
+    data.Render(&modelView, scale);
 }
 
 void dExtSimpleModel_c::SetMaterialFlags(u32 mask) {
@@ -398,7 +399,7 @@ void dExtAnmModel_c::Virtual10(Matrix4x3 &mat) {
     dExtSimpleModel_c::Virtual10(mat);
 }
 
-void dExtAnmModel_c::Render(const Vector3 *scale) {
+void dExtAnmModel_c::Render(const VecFx32 *scale) {
     UpdateVerts();
     dExtSimpleModel_c::Render(scale);
 }
@@ -494,7 +495,7 @@ void dExtBlendAnmModel_c::Virtual10(Matrix4x3 &mat) {
     }
 }
 
-void dExtBlendAnmModel_c::Render(const Vector3 *scale) {
+void dExtBlendAnmModel_c::Render(const VecFx32 *scale) {
     UpdateVerts();
     dExtSimpleModel_c::Render(scale);
 }
@@ -611,10 +612,10 @@ int dExtCommonModel_c::DoSetFile(char *file, int a, int b) {
     return 1;
 }
 
-void dExtCommonModel_c::Render(const Vector3 *scale) {
+void dExtCommonModel_c::Render(const VecFx32 *scale) {
     Matrix4x3 modelView;
     MTX_Concat43(&mat4x3, &gViewMtx, &modelView);
-    data->Render(&modelView, (Vector3 *)scale);
+    data->Render(&modelView, scale);
 }
 
 /* ORs flags into every material. */

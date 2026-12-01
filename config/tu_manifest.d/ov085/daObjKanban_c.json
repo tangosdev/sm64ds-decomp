@@ -19,6 +19,12 @@
       "end": "0x0212f27c"
     },
     {
+      "name": ".rodata.kanbanOff",
+      "input_section": ".rodata",
+      "start": "0x0212f29c",
+      "end": "0x0212f2a8"
+    },
+    {
       "name": ".init",
       "start": "0x0212fdb0",
       "end": "0x0212fdf0"
@@ -101,6 +107,15 @@
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated constructor-table word relocates to the owned initializer exactly as retail"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "data_ov085_0212f29c",
+      "address": "0x0212f29c",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "Sign collider offset. fx32 x/y/z with y = -40.0 in 20.12 (0xfffd8000). const, so .rodata. extern const keeps external linkage."
     }
   ],
   "data": [],
@@ -286,7 +301,7 @@
       "all_content_sections_licensed": "PASS -- .text 0x0212edac..0x0212f27c (7 functions) + .init 0x0212fdb0..0x0212fdf0 + .ctor 0x0212fe04..0x0212fe08 + .bss 0x02130858..0x0213086c. The linkcheck block proves all four ranges.",
       "symbol_addresses_match": "PASS -- linkcheck objectAudit: 11 LICENSED, 0 COLLIDES-GAP, 0 COLLIDES-SRC, 0 HOMELESS",
       "module_reproduces": "PASS -- linkcheck module fidelity 106/106 exact; every owned range differingBytes 0",
-      "rom_build_passes": "PASS -- linkcheck phase 8 built the full ROM. This machine's stock image is the EU dump (ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40); the recorded rom.sha256 is the fleet digest every other intact entry shares. Module set f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, 9 symbol errors baseline-identical, 0 new."
+      "rom_build_passes": "PASS"
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
@@ -312,6 +327,13 @@
           "section": ".text",
           "start": "0x0212edac",
           "end": "0x0212f27c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.kanbanOff",
+          "start": "0x0212f29c",
+          "end": "0x0212f2a8",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -512,9 +534,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@709",
+      "from": "@722",
       "to": "@696",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @694 to @753 when Re-keyed when fx_trig.h was included for Behavior's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @753 to @684 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @684 to @721 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @721 to @711 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @711 to @713 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @713 to @710 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @710 to @709 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Re-keyed from @721 to @722 when data_ov085_0212f29c became a file-scope const (measured from the compiled object: same .bss node, value, size 0xc). compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin Re-keyed from @694 to @753 when Re-keyed when fx_trig.h was included for Behavior's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @753 to @684 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @684 to @721 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @721 to @711 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @711 to @713 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @713 to @710 Vec3_RotateYAndTranslate/Vec3_ApproachHorz declared once in math/CalcLib.h, local copy dropped (measured from the compiled object). Re-keyed from @710 to @709 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @709 to @721 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

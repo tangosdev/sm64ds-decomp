@@ -43,7 +43,7 @@
       "name": ".data.w13b814",
       "input_section": ".data",
       "start": "0x0213be44",
-      "end": "0x0213bf48"
+      "end": "0x0213bfe0"
     },
     {
       "name": ".bss",
@@ -981,6 +981,15 @@
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object: the five sMgTextSprites language tables, compared to retail"
+    },
+    {
+      "symbol": "_ZTV11dScMgCoin_c",
+      "address": "0x0213bf50",
+      "size": "0x98",
+      "binding": "STB_GLOBAL",
+      "evidence": "native vtable, header at 0x0213bf48 then 36 slots; the public address point is eight bytes into the object",
+      "emitted_storage_address": "0x0213bf48",
+      "address_point_bias": "0x8"
     }
   ],
   "bss": [
@@ -1085,17 +1094,7 @@
         "_ZTS8dScene_c",
         "_ZTV11dScMgCoin_c"
       ],
-      "canonicalDuplicates": [
-        {
-          "symbol": "_ZN7Vector2D1Ev",
-          "canonicalSymbol": "NullDestructor_0203d47c",
-          "module": "arm9",
-          "address": "0x0203d47c",
-          "size": 4,
-          "bodySha256": "379bec29dccd0a93c94826144d7ef6e42fab64ef195a3b8313a16926f66f388f",
-          "relocations": 0
-        }
-      ]
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -1155,7 +1154,7 @@
         {
           "section": ".data.w13b814",
           "start": "0x0213be44",
-          "end": "0x0213bf48",
+          "end": "0x0213bfe0",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -1322,7 +1321,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 143
+          "LICENSED": 144
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1333,7 +1332,6 @@
           {
             "section": ".rodata.coin_tables",
             "original": [
-              201,
               202,
               203,
               204,
@@ -1354,10 +1352,10 @@
               219,
               220,
               221,
-              222
+              222,
+              223
             ],
             "desired": [
-              201,
               202,
               203,
               204,
@@ -1378,25 +1376,26 @@
               219,
               220,
               221,
-              222
+              222,
+              223
             ]
           },
           {
             "section": ".init",
             "original": [
-              242
+              243
             ],
             "desired": [
-              242
+              243
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              240
+              241
             ],
             "desired": [
-              240
+              241
             ]
           },
           {
@@ -1428,9 +1427,10 @@
               57,
               70,
               72,
-              199,
-              225,
-              226
+              200,
+              224,
+              226,
+              227
             ],
             "desired": [
               10,
@@ -1452,16 +1452,17 @@
               47,
               17,
               40,
-              199,
+              200,
               55,
               23,
               21,
               57,
               13,
               70,
+              227,
               226,
-              225,
-              72
+              72,
+              224
             ]
           },
           {
@@ -1711,9 +1712,10 @@
                 57,
                 70,
                 72,
-                199,
-                225,
-                226
+                200,
+                224,
+                226,
+                227
               ],
               "desired": [
                 10,
@@ -1735,16 +1737,17 @@
                 47,
                 17,
                 40,
-                199,
+                200,
                 55,
                 23,
                 21,
                 57,
                 13,
                 70,
+                227,
                 226,
-                225,
-                72
+                72,
+                224
               ],
               "slots": [
                 8,
@@ -1773,15 +1776,16 @@
                 57,
                 70,
                 72,
-                199,
-                225,
-                226
+                200,
+                224,
+                226,
+                227
               ]
             }
           ],
-          "symbolIndices": 29,
+          "symbolIndices": 30,
           "sectionLinks": 0,
-          "sectionInfos": 28,
+          "sectionInfos": 29,
           "error": null
         },
         "errors": null
@@ -1809,7 +1813,6 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
       "reason": "Block_StateFallIn builds its burst's position and target in two Vector2 locals for Mg_SpawnFx. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
@@ -1869,13 +1872,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020914d4",
       "reason": "ancestor RTTI passenger; the canonical cartridge copy is independently enrolled"
-    },
-    {
-      "symbol": "_ZTV11dScMgCoin_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213bf50",
-      "reason": "this class vtable; the canonical cartridge copy remains ROM-gap owned"
     }
   ],
   "externalized_output": [],
@@ -2885,6 +2881,376 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02137454"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI11dScMgCoin_c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213bf18"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgCoin_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020de704"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b0930"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b08f0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043bf0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e5f0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b0840"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgCoin_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020de69c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b0620"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e3c8"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgCoin_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020de63c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04f4"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e398"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04e8"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgCoin_cD1Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020dbe40"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgCoin_cD0Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020dbe64"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgCoin_c10StartRoundEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020de5b0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bf9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11CanEndStateEi",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2994"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfa0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11OnNewRecordEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2990"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfa4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c10OnDealDoneEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b298c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfa8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback1Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae198"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback0Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae1a0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfb0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback2Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae140"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfb4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback3Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae128"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfb8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c14GetDisplayModeEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04e0"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfbc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c8OpenMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020af27c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfc0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c9CloseMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020af04c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfc4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c17SaveScreenForMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020af094"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfc8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c21RestoreScreenFromMenuEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020aeed8"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfcc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c15InitSubScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2880"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16InitMainScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b27f4"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfd4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11InitEnginesEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b265c"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfd8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11PaintSquareEiiii",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae3b4"
+    },
+    {
+      "section": ".data.w13b814",
+      "source": "0x0213bfdc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
+      "addend": 0,
+      "target_module": "overlays(2,3,4,7)",
+      "target_address": "0x020ad660"
     }
   ],
   "rodata": [
@@ -3045,124 +3411,124 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@349",
+      "from": "@355",
       "to": "pmf_dScMgCoin_c_Bag_StateIdle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x270 loads 0x0213be44 in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateIdle at 0x020dc294). Re-keyed from @329 to @331 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @331 to @349 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x270 loads 0x0213be44 in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateIdle at 0x020dc294). Re-keyed from @329 to @331 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @331 to @349 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @349 to @355 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@351",
+      "from": "@357",
       "to": "pmf_dScMgCoin_c_Bag_StateRise",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x274 loads 0x0213be4c in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateRise at 0x020dc1c4). Re-keyed from @331 to @333 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @333 to @351 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@317",
-      "to": "pmf_dScMgCoin_c_Phase_StateScoreDelay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateScoreDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x224 loads 0x0213be54 in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateScoreDelay at 0x020de1d4). Re-keyed from @297 to @299 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @299 to @317 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@319",
-      "to": "pmf_dScMgCoin_c_Phase_StateResult",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x228 loads 0x0213be5c in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateResult at 0x020de0e0). Re-keyed from @299 to @301 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @301 to @319 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@325",
-      "to": "pmf_dScMgCoin_c_Block_StateWander",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateWander, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x238 loads 0x0213be64 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateWander at 0x020dd880). Re-keyed from @305 to @307 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @307 to @325 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@311",
-      "to": "pmf_dScMgCoin_c_Phase_StateIntro",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateIntro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x214 loads 0x0213be6c in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateIntro at 0x020de584). Re-keyed from @291 to @293 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @293 to @311 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x274 loads 0x0213be4c in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateRise at 0x020dc1c4). Re-keyed from @331 to @333 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @333 to @351 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @351 to @357 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@323",
-      "to": "pmf_dScMgCoin_c_Block_StateHopDown",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateHopDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x234 loads 0x0213be74 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateHopDown at 0x020dda94). Re-keyed from @303 to @305 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @305 to @323 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "to": "pmf_dScMgCoin_c_Phase_StateScoreDelay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateScoreDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x224 loads 0x0213be54 in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateScoreDelay at 0x020de1d4). Re-keyed from @297 to @299 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @299 to @317 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @317 to @323 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@313",
-      "to": "pmf_dScMgCoin_c_Phase_StatePlay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x21c loads 0x0213be7c in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StatePlay at 0x020de440). Re-keyed from @293 to @295 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @295 to @313 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@327",
-      "to": "pmf_dScMgCoin_c_Block_StateDropOnCoin",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateDropOnCoin, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x23c loads 0x0213be84 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateDropOnCoin at 0x020dd7c0). Re-keyed from @307 to @309 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @309 to @327 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@355",
-      "to": "pmf_dScMgCoin_c_Bag_StateBounceDown",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateBounceDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x27c loads 0x0213be8c in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateBounceDown at 0x020dbf7c). Re-keyed from @335 to @337 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @337 to @355 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@337",
-      "to": "pmf_dScMgCoin_c_Coin_StateSettled",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Coin_StateSettled, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x254 loads 0x0213be94 in the ROM) and by its own relocation target (dScMgCoin_c::Coin_StateSettled at 0x020dcffc). Re-keyed from @317 to @319 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @319 to @337 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "from": "@325",
+      "to": "pmf_dScMgCoin_c_Phase_StateResult",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateResult, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x228 loads 0x0213be5c in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateResult at 0x020de0e0). Re-keyed from @299 to @301 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @301 to @319 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @319 to @325 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@331",
-      "to": "pmf_dScMgCoin_c_Block_StateFallIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateFallIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x244 loads 0x0213be9c in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateFallIn at 0x020dd658). Re-keyed from @311 to @313 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @313 to @331 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "to": "pmf_dScMgCoin_c_Block_StateWander",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateWander, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x238 loads 0x0213be64 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateWander at 0x020dd880). Re-keyed from @305 to @307 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @307 to @325 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @325 to @331 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@315",
-      "to": "pmf_dScMgCoin_c_Phase_StateSettle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateSettle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x220 loads 0x0213bea4 in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateSettle at 0x020de26c). Re-keyed from @295 to @297 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @297 to @315 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@345",
-      "to": "pmf_dScMgCoin_c_Caption_StateHidden",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x268 loads 0x0213beac in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateHidden at 0x020dc4b0). Re-keyed from @325 to @327 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @327 to @345 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "from": "@317",
+      "to": "pmf_dScMgCoin_c_Phase_StateIntro",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateIntro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x214 loads 0x0213be6c in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateIntro at 0x020de584). Re-keyed from @291 to @293 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @293 to @311 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @311 to @317 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@329",
-      "to": "pmf_dScMgCoin_c_Block_StateResting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateResting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x240 loads 0x0213beb4 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateResting at 0x020dd7bc). Re-keyed from @309 to @311 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @311 to @329 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "to": "pmf_dScMgCoin_c_Block_StateHopDown",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateHopDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x234 loads 0x0213be74 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateHopDown at 0x020dda94). Re-keyed from @303 to @305 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @305 to @323 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @323 to @329 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@347",
-      "to": "pmf_dScMgCoin_c_Caption_StateLoop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateLoop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x26c loads 0x0213bebc in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateLoop at 0x020dc414). Re-keyed from @327 to @329 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @329 to @347 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@339",
-      "to": "pmf_dScMgCoin_c_Caption_StateDelay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x258 loads 0x0213bec4 in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateDelay at 0x020dc6d0). Re-keyed from @319 to @321 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @321 to @339 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@343",
-      "to": "pmf_dScMgCoin_c_Caption_StateBlink",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateBlink, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x260 loads 0x0213becc in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateBlink at 0x020dc4c8). Re-keyed from @323 to @325 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @325 to @343 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@341",
-      "to": "pmf_dScMgCoin_c_Caption_StateCountIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateCountIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x25c loads 0x0213bed4 in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateCountIn at 0x020dc5c4). Re-keyed from @321 to @323 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @323 to @341 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@309",
-      "to": "pmf_dScMgCoin_c_Phase_StateIdle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x210 loads 0x0213bee4 in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateIdle at 0x020de5ac). Re-keyed from @289 to @291 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @291 to @309 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@321",
-      "to": "pmf_dScMgCoin_c_Block_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x22c loads 0x0213beec in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateWaiting at 0x020ddca0). Re-keyed from @301 to @303 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @303 to @321 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
-    },
-    {
-      "from": "@353",
-      "to": "pmf_dScMgCoin_c_Bag_StateParked",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateParked, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x278 loads 0x0213bef4 in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateParked at 0x020dc154). Re-keyed from @333 to @335 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @335 to @353 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "from": "@319",
+      "to": "pmf_dScMgCoin_c_Phase_StatePlay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x21c loads 0x0213be7c in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StatePlay at 0x020de440). Re-keyed from @293 to @295 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @295 to @313 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @313 to @319 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@333",
-      "to": "pmf_dScMgCoin_c_Coin_StateWaitTouch",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Coin_StateWaitTouch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x248 loads 0x0213befc in the ROM) and by its own relocation target (dScMgCoin_c::Coin_StateWaitTouch at 0x020dd0e0). Re-keyed from @313 to @315 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @315 to @333 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "to": "pmf_dScMgCoin_c_Block_StateDropOnCoin",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateDropOnCoin, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x23c loads 0x0213be84 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateDropOnCoin at 0x020dd7c0). Re-keyed from @307 to @309 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @309 to @327 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @327 to @333 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@361",
+      "to": "pmf_dScMgCoin_c_Bag_StateBounceDown",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateBounceDown, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x27c loads 0x0213be8c in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateBounceDown at 0x020dbf7c). Re-keyed from @335 to @337 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @337 to @355 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @355 to @361 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@343",
+      "to": "pmf_dScMgCoin_c_Coin_StateSettled",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Coin_StateSettled, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x254 loads 0x0213be94 in the ROM) and by its own relocation target (dScMgCoin_c::Coin_StateSettled at 0x020dcffc). Re-keyed from @317 to @319 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @319 to @337 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @337 to @343 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@337",
+      "to": "pmf_dScMgCoin_c_Block_StateFallIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateFallIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x244 loads 0x0213be9c in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateFallIn at 0x020dd658). Re-keyed from @311 to @313 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @313 to @331 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @331 to @337 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@321",
+      "to": "pmf_dScMgCoin_c_Phase_StateSettle",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateSettle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x220 loads 0x0213bea4 in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateSettle at 0x020de26c). Re-keyed from @295 to @297 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @297 to @315 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @315 to @321 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@351",
+      "to": "pmf_dScMgCoin_c_Caption_StateHidden",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateHidden, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x268 loads 0x0213beac in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateHidden at 0x020dc4b0). Re-keyed from @325 to @327 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @327 to @345 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @345 to @351 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@335",
+      "to": "pmf_dScMgCoin_c_Block_StateResting",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateResting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x240 loads 0x0213beb4 in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateResting at 0x020dd7bc). Re-keyed from @309 to @311 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @311 to @329 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @329 to @335 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@353",
+      "to": "pmf_dScMgCoin_c_Caption_StateLoop",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateLoop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x26c loads 0x0213bebc in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateLoop at 0x020dc414). Re-keyed from @327 to @329 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @329 to @347 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @347 to @353 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@345",
+      "to": "pmf_dScMgCoin_c_Caption_StateDelay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x258 loads 0x0213bec4 in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateDelay at 0x020dc6d0). Re-keyed from @319 to @321 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @321 to @339 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @339 to @345 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@349",
+      "to": "pmf_dScMgCoin_c_Caption_StateBlink",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateBlink, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x260 loads 0x0213becc in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateBlink at 0x020dc4c8). Re-keyed from @323 to @325 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @325 to @343 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @343 to @349 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@347",
+      "to": "pmf_dScMgCoin_c_Caption_StateCountIn",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Caption_StateCountIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x25c loads 0x0213bed4 in the ROM) and by its own relocation target (dScMgCoin_c::Caption_StateCountIn at 0x020dc5c4). Re-keyed from @321 to @323 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @323 to @341 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @341 to @347 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@315",
+      "to": "pmf_dScMgCoin_c_Phase_StateIdle",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Phase_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x210 loads 0x0213bee4 in the ROM) and by its own relocation target (dScMgCoin_c::Phase_StateIdle at 0x020de5ac). Re-keyed from @289 to @291 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @291 to @309 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @309 to @315 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@327",
+      "to": "pmf_dScMgCoin_c_Block_StateWaiting",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Block_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x22c loads 0x0213beec in the ROM) and by its own relocation target (dScMgCoin_c::Block_StateWaiting at 0x020ddca0). Re-keyed from @301 to @303 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @303 to @321 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @321 to @327 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@359",
+      "to": "pmf_dScMgCoin_c_Bag_StateParked",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Bag_StateParked, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x278 loads 0x0213bef4 in the ROM) and by its own relocation target (dScMgCoin_c::Bag_StateParked at 0x020dc154). Re-keyed from @333 to @335 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @335 to @353 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @353 to @359 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@339",
+      "to": "pmf_dScMgCoin_c_Coin_StateWaitTouch",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Coin_StateWaitTouch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x248 loads 0x0213befc in the ROM) and by its own relocation target (dScMgCoin_c::Coin_StateWaitTouch at 0x020dd0e0). Re-keyed from @313 to @315 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @315 to @333 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @333 to @339 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@341",
       "to": "pmf_dScMgCoin_c_Coin_StateHop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Coin_StateHop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x250 loads 0x0213bf04 in the ROM) and by its own relocation target (dScMgCoin_c::Coin_StateHop at 0x020dd000). Re-keyed from @315 to @317 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @317 to @335 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_coin.cpp assigns &dScMgCoin_c::Coin_StateHop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_coin.cpp+0x250 loads 0x0213bf04 in the ROM) and by its own relocation target (dScMgCoin_c::Coin_StateHop at 0x020dd000). Re-keyed from @315 to @317 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @317 to @335 compiler temp; Block_StateFallIn's burst passes Vector2 locals to Mg_SpawnFx as declared (short state, short timer, Vector2 *pos, *vecA, *vecB; d_s_mg_coin now includes Vector2.h) in place of the coined Pair_dd658, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @335 to @341 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

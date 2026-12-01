@@ -45,7 +45,7 @@ enum d_s_mg_trampoline_AssetId {
 #include "nitro/fx/fx.h"
 #include "LevelRng.h"
 #include "decl_common.h"
-#include "Vector2Math.h"
+#include "Vector2.h"
 #include "dMgTrmplnShared.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
@@ -56,8 +56,8 @@ extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Mg_CommitRecords(void);
 extern "C" s32 GetGameLanguage(void);
 
-
-extern int sTrmpRowScreenY[];
+/* Screen Y of the two trampoline rows. Read-only, so this is rodata. */
+extern const int sTrmpRowScreenY[2] = {-48, 120};
 
 OamAttr data_ov006_02134f28[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
 OamAttr *sTrmpRowMarkerSprite = data_ov006_02134f28;
@@ -72,7 +72,11 @@ extern TrmpScorePopup *sTrmpFxPool;
 
 extern int sTrmpBrushWord[];
 
-extern const unsigned char sTrmpBrushPltt[];
+/* 32-byte BG palette loaded at offset 0xe0. Color 2 is 0x7fff. */
+extern const unsigned char sTrmpBrushPltt[32] = {
+    0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
 
 extern dFdBrightness_c *gSceneFader;
 
@@ -1024,7 +1028,7 @@ void TrmpScorePopup::Update() {
     }
     x += speed.x;
     ApproachLinear(y, targetY, 0x1800);
-    func_0203d630(&speed, 0xf00);
+    speed.Scale(0xf00);
 }
 
 void TrmpScorePopup::Render() {

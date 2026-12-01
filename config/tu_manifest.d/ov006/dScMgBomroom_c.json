@@ -37,6 +37,12 @@
       "end": "0x0213bafc"
     },
     {
+      "name": ".rodata.before_coin_tables",
+      "input_section": ".rodata",
+      "start": "0x0212e2c0",
+      "end": "0x0212e308"
+    },
+    {
       "name": ".bss",
       "start": "0x02141660",
       "end": "0x02141774"
@@ -1304,6 +1310,50 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler PMF literal for &dScMgBomroom_c::Round_StateEnd (0x020d8f98), emitted by __sinit_d_s_mg_bomroom.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "sBomroomMarkerY",
+      "address": "0x0212e2c0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Marker pixel rows shifted left by 12 into marker y"
+    },
+    {
+      "symbol": "sBomroomPenGateX",
+      "address": "0x0212e2c8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Pen-gate pixel columns shifted left by 12 into gate x"
+    },
+    {
+      "symbol": "sBomroomHatchPanelY",
+      "address": "0x0212e2d0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Hatch-panel pixel rows shifted left by 12 into panel y"
+    },
+    {
+      "symbol": "sBomroomHatchPanelX",
+      "address": "0x0212e2d8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Hatch-panel pixel columns shifted left by 12 into panel x"
+    },
+    {
+      "symbol": "sBomroomPenGateY",
+      "address": "0x0212e2e0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Pen-gate pixel rows shifted left by 12 into gate y"
+    },
+    {
+      "symbol": "sBomroomSpawnDelays",
+      "address": "0x0212e2e8",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "Sixteen stage spawn delays copied into mSpawnDelay"
     }
   ],
   "bss": [
@@ -2850,6 +2900,13 @@
           "firstDiff": null
         },
         {
+          "section": ".rodata.before_coin_tables",
+          "start": "0x0212e2c0",
+          "end": "0x0212e308",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02141660",
           "end": "0x02141774",
@@ -3103,7 +3160,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 159
+          "LICENSED": 166
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -3114,160 +3171,181 @@
           {
             "section": ".init",
             "original": [
-              277
+              284
             ],
             "desired": [
-              277
+              284
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              275
+              282
             ],
             "desired": [
-              275
+              282
             ]
           },
           {
             "section": ".data.w13b814",
             "original": [
-              183,
-              185,
-              187,
               189,
               191,
               193,
-              196,
-              198,
-              200,
+              195,
+              197,
+              199,
               202,
-              205,
-              207,
-              209,
+              204,
+              206,
+              208,
               211,
               213,
               215,
               217,
-              220,
-              222,
-              224,
+              219,
+              221,
+              223,
               226,
               228,
-              231,
-              233,
-              235,
+              230,
+              232,
+              234,
               237,
-              240,
-              242,
-              244,
+              239,
+              241,
+              243,
               246,
-              249,
-              251,
-              253,
-              255
+              248,
+              250,
+              252,
+              255,
+              257,
+              259,
+              261
             ],
             "desired": [
-              253,
-              233,
-              255,
-              226,
-              185,
-              205,
-              209,
-              200,
-              196,
-              235,
-              189,
-              231,
-              240,
-              242,
-              217,
-              244,
-              187,
-              220,
-              246,
-              222,
-              224,
-              215,
-              213,
+              259,
+              239,
+              261,
+              232,
+              191,
               211,
-              207,
-              249,
-              228,
+              215,
+              206,
               202,
-              251,
-              198,
-              183,
+              241,
+              195,
               237,
+              246,
+              248,
+              223,
+              250,
               193,
-              191
+              226,
+              252,
+              228,
+              230,
+              221,
+              219,
+              217,
+              213,
+              255,
+              234,
+              208,
+              257,
+              204,
+              189,
+              243,
+              199,
+              197
+            ]
+          },
+          {
+            "section": ".rodata.before_coin_tables",
+            "original": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              26
+            ],
+            "desired": [
+              10,
+              7,
+              11,
+              8,
+              9,
+              26
             ]
           },
           {
             "section": ".bss",
             "original": [
-              195,
-              204,
-              219,
-              230,
-              239,
-              248,
-              257
+              201,
+              210,
+              225,
+              236,
+              245,
+              254,
+              263,
+              264
             ],
             "desired": [
-              257,
-              239,
-              204,
-              248,
-              195,
-              230,
-              219
+              263,
+              245,
+              210,
+              254,
+              201,
+              236,
+              225,
+              264
             ]
           },
           {
             "section": ".data.sBomroomMarkerLitSprites",
             "original": [
-              7
+              12
             ],
             "desired": [
-              7
+              12
             ]
           },
           {
             "section": ".data.sBomroomMarkerPlainSprites",
             "original": [
-              10
+              14
             ],
             "desired": [
-              10
+              14
             ]
           },
           {
             "section": ".data.sBomroomHatchPanelSprites",
             "original": [
-              12
+              19
             ],
             "desired": [
-              12
+              19
             ]
           },
           {
             "section": ".data.sBomroomTopDoorSprites",
             "original": [
-              14
+              17
             ],
             "desired": [
-              14
+              17
             ]
           },
           {
             "section": ".data.sBomroomPenGateSprites",
             "original": [
-              27
+              32
             ],
             "desired": [
-              27
+              32
             ]
           },
           {
@@ -3282,127 +3360,127 @@
           {
             "section": ".data.data_ov006_02133a80",
             "original": [
-              16
+              21
             ],
             "desired": [
-              16
+              21
             ]
           },
           {
             "section": ".data.data_ov006_02133a98",
             "original": [
-              17
+              23
             ],
             "desired": [
-              17
+              23
             ]
           },
           {
             "section": ".data.data_ov006_02133ab0",
             "original": [
-              18
+              22
             ],
             "desired": [
-              18
+              22
             ]
           },
           {
             "section": ".data.data_ov006_02133ac8",
             "original": [
-              19
+              24
             ],
             "desired": [
-              19
+              24
             ]
           },
           {
             "section": ".data.data_ov006_02133af0",
             "original": [
-              35
+              41
             ],
             "desired": [
-              35
+              41
             ]
           },
           {
             "section": ".data.data_ov006_02133b28",
             "original": [
-              34
+              40
             ],
             "desired": [
-              34
+              40
             ]
           },
           {
             "section": ".data.data_ov006_02133b60",
             "original": [
-              40
+              43
             ],
             "desired": [
-              40
+              43
             ]
           },
           {
             "section": ".data.data_ov006_02133ba0",
             "original": [
-              42
+              47
             ],
             "desired": [
-              42
+              47
             ]
           },
           {
             "section": ".data.data_ov006_021342d0",
             "original": [
-              21
+              27
             ],
             "desired": [
-              21
+              27
             ]
           },
           {
             "section": ".data.data_ov006_021342f0",
             "original": [
-              22
+              28
             ],
             "desired": [
-              22
+              28
             ]
           },
           {
             "section": ".data.data_ov006_02134310",
             "original": [
-              32
+              37
             ],
             "desired": [
-              32
+              37
             ]
           },
           {
             "section": ".data.data_ov006_02134340",
             "original": [
-              31
+              36
             ],
             "desired": [
-              31
+              36
             ]
           },
           {
             "section": ".data.data_ov006_02134370",
             "original": [
-              33
+              38
             ],
             "desired": [
-              33
+              38
             ]
           },
           {
             "section": ".data.data_ov006_021343a0",
             "original": [
-              9
+              16
             ],
             "desired": [
-              9
+              16
             ]
           },
           {
@@ -3417,127 +3495,127 @@
           {
             "section": ".data.data_ov006_021343e4",
             "original": [
-              23
+              31
             ],
             "desired": [
-              23
+              31
             ]
           },
           {
             "section": ".data.data_ov006_02134404",
             "original": [
-              41
+              46
             ],
             "desired": [
-              41
+              46
             ]
           },
           {
             "section": ".data.data_ov006_02134444",
             "original": [
-              38
+              42
             ],
             "desired": [
-              38
+              42
             ]
           },
           {
             "section": ".data.data_ov006_02134484",
             "original": [
-              24
+              29
             ],
             "desired": [
-              24
+              29
             ]
           },
           {
             "section": ".data.data_ov006_021344a4",
             "original": [
-              20
+              30
             ],
             "desired": [
-              20
+              30
             ]
           },
           {
             "section": ".data.data_ov006_021344c4",
             "original": [
-              26
+              35
             ],
             "desired": [
-              26
+              35
             ]
           },
           {
             "section": ".data.data_ov006_02134514",
             "original": [
-              29
+              34
             ],
             "desired": [
-              29
+              34
             ]
           },
           {
             "section": ".data.data_ov006_0213453c",
             "original": [
-              30
+              39
             ],
             "desired": [
-              30
+              39
             ]
           },
           {
             "section": ".data.data_ov006_0213456c",
             "original": [
-              36
+              45
             ],
             "desired": [
-              36
+              45
             ]
           },
           {
             "section": ".data.data_ov006_021345ac",
             "original": [
-              39
+              49
             ],
             "desired": [
-              39
+              49
             ]
           },
           {
             "section": ".data.data_ov006_021345ec",
             "original": [
-              43
+              44
             ],
             "desired": [
-              43
+              44
             ]
           },
           {
             "section": ".data.data_ov006_0213462c",
             "original": [
-              37
+              48
             ],
             "desired": [
-              37
+              48
             ]
           },
           {
             "section": ".data.data_ov006_0213466c",
             "original": [
-              44
+              50
             ],
             "desired": [
-              44
+              50
             ]
           },
           {
             "section": ".data.data_ov006_02134f34",
             "original": [
-              45
+              51
             ],
             "desired": [
-              45
+              51
             ]
           }
         ],
@@ -3546,146 +3624,176 @@
             {
               "section": ".data.w13b814",
               "original": [
-                183,
-                185,
-                187,
                 189,
                 191,
                 193,
-                196,
-                198,
-                200,
+                195,
+                197,
+                199,
                 202,
-                205,
-                207,
-                209,
+                204,
+                206,
+                208,
                 211,
                 213,
                 215,
                 217,
-                220,
-                222,
-                224,
+                219,
+                221,
+                223,
                 226,
                 228,
-                231,
-                233,
-                235,
+                230,
+                232,
+                234,
                 237,
-                240,
-                242,
-                244,
+                239,
+                241,
+                243,
                 246,
-                249,
-                251,
-                253,
-                255
+                248,
+                250,
+                252,
+                255,
+                257,
+                259,
+                261
               ],
               "desired": [
-                253,
-                233,
-                255,
-                226,
-                185,
-                205,
-                209,
-                200,
-                196,
-                235,
-                189,
-                231,
-                240,
-                242,
-                217,
-                244,
-                187,
-                220,
-                246,
-                222,
-                224,
-                215,
-                213,
+                259,
+                239,
+                261,
+                232,
+                191,
                 211,
-                207,
-                249,
-                228,
+                215,
+                206,
                 202,
-                251,
-                198,
-                183,
+                241,
+                195,
                 237,
+                246,
+                248,
+                223,
+                250,
                 193,
-                191
+                226,
+                252,
+                228,
+                230,
+                221,
+                219,
+                217,
+                213,
+                255,
+                234,
+                208,
+                257,
+                204,
+                189,
+                243,
+                199,
+                197
               ],
               "slots": [
-                183,
-                185,
-                187,
                 189,
                 191,
                 193,
-                196,
-                198,
-                200,
+                195,
+                197,
+                199,
                 202,
-                205,
-                207,
-                209,
+                204,
+                206,
+                208,
                 211,
                 213,
                 215,
                 217,
-                220,
-                222,
-                224,
+                219,
+                221,
+                223,
                 226,
                 228,
-                231,
-                233,
-                235,
+                230,
+                232,
+                234,
                 237,
-                240,
-                242,
-                244,
+                239,
+                241,
+                243,
                 246,
-                249,
-                251,
-                253,
-                255
+                248,
+                250,
+                252,
+                255,
+                257,
+                259,
+                261
+              ]
+            },
+            {
+              "section": ".rodata.before_coin_tables",
+              "original": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                26
+              ],
+              "desired": [
+                10,
+                7,
+                11,
+                8,
+                9,
+                26
+              ],
+              "slots": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                26
               ]
             },
             {
               "section": ".bss",
               "original": [
-                195,
-                204,
-                219,
-                230,
-                239,
-                248,
-                257
+                201,
+                210,
+                225,
+                236,
+                245,
+                254,
+                263,
+                264
               ],
               "desired": [
-                257,
-                239,
-                204,
-                248,
-                195,
-                230,
-                219
+                263,
+                245,
+                210,
+                254,
+                201,
+                236,
+                225,
+                264
               ],
               "slots": [
-                195,
-                204,
-                219,
-                230,
-                239,
-                248,
-                257
+                201,
+                210,
+                225,
+                236,
+                245,
+                254,
+                263,
+                264
               ]
             }
           ],
-          "symbolIndices": 41,
+          "symbolIndices": 48,
           "sectionLinks": 0,
           "sectionInfos": 34,
           "error": null
@@ -3707,169 +3815,169 @@
   },
   "defined_symbol_renames": [
     {
-      "from": "@2422",
+      "from": "@2428",
       "to": "pmf_dScMgBomroom_c_TopDoor_StateOpen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateOpen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x35c loads 0x0213b9ec in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpen at 0x020d5f28). Re-keyed from @2420 to @2422 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2404",
-      "to": "pmf_dScMgBomroom_c_HatchPanel_StateAnimate",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x338 loads 0x0213b9f4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateAnimate at 0x020d64c8). Re-keyed from @2402 to @2404 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2424",
-      "to": "pmf_dScMgBomroom_c_TopDoor_StateClosing",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x360 loads 0x0213b9fc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateClosing at 0x020d5eb8). Re-keyed from @2422 to @2424 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2398",
-      "to": "pmf_dScMgBomroom_c_BombMarch_ToLine",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_ToLine, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x320 loads 0x0213ba04 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToLine at 0x020d777c). Re-keyed from @2396 to @2398 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2360",
-      "to": "pmf_dScMgBomroom_c_Round_StateSetup",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateSetup, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2c8 loads 0x0213ba0c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateSetup at 0x020d904c). Re-keyed from @2358 to @2360 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2378",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2fc loads 0x0213ba14 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWaiting at 0x020d8324). Re-keyed from @2376 to @2378 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2382",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateHeld",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x31c loads 0x0213ba1c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateHeld at 0x020d7f5c). Re-keyed from @2380 to @2382 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2374",
-      "to": "pmf_dScMgBomroom_c_RoundEnd_Tally",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_Tally, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f0 loads 0x0213ba24 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Tally at 0x020d8af8). Re-keyed from @2372 to @2374 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2370",
-      "to": "pmf_dScMgBomroom_c_RoundEnd_StartMarch",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_StartMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2e0 loads 0x0213ba2c in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_StartMarch at 0x020d8d84). Re-keyed from @2368 to @2370 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2406",
-      "to": "pmf_dScMgBomroom_c_HatchPanel_StateHeld",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x33c loads 0x0213ba34 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateHeld at 0x020d64c4). Re-keyed from @2404 to @2406 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2364",
-      "to": "pmf_dScMgBomroom_c_Round_StatePlay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2d4 loads 0x0213ba3c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StatePlay at 0x020d8ff4). Re-keyed from @2362 to @2364 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2402",
-      "to": "pmf_dScMgBomroom_c_HatchPanel_StateIdle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x32c loads 0x0213ba44 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateIdle at 0x020d65b4). Re-keyed from @2400 to @2402 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateOpen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x35c loads 0x0213b9ec in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpen at 0x020d5f28). Re-keyed from @2420 to @2422 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2422 to @2428 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2410",
-      "to": "pmf_dScMgBomroom_c_PenGate_StateShut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x340 loads 0x0213ba4c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateShut at 0x020d6264). Re-keyed from @2408 to @2410 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "to": "pmf_dScMgBomroom_c_HatchPanel_StateAnimate",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateAnimate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x338 loads 0x0213b9f4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateAnimate at 0x020d64c8). Re-keyed from @2402 to @2404 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2404 to @2410 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@2412",
-      "to": "pmf_dScMgBomroom_c_PenGate_StateOpening",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x344 loads 0x0213ba54 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateOpening at 0x020d61dc). Re-keyed from @2410 to @2412 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "from": "@2430",
+      "to": "pmf_dScMgBomroom_c_TopDoor_StateClosing",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x360 loads 0x0213b9fc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateClosing at 0x020d5eb8). Re-keyed from @2422 to @2424 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2424 to @2430 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@2390",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateMarch",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x304 loads 0x0213ba5c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateMarch at 0x020d7c00). Re-keyed from @2388 to @2390 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2414",
-      "to": "pmf_dScMgBomroom_c_PenGate_StateHold",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateHold, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x348 loads 0x0213ba64 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateHold at 0x020d6170). Re-keyed from @2412 to @2414 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2362",
-      "to": "pmf_dScMgBomroom_c_Round_StateStart",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2cc loads 0x0213ba6c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateStart at 0x020d9020). Re-keyed from @2360 to @2362 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2392",
-      "to": "pmf_dScMgBomroom_c_BombMarch_ToGate",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_ToGate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x308 loads 0x0213ba74 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToGate at 0x020d7a84). Re-keyed from @2390 to @2392 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2416",
-      "to": "pmf_dScMgBomroom_c_PenGate_StateClosing",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x350 loads 0x0213ba7c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateClosing at 0x020d6100). Re-keyed from @2414 to @2416 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2394",
-      "to": "pmf_dScMgBomroom_c_BombMarch_Exit",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_Exit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x310 loads 0x0213ba84 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Exit at 0x020d795c). Re-keyed from @2392 to @2394 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2396",
-      "to": "pmf_dScMgBomroom_c_BombMarch_Offscreen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_Offscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x318 loads 0x0213ba8c in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Offscreen at 0x020d7958). Re-keyed from @2394 to @2396 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2388",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateInPen",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateInPen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f8 loads 0x0213ba94 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateInPen at 0x020d7c4c). Re-keyed from @2386 to @2388 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2386",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateExploding",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateExploding, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2e8 loads 0x0213ba9c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateExploding at 0x020d7e7c). Re-keyed from @2384 to @2386 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2384",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateChainDelay",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateChainDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x328 loads 0x0213baa4 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateChainDelay at 0x020d7edc). Re-keyed from @2382 to @2384 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2380",
-      "to": "pmf_dScMgBomroom_c_Bomb_StateWalk",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x314 loads 0x0213baac in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWalk at 0x020d816c). Re-keyed from @2378 to @2380 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2418",
-      "to": "pmf_dScMgBomroom_c_TopDoor_StateShut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x34c loads 0x0213bab4 in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateShut at 0x020d5fd8). Re-keyed from @2416 to @2418 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2400",
-      "to": "pmf_dScMgBomroom_c_BombMarch_LinedUp",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_LinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x324 loads 0x0213babc in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_LinedUp at 0x020d7778). Re-keyed from @2398 to @2400 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2376",
-      "to": "pmf_dScMgBomroom_c_RoundEnd_Finish",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_Finish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f4 loads 0x0213bac4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Finish at 0x020d89c4). Re-keyed from @2374 to @2376 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2420",
-      "to": "pmf_dScMgBomroom_c_TopDoor_StateOpening",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x354 loads 0x0213bacc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpening at 0x020d5f2c). Re-keyed from @2418 to @2420 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2372",
-      "to": "pmf_dScMgBomroom_c_RoundEnd_WaitLinedUp",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_WaitLinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2ec loads 0x0213bad4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_WaitLinedUp at 0x020d8cc4). Re-keyed from @2370 to @2372 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2408",
-      "to": "pmf_dScMgBomroom_c_HatchPanel_StateRevert",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateRevert, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x330 loads 0x0213bae4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateRevert at 0x020d6454). Re-keyed from @2406 to @2408 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
-    },
-    {
-      "from": "@2368",
-      "to": "pmf_dScMgBomroom_c_Round_StateGameOver",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateGameOver, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2dc loads 0x0213baec in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateGameOver at 0x020d8f34). Re-keyed from @2366 to @2368 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "from": "@2404",
+      "to": "pmf_dScMgBomroom_c_BombMarch_ToLine",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_ToLine, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x320 loads 0x0213ba04 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToLine at 0x020d777c). Re-keyed from @2396 to @2398 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2398 to @2404 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@2366",
+      "to": "pmf_dScMgBomroom_c_Round_StateSetup",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateSetup, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2c8 loads 0x0213ba0c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateSetup at 0x020d904c). Re-keyed from @2358 to @2360 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2360 to @2366 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2384",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateWaiting",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2fc loads 0x0213ba14 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWaiting at 0x020d8324). Re-keyed from @2376 to @2378 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2378 to @2384 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2388",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateHeld",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x31c loads 0x0213ba1c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateHeld at 0x020d7f5c). Re-keyed from @2380 to @2382 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2382 to @2388 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2380",
+      "to": "pmf_dScMgBomroom_c_RoundEnd_Tally",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_Tally, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f0 loads 0x0213ba24 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Tally at 0x020d8af8). Re-keyed from @2372 to @2374 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2374 to @2380 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2376",
+      "to": "pmf_dScMgBomroom_c_RoundEnd_StartMarch",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_StartMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2e0 loads 0x0213ba2c in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_StartMarch at 0x020d8d84). Re-keyed from @2368 to @2370 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2370 to @2376 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2412",
+      "to": "pmf_dScMgBomroom_c_HatchPanel_StateHeld",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateHeld, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x33c loads 0x0213ba34 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateHeld at 0x020d64c4). Re-keyed from @2404 to @2406 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2406 to @2412 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2370",
+      "to": "pmf_dScMgBomroom_c_Round_StatePlay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StatePlay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2d4 loads 0x0213ba3c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StatePlay at 0x020d8ff4). Re-keyed from @2362 to @2364 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2364 to @2370 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2408",
+      "to": "pmf_dScMgBomroom_c_HatchPanel_StateIdle",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x32c loads 0x0213ba44 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateIdle at 0x020d65b4). Re-keyed from @2400 to @2402 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2402 to @2408 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2416",
+      "to": "pmf_dScMgBomroom_c_PenGate_StateShut",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x340 loads 0x0213ba4c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateShut at 0x020d6264). Re-keyed from @2408 to @2410 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2410 to @2416 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2418",
+      "to": "pmf_dScMgBomroom_c_PenGate_StateOpening",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x344 loads 0x0213ba54 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateOpening at 0x020d61dc). Re-keyed from @2410 to @2412 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2412 to @2418 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2396",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateMarch",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateMarch, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x304 loads 0x0213ba5c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateMarch at 0x020d7c00). Re-keyed from @2388 to @2390 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2390 to @2396 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2420",
+      "to": "pmf_dScMgBomroom_c_PenGate_StateHold",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateHold, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x348 loads 0x0213ba64 in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateHold at 0x020d6170). Re-keyed from @2412 to @2414 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2414 to @2420 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2368",
+      "to": "pmf_dScMgBomroom_c_Round_StateStart",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateStart, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2cc loads 0x0213ba6c in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateStart at 0x020d9020). Re-keyed from @2360 to @2362 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2362 to @2368 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2398",
+      "to": "pmf_dScMgBomroom_c_BombMarch_ToGate",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_ToGate, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x308 loads 0x0213ba74 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_ToGate at 0x020d7a84). Re-keyed from @2390 to @2392 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2392 to @2398 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2422",
+      "to": "pmf_dScMgBomroom_c_PenGate_StateClosing",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::PenGate_StateClosing, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x350 loads 0x0213ba7c in the ROM) and by its own relocation target (dScMgBomroom_c::PenGate_StateClosing at 0x020d6100). Re-keyed from @2414 to @2416 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2416 to @2422 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2400",
+      "to": "pmf_dScMgBomroom_c_BombMarch_Exit",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_Exit, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x310 loads 0x0213ba84 in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Exit at 0x020d795c). Re-keyed from @2392 to @2394 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2394 to @2400 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2402",
+      "to": "pmf_dScMgBomroom_c_BombMarch_Offscreen",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_Offscreen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x318 loads 0x0213ba8c in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_Offscreen at 0x020d7958). Re-keyed from @2394 to @2396 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2396 to @2402 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2394",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateInPen",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateInPen, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f8 loads 0x0213ba94 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateInPen at 0x020d7c4c). Re-keyed from @2386 to @2388 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2388 to @2394 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2392",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateExploding",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateExploding, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2e8 loads 0x0213ba9c in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateExploding at 0x020d7e7c). Re-keyed from @2384 to @2386 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2386 to @2392 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2390",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateChainDelay",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateChainDelay, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x328 loads 0x0213baa4 in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateChainDelay at 0x020d7edc). Re-keyed from @2382 to @2384 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2384 to @2390 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2386",
+      "to": "pmf_dScMgBomroom_c_Bomb_StateWalk",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Bomb_StateWalk, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x314 loads 0x0213baac in the ROM) and by its own relocation target (dScMgBomroom_c::Bomb_StateWalk at 0x020d816c). Re-keyed from @2378 to @2380 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2380 to @2386 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2424",
+      "to": "pmf_dScMgBomroom_c_TopDoor_StateShut",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateShut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x34c loads 0x0213bab4 in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateShut at 0x020d5fd8). Re-keyed from @2416 to @2418 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2418 to @2424 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2406",
+      "to": "pmf_dScMgBomroom_c_BombMarch_LinedUp",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::BombMarch_LinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x324 loads 0x0213babc in the ROM) and by its own relocation target (dScMgBomroom_c::BombMarch_LinedUp at 0x020d7778). Re-keyed from @2398 to @2400 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2400 to @2406 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2382",
+      "to": "pmf_dScMgBomroom_c_RoundEnd_Finish",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_Finish, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2f4 loads 0x0213bac4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_Finish at 0x020d89c4). Re-keyed from @2374 to @2376 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2376 to @2382 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2426",
+      "to": "pmf_dScMgBomroom_c_TopDoor_StateOpening",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::TopDoor_StateOpening, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x354 loads 0x0213bacc in the ROM) and by its own relocation target (dScMgBomroom_c::TopDoor_StateOpening at 0x020d5f2c). Re-keyed from @2418 to @2420 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2420 to @2426 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2378",
+      "to": "pmf_dScMgBomroom_c_RoundEnd_WaitLinedUp",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::RoundEnd_WaitLinedUp, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2ec loads 0x0213bad4 in the ROM) and by its own relocation target (dScMgBomroom_c::RoundEnd_WaitLinedUp at 0x020d8cc4). Re-keyed from @2370 to @2372 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2372 to @2378 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2414",
+      "to": "pmf_dScMgBomroom_c_HatchPanel_StateRevert",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::HatchPanel_StateRevert, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x330 loads 0x0213bae4 in the ROM) and by its own relocation target (dScMgBomroom_c::HatchPanel_StateRevert at 0x020d6454). Re-keyed from @2406 to @2408 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2408 to @2414 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2374",
+      "to": "pmf_dScMgBomroom_c_Round_StateGameOver",
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateGameOver, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2dc loads 0x0213baec in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateGameOver at 0x020d8f34). Re-keyed from @2366 to @2368 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2368 to @2374 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@2372",
       "to": "pmf_dScMgBomroom_c_Round_StateEnd",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2d8 loads 0x0213baf4 in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateEnd at 0x020d8f98). Re-keyed from @2364 to @2366 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_bomroom.cpp assigns &dScMgBomroom_c::Round_StateEnd, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_bomroom.cpp+0x2d8 loads 0x0213baf4 in the ROM) and by its own relocation target (dScMgBomroom_c::Round_StateEnd at 0x020d8f98). Re-keyed from @2364 to @2366 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @2366 to @2372 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

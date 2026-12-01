@@ -1,7 +1,8 @@
 /* libspl spl_emit.c: particle and child emission. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
-extern VecFx16 sUpVector;
+/* World up for SPLEmitter_ComputeOrthogonalAxes. Y is one unit in 20.12. */
+VecFx16 sUpVector = {0, 0x1000, 0};
 
 static inline u32 RandVal(void) {
     u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
@@ -169,12 +170,12 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
         p->animScale = 0x1000;
-        if (def->hasColorAnim && ((ColorRampInit *)emitter->colorAnim)->randomStartColor) {
+        if (def->hasColorAnim && emitter->colorAnim->flags.randomStartColor) {
             u32 s;
-            ColorRampInit *anim;
+            struct SPLColorAnim *anim;
             s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
             gSPLRandomState = s;
-            anim = (ColorRampInit *)emitter->colorAnim;
+            anim = emitter->colorAnim;
             arr[0] = anim->startColor;
             arr[1] = def->color;
             arr[2] = anim->endColor;
@@ -213,14 +214,14 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
         p->age = 0;
         {
             u32 hasTexAnim = def->hasTexAnim;
-            if (hasTexAnim != 0 && ((TexAnimInit *)emitter->texAnim)->randomizeInit) {
+            if (hasTexAnim != 0 && emitter->texAnim->param.randomizeInit) {
                 u32 s;
-                TexAnimInit *anim;
+                struct SPLTexAnim *anim;
                 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
                 gSPLRandomState = s;
-                anim = (TexAnimInit *)emitter->texAnim;
-                p->texture = anim->textures[(s >> 0x14) % anim->frameCount];
-            } else if (hasTexAnim != 0 && !((TexAnimInit *)emitter->texAnim)->randomizeInit) {
+                anim = emitter->texAnim;
+                p->texture = anim->textures[(s >> 0x14) % anim->param.frameCount];
+            } else if (hasTexAnim != 0 && !emitter->texAnim->param.randomizeInit) {
                 p->texture = emitter->texAnim->textures[0];
             } else {
                 p->texture = def->texture;

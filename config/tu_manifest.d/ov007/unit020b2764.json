@@ -69,6 +69,101 @@
       "input_section": ".data",
       "start": "0x20d7ee8",
       "end": "0x20d7f0c"
+    },
+    {
+      "name": ".rodata.gap8",
+      "start": "0x020ccd58",
+      "end": "0x020ccd64",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap9",
+      "start": "0x020ccd68",
+      "end": "0x020ccd6c",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap10",
+      "start": "0x020ccd7c",
+      "end": "0x020ccd80",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap11",
+      "start": "0x020ccd90",
+      "end": "0x020ccd94",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap12",
+      "start": "0x020ccdac",
+      "end": "0x020ccdb0",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap13",
+      "start": "0x020ccdb8",
+      "end": "0x020ccdbc",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap14",
+      "start": "0x020cd03c",
+      "end": "0x020cd044",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap20",
+      "start": "0x020cdb1c",
+      "end": "0x020cdb34",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap21",
+      "start": "0x020ce6cc",
+      "end": "0x020ce704",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap22",
+      "start": "0x020ce73c",
+      "end": "0x020ce774",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap23",
+      "start": "0x020ce854",
+      "end": "0x020ce88c",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap24",
+      "start": "0x020ce8c4",
+      "end": "0x020ce8fc",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap0",
+      "start": "0x020cf024",
+      "end": "0x020cf120",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.gap25",
+      "start": "0x020cfdec",
+      "end": "0x020cfe94",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".rodata.menu",
+      "start": "0x020d0194",
+      "end": "0x020d7584",
+      "input_section": ".rodata"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02103348",
+      "end": "0x02103360"
     }
   ],
   "functions": [
@@ -182,9 +277,185 @@
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "BTA_File record: the model's own file: 0x2bc frames, two material records; data_ov007_020d7ee8 points at it"
+    },
+    {
+      "symbol": "data_ov007_020ccd58",
+      "address": "0x020ccd58",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 1 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccd5c",
+      "address": "0x020ccd5c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 1 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccd60",
+      "address": "0x020ccd60",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 1 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccd68",
+      "address": "0x020ccd68",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA u16 key array, 2 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccd7c",
+      "address": "0x020ccd7c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA u16 key array, 2 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccd90",
+      "address": "0x020ccd90",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 1 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccdac",
+      "address": "0x020ccdac",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 1 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ccdb8",
+      "address": "0x020ccdb8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 1 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020cd03c",
+      "address": "0x020cd03c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 2 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020cdb1c",
+      "address": "0x020cdb1c",
+      "size": "0x18",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 6 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020cfdec",
+      "address": "0x020cfdec",
+      "size": "0xa8",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 42 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020d0194",
+      "address": "0x020d0194",
+      "size": "0x298",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 166 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020d042c",
+      "address": "0x020d042c",
+      "size": "0x300",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 192 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020d072c",
+      "address": "0x020d072c",
+      "size": "0xd50",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 852 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020d147c",
+      "address": "0x020d147c",
+      "size": "0x2bc0",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 2800 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020d403c",
+      "address": "0x020d403c",
+      "size": "0x3548",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTA fx32 key array, 3410 elements, single owner unit020b2764"
+    },
+    {
+      "symbol": "data_ov007_020ce6cc",
+      "address": "0x020ce6cc",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[2], name pointers to the shared material strings"
+    },
+    {
+      "symbol": "data_ov007_020ce73c",
+      "address": "0x020ce73c",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[2], name pointers to the shared material strings"
+    },
+    {
+      "symbol": "data_ov007_020ce854",
+      "address": "0x020ce854",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[2], name pointers to the shared material strings"
+    },
+    {
+      "symbol": "data_ov007_020ce8c4",
+      "address": "0x020ce8c4",
+      "size": "0x38",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[2], name pointers to the shared material strings"
+    },
+    {
+      "symbol": "data_ov007_020cf024",
+      "address": "0x020cf024",
+      "size": "0x54",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[3], name pointers to the shared material strings"
+    },
+    {
+      "symbol": "data_ov007_020cf078",
+      "address": "0x020cf078",
+      "size": "0x54",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[3], name pointers to the shared material strings"
+    },
+    {
+      "symbol": "data_ov007_020cf0cc",
+      "address": "0x020cf0cc",
+      "size": "0x54",
+      "binding": "STB_GLOBAL",
+      "evidence": "BTAMaterialRecord[3], name pointers to the shared material strings"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_ov007_02103348",
+      "address": "0x02103348",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "three loaded animation files, data_ov007_020ccc68[set + 2]"
+    },
+    {
+      "symbol": "data_ov007_02103354",
+      "address": "0x02103354",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "three loaded animation files, data_ov007_020ccc68[figureIndex]"
+    }
+  ],
   "compiler_only_output": [
     {
       "symbol": "_ZN7Vector3D1Ev",
@@ -299,11 +570,122 @@
           "end": "0x020d7f0c",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap8",
+          "start": "0x020ccd58",
+          "end": "0x020ccd64",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap9",
+          "start": "0x020ccd68",
+          "end": "0x020ccd6c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap10",
+          "start": "0x020ccd7c",
+          "end": "0x020ccd80",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap11",
+          "start": "0x020ccd90",
+          "end": "0x020ccd94",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap12",
+          "start": "0x020ccdac",
+          "end": "0x020ccdb0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap13",
+          "start": "0x020ccdb8",
+          "end": "0x020ccdbc",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap14",
+          "start": "0x020cd03c",
+          "end": "0x020cd044",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap20",
+          "start": "0x020cdb1c",
+          "end": "0x020cdb34",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap21",
+          "start": "0x020ce6cc",
+          "end": "0x020ce704",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap22",
+          "start": "0x020ce73c",
+          "end": "0x020ce774",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap23",
+          "start": "0x020ce854",
+          "end": "0x020ce88c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap24",
+          "start": "0x020ce8c4",
+          "end": "0x020ce8fc",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap0",
+          "start": "0x020cf024",
+          "end": "0x020cf120",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.gap25",
+          "start": "0x020cfdec",
+          "end": "0x020cfe94",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".rodata.menu",
+          "start": "0x020d0194",
+          "end": "0x020d7584",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02103348",
+          "end": "0x02103360",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 17
+          "LICENSED": 41
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -314,77 +696,160 @@
           {
             "section": ".rodata",
             "original": [
-              5,
-              6,
-              7,
+              13,
+              17,
               18,
-              23
+              44
             ],
             "desired": [
-              5,
-              6,
-              7,
+              13,
+              17,
               18,
-              23
+              44
             ]
           },
           {
             "section": ".rodata.data_ov007_020cd9b4",
             "original": [
-              19
+              30
             ],
             "desired": [
-              19
+              30
             ]
           },
           {
             "section": ".rodata.data_ov007_020cd9e4",
             "original": [
-              12
+              19
             ],
             "desired": [
-              12
+              19
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda14",
             "original": [
-              10
+              24
             ],
             "desired": [
-              10
+              24
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda2c",
             "original": [
-              14
+              26
             ],
             "desired": [
-              14
+              26
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda5c",
             "original": [
-              16
+              28
             ],
             "desired": [
-              16
+              28
             ]
           },
           {
             "section": ".rodata.data_ov007_020cdabc",
             "original": [
-              8
+              22
             ],
             "desired": [
-              8
+              22
             ]
           },
           {
             "section": ".rodata.data_ov007_020cdb04",
             "original": [
+              32
+            ],
+            "desired": [
+              32
+            ]
+          },
+          {
+            "section": ".data.corner",
+            "original": [
+              34
+            ],
+            "desired": [
+              34
+            ]
+          },
+          {
+            "section": ".rodata.gap8",
+            "original": [
+              7,
+              8,
+              12
+            ],
+            "desired": [
+              7,
+              8,
+              12
+            ]
+          },
+          {
+            "section": ".rodata.gap9",
+            "original": [
+              6
+            ],
+            "desired": [
+              6
+            ]
+          },
+          {
+            "section": ".rodata.gap10",
+            "original": [
+              10
+            ],
+            "desired": [
+              10
+            ]
+          },
+          {
+            "section": ".rodata.gap11",
+            "original": [
+              11
+            ],
+            "desired": [
+              11
+            ]
+          },
+          {
+            "section": ".rodata.gap12",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          },
+          {
+            "section": ".rodata.gap13",
+            "original": [
+              9
+            ],
+            "desired": [
+              9
+            ]
+          },
+          {
+            "section": ".rodata.gap14",
+            "original": [
+              14
+            ],
+            "desired": [
+              14
+            ]
+          },
+          {
+            "section": ".rodata.gap20",
+            "original": [
               21
             ],
             "desired": [
@@ -392,12 +857,89 @@
             ]
           },
           {
-            "section": ".data.corner",
+            "section": ".rodata.gap21",
             "original": [
-              24
+              36
             ],
             "desired": [
-              24
+              36
+            ]
+          },
+          {
+            "section": ".rodata.gap22",
+            "original": [
+              38
+            ],
+            "desired": [
+              38
+            ]
+          },
+          {
+            "section": ".rodata.gap23",
+            "original": [
+              40
+            ],
+            "desired": [
+              40
+            ]
+          },
+          {
+            "section": ".rodata.gap24",
+            "original": [
+              42
+            ],
+            "desired": [
+              42
+            ]
+          },
+          {
+            "section": ".rodata.gap0",
+            "original": [
+              45,
+              47,
+              49
+            ],
+            "desired": [
+              45,
+              47,
+              49
+            ]
+          },
+          {
+            "section": ".rodata.gap25",
+            "original": [
+              51
+            ],
+            "desired": [
+              51
+            ]
+          },
+          {
+            "section": ".rodata.menu",
+            "original": [
+              52,
+              53,
+              54,
+              55,
+              56
+            ],
+            "desired": [
+              52,
+              53,
+              54,
+              55,
+              56
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              15,
+              16
+            ],
+            "desired": [
+              15,
+              16
             ]
           }
         ],
@@ -802,6 +1344,176 @@
       "type": "R_ARM_ABS32",
       "addend": 0,
       "target_address": "0x020ce8c4",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce6d0",
+      "section": ".rodata.gap21",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e18",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e18",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce6ec",
+      "section": ".rodata.gap21",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e20",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e20",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce740",
+      "section": ".rodata.gap22",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e18",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e18",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce75c",
+      "section": ".rodata.gap22",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e20",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e20",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce858",
+      "section": ".rodata.gap23",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e18",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e18",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce874",
+      "section": ".rodata.gap23",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e20",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e20",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce8c8",
+      "section": ".rodata.gap24",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e18",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e18",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020ce8e4",
+      "section": ".rodata.gap24",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e20",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e20",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf028",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e00",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e00",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf044",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e08",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e08",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf060",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e10",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e10",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf07c",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e00",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e00",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf098",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e08",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e08",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf0b4",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e10",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e10",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf0d0",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e00",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e00",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf0ec",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e08",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e08",
+      "target_module": "ov007"
+    },
+    {
+      "source": "0x020cf108",
+      "section": ".rodata.gap0",
+      "kind": "load",
+      "symbol": "data_ov007_020d7e10",
+      "type": "R_ARM_ABS32",
+      "addend": 0,
+      "target_address": "0x020d7e10",
       "target_module": "ov007"
     }
   ],

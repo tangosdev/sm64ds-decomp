@@ -43,6 +43,12 @@
       "input_section": ".data",
       "start": "0x0213cce0",
       "end": "0x0213ccf4"
+    },
+    {
+      "name": ".data.gap57",
+      "input_section": ".data",
+      "start": "0x0213ccf4",
+      "end": "0x0213cd8c"
     }
   ],
   "functions": [
@@ -306,6 +312,15 @@
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "five overlay-0 file-table NCG ids in GetGameLanguage order; no relocations"
+    },
+    {
+      "symbol": "_ZTV12dScMgJump2_c",
+      "address": "0x0213ccfc",
+      "size": "0x98",
+      "binding": "STB_GLOBAL",
+      "evidence": "native vtable, header at 0x0213ccf4 then 36 slots",
+      "emitted_storage_address": "0x0213ccf4",
+      "address_point_bias": "0x8"
     }
   ],
   "bss": [
@@ -433,17 +448,7 @@
         "_ZTS8dScene_c",
         "_ZTV12dScMgJump2_c"
       ],
-      "canonicalDuplicates": [
-        {
-          "symbol": "_ZN7Vector2D1Ev",
-          "canonicalSymbol": "NullDestructor_0203d47c",
-          "module": "arm9",
-          "address": "0x0203d47c",
-          "size": 4,
-          "bodySha256": "379bec29dccd0a93c94826144d7ef6e42fab64ef195a3b8313a16926f66f388f",
-          "relocations": 0
-        }
-      ]
+      "canonicalDuplicates": []
     },
     "criteria": {
       "every_declared_function_defined": "PASS",
@@ -512,11 +517,18 @@
           "end": "0x0213ccf4",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data.gap57",
+          "start": "0x0213ccf4",
+          "end": "0x0213cd8c",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 43
+          "LICENSED": 44
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -527,19 +539,19 @@
           {
             "section": ".init",
             "original": [
-              105
+              107
             ],
             "desired": [
-              105
+              107
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              103
+              105
             ],
             "desired": [
-              103
+              105
             ]
           },
           {
@@ -583,6 +595,15 @@
             ],
             "desired": [
               39
+            ]
+          },
+          {
+            "section": ".data.gap57",
+            "original": [
+              40
+            ],
+            "desired": [
+              40
             ]
           }
         ],
@@ -743,13 +764,6 @@
       "canonical_address": "0x0213ccbc"
     },
     {
-      "symbol": "_ZTV12dScMgJump2_c",
-      "disposition": "deadstrip-data",
-      "reason": "Emitted here because this TU homes the class's vtable: include/dScMgJump2_c.h defines `virtual ~dScMgJump2_c()` in the class body, so the destructor is no longer the key function and the first virtual DECLARED but not defined inline -- OnYoshiTryEat, at ov006:0x020efaa8 -- takes that role. It is defined in this translation unit and in no other, so mwccarm puts _ZTI/_ZTS/_ZTV in this object alone. (The destructor has to be defined in the class body: the cartridge keeps D1 at 0x020eebe8 BELOW D0 at 0x020eec9c, and an out-of-line member definition makes mwccarm emit the group D0-then-D1 plus a homeless D2, which the whole-range link refuses.) This entry licenses text only, so the emitted record is still discarded: the cartridge keeps its canonical copy at ov006:0x0213ccfc, in ov006's .data (0x02133600-0x021402e0) and outside this entry's only licensed range (.text 0x020eebe8-0x020efc08), so dsd supplies that ROM data independently. tools/romdata_check.py compares the emitted copy against the cartridge, relocations applied, before production isolation discards it. SCOPE OF THAT COMPARISON, limited once. 0x0213ccfc is the vtable's ADDRESS POINT, not the start of the emitted 0x98-byte object: the table begins two words earlier -- 0x0213ccf4 holds the offset-to-top 0 and 0x0213ccf8 holds 0x0213cca4, `&_ZTI12dScMgJump2_c` -- and those two words lie outside the symbol's extent (they fall inside sJump2NcgByLanguage), so anchoring the comparison at the symbol leaves them uncompared. The slots themselves are covered in full, unlike ov018/daPgMthr_c: the next symbol is data_ov006_0213cd8c, so the _ZTV extent 0x0213ccfc-0x0213cd8c is 0x90 bytes, all 36 slots, exactly the emitted object minus its two preamble words.",
-      "canonical_module": "ov006",
-      "canonical_address": "0x0213ccfc"
-    },
-    {
       "symbol": "_ZN10Jump2PopupC2Ev",
       "disposition": "deadstrip",
       "reason": "Base-object constructor emitted beside C1 by the out-of-line Jump2Popup::Jump2Popup(). The cartridge carries only C1 at 0x020efc08, and Jump2Popup is only ever constructed as a complete object (the dScMgJump2_c::mPopups array the factory builds), so C2 has no ROM home. Homeless and unreferenced, so a plain deadstrip."
@@ -767,10 +781,9 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "Jump2Popup's speed is a Vector2 member (include/Jump2Popup.h); func_0203d630 damps it through a Vector2 *. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
+      "reason": "Jump2Popup's speed is a Vector2 member (include/Jump2Popup.h); _ZN7Vector25ScaleEi damps it through a Vector2 *. include/Vector2.h defines the empty ~Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 element destructor at 0x0203d47c, so this copy is discarded."
     },
     {
       "symbol": "_ZN7Vector3D1Ev",
@@ -1013,43 +1026,413 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020ef4ec"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213ccf8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI12dScMgJump2_c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213cca4"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213ccfc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef834"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e70e4"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e70c0"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef110"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e5f0"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6f60"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef3e0"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7074"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dScene_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0202e3c8"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd20",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020ef148"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7040"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd28",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e700c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b04e8"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_cD1Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020eebe8"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_cD0Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020eec9c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd44",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c10StartRoundEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020efaa8"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd48",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN12dScMgJump2_c11CanEndStateEi",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020efa84"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd4c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11OnNewRecordEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b2990"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd50",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c10OnDealDoneEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b298c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd54",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback1Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae198"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd58",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16OnGraphCallback0Ev",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae1a0"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c16OnGraphCallback2Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e78"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd60",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c16OnGraphCallback3Ev",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e54"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c14GetDisplayModeEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6e4c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c8OpenMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d98"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c9CloseMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d8c"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c17SaveScreenForMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6d24"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c21RestoreScreenFromMenuEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e6cac"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c15InitSubScreenBgEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e72c0"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c16InitMainScreenBgEv",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020b27f4"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14dScMgD3DBase_c11InitEnginesEv",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x020e7124"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c11PaintSquareEiiii",
+      "addend": 0,
+      "target_module": "ov004",
+      "target_address": "0x020ae3b4"
+    },
+    {
+      "section": ".data.gap57",
+      "source": "0x0213cd88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
+      "addend": 0,
+      "target_module": "overlays(2,3,4,7)",
+      "target_address": "0x020ad660"
     }
   ],
   "defined_symbol_renames": [
     {
-      "from": "@953",
+      "from": "@958",
       "to": "@158",
-      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @748 where main emits @734; licensed under the existing pin @158. Re-keyed +6 (from @725) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @725) when the TU-local vtable-slot scaffold RoundStartCallbacks was deleted; removing d_s_mg_jump2NewUnkCallback818Hold and its sole Vector3_16f forward declaration re-keyed the compiler labels to @718/@719. Re-keyed -1 (from @718) when Jump3D_AllIdle and Heyho_AllIdle were declared int (void) to match their definitions and State_Result stopped threading their results through an obj local. Re-keyed from @717 to @716 (same symtab index 61, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; the #821 popup/state rewrites move this local number down by 11. Re-keyed from @705 to @702 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @705 to @727 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @705 to @703 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @705 to @678 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @695 to @701 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @701 to @804 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @804 to @878 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @876 to @873 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @873 to @885 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @885 to @890 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @890 to @900 when the five state transitions became real &dScMgJump2_c::State_* member pointers and the TU defined g_profile_MG_JUMP2 (paired by object: the .init relocations at +0x58 and +0x60). Re-keyed from @900 to @898 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @898 to @896 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @896 to @894 when #821 r77 retired the coined struct S3 for a VecFx32 copy-init of sJump2RenderScale (now struct VecFx32 in decl_common.h) (measured from the compiled object). Re-keyed to @896 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @896 to @900 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @900 to @917 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @917 to @954 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @954 to @953 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @748 where main emits @734; licensed under the existing pin @158. Re-keyed +6 (from @725) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @725) when the TU-local vtable-slot scaffold RoundStartCallbacks was deleted; removing d_s_mg_jump2NewUnkCallback818Hold and its sole Vector3_16f forward declaration re-keyed the compiler labels to @718/@719. Re-keyed -1 (from @718) when Jump3D_AllIdle and Heyho_AllIdle were declared int (void) to match their definitions and State_Result stopped threading their results through an obj local. Re-keyed from @717 to @716 (same symtab index 61, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; the #821 popup/state rewrites move this local number down by 11. Re-keyed from @705 to @702 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @705 to @727 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @705 to @703 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @705 to @678 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @695 to @701 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @701 to @804 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @804 to @878 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @876 to @873 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @873 to @885 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @885 to @890 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @890 to @900 when the five state transitions became real &dScMgJump2_c::State_* member pointers and the TU defined g_profile_MG_JUMP2 (paired by object: the .init relocations at +0x58 and +0x60). Re-keyed from @900 to @898 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @898 to @896 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @896 to @894 when #821 r77 retired the coined struct S3 for a VecFx32 copy-init of sJump2RenderScale (now struct VecFx32 in decl_common.h) (measured from the compiled object). Re-keyed to @896 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @896 to @900 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @900 to @917 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @917 to @954 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @954 to @953 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @953 to @952 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @953 to @959 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @958 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {
-      "from": "@954",
+      "from": "@959",
       "to": "@159",
-      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @749 where main emits @735; licensed under the existing pin @159. Re-keyed +6 (from @726) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @726) when the TU-local vtable-slot scaffold RoundStartCallbacks was deleted; removing d_s_mg_jump2NewUnkCallback818Hold and its sole Vector3_16f forward declaration re-keyed the compiler labels to @718/@719. Re-keyed -1 (from @719) when Jump3D_AllIdle and Heyho_AllIdle were declared int (void) to match their definitions and State_Result stopped threading their results through an obj local. Re-keyed from @718 to @717 (same symtab index 62, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; the #821 popup/state rewrites move this local number down by 11. Re-keyed from @706 to @703 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @706 to @728 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @706 to @704 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @706 to @679 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @696 to @702 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @702 to @805 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @805 to @879 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @877 to @874 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @874 to @886 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @886 to @891 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @891 to @901 when the five state transitions became real &dScMgJump2_c::State_* member pointers and the TU defined g_profile_MG_JUMP2 (paired by object: the .init relocations at +0x58 and +0x60). Re-keyed from @901 to @899 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @899 to @897 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @897 to @895 when #821 r77 retired the coined struct S3 for a VecFx32 copy-init of sJump2RenderScale (now struct VecFx32 in decl_common.h) (measured from the compiled object). Re-keyed to @897 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @897 to @901 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @901 to @918 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @918 to @955 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @955 to @954 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors advance this TU's per-TU @NNN counter, so mwcc emits it as @749 where main emits @735; licensed under the existing pin @159. Re-keyed +6 (from @726) when dScMgBase_c.h gained Mg_DrawLine. Re-keyed -1 (from @726) when the TU-local vtable-slot scaffold RoundStartCallbacks was deleted; removing d_s_mg_jump2NewUnkCallback818Hold and its sole Vector3_16f forward declaration re-keyed the compiler labels to @718/@719. Re-keyed -1 (from @719) when Jump3D_AllIdle and Heyho_AllIdle were declared int (void) to match their definitions and State_Result stopped threading their results through an obj local. Re-keyed from @718 to @717 (same symtab index 62, every non-strtab section identical) after include/MgCamera.h typed the minigame camera.; the #821 popup/state rewrites move this local number down by 11. Re-keyed from @706 to @703 when the TU's coined GX/GXS namespace declarations gave way to the NitroSDK prototypes in nitro/gx/gx.h, gx_vramcnt.h and gx_load.h (measured from the compiled object). Re-keyed from @706 to @728 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed from @706 to @704 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @706 to @679 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @696 to @702 when the raw OBJ VRAM addresses became G2_GetOBJCharPtr/G2S_GetOBJCharPtr calls (a file-local G2_ inline beside nitro/gx/gx_bgcnt.h) (measured from the compiled object). Re-keyed from @702 to @805 when the TU took NitroSDK's G3_LightVector/G3_LightColor from nitro/gx/g3imm_light.h (measured from the compiled object). Re-keyed from @805 to @879 when the TU traded its local helper declarations for the shared headers (measured from the compiled object). Re-keyed from @877 to @874 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @874 to @886 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @886 to @891 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @891 to @901 when the five state transitions became real &dScMgJump2_c::State_* member pointers and the TU defined g_profile_MG_JUMP2 (paired by object: the .init relocations at +0x58 and +0x60). Re-keyed from @901 to @899 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @899 to @897 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @897 to @895 when #821 r77 retired the coined struct S3 for a VecFx32 copy-init of sJump2RenderScale (now struct VecFx32 in decl_common.h) (measured from the compiled object). Re-keyed to @897 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @897 to @901 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @901 to @918 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @918 to @955 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @955 to @954 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @954 to @953 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @954 to @960 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @959 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {
-      "from": "@807",
+      "from": "@812",
       "to": "pmf_dScMgJump2_c_State_Idle",
-      "evidence": "Compiler PMF literal: dScMgJump2_c::State_Result assigns &dScMgJump2_c::State_Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::State_Result+0x68 loads 0x0213cc74 in the ROM) and by its own relocation target (dScMgJump2_c::State_Idle at 0x020ef47c). Re-keyed from @752 to @750 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @750 to @748 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @750 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @750 to @754 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @754 to @771 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @771 to @808 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @808 to @807 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: dScMgJump2_c::State_Result assigns &dScMgJump2_c::State_Idle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::State_Result+0x68 loads 0x0213cc74 in the ROM) and by its own relocation target (dScMgJump2_c::State_Idle at 0x020ef47c). Re-keyed from @752 to @750 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @750 to @748 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @750 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @750 to @754 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @754 to @771 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @771 to @808 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @808 to @807 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @807 to @806 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @807 to @813 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @812 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {
-      "from": "@747",
+      "from": "@752",
       "to": "pmf_dScMgJump2_c_State_Play",
-      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginPlay assigns &dScMgJump2_c::State_Play, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginPlay+0x28 loads 0x0213cc84 in the ROM) and by its own relocation target (dScMgJump2_c::State_Play at 0x020ef5ac). Re-keyed from @692 to @690 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @690 to @688 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @690 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @690 to @694 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @694 to @711 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @711 to @748 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @748 to @747 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginPlay assigns &dScMgJump2_c::State_Play, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginPlay+0x28 loads 0x0213cc84 in the ROM) and by its own relocation target (dScMgJump2_c::State_Play at 0x020ef5ac). Re-keyed from @692 to @690 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @690 to @688 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @690 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @690 to @694 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @694 to @711 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @711 to @748 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @748 to @747 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @747 to @746 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @747 to @753 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @752 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {
-      "from": "@797",
+      "from": "@802",
       "to": "pmf_dScMgJump2_c_State_Result",
-      "evidence": "Compiler PMF literal: dScMgJump2_c::State_End assigns &dScMgJump2_c::State_Result, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::State_End+0x90 loads 0x0213cc8c in the ROM) and by its own relocation target (dScMgJump2_c::State_Result at 0x020ef480). Re-keyed from @742 to @740 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @740 to @738 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @740 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @740 to @744 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @744 to @761 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @761 to @798 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @798 to @797 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: dScMgJump2_c::State_End assigns &dScMgJump2_c::State_Result, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::State_End+0x90 loads 0x0213cc8c in the ROM) and by its own relocation target (dScMgJump2_c::State_Result at 0x020ef480). Re-keyed from @742 to @740 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @740 to @738 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @740 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @740 to @744 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @744 to @761 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @761 to @798 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @798 to @797 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @797 to @796 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @797 to @803 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @802 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {
-      "from": "@733",
+      "from": "@738",
       "to": "pmf_dScMgJump2_c_State_Intro",
-      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginIntro assigns &dScMgJump2_c::State_Intro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginIntro+0x38 loads 0x0213cc94 in the ROM) and by its own relocation target (dScMgJump2_c::State_Intro at 0x020ef794). Re-keyed from @678 to @676 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @676 to @674 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @676 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @676 to @680 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @680 to @697 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @697 to @734 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @734 to @733 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginIntro assigns &dScMgJump2_c::State_Intro, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginIntro+0x38 loads 0x0213cc94 in the ROM) and by its own relocation target (dScMgJump2_c::State_Intro at 0x020ef794). Re-keyed from @678 to @676 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @676 to @674 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @676 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @676 to @680 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @680 to @697 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @697 to @734 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @734 to @733 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @733 to @732 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @733 to @739 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @738 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {
-      "from": "@787",
+      "from": "@792",
       "to": "pmf_dScMgJump2_c_State_End",
-      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginEnd assigns &dScMgJump2_c::State_End, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginEnd+0x28 loads 0x0213cc9c in the ROM) and by its own relocation target (dScMgJump2_c::State_End at 0x020ef4ec). Re-keyed from @732 to @730 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @730 to @728 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @730 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @730 to @734 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @734 to @751 the Vector2 helpers func_0203d388/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @751 to @788 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @788 to @787 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: dScMgJump2_c::BeginEnd assigns &dScMgJump2_c::State_End, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (dScMgJump2_c::BeginEnd+0x28 loads 0x0213cc9c in the ROM) and by its own relocation target (dScMgJump2_c::State_End at 0x020ef4ec). Re-keyed from @732 to @730 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @730 to @728 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @730 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @730 to @734 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @734 to @751 the Vector2 helpers _ZN7Vector26RotateEs/d434/d480/d630 take Vector2 * and their callers pass Vector2 storage (#821 r8), so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). (measured from the compiled object). Re-keyed from @751 to @788 when the rotate helpers' callers took Vector3 storage (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @788 to @787 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @787 to @786 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @787 to @793 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @792 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     }
   ]
 }

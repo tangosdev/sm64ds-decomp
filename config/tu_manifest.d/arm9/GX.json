@@ -21,6 +21,11 @@
       "name": ".rodata",
       "start": "0x02086314",
       "end": "0x02086384"
+    },
+    {
+      "name": ".bss",
+      "start": "0x020a60ac",
+      "end": "0x020a60c4"
     }
   ],
   "functions": [
@@ -84,7 +89,50 @@
       "evidence": "The 16 texture-bank combinations' LCDC slot windows, indexed by GX_ResetBankForTex's result in GX_BeginLoadTex: each row is the first and second texture block and the first block's size, all in 4 KiB units, shifted left 12 into data_020a60ac/bc/c0."
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_020a60ac",
+      "address": "0x020a60ac",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "texture slots, first LCDC block"
+    },
+    {
+      "symbol": "data_020a60b0",
+      "address": "0x020a60b0",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "texture-palette slots, LCDC block"
+    },
+    {
+      "symbol": "data_020a60b4",
+      "address": "0x020a60b4",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "texture-palette banks taken by BeginLoadTexPltt"
+    },
+    {
+      "symbol": "data_020a60b8",
+      "address": "0x020a60b8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "texture banks taken by BeginLoadTex"
+    },
+    {
+      "symbol": "data_020a60bc",
+      "address": "0x020a60bc",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "texture slots, second LCDC block"
+    },
+    {
+      "symbol": "data_020a60c0",
+      "address": "0x020a60c0",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "size of the first texture block"
+    }
+  ],
   "compiler_only_output": [],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -108,9 +156,9 @@
       "relocation_destinations_verified": "PASS"
     },
     "linkcheck": {
-      "round": "tools/rombuild.py stock build: strict control from tools/tubuild.py linkcheck --baseline --module arm9 (whole-tree mwccarm, mwldarm, 106/106 modules exact, ROM built) plus this TU's enrolled functions and non-text claims re-verified against the cartridge by tools/tu_production.prepare_intact_object",
-      "result": "scratch-data-verified",
-      "scratch": "build/tu/_baseline/link (gitignored) plus build/objcache",
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "data-verified",
+      "scratch": "build/tu/arm9-GX/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,
@@ -140,16 +188,59 @@
           "end": "0x02086384",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x020a60ac",
+          "end": "0x020a60c4",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 7
+          "LICENSED": 14
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".rodata",
+            "original": [
+              11,
+              12
+            ],
+            "desired": [
+              11,
+              12
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "desired": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "objisolate": null,
+        "errors": null
+      },
+      "linkedStorageAliases": null,
       "symbolCheckNewVsBaseline": [],
       "symbolCheckErrors": [],
       "symbolCheckBaselineErrors": [],

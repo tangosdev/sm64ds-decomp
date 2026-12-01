@@ -35,7 +35,7 @@ typedef struct MessageBankHeader {
 typedef struct MessageInfoSection {
     char magic[4];          /* 0x00 - "1FNI", confirmed in the image */
     u32 sectionSize;        /* 0x04 - pinned: the parser adds it to reach data */
-    u16 messageCount;       /* 0x08 - func_0201f32c refuses an index at or past it */
+    u16 messageCount;       /* 0x08 - OpenMessage refuses an index at or past it */
     u16 unk_0a;             /* 0x0a - (?) */
     u32 unk_0c;             /* 0x0c - (?) pads to the pinned 0x10 */
 } MessageInfoSection;

@@ -256,7 +256,7 @@ addr	state	modules	config_names	config_kinds	verified_name	verified_kind	verdict
 0x020a0e68	CONFIG-PLACEHOLDER	arm9	data_020a0e68	bss	MATRIX_SCRATCH_PAPER	data	placeholder		
 0x020a0e98	CONFIG-PLACEHOLDER	arm9	data_020a0e98	bss	_ZN6Memory11heapDamagedE	data	placeholder		
 0x020a0e9c	CONFIG-PLACEHOLDER	arm9	data_020a0e9c	bss	_ZN6Memory11rootHeapPtrE	data	placeholder		
-0x020a0ea0	KIND-MISMATCH	arm9,arm9	data_020a0ea0;_ZN6Memory14defaultHeapPtrE	bss	_ZN6Memory14defaultHeapPtrE	data	kind		config kind bss
+0x020a0ea0	KIND-MISMATCH	arm9	_ZN6Memory14defaultHeapPtrE	bss	_ZN6Memory14defaultHeapPtrE	data	kind		config kind bss
 0x020a0ea4	DIVERGED	arm9,arm9	data_020a0ea4;ROOT_HEAP_ARENA_ID	bss	_ZN6Memory15rootParamOffsetE	data	plain		
 0x020a0ea8	CONFIG-PLACEHOLDER	arm9	data_020a0ea8	bss	_ZN6Memory10tmpHeapPtrE	data	placeholder		
 0x020a0eac	DIVERGED	arm9,arm9	data_020a0eac;GAME_HEAP_PTR	bss	_ZN6Memory11gameHeapPtrE	data	plain		

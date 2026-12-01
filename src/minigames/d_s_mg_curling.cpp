@@ -78,24 +78,23 @@ extern void *LoadFile(int handle);
 extern void Deallocate(void *ptr);
 extern void Ov004_Deallocate(void *p);
 
-extern unsigned char sCurlingBitAStates[];
-extern unsigned char sCurlingBitBStates[];
-extern u8 sCurlingScoreDelays[];
-extern int sCurlingBitKinds[];
-extern int sCurlingStonesLeftX[];
+extern const unsigned char sCurlingBitAStates[2] = {1, 2};
+extern const unsigned char sCurlingBitBStates[2] = {1, 2};
+extern const u8 sCurlingScoreDelays[5] = {120, 96, 72, 48, 24};
+extern const int sCurlingBitKinds[2] = {1, 2};
+extern const int sCurlingStonesLeftX[4] = {16, 48, 208, 240};
+extern const int sCurlingSlideZoneEdges[5] = {160, 128, 96, 64, 32};
+extern const int sCurlingSlideShiftLeft[5] = {4, 5, 6, 7, 8};
+extern const int sCurlingSlideShiftRight[5] = {8, 7, 6, 6, 4};
+extern const int sCurlingSlideMinLeft[5] = {384, 320, 256, 192, 128};
+extern const int sCurlingSlideMinRight[5] = {128, 192, 256, 320, 384};
+extern const int sCurlingHouseSpots[6] = {128, 96, 56, 56, 200, 56};
 extern OamAttr *sCurlingBitSprites[];
 extern OamAttr sCurlingAimMarkerSprites[];
 extern unsigned char gMainScreenLayers;
 extern unsigned char gSubScreenLayers;
 extern char sCurlingMgDirPath;
 extern char sCurlingBgCurling2NcgPath;
-extern int sCurlingSlideZoneEdges[];
-extern int sCurlingSlideShiftLeft[];
-extern int sCurlingSlideShiftRight[];
-extern int sCurlingSlideMinLeft[];
-extern int sCurlingSlideMinRight[];
-extern int sCurlingHouseSpots[];
-
 /* The six state tables, filled at startup by the ov006 static init. */
 extern PMF0 sCurlingAimTable[];
 extern PMF sCurlingBitKindTable[];

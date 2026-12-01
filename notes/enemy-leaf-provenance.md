@@ -163,12 +163,12 @@ Left `unk_`:
   `func_ov102_0214b53c` passes it as the `daPly_c &` argument of
   `dActor_c::UpdateCarry(daPly_c &, Vector3 const &)` and calls
   `daPly_c::IsFrontSliding` and `daPly_c::LostGrabbedObject` on it,
-  `func_ov102_0214ae1c` calls `daPly_c::DropActor` and `daPly_c::Hurt` on it and then
+  `Explode` calls `daPly_c::DropActor` and `daPly_c::Hurt` on it and then
   clears it, `func_ov102_0214b3f0` is the setter and `func_ov102_0214b3b8` the
   clearer. "No reader anywhere in the tree" was true only of the five shards this
   section had read.
 * **0x3ee, 0x3f4** — no reader and no writer in any matched body.
-* **0x3f6** — a latch: while non-zero `Behavior` calls `func_ov102_0214ae1c` (the
+* **0x3f6** — a latch: while non-zero `Behavior` calls `Explode` (the
   detonation routine) and
   returns, doing nothing else. `InitResources` clears it and nothing matched sets
   it, so the diversion is evidenced but its meaning is not.

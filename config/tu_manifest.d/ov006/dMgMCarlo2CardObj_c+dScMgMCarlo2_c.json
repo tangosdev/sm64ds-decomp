@@ -34,6 +34,18 @@
       "name": ".bss",
       "start": "0x021425a8",
       "end": "0x02142604"
+    },
+    {
+      "name": ".rodata.gap3",
+      "input_section": ".rodata",
+      "start": "0x0212e954",
+      "end": "0x0212eb0c"
+    },
+    {
+      "name": ".data.gap59",
+      "input_section": ".data",
+      "start": "0x0213d744",
+      "end": "0x0213d758"
     }
   ],
   "functions": [
@@ -220,7 +232,29 @@
       "ordinal": 25
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "sMCarlo2CardNcgByLanguage",
+      "address": "0x0213d744",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "Five card-tile file ids indexed by GetGameLanguage."
+    }
+  ],
+  "rodata": [
+    {
+      "symbol": "sMCarlo2StartFaceCounts",
+      "address": "0x0212e954",
+      "size": "0x28",
+      "evidence": "Ten starting per-face weights copied into sMCarlo2FaceCounts."
+    },
+    {
+      "symbol": "sMCarlo2BoardRows",
+      "address": "0x0212e97c",
+      "size": "0x190",
+      "evidence": "Ten difficulty rows of ten face-weight top-ups."
+    }
+  ],
   "bss": [
     {
       "symbol": "sMCarlo2CardSprites",
@@ -345,7 +379,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -381,11 +415,25 @@
           "start": "0x021425a8",
           "end": "0x02142604",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".rodata.gap3",
+          "start": "0x0212e954",
+          "end": "0x0212eb0c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.gap59",
+          "start": "0x0213d744",
+          "end": "0x0213d758",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 28
+          "LICENSED": 31
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -396,28 +444,48 @@
           {
             "section": ".init",
             "original": [
-              87
+              93
             ],
             "desired": [
-              87
+              93
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              85
+              91
             ],
             "desired": [
-              85
+              91
             ]
           },
           {
             "section": ".bss",
             "original": [
-              28
+              30
             ],
             "desired": [
-              28
+              30
+            ]
+          },
+          {
+            "section": ".rodata.gap3",
+            "original": [
+              29,
+              33
+            ],
+            "desired": [
+              29,
+              33
+            ]
+          },
+          {
+            "section": ".data.gap59",
+            "original": [
+              26
+            ],
+            "desired": [
+              26
             ]
           }
         ],
@@ -451,10 +519,9 @@
     {
       "symbol": "_ZN7Vector2D1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "NullDestructor_0203d47c",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d47c",
-      "reason": "dMgMCarlo2CardObj_c's position, target and step pairs are Vector2 members, so its out-of-line destructor runs Vector2's empty inline destructor and mwccarm emits this 4-byte vague-linkage copy. It is the same body as the ARM9 NullDestructor_0203d47c at 0x0203d47c, as for the other Vector2-using TUs (ov006/dScMgMCarlo_c); the inlined calls leave no relocation to it, and all 26 licensed functions reproduce unchanged."
+      "reason": "dMgMCarlo2CardObj_c's position, target and step pairs are Vector2 members, so its out-of-line destructor runs Vector2's empty inline destructor and mwccarm emits this 4-byte vague-linkage copy. It is the same body as the ARM9 _ZN7Vector2D1Ev at 0x0203d47c, as for the other Vector2-using TUs (ov006/dScMgMCarlo_c); the inlined calls leave no relocation to it, and all 26 licensed functions reproduce unchanged."
     },
     {
       "symbol": "_ZN19dMgMCarlo2CardObj_cC2Ev",

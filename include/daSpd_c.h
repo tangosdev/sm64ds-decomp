@@ -82,17 +82,17 @@ struct daSpd_c : dActor_c {
     int St_Recoil_Main();
     int St_Return_Init();
     int St_Return_Main();
-    int  func_ov071_0211fb0c();
-    int  func_ov071_0211fa54();
-    int  func_ov071_0211f8d0();
-    int  func_ov071_0211f7d4();
-    int  func_ov071_0211f6f8();
-    int  func_ov071_0211f694();
+    int St_Eaten_Init();
+    int St_Eaten_Main();
+    int St_Spit_Init();
+    int St_Spit_Main();
+    int St_KnockedAway_Init();
+    int St_KnockedAway_Main();
     void UpdateModelAndShadow();
-    void func_ov071_0211f498();
-    void func_ov071_0211f29c();
-    void func_ov071_0211f148(dBgCh_Actr *w);
-    void func_ov071_0211f0b4();
+    void KillWithCoins();
+    void CheckInteractions();
+    void UpdateClsnStopAtLedge(dBgCh_Actr *w);
+    void TryLeapAtPlayer();
 };
 
 typedef char Scuttlebug_size_must_be_0x3ac[sizeof(daSpd_c) == 0x3ac ? 1 : -1];

@@ -822,7 +822,7 @@
    "address": "0x0209b490",
    "size": "0x4",
    "binding": "STB_GLOBAL",
-   "evidence": "int, 20.12 fixed point. func_02012d64 ramps it toward sMusicVolumeTarget << 12 and sets sMusicHandle's volume to it >> 12; func_02011b7c resets it to 0x7f000. Read by ov002 daSoundObj_c::Behavior, ov063 daTrs_c, ov089 daObjKey_c::StateFlyToCenter and ov100 func_ov100_02144f84, so global."
+   "evidence": "int, 20.12 fixed point. func_02012d64 ramps it toward sMusicVolumeTarget << 12 and sets sMusicHandle's volume to it >> 12; func_02011b7c resets it to 0x7f000. Read by ov002 daSoundObj_c::Behavior, ov063 daTrs_c, ov089 daObjKey_c::StateFlyToCenter and ov100 IsKuppaMsgBgmOver, so global."
   },
   {
    "symbol": "sVolumeRampStep",
@@ -843,7 +843,7 @@
    "address": "0x0209b49c",
    "size": "0x4",
    "binding": "STB_GLOBAL",
-   "evidence": "int, 20.12 fixed point. func_020132d8 ramps it toward sSubVolumeTarget << 12, sets sSubHandle's volume to it >> 12 and stops the sub channel when it reaches 0. Read by ov002 daPly_c and daSoundObj_c and ov100 func_ov100_02144f84, so global."
+   "evidence": "int, 20.12 fixed point. func_020132d8 ramps it toward sSubVolumeTarget << 12, sets sSubHandle's volume to it >> 12 and stops the sub channel when it reaches 0. Read by ov002 daPly_c and daSoundObj_c and ov100 IsKuppaMsgBgmOver, so global."
   },
   {
    "symbol": "sMusicHandle",
@@ -905,7 +905,7 @@
  "compiler_only_output": [],
  "defined_symbol_renames": [
   {
-   "from": "@2042",
+   "from": "@2048",
    "to": "data_0208e498",
    "evidence": "compiler string literal: the one literal in this TU (func_020133bc's archive path), numbered @2050 by mwcc, keeps its configured address name Re-keyed from @2050 to @2048 after SndRegTable's two this-alias locals were removed (measured from the compiled object). Re-keyed from @2048 to @2050 when the Matrix4x3 union (#821 r69) composed with the r71-r78 stack (#821 r79a) (measured from the compiled object). Re-keyed from @2050 to @2042 when the folded free helpers became SndRegTable and SndRegEntry methods (measured from the compiled object)."
   }

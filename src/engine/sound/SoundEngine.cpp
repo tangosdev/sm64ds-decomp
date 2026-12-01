@@ -326,14 +326,18 @@ extern "C" {
 
 extern int __aeabi_idiv(int a, int b);
 extern const s16 data_02086384[];
-extern int data_020a4d44;
-extern unsigned int sCaptureLock;
-extern unsigned int sAlarmLock;
-extern unsigned int sChannelLock;
-extern NNSFndList sFreeList;
-extern NNSFndList sPrioList;
-extern SoundPlayerRecord sPlayer[];
-extern NNSSndSeqPlayer sSeqPlayer[];
+/* Player table through the 16 sequence players. Later BSS in this file is a
+   separate cluster: its sizes drop back under these arrays, so it stays extern. */
+#pragma cplusplus off
+int data_020a4d44;
+unsigned int sCaptureLock;
+unsigned int sAlarmLock;
+unsigned int sChannelLock;
+NNSFndList sFreeList;
+NNSFndList sPrioList;
+struct SoundPlayerRecord sPlayer[32];
+NNSSndSeqPlayer sSeqPlayer[16];
+#pragma cplusplus on
 extern NNSFndList data_020a552c;
 extern int data_020a5538[];
 extern struct E data_020a5578[];

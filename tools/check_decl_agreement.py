@@ -181,6 +181,7 @@ floors sit far below today's numbers; they trip when the parser breaks, not when
 changes.
 """
 import argparse
+import collections
 import json
 import os
 import pathlib
@@ -2663,16 +2664,66 @@ BASELINE_COMMENT = (
 
 # -------------------------------------------------------------------- baseline
 
-def load_baseline(path=BASELINE):
-    if not path.exists():
-        return set()
-    data = json.loads(path.read_text(encoding="utf-8"))
+def _parse_baseline_text(text):
+    data = json.loads(text)
     known = set()
     for symbol, files in (data.get("known") or {}).items():
         for file, items in files.items():
             for item in items:
                 known.add((symbol, file, item))
     return known
+
+
+def load_baseline(path=BASELINE):
+    if not path.exists():
+        return set()
+    return _parse_baseline_text(path.read_text(encoding="utf-8"))
+
+
+def baseline_growth(base, repo=REPO, baseline_path=BASELINE):
+    """Entries added to the baseline vs `base` that are not 1-for-1 relocations
+    from a file deleted or renamed in the same branch."""
+    repo_path = pathlib.Path(repo).resolve()
+    bpath = pathlib.Path(baseline_path).resolve()
+    try:
+        rel = bpath.relative_to(repo_path).as_posix()
+    except ValueError:
+        rel = "config/decl-agreement-baseline.json"
+    mb_lines, err = _git_lines(["merge-base", base, "HEAD"], repo_path)
+    if err or not mb_lines:
+        return None, err or ("git merge-base %s HEAD returned nothing" % base)
+    mb = mb_lines[0]
+    ls = subprocess.run(["git", "ls-tree", "-z", mb, "--", rel],
+                        cwd=str(repo_path), capture_output=True)
+    if ls.returncode != 0:
+        return None, "git ls-tree failed: %s" % ls.stderr.decode("utf-8", errors="replace").strip()
+    if ls.stdout:
+        show = subprocess.run(["git", "show", "%s:%s" % (mb, rel)],
+                              cwd=str(repo_path), capture_output=True, text=True)
+        if show.returncode != 0:
+            return None, "git show %s:%s failed: %s" % (mb, rel, show.stderr.strip())
+        base_known = _parse_baseline_text(show.stdout)
+    else:
+        base_known = set()
+    head_known = load_baseline(bpath)
+    added = head_known - base_known
+    if not added:
+        return [], None
+    rows, err = diff_rows(base, repo_path)
+    if err:
+        return None, err
+    moved_from = {paths[0] for status, paths in rows if status[:1] in ("D", "R")}
+    removed = base_known - head_known
+    relocated = collections.Counter(
+        (sym, item) for sym, f, item in removed if f in moved_from)
+    growth = []
+    for entry in sorted(added):
+        sym, _f, item = entry
+        if relocated[(sym, item)] > 0:
+            relocated[(sym, item)] -= 1
+        else:
+            growth.append(entry)
+    return growth, None
 
 
 def write_baseline(findings, path=BASELINE):
@@ -3241,6 +3292,21 @@ def main(argv=None):
                   "fetched (a shallow clone has no merge base)." % args.changed,
                   file=sys.stderr)
             return 1
+        growth, gerr = baseline_growth(args.changed, REPO, BASELINE)
+        if gerr:
+            print("check_decl_agreement: %s" % gerr, file=sys.stderr)
+            return 1
+        if growth:
+            print("FAIL: %d new entry(ies) added to %s (ratchet cannot grow):\n"
+                  % (len(growth), BASELINE.relative_to(REPO).as_posix()))
+            for sym, f, item in growth[:20]:
+                print("  %s  %s  %s" % (sym, f, item))
+            if len(growth) > 20:
+                print("  ... and %d more" % (len(growth) - 20))
+            print("\nconfig/decl-agreement-baseline.json is a ratchet: a branch may shrink it")
+            print("or relocate an existing entry when a file is renamed/folded, but must not")
+            print("add new banked disagreements. Fix the declaration or definition instead.")
+            return 1
         config_symbols, config_files = changed_config_symbols(args.changed, total,
                                                               REPO)
         type_seeds = changed_type_names(args.changed, touched, REPO)
@@ -3375,7 +3441,9 @@ def main(argv=None):
     print("translation unit's declaration with another's definition, because the link")
     print("resolves by NAME. REBUILD after the edit: changing a declaration can change")
     print("instruction selection at the call site.")
-    print("If the disagreement is deliberate and byte-proved, bank it with --update.")
+    print("Fix the declaration or definition so they agree; do not add new entries to")
+    print("config/decl-agreement-baseline.json (the ratchet only shrinks, or updates when")
+    print("the checker itself changes).")
     return 1
 
 

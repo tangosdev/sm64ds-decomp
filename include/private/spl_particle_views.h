@@ -15,10 +15,11 @@
 
 /* The animation records a definition points at. Each animation callback
  * defines the one it reads. */
-struct ScaleAnim; /* SPLAnim_Scale */
-struct ColorRamp; /* SPLAnim_Color */
-struct AlphaAnim; /* SPLAnim_Alpha */
-struct TexAnim;   /* SPLAnim_Texture */
+struct ScaleAnim;    /* SPLAnim_Scale */
+struct SPLColorAnim; /* SPLAnim_Color */
+struct AlphaAnim;    /* SPLAnim_Alpha */
+struct SPLTexAnim;   /* SPLAnim_Texture */
+struct SPLTexture;   /* SPLUtil_SetTexture */
 
 /* The particle definition's header (SPLEmitter_Update's PtclData; SPL's
  * SPLResourceHeader). */
@@ -99,12 +100,12 @@ typedef struct PtclChild {
 
 /* The particle definition (SPLEmitter_Update's PtclDef; SPL's SPLResource). */
 typedef struct PtclDef {
-    PtclData *data;              /* 0x00 */
-    struct ScaleAnim *scaleAnim; /* 0x04 */
-    struct ColorRamp *colorAnim; /* 0x08 */
-    struct AlphaAnim *alphaAnim; /* 0x0c */
-    struct TexAnim *texAnim;     /* 0x10 */
-    PtclChild *child;            /* 0x14 -- present when data's flags bit 16 is set */
+    PtclData *data;                 /* 0x00 */
+    struct ScaleAnim *scaleAnim;    /* 0x04 */
+    struct SPLColorAnim *colorAnim; /* 0x08 */
+    struct AlphaAnim *alphaAnim;    /* 0x0c */
+    struct SPLTexAnim *texAnim;     /* 0x10 */
+    PtclChild *child;               /* 0x14 -- present when data's flags bit 16 is set */
 } PtclDef;
 
 /* The polygon IDs a system's particles cycle through, one per particle. */
@@ -132,11 +133,11 @@ typedef struct ParticleSystem {
     /* Still Vector3, like ParticleElement.basePosition, which is copied from
        it: SPLEmitter_Init fills it from Particle::Manager::AddSystem's
        Vector3 &, so a VecFx32 here needs a cast in Particle_Manager.cpp. */
-    Vector3 position;        /* 0x20 */
-    VecFx32 velocity;        /* 0x2c */
-    u16 age;                 /* 0x38 */
-    s16 callbackValue;       /* 0x3a */
-    VecFx16 direction;       /* 0x3c */
+    Vector3 position;  /* 0x20 */
+    VecFx32 velocity;  /* 0x2c */
+    u16 age;           /* 0x38 */
+    s16 callbackValue; /* 0x3a */
+    VecFx16 direction; /* 0x3c */
     char pad_42[2];
     int emitRadius;       /* 0x44 */
     int callbackParam;    /* 0x48 */
@@ -183,16 +184,10 @@ typedef struct ParticleElement {
     u8 texture;                       /* 0x42 -- the index of the particle's current texture */
 } ParticleElement;
 
-/* One 0x14-byte texture record: what SPLUtil_SetTexture (texture, palette, size)
- * binds. */
-typedef struct TextureView {
-    u32 pad[5];
-} TextureView;
-
 /* Particle::Manager (include/Particle__Manager.h is C++), named as there. */
 typedef struct ManagerView {
     char pad_00[0x20];
-    TextureView *mTextures; /* 0x20 */
+    struct SPLTexture *mTextures; /* 0x20 -- 0x14 bytes each */
     char pad_24[0x30 - 0x24];
     u32 mPolygonAttr;               /* 0x30 */
     ParticleSystem *mCurrentSystem; /* 0x34 -- the system being drawn */

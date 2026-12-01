@@ -24,7 +24,7 @@ struct TrmpScorePopup {
     int y;       /* +0x08 */
     int targetX; /* +0x0c */
     int targetY; /* +0x10 */
-    Vector2 speed; /* +0x14 -- x is applied to x each step and func_0203d630
+    Vector2 speed; /* +0x14 -- x is applied to x each step and Vector2::Scale
                       damps both; y is not applied */
     s16 life;    /* +0x1c */
     s16 number;  /* +0x1e */

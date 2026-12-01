@@ -13,8 +13,8 @@
  *   the cursor arithmetic it does there. This TU only reads bytes.
  * - MsgTextChar is local. The bytes at data_0209d6f4 are the text cursor,
  *   and no header describes them.
- * - Address-named helpers stay address-named. The ROM has no English name
- *   for them.
+ * - The ROM has no English name for these helpers. The named ones are
+ *   read off their bodies and callers; the func_ ones have no evidence yet.
  */
 
 #pragma defer_codegen off
@@ -88,10 +88,25 @@ u16 data_0208ee64[4] = {100, 10, 1, 0};
 /* Star-glyph pairs AddCharPair emits for the star-count print. */
 u8 data_0208ee6c[8] = {242, 244, 246, 248, 250, 252, 254, 0};
 /* Digit glyphs the decimal prints index, ten digits and two pad bytes. */
-u8 data_0208ee74[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
-extern int data_0208ee8c[];
-extern int data_0208eeac[];
-extern int data_0208eecc[];
+/* Text-code handlers. Index 0 is reached as (table + idx)[-1] from state 1.
+   Declared before the same-sized digit row: mwccarm emits that pair reversed. */
+void (*MSG_GEN_TEXT_FUNCS[3])(void) = {
+    (void (*)(void))&Message::AddNumber,
+    (void (*)(void))&Message::AddChoice,
+    (void (*)(void))&Message::AddCharPair,
+};
+u8 data_0208ee74[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+/* Row masks for the glyph blit: a growing low-nibble mask, its complement
+   shifted down from the top, and the 1/3/5/7/9/b/d/f stripe. */
+int data_0208ee8c[8] = {
+    0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
+};
+int data_0208eeac[8] = {
+    0xffffffff, 0xfffffff0, 0xffffff00, 0xfffff000, 0xffff0000, 0xfff00000, 0xff000000, 0xf0000000,
+};
+int data_0208eecc[8] = {
+    0xffffffff, 0xdddddddd, 0xbbbbbbbb, 0x99999999, 0x77777777, 0x55555555, 0x33333333, 0x11111111,
+};
 extern u8 data_0208f074[];
 extern u8 data_0208f174[];
 extern u32 gNextActorUpdateMask;
@@ -103,11 +118,8 @@ extern struct OamAttr data_ov002_0210c390;
 extern struct OamAttr data_ov002_0210c398;
 extern struct OamAttr data_ov002_0210c3a0;
 extern struct OamAttr data_ov002_0210c3a8;
-extern void (*MSG_GEN_TEXT_FUNCS[])(void);
-
 extern int IsButtonInputValid(void);
 }
-extern int func_0201fb4c(void);
 extern u8 NumStars(void);
 extern int func_020138dc(void);
 
@@ -178,7 +190,7 @@ void Message::AddChoice() {
     }
 }
 
-void Message::func_0201aca4(void) {
+void Message::AddNumber(void) {
 
     struct MsgTextChar {
         u8 unk0;
@@ -242,7 +254,7 @@ void Message::AddCharPair() {
     AddChar((data_0208ee6c[idx] + 1) & 0xff);
 }
 
-void Message::func_0201adfc(void) {
+void Message::ScrollText(void) {
     int n;
     int i;
     int j;
@@ -317,7 +329,12 @@ void Message::func_0201adfc(void) {
     data_0209d6a0 += 3;
 }
 
-void Message::func_0201b100(int mode) {
+/* DrawGlyphRun: walks the message bytes at data_0209d6f4 (0xfd and 0xff end the run, 0xfe
+ * skips a record) and blits each character's 8x16 tiles into BG2 (mode 1) or sub BG0 (mode
+ * 0) char memory, shifting by the pixel column when it is not tile-aligned and advancing
+ * by the glyph width table data_0208f174; callers are both halves of DrawCenteredLines
+ */
+void Message::DrawGlyphRun(int mode) {
     int base;
     int opcode;
     unsigned int acc;
@@ -411,7 +428,7 @@ void Message::func_0201b100(int mode) {
 /* Kept (#821 r79): a glyph-word pointer local, the commuted index i * 16 + j, mask pointer
    locals, and inline GlyphWord/LeftMask/RightMask accessors are 0x218 to 0x224 against 0x220. */
 #pragma opt_common_subs off
-void Message::func_0201b388(int a0) {
+void Message::DrawLine(int a0) {
     int start;
     int *sl;
     int j;
@@ -505,7 +522,7 @@ void Message::AddChar(u8 c) {
     }
 }
 
-void Message::func_0201b6f8(int mode) {
+void Message::MeasureLine(int mode) {
     int i;
     u8 *p = data_0209d6f4;
     data_0209d6a4 = 0;
@@ -722,7 +739,7 @@ int Message::UpdateWindow() {
     }
 
     gNextActorUpdateMask &= ~0x80000000;
-    if (func_0201fb4c() != 0) {
+    if (ShouldLowerMusic() != 0) {
         Sound::ChangeMusicVolume(0x7f, 0x000064cc);
     }
     data_0209d660 = 0;
@@ -751,20 +768,20 @@ void Message::Update() {
         if (!IsCastleFallCutsceneRunning()) {
             data_0209d65c = 0;
         } else {
-            func_0201b6f8(0);
+            MeasureLine(0);
             data_0209d65c = (u8)((((MessageEntry *)gCurrentMsgEntry)->width - data_0209d6b0) >> 1);
         }
         LayoutLine();
         return;
     }
     case 2: {
-        func_0201b388(data_0209d6a8);
+        DrawLine(data_0209d6a8);
         data_0209d6bc = 1;
         return;
     }
     case 3: {
         data_0209d65c = 0;
-        func_0201adfc();
+        ScrollText();
         data_0209d6a0 += 1;
         if (data_0209d6a0 != 16) {
             return;

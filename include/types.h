@@ -38,9 +38,24 @@ typedef signed long long fx64c;
 typedef signed short fx16;
 #endif
 
+/* In C++ the game's Vector3 is the SDK's VecFx32 plus the constructors and
+   destructor the ROM proves. The words are the SDK's own, so a Vector3 * is
+   what the SDK's VecFx32 * parameters take, and a VecFx32 field no longer
+   needs a cast to reach a routine written for Vector3. C sources declare their
+   own plain struct and see no difference. */
+#ifdef __cplusplus
+#include "nitro/fx/fx.h"
+typedef struct Vector3 : VecFx32 {
+#else
 typedef struct Vector3 {
     fx32 x, y, z;
+#endif
 #ifdef __cplusplus
+    /* Copies are memberwise ldr/str x3, never the ldm/stm block move a POD base
+       would give: dM3dGLin::GetStart/GetEnd return a Vector3 by value and the ROM
+       spends 0x1c bytes on it, not 0x10-0x14. A user-written copy constructor is
+       what makes mwcc lower it that way. */
+    Vector3(const Vector3 &o) { x = o.x; y = o.y; z = o.z; }
     /* DECLARED, AND EMPTY, BECAUSE THE ROM DESTROYS ARRAYS OF IT. A POD array
        needs no cleanup, so daKing_Donketu_c's
        `__cxa_vec_cleanup(this + 0x3e8, 8, 0xc, func_020072c0)` can only exist if
@@ -65,7 +80,7 @@ typedef struct Vector3 {
        lowering from block moves to memberwise in a few TUs -- those sites use
        a local POD twin instead. */
     Vector3() {}
-    Vector3(fx32 x_, fx32 y_, fx32 z_) : x(x_), y(y_), z(z_) {}
+    Vector3(fx32 x_, fx32 y_, fx32 z_) { x = x_; y = y_; z = z_; }
 #endif
 #endif
 } Vector3;
@@ -78,7 +93,7 @@ typedef struct Vector3 {
 #include "daPly_TrailArray.h"
 inline Vector3::Vector3() {}
 inline Vector3::~Vector3() {}
-inline Vector3::Vector3(fx32 x_, fx32 y_, fx32 z_) : x(x_), y(y_), z(z_) {}
+inline Vector3::Vector3(fx32 x_, fx32 y_, fx32 z_) { x = x_; y = y_; z = z_; }
 #endif
 
 #ifdef __cplusplus

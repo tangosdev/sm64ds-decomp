@@ -21,6 +21,11 @@
       "name": ".data",
       "start": "0x2103134",
       "end": "0x2103230"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02104ba4",
+      "end": "0x02104bc0"
     }
   ],
   "functions": [
@@ -122,9 +127,59 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_ov007_02104ba4",
+      "address": "0x02104ba4",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "sound state word; single owner unit020bd9e4"
+    },
+    {
+      "symbol": "data_ov007_02104ba8",
+      "address": "0x02104ba8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "sound state word; single owner unit020bd9e4"
+    },
+    {
+      "symbol": "data_ov007_02104bac",
+      "address": "0x02104bac",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "sound state word; single owner unit020bd9e4"
+    },
+    {
+      "symbol": "data_ov007_02104bb0",
+      "address": "0x02104bb0",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "sound state word; single owner unit020bd9e4"
+    },
+    {
+      "symbol": "data_ov007_02104bb4",
+      "address": "0x02104bb4",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "sound state word; single owner unit020bd9e4"
+    },
+    {
+      "symbol": "data_ov007_02104bb8",
+      "address": "0x02104bb8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "sound request table pointer; single owner unit020bd9e4"
+    },
+    {
+      "symbol": "data_ov007_02104bbc",
+      "address": "0x02104bbc",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "NNSSndHandle * allocated by MenuSound_Create; single owner unit020bd9e4"
+    }
+  ],
   "notes": [
-    "Text only: the bss block 0x02104ba4..0x02104bc0 and the .data above stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "BSS 0x02104ba4..0x02104bc0 is defined here. The .data sound table stays as already claimed.",
     "Folded from 11 one-function sources. Their extern declarations disagreed on the type of data_ov007_02104bbc / data_ov007_02104bb8 and of the arm9 sound-handle helpers' first parameter; the unit declares them all int *."
   ],
   "verification": {
@@ -171,11 +226,17 @@
           "end": "0x02103230",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02104ba4",
+          "end": "0x02104bc0",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 14
+          "LICENSED": 21
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -186,14 +247,35 @@
           {
             "section": ".data",
             "original": [
-              5,
-              6,
-              7
+              12,
+              13,
+              14
             ],
             "desired": [
-              7,
+              14,
+              12,
+              13
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
               5,
-              6
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "desired": [
+              6,
+              5,
+              11,
+              10,
+              9,
+              8,
+              7
             ]
           }
         ],
@@ -202,23 +284,53 @@
             {
               "section": ".data",
               "original": [
-                5,
-                6,
-                7
+                12,
+                13,
+                14
               ],
               "desired": [
-                7,
+                14,
+                12,
+                13
+              ],
+              "slots": [
+                12,
+                13,
+                14
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
                 5,
-                6
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "desired": [
+                6,
+                5,
+                11,
+                10,
+                9,
+                8,
+                7
               ],
               "slots": [
                 5,
                 6,
-                7
+                7,
+                8,
+                9,
+                10,
+                11
               ]
             }
           ],
-          "symbolIndices": 3,
+          "symbolIndices": 10,
           "sectionLinks": 0,
           "sectionInfos": 0,
           "error": null

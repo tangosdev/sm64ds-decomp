@@ -36,7 +36,7 @@
  *
  * Leftover: no member conversion was reverted. Each of the 25 helpers
  *   matched at its original size.
- * Leftover: func_ov002_020ef228, func_ov002_020f02c8, func_ov002_020f030c
+ * Leftover: NotifyWallAttacked1, func_ov002_020f02c8, func_ov002_020f030c
  *   and func_ov002_020f035c stay calls into ov002.
  * Leftover: mFlags bits 0x100 / 0x400 / 0x2000 / 0x4000 / 0x80000 / 0x4000000 and
  *   dCc_c flags bits 0x2000 / 0x8000 are not named in dActor_c.h / dCc_c.h;
@@ -44,7 +44,7 @@
  * Leftover: sound banks 0x41 / 0x51, the PlayLong id 0x93 and the particle ids
  *   0xe / 0x13a / 0x13b have no names in the tree.
  * Leftover: what func_02035638 tests beyond being a sibling of IsOnWall, what
- *   func_ov002_020ef228 computes, the result of
+ *   NotifyWallAttacked1 computes, the result of
  *   func_ov002_020f030c (daPly_c.h names it a slide loss factor; the value
  *   is discarded here), the extra arguments of Math_Function_0203b14c and
  *   IsClsnInRangeOnScreen, the 0x199 passed to dBgW_KcMbg::SetFile, and what
@@ -771,7 +771,7 @@ void daObjBlockS_c::Kill()
  * is still nonzero after the decrement (set to 3, the next two calls return
  * early). If the dBgCh_Actr reports a wall hit: a wall owned by
  * any actor other than BLOCK_L kills the crate (when the wall has no owner
- * ID, or no actor is found for it, that check is skipped). Then func_ov002_020ef228 (nonzero) restarts
+ * ID, or no actor is found for it, that check is skipped). Then NotifyWallAttacked1 (nonzero) restarts
  * mWallCooldown at 3 and ends the test. Otherwise, with a wall hit, the crate
  * is killed if it is faster than 20 units per frame (0x14000), and
  * if not mPrevAngle.y is reflected off the wall's normal (ReflectAngle on the
@@ -791,7 +791,7 @@ void daObjBlockS_c::HandleWallHit() {
             }
         }
     }
-    if (((BgChEvt *)&mWithMeshClsn)->func_ov002_020ef228(this) != 0) {
+    if (((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this) != 0) {
         mWallCooldown = 3;
         return;
     }

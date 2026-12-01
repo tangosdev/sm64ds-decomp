@@ -18,12 +18,12 @@
  *   add 0x4000 to.
  * - gGameMode game-mode flag,
  *   gScratchMtx scratch matrix, gFeatherModelFile file handle: ROM labels.
- * - g_profile_FEATHER stays carved (unowned) between the stripped _ZTI/_ZTS
- *   and the stripped vtable (all three deadstrip-data, BBH-leaf shape);
- *   the profile is not reconstructed in this TU.
+ * - g_profile_FEATHER is the 0x1c actor descriptor between the typeinfo
+ *   and the vtable.
  */
 
 #include "common.h"
+#include "SpawnInfo.h"
 #include "daFeather_c.h"
 #include "daPly_c.h"
 #include "dCamera_c.h"
@@ -60,6 +60,17 @@ extern dCamera_c *gCamera;
 daFeather_c *daFeather_c_classInit(void) {
     return new daFeather_c();
 }
+
+extern "C" SpawnInfo<daFeather_c> g_profile_FEATHER = {
+    daFeather_c_classInit,
+    0x0159,     /* behavior priority */
+    0x0159,     /* render priority */
+    0x00000002, /* actorFlags */
+    0x00060000,
+    0x00200000,
+    0x01000000,
+    0x01000000,
+};
 
 /* ==========================================================================
  * Vtable slot 0.

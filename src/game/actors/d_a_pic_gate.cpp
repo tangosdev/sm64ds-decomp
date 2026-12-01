@@ -342,9 +342,8 @@ s32 daPicGate_c::WavePhase(s32 dist) {
 /* Refresh every cell's planar distance from the wave origin (mWaveOrigin);
  * Vertex::dist feeds RippleHeight. The plain vector is initialized inside
  * the loop: b56 emits the retail block copy for that form.
- * Kept (#821 r77): flat is a POD VecFx32 (its copy-init is the ROM's ldm/stm
- * block move; a Vector3 copy is memberwise), and the game's Vec3_Dist takes
- * the game's Vector3, so the call casts at that boundary. */
+ * flat is a POD VecFx32: its copy-init is the ROM's ldm/stm block move, where a
+ * Vector3 copy is memberwise. */
 void daPicGate_c::UpdateCellDistances() {
     int i;
 
@@ -352,7 +351,7 @@ void daPicGate_c::UpdateCellDistances() {
         Vertex *e = &mCells[i];
         VecFx32 flat = e->pos;
         flat.z = 0;
-        e->dist = Vec3_Dist(&mWaveOrigin, (Vector3 *)&flat);
+        e->dist = Vec3_Dist(&mWaveOrigin, &flat);
     }
 }
 

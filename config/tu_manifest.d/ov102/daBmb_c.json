@@ -61,28 +61,28 @@
       "ordinal": 2
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214aa18Ev",
+      "symbol": "_ZN7daBmb_c18UpdateInertVariantEv",
       "address": "0x0214aa18",
       "size": "0x00000104",
       "legacy_source": "src/func_ov102_0214aa18.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ab1cEv",
+      "symbol": "_ZN7daBmb_c18UpdateEatenByYoshiEv",
       "address": "0x0214ab1c",
       "size": "0x000001f8",
       "legacy_source": "src/func_ov102_0214ab1c.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ad14Ev",
+      "symbol": "_ZN7daBmb_c18ChaseClosestPlayerEv",
       "address": "0x0214ad14",
       "size": "0x0000002c",
       "legacy_source": "src/func_ov102_0214ad14.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ad40Ev",
+      "symbol": "_ZN7daBmb_c26ExplodeWhenFallenBelowHomeEv",
       "address": "0x0214ad40",
       "size": "0x00000088",
       "legacy_source": "src/func_ov102_0214ad40.c",
@@ -96,21 +96,21 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214ae1cEv",
+      "symbol": "_ZN7daBmb_c7ExplodeEv",
       "address": "0x0214ae1c",
       "size": "0x00000220",
       "legacy_source": "src/func_ov102_0214ae1c.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b03cEv",
+      "symbol": "_ZN7daBmb_c11UpdateStateEv",
       "address": "0x0214b03c",
       "size": "0x000000ec",
       "legacy_source": "src/func_ov102_0214b03c.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b128Ev",
+      "symbol": "_ZN7daBmb_c17CheckInteractionsEv",
       "address": "0x0214b128",
       "size": "0x00000120",
       "legacy_source": "src/func_ov102_0214b128.cpp",
@@ -124,7 +124,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b384Ej",
+      "symbol": "_ZN7daBmb_c9LightFuseEj",
       "address": "0x0214b384",
       "size": "0x00000034",
       "legacy_source": "src/func_ov102_0214b384.c",
@@ -159,7 +159,7 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214b988Ev",
+      "symbol": "_ZN7daBmb_c12NoticePlayerEv",
       "address": "0x0214b988",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov102_0214b988.cpp",
@@ -173,7 +173,7 @@
       "ordinal": 18
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214baa0Ev",
+      "symbol": "_ZN7daBmb_c12BeginRespawnEv",
       "address": "0x0214baa0",
       "size": "0x00000138",
       "legacy_source": "src/func_ov102_0214baa0.c",
@@ -222,7 +222,7 @@
       "ordinal": 25
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214beb4Ev",
+      "symbol": "_ZN7daBmb_c9BeginTurnEv",
       "address": "0x0214beb4",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov102_0214beb4.c",
@@ -236,7 +236,7 @@
       "ordinal": 27
     },
     {
-      "symbol": "_ZN7daBmb_c19func_ov102_0214c0b8Ev",
+      "symbol": "_ZN7daBmb_c9BeginWalkEv",
       "address": "0x0214c0b8",
       "size": "0x00000074",
       "legacy_source": "src/func_ov102_0214c0b8.c",
@@ -1290,7 +1290,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "UpdateAttachedPose, func_ov102_0214b988 and daBmb_c::InitResources hold Vector3 locals, and types.h gives Vector3 an inline destructor, so the compiler emits its own copy of the four-byte bx lr body. The ROM homes it in arm9; this copy is a duplicate and is discarded by text-only isolation."
+      "reason": "UpdateAttachedPose, NoticePlayer and daBmb_c::InitResources hold Vector3 locals, and types.h gives Vector3 an inline destructor, so the compiler emits its own copy of the four-byte bx lr body. The ROM homes it in arm9; this copy is a duplicate and is discarded by text-only isolation."
     },
     {
       "symbol": "_ZTI7fBase_c",
@@ -1371,34 +1371,34 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@649",
-      "to": "data_ov102_0214e9d0",
-      "evidence": "compiler temp mapped to 0x0214e9d0 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @638 to @646 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @646 to @587 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @587 to @624 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @624 to @636 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @641 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @644 to @646 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @646 to @650 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @650 to @649 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@650",
-      "to": "data_ov102_0214e9dc",
-      "evidence": "compiler temp mapped to 0x0214e9dc by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @639 to @647 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @647 to @588 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @588 to @625 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @625 to @637 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @637 to @642 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @647 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @647 to @651 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @651 to @650 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@652",
-      "to": "data_ov102_0214ea0c",
-      "evidence": "compiler temp mapped to 0x0214ea0c by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @641 to @649 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @649 to @590 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @590 to @627 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @639 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @639 to @644 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @647 to @649 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @649 to @653 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @653 to @652 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
       "from": "@655",
-      "to": "data_ov102_0214e9f4",
-      "evidence": "compiler temp mapped to 0x0214e9f4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @644 to @652 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @652 to @593 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @593 to @630 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @630 to @642 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @642 to @647 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @650 to @652 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @652 to @656 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @656 to @655 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "data_ov102_0214e9d0",
+      "evidence": "compiler temp mapped to 0x0214e9d0 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @638 to @646 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @646 to @587 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @587 to @624 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @624 to @636 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @641 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @644 to @646 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @646 to @650 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @650 to @649 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @649 to @655 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@656",
+      "to": "data_ov102_0214e9dc",
+      "evidence": "compiler temp mapped to 0x0214e9dc by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @639 to @647 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @647 to @588 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @588 to @625 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @625 to @637 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @637 to @642 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @647 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @647 to @651 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @651 to @650 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @650 to @656 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@658",
-      "to": "data_ov102_0214ea00",
-      "evidence": "compiler temp mapped to 0x0214ea00 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @647 to @655 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @655 to @596 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @596 to @633 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @633 to @645 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @650 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @653 to @655 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @655 to @659 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @659 to @658 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "data_ov102_0214ea0c",
+      "evidence": "compiler temp mapped to 0x0214ea0c by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @641 to @649 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @649 to @590 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @590 to @627 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @639 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @639 to @644 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @647 to @649 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @649 to @653 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @653 to @652 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @652 to @658 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@661",
+      "to": "data_ov102_0214e9f4",
+      "evidence": "compiler temp mapped to 0x0214e9f4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @644 to @652 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @652 to @593 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @593 to @630 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @630 to @642 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @642 to @647 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @650 to @652 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @652 to @656 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @656 to @655 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @655 to @661 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@664",
+      "to": "data_ov102_0214ea00",
+      "evidence": "compiler temp mapped to 0x0214ea00 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @647 to @655 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @655 to @596 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @596 to @633 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @633 to @645 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @650 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @653 to @655 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @655 to @659 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @659 to @658 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @658 to @664 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@667",
       "to": "data_ov102_0214e9e8",
-      "evidence": "compiler temp mapped to 0x0214e9e8 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @650 to @658 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @658 to @599 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @599 to @636 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @648 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @648 to @653 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @656 to @658 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @658 to @662 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @662 to @661 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp mapped to 0x0214e9e8 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @650 to @658 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @658 to @599 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @599 to @636 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @648 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @648 to @653 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @656 to @658 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @658 to @662 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @662 to @661 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @661 to @667 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [

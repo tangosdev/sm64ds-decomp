@@ -10,10 +10,10 @@
  * dBgCh_Actr::SetWaterTrackFlag is the call
  * that ORs 0x4000 into dBgCh_Actr::mFlags; inlining the or deletes the call.
  * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3
- * (that body is 0x02012664). dCamera_c::func_0200d8c8 shakes the camera.
- * func_ov002_020db54c launches the grabbed player; func_ov002_020db5f4
- * starts the hold state. func_ov102_0214b384 arms a bob-omb fuse;
- * func_ov102_0214ad14 makes it chase. GetHealth in TickGrabPlayer is
+ * (that body is 0x02012664). dCamera_c::ShakeFromPoint shakes the camera.
+ * BeThrown launches the grabbed player; GrabbedBy
+ * starts the hold state. LightFuse arms a bob-omb fuse;
+ * ChaseClosestPlayer makes it chase. GetHealth in TickGrabPlayer is
  * called with no receiver: r0 is whatever the previous call left.
  * The resource handles, the carry offsets and the eighteen state records
  * are this TU's statics; mwcc emits their initializer,
@@ -51,13 +51,11 @@ s16 atan2(s32, s32);
 
 /* A snapshot of a player's mPos is copy-initialized into a POD VecFx32: that
  * copy is a block move (ldm/stm), while any copy of the non-POD Vector3 is
- * memberwise.
- * Kept (#821 r77): the six snapshots read through `*(VecFx32 *)&...->mPos`
- * (the source is a Vector3 lvalue, so no plain spelling copies it as a
- * block), and the five passed to the game's Vec3_Dist cast back to
- * `const Vector3 *` at the call. Re-measured: `Vector3 v = p->mPos;` at all
- * six grows five Tick functions by 8 bytes and changes TickKnockback's code
- * at the same size. */
+ * memberwise. The six snapshots are therefore VecFx32 locals initialised from
+ * the player's Vector3 position (a VecFx32 is the Vector3's own base, so the
+ * copy slices to the block move), and the five that reach Vec3_Dist go in as
+ * they are. `Vector3 v = p->mPos;` at all six grows five Tick functions by 8
+ * bytes and changes TickKnockback's code at the same size. */
 struct BCA_File;
 typedef daBombking_c::StateFunction PMF;
 
@@ -146,10 +144,6 @@ extern int gLevelMinY;
 
 extern void func_02012694(unsigned int a, const Vector3 *p);
 extern "C" void func_02011cfc(void);
-
-extern "C" {
-extern int func_ov002_020db5f4(daPly_c *c, dActor_c *arg);
-}
 
 /* `defer_codegen off` flips .text emission from reversed to source order,
  * which is why this file is written ROM-ASCENDING.
@@ -250,9 +244,8 @@ int daBombking_c::TickWalkHome() {
     daPly_c *p = this->ClosestPlayer();
     if (p != 0) {
         /* A Vector3 copy of p->mPos is memberwise: 0x124 -> 0x12c. */
-        /* Measured (#821 r68): copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
-        VecFx32 v = *(VecFx32 *)&p->mPos;
-        if (Vec3_Dist(&this->mArenaPos, (const Vector3 *)&v) < 0x640000) {
+        VecFx32 v = p->mPos;
+        if (Vec3_Dist(&this->mArenaPos, &v) < 0x640000) {
             if (this->mArenaPos.y - 0x64000 < v.y) {
                 KingBobOmb_SetState(data_ov078_0212703c);
                 return 1;
@@ -286,7 +279,7 @@ int daBombking_c::TickThrowPlayer() {
     if (CheckKnockbackHit() == 1) {
         DetonateSpawnedBombs();
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
         }
@@ -294,7 +287,7 @@ int daBombking_c::TickThrowPlayer() {
     }
     if ((&this->mBlendAnmModel)->WillHitFrame(0x14)) {
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0x28000, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0x28000, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
             func_02012694(0x131, &this->mCamSpacePos);
@@ -322,7 +315,7 @@ int daBombking_c::TickCarryPlayer() {
     if (CheckKnockbackHit() == 1) {
         DetonateSpawnedBombs();
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
         }
@@ -378,7 +371,7 @@ int daBombking_c::TickGrabPlayer() {
     if (CheckKnockbackHit() == 1 || (this->mHeldActor != 0 && this->mHeldActor->GetHealth() == 0)) {
         DetonateSpawnedBombs();
         if (this->mHeldActor != 0) {
-            (this->mHeldActor)->func_ov002_020db54c(0, 0x50000, this->mAngle.y);
+            (this->mHeldActor)->BeThrown(0, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
         }
@@ -492,7 +485,7 @@ int daBombking_c::TickKnockback() {
                 daPly_c *a = static_cast<daPly_c *>(dActor_c::FindWithID(id));
                 if (a != 0) {
                     if (IsPlayerActor(a)) {
-                        VecFx32 v = *(const VecFx32 *)&a->mPos;
+                        VecFx32 v = a->mPos;
                         if (mPos.y > v.y)
                             a->Unk_020c6a10(1);
                     }
@@ -680,10 +673,8 @@ int daBombking_c::TickReturnHome() {
         daPly_c *pl = this->ClosestPlayer();
         if (pl != 0) {
             /* POD: the ROM copy-inits with ldm/stm; a Vector3 copy is memberwise. */
-            /* Measured (#821 r68): copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
-            VecFx32 D = *(VecFx32 *)&pl->mPos;
-            if (Vec3_Dist(&this->mArenaPos, (const Vector3 *)&D) > 0x640000 ||
-                this->mArenaPos.y - 0x64000 > D.y) {
+            VecFx32 D = pl->mPos;
+            if (Vec3_Dist(&this->mArenaPos, &D) > 0x640000 || this->mArenaPos.y - 0x64000 > D.y) {
                 this->mSpeed.x = 0;
                 this->mSpeed.y = 0;
                 this->mSpeed.z = 0;
@@ -854,10 +845,8 @@ int daBombking_c::TickHeldByPlayer() {
         return 1;
     }
     /* A Vector3 copy of obj->mPos is memberwise: 0x1a8 -> 0x1b0. */
-    /* Measured (#821 r68): copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
-    VecFx32 copy = *(VecFx32 *)&obj->mPos;
-    if (Vec3_Dist(&this->mArenaPos, (const Vector3 *)&copy) > 0x640000 ||
-        this->mArenaPos.y - 0xa000 > copy.y) {
+    VecFx32 copy = obj->mPos;
+    if (Vec3_Dist(&this->mArenaPos, &copy) > 0x640000 || this->mArenaPos.y - 0xa000 > copy.y) {
         this->mHeldActor->DropActor();
         this->mHeldActor = 0;
         KingBobOmb_SetState(&data_ov078_0212708c);
@@ -913,7 +902,7 @@ int daBombking_c::TickThrowBomb() {
             target->mAngle.x = this->mAngle.x;
             target->mAngle.y = this->mAngle.y;
             target->mAngle.z = this->mAngle.z;
-            target->func_ov102_0214b384(0x78);
+            target->LightFuse(0x78);
             if ((&this->mBlendAnmModel)->WillHitFrame(0x13) != 0 || CheckKnockbackHit() == 1) {
                 in.x = 0; in.y = 0; in.z = 0x28000;
                 out.x = 0; out.y = 0; out.z = 0;
@@ -931,7 +920,7 @@ int daBombking_c::TickThrowBomb() {
                     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx,
                                                       (-cstd::atan2(v[0].y, Vec3_HorzLen(&v[0]))));
                     out.y += 0x14000;
-                    target->func_ov102_0214ad14();
+                    target->ChaseClosestPlayer();
                     target->mSpeed.x = out.x;
                     target->mSpeed.y = out.y;
                     target->mSpeed.z = out.z;
@@ -1014,9 +1003,8 @@ int daBombking_c::TickChase() {
     p = this->ClosestPlayer();
     if (p != 0) {
         /* A Vector3 copy of p->mPos is memberwise: 0x2ec -> 0x2f4. */
-        VecFx32 v = *(const VecFx32 *)&p->mPos;
-        if (Vec3_Dist(&this->mArenaPos, (const Vector3 *)&v) > 0x640000 ||
-            (this->mArenaPos.y - 0xa000) > v.y) {
+        VecFx32 v = p->mPos;
+        if (Vec3_Dist(&this->mArenaPos, &v) > 0x640000 || (this->mArenaPos.y - 0xa000) > v.y) {
             this->mHorzSpeed = 0;
             KingBobOmb_SetState(data_ov078_021270fc);
             return 1;
@@ -1045,7 +1033,7 @@ int daBombking_c::TickChase() {
                                 KingBobOmb_SetState(data_ov078_0212707c);
                             }
                         }
-                    } else if ((player)->func_ov002_020db5f4(this) != 0) {
+                    } else if ((player)->GrabbedBy(this) != 0) {
                         this->mHeldActor = player;
                         this->mHorzSpeed = 0;
                         KingBobOmb_SetState(data_ov078_0212706c);
@@ -1205,11 +1193,10 @@ int daBombking_c::TickInactive() {
     player = this->ClosestPlayer();
     if (player != 0) {
         /* POD: the ROM copy-inits with ldm/stm; a Vector3 copy is memberwise. */
-        /* Measured (#821 r68): copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
-        VecFx32 ppos = *(VecFx32 *)&player->mPos;
+        VecFx32 ppos = player->mPos;
 
         if (this->mIntroTalked == 0) {
-            dist = Vec3_Dist(&this->mPos, (const Vector3 *)&ppos);
+            dist = Vec3_Dist(&this->mPos, &ppos);
             if (dist < 0x12c000) {
                 this->mTalkingPlayer = player;
                 Vector3 v = this->mPos;
@@ -1226,7 +1213,7 @@ int daBombking_c::TickInactive() {
                 }
             }
         } else {
-            dist = Vec3_Dist(&this->mPos, (const Vector3 *)&ppos);
+            dist = Vec3_Dist(&this->mPos, &ppos);
             if (dist < 0x258000) {
                 if (this->mArenaPos.y - 0xa000 < ppos.y) {
                     KingBobOmb_SetState(&data_ov078_0212701c);
@@ -1250,7 +1237,7 @@ int daBombking_c::EnterInactive() {
 
 /* -------------------------------------------------------------------------- */
 void daBombking_c::ShakeScreen(int strength) {
-    gCamera->func_0200d8c8(&mPos, strength);
+    gCamera->ShakeFromPoint(&mPos, strength);
 }
 
 /* -------------------------------------------------------------------------- */

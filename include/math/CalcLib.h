@@ -58,8 +58,13 @@ fx32 VEC_DotProduct(const Vector3 *, const Vector3 *);
 void VEC_CrossProduct(const Vector3 *, const Vector3 *, Vector3 *);
 void VEC_Normalize(const Vector3 *, Vector3 *);
 #endif
-/* The same two add/subtract routines under the name the newer TUs use. */
-void Vec3_Add(Vector3 *, const Vector3 *, const Vector3 *);
+/* The same two add/subtract routines under the name the newer TUs use. Vec3_Add
+   takes the SDK's VecFx32, so a statically initialized POD table row goes in
+   as it is and any Vector3 converts to its base; no C source calls it, so only
+   C++ declares it. */
+#ifdef __cplusplus
+void Vec3_Add(VecFx32 *, const VecFx32 *, const VecFx32 *);
+#endif
 void Vec3_Sub(Vector3 *, const Vector3 *, const Vector3 *);
 
 /* out = trans + v turned about the Y axis by angle; y is not rotated. */
@@ -70,7 +75,13 @@ int Vec3_ApproachHorz(Vector3 *, Vector3 *, int);
 
 short Vec3_HorzAngle(const Vector3 *, const Vector3 *);
 fx32 Vec3_HorzLen(const Vector3 *);
-int Vec3_Dist(const Vector3 *, const Vector3 *);
+/* The distance between two points. A POD VecFx32 snapshot of a position (the
+   ROM's ldm/stm copy-init, which a Vector3 never gives) goes straight in, and
+   so does any Vector3, which is a VecFx32 with constructors. No C source calls
+   it, so only C++ declares it. */
+#ifdef __cplusplus
+int Vec3_Dist(const VecFx32 *, const VecFx32 *);
+#endif
 int Vec3_Equal(const Vector3 *, const Vector3 *);
 int Vec3_HorzDist(const Vector3 *, const Vector3 *);
 

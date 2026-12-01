@@ -41,13 +41,14 @@
    and the voice priority (prio). The voice slots are SoundSlots
    (private/sound_positional.h). */
 
-extern u16 data_02099fa4;
-/* pan channel */
-extern u32 data_02099fa8;
-/* near range: full volume inside it */
-extern u32 data_02099fac;
-/* far range: silent beyond it */
-extern int data_02099fb0;
+/* Pan channel mask, near range, far range, and the slot-9 voice count.
+ * Retail stores them in .data, already set to the mode-0 pair. */
+#pragma cplusplus off
+u16 data_02099fa4 = 0xf;
+u32 data_02099fa8 = 90;
+u32 data_02099fac = 550;
+int data_02099fb0 = 4;
+#pragma cplusplus on
 /* Near/far range pairs for the sound modes SetSoundRange copies. */
 extern const u32 data_020821c0[16] = {
     90, 550, 200, 1500, 200, 750, 150, 400, 40, 400, 90, 1000, 50, 400, 200, 1500,

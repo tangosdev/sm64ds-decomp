@@ -52,10 +52,10 @@ enum MessageSectionTag {
     MESSAGE_FLOW_INDEX = 0x464c4931
 };
 
-extern char *data_ov007_02104c18;        /* INF1 entries */
-extern MessageInfo *data_ov007_02104c1c; /* INF1 header */
-extern MessageBank *data_ov007_02104c20; /* the bound bank */
-extern char *data_ov007_02104c24;        /* DAT1 payload */
+char *data_ov007_02104c18;        /* INF1 entries */
+MessageInfo *data_ov007_02104c1c; /* INF1 header */
+MessageBank *data_ov007_02104c20; /* the bound bank */
+char *data_ov007_02104c24;        /* DAT1 payload */
 
 /* Every section but INF1 and DAT1 is skipped. name is the bank's
  * diagnostic name (MenuText_Init loads it into r2); retail never reads

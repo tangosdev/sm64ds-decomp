@@ -38,6 +38,7 @@
 enum d_a_obj_wakame_AssetId { ASSET_OBJ_WAKAME_BMD = 0x0495, ASSET_OBJ_WAKAME_WAIT_BCA = 0x0496 };
 
 #include "daObjWakame_c.h"
+#include "SpawnInfo.h"
 #include "SharedFilePtr.h"
 #include "math/MtxStack.h"
 
@@ -59,6 +60,17 @@ extern AnimFile data_ov002_0210e0d4;  /* BCA animation */
 daObjWakame_c *daObjWakame_c_classInit(void) {
     return new daObjWakame_c();
 }
+
+extern "C" SpawnInfo<daObjWakame_c> g_profile_WAKAME = {
+    daObjWakame_c_classInit,
+    0x0128,     /* behavior priority */
+    0x00a9,     /* render priority */
+    0x00000003, /* actorFlags */
+    0x00060000,
+    0x00150000,
+    0x02000000,
+    0,
+};
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

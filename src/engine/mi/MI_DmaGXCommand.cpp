@@ -47,7 +47,7 @@ static inline void MIi_CallCallback(MIDmaCallback callback, void *arg) {
 
 extern "C" {
 
-extern MIiGXDmaParams MIi_GXDmaParams;
+MIiGXDmaParams MIi_GXDmaParams;
 
 void MIi_FIFOCallback(void);
 void MIi_DMACallback(void *arg);

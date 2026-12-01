@@ -11,7 +11,7 @@
  * the current state, a pair of pointers-to-member -- enter, then execute --
  * that SetState stores and calls the enter member of, and Behavior
  * calls the execute member of every frame with the player
- * func_ov100_02145370 returns. The nine states are the 16-byte tables
+ * CalculateRelativePlayerPos returns. The nine states are the 16-byte tables
  * data_ov100_021488a4 .. data_ov100_02148924, which the module's static
  * initializer fills from the pointer-to-member constants at
  * 0x021480d4..0x02148144; the fourteen St_* members below are those
@@ -19,7 +19,7 @@
  * (enter / execute), read off that initializer:
  *
  *   021488a4  none                      / St_CharIntro_Main
- *               -- the exit sequence of func_ov100_02145080
+ *               -- the exit sequence of UpdateCharIntro
  *   021488b4  none                      / St_StayClosed_Main
  *               -- the closed door
  *   021488c4  St_TalkingToPlayer_Init   / St_TalkingToPlayer_Main
@@ -53,8 +53,11 @@
  * daStarGate_c's single St_Unlocking into St_UnlockingWithStar and
  * St_UnlockingWithKey because a door has both paths (one gated on the star
  * count, one on a held key) and they are separate state records here. Each
- * name is earned from the body below it; the ten functions that are still
- * address-named are the ones nothing in the unit names.
+ * name is earned from the body below it. The helpers they call are coined
+ * the same way (include/daDoor_c.h lists them): three take daStarGate_c's
+ * names for identical bodies, and the four static *KuppaMsgBgm ones are
+ * named for sub sequence 0x24, NCS_BGM_KUPPAMSG in the ROM's
+ * sound_data.sdat.
  *
  * This file is the whole linker unit 0x021443f4..0x021458d4, 32 functions:
  * D1 and D0 (daWanwan2_c_classInit, src/game/actors/d_a_wanwan2.cpp, ends exactly at
@@ -81,10 +84,8 @@
  * pointer-to-member into this class, and the rest are called on the door.
  *
  * comment leftovers:
- * - the ten members that are still address-named are the ones no state
- *   record, caller or callee in this unit names; see STATE NAMES above.
- *   func_ov100_02144f84 / func_ov100_02144fcc /
- *   func_ov100_02145014 / func_ov100_02145070 are static: they take no door.
+ * - IsKuppaMsgBgmOver / FadeOutKuppaMsgBgm / UpdateKuppaMsgBgm /
+ *   StartKuppaMsgBgm are static: they take no door.
  * - the callees with Fix12<int> parameters (Sound, dExtAnmModel_c::SetAnim),
  *   the SaveData, Sound::PlayCharVoice and dExtFrameCtrl_c::LoadFile calls, and the
  *   dExtSimpleModel_c loaders InitResources calls stay spelled as mangled extern-C free
@@ -227,8 +228,8 @@ extern DoorVariantInfo data_ov100_02148204[19];
    mKeyModelIdx, cleared by St_CharIntro_Main; the swing and exit states
    branch on it. */
 extern unsigned char data_ov100_02148704;
-/* The shared countdown: ticked by func_ov100_02145014, started by
-   func_ov100_02145070. */
+/* The shared countdown: ticked by UpdateKuppaMsgBgm, started by
+   StartKuppaMsgBgm. */
 extern unsigned short data_ov100_02148708[];
 /* The null member the initializer copies for the states that have no enter
    member. */
@@ -335,14 +336,14 @@ daDoor_c::~daDoor_c() {}
 /* -------------------------------------------------------------------------- */
 /* ROM ordinal 2 -- St_CharIntro_Main, 0x02144468, size 0x80 */
 /* -------------------------------------------------------------------------- */
-/* State 021488a4, execute member. Once func_ov100_02145080 lets the player
+/* State 021488a4, execute member. Once UpdateCharIntro lets the player
    out (it returns 0), clear the data_ov100_02148704 latch, call
    SaveData::SetCharacterIntro(mKeyModelIdx - 1) (or, for variant 0xd,
    Sound::ChangeMusicVolume(0x7f, 0xcb33 = 12.7 as fx32)) and go to state
    data_ov100_021488b4. The player is taken as the int the member-pointer call
    passes. Was a C source. */
 int daDoor_c::St_CharIntro_Main(int p) {
-    if (!func_ov100_02145080((daPly_c *)p)) {
+    if (!UpdateCharIntro((daPly_c *)p)) {
         data_ov100_02148704 = 0;
         if (param1 != DOOR_LAST_KEY_MODEL) {
             SaveData::SetCharacterIntro(mKeyModelIdx - 1);
@@ -358,9 +359,9 @@ int daDoor_c::St_CharIntro_Main(int p) {
 /* ROM ordinal 3 -- St_Wait_Main, 0x021444e8, size 0x40 */
 /* -------------------------------------------------------------------------- */
 /* State 02148924, execute member. Go to state data_ov100_021488b4 once
-   func_ov100_02144fcc reports the shared countdown done. Was a C source. */
+   FadeOutKuppaMsgBgm reports the shared countdown done. Was a C source. */
 int daDoor_c::St_Wait_Main(int a1) {
-    if (daDoor_c::func_ov100_02144fcc()) {
+    if (daDoor_c::FadeOutKuppaMsgBgm()) {
         SetState(&data_ov100_021488b4, a1);
     }
     return 1;
@@ -381,7 +382,7 @@ int daDoor_c::St_Wait_Main(int a1) {
      - variant 0xd sets mTimer to 0x40, plays sound 0xa1 (latch set) or 0xa2
        and calls the same ChangeMusicVolume(0, ...);
    then play the swing-end sound. Next count mTimer down: at zero, send the
-   player through with func_ov100_021451c4 (given no state when the latch is
+   player through with TryOpenDoor (given no state when the latch is
    set, which makes it skip CanEnterDoor) and, when that succeeds under the
    latch, open the big door; when it refuses, mTimer is left at 1. While it
    is still counting, variant 0xd with the latch clear calls
@@ -416,7 +417,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
         }
         if (DecIfAbove0_Byte(&mTimer) == 0) {
             void *r1 = data_ov100_02148704 != 0 ? 0 : &data_ov100_021488f4;
-            if (func_ov100_021451c4(r1, pl) != 0) {
+            if (TryOpenDoor(r1, pl) != 0) {
                 if (data_ov100_02148704 != 0)
                     pl->OpenBigDoor();
             } else {
@@ -447,7 +448,7 @@ void daDoor_c::St_CharChange_Init(daPly_c *r1) {
 /* -------------------------------------------------------------------------- */
 /* States 021488f4 and 02148914, execute member: the door swinging. Under the
    data_ov100_02148704 latch, once the current frame is past the animation's
-   frame count minus 0x28 (40) it runs func_ov100_02145080 every frame. When
+   frame count minus 0x28 (40) it runs UpdateCharIntro every frame. When
    the animation finishes it goes to state data_ov100_021488a4 (latch set) or
    data_ov100_021488b4, stores the area id on the far side (the low byte of
    mAngle.x when mScale.z is negative, else of mAngle.z -- see Render) as the
@@ -464,7 +465,7 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
     if (data_ov100_02148704 != 0) {
         int f = mModel.currFrame;
         if ((unsigned)(f << 4) >> 16 > (u16)(mModel.GetFrameCount() - 0x28))
-            func_ov100_02145080(player);
+            UpdateCharIntro(player);
     }
 
     if (mModel.Finished() != 0) {
@@ -559,7 +560,7 @@ int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
 /* ROM ordinal 10 -- St_UnlockingWithKey_Init, 0x02144a38, size 0x1bc */
 /* -------------------------------------------------------------------------- */
 /* State 021488e4, enter member. Open the big door, place the player at the
-   door's front or back (func_ov100_02145170, offsets (75, 0, 110) and
+   door's front or back (PlacePlayer, offsets (75, 0, 110) and
    (75, 0, -110) units from the door), and spawn an OBJ_KEY (param1 = the
    door's key index) at (-76, 0, 109) units from the player, rotated by the
    player's facing, then start the key's animation 2 through
@@ -575,7 +576,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     static Vector3 sFrontOff(0x4b000, 0, 0x6e000);
     static Vector3 sBackOff(0x4b000, 0, -0x6e000);
 
-    func_ov100_02145170(p, &sFrontOff, &sBackOff);
+    PlacePlayer(p, &sFrontOff, &sBackOff);
 
     /* Key sits 76 units back and 109 to the side of the player. */
     static Vector3 sKeyOff(-0x4c000, 0, 0x6d000);
@@ -611,7 +612,7 @@ int daDoor_c::St_UnlockingWithStar_Main(daPly_c *a2) {
              (param1
               << 4))[0xa]; /* flagShift; the array-indexed spelling compiles to a different load */
         gSaveBlock.file.flags1 |= DOOR_SAVE_STAR_UNLOCKED << sh;
-        func_ov100_021451c4(&data_ov100_021488f4, a2);
+        TryOpenDoor(&data_ov100_021488f4, a2);
     }
     return 1;
 }
@@ -631,9 +632,9 @@ int daDoor_c::St_UnlockingWithStar_Init() {
    daPly_c::GetTalkState() returns -1 and the player has left the door's box,
    go to state data_ov100_02148924. Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
-    daDoor_c::func_ov100_02145014();
+    daDoor_c::UpdateKuppaMsgBgm();
     if (r1->GetTalkState() == -1) {
-        if (func_ov100_021452e4(r1) == 0) {
+        if (IsInFrontOfPlayer(r1) == 0) {
             SetState(&data_ov100_02148924, (int)r1);
         }
     }
@@ -647,7 +648,7 @@ int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
    shared countdown at 0x87 (135). Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Init() {
     func_02012694(0xb8, &mCamSpacePos);
-    daDoor_c::func_ov100_02145070(0x87);
+    daDoor_c::StartKuppaMsgBgm(0x87);
     return 1;
 }
 
@@ -655,9 +656,9 @@ int daDoor_c::St_TalkingToPlayer_Init() {
 /* ROM ordinal 15 -- St_StayClosed_Main, 0x02144cf8, size 0x28c */
 /* -------------------------------------------------------------------------- */
 /* State 021488b4, execute member: the closed door. When the player is in its
-   box (func_ov100_021452e4), decide:
+   box (IsInFrontOfPlayer), decide:
      - a star door (starsNeeded >= 0) that is not yet unlocked, with fewer
-       stars than it needs: show its message (when func_ov100_02144f84
+       stars than it needs: show its message (when IsKuppaMsgBgmOver
        allows one) and go to state data_ov100_021488c4; with enough stars,
        call TryTalkToDoor(0) and go to data_ov100_021488d4;
      - a key door (keyIndex >= 0) that is not yet unlocked: with
@@ -668,7 +669,7 @@ int daDoor_c::St_TalkingToPlayer_Init() {
        message when the variant is 9..0xb or any of the flags1 bits 0xbe is
        set, else message 0x17. After the message for key index 5, flags2 bit
        16 is also set;
-     - anything else: the player goes through (func_ov100_021451c4), into
+     - anything else: the player goes through (TryOpenDoor), into
        data_ov100_02148904 for a nonzero mKeyModelIdx, else
        data_ov100_021488f4.
    Where ShowMessage, TryTalkToDoor or TryTalkToKeyDoor returns 0, control
@@ -677,12 +678,12 @@ int daDoor_c::St_TalkingToPlayer_Init() {
 int daDoor_c::St_StayClosed_Main(daPly_c *b) {
     DoorVariantInfo *entry;
 
-    if (func_ov100_021452e4(b)) {
+    if (IsInFrontOfPlayer(b)) {
         entry = &data_ov100_02148204[param1];
         if (entry->starsNeeded >= 0) {
             if ((gSaveBlock.file.flags1 & (DOOR_SAVE_STAR_UNLOCKED << entry->flagShift)) == 0) {
                 if (NumStars() < entry->starsNeeded) {
-                    if (daDoor_c::func_ov100_02144f84() == 0)
+                    if (daDoor_c::IsKuppaMsgBgmOver() == 0)
                         return 1;
                     if (b->ShowMessage(*this, entry->msg, &mSpeed, 0, 2) != 0) {
                         SetState(&data_ov100_021488c4, (int)b);
@@ -699,7 +700,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                 int val = gSaveBlock.file.flags1;
                 if ((val & (DOOR_SAVE_KEY_UNLOCKED << entry->flagShift)) == 0) {
                     if ((val & (DOOR_SAVE_HAVE_KEY << e9)) == 0) {
-                        if (daDoor_c::func_ov100_02144f84() == 0)
+                        if (daDoor_c::IsKuppaMsgBgmOver() == 0)
                             return 1;
                         {
                             int msg;
@@ -730,42 +731,42 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                 }
             }
         }
-        func_ov100_021451c4((mKeyModelIdx != 0) ? &data_ov100_02148904 : &data_ov100_021488f4, b);
+        TryOpenDoor((mKeyModelIdx != 0) ? &data_ov100_02148904 : &data_ov100_021488f4, b);
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 16 -- func_ov100_02144f84, 0x02144f84, size 0x48 */
+/* ROM ordinal 16 -- IsKuppaMsgBgmOver, 0x02144f84, size 0x48 */
 /* -------------------------------------------------------------------------- */
 /* 1 when the shared countdown is zero, the music volume gMusicVolume is at
    0x7f000 (127.0 as fx32) and the sub-channel volume gSubVolume is
    zero. Was a C source. */
-int daDoor_c::func_ov100_02144f84() {
+int daDoor_c::IsKuppaMsgBgmOver() {
     return *data_ov100_02148708 == 0 && gMusicVolume == 0x7f000 && gSubVolume == 0;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 17 -- func_ov100_02144fcc, 0x02144fcc, size 0x48 */
+/* ROM ordinal 17 -- FadeOutKuppaMsgBgm, 0x02144fcc, size 0x48 */
 /* -------------------------------------------------------------------------- */
-/* Tick the shared countdown (func_ov100_02145014); when it is done, call
+/* Tick the shared countdown (UpdateKuppaMsgBgm); when it is done, call
    Sound::PlaySub(0x24, 0x7f, 0, 0x7222 = 7.13 as fx32, 0) and return its
    result, else 0. */
-int daDoor_c::func_ov100_02144fcc() {
-    int r = daDoor_c::func_ov100_02145014();
+int daDoor_c::FadeOutKuppaMsgBgm() {
+    int r = daDoor_c::UpdateKuppaMsgBgm();
     if (r == 0)
         return 0;
     return Sound::PlaySub(0x24, 0x7f, 0, 0x7222, 0);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 18 -- func_ov100_02145014, 0x02145014, size 0x5c */
+/* ROM ordinal 18 -- UpdateKuppaMsgBgm, 0x02145014, size 0x5c */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown data_ov100_02148708 (DecIfAbove0_Short); while
    the ticked value is still nonzero, call Sound::PlaySub(0x24, 0x14, 0x7f,
    0x15666 = 21.4 as fx32, 0). Returns 1 once the countdown is zero. Was a C
    source. */
-int daDoor_c::func_ov100_02145014() {
+int daDoor_c::UpdateKuppaMsgBgm() {
     int r = DecIfAbove0_Short(data_ov100_02148708);
     if (r) {
         Sound::PlaySub(0x24, 0x14, 0x7f, 0x15666, 0);
@@ -774,15 +775,15 @@ int daDoor_c::func_ov100_02145014() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 19 -- func_ov100_02145070, 0x02145070, size 0x10 */
+/* ROM ordinal 19 -- StartKuppaMsgBgm, 0x02145070, size 0x10 */
 /* -------------------------------------------------------------------------- */
 /* Start the shared countdown at v. Was a C source. */
-void daDoor_c::func_ov100_02145070(int v) {
+void daDoor_c::StartKuppaMsgBgm(int v) {
     data_ov100_02148708[0] = v;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 20 -- func_ov100_02145080, 0x02145080, size 0xf0 */
+/* ROM ordinal 20 -- UpdateCharIntro, 0x02145080, size 0xf0 */
 /* -------------------------------------------------------------------------- */
 /* The exit timing, branching on the variant. Variant 0xd stores the 0/1
    result of daPly_c::TryExitWhiteDoorWithStar in mTimer. Every other variant
@@ -792,7 +793,7 @@ void daDoor_c::func_ov100_02145070(int v) {
    and bumps mTimer to 1 on the frame the player is let out. Returns 0 on that
    frame (and, for variant 0xd, while mTimer is nonzero); 1 otherwise. Was a C
    source. */
-int daDoor_c::func_ov100_02145080(daPly_c *player) {
+int daDoor_c::UpdateCharIntro(daPly_c *player) {
     if (param1 != DOOR_LAST_KEY_MODEL) {
         if (mTimer == 0) {
             if ((player)->func_ov002_020ca78c() != 0) {
@@ -813,13 +814,13 @@ int daDoor_c::func_ov100_02145080(daPly_c *player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 21 -- func_ov100_02145170, 0x02145170, size 0x54 */
+/* ROM ordinal 21 -- PlacePlayer, 0x02145170, size 0x54 */
 /* -------------------------------------------------------------------------- */
 /* Place the player at the door: offset a, facing the door's mAngle.y turned
    half round, when mScale.z > 0; offset b, facing mAngle.y, otherwise -- the new facing also copied to the player's
    mPrevAngle.y, and either offset rotated by mAngle.y about the door's
    position. Was a C source taking the door and the player as char *. */
-void daDoor_c::func_ov100_02145170(daPly_c *pl, Vector3 *a, Vector3 *b) {
+void daDoor_c::PlacePlayer(daPly_c *pl, Vector3 *a, Vector3 *b) {
     Vector3 *v;
     if (mScale.z > 0) {
         pl->mAngle.y = mAngle.y + 0x8000;
@@ -833,15 +834,15 @@ void daDoor_c::func_ov100_02145170(daPly_c *pl, Vector3 *a, Vector3 *b) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 22 -- func_ov100_021451c4, 0x021451c4, size 0x120 */
+/* ROM ordinal 22 -- TryOpenDoor, 0x021451c4, size 0x120 */
 /* -------------------------------------------------------------------------- */
 /* Send the player through: unless no state was given (then
    data_ov100_021488f4 is used without asking), the player must be able to
    enter from its side (daPly_c::CanEnterDoor, told whether mScale.z <= 0);
-   place it through func_ov100_02145170 with the offsets (0, 0, 100) and
+   place it through PlacePlayer with the offsets (0, 0, 100) and
    (0, 0, -100) units, go to the given state and call SetTouchScreenDelay.
    Returns 0 when the player cannot enter. */
-int daDoor_c::func_ov100_021451c4(void *r5, daPly_c *r4) {
+int daDoor_c::TryOpenDoor(void *r5, daPly_c *r4) {
     if (r5 == 0) {
         r5 = &data_ov100_021488f4;
     } else if (r4->CanEnterDoor(mScale.z <= 0) == 0) {
@@ -850,7 +851,7 @@ int daDoor_c::func_ov100_021451c4(void *r5, daPly_c *r4) {
     /* 100 units to either side of the door. */
     static Vector3 sEnterPos(0, 0, 0x64000);
     static Vector3 sEnterNeg(0, 0, -0x64000);
-    func_ov100_02145170(r4, &sEnterPos, &sEnterNeg);
+    PlacePlayer(r4, &sEnterPos, &sEnterNeg);
     SetState(r5, (int)r4);
     SetTouchScreenDelay();
     return 1;
@@ -861,14 +862,14 @@ static inline int Abs(int v) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 23 -- func_ov100_021452e4, 0x021452e4, size 0x8c */
+/* ROM ordinal 23 -- IsInFrontOfPlayer, 0x021452e4, size 0x8c */
 /* -------------------------------------------------------------------------- */
 /* 1 when the player is inside the door's box (the player's door-relative
    offset in mScale within 75, 50 and 110 units, bounds inclusive) and
    AngleDiff between the player's mAngle.y and the door's is below 0x2000 (45
    degrees) -- the door's mAngle.y when mScale.z is negative, half a turn from
    it otherwise. Was a C source. */
-int daDoor_c::func_ov100_021452e4(daPly_c *r1) {
+int daDoor_c::IsInFrontOfPlayer(daPly_c *r1) {
     int a;
     if (Abs(mScale.x) <= 0x4b000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x6e000) {
         if (mScale.z < 0)
@@ -883,13 +884,13 @@ int daDoor_c::func_ov100_021452e4(daPly_c *r1) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 24 -- func_ov100_02145370, 0x02145370, size 0x68 */
+/* ROM ordinal 24 -- CalculateRelativePlayerPos, 0x02145370, size 0x68 */
 /* -------------------------------------------------------------------------- */
 /* The player's position in the door's frame (the offset from the door,
    rotated by minus mAngle.y), stored into the door's
    mScale, which a door does not use as a scale; returns the player
    (gPlayers[gLocalPlayerId], the current one). Was a C source. */
-daPly_c *daDoor_c::func_ov100_02145370() {
+daPly_c *daDoor_c::CalculateRelativePlayerPos() {
     Vector3 v;
     daPly_c *r5 = gPlayers[gLocalPlayerId];
     Vec3_Sub(&v, &r5->mPos, &mPos);
@@ -951,7 +952,7 @@ void daDoor_c::OnPendingDestroy() {}
  *                   transforms at +0x0c).
  *
  * The two virtual calls are dExtSimpleModel_c's slot 4 Virtual10(Matrix4x3&) and slot
- * 5 Render(const Vector3*), exactly what the ROM dispatches. */
+ * 5 Render(const VecFx32*), exactly what the ROM dispatches. */
 s32 daDoor_c::Render() {
     if (IsAreaShowing((char)mAngle.x) != 0 || IsAreaShowing((char)mAngle.z) != 0) {
         dExtSimpleModel_c *key;
@@ -974,7 +975,7 @@ s32 daDoor_c::Render() {
  * rather than a direct address", both arms present. A cheaper
  * representation would have collapsed that sequence. */
 s32 daDoor_c::Behavior() {
-    int res = (int)func_ov100_02145370();
+    int res = (int)CalculateRelativePlayerPos();
     daDoor_StateRecord *node = (daDoor_StateRecord *)mState;
     if (*&node->execute != 0) {
         (this->*(node->execute))(res);
@@ -1001,7 +1002,7 @@ inline u32 daDoor_c::GetParam1() const {
  * has a second file, a freshly built key model; then choose the starting
  * state: data_ov100_02148914 if the player stands inside |mScale.x| <= 75,
  * |mScale.y| <= 50, |mScale.z| <= 500 units of the door (mScale is the
- * player's offset, set by func_ov100_02145370), else data_ov100_021488b4.
+ * player's offset, set by CalculateRelativePlayerPos), else data_ov100_021488b4.
  *
  * 0x05c/0x060/0x064 are mPos.x/.y/.z and 0x08e mAngle.y, so the opening call
  * moves the door by (75, 0, 0) units rotated by its own facing angle; the two
@@ -1092,7 +1093,7 @@ s32 daDoor_c::InitResources() {
             r4 = (int)gPlayers[bi];
         }
     }
-    func_ov100_02145370();
+    CalculateRelativePlayerPos();
 
     if (Abs(mScale.x) <= 0x4b000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x1f4000)
         SetState(&data_ov100_02148914, r4);

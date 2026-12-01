@@ -408,124 +408,124 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@28",
-      "to": "@288",
-      "evidence": "emitted @30 collides with another module; @288 is unused. Re-keyed from @30 to @28 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@29",
-      "to": "@289",
-      "evidence": "emitted @31 collides with another module; @289 is unused. Re-keyed from @31 to @29 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@30",
-      "to": "@290",
-      "evidence": "emitted @32 collides with another module; @290 is unused. Re-keyed from @32 to @30 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@31",
-      "to": "@291",
-      "evidence": "emitted @33 collides with another module; @291 is unused. Re-keyed from @33 to @31 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@32",
-      "to": "@292",
-      "evidence": "emitted @34 collides with another module; @292 is unused. Re-keyed from @34 to @32 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
-      "from": "@33",
-      "to": "@293",
-      "evidence": "emitted @35 collides with another module; @293 is unused. Re-keyed from @35 to @33 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
-    },
-    {
       "from": "@34",
-      "to": "@294",
-      "evidence": "emitted @36 collides with another module; @294 is unused. Re-keyed from @36 to @34 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@288",
+      "evidence": "emitted @30 collides with another module; @288 is unused. Re-keyed from @30 to @28 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @28 to @34 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@35",
-      "to": "@297",
-      "evidence": "emitted @37 collides with another module; @297 is unused. Re-keyed from @37 to @35 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@289",
+      "evidence": "emitted @31 collides with another module; @289 is unused. Re-keyed from @31 to @29 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @29 to @35 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@36",
-      "to": "@298",
-      "evidence": "emitted @38 collides with another module; @298 is unused. Re-keyed from @38 to @36 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@290",
+      "evidence": "emitted @32 collides with another module; @290 is unused. Re-keyed from @32 to @30 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @30 to @36 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@37",
-      "to": "@299",
-      "evidence": "emitted @39 collides with another module; @299 is unused. Re-keyed from @39 to @37 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@291",
+      "evidence": "emitted @33 collides with another module; @291 is unused. Re-keyed from @33 to @31 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @31 to @37 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@38",
-      "to": "@301",
-      "evidence": "emitted @40 collides with another module; @301 is unused. Re-keyed from @40 to @38 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@292",
+      "evidence": "emitted @34 collides with another module; @292 is unused. Re-keyed from @34 to @32 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @32 to @38 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@39",
-      "to": "@302",
-      "evidence": "emitted @41 collides with another module; @302 is unused. Re-keyed from @41 to @39 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@293",
+      "evidence": "emitted @35 collides with another module; @293 is unused. Re-keyed from @35 to @33 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @33 to @39 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@40",
-      "to": "@303",
-      "evidence": "emitted @42 collides with another module; @303 is unused. Re-keyed from @42 to @40 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@294",
+      "evidence": "emitted @36 collides with another module; @294 is unused. Re-keyed from @36 to @34 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @34 to @40 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@41",
-      "to": "@304",
-      "evidence": "emitted @43 collides with another module; @304 is unused. Re-keyed from @43 to @41 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@297",
+      "evidence": "emitted @37 collides with another module; @297 is unused. Re-keyed from @37 to @35 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @35 to @41 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@42",
-      "to": "@305",
-      "evidence": "emitted @44 collides with another module; @305 is unused. Re-keyed from @44 to @42 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@298",
+      "evidence": "emitted @38 collides with another module; @298 is unused. Re-keyed from @38 to @36 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @36 to @42 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@43",
-      "to": "@306",
-      "evidence": "emitted @45 collides with another module; @306 is unused. Re-keyed from @45 to @43 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@299",
+      "evidence": "emitted @39 collides with another module; @299 is unused. Re-keyed from @39 to @37 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @37 to @43 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@44",
-      "to": "@308",
-      "evidence": "emitted @46 collides with another module; @308 is unused. Re-keyed from @46 to @44 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@301",
+      "evidence": "emitted @40 collides with another module; @301 is unused. Re-keyed from @40 to @38 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @38 to @44 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@45",
-      "to": "@309",
-      "evidence": "emitted @47 collides with another module; @309 is unused. Re-keyed from @47 to @45 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@302",
+      "evidence": "emitted @41 collides with another module; @302 is unused. Re-keyed from @41 to @39 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @39 to @45 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@46",
-      "to": "@310",
-      "evidence": "emitted @48 collides with another module; @310 is unused. Re-keyed from @48 to @46 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@303",
+      "evidence": "emitted @42 collides with another module; @303 is unused. Re-keyed from @42 to @40 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @40 to @46 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@47",
-      "to": "@311",
-      "evidence": "emitted @49 collides with another module; @311 is unused. Re-keyed from @49 to @47 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@304",
+      "evidence": "emitted @43 collides with another module; @304 is unused. Re-keyed from @43 to @41 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @41 to @47 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@48",
-      "to": "@312",
-      "evidence": "emitted @50 collides with another module; @312 is unused. Re-keyed from @50 to @48 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@305",
+      "evidence": "emitted @44 collides with another module; @305 is unused. Re-keyed from @44 to @42 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @42 to @48 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@49",
-      "to": "@313",
-      "evidence": "emitted @51 collides with another module; @313 is unused. Re-keyed from @51 to @49 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@306",
+      "evidence": "emitted @45 collides with another module; @306 is unused. Re-keyed from @45 to @43 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @43 to @49 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@50",
-      "to": "@314",
-      "evidence": "emitted @52 collides with another module; @314 is unused. Re-keyed from @52 to @50 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "@308",
+      "evidence": "emitted @46 collides with another module; @308 is unused. Re-keyed from @46 to @44 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @44 to @50 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@51",
+      "to": "@309",
+      "evidence": "emitted @47 collides with another module; @309 is unused. Re-keyed from @47 to @45 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @45 to @51 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@52",
+      "to": "@310",
+      "evidence": "emitted @48 collides with another module; @310 is unused. Re-keyed from @48 to @46 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @46 to @52 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@53",
+      "to": "@311",
+      "evidence": "emitted @49 collides with another module; @311 is unused. Re-keyed from @49 to @47 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @47 to @53 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@54",
+      "to": "@312",
+      "evidence": "emitted @50 collides with another module; @312 is unused. Re-keyed from @50 to @48 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @48 to @54 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@55",
+      "to": "@313",
+      "evidence": "emitted @51 collides with another module; @313 is unused. Re-keyed from @51 to @49 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @49 to @55 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@56",
+      "to": "@314",
+      "evidence": "emitted @52 collides with another module; @314 is unused. Re-keyed from @52 to @50 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @50 to @56 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@57",
       "to": "@318",
-      "evidence": "emitted @53 collides with another module; @318 is unused. Re-keyed from @53 to @51 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "emitted @53 collides with another module; @318 is unused. Re-keyed from @53 to @51 when src/ov002_handles.cpp's coined Ov002ModelFile and Ov002TexSeqFile wrappers gave way to ModelFile and TexSeqFile (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @51 to @57 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "symbol_binding_rewrites": [

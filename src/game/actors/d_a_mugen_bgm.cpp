@@ -5,7 +5,7 @@
  * param1 == 1 steers gMusicTrackModeOverride from the rotated offset; otherwise it
  * drives Fog depth/color from the rotated offset, star count and
  * gSaveBlock.file.mCharacter, then keeps Sound sub 0x2e playing while
- * func_ov100_02144f84 gates mHorzSpeed.
+ * IsKuppaMsgBgmOver gates mHorzSpeed.
  *
  * This TU owns text only: ov002 delinks no .data here, so the _ZTV / _ZTI /
  * _ZTS group the class names is compiler-only output, compared against the
@@ -20,10 +20,11 @@
  *   this TU's stored area, angle and Fog instance; gLocalPlayerId, gPlayers, 020a0ebc, 0209caa0,
  *   gCamera, 0208e434 and gCurrentAreaId are arm9 scene state this TU does
  *   not own.
- * - g_profile_MUGEN_BGM lives outside this TU.
+ * - g_profile_MUGEN_BGM is the 0x1c actor descriptor for this class.
  */
 
 #include "daMugenBGM_c.h"
+#include "SpawnInfo.h"
 #include "types.h"
 #include "Fog.h"
 #include "decl_common.h"
@@ -50,6 +51,17 @@ u8 NumStars(void);
 daMugenBGM_c *daMugenBGM_c_classInit(void) {
     return new daMugenBGM_c;
 }
+
+extern "C" SpawnInfo<daMugenBGM_c> g_profile_MUGEN_BGM = {
+    daMugenBGM_c_classInit,
+    0x015f, /* behavior priority */
+    0x015f, /* render priority */
+    0,
+    0,
+    0,
+    0,
+    0,
+};
 
 /* -------------------------------------------------------------------------- */
 int daMugenBGM_c::InitResources() {
@@ -135,7 +147,7 @@ int daMugenBGM_c::Behavior() {
     }
 
     if (mHorzSpeed == 0) {
-        if (daDoor_c::func_ov100_02144f84() == 0)
+        if (daDoor_c::IsKuppaMsgBgmOver() == 0)
             return 1;
         mHorzSpeed = 1;
     }

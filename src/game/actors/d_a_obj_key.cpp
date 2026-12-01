@@ -30,7 +30,7 @@
  *   members under those addresses; the cartridge records no names for them.
  * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
  *   kind, and daDoor_c, daPly_c and the bosses call them by name.
- * - func_ov002_020c3dbc stays a call into ov002.
+ * - StartEndingFly stays a call into ov002.
  * - The UpdateContinuous veneer, both control arms in func_ov089_02131df4,
  *   the u16* state timer, the s32* position walks, v.y = v.y + Y_LOOK, and
  *   IsOnGround() == 0 stay as written. Each spelling was already measured;
@@ -622,7 +622,7 @@ void daObjKey_c::StateDrop()
 
 /* Last-star path. Hands the collector to ov002 and removes the star. */
 void daObjKey_c::func_ov089_02131dcc(daPly_c &player) {
-    (&player)->func_ov002_020c3dbc();
+    (&player)->StartEndingFly();
     Event::SetBit(EVENT_KEY);
     MarkForDestruction();
 }

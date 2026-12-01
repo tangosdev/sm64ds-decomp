@@ -59,7 +59,6 @@
 #include "Ov007Settings.h"
 #include "nitro/mi/memory.h"
 
-
 /* The window's state machine, as MessageWindow_Update steps it. */
 enum Ov007MessageWindowState {
     OV007_WINDOW_OPENING = 0, /* scale grows to 0x1000 */
@@ -91,23 +90,23 @@ typedef struct Ov007MessageRange {
 
 extern Ov007MessageRange data_0208eeec[];
 
-extern s32 data_ov007_02102dd8;                 /* text colour: data_ov007_020d7ac4 index */
-extern Ov007MessageWindow data_ov007_02102ddc;  /* the window */
-extern u8 data_ov007_02102df8[];                /* glyph widths in pixels */
-extern char data_ov007_02102ef8[];              /* the bank's name, passed to the binder */
-extern u16 data_ov007_02103458;                 /* the glyph sheet's first tile */
-extern u32 *data_ov007_0210345c;                /* the glyph sheet, 4bpp tiles */
-extern Ov007Sprite *data_ov007_02103460;        /* the window frame */
-extern s32 data_ov007_02103464;                 /* text cursor: column in pixels */
-extern s32 data_ov007_02103468;                 /* text cursor: line in tile rows */
-extern Ov007Sprite *data_ov007_0210346c;        /* the window fill */
-extern struct Ov007Camera *data_ov007_02103470; /* the camera the window is placed with */
-extern s32 data_ov007_02103474;                 /* the language: column of data_ov007_020d7b04 */
-extern u32 *data_ov007_02103478[3];             /* the three character planes */
-extern u16 data_ov007_02103484[];               /* the frame's tile map */
-extern u16 data_ov007_02103998[];               /* BG screen, 32x24 */
-extern u16 data_ov007_02103f98[];               /* BG screen copy */
-extern u16 data_ov007_02104598[];               /* BG screen copy */
+extern s32 data_ov007_02102dd8;                /* text colour: data_ov007_020d7ac4 index */
+extern Ov007MessageWindow data_ov007_02102ddc; /* the window */
+extern u8 data_ov007_02102df8[];               /* glyph widths in pixels */
+extern char data_ov007_02102ef8[];             /* the bank's name, passed to the binder */
+extern u16 data_ov007_02103458;          /* the glyph sheet's first tile; 2 bytes, next symbol +4 */
+u32 *data_ov007_0210345c;                /* the glyph sheet, 4bpp tiles */
+Ov007Sprite *data_ov007_02103460;        /* the window frame */
+s32 data_ov007_02103464;                 /* text cursor: column in pixels */
+s32 data_ov007_02103468;                 /* text cursor: line in tile rows */
+Ov007Sprite *data_ov007_0210346c;        /* the window fill */
+struct Ov007Camera *data_ov007_02103470; /* the camera the window is placed with */
+s32 data_ov007_02103474;                 /* the language: column of data_ov007_020d7b04 */
+u32 *data_ov007_02103478[3];             /* the three character planes */
+u16 data_ov007_02103484[650];            /* the frame's tile map */
+u16 data_ov007_02103998[768];            /* BG screen, 32x24 */
+u16 data_ov007_02103f98[768];            /* BG screen copy */
+u16 data_ov007_02104598[768];            /* BG screen copy */
 
 extern const u8 data_ov007_020d7a34[];   /* slot-heading glyphs */
 extern const u8 data_ov007_020d7a38[];   /* digit glyphs */

@@ -4522,7 +4522,7 @@ int KuppaScript::RunPlayerCommand(u8 *command, int first, int last) {
         if (player == 0)
             return 0;
     }
-    return ((daPly_c *)player)->func_ov002_020bd664(command, first, last);
+    return ((daPly_c *)player)->RunCommand(command, first, last);
 }
 
 /* Spawns a player (actor 0xbf) for a character the script needs but the game
@@ -4662,7 +4662,7 @@ void KuppaScript::Process() {
                     if (first == 0xd && SaveData::IsCharacterUnlocked(1) == 0 &&
                         SaveData::IsCharacterUnlocked(2) == 0)
                         first = 0x16;
-                    Message::func_0201f32c(first);
+                    Message::OpenMessage(first);
                 } else if (last == frame) {
                     data_0209d66c = 1;
                 }

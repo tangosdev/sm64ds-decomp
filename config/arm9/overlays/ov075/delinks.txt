@@ -80,6 +80,10 @@ src/game/stages/d_s_entry.cpp:
 src/game/stages/d_s_entry_methods.cpp:
     complete
     .text start:0x021165b0 end:0x0211a854
+    .data.entry_sprite_gap4 start:0x0211c790 end:0x0211c798
+    .data.entry_sprite_gap8 start:0x0211c968 end:0x0211ca1c
+    .data.entry_gap2 start:0x0211ca64 end:0x0211ca7c
+    .data.entry_sprite_gap9 start:0x0211cb84 end:0x0211cbc4
 
 src/game/stages/d_s_entry_entry.cpp:
     complete
