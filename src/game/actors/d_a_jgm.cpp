@@ -36,10 +36,9 @@
  * - func_0201267c (throw SFX 0xd2 at +0x74, mCamSpacePos),
  *   FX_SinCosTable_ (sin/cos pairs) and gScratchMtx (arm9 scratch
  *   matrix) keep linker names.
- * - This TU claims .text only: the SharedFilePtr handles, the BCA/BTP
- *   pointer tables, the PMF state table data_ov077_02127bc4 and the
- *   collision-offset vector are defined at this file's tail (its sinit,
- *   outside the claimed range); g_profile_JUGEM is overlay data.
+ * - This TU claims .text, the .data member-pointer constants at
+ *   0x021277e0..0x02127830, and the .bss/.rodata already enrolled.
+ *   g_profile_JUGEM stays overlay data ahead of the vtable.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -88,16 +87,6 @@ extern SharedFilePtr *const data_ov077_02127238[];
 extern TexSeqFile *const data_ov077_02127230[];
 extern DaJgmStateHandlers data_ov077_02127bc4[];
 extern Vector3 data_ov077_02127b88;
-extern DaJgmStateHandler data_ov077_021277e0;
-extern DaJgmStateHandler data_ov077_02127828;
-extern DaJgmStateHandler data_ov077_02127820;
-extern DaJgmStateHandler data_ov077_021277e8;
-extern DaJgmStateHandler data_ov077_02127818;
-extern DaJgmStateHandler data_ov077_02127800;
-extern DaJgmStateHandler data_ov077_021277f0;
-extern DaJgmStateHandler data_ov077_02127808;
-extern DaJgmStateHandler data_ov077_02127810;
-extern DaJgmStateHandler data_ov077_021277f8;
 
 }
 
@@ -625,8 +614,8 @@ int daJgm_c::OnAimedAtWithEgg()
  * Definition order is the retail initializer's construction order: the three
  * model handles (files 0x34c/0x429/0x42a), the two animation handles (files
  * 0x34f/0x34d), the two texture-sequence handles (files 0x350/0x34e), then
- * the five-pair state table copied from the ROM PMF constants, then the
- * collision-offset vector. */
+ * the five-pair state table, whose member pointers are the .data
+ * constants at 0x021277e0, then the collision-offset vector. */
 ModelFile data_ov077_02127b50(ASSET_JUGEM_BMD);
 ModelFile data_ov077_02127b48(ASSET_PAIPO_BMD);
 ModelFile data_ov077_02127b38(ASSET_TOGEZO_BMD);
@@ -635,11 +624,11 @@ AnimFile data_ov077_02127b40(ASSET_JUGEM_THROW_BCA);
 TexSeqFile data_ov077_02127b20(ASSET_JUGEM_WAIT_BTP);
 TexSeqFile data_ov077_02127b30(ASSET_JUGEM_THROW_BTP);
 DaJgmStateHandlers data_ov077_02127bc4[5] = {
-    {data_ov077_021277e0, data_ov077_02127828},
-    {data_ov077_02127820, data_ov077_021277e8},
-    {data_ov077_02127818, data_ov077_02127800},
-    {data_ov077_021277f0, data_ov077_02127808},
-    {data_ov077_02127810, data_ov077_021277f8}
+    {&daJgm_c::EnterHoverState, &daJgm_c::UpdateHoverState},
+    {&daJgm_c::EnterThrowState, &daJgm_c::UpdateThrowState},
+    {&daJgm_c::EnterYoshiMouthState, &daJgm_c::UpdateYoshiMouthState},
+    {&daJgm_c::EnterSpitState, &daJgm_c::UpdateSpitState},
+    {&daJgm_c::EnterFallState, &daJgm_c::UpdateFallState},
 };
 Vector3 data_ov077_02127b88(0, -0x1e000, 0);
 
