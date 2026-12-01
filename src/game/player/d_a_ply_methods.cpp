@@ -8304,13 +8304,13 @@ int daPly_c::St_Climb_Main() {
     {
         dCamera_c *cam = gCamera;
         if (mClimbClsn->flags & 0x1000000) {
-            cam->func_0200d5c0(mPlayerNo);
+            cam->SetClimbState(mPlayerNo);
         } else {
             s32 v = FX_MUL(mClimbClsn->height, 0xb33);
             if (v <= mAttachOffsetY) {
-                cam->func_0200d5c0(mPlayerNo);
+                cam->SetClimbState(mPlayerNo);
             } else {
-                cam->func_0200d5fc(mPlayerNo);
+                cam->SetClimbLowState(mPlayerNo);
             }
         }
     }
@@ -16951,7 +16951,7 @@ int daPly_c::St_TornadoSpin_Init() {
     mVertAccel = 0;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    gCamera->func_0200d6b4(mPlayerNo);
+    gCamera->SetCarriedState(mPlayerNo);
     mAttachOffsetY = mPos.y - mAttachedActor->mPos.y;
     Sound::PlayCharVoice(mCharacter, 0x26, mCamSpacePos);
     return 1;
@@ -17117,7 +17117,7 @@ int daPly_c::St_Balloon_Init() {
         mSpeed.y = -0x10000;
     mHorzSpeed = 0;
     mModelOffsetY = 0x64000;
-    gCamera->func_0200d63c(mPlayerNo);
+    gCamera->SetFloatState(mPlayerNo);
     mAngleYSpeed = 0x100;
     mAngleXSpeed = 0x100;
     mPrevVertSpeed = mSpeed.y;
@@ -17214,7 +17214,7 @@ int daPly_c::St_WindCarry_Init() {
     mSpeed.y = 0;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    gCamera->func_0200d63c(mPlayerNo);
+    gCamera->SetFloatState(mPlayerNo);
     return 1;
 }
 
@@ -17486,7 +17486,7 @@ int daPly_c::St_Owl_Main() {
         mSpeed.y = mHorzSpeed;
         if (data_0209d660 == 0) {
             mStateStep = 3;
-            gCamera->func_0200d6b4(mPlayerNo);
+            gCamera->SetCarriedState(mPlayerNo);
         }
         break;
 
@@ -17515,7 +17515,7 @@ int daPly_c::St_Owl_Init() {
     mStateStep = 0;
     mHorzSpeed = 0;
     this->SetAnim(0x5b, 0x40000000, 0x1000, 0);
-    gCamera->func_0200d6b4(mPlayerNo);
+    gCamera->SetCarriedState(mPlayerNo);
     StartStateMusic(0x2f);
     return 1;
 }
