@@ -1,30 +1,42 @@
 /* Card ROM reads (ARM7). mwccarm emits the functions in reverse source order. */
 
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct CARDRomStat {
+    void (*read_func)(struct CARDRomStat *);
+    u32 ctrl;
+    u8 *cache_page;
+    u32 dummy[5];
+    u8 cache_buf[0x200];
+} CARDRomStat;
+
+CARDRomStat rom_stat __attribute__((aligned(32)));
+
 extern int dat_038087A0[];
-extern int dat_03808DA0[];
 extern int dat_03806E60[];
 extern void CARDi_InitCommon(void);
 extern void MI_StopDma(unsigned int);
 extern void fn_02382DC0(void *, void *, unsigned int);
 
-int CARDi_ReadFromCache(int);
+int CARDi_ReadFromCache(CARDRomStat *);
 void CARDi_SetRomOp(unsigned int, unsigned int);
-int CARDi_ReadRomCore(int *);
+int CARDi_ReadRomCore(CARDRomStat *);
 int CARDi_ReadRomIDCore(void);
 int CARDi_ReadRom(unsigned int, int, int, int);
 int *CARD_Init(void);
 
 /* 0x02387FA0: cache copy */
-int CARDi_ReadFromCache(int a1)
+int CARDi_ReadFromCache(CARDRomStat *a1)
 {
     int *v1 = dat_038087A0;
     unsigned int v2 = (unsigned int)v1[7] & ~0x1FF;
-    if (v2 == *(unsigned int *)(a1 + 8)) {
+    if (v2 == (unsigned int)a1->cache_page) {
         unsigned int v3 = (unsigned int)v1[7] - v2;
         unsigned int v4 = 0x200 - v3;
         if (v4 > (unsigned int)v1[9])
             v4 = v1[9];
-        fn_02382DC0((void *)(a1 + 0x20 + v3), (void *)v1[8], v4);
+        fn_02382DC0(a1->cache_buf + v3, (void *)v1[8], v4);
         v1[7] += v4;
         v1[8] += v4;
         v1[9] -= v4;
@@ -49,11 +61,11 @@ void CARDi_SetRomOp(unsigned int a1, unsigned int a2)
 }
 
 /* 0x02387E08: ReadCard loop */
-int CARDi_ReadRomCore(int *a1)
+int CARDi_ReadRomCore(CARDRomStat *a1)
 {
     int *v2 = dat_038087A0;
     int v8;
-    int v3 = (int)(a1 + 8);
+    int v3 = (int)a1->cache_buf;
     volatile int *v4 = (volatile int *)0x4100010;
     volatile int *v5 = (volatile int *)0x40001A4;
     unsigned int mask = ~0x1FF;
@@ -69,11 +81,11 @@ int CARDi_ReadRomCore(int *a1)
             v7 = v6 & mask;
             if (v7 != v6 || ((v8 = v2[8]) & 3) != 0 || (unsigned int)v2[9] < 0x200) {
                 v8 = v3;
-                a1[2] = v7;
+                a1->cache_page = (u8 *)v7;
             }
             CARDi_SetRomOp((v7 >> 8) | 0xB7000000, v7 << 24);
             v9 = 0;
-            *v5 = a1[1];
+            *v5 = a1->ctrl;
             do {
                 v10 = *v5;
                 if ((v10 & 0x800000) != 0) {
@@ -91,7 +103,7 @@ int CARDi_ReadRomCore(int *a1)
             if (result == 0)
                 return result;
         }
-        v8 = CARDi_ReadFromCache((int)a1);
+        v8 = CARDi_ReadFromCache(a1);
     } while (v8 != 0);
     return v8;
 }
@@ -111,7 +123,7 @@ int CARDi_ReadRomIDCore(void)
 /* 0x02387D38: ROM read setup */
 int CARDi_ReadRom(unsigned int a1, int a2, int a3, int a4)
 {
-    int *v4 = dat_03808DA0;
+    CARDRomStat *v4 = &rom_stat;
     dat_038087A0[0xA] = a1;
     dat_038087A0[7] = a2;
     dat_038087A0[8] = a3;
@@ -120,7 +132,7 @@ int CARDi_ReadRom(unsigned int a1, int a2, int a3, int a4)
     dat_038087A0[0xC] = 0;
     if (a1 <= 3)
         MI_StopDma(a1);
-    v4[1] = (*(int *)0x27FFE60 & ~0x07000000) | 0xA1000000;
+    v4->ctrl = (*(int *)0x27FFE60 & ~0x07000000) | 0xA1000000;
     dat_038087A0[0x2E] = dat_03806E60[2];
     return CARDi_ReadRomCore(v4);
 }
@@ -139,8 +151,8 @@ int *CARD_Init(void)
         v0[0xB] = 0;
         v0[0xC] = 0;
         CARDi_InitCommon();
-        *(int **)&dat_03808DA0 = (int *)CARDi_ReadRomCore;
-        result = dat_03808DA0;
+        rom_stat.read_func = (void (*)(CARDRomStat *))CARDi_ReadRomCore;
+        result = (int *)&rom_stat;
     }
     return result;
 }

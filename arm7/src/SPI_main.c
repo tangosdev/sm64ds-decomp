@@ -5,15 +5,58 @@ typedef char *va_list;
 #define va_start(ap, last) ((ap) = (va_list)((int)&(last) & ~3) + 4)
 #define va_arg(ap, type) (*(type *)(((ap) += sizeof(type)) - sizeof(type)))
 
-extern unsigned short word_3808FC0[];
-extern volatile int dword_3808FC4[];
-extern int unk_3808FCC[];
-extern int unk_3809244[];
-extern int unk_3809258[];
-extern int unk_3809298[][6];
-extern short unk_38093C4[];
-extern int word_380941C[];
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef int BOOL;
+typedef void *OSMessage;
+
+typedef u16 OSThreadQueue;
+typedef struct OSThread { u32 storage[30]; } OSThread;   /* 0x78 */
+typedef struct OSMessageQueue {
+    u16 queueSend;
+    u16 queueReceive;
+    OSMessage *msgArray;
+    int msgCount;
+    int firstIndex;
+    int usedCount;
+} OSMessageQueue;
+
+#define SPI_THREAD_STACK_SIZE 512
+#define SPI_MESSAGE_ARRAY_MAX 16
+#define SPI_ENTRY_ARGS_MAX 4
+
+typedef struct SPIEntry {
+    int type;
+    u32 process;
+    u32 arg[SPI_ENTRY_ARGS_MAX];
+} SPIEntry;
+
+/* Genuine SPIWork member layout (nitrosdk_ref spi/ARM7/spi.h), with the
+ * retail vintage's compact thread and message-queue object sizes. */
+typedef struct SPIWork {
+    BOOL exception;
+    int type;
+    OSThread thread;
+    u64 stack[SPI_THREAD_STACK_SIZE / sizeof(u64)];
+    OSMessageQueue message;
+    OSMessage msg_buf[SPI_MESSAGE_ARRAY_MAX];
+    SPIEntry entry[SPI_MESSAGE_ARRAY_MAX];
+    u32 entryIndex;
+    OSThreadQueue lock;
+    u8 reserved[2];
+    u32 lockId;
+} SPIWork;
+
+static u16 spiInitialized;
+static SPIWork spiWork;
+
 extern int word_3809424[];
+
+static inline void OS_InitThreadQueue(OSThreadQueue *queue) {
+    *queue = 0;
+}
 
 extern int OS_WakeupThread(int *);
 extern int OS_WakeupThreadDirect(int *);
@@ -99,10 +142,10 @@ void SPI_Init(int a1)
     int v8;
     char *v9;
 
-    if (word_3808FC0[0] == 0) {
-        word_3808FC0[0] = 1;
-        dword_3808FC4[0] = 0;
-        dword_3808FC4[1] = 5;
+    if (spiInitialized == 0) {
+        spiInitialized = 1;
+        spiWork.exception = 0;
+        spiWork.type = 5;
         result = fn_02388B80();
         result = NVRAM_Init(result);
         result = fn_0238B8C0(result);
@@ -112,18 +155,18 @@ void SPI_Init(int a1)
         PXI_SetFifoRecvCallback(9, (void *)fn_023881AC);
         PXI_SetFifoRecvCallback(8, (void *)fn_023881AC);
         PXI_SetFifoRecvCallback(4, (void *)fn_023881AC);
-        OS_InitMessageQueue(unk_3809244, unk_3809258, 16);
+        OS_InitMessageQueue((int *)&spiWork.message, (int *)spiWork.msg_buf, SPI_MESSAGE_ARRAY_MAX);
         v8 = 0;
-        v9 = (char *)unk_3809298;
+        v9 = (char *)spiWork.entry;
         do {
             fn_02382D2C(&v9[24 * v8], 0, 24);
             ++v8;
         } while (v8 < 16);
-        dword_3808FC4[277] = 0;
-        unk_38093C4[44] = 0;
-        result = OS_CreateThread(unk_3808FCC, (void *)fn_0238821C, 0,
-                             unk_3809244, 0x200, a1);
-        OS_WakeupThreadDirect(unk_3808FCC);
+        spiWork.entryIndex = 0;
+        OS_InitThreadQueue(&spiWork.lock);
+        result = OS_CreateThread((int *)&spiWork.thread, (void *)fn_0238821C, 0,
+                             (int *)(spiWork.stack + SPI_THREAD_STACK_SIZE / sizeof(u64)), SPI_THREAD_STACK_SIZE, a1);
+        OS_WakeupThreadDirect((int *)&spiWork.thread);
     }
 }
 
@@ -133,13 +176,13 @@ void SPI_Lock(int a1)
     int v5;
     for (;;) {
         v5 = OS_DisableInterrupts();
-        if (dword_3808FC4[0] == 0)
+        if (spiWork.exception == 0)
             break;
         OS_RestoreInterrupts(v5);
-        OS_SleepThread((short *)word_380941C);
+        OS_SleepThread((short *)&spiWork.lock);
     }
     fn_023883C8(4);
-    dword_3808FC4[279] = a1;
+    spiWork.lockId = a1;
     OS_RestoreInterrupts(v5);
 }
 
@@ -147,13 +190,13 @@ void SPI_Lock(int a1)
 void SPI_Unlock(int result)
 {
     int v1;
-    if (dword_3808FC4[0] != 0 && dword_3808FC4[1] == 4 && dword_3808FC4[279] == result) {
+    if (spiWork.exception != 0 && spiWork.type == 4 && spiWork.lockId == result) {
         v1 = OS_DisableInterrupts();
-        dword_3808FC4[1] = 5;
-        dword_3808FC4[0] = 0;
-        dword_3808FC4[279] = 0;
+        spiWork.type = 5;
+        spiWork.exception = 0;
+        spiWork.lockId = 0;
         OS_RestoreInterrupts(v1);
-        OS_WakeupThread(word_380941C);
+        OS_WakeupThread((int *)&spiWork.lock);
     }
 }
 
@@ -194,24 +237,23 @@ void fn_023883FC(int a1, int a2)
 /* fn_023883E0: report whether the SPI server is idle. */
 int fn_023883E0(int owner)
 {
-    return dword_3808FC4[0] == 0;
+    return spiWork.exception == 0;
 }
 
 /* fn_023883C8: mark the SPI server busy for an owner. */
 void fn_023883C8(int result)
 {
-    volatile int *v1 = dword_3808FC4;
-    *v1 = 1;
-    v1[1] = result;
+    spiWork.exception = 1;
+    spiWork.type = result;
 }
 
 /* fn_02388384: release ownership when the owner matches. */
 void fn_02388384(int result)
 {
-    if (dword_3808FC4[1] == result) {
-        dword_3808FC4[1] = 5;
-        dword_3808FC4[0] = 0;
-        OS_WakeupThread(word_380941C);
+    if (spiWork.type == result) {
+        spiWork.type = 5;
+        spiWork.exception = 0;
+        OS_WakeupThread((int *)&spiWork.lock);
     }
 }
 
@@ -225,22 +267,22 @@ int fn_023882B0(int a1, int a2, unsigned short a3, ...)
     if (a3 > 4u)
         return 0;
     v5 = OS_DisableInterrupts();
-    unk_3809298[dword_3808FC4[277]][0] = a1;
-    unk_3809298[dword_3808FC4[277]][1] = a2;
+    spiWork.entry[spiWork.entryIndex].type = a1;
+    spiWork.entry[spiWork.entryIndex].process = a2;
     va_start(v7, a3);
     for (int i = 0; i < a3; i++)
-        (((int (*)[6])dword_3808FC4)[dword_3808FC4[277]] + i)[183] = va_arg(v7, int);
-    v4 = dword_3808FC4[277];
-    dword_3808FC4[277] = (v4 + 1) & 0xF;
+        spiWork.entry[spiWork.entryIndex].arg[i] = va_arg(v7, int);
+    v4 = spiWork.entryIndex;
+    spiWork.entryIndex = (v4 + 1) & 0xF;
     OS_RestoreInterrupts(v5);
-    return OS_SendMessage(unk_3809244, unk_3809298[v4], 0);
+    return OS_SendMessage((int *)&spiWork.message, (int *)&spiWork.entry[v4], 0);
 }
 
 /* fn_02388288: check whether a command entry is pending. */
 int fn_02388288(void)
 {
     int *v0;
-    return OS_ReadMessage(unk_3809244, &v0, 0);
+    return OS_ReadMessage((int *)&spiWork.message, &v0, 0);
 }
 
 /* fn_0238821C: service loop for queued module commands. */
@@ -248,7 +290,7 @@ void fn_0238821C(void)
 {
     int *v0;
     for (;;) {
-        OS_ReceiveMessage(unk_3809244, &v0, 1);
+        OS_ReceiveMessage((int *)&spiWork.message, &v0, 1);
         switch (*v0) {
         case 0:
             fn_02388798(v0);

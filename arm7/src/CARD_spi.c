@@ -53,8 +53,8 @@ typedef struct CardCommon {
 } CardCommon;
 
 extern CardCommon dat_038087A0;
-extern const CardBackupType *dword_3808D80;
-extern CardSpiParam dat_03808D84;
+static const CardBackupType *cardi_backup_type;
+static CardSpiParam cardi_param;
 static const u8 card_write_enable_command = 0x06;
 static const u8 card_read_status_command = 0x05;
 
@@ -68,8 +68,6 @@ static const CardBackupType cardi_backup_type_table[4] = {
 extern void OS_SpinWait(unsigned int);
 
 #define cardi_common dat_038087A0
-#define cardi_backup_type dword_3808D80
-#define cardi_param dat_03808D84
 #define CARD_WRITE_ENABLE_COMMAND (&card_write_enable_command)
 
 

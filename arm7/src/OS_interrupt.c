@@ -1,13 +1,23 @@
 /* OS interrupt table and IE mask primitives (ARM7). */
 
+typedef void (*OSIrqFunction)(void);
+typedef struct {
+    void (*func)(void *);
+    unsigned int enable;
+    void *arg;
+} OSIrqCallbackInfo;
+
+extern unsigned short OSi_IrqThreadQueue;
+extern OSIrqCallbackInfo OSi_IrqCallbackInfo[9];
+extern OSIrqFunction OS_IRQTable[25];
 extern char unk_3806E14[];
 extern char unk_3806E18[];
 extern char unk_3806E1C[];
-extern int jpt_37F8484[];
-extern char off_3806E44[];
-extern char unk_3806DE4[];
-extern short word_3806DE0;
 extern int dword_27FFC3C;
+
+static inline void OS_InitThreadQueue(unsigned short *queue) {
+    *queue = 0;
+}
 
 int *OS_InitIrqTable(void);
 unsigned int OS_SetIrqFunction(unsigned int a1, int a2);
@@ -18,7 +28,7 @@ int OS_DisableIrqMask(int a1);
 
 /* 0x02380A20 */
 int *OS_InitIrqTable(void) {
-    word_3806DE0 = 0;
+    OS_InitThreadQueue(&OSi_IrqThreadQueue);
     dword_27FFC3C = 0;
     return &dword_27FFC3C;
 }
@@ -26,23 +36,23 @@ int *OS_InitIrqTable(void) {
 /* 0x02380978 */
 unsigned int OS_SetIrqFunction(unsigned int a1, int a2) {
     int v2 = 0;
-    char *v6 = 0;
+    OSIrqCallbackInfo *v6 = 0;
     do {
         if (a1 & 1) {
             v6 = 0;
             if (v2 >= 8 && v2 <= 11) {
-                v6 = &unk_3806DE4[12 * (v2 - 8)];
+                v6 = &OSi_IrqCallbackInfo[v2 - 8];
             } else if (v2 >= 3 && v2 <= 6) {
-                v6 = &unk_3806DE4[12 * (v2 + 1)];
+                v6 = &OSi_IrqCallbackInfo[v2 + 1];
             } else if (v2 == 0) {
-                v6 = off_3806E44;
+                v6 = &OSi_IrqCallbackInfo[8];
             } else {
-                jpt_37F8484[v2] = a2;
+                OS_IRQTable[v2] = (OSIrqFunction)a2;
             }
             if (v6 != 0) {
-                *(int *)v6 = a2;
-                ((int *)v6)[2] = 0;
-                ((int *)v6)[1] = 1;
+                v6->func = (void (*)(void *))a2;
+                v6->arg = 0;
+                v6->enable = 1;
             }
         }
         a1 >>= 1;

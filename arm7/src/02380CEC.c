@@ -12,13 +12,13 @@
    0x27FFFF0 base rides caller-saved R2 across the BL loop, which mwccarm
    never emits for C. Pool +0x70: dat_03806E50. */
 
-extern int dat_03806E50;
+static int isInitialized;
 extern void fn_02380B14(void);  /* sub_37F89AC delay helper */
 
 asm int fn_02380CEC(void) {
     stmfd sp!, {lr}
     sub sp, sp, #4
-    ldr r0, =dat_03806E50
+    ldr r0, =isInitialized
     ldr r1, [r0]
     cmp r1, #0
     bne out

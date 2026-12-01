@@ -29,11 +29,11 @@ scan:
     BX R0
 }
 
-extern short word_3806DE0;   /* irq wakeup mask (OS_interrupt.c clears it) */
+unsigned short OSi_IrqThreadQueue;   /* irq wakeup mask */
 extern int dat_03806E60[];   /* scheduler head (OS_thread.c: OSThreadInfoStorage) */
 
 asm void OS_IrqHandler_ThreadSwitch(void) {
-    LDR IP, =word_3806DE0     /* irq wakeup mask; pools at the end */
+    LDR IP, =OSi_IrqThreadQueue     /* irq wakeup mask; pools at the end */
     LDRH R3, [IP]
     MOV R0, #0
     CMP R3, #0

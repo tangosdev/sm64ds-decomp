@@ -915,6 +915,9 @@
 0x027D80C8 0x8 wmspIndReqMsg36c src/wmsp_indicate.c main bss owner=wmsp_indicate var=wmspIndReqMsg36c
 0x027D80D0 0xC wmspIndReqMsg34 src/wmsp_indicate.c main bss owner=wmsp_indicate var=wmspIndReqMsg34
 0x027D80DC 0x4 wmspVAlarmMpRequest src/wmsp_valarm.c main bss owner=wmsp_valarm var=wmspVAlarmMpRequest
+0x03806DE0 0x4 OSi_IrqThreadQueue src/OS_irqHandler.c wram bss owner=os_irqhandler var=OSi_IrqThreadQueue
+0x03806DE4 0x6C OSi_IrqCallbackInfo src/OS_irqTable.c wram bss owner=os_irq_table var=OSi_IrqCallbackInfo
+0x03806E50 0x4 isInitialized src/02380CEC.c wram bss owner=fn_02380CEC var=isInitialized
 0x03806E54 0x4 OSi_ThreadCallback src/OS_thread.c wram bss owner=os_thread var=OSi_ThreadCallback
 0x03806E58 0x4 OSi_CurrentThreadPtr src/OS_thread.c wram bss owner=os_thread var=OSi_CurrentThreadPtr
 0x03806E5C 0x4 OSi_ThreadInitialized src/OS_thread.c wram bss owner=os_thread var=OSi_ThreadInitialized
@@ -955,6 +958,15 @@
 0x03808780 0x4 FSi_CurrentDir src/FS_file.c wram bss owner=fs_file var=FSi_CurrentDir
 0x03808784 0x8 FSi_FileTable src/FS_file.c wram bss owner=fs_file var=FSi_FileTable
 0x0380878C 0x14 FSi_ArchiveState src/FS_file.c wram bss owner=fs_file var=FSi_ArchiveState
+0x038087A0 0x1E0 cardi_common src/CARD_common.c wram bss owner=card_common var=cardi_common
+0x03808980 0x400 cardi_thread_stack src/CARD_common.c wram bss owner=card_common var=cardi_thread_stack
+0x03808D80 0x4 cardi_backup_type src/CARD_spi.c wram bss owner=card_spi var=cardi_backup_type
+0x03808D84 0x14 cardi_param src/CARD_spi.c wram bss owner=card_spi var=cardi_param
+0x03808DA0 0x220 rom_stat src/CARD_rom.c wram bss owner=card_rom var=rom_stat
+0x03808FC0 0x4 spiInitialized src/SPI_main.c wram bss owner=spi_main var=spiInitialized
+0x03808FC4 0x460 spiWork src/SPI_main.c wram bss owner=spi_main var=spiWork
+0x0380951C 0x4 rtcInitialized src/RTC_external.c wram bss owner=rtc_external var=rtcInitialized
+0x03809520 0x34C rtcWork src/RTC_external.c wram bss owner=rtc_external var=rtcWork
 0x0380986C 0x3C micWork src/SPI_mic.c wram bss owner=spi_mic var=micWork
 0x038098A8 0x10 MICi_IntrState src/SPI_mic_interrupt.c wram bss owner=spi_mic_interrupt var=MICi_IntrState
 0x038098B8 0x4 CTRDGi_ModuleStatus src/CTRDG.c wram bss owner=ctrdg var=CTRDGi_ModuleStatus

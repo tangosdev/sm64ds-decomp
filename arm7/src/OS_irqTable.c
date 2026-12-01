@@ -10,7 +10,7 @@ typedef struct {
     void *arg;
 } OSIrqCallbackInfo;
 
-extern OSIrqCallbackInfo tab_3806DE4[];
+OSIrqCallbackInfo OSi_IrqCallbackInfo[9];
 extern int cnt_27FFC3C;
 extern int flg_380FFF8;
 extern int OS_DisableIrqMask(int a1);
@@ -18,8 +18,6 @@ extern int OS_DisableIrqMask(int a1);
 static u16 OSi_IrqCallbackInfoIndex[9] = {
     8, 9, 10, 11, 3, 4, 5, 6, 0
 };
-
-#define OSi_IrqCallbackInfo tab_3806DE4
 
 void OS_IrqDummy(void) {
 }
