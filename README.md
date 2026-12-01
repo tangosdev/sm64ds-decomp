@@ -24,7 +24,7 @@ A lot of people have put real time into this. Thank you to everyone in [CREDITS.
 MATCHED    ██████████████████████████████  100.0%   11,389 / 11,389 functions
            of which 107 are byte-exact assembly (hand-written in the original, not C)
 LINKED     ██████████████████████████████  100.0%   11,388 / 11,388 functions
-DATA       ████████████████████████░░░░░░  81.3%   16,176 / 19,902
+DATA       █████████████████████████░░░░░  81.9%   16,300 / 19,902
 ```
 <!-- tiers:end -->
 
