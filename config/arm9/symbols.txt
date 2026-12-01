@@ -4928,7 +4928,6 @@ data_020a0e5a kind:bss addr:0x020a0e5a
 gScratchMtx kind:bss addr:0x020a0e68
 _ZN6Memory11heapDamagedE kind:bss addr:0x020a0e98
 _ZN6Memory11rootHeapPtrE kind:bss addr:0x020a0e9c
-data_020a0ea0 kind:bss addr:0x020a0ea0
 _ZN6Memory14defaultHeapPtrE kind:bss addr:0x020a0ea0
 ROOT_HEAP_ARENA_ID kind:bss addr:0x020a0ea4
 _ZN6Memory10tmpHeapPtrE kind:bss addr:0x020a0ea8

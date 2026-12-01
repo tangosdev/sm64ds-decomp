@@ -69,7 +69,6 @@ extern u8 gSoftResetPending;
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
-extern void *data_020a0ea0;
 /* Linker-defined overlay IDs: the address is the overlay number. */
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
@@ -104,15 +103,15 @@ dScDSMT_c *dScDSMT_c_classInit(void) {
  *
  * Heap thunks onto the game heap; `bx ip` sibcalls. */
 void *DSMT_MenuAlloc(u32 size) {
-    return ((Heap *)data_020a0ea0)->Allocate(size);
+    return Memory::defaultHeapPtr->Allocate(size);
 }
 
 void DSMT_MenuFree(void *ptr) {
-    ((Heap *)data_020a0ea0)->_Deallocate(ptr);
+    Memory::defaultHeapPtr->_Deallocate(ptr);
 }
 
 void DSMT_MenuMaxAllocSize(void) {
-    ((Heap *)data_020a0ea0)->MaxAllocationUnitSize();
+    Memory::defaultHeapPtr->MaxAllocationUnitSize();
 }
 
 /* File-op veneers: `#pragma long_calls` emits the pooled absolute tail call. */

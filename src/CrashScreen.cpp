@@ -26,7 +26,6 @@ extern "C" u64 func_020427c4(void);
 extern "C" char *GetStageDebugName(void);
 extern "C" int GetActorDebugName(unsigned int i);
 
-extern void *data_020a0ea0;
 extern u8 data_0208a178[];
 extern u8 gFont2DNcl[];
 extern signed char gCurrentSublevel;
@@ -282,7 +281,7 @@ void func_02013f4c(void) {
         if (old & PAD_BUTTON_A) {
             if (cur & PAD_BUTTON_SELECT) {
                 mHeap::Heap_t *pa = Memory::rootHeapPtr;
-                mHeap::Heap_t *pb = (mHeap::Heap_t *)data_020a0ea0;
+                mHeap::Heap_t *pb = Memory::defaultHeapPtr;
                 mHeap::Heap_t *pc = GAME_HEAP_PTR;
                 if (cur & PAD_KEY_LEFT) {
                     pa->Rescue();

@@ -12,9 +12,9 @@
  *   ces 0xb000
  *
  * each with its path "/ARCHIVE/<file>.narc" (arc0.narc for ar0). LoadArchive
- * reads the file at path into one allocation from the heap at data_020a0ea0
- * and mounts it under name (func_02018934); UnloadArchive and UnloadArchives
- * give it back (func_02018908). Ids below 0x8000 are plain FAT ids
+ * reads the file at path into one allocation from the default heap
+ * (Memory::defaultHeapPtr) and mounts it under name (func_02018934);
+ * UnloadArchive and UnloadArchives give it back (func_02018908). Ids below 0x8000 are plain FAT ids
  * (func_020185c0). Plain C types: the consumers are C. */
 struct S82;
 

@@ -749,7 +749,7 @@ src/engine/heap/Heap.cpp:
     .init start:0x020750b8 end:0x020750ec
     .ctor start:0x02086ba8 end:0x02086bac
     .data start:0x02099d28 end:0x02099e18
-    .bss start:0x020a0eb0 end:0x020a0ec8
+    .bss start:0x020a0e98 end:0x020a0ec8
 
 src/unnamed/arm9/0203/func_0203cc28.c:
     complete
