@@ -143,9 +143,6 @@ extern PMF data_ov063_0211ef38[];
  * The one file-scope extern "C" region.
  * ------------------------------------------------------------------------ */
 extern "C" {
-/* dBgW callback-word stores (see above). */
-extern void hold_d_a_trs_trap(void *self, void *f, const Matrix4x3 *m, int fx, short s, void *b);
-
 /* Staircase settle offsets, one signed byte per frame 0..3. */
 extern const signed char data_ov063_0211e26c[4] = {-8, 8, -4, 4};
 /* Staircase rise limits, indexed by mStepIndex. */
