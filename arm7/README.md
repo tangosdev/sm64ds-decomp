@@ -1,27 +1,31 @@
 # ARM7
 
-The ARM7 binary (`arm7.bin`, 0x24B24 bytes, SHA-1 in `arm7.sha1`) built from source.
-There was no ARM7 precedent in this tree, so it lives in its own directory and follows
-the arm9 rules where they apply: one function per file named by storage address, the
-`// NONMATCHING` banners from `notes/asm-policy.md`, and retail bytes for anything that
-is not built from source (as the ROM build does with dsd gap bytes).
+The ARM7 binary (`arm7.bin`, 0x24B24 bytes) is built from source by the same
+config-driven pipeline as the arm9 modules. The ARM7 is a fixed-address
+multi-region module — one ROM blob whose crt0 copies the wram and main segments
+out to their execution addresses at boot — which dsd's one-region-per-module
+model cannot express, so the link is generated in-repo by `tools/staticmod.py`:
 
-    python arm7/build.py [--base extracted/dsd/arm7/arm7.bin]
+    python tools/staticmod.py arm7
 
-Needs `tools/mwccarm` (or `ARM7_MW`) and the dsd extract. The retail image is only read;
-nothing extracted is written into the tree. Output goes to `build/arm7/`.
+or as part of the full ROM build (`tools/rombuild.py`), which byte-verifies the
+image against retail as a build gate. Enrollment, symbols and the region table
+live in the standard config layout:
 
-## Layout
+- `config/arm7/config.yaml` — region table with the runtime<->storage translation,
+  image length and retail SHA-1, toolchain flags.
+- `config/arm7/delinks.txt` — file entries carving runtime-address ranges, same
+  format as arm9. `.rodata`/`.data`/`.bss` rows are owner-placed variables: the
+  variable whose symbols.txt row starts at the range start is compiled inside
+  the entry's source and linked exactly there (a trailing `var:name` key covers
+  statics whose emitted name collides across translation units).
+- `config/arm7/symbols.txt` — enrolled functions/data/bss plus absolute aliases
+  for content still carried as retail bytes. All addresses are runtime addresses.
 
-- `src/<storage>.c` - one function each. `<storage>` is the address in the ARM7 binary as
-  loaded (0x02380000 + file offset); the comment header gives the runtime address.
-  The `wram` part (storage 0x02380168..0x0238E088) runs at 0x037F8000, the `main` part
-  (0x0238E088..0x023A4B0C) at 0x027C0000.
-- `src/02380000.s` (crt0) and `src/02388130.s` (Thumb SWI veneers) - mwasmarm sources.
-- `swap.txt` - the enrolled functions: storage, size, symbol, source, region. Only these
-  are compiled and linked at their address. A file in `src/` with no row is not enrolled.
-- `syms.txt` - absolute runtime addresses for symbols that source refers to but that are
-  not defined by an enrolled object.
+Sources stay in `arm7/src/` rather than `src/`: the src/ layout invariants
+(`tools/layout_check.py`) encode arm9 module conventions, and moving the tree
+is matching work of its own. `renames.tsv` is the rename evidence ledger for
+the arm7 address space.
 
 ## Kinds of file
 

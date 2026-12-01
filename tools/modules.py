@@ -71,10 +71,44 @@ def _overlay_base(symbols):
     return lo
 
 
+def _arm7_segments():
+    """(runtime_lo, runtime_hi, file_offset) triples for the arm7 image regions.
+
+    Read from config/arm7/config.yaml, the one place the runtime<->storage
+    translation lives. Only the image spans count here -- the bss tails occupy
+    no image bytes, so reads against them correctly come back empty.
+    """
+    cfg = CFG.parent / "arm7" / "config.yaml"
+    if not cfg.is_file():
+        return []
+    out = []
+    cur = {}
+    for line in cfg.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("- name:"):
+            cur = {}
+        for key in ("offset", "length", "runtime"):
+            if s.startswith(key + ":"):
+                cur[key] = int(s.split(":", 1)[1].strip(), 0)
+        if len(cur) == 3:
+            out.append((cur["runtime"], cur["runtime"] + cur["length"], cur["offset"]))
+            cur = {}
+    return out
+
+
 def modules():
     """All modules as dicts: {name, syms, relocs, bin, base}."""
     mods = [{"name": "main", "syms": CFG / "symbols.txt", "relocs": CFG / "relocs.txt",
              "bin": EXTRACTED / "arm9_dec.bin", "base": ARM9_BASE}]
+    arm7cfg = CFG.parent / "arm7"
+    arm7bin = EXTRACTED / "dsd" / "arm7" / "arm7.bin"
+    if (arm7cfg / "symbols.txt").is_file() and arm7bin.is_file():
+        entry = {"name": "arm7", "syms": arm7cfg / "symbols.txt",
+                 "relocs": arm7cfg / "relocs.txt", "bin": arm7bin, "base": 0}
+        segments = _arm7_segments()
+        if segments:
+            entry["segments"] = segments
+        mods.append(entry)
     for name in ("itcm", "dtcm"):
         d = CFG / name
         syms = d / "symbols.txt"
@@ -111,5 +145,13 @@ def modules():
 
 def read_bytes(mod, addr, size):
     """Bytes of [addr, addr+size) from a module's binary."""
+    if "segments" in mod:
+        # A segmented module (arm7): symbols carry runtime addresses, the image
+        # is storage-contiguous. Translate through the region that contains addr.
+        for origin, end, offset in mod["segments"]:
+            if origin <= addr and addr + size <= end:
+                return mod["bin"].read_bytes()[offset + (addr - origin):
+                                               offset + (addr - origin) + size]
+        return b""
     off = addr - mod["base"]
     return mod["bin"].read_bytes()[off:off + size]

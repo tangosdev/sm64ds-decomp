@@ -1,0 +1,780 @@
+# arm7 enrollment: file entries carve runtime-address ranges out of the ARM7 image.
+# Region layout and the runtime<->storage translation live in config.yaml; every
+# address here is a RUNTIME address, the same convention as config/arm9. Rows naming
+# .rodata/.data/.bss are owner-placed variables: the variable whose symbols.txt row
+# starts at the range start is compiled inside this entry's source and linked exactly
+# here (see tools/staticmod.py).
+
+    .text       start:0x02380000 end:0x02380168 kind:code align:4
+    .text       start:0x023a4b0c end:0x023a4b24 kind:code align:4
+    .text       start:0x027c0000 end:0x027d6a84 kind:code align:4
+    .bss        start:0x027d6a84 end:0x027d80e0 kind:bss align:4
+    .text       start:0x037f8000 end:0x03805f20 kind:code align:4
+    .bss        start:0x03805f20 end:0x03809904 kind:bss align:4
+
+arm7/src/02380000.s:
+    complete
+    .text start:0x02380000 end:0x02380168
+
+arm7/src/02380168.c:
+    complete
+    .text start:0x037f8000 end:0x037f802c
+
+arm7/src/02380194.c:
+    complete
+    .text start:0x037f802c end:0x037f80ac
+    .rodata start:0x0380581c end:0x0380583c
+
+arm7/src/02380214.c:
+    complete
+    .text start:0x037f80ac end:0x037f816c
+
+arm7/src/023802D4.c:
+    complete
+    .text start:0x037f816c end:0x037f8260
+
+arm7/src/023803C8.c:
+    complete
+    .text start:0x037f8260 end:0x037f8300
+
+arm7/src/02380468.c:
+    complete
+    .text start:0x037f8300 end:0x037f842c
+
+arm7/src/02380594.c:
+    complete
+    .text start:0x037f842c end:0x037f843c
+
+arm7/src/OS_irqHandler.c:
+    complete
+    .text start:0x037f843c end:0x037f85ac
+    .bss start:0x03806de0 end:0x03806de4
+
+arm7/src/OS_irqTable.c:
+    complete
+    .text start:0x037f85ac end:0x037f871c
+    .data start:0x03805de0 end:0x03805df4
+    .data start:0x03805df4 end:0x03805e58
+    .bss start:0x03806de4 end:0x03806e50
+
+arm7/src/OS_interrupt.c:
+    complete
+    .text start:0x037f871c end:0x037f88d8
+
+arm7/src/OS_spinLock.c:
+    complete
+    .text start:0x037f88d8 end:0x037f8b84
+
+arm7/src/02380CEC.c:
+    complete
+    .text start:0x037f8b84 end:0x037f8c04
+    .bss start:0x03806e50 end:0x03806e54
+
+arm7/src/OS_thread.c:
+    complete
+    .text start:0x037f8c04 end:0x037f92b8
+    .bss start:0x03806e54 end:0x03806e58
+    .bss start:0x03806e58 end:0x03806e5c
+    .bss start:0x03806e5c end:0x03806e60
+    .bss start:0x03806e60 end:0x03806eb4
+    .bss start:0x03806eb4 end:0x03806eb8
+    .bss start:0x03806f2c end:0x03806fa4
+
+arm7/src/OS_context.c:
+    complete
+    .text start:0x037f92b8 end:0x037f937c
+
+arm7/src/OS_message.c:
+    complete
+    .text start:0x037f937c end:0x037f9550
+
+arm7/src/OS_mutex.c:
+    complete
+    .text start:0x037f9550 end:0x037f9720
+
+arm7/src/OS_init.c:
+    complete
+    .text start:0x037f9720 end:0x037f9758
+
+arm7/src/OS_arena.c:
+    complete
+    .text start:0x037f9758 end:0x037f9914
+    .bss start:0x03806fa4 end:0x03806fa8
+
+arm7/src/OS_alloc.c:
+    complete
+    .text start:0x037f9914 end:0x037f9d2c
+    .bss start:0x03806fa8 end:0x03806fcc
+
+arm7/src/OS_timer.c:
+    complete
+    .text start:0x037f9d2c end:0x037f9d48
+    .bss start:0x03806fcc end:0x03806fd0
+
+arm7/src/OS_tick.c:
+    complete
+    .text start:0x037f9d48 end:0x037f9f24
+    .bss start:0x03806fd0 end:0x03806fd4
+    .bss start:0x03806fd4 end:0x03806fd8
+    .bss start:0x03806fd8 end:0x03806fe0
+
+arm7/src/OS_alarm.c:
+    complete
+    .text start:0x037f9f24 end:0x037fa3f0
+    .bss start:0x03806fe0 end:0x03806fe4
+    .bss start:0x03806fe4 end:0x03806fec
+
+arm7/src/OS_valarm.c:
+    complete
+    .text start:0x037fa3f0 end:0x037fa948
+    .bss start:0x03806fec end:0x03806ff0
+    .bss start:0x03806ff0 end:0x03806ff4
+    .bss start:0x03806ff4 end:0x03806ff8
+
+arm7/src/OS_system.c:
+    complete
+    .text start:0x037fa948 end:0x037fa9d0
+
+arm7/src/OS_terminate_proc.c:
+    complete
+    .text start:0x037fa9d0 end:0x037fa9e4
+
+arm7/src/OS_reset.c:
+    complete
+    .text start:0x037fa9e4 end:0x037faaa0
+    .bss start:0x03806ff8 end:0x03806ffc
+    .bss start:0x03806ffc end:0x03807000
+
+arm7/src/mi_dma_arm7.c:
+    complete
+    .text start:0x037faaa0 end:0x037fab18
+
+arm7/src/MI_memory.c:
+    complete
+    .text start:0x037fab18 end:0x037fad88
+
+arm7/src/MI_swap.c:
+    complete
+    .text start:0x037fad88 end:0x037fad90
+
+arm7/src/PXI_init.c:
+    complete
+    .text start:0x037fad90 end:0x037fad9c
+
+arm7/src/PXI_fifo.c:
+    complete
+    .text start:0x037fad9c end:0x037fb0a8
+    .bss start:0x03807000 end:0x03807004
+    .bss start:0x03807004 end:0x03807084
+
+arm7/src/EXI_genPort.c:
+    complete
+    .text start:0x037fb0a8 end:0x037fb0e4
+
+arm7/src/PAD_xyButton.c:
+    complete
+    .text start:0x037fb0e4 end:0x037fb1c4
+    .bss start:0x03807084 end:0x03807088
+    .bss start:0x03807088 end:0x038070b4
+
+arm7/src/0238332C.c:
+    complete
+    .text start:0x037fb1c4 end:0x037fb1fc
+
+arm7/src/02383364.c:
+    complete
+    .text start:0x037fb1fc end:0x037fb20c
+
+arm7/src/02383374.c:
+    complete
+    .text start:0x037fb20c end:0x037fb254
+
+arm7/src/023833BC.c:
+    complete
+    .text start:0x037fb254 end:0x037fb264
+
+arm7/src/023833CC.c:
+    complete
+    .text start:0x037fb264 end:0x037fb2a8
+
+arm7/src/02383410.c:
+    complete
+    .text start:0x037fb2a8 end:0x037fb2b8
+
+arm7/src/02383420.c:
+    complete
+    .text start:0x037fb2b8 end:0x037fb2d0
+
+arm7/src/02383438.c:
+    complete
+    .text start:0x037fb2d0 end:0x037fb2e8
+
+arm7/src/SND_channel.c:
+    complete
+    .text start:0x037fb2e8 end:0x037fb6c0
+    .bss start:0x038070b4 end:0x038070b8
+    .bss start:0x038070b8 end:0x038070c8
+
+arm7/src/02383828.c:
+    complete
+    .text start:0x037fb6c0 end:0x037fb6f4
+    .data start:0x03805e5c end:0x03805e60
+
+arm7/src/0238385C.c:
+    complete
+    .text start:0x037fb6f4 end:0x037fb760
+    .rodata start:0x0380583c end:0x03805860
+
+arm7/src/023838C8.c:
+    complete
+    .text start:0x037fb760 end:0x037fb7d8
+
+arm7/src/02383940.c:
+    complete
+    .text start:0x037fb7d8 end:0x037fb7e8
+
+arm7/src/02383950.c:
+    complete
+    .text start:0x037fb7e8 end:0x037fb910
+
+arm7/src/02383A78.c:
+    complete
+    .text start:0x037fb910 end:0x037fb920
+
+arm7/src/SND_main.c:
+    complete
+    .text start:0x037fb920 end:0x037fbb28
+    .data start:0x03805e58 end:0x03805e5c
+    .rodata start:0x03805e60 end:0x03805e84
+    .bss start:0x038070c8 end:0x038070dc
+    .bss start:0x038070dc end:0x038070fc
+    .bss start:0x038070fc end:0x03807128
+    .bss start:0x03807128 end:0x038071a0
+    .bss start:0x038071a0 end:0x038075a0
+
+arm7/src/SND_capture.c:
+    complete
+    .text start:0x037fbb28 end:0x037fbb98
+
+arm7/src/SND_exChannel.c:
+    complete
+    .text start:0x037fbb98 end:0x037fca2c
+    .rodata start:0x03805960 end:0x03805964
+    .rodata start:0x03805964 end:0x03805974
+    .rodata start:0x03805974 end:0x03805988
+    .bss start:0x038075a0 end:0x038075a4
+    .bss start:0x038075a4 end:0x038075a8
+
+arm7/src/02384B94.c:
+    complete
+    .text start:0x037fca2c end:0x037fca70
+
+arm7/src/02384BD8.c:
+    complete
+    .text start:0x037fca70 end:0x037fcab4
+
+arm7/src/02384C1C.c:
+    complete
+    .text start:0x037fcab4 end:0x037fcb30
+
+arm7/src/02384C98.c:
+    complete
+    .text start:0x037fcb30 end:0x037fd410
+
+arm7/src/02385578.c:
+    complete
+    .text start:0x037fd410 end:0x037fd634
+
+arm7/src/0238579C.c:
+    complete
+    .text start:0x037fd634 end:0x037fd678
+
+arm7/src/023857E0.c:
+    complete
+    .text start:0x037fd678 end:0x037fd744
+    .rodata start:0x03805860 end:0x03805960
+
+arm7/src/023858AC.c:
+    complete
+    .text start:0x037fd744 end:0x037fd7c4
+
+arm7/src/0238592C.c:
+    complete
+    .text start:0x037fd7c4 end:0x037fd800
+
+arm7/src/02385968.c:
+    complete
+    .text start:0x037fd800 end:0x037fd854
+
+arm7/src/023859BC.c:
+    complete
+    .text start:0x037fd854 end:0x037fd864
+
+arm7/src/SND_seq_player.c:
+    complete
+    .text start:0x037fd864 end:0x037fddc4
+    .bss start:0x038075a8 end:0x038075c0
+
+arm7/src/SND_seq_mid.c:
+    complete
+    .text start:0x037fde58 end:0x037fdf00
+
+arm7/src/02386068.c:
+    complete
+    .text start:0x037fdf00 end:0x037fdf98
+
+arm7/src/SND_seq_api.c:
+    complete
+    .text start:0x037fe008 end:0x037fe378
+
+arm7/src/SND_bank.c:
+    complete
+    .text start:0x037fe378 end:0x037fe5f0
+
+arm7/src/SND_work.c:
+    complete
+    .text start:0x037fe5f0 end:0x037fe6cc
+    .bss start:0x038075c0 end:0x038075c4
+    .bss start:0x038075c4 end:0x03808744
+
+arm7/src/SND_alarm.c:
+    complete
+    .text start:0x037fe6cc end:0x037fe890
+
+arm7/src/SND_command.c:
+    complete
+    .text start:0x037fe890 end:0x037ff01c
+    .bss start:0x03808744 end:0x03808758
+    .bss start:0x03808758 end:0x03808778
+
+arm7/src/FS_file.c:
+    complete
+    .text start:0x037ff01c end:0x037ff0b4
+    .bss start:0x03808778 end:0x0380877c
+    .bss start:0x0380877c end:0x03808780
+    .bss start:0x03808780 end:0x03808784
+    .bss start:0x03808784 end:0x0380878c
+    .bss start:0x0380878c end:0x038087a0
+
+arm7/src/CARD_common.c:
+    complete
+    .text start:0x037ff0b4 end:0x037ff188
+    .bss start:0x038087a0 end:0x03808980
+    .bss start:0x03808980 end:0x03808d80
+
+arm7/src/CARD_thread.c:
+    complete
+    .text start:0x037ff188 end:0x037ff2a8
+    .rodata start:0x03805a30 end:0x03805a64
+
+arm7/src/CARD_fifo.c:
+    complete
+    .text start:0x037ff2a8 end:0x037ff3a4
+
+arm7/src/CARD_spi.c:
+    complete
+    .text start:0x037ff3a4 end:0x037ffb60
+    .rodata start:0x03805988 end:0x0380598c
+    .rodata start:0x0380598c end:0x03805990
+    .rodata start:0x03805990 end:0x03805a30
+    .bss start:0x03808d80 end:0x03808d84
+    .bss start:0x03808d84 end:0x03808d98
+
+arm7/src/CARD_rom.c:
+    complete
+    .text start:0x037ffb60 end:0x037ffedc
+    .bss start:0x03808da0 end:0x03808fc0
+
+arm7/src/CARD_request.c:
+    complete
+    .text start:0x037ffedc end:0x037fffc8
+
+arm7/src/libsyscall.s:
+    complete
+    .text start:0x037fffc8 end:0x03800044
+
+arm7/src/SPI_main.c:
+    complete
+    .text start:0x03800044 end:0x03800630
+    .bss start:0x03808fc0 end:0x03808fc4
+    .bss start:0x03808fc4 end:0x03809424
+
+arm7/src/SPI_tp.c:
+    complete
+    .text start:0x03800630 end:0x03800b70
+    .bss start:0x03809424 end:0x038094d8
+
+arm7/src/02388CD8.c:
+    complete
+    .text start:0x03800b70 end:0x03800b80
+
+arm7/src/SPI_tp_sampling.c:
+    complete
+    .text start:0x03800b80 end:0x038012ec
+    .bss start:0x038094d8 end:0x038094dc
+
+arm7/src/SPI_pm.c:
+    complete
+    .text start:0x038012ec end:0x03801bd8
+    .bss start:0x038094dc end:0x038094e0
+    .bss start:0x038094e0 end:0x038094e4
+    .bss start:0x038094e4 end:0x038094e8
+    .bss start:0x038094e8 end:0x03809514
+
+arm7/src/02389D40.c:
+    complete
+    .text start:0x03801bd8 end:0x03801be8
+
+arm7/src/SPI_pm_util.c:
+    complete
+    .text start:0x03801be8 end:0x03801d44
+    .data start:0x03805e84 end:0x03805e88
+    .data start:0x03805e88 end:0x03805f18
+    .bss start:0x03809514 end:0x03809518
+    .bss start:0x03809518 end:0x0380951c
+
+arm7/src/RTC_external.c:
+    complete
+    .text start:0x03801d44 end:0x03802614
+    .bss start:0x0380951c end:0x03809520
+    .bss start:0x03809520 end:0x0380986c
+
+arm7/src/RTC_internal.c:
+    complete
+    .text start:0x03802614 end:0x03802e40
+
+arm7/src/RTC_internal_gpio.c:
+    complete
+    .text start:0x03802e40 end:0x0380306c
+
+arm7/src/SPI_mic.c:
+    complete
+    .text start:0x0380306c end:0x038039b8
+    .bss start:0x0380986c end:0x038098a8
+
+arm7/src/SPI_mic_interrupt.c:
+    complete
+    .text start:0x038039b8 end:0x03803c1c
+    .rodata start:0x03805a64 end:0x03805b14
+    .bss start:0x038098a8 end:0x038098b8
+
+arm7/src/CTRDG.c:
+    complete
+    .text start:0x03803c1c end:0x03803f20
+    .bss start:0x038098b8 end:0x038098bc
+
+arm7/src/0238C088.c:
+    complete
+    .text start:0x03803f20 end:0x03803f30
+
+arm7/src/CTRDG_sp.c:
+    complete
+    .text start:0x03803f30 end:0x038042b8
+    .data start:0x03805f18 end:0x03805f1c
+    .data start:0x03805f1c end:0x03805f20
+    .bss start:0x038098bc end:0x038098c0
+    .bss start:0x038098c0 end:0x038098c4
+    .bss start:0x038098c4 end:0x038098c8
+    .bss start:0x038098c8 end:0x038098cc
+    .bss start:0x038098cc end:0x038098e4
+
+arm7/src/NVRAM.c:
+    complete
+    .text start:0x038042b8 end:0x03805224
+    .bss start:0x038098e4 end:0x03809904
+
+arm7/src/0238D38C.c:
+    complete
+    .text start:0x03805224 end:0x0380542c
+
+arm7/src/0238D594.c:
+    complete
+    .text start:0x0380542c end:0x03805638
+
+arm7/src/0238D7A0.c:
+    complete
+    .text start:0x03805638 end:0x03805690
+
+arm7/src/0238D7F8.c:
+    complete
+    .text start:0x03805690 end:0x0380581c
+
+arm7/src/OS_resetSystem.c:
+    complete
+    .text start:0x03805b14 end:0x03805bf4
+
+arm7/src/0238DE4C.c:
+    complete
+    .text start:0x03805ce4 end:0x03805d40
+
+arm7/src/0238DEA8.c:
+    complete
+    .text start:0x03805d40 end:0x03805d8c
+
+arm7/src/0238DEF4.c:
+    complete
+    .text start:0x03805d8c end:0x03805de0
+
+arm7/src/wmsp_system.c:
+    complete
+    .text start:0x027c0000 end:0x027c0788
+    .bss start:0x027d6a84 end:0x027d80ac
+
+arm7/src/wmsp_indicate.c:
+    complete
+    .text start:0x027c0788 end:0x027c1934
+    .bss start:0x027d80ac end:0x027d80b0
+    .bss start:0x027d80b0 end:0x027d80b8
+    .bss start:0x027d80b8 end:0x027d80c0
+    .bss start:0x027d80c0 end:0x027d80c8
+    .bss start:0x027d80c8 end:0x027d80d0
+    .bss start:0x027d80d0 end:0x027d80dc
+
+arm7/src/wmsp_request.c:
+    complete
+    .text start:0x027c1934 end:0x027c19b4
+    .rodata start:0x027d63fc end:0x027d6498
+
+arm7/src/wmsp_wl_command.c:
+    complete
+    .text start:0x027c19b4 end:0x027c2544
+
+arm7/src/req_Reset.c:
+    complete
+    .text start:0x027c2544 end:0x027c2758
+
+arm7/src/req_End.c:
+    complete
+    .text start:0x027c2758 end:0x027c2838
+
+arm7/src/req_SetParentParam.c:
+    complete
+    .text start:0x027c2838 end:0x027c292c
+
+arm7/src/req_StartParent.c:
+    complete
+    .text start:0x027c292c end:0x027c2ba0
+
+arm7/src/req_EndParent.c:
+    complete
+    .text start:0x027c2ba0 end:0x027c2d14
+
+arm7/src/req_StartScan.c:
+    complete
+    .text start:0x027c2d14 end:0x027c3068
+
+arm7/src/req_EndScan.c:
+    complete
+    .text start:0x027c3068 end:0x027c313c
+
+arm7/src/req_StartConnect.c:
+    complete
+    .text start:0x027c313c end:0x027c35d4
+
+arm7/src/req_Disconnect.c:
+    complete
+    .text start:0x027c35d4 end:0x027c3978
+
+arm7/src/req_StartMP.c:
+    complete
+    .text start:0x027c3978 end:0x027c3b30
+
+arm7/src/req_SetMPData.c:
+    complete
+    .text start:0x027c3b30 end:0x027c3c10
+
+arm7/src/req_EndMP.c:
+    complete
+    .text start:0x027c3c10 end:0x027c3c84
+
+arm7/src/req_StartDCF.c:
+    complete
+    .text start:0x027c3c84 end:0x027c3d08
+
+arm7/src/req_SetDCFData.c:
+    complete
+    .text start:0x027c3d08 end:0x027c3e0c
+
+arm7/src/req_EndDCF.c:
+    complete
+    .text start:0x027c3e0c end:0x027c3e38
+
+arm7/src/req_SetWEPKey.c:
+    complete
+    .text start:0x027c3e38 end:0x027c3ecc
+
+arm7/src/req_SetGameInfo.c:
+    complete
+    .text start:0x027c3ecc end:0x027c3fd0
+
+arm7/src/req_SetBeaconTxRxInd.c:
+    complete
+    .text start:0x027c3fd0 end:0x027c4070
+
+arm7/src/req_StartTestMode.c:
+    complete
+    .text start:0x027c4070 end:0x027c4168
+
+arm7/src/req_StopTestMode.c:
+    complete
+    .text start:0x027c4168 end:0x027c4220
+
+arm7/src/req_SetLifeTime.c:
+    complete
+    .text start:0x027c4220 end:0x027c42d8
+
+arm7/src/req_MeasureChannel.c:
+    complete
+    .text start:0x027c42d8 end:0x027c44a4
+
+arm7/src/req_InitWirelessCounter.c:
+    complete
+    .text start:0x027c44a4 end:0x027c4534
+
+arm7/src/req_GetWirelessCounter.c:
+    complete
+    .text start:0x027c4534 end:0x027c45e0
+
+arm7/src/wmsp_valarm.c:
+    complete
+    .text start:0x027c45e0 end:0x027c4bf8
+    .bss start:0x027d80dc end:0x027d80e0
+
+arm7/src/valarm_SetMPData.c:
+    complete
+    .text start:0x027c4bf8 end:0x027c4dd0
+
+arm7/src/wmsp_port.c:
+    complete
+    .text start:0x027c4dd0 end:0x027c5cfc
+
+arm7/src/req_SetEntry.c:
+    complete
+    .text start:0x027c5cfc end:0x027c5d98
+
+arm7/src/req_AutoDeAuth.c:
+    complete
+    .text start:0x027c5d98 end:0x027c5e0c
+
+arm7/src/req_Enable.c:
+    complete
+    .text start:0x027c5e0c end:0x027c5f24
+
+arm7/src/req_Disable.c:
+    complete
+    .text start:0x027c5f24 end:0x027c5f94
+
+arm7/src/req_PowerOn.c:
+    complete
+    .text start:0x027c5f94 end:0x027c6284
+
+arm7/src/req_PowerOff.c:
+    complete
+    .text start:0x027c6284 end:0x027c633c
+
+arm7/src/req_SetMPParameter.c:
+    complete
+    .text start:0x027c633c end:0x027c63a4
+
+arm7/src/req_AutoDisconnect.c:
+    complete
+    .text start:0x027c63a4 end:0x027c63b4
+
+arm7/src/wl_sys.c:
+    complete
+    .text start:0x027c63b4 end:0x027c65f8
+
+arm7/src/wl_task.c:
+    complete
+    .text start:0x027c65f8 end:0x027c6900
+    .rodata start:0x027d6498 end:0x027d64f0
+
+arm7/src/wl_heap_buf.c:
+    complete
+    .text start:0x027c6900 end:0x027c6e9c
+
+arm7/src/wl_nic.c:
+    complete
+    .text start:0x027c6e9c end:0x027c9e4c
+    .rodata start:0x027d64f0 end:0x027d64f4
+    .rodata start:0x027d64f4 end:0x027d64fc
+    .rodata start:0x027d64fc end:0x027d6504
+    .rodata start:0x027d6504 end:0x027d650c
+    .rodata start:0x027d650c end:0x027d6514
+    .rodata start:0x027d6514 end:0x027d6534
+    .rodata start:0x027d6534 end:0x027d6554
+    .rodata start:0x027d6554 end:0x027d6574 var:crc16_table
+    .rodata start:0x027d6574 end:0x027d6594
+    .rodata start:0x027d6594 end:0x027d65e4
+    .rodata start:0x027d65e4 end:0x027d663c
+    .rodata start:0x027d663c end:0x027d672c
+
+arm7/src/wl_diag.c:
+    complete
+    .text start:0x027c9e4c end:0x027ca478
+    .rodata start:0x027d672c end:0x027d6734
+    .rodata start:0x027d6734 end:0x027d6768
+    .rodata start:0x027d6768 end:0x027d67a0
+    .rodata start:0x027d67a0 end:0x027d680c
+
+arm7/src/wl_intr.c:
+    complete
+    .text start:0x027ca478 end:0x027cb948
+
+arm7/src/wl_intr_task.c:
+    complete
+    .text start:0x027cb948 end:0x027cc1fc
+
+arm7/src/wl_cam.c:
+    complete
+    .text start:0x027cc1fc end:0x027ccd78
+    .rodata start:0x027d680c end:0x027d6814
+
+arm7/src/wl_cmd_if.c:
+    complete
+    .text start:0x027ccd78 end:0x027cd19c
+    .rodata start:0x027d6814 end:0x027d683c
+    .rodata start:0x027d683c end:0x027d686c
+    .rodata start:0x027d686c end:0x027d68bc
+    .rodata start:0x027d68bc end:0x027d6914
+    .rodata start:0x027d6914 end:0x027d69c4
+    .rodata start:0x027d69c4 end:0x027d6a74
+
+arm7/src/wl_mlme.c:
+    complete
+    .text start:0x027cd19c end:0x027cea50
+
+arm7/src/wl_paramget_cmd.c:
+    complete
+    .text start:0x027cea50 end:0x027ceb10
+
+arm7/src/wl_paramset_cmd.c:
+    complete
+    .text start:0x027ceb10 end:0x027cee84
+
+arm7/src/wl_dev_cmd.c:
+    complete
+    .text start:0x027cee84 end:0x027cf5b0
+    .rodata start:0x027d6a74 end:0x027d6a7c
+
+arm7/src/wl_ma.c:
+    complete
+    .text start:0x027cf5b0 end:0x027cffe4
+
+arm7/src/wl_tx_ctrl.c:
+    complete
+    .text start:0x027cffe4 end:0x027d2a0c
+    .rodata start:0x027d6a7c end:0x027d6a84
+
+arm7/src/wl_rx_ctrl.c:
+    complete
+    .text start:0x027d2a0c end:0x027d5fcc
+
+arm7/src/wl_ap_list.c:
+    complete
+    .text start:0x027d5fcc end:0x027d61c4
+
+arm7/src/wl_flash.c:
+    complete
+    .text start:0x027d61c4 end:0x027d63fc
+

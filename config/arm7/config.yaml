@@ -1,0 +1,46 @@
+# ARM7 binary: one ROM blob whose segments run at disjoint runtime addresses.
+# The crt0 at the image head copies the wram and main segments out to their
+# execution addresses at boot, so every address in delinks.txt/symbols.txt is a
+# RUNTIME address; this table is the only place the translation lives.
+#
+#   offset    file offset of the region inside the image
+#   length    bytes the region occupies in the image
+#   storage   base address the region is loaded at before relocation
+#   runtime   link origin: where the region's bytes execute
+#   bss       zero-fill tail length beyond the image, in runtime space
+module: arm7
+image:
+  retail: extracted/dsd/arm7/arm7.bin
+  length: 0x24B24
+  sha1: 0efbc2d43d0a7ae4a087472fd0ec7ca2875ec865
+compile:
+  include:
+    - arm7
+  flags: -O4,s -proc arm7tdmi -interworking -fp soft -enum int -lang c99 -char signed
+  asproc: arm4t
+link:
+  entry: _start
+  proc: v4t
+regions:
+  - name: crt0
+    offset: 0x0
+    length: 0x168
+    storage: 0x02380000
+    runtime: 0x02380000
+  - name: wram
+    offset: 0x168
+    length: 0xDF20
+    storage: 0x02380168
+    runtime: 0x037F8000
+    bss: 0x39E4
+  - name: main
+    offset: 0xE088
+    length: 0x16A84
+    storage: 0x0238E088
+    runtime: 0x027C0000
+    bss: 0x165C
+  - name: tail
+    offset: 0x24B0C
+    length: 0x18
+    storage: 0x023A4B0C
+    runtime: 0x023A4B0C
