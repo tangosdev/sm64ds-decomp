@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """How much of the game is MATCHED and LINKED.
 
-The README progress block shows those two bars.
+The README progress block is one fence: these two bars, then the DATA row
+that tools/data_tiers.py refreshes. A second fence would render as a second tile.
 
   MATCHED    the C compiles to the ROM's exact bytes. Provably the original
              logic. This is the number the README bar and the treemap show.
@@ -229,8 +230,13 @@ def matched_caption(m):
             f"(hand-written in the original, not C)")
 
 
-def bar_block(t, preserved_matched=None):
-    """The single fenced block shown under the README "## Progress" heading."""
+def bar_block(t, preserved_matched=None, preserved_data=None):
+    """The single fenced block shown under the README "## Progress" heading.
+
+    ``preserved_data`` is the DATA row already in that fence. This writer does
+    not recompute it; dropping it would split the tile back open until
+    data_tiers.py ran.
+    """
     rows = []
     m, k = t["matched"], t["linked"]
     if m:
@@ -247,6 +253,8 @@ def bar_block(t, preserved_matched=None):
     if k:
         rows.append(f"LINKED     {bar(k['linked'], k['of'])}  "
                     f"{k['pct']:4.1f}%   {k['linked']:,} / {k['of']:,} functions")
+    if preserved_data:
+        rows.append(preserved_data)
     return "```\n" + "\n".join(rows) + "\n```"
 
 
@@ -269,7 +277,14 @@ def write_readme(t):
                 keep.append(lines[i + 1].rstrip())
             break
     preserved_matched = NEWLINE.join(keep) if keep else None
-    new_text = text[:start] + "\n" + bar_block(t, preserved_matched) + "\n" + text[end:]
+    preserved_data = None
+    for line in lines:
+        if line.startswith("DATA"):
+            preserved_data = line.rstrip()
+            break
+    new_text = (text[:start] + "\n"
+                + bar_block(t, preserved_matched, preserved_data)
+                + "\n" + text[end:])
     if new_text != text:
         README.write_bytes(new_text.encode("utf-8"))
         return True
