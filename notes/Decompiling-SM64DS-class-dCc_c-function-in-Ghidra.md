@@ -329,9 +329,9 @@ We see in [cpp-naming-guide.md](cpp-naming-guide.md) that three types can exist 
 *   `S` - compiler deadstrip string typeinfo name. (e.g., `_ZTS8dClipper` is the typeinfo name for `dClipper`.)
 *   `V` - Vtable indicator. (e.g., `_ZTV8dClipper` is the vtable for `dClipper`).
 
-Here's a example using `dExtModel` class, which has a vtable; typeinfo and typeinfo-name. In Ghidra, the vtable is represented as `data_0208e87c`; the RTTI typeinfo is represented as `data_0208e73c` and typeinfo-name is represented as `data_0208e7ac`. We can rename these labels to their proper names, and the decompiled code will be more readable.
+Here's a example using `dExtModel_c` class, which has a vtable; typeinfo and typeinfo-name. In Ghidra, the vtable is represented as `data_0208e87c`; the RTTI typeinfo is represented as `data_0208e73c` and typeinfo-name is represented as `data_0208e7ac`. We can rename these labels to their proper names, and the decompiled code will be more readable.
 
-`data_0208e73c` label, we can rename it to `dExtModel::__RTTI`.
+`data_0208e73c` label, we can rename it to `dExtModel_c::__RTTI`.
 
 Here's a screenshot of the `data_0208e73c` label in Ghidra, before edits:
 
@@ -341,11 +341,11 @@ Now, for some explanation, inside Ghidra, every property of a element has a curs
 
 ![Ghidra_dExtModel-RTTI_cursor-above-label](images/Ghidra_dExtModel-RTTI_cursor-above.png)
 
-Let's press `L` to rename it, and type `dExtModel::__RTTI`, check the `Primary Label` box and press ENTER. Two labels now co-exist: the primary label and a secondary label. Our primary rules over the secondary label. The label is now renamed, and the decompiled code will show the proper reference to the RTTI for the `dExtModel` class.
+Let's press `L` to rename it, and type `dExtModel_c::__RTTI`, check the `Primary Label` box and press ENTER. Two labels now co-exist: the primary label and a secondary label. Our primary rules over the secondary label. The label is now renamed, and the decompiled code will show the proper reference to the RTTI for the `dExtModel_c` class.
 
 ![Ghidra_dExtModel-RTTI_renamed](images/Ghidra_dExtModel-RTTI_renamed.png)
 
-Listing view for `dExtModel::__RTTI` label, after edits:
+Listing view for `dExtModel_c::__RTTI` label, after edits:
 
 ![Ghidra_dExtModel-RTTI_listing_renamed](images/Ghidra_dExtModel-RTTI_listing_renamed.png)
 
@@ -355,15 +355,15 @@ We can also see a nice bonus, going to the `Symbol Tree` window, we can see the 
 
 We repeat the procedure for the other two:
 
-`data_0208e7ac` label, we can rename it to `dExtModel::__typeinfo_name`.
+`data_0208e7ac` label, we can rename it to `dExtModel_c::__typeinfo_name`.
  
-and for the last `data_0208e87c` label, we can rename it to `dExtModel::__vt`.
+and for the last `data_0208e87c` label, we can rename it to `dExtModel_c::__vt`.
 
 Some labels like this one might exist, but not checked as primary. It will show as a different color, being classified as a **non-primary** label. 
 
 ![Ghidra_Options-Listing-Display_non-primary-label](images/Ghidra_Options-Listing-Display_non-primary-label.png)
 
-We can check the `Primary Label` box to make it the primary label, and the decompiled code will show the proper reference to the vtable for the `dExtModel` class.
+We can check the `Primary Label` box to make it the primary label, and the decompiled code will show the proper reference to the vtable for the `dExtModel_c` class.
 
 ![Ghidra_dExtModel-vtable-make-primary-label](images/Ghidra_dExtModel-vtable-make-primary-label.png)
 
