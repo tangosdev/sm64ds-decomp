@@ -134,7 +134,6 @@ extern SharedFilePtr *data_ov002_021000a0[];
    ov079's function there is daBtn_c's hit reaction, which takes the body and
    the actor that hit it -- the call's (actor, egg). */
 extern int Math_Function_0203b14c(void *ptr, int target, int rate, int limit, int step);
-extern int func_ov002_020cf700(void *g);
 }
 
 /* One native destructor definition emits both ROM variants. D1 is one vtable

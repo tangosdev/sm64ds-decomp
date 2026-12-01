@@ -78,9 +78,8 @@ extern SharedFilePtr *const data_ov102_0214d70c[2] = {
     &gShellRedModelFile,
 };
 
-/* -- other modules -- */
-int func_ov002_020cc16c(daPly_c *player, daShl_c *shell);
 }
+/* -- other modules -- */
 int SurfaceInfo_TestFlag0x20(int *si);
 
 daShl_c *daShl_c_classInit() {
