@@ -386,14 +386,14 @@ struct daPly_c : dActor_c {
     s16 mFloorAngle;            /* 0x69a */
     s16 mAngleYSpeed;            /* 0x69c */
     /* X-axis counterpart of mAngleYSpeed. St_Fly_Init zeroes both, and
-       func_ov002_020df8f0 eases this one toward a stick-times-speed target
+       UpdateFlySteering eases this one toward a stick-times-speed target
        and adds it to mPrevAngle.x (clamped to +-0x2aaa) as mAngleYSpeed is
        added to mPrevAngle.y. St_Balloon_Init sets both to 0x100, and
        St_Balloon_Main runs (mAngle.x, mAngleXSpeed) and (mAngle.z,
-       mAngleYSpeed) through func_ov002_020de3d0. Other code borrows the
+       mAngleYSpeed) through UpdateBalloonWobble. Other code borrows the
        slot: St_Swim_Main loads it from mAngle.z, func_ov002_020cd448 eases
        it toward mAngle.z by 0x200 and writes it back, and TryEnterStarDoor
-       stores its `kind` here as the yaw func_ov002_020c8a4c rotates the
+       stores its `kind` here as the yaw UpdateWalkIntoStarDoor rotates the
        approach offset by. */
     s16 mAngleXSpeed;                /* 0x69e */
     u16 mInvincibleTimer;            /* 0x6a0 */
@@ -446,7 +446,7 @@ struct daPly_c : dActor_c {
        020e4bb8 blinks the balloon below 0x3f. */
     u16 mBalloonTimer;            /* 0x6c0 */
     /* Mega: InitMega sets mIsMega and this to 0x258 (with the
-       power-up music 0x31), func_ov002_020c8d14 resets it to 0x258, and
+       power-up music 0x31), UpdateMegaGrow resets it to 0x258, and
        when Behavior has counted it down to 0 it calls EndMega,
        which shrinks the player back and ends the music. */
     u16 mMegaTimer; /* 0x6c2 */
@@ -533,7 +533,7 @@ struct daPly_c : dActor_c {
     /* Fire breaths Yoshi has left: St_YoshiPower_Init plays the breath
        (anim 0x6d, voice 0x101) instead of the tongue while it is nonzero and
        takes one. Swallowing a type-5 object leaves one (func_ov002_020d6790,
-       St_YoshiPower_Main), InitFireYoshi's func_ov002_020d8158 sets 1, and
+       St_YoshiPower_Main), InitFireYoshi's TryBecomeFireYoshi sets 1, and
        mFireTimer refills it to 2; EndFire and the cap change
        clear it. */
     u8 mFireBreaths;         /* 0x6f4 */
@@ -589,7 +589,7 @@ struct daPly_c : dActor_c {
        picks animation 0x48 there, and St_Walk_Main lowers its stop
        threshold by 0x80 while it is set. */
     u8 mIsWalkPace; /* 0x710 */
-    /* Set to 1 only by func_ov002_020c71e0, the last step of St_LevelEnter;
+    /* Set to 1 only by FinishLevelEnter, the last step of St_LevelEnter;
        dScStage_c::RenderVsModeCountdown counts the players that have it. */
     u8 mLevelEntryDone;           /* 0x711 */
     u8  mIsInAirState;            /* 0x712 */
@@ -600,7 +600,7 @@ struct daPly_c : dActor_c {
        everything that reacts to it (slide type, floor snap, wall push,
        ground sounds, the lava and water-run checks) while this is set.
        Talk, DeadPit, Squish, Grabbed and the scripted sequences
-       (JumboStarCutsceneFalling, func_ov002_020c9ac0 and its siblings) set it;
+       (JumboStarCutsceneFalling, StartTalkToKeyDoor and its siblings) set it;
        ChangeState and St_Respawn_Init clear it. */
     u8 mSkipGroundUpdate; /* 0x716 */
     /* func_ov002_020e444c skips DropShadowRadHeight while it is set. The
@@ -628,7 +628,7 @@ struct daPly_c : dActor_c {
     u8 mEventStep;              /* 0x71f */
     u8 mEventWait;              /* 0x720 */
     u8  mSleepStage;            /* 0x721 */
-    /* func_ov002_020c8b78 holds the music at volume 0x14 while its animation
+    /* UpdateTalkToDoor holds the music at volume 0x14 while its animation
        runs, then sets this and opens message 0x188 (0x29); St_Talk_Main
        calls Sound::ChangeMusicVolume(0x7f, ...) each frame while it is set
        and clears it once the volume is back. */
@@ -643,7 +643,7 @@ struct daPly_c : dActor_c {
        flag 0x8000 is clear. That camera state's main, LookTargetState_Main, pulls
        the eye out to 0xd0000 instead of 0x48000 while it is set. */
     u8 mOwlFarCamera; /* 0x724 */
-    /* func_ov002_020c44c4 sets it when it opens the one-time message 0x177;
+    /* TryStartLevelEntryEvent sets it when it opens the one-time message 0x177;
        St_Talk_Cleanup then calls Sound::LoadAndSetMusic_Layer1(0x39) and
        clears it. */
     u8 mPlayMusicAfterTalk; /* 0x725 */
@@ -696,13 +696,13 @@ struct daPly_c : dActor_c {
        mStateTarget and mStateAnchor and steps to the even value, which then
        moves mPos by the bone's per-frame delta rotated by mAngle.y and zeroes
        the bone. Armed by scripted animations (event case 14 in
-       ChangeAnimScript, JumboStarCutsceneFalling, func_ov002_020c9ac0,
-       func_ov002_020c9c4c) and cleared when they end. */
+       ChangeAnimScript, JumboStarCutsceneFalling, StartTalkToKeyDoor,
+       StartEnterDoor) and cleared when they end. */
     u8 mRootMotionMode; /* 0x743 */
     /* A point the current state works with, written per state rather than
        owned by one: the talk/look target (ShowMessage2, SetTalkLookTarget,
-       func_ov002_020c47f4, St_Talk_Main's camera focus, daC_Jugem's position),
-       the walk-to point (func_ov002_020c8a4c, TryEnterStarDoor), and the
+       TurnTowardStateTarget, St_Talk_Main's camera focus, daC_Jugem's position),
+       the walk-to point (UpdateWalkIntoStarDoor, TryEnterStarDoor), and the
        cage JumpIntoBooCage records. mRootMotionMode reuses it as last frame's
        bone translation and func_ov002_020e3f90 as an eased carry offset. */
     Vector3 mStateTarget; /* 0x744 */
@@ -1066,17 +1066,17 @@ struct daPly_c : dActor_c {
        ROM bodies; parameters stay unnamed so the 258 daPly_c.h consumers keep
        byte-identical objects (see the Kuppa note above). */
     void UpdateWalkAnim();
-    int func_ov002_020d5ed0();
+    int HideInYoshiMouth();
     int TryEnterBurnLavaState();
-    int func_ov002_020d5f98(u8 *, u8 *);
+    int GetEggWobble(u8 *, u8 *);
     int IsInsideEgg();
     int func_ov002_020d6998();
     dActor_c *FindEatTarget();
     void ClearMouthObject();
-    void func_ov002_020d71a0();
+    void ResetYoshiMouthAnim();
     int BlowOffCap();
     int DropStar();
-    void func_ov002_020d98b4();
+    void UpdateDizzyStars();
     int ThrowHeldObj();
     void func_ov002_020db8d8();
 
@@ -1100,7 +1100,7 @@ struct daPly_c : dActor_c {
     void PlayCharacterSound();           /* func_ov002_020e6330 */
 
     void EndAllPowerups();
-    void func_ov002_020bdb50(const int);
+    void ReleaseHeldAndMouthObjs(const int);
     void ClearHeldObjQueue();
     void EndMega();
     void EndMetal();
@@ -1161,70 +1161,70 @@ struct daPly_c : dActor_c {
     int func_ov002_020c3ea0();
     int UpdateEvent();
     void StartEvent(const u32);
-    int func_ov002_020c44c4();
-    int func_ov002_020c47f4();
-    void func_ov002_020c5444();
+    int TryStartLevelEntryEvent();
+    int TurnTowardStateTarget();
+    void SpawnStuckInGroundParticles();
     int CheckDeathBarrier();
     void CheckFellOutOfWorld();
     int Die(const int);
     int func_ov002_020c607c(const int, const int, int *);
     int TryEnterSquishState();
     int func_ov002_020c647c(const int);
-    int func_ov002_020c6538();
+    int TrySnapToGround();
     int func_ov002_020c6908();
     int TryEnterTeleportState();
     void func_ov002_020c6fe4();
 
     void func_ov002_020c70ac();
     void func_ov002_020c7194();
-    void func_ov002_020c71e0();
-    void func_ov002_020c7350();
-    void func_ov002_020c75f0();
-    int func_ov002_020c7cbc();
+    void FinishLevelEnter();
+    void UpdateLevelEnterLanding();
+    void UpdateLevelEnterFall();
+    int TryLoadReturnedKeyModel();
     void StartLevelEntry(const int);
     int func_ov002_020c7f10();
     void StartNoControlCamera();
     u8 UpdateHeadTrackTarget();
     int func_ov002_020c8540();
     int func_ov002_020c8714();
-    int func_ov002_020c897c();
-    int func_ov002_020c8a4c();
-    int func_ov002_020c8b54();
-    int func_ov002_020c8b78();
-    int func_ov002_020c8cb0();
-    int func_ov002_020c8d14();
-    int func_ov002_020c8f0c();
-    int func_ov002_020c8f80();
-    int func_ov002_020c904c();
+    int UpdateTalkToKeyDoor();
+    int UpdateWalkIntoStarDoor();
+    int UpdateWaitBeforeWalk();
+    int UpdateTalkToDoor();
+    int UpdateEnterDoor();
+    int UpdateMegaGrow();
+    int UpdateBooCageFall();
+    int UpdateBooCageShrink();
+    int UpdateBooCageRise();
     int func_ov002_020c9128();
-    int func_ov002_020c91bc();
+    int WaitNoControlMessage();
 
-    int func_ov002_020c924c();
+    int OpenNoControlMessage();
     int func_ov002_020c9288();
     int func_ov002_020c92fc();
     int func_ov002_020c94a4();
-    int func_ov002_020c965c();
+    int WaitForNoControlLanding();
     void func_ov002_020c9718();
-    void func_ov002_020c97e0();
+    void StartWaitForBigDoor();
     void StartHeadTrackTarget();
     void func_ov002_020c9840();
     void func_ov002_020c98a4();
-    void func_ov002_020c990c();
-    void func_ov002_020c9998();
-    void func_ov002_020c9a04();
-    void func_ov002_020c9ac0();
-    void func_ov002_020c9b10();
-    void func_ov002_020c9b5c();
-    void func_ov002_020c9b7c();
+    void StartCapTaken();
+    void StartTalkToDoor();
+    void StartMegaGrow();
+    void StartTalkToKeyDoor();
+    void StartWaitBeforeWalk();
+    void StartEnterStarDoor();
+    void StartBooCageJump();
     void func_ov002_020c9c00();
-    void func_ov002_020c9c4c();
+    void StartEnterDoor();
     void func_ov002_020c9cc0();
     void func_ov002_020c9d1c();
-    void func_ov002_020c9d68();
+    void StartNoControlFacingCamera();
     void ClearNoControl();
-    void func_ov002_020ca108();
+    void FinishDoorSequence();
     int func_ov002_020cede0();
-    void func_ov002_020de428();
+    void PlayBalloonBounceSound();
     int ReleaseOwl();
     int GrabOwl(dActor_c *, Vector3 *);
 
@@ -1237,7 +1237,7 @@ struct daPly_c : dActor_c {
        Player_ScaleByCharFactor). Parameters unnamed (see the Kuppa note
        above). */
     int HasControl();
-    void func_ov002_020be008();
+    void ApplyPendingHatCharacter();
     void ReleaseVsAnimFiles();
     void LoadVsAnimFiles();
     void SetSignAnim(const u32, const int, const fx32, const u16);
@@ -1266,24 +1266,24 @@ struct daPly_c : dActor_c {
     int func_ov002_020cc01c();
     void func_ov002_020cc05c(const u16);
     void func_ov002_020cc660(const int);
-    void func_ov002_020cd218(const int, int *, int *);
+    void SplitSpeedByPitch(const int, int *, int *);
     void func_ov002_020cd364();
     void func_ov002_020cd448();
-    void func_ov002_020cd550();
+    void UpdateSwimPitch();
     void func_ov002_020cd71c();
     int TryEnterWaterJumpState();
-    int func_ov002_020ce5f8();
-    void func_ov002_020ce798();
+    int UpdateSwimWaterSurface();
+    void ClampSwimHeight();
     void SpawnWaterSurfaceEffect(const int);
     void SpawnWaterSplash();
-    int func_ov002_020ceaf4();
+    int GetWaterIdleVertSpeed();
     int IsHeadUnderwater();
     void UpdateWaterCamera();
     int UpdateSwimHealth();
     fx32 ScaleSwimSpeed(const fx32);
     int func_ov002_020cef84();
     int GetCeilingGrateY();
-    void func_ov002_020cf2f8();
+    void UpdateCeilingGrateMove();
     void StopMoving();
     int func_ov002_020cfaf0();
     int func_ov002_020cfbdc();
@@ -1315,14 +1315,14 @@ struct daPly_c : dActor_c {
     int func_ov002_020d5c6c();
     int AddToHeldObjQueue(dActor_c *);
     void SpawnEgg();
-    int func_ov002_020d674c();
+    int HasSwallowableMouthObj();
     int func_ov002_020d6790();
     int TrySwallowPlayer(daPly_c *);
     int TakeIntoMouth(dActor_c *);
     void func_ov002_020d71ec(const int);
     void EndFire();
     void InitFire();
-    void func_ov002_020d8158();
+    void TryBecomeFireYoshi();
     int IsVulnerable();
     int func_ov002_020d8360(daPly_c *, const u32);
     int func_ov002_020d853c(dActor_c *);
@@ -1335,8 +1335,8 @@ struct daPly_c : dActor_c {
     int TakeDamage(const int, const int);
     void func_ov002_020d9a4c();
     void func_ov002_020d9aac();
-    void func_ov002_020d9c70();
-    int func_ov002_020d9dcc();
+    void ThrowSwungObj();
+    int TryStartSwingPlayer();
     int func_ov002_020da95c();
     int ReleaseHeldActor();
     int StartHolding(dActor_c *);
@@ -1353,12 +1353,12 @@ struct daPly_c : dActor_c {
     void func_ov002_020dc560();
     void TiltBodyButtSlide();
     int DeflectSlideOffWall();
-    void func_ov002_020dd5ec();
+    void StartPunchKickStep();
     int TryEnterDizzyStarsState();
     void func_ov002_020dd8f4();
-    void func_ov002_020dd908();
+    void KnockOffClimbingPlayers();
     int BeginAttack();
-    void func_ov002_020de3d0(s16 *, s16 *);
+    void UpdateBalloonWobble(s16 *, s16 *);
     void EndBalloon();
     int func_ov002_020dec70();
     void EndWings();
@@ -1367,13 +1367,13 @@ struct daPly_c : dActor_c {
     int GetLandingAnim();
     int TryEnterCrazedCrateState(dActor_c *);
     void func_ov002_020e0f38(const int);
-    void func_ov002_020e1c20();
+    void UpdateYoshiFlutter();
     void PlayJumpSound(const int);
     int CheckAirCancels();
     void UpdateAirMovement(const int, const int);
     void ApplyQuicksandToJump();
     int TryQuicksandJump();
-    int func_ov002_020e2ba8();
+    int TryMegaJump();
     int TrySteepJump();
     int CheckFallDamage();
     void ShakeCameraOnWarioLanding();
@@ -1404,9 +1404,9 @@ struct daPly_c : dActor_c {
     int func_ov002_020cd28c();
     int IsHangingFromCeiling();
     void func_ov002_020d2e74();
-    int func_ov002_020d5ab4();
-    int func_ov002_020d5cec();
-    int func_ov002_020d600c();
+    int TurnIntoYoshiEgg();
+    int BeSpitOut();
+    int IsHiddenInYoshiMouth();
     int func_ov002_020d85fc(daPly_c *, int);
     void func_ov002_020d8838();
     int BounceOffPlayer();
@@ -1416,7 +1416,7 @@ struct daPly_c : dActor_c {
     void func_ov002_020dc09c();
     int IsTornadoSpinning();
     int func_ov002_020df7f4();
-    void func_ov002_020df8f0();
+    void UpdateFlySteering();
     int IsSpinning();
     void func_ov002_020e25d4();
 };

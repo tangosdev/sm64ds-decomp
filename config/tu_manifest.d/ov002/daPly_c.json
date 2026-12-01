@@ -228,7 +228,7 @@
       "ordinal": 24
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020bdb50Ei",
+      "symbol": "_ZN7daPly_c23ReleaseHeldAndMouthObjsEi",
       "address": "0x020bdb50",
       "size": "0x000000c8",
       "legacy_source": "src/func_ov002_020bdb50.cpp",
@@ -291,7 +291,7 @@
       "ordinal": 33
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020be008Ev",
+      "symbol": "_ZN7daPly_c24ApplyPendingHatCharacterEv",
       "address": "0x020be008",
       "size": "0x000000f0",
       "legacy_source": "src/func_ov002_020be008.cpp",
@@ -935,7 +935,7 @@
       "ordinal": 125
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c44c4Ev",
+      "symbol": "_ZN7daPly_c23TryStartLevelEntryEventEv",
       "address": "0x020c44c4",
       "size": "0x0000029c",
       "legacy_source": "src/func_ov002_020c44c4.c",
@@ -949,7 +949,7 @@
       "ordinal": 127
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c47f4Ev",
+      "symbol": "_ZN7daPly_c21TurnTowardStateTargetEv",
       "address": "0x020c47f4",
       "size": "0x000000ec",
       "legacy_source": "src/func_ov002_020c47f4.cpp",
@@ -1033,7 +1033,7 @@
       "ordinal": 139
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c5444Ev",
+      "symbol": "_ZN7daPly_c27SpawnStuckInGroundParticlesEv",
       "address": "0x020c5444",
       "size": "0x000000a4",
       "legacy_source": "src/func_ov002_020c5444.cpp",
@@ -1152,7 +1152,7 @@
       "ordinal": 156
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c6538Ev",
+      "symbol": "_ZN7daPly_c15TrySnapToGroundEv",
       "address": "0x020c6538",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov002_020c6538.cpp",
@@ -1257,7 +1257,7 @@
       "ordinal": 171
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c71e0Ev",
+      "symbol": "_ZN7daPly_c16FinishLevelEnterEv",
       "address": "0x020c71e0",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov002_020c71e0.cpp",
@@ -1271,14 +1271,14 @@
       "ordinal": 173
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c7350Ev",
+      "symbol": "_ZN7daPly_c23UpdateLevelEnterLandingEv",
       "address": "0x020c7350",
       "size": "0x000002a0",
       "legacy_source": "src/func_ov002_020c7350.cpp",
       "ordinal": 174
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c75f0Ev",
+      "symbol": "_ZN7daPly_c20UpdateLevelEnterFallEv",
       "address": "0x020c75f0",
       "size": "0x00000248",
       "legacy_source": "src/func_ov002_020c75f0.c",
@@ -1292,7 +1292,7 @@
       "ordinal": 176
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c7cbcEv",
+      "symbol": "_ZN7daPly_c23TryLoadReturnedKeyModelEv",
       "address": "0x020c7cbc",
       "size": "0x00000114",
       "legacy_source": "src/func_ov002_020c7cbc.c",
@@ -1369,63 +1369,63 @@
       "ordinal": 187
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c897cEv",
+      "symbol": "_ZN7daPly_c19UpdateTalkToKeyDoorEv",
       "address": "0x020c897c",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov002_020c897c.c",
       "ordinal": 188
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8a4cEv",
+      "symbol": "_ZN7daPly_c22UpdateWalkIntoStarDoorEv",
       "address": "0x020c8a4c",
       "size": "0x00000108",
       "legacy_source": "src/func_ov002_020c8a4c.cpp",
       "ordinal": 189
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8b54Ev",
+      "symbol": "_ZN7daPly_c20UpdateWaitBeforeWalkEv",
       "address": "0x020c8b54",
       "size": "0x00000024",
       "legacy_source": "src/func_ov002_020c8b54.c",
       "ordinal": 190
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8b78Ev",
+      "symbol": "_ZN7daPly_c16UpdateTalkToDoorEv",
       "address": "0x020c8b78",
       "size": "0x00000138",
       "legacy_source": "src/func_ov002_020c8b78.cpp",
       "ordinal": 191
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8cb0Ev",
+      "symbol": "_ZN7daPly_c15UpdateEnterDoorEv",
       "address": "0x020c8cb0",
       "size": "0x00000064",
       "legacy_source": "src/func_ov002_020c8cb0.cpp",
       "ordinal": 192
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8d14Ev",
+      "symbol": "_ZN7daPly_c14UpdateMegaGrowEv",
       "address": "0x020c8d14",
       "size": "0x000001f8",
       "legacy_source": "src/func_ov002_020c8d14.c",
       "ordinal": 193
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8f0cEv",
+      "symbol": "_ZN7daPly_c17UpdateBooCageFallEv",
       "address": "0x020c8f0c",
       "size": "0x00000074",
       "legacy_source": "src/func_ov002_020c8f0c.cpp",
       "ordinal": 194
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c8f80Ev",
+      "symbol": "_ZN7daPly_c19UpdateBooCageShrinkEv",
       "address": "0x020c8f80",
       "size": "0x000000cc",
       "legacy_source": "src/func_ov002_020c8f80.cpp",
       "ordinal": 195
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c904cEv",
+      "symbol": "_ZN7daPly_c17UpdateBooCageRiseEv",
       "address": "0x020c904c",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov002_020c904c.c",
@@ -1439,14 +1439,14 @@
       "ordinal": 197
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c91bcEv",
+      "symbol": "_ZN7daPly_c20WaitNoControlMessageEv",
       "address": "0x020c91bc",
       "size": "0x00000090",
       "legacy_source": "src/func_ov002_020c91bc.c",
       "ordinal": 198
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c924cEv",
+      "symbol": "_ZN7daPly_c20OpenNoControlMessageEv",
       "address": "0x020c924c",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov002_020c924c.c",
@@ -1474,7 +1474,7 @@
       "ordinal": 202
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c965cEv",
+      "symbol": "_ZN7daPly_c23WaitForNoControlLandingEv",
       "address": "0x020c965c",
       "size": "0x000000bc",
       "legacy_source": "src/func_ov002_020c965c.c",
@@ -1495,7 +1495,7 @@
       "ordinal": 205
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c97e0Ev",
+      "symbol": "_ZN7daPly_c19StartWaitForBigDoorEv",
       "address": "0x020c97e0",
       "size": "0x00000018",
       "legacy_source": "src/func_ov002_020c97e0.c",
@@ -1523,49 +1523,49 @@
       "ordinal": 209
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c990cEv",
+      "symbol": "_ZN7daPly_c13StartCapTakenEv",
       "address": "0x020c990c",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov002_020c990c.c",
       "ordinal": 210
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9998Ev",
+      "symbol": "_ZN7daPly_c15StartTalkToDoorEv",
       "address": "0x020c9998",
       "size": "0x0000006c",
       "legacy_source": "src/func_ov002_020c9998.c",
       "ordinal": 211
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9a04Ev",
+      "symbol": "_ZN7daPly_c13StartMegaGrowEv",
       "address": "0x020c9a04",
       "size": "0x000000bc",
       "legacy_source": "src/func_ov002_020c9a04.c",
       "ordinal": 212
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9ac0Ev",
+      "symbol": "_ZN7daPly_c18StartTalkToKeyDoorEv",
       "address": "0x020c9ac0",
       "size": "0x00000050",
       "legacy_source": "src/func_ov002_020c9ac0.cpp",
       "ordinal": 213
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9b10Ev",
+      "symbol": "_ZN7daPly_c19StartWaitBeforeWalkEv",
       "address": "0x020c9b10",
       "size": "0x0000004c",
       "legacy_source": "src/func_ov002_020c9b10.c",
       "ordinal": 214
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9b5cEv",
+      "symbol": "_ZN7daPly_c18StartEnterStarDoorEv",
       "address": "0x020c9b5c",
       "size": "0x00000020",
       "legacy_source": "src/func_ov002_020c9b5c.c",
       "ordinal": 215
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9b7cEv",
+      "symbol": "_ZN7daPly_c16StartBooCageJumpEv",
       "address": "0x020c9b7c",
       "size": "0x00000084",
       "legacy_source": "src/func_ov002_020c9b7c.c",
@@ -1579,7 +1579,7 @@
       "ordinal": 217
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9c4cEv",
+      "symbol": "_ZN7daPly_c14StartEnterDoorEv",
       "address": "0x020c9c4c",
       "size": "0x00000074",
       "legacy_source": "src/func_ov002_020c9c4c.c",
@@ -1600,7 +1600,7 @@
       "ordinal": 220
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c9d68Ev",
+      "symbol": "_ZN7daPly_c26StartNoControlFacingCameraEv",
       "address": "0x020c9d68",
       "size": "0x0000007c",
       "legacy_source": "src/func_ov002_020c9d68.cpp",
@@ -1642,7 +1642,7 @@
       "ordinal": 226
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020ca108Ev",
+      "symbol": "_ZN7daPly_c18FinishDoorSequenceEv",
       "address": "0x020ca108",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov002_020ca108.cpp",
@@ -2034,7 +2034,7 @@
       "ordinal": 282
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cd218EiPiS0_",
+      "symbol": "_ZN7daPly_c17SplitSpeedByPitchEiPiS0_",
       "address": "0x020cd218",
       "size": "0x00000074",
       "legacy_source": "src/func_ov002_020cd218.cpp",
@@ -2090,7 +2090,7 @@
       "ordinal": 290
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cd550Ev",
+      "symbol": "_ZN7daPly_c15UpdateSwimPitchEv",
       "address": "0x020cd550",
       "size": "0x000001cc",
       "legacy_source": "src/func_ov002_020cd550.c",
@@ -2125,14 +2125,14 @@
       "ordinal": 295
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020ce5f8Ev",
+      "symbol": "_ZN7daPly_c22UpdateSwimWaterSurfaceEv",
       "address": "0x020ce5f8",
       "size": "0x000001a0",
       "legacy_source": "src/func_ov002_020ce5f8.c",
       "ordinal": 296
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020ce798Ev",
+      "symbol": "_ZN7daPly_c15ClampSwimHeightEv",
       "address": "0x020ce798",
       "size": "0x00000124",
       "legacy_source": "src/func_ov002_020ce798.c",
@@ -2153,7 +2153,7 @@
       "ordinal": 299
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020ceaf4Ev",
+      "symbol": "_ZN7daPly_c21GetWaterIdleVertSpeedEv",
       "address": "0x020ceaf4",
       "size": "0x00000060",
       "legacy_source": "src/func_ov002_020ceaf4.c",
@@ -2209,7 +2209,7 @@
       "ordinal": 307
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cf2f8Ev",
+      "symbol": "_ZN7daPly_c22UpdateCeilingGrateMoveEv",
       "address": "0x020cf2f8",
       "size": "0x0000008c",
       "legacy_source": "src/func_ov002_020cf2f8.c",
@@ -2727,7 +2727,7 @@
       "ordinal": 381
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d5ab4Ev",
+      "symbol": "_ZN7daPly_c16TurnIntoYoshiEggEv",
       "address": "0x020d5ab4",
       "size": "0x000001b8",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d5ab4.c",
@@ -2741,14 +2741,14 @@
       "ordinal": 383
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d5cecEv",
+      "symbol": "_ZN7daPly_c9BeSpitOutEv",
       "address": "0x020d5cec",
       "size": "0x000001e4",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d5cec.cpp",
       "ordinal": 384
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d5ed0Ev",
+      "symbol": "_ZN7daPly_c16HideInYoshiMouthEv",
       "address": "0x020d5ed0",
       "size": "0x00000064",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020d5ed0Ev.cpp",
@@ -2762,14 +2762,14 @@
       "ordinal": 386
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d5f98EPhS0_",
+      "symbol": "_ZN7daPly_c12GetEggWobbleEPhS0_",
       "address": "0x020d5f98",
       "size": "0x00000074",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020d5f98EPhS0_.cpp",
       "ordinal": 387
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d600cEv",
+      "symbol": "_ZN7daPly_c20IsHiddenInYoshiMouthEv",
       "address": "0x020d600c",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d600c.cpp",
@@ -2839,7 +2839,7 @@
       "ordinal": 397
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d674cEv",
+      "symbol": "_ZN7daPly_c22HasSwallowableMouthObjEv",
       "address": "0x020d674c",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d674c.c",
@@ -2895,7 +2895,7 @@
       "ordinal": 405
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d71a0Ev",
+      "symbol": "_ZN7daPly_c19ResetYoshiMouthAnimEv",
       "address": "0x020d71a0",
       "size": "0x0000004c",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020d71a0Ev.cpp",
@@ -2951,7 +2951,7 @@
       "ordinal": 413
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d8158Ev",
+      "symbol": "_ZN7daPly_c18TryBecomeFireYoshiEv",
       "address": "0x020d8158",
       "size": "0x000000d0",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d8158.c",
@@ -3119,7 +3119,7 @@
       "ordinal": 437
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d98b4Ev",
+      "symbol": "_ZN7daPly_c16UpdateDizzyStarsEv",
       "address": "0x020d98b4",
       "size": "0x000000f0",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020d98b4Ev.cpp",
@@ -3161,14 +3161,14 @@
       "ordinal": 443
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d9c70Ev",
+      "symbol": "_ZN7daPly_c13ThrowSwungObjEv",
       "address": "0x020d9c70",
       "size": "0x0000015c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d9c70.c",
       "ordinal": 444
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d9dccEv",
+      "symbol": "_ZN7daPly_c19TryStartSwingPlayerEv",
       "address": "0x020d9dcc",
       "size": "0x000001f8",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d9dcc.c",
@@ -3546,7 +3546,7 @@
       "ordinal": 498
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020dd5ecEv",
+      "symbol": "_ZN7daPly_c18StartPunchKickStepEv",
       "address": "0x020dd5ec",
       "size": "0x000001b0",
       "legacy_source": "src/unnamed/ov002/func_ov002_020dd5ec.c",
@@ -3581,7 +3581,7 @@
       "ordinal": 503
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020dd908Ev",
+      "symbol": "_ZN7daPly_c23KnockOffClimbingPlayersEv",
       "address": "0x020dd908",
       "size": "0x000000d8",
       "legacy_source": "src/unnamed/ov002/func_ov002_020dd908.c",
@@ -3651,14 +3651,14 @@
       "ordinal": 513
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020de3d0EPsS0_",
+      "symbol": "_ZN7daPly_c19UpdateBalloonWobbleEPsS0_",
       "address": "0x020de3d0",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/ov002/func_ov002_020de3d0.c",
       "ordinal": 514
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020de428Ev",
+      "symbol": "_ZN7daPly_c22PlayBalloonBounceSoundEv",
       "address": "0x020de428",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/ov002/func_ov002_020de428.c",
@@ -3819,7 +3819,7 @@
       "ordinal": 537
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020df8f0Ev",
+      "symbol": "_ZN7daPly_c17UpdateFlySteeringEv",
       "address": "0x020df8f0",
       "size": "0x00000500",
       "legacy_source": "src/unnamed/ov002/func_ov002_020df8f0.c",
@@ -4071,7 +4071,7 @@
       "ordinal": 573
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020e1c20Ev",
+      "symbol": "_ZN7daPly_c18UpdateYoshiFlutterEv",
       "address": "0x020e1c20",
       "size": "0x00000250",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e1c20.c",
@@ -4148,7 +4148,7 @@
       "ordinal": 584
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020e2ba8Ev",
+      "symbol": "_ZN7daPly_c11TryMegaJumpEv",
       "address": "0x020e2ba8",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e2ba8.cpp",
@@ -19584,7 +19584,7 @@
       "source": "0x02109e2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9b7cEv",
+      "symbol": "_ZN7daPly_c16StartBooCageJumpEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9b7c"
@@ -19934,7 +19934,7 @@
       "source": "0x02109f44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c990cEv",
+      "symbol": "_ZN7daPly_c13StartCapTakenEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c990c"
@@ -19954,7 +19954,7 @@
       "source": "0x02109f54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9b10Ev",
+      "symbol": "_ZN7daPly_c19StartWaitBeforeWalkEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9b10"
@@ -20524,7 +20524,7 @@
       "source": "0x0210a12c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c97e0Ev",
+      "symbol": "_ZN7daPly_c19StartWaitForBigDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c97e0"
@@ -20614,7 +20614,7 @@
       "source": "0x0210a174",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9998Ev",
+      "symbol": "_ZN7daPly_c15StartTalkToDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9998"
@@ -20694,7 +20694,7 @@
       "source": "0x0210a1b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9ac0Ev",
+      "symbol": "_ZN7daPly_c18StartTalkToKeyDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9ac0"
@@ -20724,7 +20724,7 @@
       "source": "0x0210a1cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9b5cEv",
+      "symbol": "_ZN7daPly_c18StartEnterStarDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9b5c"
@@ -20774,7 +20774,7 @@
       "source": "0x0210a1fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9c4cEv",
+      "symbol": "_ZN7daPly_c14StartEnterDoorEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9c4c"
@@ -20924,7 +20924,7 @@
       "source": "0x0210a274",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9d68Ev",
+      "symbol": "_ZN7daPly_c26StartNoControlFacingCameraEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9d68"
@@ -21114,7 +21114,7 @@
       "source": "0x0210a30c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c9a04Ev",
+      "symbol": "_ZN7daPly_c13StartMegaGrowEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c9a04"
@@ -21304,7 +21304,7 @@
       "source": "0x0210a3ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c71e0Ev",
+      "symbol": "_ZN7daPly_c16FinishLevelEnterEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c71e0"
@@ -21494,7 +21494,7 @@
       "source": "0x0210a45c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020e1c20Ev",
+      "symbol": "_ZN7daPly_c18UpdateYoshiFlutterEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020e1c20"
@@ -21514,7 +21514,7 @@
       "source": "0x0210a46c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c7350Ev",
+      "symbol": "_ZN7daPly_c23UpdateLevelEnterLandingEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c7350"
@@ -21554,7 +21554,7 @@
       "source": "0x0210a48c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN7daPly_c19func_ov002_020c75f0Ev",
+      "symbol": "_ZN7daPly_c20UpdateLevelEnterFallEv",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020c75f0"
