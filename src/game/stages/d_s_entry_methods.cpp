@@ -2122,10 +2122,10 @@ extern OamAttr data_02098c98[];
 extern OamAttr data_02098dd8[];
 extern OamAttr data_02098ef8[];
 extern OamAttr data_020990f8[];
-extern int data_ov001_020abd98[];
-extern int data_ov001_020ac218[];
-extern int data_ov001_020ac64c[];
-extern int data_ov001_020acb68[];
+extern OamAttr *data_ov001_020abd98[];
+extern OamAttr *data_ov001_020ac218[];
+extern OamAttr *data_ov001_020ac64c[];
+extern OamAttr *data_ov001_020acb68[];
 extern OamAttr data_ov075_0211cc64[];
 extern OamAttr data_ov075_0211cc8c[];
 extern OamAttr data_ov075_0211ccb4[];
@@ -2150,8 +2150,9 @@ int data_ov075_0211c97c[5] = {0xa002, 0xa402, 0xa802, 0xac02, 0xb002};
 int data_ov075_0211c990[5] = {0xa008, 0xa408, 0xa808, 0xac08, 0xb008};
 int data_ov075_0211c9a4[5] = {0xa006, 0xa406, 0xa806, 0xac06, 0xb006};
 int data_ov075_0211c9b8[5] = {0xa001, 0xa401, 0xa801, 0xac01, 0xb001};
-int *data_ov075_0211c9cc[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, data_ov001_020acb68,
-                               data_ov001_020ac64c, data_ov001_020ac218, data_ov001_020abd98};
+int *data_ov075_0211c9cc[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, (int *)data_ov001_020acb68,
+                               (int *)data_ov001_020ac64c, (int *)data_ov001_020ac218,
+                               (int *)data_ov001_020abd98};
 OamAttr *data_ov075_0211c9e0[5] = {data_ov075_0211cc8c, data_ov075_0211d04c, data_ov075_0211d104,
                                    data_ov075_0211ccb4, data_ov075_0211d264};
 OamAttr *data_ov075_0211c9f4[5] = {data_ov075_0211cc64, data_ov075_0211d014, data_ov075_0211d0c4,
