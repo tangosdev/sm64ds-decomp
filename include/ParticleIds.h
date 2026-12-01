@@ -126,10 +126,10 @@ enum ParticleId {
     kPtclMegaGroundPoundDryA = 0x05a,   /* daPly_c::St_GroundPound_Main */
     kPtclMegaGroundPuff = 0x05b,        /* daPly_c::SpawnMegaLandingPuff */
     kPtclMegaGroundPuffWater = 0x05c,   /* daPly_c::SpawnMegaLandingPuff */
-    kPtclMegaGrowA = 0x05d,             /* daPly_c::func_ov002_020c8d14 */
-    kPtclMegaGrowB = 0x05e,             /* daPly_c::func_ov002_020c8d14 */
-    kPtclMegaGrowStartA = 0x05f,        /* daPly_c::func_ov002_020c9a04 */
-    kPtclMegaGrowStartB = 0x060,        /* daPly_c::func_ov002_020c9a04 */
+    kPtclMegaGrowA = 0x05d,             /* daPly_c::UpdateMegaGrow */
+    kPtclMegaGrowB = 0x05e,             /* daPly_c::UpdateMegaGrow */
+    kPtclMegaGrowStartA = 0x05f,        /* daPly_c::StartMegaGrow */
+    kPtclMegaGrowStartB = 0x060,        /* daPly_c::StartMegaGrow */
     kPtclMegaRunningDust = 0x061,       /* Particle::MegaRunningSlidingDustAt */
     kPtclHeavyStepRipple = 0x062,       /* daPly_c::SpawnMegaFootstep */
     kPtclHeavyStep = 0x063,             /* daPly_c::SpawnMegaFootstep */
@@ -212,7 +212,7 @@ enum ParticleId {
     kPtclBubble = 0x0c4,                /* Particle::System::NewBubble */
     kPtclBalloonPowerA = 0x0c5,         /* EndBalloon */
     kPtclBalloonPowerB = 0x0c6,         /* EndBalloon */
-    kPtclStuckInGround = 0x0c7,         /* daPly_c::func_ov002_020c5444 */
+    kPtclStuckInGround = 0x0c7,         /* daPly_c::SpawnStuckInGroundParticles */
     kPtclWallBonk = 0x0c8,              /* daPly_c::StartWallBonk */
     kPtclPlayerHurtA = 0x0c9,           /* daPly_c::Hurt */
     kPtclPlayerHurtB = 0x0ca,           /* daPly_c::Hurt */
@@ -224,7 +224,7 @@ enum ParticleId {
     kPtclGroundPound = 0x0d3,           /* daPly_c::St_GroundPound_Main */
     kPtclGroundPoundDryA = 0x0d4,       /* daPly_c::St_GroundPound_Main */
     kPtclGroundPoundDryB = 0x0d5,       /* daPly_c::St_GroundPound_Main */
-    kPtclDizzyStars = 0x0d6,            /* daPly_c::func_ov002_020d98b4 */
+    kPtclDizzyStars = 0x0d6,            /* daPly_c::UpdateDizzyStars */
     kPtclRunningDust = 0x0da,           /* Particle::RunningSlidingDustAt */
     kPtclBigSplash = 0x0dd,             /* Particle::System::NewBigSplash */
     kPtclShallowWaterLand = 0x0de,      /* func_ov002_020d1f78 */

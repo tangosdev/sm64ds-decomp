@@ -1785,12 +1785,16 @@ int daPly_c::HasNoCap() {
     return mHasNoCap != 0;
 }
 
-void daPly_c::func_ov002_020bdb50(int arg) {
+/* Empties both hands: drops the held object (ClearHeldObjQueue, ReleaseHeldActor) and, with arg
+ * 0, clears Yoshi's mouth: resets the mouth anim, spits a swallowed player out through
+ * BeSpitOut, or hands any other object OnTurnIntoEgg (code 0 from OnYoshiTryEat leaves it in
+ * place). Callers: SetNewHatCharacter, St_InYoshiMouth_Init, UpdateCharacterChange. */
+void daPly_c::ReleaseHeldAndMouthObjs(int arg) {
     this->ClearHeldObjQueue();
     ReleaseHeldActor();
     if (arg != 0) return;
     if (this->mObjInMouth == 0) return;
-    this->func_ov002_020d71a0();
+    this->ResetYoshiMouthAnim();
     {
         int r = mObjInMouth->OnYoshiTryEat();
         if (r == 0) return;
@@ -1798,7 +1802,7 @@ void daPly_c::func_ov002_020bdb50(int arg) {
     {
         dActor_c *obj = mObjInMouth;
         if (IsPlayerActor(obj)) {
-            ((daPly_c *)obj)->func_ov002_020d5cec();
+            ((daPly_c *)obj)->BeSpitOut();
             (this->mStateFlags) &= ~2;
         } else {
             obj->OnTurnIntoEgg(*this);
@@ -1939,7 +1943,11 @@ void daPly_c::InitMega() {
     StartPowerupMusic(0x31);
 }
 
-void daPly_c::func_ov002_020be008() {
+/* Applies the character picked on the star-select screen: data_02092114 is written when a cap is
+ * chosen there and cleared in InitResources. Outside VS, after leaving St_LevelEnter with a
+ * different character than param1, it runs SetNewHatCharacter, SetNoControlState(8) and spawns
+ * actor 0x10d for the cap, then clears the pick. Callers: CheckWaterEntry, FinishLevelEnter. */
+void daPly_c::ApplyPendingHatCharacter() {
     if (IsVsMode())
         return;
     if (WasState(&data_ov002_021104b4) == 0)
@@ -1967,10 +1975,10 @@ void daPly_c::SetNewHatCharacter(unsigned int p1, unsigned int p2, bool p3) {
   if (p1 != mCharacter) {
     this->mCapFlags |= 0x8000;
   }
-  func_ov002_020bdb50(p2);
+  ReleaseHeldAndMouthObjs(p2);
   EndAllPowerups();
   if (this->IsState(data_ov002_02110604)) {
-      func_ov002_020d9c70();
+      ThrowSwungObj();
       func_ov002_020da95c();
       this->ChangeState(data_ov002_0211013c);
   }
@@ -2153,7 +2161,7 @@ void daPly_c::UpdateCharacterChange() {
                 (BCA_File *)data_ov002_020ff790[mm]->filePtr, 0, 0x1000, 0);
             data_ov002_020ff480[mCharFileBase + mPrevCharacter]->Release();
             mLoadedResourceFlags &= ~0x40;
-            func_ov002_020bdb50(0);
+            ReleaseHeldAndMouthObjs(0);
         } else {
             u8 a, b;
             u32 idxA;
@@ -2520,7 +2528,7 @@ void daPly_c::UpdatePosWithSurfaceForces(dCc_c *clsn) {
         this->mHorzSpeed = FX_MUL(saved, this->mFloorNormal.y);
     UpdatePos(clsn);
     this->mHorzSpeed = saved;
-    func_ov002_020ce798();
+    ClampSwimHeight();
 }
 
 /* Surface type 18, tested from CheckGroundEvents: with fewer than 80 stars (or any character
@@ -3261,7 +3269,7 @@ int daPly_c::CheckWaterEntry(int y) {
     }
 
     SpawnWaterSplash();
-    func_ov002_020be008();
+    ApplyPendingHatCharacter();
     return 1;
 }
 
@@ -4758,7 +4766,11 @@ void daPly_c::StartEvent(unsigned int idx) {
     mEventStep = 0;
 }
 
-int daPly_c::func_ov002_020c44c4() {
+/* First-entry events of a level. Nothing outside VS before the intro is done, nothing once a
+ * star of this level is collected; otherwise by sublevel it shows the one-time message 0x177
+ * (with the Kuppa message BGM) or runs StartEvent(7..12). Returns 1 only when the message was
+ * shown. Callers: FinishLevelEnter and the level-enter fly step. */
+int daPly_c::TryStartLevelEntryEvent() {
     extern void func_02012694(unsigned int id, const Vector3 *v);
     Vector3 pos;
     int state;
@@ -4857,7 +4869,10 @@ int daPly_c::St_Talk_Cleanup() {
     return 1;
 }
 
-int daPly_c::func_ov002_020c47f4() {
+/* St_Talk_Main's turn toward mStateTarget: eases the head pitch (mAngleYSpeed into mHeadRot[0],
+ * mHeadRotMode 3) to the target's vertical angle and mAngle.y to its horizontal angle; returns 1
+ * once both have arrived. */
+int daPly_c::TurnTowardStateTarget() {
     Vector3 vec;
     int r, a;
     fx32 y;
@@ -4898,11 +4913,11 @@ int daPly_c::St_Talk_Main() {
     switch (mStateStep) {
     case 0:
         if (mStateWork != 0)
-            func_ov002_020c47f4();
+            TurnTowardStateTarget();
         break;
     case 1:
         if (!this->IsAnim(0x64)) {
-            if (!func_ov002_020c47f4())
+            if (!TurnTowardStateTarget())
                 break;
         }
         mStateStep = 2;
@@ -5206,7 +5221,7 @@ int daPly_c::St_StuckInGround_Main() {
     case 2: {
         dExtAnmModel_c *anim = mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
         if (anim->WillHitFrame(data_ov002_020ff0ec[mStateStep])) {
-            func_ov002_020c5444();
+            SpawnStuckInGroundParticles();
             Sound::PlayBank0(0xb4, mCamSpacePos);
         }
     }
@@ -5221,7 +5236,9 @@ int daPly_c::St_StuckInGround_Main() {
     return 1;
 }
 
-void daPly_c::func_ov002_020c5444() {
+/* Dust burst of St_StuckInGround, 0x14000 above the feet: mStateArg 0 and 1 pick the 0xdb/0xdc
+ * and 0xd8/0xd9 effect pairs, anything else kPtclStuckInGround. */
+void daPly_c::SpawnStuckInGroundParticles() {
     Vector3 v;
     v.x = this->mPos.x;
     v.y = this->mPos.y;
@@ -5247,7 +5264,7 @@ int daPly_c::St_StuckInGround_Init() {
     unsigned char idx = mStateStep;
     this->SetAnim(data_ov002_0210a560[idx], 0x40000000, 0x1000, 0);
     Sound::PlayBank0(mGroundSoundType + 0x80, mCamSpacePos);
-    func_ov002_020c5444();
+    SpawnStuckInGroundParticles();
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mStateWork = 0;
@@ -5412,7 +5429,7 @@ int daPly_c::St_DeadPit_Init() {
     ReleaseHeldActor();
     if (mObjInMouth != 0) {
         if (IsPlayerActor(mObjInMouth)) {
-            ((daPly_c *)mObjInMouth)->func_ov002_020d5cec();
+            ((daPly_c *)mObjInMouth)->BeSpitOut();
             mStateFlags &= ~2;
             mObjInMouth->mEatingPlayer = 0;
         }
@@ -5760,7 +5777,10 @@ int daPly_c::func_ov002_020c647c(int y) {
     return r5;
 }
 
-int daPly_c::func_ov002_020c6538() {
+/* Probes down from 0x32000 above the feet; if the ground is within 0x64000 of the current height
+ * it snaps mPos.y (and mAttachOffsetY) onto it and returns 1, else returns 0. Callers:
+ * St_Squish_Main and the squish ground re-check. */
+int daPly_c::TrySnapToGround() {
     dBgCh_Gnd rg;
     Vector3 v;
     int y;
@@ -5859,7 +5879,7 @@ int daPly_c::St_Squish_Main() {
         }
         break;
     case 3:
-        if (mStateWork == 2 && func_ov002_020c6538() == 0) {
+        if (mStateWork == 2 && TrySnapToGround() == 0) {
             this->ChangeState(data_ov002_021101b4);
             return 1;
         }
@@ -5894,13 +5914,13 @@ int daPly_c::func_ov002_020c6908() {
         int old;
         this->mPos.y = mAttachOffsetY;
         old = this->mPos.y;
-        if (func_ov002_020c6538() == 0) {
+        if (TrySnapToGround() == 0) {
             this->ChangeState(data_ov002_021101b4);
             return 1;
         }
         this->mPos.y = old;
     } else if (mStateWork == 2) {
-        if (func_ov002_020c6538() == 0) {
+        if (TrySnapToGround() == 0) {
             this->ChangeState(data_ov002_021101b4);
             return 1;
         }
@@ -6193,12 +6213,17 @@ void daPly_c::func_ov002_020c7194() {
     if (this->FinishedAnim() == 0)
         return;
     mStateStep = 1;
-    if (func_ov002_020c44c4() != 0)
+    if (TryStartLevelEntryEvent() != 0)
         return;
     this->ChangeState(data_ov002_02110214);
 }
 
-void daPly_c::func_ov002_020c71e0() {
+/* Level-enter step 2, slot 2 of the 7-entry table St_LevelEnter_Main dispatches: sets
+ * mLevelEntryDone and returns early while data_0209f2bc is set; when mStateWaitTimer is 0 it
+ * goes to the swim state (entrance step 1) or the walk state, and for the walk state offers the
+ * star-count message after a star return without a key (mKeyModelId < 0 and gPrevReturnState 1)
+ * and then TryStartLevelEntryEvent; ends with ApplyPendingHatCharacter. */
+void daPly_c::FinishLevelEnter() {
     extern unsigned char gPrevReturnState[];
     mLevelEntryDone = 1;
     if (data_0209f2bc != 0)
@@ -6213,10 +6238,11 @@ void daPly_c::func_ov002_020c71e0() {
                 if (ShowStarCountMessage() != 0)
                     return;
             }
-            if (func_ov002_020c44c4() != 0) return;
+            if (TryStartLevelEntryEvent() != 0)
+                return;
         }
     }
-    func_ov002_020be008();
+    ApplyPendingHatCharacter();
 }
 
 extern "C" {
@@ -6239,11 +6265,15 @@ void func_ov002_020c72a4(daPly_c *player) {
         }
     }
     rg.mProbeHeight = 0x1f4000;
-    player->func_ov002_020c71e0();
+    player->FinishLevelEnter();
 }
 }
 
-void daPly_c::func_ov002_020c7350() {
+/* Level-enter step 1 (mStateWork index 1 of the table St_LevelEnter_Main dispatches): once
+ * grounded it plays the landing voices at their anim frames (anim 0x10 at 0x52, 0x85 at 0x20,
+ * 0xa5 at 0x23) and, when the anim ends, either spawns the key actor 0x11a for entrance steps
+ * 0x10/0x12 (work 6) or hands over to step 2, FinishLevelEnter. */
+void daPly_c::UpdateLevelEnterLanding() {
     typedef unsigned char u8;
     typedef unsigned short u16;
     typedef unsigned int u32;
@@ -6311,7 +6341,12 @@ void daPly_c::func_ov002_020c7350() {
     mStateWork = 2;
 }
 
-void daPly_c::func_ov002_020c75f0() {
+/* Level-enter step 0: plays sound 6 at frame 0 of anim 0x56 (airborne or not); while still
+ * airborne it also plays sound 0x28 (func_02012694, at mCamSpacePos) when mStateWaitTimer hits 1
+ * for entrance steps 0xb, 0xc and 0x12; on landing it plays the landing sound, heals 0x880 after
+ * a course return (gPrevReturnState 1 or 2), picks the landing anim by entrance step and moves
+ * to step 1. */
+void daPly_c::UpdateLevelEnterFall() {
     extern void func_02012694(unsigned int id, const Vector3 *);
     extern u8 gPrevReturnState;
     if (this->IsAnim(0x56))
@@ -6447,7 +6482,8 @@ int daPly_c::St_LevelEnter_Init() {
     case 12: {
         s32 idx;
         s16 cosv, sinv;
-        if (func_ov002_020c7cbc() != 0) mStateStep = 0x12;
+        if (TryLoadReturnedKeyModel() != 0)
+            mStateStep = 0x12;
         mPos.y += 0x64000;
         idx = ((u16)(s16)(mAngle.y + 0x8000) >> 4) * 2;
         cosv = FX_SinCosTable_[idx];
@@ -6462,7 +6498,8 @@ int daPly_c::St_LevelEnter_Init() {
     }
     case 8:
     case 9:
-        if (func_ov002_020c7cbc() != 0) mStateStep = 0x10;
+        if (TryLoadReturnedKeyModel() != 0)
+            mStateStep = 0x10;
         mStateTimer = 2;
         mStateArg = 1;
         mVertAccel = 0;
@@ -6514,7 +6551,10 @@ int daPly_c::St_LevelEnter_Init() {
     return 1;
 }
 
-int daPly_c::func_ov002_020c7cbc() {
+/* On returning from a key course (gPrevReturnState 1) maps gLastCourseSublevel
+ * 0x24/0x26/0x2d/0x2f/0x31 to mKeyModelId 0..4, loads that key's models and starts anim 0x53;
+ * returns 1 if a key was loaded. Called by St_LevelEnter_Init. */
+int daPly_c::TryLoadReturnedKeyModel() {
     extern u8 gPrevReturnState;
     if (gPrevReturnState == 1) {
         switch (gLastCourseSublevel) {
@@ -6606,7 +6646,7 @@ int daPly_c::func_ov002_020c7f10() {
 /* Picks the camera for a no-control kind: StartDanceCutscene(-1) for kinds 0, 1 and 0x11,
  * StartDanceCutscene(5) for kind 3, otherwise dCamera_c::SetNoControlState. Also starts
  * anim 0x19 (0xac underwater), zeroes the vertical speed and skips the ground update.
- * Called from func_ov002_020c7f10, func_ov002_020c8714 and func_ov002_020c965c. */
+ * Called from func_ov002_020c7f10, func_ov002_020c8714 and WaitForNoControlLanding. */
 void daPly_c::StartNoControlCamera() {
     extern dCamera_c *gCamera;
     u8 s = mNoCtrlKind;
@@ -6664,7 +6704,7 @@ int daPly_c::St_NoControl_Main() {
 
     switch (mStateStep) {
     case 0:
-        func_ov002_020c965c();
+        WaitForNoControlLanding();
         break;
     case 1:
         if (func_ov002_020c94a4() != 0)
@@ -6678,10 +6718,10 @@ int daPly_c::St_NoControl_Main() {
         func_ov002_020c9288();
         break;
     case 20:
-        func_ov002_020c924c();
+        OpenNoControlMessage();
         return 1;
     case 21:
-        if (func_ov002_020c91bc() != 0)
+        if (WaitNoControlMessage() != 0)
             return 1;
         break;
     case 3:
@@ -6704,31 +6744,31 @@ int daPly_c::St_NoControl_Main() {
         break;
     case 7:
     case 8:
-        func_ov002_020c8cb0();
+        UpdateEnterDoor();
         break;
     case 11:
-        func_ov002_020c904c();
+        UpdateBooCageRise();
         break;
     case 12:
-        func_ov002_020c8f80();
+        UpdateBooCageShrink();
         break;
     case 13:
-        func_ov002_020c8f0c();
+        UpdateBooCageFall();
         break;
     case 14:
-        func_ov002_020c8b54();
+        UpdateWaitBeforeWalk();
         break;
     case 15:
-        func_ov002_020c8a4c();
+        UpdateWalkIntoStarDoor();
         break;
     case 16:
-        func_ov002_020c897c();
+        UpdateUnlockKeyDoor();
         break;
     case 17:
-        func_ov002_020c8d14();
+        UpdateMegaGrow();
         break;
     case 18:
-        func_ov002_020c8b78();
+        UpdateUnlockStarDoor();
         break;
     case 19:
         if (mIsOpeningBigDoor == 0)
@@ -6892,7 +6932,10 @@ int daPly_c::func_ov002_020c8714() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c897c() {
+/* NoControl step 0x10 of kind 0xb (TryTalkToKeyDoor, started by StartUnlockKeyDoor; daDoor_c's
+ * St_UnlockingWithKey): plays sound 0x3b at frame 0x5f and 0x42 at 0x3c of the animation, and
+ * when it ends runs FinishDoorSequence and goes back to anim 0x47. */
+int daPly_c::UpdateUnlockKeyDoor() {
     extern void func_02012694(unsigned int a, const Vector3 *);
     int id;
 
@@ -6904,7 +6947,7 @@ int daPly_c::func_ov002_020c897c() {
         if (mModels.mBodyModels[id]->WillHitFrame(0x3c)) {
             func_02012694(0x42, &mCamSpacePos);
         } else if (this->FinishedAnim()) {
-            func_ov002_020ca108();
+            FinishDoorSequence();
             this->SetAnim(0x47, 0, 0x1000, 0);
             mRootMotionMode = 0;
         }
@@ -6912,7 +6955,10 @@ int daPly_c::func_ov002_020c897c() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c8a4c() {
+/* NoControl step 0xf of kind 0xa (TryEnterStarDoor): walks toward mStateTarget in anim 0x48; on
+ * the first arrival it re-aims mStateTarget 0x12c000 past mStateAnchor along the door angle in
+ * mAngleXSpeed, on the second it runs FinishDoorSequence. */
+int daPly_c::UpdateWalkIntoStarDoor() {
     int spd = this->mHorzSpeed >> 3;
     if (spd < 0x400) spd = 0x400;
     this->SetAnim(0x48, 0, spd, 0);
@@ -6925,13 +6971,15 @@ int daPly_c::func_ov002_020c8a4c() {
             static Vector3 sAnchorOff(0, 0, 0x12c000);
             Vec3_RotateYAndTranslate(&mStateTarget, &mStateAnchor, mAngleXSpeed, &sAnchorOff);
         } else {
-            func_ov002_020ca108();
+            FinishDoorSequence();
         }
     }
     return 0;
 }
 
-int daPly_c::func_ov002_020c8b54() {
+/* NoControl step 0xe: when the 20 frame mStateTimer set by StartWaitBeforeWalk runs out, sets
+ * the walking speed 0xa000 and moves to step 0xf. */
+int daPly_c::UpdateWaitBeforeWalk() {
     if (mStateTimer == 0) {
         this->mHorzSpeed = 0xa000;
         mStateStep = 0xf;
@@ -6939,7 +6987,11 @@ int daPly_c::func_ov002_020c8b54() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c8b78() {
+/* NoControl step 0x12 of kind 0xe (TryTalkToDoor, started by StartUnlockStarDoor; daDoor_c's
+ * St_UnlockingWithStar): dims the music to volume 0x14, plays sound 0x3a at frame 0x40, and when
+ * the anim ends shows the door message (0x188, or 0x29 when mStateArg is set) in front of the
+ * player. */
+int daPly_c::UpdateUnlockStarDoor() {
     Vector3 v;
     Sound::ChangeMusicVolume(0x14, 0x15666);
     {
@@ -6970,18 +7022,26 @@ int daPly_c::func_ov002_020c8b78() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c8cb0() {
+/* NoControl steps 7 and 8 of kind 7 (CanEnterDoor, started by StartEnterDoor): when the door
+ * anim ends, marks mIsOpeningBigDoor if a level change is queued (gNextSublevel >= 0), then
+ * FinishDoorSequence and back to anim 0x47. */
+int daPly_c::UpdateEnterDoor() {
     if (this->FinishedAnim()) {
         if (gNextSublevel >= 0)
             mIsOpeningBigDoor = 1;
-        func_ov002_020ca108();
+        FinishDoorSequence();
         mRootMotionMode = 0;
         this->SetAnim(0x47, 0, 0x1000, 0);
     }
     return 0;
 }
 
-int daPly_c::func_ov002_020c8d14() {
+/* NoControl step 0x11 (started by StartMegaGrow): grows mScale by 0xf0 a frame up to 0x3000,
+ * sparkles at anim frames 4 and 2 (kPtclMegaGrowA/B) and at frame 0x2f calls ClearNoControl
+ * (only mIsNoControl and collider flag 4) and starts the 600 frame Mega timer; from that frame a
+ * player not underwater may leave through CheckWaitCancels, and when the anim ends it returns to
+ * the walk state, or to MetalWaterGround underwater. */
+int daPly_c::UpdateMegaGrow() {
     Vector3 v;
     int val;
     int id;
@@ -7030,7 +7090,9 @@ int daPly_c::func_ov002_020c8d14() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c8f0c() {
+/* NoControl step 0xd of kind 9 (JumpIntoBooCage): keeps shrinking mScale by 0x80 a frame (floor
+ * 0) while falling; on landing it calls EnterBigBoosHaunt and moves to step 6. */
+int daPly_c::UpdateBooCageFall() {
     int *p0 = &this->mScale.x;
     int *p1 = &this->mScale.y;
     int *p2 = &this->mScale.z;
@@ -7049,7 +7111,10 @@ int daPly_c::func_ov002_020c8f0c() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c8f80() {
+/* NoControl step 0xc of kind 9: shrinks mScale by 0x80 a frame; at anim frame 1 the first pass
+ * only sets mStateArg, the next starts anim 0x43 head down (mAngle.x 0x4000, falling gravity,
+ * sound 0x1a) and moves to step 0xd, UpdateBooCageFall. */
+int daPly_c::UpdateBooCageShrink() {
 
     this->mScale.x -= 0x80;
     this->mScale.y -= 0x80;
@@ -7070,7 +7135,10 @@ int daPly_c::func_ov002_020c8f80() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c904c() {
+/* NoControl step 0xb of kind 9, after StartBooCageJump: slides x and z toward the cage in
+ * mStateTarget at 0x8000 a frame and lifts y toward 0x190000 above mGroundY; when the lift
+ * finishes it plays anim 0x56 and moves to step 0xc, UpdateBooCageShrink. */
+int daPly_c::UpdateBooCageRise() {
     typedef unsigned int u32;
     typedef int s32;
     typedef unsigned char u8;
@@ -7109,7 +7177,9 @@ int daPly_c::func_ov002_020c9128() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c91bc() {
+/* NoControl step 0x15: holds while a message is up (data_0209d660), then clears the actor-update
+ * flag 0x800000 and, when the anim ends, returns to the swim or walk state. */
+int daPly_c::WaitNoControlMessage() {
     extern int gNextActorUpdateMask;
     if (data_0209d660 != 0) return 1;
     mFlags &= ~0x800000;
@@ -7123,7 +7193,9 @@ int daPly_c::func_ov002_020c91bc() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c924c() {
+/* NoControl step 0x14: once mStateTimer runs out it opens the message whose id SetNoControlState
+ * stored in mAttachOffsetY and moves to step 0x15, WaitNoControlMessage. */
+int daPly_c::OpenNoControlMessage() {
     if (mStateTimer == 0) {
         Message::OpenMessage((short)mAttachOffsetY);
         mStateStep = 0x15;
@@ -7248,7 +7320,10 @@ int daPly_c::func_ov002_020c94a4() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c965c() {
+/* NoControl step 0: waits until the player is on the ground or underwater, then starts the no-
+ * control camera for kinds 0, 1, 2, 3 and 0x11, plays anim 0x6b at step 9 for kind 8, and for
+ * every other kind stands still in anim 0x47 at step 3. */
+int daPly_c::WaitForNoControlLanding() {
     u8 st;
 
     if (mIsAirborne == 0 || mIsUnderwater != 0) {
@@ -7271,7 +7346,7 @@ void daPly_c::func_ov002_020c9718() {
     int r2;
     if (mIsUnderwater == 0)
         return;
-    mSpeed.y = func_ov002_020ceaf4();
+    mSpeed.y = GetWaterIdleVertSpeed();
     r2 = gWaterHeight - 0x50000;
     if (mPos.y < r2)
         return;
@@ -7293,7 +7368,10 @@ int daPly_c::St_NoControl_Init() {
     return 1;
 }
 
-void daPly_c::func_ov002_020c97e0() {
+/* NoControl kind 0x13 init: step 0x13 with speed zero. CanEnterDoor and TryExitWhiteDoorWithStar
+ * accept that step while mIsOpeningBigDoor is set, and St_NoControl_Main returns to the walk
+ * state once the flag clears. FinishDoorSequence parks at the same step. */
+void daPly_c::StartWaitForBigDoor() {
     mStateStep = 19;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
@@ -7333,7 +7411,11 @@ void daPly_c::func_ov002_020c98a4() {
     gCamera->SetFocusPlayerState(mPlayerNo);
 }
 
-void daPly_c::func_ov002_020c990c() {
+/* NoControl kind 0xf init: daObjMarioCap_c::Taken asks for it (SetNoControlState(0xf), then
+ * SetNewHatCharacter). Sets mHasNoCap; airborne goes to step 0x16 with anim 0x54, otherwise step
+ * 0x17 with anim 0x98, which clears mHasNoCap again at frame 0x1c, so the player puts the cap
+ * on; plays voice 0x29. */
+void daPly_c::StartPutOnCap() {
     this->mHasNoCap = 1;
     if (this->mIsAirborne) {
         this->mStateStep = 0x16;
@@ -7347,7 +7429,10 @@ void daPly_c::func_ov002_020c990c() {
     Sound::PlayCharVoice(this->mCharacter, 0x29, this->mCamSpacePos);
 }
 
-void daPly_c::func_ov002_020c9998() {
+/* NoControl kind 0xe init (TryTalkToDoor, daDoor_c's St_UnlockingWithStar): step 0x12, anim
+ * 0x92, spawns actor 0xb2 (daStar_c) at the player and stands still; UpdateUnlockStarDoor runs
+ * from there. */
+void daPly_c::StartUnlockStarDoor() {
     this->mStateStep = 0x12;
     this->SetAnim(0x92, 0x40000000, 0x1000, 0);
     dActor_c::Spawn(0xb2, 0xffff, this->mPos, &this->mAngle, this->mAreaId, -1);
@@ -7355,7 +7440,9 @@ void daPly_c::func_ov002_020c9998() {
     this->mSpeed.y = 0;
 }
 
-void daPly_c::func_ov002_020c9a04() {
+/* NoControl kind 0xd init (the Mega Mushroom grab): step 0x11, anim 0x9a and the two start
+ * sparkles kPtclMegaGrowStartA/B; UpdateMegaGrow does the growing. */
+void daPly_c::StartMegaGrow() {
     Vector3 v;
 
     mStateStep = 0x11;
@@ -7374,7 +7461,9 @@ void daPly_c::func_ov002_020c9a04() {
     Particle::System::NewSimple(kPtclMegaGrowStartB, v.x, v.y, v.z);
 }
 
-void daPly_c::func_ov002_020c9ac0() {
+/* NoControl kind 0xb init (TryTalkToKeyDoor, daDoor_c's St_UnlockingWithKey): root motion on,
+ * ground update and body collision off, no gravity, step 0x10, anim 0x93. */
+void daPly_c::StartUnlockKeyDoor() {
     mRootMotionMode = 1;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
@@ -7385,7 +7474,9 @@ void daPly_c::func_ov002_020c9ac0() {
     this->SetAnim(0x93, 0x40000000, 0x1000, 0);
 }
 
-void daPly_c::func_ov002_020c9b10() {
+/* NoControl kind 0xc init and the tail of StartEnterStarDoor: step 0xe, anim 0x47, mStateTimer
+ * 20, standing still; UpdateWaitBeforeWalk starts the walk when the timer runs out. */
+void daPly_c::StartWaitBeforeWalk() {
     mStateStep=0xe;
     this->SetAnim(0x47, 0, 0x1000, 0);
     mStateTimer = 20;
@@ -7393,14 +7484,18 @@ void daPly_c::func_ov002_020c9b10() {
     this->mSpeed.y = 0;
 }
 
-void daPly_c::func_ov002_020c9b5c() {
+/* NoControl kind 0xa init (TryEnterStarDoor): ground update and body collision off, no gravity,
+ * then StartWaitBeforeWalk. */
+void daPly_c::StartEnterStarDoor() {
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
     this->mVertAccel = 0;
-    func_ov002_020c9b10();
+    StartWaitBeforeWalk();
 }
 
-void daPly_c::func_ov002_020c9b7c() {
+/* NoControl kind 9 init (JumpIntoBooCage): step 0xb with body collision off; airborne it plays
+ * anim 0x56 and sound 6, otherwise anim 0x4f and PlayJumpSound. */
+void daPly_c::StartBooCageJump() {
     this->mStateStep = 0xb;
     this->mIsBodyClsnEnabled = 0;
     if (this->mIsAirborne) {
@@ -7424,7 +7519,10 @@ void daPly_c::func_ov002_020c9c00() {
     this->mSpeed.y = 0;
 }
 
-void daPly_c::func_ov002_020c9c4c() {
+/* NoControl kind 7 init (CanEnterDoor leaves the door side 0 or 1 in mStateStep): starts the
+ * door anim data_ov002_020ff118[side] and moves to step 7 + side, UpdateEnterDoor, with root
+ * motion on and ground update and body collision off. */
+void daPly_c::StartEnterDoor() {
     this->SetAnim(data_ov002_020ff118[mStateStep], 0x40000000, 0x1000, 0);
     this->mStateStep += 7;
     mRootMotionMode = 1;
@@ -7454,7 +7552,10 @@ void daPly_c::func_ov002_020c9d1c() {
     this->mSpeed.y = 0;
 }
 
-void daPly_c::func_ov002_020c9d68() {
+/* NoControl kind 4 init (daWanwan's stump asks for it; func_ov002_020c9de4 calls it too): turns
+ * the player to face the camera (GetAngleToCamera), clears step and mStateArg and stands still,
+ * starting anim 0x54 first if airborne or riding a shell. */
+void daPly_c::StartNoControlFacingCamera() {
     if (mIsAirborne != 0 || IsRidingShell(this)) {
         this->SetAnim(0x54, 0x40000000, 0x1000, 0);
     }
@@ -7472,7 +7573,7 @@ void func_ov002_020c9de4(daPly_c *player) {
     player->EndVanish();
     player->EndMega();
     player->EndFire();
-    player->func_ov002_020c9d68();
+    player->StartNoControlFacingCamera();
 }
 }
 
@@ -7581,7 +7682,9 @@ int daPly_c::IsStateNoControl() {
     return this->IsState(data_ov002_0211022c);
 }
 
-void daPly_c::func_ov002_020ca108() {
+/* Common end of the door steps: with mIsOpeningBigDoor set it parks at step 0x13 (see
+ * StartWaitForBigDoor), otherwise it returns to the walk state. */
+void daPly_c::FinishDoorSequence() {
 
     if (mIsOpeningBigDoor) {
         mStateStep = 0x13;
@@ -8622,7 +8725,7 @@ int daPly_c::St_Shell_Main() {
                 PlayJumpSound(0);
                 return 1;
             } else if (data_0209f498[gActivePlayerSlot].held & 0x400) {
-                if (func_ov002_020d674c()) {
+                if (HasSwallowableMouthObj()) {
                     this->ChangeState(data_ov002_0211004c);
                 } else {
                     mStateStep = 0;
@@ -8699,7 +8802,7 @@ int daPly_c::St_HurtWater_Main() {
     if (UpdateSwimHealth())
         return 1;
     ApproachLinear(mHorzSpeed, 0, 0x800);
-    int t = func_ov002_020ceaf4();
+    int t = GetWaterIdleVertSpeed();
     ApproachLinear(mSpeed.y, t, 0x800);
     if (this->FinishedAnim()) {
         if ((mStateStep & 1) == 0) {
@@ -8948,7 +9051,9 @@ int daPly_c::St_Swim_Cleanup() {
     return 1;
 }
 
-void daPly_c::func_ov002_020cd218(int v, int *out1, int *out2) {
+/* Splits a speed along the swim pitch mPrevAngle.x: *out1 = v * cos, *out2 = -(v * sin), through
+ * FX_SinCosTable_. Called by St_Swim_Main. */
+void daPly_c::SplitSpeedByPitch(int v, int *out1, int *out2) {
     *out1 = FX_MUL(v, FX_SinCosTable_[((unsigned short)mPrevAngle.x >> 4) * 2 + 1]);
     *out2 = -FX_MUL(v, FX_SinCosTable_[((unsigned short)mPrevAngle.x >> 4) * 2]);
 }
@@ -9026,7 +9131,10 @@ void daPly_c::func_ov002_020cd448() {
     mAngle.z = mAngleXSpeed;
 }
 
-void daPly_c::func_ov002_020cd550() {
+/* St_Swim_Main: eases the pitch mPrevAngle.x toward the stick-scaled target (steps of 0x100
+ * while positive, 0x200 otherwise), settles it against floors and walls, then derives the body
+ * tilt mAngle.x (6/10 diving, 10/8 rising) and the model offsets from it. */
+void daPly_c::UpdateSwimPitch() {
     short lim, v, w, a;
     int step, idx;
 
@@ -9166,7 +9274,7 @@ int daPly_c::St_Swim_Main() {
     t4 = (data_0209f498[gActivePlayerSlot].held) & 0x802;
     mAngleXSpeed = mAngle.z;
     func_ov002_020cd71c();
-    func_ov002_020cd550();
+    UpdateSwimPitch();
 
     if (mJumpComboTimer != 0) {
         pos = mPos;
@@ -9373,12 +9481,12 @@ int daPly_c::St_Swim_Main() {
         break;
     }
 
-    func_ov002_020cd218(mPrevVertSpeed, &mHorzSpeed, &mSpeed.y);
+    SplitSpeedByPitch(mPrevVertSpeed, &mHorzSpeed, &mSpeed.y);
     {
         int *pa8 = (int *)((unsigned int)(&mSpeed.y));
-        *pa8 = *pa8 + func_ov002_020ceaf4();
+        *pa8 = *pa8 + GetWaterIdleVertSpeed();
     }
-    if (func_ov002_020ce5f8() != 0)
+    if (UpdateSwimWaterSurface() != 0)
         return 1;
     AdvanceAnims();
     return 1;
@@ -9473,7 +9581,11 @@ inline u32 Particle::System::NewBubble(const Vector3 &pos) {
     return NewBubble(pos.x, pos.y, pos.z);
 }
 
-int daPly_c::func_ov002_020ce5f8() {
+/* St_Swim_Main: holds the player at gWaterHeight - 0x50000 (clamps a rising player to it, and
+ * leaves the water for the walk state when standing on the floor above it), plays sound 0x17 and
+ * the surface effect while the head is out, and drips bubbles with sound 0xb while body
+ * transform 15 is under water. */
+int daPly_c::UpdateSwimWaterSurface() {
     int y, threshold;
     Vector3 pos;
 
@@ -9529,7 +9641,10 @@ int daPly_c::func_ov002_020ce5f8() {
     return 0;
 }
 
-void daPly_c::func_ov002_020ce798() {
+/* Swim state only: pins mPos.y to at most gWaterHeight - 0x50000 unless standing on ground, and
+ * pushes the player down 0x4000 a frame when the ceiling line above (0x50000 to 0x96000) leaves
+ * less than 0x82000 of headroom. Caller: UpdatePosWithSurfaceForces. */
+void daPly_c::ClampSwimHeight() {
     Vector3 v1, v2;
 
     if (!IsState(data_ov002_0211067c))
@@ -9610,7 +9725,10 @@ void daPly_c::SpawnWaterSplash() {
         Sound::PlayBank0(0x16, mCamSpacePos);
 }
 
-int daPly_c::func_ov002_020ceaf4() {
+/* Vertical speed while treading water: 0x1800 (up) when less than 0x1f4000 below the surface
+ * level, otherwise a sink rate scaled from data_ov002_020ff1e0[param1]. Used by St_Swim_Main,
+ * St_HurtWater_Main, St_Swallow_Main and the no-control underwater idle. */
+int daPly_c::GetWaterIdleVertSpeed() {
     int v;
     if (gWaterHeight - 0x50000 - mPos.y < 0x1f4000)
         return 0x1800;
@@ -9831,7 +9949,9 @@ int daPly_c::GetCeilingGrateY() {
     return (int)0x80000000;
 }
 
-void daPly_c::func_ov002_020cf2f8() {
+/* St_CeilingGrate_Main: while the stick is held, accelerates mHorzSpeed toward a stick-scaled
+ * speed (up to 0x8000) and turns mAngle.y toward the stick direction. */
+void daPly_c::UpdateCeilingGrateMove() {
     extern ControllerInput data_0209f498[];
     if (data_0209f498[gActivePlayerSlot].mag == 0)
         return;
@@ -9863,7 +9983,7 @@ int daPly_c::St_CeilingGrate_Main() {
             return 1;
         }
         if (data_0209f498[gActivePlayerSlot].pressed & 0x400) {
-            if (func_ov002_020d674c() != 0)
+            if (HasSwallowableMouthObj() != 0)
                 this->ChangeState(data_ov002_0211004c);
             else
                 this->ChangeState(data_ov002_021105a4);
@@ -9897,7 +10017,7 @@ int daPly_c::St_CeilingGrate_Main() {
         }
         break;
     case 2:
-        func_ov002_020cf2f8();
+        UpdateCeilingGrateMove();
         spd = mHorzSpeed >> 3;
         if (spd < 0x800)
             spd = 0x800;
@@ -11022,7 +11142,7 @@ int daPly_c::St_HoldLight_Main() {
             this->ChangeState(data_ov002_021101b4);
             return 1;
         }
-        if (func_ov002_020d9dcc()) {
+        if (TryStartSwingPlayer()) {
             return 1;
         }
 
@@ -11745,7 +11865,7 @@ int daPly_c::CheckGroundCancels(int arg) {
             return BeginAttack() != 0;
         }
         if ((data_0209f498[gActivePlayerSlot].held & 0x400) && (arg & 1) == 0) {
-            if (func_ov002_020d674c() != 0) {
+            if (HasSwallowableMouthObj() != 0) {
                 ChangeState(data_ov002_0211004c);
             } else {
                 mStateStep = 0;
@@ -12703,7 +12823,11 @@ int daPly_c::Shock(unsigned int j) {
     return 1;
 }
 
-int daPly_c::func_ov002_020d5ab4() {
+/* Called on the player inside Yoshi's mouth when Yoshi swallows: copies Yoshi's angles, puts the
+ * player 0x64000 behind him, spawns a daYegg_c (actor 9, param 2) that points back at the
+ * player, hides the player (mOpacity 0), starts the 210 frame egg timer at step 3 and clears the
+ * eater link. */
+int daPly_c::TurnIntoYoshiEgg() {
     typedef long long s64;
     Vector3 pos;
     void *spawned;
@@ -12754,7 +12878,7 @@ int daPly_c::func_ov002_020d5c6c() {
     if (f == 0)
         return 0;
     p = (void *)mObjInMouth;
-    if (p == 0 || ((daPly_c *)p)->func_ov002_020d600c() == 0) {
+    if (p == 0 || ((daPly_c *)p)->IsHiddenInYoshiMouth() == 0) {
         *(u16 *)(void *)(int)(&mStateFlags) &= ~2;
         return 0;
     }
@@ -12762,7 +12886,11 @@ int daPly_c::func_ov002_020d5c6c() {
     return 1;
 }
 
-int daPly_c::func_ov002_020d5cec() {
+/* Spits a player out of Yoshi's mouth (only from St_InYoshiMouth): copies Yoshi's angles,
+ * launches at 0x18000 horizontally and vertically in anim 0x56, places the player 0x50000 ahead
+ * of Yoshi (or at him if a wall is in the way), shows him again (mOpacity 0x1f) and goes to step
+ * 2 with a 4 frame timer and mIsTakingDamage set. */
+int daPly_c::BeSpitOut() {
     daPly_c *player = (daPly_c *)this;
     Vector3 v1;
     Vector3 v2;
@@ -12818,7 +12946,10 @@ int daPly_c::func_ov002_020d5cec() {
     return 1;
 }
 
-int daPly_c::func_ov002_020d5ed0() {
+/* Called on a player Yoshi has just taken into his mouth: if he is not in St_InYoshiMouth the
+ * eater link is dropped and he returns to the walk state; otherwise step 1 with a 90 frame timer
+ * and mOpacity 0 (see IsHiddenInYoshiMouth). */
+int daPly_c::HideInYoshiMouth() {
 
     if (!this->IsState(data_ov002_02110064)) {
         this->mEatingPlayer = 0;
@@ -12843,7 +12974,10 @@ int daPly_c::EatenByYoshi(daPly_c *yoshi) {
     return 1;
 }
 
-int daPly_c::func_ov002_020d5f98(unsigned char *a, unsigned char *b) {
+/* daYegg_c asks its player each frame: while the player is inside the egg (St_InYoshiMouth step
+ * 3) and mStateWork is non-zero it returns 1 with a random 0..3 in *a (which tilt pair to use)
+ * and mStateWork in *b (the tilt scale). */
+int daPly_c::GetEggWobble(unsigned char *a, unsigned char *b) {
     extern LevelRng data_ov002_0210e160;
 
     if (this->IsState(data_ov002_02110064) && this->mStateStep == 3 && this->mStateWork != 0) {
@@ -12854,7 +12988,9 @@ int daPly_c::func_ov002_020d5f98(unsigned char *a, unsigned char *b) {
     return 0;
 }
 
-int daPly_c::func_ov002_020d600c() {
+/* 1 while the player is in St_InYoshiMouth step 1, the hidden stage HideInYoshiMouth starts.
+ * Asked by func_ov002_020d5c6c. */
+int daPly_c::IsHiddenInYoshiMouth() {
     if (this->IsState(data_ov002_02110064)) {
         if (this->mStateStep == 1)
             return 1;
@@ -12917,7 +13053,7 @@ int daPly_c::St_InYoshiMouth_Main() {
         u32 t;
         int d;
         if (r4 != 0 && eater->mObjInMouth != this) {
-            if ((this)->func_ov002_020d5cec())
+            if ((this)->BeSpitOut())
                 return 1;
         }
             {
@@ -12981,7 +13117,7 @@ int daPly_c::St_InYoshiMouth_Main() {
 int daPly_c::St_InYoshiMouth_Init() {
     unsigned int r3;
 
-    func_ov002_020bdb50(0);
+    ReleaseHeldAndMouthObjs(0);
     r3 = 0;
     mStateWork = (unsigned char)r3;
     mStatePhase = (unsigned char)r3;
@@ -13028,7 +13164,7 @@ int daPly_c::St_Swallow_Main() {
     dActor_c *p360;
 
     if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(3)) {
-        func_ov002_020d71a0();
+        ResetYoshiMouthAnim();
     } else if (mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)]->WillHitFrame(7) != 0) {
         p360 = mObjInMouth;
         if (p360 != 0) {
@@ -13036,7 +13172,7 @@ int daPly_c::St_Swallow_Main() {
                 p360->mAngle.x = mAngle.x;
                 p360->mAngle.y = mAngle.y;
                 p360->mAngle.z = mAngle.z;
-                ((daPly_c *)(void *)mObjInMouth)->func_ov002_020d5ab4();
+                ((daPly_c *)(void *)mObjInMouth)->TurnIntoYoshiEgg();
                 Sound::PlayCharVoice(0, 0x100, mCamSpacePos);
             } else {
                 p360->OnTurnIntoEgg(*this);
@@ -13057,7 +13193,7 @@ int daPly_c::St_Swallow_Main() {
         mObjInMouth = 0;
     }
     if (mIsUnderwater != 0) {
-        mSpeed.y += func_ov002_020ceaf4();
+        mSpeed.y += GetWaterIdleVertSpeed();
     }
     if (this->FinishedAnim()) {
         if (mIsUnderwater != 0) {
@@ -13093,7 +13229,11 @@ void daPly_c::RegisterEggCoinCount(unsigned int count, bool b2, bool b3) {
         mEggParams |= 0x80;
 }
 
-int daPly_c::func_ov002_020d674c() {
+/* True when the object in Yoshi's mouth answers OnYoshiTryEat() with 6, so the 0x400 button
+ * swallows instead of the usual action. Used by CheckAirCancels and the Fly and CeilingGrate
+ * mains (pressed 0x400, otherwise St_GroundPound) and by St_Shell_Main and CheckGroundCancels
+ * (held 0x400, otherwise St_Crouch). */
+int daPly_c::HasSwallowableMouthObj() {
     dActor_c *o = mObjInMouth;
     if (o == 0)
         return 0;
@@ -13387,16 +13527,19 @@ dActor_c *daPly_c::FindEatTarget() {
     return best;
 }
 
-/* Zeroes mObjInMouth and calls func_ov002_020d71a0 to reset head model 3's anim. Called from
+/* Zeroes mObjInMouth and calls ResetYoshiMouthAnim to reset head model 3's anim. Called from
  * daBmb_c::Explode, daStar_c::Behavior, St_YoshiPower_Cleanup, St_YoshiPower_Main,
  * St_CrazedCrate_Main and func_ov002_020d7430. */
 void daPly_c::ClearMouthObject() {
 
     this->mObjInMouth = 0;
-    func_ov002_020d71a0();
+    ResetYoshiMouthAnim();
 }
 
-void daPly_c::func_ov002_020d71a0() {
+/* Puts Yoshi's mouth back to rest: clears mUseAltBodyModel and restarts head model 3's animation
+ * from data_ov002_0210eb88 at frame 0. Callers: ClearMouthObject, St_Swallow_Main,
+ * St_YoshiPower_Init and Cleanup, ReleaseHeldAndMouthObjs. */
+void daPly_c::ResetYoshiMouthAnim() {
     struct G {
         int w[2];
     };
@@ -13469,7 +13612,7 @@ int daPly_c::St_YoshiPower_Cleanup() {
         }
     } else {
         if (mObjInMouth == 0 && mFireBreaths == 0)
-            func_ov002_020d71a0();
+            ResetYoshiMouthAnim();
     }
     return 1;
 }
@@ -13566,7 +13709,7 @@ int daPly_c::St_YoshiPower_Main() {
                 dActor_c *o = mObjInMouth;
                 if (IsPlayerActor(o)) {
                     o->mFlags &= ~0x20000;
-                    if (((daPly_c *)mObjInMouth)->func_ov002_020d5ed0() == 0) {
+                    if (((daPly_c *)mObjInMouth)->HideInYoshiMouth() == 0) {
                         ClearMouthObject();
                     }
                 } else {
@@ -13676,7 +13819,7 @@ int daPly_c::St_YoshiPower_Main() {
             obj0 = mObjInMouth;
             if (obj0 != 0) {
                 if (IsPlayerActor(obj0)) {
-                    ((daPly_c *)obj0)->func_ov002_020d5cec();
+                    ((daPly_c *)obj0)->BeSpitOut();
                     mStateFlags &= ~2;
                 } else {
                     (obj0)->mFlags |= 0x80000;
@@ -13782,7 +13925,7 @@ int daPly_c::St_YoshiPower_Init() {
         } else if (mObjInMouth == 0) {
             this->SetAnim(0x6c, 0x40000000, 0x1000, 0);
             if (mUseAltBodyModel != 0) {
-                func_ov002_020d71a0();
+                ResetYoshiMouthAnim();
             }
             mStateStep = 0;
             mStateArg = 0;
@@ -13831,7 +13974,11 @@ void daPly_c::InitFire() {
     mIsFire = 1;
 }
 
-void daPly_c::func_ov002_020d8158() {
+/* Per-frame fire check of Behavior, only for character 3 (any other clears mStateFlags bit
+ * 0x1000): when that bit is set outside St_YoshiPower, St_Swallow and no-control it runs
+ * InitFire, sets mFireBreaths to 1, clears the held queue and switches to the alternate body
+ * model. */
+void daPly_c::TryBecomeFireYoshi() {
     if (param1 != 3) {
         mStateFlags &= ~0x1000;
         return;
@@ -13873,7 +14020,7 @@ int daPly_c::St_DizzyStars_Cleanup() {
 /* the walk state */
 int daPly_c::St_DizzyStars_Main() {
 
-    func_ov002_020d98b4();
+    UpdateDizzyStars();
     /* Read SIGNED on purpose. mStateTimer is u16 and every other user treats
        it that way, but this test is `> 0` against a signed short, which is a
        bgt rather than a bhi. Spelling it unsigned changes the instruction. */
@@ -14270,7 +14417,7 @@ int daPly_c::Hurt(const Vector3 &a, u32 b, fx32 dmg, u8 scaleByChar, u8 arg5, u8
     eaten = this->mObjInMouth;
     if (eaten != 0) {
         if (IsPlayerActor(eaten)) {
-            ((daPly_c *)eaten)->func_ov002_020d5cec();
+            ((daPly_c *)eaten)->BeSpitOut();
             this->mStateFlags &= ~2;
         }
         this->mUseAltBodyModel = 0;
@@ -14566,7 +14713,7 @@ int daPly_c::St_Hurt_Main() {
 
     case 2:
         if (mStateTimer != 0) {
-            func_ov002_020d98b4();
+            UpdateDizzyStars();
             return 1;
         }
         mFlags &= ~0x80;
@@ -14602,7 +14749,9 @@ int daPly_c::St_Hurt_Main() {
     return 1;
 }
 
-void daPly_c::func_ov002_020d98b4() {
+/* St_DizzyStars_Main and St_Hurt_Main: takes CountMashInputs() off mStateTimer (floor 0) and
+ * keeps a kPtclDizzyStars effect over the head joint. */
+void daPly_c::UpdateDizzyStars() {
     int t = this->CountMashInputs();
     this->mStateTimer -= t;
     {
@@ -14712,7 +14861,11 @@ int daPly_c::GetHurtState() {
     return -1;
 }
 
-void daPly_c::func_ov002_020d9c70() {
+/* Releases the object swung in St_SwingPlayer: horizontal speed scaled from |mAngleYSpeed|,
+ * launch angle mAngle.y plus or minus |mAngleYSpeed| * 0x1c71 by spin direction, vertical speed
+ * 0x20000. A player is thrown with BeThrown, anything else gets the angle and speeds written
+ * directly. Callers: St_SwingPlayer_Main, SetNewHatCharacter. */
+void daPly_c::ThrowSwungObj() {
     short v = mAngleYSpeed;
     int absv;
     int A, Braw;
@@ -14756,13 +14909,16 @@ void daPly_c::func_ov002_020d9c70() {
     }
 }
 
-/* The held-actor test goes through IsPlayerActor, whose int result keeps
- * the 0/1. In C++ the comparison is a bool: tested directly, the 0/1 is
- * folded into the branch (12 bytes short), and widened to long long, as
- * the C shard spelled it, the early return's 0 is loaded ahead of the
- * branch and reused below it (29 words differ). The int view keeps the
- * 0/1 and gives the return 0 its own path. */
-int daPly_c::func_ov002_020d9dcc() {
+/* Swing pickup for character 2 holding another player: counts quarter turns of
+ * mAngle.y around the stick (mStateWork, signed) and once |mStateWork| reaches 5
+ * enters St_SwingPlayer; the count resets when the stick stops, the player leaves
+ * the ground or the direction reverses. The held-actor test goes through
+ * IsPlayerActor, whose int result keeps the 0/1. In C++ the comparison is a bool:
+ * tested directly, the 0/1 is folded into the branch (12 bytes short), and
+ * widened to long long, as the C shard spelled it, the early return's 0 is loaded
+ * ahead of the branch and reused below it (29 words differ). The int view keeps
+ * the 0/1 and gives the return 0 its own path. */
+int daPly_c::TryStartSwingPlayer() {
     extern s16 data_0209f4a0[];
     dActor_c *p;
 
@@ -14855,7 +15011,7 @@ int daPly_c::St_SwingPlayer_Main() {
             dActor_c *p = mHeldObj;
             if (p != 0) {
                 if (!IsFlagSet(p, 0x200)) {
-                    func_ov002_020d9c70();
+                    ThrowSwungObj();
                     func_ov002_020da95c();
                     SetAnim(0x6e, 0x40000000, 0x1000, 0);
                     this->mStateStep = 3;
@@ -16375,7 +16531,7 @@ int daPly_c::St_PunchKick_Main() {
 
     if (st != 0) {
         if (st == 1) {
-            func_ov002_020dd5ec();
+            StartPunchKickStep();
         }
     } else {
         if (mPunchKickCooldown == 0) {
@@ -16437,7 +16593,11 @@ int daPly_c::St_PunchKick_Main() {
     return 1;
 }
 
-void daPly_c::func_ov002_020dd5ec() {
+/* St_PunchKick_Main: starts the current step mPunchKickStep (a held 0x2 button forces the kick,
+ * step 2): anim data_ov002_0210a5c0[step] from frame 0, the step's cooldown, the kick's hop
+ * (speed.y 0x20000 airborne or button held, else 0xc000), a voice and a swing sound (0xd5 for
+ * Mega, 7 for punches, 8 for the kick). */
+void daPly_c::StartPunchKickStep() {
     extern u16 data_0209f49c[];
     extern LevelRng data_ov002_0210e160;
     int model;
@@ -16527,7 +16687,9 @@ void daPly_c::func_ov002_020dd8f4() {
     ChangeState(data_ov002_021101b4);
 }
 
-void daPly_c::func_ov002_020dd908() {
+/* St_GroundPound_Main, VS only: every other player on a climb (mClimbClsn set) within 0x12c000
+ * horizontally of the pound is dropped into St_Fall. */
+void daPly_c::KnockOffClimbingPlayers() {
     int i;
     Vector3 v;
     if (!IsVsMode())
@@ -16609,7 +16771,7 @@ int daPly_c::St_GroundPound_Main() {
             if (mIsAirborne == 0) {
                 if (CheckFallDamage() == 2)
                     return 1;
-                func_ov002_020dd908();
+                KnockOffClimbingPlayers();
                 if (mIsMega != 0) {
                     Sound::PlayBank0(0xd3, mCamSpacePos);
                 } else {
@@ -16821,7 +16983,10 @@ int daPly_c::St_Balloon_Cleanup() {
     return 1;
 }
 
-void daPly_c::func_ov002_020de3d0(short *r1, short *r2) {
+/* Spring step of St_Balloon_Main's sway: r2 is the angular speed and r1 the angle; the speed is
+ * damped by 0x20 beyond +-0x100, pulled back by 0x10 against the angle's sign, then added to the
+ * angle. Called for the z roll with mAngleYSpeed and the x pitch with mAngleXSpeed. */
+void daPly_c::UpdateBalloonWobble(short *r1, short *r2) {
     if (*r2 >= 0x100)
         *r2 -= 0x20;
     if (*r2 <= -0x100)
@@ -16833,9 +16998,10 @@ void daPly_c::func_ov002_020de3d0(short *r1, short *r2) {
     *r1 = *r1 + *r2;
 }
 
-/* 0x74 is mCamSpacePos and 0x70c is mStateArg; St_Balloon_Main counts the
- * latter down and calls this on a bounce. */
-void daPly_c::func_ov002_020de428() {
+/* Balloon bounce sound: St_Balloon_Main calls it on a bounce; unless the mStateArg cooldown
+ * (which St_Balloon_Main counts down) is still running it plays sound 0xbd at mCamSpacePos and
+ * arms a 0x1e frame cooldown. */
+void daPly_c::PlayBalloonBounceSound() {
     if (mStateArg)
         return;
     Sound::PlayBank0(0xbd, mCamSpacePos);
@@ -16896,7 +17062,7 @@ s32 daPly_c::St_Balloon_Main() {
         s16 ang = cstd::atan2(mWallNormal.x, mWallNormal.z);
         s16 diff = AngleDiff(ang, mPrevAngle.y);
         if (diff > 0x4000) {
-            this->func_ov002_020de428();
+            this->PlayBalloonBounceSound();
             mPrevAngle.y = (s16)((ang * 2 + 0x8000) - mPrevAngle.y);
             mHorzSpeed = FX_MUL(mHorzSpeed, 0x1400);
             if (mHorzSpeed > 0x14000)
@@ -16918,14 +17084,14 @@ s32 daPly_c::St_Balloon_Main() {
         s32 g = mPrevVertSpeed;
         if (g < 0) {
             mSpeed.y = -FX_MUL(g, 0x2800);
-            this->func_ov002_020de428();
+            this->PlayBalloonBounceSound();
         }
     } else if (mode & 4) {
         s32 g = mPrevVertSpeed;
         if (g > 0) {
             mSpeed.y = -(s32)((((long long)g << 14) + 0x800) >> 12);
             mStateWaitTimer = 30;
-            this->func_ov002_020de428();
+            this->PlayBalloonBounceSound();
         }
     }
 
@@ -16939,8 +17105,8 @@ s32 daPly_c::St_Balloon_Main() {
     }
     ApproachLinear2(mAngle.y, mPrevAngle.y, 0x200);
     ApproachLinear(mHorzSpeed, ScaleByStickMag(r4, 0), 0x100);
-    func_ov002_020de3d0(&mAngle.z, &mAngleYSpeed);
-    func_ov002_020de3d0(&mAngle.x, &mAngleXSpeed);
+    UpdateBalloonWobble(&mAngle.z, &mAngleYSpeed);
+    UpdateBalloonWobble(&mAngle.x, &mAngleXSpeed);
     mPrevVertSpeed = mSpeed.y;
     mModels.mAnmModel1.Advance();
     return 1;
@@ -17390,7 +17556,14 @@ int daPly_c::GrabOwl(dActor_c *obj, Vector3 *pos) {
     return 1;
 }
 
-void daPly_c::func_ov002_020df8f0() {
+/* St_Fly_Main's motion update: stores the speed magnitude sqrt(speed.y^2 + horz^2) in
+ * mPrevVertSpeed; eases the pitch rate mAngleXSpeed (stick Y, scaled by that speed / 5) and the
+ * yaw rate mAngleYSpeed (stick X, speed / 4) with ApproachLinear2; adds the yaw rate to
+ * mPrevAngle.y and sets the roll mPrevAngle.z = -mAngleYSpeed * 0x14; decays the speed with the
+ * pitch and turn, drifts the pitch with the speed and clamps it to +-0x2aaa, derives mSpeed.y
+ * and mHorzSpeed from speed * sin/cos of the pitch, and copies the angles to mAngle with the
+ * visual pitch clamped by speed. */
+void daPly_c::UpdateFlyMotion() {
     typedef unsigned long long u64;
     int vb = this->mSpeed.y;
     int va = this->mHorzSpeed;
@@ -17531,7 +17704,7 @@ int daPly_c::St_Fly_Main() {
     mPeakY = mPos.y;
 
     if ((data_0209f498[gActivePlayerSlot].pressed & 0x400) != 0) {
-        if (func_ov002_020d674c() != 0) {
+        if (HasSwallowableMouthObj() != 0) {
             this->ChangeState(data_ov002_0211004c);
         } else {
             this->ChangeState(data_ov002_021105a4);
@@ -17570,10 +17743,10 @@ int daPly_c::St_Fly_Main() {
         } else {
             mVertAccel = 0;
             mTerminalVelocity = -0x4b000;
-            (this)->func_ov002_020df8f0();
+            (this)->UpdateFlyMotion();
         }
     } else {
-        (this)->func_ov002_020df8f0();
+        (this)->UpdateFlyMotion();
     }
 
     Vector3_16f dir;
@@ -18084,7 +18257,7 @@ int daPly_c::St_LongJump_Init() {
     if (TrySteepJump()) {
         return 1;
     }
-    if (func_ov002_020e2ba8()) {
+    if (TryMegaJump()) {
         return 1;
     }
     if (TryQuicksandJump()) {
@@ -18272,7 +18445,7 @@ int daPly_c::St_BackFlip_Init() {
     mJumpedFromQuicksand = 0;
     if (TrySteepJump())
         return 1;
-    if (func_ov002_020e2ba8())
+    if (TryMegaJump())
         return 1;
     if (TryQuicksandJump())
         return 1;
@@ -18311,7 +18484,7 @@ int daPly_c::St_SideFlip_Init() {
     mJumpedFromQuicksand = 0;
     if (TrySteepJump())
         return 1;
-    if (func_ov002_020e2ba8())
+    if (TryMegaJump())
         return 1;
     if (TryQuicksandJump())
         return 1;
@@ -18361,7 +18534,12 @@ int daPly_c::St_Fall_Init() {
     return 1;
 }
 
-void daPly_c::func_ov002_020e1c20() {
+/* Yoshi's flutter jump, entry 3 of the per-character air table data_ov002_0211073c that
+ * St_Jump_Main and St_WallJump_Main index by param1. A ceiling or head-bonk hit (mClsnFlags & 0xc) drops to St_Fall; it
+ * starts (step 1, anim 0x3f) when button 2 is held while falling faster than -0x8000 with
+ * mStateWork 1, then holds with loop sound 0x18 and lift while held, and ends in anim 0x54 when
+ * speed.y passes 0x11000 or the button is released. */
+void daPly_c::UpdateYoshiFlutter() {
     extern unsigned char data_0209f49c[];
     if ((mClsnFlags) & 0xc) {
         ChangeState(data_ov002_021101b4);
@@ -18648,7 +18826,7 @@ int daPly_c::CheckAirCancels() {
         if (IsState(data_ov002_021101e4)) {
             mAngle.y = mAngle.y + 0x8000;
         }
-        if (func_ov002_020d674c()) {
+        if (HasSwallowableMouthObj()) {
             ChangeState(data_ov002_0211004c);
         } else {
             ChangeState(data_ov002_021105a4);
@@ -18770,7 +18948,9 @@ int daPly_c::TryQuicksandJump() {
     return 1;
 }
 
-int daPly_c::func_ov002_020e2ba8() {
+/* Called by the St_BackFlip, St_LongJump and St_SideFlip inits: a Mega player (mIsMega) cannot
+ * flip, so it switches to St_Jump and returns 1; otherwise 0. */
+int daPly_c::TryMegaJump() {
     if (mIsMega == 0)
         return 0;
     ChangeState(data_ov002_0211019c);
@@ -19832,7 +20012,7 @@ int daPly_c::Behavior() {
 
     CheckWarpRequest();
     UpdateCameraMode();
-    func_ov002_020d8158();
+    TryBecomeFireYoshi();
 
     {
         daPly_c::State *st = mState;
@@ -21349,20 +21529,34 @@ void (daPly_c::*data_ov002_0211073c[4])() = {
     data_ov002_02109f0c.pmf,
     data_ov002_0210a47c.pmf,
     data_ov002_0210a10c.pmf,
-    &daPly_c::func_ov002_020e1c20,
+    &daPly_c::UpdateYoshiFlutter,
 };
 void (daPly_c::*data_ov002_02110884[20])() = {
-    data_ov002_02109dfc.pmf,       data_ov002_0210a264.pmf,       data_ov002_0210a244.pmf,
-    data_ov002_0210a23c.pmf,       &daPly_c::func_ov002_020c9d68, &daPly_c::func_ov002_020c9d1c,
-    &daPly_c::func_ov002_020c9cc0, &daPly_c::func_ov002_020c9c4c, &daPly_c::func_ov002_020c9c00,
-    &daPly_c::func_ov002_020c9b7c, &daPly_c::func_ov002_020c9b5c, &daPly_c::func_ov002_020c9ac0,
-    &daPly_c::func_ov002_020c9b10, &daPly_c::func_ov002_020c9a04, &daPly_c::func_ov002_020c9998,
-    &daPly_c::func_ov002_020c990c, &daPly_c::func_ov002_020c98a4, &daPly_c::func_ov002_020c9840,
-    &daPly_c::StartHeadTrackTarget, &daPly_c::func_ov002_020c97e0,
+    data_ov002_02109dfc.pmf,
+    data_ov002_0210a264.pmf,
+    data_ov002_0210a244.pmf,
+    data_ov002_0210a23c.pmf,
+    &daPly_c::StartNoControlFacingCamera,
+    &daPly_c::func_ov002_020c9d1c,
+    &daPly_c::func_ov002_020c9cc0,
+    &daPly_c::StartEnterDoor,
+    &daPly_c::func_ov002_020c9c00,
+    &daPly_c::StartBooCageJump,
+    &daPly_c::StartEnterStarDoor,
+    &daPly_c::StartUnlockKeyDoor,
+    &daPly_c::StartWaitBeforeWalk,
+    &daPly_c::StartMegaGrow,
+    &daPly_c::StartUnlockStarDoor,
+    &daPly_c::StartPutOnCap,
+    &daPly_c::func_ov002_020c98a4,
+    &daPly_c::func_ov002_020c9840,
+    &daPly_c::StartHeadTrackTarget,
+    &daPly_c::StartWaitForBigDoor,
 };
 void (daPly_c::*data_ov002_0211075c[7])() = {
-    &daPly_c::func_ov002_020c75f0, &daPly_c::func_ov002_020c7350, &daPly_c::func_ov002_020c71e0,
-    &daPly_c::func_ov002_020c7194, data_ov002_0210a334.pmf,       &daPly_c::func_ov002_020c70ac,
+    &daPly_c::UpdateLevelEnterFall, &daPly_c::UpdateLevelEnterLanding,
+    &daPly_c::FinishLevelEnter,     &daPly_c::func_ov002_020c7194,
+    data_ov002_0210a334.pmf,        &daPly_c::func_ov002_020c70ac,
     &daPly_c::func_ov002_020c6fe4,
 };
 /* Reconstructed source-style name: SM64DS proves daPly_c through RTTI,
