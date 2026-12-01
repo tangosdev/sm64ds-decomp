@@ -28,6 +28,7 @@ enum daDgr_c_AssetId { ASSET_DONGURU_BMD = 0x02da, ASSET_DONGURU_KCL = 0x02db };
 
 #include "CLPS.h"
 #include "common.h"
+#include "SpawnInfo.h"
 #include "daDgr_c.h"
 #include "SharedFilePtr.h"
 #include "Particle__System.h"
@@ -62,6 +63,10 @@ void func_02012694(unsigned int, const Vector3 *);
 daDgr_c *daDgr_c_classInit() {
     return new daDgr_c();
 }
+
+extern "C" SpawnInfo<daDgr_c> g_profile_DONGURU = {
+    daDgr_c_classInit, 0x00a3, 0x0049, 0x12000002, 0, 0x00320000, 0x02000000, 0x02000000,
+};
 
 s32 daDgr_c::InitResources() {
     UpdateModelMatrix();

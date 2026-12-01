@@ -19,6 +19,15 @@
       "end": "0x02018aa4"
     },
     {
+      "name": ".data",
+      "start": "0x0208eb54",
+      "end": "0x0208eb58",
+      "terminal_linker_fill": {
+        "alignment": 4,
+        "value": 0
+      }
+    },
+    {
       "name": ".bss",
       "start": "0x0209d3b0",
       "end": "0x0209d454"
@@ -257,7 +266,15 @@
       "ordinal": 32
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_0208eb54",
+      "address": "0x0208eb54",
+      "size": "0x1",
+      "binding": "STB_GLOBAL",
+      "evidence": "signed char index of the archive a path lookup mounted for itself, -1 when none. func_020185c0, func_020186c0 and func_02018770 are the only readers."
+    }
+  ],
   "rodata": [],
   "bss": [
     {
@@ -308,7 +325,7 @@
     "Folded production TU: the former loader/archive shard objects are consolidated in reverse ROM emission order.",
     "func_02018598 returns its FSFileID by value: the return-slot copy is the one place in the run where mwccarm keeps a fieldwise struct copy it would otherwise optimise away, which is how the ROM's shape pins the spelling.",
     "gLoadedOverlays carries an explicit zero initializer: without one mwccarm emits an empty __sinit_FileLoader.cpp/.ctor pair for the class-type array, while the retail .init/.ctor tables have no FileLoader slot.",
-    "gArchiveTable and data_0208eb54 stay gap-owned .data: no surviving shard owns them and the table's reconstruction is separate unfinished work.",
+    "data_0208eb54 is the signed char defined in this file. gArchiveTable stays gap-owned: the following object is smaller, so the two are not one size-sorted cluster.",
     "data_0209d3ac stays hole-owned: only the fader references it, so it is not this TU's to claim."
   ],
   "production_mode": "intact-object",
@@ -361,6 +378,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0208eb54",
+          "end": "0x0208eb58",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x0209d3b0",
           "end": "0x0209d454",
@@ -369,7 +393,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 39
+          "LICENSED": 40
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -378,22 +402,31 @@
       "nontextSectionOrder": {
         "groups": [
           {
+            "section": ".data",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          },
+          {
             "section": ".bss",
             "original": [
-              5,
               6,
               7,
               8,
               9,
-              10
+              10,
+              11
             ],
             "desired": [
               9,
               8,
               7,
               6,
-              5,
-              10
+              10,
+              11
             ]
           }
         ],
@@ -402,28 +435,28 @@
             {
               "section": ".bss",
               "original": [
-                5,
                 6,
                 7,
                 8,
                 9,
-                10
+                10,
+                11
               ],
               "desired": [
                 9,
                 8,
                 7,
                 6,
-                5,
-                10
+                10,
+                11
               ],
               "slots": [
-                5,
                 6,
                 7,
                 8,
                 9,
-                10
+                10,
+                11
               ]
             }
           ],

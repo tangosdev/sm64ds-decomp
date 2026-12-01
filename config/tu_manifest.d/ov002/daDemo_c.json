@@ -64,7 +64,7 @@
     {
       "name": ".rodata",
       "start": "0x021000b8",
-      "end": "0x021002a0"
+      "end": "0x02100320"
     }
   ],
   "functions": [
@@ -2739,14 +2739,14 @@
         {
           "section": ".rodata",
           "start": "0x021000b8",
-          "end": "0x021002a0",
+          "end": "0x02100320",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 381
+          "LICENSED": 382
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -2757,19 +2757,19 @@
           {
             "section": ".init",
             "original": [
-              642
+              643
             ],
             "desired": [
-              642
+              643
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              640
+              641
             ],
             "desired": [
-              640
+              641
             ]
           },
           {
@@ -2881,15 +2881,15 @@
               562,
               564,
               566,
-              588,
               589,
               590,
               591,
-              597,
-              599,
-              603,
+              592,
+              598,
+              600,
               604,
-              617
+              605,
+              618
             ],
             "desired": [
               408,
@@ -2976,7 +2976,7 @@
               560,
               558,
               439,
-              617,
+              618,
               525,
               431,
               441,
@@ -2999,50 +2999,50 @@
               291,
               289,
               287,
-              603,
               604,
-              588,
+              605,
               589,
               590,
               591,
-              597,
-              599
+              592,
+              598,
+              600
             ]
           },
           {
             "section": ".data.demoEnd2",
             "original": [
-              593
+              594
             ],
             "desired": [
-              593
+              594
             ]
           },
           {
             "section": ".data.demoEnd1",
             "original": [
-              594
+              595
             ],
             "desired": [
-              594
+              595
             ]
           },
           {
             "section": ".data.demoEnd3",
             "original": [
-              595
+              596
             ],
             "desired": [
-              595
+              596
             ]
           },
           {
             "section": ".data.demoEnd0",
             "original": [
-              596
+              597
             ],
             "desired": [
-              596
+              597
             ]
           },
           {
@@ -3259,7 +3259,8 @@
               584,
               585,
               586,
-              587
+              587,
+              588
             ],
             "desired": [
               569,
@@ -3280,7 +3281,8 @@
               584,
               585,
               586,
-              587
+              587,
+              588
             ]
           }
         ],
@@ -3395,15 +3397,15 @@
                 562,
                 564,
                 566,
-                588,
                 589,
                 590,
                 591,
-                597,
-                599,
-                603,
+                592,
+                598,
+                600,
                 604,
-                617
+                605,
+                618
               ],
               "desired": [
                 408,
@@ -3490,7 +3492,7 @@
                 560,
                 558,
                 439,
-                617,
+                618,
                 525,
                 431,
                 441,
@@ -3513,14 +3515,14 @@
                 291,
                 289,
                 287,
-                603,
                 604,
-                588,
+                605,
                 589,
                 590,
                 591,
-                597,
-                599
+                592,
+                598,
+                600
               ],
               "slots": [
                 269,
@@ -3629,15 +3631,15 @@
                 562,
                 564,
                 566,
-                588,
                 589,
                 590,
                 591,
-                597,
-                599,
-                603,
+                592,
+                598,
+                600,
                 604,
-                617
+                605,
+                618
               ]
             },
             {
@@ -9420,6 +9422,13 @@
       "size": "0x50",
       "binding": "STB_GLOBAL",
       "evidence": "per-language doll placements for data_ov002_0210b97c: five (x, y, priority, frame) rows"
+    },
+    {
+      "symbol": "data_ov002_021002a0",
+      "address": "0x021002a0",
+      "size": "0x80",
+      "binding": "STB_GLOBAL",
+      "evidence": "staff-roll star tile column indexed by frame, 0..15 then 15..0"
     }
   ]
 }

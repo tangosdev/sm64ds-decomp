@@ -20,6 +20,11 @@
       "end": "0x0205db88"
     },
     {
+      "name": ".data",
+      "start": "0x0209a048",
+      "end": "0x0209a04c"
+    },
+    {
       "name": ".bss",
       "start": "0x020a805c",
       "end": "0x020a80c4"
@@ -69,7 +74,15 @@
       "ordinal": 5
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_0209a048",
+      "address": "0x0209a048",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "The archive name FSi_InitRom passes to FS_RegisterArchiveName, the four bytes r o m NUL."
+    }
+  ],
   "bss": [
     {
       "symbol": "fsi_card_lock_id",
@@ -164,6 +177,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0209a048",
+          "end": "0x0209a04c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x020a805c",
           "end": "0x020a80c4",
@@ -172,7 +192,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 11
+          "LICENSED": 12
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -181,20 +201,29 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".bss",
+            "section": ".data",
             "original": [
-              5,
-              6,
-              7,
-              8,
-              9
+              5
             ],
             "desired": [
+              5
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
               6,
-              5,
               7,
               8,
-              9
+              9,
+              10
+            ],
+            "desired": [
+              7,
+              6,
+              8,
+              9,
+              10
             ]
           }
         ],
@@ -203,25 +232,25 @@
             {
               "section": ".bss",
               "original": [
-                5,
                 6,
                 7,
                 8,
-                9
+                9,
+                10
               ],
               "desired": [
-                6,
-                5,
                 7,
+                6,
                 8,
-                9
+                9,
+                10
               ],
               "slots": [
-                5,
                 6,
                 7,
                 8,
-                9
+                9,
+                10
               ]
             }
           ],

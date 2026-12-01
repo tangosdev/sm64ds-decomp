@@ -254,7 +254,7 @@ def candidates():
     mods = {}
     # Candidates are a dsd-enrollment concept: enroll.py rewrites the delinks.txt
     # files dsd delinks and links, which is exactly the config/arm9 tree. Fixed-
-    # address modules built by tools/staticmod.py (config/arm7) own their
+    # address modules built by tools/staticmod.py (such as arm7) own their
     # enrollment already, their sources live outside src/, and their symbol names
     # deliberately duplicate arm9's (the ARM7 binary is the same Nintendo SDK
     # core) -- scanning them here would disqualify every shared arm9 SDK name as

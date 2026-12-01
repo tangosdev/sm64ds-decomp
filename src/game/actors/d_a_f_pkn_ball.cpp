@@ -57,9 +57,11 @@ enum { VARIANT_DROPS_ITEM = 0, VARIANT_KEEPS_HEADING = 3, VARIANT_COIN_DROP = 4 
 /* dCc_c::hitFlags bit, per the table in dCc_c.h. */
 enum { HIT_MEGA_CHARACTER = 0x10 };
 
-extern s32 data_ov002_02100320[];
-extern s32 data_ov002_02100334[];
-extern s32 data_ov002_02100348[];
+/* Per-variant trail height and the two particle ids. mVariant is param1 & 7;
+   the retail tables hold the five values the fireball actually indexes. */
+const s32 data_ov002_02100334[5] = {0xa0, 0x105, 0x7f, 0xa0, 0xaf};
+const s32 data_ov002_02100320[5] = {0x78000, 0x46000, 0x82000, 0x78000, 0x6e000};
+const s32 data_ov002_02100348[5] = {0xa1, 0x106, 0x80, 0xa1, 0xb0};
 
 /* local extern: arm9/ov002 C helpers with no shared header yet. Vec3_Asr is
    not among them any more -- math/CalcLib.h, included above, declares it. */

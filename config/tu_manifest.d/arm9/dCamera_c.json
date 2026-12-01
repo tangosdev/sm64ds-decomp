@@ -246,7 +246,7 @@
       "ordinal": 63
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008028Ev",
+      "symbol": "_ZN9dCamera_c25FollowPathsAboveDemoActorEv",
       "address": "0x02008028",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/arm9/0200/func_02008028.c",
@@ -274,14 +274,14 @@
       "ordinal": 67
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200814cEv",
+      "symbol": "_ZN9dCamera_c27SetLookAtBehindScriptPlayerEv",
       "address": "0x0200814c",
       "size": "0x000000b4",
       "legacy_source": "src/unnamed/arm9/0200/func_0200814c.c",
       "ordinal": 68
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02008200EPhi",
+      "symbol": "_ZN9dCamera_c28ClampLookAtAboveScriptPlayerEPhi",
       "address": "0x02008200",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0200/func_02008200.c",
@@ -561,14 +561,14 @@
       "ordinal": 108
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02009d90Ev",
+      "symbol": "_ZN9dCamera_c15ClimbState_InitEv",
       "address": "0x02009d90",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0200/func_02009d90.c",
       "ordinal": 109
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02009db0Ev",
+      "symbol": "_ZN9dCamera_c15FloatState_InitEv",
       "address": "0x02009db0",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0200/func_02009db0.c",
@@ -582,7 +582,7 @@
       "ordinal": 111
     },
     {
-      "symbol": "_ZN9dCamera_c13func_02009df0Ev",
+      "symbol": "_ZN9dCamera_c17CarriedState_InitEv",
       "address": "0x02009df0",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0200/func_02009df0.c",
@@ -624,7 +624,7 @@
       "ordinal": 117
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200af20EP7Vector3S1_Ps",
+      "symbol": "_ZN9dCamera_c13CalcPauseViewEP7Vector3S1_Ps",
       "address": "0x0200af20",
       "size": "0x000001dc",
       "legacy_source": "src/unnamed/arm9/0200/func_0200af20.cpp",
@@ -757,7 +757,7 @@
       "ordinal": 136
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200cce4Ev",
+      "symbol": "_ZN9dCamera_c23PlaceBehindTargetPlayerEv",
       "address": "0x0200cce4",
       "size": "0x0000025c",
       "legacy_source": "src/func_0200cce4.c",
@@ -876,21 +876,21 @@
       "ordinal": 153
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d5c0Eh",
+      "symbol": "_ZN9dCamera_c13SetClimbStateEh",
       "address": "0x0200d5c0",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d5c0.c",
       "ordinal": 154
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d5fcEi",
+      "symbol": "_ZN9dCamera_c16SetClimbLowStateEi",
       "address": "0x0200d5fc",
       "size": "0x00000040",
       "legacy_source": "src/func_0200d5fc.c",
       "ordinal": 155
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d63cEh",
+      "symbol": "_ZN9dCamera_c13SetFloatStateEh",
       "address": "0x0200d63c",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d63c.c",
@@ -904,7 +904,7 @@
       "ordinal": 157
     },
     {
-      "symbol": "_ZN9dCamera_c13func_0200d6b4Eh",
+      "symbol": "_ZN9dCamera_c15SetCarriedStateEh",
       "address": "0x0200d6b4",
       "size": "0x0000003c",
       "legacy_source": "src/func_0200d6b4.c",

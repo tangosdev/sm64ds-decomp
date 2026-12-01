@@ -78,6 +78,7 @@
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "common.h"
+#include "SpawnInfo.h"
 #include "SharedFilePtr.h"
 #include "PathPtr.h"
 #include "dBgCh_Lin.h"
@@ -760,6 +761,17 @@ s32 daWanwan2_c::OnAimedAtWithEgg()
 daWanwan2_c *daWanwan2_c_classInit() {
     return new daWanwan2_c();
 }
+
+extern "C" SpawnInfo<daWanwan2_c> g_profile_WANWAN2 = {
+    daWanwan2_c_classInit,
+    0x0151,
+    0x0151,
+    0x10000002,
+    0x00190000,
+    0x00190000,
+    0x01f40000,
+    0x01f40000,
+};
 
 /* Static-init globals (was the handwritten __sinit_ov100_021475a4 shard).
  * Handles first, in construction order, then the state record. That is

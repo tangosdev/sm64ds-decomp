@@ -36,6 +36,7 @@
 enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 0x05e0 };
 
 #include "CLPS.h"
+#include "SpawnInfo.h"
 #include "daObjDpBrock_c.h"
 #include "SharedFilePtr.h"
 #include "math/MtxStack.h"
@@ -71,6 +72,17 @@ enum {
 daObjDpBrock_c *daObjDpBrock_c_classInit() {
     return new daObjDpBrock_c();
 }
+
+extern "C" SpawnInfo<daObjDpBrock_c> g_profile_DP_BROCK = {
+    daObjDpBrock_c_classInit,
+    0x0057,
+    0x00f6,
+    0x00000002,
+    0x000fa000,
+    0x001f4000,
+    0x01900000,
+    0x00c80000,
+};
 
 int daObjDpBrock_c::InitResources() {
     mStepModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov025_02113ab8), 1, -1);

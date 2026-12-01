@@ -331,7 +331,7 @@
     },
     "arm9:0x02008028": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_02008028Ev"
+      "name": "_ZN9dCamera_c25FollowPathsAboveDemoActorEv"
     },
     "arm9:0x02008080": {
       "author": "tangosdev",
@@ -347,11 +347,11 @@
     },
     "arm9:0x0200814c": {
       "author": "andrewboudreau",
-      "name": "_ZN9dCamera_c13func_0200814cEv"
+      "name": "_ZN9dCamera_c27SetLookAtBehindScriptPlayerEv"
     },
     "arm9:0x02008200": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_02008200EPhi"
+      "name": "_ZN9dCamera_c28ClampLookAtAboveScriptPlayerEPhi"
     },
     "arm9:0x020082a0": {
       "author": "tangosdev",
@@ -511,11 +511,11 @@
     },
     "arm9:0x02009d90": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_02009d90Ev"
+      "name": "_ZN9dCamera_c15ClimbState_InitEv"
     },
     "arm9:0x02009db0": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_02009db0Ev"
+      "name": "_ZN9dCamera_c15FloatState_InitEv"
     },
     "arm9:0x02009dd0": {
       "author": "tangosdev",
@@ -523,7 +523,7 @@
     },
     "arm9:0x02009df0": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_02009df0Ev"
+      "name": "_ZN9dCamera_c17CarriedState_InitEv"
     },
     "arm9:0x02009e10": {
       "author": "tangosdev",
@@ -547,7 +547,7 @@
     },
     "arm9:0x0200af20": {
       "author": "ruspecial",
-      "name": "_ZN9dCamera_c13func_0200af20EP7Vector3S1_Ps"
+      "name": "_ZN9dCamera_c13CalcPauseViewEP7Vector3S1_Ps"
     },
     "arm9:0x0200b0fc": {
       "author": "andrewboudreau",
@@ -623,7 +623,7 @@
     },
     "arm9:0x0200cce4": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200cce4Ev"
+      "name": "_ZN9dCamera_c23PlaceBehindTargetPlayerEv"
     },
     "arm9:0x0200cf40": {
       "author": "tangosdev",
@@ -691,15 +691,15 @@
     },
     "arm9:0x0200d5c0": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d5c0Eh"
+      "name": "_ZN9dCamera_c13SetClimbStateEh"
     },
     "arm9:0x0200d5fc": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d5fcEi"
+      "name": "_ZN9dCamera_c16SetClimbLowStateEi"
     },
     "arm9:0x0200d63c": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d63cEh"
+      "name": "_ZN9dCamera_c13SetFloatStateEh"
     },
     "arm9:0x0200d678": {
       "author": "tangosdev",
@@ -707,7 +707,7 @@
     },
     "arm9:0x0200d6b4": {
       "author": "tangosdev",
-      "name": "_ZN9dCamera_c13func_0200d6b4Eh"
+      "name": "_ZN9dCamera_c15SetCarriedStateEh"
     },
     "arm9:0x0200d6f0": {
       "author": "tangosdev",
@@ -4727,7 +4727,7 @@
     },
     "arm9:0x02032f9c": {
       "author": "tangosdev",
-      "name": "_ZN7Message13func_02032f9cEi"
+      "name": "_ZN7Message19DisplayWinnerTextVSEi"
     },
     "arm9:0x020331fc": {
       "author": "ruspecial",
@@ -4739,7 +4739,7 @@
     },
     "arm9:0x02033464": {
       "author": "tangosdev",
-      "name": "_ZN7Message13func_02033464Eiii"
+      "name": "_ZN7Message16DrawPlayerNameVSEiii"
     },
     "arm9:0x020337ec": {
       "author": "tangosdev",

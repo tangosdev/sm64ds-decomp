@@ -28,7 +28,7 @@
 
 extern "C" {
 
-extern const char data_0209a048[]; /* "rom" */
+char data_0209a048[] = "rom";
 
 /* The ROM archive state (private/fs_rom.h): the DMA channel and card lock
    reads use, the two overlay tables, and the archive itself. */

@@ -3844,7 +3844,7 @@ _ZTV18dMgMCarloCardObj_c kind:data(any) addr:0x0213d5ac
 sMCarloCardNcgByLanguage kind:data(any) addr:0x0213d5b4
 _ZTS18dMgMCarloCardObj_c kind:data(any) addr:0x0213d5c8
 sMCarloFaceCounts kind:data(any) addr:0x0213d5e0
-sMCarloCardFrameSprites kind:data(any) addr:0x0213d600
+sMCarloCardFrameSprites kind:data(byte[0x5c]) addr:0x0213d600
 _ZTV13dScMgMCarlo_c kind:data(any) addr:0x0213d664
 sMCarlo2DeckSize kind:data(any) addr:0x0213d6f4
 sMCarlo2CardsWanted kind:data(any) addr:0x0213d6f8

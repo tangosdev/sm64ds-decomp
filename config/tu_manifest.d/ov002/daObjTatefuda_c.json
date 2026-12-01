@@ -39,7 +39,7 @@
     },
     {
       "name": ".rodata",
-      "start": "0x020ff0d4",
+      "start": "0x020ff0d0",
       "end": "0x020ff0ec"
     }
   ],
@@ -598,7 +598,7 @@
         },
         {
           "section": ".rodata",
-          "start": "0x020ff0d4",
+          "start": "0x020ff0d0",
           "end": "0x020ff0ec",
           "differingBytes": 0,
           "firstDiff": null
@@ -606,7 +606,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 47
+          "LICENSED": 48
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -635,54 +635,56 @@
           {
             "section": ".data",
             "original": [
-              5,
-              7,
+              6,
               9,
               11,
               13,
               15,
+              17,
               19,
               23,
-              25,
-              27
+              26,
+              28
             ],
             "desired": [
-              9,
-              25,
               15,
-              19,
-              23,
-              27,
-              7,
               11,
-              5,
-              13
+              13,
+              19,
+              26,
+              28,
+              17,
+              9,
+              23,
+              6
             ]
           },
           {
             "section": ".bss",
             "original": [
-              17,
-              18,
-              34,
-              35,
-              45
+              8,
+              25,
+              37,
+              38,
+              46
             ],
             "desired": [
-              17,
-              18,
-              34,
-              35,
-              45
+              8,
+              25,
+              38,
+              37,
+              46
             ]
           },
           {
             "section": ".rodata",
             "original": [
-              44
+              5,
+              45
             ],
             "desired": [
-              44
+              5,
+              45
             ]
           }
         ],
@@ -691,44 +693,68 @@
             {
               "section": ".data",
               "original": [
-                5,
-                7,
+                6,
                 9,
                 11,
                 13,
                 15,
+                17,
                 19,
                 23,
-                25,
-                27
+                26,
+                28
               ],
               "desired": [
-                9,
-                25,
                 15,
-                19,
-                23,
-                27,
-                7,
                 11,
-                5,
-                13
+                13,
+                19,
+                26,
+                28,
+                17,
+                9,
+                23,
+                6
               ],
               "slots": [
-                5,
-                7,
+                6,
                 9,
                 11,
                 13,
                 15,
+                17,
                 19,
                 23,
+                26,
+                28
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                8,
                 25,
-                27
+                37,
+                38,
+                46
+              ],
+              "desired": [
+                8,
+                25,
+                38,
+                37,
+                46
+              ],
+              "slots": [
+                8,
+                25,
+                37,
+                38,
+                46
               ]
             }
           ],
-          "symbolIndices": 10,
+          "symbolIndices": 15,
           "sectionLinks": 0,
           "sectionInfos": 10,
           "error": null
@@ -1224,6 +1250,13 @@
     }
   ],
   "rodata": [
+    {
+      "symbol": "data_ov002_020ff0d0",
+      "address": "0x020ff0d0",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "held-sign X angles for the upright and front-slide poses"
+    },
     {
       "symbol": "data_ov002_020ff0d4",
       "address": "0x020ff0d4",

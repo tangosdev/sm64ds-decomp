@@ -40,7 +40,7 @@
     },
     {
       "name": ".data",
-      "start": "0x021095ac",
+      "start": "0x0210951c",
       "end": "0x0210966c"
     }
   ],
@@ -264,6 +264,132 @@
     }
   ],
   "data": [
+    {
+      "symbol": "data_ov002_0210951c",
+      "address": "0x0210951c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitFall; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109524",
+      "address": "0x02109524",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitTimedWait; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210952c",
+      "address": "0x0210952c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for Wait; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109534",
+      "address": "0x02109534",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitWait; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210953c",
+      "address": "0x0210953c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for Dormant; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109544",
+      "address": "0x02109544",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for TouchWait; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210954c",
+      "address": "0x0210954c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for Taken; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109554",
+      "address": "0x02109554",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for Anim; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210955c",
+      "address": "0x0210955c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitTimedWait2; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109564",
+      "address": "0x02109564",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for TimedWait2; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210956c",
+      "address": "0x0210956c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitSlide; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109574",
+      "address": "0x02109574",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for Slide; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210957c",
+      "address": "0x0210957c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitTaken; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109584",
+      "address": "0x02109584",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitDormant; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210958c",
+      "address": "0x0210958c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for TimedWait; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_02109594",
+      "address": "0x02109594",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitAnim; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_0210959c",
+      "address": "0x0210959c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for InitTouchWait; second word is 0"
+    },
+    {
+      "symbol": "data_ov002_021095a4",
+      "address": "0x021095a4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointer-to-member constant for Fall; second word is 0"
+    },
     {
       "symbol": "_ZTI15daObjMarioCap_c",
       "address": "0x021095ac",
@@ -712,7 +838,7 @@
         },
         {
           "section": ".data",
-          "start": "0x021095ac",
+          "start": "0x0210951c",
           "end": "0x0210966c",
           "differingBytes": 0,
           "firstDiff": null
@@ -720,7 +846,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 76
+          "LICENSED": 94
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -731,126 +857,162 @@
           {
             "section": ".init",
             "original": [
-              123
+              159
             ],
             "desired": [
-              123
+              159
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              121
+              157
             ],
             "desired": [
-              121
+              157
             ]
           },
           {
             "section": ".bss",
             "original": [
-              7,
-              8,
               9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              15,
-              16,
-              17,
               18,
               19,
-              33,
-              36,
+              24,
+              31,
+              34,
               39,
               40,
-              41,
-              42,
               43,
               44,
-              45,
-              46,
-              49,
+              47,
               50,
-              51,
-              53,
-              54,
               55,
-              56,
-              57,
-              58,
-              59,
-              60,
-              61
+              61,
+              62,
+              63,
+              68,
+              69,
+              72,
+              75,
+              78,
+              79,
+              84,
+              85,
+              86,
+              87,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97
             ],
             "desired": [
-              14,
-              10,
-              15,
-              13,
-              12,
-              9,
-              7,
-              18,
-              11,
-              17,
-              16,
-              8,
-              19,
-              40,
-              42,
-              43,
-              45,
-              46,
-              49,
-              50,
-              41,
-              39,
-              36,
-              51,
-              33,
               44,
+              18,
+              43,
+              47,
+              40,
+              31,
+              34,
               55,
-              60,
-              56,
-              57,
+              19,
+              9,
+              39,
+              24,
+              50,
+              87,
               61,
-              58,
-              53,
-              59,
-              54
+              62,
+              63,
+              68,
+              69,
+              72,
+              75,
+              78,
+              79,
+              84,
+              85,
+              86,
+              96,
+              94,
+              89,
+              90,
+              97,
+              91,
+              93,
+              92,
+              95
             ]
           },
           {
             "section": ".rodata",
             "original": [
-              23,
-              25,
-              29,
-              31
+              59,
+              64,
+              70,
+              73
             ],
             "desired": [
-              23,
-              25,
-              29,
-              31
+              59,
+              64,
+              70,
+              73
             ]
           },
           {
             "section": ".data",
             "original": [
-              47,
-              62,
-              63,
-              65
+              7,
+              10,
+              12,
+              14,
+              16,
+              20,
+              22,
+              25,
+              27,
+              29,
+              32,
+              35,
+              37,
+              41,
+              45,
+              48,
+              51,
+              53,
+              82,
+              98,
+              99,
+              101
             ],
             "desired": [
-              47,
-              62,
-              63,
-              65
+              37,
+              27,
+              25,
+              48,
+              35,
+              10,
+              20,
+              45,
+              32,
+              22,
+              29,
+              53,
+              16,
+              12,
+              14,
+              41,
+              7,
+              51,
+              82,
+              98,
+              99,
+              101
             ]
           }
         ],
@@ -859,121 +1021,196 @@
             {
               "section": ".bss",
               "original": [
-                7,
-                8,
                 9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
                 18,
                 19,
-                33,
-                36,
+                24,
+                31,
+                34,
                 39,
                 40,
-                41,
-                42,
                 43,
                 44,
-                45,
-                46,
-                49,
+                47,
                 50,
-                51,
-                53,
-                54,
                 55,
-                56,
-                57,
-                58,
-                59,
-                60,
-                61
+                61,
+                62,
+                63,
+                68,
+                69,
+                72,
+                75,
+                78,
+                79,
+                84,
+                85,
+                86,
+                87,
+                89,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
               ],
               "desired": [
-                14,
-                10,
-                15,
-                13,
-                12,
-                9,
-                7,
-                18,
-                11,
-                17,
-                16,
-                8,
-                19,
-                40,
-                42,
-                43,
-                45,
-                46,
-                49,
-                50,
-                41,
-                39,
-                36,
-                51,
-                33,
                 44,
+                18,
+                43,
+                47,
+                40,
+                31,
+                34,
                 55,
-                60,
-                56,
-                57,
+                19,
+                9,
+                39,
+                24,
+                50,
+                87,
                 61,
-                58,
+                62,
+                63,
+                68,
+                69,
+                72,
+                75,
+                78,
+                79,
+                84,
+                85,
+                86,
+                96,
+                94,
+                89,
+                90,
+                97,
+                91,
+                93,
+                92,
+                95
+              ],
+              "slots": [
+                9,
+                18,
+                19,
+                24,
+                31,
+                34,
+                39,
+                40,
+                43,
+                44,
+                47,
+                50,
+                55,
+                61,
+                62,
+                63,
+                68,
+                69,
+                72,
+                75,
+                78,
+                79,
+                84,
+                85,
+                86,
+                87,
+                89,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                7,
+                10,
+                12,
+                14,
+                16,
+                20,
+                22,
+                25,
+                27,
+                29,
+                32,
+                35,
+                37,
+                41,
+                45,
+                48,
+                51,
                 53,
-                59,
-                54
+                82,
+                98,
+                99,
+                101
+              ],
+              "desired": [
+                37,
+                27,
+                25,
+                48,
+                35,
+                10,
+                20,
+                45,
+                32,
+                22,
+                29,
+                53,
+                16,
+                12,
+                14,
+                41,
+                7,
+                51,
+                82,
+                98,
+                99,
+                101
               ],
               "slots": [
                 7,
-                8,
-                9,
                 10,
-                11,
                 12,
-                13,
                 14,
-                15,
                 16,
-                17,
-                18,
-                19,
-                33,
-                36,
-                39,
-                40,
+                20,
+                22,
+                25,
+                27,
+                29,
+                32,
+                35,
+                37,
                 41,
-                42,
-                43,
-                44,
                 45,
-                46,
-                49,
-                50,
+                48,
                 51,
                 53,
-                54,
-                55,
-                56,
-                57,
-                58,
-                59,
-                60,
-                61
+                82,
+                98,
+                99,
+                101
               ]
             }
           ],
-          "symbolIndices": 35,
+          "symbolIndices": 57,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 21,
           "error": null
         },
         "errors": null
@@ -1077,6 +1314,114 @@
     }
   ],
   "symbol_binding_rewrites": [
+    {
+      "symbol": "data_ov002_0210951c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitFall pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109524",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitTimedWait pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210952c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the Wait pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109534",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitWait pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210953c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the Dormant pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109544",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the TouchWait pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210954c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the Taken pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109554",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the Anim pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210955c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitTimedWait2 pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109564",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the TimedWait2 pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210956c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitSlide pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109574",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the Slide pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210957c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitTaken pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109584",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitDormant pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210958c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the TimedWait pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_02109594",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitAnim pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_0210959c",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the InitTouchWait pointer-to-member constant local; DSD requires the configured global name"
+    },
+    {
+      "symbol": "data_ov002_021095a4",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the Fall pointer-to-member constant local; DSD requires the configured global name"
+    },
     {
       "symbol": "__sinit_d_a_obj_mario_cap.cpp",
       "from": "STB_LOCAL",
@@ -2101,6 +2446,186 @@
     },
     {
       "section": ".data",
+      "source": "0x0210951c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c8InitFallEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7cdc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109524",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c13InitTimedWaitEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7e08"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210952c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c4WaitEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7e1c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109534",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c8InitWaitEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7f24"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210953c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c7DormantEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b71e8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109544",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c9TouchWaitEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7d6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210954c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c5TakenEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b74d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109554",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c4AnimEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7200"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210955c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c14InitTimedWait2Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7d58"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109564",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c10TimedWait2Ev",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7cec"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210956c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c9InitSlideEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7b70"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109574",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c5SlideEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b781c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210957c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c9InitTakenEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b76ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109584",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c11InitDormantEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b71f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210958c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c9TimedWaitEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7d9c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02109594",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c8InitAnimEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7330"
+    },
+    {
+      "section": ".data",
+      "source": "0x0210959c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c13InitTouchWaitEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7d94"
+    },
+    {
+      "section": ".data",
+      "source": "0x021095a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN15daObjMarioCap_c4FallEv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b7c30"
+    },
+    {
+      "section": ".data",
       "source": "0x021095ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2461,6 +2986,96 @@
     }
   ],
   "defined_symbol_renames": [
+    {
+      "from": "@1183",
+      "to": "data_ov002_0210951c",
+      "evidence": "compiler-emitted InitFall pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1159",
+      "to": "data_ov002_02109524",
+      "evidence": "compiler-emitted InitTimedWait pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1157",
+      "to": "data_ov002_0210952c",
+      "evidence": "compiler-emitted Wait pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1155",
+      "to": "data_ov002_02109534",
+      "evidence": "compiler-emitted InitWait pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1189",
+      "to": "data_ov002_0210953c",
+      "evidence": "compiler-emitted Dormant pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1165",
+      "to": "data_ov002_02109544",
+      "evidence": "compiler-emitted TouchWait pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1177",
+      "to": "data_ov002_0210954c",
+      "evidence": "compiler-emitted Taken pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1181",
+      "to": "data_ov002_02109554",
+      "evidence": "compiler-emitted Anim pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1167",
+      "to": "data_ov002_0210955c",
+      "evidence": "compiler-emitted InitTimedWait2 pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1169",
+      "to": "data_ov002_02109564",
+      "evidence": "compiler-emitted TimedWait2 pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1171",
+      "to": "data_ov002_0210956c",
+      "evidence": "compiler-emitted InitSlide pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1173",
+      "to": "data_ov002_02109574",
+      "evidence": "compiler-emitted Slide pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1175",
+      "to": "data_ov002_0210957c",
+      "evidence": "compiler-emitted InitTaken pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1187",
+      "to": "data_ov002_02109584",
+      "evidence": "compiler-emitted InitDormant pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1161",
+      "to": "data_ov002_0210958c",
+      "evidence": "compiler-emitted TimedWait pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1179",
+      "to": "data_ov002_02109594",
+      "evidence": "compiler-emitted InitAnim pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1163",
+      "to": "data_ov002_0210959c",
+      "evidence": "compiler-emitted InitTouchWait pointer-to-member constant, renamed onto its configured address"
+    },
+    {
+      "from": "@1185",
+      "to": "data_ov002_021095a4",
+      "evidence": "compiler-emitted Fall pointer-to-member constant, renamed onto its configured address"
+    },
     {
       "from": "@1141",
       "to": "@1119",

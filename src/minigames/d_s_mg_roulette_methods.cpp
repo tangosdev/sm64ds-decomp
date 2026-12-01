@@ -113,7 +113,9 @@ void Mg_GainCredits(int c);
 void Mg_DrawNumberRotated(int, int, int, int, int, int, u16);
 
 int sRouletteResultsTimer;
-extern int sRouletteResultIndex;
+int sRouletteResultIndex = -1;
+/* Yaw for camera presets 1..3, stored as bytes so preset * 2 is a byte offset. */
+char data_ov006_0213e2e0[8] = {0x00, 0x08, 0x00, 0x08, 0x00, 0x10, 0x00, 0x00};
 RouletteStrip *sRouletteStrips[4];
 void *sRouletteLandedRacer;
 extern int gGlobalTimer;

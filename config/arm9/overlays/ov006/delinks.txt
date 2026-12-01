@@ -379,12 +379,12 @@
     .data.pmf_Esp3D_d start:0x0213c794 end:0x0213c7bc kind:data align:4
     .data.gap54 start:0x0213c7bc end:0x0213ca9c kind:data align:4
     .data.sHanaTextSpritesByLanguage start:0x0213ca9c end:0x0213cab0 kind:data align:4
-    .data.gap55 start:0x0213cab0 end:0x0213cbc8 kind:data align:4
-    .data.sJumpNcgByLanguage start:0x0213cbc8 end:0x0213cbdc kind:data align:4
-    .data.gap56 start:0x0213cbdc end:0x0213cce0 kind:data align:4
-    .data.sJump2NcgByLanguage start:0x0213cce0 end:0x0213ccf4 kind:data align:4
-    .data.gap57 start:0x0213ccf4 end:0x0213cee0 kind:data align:4
-    .data.sLuigiPlaceLimits start:0x0213cee0 end:0x0213cf08 kind:data align:4
+    .data.gap55 start:0x0213cab0 end:0x0213cbb4 kind:data align:4
+    .data.sJumpNcgByLanguage start:0x0213cbb4 end:0x0213cbdc kind:data align:4
+    .data.gap56 start:0x0213cbdc end:0x0213cccc kind:data align:4
+    .data.sJump2NcgByLanguage start:0x0213cccc end:0x0213ccf4 kind:data align:4
+    .data.gap57 start:0x0213ccf4 end:0x0213ce70 kind:data align:4
+    .data.sLuigiPlaceLimits start:0x0213ce70 end:0x0213cf08 kind:data align:4
     .data.gap58 start:0x0213cf08 end:0x0213d40c kind:data align:4
     .data.data_ov006_0213d40c start:0x0213d40c end:0x0213d45c kind:data align:4
     .data.sMemory2CardFrameSprites start:0x0213d45c end:0x0213d4cc kind:data align:4
@@ -475,7 +475,7 @@ src/minigames/d_mg_trmpln2_mario.cpp:
     .bss start:0x0214053c end:0x02140808
     .data.trmpmariopmf start:0x0213b0f4 end:0x0213b22c
     .data.sTrmpBounceAnimTable start:0x0213b22c end:0x0213b238
-    .rodata.before_coin_tables start:0x0212e02c end:0x0212e044
+    .rodata.before_coin_tables start:0x0212dff8 end:0x0212e044
 
 src/minigames/unit020cd744.cpp:
     complete
@@ -713,7 +713,7 @@ src/minigames/d_s_mg_jump_methods.cpp:
     .init start:0x02130e9c end:0x02130f00
     .ctor start:0x021335a4 end:0x021335a8
     .data.gap55 start:0x0213cb48 end:0x0213cb98
-    .data.sJumpNcgByLanguage start:0x0213cbc8 end:0x0213cbdc
+    .data.sJumpNcgByLanguage start:0x0213cbb4 end:0x0213cbdc
     .data.gap56 start:0x0213cbdc end:0x0213cc74
     .bss start:0x02142044 end:0x021421c4
 
@@ -724,7 +724,7 @@ src/minigames/d_s_mg_jump2.cpp:
     .init start:0x02130f00 end:0x02130f64
     .ctor start:0x021335a8 end:0x021335ac
     .data.gap56 start:0x0213cc74 end:0x0213cca4
-    .data.sJump2NcgByLanguage start:0x0213cce0 end:0x0213ccf4
+    .data.sJump2NcgByLanguage start:0x0213cccc end:0x0213ccf4
     .data.gap57 start:0x0213ccf4 end:0x0213cd8c
     .bss start:0x021421c4 end:0x021421ec
 
@@ -734,7 +734,7 @@ src/minigames/d_s_mg_luigi.cpp:
     .init start:0x02130f64 end:0x021311c8
     .ctor start:0x021335ac end:0x021335b0
     .data.gap57 start:0x0213cd8c end:0x0213ce54
-    .data.sLuigiPlaceLimits start:0x0213cee0 end:0x0213cf08
+    .data.sLuigiPlaceLimits start:0x0213ce70 end:0x0213cf08
     .data.gap58 start:0x0213cf08 end:0x0213cfa0
     .bss start:0x021421ec end:0x021422a4
     .rodata.sLuigiTouchSfx start:0x0212e848 end:0x0212e850
@@ -781,7 +781,7 @@ src/minigames/d_s_mg_m_carlo.cpp:
     .init start:0x021318a0 end:0x0213195c
     .ctor start:0x021335b8 end:0x021335bc
     .bss start:0x0214250c end:0x021425a8
-    .data.gap59 start:0x0213d5e0 end:0x0213d600
+    .data.gap59 start:0x0213d5e0 end:0x0213d65c
 
 src/minigames/d_s_mg_m_carlo2.cpp:
     complete
@@ -867,7 +867,7 @@ src/minigames/d_s_mg_panel.cpp:
     .text start:0x0210428c end:0x0210788c
     .init start:0x02131fa4 end:0x021322bc
     .ctor start:0x021335c8 end:0x021335cc
-    .data.gap60 start:0x0213dc4c end:0x0213dd34
+    .data.gap60 start:0x0213dc4c end:0x0213dd40
     .data.data_ov006_0213e1fc start:0x0213e1fc end:0x0213e244
     .bss start:0x021427bc end:0x021428c8
     .rodata.gap9 start:0x0212ecec end:0x0212ed14
@@ -880,7 +880,7 @@ src/minigames/d_s_mg_roulette_methods.cpp:
     .bss start:0x021428c8 end:0x02142bdc
     .rodata.sRouletteTables start:0x0212ed14 end:0x0212ed88
     .rodata.gap9b start:0x0212ed88 end:0x0212edfc
-    .data start:0x0213e2e8 end:0x0213e300
+    .data start:0x0213e2dc end:0x0213e300
 
 src/minigames/d_s_mg_roulette.cpp:
     complete

@@ -28,6 +28,7 @@ src/game/actors/d_a_mip.cpp:
     .text start:0x0212a6d4 end:0x0212cc88
     .init start:0x0212f5ec end:0x0212f9bc
     .ctor start:0x0212fdf8 end:0x0212fdfc
+    .data start:0x021300bc end:0x02130174
     .bss start:0x021305ac end:0x0213071c
 
 src/game/actors/d_a_obj_mip_key.cpp:
@@ -35,6 +36,7 @@ src/game/actors/d_a_obj_mip_key.cpp:
     .text start:0x0212cc88 end:0x0212d528
     .init start:0x0212f9bc end:0x0212fa40
     .ctor start:0x0212fdfc end:0x0212fe00
+    .data start:0x02130194 end:0x02130254
     .bss start:0x0213071c end:0x0213073c
 
 src/game/actors/d_a_c_jugem.cpp:
@@ -42,6 +44,7 @@ src/game/actors/d_a_c_jugem.cpp:
     .text start:0x0212d528 end:0x0212edac
     .init start:0x0212fa40 end:0x0212fdb0
     .ctor start:0x0212fe00 end:0x0212fe04
+    .data start:0x02130304 end:0x021303c0
     .bss start:0x0213073c end:0x02130858
 
 src/game/actors/d_a_obj_kanban.cpp:
@@ -50,5 +53,6 @@ src/game/actors/d_a_obj_kanban.cpp:
     .rodata.kanbanOff start:0x0212f29c end:0x0212f2a8
     .init start:0x0212fdb0 end:0x0212fdf0
     .ctor start:0x0212fe04 end:0x0212fe08
+    .data start:0x021303c0 end:0x02130480
     .bss start:0x02130858 end:0x0213086c
 

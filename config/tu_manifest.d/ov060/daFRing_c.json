@@ -30,7 +30,7 @@
     {
       "name": ".data.ov060Tail",
       "input_section": ".data",
-      "start": "0x0211ab20",
+      "start": "0x0211ab08",
       "end": "0x0211ab30"
     },
     {
@@ -91,6 +91,18 @@
     }
   ],
   "data": [
+    {
+      "symbol": "_ZTS9daFRing_c",
+      "address": "0x0211ab08",
+      "size": "0xb",
+      "evidence": "RTTI name string 9daFRing_c"
+    },
+    {
+      "symbol": "_ZTI9daFRing_c",
+      "address": "0x0211ab14",
+      "size": "0xc",
+      "evidence": "single-inheritance RTTI record; base is dActor_c"
+    },
     {
       "symbol": "data_ov060_0211ab20",
       "address": "0x0211ab20",
@@ -232,7 +244,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -265,7 +277,7 @@
         },
         {
           "section": ".data.ov060Tail",
-          "start": "0x0211ab20",
+          "start": "0x0211ab08",
           "end": "0x0211ab30",
           "differingBytes": 0,
           "firstDiff": null
@@ -279,7 +291,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 15
+          "LICENSED": 19
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -290,74 +302,110 @@
           {
             "section": ".init",
             "original": [
-              44
+              46
             ],
             "desired": [
-              44
+              46
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              42
+              44
             ],
             "desired": [
-              42
+              44
+            ]
+          },
+          {
+            "section": ".data.ov060Tail",
+            "original": [
+              5,
+              32,
+              33
+            ],
+            "desired": [
+              32,
+              33,
+              5
             ]
           },
           {
             "section": ".bss",
             "original": [
-              20,
               21,
               22,
               23,
               24,
-              25
+              25,
+              26,
+              27
             ],
             "desired": [
-              23,
-              25,
-              21,
               24,
+              26,
               22,
-              20
+              25,
+              23,
+              21,
+              27
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".data.ov060Tail",
               "original": [
-                20,
-                21,
-                22,
-                23,
-                24,
-                25
+                5,
+                32,
+                33
               ],
               "desired": [
-                23,
-                25,
-                21,
-                24,
-                22,
-                20
+                32,
+                33,
+                5
               ],
               "slots": [
-                20,
+                5,
+                32,
+                33
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
                 21,
                 22,
                 23,
                 24,
-                25
+                25,
+                26,
+                27
+              ],
+              "desired": [
+                24,
+                26,
+                22,
+                25,
+                23,
+                21,
+                27
+              ],
+              "slots": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
               ]
             }
           ],
-          "symbolIndices": 6,
+          "symbolIndices": 10,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 1,
           "error": null
         },
         "errors": null
@@ -387,20 +435,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "Render's local Vector3 (the half-scale passed to the second ring) re-emits the empty ~Vector3. arm9:0x020072c0 in src/_ZN7Vector3D1Ev.cpp already owns that 4-byte body."
-    },
-    {
-      "symbol": "_ZTS9daFRing_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov060",
-      "canonical_address": "0x0211ab08",
-      "reason": "Key function emits the type name. Text-only; home is ov060:0x0211ab08."
-    },
-    {
-      "symbol": "_ZTI9daFRing_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov060",
-      "canonical_address": "0x0211ab14",
-      "reason": "Key function emits the typeinfo. Text-only; home is ov060:0x0211ab14."
     },
     {
       "symbol": "_ZTV9daFRing_c",
@@ -663,6 +697,36 @@
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211a428"
+    },
+    {
+      "section": ".data.ov060Tail",
+      "source": "0x0211ab14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data.ov060Tail",
+      "source": "0x0211ab18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS9daFRing_c",
+      "addend": 0,
+      "target_module": "ov060",
+      "target_address": "0x0211ab08"
+    },
+    {
+      "section": ".data.ov060Tail",
+      "source": "0x0211ab1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
     }
   ],
   "defined_symbol_renames": [

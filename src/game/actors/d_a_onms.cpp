@@ -96,7 +96,6 @@ extern ModelFile gOnimasuModelFile;
 extern ClsnFile gOnimasuCollisionFile;
 extern daOnms_cStateEntry data_ov092_02132568[9];
 
-extern "C" int func_ov002_020de328(void *player);
 /* Sound::Play(3, id, pos). The overlay calls this wrapper, not Sound::Play. */
 void func_02012694(unsigned int id, const Vector3 *v);
 /* Stores mRadius: p[6] = value, the word at dBgCh_Actr + 0x18. */

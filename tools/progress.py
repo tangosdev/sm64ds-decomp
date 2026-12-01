@@ -19,8 +19,9 @@ then filtered by the shared byte-gate policy), so the number is reproducible on 
 fresh checkout with no ROM and no local state - which is what the hosted
 update-chaos-data.yml workflow needs.
 
-The README progress block is owned by tools/tiers.py (MATCHED + LINKED
-in one fenced block). This tool never writes README.md.
+The README progress block is one fenced block. tools/tiers.py writes
+MATCHED and LINKED and keeps the DATA row in that fence.
+tools/data_tiers.py rewrites the DATA row. This tool never writes README.md.
 """
 import json
 import asm_policy  # noqa: E402
@@ -168,8 +169,8 @@ def bar(done, tot, width=30):
 
 
 def bar_block(done_n, n, done_b, tb):
-    """The console progress block (Functions + Code size). Never written to README;
-    the README's single progress block is owned by tools/tiers.py."""
+    """The console progress block (Functions + Code size). Never written to README.
+    The README fence is shared by tools/tiers.py and tools/data_tiers.py."""
     lines = [
         "```",
         f"Functions  {bar(done_n, n)}  {100*done_n/n:4.1f}%   {done_n:,} / {n:,}",
@@ -223,7 +224,7 @@ def main():
 
     if "--write-readme" in sys.argv:
         print("progress.py no longer writes README.md: "
-              "the single README progress block is owned by tools/tiers.py")
+              "tools/tiers.py and tools/data_tiers.py share that block")
         return
 
     if "--bar" in sys.argv:

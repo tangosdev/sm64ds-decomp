@@ -29,6 +29,11 @@
       "end": "0x02112b24"
     },
     {
+      "name": ".data",
+      "start": "0x021138d0",
+      "end": "0x02113994"
+    },
+    {
       "name": ".bss",
       "start": "0x02113ab0",
       "end": "0x02113ad8"
@@ -99,7 +104,34 @@
       "ordinal": 8
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "_ZTS14daObjDpBrock_c",
+      "address": "0x021138dc",
+      "size": "0x11",
+      "evidence": "compiler-emitted type name at its configured address"
+    },
+    {
+      "symbol": "_ZTI14daObjDpBrock_c",
+      "address": "0x021138d0",
+      "size": "0xc",
+      "evidence": "compiler-emitted typeinfo at its configured address"
+    },
+    {
+      "symbol": "_ZTV14daObjDpBrock_c",
+      "address": "0x02113914",
+      "size": "0x88",
+      "emitted_storage_address": "0x0211390c",
+      "address_point_bias": "0x8",
+      "evidence": "compiler-emitted vtable; public address is eight bytes after storage"
+    },
+    {
+      "symbol": "g_profile_DP_BROCK",
+      "address": "0x021138f0",
+      "size": "0x1c",
+      "evidence": "actor profile"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov025_02113ab0",
@@ -253,6 +285,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x021138d0",
+          "end": "0x02113994",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02113ab0",
           "end": "0x02113ad8",
@@ -261,7 +300,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 16
+          "LICENSED": 19
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -272,19 +311,34 @@
           {
             "section": ".init",
             "original": [
-              48
+              49
             ],
             "desired": [
-              48
+              49
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              46
+              47
             ],
             "desired": [
-              46
+              47
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              19,
+              23,
+              24,
+              26
+            ],
+            "desired": [
+              19,
+              23,
+              24,
+              26
             ]
           },
           {
@@ -380,27 +434,6 @@
       "canonical_module": "ov002",
       "canonical_address": "0x02108a04",
       "reason": "Emitted as vague linkage because this TU defines the class's key function (daObjDpBrock_c::Behavior -- the first declared virtual that is neither inline nor pure, now that the destructor is defined in the class body). The cartridge keeps its canonical copy at ov002:0x02108a04, outside this entry's only licensed range (.text 0x02111d40-0x021120e4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
-    },
-    {
-      "symbol": "_ZTI14daObjDpBrock_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov025",
-      "canonical_address": "0x021138d0",
-      "reason": "Emitted as vague linkage because this TU defines the class's key function (daObjDpBrock_c::Behavior -- the first declared virtual that is neither inline nor pure, now that the destructor is defined in the class body). The cartridge keeps its canonical copy at ov025:0x021138d0, outside this entry's only licensed range (.text 0x02111d40-0x021120e4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
-    },
-    {
-      "symbol": "_ZTS14daObjDpBrock_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov025",
-      "canonical_address": "0x021138dc",
-      "reason": "Emitted as vague linkage because this TU defines the class's key function (daObjDpBrock_c::Behavior -- the first declared virtual that is neither inline nor pure, now that the destructor is defined in the class body). The cartridge keeps its canonical copy at ov025:0x021138dc, outside this entry's only licensed range (.text 0x02111d40-0x021120e4), so dsd supplies that ROM data independently. romdata_check compares the emitted copy against the cartridge, relocations applied, before production isolation discards it."
-    },
-    {
-      "symbol": "_ZTV14daObjDpBrock_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov025",
-      "canonical_address": "0x02113914",
-      "reason": "The class's vtable, emitted by this TU because it defines the key function (daObjDpBrock_c::Behavior -- the first declared virtual that is neither inline nor pure, now that the destructor is defined in the class body). Section size 0x88 = 2 preamble words + 32 slots. The slot count is proven from the cartridge rather than from symbols.txt spacing: config/arm9/overlays/ov025/relocs.txt relocates every word from 0x02113910 (the typeinfo pointer, to _ZTI14daObjDpBrock_c at 0x021138d0) through 0x02113990 (slot 31, to ov002:0x020ee55c dBgActor_c::Kill), and the next relocated word 0x02113994 already belongs to _ZTI10daDpLift_c. The two ambiguous data_ov025_02113934/02113980 rows fall inside the table and are phantom interior symbols. The canonical copy is in THIS module at ov025:0x02113914 (the address point) but outside the licensed range (.text 0x02111d40-0x021120e4), which is .text only, so dsd supplies it as ROM data."
     }
   ],
   "externalized_output": [],
@@ -571,6 +604,376 @@
       "addend": 0,
       "target_module": "ov025",
       "target_address": "0x02112a44"
+    },
+    {
+      "section": ".data",
+      "source": "0x021138d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x021138d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS14daObjDpBrock_c",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x021138dc"
+    },
+    {
+      "section": ".data",
+      "source": "0x021138d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021089ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x021138f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z24daObjDpBrock_c_classInitv",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x021120ac"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113910",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI14daObjDpBrock_c",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x021138d0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113914",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObjDpBrock_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x02111fa0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113918",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211391c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113920",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObjDpBrock_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x02111e70"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113924",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113928",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211392c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObjDpBrock_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x02111ed4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113930",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113934",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113938",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObjDpBrock_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x02111ea8"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211393c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113940",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113944",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113948",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211394c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113950",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113954",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObjDpBrock_cD1Ev",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x02111d40"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113958",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN14daObjDpBrock_cD0Ev",
+      "addend": 0,
+      "target_module": "ov025",
+      "target_address": "0x02111d8c"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211395c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113960",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113964",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113968",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211396c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113970",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113974",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113978",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211397c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113980",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113984",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113988",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data",
+      "source": "0x0211398c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02113990",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgActor_c4KillEv",
+      "addend": 0,
+      "target_module": "overlays(2,7)",
+      "target_address": "0x020ee55c"
     }
   ]
 }

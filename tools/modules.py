@@ -74,7 +74,7 @@ def _overlay_base(symbols):
 def _arm7_segments():
     """(runtime_lo, runtime_hi, file_offset) triples for the arm7 image regions.
 
-    Read from config/arm7/config.yaml, the one place the runtime<->storage
+    Read from the arm7 config.yaml, the one place the runtime<->storage
     translation lives. Only the image spans count here -- the bss tails occupy
     no image bytes, so reads against them correctly come back empty.
     """

@@ -53,9 +53,14 @@ extern const u8 data_02075358[584] = {
 /* Owner-info records. data_020752e8, data_02075304, data_02075320 and
    data_0207533c are the records at +28, +56, +84 and +112. The four pointers
    in each record are relocated. */
-extern const char data_0208f278[];
-extern const char data_0208f29c[];
-extern const char data_0208f2d0[];
+/* UTF-16 title, then the two download asset paths the owner-info rows name.
+   Sized arrays: the paths are shorter than 52 and the rest is zero. */
+char data_0208f278[36] = {
+    'S', 0, 'u', 0, 'p', 0, 'e', 0, 'r', 0, ' ', 0, 'M', 0, 'a', 0, 'r', 0,
+    'i', 0, 'o', 0, ' ', 0, '6', 0, '4', 0, ' ', 0, 'D', 0, 'S', 0, 0,   0,
+};
+char data_0208f29c[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncg.bin";
+char data_0208f2d0[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncl.bin";
 extern const char data_02075398[];
 extern const char data_020753f8[];
 extern const char data_0207545c[];

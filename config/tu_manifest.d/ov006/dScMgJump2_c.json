@@ -41,7 +41,7 @@
     {
       "name": ".data.sJump2NcgByLanguage",
       "input_section": ".data",
-      "start": "0x0213cce0",
+      "start": "0x0213cccc",
       "end": "0x0213ccf4"
     },
     {
@@ -307,6 +307,13 @@
       "evidence": "compiler PMF literal for &dScMgJump2_c::State_End (0x020ef4ec), emitted by dScMgJump2_c::BeginEnd; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
+      "symbol": "sJump2TextSpritesByLanguage",
+      "address": "0x0213cccc",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "five OamAttr tables in GetGameLanguage order; each word relocates to that language's text sprites"
+    },
+    {
       "symbol": "sJump2NcgByLanguage",
       "address": "0x0213cce0",
       "size": "0x14",
@@ -513,7 +520,7 @@
         },
         {
           "section": ".data.sJump2NcgByLanguage",
-          "start": "0x0213cce0",
+          "start": "0x0213cccc",
           "end": "0x0213ccf4",
           "differingBytes": 0,
           "firstDiff": null
@@ -528,7 +535,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 44
+          "LICENSED": 45
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -539,19 +546,19 @@
           {
             "section": ".init",
             "original": [
-              107
+              109
             ],
             "desired": [
-              107
+              109
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              105
+              107
             ],
             "desired": [
-              105
+              107
             ]
           },
           {
@@ -591,19 +598,21 @@
           {
             "section": ".data.sJump2NcgByLanguage",
             "original": [
-              39
+              39,
+              40
             ],
             "desired": [
+              40,
               39
             ]
           },
           {
             "section": ".data.gap57",
             "original": [
-              40
+              42
             ],
             "desired": [
-              40
+              42
             ]
           }
         ],
@@ -656,11 +665,26 @@
                 24,
                 35
               ]
+            },
+            {
+              "section": ".data.sJump2NcgByLanguage",
+              "original": [
+                39,
+                40
+              ],
+              "desired": [
+                40,
+                39
+              ],
+              "slots": [
+                39,
+                40
+              ]
             }
           ],
-          "symbolIndices": 10,
+          "symbolIndices": 12,
           "sectionLinks": 0,
-          "sectionInfos": 6,
+          "sectionInfos": 7,
           "error": null
         },
         "errors": null
@@ -1026,6 +1050,56 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020ef4ec"
+    },
+    {
+      "section": ".data.sJump2NcgByLanguage",
+      "source": "0x0213cccc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesEnglish",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021373a4"
+    },
+    {
+      "section": ".data.sJump2NcgByLanguage",
+      "source": "0x0213ccd0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesSpanish",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021373fc"
+    },
+    {
+      "section": ".data.sJump2NcgByLanguage",
+      "source": "0x0213ccd4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesFrench",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213734c"
+    },
+    {
+      "section": ".data.sJump2NcgByLanguage",
+      "source": "0x0213ccd8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesGerman",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021372f4"
+    },
+    {
+      "section": ".data.sJump2NcgByLanguage",
+      "source": "0x0213ccdc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "sMgTextSpritesItalian",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02137454"
     },
     {
       "section": ".data.gap57",

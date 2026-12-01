@@ -44,7 +44,7 @@
       "name": ".data.gap59",
       "input_section": ".data",
       "start": "0x0213d5e0",
-      "end": "0x0213d600"
+      "end": "0x0213d65c"
     }
   ],
   "functions": [
@@ -231,6 +231,13 @@
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "Eight card-face counts, written while the deal is built."
+    },
+    {
+      "symbol": "sMCarloCardFrameSprites",
+      "address": "0x0213d600",
+      "size": "0x5c",
+      "binding": "STB_GLOBAL",
+      "evidence": "forty-six sprite indices for a face times five flip frames; no relocations"
     }
   ],
   "bss": [
@@ -427,14 +434,14 @@
         {
           "section": ".data.gap59",
           "start": "0x0213d5e0",
-          "end": "0x0213d600",
+          "end": "0x0213d65c",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 29
+          "LICENSED": 31
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -445,37 +452,41 @@
           {
             "section": ".init",
             "original": [
-              91
+              93
             ],
             "desired": [
-              91
+              93
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              89
+              91
             ],
             "desired": [
-              89
+              91
             ]
           },
           {
             "section": ".bss",
             "original": [
-              29
+              29,
+              30
             ],
             "desired": [
-              29
+              29,
+              30
             ]
           },
           {
             "section": ".data.gap59",
             "original": [
-              28
+              28,
+              31
             ],
             "desired": [
-              28
+              28,
+              31
             ]
           }
         ],
