@@ -328,7 +328,7 @@
       "ordinal": 36
     },
     {
-      "symbol": "_ZN8daDemo_c9StaffRoll20ShrinkWindowTopAgainEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll21ShrinkWindowTopUnusedEi",
       "address": "0x020f335c",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov002_020f335c.c",
@@ -7928,7 +7928,7 @@
       "source": "0x0210b798",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daDemo_c9StaffRoll20ShrinkWindowTopAgainEi",
+      "symbol": "_ZN8daDemo_c9StaffRoll21ShrinkWindowTopUnusedEi",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f335c"
