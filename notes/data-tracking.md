@@ -14,7 +14,8 @@ build has proved against the cartridge. It does not replace the byte gates:
 
 ## The bar
 
-The README has the function lines and one data line. Data is every configured
+The README has the function lines and one data line, in one fenced block.
+Data is every configured
 storage address: `.data`, `.rodata`, and `.bss`. A few configured ranges
 are outside the progress total. A complete claim counts, whichever section
 it is in.
