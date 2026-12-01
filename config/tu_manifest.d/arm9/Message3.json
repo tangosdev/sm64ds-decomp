@@ -934,7 +934,7 @@
       "ordinal": 15
     },
     {
-      "symbol": "_ZN7Message13func_02032f9cEi",
+      "symbol": "_ZN7Message19DisplayWinnerTextVSEi",
       "address": "0x02032f9c",
       "size": "0x00000260",
       "legacy_source": "src/unnamed/arm9/0203/func_02032f9c.c",
@@ -955,7 +955,7 @@
       "ordinal": 18
     },
     {
-      "symbol": "_ZN7Message13func_02033464Eiii",
+      "symbol": "_ZN7Message16DrawPlayerNameVSEiii",
       "address": "0x02033464",
       "size": "0x00000388",
       "legacy_source": "src/unnamed/arm9/0203/func_02033464.c",
