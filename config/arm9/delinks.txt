@@ -241,6 +241,7 @@ src/SharedFilePtr.cpp:
 src/FileLoader.cpp:
     complete
     .text start:0x02017e60 end:0x02018aa4
+    .data start:0x0208eb54 end:0x0208eb58
     .bss start:0x0209d3b0 end:0x0209d454
 
 src/unnamed/arm9/0201/func_02018aa4.c:
@@ -276,6 +277,7 @@ src/unnamed/arm9/0201/func_02018ec0.cpp:
 src/Display.cpp:
     complete
     .text start:0x02018f38 end:0x02019584
+    .data start:0x0208ee00 end:0x0208ee04
     .bss start:0x0209d454 end:0x0209d4b8
 
 src/Timer.cpp:
@@ -307,6 +309,7 @@ src/NitroStartUp.cpp:
 src/unnamed/arm9/0201/func_02019dfc.cpp:
     complete
     .text start:0x020197b8 end:0x02019f10
+    .data start:0x0208ee48 end:0x0208ee4c
     .bss start:0x0209d4d4 end:0x0209d528
 
 src/unnamed/arm9/0201/func_02019f10.cpp:
@@ -414,6 +417,7 @@ src/unnamed/arm9/0201/func_0201fec8.cpp:
     .text start:0x0201fec8 end:0x0201ffcc
     .init start:0x02074e44 end:0x02074e80
     .ctor start:0x02086b80 end:0x02086b84
+    .data start:0x0208f278 end:0x0208f304
     .bss start:0x0209e64c end:0x0209e660
     .rodata start:0x020752cc end:0x020755a0
 
@@ -621,6 +625,7 @@ src/engine/collision/d_m3d_g_sph.cpp:
 src/engine/path/PathPtr.cpp:
     complete
     .text start:0x0203ac80 end:0x0203adbc
+    .data start:0x020994d4 end:0x020994e0
     .bss start:0x020a0d84 end:0x020a0db8
 
 src/DecIfAbove0_Short.c:
@@ -1321,6 +1326,7 @@ src/FSi_CutFromList.c:
 src/engine/fs/FS_Rom.cpp:
     complete
     .text start:0x0205d94c end:0x0205db88
+    .data start:0x0209a048 end:0x0209a04c
     .bss start:0x020a805c end:0x020a80c4
 
 src/engine/fs/FS_Overlay.c:
@@ -1459,6 +1465,7 @@ src/engine/isd/isdprintf.c:
     complete
     .text start:0x0206a928 end:0x0206ca7c
     .rodata start:0x02086880 end:0x020868a0
+    .data start:0x0209a0a0 end:0x0209a330
 
 src/engine/isd/isdconsole.c:
     complete
@@ -1516,6 +1523,7 @@ src/lib/msl/printf.c:
 src/cstd6.cpp:
     complete
     .text start:0x02070348 end:0x020707a4
+    .data start:0x0209a624 end:0x0209a628
 
 src/copysign.c:
     complete

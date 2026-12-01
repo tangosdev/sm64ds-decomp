@@ -15,6 +15,11 @@
       "name": ".text",
       "start": "0x02070348",
       "end": "0x020707a4"
+    },
+    {
+      "name": ".data",
+      "start": "0x0209a624",
+      "end": "0x0209a628"
     }
   ],
   "functions": [
@@ -68,12 +73,20 @@
       "ordinal": 6
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "random_next",
+      "address": "0x0209a624",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "MSL rand seed. rand multiplies it by 0x41c64e6d and adds 0x3039. Initial value is 1."
+    }
+  ],
   "bss": [],
   "compiler_only_output": [],
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
-    "cstd6 takes the tree's existing class name plus the numeric suffix style already used in the tree (Name2.cpp, as in d_s_mg_jump2.cpp), per Juan 2026-10-11. No vtable, RTTI, or emitted data.",
+    "cstd6 takes the tree's existing class name plus the numeric suffix style already used in the tree (Name2.cpp, as in d_s_mg_jump2.cpp), per Juan 2026-10-11. No vtable or RTTI. random_next is the only .data object.",
     "mwccarm emits .text in reverse source order here, so the file runs from the highest address (strlen) down to the lowest (rand).",
     "No helper is promoted: none has ROM method evidence, so all three stay extern \"C\" under their existing names. The four string members were already real namespace members in their shards and stay namespace members."
   ],
@@ -100,7 +113,7 @@
     },
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
-      "result": "link-verified",
+      "result": "data-verified",
       "scratch": "build/tu/arm9-cstd6/link (gitignored)",
       "phases": {
         "delink": true,
@@ -108,7 +121,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -124,18 +137,35 @@
           "end": "0x020707a4",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".data",
+          "start": "0x0209a624",
+          "end": "0x0209a628",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 7
+          "LICENSED": 8
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
         "unlicensedSections": []
       },
       "nontextSectionOrder": {
-        "groups": [],
+        "groups": [
+          {
+            "section": ".data",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          }
+        ],
         "objisolate": null,
         "errors": null
       },
@@ -146,10 +176,11 @@
       "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
       "rom": {
         "bytes": 16777216,
-        "sha256": "ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40",
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
         "matchesStockRom": true
       },
       "linkerOutput": null
     }
-  }
+  },
+  "production_mode": "intact-object"
 }

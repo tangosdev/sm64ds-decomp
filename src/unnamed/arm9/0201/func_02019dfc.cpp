@@ -31,7 +31,8 @@ extern unsigned char data_0209e64c;
 extern unsigned char gSoftResetDisabled;
 extern int data_0209fc68;
 extern int gFrameStep;
-extern unsigned char data_0208ee48;
+/* Cleared when data_0209fc68 is 6. The three zero bytes after it are ALIGNALL(4). */
+unsigned char data_0208ee48 = 1;
 extern unsigned char data_0209d4ec;
 extern unsigned char gSoundMuted;
 extern short data_0209d504;

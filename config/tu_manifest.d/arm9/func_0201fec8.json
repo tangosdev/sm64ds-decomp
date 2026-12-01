@@ -33,6 +33,11 @@
       "end": "0x02086b84"
     },
     {
+      "name": ".data",
+      "start": "0x0208f278",
+      "end": "0x0208f304"
+    },
+    {
       "name": ".bss",
       "start": "0x0209e64c",
       "end": "0x0209e660"
@@ -54,7 +59,29 @@
       "ordinal": 1
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_0208f278",
+      "address": "0x0208f278",
+      "size": "0x24",
+      "binding": "STB_GLOBAL",
+      "evidence": "UTF-16 title, 18 code units, the slot pointer in each owner-info row."
+    },
+    {
+      "symbol": "data_0208f29c",
+      "address": "0x0208f29c",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Download asset path used as the next pointer in each owner-info row. The array is 52 bytes."
+    },
+    {
+      "symbol": "data_0208f2d0",
+      "address": "0x0208f2d0",
+      "size": "0x34",
+      "binding": "STB_GLOBAL",
+      "evidence": "Download asset path used as the tail pointer in each owner-info row. The array is 52 bytes."
+    }
+  ],
   "bss": [
     {
       "symbol": "data_0209e64c",
@@ -471,6 +498,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0208f278",
+          "end": "0x0208f304",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x0209e64c",
           "end": "0x0209e660",
@@ -479,7 +513,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 6
+          "LICENSED": 11
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -490,27 +524,42 @@
           {
             "section": ".init",
             "original": [
-              12
+              18
             ],
             "desired": [
-              12
+              18
             ]
           },
           {
             "section": ".rodata",
             "original": [
-              7
+              11,
+              13
             ],
             "desired": [
-              7
+              11,
+              13
             ]
           },
           {
             "section": ".ctor",
             "original": [
+              16
+            ],
+            "desired": [
+              16
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              8,
+              9,
               10
             ],
             "desired": [
+              8,
+              9,
               10
             ]
           },
@@ -518,11 +567,13 @@
             "section": ".bss",
             "original": [
               5,
-              6
+              6,
+              7
             ],
             "desired": [
               5,
-              6
+              6,
+              7
             ]
           }
         ],

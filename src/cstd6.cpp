@@ -21,7 +21,7 @@
 #include "msl/critical_regions.h"
 
 extern "C" {
-extern unsigned int random_next;
+unsigned int random_next = 1;
 extern void exit(int status);
 typedef void (*sig_func)(int);
 extern sig_func signal_funcs[];

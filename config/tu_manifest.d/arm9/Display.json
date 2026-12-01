@@ -17,6 +17,15 @@
       "end": "0x02019584"
     },
     {
+      "name": ".data",
+      "start": "0x0208ee00",
+      "end": "0x0208ee04",
+      "terminal_linker_fill": {
+        "alignment": 4,
+        "value": 0
+      }
+    },
+    {
       "name": ".bss",
       "start": "0x0209d454",
       "end": "0x0209d4b8"
@@ -157,7 +166,15 @@
       "ordinal": 18
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_0208ee00",
+      "address": "0x0208ee00",
+      "size": "0x1",
+      "binding": "STB_GLOBAL",
+      "evidence": "3D-engine power flag. Enable3dEngines stores 1, Disable3dEngines stores 0, and func_02019018 returns it. Initial value is 1."
+    }
+  ],
   "rodata": [],
   "bss": [
     {
@@ -343,7 +360,7 @@
   ],
   "production_mode": "intact-object",
   "verification": {
-    "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "scratch-data-verified",
@@ -372,6 +389,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0208ee00",
+          "end": "0x0208ee04",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x0209d454",
           "end": "0x0209d4b8",
@@ -380,7 +404,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 44
+          "LICENSED": 45
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -389,60 +413,69 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".bss",
+            "section": ".data",
             "original": [
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              15,
-              16,
-              17,
-              18,
-              19,
-              20,
-              21,
-              22,
-              23,
-              24,
-              25,
-              26,
-              27,
-              28,
-              29
+              5
             ],
             "desired": [
-              5,
+              5
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              6,
               7,
               8,
-              6,
               9,
-              23,
-              22,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
               19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "desired": [
+              9,
+              8,
+              6,
+              7,
+              10,
+              23,
+              20,
               21,
               24,
+              25,
               18,
               17,
               16,
+              12,
+              14,
+              15,
+              22,
+              26,
               11,
               13,
-              14,
-              20,
-              25,
-              10,
-              12,
-              15,
-              27,
-              26,
+              19,
               28,
-              29
+              27,
+              29,
+              30
             ]
           }
         ],
@@ -451,7 +484,6 @@
             {
               "section": ".bss",
               "original": [
-                5,
                 6,
                 7,
                 8,
@@ -475,37 +507,37 @@
                 26,
                 27,
                 28,
-                29
+                29,
+                30
               ],
               "desired": [
-                5,
-                7,
+                9,
                 8,
                 6,
-                9,
+                7,
+                10,
                 23,
-                22,
-                19,
+                20,
                 21,
                 24,
+                25,
                 18,
                 17,
                 16,
+                12,
+                14,
+                15,
+                22,
+                26,
                 11,
                 13,
-                14,
-                20,
-                25,
-                10,
-                12,
-                15,
-                27,
-                26,
+                19,
                 28,
-                29
+                27,
+                29,
+                30
               ],
               "slots": [
-                5,
                 6,
                 7,
                 8,
@@ -529,7 +561,8 @@
                 26,
                 27,
                 28,
-                29
+                29,
+                30
               ]
             }
           ],

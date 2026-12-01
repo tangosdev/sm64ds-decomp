@@ -24,7 +24,8 @@
 
 extern "C" {
 void func_02018434(const char *path, void *dst, int size);
-extern char data_020994d4[];
+/* ROM path func_0203ad84 passes to func_02018434. The twelfth byte is the NUL pad. */
+char data_020994d4[12] = "/BUILDTIME";
 /* PATH_DEFS through the administrator name buffer, then the two words that
  * finish the claimed BSS run at 0x020a0db8. One claim, the symbols.txt names. */
 PathDef *PATH_DEFS;
