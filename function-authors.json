@@ -3087,7 +3087,7 @@
     },
     "arm9:0x02019ebc": {
       "author": "ruspecial",
-      "name": "func_02019ebc"
+      "name": "RegisterCardPulledOutCallback"
     },
     "arm9:0x02019ed0": {
       "author": "tangosdev",
@@ -3143,7 +3143,7 @@
     },
     "arm9:0x0201a490": {
       "author": "tangosdev",
-      "name": "func_0201a490"
+      "name": "PutStartupNewlines"
     },
     "arm9:0x0201a4bc": {
       "author": "ruspecial",
@@ -7055,7 +7055,7 @@
     },
     "arm9:0x0204175c": {
       "author": "tangosdev",
-      "name": "func_0204175c"
+      "name": "WFSi_ForceWakeupCard"
     },
     "arm9:0x020417d0": {
       "author": "tangosdev",
@@ -9567,7 +9567,7 @@
     },
     "arm9:0x02057e30": {
       "author": "tangosdev",
-      "name": "func_02057e30"
+      "name": "OS_PutStringInit"
     },
     "arm9:0x02057e34": {
       "author": "tangosdev",
@@ -10899,15 +10899,15 @@
     },
     "arm9:0x020610fc": {
       "author": "tangosdev",
-      "name": "func_020610fc"
+      "name": "CARD_TerminateForPulledOut"
     },
     "arm9:0x02061128": {
       "author": "tangosdev",
-      "name": "func_02061128"
+      "name": "CARD_SetPulledOutCallback"
     },
     "arm9:0x02061138": {
       "author": "tangosdev",
-      "name": "func_02061138"
+      "name": "CARD_InitPulledOutCallback"
     },
     "arm9:0x0206116c": {
       "author": "tangosdev",

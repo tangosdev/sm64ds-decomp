@@ -15,6 +15,10 @@
 extern "C" {
 #endif
 
+/* The debug-output hook. A final ROM leaves it on the empty
+   OS_PutStringInit, so nothing it is given is ever shown. */
+extern void (*OS_PutString)(const char *);
+
 int OS_SPrintf(char *, const char *, ...);
 
 #ifdef __cplusplus

@@ -12,6 +12,13 @@
  * in this order. mwccarm emits the bodies in reverse, so the ROM runs from
  * OS_VSNPrintf at 0x02057410 up to string_put_char at 0x02057e00.
  * OS_SNPrintf is not in this ROM: nothing calls it, so the linker dropped it.
+ *
+ * The SDK file opens with the debug-output hook OS_PutString, a function
+ * pointer that starts at OS_PutStringInit (ntrtwl/NitroSDK os_printf.c). On
+ * a development unit OS_PutStringInit picks the real console writer; in a
+ * final ROM its body is compiled out, so it is empty and OS_PutString never
+ * prints. Defined first, it lands highest, at 0x02057e30 above
+ * string_put_char; the pointer is the file's one .data word, 0x0209a03c.
  */
 #include "types.h"
 #include "nitro/os/printf.h"
@@ -28,6 +35,12 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *format, int *args);
 void string_put_char(printfStr *dest, int value);
 void string_fill_char(printfStr *dest, s8 value, int count);
 void string_put_string(printfStr *dest, const char *src, int count);
+
+static void OS_PutStringInit(const char *str) {
+    (void)str;
+}
+
+void (*OS_PutString)(const char *str) = OS_PutStringInit;
 
 /* value is an int, not pret's s8: OS_VSNPrintf passes it both a u8 and an
  * s8, and with a char parameter those calls would narrow them first. */

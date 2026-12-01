@@ -340,7 +340,7 @@ src/unnamed/arm9/0201/func_0201a3e4.cpp:
 src/unnamed/arm9/0201/func_0201a428.cpp:
     complete
     .text start:0x0201a428 end:0x0201a490
-src/unnamed/arm9/0201/func_0201a490.c:
+src/PutStartupNewlines.c:
     complete
     .text start:0x0201a490 end:0x0201a4bc
 
@@ -1124,11 +1124,8 @@ src/engine/os/OS_SpinLock.cpp:
 
 src/engine/os/OS_Printf.c:
     complete
-    .text start:0x02057410 end:0x02057e30
-
-src/unnamed/arm9/0205/func_02057e30.c:
-    complete
-    .text start:0x02057e30 end:0x02057e34
+    .text start:0x02057410 end:0x02057e34
+    .data start:0x0209a03c end:0x0209a040
 
 src/engine/os/OS_Thread.cpp:
     complete

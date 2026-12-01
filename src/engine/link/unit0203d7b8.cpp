@@ -19,6 +19,7 @@
 #include "nitro/wm/wm.h"
 #include "private/arm9_a1fc0_file_share.h"
 #include "nitro/os/cache.h"
+#include "nitro/os/printf.h"
 #include "nitro/os/system.h"
 #include "nitro/fs/file.h"
 #include "nitro/card/card_rom.h"
@@ -66,8 +67,6 @@ static inline int FS_IsBusy(const FSFile *p_file) {
    file-scope object. */
 
 #define HW_SYSTEM_CLOCK 33514000
-#define gGameCardHandlerPtr data_0209a03c
-#define gGameCardHandlerArg data_02099e24
 #define gGameCardSentinel   data_020a0f38
 
 typedef struct {
@@ -140,19 +139,13 @@ extern void WBT_MpParentRecvHook(int data, int length, int aid);
 extern void func_0201a4d0(void);
 extern void func_0203b9bc(TPData *out);
 extern WMErrCode func_0206259c(WMCallbackFunc callback, u32 param);
-extern void (*data_0209a03c)(void *);
 
 extern const char data_02082158[32] = {0};
 u8 data_02099e18 = 1;
 u8 data_02099e1c __attribute__((aligned(4))) = 1;
 int data_02099e20 = 3;
-char data_02099e24[72] = {
-    0x57, 0x46, 0x53, 0x69, 0x5f, 0x46, 0x6f, 0x72, 0x63, 0x65, 0x57, 0x61, 0x6b, 0x65, 0x75,
-    0x70, 0x43, 0x61, 0x72, 0x64, 0x28, 0x29, 0x20, 0x63, 0x61, 0x6c, 0x6c, 0x65, 0x64, 0x21,
-    0x20, 0x28, 0x75, 0x6e, 0x6b, 0x6e, 0x6f, 0x77, 0x6e, 0x20, 0x62, 0x75, 0x67, 0x20, 0x68,
-    0x61, 0x73, 0x20, 0x62, 0x65, 0x65, 0x6e, 0x20, 0x66, 0x6f, 0x72, 0x63, 0x65, 0x2d, 0x72,
-    0x65, 0x63, 0x6f, 0x76, 0x65, 0x72, 0x65, 0x64, 0x29, 0x0a, 0x00, 0x00,
-};
+char data_02099e24[72] = "WFSi_ForceWakeupCard() called! (unknown bug has been force-recovered)
+";
 char data_02099e6c[] = "rom";
 u8 data_020a0ef0;
 u8 data_020a0ef4;
@@ -304,7 +297,7 @@ void WFS_Start(void);
 void WFSi_OnChildSystemCallback(void *arg);
 void WFSi_ReallocBitmap(WFSChildContext *child, int n);
 void WFSi_OnParentSystemCallback(void *arg);
-void func_0204175c(void);
+void WFSi_ForceWakeupCard(void);
 void WFSi_PortCallback(void *arg);
 void WFSi_OnSetMPDataDone(void *arg);
 void WFSi_SetMPData(void);
@@ -1038,7 +1031,7 @@ void WFSi_PortCallback(void *arg) {
     }
 }
 
-void func_0204175c(void) {
+void WFSi_ForceWakeupCard(void) {
     OSIntrMode state;
     u32 ie;
     u32 iflags;
@@ -1049,7 +1042,7 @@ void func_0204175c(void) {
 
     if ((iflags & OS_IE_CARD_DATA) && !(ie & OS_IE_CARD_DATA)) {
         OS_EnableIrqMask(OS_IE_CARD_DATA);
-        gGameCardHandlerPtr((void *)gGameCardHandlerArg);
+        OS_PutString(data_02099e24);
         gGameCardSentinel = 0x80000000;
     }
 
@@ -1182,7 +1175,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
 
         data_020a0f8c += 1;
         if (data_020a0f8c >= 0x3c) {
-            func_0204175c();
+            WFSi_ForceWakeupCard();
             data_020a0f8c = 0;
         }
 

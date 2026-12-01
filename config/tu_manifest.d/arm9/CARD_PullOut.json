@@ -6,11 +6,11 @@
  "status": "promoted",
  "boundary_confidence": "medium",
  "boundary_evidence": [
-  "One contiguous run 0x020610ac..0x0206116c, 4 functions, gapless in config/arm9/delinks.txt. Read from the highest address down (mwccarm emits .text in reverse source order) it is: init (func_02061138, installs IRQ::GameCardIREQMCHandler on IE bit 20, the card IREQ_MC line), set callback (func_02061128, stores data_020a89a4), terminate (func_020610fc, sends PXI channel 0xd word 2 and hangs), IRQ handler (IRQ::GameCardIREQMCHandler, sets data_020a89a0 and runs the data_020a89a4 callback).",
+  "One contiguous run 0x020610ac..0x0206116c, 4 functions, gapless in config/arm9/delinks.txt. Read from the highest address down (mwccarm emits .text in reverse source order) it is: init (CARD_InitPulledOutCallback, installs IRQ::GameCardIREQMCHandler on IE bit 20, the card IREQ_MC line), set callback (CARD_SetPulledOutCallback, stores data_020a89a4), terminate (CARD_TerminateForPulledOut, sends PXI channel 0xd word 2 and hangs), IRQ handler (IRQ::GameCardIREQMCHandler, sets data_020a89a0 and runs the data_020a89a4 callback).",
   "Every member touches the pull-out state: the handler, its callback word data_020a89a4, the flag data_020a89a0, or the terminate path only the handler calls.",
   "TOP EDGE: WmClearFifoRecvFlag clears bit 0 of the halfword at 0x027fff96 and is called by WmReceiveFifo, WM_Finish and WM_Init, the WM system code above; nothing in this run calls it.",
   "BOTTOM EDGE: CARDi_Request is the FS-channel (PXI 0xb) card command sender, with its own cache-flush and IRQ-lock pattern; it shares no state with this run.",
-  "Medium, not high: the SDK file and function names are inferred from behaviour; the game's names for this run are coined, apart from the community name IRQ::GameCardIREQMCHandler."
+  "Medium, not high: the SDK file is inferred from behaviour. CARD_InitPulledOutCallback, CARD_SetPulledOutCallback and CARD_TerminateForPulledOut are the SDK's names (ntrtwl/NitroSDK card_pullOut.c): the setter stores the callback, the init is the one CARD_Init calls, and the terminate tells the ARM7 and stops. This revision is older than ntrtwl's, which takes the pull from PXI instead of this IRQ; IRQ::GameCardIREQMCHandler keeps its community name."
  ],
  "sections": [
   {
@@ -33,21 +33,21 @@
    "ordinal": 0
   },
   {
-   "symbol": "func_020610fc",
+   "symbol": "CARD_TerminateForPulledOut",
    "address": "0x020610fc",
    "size": "0x0000002c",
    "legacy_source": "src/unnamed/arm9/0206/func_020610fc.c",
    "ordinal": 1
   },
   {
-   "symbol": "func_02061128",
+   "symbol": "CARD_SetPulledOutCallback",
    "address": "0x02061128",
    "size": "0x00000010",
    "legacy_source": "src/unnamed/arm9/0206/func_02061128.c",
    "ordinal": 2
   },
   {
-   "symbol": "func_02061138",
+   "symbol": "CARD_InitPulledOutCallback",
    "address": "0x02061138",
    "size": "0x00000034",
    "legacy_source": "src/unnamed/arm9/0206/func_02061138.c",

@@ -11952,3 +11952,10 @@ arm9	0x02007b98	_ZN9dCamera_c13func_02007b98EPh	_ZN9dCamera_c24ApproachLookAtFro
 arm9	0x02008080	_ZN9dCamera_c13func_02008080Ev	_ZN9dCamera_c23AddDemoActorHeightToPosEv	coined (behavioural): script op: adds demo actor 0x13's y to pos.y
 arm9	0x020080b0	_ZN9dCamera_c13func_020080b0Ev	_ZN9dCamera_c23SetLookAtAboveDemoActorEv	coined (behavioural): script op: lookAt at demo actor 0x13, mScriptParam above it
 arm9	0x020080f0	_ZN9dCamera_c13func_020080f0Ev	_ZN9dCamera_c29ApproachHeightsAboveDemoActorEv	coined (behavioural): script op: eases pos.y and lookAt.y toward fixed heights above demo actor 0x13
+arm9	0x02057e30	func_02057e30	OS_PutStringInit	SDK (ntrtwl/NitroSDK os_printf.c): empty in a final ROM, the initial value of OS_PutString, first function of os_printf.c so highest above string_put_char
+arm9	0x02061128	func_02061128	CARD_SetPulledOutCallback	SDK (ntrtwl/NitroSDK card_pullOut.c): stores the game's pull-out callback
+arm9	0x02061138	func_02061138	CARD_InitPulledOutCallback	SDK (ntrtwl/NitroSDK card_pullOut.c): called from CARD_Init, installs the pull-out handler
+arm9	0x020610fc	func_020610fc	CARD_TerminateForPulledOut	SDK (ntrtwl/NitroSDK card_pullOut.c): tells the ARM7 over PXI and halts; only the pull-out handler calls it
+arm9	0x0204175c	func_0204175c	WFSi_ForceWakeupCard	its own message: OS_PutString("WFSi_ForceWakeupCard() called! (unknown bug has been force-recovered)\n")
+arm9	0x0201a490	func_0201a490	PutStartupNewlines	coined (behavioural): OS_PutString("\n\n"), called once from NitroStartUp
+arm9	0x02019ebc	func_02019ebc	RegisterCardPulledOutCallback	coined (behavioural): CARD_SetPulledOutCallback(func_02019f10), called once from NitroStartUp

@@ -677,7 +677,7 @@
       "ordinal": 89
     },
     {
-      "symbol": "func_0204175c",
+      "symbol": "WFSi_ForceWakeupCard",
       "address": "0x0204175c",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/arm9/0204/func_0204175c.cpp",
