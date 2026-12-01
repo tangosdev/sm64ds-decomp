@@ -44,8 +44,8 @@ typedef struct OSHeapInfo {
 
 extern "C" {
 
-/* One heap descriptor table per arena (OSArenaId). */
-extern OSHeapInfo *OSiHeapInfo[];
+/* One heap-info pointer per arena id. The table is nine pointers. */
+OSHeapInfo *OSiHeapInfo[9];
 
 /* Push cell onto the front of list. */
 Cell *DLAddFront(Cell *list, Cell *cell) {

@@ -79,7 +79,7 @@ typedef struct FSiSyncReadParam {
 } FSiSyncReadParam;
 
 int FSi_TranslateCommand(FSFile *p_file, int command);
-extern const char data_0209a044[]; /* ":/" */
+char data_0209a044[] = ":/";
 
 void FSi_ReadTable(FSiSyncReadParam *p, void *dst, u32 len);
 void FSi_SeekDirDirect(FSFile *p_dir, u32 id);

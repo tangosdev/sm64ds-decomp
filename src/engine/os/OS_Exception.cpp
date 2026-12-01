@@ -21,16 +21,57 @@
 #include "nitro/os/exception.h"
 #include "nitro/os/emulator.h"
 
+/* OSi_SetExContext's image. The first 0x64 bytes are the faulted
+ * OSContext (cpsr, r0-r12, sp, lr, pc, sp_svc, then the 0x1c-byte CP
+ * image). cp15, ex_info, saved_ip, mode_cpsr and spsr are the words that
+ * routine stores at 0x64, 0x6c, 0x70, 0x74 and 0x7c. */
+typedef struct OSiExContext {
+    u32 cpsr;
+    u32 r0;
+    u32 r1;
+    u32 r2;
+    u32 r3;
+    u32 r4;
+    u32 r5;
+    u32 r6;
+    u32 r7;
+    u32 r8;
+    u32 r9;
+    u32 r10;
+    u32 r11;
+    u32 r12;
+    u32 sp;
+    u32 lr;
+    u32 pc;
+    u32 sp_svc;
+    u32 div_numer_lo;
+    u32 div_numer_hi;
+    u32 div_denom_lo;
+    u32 div_denom_hi;
+    u32 sqrt_lo;
+    u32 sqrt_hi;
+    u32 cp_modes;
+    u32 cp15;
+    u32 word_68;
+    u32 ex_info;
+    u32 saved_ip;
+    u32 mode_cpsr;
+    u32 word_78;
+    u32 spsr;
+} OSiExContext;
+
+typedef char OSiExContext_size_must_be_0x80[sizeof(OSiExContext) == 0x80 ? 1 : -1];
+
 /* The debugger's exception vector slot in the shared work area. A debugger
  * that owns exceptions leaves a main-RAM handler address there. */
 #define HW_EXCP_VECTOR_BUF_FOR_DEBUGGER 0x027ffd9c
 
 extern "C" {
 
-extern OSExceptionHandler data_020a63a0; /* OSi_UserExceptionHandler */
-extern void *data_020a63a4;              /* OSi_UserExceptionHandlerArg */
-extern u32 data_020a63a8;                /* OSi_DebuggerHandler */
-extern u32 data_020a63ac;                /* OSi_ExContext */
+u32 data_020a63a8;                /* OSi_DebuggerHandler */
+void *data_020a63a4;              /* OSi_UserExceptionHandlerArg */
+OSExceptionHandler data_020a63a0; /* OSi_UserExceptionHandler */
+OSiExContext data_020a63ac;       /* OSi_ExContext */
 
 void OSi_ExceptionHandler(void);
 void OSi_GetAndDisplayContext(void);

@@ -23,11 +23,12 @@
 #define GXS_OBJ_EXT_PLTT 0x068a0000u
 #define GXS_BG_EXT_PLTT  0x06898000u
 
-extern int GXi_DmaId;     // RENDER_DMA_CHANNEL: DMA channel number, -1 if none
-extern u32 data_020a60a4; // BG ext-palette bank saved by BeginLoadBG, restored by EndLoadBG
-extern u32 data_020a60a8; // OBJ ext-palette bank saved by BeginLoadOBJ, restored by EndLoadOBJ
+extern int GXi_DmaId; // RENDER_DMA_CHANNEL: DMA channel number, -1 if none
 
 extern "C" {
+
+u32 data_020a60a4; // BG ext-palette bank BeginLoadBG saves
+u32 data_020a60a8; // OBJ ext-palette bank BeginLoadOBJ saves
 
 void GX_LoadBGPltt(const void *pSrc, u32 offset, u32 szByte) {
     GXi_DmaCopy16(GXi_DmaId, pSrc, (void *)(HW_BG_PLTT + offset), szByte);
