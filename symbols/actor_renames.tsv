@@ -7892,11 +7892,11 @@ arm9	0x02059040	func_02059040	OS_InitAlloc	NitroSDK OS_alloc.c OS_InitAlloc (OSi
 arm9	0x020a637c	data_020a637c	OSiHeapInfo	NitroSDK OS_alloc.c OSiHeapInfo: one OSHeapInfo pointer per arena, set by OS_InitAlloc and read by OS_AllocFromHeap and OS_FreeToHeap
 arm9	0x020524e4	func_020524e4	MTX_Rot22_	NitroSDK FX_mtx22.c MTX_Rot22_ (Thumb asm: {cos, sin, -sin, cos}), the same five instructions as pret/pokediamond's body; the 2x2 rotation unit020b8f50 builds from the sine table
 arm9	0x02052550	func_02052550	MTX_RotX33_	NitroSDK FX_mtx33.c MTX_RotX33_ (Thumb asm: {1, 0, 0, 0, cos, sin, 0, -sin, cos}), instruction for instruction pret/pokediamond's body; next to MTX_RotY33_ and Matrix3x3_SetRotationZ (MTX_RotZ33_) in the file's order
-arm9	0x02052ec8	func_02052ec8	MTX_Identity44_	NitroSDK fx_mtx44.c, by body against ntrtwl's NitroSDK: asm MTX_Identity44_(pDst), the same eleven instructions (r2 = 4096, r3 = 0, seven stmia that write the 4x4 identity, bx lr); it sits between fx_mtx43.c's MTX_Inverse43 (InvMat4x3) and fx_cp.c
-arm9	0x02052fdc	func_02052fdc	FX_GetSqrtResult	NitroSDK fx_cp.c, by body against ntrtwl's NitroSDK and in its source order reversed: FX_GetSqrtResult = wait for SQRTCNT, (SQRT_RESULT + 0x200) >> 10; the file's lowest function, below FX_SqrtAsync (FX_SqrtAsyncImm dropped by the linker)
-arm9	0x02053008	func_02053008	FX_SqrtAsync	NitroSDK fx_cp.c, by body against ntrtwl's NitroSDK and in its source order reversed: FX_SqrtAsync(x) = 64-bit sqrt of (u64)x << 32 when x > 0, else of 0; this older SDK's CP_SetSqrt64 writes the registers with IME off. Between FX_GetSqrtResult and FX_InvAsync (cstd::reciprocal_async)
-arm9	0x02053130	func_02053130	FX_InvSqrt	NitroSDK fx_cp.c, by body against ntrtwl's NitroSDK and in its source order reversed: FX_InvSqrt(x) = 0 unless x > 0; FX_InvAsync, FX_SqrtAsync, then (FX_GetInvResultFx64c * sqrt result + 0x200 << 32) >> 42. It sits just above FX_GetDivResultFx64c (cstd::ldiv_result) and below FX_Sqrt, as the reversed order puts it
-arm9	0x02053644	func_02053644	VEC_Fx16Mag	NitroSDK fx_vec.c, by body against ntrtwl's NitroSDK and in its source order reversed: VEC_Fx16Mag(pSrc) = sum of the three s16 squares as int products widened to 64 bits, << 2, 64-bit hardware sqrt, (result + 1) >> 1; this older SDK's CP_SetSqrt64 runs with IME off. Between VEC_Normalize (NormalizeVec3) and VEC_Mag (LenVec3)
+arm9	0x02052ec8	func_02052ec8	MTX_Identity44_	NitroSDK fx_mtx44.c, by body against the NitroSDK reference: asm MTX_Identity44_(pDst), the same eleven instructions (r2 = 4096, r3 = 0, seven stmia that write the 4x4 identity, bx lr); it sits between fx_mtx43.c's MTX_Inverse43 (InvMat4x3) and fx_cp.c
+arm9	0x02052fdc	func_02052fdc	FX_GetSqrtResult	NitroSDK fx_cp.c, by body against the NitroSDK reference and in its source order reversed: FX_GetSqrtResult = wait for SQRTCNT, (SQRT_RESULT + 0x200) >> 10; the file's lowest function, below FX_SqrtAsync (FX_SqrtAsyncImm dropped by the linker)
+arm9	0x02053008	func_02053008	FX_SqrtAsync	NitroSDK fx_cp.c, by body against the NitroSDK reference and in its source order reversed: FX_SqrtAsync(x) = 64-bit sqrt of (u64)x << 32 when x > 0, else of 0; this older SDK's CP_SetSqrt64 writes the registers with IME off. Between FX_GetSqrtResult and FX_InvAsync (cstd::reciprocal_async)
+arm9	0x02053130	func_02053130	FX_InvSqrt	NitroSDK fx_cp.c, by body against the NitroSDK reference and in its source order reversed: FX_InvSqrt(x) = 0 unless x > 0; FX_InvAsync, FX_SqrtAsync, then (FX_GetInvResultFx64c * sqrt result + 0x200 << 32) >> 42. It sits just above FX_GetDivResultFx64c (cstd::ldiv_result) and below FX_Sqrt, as the reversed order puts it
+arm9	0x02053644	func_02053644	VEC_Fx16Mag	NitroSDK fx_vec.c, by body against the NitroSDK reference and in its source order reversed: VEC_Fx16Mag(pSrc) = sum of the three s16 squares as int products widened to 64 bits, << 2, 64-bit hardware sqrt, (result + 1) >> 1; this older SDK's CP_SetSqrt64 runs with IME off. Between VEC_Normalize (NormalizeVec3) and VEC_Mag (LenVec3)
 arm9	0x0205256c	func_0205256c	MTX_RotY33_	NitroSDK FX_mtx33.c MTX_RotY33_ (Thumb asm: {cos, 0, -sin, 0, 1, 0, sin, 0, cos}), instruction for instruction pret/pokediamond's body; between MTX_RotX33_ and Matrix3x3_SetRotationZ (MTX_RotZ33_) in the file's order
 arm9	0x0201473c	func_0201473c	nds_vprintf	va_list core of nds_printf (its only caller passes the computed va_list): vsnprintf (func_0206e3dc) into a 0x100 buffer, then nds_print
 arm9	0x020354b0	func_020354b0	_ZNK5dBgCh19IsDetectingOrdinaryEv	inferred query flag reader; dBgCh::ShouldPassThroughImpl tests the corresponding surface group; returns the original mask
@@ -8128,15 +8128,15 @@ arm9	0x0205f5fc	func_0205f5fc	PMi_SendLEDPatternCommandAsync	NitroSDK spi/ARM9/p
 arm9	0x0205f5c0	func_0205f5c0	PMi_SendLEDPatternCommand	NitroSDK spi/ARM9/pm.c, by body against pret's pokediamond and pret's pmd-sky spi_pm.s: PMi_SendLEDPatternCommandAsync with PMi_DummyCallback, then PMi_WaitBusy
 arm9	0x020672a4	func_020672a4	MB_CommSetParentStateCallback	NitroSDK mb_parent.c MB_CommSetParentStateCallback, instruction for instruction pret's pmd-sky overlay_00 MB_CommSetParentStateCallback: interrupts off, store the callback at pPwork+0x14e4 (parent_callback), interrupts restored
 arm9	0x02067138	func_02067138	MB_CommIsBootable	NitroSDK mb_parent.c MB_CommIsBootable, instruction for instruction pret's pmd-sky overlay_00 MB_CommIsBootable: pPwork set, the aid passes the 1..15 range check (func_02065edc, pmd-sky's IsChildAidValid), and the child's state word at pPwork+0x14e8 is 7 (MB_COMM_PSTATE_SEND_COMPLETE)
-arm9	0x02065c2c	func_02065c2c	MBi_SetRecvBufferFromChild	NitroSDK mb_block.c MBi_SetRecvBufferFromChild, checked in ntrtwl/NitroSDK: type byte, then type 7 (FILEREQ) piece number + piece copy bounded by the piece count, types 8/9 (ACCEPT_FILEINFO/CONTINUE) a 16-bit req from two bytes, 9 also the reserved piece; this build's older revision takes (recvbuf, hdr) with no child id and leaves filing the piece to its caller
-arm9	0x02065d5c	func_02065d5c	MBi_MakeParentSendBuffer	NitroSDK mb_block.c MBi_MakeParentSendBuffer(hdr, sendbuf), checked in ntrtwl/NitroSDK, body for body: type byte, then for PARENT_DATA (4) fid and seqno little-endian; 1/2/3/5/6 add nothing; unknown type returns NULL
+arm9	0x02065c2c	func_02065c2c	MBi_SetRecvBufferFromChild	NitroSDK mb_block.c MBi_SetRecvBufferFromChild, checked in the SDK reference/NitroSDK: type byte, then type 7 (FILEREQ) piece number + piece copy bounded by the piece count, types 8/9 (ACCEPT_FILEINFO/CONTINUE) a 16-bit req from two bytes, 9 also the reserved piece; this build's older revision takes (recvbuf, hdr) with no child id and leaves filing the piece to its caller
+arm9	0x02065d5c	func_02065d5c	MBi_MakeParentSendBuffer	NitroSDK mb_block.c MBi_MakeParentSendBuffer(hdr, sendbuf), checked in the SDK reference/NitroSDK, body for body: type byte, then for PARENT_DATA (4) fid and seqno little-endian; 1/2/3/5/6 add nothing; unknown type returns NULL
 arm9	0x02065eb8	func_02065eb8	MBi_CommCallParentError	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommCallParentError: stores its u16 error code in a stack word and reports it as parent state 0xd (error) through MBi_CommChangeParentStateCallbackOnly
 arm9	0x02065edc	func_02065edc	IsChildAidValid	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 IsChildAidValid, instruction for instruction: 1 for an aid in 1..15, else 0
-arm9	0x02065ef8	func_02065ef8	MBi_calc_nextsendblock	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_Calc_NextSendBlock, instruction for instruction: the larger of its two block numbers; raises a file's requested block on message 9; spelled as ntrtwl/NitroSDK libraries/mb/src/mb_parent.c spells it (was MBi_Calc_NextSendBlock, pmd-sky's spelling)
-arm9	0x02065f08	func_02065f08	MBi_calc_sendblock	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_Calc_SendBlock: steps a registered file's current block while it stays within two of the requested block, else jumps back to it; pmd-sky's body without a later SDK's any_recv_bitmap test; spelled as ntrtwl/NitroSDK libraries/mb/src/mb_parent.c spells it (was MBi_Calc_SendBlock, pmd-sky's spelling)
+arm9	0x02065ef8	func_02065ef8	MBi_calc_nextsendblock	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_Calc_NextSendBlock, instruction for instruction: the larger of its two block numbers; raises a file's requested block on message 9; spelled as the SDK reference/NitroSDK libraries/mb/src/mb_parent.c spells it (was MBi_Calc_NextSendBlock, pmd-sky's spelling)
+arm9	0x02065f08	func_02065f08	MBi_calc_sendblock	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_Calc_SendBlock: steps a registered file's current block while it stays within two of the requested block, else jumps back to it; pmd-sky's body without a later SDK's any_recv_bitmap test; spelled as the SDK reference/NitroSDK libraries/mb/src/mb_parent.c spells it (was MBi_Calc_SendBlock, pmd-sky's spelling)
 arm9	0x02065f78	func_02065f78	MBi_CommParentSendData	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentSendData: sorts the fifteen child states into AID bitmaps (states 2, 5, 4, 8, 11), then sends message 5, 1, 6 or 2, the download info, or a block, in pmd-sky's order, and message 0 to all on 0x15
 arm9	0x0206610c	func_0206610c	MBi_CommParentSendBlock	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentSendBlock: steps the current file mod 16 to a registered file with children waiting, fetches the block, writes a type-4 header and copies the block after it; pmd-sky's body without a later SDK's block cache
-arm9	0x020662c0	func_020662c0	MBi_CommParentSendDLFileInfo	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentSendDlFileInfo: counts children in state 5 per file, picks the next such file mod 16, and sends a type-3 header with 0xe4 bytes of its download info to those children; spelled as ntrtwl/NitroSDK libraries/mb/src/mb_parent.c spells it (was MBi_CommParentSendDlFileInfo, pmd-sky's spelling)
+arm9	0x020662c0	func_020662c0	MBi_CommParentSendDLFileInfo	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentSendDlFileInfo: counts children in state 5 per file, picks the next such file mod 16, and sends a type-3 header with 0xe4 bytes of its download info to those children; spelled as the SDK reference/NitroSDK libraries/mb/src/mb_parent.c spells it (was MBi_CommParentSendDlFileInfo, pmd-sky's spelling)
 arm9	0x02066470	func_02066470	MBi_CommParentSendMsg	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentSendMsg: a one-byte type header, then the 6-byte send to the given AID bitmap
 arm9	0x020664b4	func_020664b4	MBi_CommParentRecvData	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentRecvData: clears every registered file's requested block, then reads the MP data of AIDs 1..15 and passes each nonempty packet on per child
 arm9	0x0206655c	func_0206655c	MBi_CommParentRecvDataPerChild	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MBi_CommParentRecvDataPerChild: one child's packet by type, 7 (entry request, accepted or refused against the file's ggid and player limit), 8, 9 (requested block) and 10, with pmd-sky's state transitions
@@ -8150,7 +8150,7 @@ arm9	0x0206703c	func_0206703c	MB_CommResponseRequest	NitroSDK mb_parent.c, by bo
 arm9	0x02067194	func_02067194	MB_CommGetChildrenNumber	NitroSDK mb_parent.c MB_CommGetChildrenNumber: returns the byte at pPwork+0x1535, the accepted-children count MBi_CommParentRecvDataPerChild raises and MBi_CommParentCallback lowers, or 0 with no pPwork. Absent from pret's pmd-sky; the name is the SDK's public API u8 MB_CommGetChildrenNumber(void) (mb.h, as RushRE carries it), and it sits between MB_CommIsBootable and MB_CommGetChildUser in this run
 arm9	0x020671b4	func_020671b4	MB_CommGetChildUser	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MB_CommGetChildUser: with interrupts off, copies the child's 0x16-byte user record from pPwork+0x1340 to the buffer at +0x1772 and returns it
 arm9	0x02067250	func_02067250	MB_CommGetParentState	NitroSDK mb_parent.c, by body against pret's pmd-sky overlay_00 MB_CommGetParentState: the child's state word at pPwork+0x14e8 when pPwork is set and the aid valid, else 0
-arm9	0x02067530	func_02067530	MBi_get_blockinfo	NitroSDK mb_fileinfo.c MBi_get_blockinfo(bi, table, block, mdfi), checked in ntrtwl/NitroSDK, body for body: refuse block >= block_num, scan segments 2..0 for seg_head_blockno <= block, size = segment size - offset capped at block_size_max, offset + seg_src_offset, child_address = offset + recv_addr, segment_no; only caller MBi_CommParentSendBlock
+arm9	0x02067530	func_02067530	MBi_get_blockinfo	NitroSDK mb_fileinfo.c MBi_get_blockinfo(bi, table, block, mdfi), checked in the SDK reference/NitroSDK, body for body: refuse block >= block_num, scan segments 2..0 for seg_head_blockno <= block, size = segment size - offset capped at block_size_max, offset + seg_src_offset, child_address = offset + recv_addr, segment_no; only caller MBi_CommParentSendBlock
 arm9	0x020707a4	func_020707a4	copysign	MSL copysign, as in the Advance Wars DS decomp's MSL; body: x's high word with y's sign bit
 arm9	0x020707cc	func_020707cc	fabs	MSL fabs, as in the Advance Wars DS decomp's MSL; body: clears the sign bit of x's high word
 arm9	0x020707f4	func_020707f4	frexp	MSL frexp (fdlibm), as in the Advance Wars DS decomp's MSL; body: exponent split, subnormal scaled by 2^54
@@ -8240,7 +8240,7 @@ arm9	0x0206df90	func_0206df90	__flush_buffer	MSL __flush_buffer: Spirit Tracks' 
 arm9	0x0206e030	func_0206e030	__prep_buffer	MSL __prep_buffer: Spirit Tracks' buffer_io.c __prep_buffer statement for statement (buffer_ptr = buffer; buffer_len = buffer_size less position & buffer_alignment; buffer_pos = position)
 arm9	0x0206e068	func_0206e068	__convert_from_newlines	MSL __convert_from_newlines: Spirit Tracks' buffer_io.c __convert_from_newlines, an empty body on this target, called by __flush_buffer for text-mode files
 arm9	0x0206a29c	func_0206a29c	changeScanChannel	NitroSDK changeScanChannel (mb_wm_base.c): step WMScanParam.channel to the next channel WM_GetAllowedChannel allows, 1..16 wrapping; the HeartGold fork's changeScanChannel body compiles to these bytes as written, and it sits at the top of the file's run as the BW2 reconstruction's order has it
-arm9	0x02067f68	func_02067f68	MBi_SendVolatBeacon	NitroSDK MBi_SendVolatBeacon (mb_gameinfo.c), beacon send state 5: ntrtwl's NitroSDK body statement for statement, less this older SDK's missing pieces (no send-volat callback, no userVolatData, ggid/tgid/attribute fetched here rather than passed in, attribute | 2 for | 3), the same allowances that name MBi_SendFixedBeacon; it sits last in the file's parent-side source, where the SDK's order has it
+arm9	0x02067f68	func_02067f68	MBi_SendVolatBeacon	NitroSDK MBi_SendVolatBeacon (mb_gameinfo.c), beacon send state 5: NitroSDK reference body statement for statement, less this older SDK's missing pieces (no send-volat callback, no userVolatData, ggid/tgid/attribute fetched here rather than passed in, attribute | 2 for | 3), the same allowances that name MBi_SendFixedBeacon; it sits last in the file's parent-side source, where the SDK's order has it
 arm9	0x02068398	func_02068398	MBi_ReadyBeaconSendStatus	NitroSDK MBi_ReadyBeaconSendStatus (mb_gameinfo.c) as it was before Rev 1.42 (11/18/2005, "fix MBi_ReadyBeaconSendStatus()"), which added the empty-list WM_SetGameInfo(..., WM_ATTR_FLAG_CS); this body only returns 0 there. Otherwise statement for statement: pick the record after nowGameInfop, else the list top, latch its seqNoVolat and go to state 2. It sits between MB_SendGameInfoBeacon and MBi_InitSendFixedBeacon, where the SDK's source order has it
 arm9	0x02004800	Entry	_start	NitroSDK crt0 _start: the ARM9 entry point the cartridge header names (0x02004800); pret/pokediamond crt0.c's _start step for step (IME off, init_cp15, mode stacks, MIi_UncompressBackward on _start_ModuleParams+0x14, do_autoload, three 32-bit clears, _fp_init, NitroStartUp, __call_static_initializers, jump to NitroMain with lr = reset vector); this older SDK clears through the MI library instead of INITi_CpuClear32 and does not align sp before the jump
 arm9	0x020049f0	_ZN4CP1511SystemSetupEv	init_cp15	NitroSDK crt0 init_cp15: _start's first call; caches and MPU off, both caches invalidated, eight protection regions, DTCM/ITCM placement, cache/buffer/access masks, then back on; pret/pokediamond crt0.c's static asm init_cp15, next in ROM order after _start_AutoloadDoneCallback as in that file; the coined C++ name CP15::SystemSetup had no ROM evidence
@@ -8329,17 +8329,17 @@ arm9	0x02062d10	func_02062d10	WmDataSharingSetDataCallback	pret's pokediamond WM
 arm9	0x02063574	func_02063574	WM_SetLifeTime	pret's pokediamond WM_etc.s: WMi_CheckIdle, callback for API 0x1d, WM_SendCommand(0x1d, ...) (three parameters here, four in pret)
 arm9	0x020635d8	func_020635d8	WM_SetBeaconIndication	pret's pokediamond WM_etc.s: WMi_CheckIdle, flag 0 or 1 else 6, callback and WM_SendCommand for API 0x19 with one parameter
 arm9	0x02063648	func_02063648	WM_SetGameInfo	pret's pokediamond WM_etc.s: WM_CheckStateEx(2, 7, 9), null or >0x70-byte info is 6, copy and flush to the game-info buffer, API 0x18
-arm9	0x02065050	func_02065050	WBT_MpChildRecvHook	NitroSDK public WBT API WBT_MpChildRecvHook(const void *buf, int size) (ntrtwl wbt_api.c): the child's MP receive hook, the two-argument twin of WBT_MpParentRecvHook; unless the buffer is NULL or the size 0 or 0xffff it hands the packet to the receive parser. ntrtwl's body is the later wbt_context.c rewrite, so this is a match by API name, signature and behaviour, not body for body
-arm9	0x020650a0	func_020650a0	WBT_MpChildSendHook	NitroSDK public WBT API int WBT_MpChildSendHook(void *sendbuf, int send_size) (ntrtwl wbt_api.c): with a positive size and a buffer, return the length the child-side packet builder writes; that builder addresses only the parent, where WBT_MpParentSendHook's walks children 1..15. ntrtwl's body is the later wbt_context.c rewrite: a match by API, not body for body
-arm9	0x020650d8	func_020650d8	WBT_MpParentRecvHook	NitroSDK public WBT API WBT_MpParentRecvHook(const void *buf, int size, int aid) (ntrtwl wbt_api.c): the only hook with the sender's aid as a third argument; unless the buffer is NULL or the size 0 or 0xffff it hands the packet and aid to the receive parser. ntrtwl's body is the later wbt_context.c rewrite: a match by API, not body for body
-arm9	0x02065138	func_02065138	WBT_MpParentSendHook	NitroSDK public WBT API int WBT_MpParentSendHook(void *sendbuf, int send_size) (ntrtwl wbt_api.c): with a positive size and a buffer, return the length the parent-side packet builder writes (which walks children 1..15), else 0. ntrtwl's body is the later wbt_context.c rewrite: a match by API, not body for body
-arm9	0x02065170	func_02065170	WBT_End	NitroSDK public WBT API void WBT_End(void) (ntrtwl wbt_api.c): with interrupts off and only once initialized, clear the init flag and reset the WBT state that WBT_InitParent and WBT_InitChild set up. ntrtwl's body is the later wbt_context.c rewrite (WBT_ResetContext): a match by API, not body for body. WBT_InitParent, WBT_InitChild and WBT_End run in reverse of wbt_api.c's order
-arm9	0x02065234	func_02065234	WBT_InitChild	NitroSDK public WBT API void WBT_InitChild(WBTCallback callback) (ntrtwl wbt_api.c): once, set the init flag and make callback the system command's callback; own aid -1 and both packet sizes 0, where the three-argument WBT_InitParent stores aid 0 and its two sizes. ntrtwl's body is the later wbt_context.c rewrite: a match by API, not body for body
-arm9	0x020652fc	func_020652fc	WBT_InitParent	NitroSDK public WBT API void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback callback) (ntrtwl wbt_api.c): once, set the init flag, make callback the system command's callback and store the two packet sizes; own aid 0. ntrtwl's body is the later wbt_context.c rewrite (WBT_InitContext, WBT_StartParent): a match by API, not body for body
-arm9	0x020657fc	func_020657fc	WBT_UnregisterBlock	NitroSDK public WBT API WBTBlockInfoList *WBT_UnregisterBlock(WBTBlockId block_id) (ntrtwl wbt_api.c): with interrupts off, unlink and return the registered block-info list entry whose block_id matches, else NULL. ntrtwl's body is the later wbt_context.c rewrite (WBT_UnregisterBlockInfo): a match by API, not body for body. This and the next three run in reverse of their order in wbt_api.c
-arm9	0x020659a0	func_020659a0	WBT_SetPacketSize	NitroSDK public WBT API BOOL WBT_SetPacketSize(int send_packet_size, int recv_packet_size) (ntrtwl wbt_api.c): FALSE while a block or block-info request (command 4 or 6) is running, else store both sizes less the 14-byte header and return TRUE. ntrtwl's body is the later wbt_context.c rewrite (WBT_SetPacketLength): a match by API, not body for body
-arm9	0x020659f8	func_020659f8	WBT_CalcPacketbitmapSize	NitroSDK public WBT API int WBT_CalcPacketbitmapSize(int block_size) (ntrtwl wbt_api.c): the byte size of a block's packet bitmap: packets as block size over the peer packet size rounded up, then 32-bit words rounded up, times 4. ntrtwl's body is the later wbt_context.c rewrite (WBT_GetBitmapLength): a match by API, not body for body
-arm9	0x02065a4c	func_02065a4c	WBT_AidbitmapToAid	NitroSDK public WBT API int WBT_AidbitmapToAid(WBTAidBitmap abmp) (ntrtwl wbt_api.c): the lowest set aid in the bitmap, or -1. This build loops over the 16 bits where ntrtwl's later body uses MATH_CTZ: a match by API and behaviour, not body for body
+arm9	0x02065050	func_02065050	WBT_MpChildRecvHook	NitroSDK public WBT API WBT_MpChildRecvHook(const void *buf, int size) (the SDK reference wbt_api.c): the child's MP receive hook, the two-argument twin of WBT_MpParentRecvHook; unless the buffer is NULL or the size 0 or 0xffff it hands the packet to the receive parser. the SDK reference's body is the later wbt_context.c rewrite, so this is a match by API name, signature and behaviour, not body for body
+arm9	0x020650a0	func_020650a0	WBT_MpChildSendHook	NitroSDK public WBT API int WBT_MpChildSendHook(void *sendbuf, int send_size) (the SDK reference wbt_api.c): with a positive size and a buffer, return the length the child-side packet builder writes; that builder addresses only the parent, where WBT_MpParentSendHook's walks children 1..15. the SDK reference's body is the later wbt_context.c rewrite: a match by API, not body for body
+arm9	0x020650d8	func_020650d8	WBT_MpParentRecvHook	NitroSDK public WBT API WBT_MpParentRecvHook(const void *buf, int size, int aid) (the SDK reference wbt_api.c): the only hook with the sender's aid as a third argument; unless the buffer is NULL or the size 0 or 0xffff it hands the packet and aid to the receive parser. the SDK reference's body is the later wbt_context.c rewrite: a match by API, not body for body
+arm9	0x02065138	func_02065138	WBT_MpParentSendHook	NitroSDK public WBT API int WBT_MpParentSendHook(void *sendbuf, int send_size) (the SDK reference wbt_api.c): with a positive size and a buffer, return the length the parent-side packet builder writes (which walks children 1..15), else 0. the SDK reference's body is the later wbt_context.c rewrite: a match by API, not body for body
+arm9	0x02065170	func_02065170	WBT_End	NitroSDK public WBT API void WBT_End(void) (the SDK reference wbt_api.c): with interrupts off and only once initialized, clear the init flag and reset the WBT state that WBT_InitParent and WBT_InitChild set up. the SDK reference's body is the later wbt_context.c rewrite (WBT_ResetContext): a match by API, not body for body. WBT_InitParent, WBT_InitChild and WBT_End run in reverse of wbt_api.c's order
+arm9	0x02065234	func_02065234	WBT_InitChild	NitroSDK public WBT API void WBT_InitChild(WBTCallback callback) (the SDK reference wbt_api.c): once, set the init flag and make callback the system command's callback; own aid -1 and both packet sizes 0, where the three-argument WBT_InitParent stores aid 0 and its two sizes. the SDK reference's body is the later wbt_context.c rewrite: a match by API, not body for body
+arm9	0x020652fc	func_020652fc	WBT_InitParent	NitroSDK public WBT API void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback callback) (the SDK reference wbt_api.c): once, set the init flag, make callback the system command's callback and store the two packet sizes; own aid 0. the SDK reference's body is the later wbt_context.c rewrite (WBT_InitContext, WBT_StartParent): a match by API, not body for body
+arm9	0x020657fc	func_020657fc	WBT_UnregisterBlock	NitroSDK public WBT API WBTBlockInfoList *WBT_UnregisterBlock(WBTBlockId block_id) (the SDK reference wbt_api.c): with interrupts off, unlink and return the registered block-info list entry whose block_id matches, else NULL. the SDK reference's body is the later wbt_context.c rewrite (WBT_UnregisterBlockInfo): a match by API, not body for body. This and the next three run in reverse of their order in wbt_api.c
+arm9	0x020659a0	func_020659a0	WBT_SetPacketSize	NitroSDK public WBT API BOOL WBT_SetPacketSize(int send_packet_size, int recv_packet_size) (the SDK reference wbt_api.c): FALSE while a block or block-info request (command 4 or 6) is running, else store both sizes less the 14-byte header and return TRUE. the SDK reference's body is the later wbt_context.c rewrite (WBT_SetPacketLength): a match by API, not body for body
+arm9	0x020659f8	func_020659f8	WBT_CalcPacketbitmapSize	NitroSDK public WBT API int WBT_CalcPacketbitmapSize(int block_size) (the SDK reference wbt_api.c): the byte size of a block's packet bitmap: packets as block size over the peer packet size rounded up, then 32-bit words rounded up, times 4. the SDK reference's body is the later wbt_context.c rewrite (WBT_GetBitmapLength): a match by API, not body for body
+arm9	0x02065a4c	func_02065a4c	WBT_AidbitmapToAid	NitroSDK public WBT API int WBT_AidbitmapToAid(WBTAidBitmap abmp) (the SDK reference wbt_api.c): the lowest set aid in the bitmap, or -1. This build loops over the 16 bits where the SDK reference's later body uses MATH_CTZ: a match by API and behaviour, not body for body
 arm9	0x0205b6b0	func_0205b6b0	SND_DestroyWaveArc	pret's pokediamond SND_bank.c: clears and flushes every link chained from the wave archive's topLink
 arm9	0x0205b6f4	func_0205b6f4	SND_DestroyBank	pret's pokediamond SND_bank.c: unchains each of the bank's four wave-archive links from its archive
 arm9	0x0205b78c	func_0205b78c	SND_AssignWaveArc	pret's pokediamond SND_bank.c: unchains the bank's link at index from its old archive and chains it at the new archive's head
@@ -9506,7 +9506,7 @@ arm9	0x0205d518	func_0205d518	FS_OpenFile	NitroSDK fs_file.c (pret FS_file.c): r
 arm9	0x0205d568	func_0205d568	FS_OpenFileFast	NitroSDK fs_file.c (pret FS_file.c): reverse source order fills the gaps between the named FS_file functions
 arm9	0x0205d644	func_0205d644	FS_ConvertPathToFileID	NitroSDK fs_file.c (pret FS_file.c): reverse source order fills the gaps between the named FS_file functions
 arm9	0x0205d688	func_0205d688	FSi_ReadFileCore	NitroSDK fs_file.c (pret FS_file.c): reverse source order fills the gaps between the named FS_file functions
-arm9	0x0205e904	func_0205e904	DGT_SetOverlayTableMode	NitroSDK dgt DGT_SetOverlayTableMode (ntrtwl NitroSDK include/nitro/dgt/dgt.h): swaps the overlay-table flag the SHA-1 block function reads; FS_AttachOverlayTable sets it around the overlay digest
+arm9	0x0205e904	func_0205e904	DGT_SetOverlayTableMode	NitroSDK dgt DGT_SetOverlayTableMode (NitroSDK reference include/nitro/dgt/dgt.h): swaps the overlay-table flag the SHA-1 block function reads; FS_AttachOverlayTable sets it around the overlay digest
 arm9	0x0205532c	func_0205532c	G3_MultTransMtx33	NitroSDK name (mi_memory.c, gxasm.c, g3imm.c; pret pokediamond MI_memory.c, GX_g3imm.c); sizes and ROM order match the SDK source
 arm9	0x0205536c	Geometry_MatrixMultiply3x3	G3_MultMtx33	NitroSDK name (mi_memory.c, gxasm.c, g3imm.c; pret pokediamond MI_memory.c, GX_g3imm.c); sizes and ROM order match the SDK source
 arm9	0x02055388	func_02055388	G3_MultMtx43	NitroSDK name (mi_memory.c, gxasm.c, g3imm.c; pret pokediamond MI_memory.c, GX_g3imm.c); sizes and ROM order match the SDK source
@@ -9607,11 +9607,11 @@ arm9	0x02056998	_ZN2GX16BeginLoadTexPlttEv	GX_BeginLoadTexPltt	NitroSDK gx_load.
 arm9	0x020569e0	_ZN2GX10EndLoadTexEv	GX_EndLoadTex	NitroSDK gx_load.h GX_EndLoadTex: by body against pret's pokediamond arm9/lib/NitroSDK/src/GX_load3d.c, in its source order reversed (6 of 6 here, after the clear-image loaders the game does not link); written as C under the SDK name instead of a coined C++ namespace
 arm9	0x02056a50	_ZN2GX7LoadTexEPKvjj	GX_LoadTex	NitroSDK gx_load.h GX_LoadTex: by body against pret's pokediamond arm9/lib/NitroSDK/src/GX_load3d.c, in its source order reversed (6 of 6 here, after the clear-image loaders the game does not link); written as C under the SDK name instead of a coined C++ namespace
 arm9	0x02056b9c	_ZN2GX12BeginLoadTexEv	GX_BeginLoadTex	NitroSDK gx_load.h GX_BeginLoadTex: by body against pret's pokediamond arm9/lib/NitroSDK/src/GX_load3d.c, in its source order reversed (6 of 6 here, after the clear-image loaders the game does not link); written as C under the SDK name instead of a coined C++ namespace
-arm9	0x02053e34	_ZN2GX12GetSizeOfTexEv	GX_GetSizeOfTex	NitroSDK gx_vramcnt.c GX_GetSizeOfTex (ntrtwl/NitroSDK libraries/gx/src/gx_vramcnt.c): written as C under the SDK name instead of a coined C++ namespace
-arm9	0x02053e1c	_ZN2GX16GetSizeOfTexPlttEv	GX_GetSizeOfTexPltt	NitroSDK gx_vramcnt.c GX_GetSizeOfTexPltt (ntrtwl/NitroSDK libraries/gx/src/gx_vramcnt.c): written as C under the SDK name instead of a coined C++ namespace
-arm9	0x02054c80	Vram__Map	GX_VRAMCNT_SetLCDC_	NitroSDK gx_vramcnt.c static GX_VRAMCNT_SetLCDC_ (pret pokediamond arm9/lib/NitroSDK/src/GX_vramcnt.c, ntrtwl/NitroSDK libraries/gx/src/gx_vramcnt.c): maps each masked bank to the LCDC; kept at external C linkage
-arm9	0x020541b8	ResetVramBanks	resetBankForX_	NitroSDK gx_vramcnt.c static resetBankForX_ (pret and ntrtwl/NitroSDK): the GX_ResetBankFor* helper; kept at external C linkage
-arm9	0x0205402c	DisableVramBanks	disableBankForX_	NitroSDK gx_vramcnt.c static disableBankForX_ (pret and ntrtwl/NitroSDK): the GX_DisableBankFor* helper; kept at external C linkage
+arm9	0x02053e34	_ZN2GX12GetSizeOfTexEv	GX_GetSizeOfTex	NitroSDK gx_vramcnt.c GX_GetSizeOfTex (the SDK reference/NitroSDK libraries/gx/src/gx_vramcnt.c): written as C under the SDK name instead of a coined C++ namespace
+arm9	0x02053e1c	_ZN2GX16GetSizeOfTexPlttEv	GX_GetSizeOfTexPltt	NitroSDK gx_vramcnt.c GX_GetSizeOfTexPltt (the SDK reference/NitroSDK libraries/gx/src/gx_vramcnt.c): written as C under the SDK name instead of a coined C++ namespace
+arm9	0x02054c80	Vram__Map	GX_VRAMCNT_SetLCDC_	NitroSDK gx_vramcnt.c static GX_VRAMCNT_SetLCDC_ (pret pokediamond arm9/lib/NitroSDK/src/GX_vramcnt.c, the SDK reference/NitroSDK libraries/gx/src/gx_vramcnt.c): maps each masked bank to the LCDC; kept at external C linkage
+arm9	0x020541b8	ResetVramBanks	resetBankForX_	NitroSDK gx_vramcnt.c static resetBankForX_ (pret and the SDK reference/NitroSDK): the GX_ResetBankFor* helper; kept at external C linkage
+arm9	0x0205402c	DisableVramBanks	disableBankForX_	NitroSDK gx_vramcnt.c static disableBankForX_ (pret and the SDK reference/NitroSDK): the GX_DisableBankFor* helper; kept at external C linkage
 arm9	0x02054430	func_02054430	GX_SetBankForLCDC	NitroSDK gx_vramcnt.h GX_SetBankForLCDC by body and position (pret pokediamond arm9/lib/NitroSDK/src/GX_vramcnt.c)
 arm9	0x02054748	func_02054748	GX_SetBankForBGExtPltt	NitroSDK gx_vramcnt.h GX_SetBankForBGExtPltt by body and position (pret pokediamond arm9/lib/NitroSDK/src/GX_vramcnt.c)
 arm9	0x02053a90	func_02053a90	GXx_SetMasterBrightness_	NitroSDK gx.c (pret pokediamond GX.c): GX_Init, GX_HBlankIntr, GX_VBlankIntr, GX_DispOff, GXx_SetMasterBrightness_ in the file's reverse-emitted order
@@ -9632,24 +9632,24 @@ arm9	0x020566dc	func_020566dc	GX_LoadOAM	NitroSDK gx_load2d.c (pret GX_load2d.c)
 arm9	0x02099fd0	data_02099fd0	GXi_DmaId	NitroSDK gx.c variable (pret GX.c): GXi_DmaId = 3, sIsDispOn = TRUE in .data; sDispMode in .bss
 arm9	0x02099fcc	data_02099fcc	sIsDispOn	NitroSDK gx.c variable (pret GX.c): GXi_DmaId = 3, sIsDispOn = TRUE in .data; sDispMode in .bss
 arm9	0x020a6084	data_020a6084	sDispMode	NitroSDK gx.c variable (pret GX.c): GXi_DmaId = 3, sIsDispOn = TRUE in .data; sDispMode in .bss
-arm9	0x02055238	_ZN3G2x18SetBlendBrightnessEPVtii	G2x_SetBlendBrightness_	NitroSDK G2x_SetBlendBrightness_ (ntrtwl/NitroSDK libraries/gx/src/g2.c), C linkage; replaces the coined static
-arm9	0x0205525c	_ZN3G2x13SetBlendAlphaEPVtiiii	G2x_SetBlendAlpha_	NitroSDK G2x_SetBlendAlpha_ (ntrtwl/NitroSDK libraries/gx/src/g2.c), C linkage; replaces the coined static
-arm9	0x02055278	_ZN3G2x12SetBGyAffineEPVtP9Matrix2x2iiii	G2x_SetBGyAffine_	NitroSDK G2x_SetBGyAffine_ (ntrtwl/NitroSDK libraries/gx/src/g2.c), C linkage; replaces the coined static
-arm9	0x02055454	_ZN3G3X10SetHOffsetEi	G3X_SetHOffset	NitroSDK G3X_SetHOffset (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x02055464	_ZN3G3X18GetMtxStackLevelPJEPi	G3X_GetMtxStackLevelPJ	NitroSDK G3X_GetMtxStackLevelPJ (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x02055490	_ZN3G3X18GetMtxStackLevelPVEPi	G3X_GetMtxStackLevelPV	NitroSDK G3X_GetMtxStackLevelPV (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x020554bc	_ZN3G3X9InitTableEv	G3X_InitTable	NitroSDK G3X_InitTable (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x02055574	_ZN3G3X13SetClearColorEtiiib	G3X_SetClearColor	NitroSDK G3X_SetClearColor (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x020555a4	func_020555a4	G3X_SetToonTable	NitroSDK G3X_SetToonTable (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces its address name
-arm9	0x020555bc	_ZN3G3X11SetFogTableEPv	G3X_SetFogTable	NitroSDK G3X_SetFogTable (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x020555d0	_ZN3G3X6SetFogEiiii	G3X_SetFog	NitroSDK G3X_SetFog (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x02055624	_ZN3G3X13ResetMtxStackEv	G3X_ResetMtxStack	NitroSDK G3X_ResetMtxStack (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x020556d0	_ZN3G3X12InitMtxStackEv	G3X_InitMtxStack	NitroSDK G3X_InitMtxStack (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x02055780	_ZN3G3X9ClearFifoEv	G3X_ClearFifo	NitroSDK G3X_ClearFifo (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x020557b4	_ZN3G3X5ResetEv	G3X_Reset	NitroSDK G3X_Reset (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
-arm9	0x0205583c	func_0205583c	G3X_Init	NitroSDK G3X_Init (ntrtwl/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces its address name
-arm9	0x02055a64	_ZN3G3i7LookAt_EPK7Vector3S2_S2_bP9Matrix4x3	G3i_LookAt_	NitroSDK G3i_LookAt_ (ntrtwl/NitroSDK libraries/gx/src/g3_util.c), C linkage; replaces the coined static
-arm9	0x02055bfc	_ZN3G3i13PerspectiveW_EiiiiiiiP9Matrix4x3	G3i_PerspectiveW_	NitroSDK G3i_PerspectiveW_ (ntrtwl/NitroSDK libraries/gx/src/g3_util.c), C linkage; replaces the coined static
+arm9	0x02055238	_ZN3G2x18SetBlendBrightnessEPVtii	G2x_SetBlendBrightness_	NitroSDK G2x_SetBlendBrightness_ (the SDK reference/NitroSDK libraries/gx/src/g2.c), C linkage; replaces the coined static
+arm9	0x0205525c	_ZN3G2x13SetBlendAlphaEPVtiiii	G2x_SetBlendAlpha_	NitroSDK G2x_SetBlendAlpha_ (the SDK reference/NitroSDK libraries/gx/src/g2.c), C linkage; replaces the coined static
+arm9	0x02055278	_ZN3G2x12SetBGyAffineEPVtP9Matrix2x2iiii	G2x_SetBGyAffine_	NitroSDK G2x_SetBGyAffine_ (the SDK reference/NitroSDK libraries/gx/src/g2.c), C linkage; replaces the coined static
+arm9	0x02055454	_ZN3G3X10SetHOffsetEi	G3X_SetHOffset	NitroSDK G3X_SetHOffset (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x02055464	_ZN3G3X18GetMtxStackLevelPJEPi	G3X_GetMtxStackLevelPJ	NitroSDK G3X_GetMtxStackLevelPJ (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x02055490	_ZN3G3X18GetMtxStackLevelPVEPi	G3X_GetMtxStackLevelPV	NitroSDK G3X_GetMtxStackLevelPV (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x020554bc	_ZN3G3X9InitTableEv	G3X_InitTable	NitroSDK G3X_InitTable (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x02055574	_ZN3G3X13SetClearColorEtiiib	G3X_SetClearColor	NitroSDK G3X_SetClearColor (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x020555a4	func_020555a4	G3X_SetToonTable	NitroSDK G3X_SetToonTable (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces its address name
+arm9	0x020555bc	_ZN3G3X11SetFogTableEPv	G3X_SetFogTable	NitroSDK G3X_SetFogTable (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x020555d0	_ZN3G3X6SetFogEiiii	G3X_SetFog	NitroSDK G3X_SetFog (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x02055624	_ZN3G3X13ResetMtxStackEv	G3X_ResetMtxStack	NitroSDK G3X_ResetMtxStack (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x020556d0	_ZN3G3X12InitMtxStackEv	G3X_InitMtxStack	NitroSDK G3X_InitMtxStack (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x02055780	_ZN3G3X9ClearFifoEv	G3X_ClearFifo	NitroSDK G3X_ClearFifo (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x020557b4	_ZN3G3X5ResetEv	G3X_Reset	NitroSDK G3X_Reset (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces the coined static
+arm9	0x0205583c	func_0205583c	G3X_Init	NitroSDK G3X_Init (the SDK reference/NitroSDK libraries/gx/src/g3x.c), C linkage; replaces its address name
+arm9	0x02055a64	_ZN3G3i7LookAt_EPK7Vector3S2_S2_bP9Matrix4x3	G3i_LookAt_	NitroSDK G3i_LookAt_ (the SDK reference/NitroSDK libraries/gx/src/g3_util.c), C linkage; replaces the coined static
+arm9	0x02055bfc	_ZN3G3i13PerspectiveW_EiiiiiiiP9Matrix4x3	G3i_PerspectiveW_	NitroSDK G3i_PerspectiveW_ (the SDK reference/NitroSDK libraries/gx/src/g3_util.c), C linkage; replaces the coined static
 arm9	0x02058bb0	_ZN4CP1514FlushDataCacheEv	DC_StoreAll	NitroSDK os_cache.c: pret OS_cache.c DC_StoreAll, same 0x2c size and instructions (set/way walk: r1 += 0x40000000 over the four ways, r0 += 0x20 to 0x400, mcr p15 c7,c10,2 clean); the SDK's Store is clean, so the coined FlushDataCache meaning maps here; a C function in the SDK, so the coined CP15:: spelling goes; same address, same body
 arm9	0x02058bdc	_ZN4CP1527FlushAndInvalidateDataCacheEv	DC_FlushAll	NitroSDK os_cache.c: pret OS_cache.c DC_FlushAll, the same set/way walk (0x20 to 0x400, 0x40000000 over the ways) with mcr p15 c7,c14,2 clean+invalidate, which is the SDK's Flush; 0x2c here against pret's 0x34 because pret's later SDK adds a c7,c10,4 drain inside the loop (mov r12,#0 + one mcr); same file slot between DC_StoreAll and DC_InvalidateRange; same address, same body
 arm9	0x02058c08	_ZN4CP1519InvalidateDataCacheEjj	DC_InvalidateRange	NitroSDK os_cache.c: pret OS_cache.c DC_InvalidateRange, same 0x1c size and instructions (add end; bic #31; mcr p15 c7,c6,1 per 32-byte line); same address, same body
@@ -9663,7 +9663,7 @@ arm9	0x020593dc	_ZN4CP1510DisableMPUEv	OS_DisableProtectionUnit	NitroSDK os_prot
 arm9	0x020593ec	_ZN4CP1514MPUDataRegion1Ej	OS_SetProtectionRegion1	NitroSDK os_protectionRegion.c: pret OS_protectionRegion.c OS_SetProtectionRegion1, same 0x8 size and instructions (mcr p15 c6,c1,0; bx lr); same address, same body
 arm9	0x02059d74	ARMProcessorMode	OS_GetProcMode	NitroSDK os_system.c: pret OS_system.c OS_GetProcMode, same 0xc size and instructions (mrs cpsr; and #0x1f, HW_PSR_CPU_MODE_MASK); same address, same body
 arm9	0x02059d80	_ZN4CP1516WaitForInterruptEv	OS_Halt	NitroSDK: pret OS_terminate_proc.c OS_Halt, same 0xc size and instructions (mov r0,#0; mcr p15 c7,c0,4 wait for interrupt); this ROM links it inside the os_system.c run between OS_GetProcMode and OS_SpinWait; same address, same body
-arm9	0x020593a8	_ZN4CP1510EnableDTCMEv	OS_EnableDTCM	NitroSDK os_tcm.c OS_EnableDTCM (ntrtwl/NitroSDK libraries/os/src/os_tcm.c, identical asm)
+arm9	0x020593a8	_ZN4CP1510EnableDTCMEv	OS_EnableDTCM	NitroSDK os_tcm.c OS_EnableDTCM (the SDK reference/NitroSDK libraries/os/src/os_tcm.c, identical asm)
 arm9	0x02052ef4	_ZN4cstd3modEii	FX_ModS32	NitroSDK FX_cp.c FX_ModS32: 32-bit divider mode, returns DIVREM_RESULT; by body against pret's pokediamond arm9/lib/NitroSDK/src/FX_cp.c in its source order reversed; written as C under the SDK name instead of the coined cstd namespace or an address
 arm9	0x02052f4c	_ZN4cstd3divEii	FX_DivS32	NitroSDK FX_cp.c FX_DivS32: 32-bit divider mode, returns DIV_RESULT; by body against pret's pokediamond arm9/lib/NitroSDK/src/FX_cp.c in its source order reversed; written as C under the SDK name instead of the coined cstd namespace or an address
 arm9	0x02052fa4	_ZN4cstd10fdiv_asyncEii	FX_DivAsync	NitroSDK FX_cp.c FX_DivAsync: 64-bit mode, numerator << 32, does not wait; by body against pret's pokediamond arm9/lib/NitroSDK/src/FX_cp.c in its source order reversed; written as C under the SDK name instead of the coined cstd namespace or an address
@@ -9706,65 +9706,65 @@ arm9	0x0204d680	_ZN8Particle4Turn4FuncERNS_10EffectDataEPcR7Vector3	SPLBehavior_
 arm9	0x0204d758	_ZN8Particle8Converge4FuncERNS_10EffectDataEPcR7Vector3	SPLBehavior_ApplyMagnet	SPL particle behaviour: body for body pret pokeplatinum lib/spl/src/spl_behavior.c (pret coinage; C library, no Particle:: class)
 arm9	0x0204d7ec	_ZN8Particle6Jitter4FuncERNS_10EffectDataEPcR7Vector3	SPLBehavior_ApplyRandom	SPL particle behaviour: body for body pret pokeplatinum lib/spl/src/spl_behavior.c (pret coinage; C library, no Particle:: class)
 arm9	0x0204d8b0	_ZN8Particle12Acceleration4FuncERNS_10EffectDataEPcR7Vector3	SPLBehavior_ApplyGravity	SPL particle behaviour: body for body pret pokeplatinum lib/spl/src/spl_behavior.c (pret coinage; C library, no Particle:: class)
-arm9	0x0200406a	Div	SVC_Div	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020040f4	IntrWait	SVC_WaitIntr	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x0200414c	SoftReset	SVC_SoftReset	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020041d2	GetCRC16	SVC_GetCRC16	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x02004244	RLUnCompReadByCallbackWrite16bit	SVC_UncompressRL16FromDevice	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020042b6	Halt	SVC_Halt	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x0200432c	BitUnPack	SVC_UnpackBits	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x0200438a	CpuSet	SVC_CpuSet	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020043d0	Sqrt	SVC_Sqrt	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x02004438	LZ77UnCompReadNormalWrite8bit	SVC_UncompressLZ8	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020044ae	IsDebugger	SVC_IsMmemExpanded	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x0200451e	CpuFastSet	SVC_CpuSetFast	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x0200456e	RLUnCompReadNormalWrite8bit	SVC_UncompressRL8	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020045e6	HuffUnCompReadByCallback	SVC_UncompressHuffmanFromDevice	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x02004656	LZ77UnCompReadByCallbackWrite16bit	SVC_UncompressLZ16FromDevice	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x020046c2	VBlankIntrWait	SVC_WaitVBlankIntr	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x0200472a	WaitByLoop	SVC_WaitByLoop	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
-arm9	0x02004782	Mod	SVC_DivRem	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; ntrtwl NitroSDK include/nitro/os/common/systemCall.h)
+arm9	0x0200406a	Div	SVC_Div	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020040f4	IntrWait	SVC_WaitIntr	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x0200414c	SoftReset	SVC_SoftReset	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020041d2	GetCRC16	SVC_GetCRC16	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x02004244	RLUnCompReadByCallbackWrite16bit	SVC_UncompressRL16FromDevice	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020042b6	Halt	SVC_Halt	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x0200432c	BitUnPack	SVC_UnpackBits	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x0200438a	CpuSet	SVC_CpuSet	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020043d0	Sqrt	SVC_Sqrt	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x02004438	LZ77UnCompReadNormalWrite8bit	SVC_UncompressLZ8	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020044ae	IsDebugger	SVC_IsMmemExpanded	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x0200451e	CpuFastSet	SVC_CpuSetFast	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x0200456e	RLUnCompReadNormalWrite8bit	SVC_UncompressRL8	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020045e6	HuffUnCompReadByCallback	SVC_UncompressHuffmanFromDevice	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x02004656	LZ77UnCompReadByCallbackWrite16bit	SVC_UncompressLZ16FromDevice	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x020046c2	VBlankIntrWait	SVC_WaitVBlankIntr	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x0200472a	WaitByLoop	SVC_WaitByLoop	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
+arm9	0x02004782	Mod	SVC_DivRem	NitroSDK libsyscall stub: the swi number names it (pret pokediamond arm9/lib/syscall/_svc_mw.s; NitroSDK reference include/nitro/os/common/systemCall.h)
 arm9	0x02019740	Crash	OS_Terminate	NitroSDK library code (CARD, CTRDG, FS, OS_Alarm, OS_Reset, TP, WM) calls it where a FINALROM build expands OS_Panic to OS_Terminate (include/nitro/os/common/printf.h), so the link resolved that name here
-arm9	0x0206a600	func_0206a600	CTRDG_TerminateForPulledOut	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; ntrtwl NitroSDK libraries/ctrdg/src)
-arm9	0x0206a634	func_0206a634	CTRDGi_PulledOutCallback	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; ntrtwl NitroSDK libraries/ctrdg/src)
-arm9	0x0206a6d0	func_0206a6d0	CTRDGi_InitModuleInfo	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; ntrtwl NitroSDK libraries/ctrdg/src)
-arm9	0x020a9de0	data_020a9de0	CTRDGi_Work	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; ntrtwl NitroSDK libraries/ctrdg/src)
-arm9	0x020656d4	func_020656d4	WBT_PutUserData	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02065730	func_02065730	WBT_GetBlock	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02065788	func_02065788	WBT_GetBlockInfo	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020657d0	func_020657d0	WBT_RequestSync	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020658c0	func_020658c0	WBT_RegisterBlock	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02065970	func_02065970	WBT_NumOfRegisteredBlock	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02065a74	func_02065a74	WBT_GetOwnAid	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02065a84	func_02065a84	WBT_SetOwnAid	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02065de4	func_02065de4	MBi_ReceiveRequestDataPiece	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020672d0	func_020672d0	MB_ReadMultiBootParentBssDesc	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x0206736c	func_0206736c	IsAbleToLoad	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067480	func_02067480	MBi_IsAbleToRecv	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067604	func_02067604	MBi_MakeBlockInfoTable	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020676e0	func_020676e0	MBi_SetSegmentInfo	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020678a4	func_020678a4	MBi_MakeDownloadFileInfo	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067928	func_02067928	MB_RegisterFile	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067b68	func_02067b68	MBi_ReadSegmentHeader	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067bfc	func_02067bfc	MB_ReadSegment	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067e70	func_02067e70	MB_GetSegmentLength	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067ee4	func_02067ee4	MBi_calc_cksum	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02067f2c	func_02067f2c	MBi_BlockHeaderEnd	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020688fc	func_020688fc	MBi_SendMP	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068a28	func_02068a28	MBi_SetMPData	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068a54	func_02068a54	MB_End	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068a74	func_02068a74	MBi_CommEnd	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068ae8	func_02068ae8	MB_StartParent	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068d08	func_02068d08	MBi_StartCommon	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068dc8	func_02068dc8	MB_SetParentCommParam	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068e44	func_02068e44	MBi_IsCommSizeValid	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02068e4c	func_02068e4c	MB_Init	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x020690b0	func_020690b0	MBi_ChildCallback	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02069918	func_02069918	MBi_ChildPortCallback	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02069994	func_02069994	MBi_ParentCallback	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x0208685c	data_0208685c	MBi_defaultLoadSegList	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x02086868	data_02086868	mbi_seg_header_default	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
-arm9	0x0209a07c	data_0209a07c	mbi_seg_header	NitroSDK MB/WBT name: ntrtwl libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x0206a600	func_0206a600	CTRDG_TerminateForPulledOut	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; NitroSDK reference libraries/ctrdg/src)
+arm9	0x0206a634	func_0206a634	CTRDGi_PulledOutCallback	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; NitroSDK reference libraries/ctrdg/src)
+arm9	0x0206a6d0	func_0206a6d0	CTRDGi_InitModuleInfo	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; NitroSDK reference libraries/ctrdg/src)
+arm9	0x020a9de0	data_020a9de0	CTRDGi_Work	NitroSDK ctrdg_proc.c/ctrdg.c: same function in an older SDK version, placed by the file's reverse emission order (pret pokediamond CTRDG_proc.s; NitroSDK reference libraries/ctrdg/src)
+arm9	0x020656d4	func_020656d4	WBT_PutUserData	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02065730	func_02065730	WBT_GetBlock	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02065788	func_02065788	WBT_GetBlockInfo	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020657d0	func_020657d0	WBT_RequestSync	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020658c0	func_020658c0	WBT_RegisterBlock	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02065970	func_02065970	WBT_NumOfRegisteredBlock	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02065a74	func_02065a74	WBT_GetOwnAid	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02065a84	func_02065a84	WBT_SetOwnAid	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02065de4	func_02065de4	MBi_ReceiveRequestDataPiece	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020672d0	func_020672d0	MB_ReadMultiBootParentBssDesc	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x0206736c	func_0206736c	IsAbleToLoad	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067480	func_02067480	MBi_IsAbleToRecv	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067604	func_02067604	MBi_MakeBlockInfoTable	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020676e0	func_020676e0	MBi_SetSegmentInfo	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020678a4	func_020678a4	MBi_MakeDownloadFileInfo	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067928	func_02067928	MB_RegisterFile	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067b68	func_02067b68	MBi_ReadSegmentHeader	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067bfc	func_02067bfc	MB_ReadSegment	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067e70	func_02067e70	MB_GetSegmentLength	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067ee4	func_02067ee4	MBi_calc_cksum	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02067f2c	func_02067f2c	MBi_BlockHeaderEnd	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020688fc	func_020688fc	MBi_SendMP	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068a28	func_02068a28	MBi_SetMPData	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068a54	func_02068a54	MB_End	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068a74	func_02068a74	MBi_CommEnd	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068ae8	func_02068ae8	MB_StartParent	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068d08	func_02068d08	MBi_StartCommon	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068dc8	func_02068dc8	MB_SetParentCommParam	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068e44	func_02068e44	MBi_IsCommSizeValid	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02068e4c	func_02068e4c	MB_Init	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x020690b0	func_020690b0	MBi_ChildCallback	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02069918	func_02069918	MBi_ChildPortCallback	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02069994	func_02069994	MBi_ParentCallback	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x0208685c	data_0208685c	MBi_defaultLoadSegList	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x02086868	data_02086868	mbi_seg_header_default	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
+arm9	0x0209a07c	data_0209a07c	mbi_seg_header	NitroSDK MB/WBT name: the SDK reference libraries/mb and include/nitro/wbt.h; body agrees, an older SDK's version keeps its name
 arm9	0x0203cbf0	_ZdlPv	func_0203cbf0	reached only by two loads, from the veneers at 0x0203cbc0 and 0x0203cbcc (config/arm9/relocs.txt): the body of operator delete and operator delete[], not the operator; address name, like its allocation twin func_0203cc0c
 arm9	0x0203cbcc	_ZN6Memory16operator_delete2EPv	_ZdlPv	operator delete(void*): 72 call sites, every deleting destructor among them; the coined Memory::operator_delete2 only existed because _ZdlPv had been put on the body at 0x0203cbf0
 arm9	0x0203cbd8	_ZN6Memory13operator_new2Ej	_Znam	operator new[](size_t): __cxa_vec_new allocates its array block with it, and new[] buffers it returns are released through operator delete[] at 0x0203cbc0
@@ -10515,9 +10515,7 @@ arm9	0x02011698	_Z13func_02011698PcS_	_Z13func_02011698P11SndRegTableP11SndRegEn
 arm9	0x020116c4	_Z13func_020116c4PciiPK7Vector3is	_ZN11SndRegTable13func_020116c4EiiPK7Vector3is	allocates an entry in the sound-object registry; the first parameter is SndRegTable*, not char* (was _ZN11SndRegTable13func_020116c4EiiPK7Vector3is)
 arm9	0x02011934	_Z13func_02011934Pci	_Z13func_02011934P11SndRegTablei	finds an entry by id in the sound-object registry; the first parameter is SndRegTable*, not char* (was _ZN11SndRegTable13func_02011934Ei)
 ov006	0x0210c208	_Z14SlotLamp_ClearPc	_Z14SlotLamp_ClearP8SlotLamp	clears a SlotLamp; the parameter is SlotLamp*, not char*
-ov006	0x0210c2b0	_Z15SlotBlink_ClearPc	_Z15SlotBlink_ClearP9SlotBlink	clears a SlotBlink; the parameter is SlotBlink*, not char*
-
-arm9	0x0201964c	_Z13func_0201964cP5Timer	_ZN5TimerC1Ev	Timer's constructor becomes Timer::Timer(); the dummy TimerInit static that called it is retired
+ov006	0x0210c2b0	_Z15SlotBlink_ClearPc	_Z15SlotBlink_ClearP9SlotBlink	clears a SlotBlink; the parameter is SlotBlink*, not char* arm9	0x0201964c	_Z13func_0201964cP5Timer	_ZN5TimerC1Ev	Timer's constructor becomes Timer::Timer(); the dummy TimerInit static that called it is retired
 ov006	0x020c8af4	_Z9Puff_DrawP4Puff	_ZN4Puff4DrawEv	Puff record helpers become Puff members
 ov006	0x020c8ba8	_Z11Puff_UpdateP4Puff	_ZN4Puff6UpdateEv	Puff record helpers become Puff members
 ov006	0x020c8c6c	_Z10Puff_ClearP4Puff	_ZN4Puff5ClearEv	Puff record helpers become Puff members
@@ -11284,7 +11282,7 @@ ov006	0x020c4684	_Z14Heyho_InitPoolPvi	_Z14Heyho_InitPoolP5Heyhoi	parameter rety
 ov006	0x02120d8c	_Z15TrmpFx_InitPoolPvi	_ZN14TrmpScorePopup15TrmpFx_InitPoolEi	parameter retype: void * -> TrmpScorePopup * (both trampoline scenes pass their TrmpScorePopup mScorePopups[5]; the body cast it back); code bytes unchanged
 ov006	0x020c8a9c	_Z13Puff_ClearAllii	_Z13Puff_ClearAlliPP7OamAttr	parameter retype: int -> OamAttr ** (the trampoline scenes pass their per-language puff sprite tables, the rest 0; the body cast it back into sPuffXTable); code bytes unchanged
 arm9	0x020a9db0	data_020a9db0	sDmaNo	BW2 decomp's reconstruction of NitroSDK mb_wm_base.c (public), whose function order this TU's 0x0206879c..0x0206a318 run follows; the u16 DMA channel MB_Init stores and the MI_DmaCopy16 and WM_Initialize calls take; that file's static, read only in this TU
-arm9	0x020a9db4	data_020a9db4	sWmWork	BW2 decomp's reconstruction of NitroSDK mb_wm_base.c (public), whose function order this TU's 0x0206879c..0x0206a318 run follows; the WmWork pointer MB_Init carves from the caller's buffer and every WM callback dereferences (ntrtwl's p_mbi_param); that file's static, read only in this TU
+arm9	0x020a9db4	data_020a9db4	sWmWork	BW2 decomp's reconstruction of NitroSDK mb_wm_base.c (public), whose function order this TU's 0x0206879c..0x0206a318 run follows; the WmWork pointer MB_Init carves from the caller's buffer and every WM callback dereferences (the SDK reference's p_mbi_param); that file's static, read only in this TU
 arm9	0x020a9dc0	data_020a9dc0	sScanParam	BW2 decomp's reconstruction of NitroSDK mb_wm_base.c (public), whose function order this TU's 0x0206879c..0x0206a318 run follows; the WMScanParam WM_StartScan reads and changeScanChannel steps; that file's static, read only in this TU
 ov007	0x02104ba0	data_ov007_02104ba0	sPickerScene	coined: the Ov007PickerScene pointer (0x4c-byte record) PickerScene_Create allocates and PickerScene_Destroy frees and clears; every PickerScene_* function reads it, and the SCENE macro that cast it is retired
 ov007	0x02104b9c	data_ov007_02104b9c	sPickerSprites	coined: the Ov007PickerSprites pointer (0x14-byte record) PickerScene_Create allocates beside sPickerScene and PickerScene_Destroy frees and clears; replaces the SPRITES macro alias
@@ -12031,3 +12029,171 @@ arm9	0x0200814c	_ZN9dCamera_c13func_0200814cEv	_ZN9dCamera_c27SetLookAtBehindScr
 arm9	0x02008200	_ZN9dCamera_c13func_02008200EPhi	_ZN9dCamera_c28ClampLookAtAboveScriptPlayerEPhi	coined (behavioural): script op 7 (data_02086c88): eases savedLookAt.y (0x190000 on the first frame) toward 0x50 above the script player's ground plus 1.1 times his height over it, and raises lookAt.y to it when below
 arm9	0x02032f9c	_ZN7Message13func_02032f9cEi	_ZN7Message19DisplayWinnerTextVSEi	coined (behavioural + caller): sets VS message 0x20, clears main BG3 and, for a player a >= 0, draws the message for that player (data_0209fc84) centred on BG3 row 1; sole caller dScEntry_c::InitResultResources passes the round winner from TallyRoundWinners (the local player if he won, else the first winner) and calls ClearTextLayerVS(1) when there is none
 arm9	0x02033464	_ZN7Message13func_02033464Eiii	_ZN7Message16DrawPlayerNameVSEiii	coined (behavioural, house Draw*VS spelling): draws player arg1's name (LoadPlayerNameVS + AddCharVS) into a 12-tile, two-row strip, on sub BG0 at row 2*arg0+8 when arg2 is 0, else on main BG3 at screen offset arg0; callers DisplayRecruitTextVS (0,0,0), dScEntry_c::UpdateRecruit (i,i,0 for players 1..3) and InitResultResources (one per listed player, arg2 1)
+arm7	0x037f8a0c	fn_02380B74	OS_LockCartridge	pret/HG ARM7 SDK module lineage
+arm7	0x037fd864	fn_023859CC	GetPlayerTrack	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fd890	fn_023859F8	PlayerSeqTick	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fd948	fn_02385AB0	ReleaseTrackChannelAll	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fda60	fn_02385BC8	StartTrack	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fda74	fn_02385BDC	InitTrack	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdb64	fn_02385CCC	ReadArg	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdc0c	fn_02385D74	ReadVarLen	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdc4c	fn_02385DB4	Read24	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdcb8	fn_02385E20	Read16	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdd10	fn_02385E78	ReadByte	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdd38	fn_02385EA0	CacheReadByte	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdd88	fn_02385EF0	InitCache	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fffc8	fn_02388130	pack_02388130	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x03803f30	fn_0238C098	CTRDGi_TerminateARM7	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c63b4	fn_0239443C	WL_InitDriver	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c65a4	fn_0239462C	WlessLibReboot	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6900	fn_02394988	ReleaseAllHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6954	fn_023949DC	ReleaseAllWlHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c69b0	fn_02394A38	InitializeHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6adc	fn_02394B64	InitHeapBufMan	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6af8	fn_02394B80	GetHeapBufNextAdrs	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6b00	fn_02394B88	DeleteHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6be8	fn_02394C70	AddHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6c80	fn_02394D08	NewHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6cfc	fn_02394D84	MoveHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6d70	fn_02394DF8	ReleaseHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6df4	fn_02394E7C	AllocateHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9284	fn_0239730C	WSetDefaultParameters	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c93e0	fn_02397468	WSetDTIMPeriod	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9420	fn_023974A8	WSetBeaconPeriod	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9480	fn_02397508	WSetSsid	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c95b4	fn_0239763C	WSetBssid	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c961c	fn_023976A4	WSetBeaconSendRecvIndicate	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9660	fn_023976E8	WSetDiversity	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9744	fn_023977CC	WSetMainAntenna	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c97b0	fn_02397838	WSetCCA_ED	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c97f8	fn_02397880	WSetAuthAlgo	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c981c	fn_023978A4	WSetPreambleType	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c98f8	fn_02397980	WSetSsidMask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9928	fn_023979B0	WSetActiveZoneTime	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c99f0	fn_02397A78	WSetBeaconLostThreshold	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9a28	fn_02397AB0	WSetBcSsidResponse	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9a64	fn_02397AEC	WSetBeaconType	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9aa0	fn_02397B28	WSetWepKey	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9b04	fn_02397B8C	WSetWepKeyId	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9b28	fn_02397BB0	WSetWepMode	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9c08	fn_02397C90	WSetRate	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9c44	fn_02397CCC	WSetMode	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9cd8	fn_02397D60	WSetEnableChannel	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9d1c	fn_02397DA4	WSetRetryLimit	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9d50	fn_02397DD8	WSetMacAdrs	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9db4	fn_02397E3C	InitializeParam	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca478	fn_02398500	InitializeIntr	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca4a4	fn_0239852C	CheckKeyTxEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca56c	fn_023985F4	MultiPollRevicedClearSeq	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca5d8	fn_02398660	AdjustRingPointer	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca600	fn_02398688	MacBugTxMp	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca66c	fn_023986F4	SetParentTbttTxq	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca6f8	fn_02398780	WlIntrStartRx	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca998	fn_02398A20	WlIntrStartTx	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027caa44	fn_02398ACC	WlIntrMpEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cab4c	fn_02398BD4	WlIntrRxEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cae00	fn_02398E88	WlIntrTxEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb05c	fn_023990E4	WlIntrRxCntup	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb250	fn_023992D8	WlIntrTxErr	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb3fc	fn_02399484	WlIntrRfWakeup	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb410	fn_02399498	WlIntrActEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb494	fn_0239951C	WlIntrTbtt	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb7ac	fn_02399834	WlIntrPreTbtt	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb858	fn_023998E0	WlIntr	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ccd78	fn_0239AE00	InitializeCmdIf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ccd94	fn_0239AE1C	SendMessageToWmTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ccdfc	fn_0239AE84	SendMessageToWmDirect	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cce8c	fn_0239AF14	CMD_ReservedReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cce94	fn_0239AF1C	RequestCmdTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd19c	fn_0239B224	InitializeMLME	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd1d4	fn_0239B25C	MLME_IssueBeaconRecvIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd31c	fn_0239B3A4	MLME_IssueBeaconSendIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd384	fn_0239B40C	MLME_IssueBeaconLostIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd400	fn_0239B488	MLME_IssueDisAssIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd47c	fn_0239B504	MLME_IssueReAssIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd56c	fn_0239B5F4	MLME_IssueAssIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd668	fn_0239B6F0	MLME_IssueDeAuthIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd6e4	fn_0239B76C	MLME_IssueAuthIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd760	fn_0239B7E8	IssueMlmeConfirm	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd7c4	fn_0239B84C	MLME_BeaconLostTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd7e8	fn_0239B870	MLME_MeasChanTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd814	fn_0239B89C	MLME_MeasChannelTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdadc	fn_0239BB64	MLME_ReAssTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdae0	fn_0239BB68	MLME_AssTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdb1c	fn_0239BBA4	MLME_AssTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdbdc	fn_0239BC64	MLME_AuthTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdc18	fn_0239BCA0	MLME_AuthTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdcf8	fn_0239BD80	MLME_JoinTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdd34	fn_0239BDBC	MLME_JoinTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cddd4	fn_0239BE5C	MLME_ScanTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cde38	fn_0239BEC0	MLME_ScanTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce044	fn_0239C0CC	MLME_MeasChanReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce154	fn_0239C1DC	MLME_StartReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce31c	fn_0239C3A4	MLME_AssReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce41c	fn_0239C4A4	MLME_DeAuthReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce504	fn_0239C58C	MLME_AuthReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce5f8	fn_0239C680	MLME_JoinReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce7d0	fn_0239C858	MLME_ScanReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce94c	fn_0239C9D4	MLME_PwrMgtReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cea10	fn_0239CA98	MLME_ResetReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cea50	fn_0239CAD8	PARAMGET_WepModeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cea78	fn_0239CB00	PARAMGET_ModeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ceaa0	fn_0239CB28	PARAMGET_EnableChannelReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cead8	fn_0239CB60	PARAMGET_MacAdrsReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ceb10	fn_0239CB98	PARAMSET_GameInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ceb80	fn_0239CC08	PARAMSET_BcnSendRecvIndReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cebc8	fn_0239CC50	PARAMSET_MaxConnReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cec24	fn_0239CCAC	PARAMSET_LifeTimeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ced30	fn_0239CDB8	PARAMSET_ModeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ced90	fn_0239CE18	PARAMSET_AllReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cee84	fn_0239CF0C	IntrCarrierSuppresionSignal	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cef30	fn_0239CFB8	StartCarrierSuppressionSignal	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf094	fn_0239D11C	DEV_TestSignalReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf31c	fn_0239D3A4	DEV_GetStateReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf344	fn_0239D3CC	DEV_GetWlInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf3a4	fn_0239D42C	DEV_GetVerInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf410	fn_0239D498	DEV_ClearWlInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf454	fn_0239D4DC	DEV_RebootReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf498	fn_0239D520	DEV_Class1ReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf4fc	fn_0239D584	DEV_IdleReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf564	fn_0239D5EC	DEV_ShutdownReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d1dc4	fn_0239FE4C	TxqEndPsPoll	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d2a0c	fn_023A0A94	InitRxCtrl	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d2be8	fn_023A0C70	DefragTimerTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d32a4	fn_023A132C	CheckChallengeText	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3344	fn_023A13CC	SetChallengeText	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d33c8	fn_023A1450	RxManCtrlTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d37a0	fn_023A1828	ElementChecker	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3b20	fn_023A1BA8	RxCfEndFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3b24	fn_023A1BAC	RxPsPollFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3bb0	fn_023A1C38	RxDeAuthFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3c94	fn_023A1D1C	RxAuthFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d42bc	fn_023A2344	RxProbeResFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d465c	fn_023A26E4	RxProbeReqFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4704	fn_023A278C	RxReAssResFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d48c0	fn_023A2948	RxReAssReqFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4a4c	fn_023A2AD4	RxAssResFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4be8	fn_023A2C70	RxAssReqFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4da8	fn_023A2E30	RxDisAssFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4ec0	fn_023A2F48	RxBeaconFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d568c	fn_023A3714	RxMpAckFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d57c0	fn_023A3848	RxKeyDataFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d59b4	fn_023A3A3C	RxMpFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d5c24	fn_023A3CAC	RxDataFrameTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c3e38	fn_02391EC0	WMSP_SetWEPKey	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c3ecc	fn_02391F54	WMSP_SetGameInfo	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c5cfc	fn_02393D84	WMSP_SetEntry	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c5d98	fn_02393E20	WMSP_AutoDeAuth	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c5f24	fn_02393FAC	WMSP_Disable	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c6284	fn_0239430C	WMSP_PowerOff	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c633c	fn_023943C4	WMSP_SetMPParameter	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c63a4	fn_0239442C	WMSP_AutoDisconnect	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c65f8	fn_02394680	ExecuteMessage	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c6638	fn_023946C0	LowestIdleTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c667c	fn_02394704	DeleteTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c66f4	fn_0239477C	AddTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c67b4	fn_0239483C	MainTaskRoutine	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c6874	fn_023948FC	InitializeTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027d2c58	fn_023A0CE0	MoreDefragment	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
+arm7	0x027d2ed0	fn_023A0F58	NewDefragment	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
+arm7	0x027d3158	fn_023A11E0	DefragTask	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven

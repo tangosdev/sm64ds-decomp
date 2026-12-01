@@ -1,0 +1,2 @@
+# arm7 cross-references: not yet harvested. The link is fixed-address,
+# so resolution correctness is proven by the image byte compare, not this file.
