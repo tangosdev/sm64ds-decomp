@@ -75,8 +75,6 @@ int func_020469e0(void *ptr);
 /* local extern: no header declares it; dExtModel_c's destructor frees the file.
    decl_common.h's copy is the same spelling; that catch-all does not count. */
 extern "C" void Deallocate(void *ptr);
-/* local extern: game heap pointer TrimModelFile reads */
-extern void *data_020a0ea0;
 /* local extern: no header declares it; CleanCommonModelDataArr clears it.
    int, not void *: the other readers declare int, and the store of 0 is
    the same word. */
@@ -162,10 +160,10 @@ dExtModel_c::~dExtModel_c() {
 u32 TrimModelFile(void *ptr) {
     if (!ptr)
         return 0;
-    void *heap = data_020a0ea0;
-    ((Heap *)heap)->_Sizeof(ptr);
+    Heap *heap = Memory::defaultHeapPtr;
+    heap->_Sizeof(ptr);
     u32 newSize = func_020469e0(ptr);
-    return ((Heap *)heap)->Reallocate(ptr, newSize);
+    return heap->Reallocate(ptr, newSize);
 }
 
 /* Loads the file offsets, calls the object's DoSetFile through vtable slot 2,
