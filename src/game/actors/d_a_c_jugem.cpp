@@ -40,6 +40,7 @@ enum daC_Jugem_c_AssetId {
 };
 
 #include "daC_Jugem_c.h"
+#include "SpawnInfo.h"
 #include "common.h"
 #include "math/CalcLib.h"
 #include "dActor_c.h"
@@ -881,6 +882,10 @@ int daC_Jugem_c::InitResources()
 daC_Jugem_c *daC_Jugem_c_classInit(void) {
     return new daC_Jugem_c();
 }
+
+/* C_JUGEM registry row at 0x02130320. */
+extern "C" SpawnInfo<daC_Jugem_c> g_profile_C_JUGEM = {
+    daC_Jugem_c_classInit, 0x00eb, 0x005a, 0, 0x00064000, 0x0012c000, 0x01000000, 0x01000000};
 
 /* Static-init globals (was the handwritten __sinit_ov085_0212fa40 shard).
  * Definition order is the retail initializer's construction order: the

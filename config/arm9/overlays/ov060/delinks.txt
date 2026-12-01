@@ -17,7 +17,7 @@ src/game/actors/d_a_kpa.cpp:
     .rodata.kpaAnm start:0x021192dc end:0x0211934c
     .init start:0x021195dc end:0x02119df0
     .ctor start:0x0211a4bc end:0x0211a4c0
-    .data start:0x0211a4e0 end:0x0211a5c0
+    .data start:0x0211a4e0 end:0x0211a734
     .bss start:0x0211abe0 end:0x0211af74
 
 src/game/actors/d_a_kpa_fire.cpp:
@@ -26,6 +26,7 @@ src/game/actors/d_a_kpa_fire.cpp:
     .rodata start:0x0211934c end:0x02119514
     .init start:0x02119df0 end:0x02119f94
     .ctor start:0x0211a4c0 end:0x0211a4c4
+    .data start:0x0211a7b4 end:0x0211a870
     .bss start:0x0211af74 end:0x0211aff4
 
 src/game/actors/d_a_kpa2_bg.cpp:
@@ -33,6 +34,7 @@ src/game/actors/d_a_kpa2_bg.cpp:
     .text start:0x02117980 end:0x02117d1c
     .init start:0x02119f94 end:0x0211a000
     .ctor start:0x0211a4c4 end:0x0211a4c8
+    .data start:0x0211a870 end:0x0211a930
     .bss start:0x0211aff4 end:0x0211b01c
 
 src/game/actors/d_a_kpa3_bg.cpp:
@@ -41,8 +43,9 @@ src/game/actors/d_a_kpa3_bg.cpp:
     .rodata start:0x02119514 end:0x021195dc
     .init start:0x0211a000 end:0x0211a388
     .ctor start:0x0211a4c8 end:0x0211a4cc
-    .data start:0x0211a930 end:0x0211a948
+    .data start:0x0211a930 end:0x0211a980
     .data.kpa3Clps start:0x0211a980 end:0x0211a9a8
+    .data.ov060Tail start:0x0211a9a8 end:0x0211aa30
     .bss start:0x0211b01c end:0x0211b1c4
 
 src/game/actors/d_a_kirai.cpp:
@@ -50,7 +53,7 @@ src/game/actors/d_a_kirai.cpp:
     .text start:0x02118438 end:0x02118cfc
     .init start:0x0211a388 end:0x0211a428
     .ctor start:0x0211a4cc end:0x0211a4d0
-    .data.ov060Tail start:0x0211aa30 end:0x0211aa50
+    .data.ov060Tail start:0x0211aa30 end:0x0211ab08
     .bss start:0x0211b1c4 end:0x0211b1f8
 
 src/game/actors/d_a_f_ring.cpp:
@@ -58,6 +61,6 @@ src/game/actors/d_a_f_ring.cpp:
     .text start:0x02118cfc end:0x02119264
     .init start:0x0211a428 end:0x0211a4bc
     .ctor start:0x0211a4d0 end:0x0211a4d4
-    .data.ov060Tail start:0x0211ab20 end:0x0211ab30
+    .data.ov060Tail start:0x0211ab08 end:0x0211ab30
     .bss start:0x0211b1f8 end:0x0211b240
 

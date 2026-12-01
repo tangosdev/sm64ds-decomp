@@ -31,6 +31,7 @@
 
 #include "common.h"
 #include "daKpa3Bg_c.h"
+#include "SpawnInfo.h"
 #include "daKpa_c.h"
 #include "SharedFilePtr.h"
 #include "nitro/fx/fx.h"
@@ -83,6 +84,10 @@ daKpa3Bg_c::~daKpa3Bg_c() {}
 daKpa3Bg_c *daKpa3Bg_c_classInit(void) {
     return new daKpa3Bg_c;
 }
+
+/* KOOPA3BG registry row at 0x0211a964. */
+extern "C" SpawnInfo<daKpa3Bg_c> g_profile_KOOPA3BG = {
+    daKpa3Bg_c_classInit, 0x00a7, 0x0092, 0, 0x00190000, 0x00190000, 0x01000000, 0x01900000};
 
 /* dBgW callback veneer, armed by dBgW::SetStoodOnCallback in InitResources. Drops the
    collider and forwards the touching actor to the platform's OnStoodOn. */

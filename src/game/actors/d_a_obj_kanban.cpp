@@ -21,6 +21,7 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 
 #include "daObjKanban_c.h"
 #include "SharedFilePtr.h"
+#include "SpawnInfo.h"
 #include "daPly_c.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -161,5 +162,10 @@ int daObjKanban_c::InitResources() {
 daObjKanban_c *daObjKanban_c_classInit(void) {
     return new daObjKanban_c();
 }
+
+/* KANBAN registry row at 0x021303dc. Priorities are the registry id and the
+ * render id; the clip words are 20.12. */
+extern "C" SpawnInfo<daObjKanban_c> g_profile_KANBAN = {
+    daObjKanban_c_classInit, 0x00b7, 0x00a6, 0x00000002, 0x00060000, 0x00300000, 0x01000000, 0};
 
 ModelFile data_ov085_02130858(ASSET_OBJ_KANBAN_BMD);

@@ -41,6 +41,7 @@
  */
 
 #include "daKpaFire_c.h"
+#include "SpawnInfo.h"
 #include "types.h"
 #include "common.h"
 #include "decl_common.h"
@@ -136,6 +137,16 @@ extern const u16 data_ov060_02119364[] = {
 daKpaFire_c *daKpaFire_c_classInit(void) {
     return new daKpaFire_c;
 }
+
+/* KOOPAFIRE registry row at 0x0211a7d0. */
+extern "C" SpawnInfo<daKpaFire_c> g_profile_KOOPAFIRE = {daKpaFire_c_classInit,
+                                                         0x0118,
+                                                         0x0090,
+                                                         0x00000002,
+                                                         0x00050000,
+                                                         0x00050000,
+                                                         0x01000000,
+                                                         0x00800000};
 
 /* Sets up collision and state (no files of its own; daKpa_c owns the fight's).
  * The ground probe uses the real dBgCh_Gnd (clsnY is seed on entry, hit on

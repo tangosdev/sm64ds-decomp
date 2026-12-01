@@ -20,6 +20,7 @@
 enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 
 #include "daKirai_c.h"
+#include "SpawnInfo.h"
 #include "common.h"
 #include "SharedFilePtr.h"
 #include "daPly_c.h"
@@ -315,3 +316,7 @@ KiraiState data_ov060_0211b1d8[4] = {
 daKirai_c *daKirai_c_classInit(void) {
     return new daKirai_c;
 }
+
+/* KIRAI registry row at 0x0211aa68. */
+extern "C" SpawnInfo<daKirai_c> g_profile_KIRAI = {
+    daKirai_c_classInit, 0x011c, 0x0093, 0x00000002, 0, 0x00190000, 0x05dc0000, 0};
