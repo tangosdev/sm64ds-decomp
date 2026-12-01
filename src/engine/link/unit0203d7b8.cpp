@@ -144,8 +144,9 @@ extern const char data_02082158[32] = {0};
 u8 data_02099e18 = 1;
 u8 data_02099e1c __attribute__((aligned(4))) = 1;
 int data_02099e20 = 3;
-char data_02099e24[72] = "WFSi_ForceWakeupCard() called! (unknown bug has been force-recovered)
-";
+/* \x0a, not \n: without -nomapcr, mwccarm compiles \n to 0x0d, and the
+   ROM has 0x0a. */
+char data_02099e24[72] = "WFSi_ForceWakeupCard() called! (unknown bug has been force-recovered)\x0a";
 char data_02099e6c[] = "rom";
 u8 data_020a0ef0;
 u8 data_020a0ef4;
