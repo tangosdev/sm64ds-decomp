@@ -102,8 +102,9 @@ struct dCamera_c : dView_c {
     struct State* mState;            /* 0x138 */
     /* The current 0x28-byte mode record, entry N of the table at 0x02086fcc
        (SetMode stores table + N * 0x28). Its +0x10/+0x14/+0x20 are the
-       distances func_0200cce4 places lookAt and pos by, +0x24 the field-of-view
-       angle UpdateState eases mFovAngle toward, and +0x26 a flag halfword.
+       distances PlaceBehindTargetPlayer places lookAt and pos by, +0x24 the
+       field-of-view angle UpdateState eases mFovAngle toward, and +0x26 a
+       flag halfword.
        The record is CamMode, defined in d_camera.cpp; consumers that never
        read it see only the tag. */
     struct CamMode *mMode; /* 0x13c */
@@ -255,11 +256,11 @@ struct dCamera_c : dView_c {
     void SetWaterSurfaceState(unsigned char);
     void SetUnderwaterState(unsigned char);
     void SetFlyState(unsigned char);
-    void func_0200d6b4(unsigned char);
+    void SetCarriedState(unsigned char);
     void SetSpinState(unsigned char);
-    void func_0200d63c(unsigned char);
-    void func_0200d5fc(int);
-    void func_0200d5c0(unsigned char);
+    void SetFloatState(unsigned char);
+    void SetClimbLowState(int);
+    void SetClimbState(unsigned char);
     void SetHeadstandState(int);
     void SetSlideState(unsigned char);
     void SetNoControlState(unsigned char);
@@ -288,12 +289,12 @@ struct dCamera_c : dView_c {
     int ApproachLookAt(u8 *);
     int ApproachScriptParam(u8 *);
     int SetScriptParam(u8 *);
-    int func_02008028();
+    int FollowPathsAboveDemoActor();
     int AddDemoActorHeightToPos();
     int SetLookAtAboveDemoActor();
     int ApproachHeightsAboveDemoActor();
-    int func_0200814c();
-    int func_02008200(u8 *, int);
+    int SetLookAtBehindScriptPlayer();
+    int ClampLookAtAboveScriptPlayer(u8 *, int);
     int FollowPaths(u8 *, int);
     int ExpandViewport(u8 *, int, int);
     int ApproachFov(u8 *);
@@ -320,16 +321,16 @@ struct dCamera_c : dView_c {
     int CameraZoomState_Main();
     int CameraZoomState_Init();
     int SlideState_Init();
-    int func_02009d90();
-    int func_02009db0();
+    int ClimbState_Init();
+    int FloatState_Init();
     int SpinState_Init();
-    int func_02009df0();
+    int CarriedState_Init();
     int FlyState_Init();
     int UnderwaterState_Init();
     int WaterSurfaceState_Init();
     s32 UpdateDefaultCamera();
     int DefaultState_Init();
-    void func_0200af20(Vector3 *, Vector3 *, short *);
+    void CalcPauseView(Vector3 *, Vector3 *, short *);
     void UpdateParallelTrackingCamera(CamViewObj *, int);
     void UpdateSpiralStairsCamera(CamViewObj *, int);
     void UpdateFixedCamera(CamViewObj *, int);
@@ -343,7 +344,7 @@ struct dCamera_c : dView_c {
     int EnterState();
     void SetMode(int);
     void RestoreCameraStateAfterTalk();
-    void func_0200cce4();
+    void PlaceBehindTargetPlayer();
     void ResetCamera();
     void SetRiseSlopeFlag(unsigned char, int);
     void ZoomIn(unsigned char);

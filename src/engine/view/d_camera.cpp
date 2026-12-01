@@ -199,7 +199,7 @@ typedef struct CamMode {
     /* The orbit distance UpdateDefaultCamera keeps pos beyond. */
     s32 minDist; /* 0x1c */
     /* The z of the offset that places pos from lookAt (SnapToPlayer,
-       func_0200cce4). */
+       PlaceBehindTargetPlayer). */
     s32 posDist; /* 0x20 */
     /* UpdateState eases mFovAngle toward it. */
     s16 fovAngle; /* 0x24 */
@@ -562,7 +562,7 @@ int dCamera_c::Render()
             }
             if (data_0209f20c == 0 && gVsExitScreenActive == 0 &&
                 (u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) != 0) {
-                func_0200af20(&target, &eye, &fov);
+                CalcPauseView(&target, &eye, &fov);
             }
         }
     }
@@ -744,7 +744,9 @@ void dCamera_c::SetFlyState(unsigned char playerID) {
     }
 }
 
-void dCamera_c::func_0200d6b4(unsigned char playerID) {
+/* Called by daPly_c::St_TornadoSpin_Init, St_Owl_Init and St_Owl_Main, while
+   the tornado or the owl carries the player. */
+void dCamera_c::SetCarriedState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b048);
@@ -756,20 +758,26 @@ void dCamera_c::SetSpinState(unsigned char playerID) {
     ChangeState(&data_0209b058);
 }
 
-void dCamera_c::func_0200d63c(unsigned char playerID) {
+/* Called by daPly_c::St_Balloon_Init and St_WindCarry_Init, when the player
+   floats up as balloon Mario or on an updraft. */
+void dCamera_c::SetFloatState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b068);
 }
 
-void dCamera_c::func_0200d5fc(int playerID) {
+/* Called by daPly_c::St_Climb_Main while the player is below 0.7 of an
+   unflagged pole's height: the climb state, but mode 5. */
+void dCamera_c::SetClimbLowState(int playerID) {
     if (playerID == gLocalPlayerId) {
         ChangeState(&data_0209b078);
         SetMode(5);
     }
 }
 
-void dCamera_c::func_0200d5c0(unsigned char playerID) {
+/* Called by daPly_c::St_Climb_Main on a pole flagged 0x1000000, or once the
+   player is 0.7 of the way up. */
+void dCamera_c::SetClimbState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
     ChangeState(&data_0209b078);
@@ -972,7 +980,7 @@ void dCamera_c::ResetCamera() {
         SetMode(0xa);
         mFovAngle = mMode->fovAngle;
         SetFovAngle(mFovAngle);
-        func_0200cce4();
+        PlaceBehindTargetPlayer();
         view = (CamViewObj *)GetViewObj(param1 & 0xff);
         SetVec(pos, view->x << 12, view->y << 12, view->z << 12);
         mBaseAngleY = view->angleY + 0x8000;
@@ -981,13 +989,15 @@ void dCamera_c::ResetCamera() {
     SetMode(9);
     mFovAngle = mMode->fovAngle;
     SetFovAngle(mFovAngle);
-    func_0200cce4();
+    PlaceBehindTargetPlayer();
 }
 
-/* Place lookAt and pos behind the target player with no easing, as
-   SnapToPlayer does, but keep pos under the ceiling, the mode's height
-   over the floor below it, and within 0x3e8000 of lookAt's height. */
-void dCamera_c::func_0200cce4() {
+/* Put the camera behind the target player with no easing, as SnapToPlayer
+   does: lookAt the mode's lookAtDist ahead of him, pos posDist behind lookAt
+   along his facing, but under the ceiling, the mode's height over the floor
+   below it, and within 0x3e8000 of lookAt's height. ResetCamera and
+   GoBehindPlayerState_Init call it. */
+void dCamera_c::PlaceBehindTargetPlayer() {
     Vector3 above;
     Vector3 lookAtOffset;
     Vector3 posOffset;
@@ -2008,10 +2018,12 @@ void dCamera_c::UpdateParallelTrackingCamera(CamViewObj *obj, int floorY) {
     mAngleY = Vec3_HorzAngle(&lookAt, &pos);
 }
 
-/* Render's view from mFixedViewPos: v1 halfway up from the fixed point to
-   the target, v2 far out and above the target on the bearing from v1, boxed
-   by data_02086f38 in level 6 and data_02086f48 in level 0x15. */
-void dCamera_c::func_0200af20(Vector3 *v1, Vector3 *v2, short *out) {
+/* Render's view while gGamePaused (in melonDS it runs, called from Render, on
+   the course pause menu and not during play), from mFixedViewPos: v1 halfway
+   up from the fixed point to the target, v2 far out and above the target on
+   the bearing from v1, boxed by data_02086f38 in level 6 and data_02086f48
+   in level 0x15. */
+void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
     Vector3 *f = (Vector3 *)mFixedViewPos;
     int *b;
     unsigned short ang;
@@ -2522,7 +2534,8 @@ int dCamera_c::FlyState_Init() {
     return 1;
 }
 
-int dCamera_c::func_02009df0() {
+/* Entry of the state SetCarriedState enters (data_0209b048). */
+int dCamera_c::CarriedState_Init() {
     this->SetMode(2);
     return 1;
 }
@@ -2533,12 +2546,15 @@ int dCamera_c::SpinState_Init() {
     return 1;
 }
 
-int dCamera_c::func_02009db0() {
+/* Entry of the state SetFloatState enters (data_0209b068). */
+int dCamera_c::FloatState_Init() {
     this->SetMode(4);
     return 1;
 }
 
-int dCamera_c::func_02009d90() {
+/* Entry of the state SetClimbState enters (data_0209b078); SetClimbLowState
+   and SetHeadstandState enter it too and then set mode 5 or 8. */
+int dCamera_c::ClimbState_Init() {
     this->SetMode(7);
     return 1;
 }
@@ -3283,10 +3299,10 @@ int dCamera_c::FollowPaths(u8 *src, int id) {
     return 1;
 }
 
-/* Script op: from the first frame, ease savedLookAt.y toward a height
-   between the script player's ground and its position, and keep lookAt.y
-   at least that high. */
-int dCamera_c::func_02008200(u8 *data, int first) {
+/* Script op 7: from 0x190 on the first frame, ease savedLookAt.y toward 0x50
+   above the script player's ground plus 1.1 times his height over it, and
+   keep lookAt.y at least that high. */
+int dCamera_c::ClampLookAtAboveScriptPlayer(u8 *data, int first) {
     daPly_c *a;
     int diff, val, target;
     if (first == gKuppaScriptFrame)
@@ -3301,9 +3317,10 @@ int dCamera_c::func_02008200(u8 *data, int first) {
     return 1;
 }
 
-/* Script op: aim lookAt ahead of the script player, nearer the further it
-   is below pos. */
-int dCamera_c::func_0200814c() {
+/* Script op 8: unless the script player is more than 0x300 below pos, put
+   lookAt 0x50 above him and behind him along his facing (local -z), 0x64
+   back or a tenth of the height gap if that is more. */
+int dCamera_c::SetLookAtBehindScriptPlayer() {
     dActor_c *a;
     int diff, absdiff, val;
     Vector3 v;
@@ -3354,7 +3371,7 @@ int dCamera_c::AddDemoActorHeightToPos() {
 
 /* Script op: walk the paths, then ease pos.y toward demo actor 0x13's
    height above where the walk left it. */
-int dCamera_c::func_02008028() {
+int dCamera_c::FollowPathsAboveDemoActor() {
     fx32 y;
     dActor_c *obj;
 

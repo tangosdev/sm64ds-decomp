@@ -81,16 +81,21 @@ private:
     void EnterState();
     void UpdateState();
     void SetState(int state);
-    s32  EnterHoverState();
-    s32  UpdateHoverState();
-    s32  EnterThrowState();
-    s32  UpdateThrowState();
-    s32  EnterYoshiMouthState();
-    s32  UpdateYoshiMouthState();
-    s32  EnterSpitState();
-    s32  UpdateSpitState();
-    s32  EnterFallState();
-    s32  UpdateFallState();
+
+public:
+    /* File-scope state-table initializers name these. */
+    s32 EnterHoverState();
+    s32 UpdateHoverState();
+    s32 EnterThrowState();
+    s32 UpdateThrowState();
+    s32 EnterYoshiMouthState();
+    s32 UpdateYoshiMouthState();
+    s32 EnterSpitState();
+    s32 UpdateSpitState();
+    s32 EnterFallState();
+    s32 UpdateFallState();
+
+private:
     void UpdateModels();
     void UpdateWallAndWater(dBgCh_Actr &collision);
     void HandlePlayerCollision();

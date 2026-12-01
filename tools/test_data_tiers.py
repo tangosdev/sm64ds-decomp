@@ -167,6 +167,71 @@ class ReportRenderingTests(unittest.TestCase):
         self.assertNotIn("BSS", first)
         self.assertIn("Tail", first)
         self.assertEqual(first.count(DT.README_START), 1)
+        self.assertEqual(first.count("```"), 2)
+
+    def test_the_data_line_shares_the_function_fence(self):
+        report = DT.summarize(
+            inventory([rec(0x100), rec(0x108)]), verification({}))
+        readme = (
+            "# Title\n\n"
+            "<!-- tiers:start -->\n"
+            "```\n"
+            "MATCHED    old  100.0%   1 / 1 functions\n"
+            "LINKED     old  100.0%   1 / 1 functions\n"
+            "```\n"
+            "<!-- tiers:end -->\n\n"
+            "<!-- data:start -->\n"
+            "```\n"
+            "DATA       old  80.0%   8 / 10\n"
+            "```\n\n"
+            "Data progress: [notes/data-tracking.md](notes/data-tracking.md).\n"
+            "<!-- data:end -->\n\n"
+            "Tail\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "README.md"
+            path.write_text(readme, encoding="utf-8", newline="\n")
+            DT.write_readme(path, report)
+            once = path.read_text(encoding="utf-8")
+            DT.write_readme(path, report)
+            twice = path.read_text(encoding="utf-8")
+            import tiers
+            saved = tiers.README
+            tiers.README = path
+            try:
+                changed = tiers.write_readme({
+                    "matched": {"matched": 3, "functions": 3, "pct": 100.0},
+                    "linked": {"linked": 3, "of": 3, "pct": 100.0},
+                })
+                refreshed = path.read_text(encoding="utf-8")
+                tiers.write_readme({
+                    "matched": {"matched": 3, "functions": 3, "pct": 100.0},
+                    "linked": {"linked": 3, "of": 3, "pct": 100.0},
+                })
+                again = path.read_text(encoding="utf-8")
+            finally:
+                tiers.README = saved
+        self.assertEqual(once, twice)
+        self.assertIn("Tail", once)
+        self.assertEqual(once.count("```"), 2)
+        body = once.split("<!-- tiers:start -->", 1)[1].split("<!-- tiers:end -->", 1)[0]
+        self.assertIn("MATCHED    old", body)
+        self.assertIn("LINKED     old", body)
+        self.assertIn("DATA       " + DT.bar(2, 2) + "  100.0%   2 / 2", body)
+        self.assertLess(body.index("LINKED"), body.index("DATA"))
+        note = once.split(DT.README_START, 1)[1].split(DT.README_END, 1)[0]
+        self.assertNotIn("```", note)
+        self.assertNotIn("DATA", note)
+        self.assertIn("notes/data-tracking.md", note)
+        self.assertTrue(changed)
+        self.assertEqual(refreshed.count("```"), 2)
+        refreshed_body = refreshed.split("<!-- tiers:start -->", 1)[1].split(
+            "<!-- tiers:end -->", 1)[0]
+        self.assertIn("3 / 3 functions", refreshed_body)
+        self.assertIn("DATA       " + DT.bar(2, 2) + "  100.0%   2 / 2", refreshed_body)
+        self.assertLess(refreshed_body.index("MATCHED"), refreshed_body.index("LINKED"))
+        self.assertLess(refreshed_body.index("LINKED"), refreshed_body.index("DATA"))
+        self.assertEqual(refreshed, again)
 
     def test_readme_does_not_wait_on_a_build_report(self):
         report = DT.summarize(inventory([rec(0x100)]), DT.load_verification(None))

@@ -24,7 +24,9 @@ This tool does not duplicate them.
 
 No ROM, compiler or linker is used here. ``--rom-report`` is the optional
 ``rombuild.py`` report; without it the byte-verification lines are unavailable.
-``--write-readme`` rewrites the single DATA line from the inventory.
+``--write-readme`` rewrites the single DATA line from the inventory. When the
+function progress fence is present, the line goes inside that fence so the
+README renders one tile.
 """
 from __future__ import annotations
 
@@ -40,6 +42,9 @@ DEFAULT_ROM_REPORT = REPO / "build" / "rombuild-report.json"
 README = REPO / "README.md"
 README_START = "<!-- data:start -->"
 README_END = "<!-- data:end -->"
+TIERS_START = "<!-- tiers:start -->"
+TIERS_END = "<!-- tiers:end -->"
+DATA_NOTE = "Data progress: [notes/data-tracking.md](notes/data-tracking.md)."
 
 STORAGE_CATEGORIES = {"global-storage", "code-embedded-data"}
 
@@ -374,42 +379,88 @@ def bar(done, total, width=30):
     return "█" * filled + "░" * (width - filled)
 
 
-def readme_block(report):
+def data_line(report):
     """One DATA line. BSS is included; it is not its own bar."""
     c = report["counts"]
     done, total = c["claimed"], c["items"]
-    line = (f"DATA       {bar(done, total)}  "
+    return (f"DATA       {bar(done, total)}  "
             f"{_pct(done, total):4.1f}%   {done:,} / {total:,}")
+
+
+def readme_block(report):
+    """Standalone data block, for a README that has no function fence yet."""
     return "\n".join([
         README_START,
         "```",
-        line,
+        data_line(report),
         "```",
         "",
-        "Data progress: [notes/data-tracking.md](notes/data-tracking.md).",
+        DATA_NOTE,
         README_END,
     ])
+
+
+def _with_data_line(body, line):
+    """Put ``line`` inside the function fence. Replace an existing DATA row."""
+    rows = body.splitlines()
+    for i, row in enumerate(rows):
+        if row.startswith("DATA"):
+            rows[i] = line
+            break
+    else:
+        for i in range(len(rows) - 1, -1, -1):
+            if rows[i].strip() == "```":
+                rows.insert(i, line)
+                break
+        else:
+            rows.append(line)
+    out = "\n".join(rows)
+    if body.endswith("\n"):
+        out += "\n"
+    return out
+
+
+def _note_block():
+    return README_START + "\n" + DATA_NOTE + "\n" + README_END
 
 
 def write_readme(path, report):
     path = pathlib.Path(path)
     text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
-    block = readme_block(report)
-    if README_START in text and README_END in text:
+    line = data_line(report)
+    has_tiers = TIERS_START in text and TIERS_END in text
+    tiers_body = ""
+    if has_tiers:
+        tiers_body = text.split(TIERS_START, 1)[1].split(TIERS_END, 1)[0]
+    # One GitHub tile: the DATA row shares the function fence. The note stays
+    # outside it, because a second fence renders as a second tile.
+    if has_tiers and "```" in tiers_body:
+        pre, rest = text.split(TIERS_START, 1)
+        body, post = rest.split(TIERS_END, 1)
+        text = pre + TIERS_START + _with_data_line(body, line) + TIERS_END + post
+        note = _note_block()
+        if README_START in text and README_END in text:
+            before, rest = text.split(README_START, 1)
+            _old, after = rest.split(README_END, 1)
+            new = before + note + after
+        else:
+            before, after = text.split(TIERS_END, 1)
+            new = before + TIERS_END + "\n\n" + note + after
+    elif README_START in text and README_END in text:
         before, rest = text.split(README_START, 1)
         _old, after = rest.split(README_END, 1)
-        new = before + block + after
+        new = before + readme_block(report) + after
     else:
         # Put the data block immediately after the function tiers block when it
         # exists; otherwise append it as its own section.
-        marker = "<!-- tiers:end -->"
-        if marker in text:
-            before, after = text.split(marker, 1)
-            new = before + marker + "\n\n" + block + after
+        block = readme_block(report)
+        if TIERS_END in text:
+            before, after = text.split(TIERS_END, 1)
+            new = before + TIERS_END + "\n\n" + block + after
         else:
             new = text.rstrip() + "\n\n## Data progress\n\n" + block + "\n"
     path.write_text(new, encoding="utf-8", newline="\n")
-    return block
+    return line
 
 
 def _summary(report):

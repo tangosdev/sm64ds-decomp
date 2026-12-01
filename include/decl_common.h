@@ -294,14 +294,9 @@ extern int func_02013a44(void);
 extern int func_02013c84(int, struct FileSaveData *, s32, struct FileSaveData *);
 extern int func_0201a1bc(void);
 extern void *func_0201a458(void);
-extern void func_0201eaac();
 extern int func_020308a8(void);
-extern void func_02034504();
-extern int func_0203553c(void *);
-extern int func_020355a0(void *);
 extern int func_02035638(struct dBgCh_Actr *);
 extern void *func_0203564c(void *);
-extern void func_02035800();
 extern int func_02037e20(int*);
 extern int func_0203d024(struct Vector3 *, struct Vector3 *);
 extern int func_0203d7b8(void);
@@ -325,9 +320,6 @@ extern int sMgResultsBannerX;
 extern int sMgWinBannerX;
 extern int sMgLoseBannerY;
 extern int sMgMainBannerX;
-extern int func_ov002_020baa98;
-extern int func_ov002_020d5ab4(void *);
-extern int func_ov002_020d6dac(struct daPly_c *);
 extern int func_ov002_020df300(struct daPly_c *);
 extern int Mg_GetSavedRecord1(void);
 extern int Mg_GetSavedRecord0(void);
@@ -350,8 +342,6 @@ extern int func_ov007_020c3ba8(int);
 extern void *func_ov007_020c3df4(const char *, int);
 /* Returns nothing: ov018 0x02111d18..0x02111d24 pops straight to bx lr with no
    r0 set. Definition in src/game/actors/d_a_pg_mthr.cpp. */
-extern int func_ov025_0211123c(char *);
-extern int func_ov062_02115f84(void *);
 extern int func_ov080_0212714c(void *, void *);
 extern struct MessageInfoSection *gMessageInfoSection;
 extern struct OamAttr *sFlowerFaceSprites[];
@@ -577,8 +567,6 @@ extern void func_02012e78(void);
 extern void func_02017e94(int);
 extern void Disable3dEngines(void);
 extern void func_0201a428(void);
-extern void func_0201cebc(int);
-extern void func_0201d418(int, int);
 /* Course/star index, 0..0x15. Matches the definition in src/Message.cpp, which
    compares it unsigned (`arg0 < 0xf`, `arg0 >= 0x15`) and uses it as an array index
    and a multiplier. Its two callers used to declare it locally and disagree -- `int
@@ -586,7 +574,6 @@ extern void func_0201d418(int, int);
    in DisplayLevelClearText -- neither matching the definition's return type. */
 extern void func_0201d850(u32 course);
 extern void Message_DrawCenteredLine(int, int);
-extern void func_0201fc88(s16);
 extern void func_02022260(int *, short *, short *, int *);
 extern void func_020233f4(void);
 extern void func_02023544(void);
@@ -595,10 +582,6 @@ extern void func_0202ae74(void);
 extern void func_0203083c(void);
 extern void func_02030aa4(int);
 extern void Message_DrawCenteredLineVS(int, int);
-extern void func_02035550(void *);
-extern void func_02039db8(void *, struct Vector3 *, struct Vector3 *);
-extern void func_0203aa10(void *, Vector3 *, Vector3 *);
-extern void func_0203aa74(void *, Vector3 *, Vector3 *);
 extern int func_0203b27c(void *, void *);
 extern void func_0203c178(void *, int, int, int);
 extern void func_0203ce80(struct Vector3 *, struct Vector3 *);
@@ -632,21 +615,12 @@ extern void GXS_LoadBG0Scr(const void *, int, int);
 extern void MI_CpuFill8(void *, unsigned char, unsigned int);
 extern void __cxa_vec_delete(void *, int, int, void (*)(void *));
 
-extern void func_ov002_020cd2c4(void *);
-extern void func_ov002_020cd308(void *);
-extern void func_ov002_020cd39c(void *);
-extern void func_ov002_020cd3e0(void *);
 extern void func_ov002_020d2e74(void *);
-extern void func_ov002_020d99a4(struct daPly_c *);
-extern void func_ov002_020db704(void *);
 extern void func_ov002_020dc09c(struct daPly_c *);
 extern void func_ov002_020e3e00(void *, void *, u32);
-extern void func_ov002_020e6330(void *);
 extern void func_ov002_020e69c0(void *);
 extern void func_ov002_020e6a78(char *, int);
 extern void func_ov002_020e6b3c(void *);
-extern void func_ov003_020b060c(void *);
-extern void func_ov003_020b0730(void *, int);
 extern void Mg_SaveRecordPair(int, int);
 extern void Mg_SubmitScore(int);
 extern void Mg_SetTopRecord(int);
@@ -711,24 +685,12 @@ extern void func_ov007_020c7560(void *, int, int);
 extern void func_ov007_020c81a0(void *, int, int);
 extern void func_ov007_020c831c(void *, int, int);
 extern void func_ov007_020c92d0(struct Ov007MenuState *);
-extern void func_ov014_02111ebc(void*, int);
-extern void func_ov018_021123d0(char*, int);
-extern void func_ov025_021112e0(char*);
-extern void func_ov030_02111734(char*);
 /* No longer defined (now daObjRc_Tikuwa_c::StoodOnCallback); kept because its
    three named parameters hold @NNN numbers in every includer. */
 extern void func_ov036_02111cc4(void *dBgW, void *self, void *clsn);
-extern void func_ov060_021183f4();
-extern void func_ov062_02116edc(void *);
 
-extern void func_ov065_02115ff0(char *);
-extern void func_ov065_0211696c(char *);
 
 extern void func_ov070_02121c8c(void*);
-extern void func_ov096_0213585c(void *);
-extern void func_ov096_02135efc(void *);
-extern void func_ov096_021368b4(void *);
-extern void func_ov096_02136928(void *, int);
 /* Returns int -- the tree's own definition (in src/game/actors/d_a_door.cpp)
    defines it `extern "C" int`, and its early-out is `return 1`. */
 extern void *FindWithActorID(unsigned int, void *);

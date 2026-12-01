@@ -159,7 +159,7 @@ jobs:
         run: python tools/nearmiss_db.py dedupe
       - name: Refresh README progress block
         # MATCHED reads chaos-db.json. LINKED is computed from delinks.txt.
-        # DATA is the next step.
+        # A DATA row already in this fence stays there. The next step rewrites it.
         # README.md is already in the refresh commit's file list below.
         run: python tools/tiers.py --write-readme --from-db _chaos_data/chaos-db.json
       - name: Refresh README data block

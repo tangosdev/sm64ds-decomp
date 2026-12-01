@@ -110,10 +110,10 @@ struct Message {
     static int UpdateWindowVS();
     static void UpdateVS();
     static void UpdateOpenMessageVS();
-    static void func_02032f9c(int);
+    static void DisplayWinnerTextVS(int);
     static void DisplayPlayerNameVS(int, int, int);
     static void ClearTextLayerVS(int);
-    static void func_02033464(int, int, int);
+    static void DrawPlayerNameVS(int, int, int);
     static void DisplayRecruitTextVS();
     static void DisplayMessageVS(int, int, short, int);
     static void DisplayCenteredMessageVS(int);

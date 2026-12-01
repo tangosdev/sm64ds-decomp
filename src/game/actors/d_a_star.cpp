@@ -1134,12 +1134,6 @@ int daStar_c::PickCollectSoundID() {
  * IsStateNoControl says so, the star hovers 200.0 above the player;
  * otherwise, in a VS match, it takes one star off the player's VS count
  * (GiveVsStars -1, when the count is not zero) and bounces away. */
-extern "C" {
-extern int func_ov002_020ca0f4(void *player);
-
-
-}
-
 void daStar_c::StateCollectBegin() {
     daPly_c *common;
     u8 state;
