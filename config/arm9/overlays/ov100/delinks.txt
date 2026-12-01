@@ -12,7 +12,7 @@ src/game/actors/d_a_btfly.cpp:
     .text start:0x02140d80 end:0x02141f04
     .init start:0x021473bc end:0x021474e8
     .ctor start:0x02147de8 end:0x02147dec
-    .data start:0x02147e20 end:0x02147e60
+    .data start:0x02147e20 end:0x02147f18
     .bss start:0x02148600 end:0x02148668
 
 src/game/actors/d_a_ibl.cpp:
@@ -26,7 +26,7 @@ src/game/actors/d_a_ibl.cpp:
 src/game/actors/d_a_wanwan2.cpp:
     complete
     .text start:0x021431c4 end:0x021443f4
-    .data start:0x02147ff8 end:0x02148014
+    .data start:0x02147ff8 end:0x021480d0
     .init start:0x021475a4 end:0x02147698
     .ctor start:0x02147df0 end:0x02147df4
     .bss start:0x021486a4 end:0x02148704
@@ -63,5 +63,6 @@ src/game/actors/d_a_obj_path_lift.cpp:
     .text start:0x02146d7c end:0x021473a4
     .init start:0x02147d7c end:0x02147de8
     .ctor start:0x02147e00 end:0x02147e04
+    .data.afterDoorPmf start:0x02148538 end:0x02148600
     .bss start:0x02148a54 end:0x02148a7c
 

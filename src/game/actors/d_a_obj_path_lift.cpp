@@ -24,6 +24,7 @@
  */
 
 #include "daObjPathLift_c.h"
+#include "SpawnInfo.h"
 #include "dBgCh_Gnd.h"
 #include "SharedFilePtr.h"
 #include "nitro/fx/fx.h"
@@ -44,6 +45,10 @@ extern ClsnFile data_ov100_02148a5c;
 daObjPathLift_c *daObjPathLift_c_classInit() {
     return new daObjPathLift_c();
 }
+
+extern "C" SpawnInfo<daObjPathLift_c> g_profile_PATH_LIFT = {
+    daObjPathLift_c_classInit, 0x001f, 0x012b, 0x00000002, 0, 0x00300000, 0x01000000, 0x01000000,
+};
 
 int daObjPathLift_c::InitResources() {
     Vector3 pos;

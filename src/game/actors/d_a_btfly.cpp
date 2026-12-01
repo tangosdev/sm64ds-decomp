@@ -45,6 +45,7 @@ enum daBtfly_c_AssetId {
 #include "daBtfly_c.h"
 #include "types.h"
 #include "common.h"
+#include "SpawnInfo.h"
 #include "decl_common.h"
 #include "decl_Actor.h"
 #include "SharedFilePtr.h"
@@ -487,6 +488,10 @@ int daBtfly_c::InitResources()
 daBtfly_c *daBtfly_c_classInit() {
     return new daBtfly_c();
 }
+
+extern "C" SpawnInfo<daBtfly_c> g_profile_BUTTERFLY = {
+    daBtfly_c_classInit, 0x0150, 0x0150, 0x00010002, 0x00032000, 0x00032000, 0x01000000, 0x00320000,
+};
 
 /* Static-init globals (was the handwritten __sinit_ov100_021473bc shard).
  * Definition order is the retail initializer's construction order: the model
