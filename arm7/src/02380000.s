@@ -1,3 +1,5 @@
+// ASM IN REFERENCE: hand-written assembly in the original SDK and in the
+// reference projects alike — correct representation, not a decompilation gap.
 // NONMATCHING (ASM-PRIMITIVE): byte-exact hand-written asm. There is no original C to recover
 // and no match to chase. Counts as done under the asm-primitive policy (notes/asm-policy.md).
 // HAND-ASM PRIMITIVE: ARM7 crt0 (startup: stack/mode setup via MSR, autoload copy, BSS clear).

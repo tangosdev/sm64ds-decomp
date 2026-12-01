@@ -1,3 +1,6 @@
+/* ASM IN REFERENCE: hand-written assembly in the original SDK and in the
+   reference projects alike (pret/Marionea) — correct representation, not a
+   decompilation gap. */
 /* OS alarms (ARM7). */
 
 extern int dword_3806FE4[2];

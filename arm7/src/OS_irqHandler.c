@@ -1,3 +1,6 @@
+/* ASM IN REFERENCE: hand-written assembly in the original SDK and in the
+   reference projects alike (pret/Marionea) — correct representation, not a
+   decompilation gap. */
 /* OS IRQ dispatch. OS_IrqHandler acks the lowest set IRQ bit and jumps straight
  * to its table handler with lr preloaded to the thread-switch continuation,
  * so every handler returns into OS_IrqHandler_ThreadSwitch. Hand-written

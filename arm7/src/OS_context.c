@@ -1,3 +1,6 @@
+/* ASM IN REFERENCE: hand-written assembly in the original SDK and in the
+   reference projects alike (pret/Marionea) — correct representation, not a
+   decompilation gap. */
 /* OS context save, initialize, and restore primitives (ARM7). */
 
 // HAND-ASM PRIMITIVE: OS_InitContext.

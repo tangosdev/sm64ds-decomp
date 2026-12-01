@@ -1,3 +1,6 @@
+/* ASM IN REFERENCE: hand-written assembly in the original SDK and in the
+   reference projects alike (pret/Marionea) — correct representation, not a
+   decompilation gap. */
 /* ARM7 microphone multiple-interrupt support. */
 
 extern int OS_DisableInterrupts(void);

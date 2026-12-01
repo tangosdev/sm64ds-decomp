@@ -1,3 +1,6 @@
+/* ASM IN REFERENCE: hand-written assembly in the original SDK and in the
+   reference projects alike (pret/Marionea) — correct representation, not a
+   decompilation gap. */
 /* OS spin-lock and cartridge-bus locking. OS_InitLock stays a separate row:
  * retail keeps lockp in call-clobbered r2 across the OSi_WaitByLoop call,
  * which the pinned compiler never emits for correct C. */
