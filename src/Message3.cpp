@@ -13,7 +13,7 @@
  * leftovers:
  * - defer_codegen is off so this file emits in source order. The per-function
  *   optimization pragmas are brackets.
- * - data_0209fc78 is a volatile macro in func_02033464 only. decl_common.h
+ * - data_0209fc78 is a volatile macro in DrawPlayerNameVS only. decl_common.h
  *   spells that byte plain, and the other functions in this file read it plain.
  * - LayoutLineVS calls the handler as (data_02092830 + idx)[-1](), the
  *   spelling of its single-player twin; data_02092830[idx - 1]() subtracts
@@ -230,7 +230,7 @@ s32 GetLanguageIndexVS(void) {
 
 /* LoadPlayerNameVS: reads the MBUserInfo name of the player in data_0209fc84 and
  * translates each character through the two code tables into the message buffer; callers
- * are AddNumberVS, DrawGlyphRunVS, MeasureLineVS, DisplayPlayerNameVS and func_02033464
+ * are AddNumberVS, DrawGlyphRunVS, MeasureLineVS, DisplayPlayerNameVS and DrawPlayerNameVS
  */
 void Message::LoadPlayerNameVS(int arg) {
     MBUserInfo *p;
@@ -1122,7 +1122,11 @@ void Message::UpdateOpenMessageVS(void) {
     UpdateVS();
 }
 
-void Message::func_02032f9c(int a) {
+/* Sets VS message 0x20, clears main BG3 and draws the message for player a
+   (data_0209fc84) centred on its row 1. The sole caller,
+   dScEntry_c::InitResultResources, passes the round winner TallyRoundWinners
+   found (the local player if he won) and clears the layer when there is none. */
+void Message::DisplayWinnerTextVS(int a) {
     volatile int li;
     volatile unsigned short ls;
     int idx;
@@ -1282,7 +1286,12 @@ void Message::ClearTextLayerVS(int sub) {
     }
 }
 
-/* byte-forced: this function reloads data_0209fc78 at every use;
+/* Draws player arg1's name into a 12-tile, two-row strip: on sub BG0 at row
+   2 * arg0 + 8 when arg2 is 0 (DisplayRecruitTextVS and
+   dScEntry_c::UpdateRecruit fill the recruit list this way), else on main BG3
+   at screen offset arg0 (dScEntry_c::InitResultResources, one per listed
+   player).
+   byte-forced: this function reloads data_0209fc78 at every use;
    decl_common.h spells it plain. The macro expands each use to a deref
    through a cast of its address -- the inner name paints blue and resolves to
    the extern. Measured (#821 r68): without it the function is 0x380 of 0x388. */
@@ -1290,7 +1299,7 @@ void Message::ClearTextLayerVS(int sub) {
    r68: 0x380 of 0x388 without it.
    Kept (#821 r80): getter tried -> a u8 or int accessor on the three reads is 0x380, as plain. */
 #define data_0209fc78 (*(u8 *)&data_0209fc78)
-void Message::func_02033464(int arg0, int arg1, int arg2) {
+void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     volatile unsigned short sv0;
     volatile unsigned short sv2;
     volatile int li4;
@@ -1413,8 +1422,8 @@ void Message::func_02033464(int arg0, int arg1, int arg2) {
 }
 #undef data_0209fc78
 
-/* DisplayRecruitTextVS: clears sub BG0, draws message 0x18 centred and hands over to the
- * recruit list builder func_02033464; sole caller is dScEntry_c::EnterRecruit
+/* DisplayRecruitTextVS: clears sub BG0, draws message 0x18 centred and then player 0's
+ * name in the first list row (DrawPlayerNameVS); sole caller is dScEntry_c::EnterRecruit
  */
 void Message::DisplayRecruitTextVS(void) {
     volatile unsigned short v;
@@ -1436,7 +1445,7 @@ void Message::DisplayRecruitTextVS(void) {
     data_0209fce8 = 0x18;
     Message_DrawCenteredLineVS(0x280, 0x20);
     data_0209fcdc = data_0209fc78;
-    func_02033464(0, 0, 0);
+    DrawPlayerNameVS(0, 0, 0);
 }
 
 /* DisplayMessageVS: sets the VS message id c and clears sub BG0 (0x3000 bytes for messages

@@ -4727,7 +4727,7 @@
     },
     "arm9:0x02032f9c": {
       "author": "tangosdev",
-      "name": "_ZN7Message13func_02032f9cEi"
+      "name": "_ZN7Message19DisplayWinnerTextVSEi"
     },
     "arm9:0x020331fc": {
       "author": "ruspecial",
@@ -4739,7 +4739,7 @@
     },
     "arm9:0x02033464": {
       "author": "tangosdev",
-      "name": "_ZN7Message13func_02033464Eiii"
+      "name": "_ZN7Message16DrawPlayerNameVSEiii"
     },
     "arm9:0x020337ec": {
       "author": "tangosdev",

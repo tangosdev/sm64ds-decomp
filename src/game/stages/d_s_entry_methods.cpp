@@ -110,7 +110,7 @@ extern "C" u32 LoadCompressedFileAt(int, void *);
 int Sound_PlayIfNotActive(int, int, int, short);
 
 void DisplayMessageVS(int, int, short, int);
-void func_02033464(int, int, int);
+void DrawPlayerNameVS(int, int, int);
 extern "C" void func_02030a38(void);
 extern "C" void func_02030a78(void);
 extern "C" void func_02030a6c(void);
@@ -197,7 +197,7 @@ extern int OVERLAY_102_ID;
 extern "C" int GetLanguageIndex(void);
 extern "C" void SetBg1Offset(int a, int b);
 void ClearTextLayerVS(int a);
-void func_02032f9c(int a);
+void DisplayWinnerTextVS(int a);
 extern "C" int func_02030958(int val);
 extern "C" void func_0200f13c(void);
 extern "C" void DecompressLZ16(void *src, void *dst);
@@ -418,7 +418,7 @@ s32 dScEntry_c::InitResultResources() {
         } while (j < 4);
     }
     if (found >= 0) {
-        Message::func_02032f9c((s8)(u8)found);
+        Message::DisplayWinnerTextVS((s8)(u8)found);
     } else {
         Message::ClearTextLayerVS(1);
     }
@@ -430,7 +430,7 @@ s32 dScEntry_c::InitResultResources() {
         base = (4 - n) * 0x40 + 0xa5;
         do {
             unsigned char ch = func_02030958(k);
-            Message::func_02033464((unsigned short)(base + acc), (signed char)ch, 1);
+            Message::DrawPlayerNameVS((unsigned short)(base + acc), (signed char)ch, 1);
             k = k + 1;
             acc = acc + step;
         } while (k < n);
@@ -1777,7 +1777,7 @@ void dScEntry_c::UpdateRecruit() {
     int localPlayer = GetLocalPlayerId();
     int playerCount = data_0209fc50;
     for (int i = 1; i < 4; i++) {
-        Message::func_02033464((unsigned char)i, (signed char)i, 0);
+        Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
     mEntObj->func_ov075_02115134();
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11c, 0);
