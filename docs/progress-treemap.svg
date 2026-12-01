@@ -4653,7 +4653,7 @@ matched: yes</title></rect><rect x="95.27" y="417.40" width="2.93" height="16.47
 module: arm9
 addr: 0x02032f54
 size: 72 bytes
-matched: yes</title></rect><rect x="98.20" y="417.40" width="24.77" height="16.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Message13func_02032f9cEi
+matched: yes</title></rect><rect x="98.20" y="417.40" width="24.77" height="16.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Message19DisplayWinnerTextVSEi
 module: arm9
 addr: 0x02032f9c
 size: 608 bytes
@@ -4665,7 +4665,7 @@ matched: yes</title></rect><rect x="139.42" y="417.40" width="8.64" height="16.4
 module: arm9
 addr: 0x02033390
 size: 212 bytes
-matched: yes</title></rect><rect x="148.06" y="417.40" width="36.82" height="16.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Message13func_02033464Eiii
+matched: yes</title></rect><rect x="148.06" y="417.40" width="36.82" height="16.47" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>_ZN7Message16DrawPlayerNameVSEiii
 module: arm9
 addr: 0x02033464
 size: 904 bytes
