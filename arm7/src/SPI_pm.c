@@ -20,10 +20,15 @@ extern void fn_02383374(void);
 extern void OS_SetIrqMask(int a1);
 extern void fn_023833CC(void);
 
-extern int unk_38094E4;
-extern unsigned short unk_38094E8[];
-extern unsigned short unk_38094E0;
-extern unsigned short unk_38094DC;
+/* Power-management/key-interrupt state of the retail vintage (coined names). */
+static int PMi_State;
+static unsigned short PMi_IntrWork[22];
+static unsigned short PMi_EnableMask;
+static unsigned short PMi_KeyInput;
+#define unk_38094E4 PMi_State
+#define unk_38094E8 PMi_IntrWork
+#define unk_38094E0 PMi_EnableMask
+#define unk_38094DC PMi_KeyInput
 extern int pm_initial_led_pattern;
 
 extern int PM_SetLEDPattern(int a1);

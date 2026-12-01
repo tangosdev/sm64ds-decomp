@@ -1,7 +1,11 @@
 /* PAD XY button sampling (ARM7). */
 
-extern int dword_3807084;
-extern int unk_3807088[];
+/* xy-button sampling state: init flag and the periodic alarm object
+ * (0x2C bytes, the retail OSAlarm vintage; names coined). */
+static int PADi_XYButtonInitialized;
+static int PADi_XYButtonAlarm[11];
+#define dword_3807084 PADi_XYButtonInitialized
+#define unk_3807088 PADi_XYButtonAlarm
 
 extern int OS_IsTickAvailable(void);
 extern unsigned OS_IsAlarmAvailable(void);

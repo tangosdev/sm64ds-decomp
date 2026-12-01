@@ -47,8 +47,10 @@ static const u8 channel_order[16] = { 4, 5, 6, 7, 2, 0, 3, 1, 8, 9, 10, 11, 14, 
 static const u8 attack_table[19] = { 0, 1, 5, 14, 26, 38, 51, 63, 73, 84, 92, 100, 109, 116, 123, 127, 132, 137, 143 };
 
 
-extern int unk_38075A0;
-extern int unk_38075A4;
+/* Channel-allocation bitmasks of the retail vintage (coined names; the newer
+ * SDK folds this state into the work struct instead). */
+int sExChannelMaskLo;
+int sExChannelMaskHi;
 extern struct Chan chans_38075C4[];
 extern const s16 SNDi_DecibelTable[];
 
@@ -107,9 +109,9 @@ int *fn_02384B2C(void) {
         v2[3] &= ~1u;
         ++v0;
     } while (v0 < 16);
-    unk_38075A4 = 0;
+    sExChannelMaskHi = 0;
     {
-        int *result = &unk_38075A0;
+        int *result = &sExChannelMaskLo;
         *result = 0;
         return result;
     }
@@ -343,9 +345,9 @@ char *fn_023843D4(int a1, int a2, int a3, int a4, int a5) {
     int v15;
     int one;
     int stride;
-    a1 &= ~unk_38075A4;
+    a1 &= ~sExChannelMaskHi;
     if (a3 == 0)
-        a1 &= ~unk_38075A0;
+        a1 &= ~sExChannelMaskLo;
     v8 = 0;
     i = (int)v8;
     one = 1;
@@ -404,7 +406,7 @@ int fn_023842F8(int a1) {
         result = (int)(v1 & 1);
         if (result != 0) {
             v3 = (unsigned char *)chans_38075C4 + 84 * i;
-            result = unk_38075A4 & (1 << i);
+            result = sExChannelMaskHi & (1 << i);
             if (result == 0) {
                 v4 = ((int *)v3)[18];
                 if (v4 != 0)
@@ -440,7 +442,7 @@ int *fn_02384200(unsigned a1, int a2) {
         result = (int)(v4 & 1);
         if (result != 0) {
             v6 = (unsigned char *)chans_38075C4 + 84 * i;
-            result = unk_38075A4 & (1 << i);
+            result = sExChannelMaskHi & (1 << i);
             if (result == 0) {
                 v7 = ((int *)v6)[18];
                 if (v7 != 0)
@@ -458,10 +460,10 @@ int *fn_02384200(unsigned a1, int a2) {
         }
     }
     if ((a2 & 1) != 0) {
-        ret = &unk_38075A0;
+        ret = &sExChannelMaskLo;
         *ret |= (int)a1;
     } else {
-        ret = &unk_38075A4;
+        ret = &sExChannelMaskHi;
         *ret |= (int)a1;
     }
     return ret;
@@ -470,8 +472,8 @@ int *fn_02384200(unsigned a1, int a2) {
 /* 0x023841C4 */
 int fn_023841C4(int a1, int a2) {
     if ((a2 & 1) != 0)
-        return (unk_38075A0 &= ~a1);
-    return (unk_38075A4 &= ~a1);
+        return (sExChannelMaskLo &= ~a1);
+    return (sExChannelMaskHi &= ~a1);
 }
 
 /* 0x02384148 */

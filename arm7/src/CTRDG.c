@@ -10,7 +10,9 @@ extern int fn_02380B24(int);
 extern int fn_02380B34(int);
 extern void fn_0238C088(int, int, int);
 extern int fn_02380A4C(void);
-extern unsigned short unk_38098B8[];
+/* CTRDG module status halfwords (coined name). */
+static unsigned short CTRDGi_ModuleStatus[2];
+#define unk_38098B8 CTRDGi_ModuleStatus
 
 void CTRDGi_SendtoPxi(int);
 int CTRDGi_UnlockByProcessor(int, int *);

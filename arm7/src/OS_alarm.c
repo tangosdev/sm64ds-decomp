@@ -3,8 +3,11 @@
    decompilation gap. */
 /* OS alarms (ARM7). */
 
-extern int dword_3806FE4[2];
-extern unsigned short word_3806FE0;
+/* Genuine names per nitrosdk os_alarm.c. */
+static unsigned short OSi_UseAlarm;
+static int OSi_AlarmQueue[2];
+#define word_3806FE0 OSi_UseAlarm
+#define dword_3806FE4 OSi_AlarmQueue
 
 extern unsigned long long OS_GetTick(void);
 extern void OSi_SetTimerReserved(int);

@@ -15,10 +15,18 @@ struct SNDCommand {
     u32 arg[4];
 };
 
-struct OSMessageQueue { int _x[8]; };
+struct OSMessageQueue {
+    u16 queueSend;
+    u16 queueReceive;
+    OSMessage *msgArray;
+    s32 msgCount;
+    s32 firstIndex;
+    s32 usedCount;
+};
 struct SNDSharedWork { u32 finishedCommandTag; };
 
-extern struct OSMessageQueue sMsgQueue;              /* 0x03808744 */
+struct OSMessageQueue sMsgQueue;
+static OSMessage sMsgBuffer[8];
 extern struct SNDSharedWork *SNDi_SharedWork;        /* 0x038075C0 */
 extern unsigned char SNDi_Work[];                    /* 0x038075C4 */
 
@@ -70,7 +78,7 @@ static void fn_02386C9C(void);
 static void fn_02386CB4(int tag, u32 data, BOOL error);
 
 void fn_02387144(void) {
-    OS_InitMessageQueue(&sMsgQueue, (void *)0x03808758, 8);
+    OS_InitMessageQueue(&sMsgQueue, sMsgBuffer, 8);
     fn_02386C9C();
     SNDi_SharedWork = 0;
 }

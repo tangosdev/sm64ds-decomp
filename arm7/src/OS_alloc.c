@@ -1,6 +1,8 @@
 /* OS heap allocation (ARM7). */
 
-extern int *unk_3806FA8[];
+/* Per-arena heap-list heads (coined name; 9 arena slots tile to OSi_TimerReserved). */
+static int *OSi_HeapListHeads[9];
+#define unk_3806FA8 OSi_HeapListHeads
 extern int OS_DisableInterrupts(void);
 extern int OS_RestoreInterrupts(int);
 

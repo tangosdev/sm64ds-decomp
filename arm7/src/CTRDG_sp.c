@@ -7,20 +7,26 @@ extern void OS_Sleep(int);
 extern int PXI_SendWordByFifo(int, int, int);
 static int ctrdg_backup_end = -1;
 static int ctrdg_backup_count = 1;
-extern int dword_38098BC;
-extern int dword_38098C0;
+/* CTRDG serial-port state (coined names, retail vintage). */
+static int CTRDGi_SpState;
+static int CTRDGi_SpError;
+#define dword_38098BC CTRDGi_SpState
+#define dword_38098C0 CTRDGi_SpError
 extern int OS_GetLockID(void);
 extern void OS_LockCartridge(int);
 extern void OS_UnLockCartridge(int);
 extern void OS_ReleaseLockID(int);
 extern void fn_0238C098(void);
 extern void OS_Terminate(void);
-extern int dword_38098CC[];
-extern int dword_38098C4;
+static int CTRDGi_SpBuffer[6];
+#define dword_38098CC CTRDGi_SpBuffer
+static int CTRDGi_SpMode;
+#define dword_38098C4 CTRDGi_SpMode
 extern int OS_SetIrqMask(int);
 extern int fn_02388CD8(int);
 extern void CTRDGi_SendtoPxi(int);
-extern int dword_38098C8;
+static int CTRDGi_SpFlags;
+#define dword_38098C8 CTRDGi_SpFlags
 extern int CTRDGi_InitModuleInfo(void);
 extern void fn_02382EF8(void);
 extern int PXI_SetFifoRecvCallback(int, int);

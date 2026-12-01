@@ -1,10 +1,16 @@
 /* ARM7 file-system initialization hooks. */
 
-extern int dword_3808778;
-extern int dword_380877C;
-extern int dword_3808780;
-extern int dword_3808784[];
-extern int dword_380878C[];
+/* FS runtime state of the retail vintage (coined names; newer SDK reshaped these). */
+static int FSi_IsInitialized;
+static int FSi_CardState;
+static int FSi_CurrentDir;
+static int FSi_FileTable[2];
+static int FSi_ArchiveState[5];
+#define dword_3808778 FSi_IsInitialized
+#define dword_380877C FSi_CardState
+#define dword_3808780 FSi_CurrentDir
+#define dword_3808784 FSi_FileTable
+#define dword_380878C FSi_ArchiveState
 extern int fn_02380A4C(void);
 extern int *fn_02397CC8(void);
 extern void fn_0239721C(int);

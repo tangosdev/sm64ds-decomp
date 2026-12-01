@@ -4,8 +4,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern int dword_38070B4;
-extern unsigned char unk_38070B8[];
+/* Genuine names per nitrosdk snd_channel.c: surround-decay amount and the
+ * per-channel original volume table (the retail vintage predates sOrgPan). */
+int sSurroundDecay;
+unsigned char sOrgVolume[16];
 
 #define reg_SNDoff(off)     ((char *)((off) + 0x4000000))
 #define reg_SOUNDoffCNT(off) (*(volatile unsigned int *)(reg_SNDoff(off) + 0x400))
@@ -30,8 +32,8 @@ int fn_02383450(int result, int a2);
 int fn_02383770(int chnIdx, int data, int format, int loop, int loopStart,
                 int loopLength, int volume, int volumeDiv, int timer, int pan) {
     unsigned int off = chnIdx * 0x10;
-    unk_38070B8[chnIdx] = (signed char)volume;
-    if (dword_38070B4 > 0 && ((1 << chnIdx) & 0xFFF5) != 0)
+    sOrgVolume[chnIdx] = (signed char)volume;
+    if (sSurroundDecay > 0 && ((1 << chnIdx) & 0xFFF5) != 0)
         volume = fn_02383450(volume, pan);
     reg_SOUNDoffCNT(off) =
         (format << 29) | (loop << 27) | (pan << 16) | (volumeDiv << 8) | volume;
@@ -46,8 +48,8 @@ int fn_02383770(int chnIdx, int data, int format, int loop, int loopStart,
 void fn_023836E0(int channel, int duty, int volume, int volumeDiv, int timer, int pan) {
     unsigned int channelOffset = (unsigned int)channel << 4;
 
-    unk_38070B8[channel] = (unsigned char)volume;
-    if (dword_38070B4 > 0 && (0xFFF5u & (1u << channel)) != 0)
+    sOrgVolume[channel] = (unsigned char)volume;
+    if (sSurroundDecay > 0 && (0xFFF5u & (1u << channel)) != 0)
         volume = fn_02383450(volume, pan);
     {
         unsigned int control = ((unsigned int)duty << 24) | 0x60000000u |
@@ -62,8 +64,8 @@ int fn_02383658(int channel, int volume, int pan, int timer, int timer2) {
     int base = channel << 4;
     int packed;
     char *io;
-    unk_38070B8[channel] = (unsigned char)volume;
-    if (dword_38070B4 > 0 && ((1 << channel) & 0xFFF5) != 0)
+    sOrgVolume[channel] = (unsigned char)volume;
+    if (sSurroundDecay > 0 && ((1 << channel) & 0xFFF5) != 0)
         volume = fn_02383450(volume, timer2);
     volume |= (timer2 << 16) | 0x60000000 | (pan << 8);
     packed = volume;
@@ -90,8 +92,8 @@ unsigned short *fn_023835B0(int a1, int a2, int a3) {
     unsigned short *v2;
     unsigned char *p;
     unsigned char b;
-    unk_38070B8[a1] = a2;
-    if (dword_38070B4 > 0 && ((1 << a1) & 0xFFF5)) {
+    sOrgVolume[a1] = a2;
+    if (sSurroundDecay > 0 && ((1 << a1) & 0xFFF5)) {
         p = (unsigned char *)((a1 << 4) + 0x4000000);
         b = ((volatile unsigned char *)p)[0x402];
         a2 = fn_02383450(a2, b);
@@ -115,9 +117,9 @@ unsigned short *fn_02383598(int a1, short a2) {
 void fn_0238353C(int a1, char a2) {
     int v2 = a1 << 4;
     ((unsigned char *)(v2 + 0x4000000))[0x402] = a2;
-    if (dword_38070B4 > 0 && ((1 << a1) & 0xFFF5))
+    if (sSurroundDecay > 0 && ((1 << a1) & 0xFFF5))
         ((unsigned char *)(v2 + 0x4000000))[0x400] =
-            fn_02383450(unk_38070B8[a1], a2);
+            fn_02383450(sOrgVolume[a1], a2);
 }
 
 /* 0x02383520 */
@@ -129,21 +131,21 @@ int fn_02383520(int a1) {
 /* 0x023834BC */
 void fn_023834BC(int a1) {
     int i;
-    dword_38070B4 = a1;
+    sSurroundDecay = a1;
     for (i = 0; i < 16; i++)
         if ((1 << i) & 0xFFF5) {
             int v = i << 4;
             unsigned char b = ((volatile unsigned char *)(v + 0x4000000))[0x402];
             ((unsigned char *)(v + 0x4000000))[0x400] =
-                fn_02383450(unk_38070B8[i], b);
+                fn_02383450(sOrgVolume[i], b);
         }
 }
 
 /* 0x02383450 */
 int fn_02383450(int result, int a2) {
     if (a2 < 24)
-        return (result * (dword_38070B4 * (a2 + 40) + ((0x7FFF - dword_38070B4) << 6))) >> 21;
+        return (result * (sSurroundDecay * (a2 + 40) + ((0x7FFF - sSurroundDecay) << 6))) >> 21;
     if (a2 > 104)
-        return (result * (-dword_38070B4 * (a2 - 40) + ((dword_38070B4 + 0x7FFF) << 6))) >> 21;
+        return (result * (-sSurroundDecay * (a2 - 40) + ((sSurroundDecay + 0x7FFF) << 6))) >> 21;
     return result;
 }

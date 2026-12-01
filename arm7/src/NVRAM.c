@@ -10,7 +10,9 @@ extern void fn_023883C8(int);
 extern int fn_023883E0(int);
 extern void fn_023883FC(int, int);
 extern void fn_02388CD8(int);
-extern u16 word_38098E4[];
+/* NVRAM backup type table, 16 halfwords (coined name). */
+static u16 NVRAMi_BackupTypeTable[16];
+#define word_38098E4 NVRAMi_BackupTypeTable
 
 typedef struct NvramRequest {
     u32 module;

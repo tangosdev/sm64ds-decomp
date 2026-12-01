@@ -4,26 +4,64 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int BOOL;
+typedef int s32;
+typedef void *OSMessage;
 
-typedef struct WmspWork {
-    u8 padding[0x1614];
-    u8 rssiList[16];
-} WmspWork;
+/* Compact OS synchronization object layouts of the SDK vintage in this
+ * image: the message queue head is a pair of halfword thread-queue links. */
+typedef struct OSMessageQueue {
+    u16 queueSend;
+    u16 queueReceive;
+    OSMessage *msgArray;
+    s32 msgCount;
+    s32 firstIndex;
+    s32 usedCount;
+} OSMessageQueue;
 
-extern u8 dat_27D6A84[];
-extern u8 dat_27D6A98[];
-extern u8 dat_27D6AB8[];
-extern u8 dat_27D6ACC[];
-extern u8 dat_27D6B4C[];
-extern u8 dat_27D6B60[];
-extern u8 dat_27D6BE0[];
-extern u8 dat_27D6BF4[];
-extern int dat_27D7A84[];
-extern int dat_27D8074[];
-extern int dat_27D7C74[];
+typedef struct OSMutex {
+    u16 queue;
+    u16 padding;
+    void *owner;
+    s32 count;
+    u32 unused[2];
+} OSMutex;
+
+#define WMSP_TO_WL_MSGQ_COUNT 8
+#define WMSP_FROM_WL_MSGQ_COUNT 32
+#define WMSP_REQUEST_MSGQ_COUNT 32
+#define WMSP_REQUEST_STACK_SIZE 4096
+#define WMSP_INDICATE_STACK_SIZE 1024
+#define WMSP_RSSI_HISTORY_MAX 16
+
+typedef struct WMArm7Buf WMArm7Buf;
+
+/* Wireless-Multiplayer-System work area, laid out as the ARM7-side WMSP
+ * library keeps it: the message queues first, then the two thread stacks,
+ * the fifo mutex and the per-driver state. */
+typedef struct WMSPWork {
+    OSMessageQueue toWLmsgQ;
+    OSMessage toWLmsg[WMSP_TO_WL_MSGQ_COUNT];
+    OSMessageQueue fromWLmsgQ;
+    OSMessage fromWLmsg[WMSP_FROM_WL_MSGQ_COUNT];
+    OSMessageQueue confirmQ;
+    OSMessage confirm[WMSP_FROM_WL_MSGQ_COUNT];
+    OSMessageQueue requestQ;
+    OSMessage request[WMSP_REQUEST_MSGQ_COUNT];
+    u32 requestStack[WMSP_REQUEST_STACK_SIZE / sizeof(u32)];
+    u32 indicateStack[WMSP_INDICATE_STACK_SIZE / sizeof(u32)];
+    OSMutex fifoExclusive;
+    u32 dmaNo;
+    u32 arenaId;
+    u32 heapHandle;
+    WMArm7Buf *wm7buf;
+    u8 rssiHistory[WMSP_RSSI_HISTORY_MAX];
+    u32 rssiIndex;
+} WMSPWork;
+
+WMSPWork wmspW;
+
 extern int unk_3805C6C[];
 extern int unk_3805BF4[];
-extern u8 dat_27D8098[];
 
 extern long long fn_0238D594(int a, int b);
 extern u16 *fn_0238DE4C(void);
@@ -32,7 +70,7 @@ extern void OS_InitMessageQueue(void *a1, void *a2, int a3);
 extern void OS_InitMutex(void *a1);
 extern void OS_CreateThread(void *a1, void *a2, int a3, void *a4, int a5, int a6);
 extern void OS_WakeupThreadDirect(void *a1);
-extern void fn_02382EF8(int *a1);
+extern void fn_02382EF8(void);
 extern void PXI_SetFifoRecvCallback(int a1, void *a2);
 extern void fn_0237E13C(void);
 extern void fn_0237E1BC(void);
@@ -81,45 +119,47 @@ void WM_sp_init(int *driver, int *config);
 void WM_sp_init(int *a1, int *a2) {
     int i;
     u8 *p;
-    dat_27D7A84[385] = a2[0];
-    dat_27D7A84[386] = a1[9];
-    dat_27D7A84[387] = a1[10];
-    dat_27D7A84[388] = 0;
-    OS_InitMessageQueue(dat_27D6A84, dat_27D6A98, 8);
-    OS_InitMessageQueue(dat_27D6AB8, dat_27D6ACC, 32);
-    OS_InitMessageQueue(dat_27D6B4C, dat_27D6B60, 32);
-    OS_InitMessageQueue(dat_27D6BE0, dat_27D6BF4, 32);
-    a1[4] = (int)dat_27D6A84;
-    a1[5] = (int)dat_27D6AB8;
-    OS_InitMutex(dat_27D8074);
-    OS_CreateThread(unk_3805C6C, fn_0237E13C, 0, dat_27D8074, 1024, a2[1]);
+    wmspW.dmaNo = a2[0];
+    wmspW.arenaId = a1[9];
+    wmspW.heapHandle = a1[10];
+    wmspW.wm7buf = 0;
+    OS_InitMessageQueue(&wmspW.toWLmsgQ, wmspW.toWLmsg, WMSP_TO_WL_MSGQ_COUNT);
+    OS_InitMessageQueue(&wmspW.fromWLmsgQ, wmspW.fromWLmsg, WMSP_FROM_WL_MSGQ_COUNT);
+    OS_InitMessageQueue(&wmspW.confirmQ, wmspW.confirm, WMSP_FROM_WL_MSGQ_COUNT);
+    OS_InitMessageQueue(&wmspW.requestQ, wmspW.request, WMSP_REQUEST_MSGQ_COUNT);
+    a1[4] = (int)&wmspW.toWLmsgQ;
+    a1[5] = (int)&wmspW.fromWLmsgQ;
+    OS_InitMutex(&wmspW.fifoExclusive);
+    OS_CreateThread(unk_3805C6C, fn_0237E13C, 0,
+                    wmspW.indicateStack + (WMSP_INDICATE_STACK_SIZE / sizeof(u32)), 1024, a2[1]);
     OS_WakeupThreadDirect(unk_3805C6C);
-    OS_CreateThread(unk_3805BF4, fn_0237E1BC, 0, dat_27D7C74, 4096, a2[2]);
+    OS_CreateThread(unk_3805BF4, fn_0237E1BC, 0,
+                    wmspW.requestStack + (WMSP_REQUEST_STACK_SIZE / sizeof(u32)), 4096, a2[2]);
     OS_WakeupThreadDirect(unk_3805BF4);
     i = 0;
     do {
-        p = dat_27D6A84 + i;
+        p = (u8 *)&wmspW + i;
         p += 0x1000;
         p[0x614] = 0;
         i++;
     } while (i < 16);
-    dat_27D7A84[393] = 0;
-    fn_02382EF8(dat_27D7A84);
+    wmspW.rssiIndex = 0;
+    fn_02382EF8();
     PXI_SetFifoRecvCallback(10, fn_0237CDA8);
     a1[6] = 2;
     fn_0238E43C(a1);
 }
 
 void *WMSP_GetWork(void) {
-    return dat_27D6A84;
+    return &wmspW;
 }
 
 void *WMSP_WlRequest(void *request) {
     int *slot;
     u16 *v0;
     u16 index;
-    OS_SendMessage((int)dat_27D6A84, (int)request, 1);
-    OS_ReceiveMessage(0x27D6B4C, &slot, 1);
+    OS_SendMessage((int)&wmspW.toWLmsgQ, (int)request, 1);
+    OS_ReceiveMessage((int)&wmspW.confirmQ, &slot, 1);
     index = *(u16 *)((char *)slot + 0xE);
     if (*(u16 *)((char *)slot + (index << 1) + 0x14) == 14) {
         v0 = fn_0238DE4C();
@@ -135,7 +175,7 @@ void *WMSP_WlRequest(void *request) {
 void WmspPxiCallback(int a1, u16 *a2, int a3) {
     u16 *v5;
     if (a3 == 0) {
-        if (OS_SendMessage(0x27D6BE0, (int)a2, 0) == 0 && dat_27D7A84[388] != 0) {
+        if (OS_SendMessage((int)&wmspW.requestQ, (int)a2, 0) == 0 && wmspW.wm7buf != 0) {
             v5 = fn_0238DE4C();
             v5[0] = *a2;
             v5[1] = 8;
@@ -163,7 +203,7 @@ int WMSP_CheckMacAddress(u16 *a1) {
     u16 s0;
     u16 s1;
     u16 s2;
-    v1 = *(u16 **)dat_27D7A84[388];
+    v1 = *(u16 **)wmspW.wm7buf;
     s0 = (u16)(((int)v1[110] >> 8) | ((v1[110] & 255) << 8));
     if (*a1 == s0) {
         s1 = (u16)(((int)v1[111] >> 8) | ((v1[111] & 255) << 8));
@@ -318,9 +358,9 @@ u8 WMSP_GetRssi8(int a1) {
 
 void WMSP_AddRssiToList(u32 a1) {
     int result;
-    dat_27D8098[((volatile int *)dat_27D7A84)[393]] = a1;
-    result = (((volatile int *)dat_27D7A84)[393] + 1) & 15;
-    ((volatile int *)dat_27D7A84)[393] = result;
+    wmspW.rssiHistory[wmspW.rssiIndex] = (u8)a1;
+    result = (wmspW.rssiIndex + 1) & 15;
+    wmspW.rssiIndex = result;
 }
 
 void WMSP_FillRssiIntoList(u8 a1) {
@@ -329,7 +369,7 @@ void WMSP_FillRssiIntoList(u8 a1) {
     u8 *p;
 #pragma scheduling off
     i = 0;
-    base = dat_27D6A84;
+    base = (u8 *)&wmspW;
 #pragma scheduling reset
     do {
         p = base + i;
@@ -337,14 +377,14 @@ void WMSP_FillRssiIntoList(u8 a1) {
         p[0x614] = a1;
         i++;
     } while (i < 16);
-    dat_27D7A84[393] = 0;
+    wmspW.rssiIndex = 0;
 }
 
 u32 WMSP_GetAverageLinkLevel(void) {
     int i;
     u32 sum = 0;
     for (i = 0; i < 16; i++) {
-        sum += ((WmspWork *)dat_27D6A84)->rssiList[i];
+        sum += wmspW.rssiHistory[i];
     }
     return WMSP_GetLinkLevel(sum >> 4);
 }

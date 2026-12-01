@@ -1,7 +1,11 @@
 /* OS reset (ARM7). */
 
-extern unsigned short word_3806FF8;
-extern unsigned short word_3806FFC;
+/* OSi_IsInitReset is genuine per nitrosdk os_reset.c; the second cell is the
+ * retail reset-state word (coined name - newer SDK keeps it differently). */
+static unsigned short OSi_IsInitReset;
+static unsigned short OSi_ResetState;
+#define word_3806FF8 OSi_IsInitReset
+#define word_3806FFC OSi_ResetState
 
 extern int PXI_SendWordByFifo(int a1, int a2, int a3);
 extern int PXI_SetFifoRecvCallback(int a1, int a2);

@@ -32,8 +32,11 @@ PMiBlinkPatternData PMi_BlinkPatternData[12] = {
     { 0xC300000000000000, 40, 2 }
 };
 
-extern unsigned int unk_3809518;
-extern unsigned int unk_3809514;
+/* pm-util battery/sampling counters (coined names). */
+static unsigned int PMi_BatteryLevel;
+static unsigned int PMi_SampleIndex;
+#define unk_3809518 PMi_BatteryLevel
+#define unk_3809514 PMi_SampleIndex
 
 void PMi_SwitchUtilityProc(void);
 int PM_SetLEDPattern(int a1);

@@ -18,12 +18,21 @@ typedef union {
     OSThreadInfo info;
 } OSThreadInfoStorage;
 
-extern int **dat_03806E58;
-extern void (*dat_03806E54)(int, int);
-extern int dword_3806E5C;
-extern OSThreadInfoStorage dat_03806E60;
-extern int dat_03806EB4;
-extern int unk_3806F2C[];
+/* Thread-system state of the retail OS vintage (names coined from the nitro
+ * layout; the cross-TU externs of the thread-info object in CARD_rom/OS_mutex/
+ * OS_irqHandler are a documented leftover). */
+static void (*OSi_ThreadCallback)(int, int);
+static int **OSi_CurrentThreadPtr;
+static int OSi_ThreadInitialized;
+static OSThreadInfoStorage OSi_ThreadInfo;
+static int OSi_ThreadSentinel;
+static int OSi_IdleThread[30];
+#define dat_03806E54 OSi_ThreadCallback
+#define dat_03806E58 OSi_CurrentThreadPtr
+#define dword_3806E5C OSi_ThreadInitialized
+#define dat_03806E60 OSi_ThreadInfo
+#define dat_03806EB4 OSi_ThreadSentinel
+#define unk_3806F2C OSi_IdleThread
 extern int SDK_SYS_STACKSIZE;
 extern int SDK_IRQ_STACKSIZE;
 

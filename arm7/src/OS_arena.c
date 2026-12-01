@@ -3,7 +3,9 @@
 extern unsigned SDK_WRAM_ARENA_LO;
 extern int SDK_IRQ_STACKSIZE;
 extern int SDK_SYS_STACKSIZE;
-extern int dword_3806FA4;
+/* Arena-init flag of the retail vintage (coined; newer SDK tracks this per-arena). */
+static int OSi_ArenaInitialized;
+#define dword_3806FA4 OSi_ArenaInitialized
 
 int OS_InitArena(void);
 int OS_GetArenaHi(int a1);

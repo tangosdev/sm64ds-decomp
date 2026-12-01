@@ -20,7 +20,8 @@ typedef struct MicWork {
     unsigned short sample8;
 } MicWork;
 
-extern MicWork word_380986C;
+static MicWork micWork;
+#define word_380986C micWork
 extern int fn_023882B0(int a1, int a2, int a3, ...);
 extern int fn_023883FC(int a1, int a2);
 extern int fn_02388CD8(int a1);

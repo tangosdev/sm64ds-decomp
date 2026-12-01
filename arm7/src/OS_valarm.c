@@ -1,7 +1,11 @@
 /* OS vcount alarms (ARM7). */
 
-extern int unk_3806FF0[];
-extern unsigned short unk_3806FEC;
+/* Genuine names per nitrosdk os_valarm.c. */
+static unsigned short OSi_UseVAlarm;
+static int OSi_VFrameCount;
+static int OSi_PreviousVCount;
+#define unk_3806FEC OSi_UseVAlarm
+#define unk_3806FF0 ((int *)&OSi_VFrameCount)
 
 extern int OS_DisableIrqMask(int a1);
 extern int OS_EnableIrqMask(int a1);

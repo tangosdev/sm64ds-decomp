@@ -18,7 +18,9 @@ typedef union TpSample {
     u32 word;
 } TpSample;
 
-extern u16 unk_38094D8;
+/* tp-sampling state flag (coined name). */
+static u16 TPXi_SamplingState;
+#define unk_38094D8 TPXi_SamplingState
 extern void EXIi_SelectRcnt(int a1);
 extern void fn_02388CD8(int a1);
 extern void OS_Terminate(void);

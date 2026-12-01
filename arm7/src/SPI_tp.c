@@ -33,7 +33,8 @@ typedef struct TpRequest {
     u32 start;
 } TpRequest;
 
-extern TpWork word_3809424;
+static TpWork tpWork;
+#define word_3809424 tpWork
 
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int irq);

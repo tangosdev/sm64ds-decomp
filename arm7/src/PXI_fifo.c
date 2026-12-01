@@ -1,8 +1,12 @@
 /* PXI FIFO transport (ARM7). */
 extern int OS_DisableInterrupts(void);
 extern int OS_RestoreInterrupts(int);
-extern int unk_3807004[];
-extern unsigned short word_3807000;
+/* Genuine names per nitrosdk pxi_fifo.c (callback table element type is
+ * pinned by the fifo register/dispatch code paths). */
+static unsigned short FifoCtrlInit;
+static int FifoRecvCallbackTable[32];
+#define word_3807000 FifoCtrlInit
+#define unk_3807004 FifoRecvCallbackTable
 extern unsigned int OS_SetIrqFunction(unsigned int, int);
 extern int OS_EnableIrqMask(int);
 extern int OS_SpinWait(int);

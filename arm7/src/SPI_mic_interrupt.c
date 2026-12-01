@@ -7,7 +7,10 @@ typedef unsigned int u32;
 
 extern int OS_DisableInterrupts(void);
 extern void *OS_RestoreInterrupts(int a1);
-extern int dword_38098A8[];
+/* Mic interrupt service state, 4 cells (coined; inline-asm literals that name the
+ * same address are a documented leftover). */
+static int MICi_IntrState[4];
+#define dword_38098A8 MICi_IntrState
 extern void (*OS_IRQTable[])(void);
 
 static const struct {

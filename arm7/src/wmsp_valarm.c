@@ -3,7 +3,6 @@
 #define WMSP_GetWork fn_0238E688
 #define WMSP_GetBuffer4Callback2Wm9 fn_0238DE4C
 #define WMSP_ReturnResult2Wm9 fn_0238DEF4
-#define wmspVAlarmMpRequest dat_27D80DC
 #define WmspFromVAlarmToWmspThread fn_02392668
 #define WmspParentVAlarmMP fn_023926D8
 #define WmspParentAdjustVSync fn_02392724
@@ -24,7 +23,8 @@ extern int OS_SetVAlarm(int alarm, int count, int handler, int arg);
 extern int OS_SendMessage(int queue, int message, int flags);
 extern unsigned short *fn_0238DE4C(void);
 extern int fn_0238DEF4(int msg);
-extern int dat_27D80DC;
+/* Static request message posted to the wmspW request queue when a MP-valarm fires. */
+static int wmspVAlarmMpRequest;
 
 void fn_02392B34(unsigned int kind);
 int fn_02392834(void);

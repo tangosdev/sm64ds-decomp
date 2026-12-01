@@ -32,13 +32,22 @@ extern void fn_023B2C80(unsigned short, void *, int);
 extern void fn_023B2C98(void *, void *, int);
 extern void fn_023B2DC0(void *, void *, int);
 
-extern int dat_27D80D0;
-extern int dat_27D80D4;
-extern int unk_27D80AC[];
-extern int unk_27D80B0;
-extern int unk_27D80B8;
-extern int unk_27D80C0;
-extern int unk_27D80C8[];
+/* Static request messages re-posted to the wmspW request queue by the
+ * indicate handlers; each is a two-word command/parameter pair except where noted. */
+static int wmspIndReqMsg38[1];
+static int wmspIndReqMsg36a[2];
+static int wmspIndReqMsg37[2];
+static int wmspIndReqMsg36b[2];
+static int wmspIndReqMsg36c[2];
+static int wmspIndReqMsg34[3];
+
+#define dat_27D80D0 wmspIndReqMsg34[0]
+#define dat_27D80D4 wmspIndReqMsg34[1]
+#define unk_27D80AC wmspIndReqMsg38
+#define unk_27D80B0 wmspIndReqMsg36a[0]
+#define unk_27D80B8 wmspIndReqMsg37[0]
+#define unk_27D80C0 wmspIndReqMsg36b[0]
+#define unk_27D80C8 wmspIndReqMsg36c
 extern volatile unsigned short half_48080F8;
 extern volatile unsigned short half_48080FA;
 
@@ -179,8 +188,8 @@ void fn_0238F62C(unsigned char *a1) {
     if (v3 == 8 || v3 == 10) {
         if (((unsigned short *)*v2)[91] != *(unsigned short *)(a60 + 8)) {
             unk_27D80B0 = 36;
-            (&unk_27D80B0)[1] = 1;
-            r = OS_SendMessage((char *)fn_0238E688() + 0x15C, &unk_27D80B0, 0);
+            wmspIndReqMsg36a[1] = 1;
+            r = OS_SendMessage((char *)fn_0238E688() + 0x15C, wmspIndReqMsg36a, 0);
             if (r == 0) {
                 v7 = (unsigned short *)fn_0238DE4C();
                 v7[0] = 128;
@@ -258,8 +267,8 @@ void fn_0238F388(unsigned char *a1) {
         fn_0238DEA8();
         if (((unsigned short *)a1)[9] != 0 && ((unsigned short *)v2)[109] == 0) {
             unk_27D80C0 = 36;
-            (&unk_27D80C0)[1] = ((unsigned short *)a1)[9];
-            if (OS_SendMessage((char *)fn_0238E688() + 0x15C, &unk_27D80C0, 0) == 0) {
+            wmspIndReqMsg36b[1] = ((unsigned short *)a1)[9];
+            if (OS_SendMessage((char *)fn_0238E688() + 0x15C, wmspIndReqMsg36b, 0) == 0) {
                 short *m2 = fn_0238DE4C();
                 m2[0] = 128;
                 m2[1] = 8;
@@ -284,8 +293,8 @@ void fn_0238F388(unsigned char *a1) {
                     v3 = 0xFFFF;
                 v15 = fn_0238E688();
                 unk_27D80B8 = 37;
-                (&unk_27D80B8)[1] = v3;
-                if (OS_SendMessage((char *)v15 + 0x15C, &unk_27D80B8, 0) == 0 && v15[1412] != 0) {
+                wmspIndReqMsg37[1] = v3;
+                if (OS_SendMessage((char *)v15 + 0x15C, wmspIndReqMsg37, 0) == 0 && v15[1412] != 0) {
                     short *m3 = fn_0238DE4C();
                     m3[0] = 128;
                     m3[1] = 8;
@@ -615,8 +624,8 @@ void fn_0238E9C8(unsigned char *a1) {
     if (*(unsigned short *)(v2 + 0xF0) == 0) {
         unsigned short *v4;
         dat_27D80D0 = 0x22;
-        fn_023B2C98(a1 + 0x10, &dat_27D80D4, 6);
-        if (OS_SendMessage((char *)fn_0238E688() + 0x15C, &dat_27D80D0, 0) == 0) {
+        fn_023B2C98(a1 + 0x10, &wmspIndReqMsg34[1], 6);
+        if (OS_SendMessage((char *)fn_0238E688() + 0x15C, wmspIndReqMsg34, 0) == 0) {
             v4 = fn_0238DE4C();
             v4[0] = 128;
             v4[1] = 8;

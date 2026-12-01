@@ -1,9 +1,13 @@
 /* OS tick counter (ARM7). */
 
-extern unsigned short word_3806FD0;
-extern int dword_3806FD4;
-extern int dword_3806FD8[2];
-extern unsigned long long qword_3806FD8;
+/* Genuine names per nitrosdk os_tick.c. */
+static unsigned short OSi_UseTick;
+static int OSi_NeedResetTimer;
+static unsigned long long OSi_TickCounter;
+#define word_3806FD0 OSi_UseTick
+#define dword_3806FD4 OSi_NeedResetTimer
+#define dword_3806FD8 ((int *)&OSi_TickCounter)
+#define qword_3806FD8 OSi_TickCounter
 
 extern void OSi_SetTimerReserved(int);
 extern int OSi_EnterDmaCallback(int a1, int a2, int a3);

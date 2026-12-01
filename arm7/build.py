@@ -26,6 +26,13 @@ unchanged. The linker script then selects that one variable section at the row w
 still selecting the owner object's .text at its code rows. A data row's size covers the
 table plus trailing padding; ``. = ALIGN(4)`` after each input reproduces retail
 padding. Legacy unowned data rows remain supported as one-table-per-file fallback.
+
+A row may carry the bare flag ``bss`` with the same owner/var metadata. Its first
+field is then a runtime address, not image storage: BSS occupies no bytes in the ARM7
+image. mwccarm likewise emits one zero-fill input section per variable under the
+duplicate name .bss; those sections are renamed in place to compact .bNN names and
+selected in a ``>> region`` bss-only output section at exact runtime positions. The
+bss rows validate code relocations by their linked addresses but emit no image bytes.
 """
 import argparse
 import hashlib
@@ -126,11 +133,11 @@ def load_swap(path=None):
         extra = {}
         for field in fields[5:]:
             if "=" not in field:
-                if field != "data":
-                    swap_error(path, line_no, "metadata field %r is neither key=value nor 'data'" % field)
+                if field not in ("data", "bss"):
+                    swap_error(path, line_no, "metadata field %r is neither key=value nor 'data'/'bss'" % field)
                 if "kind" in extra:
-                    swap_error(path, line_no, "metadata flag 'data' is repeated")
-                extra["kind"] = "data"
+                    swap_error(path, line_no, "metadata flag 'data'/'bss' is repeated")
+                extra["kind"] = field
                 continue
             key, value = field.split("=", 1)
             if key not in ("tu", "owner", "var"):
@@ -147,13 +154,15 @@ def load_swap(path=None):
             size_value = int(size, 16)
         except ValueError:
             swap_error(path, line_no, "storage and size must be hexadecimal")
-        if extra.get("kind") == "data":
+        if extra.get("kind") in ("data", "bss"):
             if size_value % 4:
-                swap_error(path, line_no, "data row size must be a multiple of 4 (include trailing padding)")
+                swap_error(path, line_no, "data/bss row size must be a multiple of 4 (include trailing padding)")
             if storage_value % 4:
-                swap_error(path, line_no, "data row storage must be a multiple of 4")
+                swap_error(path, line_no, "data/bss row address must be a multiple of 4")
             if extra.get("tu"):
-                swap_error(path, line_no, "data rows do not group into translation units")
+                swap_error(path, line_no, "data/bss rows do not group into translation units")
+            if extra.get("kind") == "bss" and not extra.get("owner"):
+                swap_error(path, line_no, "bss rows require owner=<tu-or-object>")
         rows.append({"storage": storage_value, "size": size_value, "symbol": symbol,
                      "source": HERE / source, "source_text": source, "region": region,
                      "tu": extra.get("tu"), "kind": extra.get("kind", "text"), "line": line_no,
@@ -189,6 +198,8 @@ def compile_units(rows):
     pseudo-units here, so region_parts still accounts for their exact bytes.
     """
     owned_data = [row for row in rows if row.get("kind") == "data" and row.get("owner")]
+    owned_bss = [row for row in rows if row.get("kind") == "bss" and row.get("owner")]
+    owned_placements = owned_data + owned_bss
 
     by_symbol = {}
     for row in rows:
@@ -222,7 +233,7 @@ def compile_units(rows):
 
     by_source = {}
     for row in rows:
-        if row in owned_data:
+        if row in owned_placements:
             continue
         by_source.setdefault(str(row["source"].resolve()), []).append(row)
     for members in sorted(by_source.values(), key=lambda part: part[0]["source_text"]):
@@ -238,7 +249,7 @@ def compile_units(rows):
     emitted_tus = set()
     object_names = set()
     for row in rows:
-        if row in owned_data:
+        if row in owned_placements:
             continue
         tu = row["tu"]
         if tu:
@@ -258,16 +269,16 @@ def compile_units(rows):
         owners[unit["object"]] = unit
         if unit["tu"]:
             owners[unit["tu"]] = unit
-    for row in owned_data:
+    for row in owned_placements:
         owner = owners.get(row["owner"])
         if owner is None:
-            raise SystemExit("data row %s names unknown owner %s" % (row["symbol"], row["owner"]))
+            raise SystemExit("%s row %s names unknown owner %s" % (row["kind"], row["symbol"], row["owner"]))
         if str(owner["source"].resolve()) != str(row["source"].resolve()):
-            raise SystemExit("data row %s owner %s compiles %s, not %s" %
-                             (row["symbol"], row["owner"], owner["source_text"], row["source_text"]))
+            raise SystemExit("%s row %s owner %s compiles %s, not %s" %
+                             (row["kind"], row["symbol"], row["owner"], owner["source_text"], row["source_text"]))
         units.append({"storage": row["storage"], "size": row["size"], "source": row["source"],
                       "source_text": row["source_text"], "region": row["region"], "rows": [row],
-                      "tu": None, "object": owner["object"], "kind": "data",
+                      "tu": None, "object": owner["object"], "kind": row["kind"],
                       "owner": row["owner"], "var": row.get("var") or row["symbol"]})
     return units
 
@@ -340,7 +351,8 @@ def rename_variable_sections(object_path, variables):
                     symbols[name] = st_shndx
 
     result = {}
-    counters = {".rodata": 0, ".data": 0}
+    result_sizes = {}
+    counters = {".rodata": 0, ".data": 0, ".bss": 0}
     used_name_offsets = {}
     for variable in variables:
         secindex = symbols.get(variable)
@@ -361,22 +373,30 @@ def rename_variable_sections(object_path, variables):
         if string_end < 0:
             raise SystemExit("%s has a corrupt section-string table" % object_path)
         old = bytes(data[name_at:string_end]).decode("ascii", errors="replace")
-        if old not in (".rodata", ".data"):
+        if old not in (".rodata", ".data", ".bss"):
             raise SystemExit("%s variable %s is in unexpected section %s" % (object_path, variable, old))
         serial = counters[old]
         counters[old] += 1
-        if serial > 999:
-            raise SystemExit("too many %s sections in %s" % (old, object_path))
-        stem = ".r" if old == ".rodata" else ".d"
-        new = ("%s%03d" % (stem, serial)).encode("ascii")
+        if old == ".bss":
+            if serial > 99:
+                raise SystemExit("too many %s sections in %s" % (old, object_path))
+            stem = ".b"
+            width = 2
+        else:
+            if serial > 999:
+                raise SystemExit("too many %s sections in %s" % (old, object_path))
+            stem = ".r" if old == ".rodata" else ".d"
+            width = 3
+        new = (stem + ("%0*d" % (width, serial))).encode("ascii")
         capacity = string_end - name_at
         if len(new) > capacity:
             raise SystemExit("cannot rename %s to %s in place" % (old, new.decode()))
         data[name_at:string_end] = new + b"\0" * (capacity - len(new))
         result[variable] = new.decode("ascii")
+        result_sizes[variable] = sec[5]
 
     object_path.write_bytes(bytes(data))
-    return result
+    return result, result_sizes
 
 
 def main():
@@ -414,15 +434,16 @@ def main():
     units = compile_units(rows)
     object_data_vars = {}
     for unit in units:
-        if unit["kind"] == "data" and unit.get("owner"):
+        if unit["kind"] in ("data", "bss") and unit.get("owner"):
             object_data_vars.setdefault(unit["object"] + ".o", []).append(unit["var"])
 
     objects, lcf_objs = [], {name: [] for name in REGIONS}
     compiled_objects = set()
     object_section_maps = {}
+    object_section_sizes = {}
     for region, (off, length, base, _origin) in REGIONS.items():
         data = blob[off:off + length]
-        parts = region_parts(data, base, [u for u in units if u["region"] == region])
+        parts = region_parts(data, base, [u for u in units if u["region"] == region and u["kind"] != "bss"])
         for index, (kind, payload) in enumerate(parts):
             if kind == "gap":
                 name = "%s_gap_%d" % (region, index)
@@ -440,23 +461,26 @@ def main():
                     else:
                         run([cc, *CFLAGS, "-c", "-o", build_dir / objname, src], HERE)
                     if objname in object_data_vars:
-                        object_section_maps[objname] = rename_variable_sections(
+                        object_section_maps[objname], object_section_sizes[objname] = rename_variable_sections(
                             build_dir / objname, object_data_vars[objname])
                     compiled_objects.add(objname)
                     objects.append(objname)
             entry = {"name": name + ".o", "kind": "text" if kind == "gap" else payload["kind"]}
-            if entry["kind"] == "data" and kind == "src" and payload.get("owner"):
+            if entry["kind"] in ("data", "bss") and kind == "src" and payload.get("owner"):
                 entry["section"] = object_section_maps.get(name + ".o", {}).get(payload["var"])
                 if entry["section"] is None:
-                    raise SystemExit("internal error: no patched data section for " + payload["var"])
-            lcf_objs[region].append(entry)
+                    raise SystemExit("internal error: no patched variable section for " + payload["var"])
+            if entry["kind"] != "bss":
+                lcf_objs[region].append(entry)
 
     defined = {r["symbol"] for r in rows if r["source"].suffix == ".c"}
     defined.update((r.get("var") or r["symbol"]) for r in rows
-                   if r.get("kind") == "data" and r["source"].suffix == ".c")
+                   if r.get("kind") in ("data", "bss") and r["source"].suffix == ".c")
     lines = ["MEMORY {"]
+    bss_lengths = {"wram": 0x39E4, "main": 0x165C}
     for region, (_off, length, _base, origin) in REGIONS.items():
-        lines.append("    %s : ORIGIN = 0x%08X, LENGTH = 0x%X > %s.bin" % (region, origin, length, region))
+        mem_length = length + bss_lengths.get(region, 0)
+        lines.append("    %s : ORIGIN = 0x%08X, LENGTH = 0x%X > %s.bin" % (region, origin, mem_length, region))
     lines += ["}", "", "SECTIONS {"]
     lines += ["    %s = 0x%08X;" % kv for kv in load_syms(defined).items()]
     lines.append("")
@@ -475,6 +499,53 @@ def main():
                 lines.append("        %s(.text)" % name)
         lines.append("        . = ALIGN(4);")
         lines += ["    } > %s" % region, ""]
+        bss_units = sorted((u for u in units if u["kind"] == "bss" and u["region"] == region),
+                           key=lambda unit: unit["storage"])
+        if bss_units:
+            lines.append("    .%s.bss : {" % region)
+            bss_cursor = REGIONS[region][3] + REGIONS[region][1]
+            fill_index = 0
+            for unit in bss_units:
+                section = object_section_maps.get(unit["object"] + ".o", {}).get(unit["var"])
+                if section is None:
+                    raise SystemExit("internal error: no patched bss section for " + unit["var"])
+                if unit["storage"] < bss_cursor:
+                    raise SystemExit("bss row %s at 0x%08X overlaps previous row ending 0x%08X" %
+                                     (unit["var"], unit["storage"], bss_cursor))
+                if unit["storage"] > bss_cursor:
+                    # Gaps must be filled with NOBITS content, not location-counter
+                    # skips: a `. = . + N` hole zero-fills, the output section turns
+                    # PROGBITS and mwldarm writes those bytes into the region .bin.
+                    hole = unit["storage"] - bss_cursor
+                    fill_name = "bssfill_%s_%d" % (region, fill_index)
+                    fill_index += 1
+                    fill_src = build_dir / (fill_name + ".c")
+                    fill_src.write_text(
+                        "unsigned char %s[0x%X];\n" % (fill_name, hole), encoding="utf-8")
+                    run([cc, *CFLAGS, "-c", "-o", build_dir / (fill_name + ".o"), fill_src], HERE)
+                    objects.append(fill_name + ".o")
+                    lines.append("        %s(.bss)" % (fill_name + ".o"))
+                lines.append("        %s(%s)" % (unit["object"] + ".o", section))
+                # Row slots are sized to the retail tiling, which is often wider than
+                # the variable itself (e.g. a u16 in a 4-byte slot): mwldarm packs
+                # input sections contiguously, so without an explicit tail pad every
+                # later row would land early by the accumulated slack.
+                actual = object_section_sizes.get(unit["object"] + ".o", {}).get(unit["var"], unit["size"])
+                if actual > unit["size"]:
+                    raise SystemExit("bss variable %s is 0x%X bytes but its row allows only 0x%X" %
+                                     (unit["var"], actual, unit["size"]))
+                if actual < unit["size"]:
+                    tail = unit["size"] - actual
+                    fill_name = "bssfill_%s_%d" % (region, fill_index)
+                    fill_index += 1
+                    fill_src = build_dir / (fill_name + ".c")
+                    fill_src.write_text(
+                        "unsigned char %s[0x%X];\n" % (fill_name, tail), encoding="utf-8")
+                    run([cc, *CFLAGS, "-c", "-o", build_dir / (fill_name + ".o"), fill_src], HERE)
+                    objects.append(fill_name + ".o")
+                    lines.append("        %s(.bss)" % (fill_name + ".o"))
+                bss_cursor = unit["storage"] + unit["size"]
+            lines += ["    } >> %s" % region, ""]
     lines.append("}")
     (build_dir / "arm7.lcf").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
@@ -489,7 +560,7 @@ def main():
         image += part
     (build_dir / "arm7.bin").write_bytes(image)
     digest = hashlib.sha1(image).hexdigest()
-    built = sum(r["size"] for r in rows)
+    built = sum(r["size"] for r in rows if r.get("kind") != "bss")
     if len(units) != len(rows):
         print("rows %d linked as %d objects, 0x%X of 0x%X bytes from source" %
               (len(rows), len(units), built, IMAGE_LEN))

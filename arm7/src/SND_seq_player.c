@@ -125,7 +125,7 @@ typedef struct SeqCache {
     u32 words[4];
 } SeqCache;
 
-extern SeqCache unk_38075A8;
+SeqCache sSeqDataCache;
 extern struct SNDWork SNDi_Work;
 extern struct SNDSharedWork *SNDi_SharedWork;
 
@@ -159,19 +159,19 @@ struct SNDTrack *GetPlayerTrack(struct SNDPlayer *player, int index);
 /* ===== row 02385EF0: InitCache ===== */
 void InitCache(const u8 *pos) {
     const u32 *src = (const u32 *)((u32)pos & ~3u);
-    unk_38075A8.start = (const u8 *)src;
-    unk_38075A8.end = (const u8 *)src + 16;
-    unk_38075A8.words[0] = src[0];
-    unk_38075A8.words[1] = src[1];
-    unk_38075A8.words[2] = src[2];
-    unk_38075A8.words[3] = src[3];
+    sSeqDataCache.start = (const u8 *)src;
+    sSeqDataCache.end = (const u8 *)src + 16;
+    sSeqDataCache.words[0] = src[0];
+    sSeqDataCache.words[1] = src[1];
+    sSeqDataCache.words[2] = src[2];
+    sSeqDataCache.words[3] = src[3];
 }
 
 /* ===== row 02385EA0: CacheReadByte ===== */
 int CacheReadByte(const u8 *pos) {
-    if ((u32)pos < (u32)unk_38075A8.start || (u32)pos >= (u32)unk_38075A8.end)
+    if ((u32)pos < (u32)sSeqDataCache.start || (u32)pos >= (u32)sSeqDataCache.end)
         InitCache(pos);
-    return ((const u8 *)unk_38075A8.words)[(u32)pos - (u32)unk_38075A8.start];
+    return ((const u8 *)sSeqDataCache.words)[(u32)pos - (u32)sSeqDataCache.start];
 }
 
 /* ===== row 02385E78: ReadByte ===== */
