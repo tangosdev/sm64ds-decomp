@@ -1,8 +1,6 @@
 #include "nitro/os/printf.h"
 
-/* local extern: the literal "
-
-", in the .data of the file around
+/* local extern: the literal "\n\n", in the .data of the file around
    0x02019f10..0x0201a490 that this function closes; that file is still
    split into address-named shards, so nothing claims it yet. */
 extern char data_0208ee60[];
