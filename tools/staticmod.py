@@ -245,7 +245,7 @@ def rename_variable_sections(object_path, variables):
         for index in range(sec[5] // sec[9]):
             at = sec[4] + index * sec[9]
             st_name, _value, _size, _info, _other, st_shndx = struct.unpack_from("<IIIBBH", data, at)
-            if st_name >= len(strs):
+            if st_shndx == 0 or st_shndx >= 0xFF00 or st_name >= len(strs):
                 continue
             end = strs.find(b"\0", st_name)
             if end >= 0:
@@ -257,6 +257,8 @@ def rename_variable_sections(object_path, variables):
     result_sizes = {}
     counters = {".rodata": 0, ".data": 0, ".bss": 0}
     used_name_offsets = {}
+    if len(set(variables)) != len(variables):
+        fail("%s: duplicate owner-placed variable(s) requested" % object_path)
     for variable in variables:
         secindex = symbols.get(variable)
         if secindex is None:
@@ -364,13 +366,20 @@ def build(mod, build_dir=None, jobs=8, verify=True, blob_override=None):
                     ".bss": "bss"}.get(sec)
             if kind is None:
                 fail("%s: unsupported section %r in static module enrollment" % (source, sec))
+            if row["end"] <= row["start"]:
+                fail("%s: empty or inverted row %s 0x%08x-0x%08x" %
+                     (source, sec, row["start"], row["end"]))
             region = region_of(cfg, row["start"], row["end"])
             if region is None:
                 fail("%s: row %s 0x%08x-0x%08x is inside no region" %
                      (source, sec, row["start"], row["end"]))
-            if kind != "bss" and row["end"] - row["start"] > cfg["regions"][region]["length"]:
+            if kind != "bss" and row["end"] > cfg["regions"][region]["runtime"] + cfg["regions"][region]["length"]:
                 fail("%s: row escapes its region's image span" % source)
             rows.append(dict(row, kind=kind, region=region))
+        text_rows = [r for r in rows if r["kind"] == "text"]
+        if len(text_rows) > 1:
+            fail("%s: has %d .text rows; a compile unit's .text can only be placed once" %
+                 (source, len(text_rows)))
         units.append({"source": source, "src": src, "rows": rows,
                       "object": pathlib.Path(source).stem + ".o"})
 
