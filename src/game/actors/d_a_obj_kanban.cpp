@@ -31,8 +31,14 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
  * at the end of this file so the constructor does not enter .text. */
 extern ModelFile data_ov085_02130858;
 
-/* the collider's offset, in .rodata */
-extern Vector3 data_ov085_0212f29c;
+/* Collider offset in .rodata: fx32 0, -40.0 (20.12), 0. A Vector3 global
+ * would register ~Vector3() and leave the words for __sinit to store. */
+typedef struct {
+    fx32 x;
+    fx32 y;
+    fx32 z;
+} KanbanColliderOffset;
+extern const KanbanColliderOffset data_ov085_0212f29c = {0, -0x28000, 0};
 
 /* local extern: no shared header declares these. */
 extern "C" {
