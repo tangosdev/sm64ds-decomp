@@ -106,13 +106,10 @@ MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationZ(Matrix4x3 *, short);
 extern "C" {
 int func_01ffa344(int, int);
 void UpdateMegaWaterSurfaceEffect(daPly_c *);
-int func_ov002_020d5cec(void *);
 int func_ov002_020d85fc(daPly_c *, daPly_c *, int);
 void func_ov002_020e25d4(daPly_c *);
 void func_ov002_020e3e00(dExtSimpleModel_c *, Vector3 *, unsigned int);
 void func_ov002_020d2e74(daPly_c *);
-int func_ov002_020d5ab4(daPly_c *);
-int func_ov002_020d600c(daPly_c *);
 }
 
 /* Engine and overlay symbols used here that no header declares yet. Each

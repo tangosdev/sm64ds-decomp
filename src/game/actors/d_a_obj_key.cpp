@@ -162,7 +162,6 @@ extern ObjKeyStateTable data_ov089_02132cec;
 extern "C" {
 extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
-extern void func_ov002_020c3dbc(void *player);
 extern ModelFile *const data_ov089_021328b4[];
 /* The star's idle animation. d_a_star.cpp defines it. */
 extern AnimFile data_ov002_02110964;
