@@ -1730,6 +1730,26 @@ def main():
             print("      intact TU gates: dsd modules PASS, zero new symbol errors, "
                   "storage aliases exact")
 
+        # Fixed-address modules dsd cannot model (multi-region runtime layouts)
+        # are built and byte-verified by tools/staticmod.py against the same
+        # config/** layout the arm9 modules use. The arm7 binary is the first
+        # such module: the verify here is the gate, and because it passes the
+        # retail arm7 bytes the ROM packaging carries are exactly the bytes
+        # this source builds.
+        staticmod_reports = []
+        if (REPO / "config" / "arm7" / "config.yaml").is_file():
+            import staticmod as SM
+            print("      staticmod: arm7")
+            try:
+                sm_report = SM.build("arm7", jobs=args.jobs)
+            except SM.StaticmodError as exc:
+                raise BuildError("staticmod arm7", 1, str(exc)) from exc
+            staticmod_reports.append(sm_report)
+            print("      arm7: 0x%X of 0x%X bytes from source, sha1 verified" %
+                  (sm_report["sourceBytes"], sm_report["imageBytes"]))
+        report["staticModules"] = staticmod_reports
+        report["phases"].append("staticmod")
+
         if args.no_rom:
             print("[5/6] skipped (--no-rom)")
         else:

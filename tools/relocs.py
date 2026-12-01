@@ -61,6 +61,10 @@ def iter_symbol_files(include_itcm_dtcm: bool = True, repo=None):
     """
     cfg = (pathlib.Path(repo) / "config" / "arm9") if repo is not None else CFG
     yield "arm9", cfg / "symbols.txt"
+    arm7 = ((pathlib.Path(repo) / "config" / "arm7") if repo is not None
+            else pathlib.Path(REPO) / "config" / "arm7")
+    if (arm7 / "symbols.txt").is_file():
+        yield "arm7", arm7 / "symbols.txt"
     if include_itcm_dtcm:
         yield "itcm", cfg / "itcm" / "symbols.txt"
         yield "dtcm", cfg / "dtcm" / "symbols.txt"
