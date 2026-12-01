@@ -10,9 +10,8 @@
  * 0x0211a6b8; _ZTS11daKpaTail_c at 0x0211a5e4, _ZTI11daKpaTail_c at
  * 0x0211a5d8, _ZTV11daKpaTail_c at 0x0211a634. The type-name bytes are what
  * renamed the tree's old Bowser / BowserTail classes. Both destructors are
- * the key functions, so the TU emits the two RTTI triples and both vtables;
- * those emitted copies are deadstripped and the cartridge copies above own
- * the addresses. D1/D0 at 0x02111900/0x02111950 (daKpa_c) and
+ * the key functions, so the TU emits the two RTTI triples and both vtables
+ * into this file's .data, at the cartridge addresses above. D1/D0 at 0x02111900/0x02111950 (daKpa_c) and
  * 0x021119b4/0x021119e4 (daKpaTail_c); the cartridge carries no D2 for
  * either class.
  *
@@ -85,6 +84,7 @@ enum daKpa_c_AssetId {
 #include "common.h"
 #include "daKpa_c.h"
 #include "daKpaTail_c.h"
+#include "SpawnInfo.h"
 #include "daKpaFire_c.h"
 #include "daKpa2Bg_c.h"
 #include "daKirai_c.h"
@@ -347,6 +347,18 @@ daKpa_c *daKpa_c_classInit(void) {
 daKpaTail_c *daKpaTail_c_classInit(void) {
     return new daKpaTail_c;
 }
+
+/* KOOPA registry row at 0x0211a5f4. KOOPATAIL follows at 0x0211a610. */
+extern "C" SpawnInfo<daKpa_c> g_profile_KOOPA = {
+    daKpa_c_classInit, 0x0117, 0x008f, 0x04000000, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daKpaTail_c> g_profile_KOOPATAIL = {daKpaTail_c_classInit,
+                                                         0x0116,
+                                                         0x008e,
+                                                         0x00000080,
+                                                         0x00064000,
+                                                         0x00064000,
+                                                         0x01000000,
+                                                         0x01000000};
 
 /*
 Tail setup: a single cylinder collider (dCcAc_c::Init) with radius 0x32000 (50

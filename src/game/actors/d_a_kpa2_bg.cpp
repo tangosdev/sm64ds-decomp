@@ -20,6 +20,7 @@ enum daKpa2Bg_c_AssetId { ASSET_KB2_STAGE_BMD = 0x0623, ASSET_KB2_STAGE_KCL = 0x
 #include "common.h"
 #include "daKpa2Bg_c.h"
 #include "SharedFilePtr.h"
+#include "SpawnInfo.h"
 #include "dBgW.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
@@ -105,6 +106,10 @@ int daKpa2Bg_c::InitResources() {
 daKpa2Bg_c *daKpa2Bg_c_classInit(void) {
     return new daKpa2Bg_c;
 }
+
+/* KOOPA2BG registry row at 0x0211a88c. */
+extern "C" SpawnInfo<daKpa2Bg_c> g_profile_KOOPA2BG = {
+    daKpa2Bg_c_classInit, 0x00a6, 0x0091, 0, 0, 0x01388000, 0x01388000, 0x01388000};
 
 /* The KOOPA2BG model and collision file handles; the extern block above
  * declares them for CleanupResources / InitResources. */

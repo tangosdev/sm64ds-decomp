@@ -11,6 +11,7 @@
 //   g_profile stays with the registry.
 
 #include "daObj_Mip_Key_c.h"
+#include "SpawnInfo.h"
 #include "common.h"
 #include "SharedFilePtr.h"
 #include "daPly_c.h"
@@ -304,6 +305,16 @@ int daObj_Mip_Key_c::InitResources() {
 daObj_Mip_Key_c *daObj_Mip_Key_c_classInit(void) {
     return new daObj_Mip_Key_c();
 }
+
+/* OBJ_MIP_KEY registry row at 0x021301b4. */
+extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_classInit,
+                                                               0x00e5,
+                                                               0x0054,
+                                                               0x00000002,
+                                                               0x00064000,
+                                                               0x00064000,
+                                                               0x01000000,
+                                                               0x01000000};
 
 /* Static-init globals (was the handwritten __sinit_ov085_0212f9bc shard).
  * Each 16-byte state record takes its enter/execute PMFs from the .data
