@@ -12029,3 +12029,171 @@ arm9	0x0200814c	_ZN9dCamera_c13func_0200814cEv	_ZN9dCamera_c27SetLookAtBehindScr
 arm9	0x02008200	_ZN9dCamera_c13func_02008200EPhi	_ZN9dCamera_c28ClampLookAtAboveScriptPlayerEPhi	coined (behavioural): script op 7 (data_02086c88): eases savedLookAt.y (0x190000 on the first frame) toward 0x50 above the script player's ground plus 1.1 times his height over it, and raises lookAt.y to it when below
 arm9	0x02032f9c	_ZN7Message13func_02032f9cEi	_ZN7Message19DisplayWinnerTextVSEi	coined (behavioural + caller): sets VS message 0x20, clears main BG3 and, for a player a >= 0, draws the message for that player (data_0209fc84) centred on BG3 row 1; sole caller dScEntry_c::InitResultResources passes the round winner from TallyRoundWinners (the local player if he won, else the first winner) and calls ClearTextLayerVS(1) when there is none
 arm9	0x02033464	_ZN7Message13func_02033464Eiii	_ZN7Message16DrawPlayerNameVSEiii	coined (behavioural, house Draw*VS spelling): draws player arg1's name (LoadPlayerNameVS + AddCharVS) into a 12-tile, two-row strip, on sub BG0 at row 2*arg0+8 when arg2 is 0, else on main BG3 at screen offset arg0; callers DisplayRecruitTextVS (0,0,0), dScEntry_c::UpdateRecruit (i,i,0 for players 1..3) and InitResultResources (one per listed player, arg2 1)
+arm7	0x037f8a0c	fn_02380B74	OS_LockCartridge	pret/HG ARM7 SDK module lineage
+arm7	0x037fd864	fn_023859CC	GetPlayerTrack	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fd890	fn_023859F8	PlayerSeqTick	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fd948	fn_02385AB0	ReleaseTrackChannelAll	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fda60	fn_02385BC8	StartTrack	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fda74	fn_02385BDC	InitTrack	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdb64	fn_02385CCC	ReadArg	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdc0c	fn_02385D74	ReadVarLen	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdc4c	fn_02385DB4	Read24	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdcb8	fn_02385E20	Read16	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdd10	fn_02385E78	ReadByte	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdd38	fn_02385EA0	CacheReadByte	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fdd88	fn_02385EF0	InitCache	pret/HG sound_seq_player lineage + 999 symbols7.x official spelling
+arm7	0x037fffc8	fn_02388130	pack_02388130	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x03803f30	fn_0238C098	CTRDGi_TerminateARM7	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c63b4	fn_0239443C	WL_InitDriver	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c65a4	fn_0239462C	WlessLibReboot	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6900	fn_02394988	ReleaseAllHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6954	fn_023949DC	ReleaseAllWlHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c69b0	fn_02394A38	InitializeHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6adc	fn_02394B64	InitHeapBufMan	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6af8	fn_02394B80	GetHeapBufNextAdrs	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6b00	fn_02394B88	DeleteHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6be8	fn_02394C70	AddHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6c80	fn_02394D08	NewHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6cfc	fn_02394D84	MoveHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6d70	fn_02394DF8	ReleaseHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c6df4	fn_02394E7C	AllocateHeapBuf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9284	fn_0239730C	WSetDefaultParameters	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c93e0	fn_02397468	WSetDTIMPeriod	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9420	fn_023974A8	WSetBeaconPeriod	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9480	fn_02397508	WSetSsid	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c95b4	fn_0239763C	WSetBssid	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c961c	fn_023976A4	WSetBeaconSendRecvIndicate	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9660	fn_023976E8	WSetDiversity	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9744	fn_023977CC	WSetMainAntenna	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c97b0	fn_02397838	WSetCCA_ED	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c97f8	fn_02397880	WSetAuthAlgo	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c981c	fn_023978A4	WSetPreambleType	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c98f8	fn_02397980	WSetSsidMask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9928	fn_023979B0	WSetActiveZoneTime	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c99f0	fn_02397A78	WSetBeaconLostThreshold	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9a28	fn_02397AB0	WSetBcSsidResponse	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9a64	fn_02397AEC	WSetBeaconType	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9aa0	fn_02397B28	WSetWepKey	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9b04	fn_02397B8C	WSetWepKeyId	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9b28	fn_02397BB0	WSetWepMode	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9c08	fn_02397C90	WSetRate	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9c44	fn_02397CCC	WSetMode	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9cd8	fn_02397D60	WSetEnableChannel	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9d1c	fn_02397DA4	WSetRetryLimit	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9d50	fn_02397DD8	WSetMacAdrs	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c9db4	fn_02397E3C	InitializeParam	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca478	fn_02398500	InitializeIntr	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca4a4	fn_0239852C	CheckKeyTxEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca56c	fn_023985F4	MultiPollRevicedClearSeq	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca5d8	fn_02398660	AdjustRingPointer	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca600	fn_02398688	MacBugTxMp	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca66c	fn_023986F4	SetParentTbttTxq	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca6f8	fn_02398780	WlIntrStartRx	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ca998	fn_02398A20	WlIntrStartTx	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027caa44	fn_02398ACC	WlIntrMpEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cab4c	fn_02398BD4	WlIntrRxEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cae00	fn_02398E88	WlIntrTxEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb05c	fn_023990E4	WlIntrRxCntup	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb250	fn_023992D8	WlIntrTxErr	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb3fc	fn_02399484	WlIntrRfWakeup	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb410	fn_02399498	WlIntrActEnd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb494	fn_0239951C	WlIntrTbtt	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb7ac	fn_02399834	WlIntrPreTbtt	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cb858	fn_023998E0	WlIntr	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ccd78	fn_0239AE00	InitializeCmdIf	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ccd94	fn_0239AE1C	SendMessageToWmTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ccdfc	fn_0239AE84	SendMessageToWmDirect	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cce8c	fn_0239AF14	CMD_ReservedReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cce94	fn_0239AF1C	RequestCmdTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd19c	fn_0239B224	InitializeMLME	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd1d4	fn_0239B25C	MLME_IssueBeaconRecvIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd31c	fn_0239B3A4	MLME_IssueBeaconSendIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd384	fn_0239B40C	MLME_IssueBeaconLostIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd400	fn_0239B488	MLME_IssueDisAssIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd47c	fn_0239B504	MLME_IssueReAssIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd56c	fn_0239B5F4	MLME_IssueAssIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd668	fn_0239B6F0	MLME_IssueDeAuthIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd6e4	fn_0239B76C	MLME_IssueAuthIndication	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd760	fn_0239B7E8	IssueMlmeConfirm	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd7c4	fn_0239B84C	MLME_BeaconLostTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd7e8	fn_0239B870	MLME_MeasChanTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cd814	fn_0239B89C	MLME_MeasChannelTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdadc	fn_0239BB64	MLME_ReAssTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdae0	fn_0239BB68	MLME_AssTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdb1c	fn_0239BBA4	MLME_AssTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdbdc	fn_0239BC64	MLME_AuthTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdc18	fn_0239BCA0	MLME_AuthTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdcf8	fn_0239BD80	MLME_JoinTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cdd34	fn_0239BDBC	MLME_JoinTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cddd4	fn_0239BE5C	MLME_ScanTimeOut	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cde38	fn_0239BEC0	MLME_ScanTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce044	fn_0239C0CC	MLME_MeasChanReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce154	fn_0239C1DC	MLME_StartReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce31c	fn_0239C3A4	MLME_AssReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce41c	fn_0239C4A4	MLME_DeAuthReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce504	fn_0239C58C	MLME_AuthReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce5f8	fn_0239C680	MLME_JoinReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce7d0	fn_0239C858	MLME_ScanReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ce94c	fn_0239C9D4	MLME_PwrMgtReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cea10	fn_0239CA98	MLME_ResetReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cea50	fn_0239CAD8	PARAMGET_WepModeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cea78	fn_0239CB00	PARAMGET_ModeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ceaa0	fn_0239CB28	PARAMGET_EnableChannelReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cead8	fn_0239CB60	PARAMGET_MacAdrsReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ceb10	fn_0239CB98	PARAMSET_GameInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ceb80	fn_0239CC08	PARAMSET_BcnSendRecvIndReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cebc8	fn_0239CC50	PARAMSET_MaxConnReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cec24	fn_0239CCAC	PARAMSET_LifeTimeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ced30	fn_0239CDB8	PARAMSET_ModeReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027ced90	fn_0239CE18	PARAMSET_AllReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cee84	fn_0239CF0C	IntrCarrierSuppresionSignal	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cef30	fn_0239CFB8	StartCarrierSuppressionSignal	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf094	fn_0239D11C	DEV_TestSignalReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf31c	fn_0239D3A4	DEV_GetStateReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf344	fn_0239D3CC	DEV_GetWlInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf3a4	fn_0239D42C	DEV_GetVerInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf410	fn_0239D498	DEV_ClearWlInfoReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf454	fn_0239D4DC	DEV_RebootReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf498	fn_0239D520	DEV_Class1ReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf4fc	fn_0239D584	DEV_IdleReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027cf564	fn_0239D5EC	DEV_ShutdownReqCmd	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d1dc4	fn_0239FE4C	TxqEndPsPoll	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d2a0c	fn_023A0A94	InitRxCtrl	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d2be8	fn_023A0C70	DefragTimerTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d32a4	fn_023A132C	CheckChallengeText	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3344	fn_023A13CC	SetChallengeText	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d33c8	fn_023A1450	RxManCtrlTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d37a0	fn_023A1828	ElementChecker	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3b20	fn_023A1BA8	RxCfEndFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3b24	fn_023A1BAC	RxPsPollFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3bb0	fn_023A1C38	RxDeAuthFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d3c94	fn_023A1D1C	RxAuthFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d42bc	fn_023A2344	RxProbeResFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d465c	fn_023A26E4	RxProbeReqFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4704	fn_023A278C	RxReAssResFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d48c0	fn_023A2948	RxReAssReqFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4a4c	fn_023A2AD4	RxAssResFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4be8	fn_023A2C70	RxAssReqFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4da8	fn_023A2E30	RxDisAssFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d4ec0	fn_023A2F48	RxBeaconFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d568c	fn_023A3714	RxMpAckFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d57c0	fn_023A3848	RxKeyDataFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d59b4	fn_023A3A3C	RxMpFrame	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027d5c24	fn_023A3CAC	RxDataFrameTask	genuine NitroSDK wl_arm7 source lineage (the SDK reference ); byte-exact membership proof
+arm7	0x027c3e38	fn_02391EC0	WMSP_SetWEPKey	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c3ecc	fn_02391F54	WMSP_SetGameInfo	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c5cfc	fn_02393D84	WMSP_SetEntry	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c5d98	fn_02393E20	WMSP_AutoDeAuth	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c5f24	fn_02393FAC	WMSP_Disable	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c6284	fn_0239430C	WMSP_PowerOff	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c633c	fn_023943C4	WMSP_SetMPParameter	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c63a4	fn_0239442C	WMSP_AutoDisconnect	genuine NitroSDK wm library file structure and names (the SDK reference )
+arm7	0x027c65f8	fn_02394680	ExecuteMessage	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c6638	fn_023946C0	LowestIdleTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c667c	fn_02394704	DeleteTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c66f4	fn_0239477C	AddTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c67b4	fn_0239483C	MainTaskRoutine	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027c6874	fn_023948FC	InitializeTask	genuine NitroSDK wl_arm7 TaskMan.c names; reverse-emission order matches retail
+arm7	0x027d2c58	fn_023A0CE0	MoreDefragment	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
+arm7	0x027d2ed0	fn_023A0F58	NewDefragment	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven
+arm7	0x027d3158	fn_023A11E0	DefragTask	genuine NitroSDK wl_arm7 RxCtrl.c names; monolithic membership byte-proven

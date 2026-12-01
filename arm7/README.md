@@ -24,8 +24,8 @@ live in the standard config layout:
 
 Sources stay in `arm7/src/` rather than `src/`: the src/ layout invariants
 (`tools/layout_check.py`) encode arm9 module conventions, and moving the tree
-is matching work of its own. `renames.tsv` is the rename evidence ledger for
-the arm7 address space.
+is matching work of its own. Rename evidence for arm7 symbols lives in
+`symbols/actor_renames.tsv`.
 
 ## Kinds of file
 
