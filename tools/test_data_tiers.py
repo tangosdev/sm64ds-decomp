@@ -233,6 +233,84 @@ class ReportRenderingTests(unittest.TestCase):
         self.assertLess(refreshed_body.index("LINKED"), refreshed_body.index("DATA"))
         self.assertEqual(refreshed, again)
 
+    def test_the_last_ledger_row_is_the_name_that_counts(self):
+        self.assertFalse(DT.is_recorded_name("func_ov002_02000100"))
+        self.assertFalse(DT.is_recorded_name("data_02000200"))
+        self.assertFalse(DT.is_recorded_name("reg_ov007_020d0000"))
+        self.assertTrue(DT.is_recorded_name("_ZN7da1up_c4InitEv"))
+        self.assertEqual(
+            DT.named_totals(
+                {"ov002:0x00000100", "ov002:0x00000108", "ov002:0x00000999"},
+                ["ov002:0x00000200", "ov002:0x00000300", "ov002:0x00000400"],
+                {
+                    "ov002:0x00000100": "func_ov002_02000100",
+                    "ov002:0x00000108": "_ZN7da1up_c4InitEv",
+                    "ov002:0x00000200": "g_profile_FOO",
+                    "ov002:0x00000300": "data_02000300",
+                }),
+            (1, 3, 1, 3))
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            ledger = root / "symbols"
+            ledger.mkdir()
+            (ledger / "actor_renames.tsv").write_text(
+                "module\taddr\told\tnew\twhy\n"
+                "ov002\t0x100\tfunc_ov002_02000100\tTemp\tfirst\n"
+                "ov002\t0x100\tTemp\t_ZN7da1up_c4InitEv\tlater\n"
+                "ov002\t0x200\tdata_02000200\tdata_02000200\tstill a placeholder\n",
+                encoding="utf-8")
+            (root / "function-authors.json").write_text(json.dumps({
+                "functions": {
+                    "ov002:0x00000100": {"author": "a", "name": "f"},
+                    "ov002:0x00000110": {"author": "a", "name": "g"},
+                },
+            }), encoding="utf-8")
+            names = DT.live_names(ledger / "actor_renames.tsv")
+            self.assertEqual(names["ov002:0x00000100"], "_ZN7da1up_c4InitEv")
+            report = DT.summarize(
+                inventory([rec(0x200), rec(0x208)]), verification({}))
+            # rec() addresses are 0x200 and 0x208 in ov002. Only 0x200 is in the ledger,
+            # and its live name is still a placeholder, so no data item counts.
+            self.assertEqual(
+                DT.named_line(report, root),
+                "NAMED      1 / 2 functions, 0 / 2 data")
+            readme = root / "README.md"
+            readme.write_text(
+                "<!-- tiers:start -->\n"
+                "```\n"
+                "MATCHED    old\n"
+                "LINKED     old\n"
+                "```\n"
+                "<!-- tiers:end -->\n\n"
+                "<!-- data:start -->\n"
+                "Data progress: [notes/data-tracking.md](notes/data-tracking.md).\n"
+                "<!-- data:end -->\n",
+                encoding="utf-8", newline="\n")
+            DT.write_readme(readme, report, repo=root)
+            text = readme.read_text(encoding="utf-8")
+            DT.write_readme(readme, report, repo=root)
+            self.assertEqual(text, readme.read_text(encoding="utf-8"))
+            body = text.split("<!-- tiers:start -->", 1)[1].split("<!-- tiers:end -->", 1)[0]
+            self.assertLess(body.index("DATA"), body.index("NAMED"))
+            self.assertIn("NAMED      1 / 2 functions, 0 / 2 data", body)
+            self.assertEqual(text.count("```"), 2)
+            import tiers
+            saved = tiers.README
+            tiers.README = readme
+            try:
+                tiers.write_readme({
+                    "matched": {"matched": 2, "functions": 2, "pct": 100.0},
+                    "linked": {"linked": 2, "of": 2, "pct": 100.0},
+                })
+                kept = readme.read_text(encoding="utf-8")
+            finally:
+                tiers.README = saved
+            kept_body = kept.split("<!-- tiers:start -->", 1)[1].split(
+                "<!-- tiers:end -->", 1)[0]
+            self.assertIn("NAMED      1 / 2 functions, 0 / 2 data", kept_body)
+            self.assertLess(kept_body.index("DATA"), kept_body.index("NAMED"))
+            self.assertEqual(kept.count("```"), 2)
+
     def test_readme_does_not_wait_on_a_build_report(self):
         report = DT.summarize(inventory([rec(0x100)]), DT.load_verification(None))
         self.assertFalse(report["verification"]["available"])

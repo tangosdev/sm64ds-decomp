@@ -230,12 +230,12 @@ def matched_caption(m):
             f"(hand-written in the original, not C)")
 
 
-def bar_block(t, preserved_matched=None, preserved_data=None):
+def bar_block(t, preserved_matched=None, preserved_data=None, preserved_named=None):
     """The single fenced block shown under the README "## Progress" heading.
 
-    ``preserved_data`` is the DATA row already in that fence. This writer does
-    not recompute it; dropping it would split the tile back open until
-    data_tiers.py ran.
+    ``preserved_data`` and ``preserved_named`` are rows already in that fence.
+    This writer does not recompute them. Dropping them would split the tile,
+    or erase the naming count, until data_tiers.py ran.
     """
     rows = []
     m, k = t["matched"], t["linked"]
@@ -255,6 +255,8 @@ def bar_block(t, preserved_matched=None, preserved_data=None):
                     f"{k['pct']:4.1f}%   {k['linked']:,} / {k['of']:,} functions")
     if preserved_data:
         rows.append(preserved_data)
+    if preserved_named:
+        rows.append(preserved_named)
     return "```\n" + "\n".join(rows) + "\n```"
 
 
@@ -278,12 +280,14 @@ def write_readme(t):
             break
     preserved_matched = NEWLINE.join(keep) if keep else None
     preserved_data = None
+    preserved_named = None
     for line in lines:
-        if line.startswith("DATA"):
+        if preserved_data is None and line.startswith("DATA"):
             preserved_data = line.rstrip()
-            break
+        elif preserved_named is None and line.startswith("NAMED"):
+            preserved_named = line.rstrip()
     new_text = (text[:start] + "\n"
-                + bar_block(t, preserved_matched, preserved_data)
+                + bar_block(t, preserved_matched, preserved_data, preserved_named)
                 + "\n" + text[end:])
     if new_text != text:
         README.write_bytes(new_text.encode("utf-8"))

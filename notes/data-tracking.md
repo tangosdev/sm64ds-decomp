@@ -14,7 +14,12 @@ build has proved against the cartridge. It does not replace the byte gates:
 
 ## The bar
 
-The README has the function lines and one data line, in one fenced block.
+The README has the function lines, one data line, and a NAMED count, in one
+fenced block. NAMED is how many of those functions and data items have a live
+name in `symbols/actor_renames.tsv` that is not a `func_` / `data_` / `reg_`
+placeholder. The last row at an address is the live name. A symbol renamed
+some other way is not in this count.
+
 Data is every configured
 storage address: `.data`, `.rodata`, and `.bss`. A few configured ranges
 are outside the progress total. A complete claim counts, whichever section
@@ -50,7 +55,7 @@ python tools/data_tiers.py --rom-report build/rombuild-report.json
 python tools/data_tiers.py --json build/data-tracking.json \
   --items-json build/data-items.json
 
-# Rewrite the DATA line in README.md. It does not need a ROM build.
+# Rewrite the DATA line and the NAMED count in README.md. Neither needs a ROM build.
 python tools/data_tiers.py --write-readme
 ```
 
