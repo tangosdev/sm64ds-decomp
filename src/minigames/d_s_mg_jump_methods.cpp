@@ -99,6 +99,14 @@ extern int sJump3DRisenOutCount;
 
 /* Per-language NCG handles, in GetGameLanguage order. */
 int sJumpNcgByLanguage[5] = {208, 210, 205, 206, 207};
+extern OamAttr *sMgTextSpritesEnglish[];
+extern OamAttr *sMgTextSpritesSpanish[];
+extern OamAttr *sMgTextSpritesFrench[];
+extern OamAttr *sMgTextSpritesGerman[];
+extern OamAttr *sMgTextSpritesItalian[];
+OamAttr **sJumpTextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSpritesSpanish,
+                                          sMgTextSpritesFrench, sMgTextSpritesGerman,
+                                          sMgTextSpritesItalian};
 }
 void Heyho_ReactAll(void);
 void Heyho_SeparateAll(void);

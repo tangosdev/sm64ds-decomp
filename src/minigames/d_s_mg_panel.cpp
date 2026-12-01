@@ -271,6 +271,7 @@ void dScMgPanel_c::EnableOverlayLayer() {
 }
 
 extern const int sPanelShakeOffsets[5] = {2, -2, 2, -2, 2};
+u8 sPanelFlipFrameSprites[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
 extern const int data_ov006_0212ed00[5] = {1, -1, 1, -1, 1};
 
 void dScMgPanel_c::Shake_StateLoseTry(int index) {
@@ -797,7 +798,6 @@ void dScMgPanel_c::UpdateMoves() {
 
 void dScMgPanel_c::DrawPanels() {
     extern OamAttr *sPanelSprites[];
-    extern u8 sPanelFlipFrameSprites[];
     int x;
     int y;
     int spritePriority;

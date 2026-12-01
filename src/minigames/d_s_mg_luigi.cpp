@@ -274,8 +274,18 @@ void dScMgLuigi_c::StartIris() {
         OS_EnableIrq();
 }
 
+extern OamAttr *sMgTextSpritesEnglish[];
+extern OamAttr *sMgTextSpritesSpanish[];
+extern OamAttr *sMgTextSpritesFrench[];
+extern OamAttr *sMgTextSpritesGerman[];
+extern OamAttr *sMgTextSpritesItalian[];
+extern OamAttr **sLuigiTextSpritesByLanguage[];
+extern u8 sLuigiBoardFlags[20];
+extern u8 sLuigiBoardModes[20];
+extern u8 sLuigiBoardMovers[20];
+extern u8 sLuigiWantedPicks[32];
+
 void dScMgLuigi_c::DrawReward() {
-    extern OamAttr **sLuigiTextSpritesByLanguage[];
     extern OamAttr *sMgDigitSprites[];
     if (mReward.shown == 0)
         return;
@@ -386,6 +396,20 @@ extern const int sLuigiDriftByColumnSpeed[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 extern const int sLuigiDriftByLevelSpeed[4] = {0xe00, 0xa00, 0x600, 0xc00};
 extern const int sLuigiDriftFixedSpeed[4] = {0xe00, 0xa00, 0x600, 0xc00};
 extern const unsigned short sLuigiTouchSfx[4] = {188, 189, 190, 0};
+
+extern OamAttr *sMgTextSpritesEnglish[];
+extern OamAttr *sMgTextSpritesSpanish[];
+extern OamAttr *sMgTextSpritesFrench[];
+extern OamAttr *sMgTextSpritesGerman[];
+extern OamAttr *sMgTextSpritesItalian[];
+OamAttr **sLuigiTextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSpritesSpanish,
+                                           sMgTextSpritesFrench, sMgTextSpritesGerman,
+                                           sMgTextSpritesItalian};
+u8 sLuigiBoardFlags[20] = {0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 sLuigiBoardModes[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 sLuigiBoardMovers[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
+u8 sLuigiWantedPicks[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
+                            1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
 
 /* How many pictures fit on each board, indexed by mBoard. */
 u16 sLuigiPlaceLimits[20] = {
@@ -627,7 +651,6 @@ void dScMgLuigi_c::ResetCurtains() {
 }
 
 void dScMgLuigi_c::DrawTimer() {
-    extern OamAttr **sLuigiTextSpritesByLanguage[];
     int language;
     if (mState < STATE_PLAY)
         return;
@@ -677,7 +700,6 @@ void dScMgLuigi_c::DrawPictures() {
 }
 
 void dScMgLuigi_c::DrawPenalties() {
-    extern OamAttr **sLuigiTextSpritesByLanguage[];
     extern OamAttr *sMgDigitSprites[];
     int penaltyIndex;
     for (penaltyIndex = 0; penaltyIndex < PENALTY_NUM; penaltyIndex++) {
@@ -981,7 +1003,6 @@ void dScMgLuigi_c::StopPicture(int idx) {
 }
 
 void dScMgLuigi_c::RestartPicture(int idx) {
-    extern unsigned char sLuigiBoardMovers[];
     unsigned short board = mBoard;
     mShown[idx] = 1;
     mStarted[idx] = 0;
@@ -1090,7 +1111,6 @@ void dScMgLuigi_c::CheckTouch() {
    the per-arm loop locals are the spelling that matches; the tail loops
    keep the random call inline. */
 void dScMgLuigi_c::PlaceBoardLayout() {
-    extern u8 sLuigiBoardModes[];
     int layout;
     u32 randomValue;
     int i;
@@ -1209,8 +1229,6 @@ void dScMgLuigi_c::PlaceBoardLayout() {
 /* One picture per call, or a whole fixed board. character and targetFirst
    stay as pointers: character selection and the final capacity test reload them. */
 void dScMgLuigi_c::PlaceNextPicture() {
-    extern u8 sLuigiBoardFlags[];
-    extern u8 sLuigiBoardModes[];
     int boardIndex;
     int pictureIndex;
     int capacity;
@@ -1330,7 +1348,6 @@ void dScMgLuigi_c::PlaceNextPicture() {
 }
 
 void dScMgLuigi_c::ChooseTarget() {
-    extern u8 sLuigiWantedPicks[];
     extern u16 sLuigiWantedPosterTiles[];
     s32 tileRow;
     s32 choiceOffset;

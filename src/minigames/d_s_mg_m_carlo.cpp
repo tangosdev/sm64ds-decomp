@@ -80,7 +80,10 @@ int sMCarloFaceCounts[8] = {
 /* the eight face weights */
 extern int gGlobalTimer;
 
-extern unsigned short sMCarloCardFrameSprites[];
+unsigned short sMCarloCardFrameSprites[46] = {
+    0,  0, 0, 0, 0, 0,  1,  2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2, 8, 7, 0,  1,  2,
+    10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0, 1, 2, 16, 15, 0, 1, 2, 18, 17, 0,
+};
 
 extern OamAttr *sMgCardSprites[];
 

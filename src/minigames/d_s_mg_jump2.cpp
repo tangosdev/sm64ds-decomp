@@ -76,6 +76,14 @@ extern void DecompressLZ16(void *src, void *dst);
 
 /* Per-language NCG handles, in GetGameLanguage order. */
 int sJump2NcgByLanguage[5] = {208, 210, 205, 206, 207};
+extern OamAttr *sMgTextSpritesEnglish[];
+extern OamAttr *sMgTextSpritesSpanish[];
+extern OamAttr *sMgTextSpritesFrench[];
+extern OamAttr *sMgTextSpritesGerman[];
+extern OamAttr *sMgTextSpritesItalian[];
+OamAttr **sJump2TextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSpritesSpanish,
+                                           sMgTextSpritesFrench, sMgTextSpritesGerman,
+                                           sMgTextSpritesItalian};
 extern int Mg_GetTopScreenYOffset(void);
 extern int Jump3D_InitPool(void *base, int count);
 extern u8 gMainScreenLayers;
