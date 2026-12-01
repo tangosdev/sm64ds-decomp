@@ -137,7 +137,7 @@ typedef struct Ov007ParticleSprites {
 typedef char
     Ov007ParticleSprites_size_must_be_0x108[sizeof(Ov007ParticleSprites) == 0x108 ? 1 : -1];
 
-extern Ov007ParticleSprites *sParticleSprites;
+Ov007ParticleSprites *sParticleSprites;
 extern int data_ov007_02103230;
 extern char data_ov007_02103234[]; /* "2DEffect" */
 extern int data_ov007_020d7c6c;

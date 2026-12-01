@@ -56,7 +56,7 @@ typedef struct Ov007MeshScene {
 
 typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
-extern Ov007MeshScene *sMeshScene;
+Ov007MeshScene *sMeshScene;
 extern VecFx32 data_ov007_020d7d60;
 extern Ov007MeshParams data_ov007_020d7cb0;
 extern u8 data_ov007_020d7c98[];

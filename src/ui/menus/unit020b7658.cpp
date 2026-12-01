@@ -53,14 +53,14 @@ extern "C" void func_ov007_020b3edc(int);
 extern "C" void *func_ov007_020b3f20(int);
 
 extern char data_ov007_02102dd0[];
-extern int data_ov007_02103434;
-extern int data_ov007_02103438;
-extern int data_ov007_0210343c;
-extern int data_ov007_02103440;
-extern int data_ov007_02103444;
-extern char *data_ov007_02103448;
-extern Particle::Manager *data_ov007_0210344c;
-extern Particle::System *data_ov007_02103450[];
+int data_ov007_02103434;
+int data_ov007_02103438;
+int data_ov007_0210343c;
+int data_ov007_02103440;
+int data_ov007_02103444;
+char *data_ov007_02103448;
+Particle::Manager *data_ov007_0210344c;
+Particle::System *data_ov007_02103450[2];
 
 u32 func_ov007_020b7948(u32 size, u32 isTexel4x4) {
     int r;

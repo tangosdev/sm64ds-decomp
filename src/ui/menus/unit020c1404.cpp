@@ -47,10 +47,10 @@
 #include "nitro/os/system.h"
 #include "Ov007MenuMem.h"
 
-extern u32 data_ov007_02104bdc; /* next free texture slot */
-extern u32 data_ov007_02104be0; /* end of the palette region */
-extern u32 data_ov007_02104be4; /* end of the texture region */
-extern u32 data_ov007_02104be8; /* next free palette slot */
+u32 data_ov007_02104bdc; /* next free texture slot */
+u32 data_ov007_02104be0; /* end of the palette region */
+u32 data_ov007_02104be4; /* end of the texture region */
+u32 data_ov007_02104be8; /* next free palette slot */
 
 void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSize, u32 *plttSize);
 

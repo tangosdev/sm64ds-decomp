@@ -27,6 +27,11 @@
       "name": ".data",
       "start": "0x2102dd8",
       "end": "0x2102f28"
+    },
+    {
+      "name": ".bss",
+      "start": "0x0210345c",
+      "end": "0x02104b98"
     }
   ],
   "functions": [
@@ -308,9 +313,94 @@
       "binding": "STB_GLOBAL"
     }
   ],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "data_ov007_0210345c",
+      "address": "0x0210345c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "glyph sheet pointer; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103460",
+      "address": "0x02103460",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "window frame sprite; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103464",
+      "address": "0x02103464",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "text cursor column; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103468",
+      "address": "0x02103468",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "text cursor line; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_0210346c",
+      "address": "0x0210346c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "window fill sprite; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103470",
+      "address": "0x02103470",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "window camera; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103474",
+      "address": "0x02103474",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "language column; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103478",
+      "address": "0x02103478",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "three character planes; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103484",
+      "address": "0x02103484",
+      "size": "0x514",
+      "binding": "STB_GLOBAL",
+      "evidence": "frame tile map, 650 u16s through the next symbol; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103998",
+      "address": "0x02103998",
+      "size": "0x600",
+      "binding": "STB_GLOBAL",
+      "evidence": "BG screen 32x24, copied as 0x600 bytes; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02103f98",
+      "address": "0x02103f98",
+      "size": "0x600",
+      "binding": "STB_GLOBAL",
+      "evidence": "BG screen copy, 0x600 bytes; single owner unit020b797c"
+    },
+    {
+      "symbol": "data_ov007_02104598",
+      "address": "0x02104598",
+      "size": "0x600",
+      "binding": "STB_GLOBAL",
+      "evidence": "BG screen copy, 0x600 bytes; single owner unit020b797c"
+    }
+  ],
   "notes": [
-    "Text only: the .data, .rodata and bss stay ROM-owned and are reached by extern, as the one-function sources did.",
+    "The .data and .rodata.menu stay as already claimed. BSS 0x0210345c..0x02104b98 is defined here. data_ov007_02103458 stays extern: it is a u16 and the next symbol is 4 bytes later.",
     "Folded from 27 sources (7 C, 20 C++). Their shadow layouts are merged: the window record data_ov007_02102ddc is one Ov007MessageWindow (it was an int array, a char array and three partial structs), the window's two sprites are Ov007Sprite (they were char *, int and two shadow structs), and the plane table data_ov007_02103478 is one s32 *[3] (it was spelled int, int [], int *[], u32 *[] and a three-int struct).",
     "The unit is compiled under one file-level #pragma opt_loop_invariants off, which func_ov007_020b8d48 needs (its glyph loop) and the other 26 functions tolerate; there is no per-function pragma bracket. func_ov007_020b8690 keeps the pragma-free null-guard shape from notes/mwccarm-codegen.md 6dh."
   ],
@@ -365,11 +455,17 @@
           "end": "0x02102f28",
           "differingBytes": 0,
           "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x0210345c",
+          "end": "0x02104b98",
+          "comparison": "NOBITS -- symbol/module gates"
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 41
+          "LICENSED": 53
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -380,110 +476,147 @@
           {
             "section": ".rodata.menu",
             "original": [
-              6,
-              7,
               8,
-              9,
-              10,
-              12,
-              13,
               14,
+              15,
               16,
-              17
+              17,
+              20,
+              21,
+              22,
+              24,
+              25
             ],
             "desired": [
-              6,
-              10,
-              9,
-              7,
               8,
-              12,
-              13,
               14,
+              15,
               16,
-              17
+              17,
+              20,
+              21,
+              22,
+              24,
+              25
             ]
           },
           {
             "section": ".data",
             "original": [
+              7,
+              19,
+              23,
+              26
+            ],
+            "desired": [
+              7,
+              19,
+              26,
+              23
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
               5,
+              6,
+              9,
+              10,
               11,
-              15,
-              18
+              12,
+              13,
+              18,
+              27,
+              28,
+              29,
+              30
             ],
             "desired": [
               5,
+              9,
+              12,
+              13,
               11,
+              6,
+              10,
               18,
-              15
+              27,
+              29,
+              30,
+              28
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".rodata.menu",
+              "section": ".data",
               "original": [
-                6,
                 7,
-                8,
-                9,
-                10,
-                12,
-                13,
-                14,
-                16,
-                17
+                19,
+                23,
+                26
               ],
               "desired": [
-                6,
-                10,
-                9,
                 7,
-                8,
-                12,
-                13,
-                14,
-                16,
-                17
+                19,
+                26,
+                23
               ],
               "slots": [
-                6,
                 7,
-                8,
-                9,
-                10,
-                12,
-                13,
-                14,
-                16,
-                17
+                19,
+                23,
+                26
               ]
             },
             {
-              "section": ".data",
+              "section": ".bss",
               "original": [
                 5,
+                6,
+                9,
+                10,
                 11,
-                15,
-                18
+                12,
+                13,
+                18,
+                27,
+                28,
+                29,
+                30
               ],
               "desired": [
                 5,
+                9,
+                12,
+                13,
                 11,
+                6,
+                10,
                 18,
-                15
+                27,
+                29,
+                30,
+                28
               ],
               "slots": [
                 5,
+                6,
+                9,
+                10,
                 11,
-                15,
-                18
+                12,
+                13,
+                18,
+                27,
+                28,
+                29,
+                30
               ]
             }
           ],
-          "symbolIndices": 14,
+          "symbolIndices": 16,
           "sectionLinks": 0,
           "sectionInfos": 0,
           "error": null

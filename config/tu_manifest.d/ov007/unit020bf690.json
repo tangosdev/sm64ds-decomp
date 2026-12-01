@@ -11,11 +11,17 @@
     "module shape: init ScreenFade_Create is a direct callee of the menu's init dispatcher func_ov007_020b7138 and teardown ScreenFade_Destroy of the teardown dispatcher func_ov007_020b6f4c, as for the other menu modules; RequestScreenFade is the module's entry for the rest of the menu.",
     "start edge: func_ov007_020bf630 references no ov007 data and sits after the 0x02104bd4 block's users. End edge (medium): func_ov007_020bfd70 references no ov007 data and is called only from func_ov007_020be0dc and func_ov007_020be7a0, the module whose bss block is 0x02104bc0, so it is left out."
   ],
+  "production_mode": "intact-object",
   "sections": [
     {
       "name": ".text",
       "start": "0x020bf690",
       "end": "0x020bfd70"
+    },
+    {
+      "name": ".bss",
+      "start": "0x02104bd8",
+      "end": "0x02104bdc"
     }
   ],
   "functions": [
@@ -70,7 +76,15 @@
     }
   ],
   "data": [],
-  "bss": [],
+  "bss": [
+    {
+      "symbol": "sScreenFade",
+      "address": "0x02104bd8",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Ov007Fade * allocated by ScreenFade_Create"
+    }
+  ],
   "compiler_only_output": [
     {
       "symbol": "_ZN7Vector3D1Ev",
@@ -81,7 +95,7 @@
     }
   ],
   "notes": [
-    "Text only: the bss word 0x02104bd8 stays ROM-owned and is reached by extern, as the one-function sources did.",
+    "sScreenFade is the .bss pointer for this unit.",
     "Folded from 7 one-function sources, one of them src/RequestScreenFade.c. Each had its own partial view of the fade record and of Transition_Create's transition; the unit has one 0x14-byte Ov007Fade, one Ov007Transition and the model and camera slots it touches, and keeps every function's ROM name under C linkage.",
     "func_ov007_020bfbdc's point was a POD twin of Vector3 (Ov007Point), kept so the object would not emit ~Vector3; it is a Vector3, and the destructor is the deadstripped duplicate above."
   ],
@@ -113,6 +127,75 @@
       "data": [],
       "dataExternalized": [],
       "canonicalDuplicates": []
+    },
+    "linkcheck": {
+      "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
+      "result": "scratch-data-verified",
+      "scratch": "build/tu/ov007-unit020bf690/link (gitignored)",
+      "phases": {
+        "delink": true,
+        "lcf": true,
+        "compile": true,
+        "link": true,
+        "checkModules": true,
+        "checkSymbols": true,
+        "rom": true
+      },
+      "tuRange": {
+        "start": "0x020bf690",
+        "end": "0x020bfd70",
+        "differingBytes": 0,
+        "firstDiff": null
+      },
+      "tuRanges": [
+        {
+          "section": ".text",
+          "start": "0x020bf690",
+          "end": "0x020bfd70",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".bss",
+          "start": "0x02104bd8",
+          "end": "0x02104bdc",
+          "comparison": "NOBITS -- symbol/module gates"
+        }
+      ],
+      "objectAudit": {
+        "counts": {
+          "LICENSED": 8
+        },
+        "emittedTextOrderIsRomAscending": true,
+        "nonLicensedSymbols": [],
+        "unlicensedSections": []
+      },
+      "nontextSectionOrder": {
+        "groups": [
+          {
+            "section": ".bss",
+            "original": [
+              5
+            ],
+            "desired": [
+              5
+            ]
+          }
+        ],
+        "objisolate": null,
+        "errors": null
+      },
+      "linkedStorageAliases": null,
+      "symbolCheckNewVsBaseline": [],
+      "symbolCheckErrors": [],
+      "symbolCheckBaselineErrors": [],
+      "moduleSetSha256": "f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b",
+      "rom": {
+        "bytes": 16777216,
+        "sha256": "d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8",
+        "matchesStockRom": true
+      },
+      "linkerOutput": null
     }
   }
 }

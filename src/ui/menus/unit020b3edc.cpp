@@ -1,5 +1,6 @@
 //cpp
-/* unit020b3edc -- ov007 unit 0x020b3edc..0x020b413c: 4 functions, .text only.
+/* unit020b3edc -- ov007 unit 0x020b3edc..0x020b413c: 4 functions and the
+ * file-cache bss 0x02103368..0x02103428.
  *
  * The title menu's file cache. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
@@ -39,9 +40,9 @@
 typedef void *(*Ov007FileLoad)(u16 id);
 typedef void (*Ov007FileRelease)(void *file);
 
-extern Ov007FileLoad data_ov007_02103368;
-extern Ov007FileRelease data_ov007_0210336c;
-extern void *data_ov007_02103370[];
+Ov007FileLoad data_ov007_02103368;
+Ov007FileRelease data_ov007_0210336c;
+void *data_ov007_02103370[46];
 /* the file id each slot loads */
 extern const u16 data_ov007_020d7584[];
 

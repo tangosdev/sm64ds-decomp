@@ -83,7 +83,7 @@ typedef struct Vec3Words {
 } Vec3Words;
 
 extern Ov007PickerScene *sPickerScene;
-extern Ov007PickerSprites *sPickerSprites;
+Ov007PickerSprites *sPickerSprites;
 /* PickerScene_UpdateIntro's settle counter, -1 until the drawing is complete */
 extern s16 data_ov007_02104b98[];
 
