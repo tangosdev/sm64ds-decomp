@@ -226,18 +226,6 @@ extern McapStateRec data_ov002_0210df44, data_ov002_0210df54;
 extern McapStateRec data_ov002_0210df64, data_ov002_0210df74;
 extern McapStateRec data_ov002_0210df84;
 
-/* The 18 pointer-to-member source records the initializer copies from (ov002
-   .data 0x0210951c..95a4), ROM data this unit only names. */
-extern McapStatePmf data_ov002_0210951c, data_ov002_02109524;
-extern McapStatePmf data_ov002_0210952c, data_ov002_02109534;
-extern McapStatePmf data_ov002_0210953c, data_ov002_02109544;
-extern McapStatePmf data_ov002_0210954c, data_ov002_02109554;
-extern McapStatePmf data_ov002_0210955c, data_ov002_02109564;
-extern McapStatePmf data_ov002_0210956c, data_ov002_02109574;
-extern McapStatePmf data_ov002_0210957c, data_ov002_02109584;
-extern McapStatePmf data_ov002_0210958c, data_ov002_02109594;
-extern McapStatePmf data_ov002_0210959c, data_ov002_021095a4;
-
 extern SharedFilePtr *const data_ov002_020ff0a0[];
 extern SharedFilePtr *const data_ov002_020ff0ac[];
 extern SharedFilePtr *const data_ov002_020ff0b8[];
@@ -1356,16 +1344,17 @@ AnimFile data_ov002_0210de00(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
 AnimFile data_ov002_0210de58(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
 AnimFile data_ov002_0210de18(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
 
-/* The nine state records, in copy order: { enter, per-frame }. */
-McapStateRec data_ov002_0210df64 = { data_ov002_02109534, data_ov002_0210952c };
-McapStateRec data_ov002_0210df84 = { data_ov002_02109524, data_ov002_0210958c };
-McapStateRec data_ov002_0210df04 = { data_ov002_0210959c, data_ov002_02109544 };
-McapStateRec data_ov002_0210df24 = { data_ov002_0210955c, data_ov002_02109564 };
-McapStateRec data_ov002_0210df34 = { data_ov002_0210956c, data_ov002_02109574 };
-McapStateRec data_ov002_0210df54 = { data_ov002_0210957c, data_ov002_0210954c };
-McapStateRec data_ov002_0210df74 = {data_ov002_02109594, data_ov002_02109554};
-McapStateRec data_ov002_0210df14 = {data_ov002_0210951c, data_ov002_021095a4};
-McapStateRec data_ov002_0210df44 = {data_ov002_02109584, data_ov002_0210953c};
+/* The nine state records, in copy order: { enter, per-frame }.
+   Each &member materializes its own 8-byte .data constant. */
+McapStateRec data_ov002_0210df64 = {&daObjMarioCap_c::InitWait, &daObjMarioCap_c::Wait};
+McapStateRec data_ov002_0210df84 = {&daObjMarioCap_c::InitTimedWait, &daObjMarioCap_c::TimedWait};
+McapStateRec data_ov002_0210df04 = {&daObjMarioCap_c::InitTouchWait, &daObjMarioCap_c::TouchWait};
+McapStateRec data_ov002_0210df24 = {&daObjMarioCap_c::InitTimedWait2, &daObjMarioCap_c::TimedWait2};
+McapStateRec data_ov002_0210df34 = {&daObjMarioCap_c::InitSlide, &daObjMarioCap_c::Slide};
+McapStateRec data_ov002_0210df54 = {&daObjMarioCap_c::InitTaken, &daObjMarioCap_c::Taken};
+McapStateRec data_ov002_0210df74 = {&daObjMarioCap_c::InitAnim, &daObjMarioCap_c::Anim};
+McapStateRec data_ov002_0210df14 = {&daObjMarioCap_c::InitFall, &daObjMarioCap_c::Fall};
+McapStateRec data_ov002_0210df44 = {&daObjMarioCap_c::InitDormant, &daObjMarioCap_c::Dormant};
 
 /* Initialized data this file is the only complete referrer for. */
 SharedFilePtr *const data_ov002_020ff0a0[3] = {

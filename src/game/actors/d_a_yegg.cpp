@@ -126,7 +126,9 @@ extern const s16 data_ov002_021000a8[];
    clash with these. */
 
 extern int func_02035638(dBgCh_Actr *clsn);
-extern SharedFilePtr *data_ov002_021000a0[];
+extern ModelFile data_ov002_0210e7d8;
+extern ModelFile data_ov002_0210e3a0;
+extern SharedFilePtr *const data_ov002_021000a0[2];
 /* Was spelled `func_02123804`, a name no symbols.txt defines. ov002's relocs
    record the call at 0x020ec718 as `overlays(77,78,79,80)`: four same-base
    overlays each put a function at 0x02123804. The call is gated on actor
@@ -1399,6 +1401,12 @@ Entry data_ov002_02110a5c[4] = {
     {&daYegg_c::EnterSeek, &daYegg_c::ExecuteSeek},
     {&daYegg_c::EnterWobble, &daYegg_c::ExecuteWobble},
     {&daYegg_c::EnterDrop, &daYegg_c::ExecuteDrop},
+};
+
+/* The two egg models, normal then the other variant. */
+SharedFilePtr *const data_ov002_021000a0[2] = {
+    &data_ov002_0210e7d8,
+    &data_ov002_0210e3a0,
 };
 
 /* Initialized data this file is the only complete referrer for. */

@@ -372,7 +372,7 @@ extern short gPlayerHealth[];
 extern short gNumCoins[];
 extern short data_020a4bc0;
 extern short data_020a4bc4;
-extern short data_ov002_020ff0d0[];
+extern const short data_ov002_020ff0d0[];
 extern short data_ov002_0210c310[];
 extern short data_ov002_02110af4;
 extern short data_ov003_020b1764[];

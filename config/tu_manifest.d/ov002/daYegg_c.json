@@ -39,7 +39,7 @@
     },
     {
       "name": ".rodata",
-      "start": "0x021000a8",
+      "start": "0x021000a0",
       "end": "0x021000b8"
     }
   ],
@@ -527,7 +527,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -573,7 +573,7 @@
         },
         {
           "section": ".rodata",
-          "start": "0x021000a8",
+          "start": "0x021000a0",
           "end": "0x021000b8",
           "differingBytes": 0,
           "firstDiff": null
@@ -581,7 +581,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 44
+          "LICENSED": 46
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -592,19 +592,19 @@
           {
             "section": ".init",
             "original": [
-              105
+              108
             ],
             "desired": [
-              105
+              108
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              103
+              106
             ],
             "desired": [
-              103
+              106
             ]
           },
           {
@@ -637,6 +637,17 @@
             ],
             "desired": [
               85
+            ]
+          },
+          {
+            "section": ".rodata",
+            "original": [
+              86,
+              88
+            ],
+            "desired": [
+              86,
+              88
             ]
           }
         ],
@@ -716,6 +727,26 @@
   ],
   "production_mode": "intact-object",
   "relocations": [
+    {
+      "section": ".rodata",
+      "source": "0x021000a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov002_0210e7d8",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210e7d8"
+    },
+    {
+      "section": ".rodata",
+      "source": "0x021000a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov002_0210e3a0",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x0210e3a0"
+    },
     {
       "section": ".init",
       "source": "0x021071d0",
@@ -1002,6 +1033,13 @@
     }
   ],
   "rodata": [
+    {
+      "symbol": "data_ov002_021000a0",
+      "address": "0x021000a0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "the two egg model handles, normal variant then the other"
+    },
     {
       "symbol": "data_ov002_021000a8",
       "address": "0x021000a8",

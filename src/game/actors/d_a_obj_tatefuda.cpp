@@ -110,7 +110,7 @@ enum {
 };
 
 extern "C" {
-extern short data_ov002_020ff0d0[];
+extern const short data_ov002_020ff0d0[];
 extern const VecFx32 data_ov002_020ff0d4[];
 
 extern u8 data_0209d660;
@@ -1052,6 +1052,9 @@ Entry data_ov002_0210e084[5] = {
     { &daObjTatefuda_c::InitThrown,  &daObjTatefuda_c::Thrown  },
     { &daObjTatefuda_c::InitDropped, &daObjTatefuda_c::Dropped },
 };
+
+/* Pose X angles for a held sign: upright, then the front-slide pose. */
+const short data_ov002_020ff0d0[2] = {(short)0x8000, (short)0xc000};
 
 /* Initialized data this file is the only complete referrer for. */
 const VecFx32 data_ov002_020ff0d4[2] = {

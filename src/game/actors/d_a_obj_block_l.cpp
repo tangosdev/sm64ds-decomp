@@ -43,7 +43,8 @@ struct BigBrickBlockAssets {
    local copy in Render is a VecFx32. */
 
 extern BigBrickBlockAssets data_ov002_02108ab0[];
-extern VecFx32 data_ov002_021089e0;
+/* Star-block (actor 0x10) render scale. */
+VecFx32 data_ov002_021089e0 = {0x1800, 0x1800, 0x1800};
 extern s8 gCurrentSublevel; /* current level */
 extern u8 gCurrentStarId;
 
