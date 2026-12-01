@@ -6644,7 +6644,7 @@ int daPly_c::func_ov002_020c7f10() {
 /* Picks the camera for a no-control kind: StartDanceCutscene(-1) for kinds 0, 1 and 0x11,
  * StartDanceCutscene(5) for kind 3, otherwise dCamera_c::SetNoControlState. Also starts
  * anim 0x19 (0xac underwater), zeroes the vertical speed and skips the ground update.
- * Called from func_ov002_020c7f10, func_ov002_020c8714 and func_ov002_020c965c. */
+ * Called from func_ov002_020c7f10, func_ov002_020c8714 and WaitForNoControlLanding. */
 void daPly_c::StartNoControlCamera() {
     extern dCamera_c *gCamera;
     u8 s = mNoCtrlKind;
@@ -13518,7 +13518,7 @@ dActor_c *daPly_c::FindEatTarget() {
     return best;
 }
 
-/* Zeroes mObjInMouth and calls func_ov002_020d71a0 to reset head model 3's anim. Called from
+/* Zeroes mObjInMouth and calls ResetYoshiMouthAnim to reset head model 3's anim. Called from
  * daBmb_c::Explode, daStar_c::Behavior, St_YoshiPower_Cleanup, St_YoshiPower_Main,
  * St_CrazedCrate_Main and func_ov002_020d7430. */
 void daPly_c::ClearMouthObject() {
