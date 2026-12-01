@@ -74,8 +74,8 @@
     "pad_layout": 9
   },
   "totals": {
-    "c_extension": 492,
+    "c_extension": 491,
     "cpp_extension": 658,
-    "src_files": 1150
+    "src_files": 1149
   }
 }
