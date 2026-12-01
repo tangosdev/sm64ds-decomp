@@ -77,8 +77,8 @@ extern SharedFilePtr *const data_ov102_0214d70c[2] = {
     &gShellGreenModelFile,
     &gShellRedModelFile,
 };
-
 }
+
 /* -- other modules -- */
 int SurfaceInfo_TestFlag0x20(int *si);
 
