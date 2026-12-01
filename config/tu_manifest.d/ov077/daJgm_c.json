@@ -32,6 +32,11 @@
       "end": "0x021277d0"
     },
     {
+      "name": ".data",
+      "start": "0x021277e0",
+      "end": "0x02127830"
+    },
+    {
       "name": ".bss",
       "start": "0x02127b20",
       "end": "0x02127c14"
@@ -297,7 +302,78 @@
       "evidence": "two animation handle pointers"
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_ov077_021277e0",
+      "address": "0x021277e0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterHoverState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_021277e8",
+      "address": "0x021277e8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for UpdateThrowState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_021277f0",
+      "address": "0x021277f0",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterSpitState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_021277f8",
+      "address": "0x021277f8",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for UpdateFallState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_02127800",
+      "address": "0x02127800",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for UpdateYoshiMouthState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_02127808",
+      "address": "0x02127808",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for UpdateSpitState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_02127810",
+      "address": "0x02127810",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterFallState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_02127818",
+      "address": "0x02127818",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterYoshiMouthState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_02127820",
+      "address": "0x02127820",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for EnterThrowState; __sinit copies it into the state table. The adjustment word is zero"
+    },
+    {
+      "symbol": "data_ov077_02127828",
+      "address": "0x02127828",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "member-pointer constant for UpdateHoverState; __sinit copies it into the state table. The adjustment word is zero"
+    }
+  ],
   "bss": [
     {
       "symbol": "data_ov077_02127b20",
@@ -479,6 +555,66 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02127b7c"
+    },
+    {
+      "symbol": "data_ov077_021277e0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterHoverState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277e0"
+    },
+    {
+      "symbol": "data_ov077_021277e8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the UpdateThrowState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277e8"
+    },
+    {
+      "symbol": "data_ov077_021277f0",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterSpitState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277f0"
+    },
+    {
+      "symbol": "data_ov077_021277f8",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the UpdateFallState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277f8"
+    },
+    {
+      "symbol": "data_ov077_02127800",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the UpdateYoshiMouthState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127800"
+    },
+    {
+      "symbol": "data_ov077_02127808",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the UpdateSpitState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127808"
+    },
+    {
+      "symbol": "data_ov077_02127810",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterFallState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127810"
+    },
+    {
+      "symbol": "data_ov077_02127818",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterYoshiMouthState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127818"
+    },
+    {
+      "symbol": "data_ov077_02127820",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the EnterThrowState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127820"
+    },
+    {
+      "symbol": "data_ov077_02127828",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the UpdateHoverState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127828"
     }
   ],
   "relocations": [
@@ -991,6 +1127,106 @@
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b40"
+    },
+    {
+      "section": ".data",
+      "source": "0x021277e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c15EnterHoverStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x02124698"
+    },
+    {
+      "section": ".data",
+      "source": "0x021277e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c16UpdateThrowStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x021243c0"
+    },
+    {
+      "section": ".data",
+      "source": "0x021277f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c14EnterSpitStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x021241ac"
+    },
+    {
+      "section": ".data",
+      "source": "0x021277f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c15UpdateFallStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x02123fcc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02127800",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c21UpdateYoshiMouthStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x021242f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x02127808",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c15UpdateSpitStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x02124118"
+    },
+    {
+      "section": ".data",
+      "source": "0x02127810",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c14EnterFallStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x02124038"
+    },
+    {
+      "section": ".data",
+      "source": "0x02127818",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c20EnterYoshiMouthStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x02124394"
+    },
+    {
+      "section": ".data",
+      "source": "0x02127820",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c15EnterThrowStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x021244d4"
+    },
+    {
+      "section": ".data",
+      "source": "0x02127828",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7daJgm_c16UpdateHoverStateEv",
+      "addend": 0,
+      "target_module": "ov077",
+      "target_address": "0x02124564"
     }
   ],
   "notes": [
@@ -1073,7 +1309,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -1112,6 +1348,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x021277e0",
+          "end": "0x02127830",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02127b20",
           "end": "0x02127c14",
@@ -1120,7 +1363,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 51
+          "LICENSED": 63
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1129,131 +1372,223 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".init",
+            "section": ".rodata",
             "original": [
-              99
+              18,
+              20
             ],
             "desired": [
-              99
+              20,
+              18
+            ]
+          },
+          {
+            "section": ".init",
+            "original": [
+              124
+            ],
+            "desired": [
+              124
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              97
+              122
             ],
             "desired": [
-              97
+              122
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              5,
+              8,
+              10,
+              12,
+              16,
+              23,
+              26,
+              31,
+              34,
+              36
+            ],
+            "desired": [
+              16,
+              36,
+              31,
+              26,
+              12,
+              10,
+              23,
+              34,
+              5,
+              8
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13,
-              18,
-              23,
-              24,
+              7,
+              14,
+              15,
+              22,
               25,
-              26,
-              27,
               28,
-              31,
-              32,
-              35
+              33,
+              42,
+              43,
+              48,
+              49,
+              50,
+              53,
+              54,
+              55,
+              56,
+              59
             ],
             "desired": [
-              11,
-              12,
-              9,
-              8,
-              13,
-              5,
-              10,
-              31,
-              32,
-              18,
+              14,
+              22,
+              7,
+              15,
               25,
-              27,
-              24,
-              23,
               28,
-              26,
-              35
+              33,
+              42,
+              43,
+              48,
+              49,
+              50,
+              53,
+              54,
+              55,
+              56,
+              59
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".rodata",
+              "original": [
+                18,
+                20
+              ],
+              "desired": [
+                20,
+                18
+              ],
+              "slots": [
+                18,
+                20
+              ]
+            },
+            {
+              "section": ".data",
               "original": [
                 5,
                 8,
-                9,
                 10,
-                11,
                 12,
-                13,
-                18,
+                16,
                 23,
-                24,
-                25,
                 26,
-                27,
-                28,
                 31,
-                32,
-                35
+                34,
+                36
               ],
               "desired": [
-                11,
-                12,
-                9,
-                8,
-                13,
-                5,
-                10,
+                16,
+                36,
                 31,
-                32,
-                18,
-                25,
-                27,
-                24,
-                23,
-                28,
                 26,
-                35
+                12,
+                10,
+                23,
+                34,
+                5,
+                8
               ],
               "slots": [
                 5,
                 8,
-                9,
                 10,
-                11,
                 12,
-                13,
-                18,
+                16,
                 23,
-                24,
-                25,
                 26,
-                27,
-                28,
                 31,
-                32,
-                35
+                34,
+                36
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                7,
+                14,
+                15,
+                22,
+                25,
+                28,
+                33,
+                42,
+                43,
+                48,
+                49,
+                50,
+                53,
+                54,
+                55,
+                56,
+                59
+              ],
+              "desired": [
+                14,
+                22,
+                7,
+                15,
+                25,
+                28,
+                33,
+                42,
+                43,
+                48,
+                49,
+                50,
+                53,
+                54,
+                55,
+                56,
+                59
+              ],
+              "slots": [
+                7,
+                14,
+                15,
+                22,
+                25,
+                28,
+                33,
+                42,
+                43,
+                48,
+                49,
+                50,
+                53,
+                54,
+                55,
+                56,
+                59
               ]
             }
           ],
-          "symbolIndices": 17,
+          "symbolIndices": 29,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 12,
           "error": null
         },
         "errors": null
@@ -1388,9 +1723,59 @@
       "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin; re-keyed from @911 after this TU's local matrix-copy twin was retired (#4570); including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @966 to @907 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @907 to @915 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @915 to @909 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @909 to @896 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @896 to @908 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @908 to @913 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @913 to @905 after the spawn and throw positions became Vector3 members and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @905 to @907 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @919 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @917 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @921 to @950 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @950 to @948 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @948 to @947 when UpdateWallAndWater dropped its wall-surface temporary (measured from the compiled object). Re-keyed from @947 to @944 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @944 to @950 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@951",
+      "from": "@971",
       "to": "@967",
-      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin; re-keyed from @912 after this TU's local matrix-copy twin was retired (#4570); including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @967 to @908 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @908 to @916 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @916 to @910 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @910 to @897 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @897 to @909 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @909 to @914 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @914 to @906 after the spawn and throw positions became Vector3 members and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @906 to @908 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @920 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @918 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @922 to @951 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @951 to @949 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @949 to @948 when UpdateWallAndWater dropped its wall-surface temporary (measured from the compiled object). Re-keyed from @948 to @945 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @945 to @951 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp; the types.h Vector3 ctors shift this TU's per-TU @NNN uniquifier, so mwcc emits it under this name now; licensed under the existing pin; re-keyed from @912 after this TU's local matrix-copy twin was retired (#4570); including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @967 to @908 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @908 to @916 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @916 to @910 when the TU took the hand pass over the sine-table holdouts (measured from the compiled object). Re-keyed from @910 to @897 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @897 to @909 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @909 to @914 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @914 to @906 after the spawn and throw positions became Vector3 members and the scratch vectors Vector3 locals (measured from the compiled object). Re-keyed from @906 to @908 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @920 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @918 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @922 to @951 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @951 to @949 compiler temp; declaring Vec3_LslInPlace/Vec3_AsrInPlace once in math/CalcLib.h over Vector3 * drops this TU's local forward declaration and its casts, so mwcc numbers its temps differently; re-keyed by object pairing against the previous build, bytes unchanged (measured from the compiled object). Re-keyed from @949 to @948 when UpdateWallAndWater dropped its wall-surface temporary (measured from the compiled object). Re-keyed from @948 to @945 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @945 to @951 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @951 to @971 when the state-table member pointers became definitions in this TU (measured from the compiled object)."
+    },
+    {
+      "from": "@952",
+      "to": "data_ov077_021277e0",
+      "evidence": "compiler temp for the EnterHoverState member pointer; retail names that .data constant data_ov077_021277e0"
+    },
+    {
+      "from": "@954",
+      "to": "data_ov077_02127828",
+      "evidence": "compiler temp for the UpdateHoverState member pointer; retail names that .data constant data_ov077_02127828"
+    },
+    {
+      "from": "@956",
+      "to": "data_ov077_02127820",
+      "evidence": "compiler temp for the EnterThrowState member pointer; retail names that .data constant data_ov077_02127820"
+    },
+    {
+      "from": "@958",
+      "to": "data_ov077_021277e8",
+      "evidence": "compiler temp for the UpdateThrowState member pointer; retail names that .data constant data_ov077_021277e8"
+    },
+    {
+      "from": "@960",
+      "to": "data_ov077_02127818",
+      "evidence": "compiler temp for the EnterYoshiMouthState member pointer; retail names that .data constant data_ov077_02127818"
+    },
+    {
+      "from": "@962",
+      "to": "data_ov077_02127800",
+      "evidence": "compiler temp for the UpdateYoshiMouthState member pointer; retail names that .data constant data_ov077_02127800"
+    },
+    {
+      "from": "@964",
+      "to": "data_ov077_021277f0",
+      "evidence": "compiler temp for the EnterSpitState member pointer; retail names that .data constant data_ov077_021277f0"
+    },
+    {
+      "from": "@966",
+      "to": "data_ov077_02127808",
+      "evidence": "compiler temp for the UpdateSpitState member pointer; retail names that .data constant data_ov077_02127808"
+    },
+    {
+      "from": "@968",
+      "to": "data_ov077_02127810",
+      "evidence": "compiler temp for the EnterFallState member pointer; retail names that .data constant data_ov077_02127810"
+    },
+    {
+      "from": "@970",
+      "to": "data_ov077_021277f8",
+      "evidence": "compiler temp for the UpdateFallState member pointer; retail names that .data constant data_ov077_021277f8"
     }
   ]
 }
