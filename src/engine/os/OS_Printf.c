@@ -18,7 +18,12 @@
  * a development unit OS_PutStringInit picks the real console writer; in a
  * final ROM its body is compiled out, so it is empty and OS_PutString never
  * prints. Defined first, it lands highest, at 0x02057e30 above
- * string_put_char; the pointer is the file's one .data word, 0x0209a03c.
+ * string_put_char.
+ *
+ * leftover: the pointer is this file's one .data word, 0x0209a03c, still
+ * unclaimed: owning .data makes this an intact-object TU, which needs its
+ * own linkcheck admission. Until then OS_PutStringInit is global, not the
+ * SDK's static, because the pointer that names it is defined outside.
  */
 #include "types.h"
 #include "nitro/os/printf.h"
@@ -36,11 +41,9 @@ void string_put_char(printfStr *dest, int value);
 void string_fill_char(printfStr *dest, s8 value, int count);
 void string_put_string(printfStr *dest, const char *src, int count);
 
-static void OS_PutStringInit(const char *str) {
+void OS_PutStringInit(const char *str) {
     (void)str;
 }
-
-void (*OS_PutString)(const char *str) = OS_PutStringInit;
 
 /* value is an int, not pret's s8: OS_VSNPrintf passes it both a u8 and an
  * s8, and with a char parameter those calls would narrow them first. */

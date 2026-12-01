@@ -16,11 +16,6 @@
       "name": ".text",
       "start": "0x02057410",
       "end": "0x02057e34"
-    },
-    {
-      "name": ".data",
-      "start": "0x0209a03c",
-      "end": "0x0209a040"
     }
   ],
   "functions": [
@@ -71,19 +66,10 @@
       "address": "0x02057e30",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/arm9/0205/func_02057e30.c",
-      "ordinal": 6,
-      "binding": "STB_LOCAL"
+      "ordinal": 6
     }
   ],
-  "data": [
-    {
-      "symbol": "OS_PutString",
-      "address": "0x0209a03c",
-      "size": "0x4",
-      "binding": "STB_GLOBAL",
-      "evidence": "The ROM word is 0x02057e30, OS_PutStringInit; PutStartupNewlines and WFSi_ForceWakeupCard load it and call through it with a string, as the SDK's OS_PutString pointer is called."
-    }
-  ],
+  "data": [],
   "bss": [],
   "relocations": [],
   "compiler_only_output": [],
@@ -91,7 +77,8 @@
     "Hand-assembled, following arm9/FS_Rom: tu_map cannot segment arm9/main.",
     "All six were renamed from func_ names from their bodies in this change. symbols/actor_renames.tsv records the evidence.",
     "C, not C++, like arm9/MI_Memory: the SDK file is C. OS_VSNPrintf keeps the shard's body, including its two pragmas, which now sit at the end of the file so they reach no other function.",
-    "OS_PutStringInit and OS_PutString were folded in later, from the separate file src/unnamed/arm9/0205/func_02057e30.c and an unclaimed .data word. OS_PutStringInit is static, as in the SDK; its symbols.txt row is local."
+    "OS_PutStringInit was folded in later, from the separate file src/unnamed/arm9/0205/func_02057e30.c. It is global here, not the SDK's static: its pointer OS_PutString (0x0209a03c, the word after OS_IRQTable) is still unclaimed, and claiming .data makes this an intact-object TU, which needs its own linkcheck admission.",
+    "Text-only."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
