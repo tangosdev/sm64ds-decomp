@@ -1151,10 +1151,8 @@ int daPly_c::Despawn(unsigned char *params, int beginFrame, int endFrame) {
     return 1;
 }
 
-/* SetWalkSpeed: Kuppa-script command 12 (RunCommand table): stores
- * ScaleByCharFactor(0xa000) in mHorzSpeed, the per-frame step WalkToPos (command 1)
- * advances by
- */
+/* Kuppa-script command 12 (RunCommand table): sets mHorzSpeed to
+ * ScaleByCharFactor(0xa000), the per-frame step WalkToPos (command 1) advances by. */
 int daPly_c::SetWalkSpeed(unsigned char *params, int beginFrame, int endFrame) {
     mHorzSpeed = ScaleByCharFactor(0xa000);
     return 1;
@@ -1541,9 +1539,8 @@ int daPly_c::SetAnimScript(unsigned char *params, int beginFrame, int endFrame) 
     return 1;
 }
 
-/* KnockAway: Kuppa-script command 9: faces the record's angle, Hurt()s the player from
- * 0x50000 ahead, kicks him up (mSpeed.y 0x20000) and, for Luigi (param1 1), spawns kPtclKnockAwayA/B
- */
+/* Kuppa-script command 9: faces the record's angle and Hurt()s the player from 0x50000 ahead,
+ * kicking him up (mSpeed.y 0x20000). Luigi (param1 1) also spawns kPtclKnockAwayA/B. */
 int daPly_c::KnockAway(unsigned char *params, int beginFrame, int endFrame) {
     Vector3 out1, off1, out2, off2, v;
     this->mAngle.y = ReadUnalignedShort(params);
@@ -1613,8 +1610,7 @@ int daPly_c::PlayVoice(unsigned char *params, int beginFrame, int endFrame) {
     return 1;
 }
 
-/* FallAsleepCommand: Kuppa-script command 3: its whole body is FallAsleep()
- */
+/* Kuppa-script command 3: the whole body is FallAsleep(). */
 int daPly_c::FallAsleepCommand(unsigned char *params, int beginFrame, int endFrame) {
     FallAsleep();
     return 1;
@@ -2219,10 +2215,9 @@ int daPly_c::IsCollectingCap() {
     return 0;
 }
 
-/* StartCapChange: sets mCapFlags 5, mCapTimer 47 and the palette blend, then puts the body
- * and head models into blink polygon mode; the start of the cap change IsChangingCap
- * reports
- */
+/* Starts a cap change: sets mCapFlags 5, mCapTimer 47 and the palette blend, then puts the
+ * body and head models into blink polygon mode (IsChangingCap is true while mCapFlags is
+ * nonzero). Called from InitResources when the cap changed. */
 void daPly_c::StartCapChange() {
     mCapFlags = 5;
     mCapTimer = 47;
@@ -2271,16 +2266,14 @@ void daPly_c::LoadVsAnimFiles() {
     }
 }
 
-/* IsSignAnim: IsAnim(data_ov002_020ff220[i]) over the four-entry anim table
- * {71,72,45,100}; its only callers are the sign actors daObjTatefuda_c and daObjKanban_c
- */
+/* IsAnim on one of the four sign anims in data_ov002_020ff220 {71, 72, 45, 100}. Its only
+ * caller is daObjTatefuda_c; SetSignAnim starts the same anims. */
 int daPly_c::IsSignAnim(unsigned int i) {
     return this->IsAnim(data_ov002_020ff220[i]);
 }
 
-/* SetSignAnim: SetAnim(data_ov002_020ff220[a], ...), the starting counterpart of
- * IsSignAnim; callers are daObjKanban_c and daObjTatefuda_c
- */
+/* SetAnim on one of the four sign anims in data_ov002_020ff220; called by daObjKanban_c
+ * and daObjTatefuda_c. */
 void daPly_c::SetSignAnim(unsigned int a, int b, fx32 d, u16 e) {
     SetAnim(data_ov002_020ff220[a], b, d, e);
 }
@@ -2470,9 +2463,8 @@ int daPly_c::ScaleByStickMag(int speed, int minSpeed) {
     return speed;
 }
 
-/* ScaleGravityByCharFactor: scales a gravity value per character (Yoshi x0.9, param1 1 a
- * quarter, unchanged while Mega); every caller stores the result in mVertAccel
- */
+/* Scales a gravity value per character: unchanged while Mega, Yoshi (param1 3) x0.9, param1 1
+ * a quarter. Its callers store the result in mVertAccel. */
 int daPly_c::ScaleGravityByCharFactor(int value) {
     int character = param1;
     int isYoshi;
@@ -2511,10 +2503,9 @@ void daPly_c::AddClamped(int *p, int delta, int limit) {
     }
 }
 
-/* UpdatePosWithSurfaceForces: runs ApplyCurrentFlow and ApplyFloorPathPush (unless no-
- * control or off the floor) and then UpdatePos(clsn) with the speed scaled by the floor
- * normal
- */
+/* Per-frame position update: runs ApplyCurrentFlow (unless no-control) and
+ * ApplyFloorPathPush (on the floor or underwater), then UpdatePos(clsn) with the horizontal
+ * speed scaled by the floor normal's y while on the floor. Called from Behavior. */
 void daPly_c::UpdatePosWithSurfaceForces(dCc_c *clsn) {
     fx32 saved;
     unsigned char f = this->mIsNoControl;
@@ -2532,9 +2523,9 @@ void daPly_c::UpdatePosWithSurfaceForces(dCc_c *clsn) {
     func_ov002_020ce798();
 }
 
-/* LoopEndlessStairs: surface type 18 (CheckGroundEvents): below 80 stars shifts player and
- * camera by one constant offset (dCamera_c::Warp's sole caller) and re-probes the ground
- */
+/* Surface type 18, tested from CheckGroundEvents: with fewer than 80 stars (or any character
+ * but param1 0) shifts the player and the camera (dCamera_c::Warp, whose only caller this is)
+ * by the constant data_ov002_0210a590, then re-probes the ground below. */
 int daPly_c::LoopEndlessStairs() {
     extern dCamera_c *gCamera;
     Vector3 pos;
@@ -2598,9 +2589,8 @@ int daPly_c::GetSlopeDecel(int decelCoef) {
     return FX_MUL(decelCoef, factor);
 }
 
-/* SpawnMegaFootstep: while Mega on the walk anims 0x9e/0xa4, at frames 0xe/0x1c spawns the
- * kPtclHeavyStep family; callers UpdateWalkAnim and St_MetalWaterGround_Main
- */
+/* While Mega on the walk anims 0x9e/0xa4, spawns the kPtclHeavyStep family at frames
+ * 0xe/0x1c. Called from UpdateWalkAnim and St_MetalWaterGround_Main. */
 void daPly_c::SpawnMegaFootstep() {
     int flag;
     int id;
@@ -2668,9 +2658,8 @@ void daPly_c::SpawnMegaFootstep() {
     Particle::System::NewSimple(target, out.x, out.y, out.z);
 }
 
-/* SpawnCurrentFlowParticle: starts kPtclCurrentFlow 0x2bc behind the player along the flow
- * direction; callers ApplyCurrentFlow and func_ov002_020dec70
- */
+/* Starts kPtclCurrentFlow 0x2bc behind the player along the flow direction. Called from
+ * ApplyCurrentFlow and func_ov002_020dec70. */
 void daPly_c::SpawnCurrentFlowParticle(Vector3_16f v) {
     Vector3 pos(mPos.x - v.x * 0x2bc, mPos.y - v.y * 0x2bc, mPos.z - v.z * 0x2bc);
     mParticle1 = Particle::System::New(mParticle1, kPtclCurrentFlow, pos.x, pos.y, pos.z, &v, 0);
@@ -2702,10 +2691,9 @@ void daPly_c::PlaySlideSoundAndDust() {
                                         &mCamSpacePos, this->mHorzSpeed, 0);
 }
 
-/* SpawnMegaLandingPuff: Mega: kPtclMegaGroundPuff or its water variant at the feet,
- * otherwise stops the sub sound; callers St_Land_Init, St_Hurt_Main, St_Thrown_Main and
- * St_PunchKick_Main
- */
+/* Mega: spawns kPtclMegaGroundPuff, or its water variant, at the feet; otherwise calls
+ * dActor_c::func_0200fccc(0). Called from St_Land_Init, St_Hurt_Main, St_Thrown_Main and
+ * St_PunchKick_Main. */
 void daPly_c::SpawnMegaLandingPuff() {
     Vector3 v;
     if (gSubSoundID == 0x2e)
@@ -2726,20 +2714,17 @@ void daPly_c::SpawnMegaLandingPuff() {
     }
 }
 
+#define SIN(a) FX_SinCosTable_[((u16)(a) >> 4) * 2]
+#define COS(a) FX_SinCosTable_[((u16)(a) >> 4) * 2 + 1]
+
 /* daPly_c on a CLPS surface of type 0xb (a current/conveyor tile): the tile's
  * CLPS word names a two-node path whose direction is the push vector. Spawns the
  * flow particle (SpawnCurrentFlowParticle), keeps the surface loop sound alive, and
  * unless the player is metal, uncontrolled or in a blocked state, pushes the
  * player along the path: grounded states get a position nudge scaled by
  * data_ov002_020ff210[def->unk_004], airborne states get their horizontal
- * velocity bent toward the path direction. Returns 1 when the push applied. */
-#define SIN(a) FX_SinCosTable_[((u16)(a) >> 4) * 2]
-#define COS(a) FX_SinCosTable_[((u16)(a) >> 4) * 2 + 1]
-
-/* ApplyCurrentFlow: surface type 0xb with a floor path: builds the path's direction,
- * pushes the player along it by the path's speed class, spawns the flow particle and keeps
- * the surface loop sound alive
- */
+ * velocity bent toward the path direction. Returns 1 when the push applied.
+ * Called from UpdatePosWithSurfaceForces. */
 int daPly_c::ApplyCurrentFlow() {
     s32 n;
     s32 i;
@@ -2866,10 +2851,10 @@ int daPly_c::UpdateQuicksand() {
     return 0;
 }
 
-/* ApplyFloorPathPush: any other floor that carries a path id: the same direction-from-path
- * push (speed class table data_ov002_020ff200), skipped for metal, no-control, shell and
- * debug-fly; callers UpdatePosWithSurfaceForces and St_DeadPit_Main
- */
+/* Any other floor that carries a path id: the same direction-from-path push as
+ * ApplyCurrentFlow (speed class table data_ov002_020ff200). Skipped for metal, for no-control
+ * when p1 is set, for two states and on surface type 0xb. Called from
+ * UpdatePosWithSurfaceForces and St_DeadPit_Main. */
 int daPly_c::ApplyFloorPathPush(int p1) {
     typedef unsigned char u8;
     typedef unsigned short u16;
@@ -3048,10 +3033,9 @@ int daPly_c::ApplySlopeAccel() {
     }
 }
 
-/* SnapToSlideGround: the slide states (SlideKick, ButtSlide, StomachSlide) call it each
- * frame: within 0xb4000 (0x28000 when sliding on ground) of the floor it snaps mPos.y to
- * mGroundY and reports success
- */
+/* Called each frame by the slide states (St_SlideKick, St_ButtSlide, St_StomachSlide): when
+ * the player is within 0xb4000 of the floor (0x28000 while sliding on the ground) snaps mPos.y
+ * to mGroundY and reports success. */
 int daPly_c::SnapToSlideGround() {
     if (mIsAirborne == 0)
         return 1;
@@ -3232,10 +3216,9 @@ int daPly_c::FloorIsSlippery() {
   return 0;
 }
 
-/* CheckWaterEntry: sets mIsInShallowWater from the surface height, splashes (or the Mega
- * ripple) when it changes while airborne, and sinks into the Swim state once 0x64000 below
- * the surface; sibling of CheckDeathBarrier and CheckFellOutOfWorld
- */
+/* Sets mIsInShallowWater from the water surface height y, splashes (or the Mega ripple) when
+ * that changes while airborne, and once the player is 0x64000 below the surface enters
+ * St_Swim (St_MetalWaterGround for metal or Mega). Called from CheckGroundEvents. */
 int daPly_c::CheckWaterEntry(int y) {
     int flag = (this->mIsInShallowWater != 0);
 
@@ -3282,10 +3265,9 @@ int daPly_c::CheckWaterEntry(int y) {
     return 1;
 }
 
-/* CheckGroundEvents: the per-frame floor check: death barrier, endless stairs, race timer
- * start/finish lines, lava burn, quicksand, CheckWaterEntry, ledge grab behind and
- * slippery floor, each able to change the state; caller UpdateGroundCollision
- */
+/* The per-frame floor check, called from UpdateGroundCollision: death barrier, endless
+ * stairs, race timer start and finish lines, lava burn, quicksand, CheckWaterEntry, ledge
+ * grab behind and slippery floor, each able to change the state. */
 int daPly_c::CheckGroundEvents() {
     int r;
     switch (this->mSurfaceType) {
@@ -3372,9 +3354,8 @@ int daPly_c::CheckGroundEvents() {
     return this->FloorIsSlippery();
 }
 
-/* UpdateGroundSubSound: in sublevels 0xc and 0x2e switches the sub sound by
- * mGroundSoundType (sets mGroundSubSoundActive); caller UpdateGroundCollision
- */
+/* In sublevels 0xc and 0x2e switches the sub sound by mGroundSoundType and sets
+ * mGroundSubSoundActive. Called from UpdateGroundCollision. */
 void daPly_c::UpdateGroundSubSound() {
     unsigned int a1, a2;
     int fx;
@@ -3408,10 +3389,8 @@ void daPly_c::UpdateGroundSubSound() {
         mGroundSubSoundActive = 0;
 }
 
-/* UpdateToxicDamage: while more than 0x64000 below mToxicSurfaceY hurts the player on a
- * timer, with the low-health warning loop at health 2; the header's mToxicSurfaceY comment
- * says the same
- */
+/* While more than 0x64000 below mToxicSurfaceY, hurts the player on a timer and plays the
+ * low-health warning loop at health 2 or less. Called from ProbeSurfaces. */
 void daPly_c::UpdateToxicDamage() {
     typedef unsigned char u8;
     if (mIsMetal != 0) return;
@@ -3447,9 +3426,9 @@ void daPly_c::UpdateToxicDamage() {
     mDamageTickTimer = 0;
 }
 
-/* ProbeSurfaces: resets mProbedGroundY, mGroundY and mWaterSurfaceY, then casts the ground
- * and water probes from 0xa0000 above the player; first step of UpdateGroundCollision
- */
+/* Resets mProbedGroundY, mGroundY and mWaterSurfaceY, casts the ground probe from 0xa0000
+ * above the player and the water and toxic probe from 0x12c000 above, then runs
+ * UpdateToxicDamage. Called from UpdateGroundCollision and SnapToFloor. */
 void daPly_c::ProbeSurfaces() {
     dBgCh_Gnd rg;
     Vector3 pos;
@@ -3528,9 +3507,8 @@ void daPly_c::SetFloorSurfaceInfo(const dBgPi &hit) {
     mFloorAngle = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
 }
 
-/* GetSlopeAngle: samples the ground 5 units ahead and behind along mPrevAngle.y + angle
- * and returns atan2 of the height difference over 0xa000
- */
+/* Samples the ground 5 units ahead of and behind the player along mPrevAngle.y + angle and
+ * returns the atan2 of the height difference over 0xa000. Called from TiltToFloor. */
 int daPly_c::GetSlopeAngle(int angle) {
     Vector3 v1;
     Vector3 v2;
@@ -3569,9 +3547,8 @@ int daPly_c::GetSlopeAngle(int angle) {
     }
 }
 
-/* TiltToFloor: on the ground, tilts mAngle.x/z to the floor normal through GetSlopeAngle
- * (scaled by speed when asked)
- */
+/* On the ground, tilts mAngle.x/z to the floor normal through GetSlopeAngle, scaled by
+ * speed when p1 is set. */
 void daPly_c::TiltToFloor(int p1) {
     if (mIsAirborne != 0)
         return;
@@ -3599,10 +3576,8 @@ void daPly_c::TiltToFloor(int p1) {
     }
 }
 
-/* IsWallAhead: casts a line dist ahead at the given height and returns 1 only for a
- * vertical wall (normal.y == 0); callers are the wall states' entry checks, St_Jump_Init
- * and St_Throw_Main
- */
+/* Casts a line dist ahead at the given height and returns 1 only for a vertical wall (normal
+ * y 0). Called from TryEnterOnWall, TryEnterWallSlide, St_Jump_Init and St_Throw_Main. */
 int daPly_c::IsWallAhead(int dist, int height) {
     int angle = (unsigned short)mAngle.y;
     dBgCh_Lin line;
@@ -3623,10 +3598,8 @@ int daPly_c::IsWallAhead(int dist, int height) {
     return 1;
 }
 
-/* TryEnterOnWall: on the ground, facing a wall within AngleDiff 0x4000, from Walk or
- * OnWall: sets the step from the angle and ChangeStates into St_OnWall; sole caller
- * CheckWallHit
- */
+/* On the ground, facing a wall within AngleDiff 0x4000, from St_Walk or St_OnWall: sets the
+ * step from the angle and enters St_OnWall. Called from CheckWallHit. */
 int daPly_c::TryEnterOnWall(int ang) {
     extern ControllerInput data_0209f498[];
     int d;
@@ -3669,10 +3642,9 @@ int daPly_c::TryEnterOnWall(int ang) {
     return 0;
 }
 
-/* TryEnterWallSlide: airborne and falling against a wall faster than 0x3000: Mario (param1
- * 0) ChangeStates into St_WallSlide, the others bounce back into St_Fall; caller
- * CheckWallHit
- */
+/* Airborne and moving horizontally at 0x3000 or more without rising: Mario (param1 0) enters
+ * St_WallSlide when a wall is ahead, other characters bounce back into St_Fall. Called from
+ * CheckWallHit. */
 int daPly_c::TryEnterWallSlide(int arg) {
     int a;
     int p;
@@ -3723,9 +3695,8 @@ int func_ov002_020c1e44(daPly_c *p, int x) {
 }
 }
 
-/* StartWallBonk: flips the heading away from the wall, enters St_Hurt with no damage and
- * spawns kPtclWallBonk; callers TryWallBonk, St_Shell_Main and St_Cannon_Main
- */
+/* Flips the heading away from the wall, enters St_Hurt with no damage and spawns
+ * kPtclWallBonk. Called from TryWallBonk, St_Shell_Main and St_Cannon_Main. */
 void daPly_c::StartWallBonk(int dmg) {
     typedef int Fx12;
     Vector3 out;
@@ -3763,10 +3734,9 @@ void daPly_c::StartWallBonk(int dmg) {
     TakeDamage(0, 1);
 }
 
-/* TryWallBonk: slide, dive, long-jump, fly and cannon-launch states hitting a wall above
- * speed 0x10000 call StartWallBonk (on a slide-type 1 floor it reflects the heading
- * instead); caller CheckWallHit
- */
+/* Dive, stomach slide, butt slide, long jump, fly and cannon-launch states hitting a wall
+ * above speed 0x10000 call StartWallBonk; on a slide-type 1 floor it reflects the heading
+ * instead (func_ov002_020c1e44). Called from CheckWallHit. */
 int daPly_c::TryWallBonk(int arg) {
     if (this->mSlideType == 1)
         return func_ov002_020c1e44(this, arg);
@@ -3790,9 +3760,8 @@ int daPly_c::TryWallBonk(int arg) {
     return 1;
 }
 
-/* CheckWallHit: the wall-contact dispatcher: TryWallBonk, then TryEnterWallSlide, then
- * TryEnterOnWall; caller UpdateMeshCollision
- */
+/* The wall-contact dispatcher: TryWallBonk, then TryEnterWallSlide, then TryEnterOnWall.
+ * Called from UpdateMeshCollision. */
 int daPly_c::CheckWallHit() {
     int ang;
     if (this->mIsUnderwater || this->mIsBalloon)
@@ -3813,9 +3782,8 @@ int daPly_c::CheckWallHit() {
     return this->TryEnterOnWall(ang);
 }
 
-/* SnapToFloorAlongLine: casts a line between the two points and, when it hits a floor of
- * class 1, moves the player to the hit and sets mSnapToFloor; sole caller SnapToFloor
- */
+/* Casts a line between the two points and, when it hits a floor of class 1, moves the player
+ * to the hit and sets mSnapToFloor. Called from SnapToFloor. */
 int daPly_c::SnapToFloorAlongLine(Vector3 *p1, Vector3 *p2) {
     dBgCh_Lin line;
     line.SetObjAndLine(*p1, *p2, this);
@@ -3832,9 +3800,8 @@ int daPly_c::SnapToFloorAlongLine(Vector3 *p1, Vector3 *p2) {
     return 0;
 }
 
-/* SnapToFloor: keeps the player glued to a class-1 floor as he walks over its edge (snap
- * within 0xc8000, otherwise a probe behind him); caller UpdateGroundCollision
- */
+/* Keeps the player glued to a class-1 floor as he walks over its edge: snaps within 0xc8000,
+ * otherwise probes behind him with SnapToFloorAlongLine. Called from UpdateGroundCollision. */
 int daPly_c::SnapToFloor() {
     Vector3 halfStep;
     Vector3 pos;
@@ -3903,10 +3870,8 @@ int daPly_c::SnapToFloor() {
     return 0;
 }
 
-/* UpdateMeshCollision: runs the player's mMeshClsn (water detection, vanish-surface
- * handling, floor results), then TryGrabLedge and CheckWallHit; caller
- * UpdateGroundCollision
- */
+/* Runs the player's mMeshClsn (water detection, vanish-surface handling, floor results),
+ * then TryGrabLedge and CheckWallHit. Called from UpdateGroundCollision. */
 void daPly_c::UpdateMeshCollision(int arg1) {
     int ret;
     Vector3 v;
@@ -4025,9 +3990,8 @@ void daPly_c::UpdateMeshCollision(int arg1) {
         return;
 }
 
-/* ArmQuicksandRunTimer: Luigi (param1 1): at run speed on the ground arms
- * mQuicksandRunTimer 30, which makes UpdateQuicksand skip sinking
- */
+/* Luigi (param1 1), not Mega: at run speed in St_Walk, or in St_Fall within 0x64000 of the
+ * peak, arms mQuicksandRunTimer 30, which makes UpdateQuicksand skip sinking. */
 void daPly_c::ArmQuicksandRunTimer() {
     if (param1 != 1)
         return;
@@ -4056,9 +4020,8 @@ void daPly_c::ArmQuicksandRunTimer() {
     }
 }
 
-/* ArmWaterRunTimer: Luigi (param1 1): arms mWaterRunTimer (0x3c or 0x1e) while he runs on
- * a water floor and latches mWaterRunLatch
- */
+/* Luigi (param1 1), not Mega: arms mWaterRunTimer (0x3c or 0x1e) while he runs on a water
+ * floor and latches mWaterRunLatch. */
 void daPly_c::ArmWaterRunTimer() {
     Vector3 v;
 
@@ -4157,10 +4120,9 @@ void daPly_c::ArmWaterRunTimer() {
     return;
 }
 
-/* UpdateGroundCollision: the whole ground step: ProbeSurfaces, slide type, SnapToFloor,
- * UpdateMeshCollision, ground sub sound, CheckGroundEvents, fell-out-of-world, squish, the
- * BgChEvt update and the two run timers
- */
+/* The whole ground step: ProbeSurfaces, slide type, SnapToFloor, UpdateMeshCollision,
+ * UpdateGroundSubSound, CheckGroundEvents, CheckFellOutOfWorld, TryEnterSquishState,
+ * CheckHazardSurfaces and the two run timers. */
 void daPly_c::UpdateGroundCollision() {
     ProbeSurfaces();
     mClsnFlags = 0;
@@ -4358,9 +4320,8 @@ void daPly_c::SplineGetWeights(fx32 *out) {
     }
 }
 
-/* SpawnJumboStarFlyParticles: transforms body bone 8 by the offset and starts
- * kPtclJumboStarFlyA/B there; the jumbo-star flight cutscene's emitter
- */
+/* Transforms body bone 8 by the offset and starts kPtclJumboStarFlyA/B there. Called from
+ * JumboStarCutsceneFlying and JumboStarCutsceneTakingOff. */
 void daPly_c::SpawnJumboStarFlyParticles(const Vector3 *offset) {
     unsigned int id = this->GetBodyModelID(param1 & 0xff, 0);
     Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[8];
@@ -5189,11 +5150,9 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
     return 0;
 }
 
-/* SetTalkLookTarget: in St_Talk before its first step, stores the look-at target *st in
- * mStateTarget and sets mStateWork 1 so the talk keeps facing it. Callers are daTrs_c,
- * passing its own mPos with x negated and y raised by 0xc8000, and daHanachan_c, passing
- * the segment it wants the player to face
- */
+/* While in St_Talk at step 0, stores the look-at target *st in mStateTarget and sets
+ * mStateWork 1. Called from daTrs_c, which passes its own mPos with x negated and y raised
+ * by 0xc8000, and from daHanachan_c, which passes mSegmentPos[0] raised by 0x8c000. */
 int daPly_c::SetTalkLookTarget(Vector3 *st) {
     if (!this->IsState(data_ov002_0211046c))
         return 0;
@@ -5339,9 +5298,9 @@ int daPly_c::St_BowserEarthquake_Init() {
     return 1;
 }
 
-/* HitByBowserLanding: its caller is Bowser's landing (daKpa_c::BowserLand); a vulnerable
- * player takes 0x300 damage and enters St_DeadHit at step 0, otherwise St_BowserEarthquake
- */
+/* Called from Bowser's landing (daKpa_c::BowserLand) with arg set when Bowser is 850 or more
+ * units away. A vulnerable player at arg 0 takes 0x300 damage and, if TakeDamage returns
+ * nonzero, enters St_DeadHit; every other case enters St_BowserEarthquake. */
 int daPly_c::HitByBowserLanding(unsigned char arg) {
     if (this->IsVulnerable() == 0)
         return 0;
@@ -6644,10 +6603,10 @@ int daPly_c::func_ov002_020c7f10() {
     return 0;
 }
 
-/* StartNoControlCamera: picks the camera cutscene by mNoCtrlKind: StartDanceCutscene for
- * kinds 0/1/0x11 (and 3), otherwise dCamera_c::SetNoControlState; called from the no-control
- * step handlers
- */
+/* Picks the camera for a no-control kind: StartDanceCutscene(-1) for kinds 0, 1 and 0x11,
+ * StartDanceCutscene(5) for kind 3, otherwise dCamera_c::SetNoControlState. Also starts
+ * anim 0x19 (0xac underwater), zeroes the vertical speed and skips the ground update.
+ * Called from func_ov002_020c7f10, func_ov002_020c8714 and func_ov002_020c965c. */
 void daPly_c::StartNoControlCamera() {
     extern dCamera_c *gCamera;
     u8 s = mNoCtrlKind;
@@ -6806,9 +6765,8 @@ int daPly_c::St_NoControl_Main() {
     return 1;
 }
 
-/* UpdateHeadTrackTarget: St_NoControl step 26: eases mAngleYSpeed toward the vertical
- * angle to mStateTarget (0x64000 up) and turns the head with it
- */
+/* St_NoControl step 26: eases mAngleYSpeed toward the vertical angle to mStateTarget
+ * (measured from 0x64000 above the player) and turns the head with it. */
 unsigned char daPly_c::UpdateHeadTrackTarget() {
     Vector3 v;
     short ang;
@@ -7341,10 +7299,9 @@ void daPly_c::func_ov002_020c97e0() {
     this->mSpeed.y = 0;
 }
 
-/* StartHeadTrackTarget: the no-control kind 18 init (daC_Jugem_c asks for
- * SetNoControlState(0x12)): sets step 0x1a, stands the player still in anim 0x47 so
- * UpdateHeadTrackTarget can follow mStateTarget
- */
+/* The no-control kind 18 init (daC_Jugem_c asks for SetNoControlState(0x12)): sets step
+ * 0x1a and stands the player still in anim 0x47 so UpdateHeadTrackTarget can follow
+ * mStateTarget. */
 void daPly_c::StartHeadTrackTarget() {
     mStateStep = 0x1a;
     mAngleYSpeed = 0;
@@ -8973,9 +8930,8 @@ int daPly_c::St_MetalWaterGround_Init() {
     return 1;
 }
 
-/* UpdateMegaWaterSurfaceEffect: while Mega within 0x180000 of the water height, spawns the
- * surface effect at the current speed; caller St_MetalWaterGround_Main
- */
+/* While Mega is less than 0x180000 below the water height, spawns the water surface effect
+ * at the current speed. Called from St_MetalWaterGround_Main. */
 void daPly_c::UpdateMegaWaterSurfaceEffect() {
     if (this->mIsMega == 0)
         return;
@@ -9668,9 +9624,8 @@ int daPly_c::IsHeadUnderwater() {
     return gWaterHeight - 0x50000 >= mPos.y + 0x3c000;
 }
 
-/* UpdateWaterCamera: hysteresis for the swim camera: SetWaterSurfaceState within 0x64000
- * of the surface, SetUnderwaterState past 0x12c000, toggling mStateWork bit 2
- */
+/* Hysteresis for the swim camera, toggling mStateWork bit 2: SetWaterSurfaceState when
+ * less than 0x64000 below gWaterHeight - 0x50000, SetUnderwaterState past 0x12c000. */
 void daPly_c::UpdateWaterCamera() {
     extern dCamera_c *gCamera;
     dCamera_c *g = gCamera;
@@ -9739,9 +9694,8 @@ int daPly_c::UpdateSwimHealth() {
     return 0;
 }
 
-/* ScaleSwimSpeed: FX_MUL(speed, data_ov002_020ff158[param1]), the per-character swim
- * factor; every caller is a St_Swim_Main speed target
- */
+/* FX_MUL(speed, data_ov002_020ff158[param1]), the per-character swim speed factor. Every
+ * caller is a St_Swim_Main speed target. */
 fx32 daPly_c::ScaleSwimSpeed(fx32 a) {
     fx32 t = data_ov002_020ff158[param1];
     return FX_MUL(a, t);
@@ -11218,9 +11172,8 @@ int daPly_c::St_WaitQuicksand_Init() {
     return 1;
 }
 
-/* HasSleepBubble: Yoshi (param1 3) in sleep stage 2 with mStatePhase 0; Render and the
- * bubble push test it
- */
+/* True for Yoshi (param1 3) in sleep stage 2 with mStatePhase 0. Render draws the sleep
+ * bubble on it and func_ov002_020e444c positions the bubble model. */
 int daPly_c::HasSleepBubble() {
 
     if (param1 == 3 && mSleepStage == 2 && mStatePhase == 0)
@@ -13289,11 +13242,10 @@ int daPly_c::func_ov002_020d6998() {
     return 0;
 }
 
-/* TrySwallowPlayer: Yoshi (this) tries to swallow another player (other, already checked
- * to be actor 0xbf by func_ov002_020d6998): checks IsVulnerable and that nobody is in the
- * mouth, then either swallows a spawned cap actor 0x10d (other's mCharacter differs from
- * its param1) or EatenByYoshi
- */
+/* Yoshi (this) tries to swallow another player that his attack hit (called from
+ * func_ov002_020d6998 for a player actor with param1 3): needs it vulnerable and nobody in
+ * the mouth, then either swallows a spawned cap actor 0x10d (when its mCharacter differs
+ * from its param1) or calls EatenByYoshi. */
 int daPly_c::TrySwallowPlayer(daPly_c *other) {
     Vector3 v;
     int b;
@@ -13386,10 +13338,9 @@ int daPly_c::TongueWallProbe() {
     return 1;
 }
 
-/* TakeIntoMouth: refuses actors with flags 0x60000, sets the yoshi-mouth flag 0x20000 on
- * the actor, stores mEatingPlayer/mObjInMouth and starts the mouth anim; callers are
- * TrySwallowPlayer and the Yoshi eat routine
- */
+/* Refuses actors with flags 0x60000; otherwise sets the Yoshi-mouth flag 0x20000 on the
+ * actor, stores mEatingPlayer and mObjInMouth and calls func_ov002_020d71ec(1). Called from
+ * func_ov002_020d6998 and TrySwallowPlayer. */
 int daPly_c::TakeIntoMouth(dActor_c *b) {
     if (IsFlagSet(b, 0x60000))
         return 0;
@@ -13436,10 +13387,9 @@ dActor_c *daPly_c::FindEatTarget() {
     return best;
 }
 
-/* ClearMouthObject: zeroes mObjInMouth and resets the mouth model; callers are
- * daBmb_c::Explode, daStar_c::Behavior and St_YoshiPower_Cleanup when the swallowed object
- * goes
- */
+/* Zeroes mObjInMouth and calls func_ov002_020d71a0 to reset head model 3's anim. Called from
+ * daBmb_c::Explode, daStar_c::Behavior, St_YoshiPower_Cleanup, St_YoshiPower_Main,
+ * St_CrazedCrate_Main and func_ov002_020d7430. */
 void daPly_c::ClearMouthObject() {
 
     this->mObjInMouth = 0;
