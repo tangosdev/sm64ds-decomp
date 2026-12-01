@@ -366,14 +366,9 @@ int da1up_c::UpdateExpiryCountdown(int n) {
 
 /* The first of the two file-scope `extern "C"` regions. Ordinal 9 is a class
    member function, so it cannot sit in one and a declaration written in its body
-   would mangle; these three have to be here. The shared actor egg-turn hook
-   and its forwarding helpers return void. Promotion had changed ordinal 14
-   from void to int to agree with the old hook declaration despite its void
-   terminal call. Ordinals 9, 19 and 22 now use this one void declaration;
-   ordinals 19 and 22 retain the player lookup result and its null test. */
+   would mangle; GiveLives has to be here. */
 extern "C" {
 void GiveLives(int count);
-void func_ov002_020bdf8c(daPly_c *player);
 }
 
 /* -------------------------------------------------------------------------- */
