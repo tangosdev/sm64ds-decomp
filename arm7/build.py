@@ -14,6 +14,16 @@ contiguous byte range, and the source is compiled and linked exactly once. Rows
 without the field keep the original one-function-one-object behavior. Grouped sources
 must account for mwccarm's .text input-section order (observed as reverse source
 order); arm7/match_one.py reports the linked placement of every member row.
+
+A row may instead carry the bare flag ``data``: the source is a C data table rather
+than a function, and the linker script places its .rodata/.data input sections instead
+of .text. mwccarm emits one section per variable with natural alignment, so data
+sources are one table per file and carry __attribute__((aligned(4))) where the natural
+alignment is smaller; mwldarm then inserts exactly the zero padding the retail layout
+carries (every retail table starts at a multiple of 4). A data row's size covers the
+table plus its trailing padding, so rows stay contiguous and gap objects stay a
+multiple of 4 bytes. ``. = ALIGN(4)`` at each output section's end emits the padding
+after a trailing sub-4 table (Pri2QBit at the end of main).
 """
 import argparse
 import hashlib
@@ -96,8 +106,10 @@ def load_swap(path=None):
     """Read swap rows.
 
     The first five whitespace-separated fields are the original format:
-    storage, size, symbol, source, region. Later fields are key=value metadata;
-    the only key currently defined is ``tu``.
+    storage, size, symbol, source, region. Later fields are key=value metadata
+    (the only key currently defined is ``tu``) or the bare flag ``data``, which
+    marks the row as a data table: the linker script places the object's
+    .rodata/.data sections rather than .text.
     """
     path = Path(path) if path is not None else HERE / "swap.txt"
     rows = []
@@ -112,7 +124,12 @@ def load_swap(path=None):
         extra = {}
         for field in fields[5:]:
             if "=" not in field:
-                swap_error(path, line_no, "metadata field %r is not key=value" % field)
+                if field != "data":
+                    swap_error(path, line_no, "metadata field %r is neither key=value nor 'data'" % field)
+                if "kind" in extra:
+                    swap_error(path, line_no, "metadata flag 'data' is repeated")
+                extra["kind"] = "data"
+                continue
             key, value = field.split("=", 1)
             if key != "tu":
                 swap_error(path, line_no, "unknown metadata key %r" % key)
@@ -128,9 +145,16 @@ def load_swap(path=None):
             size_value = int(size, 16)
         except ValueError:
             swap_error(path, line_no, "storage and size must be hexadecimal")
+        if extra.get("kind") == "data":
+            if size_value % 4:
+                swap_error(path, line_no, "data row size must be a multiple of 4 (include trailing padding)")
+            if storage_value % 4:
+                swap_error(path, line_no, "data row storage must be a multiple of 4")
+            if extra.get("tu"):
+                swap_error(path, line_no, "data rows do not group into translation units")
         rows.append({"storage": storage_value, "size": size_value, "symbol": symbol,
                      "source": HERE / source, "source_text": source, "region": region,
-                     "tu": extra.get("tu"), "line": line_no})
+                     "tu": extra.get("tu"), "kind": extra.get("kind", "text"), "line": line_no})
     return rows
 
 
@@ -151,7 +175,7 @@ def make_unit(members, tu=None):
         object_name = first["symbol"]
     return {"storage": storage, "size": end - storage, "source": first["source"],
             "source_text": first["source_text"], "region": first["region"],
-            "rows": members, "tu": tu, "object": object_name}
+            "rows": members, "tu": tu, "object": object_name, "kind": first.get("kind", "text")}
 
 
 def compile_units(rows):
@@ -279,6 +303,7 @@ def main():
     rows = load_swap(args.swap_file)
     units = compile_units(rows)
     objects, lcf_objs = [], {name: [] for name in REGIONS}
+    object_kind = {}
     for region, (off, length, base, _origin) in REGIONS.items():
         data = blob[off:off + length]
         parts = region_parts(data, base, [u for u in units if u["region"] == region])
@@ -295,6 +320,7 @@ def main():
                     run([asm, "-proc", "arm4t", "-o", build_dir / (name + ".o"), src], HERE)
                 else:
                     run([cc, *CFLAGS, "-c", "-o", build_dir / (name + ".o"), src], HERE)
+                object_kind[name + ".o"] = payload["kind"]
             objects.append(name + ".o")
             lcf_objs[region].append(name + ".o")
 
@@ -307,7 +333,13 @@ def main():
     lines.append("")
     for region in REGIONS:
         lines.append("    .%s : {" % region)
-        lines += ["        %s(.text)" % name for name in lcf_objs[region]]
+        for name in lcf_objs[region]:
+            if object_kind.get(name) == "data":
+                lines.append("        %s(.rodata)" % name)
+                lines.append("        %s(.data)" % name)
+            else:
+                lines.append("        %s(.text)" % name)
+        lines.append("        . = ALIGN(4);")
         lines += ["    } > %s" % region, ""]
     lines.append("}")
     (build_dir / "arm7.lcf").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

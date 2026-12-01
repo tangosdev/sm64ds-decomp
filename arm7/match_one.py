@@ -17,7 +17,7 @@ REPO = HERE.parent
 REGIONS = arm7_build.REGIONS
 CFLAGS = arm7_build.CFLAGS
 
-MAP_ROW_RE = re.compile(r"^\s*([0-9A-Fa-f]{8})\s+([0-9A-Fa-f]{8})\s+\.text\s+(\S+)\s+\(")
+MAP_ROW_RE = re.compile(r"^\s*([0-9A-Fa-f]{8})\s+([0-9A-Fa-f]{8})\s+\.(?:text|rodata|data)\s+(\S+)\s+\(")
 
 
 def run(cmd, cwd):
@@ -175,9 +175,13 @@ def verify_unit(unit, all_rows, blob, keep):
 
         origin = runtime(storage, region)
         entry = choose_entry(unit, obj)
+        if unit.get("kind") == "data":
+            section_lines = "        %s(.rodata)\n        %s(.data)\n        . = ALIGN(4);\n" % (obj.name, obj.name)
+        else:
+            section_lines = "        %s(.text)\n        . = ALIGN(4);\n" % obj.name
         lcf = tmp / "one.lcf"
-        lcf.write_text("MEMORY {\n    one : ORIGIN = 0x%08X, LENGTH = 0x10000 > one.bin\n}\n\nSECTIONS {\n%s\n\n    .one : {\n        %s(.text)\n    } > one\n}\n" % (
-            origin, "".join("    %s = 0x%08X;\n" % kv for kv in sorted(syms.items())), obj.name), encoding="utf-8", newline="\n")
+        lcf.write_text("MEMORY {\n    one : ORIGIN = 0x%08X, LENGTH = 0x10000 > one.bin\n}\n\nSECTIONS {\n%s\n\n    .one : {\n%s    } > one\n}\n" % (
+            origin, "".join("    %s = 0x%08X;\n" % kv for kv in sorted(syms.items())), section_lines), encoding="utf-8", newline="\n")
         run([ld, "-proc", "v4t", "-nostdlib", "-interworking", "-m", entry, "-nodead", "-map",
              "-msgstyle", "gcc", "-o", "one.elf", "one.lcf", obj.name], tmp)
         got = (tmp / "one.bin").read_bytes()
