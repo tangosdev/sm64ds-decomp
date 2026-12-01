@@ -3,18 +3,18 @@
  *
  * UPDOWN_LIFT (actor 0x1d) and HS_UPDOWN_LIFT (actor 0x1e) share this
  * class. param1's low nibble is the node the lift starts on. A 10-node
- * path in data_ov091_02134cdc (one 0x78-byte path per variant, each node
+ * path in sUpdownPaths (one 0x78-byte path per variant, each node
  * a 12-byte point) is rotated by mAngle.y and added to the spawn position.
  * Variant 0 is the default path, variant 1 when gCurrentSublevel (the level
  * id) is 7, variant 2 when the actor is HS_UPDOWN_LIFT. The step along
  * the path is data_ov091_021344e8[variant] (0x5000 for all three).
  *
  * param1 0xffff is not a riding lift. InitResources spawns one of those
- * at node 2, at the path's first point plus the Y of node 5
- * (data_ov091_02134d1c). Behavior of that watcher finds the two nearby
- * UPDOWN_LIFT actors, holds sound 0x8d until both are dead, and once the
- * player is far (mFlags bit 0x8 and DistToCPlayer > 0x7d0000) puts them
- * back on their spawn node through ResetToHome.
+ * at node 2, at the path's first point plus the Y of node 5.
+ * Behavior of that watcher finds the two nearby UPDOWN_LIFT actors,
+ * holds sound 0x8d until both are dead, and once the player is far
+ * (mFlags bit 0x8 and DistToCPlayer > 0x7d0000) puts them back on their
+ * spawn node through ResetToHome.
  *
  * Nodes 4..7 set mPitchStep to 0x2000; every other node clears it. The
  * shadow bobs with sin(mAngle.x) and scales with the height above mGroundY.
@@ -60,20 +60,12 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 
-/* Ten nodes, 0x78 bytes. Three of these sit at data_ov091_02134cdc. The nodes
+/* Ten nodes, 0x78 bytes. Three of these sit at sUpdownPaths. The nodes
    are the SDK's plain VecFx32 words: a Vector3 array would register an
    exit-time destructor the retail .init does not have, and MTX_MultVec43 and
    Vec3_Add take the VecFx32 as it is. */
 struct UpdownPath {
     VecFx32 node[10];
-};
-
-/* Node 5's Y, one word per path, stride 0x78. The symbol is 0x40 bytes
-   into the path table (node 5.y), which is what InitResources adds when
-   it spawns the watcher. */
-struct UpdownTopY {
-    s32 y;
-    u8 pad[0x74];
 };
 
 /* The file table at 0x02134c30 is three records of
@@ -92,8 +84,7 @@ struct UpdownClpsSlot {
     u32 pad8;
 };
 
-extern UpdownPath data_ov091_02134cdc[3];
-extern UpdownTopY data_ov091_02134d1c[3];
+extern UpdownPath sUpdownPaths[3];
 extern const s32 data_ov091_021344e8[3] = {
     0x5000,
     0x5000,
@@ -132,7 +123,7 @@ UpdownFileRow data_ov091_02134c30[3] = {
 };
 
 /* Node 5's Y of each path is the watcher's spawn height. */
-UpdownPath data_ov091_02134cdc[3] = {
+UpdownPath sUpdownPaths[3] = {
     {{
         {0x0, 0x5a000, 0x0},
         {0x0, 0x86000, -0x6a000},
@@ -202,7 +193,7 @@ void daObjRotateUpdownLift_c::ResetToHome() {
     mPos.z = mBasePos.z;
     mWaypointIndex = (param1 & 15);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx, &offset);
+    MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &offset);
     Vec3_Add(&pos, &mBasePos, &offset);
     mPos.x = pos.x;
     mPos.y = pos.y;
@@ -414,8 +405,8 @@ int daObjRotateUpdownLift_c::Behavior()
     if (prevIndex < 0)
         prevIndex = 9;
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx, &cur);
-    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[prevIndex], &gScratchMtx, &prev);
+    MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &cur);
+    MTX_MultVec43(&sUpdownPaths[mVariant].node[prevIndex], &gScratchMtx, &prev);
     Vec3_Add(&target, &mBasePos, &cur);
     Vec3_Sub(&remain, &mPos, &target);
     Vec3_Sub(&edge, &cur, &prev);
@@ -499,13 +490,13 @@ int daObjRotateUpdownLift_c::InitResources()
     mWaypointIndex = (param1 & 15);
 
     if (mWaypointIndex == 2) {
-        Vec3_Add(&spawnAt, &mBasePos, &data_ov091_02134cdc[mVariant].node[0]);
-        spawnAt.y += data_ov091_02134d1c[mVariant].y;
+        Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);
+        spawnAt.y += sUpdownPaths[mVariant].node[5].y;
         Spawn(0x1d, 0xffff, spawnAt, 0, mAreaId, -1);
     }
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&data_ov091_02134cdc[mVariant].node[mWaypointIndex], &gScratchMtx, &rotated);
+    MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &rotated);
     Vec3_Add(&placed, &mBasePos, &rotated);
     mPos.x = placed.x;
     mPos.y = placed.y;

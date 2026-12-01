@@ -11952,3 +11952,4 @@ arm9	0x02007b98	_ZN9dCamera_c13func_02007b98EPh	_ZN9dCamera_c24ApproachLookAtFro
 arm9	0x02008080	_ZN9dCamera_c13func_02008080Ev	_ZN9dCamera_c23AddDemoActorHeightToPosEv	coined (behavioural): script op: adds demo actor 0x13's y to pos.y
 arm9	0x020080b0	_ZN9dCamera_c13func_020080b0Ev	_ZN9dCamera_c23SetLookAtAboveDemoActorEv	coined (behavioural): script op: lookAt at demo actor 0x13, mScriptParam above it
 arm9	0x020080f0	_ZN9dCamera_c13func_020080f0Ev	_ZN9dCamera_c29ApproachHeightsAboveDemoActorEv	coined (behavioural): script op: eases pos.y and lookAt.y toward fixed heights above demo actor 0x13
+ov091	0x02134cdc	data_ov091_02134cdc	sUpdownPaths	house name (coined, s-prefix like sFlyPathState): three 10-node VecFx32 paths, one per lift variant; data_ov091_02134d1c is node 5 Y of path 0 (sUpdownPaths[v].node[5].y), not a separate table
