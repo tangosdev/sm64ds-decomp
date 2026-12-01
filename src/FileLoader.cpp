@@ -17,6 +17,10 @@
 #include "Memory.h"
 #include "Heap.h"
 
+/* Archive a path lookup mounted for itself. -1 means none. The three zero
+   bytes after it are ALIGNALL(4) before the next .data input. */
+signed char data_0208eb54 = -1;
+
 extern "C" {
 
 /* The 12 loaded-overlay slots LoadOverlay fills: the overlay id (-1 for a

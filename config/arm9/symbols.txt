@@ -3623,7 +3623,7 @@ _ZTV9dFdWipe_c kind:data(any) addr:0x0208ea9c
 _ZTV15dFdBrightness_c kind:data(any) addr:0x0208eacc
 _ZTV8dFader_c kind:data(any) addr:0x0208eafc
 _ZTV10dFdColor_c kind:data(any) addr:0x0208eb2c
-data_0208eb54 kind:data(any) addr:0x0208eb54
+data_0208eb54 kind:data(byte) addr:0x0208eb54
 data_0208eb58 kind:data(any) addr:0x0208eb58
 data_0208eb5c kind:data(any) addr:0x0208eb5c
 data_0208eb60 kind:data(any) addr:0x0208eb60
@@ -3657,14 +3657,14 @@ data_0208ecc4 kind:data(any) addr:0x0208ecc4
 data_0208ecd8 kind:data(any) addr:0x0208ecd8
 gArchiveTable kind:data(any) addr:0x0208ecf4
 data_0208edf8 kind:data(any) addr:0x0208edf8
-data_0208ee00 kind:data(any) addr:0x0208ee00
+data_0208ee00 kind:data(byte) addr:0x0208ee00
 _ZTIN8dGraph_c10callback_cE kind:data(any) addr:0x0208ee04
 _ZTVN8dGraph_c10callback_cE kind:data(any) addr:0x0208ee14
 _ZTSN8dGraph_c10callback_cE kind:data(any) addr:0x0208ee24
 gBacklightEnabled kind:data(any) addr:0x0208ee3c
 data_0208ee40 kind:data(any) addr:0x0208ee40
 gFrameStep kind:data(any) addr:0x0208ee44
-data_0208ee48 kind:data(any) addr:0x0208ee48
+data_0208ee48 kind:data(byte) addr:0x0208ee48
 data_0208ee4c kind:data(any) addr:0x0208ee4c
 data_0208ee50 kind:data(any) addr:0x0208ee50
 data_0208ee5c kind:data(any) addr:0x0208ee5c

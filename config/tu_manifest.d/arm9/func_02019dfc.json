@@ -17,6 +17,15 @@
       "end": "0x02019f10"
     },
     {
+      "name": ".data",
+      "start": "0x0208ee48",
+      "end": "0x0208ee4c",
+      "terminal_linker_fill": {
+        "alignment": 4,
+        "value": 0
+      }
+    },
+    {
       "name": ".bss",
       "start": "0x0209d4d4",
       "end": "0x0209d528"
@@ -80,7 +89,15 @@
       "ordinal": 7
     }
   ],
-  "data": [],
+  "data": [
+    {
+      "symbol": "data_0208ee48",
+      "address": "0x0208ee48",
+      "size": "0x1",
+      "binding": "STB_GLOBAL",
+      "evidence": "Byte cleared when data_0209fc68 is 6 and read by the fold path. Initial value is 1."
+    }
+  ],
   "rodata": [],
   "bss": [
     {
@@ -126,6 +143,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0208ee48",
+          "end": "0x0208ee4c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x0209d4d4",
           "end": "0x0209d528",
@@ -134,7 +158,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 9
+          "LICENSED": 10
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -143,12 +167,21 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".bss",
+            "section": ".data",
             "original": [
               5
             ],
             "desired": [
               5
+            ]
+          },
+          {
+            "section": ".bss",
+            "original": [
+              6
+            ],
+            "desired": [
+              6
             ]
           }
         ],

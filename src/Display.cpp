@@ -29,7 +29,9 @@ extern "C" int func_02019018(void);
 
 class dFdBrightness_c;
 
-extern u8 data_0208ee00;
+/* 3D engines are powered at boot. The three zero bytes after this are
+   ALIGNALL(4) before the next .data input. */
+u8 data_0208ee00 = 1;
 
 u8 gSubScreenLayers;
 u8 data_0209d458;
