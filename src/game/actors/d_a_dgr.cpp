@@ -65,14 +65,7 @@ daDgr_c *daDgr_c_classInit() {
 }
 
 extern "C" SpawnInfo<daDgr_c> g_profile_DONGURU = {
-    daDgr_c_classInit,
-    0x00a3,
-    0x0049,
-    0x12000002,
-    0,
-    0x00320000,
-    0x02000000,
-    0x02000000,
+    daDgr_c_classInit, 0x00a3, 0x0049, 0x12000002, 0, 0x00320000, 0x02000000, 0x02000000,
 };
 
 s32 daDgr_c::InitResources() {

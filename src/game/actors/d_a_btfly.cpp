@@ -490,14 +490,7 @@ daBtfly_c *daBtfly_c_classInit() {
 }
 
 extern "C" SpawnInfo<daBtfly_c> g_profile_BUTTERFLY = {
-    daBtfly_c_classInit,
-    0x0150,
-    0x0150,
-    0x00010002,
-    0x00032000,
-    0x00032000,
-    0x01000000,
-    0x00320000,
+    daBtfly_c_classInit, 0x0150, 0x0150, 0x00010002, 0x00032000, 0x00032000, 0x01000000, 0x00320000,
 };
 
 /* Static-init globals (was the handwritten __sinit_ov100_021473bc shard).

@@ -47,14 +47,7 @@ daObjPathLift_c *daObjPathLift_c_classInit() {
 }
 
 extern "C" SpawnInfo<daObjPathLift_c> g_profile_PATH_LIFT = {
-    daObjPathLift_c_classInit,
-    0x001f,
-    0x012b,
-    0x00000002,
-    0,
-    0x00300000,
-    0x01000000,
-    0x01000000,
+    daObjPathLift_c_classInit, 0x001f, 0x012b, 0x00000002, 0, 0x00300000, 0x01000000, 0x01000000,
 };
 
 int daObjPathLift_c::InitResources() {
