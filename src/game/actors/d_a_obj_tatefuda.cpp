@@ -116,10 +116,7 @@ extern const VecFx32 data_ov002_020ff0d4[];
 extern u8 data_0209d660;
 extern u8 data_0209d6bc;
 extern u8 gShowTouchScreenArrows;
-extern int func_ov002_020bec84(void *player, unsigned int i);
 extern unsigned int gNextActorUpdateMask;
-extern void hold_d_a_obj_tatefuda(void *self, KCL_File *f, const Matrix4x3 &m, s32 fix, s16 sh,
-                                  CLPS_Block &b);
 extern CLPS_Block data_ov002_0210d714;
 }
 extern void func_02012694(unsigned int a, const Vector3 *b);

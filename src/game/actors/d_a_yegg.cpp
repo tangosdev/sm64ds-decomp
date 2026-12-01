@@ -357,7 +357,7 @@ void daYegg_c::EnterDrop() {
 /* State 2 (WOBBLE), execute. While mWobbling is set it steps the X and Z tilt
  * (mAngle.x, mAngle.z) toward 0 by 0x400 a frame (a 64th of a turn) and clears
  * mWobbling once the X tilt and the Y angle are both 0. Otherwise it asks
- * func_ov002_020d5f98 about the daPly_c; on a yes, it sets the tilt from
+ * GetEggWobble about the daPly_c; on a yes, it sets the tilt from
  * the answer (b times two entries of the s16 table at 0x021000a8, indexed by
  * a*2) and sets mWobbling. Then, every frame: destroys the egg if
  * IsInsideEgg says no for the daPly_c, clears and updates the
@@ -373,7 +373,7 @@ void daYegg_c::ExecuteWobble() {
         }
     } else {
         unsigned char a, b;
-        if (mPlayer->func_ov002_020d5f98(&a, &b)) {
+        if (mPlayer->GetEggWobble(&a, &b)) {
             unsigned char ip;
             a = a * 2;
             ip = a;

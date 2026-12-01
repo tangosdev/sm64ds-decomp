@@ -281,7 +281,7 @@ struct daDemo_c : dActor_c {
         void WidenWindow(int);
         void SetupWidenWindow(int);
         void UpdateWidenWindow(int);
-        void ShrinkWindowTopAgain(int);
+        void ShrinkWindowTopUnused(int);
         void ShrinkWindowTop(int);
         void GrowWindow(int);
         void BeginOpenWindow(int);

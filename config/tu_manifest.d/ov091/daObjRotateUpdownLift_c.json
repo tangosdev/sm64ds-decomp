@@ -179,7 +179,7 @@
       "evidence": "three 12-byte file rows {model, collision, CLPS}; rows 0 and 1 share the object files, row 2 is HS_UPDOWN_LIFT"
     },
     {
-      "symbol": "data_ov091_02134cdc",
+      "symbol": "sUpdownPaths",
       "address": "0x02134cdc",
       "size": "0x168",
       "binding": "STB_GLOBAL",

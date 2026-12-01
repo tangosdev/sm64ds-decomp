@@ -194,21 +194,7 @@ extern ControllerInput data_0209f498[];
 }
 extern u8 NumStars(void);
 extern int func_020138dc(void);
-int UpdateWindowVS(void);
-void UpdateVS(void);
-void UpdateOpenMessageVS(void);
-void func_02032f9c(int a);
-void DisplayPlayerNameVS(int a0, int a1, int a2);
-void ClearTextLayerVS(int sub);
-void func_02033464(int arg0, int arg1, int arg2);
-void DisplayRecruitTextVS(void);
-void DisplayMessageVS(int a, int b, short c, int d);
-void DisplayCenteredMessageVS(int arg0);
-void DisplayControlSettingsTextVS(int param0);
-void DrawCenteredLinesVS(int p0, int p1);
 void Message_DrawLineBG2VS(void);
-void OpenMessageVS(int arg0);
-void LoadFont3D(void);
 
 /* The text cursor's current control record (data_0209fd0c). Bytes 3 and 4 are
  * a big-endian argument; 5 and 6 are the number-format mode and base. */

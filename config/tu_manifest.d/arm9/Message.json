@@ -9,7 +9,7 @@
     "contiguous linker run: 0x0201cb2c..0x0201fec8, 35 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
     "TOP EDGE: Message2.cpp ends where Message::SetTextGlobals begins at 0x0201cb2c. BOTTOM EDGE: Message::LoadText ends at 0x0201fec8, where func_0201fec8.cpp begins. SetTextGlobals, LoadFont and LoadText are no longer edge neighbours: they are members of this TU.",
     "CLASS-LOCAL COMPLETE: the run is every Message::* display entry point plus the message-window helpers they call (star-entry table walk, tile fill, BG clear), ending at the shared state reset ResetGlobals's consumers. DisplayText/Display self-calls resolve inside the TU.",
-    "UPPER EXTENSION (0x0201cb7c..0x0201ce10): func_0201cd08 is a display entry of the same shape as DisplaySaveStatusText, which follows it. It clears the BG0 message planes and draws two lines through DrawCenteredLines and Message_DrawCenteredLine, both members of this run, after the ResetGlobals reset. dScStage_c::UpdateMessage drives the window from the stage's frame: Message::UpdateWindow/Update, and Message::DisplaySaving for the 0x295 save prompt. It sits in the gap between the two Message runs and has no other home.",
+    "UPPER EXTENSION (0x0201cb7c..0x0201ce10): Message::DisplayBootConfirmText is a display entry of the same shape as DisplaySaveStatusText, which follows it. It clears the BG0 message planes and draws two lines through DrawCenteredLines and Message_DrawCenteredLine, both members of this run, after the ResetGlobals reset. dScStage_c::UpdateMessage drives the window from the stage's frame: Message::UpdateWindow/Update, and Message::DisplaySaving for the 0x295 save prompt. It sits in the gap between the two Message runs and has no other home.",
     ".bss EDGES: 0x0209d64c..0x0209e64c is one size-sorted run. mwcc places a TU's .bss objects in ascending size (notes/mwccarm-codegen.md 6dg), and the run climbs without a drop: 34 u8 (0x0209d64c..0x0209d6d0), four 16-bit words (0x0209d6d4..0x0209d6e0), the u8[4] choice table gMsgChoicePositions, ten words and pointers (0x0209d6e8..0x0209d70c), u8[0x3c] (0x0209d710) and the 0xf00-byte buffer data_0209d74c. BOTTOM: the 0x94-byte object at 0x0209d5b8 (read by func_0201a1bc/func_0201a244) drops to the u8 at 0x0209d64c. TOP: 0x0209e64c is a u8 again (read by func_020197b8, func_0201fec8, func_0201ffcc, func_02030790), the next TU's.",
     "ONE ORIGINAL TU, FIVE TREE FILES: every arm9 .text reference into the run (config/arm9/relocs.txt) comes from 0x0201ab04..0x0201fec8, which the tree tiles with src/Message2.cpp, src/ui/messages/_ZN7Message14SetTextGlobalsEv.cpp, this file, src/LoadFont.cpp and src/ui/messages/_ZN7Message8LoadTextEv.cpp; the only other references are the stage (dScStage_c methods, KuppaScript) and overlays. A linker never interleaves two TUs' .bss, and data_0209d6e8/data_0209d6ec, written only by Message::SetTextGlobals, sit between data_0209d6e4 (Message2.cpp) and data_0209d6f0 (both message files) with no size drop at either side, so SetTextGlobals shares the original TU; LoadFont (data_0209d698, data_0209d6f8) and LoadText (data_0209d6fc) do too. The VS twin corroborates it: Message3.cpp, one tree TU, holds SetTextGlobalsVS, LoadFont3D and LoadTextVS beside the twins of Message2.cpp's functions, and its own .bss likewise ends in a u8[0x3c] (0x0209fd20) followed by a glyph buffer (0x0209fd5c), both referenced only from Message3.cpp. The whole run is claimed here, in the largest fragment, because the tree has not merged the five files."
   ],
@@ -279,7 +279,7 @@
       "address": "0x0209d64c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, func_0201f138, OpenMessage. Global: also referenced from Message2.cpp."
+      "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, Message::OpenDemoMessage, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
       "symbol": "gMsgBoxLeft",
@@ -300,7 +300,7 @@
       "address": "0x0209d658",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, func_0201f138, OpenMessage. Global: also referenced from Message2.cpp."
+      "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, Message::OpenDemoMessage, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
       "symbol": "data_0209d65c",
@@ -349,7 +349,7 @@
       "address": "0x0209d674",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Referenced by LoadControllerModeText, Message::DisplayControllerModeText, Message::DisplaySaveStatusText, Message_DrawLineBG2, func_0201b100, DisplayGameOverText. Global: also referenced from Message2.cpp."
+      "evidence": "u8. Referenced by LoadControllerModeText, Message::DisplayControllerModeText, Message::DisplaySaveStatusText, Message_DrawLineBG2, Message::DrawGlyphRun, DisplayGameOverText. Global: also referenced from Message2.cpp."
     },
     {
       "symbol": "data_0209d678",
@@ -370,14 +370,14 @@
       "address": "0x0209d680",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, DisplayCreditText, func_0201f138, OpenMessage. Global: also referenced from Message2.cpp."
+      "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, DisplayCreditText, Message::OpenDemoMessage, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
       "symbol": "data_0209d684",
       "address": "0x0209d684",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Referenced by Message::Update, daMip_c::StateSaveTalkMain, daMky_c::St_StarEaten_Main, daMky_c::St_StarGrabbed_Main, daObjCloset_c::Behavior, daObjHatenaSwitch_c::Behavior, daObj_Mip_Key_c::StateCarried, daPgRcer_c::func_ov019_02111fec and 4 more. Global: also referenced from Message2.cpp, ov002, ov019, ov030, ov058, ov062, ov085."
+      "evidence": "u8. Referenced by Message::Update, daMip_c::StateSaveTalkMain, daMky_c::St_StarEaten_Main, daMky_c::St_StarGrabbed_Main, daObjCloset_c::Behavior, daObjHatenaSwitch_c::Behavior, daObj_Mip_Key_c::StateCarried, daPgRcer_c::StateShowInitText and 4 more. Global: also referenced from Message2.cpp, ov002, ov019, ov030, ov058, ov062, ov085."
     },
     {
       "symbol": "gMsgChoiceLine",

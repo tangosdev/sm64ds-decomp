@@ -61,7 +61,7 @@
  * (notes/model-rtti-names.md); this TU does not emit a homeless _ZTI.
  *
  * deslop leftovers:
- *   FadeInCredit, FadeOutCredit, ShrinkWindowTopAgain, ShrinkWindowTop and
+ *   FadeInCredit, FadeOutCredit, ShrinkWindowTopUnused, ShrinkWindowTop and
  *   UpdateStarFrame keep opt_common_subs off
  *   brackets. The brackets bind per-member only under defer_codegen off.
  *   UpdateBurst and the OAM tail family return a callee's r0 by
@@ -908,7 +908,9 @@ void StaffRoll::UpdateWidenWindow(int idx) {
     (this->*data_ov002_02110e24[sel])(idx);
 }
 
-void StaffRoll::ShrinkWindowTopAgain(int i) {
+/* Entry 3 of the open-window step table: a byte-identical copy of ShrinkWindowTop.
+ * Never selected, because ShrinkWindowTop resets the step to 0 when it finishes. */
+void StaffRoll::ShrinkWindowTopUnused(int i) {
     this->window[i].top += 0x1800;
     if (this->window[i].top >= 0x66000) {
         this->window[i].top = 0x66000;
@@ -3467,7 +3469,7 @@ StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep, &StaffRoll:
                                         &StaffRoll::UpdateWidenWindow};
 StaffRollStep data_ov002_02110e9c[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
                                         &StaffRoll::ShrinkWindowTop,
-                                        &StaffRoll::ShrinkWindowTopAgain};
+                                        &StaffRoll::ShrinkWindowTopUnused};
 StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::SetupWidenWindow, &StaffRoll::WidenWindow};
 StaffRollStep data_ov002_02110ebc[6] = {
     &StaffRoll::WaitCreditStart, &StaffRoll::WaitCreditBeforeFadeOut, &StaffRoll::FadeOutCredit,

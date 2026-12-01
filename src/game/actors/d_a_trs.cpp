@@ -139,10 +139,6 @@ unsigned int func_0201277c(unsigned int a);
 extern dCamera_c *gCamera;
 extern void func_02011cfc(void);
 extern const s16 data_ov063_0211e1c8[4] = {223, 224, 225, 226};
-/* The call at 0x02118004 relocates to overlays(27,55). r0 still holds the
-   state timer there, so the callee takes no object: ov055's free function at
-   0x02111264, not ov027's daObjSlIceBlock_c::CleanupResources. */
-extern int func_ov002_020c51d0(daPly_c *player, Vector3 *pos);
 extern int data_ov008_02111b6c;
 extern const s16 data_ov063_0211e1dc[4] = {219, 220, 221, 222};
 extern const s16 data_ov063_0211e1e4[4] = {235, 220, 221, 222};
@@ -1072,6 +1068,9 @@ void daTrs_c::UpdateKeyBooIntro() {
         if (this->mStateTimer < 30) {
             return;
         }
+        /* The call at 0x02118004 relocates to overlays(27,55). r0 still holds the
+           state timer there, so the callee takes no object: ov055's free function at
+           0x02111264, not ov027's daObjSlIceBlock_c::CleanupResources. */
         daLuigi_c::func_ov055_02111264();
         this->mSubState++;
         return;
