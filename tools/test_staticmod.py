@@ -163,18 +163,22 @@ class StaticmodConfigTests(unittest.TestCase):
                 with self.assertRaisesRegex(SM.StaticmodError, r"escapes its region's image span"):
                     SM.build("arm7", build_dir=root / "build", blob_override=blob)
 
-    def test_rename_variable_sections_ignores_undef_and_rejects_duplicates(self):
+    def test_resolve_variable_symbols_is_readonly_ignores_undef_and_resolves_locals(self):
         import struct
 
         # Build a minimal 32-bit LE ELF object with:
-        # 0: NULL, 1: .data (4 bytes), 2: .shstrtab, 3: .strtab, 4: .symtab
-        shstrtab = b"\0.data\0.shstrtab\0.strtab\0.symtab\0"
-        strtab = b"\0my_var\0"
-        # Sym 0: NULL, Sym 1: defined my_var in sec 1, Sym 2: UNDEF my_var (st_shndx=0)
+        # 0: NULL, 1: .data (4 bytes), 2: .bss (8 bytes), 3: .shstrtab, 4: .strtab, 5: .symtab
+        shstrtab = b"\0.data\0.bss\0.shstrtab\0.strtab\0.symtab\0"
+        strtab = b"\0my_var\0loc_buf$7\0"
+        # Sym 0: NULL
+        # Sym 1: defined my_var in .data (sec 1)
+        # Sym 2: UNDEF my_var (st_shndx=0) — must not clobber Sym 1
+        # Sym 3: function-local static loc_buf$7 in .bss (sec 2)
         symtab = (
             struct.pack("<IIIBBH", 0, 0, 0, 0, 0, 0)
             + struct.pack("<IIIBBH", 1, 0, 4, 0x11, 0, 1)
             + struct.pack("<IIIBBH", 1, 0, 0, 0x10, 0, 0)
+            + struct.pack("<IIIBBH", 8, 0, 8, 0x01, 0, 2)
         )
         data_sec = b"\x01\x02\x03\x04"
 
@@ -186,14 +190,15 @@ class StaticmodConfigTests(unittest.TestCase):
 
         ehdr = (
             b"\x7fELF\x01\x01\x01" + b"\0" * 9
-            + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, off_shdr, 0, 52, 0, 0, 40, 5, 2)
+            + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, off_shdr, 0, 52, 0, 0, 40, 6, 3)
         )
         shdrs = (
             struct.pack("<IIIIIIIIII", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
             + struct.pack("<IIIIIIIIII", 1, 1, 3, 0, off_data, len(data_sec), 0, 0, 4, 0)
-            + struct.pack("<IIIIIIIIII", 7, 3, 0, 0, off_shstr, len(shstrtab), 0, 0, 1, 0)
-            + struct.pack("<IIIIIIIIII", 17, 3, 0, 0, off_str, len(strtab), 0, 0, 1, 0)
-            + struct.pack("<IIIIIIIIII", 25, 2, 0, 0, off_sym, len(symtab), 3, 1, 4, 16)
+            + struct.pack("<IIIIIIIIII", 7, 8, 3, 0, off_shstr, 8, 0, 0, 4, 0)
+            + struct.pack("<IIIIIIIIII", 12, 3, 0, 0, off_shstr, len(shstrtab), 0, 0, 1, 0)
+            + struct.pack("<IIIIIIIIII", 22, 3, 0, 0, off_str, len(strtab), 0, 0, 1, 0)
+            + struct.pack("<IIIIIIIIII", 30, 2, 0, 0, off_sym, len(symtab), 4, 1, 4, 16)
         )
         elf = ehdr + data_sec + shstrtab + strtab + symtab + shdrs
 
@@ -201,10 +206,12 @@ class StaticmodConfigTests(unittest.TestCase):
             obj = pathlib.Path(td) / "a.o"
             obj.write_bytes(elf)
             with self.assertRaisesRegex(SM.StaticmodError, r"duplicate owner-placed"):
-                SM.rename_variable_sections(obj, ["my_var", "my_var"])
-            renamed, sizes = SM.rename_variable_sections(obj, ["my_var"])
-            self.assertEqual(renamed, {"my_var": ".d000"})
-            self.assertEqual(sizes, {"my_var": 4})
+                SM.resolve_variable_symbols(obj, ["my_var", "my_var"])
+            resolved, sizes = SM.resolve_variable_symbols(obj, ["my_var", "loc_buf"])
+            self.assertEqual(resolved, {"my_var": "my_var", "loc_buf": "loc_buf$7"})
+            self.assertEqual(sizes, {"my_var": 4, "loc_buf": 8})
+            # Verify the .o file was never modified on disk.
+            self.assertEqual(obj.read_bytes(), elf)
 
 
 class Arm7ModuleRegistrationTests(unittest.TestCase):

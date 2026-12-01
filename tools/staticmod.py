@@ -22,9 +22,9 @@ and reproduces what dsd does for arm9, in-repo:
   compile every `complete` file entry's source exactly once, mwccarm for .c,
           mwasmarm for .s.
   place   generate one linker script: enrolled .text spans in address order
-          interleaved with the gaps, owner-placed .rodata/.data variables at
-          their exact rows, .bss variables in a NOBITS output section tiled at
-          their exact runtime positions.
+          interleaved with the gaps, owner-placed .rodata/.data variables via
+          mwldarm's native OBJECT(symbol, file.o) directive, and .bss variables
+          in a separate non-image MEMORY region at their exact runtime addresses.
   link    mwldarm once, then concatenate the region binaries in file order and
           byte-compare the result against the retail image.
 
@@ -37,11 +37,10 @@ Owner-placed data and bss
 A file entry may carry .rodata/.data/.bss rows beside its .text rows. Each such row
 places exactly one variable -- the one whose symbols.txt row starts at the range
 start (or the variable named by a trailing `var:name` key when the emitted name
-differs, e.g. a static that collides across TUs) -- at that exact address. mwccarm
-emits one ELF input section per variable but reuses the names .rodata/.data/.bss,
-so after compiling, only the target sections' header strings are rewritten in place
-to compact unique .rNNN/.dNNN/.bNN names. This is linker-placement metadata only:
-instructions, data payloads, relocations, alignments and symbols are unchanged.
+differs, e.g. a static that collides across TUs) -- at that exact address using
+mwldarm's native `OBJECT(symbol, file.o)` linker-script placement. Compiled `.o`
+files are read only (to resolve compiler-suffixed function-local static names
+`name$N` and verify variable section sizes) and are never patched or rewritten.
 
 Variables the entry does NOT place stay inside the compiled object but are never
 selected by the linker script; references to them resolve against the absolute
@@ -216,17 +215,17 @@ def compile_source(src, obj, flags, asproc, scratch, includes=()):
     return None
 
 
-def rename_variable_sections(object_path, variables):
-    """Give selected per-variable data sections linker-visible unique names.
+def resolve_variable_symbols(object_path, variables):
+    """Read-only lookup of per-variable ELF symbols and section sizes.
 
-    mwccarm already emits one ELF section per variable, but reuses the names
-    .rodata/.data/.bss for all of them. Rename only the target sections' header
-    strings in the object. This is placement metadata: no instruction, data
-    payload, relocation, alignment, or symbol byte changes. Compact
-    .rNNN/.dNNN/.bNN names fit in the section-name storage already occupied by
-    .rodata/.data/.bss. Returns ({variable: section-name}, {variable: size}).
+    mwldarm's native `OBJECT(symbol, file.o)` LCF directive places individual
+    variables directly without patching the compiled object. This helper only
+    reads the ELF symbol and section tables to resolve function-local static
+    suffixes (`name$N`), verify each variable lives in `.rodata`/`.data`/`.bss`,
+    and record its section size for BSS slot bounds checking.
+    Returns ({variable: elf_symbol_name}, {variable: size}).
     """
-    data = bytearray(object_path.read_bytes())
+    data = object_path.read_bytes()
     if len(data) < 52 or data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 1:
         fail("%s is not a 32-bit little-endian ELF object" % object_path)
     shoff = struct.unpack_from("<I", data, 0x20)[0]
@@ -255,52 +254,32 @@ def rename_variable_sections(object_path, variables):
 
     result = {}
     result_sizes = {}
-    counters = {".rodata": 0, ".data": 0, ".bss": 0}
-    used_name_offsets = {}
     if len(set(variables)) != len(variables):
         fail("%s: duplicate owner-placed variable(s) requested" % object_path)
     for variable in variables:
+        elf_name = variable
         secindex = symbols.get(variable)
         if secindex is None:
             # Function-local statics are emitted as name$N by this compiler.
-            local_matches = [shndx for name, shndx in symbols.items() if name.startswith(variable + "$")]
+            local_matches = [
+                (name, shndx) for name, shndx in symbols.items()
+                if name.startswith(variable + "$")
+            ]
             if len(local_matches) == 1:
-                secindex = local_matches[0]
+                elf_name, secindex = local_matches[0]
         if secindex is None or secindex >= len(sections):
             fail("%s does not contain a section for variable %s" % (object_path, variable))
         sec = sections[secindex]
-        if sec[0] in used_name_offsets and used_name_offsets[sec[0]] != secindex:
-            fail("%s section-name storage is shared between input sections" % object_path)
-        used_name_offsets[sec[0]] = secindex
-
         name_at = shstr[4] + sec[0]
         string_end = data.find(0, name_at, shstr[4] + shstr[5])
         if string_end < 0:
             fail("%s has a corrupt section-string table" % object_path)
-        old = bytes(data[name_at:string_end]).decode("ascii", errors="replace")
-        if old not in (".rodata", ".data", ".bss"):
-            fail("%s variable %s is in unexpected section %s" % (object_path, variable, old))
-        serial = counters[old]
-        counters[old] += 1
-        if old == ".bss":
-            if serial > 99:
-                fail("too many %s sections in %s" % (old, object_path))
-            stem = ".b"
-            width = 2
-        else:
-            if serial > 999:
-                fail("too many %s sections in %s" % (old, object_path))
-            stem = ".r" if old == ".rodata" else ".d"
-            width = 3
-        new = (stem + ("%0*d" % (width, serial))).encode("ascii")
-        capacity = string_end - name_at
-        if len(new) > capacity:
-            fail("cannot rename %s to %s in place" % (old, new.decode()))
-        data[name_at:string_end] = new + b"\0" * (capacity - len(new))
-        result[variable] = new.decode("ascii")
+        sec_name = bytes(data[name_at:string_end]).decode("ascii", errors="replace")
+        if sec_name not in (".rodata", ".data", ".bss"):
+            fail("%s variable %s is in unexpected section %s" % (object_path, variable, sec_name))
+        result[variable] = elf_name
         result_sizes[variable] = sec[5]
 
-    object_path.write_bytes(bytes(data))
     return result, result_sizes
 
 
@@ -420,24 +399,22 @@ def build(mod, build_dir=None, jobs=8, verify=True, blob_override=None):
     if errors:
         fail("compile failed:\n" + "\n".join(errors[:10]))
 
-    # ---- owner-placed sections: rename per-variable input sections in the objects ----
+    # ---- owner-placed variables: read-only ELF symbol + size lookup ----
     object_vars = {}
     for unit in units:
         variables = [row["var"] for row in unit["rows"] if row["kind"] in ("data", "bss")]
         if variables:
             object_vars[unit["object"]] = variables
-    object_section_maps = {}
+    object_symbol_maps = {}
     object_section_sizes = {}
     for objname, variables in object_vars.items():
-        object_section_maps[objname], object_section_sizes[objname] = \
-            rename_variable_sections(build_dir / objname, variables)
+        object_symbol_maps[objname], object_section_sizes[objname] = \
+            resolve_variable_symbols(build_dir / objname, variables)
 
     # ---- carve the gaps and lay out each region ----
     objects = []          # every object handed to the linker, in creation order
     lcf_objs = {name: [] for name in cfg["region_order"]}
     masm = MW / AS_VERSION / "mwasmarm.exe"
-    cc = MW / CC_VERSION / "mwccarm.exe"
-    unit_objects = {u["object"]: u for u in units}
 
     for region in cfg["region_order"]:
         r = cfg["regions"][region]
@@ -489,10 +466,10 @@ def build(mod, build_dir=None, jobs=8, verify=True, blob_override=None):
                 if row["kind"] == "text":
                     lcf_objs[region].append({"name": objname, "kind": "text"})
                 else:
-                    section = object_section_maps.get(objname, {}).get(row["var"])
-                    if section is None:
-                        fail("internal error: no patched variable section for " + row["var"])
-                    lcf_objs[region].append({"name": objname, "kind": "data", "section": section})
+                    sym = object_symbol_maps.get(objname, {}).get(row["var"])
+                    if sym is None:
+                        fail("internal error: no resolved variable symbol for " + row["var"])
+                    lcf_objs[region].append({"name": objname, "kind": "data", "symbol": sym})
                 if objname not in objects:
                     objects.append(objname)
 
@@ -513,28 +490,35 @@ def build(mod, build_dir=None, jobs=8, verify=True, blob_override=None):
 
     # ---- generate the linker script ----
     lines = ["MEMORY {"]
+    bss_mem_names = {}
     for region in cfg["region_order"]:
         r = cfg["regions"][region]
         lines.append("    %s : ORIGIN = 0x%08X, LENGTH = 0x%X > %s.bin" %
-                     (region, r["runtime"], r["length"] + r["bss"], region))
+                     (region, r["runtime"], r["length"], region))
+        if r["bss"]:
+            mem_name = region + "_bss"
+            while mem_name in cfg["regions"]:
+                mem_name += "_bss"
+            bss_mem_names[region] = mem_name
+            lines.append("    %s : ORIGIN = 0x%08X, LENGTH = 0x%X" %
+                         (mem_name, r["runtime"] + r["length"], r["bss"]))
     lines += ["}", "", "SECTIONS {"]
     lines += ["    %s = 0x%08X;" % kv for kv in absolutes]
     lines.append("")
-    bss_fill = [0]  # single counter, appended objects must be unique
     for region in cfg["region_order"]:
         lines.append("    .%s : {" % region)
         for ent in lcf_objs[region]:
             if ent["kind"] == "data":
-                lines.append("        %s(%s)" % (ent["name"], ent["section"]))
+                lines.append("        OBJECT(%s, %s)" % (ent["symbol"], ent["name"]))
                 lines.append("        . = ALIGN(4);")
             else:
                 lines.append("        %s(.text)" % ent["name"])
         lines.append("        . = ALIGN(4);")
         lines += ["    } > %s" % region, ""]
 
-        # bss rows of the region, tiled at exact runtime positions in a NOBITS
-        # output section. bss occupies no image bytes; it exists so that code
-        # relocations against zero-fill variables resolve to the right addresses.
+        # bss rows of the region, placed in a separate non-image MEMORY region
+        # so location-counter positioning and OBJECT() directives never emit
+        # bytes into <region>.bin while resolving all BSS addresses identically.
         bss_rows = []
         for unit in units:
             for row in unit["rows"]:
@@ -542,53 +526,32 @@ def build(mod, build_dir=None, jobs=8, verify=True, blob_override=None):
                     bss_rows.append((row["start"], row["end"], unit, row))
         bss_rows.sort(key=lambda t: t[0])
         if bss_rows:
+            if region not in bss_mem_names:
+                fail("region %s has bss rows but bss: 0 in config.yaml" % region)
             lines.append("    .%s.bss : {" % region)
             r = cfg["regions"][region]
             bss_cursor = r["runtime"] + r["length"]
             for start, end, unit, row in bss_rows:
-                section = object_section_maps.get(unit["object"], {}).get(row["var"])
-                if section is None:
-                    fail("internal error: no patched bss section for " + row["var"])
+                sym = object_symbol_maps.get(unit["object"], {}).get(row["var"])
+                if sym is None:
+                    fail("internal error: no resolved bss symbol for " + row["var"])
                 if start < bss_cursor:
                     fail("bss row %s at 0x%08X overlaps previous row ending 0x%08X" %
                          (row["var"], start, bss_cursor))
                 if start > bss_cursor:
-                    # Gaps must be filled with NOBITS content, not location-counter
-                    # skips: a `. = . + N` hole zero-fills, the output section turns
-                    # PROGBITS and mwldarm writes those bytes into the region .bin.
-                    hole = start - bss_cursor
-                    fill_name = "bssfill_%d" % bss_fill[0]
-                    bss_fill[0] += 1
-                    fill_src = build_dir / (fill_name + ".c")
-                    fill_src.write_text("unsigned char %s[0x%X];\n" % (fill_name, hole),
-                                        encoding="utf-8")
-                    run([cc, *flags.split(), "-c", "-o", build_dir / (fill_name + ".o"),
-                         fill_src], build_dir, "mwccarm")
-                    objects.append(fill_name + ".o")
-                    lines.append("        %s(.bss)" % (fill_name + ".o"))
-                lines.append("        %s(%s)" % (unit["object"], section))
-                # Row slots are sized to the retail tiling, which is often wider
-                # than the variable itself (a u16 in a 4-byte slot): mwldarm packs
-                # input sections contiguously, so without an explicit tail pad
-                # every later row would land early by the accumulated slack.
+                    lines.append("        . = 0x%08X;" % start)
+                lines.append("        OBJECT(%s, %s)" % (sym, unit["object"]))
+                if unit["object"] not in objects:
+                    objects.append(unit["object"])
                 actual = object_section_sizes.get(unit["object"], {}).get(row["var"],
                                                                           end - start)
                 if actual > end - start:
                     fail("bss variable %s is 0x%X bytes but its row allows only 0x%X" %
                          (row["var"], actual, end - start))
                 if actual < end - start:
-                    tail = end - start - actual
-                    fill_name = "bssfill_%d" % bss_fill[0]
-                    bss_fill[0] += 1
-                    fill_src = build_dir / (fill_name + ".c")
-                    fill_src.write_text("unsigned char %s[0x%X];\n" % (fill_name, tail),
-                                        encoding="utf-8")
-                    run([cc, *flags.split(), "-c", "-o", build_dir / (fill_name + ".o"),
-                         fill_src], build_dir, "mwccarm")
-                    objects.append(fill_name + ".o")
-                    lines.append("        %s(.bss)" % (fill_name + ".o"))
+                    lines.append("        . = 0x%08X;" % end)
                 bss_cursor = end
-            lines += ["    } >> %s" % region, ""]
+            lines += ["    } > %s" % bss_mem_names[region], ""]
     lines.append("}")
     (build_dir / (mod + ".lcf")).write_text("\n".join(lines) + "\n",
                                             encoding="utf-8", newline="\n")
