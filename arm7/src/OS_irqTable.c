@@ -1,5 +1,6 @@
 /* ARM7 IRQ table callbacks. */
 
+typedef unsigned short u16;
 typedef unsigned int u32;
 typedef void (*OSIrqFunction)(void);
 
@@ -9,14 +10,15 @@ typedef struct {
     void *arg;
 } OSIrqCallbackInfo;
 
-extern unsigned short tab_3805DE0[];
 extern OSIrqCallbackInfo tab_3806DE4[];
 extern int cnt_27FFC3C;
 extern int flg_380FFF8;
 extern int OS_DisableIrqMask(int a1);
 
+static u16 OSi_IrqCallbackInfoIndex[9] = {
+    8, 9, 10, 11, 3, 4, 5, 6, 0
+};
 
-#define OSi_IrqCallbackInfoIndex tab_3805DE0
 #define OSi_IrqCallbackInfo tab_3806DE4
 
 void OS_IrqDummy(void) {
@@ -52,3 +54,31 @@ void OSi_IrqVBlank(void) {
         callback();
     *(volatile int *)&flg_380FFF8 |= 1;
 }
+
+OSIrqFunction OS_IRQTable[25] = {
+    OSi_IrqVBlank,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OSi_IrqTimer0,
+    OSi_IrqTimer1,
+    OSi_IrqTimer2,
+    OSi_IrqTimer3,
+    OS_IrqDummy,
+    OSi_IrqDma0,
+    OSi_IrqDma1,
+    OSi_IrqDma2,
+    OSi_IrqDma3,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy,
+    OS_IrqDummy
+};

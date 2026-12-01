@@ -6,33 +6,84 @@ typedef unsigned long long u64;
 typedef volatile unsigned short vu16;
 typedef volatile unsigned int vu32; typedef void (*OSAlarmHandler)(void *); /* NitroSDK alarm (0x2C bytes). */
 typedef struct OSAlarm { OSAlarmHandler handler; void *arg; u32 tag; u64 fire; struct OSAlarm *prev; struct OSAlarm *next; u64 period; u64 start;
-} OSAlarm; #define PARAM_OK 0
+} OSAlarm;
+#define PARAM_OK 0
 #define PARAM_RANGE 5
-#define WL_REG(offset) (*(vu16 *)(0x04808000 + (offset))) /* ---- wl_param.c type environment ---- */
+#define WL_REG(offset) (*(vu16 *)(0x04808000 + (offset)))
+/* ---- wl_param.c type environment ---- */
 typedef union WlParamFlags { u16 raw; struct { u16 beaconType : 1; u16 bcSsidResponse : 1; u16 preambleType : 1; u16 mainAntenna : 1; u16 diversity : 1; u16 otherAntenna : 1; u16 beaconIndicate : 1; u16 nullKeyMode : 1; u16 unused : 8; } bits;
 } WlParamFlags;
 typedef struct WlParam { void *camTable; u16 camTableSize; u16 maxSta; u16 macAddress[3]; u16 retryLimit; u16 enableChannel; u16 mode; u16 rate; u16 authAlgo; u16 wepMode; u16 wepKeyId; u16 frameLifeTime; WlParamFlags flags; u16 activeZoneTime; u16 errors; u32 setMask;
 } WlParam; typedef struct WlWork { unsigned char padding_before_param[0x2E0]; WlParam param;
 } WlWork;
-#define wlWork (*(WlWork *volatile *)0x0380FFF4) /* ---- wl_device.c type environment (namespaced) ---- */
+#define wlWork (*(WlWork *volatile *)0x0380FFF4)
+/* ---- wl_device.c type environment (namespaced) ---- */
 /* RF settings read from the wireless flash (WConfigDevice). */
 typedef struct WlRf { u16 type; /* flash 0x40 */ u16 bits; /* flash 0x41: bits per register write */ u16 initCount; /* flash 0x42: registers to initialize */ u16 rfChannelCount; /* flash 0x43 */ u16 bbpChannelCount; /* type 3: read from flash after the register data */ u16 pad_0A; u32 unk_0c; /* type 2: kept register value with the channel bits cleared */
 } WlRf; /* The driver work area, as far as the device block uses it. */
 typedef struct WlWorkDev { unsigned char pad_0000[0x302]; u16 errors; /* +0x302 param.errors: bit 6 - no alarm available */ unsigned char pad_0304[0x316 - 0x304]; u16 bssFlags; /* +0x316 bss: bit 2 - joined */ unsigned char pad_0318[0x5B0 - 0x318]; WlRf rf; /* +0x5B0 */ OSAlarm periodicTimeOutAlarm; /* +0x5C0 */ OSAlarm timeOutAlarm; /* +0x5EC */
 } WlWorkDev; /* Wireless register initialisation table entry: register offset and value. */
 typedef struct WlRegInit { u16 offset; u16 value;
-} WlRegInit; extern const WlRegInit unk_27D65E4[];
-extern const u16 unk_27D6574[];
-#define macInitRegs unk_27D65E4
-#define macTxRxRegAdrs unk_27D6574 /* ---- wl_timer.c type environment (namespaced) ---- */
+} WlRegInit;
+
+const u16 NULL_ADRS[3] = { 0x0000, 0x0000, 0x0000 };
+const u16 BC_ADRS[3] = { 0xFFFF, 0xFFFF, 0xFFFF };
+const u16 MP_ADRS[3] = { 0x0903, 0x00BF, 0x0000 };
+const u16 MPKEY_ADRS[3] = { 0x0903, 0x00BF, 0x1000 };
+
+static const WlRegInit macInitRegs[22] = {
+    { 0x0004, 0x0000 }, { 0x0008, 0x0000 }, { 0x000A, 0x0000 },
+    { 0x0012, 0x0000 }, { 0x0010, 0xFFFF }, { 0x0254, 0x0000 },
+    { 0x00B4, 0xFFFF }, { 0x0080, 0x0000 }, { 0x002A, 0x0000 },
+    { 0x0028, 0x0000 }, { 0x00E8, 0x0000 }, { 0x00EA, 0x0000 },
+    { 0x00EE, 0x0001 }, { 0x00EC, 0x3F03 }, { 0x01A2, 0x0001 },
+    { 0x01A0, 0x0000 }, { 0x0110, 0x0800 }, { 0x00BC, 0x0001 },
+    { 0x00D4, 0x0003 }, { 0x00D8, 0x0004 }, { 0x00DA, 0x0602 },
+    { 0x0076, 0x0000 }
+};
+
+static const u16 macTxRxRegAdrs[16] = {
+    0x0146, 0x0148, 0x014A, 0x014C, 0x0120, 0x0122, 0x0154, 0x0144,
+    0x0130, 0x0132, 0x0140, 0x0142, 0x0038, 0x0124, 0x0128, 0x0150
+};
+
+const u16 RateBit2Element[16] = {
+    0x0002, 0x0004, 0x000B, 0x000C, 0x0012, 0x0016, 0x0018, 0x0024,
+    0x0030, 0x0048, 0x0060, 0x006C, 0x0000, 0x0000, 0x0000, 0x0000
+};
+
+const u16 RateElement2Bit[120] = {
+    0x00FF, 0x0000, 0x00FF, 0x0001, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x0002, 0x0003, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x0004, 0x00FF, 0x00FF, 0x00FF, 0x0005, 0x00FF, 0x0006,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x0007, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x0008,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x0009,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x000A,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x000B, 0x00FF, 0x00FF, 0x00FF, 0x00FF,
+    0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF, 0x00FF
+};
+
+static const u16 def_WepKey[40] = { 0 };
+static const u16 def_SsidMask[16] = { 0 };
+
+static const u16 crc16_table[16] = {
+    0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401,
+    0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400
+};
+/* ---- wl_timer.c type environment (namespaced) ---- */
 typedef struct WlWorkTmr { unsigned char pad_0000[0x1C0]; u16 rxBufCount; /* +0x1C0 buffered RX frames (heap bufMan[9].count) */ unsigned char pad_01C2[0x300 - 0x1C2]; struct { unsigned char pad_000[0xA4]; u32 intervalCount; /* bss +0xA4: intervals since the BSS started */ unsigned char pad_0A8[4]; u16 fatalErr; /* bss +0xAC: pending fatal error bits */ } bss; unsigned char pad_03B0[0x5C0 - 0x3B0]; OSAlarm periodicTimeOutAlarm; /* +0x5C0 */
 } WlWorkTmr; /* ---- wl_timeout.c type environment (namespaced) ---- */
 typedef struct WlWorkTO { unsigned char pad_0000[0x5EC]; OSAlarm timeOutAlarm;
 } WlWorkTO; /* ---- wl_random.c type environment ---- */
 typedef struct { char pad[0x500]; struct { char pad2[0xA8]; unsigned short a, b, c; } sub;
 } RndS; /* ---- data externs ---- */
-extern unsigned short tbl_27D6554[]; /* crc16 nibble table */
-extern u16 unk_27D663C[]; /* RateElement2Bit: bit of each rate, 0xFF none */
 extern unsigned char *off_380FFF4; /* driver work area pointer at 0x0380FFF4 */
 extern char *unk_380FFF4; /* the same pointer, byte type */
 extern int *dat_0380FFF4; /* the same pointer (wl_wait_loop_waitus spelling) */
@@ -77,7 +128,8 @@ extern int fn_023A4340(); /* FLASH_Read */ /* Linker-name bridges: the tx_check/
 #define MakePsPollFrame fn_0239E8C8
 #define AddTask fn_0239477C
 #define AllocateHeapBuf fn_02394E7C
-#define SendMessageToWmDirect fn_0239AE84 /* forward declarations of the members: no-prototype spellings * (compile shims, codegen-neutral) */ void InitializeParam();
+#define SendMessageToWmDirect fn_0239AE84
+/* forward declarations of the members: no-prototype spellings * (compile shims, codegen-neutral) */ void InitializeParam();
 u32 WSetMacAdrs();
 u32 WSetRetryLimit(u16 value);
 u32 WSetEnableChannel();
@@ -186,7 +238,7 @@ void SendFatalErrMsgTask(); void InitializeParam(void *camTable, u32 camTableSiz
 } u32 WSetSsid(u32 a1, u32 src) { int flag; int *base; unsigned int i; int *pp; unsigned int zero; unsigned int dest; unsigned int n; flag = 0; if (a1 > 0x20) return 5; base = *(int **)0x0380FFF4; if (*(unsigned short *)((char *)base + 0x310) == 0x40 && *(unsigned short *)((char *)base + 0x2F2) == 1) { if (*(unsigned short *)((char *)base + 0x31A) != a1) return 6; if (*(unsigned short *)((char *)base + 0x38E) != 0) flag = 1; } i = 0; while (i < a1) { WL_WriteByte(*(int *)0x0380FFF4 + 0x31C + i, WL_ReadByte(src)); src += 1; i++; } zero = 0; while (i < 0x20) { WL_WriteByte(*(int *)0x0380FFF4 + 0x31C + i, zero); i++; } pp = (int *)0x0380FFF4; *(unsigned short *)((char *)*pp + 0x300 + 0x1A) = a1; if (flag != 0) { base = (int *)*pp; dest = *(unsigned int *)((char *)base + 0x464) + 0x26 + *(unsigned short *)((char *)base + 0x38E); n = 0; while (n < a1) { WL_WriteByte(dest + n, WL_ReadByte(*pp + 0x31C + n)); n++; } } return 0;
 } u32 WSetBeaconPeriod(u16 a1) { int *base; if (a1 < 0xA || a1 > 0x3E8) return 5; base = *(int *volatile *)0x0380FFF4; *(unsigned short *)((char *)base + 0x300 + 0x6A) = a1; *(volatile unsigned short *)0x0480808C = a1; base = *(int *volatile *)0x0380FFF4; WSetFrameLifeTime(*(unsigned short *)((char *)base + 0x200 + 0xFC)); return 0;
 } u32 WSetDTIMPeriod(u16 a1) { int *base; if (a1 < 1 || a1 > 0xFF) return 5; base = *(int **)0x0380FFF4; *(unsigned short *)((char *)base + 0x300 + 0x70) = a1; *(volatile unsigned short *)0x0480808E = a1; return 0;
-} void WSetDefaultParameters(void) { unsigned short buf[6]; unsigned int masked; volatile unsigned short *reg; int *base; unsigned short *hp; int zero; fn_023A4340(0x36, 6, &buf[1]); fn_023A4340(0x3C, 2, &buf[0]); WSetMacAdrs(&buf[1]); WSetRetryLimit(7); masked = buf[0] & 0x7FFE; masked = (unsigned short)masked; WSetEnableChannel((int)masked); WSetMode(2); WSetRate(0); WSetWepMode(0); WSetWepKeyId(0); WSetWepKey((unsigned char *)0x027D6594); WSetBeaconPeriod(0x1F4); WSetBeaconType(0); WSetBcSsidResponse(0); WSetBeaconLostThreshold(0x10); WSetActiveZoneTime(0xFFFF, 0); WSetSsidMask((unsigned short *)0x027D6534); WSetPreambleType(1); WSetAuthAlgo(0); WSetChannel(0xA, 0); WSetRateSet((unsigned short *)0x027D64F0); WSetCCA_ED(0, 0x1F); WSetFrameLifeTime(5); zero = 0; WSetDiversity(zero, zero); WSetMainAntenna(0); WSetBeaconSendRecvIndicate(0); reg = (volatile unsigned short *)0x04808044; RND_init((int)(*reg + (*reg << 8)), *reg); base = *(int **)0x0380FFF4; hp = (unsigned short *)((char *)base + 0x316); *hp = (unsigned short)(*hp | 8);
+} void WSetDefaultParameters(void) { static const u16 c_RateSet[2] = { 3, 3 }; unsigned short buf[6]; unsigned int masked; volatile unsigned short *reg; int *base; unsigned short *hp; int zero; fn_023A4340(0x36, 6, &buf[1]); fn_023A4340(0x3C, 2, &buf[0]); WSetMacAdrs(&buf[1]); WSetRetryLimit(7); masked = buf[0] & 0x7FFE; masked = (unsigned short)masked; WSetEnableChannel((int)masked); WSetMode(2); WSetRate(0); WSetWepMode(0); WSetWepKeyId(0); WSetWepKey((const unsigned char *)def_WepKey); WSetBeaconPeriod(0x1F4); WSetBeaconType(0); WSetBcSsidResponse(0); WSetBeaconLostThreshold(0x10); WSetActiveZoneTime(0xFFFF, 0); WSetSsidMask((unsigned short *)def_SsidMask); WSetPreambleType(1); WSetAuthAlgo(0); WSetChannel(0xA, 0); WSetRateSet((unsigned short *)c_RateSet); WSetCCA_ED(0, 0x1F); WSetFrameLifeTime(5); zero = 0; WSetDiversity(zero, zero); WSetMainAntenna(0); WSetBeaconSendRecvIndicate(0); reg = (volatile unsigned short *)0x04808044; RND_init((int)(*reg + (*reg << 8)), *reg); base = *(int **)0x0380FFF4; hp = (unsigned short *)((char *)base + 0x316); *hp = (unsigned short)(*hp | 8);
 } int WSetChannel(unsigned int arg1, unsigned int arg2) { char *base; char *hi; unsigned int tmp; unsigned int tmp2; unsigned int idx; unsigned int scaled; unsigned int flags; unsigned int n; unsigned int i; base = *(char **)0x0380FFF4; if (((1u << arg1) & *(unsigned short *)(base + 0x200 + 0xF0)) == 0) return 5; *(unsigned short *)(base + 0x300 + 0x76) = (unsigned short)arg1; hi = *(char **)0x0380FFF4; hi = hi + 0x500; switch (*(unsigned short *)(hi + 0xB0)) { case 0: break; case 1: break; case 2: case 5: tmp = 0; idx = arg1 - 1; scaled = idx * 6; fn_023A4340(scaled + 0xF2, 3, &tmp); RF_Write(tmp); fn_023A4340(scaled + 0xF5, 3, &tmp); RF_Write(tmp); if (arg2 != 0) WWaitus(0x5DC); tmp = 0; flags = *(unsigned int *)(*(char **)0x0380FFF4 + 0x5BC); if ((flags & 0x10000) != 0) { if ((flags & 0x8000) == 0) { fn_023A4340(idx + 0x154, 1, &tmp); tmp = *(unsigned int *)(*(char **)0x0380FFF4 + 0x5BC) | ((tmp & 0x1F) << 10); RF_Write(tmp); } } else { fn_023A4340(idx + 0x146, 1, &tmp); BBP_Write(0x1E, tmp); } break; case 3: n = *(unsigned short *)(hi + 0xB4) + 0xCF; i = 0; while (i < *(unsigned short *)(*(char **)0x0380FFF4 + 0x500 + 0xB8)) { tmp = 0; tmp2 = 0; fn_023A4340(n, 1, &tmp2); fn_023A4340(n + arg1, 1, &tmp); BBP_Write(tmp2, tmp); n = n + 0xF; i = i + 1; } i = 0; while (i < *(unsigned short *)(*(char **)0x0380FFF4 + 0x500 + 0xB6)) { tmp = 0; fn_023A4340(n, 1, &tmp); tmp <<= 8; fn_023A4340(n + arg1, 1, &tmp); tmp |= 0x50000; RF_Write(tmp); n = n + 0xF; i = i + 1; } if (arg2 != 0) WWaitus(0x5DC); break; case 4: break; default: break; } return 0;
 } int WSetRateSet(unsigned short *arg) { char **pp; volatile unsigned short *src; src = arg; pp = (char **)0x0380FFF4; *(unsigned short *)(*pp + 0x300 + 0x5C) = src[0]; *(unsigned short *)(*pp + 0x300 + 0x5E) = (unsigned short)(src[1] | src[0]); WSetTxTimeStampOffset(); return 0;
 } void WSetTxTimeStampOffset(void) { unsigned int value; value = 0xE2E2; fn_023A4340(0x58, 2, &value); value = value + 0x202; if (WCalcManRate() == 0x14) { unsigned int delta = 0x6161; value = value - delta; if ((*(unsigned short *)0x048080BC & 2) != 0) { unsigned int delta2 = 0x6060; value = value - delta2; } } *(unsigned short *)0x04808140 = (unsigned short)value;
@@ -209,11 +261,13 @@ void SendFatalErrMsgTask(); void InitializeParam(void *camTable, u32 camTableSiz
 } int WInitCounter(void) { WUpdateCounter(); return MI_CpuClear32((char *)unk_380FFF4 + 0x4F4, 0xB4);
 } int WUpdateCounter(void) { int *counter = (int *)(*(int *)0x0380FFF4 + 0x4F4); u32 value; value = *(u16 *)0x48081B0; counter[20] += (u16)(value & 0xFF); value = *(u16 *)0x48081B2; counter[19] += (value << 8) >> 16; counter[23] += (u16)(value & 0xFF); value = *(u16 *)0x48081B4; counter[22] += (value << 8) >> 16; counter[21] += (u16)(value & 0xFF); value = *(u16 *)0x48081B6; counter[24] += (value << 8) >> 16; counter[14] += (u16)(value & 0xFF); value = *(u16 *)0x48081B8; value &= 0xFF; counter[18] += (u16)value; value = *(u16 *)0x48081BA; value &= 0xFF; counter[8] += (u16)value; value = *(u16 *)0x48081BC; counter[12] += (value << 8) >> 16; counter[17] += (u16)(value & 0xFF); value = *(u16 *)0x48081BE; counter[15] += (u16)(value & 0xFF); counter[16] += (value << 8) >> 16; value = *(u16 *)0x48081C0; value &= 0xFF; counter[3] += (u16)value; value = *(u16 *)0x48081D0; counter[30] += (value << 8) >> 16; value = *(u16 *)0x48081D2; counter[31] += (u16)(value & 0xFF); counter[32] += (value << 8) >> 16; value = *(u16 *)0x48081D4; counter[33] += (u16)(value & 0xFF); counter[34] += (value << 8) >> 16; value = *(u16 *)0x48081D6; counter[35] += (u16)(value & 0xFF); counter[36] += (value << 8) >> 16; value = *(u16 *)0x48081D8; counter[37] += (u16)(value & 0xFF); counter[38] += (value << 8) >> 16; value = *(u16 *)0x48081DA; counter[39] += (u16)(value & 0xFF); counter[40] += (value << 8) >> 16; value = *(u16 *)0x48081DC; counter[41] += (u16)(value & 0xFF); counter[42] += (value << 8) >> 16; value = *(u16 *)0x48081DE; counter[43] += (u16)(value & 0xFF); { int *slot = &counter[44]; int r = *slot + ((value << 8) >> 16); *slot = r; return r; }
 } u32 WCheckSSID(u32 length, unsigned char *ssid) { unsigned char *volatile *pp; unsigned char *base; u16 ownLength; unsigned char *own; unsigned char *mask; u32 i; if (length > 0x20) return 0; pp = &off_380FFF4; base = *pp; ownLength = *(u16 *)(base + 0x31A); if (ownLength == 0) return 1; if (length != ownLength) return 0; own = base + 796; mask = base + 828; for (i = 0; i < length; i++) { u32 maskByte = WL_ReadByte(mask); u32 byte; u32 ownByte; mask++; byte = WL_ReadByte(ssid); ssid++; ownByte = WL_ReadByte(own); own++; if ((byte | maskByte) != (ownByte | maskByte)) return 0; } return 1;
-} void WElement2RateSet(unsigned char *element, u16 *rateSet) { u32 i; u32 count; unsigned char *rates; u16 *table; rateSet[0] = 0; rateSet[1] = 0; count = WL_ReadByte(element + 1); i = 0; table = unk_27D663C; rates = element + 2; for (; i < count; i++) { u32 rate = WL_ReadByte(rates + i); u32 index = (rate & 0x7F) - 1; u32 bit; if (index < 0x78 && (bit = table[index]) != 0xFF) { *(rateSet + 1) |= 1u << bit; if (rate & 0x80) rateSet[0] |= 1u << bit; } else { *(rateSet + 1) |= 0x8000; if (rate & 0x80) rateSet[0] |= 0x8000; } }
+} void WElement2RateSet(unsigned char *element, u16 *rateSet) { u32 i; u32 count; unsigned char *rates; const u16 *table; rateSet[0] = 0; rateSet[1] = 0; count = WL_ReadByte(element + 1); i = 0; table = RateElement2Bit; rates = element + 2; for (; i < count; i++) { u32 rate = WL_ReadByte(rates + i); u32 index = (rate & 0x7F) - 1; u32 bit; if (index < 0x78 && (bit = table[index]) != 0xFF) { *(rateSet + 1) |= 1u << bit; if (rate & 0x80) rateSet[0] |= 1u << bit; } else { *(rateSet + 1) |= 0x8000; if (rate & 0x80) rateSet[0] |= 0x8000; } }
 } int WCalcManRate(void) { int rate; int base = *(int *)0x0380FFF4; u16 *param; u16 *bss; param = (u16 *)(base + 0x200); rate = param[0x7A]; switch (rate) { case 0: bss = (u16 *)(base + 0x300); if ((bss[0x2E] & 1) != 0) return 10; break; case 1: return 10; default: break; } return 20;
 } int WStart(void) { int result; int bit; int i; WStop(); RND_init(*(volatile unsigned short *)0x4808044 + (*(volatile unsigned short *)0x4808044 << 8), *(volatile unsigned short *)0x4808044); *(unsigned short *)(*(char **)0x0380FFF4 + 0x378) = 1; if (((((unsigned int)*(unsigned short *)(*(char **)0x0380FFF4 + 0x2FE)) << 29) >> 31) == 1) *(unsigned short *)(*(char **)0x0380FFF4 + 0x378) |= 0x20; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x2F8) != 0) *(unsigned short *)(*(char **)0x0380FFF4 + 0x378) |= 0x10; *(unsigned short *)(*(char **)0x0380FFF4 + 0x316) &= ~4; *(unsigned short *)0x4808032 = 0x8000; *(unsigned short *)0x4808134 = 0xFFFF; *(unsigned short *)0x480802A = 0; *(unsigned short *)0x4808028 = 0; *(unsigned short *)0x48080E8 = 1; *(unsigned short *)0x4808038 = 15; fn_023A0A94(fn_0239E06C(fn_023A40A4(fn_0239A37C()))); *(unsigned short *)0x4808030 = 0x8000; switch (*(unsigned short *)(*(char **)0x0380FFF4 + 0x314)) { case 0: *(unsigned short *)0x4808010 = 0xFFFF; *(unsigned short *)0x4808012 = 63; *(unsigned short *)0x48081AE = 0x1FFF; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 8) *(unsigned short *)0x48081AA = 0x400; *(unsigned short *)0x48080D0 = 0xFFFF; *(unsigned short *)0x48080E0 = 8; *(unsigned short *)0x4808008 = 0; *(unsigned short *)0x480800A = 0; *(unsigned short *)0x48080E8 = 0; *(unsigned short *)0x4808004 = 1; WSetStaState(64); break; case 1: { unsigned short *pp; unsigned long long v7; unsigned long long t; *(unsigned short *)0x4808010 = 0xFFF; *(unsigned short *)0x4808012 = 0x703F; *(unsigned short *)0x48081AE = 0x1FFF; *(unsigned short *)0x48081AA = 0; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 8) *(unsigned short *)0x48081AA |= 0x400; *(unsigned short *)0x48080D0 = 0x301; *(unsigned short *)0x48080E0 = 13; *(unsigned short *)0x4808008 = 0xE000; *(unsigned short *)0x480800A = 0; *(unsigned short *)0x4808004 = 1; pp = (unsigned short *)&t; pp[0] = *(unsigned short *)0x48080F8; pp[1] = *(unsigned short *)0x48080FA; pp[2] = *(unsigned short *)0x48080FC; pp[3] = *(unsigned short *)0x48080FE; v7 = (unsigned int)(*(unsigned short *)(*(char **)0x0380FFF4 + 0x36A) << 10); t = fn_0238D38C(t, v7); t = t + 1; t *= v7; *(unsigned short *)0x48080F6 = pp[3]; *(unsigned short *)0x48080F4 = pp[2]; *(unsigned short *)0x48080F2 = pp[1]; *(unsigned short *)0x48080F0 = pp[0] | 1; *(unsigned short *)0x48080EA = 1; fn_0239F690(fn_023969F4(64)); *(unsigned short *)0x48080AE = 2; break; } case 2: *(unsigned short *)0x4808010 = 0xFFFF; *(unsigned short *)0x4808012 = 0xE03F; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 0x20) *(unsigned short *)0x4808012 |= 0xC0; *(unsigned short *)0x48081AE = 0x1FFF; *(unsigned short *)0x48081AA = 0; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 8) *(unsigned short *)0x48081AA |= 0x400; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 0x20) *(unsigned short *)0x48081AA |= 0x68; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x360) & 1) *(unsigned short *)0x48080D0 = 0x581; else *(unsigned short *)0x48080D0 = 0x181; *(unsigned short *)0x48080E0 = 11; *(unsigned short *)0x4808008 = 0; *(unsigned short *)0x480800A = 0; *(unsigned short *)0x4808004 = 1; *(unsigned short *)0x48080E8 = 1; *(unsigned short *)0x48080EA = 1; WSetStaState(32); break; case 3: *(unsigned short *)0x4808010 = 0xFFFF; *(unsigned short *)0x4808012 = 0xC03F; *(unsigned short *)0x48081AE = 0x1FFF; *(unsigned short *)0x48081AA = 0; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x61C) & 8) *(unsigned short *)0x48081AA |= 0x400; if (*(unsigned short *)(*(char **)0x0380FFF4 + 0x360) & 1) *(unsigned short *)0x48080D0 = 0x401; else *(unsigned short *)0x48080D0 = 1; *(unsigned short *)0x48080E0 = 11; *(unsigned short *)0x4808008 = 0; *(unsigned short *)0x480800A = 0; *(unsigned short *)0x4808004 = 1; *(unsigned short *)0x48080E8 = 1; *(unsigned short *)0x48080EA = 1; *(unsigned short *)0x4808048 = 0; WSetStaState(32); break; case 4: *(unsigned short *)0x4808010 = 0xFFFF; *(unsigned short *)0x4808012 = 0; *(unsigned short *)0x48081AE = 0; *(unsigned short *)0x4808008 = 0; *(unsigned short *)0x480800A = 0; *(unsigned short *)0x4808004 = 1; WSetStaState(32); break; default: break; } *(unsigned short *)0x4808048 = 0; WDisableTmpttPowerSave(); result = 2; *(unsigned short *)0x48080AE = result; bit = *(unsigned short *)(*(char **)0x0380FFF4 + 0x316) << 31; bit = (unsigned int)bit >> 31; if (bit == 1) result = WSetPowerState(result); for (i = 4000; i != 0; --i) { result = *(unsigned short *)0x480819C & 0x80; if (result != 0) break; } return result;
-} #undef wlWorkPlain
-#define wlWorkPlain (*(WlWorkDev **)0x0380FFF4) void WStop(void) { ClearPeriodicTimeOut(); WSetStaState(32); *(u16 *)((char *)wlWorkPlain + 0x3A0) = 0; *(u16 *)((char *)wlWorkPlain + 0x316) &= ~4; WL_REG(0x012) = 0; WL_REG(0x004) = 0; WL_REG(0x0EA) = 0; WL_REG(0x0E8) = 0; WL_REG(0x008) = 0; WL_REG(0x00A) = 0; switch (*(u16 *)((char *)wlWorkPlain + 0x314)) { case 1: fn_0239F664(); break; case 0: case 2: case 3: case 4: break; } WL_REG(0x0AC) = 0xFFFF; WL_REG(0x0B4) = 0xFFFF; fn_0239F890(); fn_023949DC();
+}
+#undef wlWorkPlain
+#define wlWorkPlain (*(WlWorkDev **)0x0380FFF4)
+void WStop(void) { ClearPeriodicTimeOut(); WSetStaState(32); *(u16 *)((char *)wlWorkPlain + 0x3A0) = 0; *(u16 *)((char *)wlWorkPlain + 0x316) &= ~4; WL_REG(0x012) = 0; WL_REG(0x004) = 0; WL_REG(0x0EA) = 0; WL_REG(0x0E8) = 0; WL_REG(0x008) = 0; WL_REG(0x00A) = 0; switch (*(u16 *)((char *)wlWorkPlain + 0x314)) { case 1: fn_0239F664(); break; case 0: case 2: case 3: case 4: break; } WL_REG(0x0AC) = 0xFFFF; WL_REG(0x0B4) = 0xFFFF; fn_0239F890(); fn_023949DC();
 } u32 BBP_Read(u32 reg) { while (WL_REG(0x15E) & 1) { } WL_REG(0x158) = reg | 0x6000; while (WL_REG(0x15E) & 1) { } return WL_REG(0x15C);
 } int BBP_Write(u32 reg, u32 value) { u32 timeout; timeout = 0; while (WL_REG(0x15E) & 1) { if (timeout++ > 0x2710) return -1; } WL_REG(0x15A) = value; WL_REG(0x158) = reg | 0x5000; timeout = 0; while (WL_REG(0x15E) & 1) { if (timeout++ > 0x2710) return -1; } return 0;
 } int RF_Write(u32 value) { int ready; while (WL_REG(0x180) & 1) { } WL_REG(0x17E) = value; WL_REG(0x17C) = value >> 16; do { ready = WL_REG(0x180) & 1; } while (ready != 0); return ready;
@@ -225,16 +279,24 @@ void SendFatalErrMsgTask(); void InitializeParam(void *camTable, u32 camTableSiz
 } int InitializeAlarm(void) { int result; if (OS_IsAlarmAvailable() != 0) { OS_CreateAlarm((OSAlarm *)((char *)wlWorkPlain + 0x5C0)); result = OS_CreateAlarm((OSAlarm *)((char *)wlWorkPlain + 0x5EC)); } else { u16 *errors = (u16 *)((char *)wlWorkPlain + 0x302); result = *errors | 0x40; *errors = (u16)result; } return result;
 } void TimeoutDummy(void *arg) { *(volatile int *)arg = 0;
 } int WWait(u32 us) { volatile int waiting; int tick; int r; waiting = 1; tick = fn_0238D594((int)us * 0x82EA, 0x40); OS_SetAlarm(&wlWorkPlain->timeOutAlarm, (u64)tick, TimeoutDummy, (void *)&waiting); do { r = waiting; } while (r != 0); return r;
-} #undef wlWorkPlain int WWaitus(int a1)
+}
+#undef wlWorkPlain
+int WWaitus(int a1)
 { volatile int v3; int r; v3 = 1; OS_SetAlarm((OSAlarm *)((char *)dat_0380FFF4 + 0x5EC), (u64)(u32)fn_0238D7A0((unsigned int)(a1 * 0x82EA) >> 6, 1000), TimeoutDummy, (void *)&v3); do { r = v3; } while (r != 0); return r;
 } int SetupPeriodicTimeOut(int a1, int a2) { unsigned v4; unsigned long long now; unsigned long long start; OS_CancelAlarm(*(int *)0x0380FFF4 + 0x5C0); v4 = ((unsigned)a1 * 0x82EA) >> 6; now = OS_GetTick(); start = (unsigned long long)v4 + now; return OS_SetPeriodicAlarm((int *)(*(int *)0x0380FFF4 + 0x5C0), (unsigned)start, (unsigned)(start >> 32), (unsigned long long)v4, a2, 0);
-} #undef wlWorkPlain
-#define wlWorkPlain (*(WlWorkTmr **)0x0380FFF4) void ClearPeriodicTimeOut(void) { OS_CancelAlarm(&wlWorkPlain->periodicTimeOutAlarm);
+}
+#undef wlWorkPlain
+#define wlWorkPlain (*(WlWorkTmr **)0x0380FFF4)
+void ClearPeriodicTimeOut(void) { OS_CancelAlarm(&wlWorkPlain->periodicTimeOutAlarm);
 } void WIntervalTimer(void) { wlWorkPlain->bss.intervalCount++; fn_0239477C(1, 10); fn_0239477C(2, 18); fn_0239477C(1, 17); if (wlWorkPlain->rxBufCount != 0) fn_0239477C(2, 19); if (wlWorkPlain->bss.fatalErr != 0) fn_0239477C(2, 21);
-} #undef wlWorkPlain
-#define wlWorkPlain (*(WlWorkTO **)0x0380FFF4) void SetupTimeOut(u32 ms, OSAlarmHandler handler) { ClearTimeOut(); OS_SetAlarm(&wlWorkPlain->timeOutAlarm, (ms * 33514) >> 6, handler, 0);
+}
+#undef wlWorkPlain
+#define wlWorkPlain (*(WlWorkTO **)0x0380FFF4)
+void SetupTimeOut(u32 ms, OSAlarmHandler handler) { ClearTimeOut(); OS_SetAlarm(&wlWorkPlain->timeOutAlarm, (ms * 33514) >> 6, handler, 0);
 } void SetupUsTimeOut(u32 us, OSAlarmHandler handler) { u32 tick; ClearTimeOut(); tick = (us * 33514) >> 6; tick = tick / 1000; OS_SetAlarm(&wlWorkPlain->timeOutAlarm, tick, handler, 0);
-} #undef wlWorkPlain void ClearTimeOut(void) { int base; base = *(int *)0x0380FFF4; OS_CancelAlarm(base + 0x5EC, base);
+}
+#undef wlWorkPlain
+void ClearTimeOut(void) { int base; base = *(int *)0x0380FFF4; OS_CancelAlarm(base + 0x5EC, base);
 } void DMA_Read(unsigned short *dst, unsigned short *src, int count) { unsigned int total; unsigned int first; unsigned int rest; unsigned int i; unsigned short *wrapped; unsigned int end; total = (unsigned int)(count + 1) >> 1; end = (unsigned int)src + (total << 1); if (end > 0x04805F60) { first = (0x04805F60 - (unsigned int)src) >> 1; rest = total - first; } else { first = total; rest = 0; } i = 0; while (i < first) { *dst++ = *src++; i = i + 1; } wrapped = (unsigned short *)((char *)src - *(unsigned short *)(*(char **)0x0380FFF4 + 0x300 + 0x96)); i = 0; while (i < rest) { *dst++ = *wrapped++; i = i + 1; }
 } void DMA_WriteCore(int dst, int src, unsigned int count) { unsigned short *d = (unsigned short *)dst; unsigned short *s = (unsigned short *)src; unsigned int i; i = 0; while (i < count) { *d++ = *s++; i = i + 1; }
 } void DMA_Write(int dst, int src, int count) { DMA_WriteCore(dst, src, (unsigned int)(count + 1) >> 1);
@@ -245,13 +307,15 @@ void SendFatalErrMsgTask(); void InitializeParam(void *camTable, u32 camTableSiz
 } void RND_init(unsigned int first, unsigned int second) { unsigned int mul; unsigned int add; char *base; mul = (first & 0xFFF8) + 5; base = *(char **)0x0380FFF4 + 0x500; *(unsigned short *)(base + 0xA8) = (unsigned short)mul; add = second | 1; base = *(char **)0x0380FFF4 + 0x500; *(unsigned short *)(base + 0xAA) = (unsigned short)add;
 } unsigned short RND_seed(unsigned short value) { char *base; base = *(char **)0x0380FFF4; base = base + 0x500; *(unsigned short *)(base + 0xAC) = value; return value;
 } int RND_rand(void) { RndS **pp = (RndS **)&unk_380FFF4; RndS *s = *pp; s->sub.c = s->sub.b + s->sub.c * s->sub.a; return (*pp)->sub.c;
-} unsigned short calc_NextCRC(int a, int b) { unsigned short t0; unsigned short mixed; unsigned short part; t0 = tbl_27D6554[b & 0xF]; part = (unsigned short)(0xFFF & (b >> 4)); mixed = (unsigned short)(t0 ^ part ^ tbl_27D6554[a & 0xF]); return (unsigned short)(tbl_27D6554[mixed & 0xF] ^ (unsigned short)(0xFFF & ((int)mixed >> 4)) ^ tbl_27D6554[(a >> 4) & 0xF]);
+} unsigned short calc_NextCRC(int a, int b) { unsigned short t0; unsigned short mixed; unsigned short part; t0 = crc16_table[b & 0xF]; part = (unsigned short)(0xFFF & (b >> 4)); mixed = (unsigned short)(t0 ^ part ^ crc16_table[a & 0xF]); return (unsigned short)(crc16_table[mixed & 0xF] ^ (unsigned short)(0xFFF & ((int)mixed >> 4)) ^ crc16_table[(a >> 4) & 0xF]);
 } int WCheckTxBufIdBeforeFrame(int *block) { unsigned short *head; unsigned short *body; unsigned short *p; int one; body = *(unsigned short **)((char *)block + 8); head = body - 2; if (head[0] != 0xB6B8 || head[1] != 0x1D46) { one = 1; body[5] = (unsigned short)one; head[0] = 0xB6B8; head[1] = 0x1D46; p = *(unsigned short **)((char *)block + 8); p = (unsigned short *)((char *)p + 0xC); p[0] = 0xB6B8; p[1] = 0x1D46; { unsigned short *counter = (unsigned short *)(unk_380FFF4 + 0x3B2); *counter = (unsigned short)(*counter + 1); } return one; } return 0;
 } void WaitMacStop(void) { volatile unsigned short *flag = (volatile unsigned short *)0x04808004; volatile unsigned short *poll = (volatile unsigned short *)0x04808214; int left; unsigned short s; *flag = 0; left = 16; goto test;
 body: s = *poll; if (s == 0) return; if (s == 9) return; left = left - 1;
 test: if (left != 0) goto body;
 } int RestoreTxFrame(unsigned short *block) { int value; unsigned short *counter; value = block[0]; if (value != 0) { WaitMacStop(); CopyTxFrmToMacBuf(*(int *)((char *)block + 8), *(int *)((char *)block + 12) - 0x10); counter = (unsigned short *)(unk_380FFF4 + 0x3B4); value = *counter + 1; *counter = (unsigned short)value; } return value;
 } int WCheckTxBuf(void) { char *base; char *blk; unsigned short mode; base = unk_380FFF4; blk = base + 0x3E4; mode = *(unsigned short *)(base + 0x314); switch (mode) { case 1: if (WCheckTxBufIdBeforeFrame((int *)(blk + 0x78)) != 0) { WaitMacStop(); MakeBeaconFrame(); } if (WCheckTxBufIdBeforeFrame((int *)(blk + 0x28)) != 0) RestoreTxFrame((unsigned short *)(blk + 0x28)); break; case 2: WCheckTxBufIdBeforeFrame((int *)(blk + 0x64)); if (WCheckTxBufIdBeforeFrame((int *)(blk + 0x28)) != 0) { if (*(unsigned short *)(blk + 0x28) != 0) WaitMacStop(); base = unk_380FFF4; MakePsPollFrame(*(unsigned short *)(base + 0x366)); base = unk_380FFF4; { unsigned short *counter = (unsigned short *)(base + 0x3B4); *counter = (unsigned short)(*counter + 1); } } break; case 3: break; } if (WCheckTxBufIdBeforeFrame((int *)(blk + 0x14)) != 0) RestoreTxFrame((unsigned short *)(blk + 0x14)); if (WCheckTxBufIdBeforeFrame((int *)blk) != 0) RestoreTxFrame((unsigned short *)blk); { unsigned short flag = half_4808004; if (flag == 0) { flag = 1; half_4808004 = flag; } return flag; }
-} void SetFatalErr(int bit) { int token; unsigned short *flag; token = OS_DisableIrqMask(0x1000000); flag = (unsigned short *)(unk_380FFF4 + 0x3AC); *flag = (unsigned short)(*flag | bit); OS_EnableIrqMask(token); AddTask(2, 0x15);
-} void SendFatalErrMsgTask(void) { char *base = *(char **)0x0380FFF4; void *node; int token; unsigned short flag; if (*(unsigned short *)(base + 0x300 + 0xAC) == 0) return; node = AllocateHeapBuf(base + 0x14C, 0x12); if (node == 0) { SetFatalErr(1); return; } ((unsigned short *)node)[6] = 0x186; ((unsigned short *)node)[7] = 1; token = OS_DisableIrqMask(0x1000000); { ((unsigned short *)node)[8] = *(unsigned short *)(*(char **)0x0380FFF4 + 0x3AC); *(unsigned short *)(*(char **)0x0380FFF4 + 0x3AC) = 0; } OS_EnableIrqMask(token); SendMessageToWmDirect(*(char **)0x0380FFF4 + 0x14C, node);
+}
+void SetFatalErr(int bit) { int token; unsigned short *flag; token = OS_DisableIrqMask(0x1000000); flag = (unsigned short *)(unk_380FFF4 + 0x3AC); *flag = (unsigned short)(*flag | bit); OS_EnableIrqMask(token); AddTask(2, 0x15);
+}
+void SendFatalErrMsgTask(void) { char *base = *(char **)0x0380FFF4; void *node; int token; unsigned short flag; if (*(unsigned short *)(base + 0x300 + 0xAC) == 0) return; node = AllocateHeapBuf(base + 0x14C, 0x12); if (node == 0) { SetFatalErr(1); return; } ((unsigned short *)node)[6] = 0x186; ((unsigned short *)node)[7] = 1; token = OS_DisableIrqMask(0x1000000); { ((unsigned short *)node)[8] = *(unsigned short *)(*(char **)0x0380FFF4 + 0x3AC); *(unsigned short *)(*(char **)0x0380FFF4 + 0x3AC) = 0; } OS_EnableIrqMask(token); SendMessageToWmDirect(*(char **)0x0380FFF4 + 0x14C, node);
 } 

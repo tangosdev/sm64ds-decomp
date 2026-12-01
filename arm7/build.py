@@ -15,15 +15,17 @@ without the field keep the original one-function-one-object behavior. Grouped so
 must account for mwccarm's .text input-section order (observed as reverse source
 order); arm7/match_one.py reports the linked placement of every member row.
 
-A row may instead carry the bare flag ``data``: the source is a C data table rather
-than a function, and the linker script places its .rodata/.data input sections instead
-of .text. mwccarm emits one section per variable with natural alignment, so data
-sources are one table per file and carry __attribute__((aligned(4))) where the natural
-alignment is smaller; mwldarm then inserts exactly the zero padding the retail layout
-carries (every retail table starts at a multiple of 4). A data row's size covers the
-table plus its trailing padding, so rows stay contiguous and gap objects stay a
-multiple of 4 bytes. ``. = ALIGN(4)`` at each output section's end emits the padding
-after a trailing sub-4 table (Pri2QBit at the end of main).
+A row may instead carry the bare flag ``data``. The canonical form is now an
+owner-placed row such as ``owner=wl_nic var=crc16_table``: no orphan data source is
+compiled; the variable must be defined in the owner's genuine code translation unit.
+mwccarm emits one ELF input section per variable but reuses the names .rodata/.data,
+so after compiling the owner this script rewrites only the target variable's section
+header string in place to a compact unique .rNNN/.dNNN name. This is linker-placement
+metadata only: instructions, data payloads, relocations, alignments and symbols are
+unchanged. The linker script then selects that one variable section at the row while
+still selecting the owner object's .text at its code rows. A data row's size covers the
+table plus trailing padding; ``. = ALIGN(4)`` after each input reproduces retail
+padding. Legacy unowned data rows remain supported as one-table-per-file fallback.
 """
 import argparse
 import hashlib
@@ -131,7 +133,7 @@ def load_swap(path=None):
                 extra["kind"] = "data"
                 continue
             key, value = field.split("=", 1)
-            if key != "tu":
+            if key not in ("tu", "owner", "var"):
                 swap_error(path, line_no, "unknown metadata key %r" % key)
             if key in extra:
                 swap_error(path, line_no, "metadata key %r is repeated" % key)
@@ -154,7 +156,8 @@ def load_swap(path=None):
                 swap_error(path, line_no, "data rows do not group into translation units")
         rows.append({"storage": storage_value, "size": size_value, "symbol": symbol,
                      "source": HERE / source, "source_text": source, "region": region,
-                     "tu": extra.get("tu"), "kind": extra.get("kind", "text"), "line": line_no})
+                     "tu": extra.get("tu"), "kind": extra.get("kind", "text"), "line": line_no,
+                     "owner": extra.get("owner"), "var": extra.get("var")})
     return rows
 
 
@@ -179,7 +182,14 @@ def make_unit(members, tu=None):
 
 
 def compile_units(rows):
-    """Validate rows and coalesce grouped rows into one compile/link unit each."""
+    """Validate rows and coalesce grouped rows into one compile/link unit each.
+
+    Data rows carrying ``owner=`` do not compile a file of their own.  They are
+    placement rows for variables in the owner's object and become small
+    pseudo-units here, so region_parts still accounts for their exact bytes.
+    """
+    owned_data = [row for row in rows if row.get("kind") == "data" and row.get("owner")]
+
     by_symbol = {}
     for row in rows:
         by_symbol.setdefault(row["symbol"], []).append(row)
@@ -212,6 +222,8 @@ def compile_units(rows):
 
     by_source = {}
     for row in rows:
+        if row in owned_data:
+            continue
         by_source.setdefault(str(row["source"].resolve()), []).append(row)
     for members in sorted(by_source.values(), key=lambda part: part[0]["source_text"]):
         if len(members) == 1:
@@ -226,6 +238,8 @@ def compile_units(rows):
     emitted_tus = set()
     object_names = set()
     for row in rows:
+        if row in owned_data:
+            continue
         tu = row["tu"]
         if tu:
             if tu in emitted_tus:
@@ -238,6 +252,23 @@ def compile_units(rows):
             raise SystemExit("object name %s is used by more than one compile unit" % unit["object"])
         object_names.add(unit["object"])
         units.append(unit)
+
+    owners = {}
+    for unit in units:
+        owners[unit["object"]] = unit
+        if unit["tu"]:
+            owners[unit["tu"]] = unit
+    for row in owned_data:
+        owner = owners.get(row["owner"])
+        if owner is None:
+            raise SystemExit("data row %s names unknown owner %s" % (row["symbol"], row["owner"]))
+        if str(owner["source"].resolve()) != str(row["source"].resolve()):
+            raise SystemExit("data row %s owner %s compiles %s, not %s" %
+                             (row["symbol"], row["owner"], owner["source_text"], row["source_text"]))
+        units.append({"storage": row["storage"], "size": row["size"], "source": row["source"],
+                      "source_text": row["source_text"], "region": row["region"], "rows": [row],
+                      "tu": None, "object": owner["object"], "kind": "data",
+                      "owner": row["owner"], "var": row.get("var") or row["symbol"]})
     return units
 
 
@@ -267,6 +298,85 @@ def region_parts(data, base, units):
         cursor = off + unit["size"]
     parts.append(("gap", data[cursor:]))
     return [p for p in parts if not (p[0] == "gap" and len(p[1]) == 0)]
+
+
+def rename_variable_sections(object_path, variables):
+    """Give selected per-variable data sections linker-visible unique names.
+
+    mwccarm already emits one ELF section per variable, but reuses the names
+    .rodata/.data for all of them. Rename only the target sections' header
+    strings in the object. This is placement metadata: no instruction, data
+    payload, relocation, alignment, or symbol byte changes. Compact .rNNN/.dNNN
+    names fit in the section-name storage already occupied by .rodata/.data.
+    Returns {variable: section-name}.
+    """
+    import struct
+
+    data = bytearray(object_path.read_bytes())
+    if len(data) < 52 or data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 1:
+        raise SystemExit("%s is not a 32-bit little-endian ELF object" % object_path)
+    shoff = struct.unpack_from("<I", data, 0x20)[0]
+    shentsize = struct.unpack_from("<H", data, 0x2E)[0]
+    shnum = struct.unpack_from("<H", data, 0x30)[0]
+    shstrndx = struct.unpack_from("<H", data, 0x32)[0]
+    sections = [struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize) for i in range(shnum)]
+    shstr = sections[shstrndx]
+
+    symbols = {}
+    for sec in sections:
+        if sec[1] != 2 or not sec[9] or sec[6] >= len(sections):
+            continue
+        strsec = sections[sec[6]]
+        strs = data[strsec[4]:strsec[4] + strsec[5]]
+        for index in range(sec[5] // sec[9]):
+            at = sec[4] + index * sec[9]
+            st_name, _value, _size, _info, _other, st_shndx = struct.unpack_from("<IIIBBH", data, at)
+            if st_name >= len(strs):
+                continue
+            end = strs.find(b"\0", st_name)
+            if end >= 0:
+                name = strs[st_name:end].decode("utf-8", errors="replace")
+                if name:
+                    symbols[name] = st_shndx
+
+    result = {}
+    counters = {".rodata": 0, ".data": 0}
+    used_name_offsets = {}
+    for variable in variables:
+        secindex = symbols.get(variable)
+        if secindex is None:
+            # Function-local statics are emitted as name$N by this compiler.
+            local_matches = [shndx for name, shndx in symbols.items() if name.startswith(variable + "$")]
+            if len(local_matches) == 1:
+                secindex = local_matches[0]
+        if secindex is None or secindex >= len(sections):
+            raise SystemExit("%s does not contain a section for variable %s" % (object_path, variable))
+        sec = sections[secindex]
+        if sec[0] in used_name_offsets and used_name_offsets[sec[0]] != secindex:
+            raise SystemExit("%s section-name storage is shared between input sections" % object_path)
+        used_name_offsets[sec[0]] = secindex
+
+        name_at = shstr[4] + sec[0]
+        string_end = data.find(0, name_at, shstr[4] + shstr[5])
+        if string_end < 0:
+            raise SystemExit("%s has a corrupt section-string table" % object_path)
+        old = bytes(data[name_at:string_end]).decode("ascii", errors="replace")
+        if old not in (".rodata", ".data"):
+            raise SystemExit("%s variable %s is in unexpected section %s" % (object_path, variable, old))
+        serial = counters[old]
+        counters[old] += 1
+        if serial > 999:
+            raise SystemExit("too many %s sections in %s" % (old, object_path))
+        stem = ".r" if old == ".rodata" else ".d"
+        new = ("%s%03d" % (stem, serial)).encode("ascii")
+        capacity = string_end - name_at
+        if len(new) > capacity:
+            raise SystemExit("cannot rename %s to %s in place" % (old, new.decode()))
+        data[name_at:string_end] = new + b"\0" * (capacity - len(new))
+        result[variable] = new.decode("ascii")
+
+    object_path.write_bytes(bytes(data))
+    return result
 
 
 def main():
@@ -302,8 +412,14 @@ def main():
 
     rows = load_swap(args.swap_file)
     units = compile_units(rows)
+    object_data_vars = {}
+    for unit in units:
+        if unit["kind"] == "data" and unit.get("owner"):
+            object_data_vars.setdefault(unit["object"] + ".o", []).append(unit["var"])
+
     objects, lcf_objs = [], {name: [] for name in REGIONS}
-    object_kind = {}
+    compiled_objects = set()
+    object_section_maps = {}
     for region, (off, length, base, _origin) in REGIONS.items():
         data = blob[off:off + length]
         parts = region_parts(data, base, [u for u in units if u["region"] == region])
@@ -313,18 +429,31 @@ def main():
                 label = "_start" if region == "crt0" and index == 0 else None
                 write_words(build_dir / (name + ".s"), payload, label)
                 run([asm, "-proc", "arm4t", "-o", build_dir / (name + ".o"), build_dir / (name + ".s")], HERE)
+                objects.append(name + ".o")
             else:
                 name = payload["object"]
+                objname = name + ".o"
                 src = payload["source"]
-                if src.suffix == ".s":
-                    run([asm, "-proc", "arm4t", "-o", build_dir / (name + ".o"), src], HERE)
-                else:
-                    run([cc, *CFLAGS, "-c", "-o", build_dir / (name + ".o"), src], HERE)
-                object_kind[name + ".o"] = payload["kind"]
-            objects.append(name + ".o")
-            lcf_objs[region].append(name + ".o")
+                if objname not in compiled_objects:
+                    if src.suffix == ".s":
+                        run([asm, "-proc", "arm4t", "-o", build_dir / objname, src], HERE)
+                    else:
+                        run([cc, *CFLAGS, "-c", "-o", build_dir / objname, src], HERE)
+                    if objname in object_data_vars:
+                        object_section_maps[objname] = rename_variable_sections(
+                            build_dir / objname, object_data_vars[objname])
+                    compiled_objects.add(objname)
+                    objects.append(objname)
+            entry = {"name": name + ".o", "kind": "text" if kind == "gap" else payload["kind"]}
+            if entry["kind"] == "data" and kind == "src" and payload.get("owner"):
+                entry["section"] = object_section_maps.get(name + ".o", {}).get(payload["var"])
+                if entry["section"] is None:
+                    raise SystemExit("internal error: no patched data section for " + payload["var"])
+            lcf_objs[region].append(entry)
 
     defined = {r["symbol"] for r in rows if r["source"].suffix == ".c"}
+    defined.update((r.get("var") or r["symbol"]) for r in rows
+                   if r.get("kind") == "data" and r["source"].suffix == ".c")
     lines = ["MEMORY {"]
     for region, (_off, length, _base, origin) in REGIONS.items():
         lines.append("    %s : ORIGIN = 0x%08X, LENGTH = 0x%X > %s.bin" % (region, origin, length, region))
@@ -333,10 +462,15 @@ def main():
     lines.append("")
     for region in REGIONS:
         lines.append("    .%s : {" % region)
-        for name in lcf_objs[region]:
-            if object_kind.get(name) == "data":
-                lines.append("        %s(.rodata)" % name)
-                lines.append("        %s(.data)" % name)
+        for entry in lcf_objs[region]:
+            name = entry["name"]
+            if entry["kind"] == "data":
+                if entry.get("section"):
+                    lines.append("        %s(%s)" % (name, entry["section"]))
+                else:
+                    lines.append("        %s(.rodata)" % name)
+                    lines.append("        %s(.data)" % name)
+                lines.append("        . = ALIGN(4);")
             else:
                 lines.append("        %s(.text)" % name)
         lines.append("        . = ALIGN(4);")

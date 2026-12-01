@@ -4,6 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
+typedef signed short s16;
 typedef long long s64;
 
 struct Chan;
@@ -39,13 +40,17 @@ typedef struct {
 
 struct Three { int x, y, z; };
 
-extern unsigned char dat_03805960[];
-extern unsigned char arr_3805974[];
-extern unsigned char dt_3805964[];
+static const u8 shift[4] = { 0, 1, 2, 4 };
+
+static const u8 channel_order[16] = { 4, 5, 6, 7, 2, 0, 3, 1, 8, 9, 10, 11, 14, 12, 15, 13 };
+
+static const u8 attack_table[19] = { 0, 1, 5, 14, 26, 38, 51, 63, 73, 84, 92, 100, 109, 116, 123, 127, 132, 137, 143 };
+
+
 extern int unk_38075A0;
 extern int unk_38075A4;
 extern struct Chan chans_38075C4[];
-extern short arr_3805860[];
+extern const s16 SNDi_DecibelTable[];
 
 extern int fn_0238D3E4(long long, long long);
 extern int fn_0238D594(int, int);
@@ -184,7 +189,7 @@ void fn_02384664(int a1) {
             v4->f0 = 0;
             continue;
         }
-        v9 += arr_3805860[v4->f09];
+        v9 += SNDi_DecibelTable[v4->f09];
         v10 += (v4->f08 - v4->f05) << 6;
         v9 += fn_02383E00((int *)v4, a1);
         v10 += fn_02383D9C((int *)v4, a1);
@@ -292,7 +297,7 @@ int fn_02384564(int result, int a2) {
     if (a2 < 109)
         *(char *)(result + 28) = 0xFF - a2;
     else
-        *(char *)(result + 28) = arr_3805974[127 - a2];
+        *(char *)(result + 28) = attack_table[127 - a2];
     return result;
 }
 
@@ -346,7 +351,7 @@ char *fn_023843D4(int a1, int a2, int a3, int a4, int a5) {
     one = 1;
     stride = 0x54;
     do {
-        v10 = dt_3805964[i];
+        v10 = channel_order[i];
         if ((a1 & (one << v10)) != 0) {
             v11 = (unsigned char *)chans_38075C4 + stride * v10;
             if (v8 == 0) {
@@ -614,8 +619,8 @@ int fn_02383EBC(unsigned short *a1, unsigned short *a2) {
 
     vol_a <<= 4;
     vol_b <<= 4;
-    vol_a >>= dat_03805960[a1[0x12] >> 8];
-    vol_b >>= dat_03805960[a2[0x12] >> 8];
+    vol_a >>= shift[a1[0x12] >> 8];
+    vol_b >>= shift[a2[0x12] >> 8];
     if (vol_a != vol_b) {
         if (vol_a < vol_b)
             result = 1;
@@ -637,7 +642,7 @@ int fn_02383E00(int *a1, int a2)
                 *(unsigned char *)((char *)a1 + 2) = 1;
             break;
         case 1: {
-            int v2 = arr_3805860[*(unsigned char *)((char *)a1 + 0x1D)] << 7;
+            int v2 = SNDi_DecibelTable[*(unsigned char *)((char *)a1 + 0x1D)] << 7;
             a1[4] -= *(unsigned short *)((char *)a1 + 0x1E);
             if (a1[4] <= v2) {
                 a1[4] = v2;

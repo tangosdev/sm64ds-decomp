@@ -71,7 +71,6 @@ extern unsigned char *wlWorkBytes; /* 0x0380FFF4: the driver's work pointer */
 #define MIi_CpuClear16 fn_02382C80
 #define MIi_CpuCopy16 fn_02382C98
 #define MIi_CpuCopy32 fn_02382CC8
-#define wlVersion off_27D6A74
 
 extern int WStart(void);
 extern void WStop(void);
@@ -88,7 +87,7 @@ extern u32 FLASH_VerifyCheckSum(u32 *out);
 extern void MIi_CpuClear16(u16 data, void *dest, u32 size);
 extern void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 extern void MIi_CpuCopy32(const void *src, void *dest, u32 size);
-extern const u8 wlVersion[8];
+const u8 wlVersion[8] = "2.11.00";
 
 /* The SDK public clear wrapper keeps its zero in a volatile halfword. */
 static inline void MI_CpuClear16(void *dest, u32 size) {

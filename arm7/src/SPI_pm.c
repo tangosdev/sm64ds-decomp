@@ -24,7 +24,7 @@ extern int unk_38094E4;
 extern unsigned short unk_38094E8[];
 extern unsigned short unk_38094E0;
 extern unsigned short unk_38094DC;
-extern int dword_3805E84;
+extern int pm_initial_led_pattern;
 
 extern int PM_SetLEDPattern(int a1);
 extern void fn_02389D40(void);
@@ -174,7 +174,7 @@ int *fn_02389A04(int a1) {
         break;
     }
     {
-        int *r = &dword_3805E84;
+        int *r = &pm_initial_led_pattern;
         *r = save;
         return r;
     }

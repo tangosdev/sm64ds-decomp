@@ -30,8 +30,10 @@ extern unsigned fn_02383828(void);                           /* SND_CalcRandom *
 extern int unk_38070C8;                                      /* sMessageQueue */
 extern int dat_038070C8, dat_038070DC, dat_038070FC;         /* queue, messages, alarm */
 extern int dat_03807128, dat_038075A0;                       /* thread, stack top */
-extern char aFailed_3805E60[];
-extern void (*off_3805E58)(char *);
+extern void fn_02380D6C(const char *);
+
+void (*OS_PutString)(const char *) = fn_02380D6C;
+static const char snd_alarm_send_message_failure[] = "Failed sound alarm OS_SendMessage\n";
 
 static void fn_02383A88(void *);
 static void fn_02383B08(void *);
@@ -74,7 +76,7 @@ void fn_02383B54(void) {
 static void fn_02383B08(void *arg) {
     (void)arg;
     if (OS_SendMessage((int)&unk_38070C8, 1, 0) == 0)
-        off_3805E58(aFailed_3805E60);
+        OS_PutString(snd_alarm_send_message_failure);
 }
 
 static void fn_02383A88(void *arg) {

@@ -5,8 +5,8 @@ extern int fn_0238BFF0(void);
 extern int fn_0238BEE0(void);
 extern void OS_Sleep(int);
 extern int PXI_SendWordByFifo(int, int, int);
-extern int dword_3805F1C;
-extern int dword_3805F18;
+static int ctrdg_backup_end = -1;
+static int ctrdg_backup_count = 1;
 extern int dword_38098BC;
 extern int dword_38098C0;
 extern int OS_GetLockID(void);
@@ -125,9 +125,9 @@ void CTRDG_CheckPullOut_Polling(void) {
     int saved;
     unsigned int counter;
 
-    saved = dword_3805F1C;
+    saved = ctrdg_backup_end;
     if (saved == -1) {
-        dword_3805F1C = *(int *)0x027FFC3C + 10;
+        ctrdg_backup_end = *(int *)0x027FFC3C + 10;
         return;
     }
     if (dword_38098BC != 0)
@@ -137,16 +137,16 @@ void CTRDG_CheckPullOut_Polling(void) {
     counter = *(unsigned int *)0x027FFC3C;
     if (counter < (unsigned int)saved)
         return;
-    dword_3805F1C = *(int *)0x027FFC3C + 10;
+    ctrdg_backup_end = *(int *)0x027FFC3C + 10;
     dword_38098C0 = fn_0238BFF0();
     if (fn_0238BEE0() == 0) {
-        if (dword_3805F18 != 0) {
+        if (ctrdg_backup_count != 0) {
             dword_38098BC = 1;
             return;
         }
         dword_38098C0 = 1;
     }
-    dword_3805F18 = 0;
+    ctrdg_backup_count = 0;
     if (dword_38098C0 != 0) {
         while (PXI_SendWordByFifo(13, 17, 0) != 0)
             OS_Sleep(100);

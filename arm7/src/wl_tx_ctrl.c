@@ -9,6 +9,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
 
+extern const u16 BC_ADRS[3];
+
 typedef struct WlTxFrame {
     u16 status;
     u16 clientBits;
@@ -159,7 +161,7 @@ typedef struct {
     } while (0)
 
 extern char *dat_0380FFF4;
-extern unsigned short unk_27D6A7C[];
+static const u16 Pri2QBit[3] = { 1, 4, 8 };
 extern int OS_DisableIrqMask(int);
 extern int OS_EnableIrqMask(int);
 extern void fn_02382CB4(int v, void *dst, int n);
@@ -726,7 +728,7 @@ int fn_0239FA98(int a1)
     int v2 = 20 * a1;
     v3 = (int)dat_0380FFF4 + 0x3E4 + v2;
     int v4 = OS_DisableIrqMask(0x1000000);
-    *(unsigned short *)0x48080B4 = unk_27D6A7C[a1];
+    *(unsigned short *)0x48080B4 = Pri2QBit[a1];
     if (((unsigned short *)((int)dat_0380FFF4 + v2 + 0x300))[0x72] != 0) {
         int v5 = *(int *)(v3 + 0xC);
         if ((*(unsigned short *)(v5 + 0x14) & 0x4000) == 0)
@@ -951,7 +953,7 @@ void fn_0239F228(void) {
     *(unsigned short *)(hdr + 0xC) = 0x80;
     *(unsigned short *)(hdr + 0xE) = 0;
     base = *pp;
-    fn_02396958(hdr + 0x10, (char *)0x027D64F4, base + 0x2E8, base + 0x2E8);
+    fn_02396958(hdr + 0x10, (char *)BC_ADRS, base + 0x2E8, base + 0x2E8);
     zero = 0;
     *(unsigned short *)(hdr + 0x22) = (unsigned short)zero;
     body = hdr + 0x24;

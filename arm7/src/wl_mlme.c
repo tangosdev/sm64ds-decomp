@@ -50,6 +50,7 @@ void InitializeMLME(void);
  * proven call site compiles with identical argument passing.  Return types
  * replicate the byte-proven production spellings (extern return type can be
  * load-bearing for caller allocation -- cf. the rxctrl fn_0239A96C bisect). ---- */
+extern const u16 BC_ADRS[3];
 extern void fn_0239477C();
 extern void fn_0239554C();
 extern int fn_02395334();
@@ -437,7 +438,7 @@ int MLME_StartReqCmd(unsigned short *in, unsigned short *out) {
         return 14;
     base = *(char **)0x0380FFF4;
     if (*(unsigned short *)(base + 0x2F2) == 0)
-        WSetBssid((unsigned short *)0x027D64F4);
+        WSetBssid((unsigned short *)BC_ADRS);
     else
         WSetBssid((unsigned short *)(base + 0x2E8));
     WSetSsid(in[8], in + 9);

@@ -23,7 +23,7 @@ typedef struct WlWork {
 } WlWork;
 
 extern char *dat_0380FFF4;
-extern unsigned short unk_27D680C[];
+static const u16 cam_broadcast_adrs[3] = { 0xFFFF, 0xFFFF, 0xFFFF };
 
 extern int OS_DisableIrqMask(int);
 extern int OS_EnableIrqMask(int);
@@ -457,7 +457,7 @@ int fn_0239A434(void) {
         *(unsigned short *)(table + i * 28 + 0x1A) = 0xFFFF;
         i++;
     }
-    fn_0239A284(0, unk_27D680C);
+    fn_0239A284(0, (void *)cam_broadcast_adrs);
     return fn_0239A98C(0, 0x40);
 }
 

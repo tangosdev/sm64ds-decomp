@@ -176,7 +176,12 @@ def verify_unit(unit, all_rows, blob, keep):
         origin = runtime(storage, region)
         entry = choose_entry(unit, obj)
         if unit.get("kind") == "data":
-            section_lines = "        %s(.rodata)\n        %s(.data)\n        . = ALIGN(4);\n" % (obj.name, obj.name)
+            variables = sorted({row.get("var") or row["symbol"] for row in unit["rows"]})
+            if any(row.get("owner") for row in unit["rows"]):
+                renamed = arm7_build.rename_variable_sections(obj, variables)
+                section_lines = "".join("        %s(%s)\n        . = ALIGN(4);\n" % (obj.name, renamed[var]) for var in variables)
+            else:
+                section_lines = "        %s(.rodata)\n        %s(.data)\n        . = ALIGN(4);\n" % (obj.name, obj.name)
         else:
             section_lines = "        %s(.text)\n        . = ALIGN(4);\n" % obj.name
         lcf = tmp / "one.lcf"

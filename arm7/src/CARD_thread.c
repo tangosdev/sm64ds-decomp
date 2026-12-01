@@ -48,7 +48,33 @@ typedef struct CardCommon {
 } CardCommon;
 
 extern CardCommon dword_38087A0;
-extern CardCommandFunc dat_03805A30[];
+extern void fn_0238811C(void);
+extern void fn_02388118(void);
+extern void fn_02388104(void);
+extern void fn_023880E8(void);
+extern void fn_023880C8(void);
+extern void fn_02388120(void);
+extern void fn_023880AC(void);
+extern void fn_02388074(void);
+extern void fn_02388090(void);
+extern void fn_02388058(void);
+extern void fn_02388044(void);
+
+static CardCommandFunc const cardi_command_table[13] = {
+    (CardCommandFunc)fn_0238811C,
+    (CardCommandFunc)fn_02388118,
+    (CardCommandFunc)fn_02388104,
+    (CardCommandFunc)fn_023880E8,
+    (CardCommandFunc)fn_023880C8,
+    (CardCommandFunc)fn_02388120,
+    (CardCommandFunc)fn_023880AC,
+    (CardCommandFunc)fn_02388074,
+    (CardCommandFunc)fn_02388090,
+    (CardCommandFunc)fn_02388058,
+    (CardCommandFunc)fn_02388120,
+    (CardCommandFunc)fn_02388044,
+    (CardCommandFunc)fn_02388120
+};
 
 extern OSIntrMode OS_DisableInterrupts(void);
 extern int OS_RestoreInterrupts(OSIntrMode);
@@ -90,7 +116,7 @@ void CARDi_TaskThread(void *argument) {
 
         if (remote) {
             p->cmd->result = 0;
-            dat_03805A30[p->command](p);
+            cardi_command_table[p->command](p);
             while (PXI_SendWordByFifo(PXI_FIFO_TAG_FS, CARD_PXI_COMMAND_TERMINATE, 1) < 0) {
             }
             irq = OS_DisableInterrupts();

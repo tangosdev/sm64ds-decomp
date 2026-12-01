@@ -55,17 +55,22 @@ typedef struct CardCommon {
 extern CardCommon dat_038087A0;
 extern const CardBackupType *dword_3808D80;
 extern CardSpiParam dat_03808D84;
-extern const CardBackupType dat_03805990[];
-extern const u8 dat_0380598C[];
+static const u8 card_write_enable_command = 0x06;
+static const u8 card_read_status_command = 0x05;
+
+static const CardBackupType cardi_backup_type_table[4] = {
+    { 0x901, 0x200, 0x200, 0x10, 0x1, 0x4F, 0x0, 0x0, 0x0, 0x0, 0x0 },
+    { 0xD01, 0x2000, 0x2000, 0x20, 0x2, 0x4F, 0x0, 0x0, 0x0, 0x0, 0x0 },
+    { 0x1202, 0x40000, 0x10000, 0x100, 0x3, 0x4F, 0x18A, 0x1270, 0x13498, 0x13498, 0x1270 },
+    { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 }
+};
 
 extern void OS_SpinWait(unsigned int);
 
 #define cardi_common dat_038087A0
 #define cardi_backup_type dword_3808D80
 #define cardi_param dat_03808D84
-#define cardi_backup_type_table dat_03805990
-#define card_read_status_command dat_0380598C
-#define CARD_WRITE_ENABLE_COMMAND ((const u8 *)0x03805988)
+#define CARD_WRITE_ENABLE_COMMAND (&card_write_enable_command)
 
 
 const CardBackupType *CARDi_FindBackupType(u32 type);
@@ -122,7 +127,7 @@ int CARDi_CommandCheckBusy(void)
     u8 status;
 
     CARDi_CommandBegin(2);
-    CARDi_CommArray(card_read_status_command, 0, 1, CARDi_CommWriteCore);
+    CARDi_CommArray(&card_read_status_command, 0, 1, CARDi_CommWriteCore);
     CARDi_CommArray(0, &status, 1, CARDi_CommReadCore);
     CARDi_CommandEnd(0, 0);
     return (status & 1) == 0;
