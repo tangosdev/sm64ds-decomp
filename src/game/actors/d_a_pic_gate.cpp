@@ -63,7 +63,6 @@
    Matrix4x3 (#5894), so gScratchMtx goes in as it is. HitTest's outputs are
    Vector3, which converts to VecFx32. */
 
-extern "C" void G3_LoadMtx43(void *m);
 void func_02012694(u32 id, const Vector3 *pos);
 u32   func_02045ad8(const void *src, u32 size);
 unsigned int func_02045a50(const void *src, unsigned int size);
@@ -472,7 +471,6 @@ void daPicGate_c::PlaceCorners() {
     mCorners[3].texCoord = GX_ST(0, 0);
 }
 
-extern "C" void G3_MultMtx43(void *m);
 extern int data_ov080_0212771c[];
 
 /* DrawWave. The texture binds with normal-based texture coordinates

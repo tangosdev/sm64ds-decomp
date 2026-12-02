@@ -7,9 +7,6 @@
   "Banner_Init": {
    "src/minigames/d_s_mg_base.cpp": ["param:#3 int", "param:#4 int"]
   },
-  "MTX_Scale43_": {
-   "src/engine/model/ModelComponents.cpp": ["param:#1 Mtx43 *"]
-  },
   "SPLEmitter_Init": {
    "src/engine/particle/Particle_Manager.cpp": ["param:#1 Particle::System *"]
   },

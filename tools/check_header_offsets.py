@@ -23,9 +23,7 @@ import re, subprocess, sys, pathlib
 SZ = {"u8":1,"s8":1,"char":1,"bool":1,"u16":2,"s16":2,"short":2,"u32":4,"s32":4,"int":4,
       "unsigned":4,"long":4,"float":4,"u64":8,"s64":8,"double":8,
       # NitroSDK fixed-point scalars (nitro/fx/fx.h, also declared in types.h).
-      "fx16":2,"fx32":4,"fx64":8,"fx64c":8,
-      # include/private/mtx43.h: union of int[12], no size assertion of its own.
-      "Mtx43":0x30}
+      "fx16":2,"fx32":4,"fx64":8,"fx64c":8}
 # Alignment is NOT the same as width once aggregates are in play: a Vector3 is 12
 # bytes wide but 4-aligned, and using the width for the padding test would invent
 # padding before every one.

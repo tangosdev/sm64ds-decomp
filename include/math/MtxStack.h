@@ -50,12 +50,6 @@ void Matrix4x3_ApplyInPlaceToRotationXYZExt(Matrix4x3 *m, int x, int y, int z);
 void Matrix4x3_ApplyInPlaceToRotationZXYExt(Matrix4x3 *, int, int, int);
 void Matrix4x3_FromRotationXYZExt(Matrix4x3 *, int, int, int);
 void Matrix4x3_FromRotationZXYExt(Matrix4x3 *, int, int, int);
-void MTX_Concat43(const Matrix4x3 *a, const Matrix4x3 *b, Matrix4x3 *out);
-void MTX_Identity43_(Matrix4x3 *);
-/* m = rotation about one axis, from its sine and cosine. */
-void MTX_RotX43_(Matrix4x3 *, int, int);
-void MTX_RotY43_(Matrix4x3 *, int, int);
-void MTX_RotZ43_(Matrix4x3 *, int, int);
 
 extern Matrix4x3 gScratchMtx;
 

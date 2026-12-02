@@ -22,8 +22,6 @@ void Matrix4x3_ApplyInPlaceToTranslation(union Matrix4x3 *mF, fx32 x, fx32 y, fx
  * real symbol, config/arm9/symbols.txt, is MTX_Scale43_ thumb size 0x16)
  */
 
-extern void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz);
-
 /* (m, sx, sy, sz) pass straight through in r0-r3 to the Thumb body, which
    builds the 4x3 scale matrix (NitroSDK's MTX_Scale43_ shape). */
 void func_0203c178(void *m, int sx, int sy, int sz) {
@@ -34,8 +32,10 @@ void func_0203c178(void *m, int sx, int sy, int sz) {
  * Builds a scale matrix on the stack (Thumb), then multiplies mF by it in-place.
  */
 
-extern void MTX_Scale43_(union Matrix4x3 *mF, fx32 x, fx32 y, fx32 z)
-    __attribute__((long_call, target("thumb")));
+/* local extern: nitro/fx/fx_mtx43.h's declaration again, with the attributes
+   this call needs: MTX_Scale43_ is Thumb, and the ROM reaches it here by a
+   long call. */
+extern void MTX_Scale43_(MtxFx43 *, fx32, fx32, fx32) __attribute__((long_call, target("thumb")));
 
 void Matrix4x3_ApplyInPlaceToScale(union Matrix4x3 *mF, fx32 x, fx32 y, fx32 z) {
     union Matrix4x3 scale;

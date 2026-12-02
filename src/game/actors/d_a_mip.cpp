@@ -62,7 +62,6 @@ int SurfaceInfo_TestFlag0x20(int *);
 
 /* maths and the still-unnamed helpers */
 extern "C" int AngleDiff(int, int);
-extern "C" void MTX_Concat33(void *, void *, void *);
 u8 NumStars(void);
 extern "C" int func_02013890(int, int);
 void func_02013944(void);
@@ -1001,7 +1000,7 @@ void daMip_c::RenderMirrorImage()
     saved = mAnmModel.mat4x3;
     mAnmModel.mat4x3.t.x = 0x421800 - mAnmModel.mat4x3.t.x;
     func_0203c178(&gScratchMtx, -0x1000, 0x1000, 0x1000);
-    MTX_Concat33(&mAnmModel.mat4x3, &gScratchMtx, &mAnmModel.mat4x3);
+    MTX_Concat33(&mAnmModel.mat4x3.r, &gScratchMtx.r, &mAnmModel.mat4x3.r);
     mAnmModel.ClearMaterialFlags(0x80);
     mAnmModel.SetMaterialFlags(0x40);
     mAnmModel.dExtAnmModel_c::Render(&mScale);

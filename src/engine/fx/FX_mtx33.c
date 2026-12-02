@@ -6,48 +6,46 @@
 #include "nitro/fx/fx_mtx33.h"
 
 typedef long long s64;
-typedef struct {
-    int m[9];
-} Mat9;
+/* ab = a * b. ab may alias a or b: when it is b, the product is built in a
+ * local and copied out at the end. */
+void MTX_Concat33(const MtxFx33 *a, const MtxFx33 *b, MtxFx33 *ab) {
+    MtxFx33 temp;
+    fx32 a0, a1, a2;
+    fx32 b0, b1, b2;
+    MtxFx33 *dst = ab;
 
-void MTX_Concat33(const int *A, const int *B, int *dst) {
-    int tmp[9];
-    int a0, a1, a2;
-    int b0, b1, b2;
-    int *d = dst;
+    if (ab == b)
+        dst = &temp;
 
-    if (dst == B)
-        d = tmp;
+    a0 = a->m[0][0];
+    a1 = a->m[0][1];
+    a2 = a->m[0][2];
+    dst->m[0][0] = (((s64)a0 * b->m[0][0] + (s64)a1 * b->m[1][0] + (s64)a2 * b->m[2][0]) >> 12);
+    dst->m[0][1] = (((s64)a0 * b->m[0][1] + (s64)a1 * b->m[1][1] + (s64)a2 * b->m[2][1]) >> 12);
+    b0 = b->m[0][2];
+    b1 = b->m[1][2];
+    b2 = b->m[2][2];
+    dst->m[0][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
-    a0 = A[0];
-    a1 = A[1];
-    a2 = A[2];
-    d[0] = (((s64)a0 * B[0] + (s64)a1 * B[3] + (s64)a2 * B[6]) >> 12);
-    d[1] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    b0 = B[2];
-    b1 = B[5];
-    b2 = B[8];
-    d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = a->m[1][0];
+    a1 = a->m[1][1];
+    a2 = a->m[1][2];
+    dst->m[1][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    dst->m[1][1] = (((s64)a0 * b->m[0][1] + (s64)a1 * b->m[1][1] + (s64)a2 * b->m[2][1]) >> 12);
+    b0 = b->m[0][0];
+    b1 = b->m[1][0];
+    b2 = b->m[2][0];
+    dst->m[1][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
-    a0 = A[3];
-    a1 = A[4];
-    a2 = A[5];
-    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[4] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    b0 = B[0];
-    b1 = B[3];
-    b2 = B[6];
-    d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = a->m[2][0];
+    a1 = a->m[2][1];
+    a2 = a->m[2][2];
+    dst->m[2][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    dst->m[2][1] = (((s64)a0 * b->m[0][1] + (s64)a1 * b->m[1][1] + (s64)a2 * b->m[2][1]) >> 12);
+    dst->m[2][2] = (((s64)a0 * b->m[0][2] + (s64)a1 * b->m[1][2] + (s64)a2 * b->m[2][2]) >> 12);
 
-    a0 = A[6];
-    a1 = A[7];
-    a2 = A[8];
-    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[7] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12);
-
-    if (d == tmp) {
-        *(Mat9 *)dst = *(Mat9 *)tmp;
+    if (dst == &temp) {
+        *ab = temp;
     }
 }
 
@@ -78,7 +76,7 @@ void MTX_MultVec33(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst) {
 // m arrives in r0. "stmia r0!, {r2, r3}" stores r2 and r3 into the next
 // two entries of m and moves r0 past them, so m is written in pairs.
 // Nine entries don't split into pairs, so the last 1 (m[8]) goes first.
-asm void MTX_Identity33_(Matrix3x3 *m)
+asm void MTX_Identity33_(MtxFx33 *m)
 {
     mov r2, #0x1000
     str r2, [r0, #0x20]
@@ -126,7 +124,7 @@ asm void MTX_Copy33To44_(void *src, void *dst) {
 // under opt_propagation off.
 
 #pragma thumb on
-asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
+asm void MTX_RotX33_(MtxFx33 *m, fx32 s, fx32 c) {
     mov r3, #1
     lsl r3, r3, #12
     str r3, [r0, #0]
@@ -152,7 +150,7 @@ asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
 // the Nitro SDK's FX_mtx33.c MTX_RotY33_ from pret's FX_mtx33.c, whose body
 // is the same instructions.
 
-asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
+asm void MTX_RotY33_(MtxFx33 *m, fx32 s, fx32 c) {
     str r2, [r0, #0]
     str r2, [r0, #0x20]
     mov r3, #0
@@ -176,7 +174,7 @@ asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
 // MTX_RotZ33_ @ 0x02052588 (arm9, Thumb): build 3x3 fx32 Z-rotation
 // matrix from (sin, cos): {c, s, 0, -s, c, 0, 0, 0, 1} with 4096 = 1.0.
 
-asm void MTX_RotZ33_(Matrix3x3 *m, int s, int c) {
+asm void MTX_RotZ33_(MtxFx33 *m, fx32 s, fx32 c) {
     stmia r0!, {r2}
     mov r3, #0
     stmia r0!, {r1, r3}

@@ -3,8 +3,7 @@
 
 #include "dBase_c.h"
 #include "math/Matrix.h"
-
-extern "C" void MTX_Identity43_(Matrix4x3 *matrix);
+#include "nitro/fx/fx_mtx43.h"
 
 /* The shared 0x80-byte view base used by dCamera_c.
  *

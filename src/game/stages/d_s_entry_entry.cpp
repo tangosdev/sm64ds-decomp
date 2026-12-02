@@ -28,11 +28,6 @@ void *dScEntry_c_classInit_ENTRY(void) {
  * {init, behavior, render} handler row this file's static initializer builds:
  * InitGrid, UpdateRipple and DrawGrid. */
 
-extern "C" {
-/* local extern: the geometry-engine matrix load, declared only in
-   decl_common.h, which clashes with dScEntry_c.h's vtable spellings. */
-void G3_LoadMtx43(void *);
-}
 /* local extern: the BMD texture and palette VRAM loaders. */
 unsigned int func_02045ad8(const void *, unsigned int);
 unsigned int func_02045a50(const void *, unsigned int);

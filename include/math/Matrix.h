@@ -23,8 +23,10 @@ typedef struct Matrix3x3 {
  * typedefs that name to this type), so the SDK's MTX_ and G3_ routines take
  * it as it is (issue #5894). It keeps the SDK's spellings beside the game's:
  * a[] is the twelve words flat, for code that works on them all at once, and
- * m[row][column] is an element by row, row 3 the translation. A single
- * element otherwise reads as r.m[row][column] or t.x, t.y, t.z.
+ * m[row][column] is an element by row, row 3 the translation. row[i] is row
+ * i as a VecFx32, for code that normalizes or rebuilds whole rows
+ * (ModelComponents::func_02044534, dBgW_KcMbg::SetFile). A single element
+ * otherwise reads as r.m[row][column] or t.x, t.y, t.z.
  *
  * A union, the way the SDK's own MtxFx43 is one (named elements overlaid on
  * the arrays), because that is what the cartridge shows:
@@ -42,6 +44,7 @@ typedef struct Matrix3x3 {
 typedef union Matrix4x3 {
     fx32 a[12];
     fx32 m[4][3];
+    VecFx32 row[4];
     struct {
         Matrix3x3 r;
         VecFx32 t;

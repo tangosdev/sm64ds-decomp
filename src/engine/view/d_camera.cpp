@@ -162,8 +162,6 @@ extern "C" {
    statics (sScriptOps, sPrevTurnInput), whose numbered names symbols.txt
    records, so its matrix routines stay declared here. */
 extern void Matrix4x3_FromRotationZ(void *m, int angle);
-extern void MTX_Concat43(const Matrix4x3 *a, const Matrix4x3 *b, Matrix4x3 *out);
-extern void MTX_Identity43_(Matrix4x3 *matrix);
 }
 
 /* Camera-side records used by the follow handlers. Ground and line queries

@@ -74,8 +74,8 @@ int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
 
 typedef long long s64;
 
-void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
-    Matrix4x3 tmp;
+void MTX_Concat43(const MtxFx43 *A, const MtxFx43 *B, MtxFx43 *dst) {
+    MtxFx43 tmp;
     int a0, a1, a2;
     int b0, b1, b2;
     Matrix4x3 *d = dst;
@@ -161,7 +161,7 @@ void MTX_MultVec43(const VecFx32 *vec, const MtxFx43 *m, VecFx32 *dst) {
 // 1 is written as 0x1000 (fixed point; the DS has no FPU).
 // m arrives in r0. "stmia r0!, {r2, r3}" stores r2 and r3 into the next
 // two entries of m and moves r0 past them, so m is written in pairs.
-asm void MTX_Identity43_(Matrix4x3 *m)
+asm void MTX_Identity43_(MtxFx43 *m)
 {
     mov r2, #0x1000
     mov r3, #0
@@ -183,7 +183,7 @@ asm void MTX_Identity43_(Matrix4x3 *m)
 // from (sx, sy, sz): rows {sx,0,0},{0,sy,0},{0,0,sz},{0,0,0}.
 
 #pragma thumb on
-asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
+asm void MTX_Scale43_(MtxFx43 *m, fx32 sx, fx32 sy, fx32 sz) {
     stmia r0!, {r1}
     mov r1, #0
     str r3, [r0, #0x1c]
@@ -205,7 +205,7 @@ asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
 // from (sin, cos): rows {1,0,0},{0,c,s},{0,-s,c},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
-asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
+asm void MTX_RotX43_(MtxFx43 *m, fx32 s, fx32 c) {
     str r1, [r0, #0x14]
     neg r1, r1
     str r1, [r0, #0x1c]
@@ -231,7 +231,7 @@ asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
 // from (sin, cos): rows {c,0,-s},{0,1,0},{s,0,c},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
-asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
+asm void MTX_RotY43_(MtxFx43 *m, fx32 s, fx32 c) {
     str r1, [r0, #0x18]
     mov r3, #0
     stmia r0!, {r2, r3}
@@ -255,7 +255,7 @@ asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
 // from (sin, cos): rows {c,s,0},{-s,c,0},{0,0,1},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
-asm void MTX_RotZ43_(union Matrix4x3 *m, int s, int c) {
+asm void MTX_RotZ43_(MtxFx43 *m, fx32 s, fx32 c) {
     stmia r0!, {r2}
     mov r3, #0
     stmia r0!, {r1, r3}

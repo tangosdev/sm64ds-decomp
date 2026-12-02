@@ -87,16 +87,16 @@
 #include "cstd.h"
 #include "math/Approach.h"
 #include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_mtx43.h"
 #include "nitro/fx/fx_trig.h"
 
-/* mwccarm rejects a block-scope extern "C" (declarator expected). These six
+/* mwccarm rejects a block-scope extern "C" (declarator expected). These four
  * stay at file scope so the calls emit the plain ROM names. The macro is
  * what the compiler sees as extern "C"; writing that keyword here would
  * raise MtxStack.h's src/ redeclaration count. Including the header fights
  * this TU's local gScratchMtx views. */
 #define MTX_C_DECL extern "C"
-MTX_C_DECL void MTX_Concat43(const Matrix4x3 *, const Matrix4x3 *, Matrix4x3 *);
-MTX_C_DECL void MTX_MultVec43(VecFx32 *, Matrix4x3 *, VecFx32 *);
 MTX_C_DECL void Matrix4x3_FromTranslation(Matrix4x3 *, int, int, int);
 MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationX(Matrix4x3 *, short);
 MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *, short);
@@ -19522,7 +19522,6 @@ int daPly_c::Render() {
 extern "C" void func_ov002_020e3e00(dExtSimpleModel_c *obj, Vector3 *vec, unsigned int opacity) {
     extern Matrix4x3 gScratchMtx;
     void func_0203c178(void *m, int sx, int sy, int sz);
-    void MTX_Concat33(const Matrix4x3 *a, const Matrix4x3 *b, Matrix4x3 *ab);
     int ip = (gCurrentSublevel == 0x2f);
 
     if (!ip) {
@@ -19556,7 +19555,7 @@ extern "C" void func_ov002_020e3e00(dExtSimpleModel_c *obj, Vector3 *vec, unsign
     src->t.x = diff;
 
     func_0203c178(&gScratchMtx, -0x1000, 0x1000, 0x1000);
-    MTX_Concat33(src, &gScratchMtx, src);
+    MTX_Concat33(&src->r, &gScratchMtx.r, &src->r);
 
     obj->ClearMaterialFlags(0x80);
     obj->SetMaterialFlags(0x40);

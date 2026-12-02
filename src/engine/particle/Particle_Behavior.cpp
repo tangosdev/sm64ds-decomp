@@ -26,13 +26,6 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/MtxStack.h"
 
-extern "C" {
-/* local extern: no header declares these matrix entry points (checked
- * include/math/*.h and decl_*.h). */
-void MTX_RotX33_(Matrix3x3 *matrix, int sin, int cos);
-void MTX_RotY33_(Matrix3x3 *matrix, int sin, int cos);
-void MTX_RotZ33_(Matrix3x3 *matrix, int sin, int cos);
-}
 
 /* SPL's random draw (pret's pokeplatinum/lib/spl/include/spl_random.h);
  * gSPLRandomState is its state, read by the SPLAnim callbacks too. */
