@@ -7455,7 +7455,7 @@
     },
     "arm9:0x020458a8": {
       "author": "tangosdev",
-      "name": "func_020458a8"
+      "name": "Matrix3x3_NormalizeRows"
     },
     "arm9:0x020458e0": {
       "author": "ruspecial",
@@ -7643,7 +7643,7 @@
     },
     "arm9:0x02047910": {
       "author": "tangosdev",
-      "name": "func_02047910"
+      "name": "Matrix4x3_Blend"
     },
     "arm9:0x02048234": {
       "author": "tangosdev",

@@ -10,7 +10,7 @@ struct Matrix3x3_Vecs {
 };
 
 /* Normalize each row of src into the same row of dst. */
-extern "C" void func_020458a8(const Matrix3x3_Vecs *src, Matrix3x3_Vecs *dst) {
+extern "C" void Matrix3x3_NormalizeRows(const Matrix3x3_Vecs *src, Matrix3x3_Vecs *dst) {
     VEC_Normalize(&src->v0, &dst->v0);
     VEC_Normalize(&src->v1, &dst->v1);
     VEC_Normalize(&src->v2, &dst->v2);
