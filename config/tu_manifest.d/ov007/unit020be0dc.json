@@ -172,15 +172,7 @@
       "evidence": "Ov007ParticleSprites * allocated by func_ov007_020be50c; single owner unit020be0dc"
     }
   ],
-  "compiler_only_output": [
-    {
-      "symbol": "_ZN8Vector3sD1Ev",
-      "disposition": "deadstrip-duplicate",
-      "canonical_module": "arm9",
-      "canonical_address": "0x02011508",
-      "reason": "The same vague-linkage case for Vector3s, whose empty inline destructor is declared in include/types.h; func_ov007_020beb80 builds a Vector3s local (the motion it rotates). The cartridge keeps exactly one copy at arm9:0x02011508, kind:function(arm,size=0x4), owned by the enrolled src/runtime/actor/d_actor.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
-    }
-  ],
+  "compiler_only_output": [],
   "notes": [
     "Text only: the bss word 0x02104bc0 and array 0x02104bc4..0x02104bd4, the .data words 0x02103230 / 0x02103234 and the tables 0x020d7c58 / 0x020d7c5c / 0x020d7c6c stay ROM-owned and are reached by extern, as the one-function sources did.",
     "Folded from 8 one-function sources. They spelled sParticleSprites as char *, int * and char ** and each had a partial view of the OAM node, sprite group and model; the unit declares it Ov007ParticleSprites * (no file outside the unit names it) with one full set of views.",

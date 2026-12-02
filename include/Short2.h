@@ -24,8 +24,8 @@
    The stylus samples the trampoline scenes keep (Vec2s in TrmpLine.h) and the
    menu item positions of dScMgBase_c are this shape as plain data. They stay
    as they are: a Short2 member needs the destructor the class constructors
-   would then run, and TrmpLine::Vtx's note records what a declared destructor
-   does to an array of them.
+   would then run, and TrmpLine.h's note on its patch arrays records what a
+   declared destructor does to an array of them.
 
    SetDiff's pointer spellings are coined. Its callers hand it 2-short arrays
    and class fields (touchPos, &mMenuItem0X, p->mStart), which the bytes cannot

@@ -177,7 +177,7 @@ void Ov007Figure::func_ov007_020beb80() {
     Matrix4x3 *bone0 = comps->transforms;
     int *row = bone0->r.m[2];
     int yaw;
-    Vector3s motion;
+    VecFx16 motion;
     Particle::System *sys;
     int frames;
     int vel;
@@ -198,7 +198,7 @@ void Ov007Figure::func_ov007_020beb80() {
             vel = 0;
             frames = 0x1000;
             if (motion.x != 0 || motion.y != 0 || motion.z != 0) {
-                int mag = (short)VEC_Fx16Mag((VecFx16 *)&motion);
+                int mag = (short)VEC_Fx16Mag(&motion);
                 int t;
                 if (mag <= 0)
                     speed = 0;
@@ -213,7 +213,7 @@ void Ov007Figure::func_ov007_020beb80() {
                 else
                     t = FX_Div(mag - 0x1f4, 0x1f4);
                 frames -= t;
-                VEC_Fx16Normalize((VecFx16 *)&motion, (VecFx16 *)&motion);
+                VEC_Fx16Normalize(&motion, &motion);
                 *(Vec3sWords *)&sys->direction = *(Vec3sWords *)&motion;
                 vel = (short)FX_MUL(speed, 0x460);
             }
