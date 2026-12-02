@@ -1,11 +1,8 @@
 #include "types.h"
 #include "Ov007Tween.h"
-#include "math/CalcLib.h"
-/* Vector3 VEC_*: `out` is Ov007Camera's eye/target, which G3i_LookAt_ takes beside its
- * Matrix4x3 viewMatrix (#5207). */
+#include "nitro/fx/fx_vec.h"
 
 extern void func_ov007_020c90c0(void *self);
-extern void VEC_MultAdd(int s, int *a, int *b, int *out);
 
 /* from at t <= 0, to at t >= 0x1000, between them the Q12 blend */
 static inline int TweenLerp(int t, int from, int to) {
@@ -22,7 +19,7 @@ static inline int TweenLerp(int t, int from, int to) {
  * (then steps t, func_ov007_020c90c0), mode 1 moves *out toward `to` by
  * at most step. Returns 1 once it has arrived (state 3). */
 int func_ov007_020c8de0(Ov007VecTween *o) {
-    Vector3 diff;
+    VecFx32 diff;
     if (o->state == 2) {
         o->state = 3;
     }
@@ -36,7 +33,7 @@ int func_ov007_020c8de0(Ov007VecTween *o) {
             break;
 
         case 1: {
-            Vector3 *dst = o->out;
+            VecFx32 *dst = o->out;
             int step = o->step;
             int ok; /* stays a flag: setting state inside the arm shrinks it (0x170) */
             VEC_Subtract(&o->to, dst, &diff);
@@ -45,7 +42,7 @@ int func_ov007_020c8de0(Ov007VecTween *o) {
                 ok = 1;
             } else {
                 VEC_Normalize(&diff, &diff);
-                VEC_MultAdd(step, (int *)&diff, (int *)dst, (int *)dst);
+                VEC_MultAdd(step, &diff, dst, dst);
                 ok = 0;
             }
             if (ok) {

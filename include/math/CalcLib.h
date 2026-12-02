@@ -43,25 +43,10 @@ void Vec3_Lsl(Vector3 *, const Vector3 *, int);
 int *Vec3_AsrInPlace(Vector3 *, int);
 int *Vec3_LslInPlace(Vector3 *, int);
 
-#ifndef __cplusplus
-/* NitroSDK fx_vec (0x02053274..0x020538b8), seen from C under the game's
- * Vector3. C++ gets the SDK's own declarations from nitro/fx/fx_vec.h
- * instead, which a Vector3 converts to. */
-/* out = a + b and a - b, per axis; out may alias either operand. */
-void VEC_Add(Vector3 *, Vector3 *, Vector3 *);
-void VEC_Subtract(Vector3 *, Vector3 *, Vector3 *);
-/* Length of v. */
-int VEC_Mag(const Vector3 *);
-/* a . b, in fx32. */
-fx32 VEC_DotProduct(const Vector3 *, const Vector3 *);
-/* Cross product and in-place normalizer. */
-void VEC_CrossProduct(const Vector3 *, const Vector3 *, Vector3 *);
-void VEC_Normalize(const Vector3 *, Vector3 *);
-#endif
-/* The same two add/subtract routines under the name the newer TUs use. Vec3_Add
-   takes the SDK's VecFx32, so a statically initialized POD table row goes in
-   as it is and any Vector3 converts to its base; no C source calls it, so only
-   C++ declares it. */
+/* The game's own per-axis add and subtract, beside NitroSDK's VEC_Add and
+   VEC_Subtract (nitro/fx/fx_vec.h). Vec3_Add takes the SDK's VecFx32, so a
+   statically initialized POD table row goes in as it is and any Vector3
+   converts to its base; no C source calls it, so only C++ declares it. */
 #ifdef __cplusplus
 void Vec3_Add(VecFx32 *, const VecFx32 *, const VecFx32 *);
 #endif
