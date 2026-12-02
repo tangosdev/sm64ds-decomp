@@ -214,7 +214,6 @@ struct BCA_File;
 extern ModelFile gScaleUpKinokoModelFile;
 extern short Vec3_HorzAngle(const Vector3 *a, const Vector3 *b);
 extern void Matrix4x3_FromRotationY(Matrix4x3 *m, int angle);
-extern void MTX_Concat43(void *dst, void *a, void *b);
 extern void Vec3_Lsl(void *d, void *s, int sh);
 extern dCamera_c *gCamera;
 extern union Matrix4x3 gScratchMtx;

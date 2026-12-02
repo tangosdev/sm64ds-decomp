@@ -109,9 +109,6 @@ extern void SPLList_PushFront(SPLList *list, SPLNode *node);
 extern SPLNode *SPLList_Erase(SPLList *listHead, SPLNode *node);
 extern void SPLRandom_VecFx32(VecFx32 *out);
 extern void SPLRandom_VecFx32_XY(VecFx32 *out);
-extern void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz);
-extern void G3_LoadMtx43(void *m);
-extern void G3_MultMtx43(void *m);
 
 void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate);
 void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age);

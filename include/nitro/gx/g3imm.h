@@ -2,6 +2,7 @@
 #define NITRO_GX_G3IMM_H
 
 #include "types.h"
+#include "nitro/fx/fx.h"
 
 /* NitroSDK's texture-parameter enums (gxcommon.h), packing macros (g3.h)
  * and immediate-mode inlines (g3imm.h), for the sources that bind a texture
@@ -84,5 +85,20 @@ static inline void G3_TexImageParam(GXTexFmt texFmt, GXTexGen texGen, GXTexSizeS
 static inline void G3_TexPlttBase(u32 addr, GXTexFmt texFmt) {
     reg_G3_TEXPLTT_BASE = GX_PACK_TEXPLTTBASE_PARAM(addr, texFmt);
 }
+
+/* g3imm.c's matrix senders (src/engine/gx/GX_g3imm.c): each writes its
+ * geometry command and streams the matrix after it. Parameters unnamed: a
+ * named one renumbers every C++ includer's @NNN. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void G3_LoadMtx43(const MtxFx43 *);
+void G3_MultMtx43(const MtxFx43 *);
+void G3_MultMtx33(const MtxFx33 *);
+/* The 3x3 matrix, then trans as its fourth row: a 4x3 multiply. */
+void G3_MultTransMtx33(const MtxFx33 *, const VecFx32 *);
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -37,11 +37,10 @@
  * - MeshPart/MeshEntry are func_02044534's Part/Entry renamed: func_0204488c's
  *   same-named records differ. The default scale is a VecFx32 copy-init of
  *   data_02099f88, the ROM's ldm/stm copy; an assignment scalarizes.
- * - func_02044534 walks include/private/mtx43.h's Mtx43 r[] rows. The
- *   Matrix4x3 this file sees through dExtModel_c.h is math/Matrix.h's
- *   rotation-plus-translation pair, with no per-axis rows, so the sites that
- *   view a transform, its local copies or a bone builder's int[12] as an
- *   Mtx43 or a Matrix4x3 carry reinterpret casts that emit no code. Its
+ * - func_02044534 builds its matrices row by row through Matrix4x3's row[]
+ *   view, a VecFx32 per row, so VEC_Normalize takes a row as it is. The
+ *   transforms, its local copies and the scratch 3x3 are all the SDK's
+ *   MtxFx43/MtxFx33 under the game's names (issue #5894). Its
  *   VecFx32 argument is Render's scale (data_02099f88, {1.0, 1.0, 1.0}, when
  *   null); callers hand it a Vector3 or a POD snapshot alike.
  * - func_02045074 and func_020453c0 take the BMD file bone (BMD_Bone) and
@@ -66,7 +65,6 @@
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
-#include "private/mtx43.h"
 #include "math/MtxStack.h"
 #include "nitro/gx/g3imm.h"
 #include "nitro/gx/g3imm_cmd.h"
@@ -142,9 +140,7 @@ struct Src;
 struct Dst;
 void func_0204547c(Ctx *a, Src *b, int c, Dst *elem);
 extern "C" {
-void MTX_Scale43_(Mtx43 *m, int x, int y, int z);
 void Matrix3x3_NormalizeRows(void *src, void *dst);
-void G3_MultMtx33(void *m);
 }
 
 /* Unit scale Render copies, and the half-extent steps func_02044b30 copies. */
@@ -154,15 +150,13 @@ struct Buf8 data_02099f94 = {{4, 8, 16, 32, 64, 128, 256, 512}};
 #pragma cplusplus on
 extern int data_020a4bd4;
 /* Identity, used when Render is given no matrix. */
-extern const int data_02082190[12] = {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0};
-extern void *data_020a4bd0;
+extern const Matrix4x3 data_02082190 = {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0};
+/* The matrix Render was given, or the identity when it was given none. */
+extern const Matrix4x3 *data_020a4bd0;
 extern u8 data_020a4bbc;
 extern s16 data_020a4bc0;
 extern s16 data_020a4bc4;
 extern "C" {
-void G3_LoadMtx43(void *m);
-void G3_MultMtx43(void *m);
-void MTX_Concat33(void *a, void *b, void *dst);
 void MTX_Copy33To44_(void *a, void *b);
 }
 
@@ -375,21 +369,21 @@ void ModelComponents::func_02044b30(int idx) {
         int width = tex.width;
         int height = tex.height;
 
-        Mtx43 mtx;
-        mtx.r[0].x = sCos;
-        mtx.r[0].y = tSin * -height / width;
-        mtx.r[0].z = 0;
-        mtx.r[1].x = sSin * width / height;
-        mtx.r[1].y = tCos;
-        mtx.r[1].z = 0;
-        mtx.r[2].x = 0;
-        mtx.r[2].y = 0;
-        mtx.r[2].z = 0;
-        mtx.r[3].x = width * (mat.texScaleS - (sSin + sCos)) * 8 -
-                     width * (int)(((s64)mat.texScaleS * mat.texTransS) >> 8);
-        mtx.r[3].y = height * (tSin - tCos - mat.texScaleT + 0x2000) * 8 +
-                     height * (int)(((s64)mat.texScaleT * mat.texTransT) >> 8);
-        mtx.r[3].z = 0;
+        Matrix4x3 mtx;
+        mtx.row[0].x = sCos;
+        mtx.row[0].y = tSin * -height / width;
+        mtx.row[0].z = 0;
+        mtx.row[1].x = sSin * width / height;
+        mtx.row[1].y = tCos;
+        mtx.row[1].z = 0;
+        mtx.row[2].x = 0;
+        mtx.row[2].y = 0;
+        mtx.row[2].z = 0;
+        mtx.row[3].x = width * (mat.texScaleS - (sSin + sCos)) * 8 -
+                       width * (int)(((s64)mat.texScaleS * mat.texTransS) >> 8);
+        mtx.row[3].y = height * (tSin - tCos - mat.texScaleT + 0x2000) * 8 +
+                       height * (int)(((s64)mat.texScaleT * mat.texTransT) >> 8);
+        mtx.row[3].z = 0;
         G3_LoadMtx43(&mtx);
         break;
     }
@@ -432,8 +426,8 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
     int j;
     int fp_index;
     unsigned char* cmd;
-    void* partMtx;
-    void* lastMat;
+    Matrix4x3 *partMtx;
+    const Matrix3x3 *lastMat;
 
     e = &((struct Entry *)modelFile->displayListGroups)[index];
     part = e->parts;
@@ -451,7 +445,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
 
             G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
             G3_Identity();
-            G3_MultMtx33(data_020a4bd0);
+            G3_MultMtx33(&data_020a4bd0->r);
 
             check = bones[fp_index].scaled;
             if (check) {
@@ -459,8 +453,8 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
                 G3_MultMtx33(&M);
                 lastMat = &M;
             } else {
-                G3_MultMtx33(partMtx);
-                lastMat = partMtx;
+                G3_MultMtx33(&partMtx->r);
+                lastMat = &partMtx->r;
             }
 
             G3_MtxMode(GX_MTXMODE_POSITION);
@@ -475,7 +469,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
         if (data_020a4bbc == 2) {
             int sx;
             int sy;
-            MTX_Concat33(lastMat, data_020a4bd0, &M);
+            MTX_Concat33(lastMat, &data_020a4bd0->r, &M);
             MTX_Copy33To44_(&M, &N);
             sx = data_020a4bc0;
             N.m[0][0] = M.m[0][0] * sx;
@@ -499,7 +493,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *sc
     const VecFx32 *dir;
     struct MeshPart* part;
     int j;
-    Mtx43* mp;
+    const Matrix4x3 *mp;
     struct MeshEntry* base;
     int cnt;
 
@@ -519,61 +513,61 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *sc
         j = 0;
         if (part->count > 0) {
             do {
-                Mtx43 mw;
-                Mtx43 m;
-                int out[9];
+                Matrix4x3 mw;
+                Matrix4x3 m;
+                Matrix3x3 out;
                 int t;
                 int ix;
                 ix = part->ids[j];
                 ix = modelFile->transformBoneMap[ix];
-                mp = (Mtx43 *)&transforms[ix];
+                mp = &transforms[ix];
                 if (mtx) {
                     MTX_Scale43_(&mw, dir->x, dir->y, dir->z);
-                    MTX_Concat43((const Matrix4x3 *)&mw, mtx, (Matrix4x3 *)&mw);
-                    MTX_Concat43((const Matrix4x3 *)mp, (const Matrix4x3 *)&mw, (Matrix4x3 *)&mw);
+                    MTX_Concat43(&mw, mtx, &mw);
+                    MTX_Concat43(mp, &mw, &mw);
                     mp = &mw;
                 }
-                m.r[2].y = m.r[2].x = 0;
-                m.r[2].z = dir->z;
-                m.r[3].x = mp->r[3].x;
-                m.r[3].y = mp->r[3].y;
-                m.r[3].z = mp->r[3].z;
+                m.row[2].y = m.row[2].x = 0;
+                m.row[2].z = dir->z;
+                m.row[3].x = mp->row[3].x;
+                m.row[3].y = mp->row[3].y;
+                m.row[3].z = mp->row[3].z;
                 if (mtx) {
-                    MTX_Concat43(&transforms[ix], mtx, (Matrix4x3 *)&mw);
+                    MTX_Concat43(&transforms[ix], mtx, &mw);
                     mp = &mw;
                 }
-                if (mp->r[1].x * mp->r[1].x + mp->r[1].y * mp->r[1].y > 0x4000) {
-                    m.r[1].x = mp->r[1].x;
-                    m.r[1].y = mp->r[1].y;
-                    m.r[1].z = 0;
-                    VEC_Normalize(&m.r[1], &m.r[1]);
-                    t = FX_MUL(m.r[1].x, dir->x);
-                    m.r[1].x = t;
+                if (mp->row[1].x * mp->row[1].x + mp->row[1].y * mp->row[1].y > 0x4000) {
+                    m.row[1].x = mp->row[1].x;
+                    m.row[1].y = mp->row[1].y;
+                    m.row[1].z = 0;
+                    VEC_Normalize(&m.row[1], &m.row[1]);
+                    t = FX_MUL(m.row[1].x, dir->x);
+                    m.row[1].x = t;
                     {
                         int dy = dir->y;
-                        int ry = m.r[1].y;
-                        m.r[0].y = -t;
+                        int ry = m.row[1].y;
+                        m.row[0].y = -t;
                         t = FX_MUL(ry, dy);
                     }
-                    m.r[1].y = t;
-                    m.r[0].x = t;
-                    m.r[0].z = 0;
+                    m.row[1].y = t;
+                    m.row[0].x = t;
+                    m.row[0].z = 0;
                 } else {
-                    m.r[0].x = mp->r[0].x;
-                    m.r[0].y = mp->r[0].y;
-                    m.r[0].z = 0;
-                    VEC_Normalize(&m.r[0], &m.r[0]);
-                    m.r[0].x = FX_MUL(m.r[0].x, dir->x);
-                    t = FX_MUL(m.r[0].y, dir->y);
-                    m.r[1].y = m.r[0].x;
-                    m.r[1].x = -t;
-                    m.r[0].y = t;
-                    m.r[1].z = 0;
+                    m.row[0].x = mp->row[0].x;
+                    m.row[0].y = mp->row[0].y;
+                    m.row[0].z = 0;
+                    VEC_Normalize(&m.row[0], &m.row[0]);
+                    m.row[0].x = FX_MUL(m.row[0].x, dir->x);
+                    t = FX_MUL(m.row[0].y, dir->y);
+                    m.row[1].y = m.row[0].x;
+                    m.row[1].x = -t;
+                    m.row[0].y = t;
+                    m.row[1].z = 0;
                 }
-                Matrix3x3_NormalizeRows(&m, out);
+                Matrix3x3_NormalizeRows(&m, &out);
                 G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
                 G3_Identity();
-                G3_MultMtx33(out);
+                G3_MultMtx33(&out);
                 G3_MtxMode(GX_MTXMODE_POSITION);
                 G3_LoadMtx43(&m);
                 {
@@ -594,7 +588,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *sc
 void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
     data_020a4bd4 = 1u << (modelFile->scaleShift + 12);
     if (!mat) {
-        data_020a4bd0 = (void *)data_02082190;
+        data_020a4bd0 = &data_02082190;
     } else {
         data_020a4bd0 = mat;
     }

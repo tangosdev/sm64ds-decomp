@@ -133,8 +133,7 @@ void daMenbo_c::UpdateLegRipples() {
         Vector3 r;
 
         gScratchMtx = *src;
-        MTX_Concat43((const Matrix4x3 *)mAnmModel.data.transforms + (6 + i * 3), &gScratchMtx,
-                     &gScratchMtx);
+        MTX_Concat43(&mAnmModel.data.transforms[6 + i * 3], &gScratchMtx, &gScratchMtx);
         v.x = gScratchMtx.t.x;
         v.y = gScratchMtx.t.y;
         v.z = gScratchMtx.t.z;

@@ -940,9 +940,9 @@ void TrmpLine::Draw() {
     Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, mScale.x, mScale.y, mScale.z);
     MTX_Concat43(&gScratchMtx, &gViewMtx, &m2);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
-    G3_LoadMtx43(m1.a);
+    G3_LoadMtx43(&m1);
     G3_MtxMode(GX_MTXMODE_POSITION);
-    G3_LoadMtx43(m2.a);
+    G3_LoadMtx43(&m2);
     G3_Scale(0x100000, 0x100000, 0x100000);
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();

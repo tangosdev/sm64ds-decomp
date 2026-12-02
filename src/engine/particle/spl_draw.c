@@ -146,7 +146,7 @@ void SPLDraw_Billboard(ManagerView *mgr, ParticleElement *ptcl) {
         mat.m[0][2] = 0;
         mat.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&mat);
     }
 
     G3_Color(ptcl->color);
@@ -216,7 +216,7 @@ void SPLDraw_Child_Billboard(ManagerView *mgr, ParticleElement *ptcl) {
         mat.m[0][2] = 0;
         mat.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&mat);
     }
 
     G3_Color(ptcl->color);
@@ -319,7 +319,7 @@ void SPLDraw_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl) {
         mat.m[0][2] = 0;
         mat.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&mat);
     }
 
     G3_Color(ptcl->color);
@@ -416,7 +416,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
         mat.m[0][2] = 0;
         mat.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&mat);
     }
 
     G3_Color(ptcl->color);
@@ -427,9 +427,6 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
     }
 }
 
-extern void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz); /* scale matrix */
-extern void G3_LoadMtx43(void *m);                              /* load the 4x3 matrix */
-extern void G3_MultMtx43(void *m);                              /* multiply by the 4x3 matrix */
 
 /* Draw one particle as a textured quad (draw type 2, SPLManager_DoDraw): alpha
  * and the next polygon ID into POLYGON_ATTR (nothing more when the alpha is

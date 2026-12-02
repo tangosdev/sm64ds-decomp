@@ -13,7 +13,6 @@
 #include "dBgCh_SphCrr.h"
 #include "dBgPi.h"
 #include "nitro/fx/fx.h"
-#include "private/mtx43.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
@@ -29,9 +28,11 @@ dBgW_KcMbg::dBgW_KcMbg() {}
 dBgW_KcMbg::~dBgW_KcMbg() {}
 
 /* The scratch aggregate holds two complete matrices and the local up axis.
- * The two matrices are Mtx43 views, cleared through r[3].
- * Measured (#821 r62): as Matrix4x3 members cleared through m[9..11],
- * SetFile is 0x260 of 0x240.
+ * The two matrices are cleared through row[3], their translation row.
+ * Measured (#5894): as Matrix4x3 they match, but only while scaled is read
+ * from gScratchMtx through a pointer. Copied from gScratchMtx by name, the
+ * frame grows from 0x70 to 0x9c and SetFile is 0x260 of 0x240, the size
+ * #821 r62 had put down to the clearing path.
  * The scale and angY parameters shadow the members of the same name, so
  * those stores and the scale reload are spelled through this->.
  * `up` stays the SDK's VecFx32, which WorldToLocalDirection takes as it is. A
@@ -42,8 +43,8 @@ dBgW_KcMbg::~dBgW_KcMbg() {}
 void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 angY,
                          CLPS_Block &clps) {
     struct Scratch {
-        Mtx43 rotation;
-        Mtx43 scaled;
+        Matrix4x3 rotation;
+        Matrix4x3 scaled;
         VecFx32 up;
     } scratch;
     dBgW_Kc::SetFile(file, clps);
@@ -58,21 +59,25 @@ void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 a
     pos.y = mtx.t.y;
     pos.z = mtx.t.z;
     velocity.x = velocity.y = velocity.z = 0;
-    scratch.rotation = *(Mtx43 *)&mat;
-    scratch.rotation.r[3].x = 0;
-    scratch.rotation.r[3].y = 0;
-    scratch.rotation.r[3].z = 0;
-    *(Mtx43 *)&invRotMat = scratch.rotation;
+    scratch.rotation = mat;
+    scratch.rotation.row[3].x = 0;
+    scratch.rotation.row[3].y = 0;
+    scratch.rotation.row[3].z = 0;
+    invRotMat = scratch.rotation;
     MTX_Inverse43(&invRotMat, &invRotMat);
     invScale = FX_Inv(scale);
     gScratchMtx = mtx;
     Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, this->scale, this->scale, this->scale);
-    scratch.scaled = *(Mtx43 *)&gScratchMtx;
+    {
+        /* Through a pointer, not by name: see the note above SetFile. */
+        const Matrix4x3 *scaledSrc = &gScratchMtx;
+        scratch.scaled = *scaledSrc;
+    }
     newScaledMat = gScratchMtx;
-    *(Mtx43 *)&invScaledMat = scratch.scaled;
+    invScaledMat = scratch.scaled;
     MTX_Inverse43(&invScaledMat, &invScaledMat);
     prevInvScaledMat = invScaledMat;
-    *(Mtx43 *)&scaledMat = scratch.scaled;
+    scaledMat = scratch.scaled;
     scratch.up.x = 0;
     scratch.up.y = 0x1000;
     scratch.up.z = 0;

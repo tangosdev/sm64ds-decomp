@@ -33,7 +33,6 @@
 #include "dCamera_c.h"
 #include "math/Approach.h"
 #include "math/MtxStack.h"
-#include "private/mtx43.h"
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
 #include "math/CalcLib.h"
@@ -90,7 +89,6 @@ unsigned int func_0201277c(unsigned int soundID);
  * mIsBalloon, mIsMega and mScale.y. The definition takes char *. */
 
 void func_0203c178(Matrix4x3 *m, int sx, int sy, int sz);
-void MTX_Concat33(const int *a, const int *b, int *dst);
 }
 
 /* Reconstructed source-style name: SM64DS proves daLuigi_c through RTTI,
@@ -168,8 +166,8 @@ int daLuigi_c::Render() {
     BMD_File *file;
     Matrix4x3 *mat;
     unsigned int bone;
-    Mtx43 *dst;
-    Mtx43 *src;
+    Matrix4x3 *dst;
+    Matrix4x3 *src;
 
     if (data_ov055_02111b6c == 0)
         return 1;
@@ -179,12 +177,12 @@ int daLuigi_c::Render() {
 
     comps = &mAnmModel.data;
     file = comps->modelFile;
-    dst = (Mtx43 *)comps->transforms;
-    src = (Mtx43 *)body->data.transforms;
+    dst = comps->transforms;
+    src = body->data.transforms;
     for (bone = 0; bone < file->numBones; bone++) {
         /* u64 round trip on the destination. A plain store swaps the copy
          * registers (8 words). */
-        *(Mtx43 *)((long long)(int)dst) = *src;
+        *(Matrix4x3 *)((long long)(int)dst) = *src;
         src++;
         dst++;
     }
@@ -193,7 +191,7 @@ int daLuigi_c::Render() {
     *mat = body->mat4x3;
     mat->t.x = -mat->t.x;
     func_0203c178(&gScratchMtx, kMirrorSx, kFxOne, kFxOne);
-    MTX_Concat33((const int *)mat, (const int *)&gScratchMtx, (int *)mat);
+    MTX_Concat33(&mat->r, &gScratchMtx.r, &mat->r);
     mModel.mat4x3 = *mat;
 
     if (data_ov055_02111b64 & kHideBit)
