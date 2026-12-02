@@ -5,15 +5,10 @@
  * NitroSDK's vector library (nitro/fx/fx_vec.h, libraries/fx/src/fx_vec.c),
  * arm9 .text 0x02053274..0x020538b8, under the SDK's own signatures.
  *
- * These take the SDK's VecFx32 / VecFx16, not the game's Vector3 / Vector3s.
- * The words are the same, but in C++ Vector3 declares a constructor and a
- * destructor, so a Vector3 * does not convert to a VecFx32 *. In C++,
- * include/math/CalcLib.h includes this header and adds inline Vector3
- * overloads of Add, Subtract, DotProduct, CrossProduct, Mag, Normalize and
- * Distance that forward here, so a caller passes either type and no call
- * site casts. C has no overloads: C includers of CalcLib.h still see its
- * Vector3 declarations instead of these, and the two must not meet in one C
- * file (issue #5207).
+ * These take the SDK's VecFx32 / VecFx16. In C++ the game's Vector3 derives
+ * from VecFx32 (include/types.h), so a Vector3 * converts to a VecFx32 * and
+ * a caller passes either type straight in, with no cast and no overload
+ * (issue #5207).
  *
  * Parameters are unnamed on purpose: each named parameter in a declaration
  * costs every C++ file that includes this header a compiler @NNN number.

@@ -8,10 +8,10 @@
  * rest of the library (MTX_Concat43, MTX_Identity43_, ...) is still declared
  * with the game's Matrix4x3 in include/math/MtxStack.h.
  *
- * These take the SDK's VecFx32 and MtxFx43, not the game's Vector3 and
- * Matrix4x3. In C++, include/math/MtxStack.h includes this header and adds
- * inline Vector3 / Matrix4x3 overloads that forward here, so no call site
- * casts (issue #5207; fx_vec.h and math/CalcLib.h do the same for VEC_*).
+ * These take the SDK's VecFx32 and MtxFx43. A Vector3 converts to a VecFx32,
+ * but the game's Matrix4x3 does not convert to an MtxFx43, so in C++
+ * include/math/MtxStack.h includes this header and adds inline Matrix4x3
+ * overloads that forward here, so no call site casts (issue #5207).
  *
  * Parameters are unnamed on purpose: each named parameter in a declaration
  * costs every C++ file that includes this header a compiler @NNN number.

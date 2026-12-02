@@ -6,10 +6,10 @@
  * fx_mtx33.c), arm9 .text 0x020524f0..0x020527c0, under the SDK's own
  * signatures. Only the routines some caller names are declared so far.
  *
- * These take the SDK's VecFx32 and MtxFx33, not the game's Vector3 and
- * Matrix3x3. In C++, include/math/MtxStack.h includes this header and adds an
- * inline Vector3 / Matrix3x3 overload that forwards here, so no call site
- * casts (issue #5207; fx_vec.h and math/CalcLib.h do the same for VEC_*).
+ * These take the SDK's VecFx32 and MtxFx33. A Vector3 converts to a VecFx32,
+ * but the game's Matrix3x3 does not convert to an MtxFx33, so in C++
+ * include/math/MtxStack.h includes this header and adds an inline Matrix3x3
+ * overload that forwards here, so no call site casts (issue #5207).
  *
  * Parameters are unnamed on purpose: each named parameter in a declaration
  * costs every C++ file that includes this header a compiler @NNN number.

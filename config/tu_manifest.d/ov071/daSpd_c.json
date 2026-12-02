@@ -1500,104 +1500,104 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@639",
+      "from": "@602",
       "to": "data_ov071_02122b60",
-      "evidence": "compiler temp for the St_Walk_Main member pointer; retail names that .data constant data_ov071_02122b60"
+      "evidence": "compiler temp for the St_Walk_Main member pointer; retail names that .data constant data_ov071_02122b60 Re-keyed from @639 to @602 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@633",
+      "from": "@596",
       "to": "data_ov071_02122b68",
-      "evidence": "compiler temp for the St_Drop_Init member pointer; retail names that .data constant data_ov071_02122b68"
+      "evidence": "compiler temp for the St_Drop_Init member pointer; retail names that .data constant data_ov071_02122b68 Re-keyed from @633 to @596 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@635",
+      "from": "@598",
       "to": "data_ov071_02122b70",
-      "evidence": "compiler temp for the St_Drop_Main member pointer; retail names that .data constant data_ov071_02122b70"
+      "evidence": "compiler temp for the St_Drop_Main member pointer; retail names that .data constant data_ov071_02122b70 Re-keyed from @635 to @598 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@637",
+      "from": "@600",
       "to": "data_ov071_02122b78",
-      "evidence": "compiler temp for the St_Walk_Init member pointer; retail names that .data constant data_ov071_02122b78"
+      "evidence": "compiler temp for the St_Walk_Init member pointer; retail names that .data constant data_ov071_02122b78 Re-keyed from @637 to @600 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@631",
+      "from": "@594",
       "to": "data_ov071_02122b80",
-      "evidence": "compiler temp for the St_Wait_Main member pointer; retail names that .data constant data_ov071_02122b80"
+      "evidence": "compiler temp for the St_Wait_Main member pointer; retail names that .data constant data_ov071_02122b80 Re-keyed from @631 to @594 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@629",
+      "from": "@592",
       "to": "data_ov071_02122b88",
-      "evidence": "compiler temp for the St_Wait_Init member pointer; retail names that .data constant data_ov071_02122b88"
+      "evidence": "compiler temp for the St_Wait_Init member pointer; retail names that .data constant data_ov071_02122b88 Re-keyed from @629 to @592 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@655",
+      "from": "@618",
       "to": "data_ov071_02122b90",
-      "evidence": "compiler temp for the St_Eaten_Main member pointer; retail names that .data constant data_ov071_02122b90"
-    },
-    {
-      "from": "@663",
-      "to": "data_ov071_02122b98",
-      "evidence": "compiler temp for the St_KnockedAway_Main member pointer; retail names that .data constant data_ov071_02122b98"
-    },
-    {
-      "from": "@661",
-      "to": "data_ov071_02122ba0",
-      "evidence": "compiler temp for the St_KnockedAway_Init member pointer; retail names that .data constant data_ov071_02122ba0"
-    },
-    {
-      "from": "@659",
-      "to": "data_ov071_02122ba8",
-      "evidence": "compiler temp for the St_Spit_Main member pointer; retail names that .data constant data_ov071_02122ba8"
-    },
-    {
-      "from": "@657",
-      "to": "data_ov071_02122bb0",
-      "evidence": "compiler temp for the St_Spit_Init member pointer; retail names that .data constant data_ov071_02122bb0"
-    },
-    {
-      "from": "@653",
-      "to": "data_ov071_02122bb8",
-      "evidence": "compiler temp for the St_Eaten_Init member pointer; retail names that .data constant data_ov071_02122bb8"
-    },
-    {
-      "from": "@651",
-      "to": "data_ov071_02122bc0",
-      "evidence": "compiler temp for the St_Return_Main member pointer; retail names that .data constant data_ov071_02122bc0"
-    },
-    {
-      "from": "@649",
-      "to": "data_ov071_02122bc8",
-      "evidence": "compiler temp for the St_Return_Init member pointer; retail names that .data constant data_ov071_02122bc8"
-    },
-    {
-      "from": "@647",
-      "to": "data_ov071_02122bd0",
-      "evidence": "compiler temp for the St_Recoil_Main member pointer; retail names that .data constant data_ov071_02122bd0"
-    },
-    {
-      "from": "@645",
-      "to": "data_ov071_02122bd8",
-      "evidence": "compiler temp for the St_Recoil_Init member pointer; retail names that .data constant data_ov071_02122bd8"
-    },
-    {
-      "from": "@643",
-      "to": "data_ov071_02122be0",
-      "evidence": "compiler temp for the St_Leap_Main member pointer; retail names that .data constant data_ov071_02122be0"
-    },
-    {
-      "from": "@641",
-      "to": "data_ov071_02122be8",
-      "evidence": "compiler temp for the St_Leap_Init member pointer; retail names that .data constant data_ov071_02122be8"
+      "evidence": "compiler temp for the St_Eaten_Main member pointer; retail names that .data constant data_ov071_02122b90 Re-keyed from @655 to @618 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@626",
-      "to": "@502",
-      "evidence": "mwcc numbers the model handle's destructor-registration node @539 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @502 at 0x02122f9c. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte model registration node to @557; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @557 to @556 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @556 to @564 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @564 to @505 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @505 to @499 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @499 to @501 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @501 to @505 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @505 to @622 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @622 to @620 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @620 to @626 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "data_ov071_02122b98",
+      "evidence": "compiler temp for the St_KnockedAway_Main member pointer; retail names that .data constant data_ov071_02122b98 Re-keyed from @663 to @626 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@627",
+      "from": "@624",
+      "to": "data_ov071_02122ba0",
+      "evidence": "compiler temp for the St_KnockedAway_Init member pointer; retail names that .data constant data_ov071_02122ba0 Re-keyed from @661 to @624 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@622",
+      "to": "data_ov071_02122ba8",
+      "evidence": "compiler temp for the St_Spit_Main member pointer; retail names that .data constant data_ov071_02122ba8 Re-keyed from @659 to @622 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@620",
+      "to": "data_ov071_02122bb0",
+      "evidence": "compiler temp for the St_Spit_Init member pointer; retail names that .data constant data_ov071_02122bb0 Re-keyed from @657 to @620 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@616",
+      "to": "data_ov071_02122bb8",
+      "evidence": "compiler temp for the St_Eaten_Init member pointer; retail names that .data constant data_ov071_02122bb8 Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@614",
+      "to": "data_ov071_02122bc0",
+      "evidence": "compiler temp for the St_Return_Main member pointer; retail names that .data constant data_ov071_02122bc0 Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@612",
+      "to": "data_ov071_02122bc8",
+      "evidence": "compiler temp for the St_Return_Init member pointer; retail names that .data constant data_ov071_02122bc8 Re-keyed from @649 to @612 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@610",
+      "to": "data_ov071_02122bd0",
+      "evidence": "compiler temp for the St_Recoil_Main member pointer; retail names that .data constant data_ov071_02122bd0 Re-keyed from @647 to @610 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@608",
+      "to": "data_ov071_02122bd8",
+      "evidence": "compiler temp for the St_Recoil_Init member pointer; retail names that .data constant data_ov071_02122bd8 Re-keyed from @645 to @608 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@606",
+      "to": "data_ov071_02122be0",
+      "evidence": "compiler temp for the St_Leap_Main member pointer; retail names that .data constant data_ov071_02122be0 Re-keyed from @643 to @606 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@604",
+      "to": "data_ov071_02122be8",
+      "evidence": "compiler temp for the St_Leap_Init member pointer; retail names that .data constant data_ov071_02122be8 Re-keyed from @641 to @604 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@589",
+      "to": "@502",
+      "evidence": "mwcc numbers the model handle's destructor-registration node @539 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @502 at 0x02122f9c. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte model registration node to @557; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @557 to @556 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @556 to @564 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @564 to @505 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @505 to @499 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @499 to @501 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @501 to @505 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @505 to @622 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @622 to @620 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @620 to @626 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @626 to @589 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+    },
+    {
+      "from": "@590",
       "to": "@503",
-      "evidence": "mwcc numbers the animation handle's destructor-registration node @540 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @503 at 0x02122f90. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte animation registration node to @558; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @558 to @557 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @557 to @565 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @565 to @506 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @506 to @500 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @500 to @502 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @502 to @506 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @506 to @623 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @623 to @621 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @621 to @627 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers the animation handle's destructor-registration node @540 in this TU after the inline destructor; another module's emitted object already carries that number globally, so the scratch link would multiply-define it. Retail home remains @503 at 0x02122f90. | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az). Including Particle__System.h shifts this same 0xc-byte animation registration node to @558; confirmed in the TU ELF and by unchanged ov071 byte/relocation proof. Re-keyed from @558 to @557 when the file-local anonymous POD vector typedef was retired (#4570). Re-keyed from @557 to @565 when Re-keyed from @556/@557 to @564/@565 when fx_trig.h was included for func_ov071_0211f8d0's FX_SinIdx/FX_CosIdx (#821).. Re-keyed from @565 to @506 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @506 to @500 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @500 to @502 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @502 to @506 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @506 to @623 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @623 to @621 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @621 to @627 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @627 to @590 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "production_mode": "intact-object"

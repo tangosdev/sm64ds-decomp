@@ -112,7 +112,15 @@
       "evidence": "constructor-table word relocates to __sinit_Vec3_ApproachHorz.cpp, as retail .p__sinit_02075054 does"
     }
   ],
-  "compiler_only_output": [],
+  "compiler_only_output": [
+    {
+      "symbol": "_ZN7Vector3D1Ev",
+      "disposition": "deadstrip-duplicate",
+      "canonical_module": "arm9",
+      "canonical_address": "0x020072c0",
+      "reason": "ApproachLinear and Vec3_ApproachHorz take the game's Vector3 from types.h and keep their diff and scaled locals as Vector3, so mwccarm re-emits Vector3's trivial vague-linkage D1 alongside the licensed text. The cartridge keeps one copy at arm9:0x020072c0, kind:function(arm,size=0x4), and an enrolled source already owns it; rombuild compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate. Until #5207 this TU declared a local POD Vector3 to avoid exactly this row."
+    }
+  ],
   "undefined_symbol_aliases": [],
   "symbol_binding_rewrites": [
     {
@@ -142,14 +150,14 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@21",
+      "from": "@55",
       "to": "@20",
-      "evidence": "mwcc numbers data_020a0dbc's node @21, a name ov002 also defines (0x02109740). @20 is unused in every symbols.txt and the same length. @18 is the RNG fold's node."
+      "evidence": "mwcc numbers data_020a0dbc's node @21, a name ov002 also defines (0x02109740). @20 is unused in every symbols.txt and the same length. @18 is the RNG fold's node. Re-keyed from @21 to @55 when the TU dropped its local POD Vector3 for types.h's and took its declarations from math/CalcLib.h (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@22",
+      "from": "@56",
       "to": "@19",
-      "evidence": "ov002 defines @22 as a global (0x0210a990). @19 is unused in every symbols.txt and the same length."
+      "evidence": "ov002 defines @22 as a global (0x0210a990). @19 is unused in every symbols.txt and the same length. Re-keyed from @22 to @56 when the TU dropped its local POD Vector3 for types.h's and took its declarations from math/CalcLib.h (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

@@ -31,8 +31,8 @@ void G3_LoadTexMtxEnv(int *);
 /* Most of the game's LookAt_ callers hold its Vector3 and Matrix4x3, which
  * carry the same words as VecFx32 and MtxFx43 but are distinct types. This
  * overload takes the game's types and forwards, so the cast is written once
- * here rather than at every call (issue #5207, as math/CalcLib.h does for
- * VEC_* and math/MtxStack.h for MTX_*). No game header is shared by the
+ * here rather than at every call (issue #5207, as math/MtxStack.h does for
+ * MTX_*). No game header is shared by the
  * callers, so it sits here, C++ only.
  *
  * The definition costs every C++ includer one compiler @NNN number per

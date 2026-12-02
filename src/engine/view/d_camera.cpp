@@ -50,6 +50,7 @@
 #include "PathPtr.h"
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
 #include "OAM.h"
@@ -142,11 +143,8 @@ extern "C" int Vec3_HorzDist(const Vector3 *a, const Vector3 *b);
 /* local extern: CalcLib.h clashes with this TU's C Vec3_HorzLen (int) and Vec3_MulScalarInPlace (void *) */
 extern "C" int Vec3_HorzLen(const Vector3 *v);
 extern "C" {
-extern int VEC_Mag(void *v);
 extern void Vec3_Add(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
 extern void Vec3_Sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
-extern void VEC_Add(void *a, void *b, void *c);
-extern void VEC_Subtract(void *a, void *b, void *c);
 extern void Vec3_MulScalar(Vector3 *out, const Vector3 *in, int scale);
 extern void Vec3_MulScalarInPlace(void *v, int s);
 extern int *Vec3_LslInPlace(Vector3 *v, int sh);
@@ -701,8 +699,8 @@ int dCamera_c::IsUnderwater() const
  * Lakitu's goal and transition points and Mario's water level; dCamera_c
  * has none of those, so here the same operation is just these two adds. */
 void dCamera_c::Warp(const Vector3 *offset) {
-    VEC_Add(&lookAt, (void *)offset, &lookAt);
-    VEC_Add(&pos, (void *)offset, &pos);
+    VEC_Add(&lookAt, offset, &lookAt);
+    VEC_Add(&pos, offset, &pos);
 }
 
 /* Requests from the player and the actors around it. Each one is for the
@@ -1507,7 +1505,6 @@ extern void Matrix4x3_ApplyInPlaceToRotationX(Matrix4x3 *m, short angle);
 extern void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *m, short angle);
 
 extern int NormalizeVec3IfNonZero(Vector3 *v);
-extern fx32 VEC_DotProduct(const Vector3 *a, const Vector3 *b);
 /* The 64-bit squared distance between two points. */
 extern long long func_0203cf94(int *a, int *b);
 }
