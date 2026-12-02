@@ -561,24 +561,24 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@675",
+      "from": "@638",
       "to": "data_ov070_021233ec",
-      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant data_ov070_021233ec"
+      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant data_ov070_021233ec Re-keyed from @675 to @638 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@679",
+      "from": "@642",
       "to": "data_ov070_021233f4",
-      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant data_ov070_021233f4"
+      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant data_ov070_021233f4 Re-keyed from @679 to @642 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@677",
+      "from": "@640",
       "to": "data_ov070_021233fc",
-      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant data_ov070_021233fc"
+      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant data_ov070_021233fc Re-keyed from @677 to @640 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@681",
+      "from": "@644",
       "to": "data_ov070_02123404",
-      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant data_ov070_02123404"
+      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant data_ov070_02123404 Re-keyed from @681 to @644 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

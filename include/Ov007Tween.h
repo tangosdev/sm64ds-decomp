@@ -2,6 +2,7 @@
 #define OV007_TWEEN_H
 
 #include "types.h"
+#include "nitro/fx/fx.h"
 
 /* Reconstructed layout and name, not recovered class identity. A scalar tween
  * that drives one s32 through `out`: func_ov007_020c908c allocates the 0x1c
@@ -25,15 +26,18 @@ typedef char Ov007Tween_size_must_be_0x1c[sizeof(Ov007Tween) == 0x1c ? 1 : -1];
 /* The 0x2c-byte vector tween func_ov007_020c8f64 allocates and
  * func_ov007_020c8de0 updates: Ov007Tween's first five fields, then the
  * from/to vectors in place of the scalars. Mode 0 blends each component from
- * `from` to `to` by t; mode 1 moves *out toward `to` by at most `step`. */
+ * `from` to `to` by t; mode 1 moves *out toward `to` by at most `step`.
+ * The vectors are the SDK's VecFx32: on arrival func_ov007_020c8de0 copies
+ * `to` into *out as one ldm/stm block, a C struct copy, where the game's
+ * Vector3 always copies word by word. */
 typedef struct Ov007VecTween {
     s32 state;    /* 0x00 */
     s32 mode;     /* 0x04 */
     s32 step;     /* 0x08: mode 0: c90c0 adds it to t; mode 1: the largest move */
     s16 t;        /* 0x0c */
-    Vector3 *out; /* 0x10: c8f64 binds it */
-    Vector3 from; /* 0x14 */
-    Vector3 to;   /* 0x20 */
+    VecFx32 *out; /* 0x10: c8f64 binds it */
+    VecFx32 from; /* 0x14 */
+    VecFx32 to;   /* 0x20 */
 } Ov007VecTween;
 
 typedef char Ov007VecTween_size_must_be_0x2c[sizeof(Ov007VecTween) == 0x2c ? 1 : -1];

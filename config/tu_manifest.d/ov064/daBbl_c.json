@@ -569,24 +569,24 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@653",
+      "from": "@616",
       "to": "data_ov064_0211be90",
-      "evidence": "compiler temp for the ExecuteFountain member pointer; retail names that .data constant data_ov064_0211be90"
+      "evidence": "compiler temp for the ExecuteFountain member pointer; retail names that .data constant data_ov064_0211be90 Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@657",
+      "from": "@620",
       "to": "data_ov064_0211be98",
-      "evidence": "compiler temp for the ExecuteJump member pointer; retail names that .data constant data_ov064_0211be98"
+      "evidence": "compiler temp for the ExecuteJump member pointer; retail names that .data constant data_ov064_0211be98 Re-keyed from @657 to @620 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@651",
+      "from": "@614",
       "to": "data_ov064_0211bea0",
-      "evidence": "compiler temp for the EnterFountain member pointer; retail names that .data constant data_ov064_0211bea0"
+      "evidence": "compiler temp for the EnterFountain member pointer; retail names that .data constant data_ov064_0211bea0 Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@655",
+      "from": "@618",
       "to": "data_ov064_0211bea8",
-      "evidence": "compiler temp for the EnterJump member pointer; retail names that .data constant data_ov064_0211bea8"
+      "evidence": "compiler temp for the EnterJump member pointer; retail names that .data constant data_ov064_0211bea8 Re-keyed from @655 to @618 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

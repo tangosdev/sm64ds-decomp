@@ -1,20 +1,12 @@
 //cpp
 /* Move a point toward another, in 3D and on the horizontal plane.
  *
- * leftovers:
- * - Vec3 and Vector3 are the same three ints. VEC_Mag, Vec3_Sub, VEC_Subtract,
- *   Vec3_HorzLen, Vec3_Equal and Vec3_MulScalar take Vector3; the local POD
- *   Vector3 keeps those calls on their declared interface without adding
- *   types.h Vector3 lifetimes. Vec3_ApproachHorz's own parameters use the
- *   local POD Vector3 spelling too. That matches the public Vector3
- *   declaration the actors call through, without adding a Vector3 lifetime
- *   here.
- * - This local Vector3 is the tree's last header shadow, and it is kept on
- *   purpose. It is not known whether EAD wrote these locals as NitroSDK's
- *   VecFx32: VEC_Mag and VEC_Subtract are SDK functions, but Vec3_Sub and the
- *   other game helpers take the game type. Issue #5207 tracks that question.
+ * Both take the game's Vector3 and call NitroSDK's VEC_Mag and VEC_Subtract
+ * on it directly: a Vector3 is a VecFx32 with constructors, so its pointer
+ * converts to the SDK's const VecFx32 * (issue #5207).
  */
 #include "math/Approach.h"
+#include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 #include "Short2.h"
 
@@ -35,21 +27,9 @@ void Short2::SetDiff(const short *a, const short *b) {
     y = ay - by;
 }
 
-/* Not types.h's: its inline ~Vector3 adds a _ZN7Vector3D1Ev copy and renumbers the registration nodes (measured). */
-struct Vector3 { int x, y, z; };
-
-extern "C" {
-extern void Vec3_Sub(struct Vector3 *out, const struct Vector3 *a, const struct Vector3 *b);
-extern int Vec3_HorzLen(const struct Vector3* v);
-extern int VEC_Mag(const struct Vector3 *v);
-extern void Vec3_MulScalar(struct Vector3 *out, const struct Vector3 *in, int scale);
-extern void VEC_Subtract(Vector3 *a, Vector3 *b, Vector3 *c);
-extern int Vec3_Equal(const struct Vector3 *a, const struct Vector3 *b);
-}
-
 int ApproachLinear(Vector3 &dst, const Vector3 &target, int step) {
-    struct Vector3 diff;
-    struct Vector3 scaled;
+    Vector3 diff;
+    Vector3 scaled;
     if (step != 0) {
         Vec3_Sub(&diff, &dst, &target);
         int len = VEC_Mag(&diff);
@@ -65,9 +45,9 @@ int ApproachLinear(Vector3 &dst, const Vector3 &target, int step) {
     return 0;
 }
 
-extern "C" int Vec3_ApproachHorz(struct Vector3 *out, struct Vector3 *a, int maxStep) {
-    struct Vector3 diff;
-    struct Vector3 scaled;
+int Vec3_ApproachHorz(Vector3 *out, Vector3 *a, int maxStep) {
+    Vector3 diff;
+    Vector3 scaled;
     int len;
     Vec3_Sub(&diff, out, a);
     diff.y = 0;

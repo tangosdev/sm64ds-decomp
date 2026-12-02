@@ -763,7 +763,7 @@ src/NormalizeVec3IfNonZero.c:
     complete
     .text start:0x0203ce2c end:0x0203ce80
 
-src/unnamed/arm9/0203/func_0203ce80.c:
+src/unnamed/arm9/0203/func_0203ce80.cpp:
     complete
     .text start:0x0203ce80 end:0x0203cf40
 src/Vec3_HorzDist.cpp:
@@ -890,7 +890,7 @@ src/engine/model/ModelComponents.cpp:
 src/func_0204547c.cpp:
     complete
     .text start:0x0204547c end:0x020458a8
-src/func_020458a8.c:
+src/func_020458a8.cpp:
     complete
     .text start:0x020458a8 end:0x020458e0
 
@@ -946,7 +946,7 @@ src/unnamed/arm9/0204/func_02047218.c:
     complete
     .text start:0x02047218 end:0x02047910
 
-src/unnamed/arm9/0204/func_02047910.c:
+src/unnamed/arm9/0204/func_02047910.cpp:
     complete
     .text start:0x02047910 end:0x02048234
 

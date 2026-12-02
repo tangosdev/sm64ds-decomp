@@ -97,7 +97,7 @@ struct MtxStack {
  * Matrix3x3 and Matrix4x3 hold the same words but are distinct types, so their
  * pointers do not convert; these overloads take the game's matrices and
  * forward to the C functions, the cast written once here rather than at every
- * call (issue #5207, as math/CalcLib.h does for VEC_*). The vectors are the
+ * call (issue #5207). The vectors are the
  * SDK's VecFx32: a Vector3 is one with constructors and converts to it, and a
  * statically initialized POD VecFx32 (a .data table row, a bone's translation)
  * goes in without a cast.
