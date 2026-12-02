@@ -7381,7 +7381,7 @@ matched: yes</title></rect><rect x="285.82" y="572.90" width="10.77" height="11.
 module: arm9
 addr: 0x020457f0
 size: 184 bytes
-matched: yes</title></rect><rect x="296.59" y="572.90" width="3.28" height="11.46" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_020458a8
+matched: yes</title></rect><rect x="296.59" y="572.90" width="3.28" height="11.46" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>Matrix3x3_NormalizeRows
 module: arm9
 addr: 0x020458a8
 size: 56 bytes
@@ -7569,7 +7569,7 @@ matched: yes</title></rect><rect x="19.92" y="596.62" width="87.55" height="13.6
 module: arm9
 addr: 0x02047218
 size: 1784 bytes
-matched: yes</title></rect><rect x="107.46" y="596.62" width="114.83" height="13.67" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>func_02047910
+matched: yes</title></rect><rect x="107.46" y="596.62" width="114.83" height="13.67" fill="#3fa75a" stroke="#2c7a41" stroke-width="0.4"><title>Matrix4x3_Blend
 module: arm9
 addr: 0x02047910
 size: 2340 bytes
