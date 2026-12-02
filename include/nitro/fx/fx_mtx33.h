@@ -6,10 +6,9 @@
  * fx_mtx33.c), arm9 .text 0x020524f0..0x020527c0, under the SDK's own
  * signatures. Only the routines some caller names are declared so far.
  *
- * These take the SDK's VecFx32 and MtxFx33. A Vector3 converts to a VecFx32,
- * but the game's Matrix3x3 does not convert to an MtxFx33, so in C++
- * include/math/MtxStack.h includes this header and adds an inline Matrix3x3
- * overload that forwards here, so no call site casts (issue #5207).
+ * These take the SDK's VecFx32 and MtxFx33. The game's Vector3 is a VecFx32
+ * with constructors, and its Matrix3x3 is the same type as MtxFx33
+ * (nitro/fx/fx.h), so callers pass them with no cast (issues #5207, #5894).
  *
  * Parameters are unnamed on purpose: each named parameter in a declaration
  * costs every C++ file that includes this header a compiler @NNN number.

@@ -47,7 +47,9 @@ extern int data_ov026_02113a9c[3];
 extern struct CylinderOffset data_ov073_02123040;
 extern struct MantaCylinderOffset data_ov090_02134200;
 extern struct VecFx32 data_ov100_02148948;
-extern char CAM_SPACE_CAM_POS_ASR_3;
+/* (0, 0x40000, -0x70000). Its one reader, dCamera_c's weather effect,
+   transforms it by gInvViewMtx and shifts the result left by 3. */
+extern struct VecFx32 CAM_SPACE_CAM_POS_ASR_3;
 extern const u32 data_02075f14[];
 extern char data_02082714[];
 extern char data_020914e0;

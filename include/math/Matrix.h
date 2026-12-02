@@ -11,18 +11,23 @@
  * Matrix4x3 translation offsets are corroborated by the matched matrix
  * constructors and vector-transform routines.
  */
-/* A 3x3 matrix, row by row, in the SDK's MtxFx33 shape: m[i] is the X, Y or
- * Z axis row, m[i][j] its element j. */
+/* A 3x3 matrix, row by row: m[i] is the X, Y or Z axis row, m[i][j] its
+ * element j. It is NitroSDK's MtxFx33 (nitro/fx/fx.h typedefs that name to
+ * this type), so it goes to MTX_MultVec33 as it is. */
 typedef struct Matrix3x3 {
     fx32 m[3][3];
 } Matrix3x3;
 
 /* A 4x3 matrix, row by row: the X, Y and Z axis rows (r, words 0-8) and then
- * the translation (t, words 9-11). Code that works on all twelve words at once
- * indexes m; a single element is r.m[row][column] or t.x, t.y, t.z.
+ * the translation (t, words 9-11). It is NitroSDK's MtxFx43 (nitro/fx/fx.h
+ * typedefs that name to this type), so the SDK's MTX_ and G3_ routines take
+ * it as it is (issue #5894). It keeps the SDK's spellings beside the game's:
+ * a[] is the twelve words flat, for code that works on them all at once, and
+ * m[row][column] is an element by row, row 3 the translation. A single
+ * element otherwise reads as r.m[row][column] or t.x, t.y, t.z.
  *
  * A union, the way the SDK's own MtxFx43 is one (named elements overlaid on
- * the array), because that is what the cartridge shows:
+ * the arrays), because that is what the cartridge shows:
  *  - Every whole-matrix copy is one twelve-word block (three ldm/stm of four).
  *    mwccarm copies a union as one block, but splits a struct copy at member
  *    boundaries, so a plain struct of a 3x3 and a vector copies nine words and
@@ -35,7 +40,8 @@ typedef struct Matrix3x3 {
  *    VecFx32: the game's Vector3 declares a destructor, and a union cannot
  *    hold it. */
 typedef union Matrix4x3 {
-    fx32 m[12];
+    fx32 a[12];
+    fx32 m[4][3];
     struct {
         Matrix3x3 r;
         VecFx32 t;

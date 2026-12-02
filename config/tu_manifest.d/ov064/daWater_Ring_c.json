@@ -593,24 +593,24 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@798",
+      "from": "@781",
       "to": "data_ov064_0211c3b0",
-      "evidence": "compiler temp for the InitStateActive member pointer; retail names that .data constant data_ov064_0211c3b0 Re-keyed from @835 to @798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the InitStateActive member pointer; retail names that .data constant data_ov064_0211c3b0 Re-keyed from @835 to @798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @798 to @781 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@804",
+      "from": "@787",
       "to": "data_ov064_0211c3b8",
-      "evidence": "compiler temp for the StatePassed member pointer; retail names that .data constant data_ov064_0211c3b8 Re-keyed from @841 to @804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the StatePassed member pointer; retail names that .data constant data_ov064_0211c3b8 Re-keyed from @841 to @804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @804 to @787 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@802",
+      "from": "@785",
       "to": "data_ov064_0211c3c0",
-      "evidence": "compiler temp for the InitStatePassed member pointer; retail names that .data constant data_ov064_0211c3c0 Re-keyed from @839 to @802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the InitStatePassed member pointer; retail names that .data constant data_ov064_0211c3c0 Re-keyed from @839 to @802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @802 to @785 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@800",
+      "from": "@783",
       "to": "data_ov064_0211c3c8",
-      "evidence": "compiler temp for the StateActive member pointer; retail names that .data constant data_ov064_0211c3c8 Re-keyed from @837 to @800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp for the StateActive member pointer; retail names that .data constant data_ov064_0211c3c8 Re-keyed from @837 to @800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @800 to @783 when math/MtxStack.h and nitro/gx/g3_util.h retired their inline Matrix4x3 MTX_*/G3i_LookAt_ overloads (#5894) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [

@@ -27,20 +27,6 @@ void G3i_LookAt_(const VecFx32 *, const VecFx32 *, const VecFx32 *, int, MtxFx43
 void G3_LoadTexMtxEnv(int *);
 #ifdef __cplusplus
 }
-
-/* Most of the game's LookAt_ callers hold its Matrix4x3, which carries the
- * same words as MtxFx43 but is a distinct type. This overload takes it and
- * forwards, so the cast is written once here rather than at every call
- * (issue #5207, as math/MtxStack.h does for MTX_*). The vectors are the SDK's
- * VecFx32, which a Vector3 converts to. No game header is shared by the
- * callers, so it sits here, C++ only.
- *
- * The definition costs every C++ includer one compiler @NNN number per
- * parameter plus three, named or not. */
-inline void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *target,
-                        int bPosMode, Matrix4x3 *mtx) {
-    G3i_LookAt_(camPos, camUp, target, bPosMode, (MtxFx43 *)mtx);
-}
 #endif
 
 #endif
