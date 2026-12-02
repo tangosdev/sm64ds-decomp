@@ -134,7 +134,7 @@ extern "C" {
 void func_02048234(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty,
                    int tz);
 void func_02047218(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
-void func_02047910(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
+void Matrix4x3_Blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
 }
 
 struct Ctx;
@@ -143,7 +143,7 @@ struct Dst;
 void func_0204547c(Ctx *a, Src *b, int c, Dst *elem);
 extern "C" {
 void MTX_Scale43_(Mtx43 *m, int x, int y, int z);
-void func_020458a8(void *src, void *dst);
+void Matrix3x3_NormalizeRows(void *src, void *dst);
 void G3_MultMtx33(void *m);
 }
 
@@ -206,7 +206,7 @@ void ModelComponents::func_0204531c(int arg) {
     transforms = save;
 
     for (i = 0; i < modelFile->numBones; i++)
-        func_02047910(&transforms[i], &blend[i], &transforms[i], arg);
+        Matrix4x3_Blend(&transforms[i], &blend[i], &transforms[i], arg);
 }
 
 void func_02045178(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty, int tz) {
@@ -455,7 +455,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
 
             check = bones[fp_index].scaled;
             if (check) {
-                func_020458a8(partMtx, (struct Matrix3x3_Vecs *)&M);
+                Matrix3x3_NormalizeRows(partMtx, (struct Matrix3x3_Vecs *)&M);
                 G3_MultMtx33(&M);
                 lastMat = &M;
             } else {
@@ -570,7 +570,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *sc
                     m.r[0].y = t;
                     m.r[1].z = 0;
                 }
-                func_020458a8(&m, out);
+                Matrix3x3_NormalizeRows(&m, out);
                 G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
                 G3_Identity();
                 G3_MultMtx33(out);

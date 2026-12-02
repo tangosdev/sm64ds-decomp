@@ -77,7 +77,7 @@ struct ModelBone {
        func_0204547c from the BCA's scale tracks; each pass then ORs in the
        parent's (func_020462d0 itself, func_020453c0 after sampling).
        func_02045074 builds the matrix without scale when it is 0, and
-       func_0204488c passes a scaled bone's matrix through func_020458a8
+       func_0204488c passes a scaled bone's matrix through Matrix3x3_NormalizeRows
        before drawing */
     u16 scaled;
     /* 0x1a - binary angles, the file bone's << 4; read with ldrh */

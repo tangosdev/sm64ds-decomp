@@ -890,7 +890,7 @@ src/engine/model/ModelComponents.cpp:
 src/func_0204547c.cpp:
     complete
     .text start:0x0204547c end:0x020458a8
-src/func_020458a8.cpp:
+src/Matrix3x3_NormalizeRows.cpp:
     complete
     .text start:0x020458a8 end:0x020458e0
 
@@ -946,7 +946,7 @@ src/unnamed/arm9/0204/func_02047218.c:
     complete
     .text start:0x02047218 end:0x02047910
 
-src/unnamed/arm9/0204/func_02047910.cpp:
+src/Matrix4x3_Blend.cpp:
     complete
     .text start:0x02047910 end:0x02048234
 
