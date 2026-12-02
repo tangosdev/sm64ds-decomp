@@ -75,8 +75,6 @@ struct TrampolineContactView : TrampolineObjectCallbacks {
     u16 contactState;   /* +0x18 0 none, 1 hit, 2 hard hit, 3 line end */
 };
 
-/* A line patch vertex: the same three-fx32 spelling as TrmpLine::Vtx. */
-typedef TrmpLine::Vtx Vec3;
 
 /* The three ring model handles (files 0x21a..0x21c), defined at the end of the
    file. */
@@ -847,14 +845,14 @@ void TrmpLine::PointDistance(Vector3 *referencePoint, const Vector3 *offsetVecto
     int row;
     int negatedProjection = -VEC_DotProduct(offsetVector, &mNormal);
     int *amplitude = mFlexAmplitude;
-    char *restVertex = (char *)mRestVerts;
+    VecFx32 *restVertex = mRestVerts;
     int weightedAmplitude;
     int *gridWeight = sTrmpLineFlexWeights;
     for (row = 0; row < 4; row++) {
         int column;
         for (column = 0; column < 4; column++) {
             Vector3 delta;
-            VEC_Subtract((Vector3 *)restVertex, referencePoint, &delta);
+            VEC_Subtract(restVertex, referencePoint, &delta);
             /* The long long widening is load-bearing (measured 2026-11-06).
                tools/delaunder.py accepts its removal because it byte-checks only
                one function of this TU; the per-function gate reports NO-REPRO. */
@@ -864,7 +862,7 @@ void TrmpLine::PointDistance(Vector3 *referencePoint, const Vector3 *offsetVecto
             int weightedProjection = FX_MUL(negatedProjection, *gridWeight);
             weightedAmplitude = FX_MUL(weightedProjection, distanceWeight);
             *amplitude = weightedAmplitude;
-            restVertex += 0xc;
+            restVertex++;
             gridWeight++;
             amplitude++;
         }
@@ -874,14 +872,14 @@ void TrmpLine::PointDistance(Vector3 *referencePoint, const Vector3 *offsetVecto
 void TrmpLine::ComputeNormals() {
     Vector3 columnEdge;
     Vector3 rowEdge;
-    Vtx *v;
-    Vector3 *normal;
+    VecFx32 *v;
+    VecFx32 *normal;
     int *packedNormal;
     int row;
     int column;
 
     v = mVerts;
-    normal = (Vector3 *)mNormals;
+    normal = mNormals;
     packedNormal = mPackedNormals;
 
     for (row = 0; row < 4; row++) {
@@ -898,18 +896,18 @@ void TrmpLine::ComputeNormals() {
             components[2] = 0;
 
             if (column == 0)
-                VEC_Subtract((Vector3 *)v, (Vector3 *)(v + 1), &columnEdge);
+                VEC_Subtract(v, v + 1, &columnEdge);
             else if (column == 3)
-                VEC_Subtract((Vector3 *)(v - 1), (Vector3 *)v, &columnEdge);
+                VEC_Subtract(v - 1, v, &columnEdge);
             else
-                VEC_Subtract((Vector3 *)(v - 1), (Vector3 *)(v + 1), &columnEdge);
+                VEC_Subtract(v - 1, v + 1, &columnEdge);
 
             if (row == 0)
-                VEC_Subtract((Vector3 *)v, (Vector3 *)(v + 4), &rowEdge);
+                VEC_Subtract(v, v + 4, &rowEdge);
             else if (row == 3)
-                VEC_Subtract((Vector3 *)(v - 4), (Vector3 *)v, &rowEdge);
+                VEC_Subtract(v - 4, v, &rowEdge);
             else
-                VEC_Subtract((Vector3 *)(v - 4), (Vector3 *)(v + 4), &rowEdge);
+                VEC_Subtract(v - 4, v + 4, &rowEdge);
 
             VEC_CrossProduct(&columnEdge, &rowEdge, normal);
             VEC_Normalize(normal, normal);
@@ -972,8 +970,8 @@ void TrmpLine::Draw() {
 
     /* back face: row i then row i+1, normals negated */
     for (i = 0; i < 3; i++) {
-        Vec3 *v0 = &mVerts[i * 4];
-        Vec3 *v1 = &mVerts[(i + 1) * 4];
+        VecFx32 *v0 = &mVerts[i * 4];
+        VecFx32 *v1 = &mVerts[(i + 1) * 4];
         int *n0 = &mPackedNormals[i * 4];
         int *n1 = &mPackedNormals[(i + 1) * 4];
         int k;
@@ -995,8 +993,8 @@ void TrmpLine::Draw() {
 
     /* front face: row i+1 then row i */
     for (i = 0; i < 3; i++) {
-        Vec3 *v0 = &mVerts[i * 4];
-        Vec3 *v1 = &mVerts[(i + 1) * 4];
+        VecFx32 *v0 = &mVerts[i * 4];
+        VecFx32 *v1 = &mVerts[(i + 1) * 4];
         int *n0 = &mPackedNormals[i * 4];
         int *n1 = &mPackedNormals[(i + 1) * 4];
         int k;
@@ -1100,8 +1098,8 @@ void TrmpLine::StateFlex() {
     int targetAmplitude;
     int firstColumn;
     int decayStep;
-    Vec3 *restPosition;
-    Vec3 *position;
+    VecFx32 *restPosition;
+    VecFx32 *position;
     int *amplitude;
 
     PushJumper();
@@ -1115,8 +1113,8 @@ void TrmpLine::StateFlex() {
     sine = FX_SinIdx(angleIndex);
     negativeSine = -sine;
 
-    restPosition = (Vec3 *)mRestVerts;
-    position = (Vec3 *)mVerts;
+    restPosition = mRestVerts;
+    position = mVerts;
 
     deflectionX = FX_MUL(normalX, negativeSine);
     deflectionY = FX_MUL(normalY, negativeSine);
@@ -1383,7 +1381,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     fx32 lineLength, rowStep;
     s32 row;
     s32 flag;
-    TrmpLine::Vtx *cell, *mirror;
+    VecFx32 *cell, *mirror;
     void *bestObj;
     void *jumper;
     Vector3 *positionPtr, *velocityPtr;

@@ -49,15 +49,6 @@ struct TrmpLine {
     static void CreateStartLineT2();
     static void CreateStartLineT1();
 
-    /* One patch vertex. Plain data on purpose: Vector3 declares a constructor
-       and a destructor, and an array of it makes TrmpLine's constructor and
-       destructor call __cxa_vec_ctor / __cxa_vec_cleanup over the three patch
-       arrays, where the cartridge's are a single store and an empty body
-       (MEASURED: 0x80 and 0x54 bytes against 0xc and 0x4). */
-    struct Vtx {
-        fx32 x, y, z;
-    };
-
     void (TrmpLine::*mState)(); /* 0x000 -- the current state */
     Vector3 mCenter;        /* 0x008 -- midpoint of the drawn stroke */
     Vector3 mNormal;        /* 0x014 -- copied into a jumper's mContactNormal */
@@ -68,9 +59,14 @@ struct TrmpLine {
     s16 mStart[2];          /* 0x050 -- stroke start, screen x/y */
     s16 mEnd[2];            /* 0x054 -- stroke end */
     s32 mHalfWidth;         /* 0x058 -- half the stroke's length */
-    Vtx mVerts[16];         /* 0x05c -- the 4x4 patch drawn */
-    Vtx mRestVerts[16];     /* 0x11c -- the patch at rest; the flex states start from it */
-    Vtx mNormals[16];       /* 0x1dc -- per-vertex normals, TrmpLine::ComputeNormals */
+    /* The three patch arrays are the SDK's plain VecFx32, not Vector3: an array
+       of Vector3 makes TrmpLine's constructor and destructor call
+       __cxa_vec_ctor / __cxa_vec_cleanup over them, where the cartridge's are a
+       single store and an empty body (MEASURED: 0x80 and 0x54 bytes against 0xc
+       and 0x4). */
+    VecFx32 mVerts[16];     /* 0x05c -- the 4x4 patch drawn */
+    VecFx32 mRestVerts[16]; /* 0x11c -- the patch at rest; the flex states start from it */
+    VecFx32 mNormals[16];   /* 0x1dc -- per-vertex normals, TrmpLine::ComputeNormals */
     s32 mFlexAmplitude[16]; /* 0x29c -- per-vertex flex depth: TrmpLine::PointDistance sets
                                it; the flex states scale the deflection by it and decay it */
     s32 mPackedNormals[16]; /* 0x2dc -- mNormals packed 10:10:10 for REG_NORMAL */
@@ -88,7 +84,6 @@ struct TrmpLine {
     u8 pad_32a[0x2];        /* 0x32a */
 };
 
-typedef char TrmpLine_Vtx_size_must_be_0xc[sizeof(TrmpLine::Vtx) == 0xc ? 1 : -1];
 typedef char TrmpLine_size_must_be_0x32c[sizeof(TrmpLine) == 0x32c ? 1 : -1];
 
 #endif
