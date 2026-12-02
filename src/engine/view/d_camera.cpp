@@ -51,6 +51,7 @@
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_mtx43.h"
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
 #include "OAM.h"
@@ -152,7 +153,6 @@ extern int *Vec3_AsrInPlace(Vector3 *, int);
 /* local extern: CalcLib.h clashes with this TU's C Vec3_HorzLen (int) and Vec3_MulScalarInPlace (void *) */
 extern void Vec3_RotateYAndTranslate(Vector3 *out, const Vector3 *in, short angle,
                                      const Vector3 *src);
-extern void MTX_MultVec43(void *dst, const Matrix4x3 *src, void *out);
 }
 
 /* local extern: CalcLib.h clashes with this TU's C Vec3_HorzLen (int) and Vec3_MulScalarInPlace (void *) */

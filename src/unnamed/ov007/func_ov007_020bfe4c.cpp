@@ -25,6 +25,6 @@ void func_ov007_020bfe4c(Ov007Camera *cam, int a, int b, int c, VecFx32 *out) {
     v.y = FX_DivS32(FX_MUL(v.y, f1), 96);
     MTX_Inverse43(&cam->viewMatrix, &inv);
     /* Ov007Camera::viewMatrix, so its inverse, is still Matrix4x3 (#5207). */
-    MTX_MultVec43(&v, (MtxFx43 *)&inv, out);
+    MTX_MultVec43(&v, &inv, out);
 }
 }

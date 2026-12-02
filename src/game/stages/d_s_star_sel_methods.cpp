@@ -399,8 +399,7 @@ s32 dScStarSel_c::Render() {
 
     if (SublevelToLevel(gNextSublevel) <= 0xe) {
         G3i_PerspectiveW_(FX_SinIdx(0xb), FX_CosIdx(0xb), 0x1555, 0x1000, 0x1388000, 0x1000, 1, 0);
-        G3i_LookAt_(&data_ov003_020b132c, &data_ov003_020b1338, &data_ov003_020b1344, true,
-                    (MtxFx43 *)&mtx);
+        G3i_LookAt_(&data_ov003_020b132c, &data_ov003_020b1338, &data_ov003_020b1344, true, &mtx);
         CopyToViewMat(&mtx);
 
         /* The plates are 0x18000 apart, centred on x = 0, and sit at y = 0x28000. */

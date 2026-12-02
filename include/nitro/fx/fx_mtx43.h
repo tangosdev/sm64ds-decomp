@@ -5,13 +5,12 @@
  * NitroSDK's 4x3 matrix library (nitro/fx/fx_mtx43.h, libraries/fx/src/
  * fx_mtx43.c), arm9 .text 0x020527c0..0x02052ec8, under the SDK's own
  * signatures. Only the routines some caller names are declared so far; the
- * rest of the library (MTX_Concat43, MTX_Identity43_, ...) is still declared
- * with the game's Matrix4x3 in include/math/MtxStack.h.
+ * rest of the library (MTX_Concat43, MTX_Identity43_, ...) is declared in
+ * include/math/MtxStack.h under the game's name for the same type.
  *
- * These take the SDK's VecFx32 and MtxFx43. A Vector3 converts to a VecFx32,
- * but the game's Matrix4x3 does not convert to an MtxFx43, so in C++
- * include/math/MtxStack.h includes this header and adds inline Matrix4x3
- * overloads that forward here, so no call site casts (issue #5207).
+ * These take the SDK's VecFx32 and MtxFx43. The game's Vector3 is a VecFx32
+ * with constructors, and its Matrix4x3 is the same type as MtxFx43
+ * (nitro/fx/fx.h), so callers pass them with no cast (issues #5207, #5894).
  *
  * Parameters are unnamed on purpose: each named parameter in a declaration
  * costs every C++ file that includes this header a compiler @NNN number.

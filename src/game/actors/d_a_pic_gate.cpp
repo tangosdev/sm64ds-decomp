@@ -59,9 +59,9 @@
 /* Locals take the type of the call that fills them: the CalcLib Vec3_* helpers
    write Vector3, the NitroSDK VEC_* and MTX_MultVec43 write VecFx32. The VEC_*
    calls take VecFx32 directly (nitro/fx/fx_vec.h, through math/CalcLib.h).
-   MTX_MultVec43 takes VecFx32 with the SDK's MtxFx43, or Vector3 with the
-   game's Matrix4x3 through math/MtxStack.h's overload (#5207). HitTest's
-   calls use the game's matrix stack, so their outputs are Vector3. */
+   MTX_MultVec43 takes the SDK's VecFx32 and MtxFx43, which is the game's
+   Matrix4x3 (#5894), so gScratchMtx goes in as it is. HitTest's outputs are
+   Vector3, which converts to VecFx32. */
 
 extern "C" void G3_LoadMtx43(void *m);
 void func_02012694(u32 id, const Vector3 *pos);
