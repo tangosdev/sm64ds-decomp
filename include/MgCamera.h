@@ -33,7 +33,7 @@ struct MgCamera {
     MtxFx43 mViewMtx; /* 0x00 */
     u8 pad_30[0x30];  /* 0x30 */
     /* G3i_PerspectiveW_ writes all sixteen words. */
-    fx32 mProjMtx[4][4]; /* 0x60 */
+    MtxFx44 mProjMtx;    /* 0x60 */
     VecFx32 mLookAt;     /* 0xa0 */
     VecFx32 mPos;        /* 0xac */
     /* Loaded with ldrsh; >> 4 indexes the sine/cosine table. */

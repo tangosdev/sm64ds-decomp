@@ -55,6 +55,9 @@ typedef union Matrix3x3 MtxFx33;
 typedef struct MtxFx44 {
     fx32 m[4][4];
 } MtxFx44;
+typedef char MtxFx44_size_must_be_0x40[
+    sizeof(MtxFx44) == 0x40 ? 1 : -1
+];
 
 #define FX32_SHIFT 12
 #define FX32_ONE   ((fx32)0x00001000L)

@@ -41,11 +41,9 @@ static inline void FX_InvAsyncImm(fx32 denom) {
 }
 
 /* The Nitro SDK's G3i_PerspectiveW_: the draw flag is a BOOL. Spelled bool,
-   the body tests it differently from the ROM; int reproduces it. The matrix
-   is the SDK's MtxFx44, sixteen words. */
+   the body tests it differently from the ROM; int reproduces it. */
 void G3i_PerspectiveW_(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW,
-                       int draw, Matrix4x3 *mtxp) {
-    MtxFx44 *mtx = (MtxFx44 *)mtxp;
+                       int draw, MtxFx44 *mtx) {
     fx32 fovyCot;
     volatile s32 *port;
     fx32 xScale;
@@ -179,22 +177,22 @@ void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *tar
     mtx->m[3][2] = tz;
 }
 
-extern "C" void G3_LoadTexMtxEnv(int *m) {
+extern "C" void G3_LoadTexMtxEnv(const MtxFx44 *mtx) {
     reg_G3_MTX_MODE = GX_MTXMODE_TEXTURE;
-    reg_G3_MTX_LOAD_4x4 = m[0] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[1] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[2] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[3] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[4] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[5] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[6] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[7] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[8] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[9] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[10] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[11] << 4;
-    reg_G3_MTX_LOAD_4x4 = m[12];
-    reg_G3_MTX_LOAD_4x4 = m[13];
-    reg_G3_MTX_LOAD_4x4 = m[14];
-    reg_G3_MTX_LOAD_4x4 = m[15];
+    reg_G3_MTX_LOAD_4x4 = mtx->m[0][0] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[0][1] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[0][2] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[0][3] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[1][0] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[1][1] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[1][2] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[1][3] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[2][0] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[2][1] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[2][2] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[2][3] << 4;
+    reg_G3_MTX_LOAD_4x4 = mtx->m[3][0];
+    reg_G3_MTX_LOAD_4x4 = mtx->m[3][1];
+    reg_G3_MTX_LOAD_4x4 = mtx->m[3][2];
+    reg_G3_MTX_LOAD_4x4 = mtx->m[3][3];
 }

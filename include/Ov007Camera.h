@@ -37,7 +37,7 @@ typedef struct Ov007Camera {
     Ov007VecTween *targetTween; /* 0x3c: func_ov007_020c8f64, bound to target */
     Ov007Tween *distanceTween;  /* 0x40: func_ov007_020c908c, bound to distance */
     Matrix4x3 viewMatrix;       /* 0x44 */
-    int projMatrix[16];         /* 0x74: a 4x4 */
+    MtxFx44 projMatrix;         /* 0x74 */
     int scaleW;                 /* 0xb4: PerspectiveW_'s scale */
     /* 0xb8..0xbb: the screen rectangle in pixels; func_ov007_020c0128 sets
      * the whole 256x192 screen, func_ov007_020c510c unprojects its corners,

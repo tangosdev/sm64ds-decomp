@@ -391,9 +391,12 @@ extern SharedFilePtr *const data_ov080_0212775c[19] = {
 };
 
 /* The flat texcoord matrix G3_LoadTexMtxEnv installs for the gate mesh. */
-extern const int data_ov080_0212771c[16] = {
-    0x00040000, 0, 0, 0, 0, 0xfffc0000, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0x1000,
-};
+extern const MtxFx44 data_ov080_0212771c = {{
+    {0x00040000, 0, 0, 0},
+    {0, 0xfffc0000, 0, 0},
+    {0, 0, 0x1000, 0},
+    {0, 0, 0, 0x1000},
+}};
 
 /* One wave row per picture shape, selected by the low bits of param1. */
 extern const daPicGate_c::WaveParams data_ov080_021277a8[7] = {

@@ -152,9 +152,6 @@ extern const Matrix4x3 *data_020a4bd0;
 extern u8 data_020a4bbc;
 extern s16 data_020a4bc0;
 extern s16 data_020a4bc4;
-extern "C" {
-void MTX_Copy33To44_(void *a, void *b);
-}
 
 
 /* Bone-tree walk at 0x020453c0. UpdateBones forwards here. Samples each
@@ -475,7 +472,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
             N.m[0][1] = M.m[0][1] * sy;
             N.m[1][1] = M.m[1][1] * sy;
             N.m[2][1] = M.m[2][1] * sy;
-            G3_LoadTexMtxEnv(&N.m[0][0]);
+            G3_LoadTexMtxEnv(&N);
             G3_StoreMtx(0);
         }
 
