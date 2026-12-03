@@ -48,7 +48,7 @@ typedef struct VecFx16 {
  * game's matrices with no cast or overload, and Matrix4x3 keeps the SDK's
  * member spellings, a[] flat and m[row][column]. */
 typedef union Matrix4x3 MtxFx43;
-typedef struct Matrix3x3 MtxFx33;
+typedef union Matrix3x3 MtxFx33;
 
 /* NitroSDK's MtxFx44: a 4x4 fixed-point matrix, row by row, the shape of
  * the projection and texture matrices the geometry engine loads. */

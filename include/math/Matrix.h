@@ -12,10 +12,13 @@
  * constructors and vector-transform routines.
  */
 /* A 3x3 matrix, row by row: m[i] is the X, Y or Z axis row, m[i][j] its
- * element j. It is NitroSDK's MtxFx33 (nitro/fx/fx.h typedefs that name to
- * this type), so it goes to MTX_MultVec33 as it is. */
-typedef struct Matrix3x3 {
+ * element j, and row[i] the same row as a VecFx32, for code that works on
+ * whole rows (Matrix3x3_NormalizeRows). It is NitroSDK's MtxFx33 (nitro/fx/fx.h
+ * typedefs that name to this type), so it goes to MTX_MultVec33 as it is. A
+ * union, as the SDK's MtxFx33 and the game's Matrix4x3 are. */
+typedef union Matrix3x3 {
     fx32 m[3][3];
+    VecFx32 row[3];
 } Matrix3x3;
 
 /* A 4x3 matrix, row by row: the X, Y and Z axis rows (r, words 0-8) and then

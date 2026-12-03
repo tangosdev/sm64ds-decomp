@@ -105,7 +105,6 @@ struct MeshEntry {
     int count;
     struct MeshPart* part;
 };
-struct Matrix3x3_Vecs { struct Vector3 v0, v1, v2; };
 
 /* The 0x30-byte runtime material ModelComponents::materials points at.
    func_020462d0 (Model4.cpp) builds one from each file BMD_Material, so the
@@ -139,9 +138,6 @@ struct Ctx;
 struct Src;
 struct Dst;
 void func_0204547c(Ctx *a, Src *b, int c, Dst *elem);
-extern "C" {
-void Matrix3x3_NormalizeRows(void *src, void *dst);
-}
 
 /* Unit scale Render copies, and the half-extent steps func_02044b30 copies. */
 #pragma cplusplus off
@@ -449,7 +445,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
 
             check = bones[fp_index].scaled;
             if (check) {
-                Matrix3x3_NormalizeRows(partMtx, (struct Matrix3x3_Vecs *)&M);
+                Matrix3x3_NormalizeRows(&partMtx->r, &M);
                 G3_MultMtx33(&M);
                 lastMat = &M;
             } else {
@@ -564,7 +560,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *sc
                     m.row[0].y = t;
                     m.row[1].z = 0;
                 }
-                Matrix3x3_NormalizeRows(&m, &out);
+                Matrix3x3_NormalizeRows(&m.r, &out);
                 G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
                 G3_Identity();
                 G3_MultMtx33(&out);

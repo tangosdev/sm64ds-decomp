@@ -20,7 +20,7 @@
  *
  * The routines are C: their definitions are .c files, so the prototypes
  * read as C too, and a .c file can include this header for them. Matrices
- * pass as Matrix4x3 *. Angles pass as int to the "set" forms and as short to
+ * pass as Matrix4x3 *, or Matrix3x3 * for a rotation alone. Angles pass as int to the "set" forms and as short to
  * the "apply" forms, as each definition takes them.
  *
  * MTX_MultVec33, MTX_MultVec43 and MTX_Inverse43 are NitroSDK's, declared
@@ -50,6 +50,7 @@ void Matrix4x3_ApplyInPlaceToRotationXYZExt(Matrix4x3 *m, int x, int y, int z);
 void Matrix4x3_ApplyInPlaceToRotationZXYExt(Matrix4x3 *, int, int, int);
 void Matrix4x3_FromRotationXYZExt(Matrix4x3 *, int, int, int);
 void Matrix4x3_FromRotationZXYExt(Matrix4x3 *, int, int, int);
+void Matrix3x3_NormalizeRows(const Matrix3x3 *, Matrix3x3 *);
 
 extern Matrix4x3 gScratchMtx;
 
