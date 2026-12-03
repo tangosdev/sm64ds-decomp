@@ -3,7 +3,7 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
-extern "C" void MTX_Identity44_(void *p);
+#include "nitro/fx/fx_mtx44.h"
 
 /* Resets a camera: eye at z 1.0 looking at the origin, y up, a 30-degree
  * fovy, 4:3 aspect, near 1.0 and far 400.0, the whole 256x192 screen as the
@@ -34,7 +34,7 @@ extern "C" void func_ov007_020c0128(Ov007Camera *cam) {
     cam->wordCC = 0x1000;
     cam->wordD0 = 0xc00;
     MTX_Identity43_(&cam->viewMatrix);
-    MTX_Identity44_(cam->projMatrix);
+    MTX_Identity44_(&cam->projMatrix);
     cam->scaleW = 0x1000;
     cam->word00 = 0;
     cam->tweening = 0;

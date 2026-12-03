@@ -35,6 +35,9 @@ void MTX_RotX33_(MtxFx33 *, fx32, fx32);
 void MTX_RotY33_(MtxFx33 *, fx32, fx32);
 void MTX_RotZ33_(MtxFx33 *, fx32, fx32);
 
+/* dst = src in its upper-left 3x3, the rest of the identity around it. */
+void MTX_Copy33To44_(const MtxFx33 *, MtxFx44 *);
+
 #ifdef __cplusplus
 }
 #endif

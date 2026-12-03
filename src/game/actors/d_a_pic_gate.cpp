@@ -471,7 +471,8 @@ void daPicGate_c::PlaceCorners() {
     mCorners[3].texCoord = GX_ST(0, 0);
 }
 
-extern int data_ov080_0212771c[];
+/* The texture matrix, in d_a_pic_gate_methods.cpp. */
+extern const MtxFx44 data_ov080_0212771c;
 
 /* DrawWave. The texture binds with normal-based texture coordinates
  * (GX_TEXGEN_NORMAL) and no repeat or flip, so each vertex sends only
@@ -482,7 +483,7 @@ void daPicGate_c::DrawRippleEnvMapped() {
 
     MTX_Concat43(&mMtx, &gViewMtx, &modelView);
     G3_PushMtx();
-    G3_LoadTexMtxEnv(data_ov080_0212771c);
+    G3_LoadTexMtxEnv(&data_ov080_0212771c);
     G3_MultMtx43(&modelView);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&modelView);

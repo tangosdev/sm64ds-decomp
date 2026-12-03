@@ -19,7 +19,7 @@ void func_ov007_020c0078(Ov007Camera *cam) {
 
     a = cam->fovy >> 4;
     G3i_PerspectiveW_(FX_SinIdx(a), FX_CosIdx(a), (cam->aspect >> 20), cam->nearZ, cam->farZ,
-                      0x1000, 1, (Matrix4x3 *)cam->projMatrix);
+                      0x1000, 1, &cam->projMatrix);
 
     G3_StoreMtx(0);
 }
