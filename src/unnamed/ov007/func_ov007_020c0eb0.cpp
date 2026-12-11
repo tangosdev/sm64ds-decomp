@@ -10,8 +10,16 @@ static inline int HasOamFlip(int mode, int axis) {
 }
 // Retain the configured address-named export while its callers are reconstructed.
 extern "C" {
-extern unsigned short data_ov007_020d7d7c[][4];
-extern unsigned short data_ov007_020d7d94[][4];
+extern const unsigned short data_ov007_020d7d7c[3][4] = {
+    {8, 16, 32, 64},
+    {16, 32, 32, 64},
+    {8, 8, 16, 32},
+};
+extern const unsigned short data_ov007_020d7d94[3][4] = {
+    {8, 16, 32, 64},
+    {8, 8, 16, 32},
+    {16, 32, 32, 64},
+};
 
 void func_ov007_020c0eb0(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
                          unsigned char prio, int flip, int mosaic, int affineIdx) {

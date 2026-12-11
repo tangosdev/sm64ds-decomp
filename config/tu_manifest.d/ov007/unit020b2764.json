@@ -71,6 +71,12 @@
       "end": "0x20d7f0c"
     },
     {
+      "name": ".data.gap0",
+      "input_section": ".data",
+      "start": "0x020d7e00",
+      "end": "0x020d7e28"
+    },
+    {
       "name": ".rodata.gap8",
       "start": "0x020ccd58",
       "end": "0x020ccd64",
@@ -202,6 +208,41 @@
       "address": "0x20d7ee8",
       "size": "0x24",
       "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_ov007_020d7e00",
+      "address": "0x020d7e00",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name nose."
+    },
+    {
+      "symbol": "data_ov007_020d7e08",
+      "address": "0x020d7e08",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name eye_L."
+    },
+    {
+      "symbol": "data_ov007_020d7e10",
+      "address": "0x020d7e10",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name eye_R."
+    },
+    {
+      "symbol": "data_ov007_020d7e18",
+      "address": "0x020d7e18",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name m_eye_l."
+    },
+    {
+      "symbol": "data_ov007_020d7e20",
+      "address": "0x020d7e20",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name m_eye_r."
     }
   ],
   "rodata": [
@@ -572,6 +613,13 @@
           "firstDiff": null
         },
         {
+          "section": ".data.gap0",
+          "start": "0x020d7e00",
+          "end": "0x020d7e28",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".rodata.gap8",
           "start": "0x020ccd58",
           "end": "0x020ccd64",
@@ -685,7 +733,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 41
+          "LICENSED": 46
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -696,146 +744,163 @@
           {
             "section": ".rodata",
             "original": [
-              13,
-              17,
-              18,
-              44
+              15,
+              21,
+              22,
+              49
             ],
             "desired": [
-              13,
-              17,
-              18,
-              44
+              15,
+              21,
+              22,
+              49
             ]
           },
           {
             "section": ".rodata.data_ov007_020cd9b4",
             "original": [
-              30
+              35
             ],
             "desired": [
-              30
+              35
             ]
           },
           {
             "section": ".rodata.data_ov007_020cd9e4",
             "original": [
-              19
+              24
             ],
             "desired": [
-              19
+              24
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda14",
             "original": [
-              24
+              29
             ],
             "desired": [
-              24
+              29
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda2c",
             "original": [
-              26
+              31
             ],
             "desired": [
-              26
+              31
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda5c",
             "original": [
-              28
+              33
             ],
             "desired": [
-              28
+              33
             ]
           },
           {
             "section": ".rodata.data_ov007_020cdabc",
             "original": [
-              22
+              27
             ],
             "desired": [
-              22
+              27
             ]
           },
           {
             "section": ".rodata.data_ov007_020cdb04",
             "original": [
-              32
+              37
             ],
             "desired": [
-              32
+              37
             ]
           },
           {
             "section": ".data.corner",
             "original": [
-              34
+              39
             ],
             "desired": [
-              34
+              39
+            ]
+          },
+          {
+            "section": ".data.gap0",
+            "original": [
+              13,
+              16,
+              17,
+              18,
+              19
+            ],
+            "desired": [
+              17,
+              18,
+              19,
+              16,
+              13
             ]
           },
           {
             "section": ".rodata.gap8",
             "original": [
+              6,
               7,
-              8,
-              12
+              10
             ],
             "desired": [
-              7,
-              8,
-              12
+              6,
+              10,
+              7
             ]
           },
           {
             "section": ".rodata.gap9",
             "original": [
-              6
+              5
             ],
             "desired": [
-              6
+              5
             ]
           },
           {
             "section": ".rodata.gap10",
             "original": [
-              10
+              11
             ],
             "desired": [
-              10
+              11
             ]
           },
           {
             "section": ".rodata.gap11",
             "original": [
-              11
+              9
             ],
             "desired": [
-              11
+              9
             ]
           },
           {
             "section": ".rodata.gap12",
             "original": [
-              5
+              12
             ],
             "desired": [
-              5
+              12
             ]
           },
           {
             "section": ".rodata.gap13",
             "original": [
-              9
+              8
             ],
             "desired": [
-              9
+              8
             ]
           },
           {
@@ -850,100 +915,164 @@
           {
             "section": ".rodata.gap20",
             "original": [
-              21
+              26
             ],
             "desired": [
-              21
+              26
             ]
           },
           {
             "section": ".rodata.gap21",
             "original": [
-              36
+              41
             ],
             "desired": [
-              36
+              41
             ]
           },
           {
             "section": ".rodata.gap22",
             "original": [
-              38
+              43
             ],
             "desired": [
-              38
+              43
             ]
           },
           {
             "section": ".rodata.gap23",
             "original": [
-              40
+              45
             ],
             "desired": [
-              40
+              45
             ]
           },
           {
             "section": ".rodata.gap24",
             "original": [
-              42
+              47
             ],
             "desired": [
-              42
+              47
             ]
           },
           {
             "section": ".rodata.gap0",
             "original": [
-              45,
-              47,
-              49
+              50,
+              52,
+              54
             ],
             "desired": [
-              45,
-              47,
-              49
+              50,
+              52,
+              54
             ]
           },
           {
             "section": ".rodata.gap25",
             "original": [
-              51
+              56
             ],
             "desired": [
-              51
+              56
             ]
           },
           {
             "section": ".rodata.menu",
             "original": [
-              52,
-              53,
-              54,
-              55,
-              56
+              57,
+              58,
+              59,
+              60,
+              61
             ],
             "desired": [
-              52,
-              53,
-              54,
-              55,
-              56
+              57,
+              58,
+              59,
+              60,
+              61
             ]
           },
           {
             "section": ".bss",
             "original": [
-              15,
-              16
+              20,
+              23
             ],
             "desired": [
-              15,
-              16
+              23,
+              20
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data.gap0",
+              "original": [
+                13,
+                16,
+                17,
+                18,
+                19
+              ],
+              "desired": [
+                17,
+                18,
+                19,
+                16,
+                13
+              ],
+              "slots": [
+                13,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            {
+              "section": ".rodata.gap8",
+              "original": [
+                6,
+                7,
+                10
+              ],
+              "desired": [
+                6,
+                10,
+                7
+              ],
+              "slots": [
+                6,
+                7,
+                10
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                20,
+                23
+              ],
+              "desired": [
+                23,
+                20
+              ],
+              "slots": [
+                20,
+                23
+              ]
+            }
+          ],
+          "symbolIndices": 10,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,

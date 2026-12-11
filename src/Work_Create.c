@@ -4,7 +4,7 @@
 
 /* "global data": the heap name func_ov007_020c3df4 is handed (and does not
  * forward) */
-extern char data_ov007_02102dc4[];
+char data_ov007_02102dc4[12] = "global data";
 
 extern void func_ov007_020b6a84(void);
 extern void func_ov007_020b697c(void);
