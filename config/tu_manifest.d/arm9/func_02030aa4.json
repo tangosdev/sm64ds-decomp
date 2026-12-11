@@ -12,6 +12,11 @@
       "name": ".bss",
       "start": "0x0209fc50",
       "end": "0x0209fc6c"
+    },
+    {
+      "name": ".data",
+      "start": "0x0209277c",
+      "end": "0x02092808"
     }
   ],
   "bss": [
@@ -63,6 +68,310 @@
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "the session state machine state (int); func_02030aa4 seeds it 1 or 3 by link mode, func_02030e4c dispatches on it"
+    }
+  ],
+  "data": [
+    {
+      "symbol": "data_0209277c",
+      "address": "0x0209277c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Initial value 1. func_02030790 clears it when a VS session ends on an error."
+    },
+    {
+      "symbol": "data_02092780",
+      "address": "0x02092780",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Link-icon sprite. data_020927a0[3]."
+    },
+    {
+      "symbol": "data_02092788",
+      "address": "0x02092788",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Link-icon sprite. data_020927a0[0]."
+    },
+    {
+      "symbol": "data_02092790",
+      "address": "0x02092790",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Link-icon sprite. data_020927a0[1]."
+    },
+    {
+      "symbol": "data_02092798",
+      "address": "0x02092798",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Link-icon sprite. data_020927a0[2]."
+    },
+    {
+      "symbol": "data_020927a0",
+      "address": "0x020927a0",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "Four link-icon sprites, indexed by func_0203d9f4."
+    },
+    {
+      "symbol": "data_020927b0",
+      "address": "0x020927b0",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "Five LZ character banks, indexed by GetLanguageIndexVS."
+    },
+    {
+      "symbol": "data_020927c4",
+      "address": "0x020927c4",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "Five LZ screen maps, indexed by GetLanguageIndexVS."
+    },
+    {
+      "symbol": "data_020927d8",
+      "address": "0x020927d8",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "Five LZ screen maps used when data_0209fc58 bits 0x30 are set."
+    },
+    {
+      "symbol": "data_020927ec",
+      "address": "0x020927ec",
+      "size": "0x1c",
+      "binding": "STB_GLOBAL",
+      "evidence": "Seven session-state handlers. Slots 0, 2, and 6 are null."
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".data",
+      "source": "0x020927a0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02092788",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02092788"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927a4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02092790",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02092790"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927a8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02092798",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02092798"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927ac",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02092780",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02092780"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_020945f0",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020945f0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02094be4",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02094be4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_020951c4",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020951c4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_020957f8",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020957f8"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02095dfc",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02095dfc"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02096394",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02096394"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_020965e0",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020965e0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02096808",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02096808"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02096a7c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02096a7c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02096cb4",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02096cb4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02097fd4",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02097fd4"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02098214",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02098214"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_0209843c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0209843c"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_020986e0",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020986e0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_02098918",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02098918"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "func_02030dac",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02030dac"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "func_02030ca0",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02030ca0"
+    },
+    {
+      "section": ".data",
+      "source": "0x020927fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "func_02030c38",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02030c38"
+    },
+    {
+      "section": ".data",
+      "source": "0x02092800",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "func_02030b58",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02030b58"
     }
   ],
   "production_mode": "intact-object",
@@ -201,7 +510,6 @@
     }
   ],
   "compiler_only_output": [],
-  "data": [],
   "notes": [
     "The eighteen link-session shards 0x02030500..0x02030fa8 fold into one TU: contiguous .text, the session state block 0x0209fc50..0x0209fc6c already owned here. C++ TU under default deferred codegen; the bodies are defined in reverse ROM order so the reverse emission emits them ROM-ascending. func_02030500 keeps its C++ mangling (_Z13func_02030500v), the seventeen C bodies sit inside extern \"C\" and compile byte-identical under -lang c++. Oracle-verified 18/18 byte-exact in ROM order before application.",
     "The TU is the owner of the wireless-session state block because func_02030aa4 clears the slot and state words consumed by the neighboring entry/link TUs.",
@@ -241,11 +549,18 @@
           "start": "0x0209fc50",
           "end": "0x0209fc6c",
           "comparison": "NOBITS -- symbol/module gates"
+        },
+        {
+          "section": ".data",
+          "start": "0x0209277c",
+          "end": "0x02092808",
+          "differingBytes": 0,
+          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 25
+          "LICENSED": 35
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -262,16 +577,43 @@
               8,
               9,
               10,
-              11
+              12
             ],
             "desired": [
-              7,
               5,
+              7,
               6,
-              9,
-              8,
               10,
-              11
+              12,
+              8,
+              9
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              11,
+              13,
+              14,
+              15,
+              16,
+              17,
+              19,
+              21,
+              23,
+              25
+            ],
+            "desired": [
+              11,
+              13,
+              16,
+              15,
+              14,
+              17,
+              19,
+              23,
+              21,
+              25
             ]
           }
         ],
@@ -286,16 +628,16 @@
                 8,
                 9,
                 10,
-                11
+                12
               ],
               "desired": [
-                7,
                 5,
+                7,
                 6,
-                9,
-                8,
                 10,
-                11
+                12,
+                8,
+                9
               ],
               "slots": [
                 5,
@@ -304,13 +646,52 @@
                 8,
                 9,
                 10,
-                11
+                12
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                11,
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                21,
+                23,
+                25
+              ],
+              "desired": [
+                11,
+                13,
+                16,
+                15,
+                14,
+                17,
+                19,
+                23,
+                21,
+                25
+              ],
+              "slots": [
+                11,
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                21,
+                23,
+                25
               ]
             }
           ],
-          "symbolIndices": 7,
+          "symbolIndices": 17,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 5,
           "error": null
         },
         "errors": null
