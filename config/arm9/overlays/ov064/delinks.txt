@@ -31,7 +31,7 @@ src/game/actors/d_a_obj_fl_amilift.cpp:
     .init start:0x0211afc0 end:0x0211b078
     .ctor start:0x0211b734 end:0x0211b738
     .data.amiliftClps start:0x0211bb6c end:0x0211bb8c
-    .data start:0x0211bc0c end:0x0211bc24
+    .data start:0x0211bc0c end:0x0211bce8
     .bss start:0x0211c728 end:0x0211c768
 
 src/game/actors/d_a_obj_fl_gura.cpp:
@@ -41,6 +41,7 @@ src/game/actors/d_a_obj_fl_gura.cpp:
     .init start:0x0211b078 end:0x0211b0e4
     .ctor start:0x0211b738 end:0x0211b73c
     .data.guraClps start:0x0211bb8c end:0x0211bbac
+    .data start:0x0211bce8 end:0x0211bdac
     .bss start:0x0211c768 end:0x0211c790
 
 src/game/actors/d_a_obj_fl_koma_u.cpp:
@@ -49,7 +50,7 @@ src/game/actors/d_a_obj_fl_koma_u.cpp:
     .rodata start:0x0211adbc end:0x0211adc8
     .init start:0x0211b0e4 end:0x0211b150
     .ctor start:0x0211b73c end:0x0211b740
-    .data start:0x0211bdac end:0x0211bdcc
+    .data start:0x0211bdac end:0x0211be90
     .bss start:0x0211c790 end:0x0211c7b8
 
 src/game/actors/d_a_bbl.cpp:
@@ -57,7 +58,7 @@ src/game/actors/d_a_bbl.cpp:
     .text start:0x021185c0 end:0x02118b50
     .init start:0x0211b150 end:0x0211b1d4
     .ctor start:0x0211b740 end:0x0211b744
-    .data start:0x0211be90 end:0x0211beb0
+    .data start:0x0211be90 end:0x0211bf68
     .bss start:0x0211c7b8 end:0x0211c7d8
 
 src/game/actors/d_a_obj_fl_coin.cpp:
@@ -75,7 +76,7 @@ src/game/actors/d_a_water_hakidasi.cpp:
     .text start:0x02119330 end:0x02119a58
     .init start:0x0211b4dc end:0x0211b518
     .ctor start:0x0211b748 end:0x0211b74c
-    .data start:0x0211c2dc end:0x0211c2ec
+    .data start:0x0211c2dc end:0x0211c3b0
     .bss start:0x0211c934 end:0x0211c944
 
 src/game/actors/d_a_water_ring.cpp:
@@ -91,7 +92,7 @@ src/game/actors/d_a_obj_tbox.cpp:
     .text start:0x0211a200 end:0x0211a930
     .init start:0x0211b59c end:0x0211b698
     .ctor start:0x0211b750 end:0x0211b754
-    .data start:0x0211c49c end:0x0211c4cc
+    .data start:0x0211c49c end:0x0211c588
     .bss start:0x0211c964 end:0x0211c9bc
 
 src/game/actors/d_a_obj_shell.cpp:

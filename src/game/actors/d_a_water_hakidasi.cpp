@@ -46,6 +46,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
+#include "SpawnInfo.h"
 
 #pragma defer_codegen off
 
@@ -295,6 +296,17 @@ s32 daWater_Hakidasi_c::InitResources() {
 daWater_Hakidasi_c *daWater_Hakidasi_c_classInit() {
     return new daWater_Hakidasi_c();
 }
+
+extern "C" SpawnInfo<daWater_Hakidasi_c> g_profile_WATER_HAKIDASI = {
+    daWater_Hakidasi_c_classInit,
+    245,
+    103,
+    0x00000002,
+    0x01000000,
+    0x01000000,
+    0x01000000,
+    0x01000000,
+};
 
 /* Static-init global (was the handwritten __sinit_ov064_0211b4dc shard):
  * InitState0 then State0, plain-copied from the .data member-pointer

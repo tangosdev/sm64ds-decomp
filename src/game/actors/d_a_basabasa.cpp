@@ -30,6 +30,7 @@ enum daBasabasa_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "LevelRng.h"
+#include "SpawnInfo.h"
 
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
@@ -437,6 +438,10 @@ s32 daBasabasa_c::OnYoshiTryEat() {
 daBasabasa_c *daBasabasa_c_classInit() {
     return new daBasabasa_c();
 }
+
+extern "C" SpawnInfo<daBasabasa_c> g_profile_BASABASA = {
+    daBasabasa_c_classInit, 237, 92, 0x00000003, 0x00064000, 0x000c8000, 0x01000000, 0x01000000,
+};
 
 /* Retail initializer order is flying model 0x298, hanging model 0x29b,
  * flying anim 0x299, hanging anim 0x29a, then the perch/drop/chase/return

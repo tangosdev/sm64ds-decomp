@@ -19,6 +19,7 @@
 enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04a7 };
 
 #include "daObjTbox_c.h"
+#include "SpawnInfo.h"
 #include "daPly_c.h"
 #include "SharedFilePtr.h"
 #include "Sound.h"
@@ -42,6 +43,10 @@ extern ModelFile data_ov002_0210da38;
 daObjTbox_c *daObjTbox_c_classInit() {
     return new daObjTbox_c();
 }
+
+extern "C" SpawnInfo<daObjTbox_c> g_profile_TREASURE_BOX = {
+    daObjTbox_c_classInit, 13, 160, 0x00000003, 0x00064000, 0x000c8000, 0x01000000, 0x00000000,
+};
 
 int daObjTbox_c::InitResources() {
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
