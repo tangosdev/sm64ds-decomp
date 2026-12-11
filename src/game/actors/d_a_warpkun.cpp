@@ -11,11 +11,11 @@
  *   bits 4-7   trigger height step, same scale
  *   bits 12+   warp destination step; WarpPlayer gets ((param1 >> 12) + 1) & 0xff
  *
- * What stays: g_profile_WARPKUN stays outside the TU (S14); this entry owns
- * .text only.
+ * g_profile_WARPKUN is this TU's actor-table row.
  */
 
 #include "daWarpkun_c.h"
+#include "SpawnInfo.h"
 #include "daPly_c.h"
 #include "decl_common.h"
 #include "LinkSettings.h"
@@ -33,6 +33,9 @@ static inline int IsPlayerActor(dActor_c *actor) {
 daWarpkun_c *daWarpkun_c_classInit() {
     return new daWarpkun_c();
 }
+
+extern "C" SpawnInfo<daWarpkun_c> g_profile_WARPKUN = {
+    daWarpkun_c_classInit, 0x015b, 0x015b, 0x00000003, 0, 0x0000a000, 0x00960000, 0};
 
 /* ROM ordinal 6 -- key function: sizes the clip volume and the trigger
    cylinder from the spawn param's low two nibbles. Init's flags are 2

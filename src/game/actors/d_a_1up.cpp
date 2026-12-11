@@ -112,6 +112,7 @@
 #include "cstd.h"
 #include "common.h"
 #include "da1up_c.h"
+#include "SpawnInfo.h"
 #include "dBgCh_Actr.h"
 #include "dBgCh_Gnd.h"
 #include "daPly_c.h"
@@ -1172,6 +1173,28 @@ da1up_c *da1up_c_classInit_SCALEUP_KINOKO() {
 da1up_c *da1up_c_classInit_ONEUPKINOKO() {
     return new da1up_c();
 }
+
+extern "C" SpawnInfo<da1up_c> g_profile_ONEUPKINOKO = {
+    da1up_c_classInit_ONEUPKINOKO,
+    0x0114,
+    0x008c,
+    0x00000003,
+    0x00032000,
+    0x0012c000,
+    0x01000000,
+    0x01000000,
+};
+
+extern "C" SpawnInfo<da1up_c> g_profile_SCALEUP_KINOKO = {
+    da1up_c_classInit_SCALEUP_KINOKO,
+    0x0115,
+    0x008d,
+    0x00000003,
+    0x00032000,
+    0x0012c000,
+    0x01000000,
+    0x01000000,
+};
 
 /* -------------------------------------------------------------------------- */
 /* The mushroom-type dispatch array Behavior indexes by mMushroomType. Entry n

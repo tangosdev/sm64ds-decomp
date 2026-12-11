@@ -36,7 +36,7 @@
     {
       "name": ".data",
       "start": "0x021089e0",
-      "end": "0x021089ec"
+      "end": "0x02108ab0"
     }
   ],
   "functions": [
@@ -404,11 +404,7 @@
         70
       ],
       "data": [
-        "_ZTI13daObjBlockL_c",
-        "_ZTS13daObjBlockL_c",
         "_ZTV13daObjBlockL_c",
-        "_ZTI10dBgActor_c",
-        "_ZTS10dBgActor_c",
         "_ZTI8dActor_c",
         "_ZTS8dActor_c",
         "_ZTI7dBase_c",
@@ -417,13 +413,9 @@
         "_ZTS7fBase_c"
       ],
       "dataExternalized": [
-        "_ZTI10dBgActor_c",
-        "_ZTI13daObjBlockL_c",
         "_ZTI7dBase_c",
         "_ZTI7fBase_c",
         "_ZTI8dActor_c",
-        "_ZTS10dBgActor_c",
-        "_ZTS13daObjBlockL_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
         "_ZTS8dActor_c",
@@ -487,14 +479,14 @@
         {
           "section": ".data",
           "start": "0x021089e0",
-          "end": "0x021089ec",
+          "end": "0x02108ab0",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 34
+          "LICENSED": 43
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -505,59 +497,77 @@
           {
             "section": ".init",
             "original": [
-              74
+              84
             ],
             "desired": [
-              74
+              84
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              72
+              82
             ],
             "desired": [
-              72
+              82
             ]
           },
           {
             "section": ".bss",
             "original": [
-              43,
-              44,
-              45,
-              46,
-              47,
-              48,
-              49,
-              50,
-              51,
-              52,
               53,
-              54
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
             ],
             "desired": [
-              46,
-              44,
-              50,
-              52,
+              56,
               54,
-              48,
+              60,
+              62,
+              64,
+              58,
+              63,
               53,
-              43,
-              47,
-              49,
-              51,
-              45
+              57,
+              59,
+              61,
+              55
             ]
           },
           {
             "section": ".data",
             "original": [
-              5
+              5,
+              43,
+              45,
+              47,
+              49,
+              51,
+              67,
+              68,
+              70,
+              71
             ],
             "desired": [
-              5
+              5,
+              71,
+              68,
+              70,
+              67,
+              43,
+              45,
+              47,
+              49,
+              51
             ]
           }
         ],
@@ -566,52 +576,91 @@
             {
               "section": ".bss",
               "original": [
-                43,
-                44,
-                45,
-                46,
-                47,
-                48,
-                49,
-                50,
-                51,
-                52,
                 53,
-                54
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
               ],
               "desired": [
-                46,
-                44,
-                50,
-                52,
+                56,
                 54,
-                48,
+                60,
+                62,
+                64,
+                58,
+                63,
                 53,
-                43,
-                47,
-                49,
-                51,
-                45
+                57,
+                59,
+                61,
+                55
               ],
               "slots": [
-                43,
-                44,
-                45,
-                46,
-                47,
-                48,
-                49,
-                50,
-                51,
-                52,
                 53,
-                54
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                5,
+                43,
+                45,
+                47,
+                49,
+                51,
+                67,
+                68,
+                70,
+                71
+              ],
+              "desired": [
+                5,
+                71,
+                68,
+                70,
+                67,
+                43,
+                45,
+                47,
+                49,
+                51
+              ],
+              "slots": [
+                5,
+                43,
+                45,
+                47,
+                49,
+                51,
+                67,
+                68,
+                70,
+                71
               ]
             }
           ],
-          "symbolIndices": 12,
+          "symbolIndices": 22,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 7,
           "error": null
         },
         "errors": null
@@ -631,39 +680,11 @@
   },
   "compiler_only_output": [
     {
-      "symbol": "_ZTI13daObjBlockL_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021089f8",
-      "reason": "Text-only TU: externalize to canonical public address 0x021089f8."
-    },
-    {
-      "symbol": "_ZTS13daObjBlockL_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x02108a14",
-      "reason": "Text-only TU: externalize to canonical public address 0x02108a14."
-    },
-    {
       "symbol": "_ZTV13daObjBlockL_c",
       "disposition": "deadstrip-data",
       "canonical_module": "ov002",
       "canonical_address": "0x02108adc",
       "reason": "Text-only TU: externalize to canonical public address 0x02108adc."
-    },
-    {
-      "symbol": "_ZTI10dBgActor_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021089ec",
-      "reason": "Text-only TU: externalize to canonical public address 0x021089ec."
-    },
-    {
-      "symbol": "_ZTS10dBgActor_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x02108a04",
-      "reason": "Text-only TU: externalize to canonical public address 0x02108a04."
     },
     {
       "symbol": "_ZTI8dActor_c",
@@ -995,6 +1016,116 @@
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02100d44"
+    },
+    {
+      "section": ".data",
+      "source": "0x021089ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x021089f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x02108a04"
+    },
+    {
+      "section": ".data",
+      "source": "0x021089f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
+    },
+    {
+      "section": ".data",
+      "source": "0x021089f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x021089fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS13daObjBlockL_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x02108a14"
+    },
+    {
+      "section": ".data",
+      "source": "0x02108a00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021089ec"
+    },
+    {
+      "section": ".data",
+      "source": "0x02108a24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z31daObjBlockL_c_classInit_BLOCK_Lv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b412c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02108a40",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z34daObjBlockL_c_classInit_DP_BLOCK_Lv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b40fc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02108a5c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z34daObjBlockL_c_classInit_SW_BLOCK_Lv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b40cc"
+    },
+    {
+      "section": ".data",
+      "source": "0x02108a78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z32daObjBlockL_c_classInit_BLOCK_LLv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b409c"
+    },
+    {
+      "section": ".data",
+      "source": "0x02108a94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z31daObjBlockL_c_classInit_BK_FUTAv",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x020b406c"
     }
   ],
   "data": [
@@ -1004,6 +1135,60 @@
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "star-block render scale, three fx32 words"
+    },
+    {
+      "symbol": "_ZTI10dBgActor_c",
+      "address": "0x021089ec",
+      "size": "0xc",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTI13daObjBlockL_c",
+      "address": "0x021089f8",
+      "size": "0xc",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTS10dBgActor_c",
+      "address": "0x02108a04",
+      "size": "0xd",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTS13daObjBlockL_c",
+      "address": "0x02108a14",
+      "size": "0x10",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "g_profile_BLOCK_L",
+      "address": "0x02108a24",
+      "size": "0x1c",
+      "evidence": "BLOCK_L registry row"
+    },
+    {
+      "symbol": "g_profile_DP_BLOCK_L",
+      "address": "0x02108a40",
+      "size": "0x1c",
+      "evidence": "DP_BLOCK_L registry row"
+    },
+    {
+      "symbol": "g_profile_SW_BLOCK_L",
+      "address": "0x02108a5c",
+      "size": "0x1c",
+      "evidence": "SW_BLOCK_L registry row"
+    },
+    {
+      "symbol": "g_profile_BLOCK_LL",
+      "address": "0x02108a78",
+      "size": "0x1c",
+      "evidence": "BLOCK_LL registry row"
+    },
+    {
+      "symbol": "g_profile_BK_FUTA",
+      "address": "0x02108a94",
+      "size": "0x1c",
+      "evidence": "BK_FUTA registry row"
     }
   ],
   "notes": [
