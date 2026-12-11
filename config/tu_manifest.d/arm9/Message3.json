@@ -29,7 +29,7 @@
     {
       "name": ".data",
       "start": "0x02092808",
-      "end": "0x0209289c"
+      "end": "0x0209435c"
     }
   ],
   "data": [
@@ -87,6 +87,41 @@
       "address": "0x0209287c",
       "size": "0x20",
       "evidence": "Complementary masks, high bits set.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209289c",
+      "address": "0x0209289c",
+      "size": "0x4a0",
+      "evidence": "VS message bank for language 2.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_02092d3c",
+      "address": "0x02092d3c",
+      "size": "0x520",
+      "evidence": "VS message bank for the default language.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_0209325c",
+      "address": "0x0209325c",
+      "size": "0x560",
+      "evidence": "VS message bank for language 4.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_020937bc",
+      "address": "0x020937bc",
+      "size": "0x5c0",
+      "evidence": "VS message bank for language 5.",
+      "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_02093d7c",
+      "address": "0x02093d7c",
+      "size": "0x5e0",
+      "evidence": "VS message bank for language 3.",
       "binding": "STB_GLOBAL"
     }
   ],
@@ -496,14 +531,14 @@
         {
           "section": ".data",
           "start": "0x02092808",
-          "end": "0x0209289c",
+          "end": "0x0209435c",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 92
+          "LICENSED": 97
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -571,43 +606,46 @@
               48,
               49,
               59,
-              62
+              67
             ],
             "desired": [
-              23,
-              21,
-              27,
-              25,
-              19,
-              29,
-              24,
               20,
-              17,
+              19,
+              33,
+              23,
               11,
-              28,
+              31,
+              27,
+              21,
               22,
+              32,
+              29,
+              25,
+              24,
               12,
+              28,
+              15,
               7,
               13,
               26,
               14,
               8,
               5,
-              18,
-              10,
-              15,
+              30,
               16,
               9,
+              17,
+              34,
+              18,
+              10,
               6,
               35,
-              34,
-              33,
-              32,
-              31,
-              30,
               36,
               37,
               38,
+              39,
+              40,
+              41,
               42,
               43,
               44,
@@ -616,11 +654,8 @@
               47,
               48,
               49,
-              39,
-              40,
-              41,
               59,
-              62
+              67
             ]
           },
           {
@@ -633,17 +668,27 @@
               54,
               56,
               57,
-              58
+              58,
+              62,
+              63,
+              64,
+              65,
+              66
             ],
             "desired": [
-              50,
               51,
+              50,
               52,
               53,
               54,
+              58,
               56,
               57,
-              58
+              62,
+              63,
+              64,
+              65,
+              66
             ]
           }
         ],
@@ -698,43 +743,46 @@
                 48,
                 49,
                 59,
-                62
+                67
               ],
               "desired": [
-                23,
-                21,
-                27,
-                25,
-                19,
-                29,
-                24,
                 20,
-                17,
+                19,
+                33,
+                23,
                 11,
-                28,
+                31,
+                27,
+                21,
                 22,
+                32,
+                29,
+                25,
+                24,
                 12,
+                28,
+                15,
                 7,
                 13,
                 26,
                 14,
                 8,
                 5,
-                18,
-                10,
-                15,
+                30,
                 16,
                 9,
+                17,
+                34,
+                18,
+                10,
                 6,
                 35,
-                34,
-                33,
-                32,
-                31,
-                30,
                 36,
                 37,
                 38,
+                39,
+                40,
+                41,
                 42,
                 43,
                 44,
@@ -743,11 +791,8 @@
                 47,
                 48,
                 49,
-                39,
-                40,
-                41,
                 59,
-                62
+                67
               ],
               "slots": [
                 5,
@@ -796,13 +841,61 @@
                 48,
                 49,
                 59,
-                62
+                67
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                50,
+                51,
+                52,
+                53,
+                54,
+                56,
+                57,
+                58,
+                62,
+                63,
+                64,
+                65,
+                66
+              ],
+              "desired": [
+                51,
+                50,
+                52,
+                53,
+                54,
+                58,
+                56,
+                57,
+                62,
+                63,
+                64,
+                65,
+                66
+              ],
+              "slots": [
+                50,
+                51,
+                52,
+                53,
+                54,
+                56,
+                57,
+                58,
+                62,
+                63,
+                64,
+                65,
+                66
               ]
             }
           ],
-          "symbolIndices": 47,
+          "symbolIndices": 60,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 1,
           "error": null
         },
         "errors": null

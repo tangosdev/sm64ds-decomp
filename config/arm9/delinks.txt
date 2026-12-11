@@ -546,6 +546,7 @@ src/unnamed/arm9/0203/func_02030500.cpp:
     complete
     .text start:0x02030500 end:0x02030fa8
     .bss start:0x0209fc50 end:0x0209fc6c
+    .data start:0x0209277c end:0x02092808
 
 
 src/Message3.cpp:
@@ -553,7 +554,7 @@ src/Message3.cpp:
     .text start:0x02030fa8 end:0x02034a78
     .rodata start:0x02075b14 end:0x02075f14
     .bss start:0x0209fc6c end:0x020a0c5c
-    .data start:0x02092808 end:0x0209289c
+    .data start:0x02092808 end:0x0209435c
 
 src/game/stages/d_s_mb.cpp:
     complete

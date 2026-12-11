@@ -351,6 +351,56 @@ void func_0203083c(void) {
 /* Empty. func_0203083c calls it after drawing the link icon, and
    func_020199a4 calls it too. */
 void func_02030838(void) {}
+/* Link-icon sprites. attr3 terminates the one-entry list.
+   Equal sizes emit in reverse declaration order. */
+struct OamAttr data_02092798 = {0x00f8, 0x41f8, 0x5098, 0xffff};
+struct OamAttr data_02092790 = {0x00f8, 0x41f8, 0x5096, 0xffff};
+struct OamAttr data_02092788 = {0x00f8, 0x41f8, 0x5094, 0xffff};
+struct OamAttr data_02092780 = {0x00f8, 0x41f8, 0x509c, 0xffff};
+
+struct OamAttr *data_020927a0[] = {
+    &data_02092788,
+    &data_02092790,
+    &data_02092798,
+    &data_02092780,
+};
+
+/* Language-indexed LZ pictures. The compressed bytes stay in the ROM.
+   Same size, so the higher address is declared first. data_020927b0 is the
+   character bank, data_020927c4 the screen map, and data_020927d8 the screen
+   map used when data_0209fc58 bits 0x30 are set. */
+extern u8 data_020945f0[];
+extern u8 data_02094be4[];
+extern u8 data_020951c4[];
+extern u8 data_020957f8[];
+extern u8 data_02095dfc[];
+extern u8 data_02096394[];
+extern u8 data_020965e0[];
+extern u8 data_02096808[];
+extern u8 data_02096a7c[];
+extern u8 data_02096cb4[];
+extern u8 data_02097fd4[];
+extern u8 data_02098214[];
+extern u8 data_0209843c[];
+extern u8 data_020986e0[];
+extern u8 data_02098918[];
+
+void *data_020927d8[] = {
+    data_02097fd4, data_02098214, data_0209843c, data_020986e0, data_02098918,
+};
+void *data_020927c4[] = {
+    data_02096394, data_020965e0, data_02096808, data_02096a7c, data_02096cb4,
+};
+void *data_020927b0[] = {
+    data_020945f0, data_02094be4, data_020951c4, data_020957f8, data_02095dfc,
+};
+
+/* Session-state handlers. Slots 0, 2, and 6 have none. */
+void (*data_020927ec[])(void) = {
+    0, func_02030dac, 0, func_02030ca0, func_02030c38, func_02030b58, 0,
+};
+
+int data_0209277c = 1;
 }
 
 extern s32 GetLanguageIndexVS(void);
