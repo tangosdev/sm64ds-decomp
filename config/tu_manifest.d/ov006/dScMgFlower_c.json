@@ -19,6 +19,12 @@
   ],
   "sections": [
     {
+      "name": ".data.gap42",
+      "input_section": ".data",
+      "start": "0x0213ab6c",
+      "end": "0x0213aba8"
+    },
+    {
       "name": ".text",
       "start": "0x0212a554",
       "end": "0x0212b890"
@@ -110,6 +116,48 @@
   ],
   "data": [
     {
+      "symbol": "data_ov006_0213ab6c",
+      "address": "0x0213ab6c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_0213ab74",
+      "address": "0x0213ab74",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_0213ab7c",
+      "address": "0x0213ab7c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_0213ab84",
+      "address": "0x0213ab84",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_0213ab8c",
+      "address": "0x0213ab8c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "sFlowerFaceSprites",
+      "address": "0x0213ab94",
+      "size": "0x14",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
       "symbol": "sFlowerBgUpNcgPath",
       "address": "0x021401d0",
       "size": "0x24",
@@ -164,6 +212,58 @@
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "NUL-terminated path of the flower palette"
+    }
+  ],
+  "relocations": [
+    {
+      "section": ".data.gap42",
+      "source": "0x0213ab94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ab8c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ab8c"
+    },
+    {
+      "section": ".data.gap42",
+      "source": "0x0213ab98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ab84",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ab84"
+    },
+    {
+      "section": ".data.gap42",
+      "source": "0x0213ab9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ab7c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ab7c"
+    },
+    {
+      "section": ".data.gap42",
+      "source": "0x0213aba0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ab74",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ab74"
+    },
+    {
+      "section": ".data.gap42",
+      "source": "0x0213aba4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ab6c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ab6c"
     }
   ],
   "bss": [],
@@ -398,6 +498,13 @@
       },
       "tuRanges": [
         {
+          "section": ".data.gap42",
+          "start": "0x0213ab6c",
+          "end": "0x0213aba8",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".text",
           "start": "0x0212a554",
           "end": "0x0212b890",
@@ -414,7 +521,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 19
+          "LICENSED": 25
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -423,52 +530,67 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".data",
+            "section": ".data.gap42",
             "original": [
               5,
               6,
               7,
               8,
               9,
-              10,
-              11,
-              12
+              10
             ],
             "desired": [
-              11,
-              10,
-              9,
               8,
-              12,
               7,
+              9,
               5,
-              6
+              6,
+              10
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "desired": [
+              18,
+              14,
+              15,
+              17,
+              19,
+              16,
+              12,
+              13
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".data.gap42",
               "original": [
                 5,
                 6,
                 7,
                 8,
                 9,
-                10,
-                11,
-                12
+                10
               ],
               "desired": [
-                11,
-                10,
-                9,
                 8,
-                12,
                 7,
+                9,
                 5,
-                6
+                6,
+                10
               ],
               "slots": [
                 5,
@@ -476,15 +598,46 @@
                 7,
                 8,
                 9,
-                10,
-                11,
-                12
+                10
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "desired": [
+                18,
+                14,
+                15,
+                17,
+                19,
+                16,
+                12,
+                13
+              ],
+              "slots": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
               ]
             }
           ],
-          "symbolIndices": 8,
+          "symbolIndices": 14,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 1,
           "error": null
         },
         "errors": null

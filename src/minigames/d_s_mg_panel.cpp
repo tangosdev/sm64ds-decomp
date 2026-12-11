@@ -60,6 +60,63 @@ enum dScMgPanel_c_AssetId {
 #include "math/CalcLib.h"
 #include "PlayerInput.h"
 
+extern OamAttr data_ov006_0213505c[4];
+extern OamAttr data_ov006_0213507c[4];
+OamAttr *sPanelHudSprites[] = {
+    data_ov006_0213505c,
+    data_ov006_0213507c,
+};
+OamAttr data_ov006_0213505c[4] = {
+    {0x40f8, 0x81c0, 0x0080, 0x0000},
+    {0x40f8, 0x81e0, 0x0084, 0x0000},
+    {0x40f8, 0x8000, 0x0088, 0x0000},
+    {0x40f8, 0x8020, 0x008c, 0xffff},
+};
+OamAttr data_ov006_0213507c[4] = {
+    {0x40f8, 0x81c0, 0x00c0, 0x0000},
+    {0x40f8, 0x81e0, 0x00c4, 0x0000},
+    {0x40f8, 0x8000, 0x00c8, 0x0000},
+    {0x40f8, 0x8020, 0x00cc, 0xffff},
+};
+
+extern OamAttr data_ov006_02136d98[2];
+extern OamAttr data_ov006_02136da8[2];
+extern OamAttr data_ov006_02136db8[2];
+extern OamAttr data_ov006_02136dc8[2];
+extern OamAttr data_ov006_02136dd8[2];
+OamAttr data_ov006_02136d98[2] = {
+    {0x00f0, 0x41f8, 0x0014, 0x0000},
+    {0x80e0, 0xc1f0, 0x001c, 0xffff},
+};
+OamAttr data_ov006_02136da8[2] = {
+    {0x00f0, 0x41f8, 0x0012, 0x0000},
+    {0x80e0, 0xc1f0, 0x001c, 0xffff},
+};
+OamAttr data_ov006_02136db8[2] = {
+    {0x00f0, 0x41f8, 0x0010, 0x0000},
+    {0x80e0, 0xc1f0, 0x001c, 0xffff},
+};
+OamAttr data_ov006_02136dc8[2] = {
+    {0x80f0, 0x01fc, 0x000f, 0x0000},
+    {0x80e0, 0xc1f0, 0x001c, 0xffff},
+};
+OamAttr data_ov006_02136dd8[2] = {
+    {0x00f0, 0x41f8, 0x000d, 0x0000},
+    {0x80e0, 0xc1f0, 0x001c, 0xffff},
+};
+OamAttr *data_ov006_02136de8[] = {
+    data_ov006_02136dd8, data_ov006_02136dc8, data_ov006_02136db8,
+    data_ov006_02136da8, data_ov006_02136d98,
+};
+
+extern OamAttr data_ov006_02136e30[1];
+OamAttr *sPanelBannerSprites[] = {
+    data_ov006_02136e30,
+};
+OamAttr data_ov006_02136e30[1] = {
+    {0x00f8, 0x41f8, 0x0088, 0xffff},
+};
+
 /* Callees of the member helpers. Declared here, not in the bodies: a
    declaration inside a member body gets C++ linkage and names a symbol the ROM
    doesn't have. */
@@ -331,7 +388,6 @@ void dScMgPanel_c::Shake_Stop() {
 }
 
 void dScMgPanel_c::Banner_Draw() {
-    extern OamAttr *sPanelBannerSprites[];
     if (mBanner.visible == 0)
         return;
     Mg_RenderSubSpriteMtx(sPanelBannerSprites[0], mBanner.x >> 12, mBanner.y >> 12, 0);
@@ -389,8 +445,6 @@ void dScMgPanel_c::DrawCursor() {
 }
 
 void dScMgPanel_c::DrawHud() {
-    extern OamAttr *sPanelHudSprites[];
-    extern OamAttr *data_ov006_02136de8[];
     if (mSlideFlag == 0)
         return;
     if (mSlideStep != 4) {

@@ -33,6 +33,50 @@ enum dScMgSound_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "Matrix2x2.h"
 
+OamAttr data_ov006_02137aa8[2] = {
+    {0x00f8, 0x81f0, 0x600a, 0x0000},
+    {0x00e4, 0x81fd, 0x712b, 0xffff},
+};
+OamAttr data_ov006_02137ab8[2] = {
+    {0x00f8, 0x81f0, 0x600a, 0x0000},
+    {0x00e4, 0x81f9, 0x7127, 0xffff},
+};
+OamAttr data_ov006_02137ac8[2] = {
+    {0x00f8, 0x81f0, 0x600a, 0x0000},
+    {0x00eb, 0x81ef, 0x70ab, 0xffff},
+};
+OamAttr data_ov006_02137ad8[2] = {
+    {0x00f8, 0x81f0, 0x600a, 0x0000},
+    {0x00ed, 0x81ef, 0x70a7, 0xffff},
+};
+OamAttr *sSoundWinSpriteBSprites[] = {
+    data_ov006_02137ad8,
+    data_ov006_02137ac8,
+    data_ov006_02137ab8,
+    data_ov006_02137aa8,
+};
+
+extern OamAttr data_ov006_02138d34[2];
+extern OamAttr data_ov006_02138d44[2];
+extern OamAttr data_ov006_02138d54[2];
+OamAttr *sSoundWinSpriteASprites[] = {
+    data_ov006_02138d44,
+    data_ov006_02138d34,
+    data_ov006_02138d54,
+};
+OamAttr data_ov006_02138d34[2] = {
+    {0x00e8, 0x81f0, 0x5118, 0x0000},
+    {0x4008, 0x41f0, 0x5198, 0xffff},
+};
+OamAttr data_ov006_02138d44[2] = {
+    {0x00e8, 0x81f0, 0x5114, 0x0000},
+    {0x4008, 0x41f0, 0x5194, 0xffff},
+};
+OamAttr data_ov006_02138d54[2] = {
+    {0x00e8, 0x81f0, 0x511c, 0x0000},
+    {0x4008, 0x41f0, 0x519c, 0xffff},
+};
+
 /* The state/phase dispatch tables hold pointers to members. The compiler
    gives each &dScMgSound_c::... its own {pmf, delta} constant in .data and
    the sinit copies those into the tables. */
@@ -46,10 +90,8 @@ struct PmfEntry {
 
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);
-extern OamAttr *sSoundWinSpriteBSprites[];
 /* WinSpriteB reads indices 0 through 2; the fourth stored value is unused here. */
 extern const u16 sSoundWinSpriteBTimes[4] = {50, 3, 3, 50};
-extern OamAttr *sSoundWinSpriteASprites[];
 /* Stored timing suffixes are retained; WinSpriteA reads only indices 0 and 1. */
 extern const u16 sSoundWinSpriteATimes[4] = {50, 4, 50, 0};
 extern void Mg_DrawStockCounter(int a, int b);
