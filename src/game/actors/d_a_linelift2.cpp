@@ -43,6 +43,7 @@ enum d_a_linelift2_AssetId {
 #include "math/CalcLib.h"
 #include "cstd.h"
 #include "nitro/fx/fx_trig.h"
+#include "SpawnInfo.h"
 
 struct Vec3;
 
@@ -85,6 +86,28 @@ daLinelift2_c *daLinelift2_c_classInit_KM3_LIFT() {
 daLinelift2_c *daLinelift2_c_classInit_KM2_SUSUMU() {
     return new daLinelift2_c();
 }
+
+extern "C" SpawnInfo<daLinelift2_c> g_profile_KM3_LIFT = {
+    daLinelift2_c_classInit_KM3_LIFT,
+    157,
+    302,
+    0x00000002,
+    0x00100000,
+    0x00300000,
+    0x01000000,
+    0x00000000,
+};
+
+extern "C" SpawnInfo<daLinelift2_c> g_profile_KM2_SUSUMU = {
+    daLinelift2_c_classInit_KM2_SUSUMU,
+    144,
+    215,
+    0x00000002,
+    0x00100000,
+    0x00300000,
+    0x01000000,
+    0x00000000,
+};
 
 /* The collider's stood-on callback word: drop the collider, forward the
    rider to the lift. long_calls emits the pooled `ldr ip,[pc,#8]; bx ip`

@@ -34,6 +34,7 @@ src/game/actors/d_a_linelift2.cpp:
     .init start:0x021345dc end:0x021346e8
     .ctor start:0x02134b6c end:0x02134b70
     .data.lift2Main start:0x02134e44 end:0x02134e64
+    .data.updownTail start:0x02134e64 end:0x02134f40
     .rodata start:0x021344f4 end:0x02134504
     .bss start:0x02135490 end:0x021354f8
 
@@ -64,6 +65,7 @@ src/game/actors/d_a_obj_pile.cpp:
     .text start:0x021333fc end:0x02133968
     .init start:0x021349c4 end:0x02134a30
     .ctor start:0x02134b78 end:0x02134b7c
+    .data.w135120 start:0x0213527c end:0x0213533c
     .bss start:0x0213564c end:0x02135674
 
 src/game/actors/d_a_hyuhyu.cpp:

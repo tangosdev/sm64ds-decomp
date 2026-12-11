@@ -28,8 +28,7 @@
  *   mSwingAngle = mSwingAngle + mSwingSpeed sizes Behavior 0x190->0x184.
  *   if (vx * vy > 0) stays 0x190 and differs by 4 words. if (mSoundTimer != 0)
  *   stays 0x190 and differs by 1 word.
- * - The data_ov065_* handles, g_profile_CT_MECHA03, and data_ov035_02112198
- *   are not this TU's data.
+ * - The data_ov065_* handles and data_ov035_02112198 are not this TU's data.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -47,6 +46,7 @@ enum daObjCtMecha03_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "LevelRng.h"
+#include "SpawnInfo.h"
 
 struct CLPS_Block;
 
@@ -64,6 +64,17 @@ extern CLPS_Block data_ov035_02112198;
 daObjCtMecha03_c *daObjCtMecha03_c_classInit() {
     return new daObjCtMecha03_c();
 }
+
+extern "C" SpawnInfo<daObjCtMecha03_c> g_profile_CT_MECHA03 = {
+    daObjCtMecha03_c_classInit,
+    110,
+    233,
+    0x00000002,
+    0xffe00000,
+    0x00600000,
+    0x01000000,
+    0x01000000,
+};
 
 int daObjCtMecha03_c::InitResources() {
     void *bmd;

@@ -14,6 +14,7 @@
  */
 
 #include "daBbl_c.h"
+#include "SpawnInfo.h"
 #include "daPly_c.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
@@ -32,6 +33,10 @@ extern daBbl_c::State data_ov064_0211c7c8;
 daBbl_c *daBbl_c_classInit() {
     return new daBbl_c();
 }
+
+extern "C" SpawnInfo<daBbl_c> g_profile_BUBBLE = {
+    daBbl_c_classInit, 214, 58, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x00640000,
+};
 
 /* Yoshi is told 5 -- the reply a thing made of fire gives. */
 s32 daBbl_c::OnYoshiTryEat() {

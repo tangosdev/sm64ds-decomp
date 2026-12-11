@@ -19,7 +19,7 @@ src/game/actors/d_a_basabasa.cpp:
     .text start:0x02116f98 end:0x02117f40
     .init start:0x0211c2a8 end:0x0211c440
     .ctor start:0x0211cae4 end:0x0211cae8
-    .data start:0x0211cc20 end:0x0211cc60
+    .data start:0x0211cc20 end:0x0211cd1c
     .bss start:0x0211d690 end:0x0211d720
 
 src/game/actors/d_a_dossy.cpp:
@@ -48,6 +48,7 @@ src/game/actors/d_a_obj_ct_mecha03.cpp:
     .init start:0x0211c76c end:0x0211c7d8
     .ctor start:0x0211caf0 end:0x0211caf4
     .rodata start:0x0211c0b0 end:0x0211c0b8
+    .data.afterDossy start:0x0211d0a8 end:0x0211d16c
     .bss start:0x0211d88c end:0x0211d8b4
 
 src/game/actors/d_a_obj_ct_mecha04.cpp:
@@ -65,7 +66,7 @@ src/game/actors/d_a_obj_ct_mecha05.cpp:
     .init start:0x0211c890 end:0x0211c8fc
     .ctor start:0x0211caf8 end:0x0211cafc
     .rodata start:0x0211c0c8 end:0x0211c0d0
-    .data.afterDossy start:0x0211d26c end:0x0211d270
+    .data.afterDossy start:0x0211d26c end:0x0211d334
     .bss start:0x0211d904 end:0x0211d92c
 
 src/game/actors/d_a_obj_ct_kaitendai.cpp:
@@ -82,6 +83,7 @@ src/game/actors/d_a_obj_ct_mecha08.cpp:
     .init start:0x0211c9b8 end:0x0211ca74
     .ctor start:0x0211cb00 end:0x0211cb04
     .rodata start:0x0211c0d0 end:0x0211c110
+    .data.afterDossy start:0x0211d434 end:0x0211d514
     .bss start:0x0211d97c end:0x0211d9cc
 
 src/game/actors/d_a_obj_ct_mecha09.cpp:
