@@ -21,6 +21,18 @@
   ],
   "sections": [
     {
+      "name": ".data.gap18",
+      "input_section": ".data",
+      "start": "0x02135018",
+      "end": "0x02135054"
+    },
+    {
+      "name": ".data.gap21",
+      "input_section": ".data",
+      "start": "0x02136974",
+      "end": "0x021369b0"
+    },
+    {
       "name": ".text",
       "start": "0x020d95a4",
       "end": "0x020dbe40"
@@ -358,6 +370,62 @@
   ],
   "data": [
     {
+      "symbol": "data_ov006_02135018",
+      "address": "0x02135018",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_02135024",
+      "address": "0x02135024",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02135034",
+      "address": "0x02135034",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02135044",
+      "address": "0x02135044",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02136974",
+      "address": "0x02136974",
+      "size": "0xc",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_02136980",
+      "address": "0x02136980",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02136990",
+      "address": "0x02136990",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021369a0",
+      "address": "0x021369a0",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
       "symbol": "data_ov006_02134028",
       "address": "0x02134028",
       "size": "0x4",
@@ -636,6 +704,20 @@
       },
       "tuRanges": [
         {
+          "section": ".data.gap18",
+          "start": "0x02135018",
+          "end": "0x02135054",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.gap21",
+          "start": "0x02136974",
+          "end": "0x021369b0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".text",
           "start": "0x020d95a4",
           "end": "0x020dbe40",
@@ -728,7 +810,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 52
+          "LICENSED": 60
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -737,30 +819,60 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".init",
+            "section": ".data.gap18",
             "original": [
-              126
+              31,
+              39,
+              40,
+              43
             ],
             "desired": [
-              126
+              31,
+              43,
+              39,
+              40
+            ]
+          },
+          {
+            "section": ".data.gap21",
+            "original": [
+              25,
+              38,
+              41,
+              42
+            ],
+            "desired": [
+              25,
+              38,
+              41,
+              42
+            ]
+          },
+          {
+            "section": ".init",
+            "original": [
+              136
+            ],
+            "desired": [
+              136
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              124
+              134
             ],
             "desired": [
-              124
+              134
             ]
           },
           {
             "section": ".bss",
             "original": [
-              44
+              54
             ],
             "desired": [
-              44
+              54
             ]
           },
           {
@@ -775,46 +887,46 @@
           {
             "section": ".data.data_ov006_0213402c",
             "original": [
-              45
+              55
             ],
             "desired": [
-              45
+              55
             ]
           },
           {
             "section": ".data.sCardHudSprites",
             "original": [
-              7
+              12
             ],
             "desired": [
-              7
+              12
             ]
           },
           {
             "section": ".data.data_ov006_02134074",
             "original": [
-              49
+              59
             ],
             "desired": [
-              49
+              59
             ]
           },
           {
             "section": ".data.data_ov006_02134124",
             "original": [
-              50
+              60
             ],
             "desired": [
-              50
+              60
             ]
           },
           {
             "section": ".data.data_ov006_021341d4",
             "original": [
-              12
+              14
             ],
             "desired": [
-              12
+              14
             ]
           },
           {
@@ -829,55 +941,76 @@
           {
             "section": ".data.data_ov006_021341e4",
             "original": [
-              13
+              15
             ],
             "desired": [
-              13
+              15
             ]
           },
           {
             "section": ".data.w13b814",
             "original": [
-              40,
-              42,
-              43,
-              46
+              50,
+              52,
+              53,
+              56
             ],
             "desired": [
-              42,
-              40,
-              43,
-              46
+              52,
+              50,
+              53,
+              56
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".data.w13b814",
+              "section": ".data.gap18",
               "original": [
+                31,
+                39,
                 40,
-                42,
-                43,
-                46
+                43
               ],
               "desired": [
-                42,
-                40,
+                31,
                 43,
-                46
+                39,
+                40
               ],
               "slots": [
+                31,
+                39,
                 40,
-                42,
-                43,
-                46
+                43
+              ]
+            },
+            {
+              "section": ".data.w13b814",
+              "original": [
+                50,
+                52,
+                53,
+                56
+              ],
+              "desired": [
+                52,
+                50,
+                53,
+                56
+              ],
+              "slots": [
+                50,
+                52,
+                53,
+                56
               ]
             }
           ],
-          "symbolIndices": 4,
+          "symbolIndices": 8,
           "sectionLinks": 0,
-          "sectionInfos": 1,
+          "sectionInfos": 2,
           "error": null
         },
         "errors": null
@@ -1176,6 +1309,66 @@
     }
   ],
   "relocations": [
+    {
+      "section": ".data.gap18",
+      "source": "0x02135018",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135034",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135034"
+    },
+    {
+      "section": ".data.gap18",
+      "source": "0x0213501c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135024",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135024"
+    },
+    {
+      "section": ".data.gap18",
+      "source": "0x02135020",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02135044",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02135044"
+    },
+    {
+      "section": ".data.gap21",
+      "source": "0x02136974",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02136990",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02136990"
+    },
+    {
+      "section": ".data.gap21",
+      "source": "0x02136978",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02136980",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02136980"
+    },
+    {
+      "section": ".data.gap21",
+      "source": "0x0213697c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021369a0",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021369a0"
+    },
     {
       "section": ".init",
       "source": "0x02130144",

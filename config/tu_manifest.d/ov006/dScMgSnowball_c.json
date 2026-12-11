@@ -15,6 +15,12 @@
   ],
   "sections": [
     {
+      "name": ".data.gap33",
+      "input_section": ".data",
+      "start": "0x02138d64",
+      "end": "0x02139c24"
+    },
+    {
       "name": ".text",
       "start": "0x0212568c",
       "end": "0x0212a554"
@@ -351,6 +357,125 @@
   ],
   "data": [
     {
+      "symbol": "sSnowballBreakableAnimSprites",
+      "address": "0x02138d64",
+      "size": "0x40",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_02138da4",
+      "address": "0x02138da4",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02138e84",
+      "address": "0x02138e84",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02138f64",
+      "address": "0x02138f64",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139044",
+      "address": "0x02139044",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139124",
+      "address": "0x02139124",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139204",
+      "address": "0x02139204",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021392e4",
+      "address": "0x021392e4",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021393c4",
+      "address": "0x021393c4",
+      "size": "0xe0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021394a4",
+      "address": "0x021394a4",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139594",
+      "address": "0x02139594",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139684",
+      "address": "0x02139684",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139774",
+      "address": "0x02139774",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139864",
+      "address": "0x02139864",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139954",
+      "address": "0x02139954",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139a44",
+      "address": "0x02139a44",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02139b34",
+      "address": "0x02139b34",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
       "symbol": "@2730",
       "address": "0x0213ff58",
       "size": "0x8",
@@ -679,6 +804,13 @@
       },
       "tuRanges": [
         {
+          "section": ".data.gap33",
+          "start": "0x02138d64",
+          "end": "0x02139c24",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".text",
           "start": "0x0212568c",
           "end": "0x0212a554",
@@ -722,7 +854,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 71
+          "LICENSED": 88
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -731,79 +863,120 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".init",
+            "section": ".data.gap33",
             "original": [
-              152
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
             ],
             "desired": [
-              152
+              8,
+              13,
+              15,
+              14,
+              16,
+              17,
+              11,
+              12,
+              10,
+              19,
+              21,
+              22,
+              24,
+              25,
+              18,
+              20,
+              23
+            ]
+          },
+          {
+            "section": ".init",
+            "original": [
+              170
+            ],
+            "desired": [
+              170
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              150
+              168
             ],
             "desired": [
-              150
+              168
             ]
           },
           {
             "section": ".data",
             "original": [
-              94,
-              96,
-              98,
-              100,
-              103,
-              105,
-              107,
-              109,
               112,
               114,
               116,
               118,
               121,
               123,
-              125
+              125,
+              127,
+              130,
+              132,
+              134,
+              136,
+              139,
+              141,
+              143
             ],
             "desired": [
+              136,
+              134,
+              132,
+              127,
               118,
-              116,
-              114,
-              109,
-              100,
-              107,
-              96,
-              103,
-              105,
-              112,
-              123,
-              98,
-              94,
               125,
-              121
+              114,
+              121,
+              123,
+              130,
+              141,
+              116,
+              112,
+              143,
+              139
             ]
           },
           {
             "section": ".bss",
             "original": [
-              36,
-              37,
-              38,
-              102,
-              111,
+              54,
+              55,
+              56,
               120,
-              127
+              129,
+              138,
+              145
             ],
             "desired": [
-              36,
-              37,
-              38,
-              127,
-              102,
-              111,
-              120
+              54,
+              55,
+              56,
+              145,
+              120,
+              129,
+              138
             ]
           },
           {
@@ -812,106 +985,166 @@
               5,
               6,
               7,
-              8
+              26
             ],
             "desired": [
               5,
               6,
               7,
-              8
+              26
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".data.gap33",
               "original": [
-                94,
-                96,
-                98,
-                100,
-                103,
-                105,
-                107,
-                109,
-                112,
-                114,
-                116,
-                118,
-                121,
-                123,
-                125
+                8,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25
               ],
               "desired": [
-                118,
-                116,
-                114,
-                109,
-                100,
-                107,
-                96,
-                103,
-                105,
-                112,
-                123,
-                98,
-                94,
-                125,
-                121
+                8,
+                13,
+                15,
+                14,
+                16,
+                17,
+                11,
+                12,
+                10,
+                19,
+                21,
+                22,
+                24,
+                25,
+                18,
+                20,
+                23
               ],
               "slots": [
-                94,
-                96,
-                98,
-                100,
-                103,
-                105,
-                107,
-                109,
+                8,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
                 112,
                 114,
                 116,
                 118,
                 121,
                 123,
-                125
+                125,
+                127,
+                130,
+                132,
+                134,
+                136,
+                139,
+                141,
+                143
+              ],
+              "desired": [
+                136,
+                134,
+                132,
+                127,
+                118,
+                125,
+                114,
+                121,
+                123,
+                130,
+                141,
+                116,
+                112,
+                143,
+                139
+              ],
+              "slots": [
+                112,
+                114,
+                116,
+                118,
+                121,
+                123,
+                125,
+                127,
+                130,
+                132,
+                134,
+                136,
+                139,
+                141,
+                143
               ]
             },
             {
               "section": ".bss",
               "original": [
-                36,
-                37,
-                38,
-                102,
-                111,
+                54,
+                55,
+                56,
                 120,
-                127
+                129,
+                138,
+                145
               ],
               "desired": [
-                36,
-                37,
-                38,
-                127,
-                102,
-                111,
-                120
+                54,
+                55,
+                56,
+                145,
+                120,
+                129,
+                138
               ],
               "slots": [
-                36,
-                37,
-                38,
-                102,
-                111,
+                54,
+                55,
+                56,
                 120,
-                127
+                129,
+                138,
+                145
               ]
             }
           ],
-          "symbolIndices": 22,
+          "symbolIndices": 39,
           "sectionLinks": 0,
-          "sectionInfos": 15,
+          "sectionInfos": 16,
           "error": null
         },
         "errors": null
@@ -1281,6 +1514,166 @@
     }
   ],
   "relocations": [
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021392e4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021392e4"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02138e84",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02138e84"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02138f64",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02138f64"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d70",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139204",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139204"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d74",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139044",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139044"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d78",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139124",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139124"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d7c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02138da4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02138da4"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021393c4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021393c4"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d84",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139864",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139864"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d88",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139954",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139954"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d8c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021394a4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021394a4"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d90",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139594",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139594"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d94",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139774",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139774"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d98",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139a44",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139a44"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138d9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139684",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139684"
+    },
+    {
+      "section": ".data.gap33",
+      "source": "0x02138da0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02139b34",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02139b34"
+    },
     {
       "section": ".init",
       "source": "0x02133524",

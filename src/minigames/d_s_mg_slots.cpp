@@ -66,6 +66,12 @@ enum dScMgSlots_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 
+extern OamAttr data_ov006_0213ac34[1];
+OamAttr *sSlotLamp1Sprite = data_ov006_0213ac34;
+OamAttr data_ov006_0213ac34[1] = {
+    {0x00e0, 0xc1e0, 0x5018, 0xffff},
+};
+
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56, which is why its
  * optimisation pragmas are otherwise file-global last-wins. With it off, the

@@ -22,6 +22,7 @@
  * src/minigames/unit020bfec0.cpp.
  */
 
+#include "OamAttr.h"
 #include "dScMgFlower_c.h"
 #include "nitro/hw/registers.h"
 #include "types.h"
@@ -37,6 +38,31 @@
 #include "nitro/os/cache.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_trig.h"
+
+extern OamAttr data_ov006_0213ab6c[1];
+extern OamAttr data_ov006_0213ab74[1];
+extern OamAttr data_ov006_0213ab7c[1];
+extern OamAttr data_ov006_0213ab84[1];
+extern OamAttr data_ov006_0213ab8c[1];
+OamAttr data_ov006_0213ab6c[1] = {
+    {0x00e0, 0xc1d8, 0x1018, 0xffff},
+};
+OamAttr data_ov006_0213ab74[1] = {
+    {0x00e0, 0xc1e0, 0x1118, 0xffff},
+};
+OamAttr data_ov006_0213ab7c[1] = {
+    {0x00e0, 0xc1e0, 0x0110, 0xffff},
+};
+OamAttr data_ov006_0213ab84[1] = {
+    {0x00e0, 0xc1e0, 0x0108, 0xffff},
+};
+OamAttr data_ov006_0213ab8c[1] = {
+    {0x00e0, 0xc1e0, 0x0100, 0xffff},
+};
+OamAttr *sFlowerFaceSprites[] = {
+    data_ov006_0213ab8c, data_ov006_0213ab84, data_ov006_0213ab7c,
+    data_ov006_0213ab74, data_ov006_0213ab6c,
+};
 
 #pragma defer_codegen off
 

@@ -53,6 +53,7 @@
 
 #pragma defer_codegen off
 
+#include "OamAttr.h"
 #include "types.h"
 #include "PlayerInput.h"
 #include "nitro/hw/registers.h"
@@ -111,6 +112,22 @@ struct OamAttr;
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
+
+extern OamAttr *sPachinkoFxSpritesB[];
+extern OamAttr *sPachinkoTargetSprites[];
+
+extern OamAttr data_ov006_02137618[1];
+OamAttr *sPachinkoBobOmbSprites = data_ov006_02137618;
+OamAttr data_ov006_02137618[1] = {
+    {0x00f8, 0x41f8, 0x1114, 0xffff},
+};
+
+extern OamAttr data_ov006_0213ac28[1];
+OamAttr *sPachinkoDecoSprite = data_ov006_0213ac28;
+OamAttr data_ov006_0213ac28[1] = {
+    {0x8000, 0xc1e8, 0x211c, 0xffff},
+};
+
 extern void Mg_RenderSpriteBothPalMtx(OamAttr *sprite, int x, int y, int a3, Matrix2x2 *m);
 extern int Mg_RenderSpriteBothScaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
 extern void Mg_SetSharedState(int a);
@@ -128,7 +145,6 @@ extern void GX_LoadBG3Scr(void *dst, u32 offset, u32 len);
 extern unsigned char gMainScreenLayers;
 extern u8 gSubScreenLayers;
 
-extern OamAttr *sPachinkoDecoSprite;
 /* Pipe and target tables, address order. Equal sizes stay in this order. */
 extern const unsigned char sPachinkoPipeRiseStartFrames[4] = {4, 5, 6, 0};
 extern const unsigned char sPachinkoPipeSinkStartFrames[4] = {6, 5, 4, 0};
@@ -143,14 +159,11 @@ extern const int sPachinkoPipeRiseStops[4] = {0x10, 0x94, 0x20, 0xa4};
 extern const s32 sPachinkoPipeSinkStops[4] = {0x6c, 0xf0, 0x5c, 0xe0};
 extern const int sPachinkoTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
 extern OamAttr *sPachinkoFxSpritesA[];
-extern OamAttr *sPachinkoFxSpritesB[];
 extern OamAttr *sPachinkoPipeSprites[];
-extern OamAttr *sPachinkoTargetSprites[];
 extern OamAttr *sPachinkoFlyerSprites[];
 extern const int sPachinkoWaveColumnX[5] = {0x18, 0x50, 0x80, 0xb0, 0xe0};
 extern const int sPachinkoPopSfx[6] = {383, 384, 385, 386, 387, 387};
 extern OamAttr *sPachinkoBallSprites[];
-extern OamAttr *sPachinkoBobOmbSprites;
 extern u16 sPachinkoPopScores[];
 extern u8 sPachinkoWaveSlots[];
 
