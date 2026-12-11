@@ -40,6 +40,7 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "SpawnInfo.h"
 
 #pragma defer_codegen off
 
@@ -800,3 +801,30 @@ daFPkn_c *daFPkn_c_classInit_FIREPAKUN_S() {
 daFPkn_c *daFPkn_c_classInit_FIREPAKUN() {
     return new daFPkn_c();
 }
+
+extern "C" SpawnInfo<daFPkn_c> g_profile_PAKUN2 = {daFPkn_c_classInit_PAKUN2,
+                                                   0x00fd,
+                                                   0x006f,
+                                                   0x10000006,
+                                                   0x00050000,
+                                                   0x00050000,
+                                                   0x01000000,
+                                                   0x00500000};
+
+extern "C" SpawnInfo<daFPkn_c> g_profile_FIREPAKUN = {daFPkn_c_classInit_FIREPAKUN,
+                                                      0x00fb,
+                                                      0x006d,
+                                                      0x18000002,
+                                                      0x00096000,
+                                                      0x0012c000,
+                                                      0x01000000,
+                                                      0x00500000};
+
+extern "C" SpawnInfo<daFPkn_c> g_profile_FIREPAKUN_S = {daFPkn_c_classInit_FIREPAKUN_S,
+                                                        0x00fc,
+                                                        0x006e,
+                                                        0x10000006,
+                                                        0x00050000,
+                                                        0x00050000,
+                                                        0x01000000,
+                                                        0x00500000};

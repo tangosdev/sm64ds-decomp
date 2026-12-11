@@ -22,7 +22,7 @@ src/game/actors/d_a_obj_fl_koma_d.cpp:
     .text start:0x021115a8 end:0x021116c4
     .init start:0x02112d14 end:0x02112d80
     .ctor start:0x021130fc end:0x02113100
-    .data start:0x02113da4 end:0x02113e68
+    .data start:0x02113d98 end:0x02113e68
     .bss start:0x02114528 end:0x02114550
 
 src/game/actors/d_a_obj_fl_block.cpp:
@@ -62,6 +62,7 @@ src/game/actors/d_a_obj_fl_uki_ki.cpp:
     .text start:0x02112130 end:0x02112380
     .init start:0x02112f78 end:0x02112fe4
     .ctor start:0x02113110 end:0x02113114
+    .data start:0x021141ac end:0x02114270
     .bss start:0x02114618 end:0x02114640
 
 src/game/actors/d_a_obj_fl_fall_block.cpp:
@@ -69,7 +70,7 @@ src/game/actors/d_a_obj_fl_fall_block.cpp:
     .text start:0x02112380 end:0x02112498
     .init start:0x02112fe4 end:0x02113050
     .ctor start:0x02113114 end:0x02113118
-    .data start:0x0211427c end:0x02114344
+    .data start:0x02114270 end:0x02114344
     .bss start:0x02114640 end:0x02114668
 
 src/game/actors/d_a_obj_fl_maruta.cpp:

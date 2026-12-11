@@ -55,6 +55,7 @@ enum d_a_fish_AssetId {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "SaveBlock.h"
+#include "SpawnInfo.h"
 
 struct daFishState {
     void (daFish_c::*func)();
@@ -106,6 +107,9 @@ inline daFish_c::daFish_c() {
 daFish_c *daFish_c_classInit() {
     return new daFish_c();
 }
+
+extern "C" SpawnInfo<daFish_c> g_profile_FISH = {
+    daFish_c_classInit, 0x0158, 0x0158, 0x00010002, 0, 0x0001e000, 0x01000000, 0x004b0000};
 
 s32 daFish_c::InitResources() {
     u8 modelIndex;
