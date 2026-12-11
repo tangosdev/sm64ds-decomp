@@ -79,11 +79,11 @@ extern const BTA_File data_ov007_020cda2c;
 extern const BTA_File data_ov007_020cda5c;
 extern const BTA_File data_ov007_020cdabc;
 extern const BTA_File data_ov007_020cdb04;
-extern "C" char data_ov007_020d7e00[]; /* "nose" */
-extern "C" char data_ov007_020d7e08[]; /* "eye_L" */
-extern "C" char data_ov007_020d7e10[]; /* "eye_R" */
-extern "C" char data_ov007_020d7e18[]; /* "m_eye_l" */
-extern "C" char data_ov007_020d7e20[]; /* "m_eye_r" */
+extern "C" char data_ov007_020d7e00[8] = "nose";
+extern "C" char data_ov007_020d7e08[8] = "eye_L";
+extern "C" char data_ov007_020d7e10[8] = "eye_R";
+extern "C" char data_ov007_020d7e18[8] = "m_eye_l";
+extern "C" char data_ov007_020d7e20[8] = "m_eye_r";
 extern "C" u16 data_ov007_020cccd4[];
 extern "C" u16 data_ov007_020cccd8[];
 extern "C" u16 data_ov007_020ccce8[];
