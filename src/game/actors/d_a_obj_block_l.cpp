@@ -18,6 +18,7 @@
  */
 
 #include "daObjBlockL_c.h"
+#include "SpawnInfo.h"
 #include "daCoin_c.h"
 #include "daPly_c.h"
 #include "dActor_c.h"
@@ -454,6 +455,57 @@ daObjBlockL_c *daObjBlockL_c_classInit_DP_BLOCK_L() {
 daObjBlockL_c *daObjBlockL_c_classInit_BLOCK_L() {
     return new daObjBlockL_c();
 }
+
+extern "C" SpawnInfo<daObjBlockL_c> g_profile_BLOCK_L = {
+    daObjBlockL_c_classInit_BLOCK_L,
+    0x000f,
+    0x0020,
+    0x00000002,
+    0x00064000,
+    0x000c8000,
+    0x01800000,
+    0x01800000,
+};
+extern "C" SpawnInfo<daObjBlockL_c> g_profile_DP_BLOCK_L = {
+    daObjBlockL_c_classInit_DP_BLOCK_L,
+    0x0010,
+    0x0021,
+    0x00000002,
+    0x00096000,
+    0x0012c000,
+    0x04000000,
+    0x04000000,
+};
+extern "C" SpawnInfo<daObjBlockL_c> g_profile_SW_BLOCK_L = {
+    daObjBlockL_c_classInit_SW_BLOCK_L,
+    0x0013,
+    0x0024,
+    0x00000002,
+    0x00064000,
+    0x000c8000,
+    0x01800000,
+    0x01800000,
+};
+extern "C" SpawnInfo<daObjBlockL_c> g_profile_BLOCK_LL = {
+    daObjBlockL_c_classInit_BLOCK_LL,
+    0x0011,
+    0x0022,
+    0x00000002,
+    0x00096000,
+    0x0012c000,
+    0x01800000,
+    0x01800000,
+};
+extern "C" SpawnInfo<daObjBlockL_c> g_profile_BK_FUTA = {
+    daObjBlockL_c_classInit_BK_FUTA,
+    0x002e,
+    0x00c7,
+    0x00000002,
+    0x00064000,
+    0x000c8000,
+    0x01800000,
+    0x01800000,
+};
 
 /* Retail initializer order. The handles themselves land in address order
  * because their names sort that way; these definitions are the call order. */
