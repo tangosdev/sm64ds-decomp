@@ -2825,11 +2825,6 @@ void FreeGfxSlotsById(int arg)
 namespace s20b0b1c {
 extern "C" {
 
-struct Vec2 {
-    short x;
-    short y;
-};
-
 extern MgBanner gMgBanners[3];
 
 int Mg_CheckBannerButton(int arg) {
@@ -2848,22 +2843,16 @@ int Mg_CheckBannerButton(int arg) {
         int cy = gTouchInfo[idx].y;
         for (i = 0; i < 3; i++, o++) {
             if (arg == o->mFileIndex && o->mArrived != 0) {
-                /* Kept volatile: the ROM round-trips the banner position
-                   through a stack pair (strh, then ldrsh) before the
-                   subtractions. Measured 2026-11-16 (#821 r22): direct
-                   `o->mX - cx` ints, a plain Vec2 assigned by member, a
-                   short[2] and a brace-initialised Vec2 all drop the
-                   round trip (0x180 against 0x190). */
-                /* Kept (#821 r72): the only shared short pair, Vec2s, belongs
-                   to TrmpLine.h; retyping would not remove the volatile. */
-                /* Kept (#821 r79): an inline GetBannerPos(o, &pos) into a plain Vec2 is 0x180. */
-                volatile struct Vec2 pos;
+                /* The banner position goes through a Short2 local: a
+                   non-POD aggregate, so it keeps its stack home (strh,
+                   then ldrsh) the way the ROM does. A plain short pair or
+                   direct `o->mX - cx` ints stay in registers (0x180
+                   against 0x190, #821 r22/r79). */
+                Short2 pos;
                 int dx, dy;
-                short ty;
                 pos.x = o->mX;
-                ty = o->mY;
+                pos.y = o->mY;
                 dx = pos.x - cx;
-                pos.y = ty;
                 dy = pos.y - cy;
                 if (dx <= 0x40 && dx >= -0x40 && dy <= 0x13 && dy >= -0x13) {
                     if (sMgBannerButtonsArmed != 0) {
