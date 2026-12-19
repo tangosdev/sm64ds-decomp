@@ -127,7 +127,7 @@ int daObjBk_Kabe_c::Behavior() {
     if (IsActorID(this, kBreakableActor) && mBroken) {
         if (mMeshCollider.IsEnabled())
             mMeshCollider.Disable();
-        if (Sound::PlaySecretSound(this, &mBreakSoundState)) {
+        if (PlaySecretSound(&mBreakSoundState)) {
             Vector3 pos;
             pos.x = mPos.x;
             pos.y = mPos.y;

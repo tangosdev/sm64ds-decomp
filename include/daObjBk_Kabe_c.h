@@ -37,7 +37,7 @@ struct daObjBk_Kabe_c : dBgActor_c {
     /* Set by Kill on the breakable wall. Render skips the model, and
        Behavior runs the break sequence, while this is set. */
     u8 mBroken; /* 0x321 */
-    /* Sound::PlaySecretSound advances this. The star spawns on the frame
+    /* PlaySecretSound advances this. The star spawns on the frame
        that call returns nonzero. u16 because that is the parameter type --
        0x323 was the struct's tail padding. */
     u16 mBreakSoundState; /* 0x322 */

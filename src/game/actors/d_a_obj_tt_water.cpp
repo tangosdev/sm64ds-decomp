@@ -57,7 +57,7 @@ int daObjTtWater_c::Render() {
 int daObjTtWater_c::Behavior() {
     if (Event::GetBit(0xe)) {
         if (mPos.y <= mMinPosY) {
-            if (Sound::PlaySecretSound(this, &mSoundTimer))
+            if (PlaySecretSound(&mSoundTimer))
                 MarkForDestruction();
         } else {
             mPos.y -= 0x1000;

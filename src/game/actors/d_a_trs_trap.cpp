@@ -272,18 +272,18 @@ void daTrsTrap_c::UpdateBookshelf() {
         }
         if (t < 0x1e)
             return;
-        Sound::PlaySecretSound(this, &mSoundTimer);
+        PlaySecretSound(&mSoundTimer);
     }
         return;
     case 2:
         mPos.x += 0x5000;
         mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
-        Sound::PlaySecretSound(this, &mSoundTimer);
+        PlaySecretSound(&mSoundTimer);
         if (mStateTimer > 101)
             mState = 3;
         return;
     case 3:
-        if (Sound::PlaySecretSound(this, &mSoundTimer) == 0)
+        if (PlaySecretSound(&mSoundTimer) == 0)
             return;
         MarkForDestruction();
         return;
@@ -376,7 +376,7 @@ void daTrsTrap_c::UpdateStaircase() {
         return;
     case 3:
         if (mStepIndex == 2) {
-            if (Sound::PlaySecretSound(this, &mSoundTimer) != 0)
+            if (PlaySecretSound(&mSoundTimer) != 0)
                 mState++;
         } else {
             mState++;
