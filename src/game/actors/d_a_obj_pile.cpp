@@ -48,6 +48,7 @@ enum daObjPile_c_AssetId { ASSET_PILE_BMD = 0x0481, ASSET_PILE_KCL = 0x0482 };
 #include "SharedFilePtr.h"
 #include "daObjKinokoTag_c.h"
 #include "math/CalcLib.h"
+#include "SpawnInfo.h"
 
 /* local extern: no shared header declares these. */
 
@@ -205,6 +206,10 @@ s32 daObjPile_c::InitResources() {
 daObjPile_c *daObjPile_c_classInit() {
     return new daObjPile_c();
 }
+
+extern "C" SpawnInfo<daObjPile_c> g_profile_PILE = {
+    daObjPile_c_classInit, 27, 295, 0x08000002, 0x00060000, 0x000a0000, 0x01000000, 0x00000000,
+};
 
 /* Source order is construction order: model file 1153, collision file 1154.
  * __sinit_d_a_obj_pile.cpp emits both constructions and registers the

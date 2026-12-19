@@ -24,6 +24,7 @@ enum daObjFl_KomaU_c_AssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL
 #include "ParticleIds.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "SpawnInfo.h"
 
 #pragma defer_codegen off
 
@@ -138,6 +139,10 @@ s32 daObjFl_KomaU_c::InitResources() {
 daObjFl_KomaU_c *daObjFl_KomaU_c_classInit() {
     return new daObjFl_KomaU_c();
 }
+
+extern "C" SpawnInfo<daObjFl_KomaU_c> g_profile_FL_KOMA_U = {
+    daObjFl_KomaU_c_classInit, 81, 289, 0x00000002, 0x00060000, 0x00380000, 0x02000000, 0x00000000,
+};
 
 /* Retail construction order: model 1527, then collision 1528. */
 ModelFile gFlKomaUModelFile(ASSET_FL_KOMA_U_BMD);

@@ -18,6 +18,11 @@
       "end": "0x02132404"
     },
     {
+      "name": ".rodata",
+      "start": "0x021344f4",
+      "end": "0x02134504"
+    },
+    {
       "name": ".init",
       "start": "0x021345dc",
       "end": "0x021346e8"
@@ -34,14 +39,15 @@
       "end": "0x02134e64"
     },
     {
+      "name": ".data.updownTail",
+      "input_section": ".data",
+      "start": "0x02134e64",
+      "end": "0x02134f40"
+    },
+    {
       "name": ".bss",
       "start": "0x02135490",
       "end": "0x021354f8"
-    },
-    {
-      "name": ".rodata",
-      "start": "0x021344f4",
-      "end": "0x02134504"
     }
   ],
   "functions": [
@@ -197,6 +203,38 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "CLPS block pointers for the two variants"
+    },
+    {
+      "symbol": "_ZTI13daLinelift2_c",
+      "address": "0x02134e64",
+      "size": "0xc",
+      "evidence": "compiler-emitted typeinfo"
+    },
+    {
+      "symbol": "_ZTS13daLinelift2_c",
+      "address": "0x02134e70",
+      "size": "0x10",
+      "evidence": "compiler-emitted type name"
+    },
+    {
+      "symbol": "g_profile_KM3_LIFT",
+      "address": "0x02134e80",
+      "size": "0x1c",
+      "evidence": "actor profile"
+    },
+    {
+      "symbol": "g_profile_KM2_SUSUMU",
+      "address": "0x02134e9c",
+      "size": "0x1c",
+      "evidence": "actor profile"
+    },
+    {
+      "symbol": "_ZTV13daLinelift2_c",
+      "address": "0x02134ec0",
+      "size": "0x88",
+      "emitted_storage_address": "0x02134eb8",
+      "address_point_bias": "0x8",
+      "evidence": "compiler-emitted vtable; public address is eight bytes after storage"
     }
   ],
   "rodata": [
@@ -675,6 +713,386 @@
       "addend": 0,
       "target_module": "overlays(10,22,24,26,35,43,45,47,52,56)",
       "target_address": "0x02112610"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134e64",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134e68",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS13daLinelift2_c",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02134e70"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134e6c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021089ec"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134e80",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z32daLinelift2_c_classInit_KM3_LIFTv",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x021323cc"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134e9c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z34daLinelift2_c_classInit_KM2_SUSUMUv",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02132394"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ebc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI13daLinelift2_c",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02134e64"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ec0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daLinelift2_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x0213220c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ec4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ec8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ecc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daLinelift2_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x0213209c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ed0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ed4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ed8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daLinelift2_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02132108"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134edc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ee0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ee4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daLinelift2_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x021320e0"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ee8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134eec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ef0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac0"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ef4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134ef8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134efc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f00",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daLinelift2_cD1Ev",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02131c14"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f04",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN13daLinelift2_cD0Ev",
+      "addend": 0,
+      "target_module": "ov091",
+      "target_address": "0x02131c58"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f08",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f0c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f10",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f14",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f1c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f20",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f28",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f2c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f30",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f34",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f38",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
+    },
+    {
+      "section": ".data.updownTail",
+      "source": "0x02134f3c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgActor_c4KillEv",
+      "addend": 0,
+      "target_module": "overlays(2,7)",
+      "target_address": "0x020ee55c"
     }
   ],
   "notes": [
@@ -782,6 +1200,13 @@
           "firstDiff": null
         },
         {
+          "section": ".rodata",
+          "start": "0x021344f4",
+          "end": "0x02134504",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".init",
           "start": "0x021345dc",
           "end": "0x021346e8",
@@ -803,22 +1228,22 @@
           "firstDiff": null
         },
         {
+          "section": ".data.updownTail",
+          "start": "0x02134e64",
+          "end": "0x02134f40",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02135490",
           "end": "0x021354f8",
           "comparison": "NOBITS -- symbol/module gates"
-        },
-        {
-          "section": ".rodata",
-          "start": "0x021344f4",
-          "end": "0x02134504",
-          "differingBytes": 0,
-          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 29
+          "LICENSED": 37
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -827,122 +1252,170 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".init",
+            "section": ".rodata",
             "original": [
-              70
+              13,
+              18
             ],
             "desired": [
-              70
+              18,
+              13
+            ]
+          },
+          {
+            "section": ".init",
+            "original": [
+              80
+            ],
+            "desired": [
+              80
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              68
+              78
             ],
             "desired": [
-              68
+              78
             ]
           },
           {
-            "section": ".data",
+            "section": ".data.lift2Main",
             "original": [
-              6,
+              5,
+              7,
               10,
-              12
+              21
             ],
             "desired": [
-              12,
               10,
-              6
+              5,
+              7,
+              21
+            ]
+          },
+          {
+            "section": ".data.updownTail",
+            "original": [
+              34,
+              39,
+              41,
+              43,
+              45
+            ],
+            "desired": [
+              34,
+              39,
+              41,
+              43,
+              45
             ]
           },
           {
             "section": ".bss",
             "original": [
-              5,
-              8,
               9,
-              16,
-              24,
-              27,
-              28,
-              31,
-              34
+              12,
+              17,
+              20,
+              32,
+              33,
+              36,
+              37,
+              40
             ],
             "desired": [
-              8,
-              5,
+              12,
+              17,
               9,
-              16,
-              27,
-              24,
-              28,
-              31,
-              34
+              20,
+              32,
+              37,
+              33,
+              36,
+              40
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".rodata",
               "original": [
-                6,
-                10,
-                12
+                13,
+                18
               ],
               "desired": [
-                12,
-                10,
-                6
+                18,
+                13
               ],
               "slots": [
-                6,
+                13,
+                18
+              ]
+            },
+            {
+              "section": ".data.lift2Main",
+              "original": [
+                5,
+                7,
                 10,
-                12
+                21
+              ],
+              "desired": [
+                10,
+                5,
+                7,
+                21
+              ],
+              "slots": [
+                5,
+                7,
+                10,
+                21
               ]
             },
             {
               "section": ".bss",
               "original": [
-                5,
-                8,
                 9,
-                16,
-                24,
-                27,
-                28,
-                31,
-                34
+                12,
+                17,
+                20,
+                32,
+                33,
+                36,
+                37,
+                40
               ],
               "desired": [
-                8,
-                5,
+                12,
+                17,
                 9,
-                16,
-                27,
-                24,
-                28,
-                31,
-                34
+                20,
+                32,
+                37,
+                33,
+                36,
+                40
               ],
               "slots": [
-                5,
-                8,
                 9,
-                16,
-                24,
-                27,
-                28,
-                31,
-                34
+                12,
+                17,
+                20,
+                32,
+                33,
+                36,
+                37,
+                40
               ]
             }
           ],
-          "symbolIndices": 12,
+          "symbolIndices": 15,
           "sectionLinks": 0,
-          "sectionInfos": 3,
+          "sectionInfos": 6,
           "error": null
         },
         "errors": null
@@ -1028,27 +1501,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "func_ov091_02131db8 and func_ov091_02132000 each build two Vector3 locals and func_ov091_02131cb0 one; destroying them at scope exit re-emits Vector3's empty inline destructor as vague linkage. Every call is inlined away -- all fifteen functions byte-match -- and the cartridge owns the four-byte bx lr at arm9:0x020072c0."
-    },
-    {
-      "symbol": "_ZTI13daLinelift2_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov091",
-      "canonical_address": "0x02134e64",
-      "reason": "This class's own typeinfo record, vague-linkage and re-emitted by every TU that names its RTTI. The cartridge's own copy lives at ov091:0x02134e64 -- inside this module's .data but OUTSIDE the 0x02131c14..0x02132404 .text run this entry claims -- so dsd delinks it from the image whatever this object does. MEASURED in extracted/overlays/overlay_0091.bin: the three words there are 0x0209a764 (__si_class_type_info's vtable+8), 0x02134e70 (its _ZTS) and 0x021089ec (_ZTI10dBgActor_c), so the cartridge itself states the direct base is dBgActor_c, exactly as the header declares."
-    },
-    {
-      "symbol": "_ZTS13daLinelift2_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov091",
-      "canonical_address": "0x02134e70",
-      "reason": "This class's own type-name string. The cartridge's own copy lives at ov091:0x02134e70, outside the .text run this entry claims. MEASURED: the bytes there are the NUL-terminated '13daLinelift2_c' -- the ROM's own spelling of this class's name. This is where the promotion's class name comes from; the tree's RotatingUpDownPlatform was coined and has no cartridge attestation."
-    },
-    {
-      "symbol": "_ZTV13daLinelift2_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov091",
-      "canonical_address": "0x02134ec0",
-      "reason": "This class's own vtable, emitted here because InitResources -- the first non-inline virtual declared in the class body, the destructor above it being inline -- makes this TU the class's key-function TU. The cartridge's own copy lives outside the .text run this entry claims. MEASURED in extracted/overlays/overlay_0091.bin: 0x02134ec0 IS the address point -- 0x02134eb8 is the offset-to-top word 0 and 0x02134ebc is 0x02134e64 (&_ZTI13daLinelift2_c). Slots 0, 3, 6 and 9 hold 0x0213220c, 0x0213209c, 0x02132108 and 0x021320e0 (InitResources, CleanupResources, Behavior, Render); slots 16 and 17 hold 0x02131c14 / 0x02131c58 (D1 then D0); every other slot is dBgActor_c's inherited word, and the table ends after 32 slots at 0x02134f40 where _ZTI17daObjSimpleLift_c begins."
     }
   ]
 }

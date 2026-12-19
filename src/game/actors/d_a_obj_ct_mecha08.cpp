@@ -10,14 +10,11 @@
  * `~daObjCtMecha08_c() {}` and lands D1 (0x0211b7f0) then D0 (0x0211b834),
  * the cartridge's order. Source order is reverse ROM order (2004/b56 emits
  * .text back to front); do not reorder. The four file-scope handles fold
- * the __sinit_ov065_0211c9b8 shard (retail construction order); _ZTV/_ZTI/
- * _ZTS stay compiler-only (cartridge copies at ov065 0x0211d494/0x0211d434/
- * 0x0211d440).
+ * the __sinit_ov065_0211c9b8 shard (retail construction order).
  */
 
 // Notes: the data_ov065_0211c0d0 motion table, data_0209f2c0 clock byte,
 // data_0209e650 RNG, and the ov035 CLPS block stay linker-named.
-// g_profile_CT_MECHA08A/B live outside this TU.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjCtMecha08_c_AssetId {
@@ -32,6 +29,7 @@ enum daObjCtMecha08_c_AssetId {
 #include "dBgW.h"
 #include "math/CalcLib.h"
 #include "LevelRng.h"
+#include "SpawnInfo.h"
 
 struct CLPS_Block;
 
@@ -79,6 +77,28 @@ daObjCtMecha08_c *daObjCtMecha08_c_classInit_CT_MECHA08A() {
 daObjCtMecha08_c *daObjCtMecha08_c_classInit_CT_MECHA08B() {
     return new daObjCtMecha08_c();
 }
+
+extern "C" SpawnInfo<daObjCtMecha08_c> g_profile_CT_MECHA08A = {
+    daObjCtMecha08_c_classInit_CT_MECHA08A,
+    116,
+    239,
+    0x00000002,
+    0x00060000,
+    0x00300000,
+    0x01000000,
+    0x00000000,
+};
+
+extern "C" SpawnInfo<daObjCtMecha08_c> g_profile_CT_MECHA08B = {
+    daObjCtMecha08_c_classInit_CT_MECHA08B,
+    117,
+    240,
+    0x00000002,
+    0x00060000,
+    0x00300000,
+    0x01000000,
+    0x00000000,
+};
 
 /* Load both files, remember the placed position as home, and start moving in
    direction 0 with that direction's speed and timer for the current clock

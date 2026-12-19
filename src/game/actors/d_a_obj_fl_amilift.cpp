@@ -41,6 +41,7 @@ enum daObjFl_Amilift_c_AssetId { ASSET_FL_AMILIFT_BMD = 0x05ef, ASSET_FL_AMILIFT
 #include "cstd.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "SpawnInfo.h"
 
 /* Lets Behavior call the state table's entries as members of the lift. */
 typedef void (daObjFl_Amilift_c::*LiftStateFn)();
@@ -315,3 +316,14 @@ void daObjFl_Amilift_c::StoodOnCallback(dBgW *collider, daObjFl_Amilift_c *self,
 daObjFl_Amilift_c *daObjFl_Amilift_c_classInit(void) {
     return new daObjFl_Amilift_c;
 }
+
+extern "C" SpawnInfo<daObjFl_Amilift_c> g_profile_FL_AMILIFT = {
+    daObjFl_Amilift_c_classInit,
+    69,
+    303,
+    0x00000002,
+    0x00080000,
+    0x001d0000,
+    0x02000000,
+    0x02000000,
+};

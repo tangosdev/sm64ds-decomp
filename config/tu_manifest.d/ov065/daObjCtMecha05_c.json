@@ -41,7 +41,7 @@
     {
       "name": ".data.afterDossy",
       "start": "0x0211d26c",
-      "end": "0x0211d270",
+      "end": "0x0211d334",
       "input_section": ".data"
     }
   ],
@@ -117,6 +117,32 @@
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "four byte parameters"
+    },
+    {
+      "symbol": "_ZTI16daObjCtMecha05_c",
+      "address": "0x0211d270",
+      "size": "0xc",
+      "evidence": "compiler-emitted typeinfo"
+    },
+    {
+      "symbol": "_ZTS16daObjCtMecha05_c",
+      "address": "0x0211d27c",
+      "size": "0x13",
+      "evidence": "compiler-emitted type name"
+    },
+    {
+      "symbol": "g_profile_CT_MECHA05",
+      "address": "0x0211d290",
+      "size": "0x1c",
+      "evidence": "actor profile"
+    },
+    {
+      "symbol": "_ZTV16daObjCtMecha05_c",
+      "address": "0x0211d2b4",
+      "size": "0x88",
+      "emitted_storage_address": "0x0211d2ac",
+      "address_point_bias": "0x8",
+      "evidence": "compiler-emitted vtable; public address is eight bytes after storage"
     }
   ],
   "rodata": [
@@ -226,34 +252,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x0208e390",
       "reason": "The key-function TU emits inherited dActor_c typeinfo as vague linkage; romdata_check proves the copy at its canonical arm9 home."
-    },
-    {
-      "symbol": "_ZTI16daObjCtMecha05_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov065",
-      "canonical_address": "0x0211d270",
-      "reason": "The genuine class identity naturally emits daObjCtMecha05_c's 12-byte single-inheritance typeinfo record. romdata_check proves its ABI kind, type-name relocation, and dBgActor_c base link at the canonical ov065 home."
-    },
-    {
-      "symbol": "_ZTS16daObjCtMecha05_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov065",
-      "canonical_address": "0x0211d27c",
-      "reason": "The genuine class identity naturally emits the ROM-named daObjCtMecha05_c type string; romdata_check proves its exact compiler-sized bytes at the canonical ov065 home."
-    },
-    {
-      "symbol": "g_profile_CT_MECHA05",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov065",
-      "canonical_address": "0x0211d290",
-      "reason": "The source reconstructs the 0x1c actor descriptor with its relocation to the folded C ABI factory and the exact priorities, flags, and culling words; romdata_check proves the complete object at its ov065 home."
-    },
-    {
-      "symbol": "_ZTV16daObjCtMecha05_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov065",
-      "canonical_address": "0x0211d2b4",
-      "reason": "The key-function TU emits the full daObjCtMecha05_c vtable storage. romdata_check applies the eight-byte ABI address-point bias and proves all 32 retail slots plus the storage preamble before text-only production isolation discards it."
     }
   ],
   "notes": [
@@ -399,14 +397,14 @@
         {
           "section": ".data.afterDossy",
           "start": "0x0211d26c",
-          "end": "0x0211d270",
+          "end": "0x0211d334",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 17
+          "LICENSED": 21
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -459,10 +457,18 @@
           {
             "section": ".data.afterDossy",
             "original": [
-              5
+              5,
+              21,
+              25,
+              26,
+              28
             ],
             "desired": [
-              5
+              5,
+              21,
+              25,
+              26,
+              28
             ]
           }
         ],
@@ -676,6 +682,376 @@
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d920"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d270",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d274",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS16daObjCtMecha05_c",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211d27c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d278",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021089ec"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d290",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z26daObjCtMecha05_c_classInitv",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211b328"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2b0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI16daObjCtMecha05_c",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211d270"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2b4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN16daObjCtMecha05_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211b1d4"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN16daObjCtMecha05_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211ad04"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN16daObjCtMecha05_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211ae08"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN16daObjCtMecha05_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211ad48"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043ac0"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN16daObjCtMecha05_cD1Ev",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211ab60"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN16daObjCtMecha05_cD0Ev",
+      "addend": 0,
+      "target_module": "ov065",
+      "target_address": "0x0211abac"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d2fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d300",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d304",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d308",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d30c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d310",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d314",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d318",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d31c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d320",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d324",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d328",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d32c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
+    },
+    {
+      "section": ".data.afterDossy",
+      "source": "0x0211d330",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN10dBgActor_c4KillEv",
+      "addend": 0,
+      "target_module": "overlays(2,7)",
+      "target_address": "0x020ee55c"
     }
   ]
 }
