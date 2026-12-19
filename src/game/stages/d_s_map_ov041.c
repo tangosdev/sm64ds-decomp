@@ -67,9 +67,9 @@ struct PathDef data_ov041_021118e0[4] = {{0x0000, 0x02, 0xff, 0x03, 0x7f},
 
 BTA_File data_ov041_021118f8 = {210,
                                 0,
-                                (fx32 *)&data_ov041_021111a4[0],
-                                (u16 *)&data_ov041_021111a0,
-                                (fx32 *)&data_ov041_021111e0[0],
+                                &data_ov041_021111a4[0],
+                                data_ov041_021111a0,
+                                &data_ov041_021111e0[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov041_021111a8[0]};

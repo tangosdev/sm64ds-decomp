@@ -165,9 +165,9 @@ SimpleEntry data_ov020_021138e4[3] = {{0x8226, (s16)0xfb50, 0x0000, 0x08fc},
 
 BTA_File data_ov020_021138cc = {91,
                                 0,
-                                (fx32 *)&data_ov020_021134e8[0],
-                                (u16 *)&data_ov020_021134e4,
-                                (fx32 *)&data_ov020_02113508[0],
+                                &data_ov020_021134e8[0],
+                                data_ov020_021134e4,
+                                &data_ov020_02113508[0],
                                 1,
                                 0,
                                 (BTAMaterialRecord *)&data_ov020_021134ec[0]};

@@ -69,9 +69,9 @@ ObjSubTable data_ov017_02111a50[2] = {
 BTA_File data_ov017_02111a60 = {
     0x012c,
     0,
-    (fx32 *)&data_ov017_021114bc[0],
-    (u16 *)&data_ov017_021114b8[0],
-    (fx32 *)&data_ov017_021114dc[0],
+    &data_ov017_021114bc[0],
+    &data_ov017_021114b8[0],
+    &data_ov017_021114dc[0],
     0x0001,
     0,
     (BTAMaterialRecord *)&data_ov017_021114c0[0],

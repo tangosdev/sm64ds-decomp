@@ -106,9 +106,9 @@ TeleportDest data_ov030_02114e80[2] = {
 
 BTA_File data_ov030_02114e90 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov030_02114694[0],
-                                (u16 *)&data_ov030_02114690[0],
-                                (fx32 *)&data_ov030_021146b4[0],
+                                &data_ov030_02114694[0],
+                                &data_ov030_02114690[0],
+                                &data_ov030_021146b4[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov030_02114698[0]};

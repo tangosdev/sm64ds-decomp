@@ -123,7 +123,7 @@ StandardEntry data_ov053_021123e4[1] = {
     {0x0000, 0x0000, 0x03e8, 0x0546, 0x0000, (s16)0x8000, 0x0000, 0x0578},
 };
 
-BMA_File data_ov053_021123f4 = {90, 0, (u8 *)&data_ov053_0211194c[0],
+BMA_File data_ov053_021123f4 = {90, 0, &data_ov053_0211194c[0],
                                 1,  0, (BMAMaterialRecord *)&data_ov053_02111384[0]};
 
 StandardEntry data_ov053_021123d4[1] = {
@@ -132,45 +132,45 @@ StandardEntry data_ov053_021123d4[1] = {
 
 BTA_File data_ov053_02112404 = {75,
                                 0,
-                                (fx32 *)&data_ov053_021111d8[0],
-                                (u16 *)&data_ov053_021111a4[0],
-                                (fx32 *)&data_ov053_02111b68[0],
+                                &data_ov053_021111d8[0],
+                                &data_ov053_021111a4[0],
+                                &data_ov053_02111b68[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_02111314[0]};
 
 BTA_File data_ov053_0211241c = {181,
                                 0,
-                                (fx32 *)&data_ov053_021111cc[0],
-                                (u16 *)&data_ov053_021111b4[0],
-                                (fx32 *)&data_ov053_02111dc4[0],
+                                &data_ov053_021111cc[0],
+                                &data_ov053_021111b4[0],
+                                &data_ov053_02111dc4[0],
                                 1,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021111e0[0]};
 
 BTA_File data_ov053_02112434 = {90,
                                 0,
-                                (fx32 *)&data_ov053_021111d4[0],
-                                (u16 *)&data_ov053_021111b8[0],
-                                (fx32 *)&data_ov053_02112098[0],
+                                &data_ov053_021111d4[0],
+                                &data_ov053_021111b8[0],
+                                &data_ov053_02112098[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021111fc[0]};
 
 BTA_File data_ov053_0211244c = {44,
                                 0,
-                                (fx32 *)&data_ov053_021111d0[0],
-                                (u16 *)&data_ov053_021111a8[0],
-                                (fx32 *)&data_ov053_021115ec[0],
+                                &data_ov053_021111d0[0],
+                                &data_ov053_021111a8[0],
+                                &data_ov053_021115ec[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_02111234[0]};
 
 BTA_File data_ov053_02112464 = {30,
                                 0,
-                                (fx32 *)&data_ov053_021111c0[0],
-                                (u16 *)&data_ov053_021111bc[0],
-                                (fx32 *)&data_ov053_021114f8[0],
+                                &data_ov053_021111c0[0],
+                                &data_ov053_021111bc[0],
+                                &data_ov053_021114f8[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_0211126c[0]};
@@ -183,27 +183,27 @@ ObjSubTable data_ov053_0211247c[3] = {
 
 BTA_File data_ov053_02112494 = {63,
                                 0,
-                                (fx32 *)&data_ov053_021111dc[0],
-                                (u16 *)&data_ov053_021111b0[0],
-                                (fx32 *)&data_ov053_02111750[0],
+                                &data_ov053_021111dc[0],
+                                &data_ov053_021111b0[0],
+                                &data_ov053_02111750[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021112a4[0]};
 
 BTA_File data_ov053_021124ac = {30,
                                 0,
-                                (fx32 *)&data_ov053_021111c4[0],
-                                (u16 *)&data_ov053_021111ac[0],
-                                (fx32 *)&data_ov053_02111404[0],
+                                &data_ov053_021111c4[0],
+                                &data_ov053_021111ac[0],
+                                &data_ov053_02111404[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_0211134c[0]};
 
 BTA_File data_ov053_021124c4 = {8,
                                 0,
-                                (fx32 *)&data_ov053_021111c8[0],
-                                (u16 *)&data_ov053_021111a0[0],
-                                (fx32 *)&data_ov053_021113c0[0],
+                                &data_ov053_021111c8[0],
+                                &data_ov053_021111a0[0],
+                                &data_ov053_021113c0[0],
                                 2,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021112dc[0]};

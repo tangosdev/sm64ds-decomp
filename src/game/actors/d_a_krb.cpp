@@ -1916,10 +1916,10 @@ extern const BMAMaterialRecord data_ov084_021301c8 = {
     },
 };
 BMA_File data_ov084_0213088c = {
-    0x11, 0, (u8 *)data_ov084_02130178, 1, 0, (BMAMaterialRecord *)&data_ov084_0213018c,
+    0x11, 0, data_ov084_02130178, 1, 0, (BMAMaterialRecord *)&data_ov084_0213018c,
 };
 BMA_File data_ov084_0213089c = {
-    0x2, 0, (u8 *)data_ov084_02130174, 1, 0, (BMAMaterialRecord *)&data_ov084_021301c8,
+    0x2, 0, data_ov084_02130174, 1, 0, (BMAMaterialRecord *)&data_ov084_021301c8,
 };
 
 /* Per-type tables: dive hit power, walk speed range, chase speed range,

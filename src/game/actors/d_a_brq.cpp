@@ -99,9 +99,9 @@ extern char data_ov070_021231e4[16] = "mat_bilikyu2";
 BTA_File data_ov070_021231f4 = {
     60,
     0,
-    (fx32 *)data_ov070_02122244,
-    (u16 *)data_ov070_02122268,
-    (fx32 *)data_ov070_02122248,
+    data_ov070_02122244,
+    data_ov070_02122268,
+    data_ov070_02122248,
     1,
     0,
     (BTAMaterialRecord *)data_ov070_0212224c,
