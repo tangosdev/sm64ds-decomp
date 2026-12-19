@@ -14603,7 +14603,7 @@
     },
     "ov002:0x020c06fc": {
       "author": "lunavyqo",
-      "name": "_ZN7daPly_c19func_ov002_020c06fcEi"
+      "name": "_ZN7daPly_c13UpdateSlidingEi"
     },
     "ov002:0x020c0cbc": {
       "author": "tangosdev",
@@ -15327,15 +15327,15 @@
     },
     "ov002:0x020cb354": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cb354Ev"
+      "name": "_ZN7daPly_c16PlayClimbUpSoundEv"
     },
     "ov002:0x020cb400": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cb400Ev"
+      "name": "_ZN7daPly_c18PlaySlideDownSoundEv"
     },
     "ov002:0x020cb474": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cb474Ev"
+      "name": "_ZN7daPly_c20AddTreeLeafParticlesEv"
     },
     "ov002:0x020cb568": {
       "author": "tangosdev",
@@ -15383,7 +15383,7 @@
     },
     "ov002:0x020cc660": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cc660Ei"
+      "name": "_ZN7daPly_c19TiltBodyGroundShellEi"
     },
     "ov002:0x020cc780": {
       "author": "tangosdev",
@@ -15459,7 +15459,7 @@
     },
     "ov002:0x020cd71c": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cd71cEv"
+      "name": "_ZN7daPly_c17UpdateSwimmingYawEv"
     },
     "ov002:0x020cd94c": {
       "author": "lunavyqo",
@@ -15663,7 +15663,7 @@
     },
     "ov002:0x020d1f78": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020d1f78Ej"
+      "name": "_ZN7daPly_c23AnimAndAudioForHoldWalkEj"
     },
     "ov002:0x020d2184": {
       "author": "tangosdev",
@@ -16239,7 +16239,7 @@
     },
     "ov002:0x020dc560": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020dc560Ev"
+      "name": "_ZN7daPly_c17UpdateAirWithTurnEv"
     },
     "ov002:0x020dc740": {
       "author": "tangosdev",
@@ -17479,15 +17479,15 @@
     },
     "ov002:0x020f02c8": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020f02c8i"
+      "name": "_Z13GetSlideAcceli"
     },
     "ov002:0x020f030c": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020f030ci"
+      "name": "_Z18GetSlideLossFactori"
     },
     "ov002:0x020f035c": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020f035cji"
+      "name": "_Z12FloorIsSlopeji"
     },
     "ov002:0x020f03c4": {
       "author": "tangosdev",

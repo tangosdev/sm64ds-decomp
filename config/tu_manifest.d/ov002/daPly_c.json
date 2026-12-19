@@ -599,7 +599,7 @@
       "ordinal": 77
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020c06fcEi",
+      "symbol": "_ZN7daPly_c13UpdateSlidingEi",
       "address": "0x020c06fc",
       "size": "0x000005c0",
       "legacy_source": "src/func_ov002_020c06fc.c",
@@ -1866,21 +1866,21 @@
       "ordinal": 258
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cb354Ev",
+      "symbol": "_ZN7daPly_c16PlayClimbUpSoundEv",
       "address": "0x020cb354",
       "size": "0x000000ac",
       "legacy_source": "src/func_ov002_020cb354.cpp",
       "ordinal": 259
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cb400Ev",
+      "symbol": "_ZN7daPly_c18PlaySlideDownSoundEv",
       "address": "0x020cb400",
       "size": "0x00000074",
       "legacy_source": "src/func_ov002_020cb400.cpp",
       "ordinal": 260
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cb474Ev",
+      "symbol": "_ZN7daPly_c20AddTreeLeafParticlesEv",
       "address": "0x020cb474",
       "size": "0x000000f4",
       "legacy_source": "src/func_ov002_020cb474.cpp",
@@ -1964,7 +1964,7 @@
       "ordinal": 272
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cc660Ei",
+      "symbol": "_ZN7daPly_c19TiltBodyGroundShellEi",
       "address": "0x020cc660",
       "size": "0x00000120",
       "legacy_source": "src/func_ov002_020cc660.c",
@@ -2097,7 +2097,7 @@
       "ordinal": 291
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cd71cEv",
+      "symbol": "_ZN7daPly_c17UpdateSwimmingYawEv",
       "address": "0x020cd71c",
       "size": "0x00000230",
       "legacy_source": "src/func_ov002_020cd71c.c",
@@ -2454,7 +2454,7 @@
       "ordinal": 342
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d1f78Ej",
+      "symbol": "_ZN7daPly_c23AnimAndAudioForHoldWalkEj",
       "address": "0x020d1f78",
       "size": "0x0000020c",
       "legacy_source": "src/func_ov002_020d1f78.c",
@@ -3462,7 +3462,7 @@
       "ordinal": 486
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020dc560Ev",
+      "symbol": "_ZN7daPly_c17UpdateAirWithTurnEv",
       "address": "0x020dc560",
       "size": "0x000001e0",
       "legacy_source": "src/unnamed/ov002/func_ov002_020dc560.c",
