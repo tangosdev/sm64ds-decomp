@@ -50,10 +50,8 @@ extern char data_ov004_020bdccc[];
 extern char data_ov004_020bd074[];
 extern char data_ov004_020be34c[];
 extern char data_ov004_020bd698[];
-unsigned int sD3DSubScreenBgByLanguage[5] = {
-    (unsigned int)data_ov004_020bcaa0, (unsigned int)data_ov004_020bdccc,
-    (unsigned int)data_ov004_020bd074, (unsigned int)data_ov004_020be34c,
-    (unsigned int)data_ov004_020bd698};
+void *sD3DSubScreenBgByLanguage[5] = {data_ov004_020bcaa0, data_ov004_020bdccc, data_ov004_020bd074,
+                                      data_ov004_020be34c, data_ov004_020bd698};
 unsigned int sD3DCommonNcgByLanguage[5] = {
     194, 196, 191, 192, 193,
 };
@@ -184,7 +182,7 @@ void dScMgD3DBase_c::InitSubScreenBg() {
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
     LoadCompressedFileAt(sD3DCommonNcgByLanguage[GetGameLanguage()], G2S_GetOBJCharPtr());
-    DecompressLZ16((void *)sD3DSubScreenBgByLanguage[GetGameLanguage()],
+    DecompressLZ16(sD3DSubScreenBgByLanguage[GetGameLanguage()],
                    (u8 *)G2S_GetOBJCharPtr() + 0x2000);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
     mSubBgBank = GX_GetBankForSubBG();
