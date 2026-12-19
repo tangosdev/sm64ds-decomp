@@ -33,7 +33,8 @@ typedef void (*SndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 data2
 
 /* Foreign callees. */
 extern "C" int NNS_SndArcPlayerStartSeqArc(void *a, u32 b, int c);
-extern "C" int func_02051e60(NNSSndHandle *handle, int b, int c, int d, int e, int f);
+extern "C" int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int b, int c, int d, int e,
+                                             int f);
 extern "C" u32 NNS_SndHeapGetFreeSize(struct SndHeap *heap);
 extern "C" void NNS_SndHeapLoadState(struct SndHeap *heap, int level);
 extern "C" void *NNS_SndHeapAlloc(struct SndHeap *heap, u32 size, SndHeapDisposeCallback callback,
@@ -51,13 +52,13 @@ extern "C" struct SndHeap *NNS_SndHeapCreate(u32 addr, u32 size);
 extern "C" void NNS_SndArcInit(data_020a5bb8_t *arc, const char *path, struct SndHeap *heap,
                                int loadSymbols);
 extern "C" int NNS_SndArcPlayerSetup(struct SndHeap *heap);
-extern "C" void func_020506fc(int arg);
+extern "C" void NNS_SndCaptureCreateThread(int arg);
 extern "C" {
 
 extern void func_02049cd8(void *a, int b, int mode);
 }
 
-extern "C" int func_02051918(unsigned int id, struct SndHeap *heap);
+extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
 extern "C" int NNS_SndArcPlayerStartSeq(void *g, unsigned int x);
 extern "C" {
 
@@ -70,7 +71,7 @@ extern void func_020490b0(NNSSndHandle *p);
 extern "C" void NNS_SndMain(void);
 extern "C" void *NNS_SndArcGetSeqArcParam(int a, int idx);
 extern void func_02049c48(int self);
-extern "C" void func_0204efe0(void);
+extern "C" void EndSleep(void);
 extern "C" void BeginSleep(void);
 
 /* In-TU functions, declared once so callers ahead of their definitions link. */
@@ -243,7 +244,7 @@ void func_02013524(NNSSndHandle *handle, int b, int c) {
 
 int func_020134d8(void *a, struct SndHeap *heap) {
     int s = func_0201a9ec(&gWatchdog);
-    int r = func_02051918((u32)a, heap);
+    int r = NNS_SndArcLoadGroup((u32)a, heap);
     func_0201a9fc(&gWatchdog);
     func_0201a96c(&gWatchdog, s);
     return r;
@@ -273,7 +274,7 @@ void func_020133bc(void) {
     NNS_SndHandleInit(&data_0209b4a4);
     data_0209b53c.func_02011a28();
     func_02048f34(&sSndArc);
-    func_020506fc(2);
+    NNS_SndCaptureCreateThread(2);
     func_02049cd8(&data_0209baa0, 0x1000, 0);
     gSoundInitialized = 1;
 }
@@ -882,7 +883,7 @@ int Player_PlaySoundEffect(NNSSndHandle *handle, int seqArcNo, int index) {
         return 1;
     if (seqArcNo != 3)
         return NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
-    return func_02051e60(handle, -1, sCurrentBank, -1, seqArcNo, index);
+    return NNS_SndArcPlayerStartSeqArcEx(handle, -1, sCurrentBank, -1, seqArcNo, index);
 }
 
 int func_02011dcc(NNSSndHandle *handle, int x) {
@@ -902,7 +903,7 @@ extern "C" void func_02011dc0(void) {
 }
 
 extern "C" void func_02011db4(void) {
-    func_0204efe0();
+    EndSleep();
 }
 
 extern "C" void func_02011d5c(int self) {
