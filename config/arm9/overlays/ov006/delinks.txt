@@ -377,7 +377,9 @@
     .data.pmf_Esp3D_c start:0x0213c764 end:0x0213c78c kind:data align:4
     .data.gap53 start:0x0213c78c end:0x0213c794 kind:data align:4
     .data.pmf_Esp3D_d start:0x0213c794 end:0x0213c7bc kind:data align:4
-    .data.gap54 start:0x0213c7bc end:0x0213ca9c kind:data align:4
+    .data.gap54a start:0x0213c7bc end:0x0213c7f4 kind:data align:4
+    .data.sEsp3DMaterialAnim start:0x0213c7f4 end:0x0213c804 kind:data align:4
+    .data.gap54 start:0x0213c804 end:0x0213ca9c kind:data align:4
     .data.sHanaTextSpritesByLanguage start:0x0213ca9c end:0x0213cab0 kind:data align:4
     .data.gap55 start:0x0213cab0 end:0x0213cbb4 kind:data align:4
     .data.sJumpNcgByLanguage start:0x0213cbb4 end:0x0213cbdc kind:data align:4
@@ -658,6 +660,7 @@ src/minigames/d_mg3d_esp_anim_set.cpp:
     .rodata.gap2 start:0x0212e5a8 end:0x0212e80c
     .data.w13b814 start:0x0213c6bc end:0x0213c6c4
     .data.gap52 start:0x0213c75c end:0x0213c764
+    .data.sEsp3DMaterialAnim start:0x0213c7f4 end:0x0213c804
     .data.gap54 start:0x0213c844 end:0x0213c954
     .data.data_ov006_021339fc start:0x021339fc end:0x02133a04
     .data.data_ov006_02133a04 start:0x02133a04 end:0x02133a0c

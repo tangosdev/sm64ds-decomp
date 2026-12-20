@@ -103,8 +103,6 @@ void *LoadFile(int handle);
 void DecompressLZ16(void *src, void *dst);
 }
 
-extern BMA_File sEsp3DMaterialAnim;
-
 char data_ov006_0213c6bc[8] = "hamon";
 char data_ov006_0213c75c[8] = "ki_mizu";
 
@@ -147,6 +145,10 @@ extern const fx32 data_ov006_0212e62c[120] = {
     -0xccb, -0xced, -0xd0f, -0xd32, -0xd54, -0xd76, -0xd98, -0xdbb, -0xddd, -0xdff, -0xe21, -0xe43,
     -0xe66, -0xe88, -0xeaa, -0xecc, -0xeee, -0xf11, -0xf33, -0xf55, -0xf77, -0xf99, -0xfbc, -0xfde,
 };
+/* The ROM keeps both material records in .rodata, but Prepare writes each record's
+   materialId, so the record members are not const and the records are cast. */
+BMA_File sEsp3DMaterialAnim = {40, 0, data_ov006_0212e5c4,
+                               1,  0, (BMAMaterialRecord *)data_ov006_0212e5f0};
 BTA_File sEsp3DTextureAnim = {120,
                               0,
                               data_ov006_0212e584,
