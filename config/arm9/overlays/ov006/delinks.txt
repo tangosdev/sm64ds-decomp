@@ -493,6 +493,7 @@ src/minigames/d_s_mg_amida.cpp:
     .text start:0x020d1018 end:0x020d5a54
     .data.w13b814 start:0x0213b814 end:0x0213b9ac
     .rodata.before_coin_tables start:0x0212e1a8 end:0x0212e2c0
+    .data.gap38 start:0x0213a3e8 end:0x0213a490
 
 src/minigames/d_s_mg_bomroom.cpp:
     complete
@@ -553,6 +554,8 @@ src/minigames/d_s_mg_card.cpp:
     .data.data_ov006_021341dc start:0x021341dc end:0x021341e4
     .data.data_ov006_021341e4 start:0x021341e4 end:0x021341ec
     .data.w13b814 start:0x0213bd18 end:0x0213bdac
+    .data.gap18 start:0x02135018 end:0x02135054
+    .data.gap21 start:0x02136974 end:0x021369b0
 
 src/minigames/d_s_mg_coin.cpp:
     complete
@@ -651,6 +654,10 @@ src/minigames/d_mg3d_esp_anim_set.cpp:
     .rodata.sEsp3DCardsPerDifficulty start:0x0212e588 end:0x0212e58c
     .rodata.data_ov006_0212e58c start:0x0212e58c end:0x0212e594
     .rodata.sEsp3DResultSfx start:0x0212e594 end:0x0212e5a8
+    .rodata.gap1 start:0x0212e580 end:0x0212e588
+    .rodata.gap2 start:0x0212e5a8 end:0x0212e80c
+    .data.w13b814 start:0x0213c6bc end:0x0213c6c4
+    .data.gap52 start:0x0213c75c end:0x0213c764
     .data.gap54 start:0x0213c844 end:0x0213c954
     .data.data_ov006_021339fc start:0x021339fc end:0x02133a04
     .data.data_ov006_02133a04 start:0x02133a04 end:0x02133a0c
@@ -800,6 +807,8 @@ src/minigames/d_s_mg_pachinko.cpp:
     .data.gap59 start:0x0213d878 end:0x0213d948
     .bss start:0x02142604 end:0x021426cc
     .rodata.gap3 start:0x0212eb0c end:0x0212ebac
+    .data.gap31 start:0x02137614 end:0x02137620
+    .data.gap43 start:0x0213ac24 end:0x0213ac30
 
 src/minigames/d_s_mg_pachinko2.cpp:
     complete
@@ -871,6 +880,9 @@ src/minigames/d_s_mg_panel.cpp:
     .data.data_ov006_0213e1fc start:0x0213e1fc end:0x0213e244
     .bss start:0x021427bc end:0x021428c8
     .rodata.gap9 start:0x0212ecec end:0x0212ed14
+    .data.gap18 start:0x02135054 end:0x0213509c
+    .data.gap22 start:0x02136d98 end:0x02136dfc
+    .data.gap23 start:0x02136e2c end:0x02136e38
 
 src/minigames/d_s_mg_roulette_methods.cpp:
     complete
@@ -881,6 +893,8 @@ src/minigames/d_s_mg_roulette_methods.cpp:
     .rodata.sRouletteTables start:0x0212ed14 end:0x0212ed88
     .rodata.gap9b start:0x0212ed88 end:0x0212edfc
     .data start:0x0213e2dc end:0x0213e300
+    .data.gap31 start:0x0213769c end:0x02137994
+    .data.gap32 start:0x02138c18 end:0x02138c3c
 
 src/minigames/d_s_mg_roulette.cpp:
     complete
@@ -897,6 +911,7 @@ src/minigames/d_s_mg_slots.cpp:
     .ctor start:0x021335d0 end:0x021335d4
     .data start:0x0213e4d8 end:0x0213e588
     .bss start:0x02142bdc end:0x02142cc0
+    .data.gap43 start:0x0213ac30 end:0x0213ac3c
 
 src/minigames/d_s_mg_smartball.cpp:
     complete
@@ -913,6 +928,8 @@ src/minigames/d_s_mg_sound.cpp:
     .init start:0x02132970 end:0x02132f68
     .ctor start:0x021335d4 end:0x021335d8
     .bss start:0x02142cc0 end:0x02142e88
+    .data.gap31 start:0x02137aa8 end:0x02137af8
+    .data.gap33 start:0x02138d28 end:0x02138d64
 
 src/minigames/d_s_mg_teresa.cpp:
     complete
@@ -1029,8 +1046,10 @@ src/minigames/d_s_mg_snowball.cpp:
     .data start:0x0213ff58 end:0x0213ffd0
     .bss start:0x02143004 end:0x021430a0
     .rodata.after_sound start:0x0212f3ac end:0x0212f4c4
+    .data.gap33 start:0x02138d64 end:0x02139c24
 
 src/minigames/d_s_mg_flower.cpp:
     complete
     .text start:0x0212a554 end:0x0212b890
     .data start:0x021401d0 end:0x021402e0
+    .data.gap42 start:0x0213ab6c end:0x0213aba8

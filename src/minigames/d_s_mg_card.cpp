@@ -27,6 +27,48 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
 
+extern OamAttr data_ov006_02135024[2];
+extern OamAttr data_ov006_02135034[2];
+extern OamAttr data_ov006_02135044[2];
+OamAttr *data_ov006_02135018[] = {
+    data_ov006_02135034,
+    data_ov006_02135024,
+    data_ov006_02135044,
+};
+OamAttr data_ov006_02135024[2] = {
+    {0x00f8, 0x41f8, 0x10c2, 0x0000},
+    {0x40f8, 0x81f0, 0x2122, 0xffff},
+};
+OamAttr data_ov006_02135034[2] = {
+    {0x00f8, 0x41f8, 0x10c2, 0x0000},
+    {0x40f8, 0x81f0, 0x0122, 0xffff},
+};
+OamAttr data_ov006_02135044[2] = {
+    {0x00f8, 0x41f8, 0x10c2, 0x0000},
+    {0x40f8, 0x81f0, 0x1122, 0xffff},
+};
+
+extern OamAttr data_ov006_02136980[2];
+extern OamAttr data_ov006_02136990[2];
+extern OamAttr data_ov006_021369a0[2];
+OamAttr *data_ov006_02136974[] = {
+    data_ov006_02136990,
+    data_ov006_02136980,
+    data_ov006_021369a0,
+};
+OamAttr data_ov006_02136980[2] = {
+    {0x00f8, 0x41f8, 0x10c0, 0x0000},
+    {0x40f8, 0x81f0, 0x2122, 0xffff},
+};
+OamAttr data_ov006_02136990[2] = {
+    {0x00f8, 0x41f8, 0x10c0, 0x0000},
+    {0x40f8, 0x81f0, 0x0122, 0xffff},
+};
+OamAttr data_ov006_021369a0[2] = {
+    {0x00f8, 0x41f8, 0x10c0, 0x0000},
+    {0x40f8, 0x81f0, 0x1122, 0xffff},
+};
+
 /* By-value five-card ordering table. */
 typedef struct 
 {
@@ -46,9 +88,7 @@ extern OamAttr *sMgCardSprites[];
 extern void Hud_RenderSprite(OamAttr *sprite, int x, int y, int a3, int a4);
 extern "C" void *data_ov006_021369ec[];
 extern "C" void *data_ov006_021369b0[];
-extern "C" void *data_ov006_02136974[];
 extern "C" void *data_ov006_0213509c[];
-extern "C" void *data_ov006_02135018[];
 extern "C" void *data_ov006_02134fdc[];
 int sCardFaceWeights[6] = {5, 5, 5, 5, 5, 5};
 OamAttr **sCardPayoutHighlightSprites[] = {

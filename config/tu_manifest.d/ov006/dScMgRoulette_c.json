@@ -17,6 +17,18 @@
   ],
   "sections": [
     {
+      "name": ".data.gap31",
+      "input_section": ".data",
+      "start": "0x0213769c",
+      "end": "0x02137994"
+    },
+    {
+      "name": ".data.gap32",
+      "input_section": ".data",
+      "start": "0x02138c18",
+      "end": "0x02138c3c"
+    },
+    {
       "name": ".text",
       "start": "0x0210788c",
       "end": "0x0210a400"
@@ -388,6 +400,97 @@
     }
   ],
   "data": [
+    {
+      "symbol": "data_ov006_0213769c",
+      "address": "0x0213769c",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021376a4",
+      "address": "0x021376a4",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021376ac",
+      "address": "0x021376ac",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021376bc",
+      "address": "0x021376bc",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021376cc",
+      "address": "0x021376cc",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021376dc",
+      "address": "0x021376dc",
+      "size": "0x10",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "sRouletteStripSprites",
+      "address": "0x021376ec",
+      "size": "0x28",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_02137714",
+      "address": "0x02137714",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02137764",
+      "address": "0x02137764",
+      "size": "0x50",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021377b4",
+      "address": "0x021377b4",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_021378a4",
+      "address": "0x021378a4",
+      "size": "0xf0",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "data_ov006_02138c18",
+      "address": "0x02138c18",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_02138c1c",
+      "address": "0x02138c1c",
+      "size": "0x20",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
     {
       "symbol": "sRouletteResultIndex",
       "address": "0x0213e2dc",
@@ -868,6 +971,20 @@
       },
       "tuRanges": [
         {
+          "section": ".data.gap31",
+          "start": "0x0213769c",
+          "end": "0x02137994",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.gap32",
+          "start": "0x02138c18",
+          "end": "0x02138c3c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".text",
           "start": "0x0210788c",
           "end": "0x0210a400",
@@ -918,7 +1035,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 98
+          "LICENSED": 111
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -927,38 +1044,78 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".init",
+            "section": ".data.gap31",
             "original": [
-              164
+              15,
+              20,
+              78,
+              79,
+              80,
+              81,
+              88,
+              92,
+              93,
+              96,
+              97
             ],
             "desired": [
-              164
+              20,
+              15,
+              78,
+              81,
+              79,
+              80,
+              88,
+              92,
+              93,
+              96,
+              97
+            ]
+          },
+          {
+            "section": ".data.gap32",
+            "original": [
+              8,
+              87
+            ],
+            "desired": [
+              8,
+              87
+            ]
+          },
+          {
+            "section": ".init",
+            "original": [
+              179
+            ],
+            "desired": [
+              179
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              162
+              177
             ],
             "desired": [
-              162
+              177
             ]
           },
           {
             "section": ".data",
             "original": [
-              7,
-              9,
+              10,
               11,
               13,
-              16
+              19,
+              21
             ],
             "desired": [
-              7,
-              16,
-              9,
+              10,
+              19,
+              11,
               13,
-              11
+              21
             ]
           },
           {
@@ -966,14 +1123,12 @@
             "original": [
               5,
               6,
-              8,
-              15,
-              24,
-              27,
+              7,
+              18,
               28,
-              29,
-              30,
               31,
+              32,
+              33,
               34,
               35,
               36,
@@ -982,18 +1137,16 @@
               39,
               40,
               41,
-              44,
-              45,
-              46,
-              47,
+              42,
+              43,
               48,
+              49,
+              50,
               51,
               52,
               53,
               54,
               55,
-              56,
-              57,
               58,
               59,
               60,
@@ -1006,109 +1159,155 @@
               67,
               68,
               69,
+              70,
               71,
-              83
+              72,
+              73,
+              75,
+              98
             ],
             "desired": [
-              8,
+              7,
               5,
               6,
-              15,
+              18,
               40,
-              56,
+              43,
               55,
               54,
-              57,
-              59,
-              28,
-              63,
-              65,
-              61,
-              44,
-              51,
-              53,
+              58,
               60,
+              32,
+              64,
+              36,
+              61,
+              48,
+              52,
+              51,
               62,
               66,
-              68,
-              46,
-              52,
-              31,
-              48,
-              47,
-              45,
-              64,
-              34,
-              69,
-              41,
-              27,
-              58,
-              30,
-              29,
-              39,
-              35,
-              38,
-              36,
-              24,
-              37,
               67,
+              69,
+              59,
+              53,
+              70,
+              65,
+              50,
+              35,
               71,
-              83
+              49,
+              34,
+              41,
+              73,
+              42,
+              72,
+              33,
+              39,
+              63,
+              38,
+              31,
+              28,
+              37,
+              68,
+              75,
+              98
             ]
           },
           {
             "section": ".rodata.sRouletteTables",
             "original": [
-              72,
-              73,
               76,
               77,
-              78
+              84,
+              85,
+              86
             ],
             "desired": [
-              73,
-              72,
-              76,
               77,
-              78
+              76,
+              84,
+              85,
+              86
             ]
           },
           {
             "section": ".rodata.gap9b",
             "original": [
-              79,
-              80
+              90,
+              91
             ],
             "desired": [
-              79,
-              80
+              90,
+              91
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".data",
+              "section": ".data.gap31",
               "original": [
-                7,
-                9,
-                11,
-                13,
-                16
+                15,
+                20,
+                78,
+                79,
+                80,
+                81,
+                88,
+                92,
+                93,
+                96,
+                97
               ],
               "desired": [
-                7,
-                16,
-                9,
-                13,
-                11
+                20,
+                15,
+                78,
+                81,
+                79,
+                80,
+                88,
+                92,
+                93,
+                96,
+                97
               ],
               "slots": [
-                7,
-                9,
+                15,
+                20,
+                78,
+                79,
+                80,
+                81,
+                88,
+                92,
+                93,
+                96,
+                97
+              ]
+            },
+            {
+              "section": ".data",
+              "original": [
+                10,
                 11,
                 13,
-                16
+                19,
+                21
+              ],
+              "desired": [
+                10,
+                19,
+                11,
+                13,
+                21
+              ],
+              "slots": [
+                10,
+                11,
+                13,
+                19,
+                21
               ]
             },
             {
@@ -1116,14 +1315,12 @@
               "original": [
                 5,
                 6,
-                8,
-                15,
-                24,
-                27,
+                7,
+                18,
                 28,
-                29,
-                30,
                 31,
+                32,
+                33,
                 34,
                 35,
                 36,
@@ -1132,18 +1329,16 @@
                 39,
                 40,
                 41,
-                44,
-                45,
-                46,
-                47,
+                42,
+                43,
                 48,
+                49,
+                50,
                 51,
                 52,
                 53,
                 54,
                 55,
-                56,
-                57,
                 58,
                 59,
                 60,
@@ -1156,66 +1351,68 @@
                 67,
                 68,
                 69,
+                70,
                 71,
-                83
+                72,
+                73,
+                75,
+                98
               ],
               "desired": [
-                8,
+                7,
                 5,
                 6,
-                15,
+                18,
                 40,
-                56,
+                43,
                 55,
                 54,
-                57,
-                59,
-                28,
-                63,
-                65,
-                61,
-                44,
-                51,
-                53,
+                58,
                 60,
+                32,
+                64,
+                36,
+                61,
+                48,
+                52,
+                51,
                 62,
                 66,
-                68,
-                46,
-                52,
-                31,
-                48,
-                47,
-                45,
-                64,
-                34,
-                69,
-                41,
-                27,
-                58,
-                30,
-                29,
-                39,
-                35,
-                38,
-                36,
-                24,
-                37,
                 67,
+                69,
+                59,
+                53,
+                70,
+                65,
+                50,
+                35,
                 71,
-                83
+                49,
+                34,
+                41,
+                73,
+                42,
+                72,
+                33,
+                39,
+                63,
+                38,
+                31,
+                28,
+                37,
+                68,
+                75,
+                98
               ],
               "slots": [
                 5,
                 6,
-                8,
-                15,
-                24,
-                27,
+                7,
+                18,
                 28,
-                29,
-                30,
                 31,
+                32,
+                33,
                 34,
                 35,
                 36,
@@ -1224,18 +1421,16 @@
                 39,
                 40,
                 41,
-                44,
-                45,
-                46,
-                47,
+                42,
+                43,
                 48,
+                49,
+                50,
                 51,
                 52,
                 53,
                 54,
                 55,
-                56,
-                57,
                 58,
                 59,
                 60,
@@ -1248,38 +1443,42 @@
                 67,
                 68,
                 69,
+                70,
                 71,
-                83
+                72,
+                73,
+                75,
+                98
               ]
             },
             {
               "section": ".rodata.sRouletteTables",
               "original": [
-                72,
-                73,
                 76,
                 77,
-                78
+                84,
+                85,
+                86
               ],
               "desired": [
-                73,
-                72,
-                76,
                 77,
-                78
+                76,
+                84,
+                85,
+                86
               ],
               "slots": [
-                72,
-                73,
                 76,
                 77,
-                78
+                84,
+                85,
+                86
               ]
             }
           ],
-          "symbolIndices": 54,
+          "symbolIndices": 65,
           "sectionLinks": 0,
-          "sectionInfos": 3,
+          "sectionInfos": 4,
           "error": null
         },
         "errors": null
@@ -1908,6 +2107,116 @@
     }
   ],
   "relocations": [
+    {
+      "section": ".data.gap31",
+      "source": "0x021376ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02137714",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02137714"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x021376f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02137764",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02137764"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x021376f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021376cc",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021376cc"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x021376f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021376bc",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021376bc"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x021376fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021376dc",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021376dc"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x02137700",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021376ac",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021376ac"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x02137704",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213769c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213769c"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x02137708",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021376a4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021376a4"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x0213770c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021377b4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021377b4"
+    },
+    {
+      "section": ".data.gap31",
+      "source": "0x02137710",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_021378a4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x021378a4"
+    },
+    {
+      "section": ".data.gap32",
+      "source": "0x02138c18",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02138c1c",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02138c1c"
+    },
     {
       "section": ".init",
       "source": "0x021322e0",

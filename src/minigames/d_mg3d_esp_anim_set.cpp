@@ -105,14 +105,56 @@ void DecompressLZ16(void *src, void *dst);
 
 extern BMA_File sEsp3DMaterialAnim;
 
-extern "C" {
-extern fx32 data_ov006_0212e584[];
-extern u16 data_ov006_0212e580[];
-extern fx32 data_ov006_0212e62c[];
-extern BTAMaterialRecord data_ov006_0212e5a8[];
-}
-BTA_File sEsp3DTextureAnim = {120, 0, data_ov006_0212e584, data_ov006_0212e580, data_ov006_0212e62c,
-                              1,   0, data_ov006_0212e5a8};
+char data_ov006_0213c6bc[8] = "hamon";
+char data_ov006_0213c75c[8] = "ki_mizu";
+
+extern const u16 data_ov006_0212e580[2] = {0, 0};
+extern const fx32 data_ov006_0212e584[1] = {0x1000};
+extern const unsigned char data_ov006_0212e5c4[44] = {
+    31, 0,  3,  7,  10, 13, 17, 20, 24, 27, 30, 31, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22,
+    21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9,  8,  7,  6,  5,  4,  3,  2,  0,  0,
+};
+extern const BTAMaterialRecord data_ov006_0212e5a8[1] = {
+    {0xffff, 0, data_ov006_0213c75c, {1, 0}, {1, 0}, {1, 0}, {120, 0}, {1, 0}},
+};
+extern const BMAMaterialRecord data_ov006_0212e5f0[1] = {
+    {0xffff,
+     0,
+     data_ov006_0213c6bc,
+     {{1, 0, 0},
+      {1, 0, 0},
+      {1, 0, 0},
+      {1, 0, 0},
+      {1, 0, 0},
+      {1, 0, 0},
+      {1, 0, 1},
+      {1, 0, 1},
+      {1, 0, 1},
+      {1, 0, 1},
+      {1, 0, 1},
+      {1, 0, 1},
+      {1, 1, 2}}},
+};
+extern const fx32 data_ov006_0212e62c[120] = {
+    0,      -0x1a,  -0x3c,  -0x5e,  -0x80,  -0xa2,  -0xc5,  -0xe7,  -0x109, -0x12b, -0x14d, -0x170,
+    -0x192, -0x1b4, -0x1d6, -0x1f9, -0x21b, -0x23d, -0x25f, -0x281, -0x2a4, -0x2c6, -0x2e8, -0x30a,
+    -0x32c, -0x34f, -0x371, -0x393, -0x3b5, -0x3d7, -0x3fa, -0x41c, -0x43e, -0x460, -0x482, -0x4a5,
+    -0x4c7, -0x4e9, -0x50b, -0x52d, -0x550, -0x572, -0x594, -0x5b6, -0x5d8, -0x5fb, -0x61d, -0x63f,
+    -0x661, -0x683, -0x6a6, -0x6c8, -0x6ea, -0x70c, -0x72e, -0x751, -0x773, -0x795, -0x7b7, -0x7da,
+    -0x7fc, -0x81e, -0x840, -0x862, -0x885, -0x8a7, -0x8c9, -0x8eb, -0x90d, -0x930, -0x952, -0x974,
+    -0x996, -0x9b8, -0x9db, -0x9fd, -0xa1f, -0xa41, -0xa63, -0xa86, -0xaa8, -0xaca, -0xaec, -0xb0e,
+    -0xb31, -0xb53, -0xb75, -0xb97, -0xbb9, -0xbdc, -0xbfe, -0xc20, -0xc42, -0xc64, -0xc87, -0xca9,
+    -0xccb, -0xced, -0xd0f, -0xd32, -0xd54, -0xd76, -0xd98, -0xdbb, -0xddd, -0xdff, -0xe21, -0xe43,
+    -0xe66, -0xe88, -0xeaa, -0xecc, -0xeee, -0xf11, -0xf33, -0xf55, -0xf77, -0xf99, -0xfbc, -0xfde,
+};
+BTA_File sEsp3DTextureAnim = {120,
+                              0,
+                              (fx32 *)data_ov006_0212e584,
+                              (u16 *)data_ov006_0212e580,
+                              (fx32 *)data_ov006_0212e62c,
+                              1,
+                              0,
+                              (BTAMaterialRecord *)data_ov006_0212e5a8};
 
 extern unsigned char gMainScreenLayers;
 

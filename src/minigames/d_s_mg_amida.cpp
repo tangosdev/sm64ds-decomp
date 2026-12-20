@@ -79,6 +79,7 @@ enum dScMgAmida_c_AssetId {
     ASSET_D_2D_MG_OPTION_S_NCG_BIN = 0x00df
 };
 
+#include "OamAttr.h"
 #include "PlayerInput.h"
 #include "types.h"
 #include "nitro/hw/registers.h"
@@ -96,6 +97,69 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
+
+extern OamAttr data_ov006_0213a3e8[1];
+extern OamAttr data_ov006_0213a3f0[1];
+extern OamAttr data_ov006_0213a3f8[1];
+extern OamAttr data_ov006_0213a400[1];
+extern OamAttr data_ov006_0213a408[1];
+extern OamAttr data_ov006_0213a410[1];
+extern OamAttr data_ov006_0213a418[1];
+extern OamAttr data_ov006_0213a420[1];
+extern OamAttr data_ov006_0213a428[1];
+extern OamAttr data_ov006_0213a430[1];
+extern OamAttr data_ov006_0213a438[1];
+extern OamAttr data_ov006_0213a440[1];
+extern OamAttr data_ov006_0213a448[1];
+extern OamAttr data_ov006_0213a450[1];
+OamAttr data_ov006_0213a3e8[1] = {
+    {0x00f0, 0x91f0, 0x1084, 0xffff},
+};
+OamAttr data_ov006_0213a3f0[1] = {
+    {0x00f0, 0x91f0, 0x1088, 0xffff},
+};
+OamAttr data_ov006_0213a3f8[1] = {
+    {0x00f0, 0x91f0, 0x108c, 0xffff},
+};
+OamAttr data_ov006_0213a400[1] = {
+    {0x80f0, 0x91f8, 0x1091, 0xffff},
+};
+OamAttr data_ov006_0213a408[1] = {
+    {0x00f0, 0x91f0, 0x1094, 0xffff},
+};
+OamAttr data_ov006_0213a410[1] = {
+    {0x00f0, 0x91f0, 0x1098, 0xffff},
+};
+OamAttr data_ov006_0213a418[1] = {
+    {0x00f0, 0x81f0, 0x109c, 0xffff},
+};
+OamAttr data_ov006_0213a420[1] = {
+    {0x00f0, 0x81f0, 0x1098, 0xffff},
+};
+OamAttr data_ov006_0213a428[1] = {
+    {0x00f0, 0x81f0, 0x1094, 0xffff},
+};
+OamAttr data_ov006_0213a430[1] = {
+    {0x80f0, 0x81f8, 0x1091, 0xffff},
+};
+OamAttr data_ov006_0213a438[1] = {
+    {0x00f0, 0x81f0, 0x108c, 0xffff},
+};
+OamAttr data_ov006_0213a440[1] = {
+    {0x00f0, 0x81f0, 0x1088, 0xffff},
+};
+OamAttr data_ov006_0213a448[1] = {
+    {0x00f0, 0x81f0, 0x1084, 0xffff},
+};
+OamAttr data_ov006_0213a450[1] = {
+    {0x00f0, 0x81f0, 0x1080, 0xffff},
+};
+OamAttr *sAmidaLaneAnimSprites[] = {
+    data_ov006_0213a450, data_ov006_0213a448, data_ov006_0213a440, data_ov006_0213a438,
+    data_ov006_0213a430, data_ov006_0213a428, data_ov006_0213a420, data_ov006_0213a418,
+    data_ov006_0213a410, data_ov006_0213a408, data_ov006_0213a400, data_ov006_0213a3f8,
+    data_ov006_0213a3f0, data_ov006_0213a3e8,
+};
 
 extern "C" {
 /* --- shared ov004 and main helpers --- */
@@ -137,7 +201,6 @@ extern OamAttr *sAmidaWalkerSprite;
 extern OamAttr *sAmidaSideSprite;
 extern OamAttr *sAmidaHurryButtonSprite;
 extern OamAttr *sAmidaBoardAnimSprites[];
-extern OamAttr *sAmidaLaneAnimSprites[];
 extern OamAttr *sAmidaPieceSprites[];
 extern OamAttr *sAmidaLaneResultSprites[];
 extern OamAttr *sAmidaLaneWantSprites[];
