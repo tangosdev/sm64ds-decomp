@@ -149,9 +149,9 @@ extern const fx32 data_ov006_0212e62c[120] = {
 };
 BTA_File sEsp3DTextureAnim = {120,
                               0,
-                              (fx32 *)data_ov006_0212e584,
-                              (u16 *)data_ov006_0212e580,
-                              (fx32 *)data_ov006_0212e62c,
+                              data_ov006_0212e584,
+                              data_ov006_0212e580,
+                              data_ov006_0212e62c,
                               1,
                               0,
                               (BTAMaterialRecord *)data_ov006_0212e5a8};
