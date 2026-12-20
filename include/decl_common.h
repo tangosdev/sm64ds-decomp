@@ -500,7 +500,7 @@ extern unsigned char data_ov034_0211433c[];
 extern unsigned char data_ov073_02123420[];
 extern unsigned char data_ov073_02123424[];
 extern unsigned int VTable_dBgPi_dBgCh_GndThunk[];
-extern unsigned int sD3DSubScreenBgByLanguage[];
+extern void *sD3DSubScreenBgByLanguage[];
 extern unsigned int sD3DCommonNcgByLanguage[];
 extern unsigned int sD3DOptionNcgByLanguage[];
 extern unsigned short gKuppaScriptFrame;

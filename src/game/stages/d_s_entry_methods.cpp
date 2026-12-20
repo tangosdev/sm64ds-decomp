@@ -170,7 +170,7 @@ extern int data_ov075_0211c97c[];
 extern int data_ov075_0211c9a4[];
 extern int data_ov075_0211ca08[];
 extern int data_ov075_0211c9b8[];
-extern int *data_ov075_0211c9cc[];
+extern OamAttr **data_ov075_0211c9cc[];
 extern OamAttr *data_ov075_0211c9e0[];
 extern OamAttr *data_ov075_0211c9f4[];
 /* {frame table, frame count} pair OamAnimation::Init reads as int[2]. */
@@ -735,8 +735,8 @@ void dScEntry_c::EnterSoundSettings() {
 #undef SH
 
 void dScEntry_c::RenderControlSettings() {
-    int *tbl = data_ov075_0211c9cc[GetLanguageIndex()];
-    OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
+    OamAttr **tbl = data_ov075_0211c9cc[GetLanguageIndex()];
+    OamAttr *attr = tbl[mStepWork[0]];
     OAM::Render(false, attr, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
 
     int a1, a2;
@@ -2150,9 +2150,8 @@ int data_ov075_0211c97c[5] = {0xa002, 0xa402, 0xa802, 0xac02, 0xb002};
 int data_ov075_0211c990[5] = {0xa008, 0xa408, 0xa808, 0xac08, 0xb008};
 int data_ov075_0211c9a4[5] = {0xa006, 0xa406, 0xa806, 0xac06, 0xb006};
 int data_ov075_0211c9b8[5] = {0xa001, 0xa401, 0xa801, 0xac01, 0xb001};
-int *data_ov075_0211c9cc[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, (int *)data_ov001_020acb68,
-                               (int *)data_ov001_020ac64c, (int *)data_ov001_020ac218,
-                               (int *)data_ov001_020abd98};
+OamAttr **data_ov075_0211c9cc[5] = {OAM::CONTROLLER_MODE_TEXTS, data_ov001_020acb68,
+                                    data_ov001_020ac64c, data_ov001_020ac218, data_ov001_020abd98};
 OamAttr *data_ov075_0211c9e0[5] = {data_ov075_0211cc8c, data_ov075_0211d04c, data_ov075_0211d104,
                                    data_ov075_0211ccb4, data_ov075_0211d264};
 OamAttr *data_ov075_0211c9f4[5] = {data_ov075_0211cc64, data_ov075_0211d014, data_ov075_0211d0c4,
