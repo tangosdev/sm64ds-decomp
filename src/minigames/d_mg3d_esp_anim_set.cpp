@@ -940,12 +940,13 @@ void dScMg3DEsp_c::UpdateCards()
 }
 
 extern const unsigned char sEsp3DCardsPerDifficulty[4] = {2, 3, 4, 5};
-/* Kept volatile (r63): the ROM reloads the layout pointer for mY after the
-   mX store. Typed as a plain int table or as a `[const] unsigned short
-   *[const]` pointer table, it is hoisted out of the deal loop (0x1b4 of 0x1bc). */
+/* One (x, y) layout per card count, 2 to 6. Kept volatile (r63): the ROM
+   reloads the layout pointer for mY after the mX store. Typed as a plain int
+   table or as a `[const] unsigned short *[const]` pointer table, it is hoisted
+   out of the deal loop (0x1b4 of 0x1bc). */
 /* Kept (#821 r79): an inline CardLayout(n) at both reads or the mY read only, and an inline
    CardLayoutWord(n, k), are 0x1b4. */
-extern int volatile data_ov006_0213c818[];
+extern unsigned short *volatile data_ov006_0213c818[];
 
 void dScMg3DEsp_c::DealCards() {
     int a[5];
@@ -985,8 +986,8 @@ void dScMg3DEsp_c::DealCards() {
     if (l < n) {
         o = 0;
         do {
-            mCards[l].mX = ((unsigned short *)data_ov006_0213c818[n - 2])[o] << 12;
-            mCards[l].mY = ((unsigned short *)data_ov006_0213c818[n - 2])[l * 2 + 1] << 12;
+            mCards[l].mX = data_ov006_0213c818[n - 2][o] << 12;
+            mCards[l].mY = data_ov006_0213c818[n - 2][l * 2 + 1] << 12;
             mCards[l].mActive = 1;
             mCards[l].mVisible = 1;
             mCards[l].mPriority = 1;
