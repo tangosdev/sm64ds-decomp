@@ -1487,6 +1487,13 @@
           "comparison": "NOBITS -- symbol/module gates"
         },
         {
+          "section": ".data.sEsp3DMaterialAnim",
+          "start": "0x0213c7f4",
+          "end": "0x0213c804",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".data.gap54",
           "start": "0x0213c844",
           "end": "0x0213c954",
@@ -1699,7 +1706,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 159
+          "LICENSED": 160
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1710,26 +1717,24 @@
           {
             "section": ".init",
             "original": [
-              283
+              285
             ],
             "desired": [
-              283
+              285
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              281
+              283
             ],
             "desired": [
-              281
+              283
             ]
           },
           {
             "section": ".bss",
             "original": [
-              189,
-              190,
               191,
               192,
               193,
@@ -1748,28 +1753,29 @@
               206,
               207,
               208,
-              215,
-              224,
-              231,
-              238,
-              243,
-              252,
-              259,
-              260
+              209,
+              210,
+              217,
+              226,
+              233,
+              240,
+              245,
+              254,
+              261,
+              262
             ],
             "desired": [
-              194,
-              198,
-              208,
-              206,
-              192,
-              200,
-              204,
-              202,
               196,
-              190,
-              207,
-              189,
+              200,
+              210,
+              208,
+              194,
+              202,
+              206,
+              204,
+              198,
+              192,
+              209,
               191,
               193,
               195,
@@ -1778,65 +1784,75 @@
               201,
               203,
               205,
-              243,
-              215,
-              259,
-              231,
-              238,
-              252,
-              224,
-              260
+              207,
+              245,
+              217,
+              261,
+              233,
+              240,
+              254,
+              226,
+              262
+            ]
+          },
+          {
+            "section": ".data.sEsp3DMaterialAnim",
+            "original": [
+              9
+            ],
+            "desired": [
+              9
             ]
           },
           {
             "section": ".data.gap54",
             "original": [
-              9,
-              14,
-              15,
-              261
+              11,
+              16,
+              17,
+              263
             ],
             "desired": [
-              9,
-              15,
-              14,
-              261
+              11,
+              16,
+              17,
+              263
             ]
           },
           {
             "section": ".rodata.data_ov006_0212e57c",
             "original": [
-              111
+              113
             ],
             "desired": [
-              111
+              113
             ]
           },
           {
             "section": ".rodata.sEsp3DCardsPerDifficulty",
             "original": [
-              151
+              153
             ],
             "desired": [
-              151
+              153
             ]
           },
           {
             "section": ".rodata.data_ov006_0212e58c",
             "original": [
-              132
+              134
             ],
             "desired": [
-              132
+              134
             ]
           },
           {
             "section": ".rodata.sEsp3DResultSfx",
             "original": [
-              167
+              169
             ],
             "desired": [
-              167
+              169
             ]
           },
           {
@@ -1853,16 +1869,16 @@
           {
             "section": ".rodata.gap2",
             "original": [
-              11,
               13,
-              16,
-              18
+              15,
+              18,
+              20
             ],
             "desired": [
-              11,
               13,
-              16,
-              18
+              15,
+              18,
+              20
             ]
           },
           {
@@ -1886,238 +1902,238 @@
           {
             "section": ".data.data_ov006_021339fc",
             "original": [
-              101
+              103
             ],
             "desired": [
-              101
+              103
             ]
           },
           {
             "section": ".data.data_ov006_02133a04",
             "original": [
-              100
+              102
             ],
             "desired": [
-              100
+              102
             ]
           },
           {
             "section": ".data.data_ov006_02133a0c",
             "original": [
-              99
+              101
             ],
             "desired": [
-              99
+              101
             ]
           },
           {
             "section": ".data.data_ov006_02133a14",
             "original": [
-              98
+              100
             ],
             "desired": [
-              98
+              100
             ]
           },
           {
             "section": ".data.data_ov006_02133a1c",
             "original": [
-              97
+              99
             ],
             "desired": [
-              97
+              99
             ]
           },
           {
             "section": ".data.data_ov006_02133a24",
             "original": [
-              96
+              98
             ],
             "desired": [
-              96
+              98
             ]
           },
           {
             "section": ".data.data_ov006_02133a2c",
             "original": [
-              95
+              97
             ],
             "desired": [
-              95
+              97
             ]
           },
           {
             "section": ".data.data_ov006_02133a34",
             "original": [
-              94
+              96
             ],
             "desired": [
-              94
+              96
             ]
           },
           {
             "section": ".data.sEsp3DAnimSetSlotsSprites",
             "original": [
-              102
+              104
             ],
             "desired": [
-              102
+              104
             ]
           },
           {
             "section": ".data.data_ov006_02133f24",
             "original": [
-              140
+              142
             ],
             "desired": [
-              140
+              142
             ]
           },
           {
             "section": ".data.data_ov006_02133f38",
             "original": [
-              138
+              140
             ],
             "desired": [
-              138
+              140
             ]
           },
           {
             "section": ".data.data_ov006_02133f50",
             "original": [
-              137
+              139
             ],
             "desired": [
-              137
+              139
             ]
           },
           {
             "section": ".data.data_ov006_02133f68",
             "original": [
-              136
+              138
             ],
             "desired": [
-              136
+              138
             ]
           },
           {
             "section": ".data.data_ov006_02133f80",
             "original": [
-              135
+              137
             ],
             "desired": [
-              135
+              137
             ]
           },
           {
             "section": ".data.data_ov006_02133f98",
             "original": [
-              139
+              141
             ],
             "desired": [
-              139
+              141
             ]
           },
           {
             "section": ".data.sEsp3DAnimSetRowsSprites",
             "original": [
-              122
+              124
             ],
             "desired": [
-              122
+              124
             ]
           },
           {
             "section": ".data.data_ov006_02136e3c",
             "original": [
-              121
+              123
             ],
             "desired": [
-              121
+              123
             ]
           },
           {
             "section": ".data.pmf_Esp3D_a",
             "original": [
-              209,
-              250
+              211,
+              252
             ],
             "desired": [
-              250,
-              209
+              252,
+              211
             ]
           },
           {
             "section": ".data.pmf_Esp3D_b",
             "original": [
-              45,
-              49,
-              55,
-              211,
-              218,
-              225,
-              229,
-              232,
+              47,
+              51,
+              57,
+              213,
+              220,
+              227,
+              231,
               234,
               236,
-              241,
-              244,
+              238,
+              243,
               246,
               248,
-              253,
-              255
+              250,
+              255,
+              257
             ],
             "desired": [
-              253,
-              232,
-              248,
-              244,
-              211,
-              49,
-              241,
-              229,
-              234,
               255,
-              218,
-              225,
-              236,
-              45,
+              234,
+              250,
               246,
-              55
+              213,
+              51,
+              243,
+              231,
+              236,
+              257,
+              220,
+              227,
+              238,
+              47,
+              248,
+              57
             ]
           },
           {
             "section": ".data.pmf_Esp3D_c",
             "original": [
-              61,
-              67,
-              72,
-              227,
-              257
+              63,
+              69,
+              74,
+              229,
+              259
             ],
             "desired": [
-              61,
-              67,
-              72,
-              227,
-              257
+              63,
+              69,
+              74,
+              229,
+              259
             ]
           },
           {
             "section": ".data.pmf_Esp3D_d",
             "original": [
-              213,
-              216,
-              220,
+              215,
+              218,
               222,
-              239
+              224,
+              241
             ],
             "desired": [
+              224,
               222,
-              220,
-              239,
-              216,
-              213
+              241,
+              218,
+              215
             ]
           }
         ],
@@ -2126,8 +2142,6 @@
             {
               "section": ".bss",
               "original": [
-                189,
-                190,
                 191,
                 192,
                 193,
@@ -2146,28 +2160,29 @@
                 206,
                 207,
                 208,
-                215,
-                224,
-                231,
-                238,
-                243,
-                252,
-                259,
-                260
+                209,
+                210,
+                217,
+                226,
+                233,
+                240,
+                245,
+                254,
+                261,
+                262
               ],
               "desired": [
-                194,
-                198,
-                208,
-                206,
-                192,
-                200,
-                204,
-                202,
                 196,
-                190,
-                207,
-                189,
+                200,
+                210,
+                208,
+                194,
+                202,
+                206,
+                204,
+                198,
+                192,
+                209,
                 191,
                 193,
                 195,
@@ -2176,18 +2191,17 @@
                 201,
                 203,
                 205,
-                243,
-                215,
-                259,
-                231,
-                238,
-                252,
-                224,
-                260
+                207,
+                245,
+                217,
+                261,
+                233,
+                240,
+                254,
+                226,
+                262
               ],
               "slots": [
-                189,
-                190,
                 191,
                 192,
                 193,
@@ -2206,137 +2220,118 @@
                 206,
                 207,
                 208,
-                215,
-                224,
-                231,
-                238,
-                243,
-                252,
-                259,
-                260
-              ]
-            },
-            {
-              "section": ".data.gap54",
-              "original": [
-                9,
-                14,
-                15,
-                261
-              ],
-              "desired": [
-                9,
-                15,
-                14,
-                261
-              ],
-              "slots": [
-                9,
-                14,
-                15,
-                261
+                209,
+                210,
+                217,
+                226,
+                233,
+                240,
+                245,
+                254,
+                261,
+                262
               ]
             },
             {
               "section": ".data.pmf_Esp3D_a",
               "original": [
-                209,
-                250
+                211,
+                252
               ],
               "desired": [
-                250,
-                209
+                252,
+                211
               ],
               "slots": [
-                209,
-                250
+                211,
+                252
               ]
             },
             {
               "section": ".data.pmf_Esp3D_b",
               "original": [
-                45,
-                49,
-                55,
-                211,
-                218,
-                225,
-                229,
-                232,
+                47,
+                51,
+                57,
+                213,
+                220,
+                227,
+                231,
                 234,
                 236,
-                241,
-                244,
+                238,
+                243,
                 246,
                 248,
-                253,
-                255
+                250,
+                255,
+                257
               ],
               "desired": [
-                253,
-                232,
-                248,
-                244,
-                211,
-                49,
-                241,
-                229,
-                234,
                 255,
-                218,
-                225,
-                236,
-                45,
+                234,
+                250,
                 246,
-                55
+                213,
+                51,
+                243,
+                231,
+                236,
+                257,
+                220,
+                227,
+                238,
+                47,
+                248,
+                57
               ],
               "slots": [
-                45,
-                49,
-                55,
-                211,
-                218,
-                225,
-                229,
-                232,
+                47,
+                51,
+                57,
+                213,
+                220,
+                227,
+                231,
                 234,
                 236,
-                241,
-                244,
+                238,
+                243,
                 246,
                 248,
-                253,
-                255
+                250,
+                255,
+                257
               ]
             },
             {
               "section": ".data.pmf_Esp3D_d",
               "original": [
-                213,
-                216,
-                220,
+                215,
+                218,
                 222,
-                239
+                224,
+                241
               ],
               "desired": [
+                224,
                 222,
-                220,
-                239,
-                216,
-                213
+                241,
+                218,
+                215
               ],
               "slots": [
-                213,
-                216,
-                220,
+                215,
+                218,
                 222,
-                239
+                224,
+                241
               ]
             }
           ],
-          "symbolIndices": 55,
+          "symbolIndices": 51,
           "sectionLinks": 0,
-          "sectionInfos": 25,
+          "sectionInfos": 23,
           "error": null
         },
         "errors": null
@@ -3880,6 +3875,26 @@
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x020e989c"
+    },
+    {
+      "section": ".data.sEsp3DMaterialAnim",
+      "source": "0x0213c7f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0212e5c4",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212e5c4"
+    },
+    {
+      "section": ".data.sEsp3DMaterialAnim",
+      "source": "0x0213c800",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0212e5f0",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0212e5f0"
     },
     {
       "section": ".data.gap54",
