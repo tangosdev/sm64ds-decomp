@@ -22,9 +22,6 @@
 
 // @symbol _Z17MenuGfx_ResetVramv
 void MenuGfx_ResetVram(void) {
-    volatile int a;
-    volatile int b;
-    volatile int c;
 
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -34,16 +31,13 @@ void MenuGfx_ResetVram(void) {
     GX_ResetBankForSubOBJ();
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
 
-    b = 0;
-    MI_CpuFill32((void *)HW_LCDC_VRAM, b, HW_LCDC_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
 
     GX_DisableBankForLCDC();
 
-    a = 0xc0;
-    MI_CpuFillFast((void *)HW_OAM, a, HW_OAM_SIZE);
+    MI_CpuFillFast((void *)HW_OAM, 0xc0, HW_OAM_SIZE);
 
-    c = 0;
-    MI_CpuFill32((void *)HW_PLTT, c, HW_PLTT_SIZE);
+    MI_CpuClear32((void *)HW_PLTT, HW_PLTT_SIZE);
 }
 
 // @symbol _Z17MenuGfx_SetBgModei

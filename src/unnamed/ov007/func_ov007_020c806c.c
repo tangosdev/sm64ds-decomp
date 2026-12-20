@@ -20,6 +20,5 @@ void func_ov007_020c8098(void *p) {
 #pragma long_calls off
 
 void func_ov007_020c806c(void *c) {
-    volatile int li = 0;
-    MI_CpuFill32(c, li, 0x18);
+    MI_CpuClear32(c, 0x18);
 }

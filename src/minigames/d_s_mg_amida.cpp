@@ -1452,14 +1452,10 @@ void dScMgAmida_c::SetupRound() {
 
     {
         void *chars;
-        volatile u16 fillMain;
-        volatile u16 fillSub;
         chars = G2_GetBG0CharPtr();
-        fillMain = 0;
-        MI_CpuFill16(chars, fillMain, 0x6000);
+        MI_CpuClear16(chars, 0x6000);
         chars = G2S_GetBG0CharPtr();
-        fillSub = 0;
-        MI_CpuFill16(chars, fillSub, 0x6000);
+        MI_CpuClear16(chars, 0x6000);
     }
 
     mLineStart.x = -1;
@@ -2009,8 +2005,6 @@ void dScMgAmida_c::StartRound(int arg) {
 }
 
 s32 dScMgAmida_c::InitResources() {
-    volatile u16 fillMain;
-    volatile u16 fillSub;
     void *file;
 
     mStrokeGrid = (u8 *)Memory::Allocate(0x15800);
@@ -2032,8 +2026,7 @@ s32 dScMgAmida_c::InitResources() {
     G2_SetBG0Priority(1);
 
     file = G2_GetBG0CharPtr();
-    fillMain = 0;
-    MI_CpuFill16(file, fillMain, 0x6000);
+    MI_CpuClear16(file, 0x6000);
 
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                       GX_BG_CHARBASE_0x14000, GX_BG_EXTPLTT_23);
@@ -2042,8 +2035,7 @@ s32 dScMgAmida_c::InitResources() {
     G2S_SetBG0Priority(1);
 
     file = G2S_GetBG0CharPtr();
-    fillSub = 0;
-    MI_CpuFill16(file, fillSub, 0x6000);
+    MI_CpuClear16(file, 0x6000);
 
     InitBrush(1, 0, 2);
 

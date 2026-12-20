@@ -4899,11 +4899,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL01_NSC_BIN, G2S_GetBG1ScrPtr());
         LoadCompressedFileAt(ASSET_D_2D_OP_OBJ_CL_NCG_BIN, G2S_GetOBJCharPtr());
         LoadFileAt(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void *)HW_DB_OBJ_PLTT);
-        {
-            char *clearScreenMap = (char *)G2S_GetBG2ScrPtr();
-            volatile u16 fillTile = 0x10d0;
-            MI_CpuFill16(clearScreenMap, fillTile, 0x800);
-        }
+        MI_CpuFill16(G2S_GetBG2ScrPtr(), 0x10d0, 0x800);
         gSubScreenLayers = 0x17;
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
@@ -4985,8 +4981,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     }
 
     if (SublevelToLevel(sublevel) == 0x1d) {
-        volatile u16 blankTile = 0;
-        MI_CpuFill16(screenMap, blankTile, 0x40);
+        MI_CpuClear16(screenMap, 0x40);
         LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap + 0x40);
         LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x1800);
         LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,

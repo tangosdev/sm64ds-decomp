@@ -9,34 +9,22 @@
 void func_ov007_020c28ac(Ov007StrokePath *c) {
     c->pointCount = 0;
     switch (c->representation) {
-    case OV007_PATH_PLANAR: {
-        volatile int a = 0;
-        MI_CpuFill32(c->xCoords, a, c->capacity << 2);
-        {
-            volatile int b = 0;
-            MI_CpuFill32(c->yCoords, b, c->capacity << 2);
-        }
+    case OV007_PATH_PLANAR:
+        MI_CpuClear32(c->xCoords, c->capacity << 2);
+        MI_CpuClear32(c->yCoords, c->capacity << 2);
         break;
-    }
-    case 1: {
-        volatile int a = 0;
-        MI_CpuFill32(c->pointStorage, a, c->capacity * 0xc);
+    case 1:
+        MI_CpuClear32(c->pointStorage, c->capacity * 0xc);
         break;
-    }
     }
     switch (c->representation) {
-    case OV007_PATH_PLANAR: {
-        volatile u16 a = 0;
-        MI_CpuFill16(c->segmentAngles, a, c->capacity << 1);
-    }
+    case OV007_PATH_PLANAR:
+        MI_CpuClear16(c->segmentAngles, c->capacity << 1);
     case 1:
-    default: {
-        volatile int b = 0;
-        MI_CpuFill32(c->segmentLengths, b, c->capacity << 2);
-    }
+    default:
+        MI_CpuClear32(c->segmentLengths, c->capacity << 2);
     }
     if (c->flags & OV007_PATH_HAS_PROGRESS) {
-        volatile int a = 0;
-        MI_CpuFill32(c->progressThresholds, a, c->capacity << 2);
+        MI_CpuClear32(c->progressThresholds, c->capacity << 2);
     }
 }

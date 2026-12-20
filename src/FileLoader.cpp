@@ -496,7 +496,6 @@ void func_02017fd0(FSOverlayInfo *info) {
     u32 bssSize;
     void *ptr;
     u32 len;
-    volatile u32 fillVal;
 
     ramSize = info->header.ram_size;
     bssSize = info->header.bss_size;
@@ -506,8 +505,7 @@ void func_02017fd0(FSOverlayInfo *info) {
     IC_InvalidateRange(ptr, len);
     DC_InvalidateRange(ptr, len);
 
-    fillVal = 0xe6000010;
-    MI_CpuFill32(ptr, fillVal, len);
+    MI_CpuFill32(ptr, 0xe6000010, len);
 }
 
 void UnloadOverlay(int id) {

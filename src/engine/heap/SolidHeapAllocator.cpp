@@ -23,8 +23,7 @@
  *   with the expanding heap's helpers of the same names, so these two keep
  *   C++ linkage, which tells them apart by their NNSiFndFrmHeapHead
  *   parameter.
- * - FillAllocMemory's zero goes through a volatile, as in the expanding
- *   heap. FillFreeMemory is empty in a release build and is left out.
+ * - FillFreeMemory is empty in a release build and is left out.
  */
 #include "nnsys/fnd.h"
 #include "msl/stdlib.h"
@@ -65,8 +64,7 @@ static inline u16 GetOptForHeap(const NNSiFndHeapHead *pHeapHd) {
 
 static inline void FillAllocMemory(NNSiFndHeapHead *pHeapHd, void *address, u32 size) {
     if (GetOptForHeap(pHeapHd) & 1) {
-        volatile int fill = 0;
-        MI_CpuFill32(address, fill, size);
+        MI_CpuClear32(address, size);
     }
 }
 

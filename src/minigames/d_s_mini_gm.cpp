@@ -270,8 +270,6 @@ s32 dScMiniGm_c::InitResources()
     int flag;
     int j2, j3;
     const MgEntry *tbl2;
-    volatile u16 charFill;
-    volatile u16 scrFill;
     char *dst;
     void *f;
 
@@ -423,12 +421,12 @@ s32 dScMiniGm_c::InitResources()
     G2S_SetBG0Offset(mSubBgScrollX, 0);
     SetSubBg0Offset(mSubBgScrollX, 0);
 
+    /* MI_CpuFill16 with 0, not MI_CpuClear16: a Clear's value temporary
+       would take its stack slot after the screen fill's. */
     dst = (char *)G2S_GetBG0CharPtr();
-    charFill = 0;
-    MI_CpuFill16(dst, charFill, 0x8000);
+    MI_CpuFill16(dst, 0, 0x8000);
     dst = (char *)G2S_GetBG0ScrPtr();
-    scrFill = 0x1f;
-    MI_CpuFill16(dst, scrFill, 0x1000);
+    MI_CpuFill16(dst, 0x1f, 0x1000);
 
     LoadGroupIcons();
 
@@ -498,8 +496,6 @@ void dScMiniGm_c::LoadGroupIcons() {
     int pInit;
     int qInit;
     int resetVal;
-    volatile u16 valA; /* pin MIi_CpuClear16 src */
-    volatile u16 valB; /* pin MIi_CpuClear16 src */
     struct Off9 tbl;
     void *f;
     int fill;
@@ -548,8 +544,7 @@ void dScMiniGm_c::LoadGroupIcons() {
                     scr = (char *)G2S_GetBG0ScrPtr();
                     dstp = scr + destOff;
                     dstp = destOff ? dstp : dstp; /* register-dest pin; arms identical */
-                    valA = (u16)fill;
-                    MI_CpuFill16(dstp, valA, nbytes);
+                    MI_CpuFill16(dstp, fill, nbytes);
                     destOff += 2;
                     off += 1;
                     col += 1;
@@ -601,8 +596,9 @@ void dScMiniGm_c::LoadGroupIcons() {
                     scr = (char *)G2S_GetBG0ScrPtr();
                     dstp = scr + destOff;
                     dstp = idx ? dstp : dstp; /* register-dest pin; arms identical */
-                    valB = (u16)(q + (p + ((idx % 4) * 6 + ((idx / 4) * 0x120 + (idx << 12)))));
-                    MI_CpuFill16(dstp, valB, nbytes);
+                    MI_CpuFill16(dstp,
+                                 q + (p + ((idx % 4) * 6 + ((idx / 4) * 0x120 + (idx << 12)))),
+                                 nbytes);
                     destOff += 2;
                     off += 1;
                     q += 1;
