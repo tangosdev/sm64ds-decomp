@@ -39,11 +39,6 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_trig.h"
 
-extern OamAttr data_ov006_0213ab6c[1];
-extern OamAttr data_ov006_0213ab74[1];
-extern OamAttr data_ov006_0213ab7c[1];
-extern OamAttr data_ov006_0213ab84[1];
-extern OamAttr data_ov006_0213ab8c[1];
 OamAttr data_ov006_0213ab6c[1] = {
     {0x00e0, 0xc1d8, 0x1018, 0xffff},
 };

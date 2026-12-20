@@ -52,12 +52,6 @@ enum dScMgRoulette_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "SpawnInfo.h"
 
-extern OamAttr data_ov006_0213769c[1];
-extern OamAttr data_ov006_021376a4[1];
-extern OamAttr data_ov006_021376ac[2];
-extern OamAttr data_ov006_021376bc[2];
-extern OamAttr data_ov006_021376cc[2];
-extern OamAttr data_ov006_021376dc[2];
 extern OamAttr data_ov006_02137714[10];
 extern OamAttr data_ov006_02137764[10];
 extern OamAttr data_ov006_021377b4[30];

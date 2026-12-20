@@ -98,20 +98,6 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
 
-extern OamAttr data_ov006_0213a3e8[1];
-extern OamAttr data_ov006_0213a3f0[1];
-extern OamAttr data_ov006_0213a3f8[1];
-extern OamAttr data_ov006_0213a400[1];
-extern OamAttr data_ov006_0213a408[1];
-extern OamAttr data_ov006_0213a410[1];
-extern OamAttr data_ov006_0213a418[1];
-extern OamAttr data_ov006_0213a420[1];
-extern OamAttr data_ov006_0213a428[1];
-extern OamAttr data_ov006_0213a430[1];
-extern OamAttr data_ov006_0213a438[1];
-extern OamAttr data_ov006_0213a440[1];
-extern OamAttr data_ov006_0213a448[1];
-extern OamAttr data_ov006_0213a450[1];
 OamAttr data_ov006_0213a3e8[1] = {
     {0x00f0, 0x91f0, 0x1084, 0xffff},
 };

@@ -79,11 +79,6 @@ OamAttr data_ov006_0213507c[4] = {
     {0x40f8, 0x8020, 0x00cc, 0xffff},
 };
 
-extern OamAttr data_ov006_02136d98[2];
-extern OamAttr data_ov006_02136da8[2];
-extern OamAttr data_ov006_02136db8[2];
-extern OamAttr data_ov006_02136dc8[2];
-extern OamAttr data_ov006_02136dd8[2];
 OamAttr data_ov006_02136d98[2] = {
     {0x00f0, 0x41f8, 0x0014, 0x0000},
     {0x80e0, 0xc1f0, 0x001c, 0xffff},
