@@ -182,18 +182,18 @@ ObjSubTable data_ov021_0211387c[3] = {
 
 BTA_File data_ov021_02113894 = {0x00b5,
                                 0,
-                                (fx32 *)&data_ov021_02112f18,
-                                (u16 *)&data_ov021_02112f14,
-                                (fx32 *)&data_ov021_02112f58,
+                                data_ov021_02112f18,
+                                data_ov021_02112f14,
+                                data_ov021_02112f58,
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov021_02112f20};
 
 BTA_File data_ov021_021138ac = {0x00b5,
                                 0,
-                                (fx32 *)&data_ov021_02112f1c,
-                                (u16 *)&data_ov021_02112f10,
-                                (fx32 *)&data_ov021_0211322c,
+                                data_ov021_02112f1c,
+                                data_ov021_02112f10,
+                                data_ov021_0211322c,
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov021_02112f3c};

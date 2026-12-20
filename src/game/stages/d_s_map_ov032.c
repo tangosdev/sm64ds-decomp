@@ -93,9 +93,9 @@ StandardEntry data_ov032_02112f24[1] = {
 
 BTA_File data_ov032_02112f34 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov032_021128f8[0],
-                                (u16 *)&data_ov032_021128f4[0],
-                                (fx32 *)&data_ov032_02112938[0],
+                                &data_ov032_021128f8[0],
+                                &data_ov032_021128f4[0],
+                                &data_ov032_02112938[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov032_02112900[0]};
@@ -109,9 +109,9 @@ struct PathDef data_ov032_02112f4c[4] = {
 
 BTA_File data_ov032_02112f64 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov032_021128fc[0],
-                                (u16 *)&data_ov032_021128f0[0],
-                                (fx32 *)&data_ov032_02112aa4[0],
+                                &data_ov032_021128fc[0],
+                                &data_ov032_021128f0[0],
+                                &data_ov032_02112aa4[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov032_0211291c[0]};

@@ -52,9 +52,9 @@ ExitEntry data_ov056_02112c04[1] = {
     {(s16)0xd8fa, (s16)0xf56b, 0x1a96, (s16)0xc000, 0x0000, {0x31, 0x00, 0x01, 0xff}}};
 BTA_File data_ov056_02112c34 = {0x021d,
                                 0,
-                                (fx32 *)&data_ov056_021115cc[0],
-                                (u16 *)&data_ov056_02111624[0],
-                                (fx32 *)&data_ov056_02111a60[0],
+                                &data_ov056_021115cc[0],
+                                &data_ov056_02111624[0],
+                                &data_ov056_02111a60[0],
                                 0x0003,
                                 0,
                                 (BTAMaterialRecord *)&data_ov056_021115d0[0]};

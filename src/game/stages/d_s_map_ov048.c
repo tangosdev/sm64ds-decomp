@@ -59,14 +59,14 @@ Area data_ov048_021115c8[1] = {
 ViewEntry data_ov048_021115d4[1] = {
     {0x07, 0xff, 0x0000, (s16)0xfa24, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-BMA_File data_ov048_021115e4 = {0x0064, 0, (u8 *)&data_ov048_021111fc[0],
+BMA_File data_ov048_021115e4 = {0x0064, 0, &data_ov048_021111fc[0],
                                 0x0001, 0, (BMAMaterialRecord *)&data_ov048_021111c0[0]};
 
 BTA_File data_ov048_021115f4 = {0x0064,
                                 0,
-                                (fx32 *)&data_ov048_02111264[0],
-                                (u16 *)&data_ov048_021111a0[0],
-                                (fx32 *)&data_ov048_021113f8[0],
+                                &data_ov048_02111264[0],
+                                &data_ov048_021111a0[0],
+                                &data_ov048_021113f8[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov048_021111a4[0]};

@@ -117,9 +117,9 @@ ExitEntry data_ov045_0211249c[1] = {
 
 BTA_File data_ov045_021124bc = {0x00c8,
                                 0,
-                                (fx32 *)&data_ov045_02111e64[0],
-                                (u16 *)&data_ov045_02111e60[0],
-                                (fx32 *)&data_ov045_02111e84[0],
+                                &data_ov045_02111e64[0],
+                                &data_ov045_02111e60[0],
+                                &data_ov045_02111e84[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov045_02111e68[0]};

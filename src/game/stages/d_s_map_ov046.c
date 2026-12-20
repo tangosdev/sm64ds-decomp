@@ -55,9 +55,9 @@ ViewEntry data_ov046_02111538[1] = {
 
 BTA_File data_ov046_02111548 = {0x00c8,
                                 0,
-                                (fx32 *)&data_ov046_021111a4[0],
-                                (u16 *)&data_ov046_021111a0[0],
-                                (fx32 *)&data_ov046_021111c4[0],
+                                &data_ov046_021111a4[0],
+                                &data_ov046_021111a0[0],
+                                &data_ov046_021111c4[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov046_021111a8[0]};

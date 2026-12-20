@@ -168,18 +168,18 @@ struct PathDef data_ov033_02111b9c[3] = {
 
 BTA_File data_ov033_02111bb0 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov033_021116d4,
-                                (u16 *)&data_ov033_021116cc,
-                                (fx32 *)&data_ov033_02111710,
+                                data_ov033_021116d4,
+                                data_ov033_021116cc,
+                                data_ov033_02111710,
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov033_021116f4};
 
 BTA_File data_ov033_02111bc8 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov033_021116d0,
-                                (u16 *)&data_ov033_021116c8,
-                                (fx32 *)&data_ov033_0211187c,
+                                data_ov033_021116d0,
+                                data_ov033_021116c8,
+                                data_ov033_0211187c,
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov033_021116d8};

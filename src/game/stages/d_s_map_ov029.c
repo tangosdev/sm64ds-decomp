@@ -136,9 +136,9 @@ Area data_ov029_02112fa0[2] = {
 
 BTA_File data_ov029_02112fb8 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov029_021129a0[0],
-                                (u16 *)&data_ov029_0211299c[0],
-                                (fx32 *)&data_ov029_021129c0[0],
+                                &data_ov029_021129a0[0],
+                                &data_ov029_0211299c[0],
+                                &data_ov029_021129c0[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov029_021129a4[0]};

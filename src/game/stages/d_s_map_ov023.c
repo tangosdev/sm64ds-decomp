@@ -126,9 +126,9 @@ const u16 data_ov023_02111760[2] = {0x0000, 0x0000};
 
 BTA_File data_ov023_02111b70 = {0x00c8,
                                 0x0000,
-                                (fx32 *)&data_ov023_02111764,
-                                (u16 *)&data_ov023_02111760,
-                                (fx32 *)&data_ov023_02111784,
+                                data_ov023_02111764,
+                                data_ov023_02111760,
+                                data_ov023_02111784,
                                 0x0001,
                                 0x0000,
                                 (BTAMaterialRecord *)&data_ov023_02111768};

@@ -27,13 +27,15 @@ typedef struct BTAMaterialRecord {
  * The three key arrays are indexed by BTAKeyRange: scales and translations
  * are fx32, rotations are u16 angles. Layout read from func_02046b64 and
  * func_020469e8; nothing past materialRecords is established, so do not size
- * or allocate this view. */
+ * or allocate this view. The key arrays are only read (func_020469e8); the
+ * material records are not const because Prepare (func_02046b64) writes each
+ * record's materialId. */
 typedef struct BTA_File {
     u16 numFrames;
     u16 pad_02;
-    fx32 *keyScales;
-    u16 *keyRotations;
-    fx32 *keyTranslations;
+    const fx32 *keyScales;
+    const u16 *keyRotations;
+    const fx32 *keyTranslations;
     u16 numMaterialRecords;
     u16 pad_12;
     BTAMaterialRecord *materialRecords;

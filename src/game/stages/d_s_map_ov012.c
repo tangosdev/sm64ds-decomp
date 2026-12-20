@@ -139,18 +139,18 @@ StandardEntry data_ov012_02111c14[1] = {
 
 BTA_File data_ov012_02111c24 = {0x005b,
                                 0,
-                                (fx32 *)&data_ov012_02111770[0],
-                                (u16 *)&data_ov012_02111768[0],
-                                (fx32 *)&data_ov012_0211191c[0],
+                                &data_ov012_02111770[0],
+                                &data_ov012_02111768[0],
+                                &data_ov012_0211191c[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov012_02111778[0]};
 
 BTA_File data_ov012_02111c3c = {0x005b,
                                 0,
-                                (fx32 *)&data_ov012_02111774[0],
-                                (u16 *)&data_ov012_0211176c[0],
-                                (fx32 *)&data_ov012_021117b0[0],
+                                &data_ov012_02111774[0],
+                                &data_ov012_0211176c[0],
+                                &data_ov012_021117b0[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov012_02111794[0]};

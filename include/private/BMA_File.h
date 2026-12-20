@@ -22,11 +22,13 @@ typedef struct BMAMaterialRecord {
 
 /* Pointers in a BMA file are relative until UpdateFileOffsets rebases them.
  * Layout read from func_020470e8 and func_02046e28; nothing past
- * materialRecords is established, so do not size or allocate this view. */
+ * materialRecords is established, so do not size or allocate this view.
+ * The key values are only read (func_02046e28); the material records are not
+ * const because Prepare (func_020470e8) writes each record's materialId. */
 typedef struct BMA_File {
     u16 numFrames;
     u16 pad_02;
-    u8 *keyValues;
+    const u8 *keyValues;
     u16 numMaterialRecords;
     u16 pad_0a;
     BMAMaterialRecord *materialRecords;

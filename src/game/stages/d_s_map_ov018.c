@@ -177,9 +177,9 @@ SimpleEntry data_ov018_02113390[63] = {
 
 BTA_File data_ov018_02112efc = {0x005b,
                                 0x0000,
-                                (fx32 *)&data_ov018_02112a78,
-                                (u16 *)&data_ov018_02112a74,
-                                (fx32 *)&data_ov018_02112a98,
+                                data_ov018_02112a78,
+                                data_ov018_02112a74,
+                                data_ov018_02112a98,
                                 0x0001,
                                 0x0000,
                                 (BTAMaterialRecord *)&data_ov018_02112a7c};

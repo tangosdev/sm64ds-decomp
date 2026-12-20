@@ -122,9 +122,9 @@ StandardEntry data_ov022_021131a8[1] = {
 
 BTA_File data_ov022_021131f8 = {0x00c8,
                                 0,
-                                (fx32 *)&data_ov022_02112954[0],
-                                (u16 *)&data_ov022_02112950[0],
-                                (fx32 *)&data_ov022_02112974[0],
+                                &data_ov022_02112954[0],
+                                &data_ov022_02112950[0],
+                                &data_ov022_02112974[0],
                                 0x0001,
                                 0,
                                 (BTAMaterialRecord *)&data_ov022_02112958[0]};
