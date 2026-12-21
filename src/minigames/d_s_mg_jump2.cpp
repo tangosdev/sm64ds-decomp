@@ -395,7 +395,7 @@ s32 dScMgJump2_c::Render() {
     {
         ModelComponents *components = &mModel.data;
         material = (MaterialScrollView *)components->materials;
-        components->func_02045e44(1, 0);
+        components->SetMaterialTexGen(1, 0);
     }
     material->textureOffsetT = mTextureOffsetT;
     mModel.Render(&scale);

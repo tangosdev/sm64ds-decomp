@@ -40,7 +40,7 @@ extern const char *const data_02082178[6] = {
 
 namespace Absorb02043fdc {
 struct ProcessListDescriptor {
-    void *func_02043fdc();
+    void *lineListProc();
 };
 }
 
@@ -56,7 +56,7 @@ fLiNdBa_c::~fLiNdBa_c() {
 }
 
 /* The process tree's sentinel: the root scene node, then the callback
- * func_020441cc runs on each node's owner. */
+ * treeListProc runs on each node's owner. */
 namespace ProcessTree {
 struct Thing {
     fBase_c::SceneNode *head;          // 0
@@ -66,7 +66,7 @@ struct Thing {
         callback = p;
         head = 0;
     }
-    int func_020441cc();
+    int treeListProc();
 };
 }
 
@@ -91,15 +91,15 @@ ProcessList fManager_c::m_deleteManage(data_02099f50);
  * while it runs. */
 void fManager_c::mainLoop() {
     m_nowLoopProc = DELETE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_deleteManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_deleteManage)->lineListProc();
     m_nowLoopProc = CREATE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_createManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_createManage)->lineListProc();
     m_nowLoopProc = EXECUTE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_executeManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_executeManage)->lineListProc();
     m_nowLoopProc = DRAW;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_drawManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_drawManage)->lineListProc();
     m_nowLoopProc = CONNECT;
-    m_connectManage.func_020441cc();
+    m_connectManage.treeListProc();
     m_nowLoopProc = NONE;
 }
 
@@ -116,8 +116,8 @@ struct TreeNd {
 
 namespace ProcessTree {
 /* Walk a tree list, calling the descriptor's callback on each owner.
- * Unlike func_02043fdc, it does not set data_020a4b68. */
-int Thing::func_020441cc() {
+ * Unlike lineListProc, it does not set data_020a4b68. */
+int Thing::treeListProc() {
     fBase_c::SceneNode *node;
     if (callback == 0)
         return 1;

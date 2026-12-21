@@ -41,7 +41,7 @@ u8 data_020a4b40[8];
  * else in arm9 or the overlays touches data_020a4b40. func_0201a054 calls
  * it at boot with 0xd01 (CARD_BACKUP_TYPE_EEPROM_64KBITS: device 1, 2^13
  * bytes) and "ds mario". It returns at once in link mode 2
- * (func_0203da3c), the mode func_0203db64 gives a download-play child, but
+ * (func_0203da3c), the mode InitLink gives a download-play child, but
  * never does at that call site: data_020a0f04 is still 0 then.
  */
 void func_02042f68(int type, unsigned char *magic) {

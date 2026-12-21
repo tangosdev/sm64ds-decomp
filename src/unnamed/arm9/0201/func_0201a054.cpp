@@ -66,7 +66,7 @@ extern struct S0209ee90 data_0209ee90;
 /* The game's start-up, run once from main before the frame loop
    (func_020197b8). On a download-play child (MB_IsMultiBootChild) it
    leaves out func_0201fec8 (which reads the owner's language and starts the
-   link through func_0203db64), the file system (func_02018aa4) and
+   link through InitLink), the file system (func_02018aa4) and
    func_020134c8; the boot job func_0201a2f8 runs those three later for a
    child. The /BUILDTIME read (func_0203ad84) is the one step a child never
    makes, and it masks the card IREQ interrupt (bit 20). Every console

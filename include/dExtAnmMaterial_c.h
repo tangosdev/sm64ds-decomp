@@ -16,7 +16,7 @@
  *
  * PREPARE IS STATIC, on exactly the evidence set out in dExtAnmTexPat_c.h for
  * the sibling veneer. Its ROM body is a 0xc long-call veneer (ldr ip, [pc];
- * bx ip; .word func_020470e8) that shuffles no arguments, and func_020470e8
+ * bx ip; .word PrepareMaterialAnim) that shuffles no arguments, and PrepareMaterialAnim
  * reads only r0 and r1:
  *
  *     push {r4-r7,lr} / sub sp,sp,#4

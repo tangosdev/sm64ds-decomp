@@ -191,7 +191,7 @@ typedef struct ManagerView {
     char pad_24[0x30 - 0x24];
     u32 mPolygonAttr;               /* 0x30 */
     ParticleSystem *mCurrentSystem; /* 0x34 -- the system being drawn */
-    MtxFx43 *mDrawMatrix;           /* 0x38 -- func_02049ee8's matrix: the view */
+    MtxFx43 *mDrawMatrix;           /* 0x38 -- SPLManager_Draw's matrix: the view */
 } ManagerView;
 
 #endif

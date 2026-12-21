@@ -11,7 +11,7 @@ typedef struct BTAKeyRange {
 } BTAKeyRange;
 
 /* A material's texture-SRT animation, resolved by name to a BMD material
- * (func_02046b64) and applied to the runtime material record (func_020469e8). */
+ * (PrepareTexSRTAnim) and applied to the runtime material record (UpdateTexSRTAnim). */
 typedef struct BTAMaterialRecord {
     u16 materialId;
     u16 pad_02;
@@ -25,10 +25,10 @@ typedef struct BTAMaterialRecord {
 
 /* Pointers in a BTA file are relative until UpdateFileOffsets rebases them.
  * The three key arrays are indexed by BTAKeyRange: scales and translations
- * are fx32, rotations are u16 angles. Layout read from func_02046b64 and
- * func_020469e8; nothing past materialRecords is established, so do not size
- * or allocate this view. The key arrays are only read (func_020469e8); the
- * material records are not const because Prepare (func_02046b64) writes each
+ * are fx32, rotations are u16 angles. Layout read from PrepareTexSRTAnim and
+ * UpdateTexSRTAnim; nothing past materialRecords is established, so do not size
+ * or allocate this view. The key arrays are only read (UpdateTexSRTAnim); the
+ * material records are not const because Prepare (PrepareTexSRTAnim) writes each
  * record's materialId. */
 typedef struct BTA_File {
     u16 numFrames;

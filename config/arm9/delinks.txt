@@ -910,19 +910,19 @@ src/unnamed/arm9/0204/func_020469e0.c:
     complete
     .text start:0x020469e0 end:0x020469e8
 
-src/unnamed/arm9/0204/func_020469e8.cpp:
+src/UpdateTexSRTAnim.cpp:
     complete
     .text start:0x020469e8 end:0x02046b64
 
-src/unnamed/arm9/0204/func_02046b64.c:
+src/PrepareTexSRTAnim.c:
     complete
     .text start:0x02046b64 end:0x02046bbc
 
-src/unnamed/arm9/0204/func_02046bbc.c:
+src/UpdateTexPatAnim.c:
     complete
     .text start:0x02046bbc end:0x02046d50
 
-src/unnamed/arm9/0204/func_02046d50.c:
+src/PrepareTexPatAnim.c:
     complete
     .text start:0x02046d50 end:0x02046e28
 
@@ -930,15 +930,15 @@ src/unnamed/arm9/0204/func_02046e28.c:
     complete
     .text start:0x02046e28 end:0x020470e8
 
-src/unnamed/arm9/0204/func_020470e8.c:
+src/PrepareMaterialAnim.c:
     complete
     .text start:0x020470e8 end:0x02047144
 
-src/unnamed/arm9/0204/func_02047144.cpp:
+src/FindPaletteIndex.cpp:
     complete
     .text start:0x02047144 end:0x020471ac
 
-src/func_020471ac.cpp:
+src/FindTextureIndex.cpp:
     complete
     .text start:0x020471ac end:0x02047218
 

@@ -70,7 +70,7 @@ void func_0201a754(int id) {
 }
 
 /* The create hook func_0201a5cc installs: before process id is created
-   (func_02043060), load its scene overlay (GetSceneOverlayID), unless it
+   (CallCreateHook), load its scene overlay (GetSceneOverlayID), unless it
    is the one the delete hook kept loaded, which is taken over instead.
    The overlay kept before it is unloaded. Id 6 also loads overlay 75
    once. A failed load (func_0203d7b8) returns 3, which stops the create;
@@ -105,7 +105,7 @@ int func_0201a694(int id) {
     return 2;
 }
 
-/* The delete hook func_0201a5cc installs (func_0204302c, after a process
+/* The delete hook func_0201a5cc installs (CallDeleteHook, after a process
    is cleaned up): keep the process's scene overlay loaded in data_0208ee4c
    for the next create hook, unloading the one kept before. Deleting id 1
    also unloads overlay 75. */
@@ -131,8 +131,8 @@ void func_0201a5f8(int actorID) {
 }
 
 void func_0201a5cc(void) {
-    extern int (*data_020a4b58)(int actorID);
-    extern void (*data_020a4b5c)(int actorID);
-    data_020a4b58 = func_0201a694;
-    data_020a4b5c = func_0201a614;
+    extern int (*gCreateHook)(int actorID);
+    extern void (*gDeleteHook)(int actorID);
+    gCreateHook = func_0201a694;
+    gDeleteHook = func_0201a614;
 }

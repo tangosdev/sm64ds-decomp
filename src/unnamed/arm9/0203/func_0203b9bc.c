@@ -11,7 +11,7 @@ extern TPData data_020a0dd8;
    calibrated into data_020a0dd8 (TP_GetCalibratedPoint); with no touch at
    all it becomes a release at (0xff, 0xff), and anything in between keeps
    the last point.
-   func_0203df40 copies the result into the local input record. */
+   UpdateLinkInput copies the result into the local input record. */
 void func_0203b9bc(TPData *out) {
     TPData samples[4];
     int i;

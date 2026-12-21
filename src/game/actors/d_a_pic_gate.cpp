@@ -64,7 +64,7 @@
    Vector3, which converts to VecFx32. */
 
 void func_02012694(u32 id, const Vector3 *pos);
-u32   func_02045ad8(const void *src, u32 size);
+u32   LoadPaletteToVram(const void *src, u32 size);
 unsigned int func_02045a50(const void *src, unsigned int size);
 
 extern Matrix4x3 gViewMtx;
@@ -137,7 +137,7 @@ u8 *daPicGate_c::LoadTexture(s32 i) {
             dExtSimpleModel_c::LoadCompressedTextureToVram(a->data, a->size, a->data + a->size);
         sz = c->size;
         if (sz <= 8)
-            e->pltAddr = func_02045ad8(c->data, sz);
+            e->pltAddr = LoadPaletteToVram(c->data, sz);
         else
             e->pltAddr = func_02045a50(c->data, sz);
         e->difAmb = b->diffuseAmbient;

@@ -6783,7 +6783,7 @@
     },
     "arm9:0x0203daac": {
       "author": "tangosdev",
-      "name": "func_0203daac"
+      "name": "GetPlayerCount"
     },
     "arm9:0x0203dabc": {
       "author": "tangosdev",
@@ -6819,15 +6819,15 @@
     },
     "arm9:0x0203db64": {
       "author": "tangosdev",
-      "name": "func_0203db64"
+      "name": "InitLink"
     },
     "arm9:0x0203df40": {
       "author": "andrewboudreau",
-      "name": "func_0203df40"
+      "name": "UpdateLinkInput"
     },
     "arm9:0x0203e0ac": {
       "author": "andrewboudreau",
-      "name": "func_0203e0ac"
+      "name": "CopyInputToAllPlayers"
     },
     "arm9:0x0203e20c": {
       "author": "tangosdev",
@@ -6835,11 +6835,11 @@
     },
     "arm9:0x0203e978": {
       "author": "tangosdev",
-      "name": "func_0203e978"
+      "name": "OnChannelMeasured"
     },
     "arm9:0x0203e9a8": {
       "author": "tangosdev",
-      "name": "func_0203e9a8"
+      "name": "MBParentStateCallback"
     },
     "arm9:0x0203ea5c": {
       "author": "tangosdev",
@@ -7155,11 +7155,11 @@
     },
     "arm9:0x0204271c": {
       "author": "tangosdev",
-      "name": "func_0204271c"
+      "name": "IsMacAddressZero"
     },
     "arm9:0x02042748": {
       "author": "tangosdev",
-      "name": "func_02042748"
+      "name": "IsMacAddressEqual"
     },
     "arm9:0x02042778": {
       "author": "ruspecial",
@@ -7199,11 +7199,11 @@
     },
     "arm9:0x0204302c": {
       "author": "tangosdev",
-      "name": "_Z13func_0204302ci"
+      "name": "_Z14CallDeleteHooki"
     },
     "arm9:0x02043060": {
       "author": "tangosdev",
-      "name": "_Z13func_02043060i"
+      "name": "_Z14CallCreateHooki"
     },
     "arm9:0x02043098": {
       "author": "tangosdev",
@@ -7347,11 +7347,11 @@
     },
     "arm9:0x02043fdc": {
       "author": "tangosdev",
-      "name": "_ZN14Absorb02043fdc21ProcessListDescriptor13func_02043fdcEv"
+      "name": "_ZN14Absorb02043fdc21ProcessListDescriptor12lineListProcEv"
     },
     "arm9:0x0204405c": {
       "author": "andrewboudreau",
-      "name": "_ZN14Absorb0204405c1L13func_0204405cEPv"
+      "name": "_ZN14Absorb0204405c1L22insertLineNodePriorityEPv"
     },
     "arm9:0x020440e8": {
       "author": "tangosdev",
@@ -7371,7 +7371,7 @@
     },
     "arm9:0x020441cc": {
       "author": "andrewboudreau",
-      "name": "_ZN11ProcessTree5Thing13func_020441ccEv"
+      "name": "_ZN11ProcessTree5Thing12treeListProcEv"
     },
     "arm9:0x0204424c": {
       "author": "tangosdev",
@@ -7467,7 +7467,7 @@
     },
     "arm9:0x02045ad8": {
       "author": "tangosdev",
-      "name": "_Z13func_02045ad8PKvj"
+      "name": "_Z17LoadPaletteToVramPKvj"
     },
     "arm9:0x02045b58": {
       "author": "tangosdev",
@@ -7511,7 +7511,7 @@
     },
     "arm9:0x02045e44": {
       "author": "lplaat",
-      "name": "_ZN15ModelComponents13func_02045e44Eji"
+      "name": "_ZN15ModelComponents17SetMaterialTexGenEji"
     },
     "arm9:0x02045e70": {
       "author": "tangosdev",
@@ -7571,11 +7571,11 @@
     },
     "arm9:0x020462b4": {
       "author": "tangosdev",
-      "name": "_Z13func_020462b4Pii"
+      "name": "_Z14SetBlendBufferPii"
     },
     "arm9:0x020462bc": {
       "author": "tangosdev",
-      "name": "func_020462bc"
+      "name": "GetBlendBufferSize"
     },
     "arm9:0x020462d0": {
       "author": "ruspecial",
@@ -7587,7 +7587,7 @@
     },
     "arm9:0x02046590": {
       "author": "tangosdev",
-      "name": "func_02046590"
+      "name": "FindMaterialIndex"
     },
     "arm9:0x020465fc": {
       "author": "ruspecial",
@@ -7607,19 +7607,19 @@
     },
     "arm9:0x020469e8": {
       "author": "ruspecial",
-      "name": "func_020469e8"
+      "name": "UpdateTexSRTAnim"
     },
     "arm9:0x02046b64": {
       "author": "tangosdev",
-      "name": "func_02046b64"
+      "name": "PrepareTexSRTAnim"
     },
     "arm9:0x02046bbc": {
       "author": "andrewboudreau",
-      "name": "func_02046bbc"
+      "name": "UpdateTexPatAnim"
     },
     "arm9:0x02046d50": {
       "author": "tangosdev",
-      "name": "func_02046d50"
+      "name": "PrepareTexPatAnim"
     },
     "arm9:0x02046e28": {
       "author": "tangosdev",
@@ -7627,15 +7627,15 @@
     },
     "arm9:0x020470e8": {
       "author": "tangosdev",
-      "name": "func_020470e8"
+      "name": "PrepareMaterialAnim"
     },
     "arm9:0x02047144": {
       "author": "tangosdev",
-      "name": "func_02047144"
+      "name": "FindPaletteIndex"
     },
     "arm9:0x020471ac": {
       "author": "tangosdev",
-      "name": "func_020471ac"
+      "name": "FindTextureIndex"
     },
     "arm9:0x02047218": {
       "author": "andrewboudreau",
@@ -7779,11 +7779,11 @@
     },
     "arm9:0x02049d60": {
       "author": "tangosdev",
-      "name": "_Z13func_02049d60PN8Particle7ManagerEPNS_6SystemE"
+      "name": "SPLManager_Emit"
     },
     "arm9:0x02049d78": {
       "author": "tangosdev",
-      "name": "_Z13func_02049d78PN8Particle7ManagerEPNS_6SystemE"
+      "name": "SPLManager_DeleteEmitter"
     },
     "arm9:0x02049e0c": {
       "author": "ruspecial",
@@ -7791,7 +7791,7 @@
     },
     "arm9:0x02049ee8": {
       "author": "tangosdev",
-      "name": "_Z13func_02049ee8PN8Particle7ManagerEP9Matrix4x3"
+      "name": "SPLManager_Draw"
     },
     "arm9:0x02049f58": {
       "author": "andrewboudreau",

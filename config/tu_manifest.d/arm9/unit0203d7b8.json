@@ -201,10 +201,10 @@
       "ordinal": 21
     },
     {
-      "symbol": "func_0203daac",
+      "symbol": "GetPlayerCount",
       "address": "0x0203daac",
       "size": "0x00000010",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203daac.c",
+      "legacy_source": "src/unnamed/arm9/0203/GetPlayerCount.c",
       "ordinal": 22
     },
     {
@@ -264,24 +264,24 @@
       "ordinal": 30
     },
     {
-      "symbol": "func_0203db64",
+      "symbol": "InitLink",
       "address": "0x0203db64",
       "size": "0x000003dc",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203db64.cpp",
+      "legacy_source": "src/unnamed/arm9/0203/InitLink.cpp",
       "ordinal": 31
     },
     {
-      "symbol": "func_0203df40",
+      "symbol": "UpdateLinkInput",
       "address": "0x0203df40",
       "size": "0x0000016c",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203df40.c",
+      "legacy_source": "src/unnamed/arm9/0203/UpdateLinkInput.c",
       "ordinal": 32
     },
     {
-      "symbol": "func_0203e0ac",
+      "symbol": "CopyInputToAllPlayers",
       "address": "0x0203e0ac",
       "size": "0x00000160",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203e0ac.c",
+      "legacy_source": "src/unnamed/arm9/0203/CopyInputToAllPlayers.c",
       "ordinal": 33
     },
     {
@@ -292,17 +292,17 @@
       "ordinal": 34
     },
     {
-      "symbol": "func_0203e978",
+      "symbol": "OnChannelMeasured",
       "address": "0x0203e978",
       "size": "0x00000030",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203e978.c",
+      "legacy_source": "src/unnamed/arm9/0203/OnChannelMeasured.c",
       "ordinal": 35
     },
     {
-      "symbol": "func_0203e9a8",
+      "symbol": "MBParentStateCallback",
       "address": "0x0203e9a8",
       "size": "0x000000b4",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203e9a8.c",
+      "legacy_source": "src/unnamed/arm9/0203/MBParentStateCallback.c",
       "ordinal": 36
     },
     {
@@ -852,17 +852,17 @@
       "ordinal": 114
     },
     {
-      "symbol": "func_0204271c",
+      "symbol": "IsMacAddressZero",
       "address": "0x0204271c",
       "size": "0x0000002c",
-      "legacy_source": "src/unnamed/arm9/0204/func_0204271c.c",
+      "legacy_source": "src/unnamed/arm9/0204/IsMacAddressZero.c",
       "ordinal": 115
     },
     {
-      "symbol": "func_02042748",
+      "symbol": "IsMacAddressEqual",
       "address": "0x02042748",
       "size": "0x00000030",
-      "legacy_source": "src/unnamed/arm9/0204/func_02042748.c",
+      "legacy_source": "src/unnamed/arm9/0204/IsMacAddressEqual.c",
       "ordinal": 116
     },
     {
@@ -1269,7 +1269,7 @@
       "address": "0x020a0fec",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
-      "evidence": "the MBGameRegistry copied into place by func_0203db64 and passed to MB_RegisterFile"
+      "evidence": "the MBGameRegistry copied into place by InitLink and passed to MB_RegisterFile"
     },
     {
       "symbol": "data_020a1020",
@@ -1283,14 +1283,14 @@
       "address": "0x020a1040",
       "size": "0x24",
       "binding": "STB_GLOBAL",
-      "evidence": "this console's PlayerInputRecord, sampled each frame by func_0203df40"
+      "evidence": "this console's PlayerInputRecord, sampled each frame by UpdateLinkInput"
     },
     {
       "symbol": "data_020a1064",
       "address": "0x020a1064",
       "size": "0x40",
       "binding": "STB_GLOBAL",
-      "evidence": "the WMParentParam template kept by func_0203db64"
+      "evidence": "the WMParentParam template kept by InitLink"
     },
     {
       "symbol": "data_020a10a4",
@@ -1393,7 +1393,7 @@
     "Folded from 117 sources: the link module's 38 (#5389) and the wireless layer's 79 (83 functions). The file is C++ for Memory::Allocate (func_0203e20c, func_0203f604, func_020408b0) and the file-scope EmptyInit object; every function keeps C linkage inside one extern \"C\" block.",
     "No pragma. func_0203e20c's step 3 reduces its accepted-children count to a result it never reads, as step 5 does with the result it loops on; the optimiser deletes only that last assignment, which keeps the count (the cartridge's addeq/andeq). WFSi_LoadTables starts its size total at 0 and adds the leading word, which keeps the cartridge's add from the zeroed counter.",
     "Absorbed arm9/func_02040384 (intact-object): its __sinit_func_02040384.cpp/.p__sinit_func_02040384.cpp are renamed for this file. sEmptyInit stays static and deadstripped, so it claims no .bss (data_020a0df4 was gTouchInfo[3], not padding).",
-    "func_0203e0ac and the tail of func_0203e20c copy the local input record into all four player records with chained field assignments. PlayerInputRecord.inputYaw is u16: both copies read it back with ldrh.",
+    "CopyInputToAllPlayers and the tail of func_0203e20c copy the local input record into all four player records with chained field assignments. PlayerInputRecord.inputYaw is u16: both copies read it back with ldrh.",
     "LOCAL WORKER NOTE: this machine builds the EU-dump control ROM ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to its strict stock control; verification.linkcheck.rom.sha256 is normalized to the fleet-canonical hash per #3691."
   ],
   "production_mode": "intact-object",

@@ -478,7 +478,7 @@ s32 dScMgJump_c::Render()
 
         obj = &mModel.data;
         mat = (MaterialState *)obj->materials;
-        obj->func_02045e44(1, 0);
+        obj->SetMaterialTexGen(1, 0);
         mat->texTransT = mAccum;
 
         mModel.Render(&t);

@@ -38,8 +38,8 @@
 #include "Ov007MenuMem.h"
 
 extern "C" void SPLManager_Update(Particle::Manager *);
-void func_02049ee8(Particle::Manager *, Matrix4x3 *);
-void func_02049d78(Particle::Manager *, Particle::System *);
+extern "C" void SPLManager_Draw(Particle::Manager *, Matrix4x3 *);
+extern "C" void SPLManager_DeleteEmitter(Particle::Manager *, Particle::System *);
 extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *, u32 (*allocTexVram)(u32, u32));
 extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *, u32 (*allocPalVram)(u32, u32));
 extern "C" char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
@@ -138,7 +138,7 @@ void func_ov007_020b76c4(int c) {
     Particle::System *system = data_ov007_02103450[c];
     if (!system)
         return;
-    func_02049d78(data_ov007_0210344c, system);
+    SPLManager_DeleteEmitter(data_ov007_0210344c, system);
     data_ov007_02103450[c] = 0;
 }
 
@@ -157,7 +157,7 @@ void func_ov007_020b7658(Matrix4x3 *viewMatrix, int update) {
     if (update) {
         SPLManager_Update(data_ov007_0210344c);
     }
-    func_02049ee8(data_ov007_0210344c, viewMatrix);
+    SPLManager_Draw(data_ov007_0210344c, viewMatrix);
 }
 
 char data_ov007_02102dd0[] = {'E', 'f', 'f', 'e', 'c', 't', 0, 0};

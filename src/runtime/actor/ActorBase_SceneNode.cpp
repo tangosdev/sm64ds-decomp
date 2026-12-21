@@ -140,7 +140,7 @@ int Node::func_0203b3c0(struct Node *n) {
 }
 
 /* The two pre-order walk steps over the same links, at the bottom of the
- * run. fBase_c::checkChildProcessCreateState (ActorBase.cpp) and ProcessTree::Thing::func_020441cc
+ * run. fBase_c::checkChildProcessCreateState (ActorBase.cpp) and ProcessTree::Thing::treeListProc
  * (fListNode.cpp) walk the scene tree with them. NSMBW's c_tree.cpp has
  * cTreeNd_c::getTreeNext and getTreeNextNotChild with the same two bodies,
  * last in a file whose six functions (ctor, forcedClear, addTreeNode,

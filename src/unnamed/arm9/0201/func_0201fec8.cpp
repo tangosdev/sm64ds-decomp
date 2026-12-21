@@ -93,8 +93,8 @@ extern "C" {
 extern void OS_GetOwnerInfo(unsigned char *dst);
 }
 
-extern "C" void func_0203db64(void *a, const void *b);
-extern "C" int func_0203daac(void);
+extern "C" void InitLink(void *a, const void *b);
+extern "C" int GetPlayerCount(void);
 
 void func_0201fec8(void)
 {
@@ -105,22 +105,22 @@ void func_0201fec8(void)
     OS_GetOwnerInfo(buf);
     switch (buf[0]) {
     case 2:
-        func_0203db64((void *)data_02075358, data_02075320);
+        InitLink((void *)data_02075358, data_02075320);
         break;
     case 3:
-        func_0203db64((void *)data_02075358, data_0207533c);
+        InitLink((void *)data_02075358, data_0207533c);
         break;
     case 4:
-        func_0203db64((void *)data_02075358, data_020752cc);
+        InitLink((void *)data_02075358, data_020752cc);
         break;
     case 5:
-        func_0203db64((void *)data_02075358, data_020752e8);
+        InitLink((void *)data_02075358, data_020752e8);
         break;
     default:
-        func_0203db64((void *)data_02075358, data_02075304);
+        InitLink((void *)data_02075358, data_02075304);
         break;
     }
-    data_0208f274 = func_0203daac();
+    data_0208f274 = GetPlayerCount();
     func_0201a9fc(&gWatchdog);
     func_0201a96c(&gWatchdog, saved);
     data_0209e64c = 1;

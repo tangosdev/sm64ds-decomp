@@ -17,9 +17,9 @@
  *   - BTP_File +0x10/+0x14/+0x18 are three parallel
  *     u16 key tables: keyFrames (searched for the last frame <= frame),
  *     keyTexIndices (into texRecords) and keyPalIndices (into palRecords).
- *   - a 0xc-byte seqRecords entry is { materialId (func_02046d50 resolves
+ *   - a 0xc-byte seqRecords entry is { materialId (PrepareTexPatAnim resolves
  *     it by name; 0xffff is unresolved), name, numKeys, firstKey }.
- *   - texRecords/palRecords are func_02046d50's 8-byte { resourceId, name }
+ *   - texRecords/palRecords are PrepareTexPatAnim's 8-byte { resourceId, name }
  *     records; resourceId is the BMD texture or palette index.
  *   - the 0x30-byte runtime material (MaterialState here; dExtModel_c.h types
  *     ModelComponents::materials as BMD_Material, but its builder in
@@ -36,7 +36,7 @@ struct MaterialState {
 };
 typedef char MaterialState_size_must_be_0x30[sizeof(struct MaterialState) == 0x30 ? 1 : -1];
 
-void func_02046bbc(struct ModelComponents *model, struct BTP_File *file, unsigned int frame) {
+void UpdateTexPatAnim(struct ModelComponents *model, struct BTP_File *file, unsigned int frame) {
     int i;
     if (frame >= file->numFrames) {
         OS_Terminate();

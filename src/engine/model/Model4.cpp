@@ -109,7 +109,7 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
 }
 #undef REBASE
 
-extern "C" int func_02046590(const void *tbl, const char *name) {
+extern "C" int FindMaterialIndex(const void *tbl, const char *name) {
     const BMD_File *t = (const BMD_File *)tbl;
     u32 count = t->numMaterials;
     u32 i = 0;
@@ -265,12 +265,12 @@ void RuntimeModel::func_020462d0(Desc *h, ElemA *arr) {
     }
 }
 
-extern "C" int func_020462bc(void *p) {
+extern "C" int GetBlendBufferSize(void *p) {
     BMD_File *s = (BMD_File *)p;
     return (int)&((Matrix4x3 *)0)[s->numBones];
 }
 
-void func_020462b4(int *p, int v) {
+void SetBlendBuffer(int *p, int v) {
     p[4] = v;
 }
 
@@ -383,7 +383,7 @@ void ModelComponents::SetEmission(unsigned int color) {
         SetMaterialEmission(color, i);
 }
 
-void ModelComponents::func_02045e44(unsigned int value, int index) {
+void ModelComponents::SetMaterialTexGen(unsigned int value, int index) {
     struct Element { char pad[0x1c]; unsigned int flags; char pad2[0x30 - 0x1c - 4]; };
     struct Obj { void *pad0; struct Element *arr; };
     struct Obj *obj = (struct Obj *)this;
@@ -482,7 +482,7 @@ u32 dExtSimpleModel_c::LoadCompressedTextureToVram(char *src, u32 size, char *ds
 }
 
 // 0x02045ad8 (0x80)
-u32 func_02045ad8(const void *src, u32 size) {
+u32 LoadPaletteToVram(const void *src, u32 size) {
     u32 slot;
     u32 end;
 

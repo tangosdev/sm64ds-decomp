@@ -38,7 +38,7 @@ static inline int FS_IsBusy(const FSFile *p_file) {
 /* The link module and the wireless layer under it: the input record each
    console samples every frame (data_020a1040), the four players' copies of
    it (data_020a1154), the link's status and error bits (gLinkStatusFlags) and
-   their accessors, the per-frame step for each link mode (func_0203df40:
+   their accessors, the per-frame step for each link mode (UpdateLinkInput:
    local only, wireless, download-play parent), and below them the WM
    parent/child state machine, the measured-channel pick, data sharing, the
    WBT file share and the child's "rom" archive over it. The name is coined
@@ -212,15 +212,15 @@ MBGameRegistry data_020a0fec;
    data_020a10a4 at +0x3. */
 u8 data_020a1020[0x20] __attribute__((aligned(32)));
 
-/* The WMParentParam template func_0203db64 keeps. */
+/* The WMParentParam template InitLink keeps. */
 WMParentParam data_020a1064;
 
 /* A player's 0x16-byte profile as the link exchanges it (func_0203ea5c sends
    them a chunk at a time): the owner's favourite colour and nickname.
    data_020a10fc and data_020a10a4 are each a table of four (0x58 bytes,
-   cleared by func_0203db64); func_0203d8a0 hands out player i's from
+   cleared by InitLink); func_0203d8a0 hands out player i's from
    data_020a10fc in link mode 3 and from data_020a10a4 otherwise. Off a
-   download-play child func_0203db64 fills in entry 0 of both from the owner
+   download-play child InitLink fills in entry 0 of both from the owner
    settings. Entries 1..3 of
    data_020a10fc are the download-play children's, which func_0203e20c
    fills in as they connect. */
@@ -245,11 +245,11 @@ int func_0203d81c(void);
 void func_0203d854(void);
 int func_0203d8fc(void);
 void func_0203d918(void);
-void func_0203df40(void);
-void func_0203e0ac(void);
+void UpdateLinkInput(void);
+void CopyInputToAllPlayers(void);
 void func_0203e20c(void);
-void func_0203e978(ChannelMeasureReply *reply);
-void func_0203e9a8(u16 aid, u32 status, void *arg);
+void OnChannelMeasured(ChannelMeasureReply *reply);
+void MBParentStateCallback(u16 aid, u32 status, void *arg);
 void func_0203ea5c(void);
 void *func_0203f604(void *arg, unsigned int size, void *ptr);
 void func_0203f644(int state);
@@ -324,8 +324,8 @@ void WFSi_LoadTables(void);
 int WFSi_RomArchiveProc(FSFile *self, int sel);
 int WFSi_WriteRomCallback(FSArchive *p_arc, const void *src, u32 pos, u32 size);
 int WFSi_ReadRomCallback(FSArchive *p_arc, void *dst, u32 pos, u32 size);
-int func_0204271c(unsigned short *o);
-int func_02042748(unsigned short *a, unsigned short *b);
+int IsMacAddressZero(unsigned short *o);
+int IsMacAddressEqual(unsigned short *a, unsigned short *b);
 void func_02042778(void);
 u64 func_02042784(void);
 u64 func_020427c4(void);
@@ -373,7 +373,7 @@ void func_02042778(void) {
 /* 1 if two 6-byte MAC addresses (three halfwords each) are equal, else 0.
    The parent's WM_StartParent callback (func_02040014) admits a child
    with it, and func_0203ea5c matches addresses with it. */
-int func_02042748(unsigned short *a, unsigned short *b) {
+int IsMacAddressEqual(unsigned short *a, unsigned short *b) {
     int i;
     for (i = 0; i < 3; i++) {
         if (a[i] != b[i])
@@ -384,7 +384,7 @@ int func_02042748(unsigned short *a, unsigned short *b) {
 
 /* 1 if a 6-byte MAC address (three halfwords) is all zero, else 0.
    func_0203ea5c skips the empty entries of its address table with it. */
-int func_0204271c(unsigned short *o) {
+int IsMacAddressZero(unsigned short *o) {
     int i;
     for (i = 0; i < 3; i++) {
         if (o[i] != 0)
@@ -1563,7 +1563,7 @@ void WFS_End(void) {
 }
 
 /* The file share's state: 2 once it is ready.
-   func_0203db64 waits for that before the download-play handshakes. */
+   InitLink waits for that before the download-play handshakes. */
 int WFS_GetStatus(void) {
     return data_020a1fc0.state;
 }
@@ -1660,8 +1660,8 @@ void func_02040790(void) {
 /* Shut the link down by its status data_020a0f94: while starting (2),
    clear the target mode data_020a0f5c so the callback chain winds down;
    while running (3 or 4), clear it and reset (Wireless_Reset). Idle or
-   error does nothing. func_0203db64 calls it when a handshake times out,
-   func_0203df40 when the link mode drops to 0, and the card pull-out
+   error does nothing. InitLink calls it when a handshake times out,
+   UpdateLinkInput when the link mode drops to 0, and the card pull-out
    thread func_02019f64 until the status reads 0 or 1. */
 void func_02040724(void) {
     switch (data_020a0f94) {
@@ -1906,7 +1906,7 @@ void func_020401e8(void *arg) {
 
 /* The parent's WM_StartParent callback. A connecting child stays only when
  * its MAC address equals one of the three entries of data_020a0fbe whose
- * data_020a0f9d flag is set (func_02042748 compares the three halfwords);
+ * data_020a0f9d flag is set (IsMacAddressEqual compares the three halfwords);
  * data_020a0fa0[aid] then takes the address. Any other child is
  * disconnected (WM_Disconnect). */
 void func_02040014(void *arg) {
@@ -1953,7 +1953,7 @@ void func_02040014(void *arg) {
             cnt = 1;
             do {
                 if (*flag_p != 0) {
-                    if (func_02042748(buf, item_p) != 0) {
+                    if (IsMacAddressEqual(buf, item_p) != 0) {
                         u16 idx = cb->aid;
                         MI_CpuCopy8(buf, data_020a0fa0[idx], 6);
                         matched = 1;
@@ -2225,7 +2225,7 @@ int func_0203fa50(void) {
 
 /* Pick a quiet wireless channel. sysBuf is the WM system buffer
    (func_0203e20c allocates 0xb000 bytes), callback the one that receives
-   the {result, channel} pair (func_0203e978). Refuse with -10 unless idle
+   the {result, channel} pair (OnChannelMeasured). Refuse with -10 unless idle
    (state 3); then initialize WM (WM_Initialize, command 0, DMA 1) with
    func_0203f920 as the callback: -1 if that is refused, else state 0.
    Every allowed channel is then measured and one of the least busy drawn
@@ -2415,7 +2415,7 @@ void *func_0203f604(void *arg, unsigned int size, void *ptr) {
     return 0;
 }
 
-/* The link step for modes 1 and 2 (func_0203df40): pack the local input
+/* The link step for modes 1 and 2 (UpdateLinkInput): pack the local input
    record into the send packet (see data_020a1020), hand it to the link, and
    unpack each player's received packet (func_0204068c, by player index) into
    data_020a1154. The loop runs until the link reports the frame synced or
@@ -2617,11 +2617,11 @@ void func_0203ea5c(void) {
                                             for (slot = 1, mac = &data_020a0fa0[1],
                                                 user = &data_020a10a4[1];
                                                  slot < 4; mac++, user++, slot++) {
-                                                if (func_0204271c(*mac) == 0) {
+                                                if (IsMacAddressZero(*mac) == 0) {
                                                     for (peerMac = data_020a0fbe,
                                                         info = &data_020a10fc[1], peer = 1;
                                                          peer < 4; peerMac++, info++, peer++) {
-                                                        if (func_02042748(*mac, *peerMac) != 0) {
+                                                        if (IsMacAddressEqual(*mac, *peerMac) != 0) {
                                                             MI_CpuCopy8(info, user, 0x16);
                                                         }
                                                     }
@@ -2757,7 +2757,7 @@ void func_0203ea5c(void) {
    the child's MAC address in that slot of data_020a0fb8; on
    MB_COMM_PSTATE_END it raises data_020a0f70, which func_0203e20c waits on.
    The other states are ignored. */
-void func_0203e9a8(u16 aid, u32 status, void *arg) {
+void MBParentStateCallback(u16 aid, u32 status, void *arg) {
     switch (status) {
     case MB_COMM_PSTATE_NONE:
     case MB_COMM_PSTATE_INIT_COMPLETE:
@@ -2791,18 +2791,18 @@ void func_0203e9a8(u16 aid, u32 status, void *arg) {
 /* The callback func_0203e20c hands func_0203f9d4: on success, keep the
    channel in data_020a0f28 (as func_020408b0 sets it from the parent's
    WMBssDesc) and raise data_020a0f0c. */
-void func_0203e978(ChannelMeasureReply *reply) {
+void OnChannelMeasured(ChannelMeasureReply *reply) {
     if (reply->result != 0)
         return;
     data_020a0f28 = reply->channel;
     data_020a0f0c = 1;
 }
 
-/* Link mode 3's step (func_0203df40), a download-play parent by its
+/* Link mode 3's step (UpdateLinkInput), a download-play parent by its
    shape. Step 0 allocates 0xb000 bytes of work and picks a channel
-   (func_0203f9d4, with func_0203e978 keeping it). Step 2 starts the
-   parent with ids from data_020a1064 (the block func_0203db64 keeps),
-   this console's profile and func_0203e9a8 as the state callback. Step 3
+   (func_0203f9d4, with OnChannelMeasured keeping it). Step 2 starts the
+   parent with ids from data_020a1064 (the block InitLink keeps),
+   this console's profile and MBParentStateCallback as the state callback. Step 3
    seats up to three children: a child in state 0xa is answered with 1,
    one past the third with 0, and once data_020a0f70 is up and all are
    counted every child is answered with 2. Step 4 waits until each seated
@@ -2829,7 +2829,7 @@ void func_0203e20c(void) {
         void *ptr = Memory::Allocate(0xB000, 0x20);
         data_020a0f3c = ptr;
         data_020a0f0c = 0;
-        func_0203f9d4(ptr, func_0203e978);
+        func_0203f9d4(ptr, OnChannelMeasured);
         data_020a0f50 += 1;
         gLinkStatusFlags &= 0xFFFB;
         break;
@@ -2848,7 +2848,7 @@ void func_0203e20c(void) {
         MB_Init(data_020a0f3c, data_020a10fc, data_020a1064.ggid[0], data_020a1064.ggid[1],
                 data_020a0f20, 1);
         MB_SetParentCommParam(0x1fe, 8, 3);
-        MB_CommSetParentStateCallback(func_0203e9a8);
+        MB_CommSetParentStateCallback(MBParentStateCallback);
         MB_StartParent(data_020a0f28);
         size = MB_GetSegmentLength(0);
         p = Memory::Allocate(size, 0x20);
@@ -3016,7 +3016,7 @@ void func_0203e20c(void) {
         break;
     }
 
-    /* The same copy as func_0203e0ac, without clearing 0x8000. Here the
+    /* The same copy as CopyInputToAllPlayers, without clearing 0x8000. Here the
        settings bytes go through two walking byte pointers: an
        indexed settings[i] loop colours the registers differently. */
     {
@@ -3042,7 +3042,7 @@ void func_0203e20c(void) {
     }
 }
 
-/* The local-only link step (func_0203df40, mode 0): clear the record's 0x8000
+/* The local-only link step (UpdateLinkInput, mode 0): clear the record's 0x8000
    flag and copy this frame's input record (data_020a1040) into all four
    player records of data_020a1154. Each field is copied with one chained
    assignment, record 3 first: the cartridge reads every record back before
@@ -3050,7 +3050,7 @@ void func_0203e20c(void) {
    the touch samples of records 3, 2 and 1 from their own addresses (the
    pool's 0x020a11c4, 0x020a11a0 and 0x020a117c). The byte loop runs 0x11
    times, over every settings byte. */
-void func_0203e0ac(void) {
+void CopyInputToAllPlayers(void) {
     int i;
 
     data_020a1040.flags &= 0x7fff;
@@ -3070,10 +3070,10 @@ void func_0203e0ac(void) {
 
 /* Sample this frame's local input into data_020a1040, the buttons and the
    calibrated touch point, then run the link step for the current mode
-   (data_020a0f04: 0 local only, func_0203e0ac; 1 and 2 func_0203ea5c; 3
+   (data_020a0f04: 0 local only, CopyInputToAllPlayers; 1 and 2 func_0203ea5c; 3
    func_0203e20c) and count the frame. When the mode has just dropped back to
    0 from 1 or 2, it shuts the link down with func_02040724. */
-void func_0203df40(void) {
+void UpdateLinkInput(void) {
     TPData sample;
     u8 sel;
 
@@ -3101,7 +3101,7 @@ void func_0203df40(void) {
     default:
         data_020a0f04 = 0;
     case 0:
-        func_0203e0ac();
+        CopyInputToAllPlayers();
         break;
     }
 
@@ -3143,11 +3143,11 @@ typedef struct {
 /* Start the link (func_0201fec8 passes per-language data): keep the 0x40 and
    0x1c bytes it is given, clear the input records, profiles and link state.
    A download-play child (MB_IsMultiBootChild) takes mode 2 and runs the
-   link step (func_0203df40) until each of four handshake waits is met, 0x4b0
+   link step (UpdateLinkInput) until each of four handshake waits is met, 0x4b0
    frames for the first and 0x258 for the rest; a wait that runs out flags
    gLinkStatusFlags bit 0, shuts the link down and parks the thread. Otherwise
    this console fills in its own profile from the owner settings. */
-void func_0203db64(void *parentParam, const void *gameRegistry) {
+void InitLink(void *parentParam, const void *gameRegistry) {
     OwnerInfo buf;
 
     data_020a0ef0 = 0;
@@ -3175,7 +3175,7 @@ void func_0203db64(void *parentParam, const void *gameRegistry) {
                count != 0) {
             gLinkStatusFlags |= 0x2000;
             func_02042778();
-            func_0203df40();
+            UpdateLinkInput();
             count--;
         }
         if (count == 0) {
@@ -3189,7 +3189,7 @@ void func_0203db64(void *parentParam, const void *gameRegistry) {
         while ((data_020a1040.flags & 1) && count != 0) {
             gLinkStatusFlags |= 0x2000;
             func_02042778();
-            func_0203df40();
+            UpdateLinkInput();
             count--;
         }
         if (count == 0) {
@@ -3203,7 +3203,7 @@ void func_0203db64(void *parentParam, const void *gameRegistry) {
         while (func_0203d81c() == 0 && count != 0) {
             gLinkStatusFlags |= 0x2000;
             func_02042778();
-            func_0203df40();
+            UpdateLinkInput();
             count--;
         }
         if (count == 0) {
@@ -3217,7 +3217,7 @@ void func_0203db64(void *parentParam, const void *gameRegistry) {
         while (func_0203d8fc() == 0 && count != 0) {
             gLinkStatusFlags |= 0x2000;
             func_02042778();
-            func_0203df40();
+            UpdateLinkInput();
             count--;
         }
         if (count == 0) {
@@ -3283,7 +3283,7 @@ unsigned short func_0203dae4(int idx) {
 }
 
 /* The input record's frame counter (data_020a1040.frame, counted up by
-   func_0203df40). The VS stage seeds from it. */
+   UpdateLinkInput). The VS stage seeds from it. */
 u32 func_0203dad4(void) {
     return data_020a1040.frame;
 }
@@ -3295,9 +3295,9 @@ TPData *func_0203dabc(int idx) {
 }
 
 /* How many players are present: func_0203ea5c counts the records whose
-   flag 0x8000 is set; it is 1 for local play (func_0203df40) and while
-   func_0203db64 starts the link. */
-int func_0203daac(void) {
+   flag 0x8000 is set; it is 1 for local play (UpdateLinkInput) and while
+   InitLink starts the link. */
+int GetPlayerCount(void) {
     return data_02099e18;
 }
 
@@ -3334,7 +3334,7 @@ int func_0203da3c(void) {
     return data_020a0f04;
 }
 
-/* Set the link mode data_020a0f04 (func_0203df40 runs the link step for it:
+/* Set the link mode data_020a0f04 (UpdateLinkInput runs the link step for it:
    0 local only, 1 and 2 func_0203ea5c, 3 func_0203e20c). */
 void func_0203da2c(int v) {
     data_020a0f04 = v;
@@ -3371,7 +3371,7 @@ int func_0203d974(void) {
     return data_020a0f10 != 0;
 }
 
-/* Whether player i's record has flag 0x8000 (func_0203df40 sets it in each
+/* Whether player i's record has flag 0x8000 (UpdateLinkInput sets it in each
  * frame's local record, data_020a1040). */
 int func_0203d950(int i) {
     return (data_020a1154[i].flags & 0x8000) != 0;
@@ -3386,7 +3386,7 @@ void func_0203d930(void) {
 /* Raise flag 0x4000 of this console's input record, the load request:
    once every present child has it, player 0 sets 0x2000 in its own record
    (func_0203ea5c), which func_0203d8fc reads. dScEntry_c::EnterMatchLoading
-   and func_0203db64 raise it; func_0203d930 drops it. */
+   and InitLink raise it; func_0203d930 drops it. */
 void func_0203d918(void) {
     data_020a1040.flags |= 0x4000;
 }
@@ -3399,7 +3399,7 @@ int func_0203d8fc(void) {
 }
 
 /* Raise data_020a0f70, the flag the mode-3 link step (func_0203e20c)
-   waits on in steps 3 and 7; func_0203e9a8 raises it on parent state 12.
+   waits on in steps 3 and 7; MBParentStateCallback raises it on parent state 12.
    dScEntry_c reaches it through the veneer func_02030a6c. */
 void func_0203d8e8(void) {
     data_020a0f70 = 1;
@@ -3412,7 +3412,7 @@ void func_0203d8d4(void) {
 }
 
 /* daPly_c idx's 0x16-byte profile: from data_020a10fc in link mode 3,
-   else from data_020a10a4 (four entries each; see func_0203db64). */
+   else from data_020a10a4 (four entries each; see InitLink). */
 MBUserInfo *func_0203d8a0(int idx) {
     if (data_020a0f04 == 3)
         return &data_020a10fc[idx];
@@ -3420,8 +3420,8 @@ MBUserInfo *func_0203d8a0(int idx) {
 }
 
 /* data_020a0f08, the player count the parent posts: a child copies it from
-   byte 0xd of the parent's packet (func_0203ea5c), and func_0203db64 waits
-   until the counted players (func_0203daac) reach it. */
+   byte 0xd of the parent's packet (func_0203ea5c), and InitLink waits
+   until the counted players (GetPlayerCount) reach it. */
 int func_0203d890(void) {
     return data_020a0f08;
 }

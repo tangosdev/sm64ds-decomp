@@ -46,7 +46,7 @@ void func_0204dab4(void *system, void *records, int count, u32 mask, void *callb
  * name is not. Keep that single unresolved ABI boundary explicit. */
 void func_0204dc84(char *record);
 }
-void func_02049d60(Particle::Manager *manager, Particle::System *system);
+extern "C" void SPLManager_Emit(Particle::Manager *manager, Particle::System *system);
 
 void dPa_c::level_c::callback_c::SpawnParticles(Particle::System&)
 {
@@ -70,7 +70,7 @@ void dPa_c::level_c::simpleCallback_c::SpawnParticles(
 {
     system.stopGenerate = 1;
     system.callbackValue = value;
-    func_02049d60(gParticleControl->mManager, &system);
+    SPLManager_Emit(gParticleControl->mManager, &system);
 }
 
 int dPa_c::level_c::simpleCallback_c::OnUpdate(

@@ -82,7 +82,7 @@ void *data_020a4b68;
 extern fBaseActorInfo **data_020a4bb8;
 
 /* The create-path state at 0x020a4b48: the four fBase_c temp-ctor statics,
-   the scene-installed create hooks (data_020a4b58, data_020a4b5c), the
+   the scene-installed create hooks (gCreateHook, gDeleteHook), the
    create entry's progress (gBaseCreationState) and its profile id
    (gCurrentSpawnID), and the executing process node (data_020a4b68). */
 u8 fBase_c::m_tmpCtGroupType;
@@ -90,8 +90,8 @@ u8 gBaseCreationState;
 u16 gCurrentSpawnID;
 u16 fBase_c::m_tmpCtProfName;
 extern "C" {
-int (*data_020a4b58)(int actorID);
-void (*data_020a4b5c)(int actorID);
+int (*gCreateHook)(int actorID);
+void (*gDeleteHook)(int actorID);
 }
 u32 fBase_c::m_tmpCtParam;
 void *fBase_c::m_tmpCtConnectParent;
@@ -157,11 +157,11 @@ struct L {
     struct N *head;
     struct N *tail;
 
-    int func_0204405c(void *nodep);
+    int insertLineNodePriority(void *nodep);
 };
 }
 
-int Absorb0204405c::L::func_0204405c(void *nodep) {
+int Absorb0204405c::L::insertLineNodePriority(void *nodep) {
     Absorb0204405c::L *l = (Absorb0204405c::L *)this;
     Absorb0204405c::N *n = (Absorb0204405c::N *)nodep;
     Absorb0204405c::N *node;
@@ -191,10 +191,10 @@ struct ProcessListDescriptor {
     fLiNdBaPr_c *tail;       // 0x4
     ProcessCallback callback; // 0x8
 
-    void *func_02043fdc();
+    void *lineListProc();
 };
 
-void *ProcessListDescriptor::func_02043fdc() {
+void *ProcessListDescriptor::lineListProc() {
     fLiNdBaPr_c *node;
     if (callback == 0)
         return (void *)1;
@@ -317,8 +317,8 @@ void fBase_c::AfterInitResources(u32 vfSuccess)
         mDeferExecute = 1;
         return;
     }
-    ((Absorb0204405c::L *)&fManager_c::m_executeManage)->func_0204405c(&manager.behaviorNode);
-    ((Absorb0204405c::L *)&fManager_c::m_drawManage)->func_0204405c(&manager.renderNode);
+    ((Absorb0204405c::L *)&fManager_c::m_executeManage)->insertLineNodePriority(&manager.behaviorNode);
+    ((Absorb0204405c::L *)&fManager_c::m_drawManage)->insertLineNodePriority(&manager.renderNode);
     aliveState = 1;
 }
 
@@ -443,7 +443,7 @@ int fBase_c::connectProc() {
                     func_0203b27c(&fManager_c::m_executeManage, &manager.behaviorNode);
                     m = (&manager.behaviorNode);
                     m->currentPriority = m->nextPriority;
-                    ((Absorb0204405c::L *)&fManager_c::m_executeManage)->func_0204405c(m);
+                    ((Absorb0204405c::L *)&fManager_c::m_executeManage)->insertLineNodePriority(m);
                 }
             }
             {
@@ -453,7 +453,7 @@ int fBase_c::connectProc() {
                     func_0203b27c(&fManager_c::m_drawManage, &manager.renderNode);
                     m = (&manager.renderNode);
                     m->currentPriority = m->nextPriority;
-                    ((Absorb0204405c::L *)&fManager_c::m_drawManage)->func_0204405c(m);
+                    ((Absorb0204405c::L *)&fManager_c::m_drawManage)->insertLineNodePriority(m);
                 }
             }
         } else if (!IsDyingState(state)) {
@@ -463,9 +463,9 @@ int fBase_c::connectProc() {
             } else if (mDeferExecute != 0) {
                 mDeferExecute = 0;
                 ((Absorb0204405c::L *)&fManager_c::m_executeManage)
-                    ->func_0204405c(&manager.behaviorNode);
+                    ->insertLineNodePriority(&manager.behaviorNode);
                 ((Absorb0204405c::L *)&fManager_c::m_drawManage)
-                    ->func_0204405c(&manager.renderNode);
+                    ->insertLineNodePriority(&manager.renderNode);
                 aliveState = 1;
             }
         }
@@ -707,8 +707,8 @@ FBaseSlot data_02099ebc = {0x00, 1}; /* InitResources */
 FBaseSlot data_02099ec4 = {0x04, 1}; /* BeforeInitResources */
 FBaseSlot data_02099ecc = {0x24, 1}; /* Render */
 /* Defined below; the calls are emitted first. */
-extern void func_0204302c(int actorID);
-extern int func_02043060(int actorID);
+extern void CallDeleteHook(int actorID);
+extern int CallCreateHook(int actorID);
 
 int fBase_c::createPack() {
     return Process((fBase_c::ProcessFunction &)data_02099ebc,
@@ -718,13 +718,13 @@ int fBase_c::createPack() {
 
 int fBase_c::deletePack() {
     /* The actor ID is read before Process runs and handed to the
-     * func_0204302c hook on a result of 1. */
+     * CallDeleteHook hook on a result of 1. */
     unsigned short id = actorID;
     int r = Process((fBase_c::ProcessFunction &)data_02099e8c,
                     (fBase_c::BeforeProcessFunction &)data_02099e7c,
                     (fBase_c::AfterProcessFunction &)data_02099e84);
     if (r == 1)
-        func_0204302c(id);
+        CallDeleteHook(id);
     return r;
 }
 
@@ -789,7 +789,7 @@ fBase_c *fBase_c::fBase_make(int actorID, void *parentNode, u32 param1, int grou
     fBase_c *actor;
     gCurrentSpawnID = (u16)actorID;
     gBaseCreationState = 2;
-    if (func_02043060(actorID) == 3)
+    if (CallCreateHook(actorID) == 3)
         return 0;
     gBaseCreationState = 3;
     setTmpCtData(actorID, parentNode, param1, groupType);
@@ -807,15 +807,15 @@ fBase_c *fBase_c::fBase_make(int actorID, void *parentNode, u32 param1, int grou
     return actor;
 }
 
-int func_02043060(int actorID) {
-    if (data_020a4b58 == 0)
+int CallCreateHook(int actorID) {
+    if (gCreateHook == 0)
         return 2;
-    return data_020a4b58(actorID);
+    return gCreateHook(actorID);
 }
 
-void func_0204302c(int actorID) {
-    if (data_020a4b5c)
-        data_020a4b5c(actorID);
+void CallDeleteHook(int actorID) {
+    if (gDeleteHook)
+        gDeleteHook(actorID);
 }
 
 /* Create a child of parent; none without a parent. */

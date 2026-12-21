@@ -42,7 +42,7 @@ struct Manager {
         s32 count;    /* 0x04 */
     };
 
-    /* SPLManager_New fills this with `b` nodes of 0x44 bytes, and func_02049d60
+    /* SPLManager_New fills this with `b` nodes of 0x44 bytes, and SPLManager_Emit
        hands it to a system. The node is not Particle::Element (0x30). */
     struct FreeList {
         void *head; /* 0x00 */
@@ -96,9 +96,9 @@ struct Manager {
     /* Base POLYGON_ATTR bits the draw routines OR into each polygon;
        dPa_c::Initialise sets 0x8000. */
     u32 mPolygonAttr; /* 0x30 */
-    /* func_02049ee8 stores each system here before drawing it. */
+    /* SPLManager_Draw stores each system here before drawing it. */
     System *mCurrentSystem; /* 0x34 */
-    /* func_02049ee8's matrix argument, read by the draw routines. */
+    /* SPLManager_Draw's matrix argument, read by the draw routines. */
     Matrix4x3 *mDrawMatrix; /* 0x38 */
 
     System *AddSystem(int definitionID, Vector3 &position);

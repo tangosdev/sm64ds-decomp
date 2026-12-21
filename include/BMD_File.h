@@ -79,7 +79,7 @@ struct BMD_Material {
     u32 textureId;         /* 0x04 - index into BMD_File::textures */
     u32 paletteId;         /* 0x08 - index into BMD_File::palettes */
     u8 pad_0c[0x14];
-    u32 texImageParam;     /* 0x20 - ORed with the texture's flags by func_02046bbc */
+    u32 texImageParam;     /* 0x20 - ORed with the texture's flags by UpdateTexPatAnim */
     u32 flags;             /* 0x24 - bit 31 hides the material */
     /* 0x28/0x2c - func_020462d0 copies both into the runtime record at the
        same offsets, and func_02044b30 writes them to DIF_AMB (0x040004c0)
