@@ -55,8 +55,9 @@ struct dPa_c {
             /* 64 independently initialized 0xc-byte tracking records. Their
              * historical element type name is not present in ROM RTTI. */
             trackingRecordStorage_c trackingRecords[0x40]; /* 0x008 */
-            s32 unk308;                                   /* 0x308 */
-            s16 unk30c;                                   /* 0x30c */
+            /* Stored into the definition and the system by SpawnParticles. */
+            s32 emissionCount;                            /* 0x308 */
+            s16 initVelPositionAmplifier;                 /* 0x30c */
 
             edStarKiraCallback_c();
 
@@ -136,7 +137,7 @@ struct dPa_c {
         struct emitter_c {
             u32 mId;                 /* 0x00 - 0 marks a free slot */
             u32 mNameId;             /* 0x04 - the effect: index into Manager::mDefinitions */
-            u16 mSavedCallbackValue; /* 0x08 - the definition's callbackValue, restored by cleanup() */
+            u16 mSavedEmitterLifeTime; /* 0x08 - the definition's, restored by cleanup() */
             u8 mStatus;              /* 0x0a - 1 while requested this frame; execute() clears it */
             u8 pad_00b;
             Particle::System *mEmitter; /* 0x0c */

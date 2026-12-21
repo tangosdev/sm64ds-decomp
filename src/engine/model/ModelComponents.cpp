@@ -15,11 +15,8 @@
  * Descending order defines every in-span callee before its callers, so only
  * out-of-span callees need extern declarations.
  *
- * The two struct Node layouts the shards carried (func_02044f74's full
- * record, func_02045074's prefix up to the sibling link) are one shared
- * definition: the short form is an exact prefix of the long one and
- * func_02045074 only touches the id and the three links, so every accessed
- * offset is identical. The
+ * func_02045074 and func_020453c0 read the file bone as BMD_Bone; only
+ * func_02044f74 still takes the local Node view of it. The
  * func_02044efc Matrix4x3 typedef is dropped for include/dExtModel_c.h's; both
  * bodies use it opaquely through pointers. Five helpers are ModelComponents
  * members: under melonDS, r0 at func_02044534, func_0204488c and
@@ -44,10 +41,9 @@
  *   MtxFx43/MtxFx33 under the game's names (issue #5894). Its
  *   VecFx32 argument is Render's scale (data_02099f88, {1.0, 1.0, 1.0}, when
  *   null); callers hand it a Vector3 or a POD snapshot alike.
- * - func_02045074 and func_020453c0 take the BMD file bone (BMD_Bone) and
- *   read it through the local Node view (0x40 bytes, BMD_Bone's stride, so
- *   the child/sibling links step it as `n + n->childOffset`); BMD_Bone names
- *   the id but not yet the links, scale or rotation.
+ * - func_02044f74 takes `struct Node *`, BMD_Bone under another name (same
+ *   fields, same 0x40 stride). Its mangled symbol carries the tag, so
+ *   retiring Node renames the symbol.
  * - func_020453c0 passes func_0204547c the bone's BCA_File track record; the
  *   int casts at that call fit the local extern's spelling, which is a banked
  *   declaration disagreement with the Ctx/Src definition.
@@ -85,7 +81,7 @@ struct Sub {
     Matrix4x3 *blk;
 };
 
-/* The file bone (BMD_Bone) as the tree walks read it. The three links count
+/* The file bone (BMD_Bone) as func_02044f74 reads it. The three links count
    in bones from this one: parent, first child, next sibling, 0 for none. */
 struct Node {
     s16 id;            /* 0x00 - BMD_Bone::id, read as a halfword */
@@ -166,8 +162,7 @@ extern s16 data_020a4bc4;
  * animation, or from the bone's own override once one is met, ORs in the
  * parent's scaled flag, and recurses on the node's child and sibling slots. */
 void ModelComponents::func_020453c0(BMD_Bone *fileBone, BCA_File *file, int frame) {
-    struct Node *node = (struct Node *)fileBone;
-    int idx = node->id;
+    int idx = fileBone->id;
     ModelBone *bone = &bones[idx];
     BCA_File *anim = file;
     if (bone->anim != 0) {
@@ -175,11 +170,11 @@ void ModelComponents::func_020453c0(BMD_Bone *fileBone, BCA_File *file, int fram
         frame = bone->animFrame;
     }
     func_0204547c((Ctx *)anim, (Src *)&anim->boneTracks[idx], frame, (Dst *)bone);
-    bone->scaled |= bone[node->parentOffset].scaled;
-    if (node->childOffset != 0)
-        func_020453c0(fileBone + node->childOffset, anim, frame);
-    if (node->siblingOffset != 0)
-        func_020453c0(fileBone + node->siblingOffset, anim, frame);
+    bone->scaled |= bone[fileBone->parentOffset].scaled;
+    if (fileBone->childOffset != 0)
+        func_020453c0(fileBone + fileBone->childOffset, anim, frame);
+    if (fileBone->siblingOffset != 0)
+        func_020453c0(fileBone + fileBone->siblingOffset, anim, frame);
 }
 
 /* ModelComponents::UpdateBones(BCA_File*, int) at 0x02045394 -- apply a bone
@@ -230,9 +225,8 @@ void func_02045178(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty, int t
 }
 
 void ModelComponents::func_02045074(BMD_Bone *fileBone) {
-    struct Node *n = (struct Node *)fileBone;
     Matrix4x3 m;
-    int a = n->id;
+    int a = fileBone->id;
     ModelBone *bone = &bones[a];
     if (bone->scaled == 0) {
         func_02045178(&m, bone->rotX, bone->rotY, bone->rotZ, bone->transX, bone->transY,
@@ -241,11 +235,11 @@ void ModelComponents::func_02045074(BMD_Bone *fileBone) {
         func_02048234(&m, bone->scaleX, bone->scaleY, bone->scaleZ, bone->rotX, bone->rotY,
                       bone->rotZ, bone->transX, bone->transY, bone->transZ);
     }
-    MTX_Concat43(&m, &transforms[a + n->parentOffset], &transforms[a]);
-    if (n->childOffset != 0)
-        func_02045074((BMD_Bone *)(n + n->childOffset));
-    if (n->siblingOffset != 0)
-        func_02045074((BMD_Bone *)(n + n->siblingOffset));
+    MTX_Concat43(&m, &transforms[a + fileBone->parentOffset], &transforms[a]);
+    if (fileBone->childOffset != 0)
+        func_02045074(fileBone + fileBone->childOffset);
+    if (fileBone->siblingOffset != 0)
+        func_02045074(fileBone + fileBone->siblingOffset);
 }
 
 /* ModelComponents::UpdateVertsUsingBones() at 0x0204504c -- reset the per-bone

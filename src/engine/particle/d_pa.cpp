@@ -69,14 +69,14 @@ void dPa_c::level_c::simpleCallback_c::SpawnParticles(
     Particle::System& system)
 {
     system.stopGenerate = 1;
-    system.callbackValue = value;
+    system.emissionCountFractional = value;
     func_02049d60(gParticleControl->mManager, &system);
 }
 
 int dPa_c::level_c::simpleCallback_c::OnUpdate(
     Particle::System& system, bool)
 {
-    value = system.callbackValue;
+    value = system.emissionCountFractional;
     return 1;
 }
 
@@ -205,8 +205,8 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
         ++record;
     } while (i < 64);
 
-    unk308 = 0x1000;
-    unk30c = 0x200;
+    emissionCount = 0x1000;
+    initVelPositionAmplifier = 0x200;
 }
 
 /* The projection func_0204dab4 runs for each tracked particle in place of
@@ -220,8 +220,8 @@ extern "C" void func_02022260(int *position, short *screenX, short *screenY, int
 void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(
     Particle::System& system)
 {
-    system.mDefinition->data->callbackParam = unk308;
-    system.callbackParam = unk30c;
+    system.mDefinition->data->emissionCount = emissionCount;
+    system.callbackParam = initVelPositionAmplifier;
     simpleCallback_c::SpawnParticles(system);
 }
 

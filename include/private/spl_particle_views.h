@@ -38,13 +38,13 @@ typedef struct PtclData {
     u32 polygonRotAxis : 2;        /* bits 17-18 -- sRotationFunctions index */
     u32 polygonReferencePlane : 1; /* bit 19 -- sPlaneDrawingFunctions index */
     u32 : 12;
-    int rate;             /* 0x04 */
+    int emissionCount;    /* 0x04 -- particles per emission, 20.12 */
     int emitRadius;       /* 0x08 -- System::emitRadius */
     u16 axis[3];          /* 0x0c -- System::direction; read unsigned (ldrh) */
     u16 color;            /* 0x12 -- the particle's base colour, the colour ramp's middle stop */
-    int callbackParam;    /* 0x14 -- System::callbackParam */
-    int callbackVelocity; /* 0x18 -- System::callbackVelocity */
-    int callbackScale;    /* 0x1c -- System::callbackScale */
+    int initVelPosAmplifier;  /* 0x14 -- copied to the system's initVelPositionAmplifier */
+    int initVelAxisAmplifier; /* 0x18 -- copied to the system's initVelAxisAmplifier */
+    int baseScale;            /* 0x1c -- copied to the system's baseScale */
     s16 aspectRatio;      /* 0x20 -- x scale over y scale */
     char pad_22[2];
     s16 minRotation; /* 0x24 */
@@ -122,7 +122,9 @@ typedef struct ParticleList {
     int count;                    /* 0x04 */
 } ParticleList;
 
-/* Particle::System (include/Particle__System.h), whose names this reuses. */
+/* Particle::System (include/Particle__System.h), whose names this reuses,
+ * except at 0x48..0x50: pret's SPLEmitter names, which Particle::System
+ * still spells callbackParam / callbackVelocity / callbackScale. */
 typedef struct ParticleSystem {
     void *next;              /* 0x00 */
     void *previous;          /* 0x04 */
@@ -136,13 +138,13 @@ typedef struct ParticleSystem {
     Vector3 position;  /* 0x20 */
     VecFx32 velocity;  /* 0x2c */
     u16 age;           /* 0x38 */
-    s16 callbackValue; /* 0x3a */
+    s16 emissionCountFractional; /* 0x3a */
     VecFx16 direction; /* 0x3c */
     char pad_42[2];
     int emitRadius;       /* 0x44 */
-    int callbackParam;    /* 0x48 */
-    int callbackVelocity; /* 0x4c */
-    int callbackScale;    /* 0x50 */
+    int initVelPositionAmplifier; /* 0x48 */
+    int initVelAxisAmplifier;     /* 0x4c */
+    int baseScale;                /* 0x50 */
     u16 particleLifetime; /* 0x54 */
     char pad_56[2];
     u8 emitInterval; /* 0x58 */
