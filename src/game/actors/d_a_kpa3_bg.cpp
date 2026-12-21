@@ -260,35 +260,35 @@ void daKpa3Bg_c::StateFall() {
  * one ctor veneer plus destructor registration per file handle, then the
  * three pointer-to-member records copied into the dispatch table. Order
  * matches the retail initializer exactly. */
-ModelFile data_ov060_0211b06c(0x625);
-ModelFile data_ov060_0211b034(0x627);
-ModelFile data_ov060_0211b0a4(0x629);
-ModelFile data_ov060_0211b03c(0x62b);
-ModelFile data_ov060_0211b0b4(0x62d);
-ModelFile data_ov060_0211b044(0x62f);
-ModelFile data_ov060_0211b094(0x631);
-ModelFile data_ov060_0211b09c(0x633);
-ModelFile data_ov060_0211b054(0x635);
-ModelFile data_ov060_0211b024(0x637);
-ClsnFile data_ov060_0211b0ac(0x626);
-ClsnFile data_ov060_0211b02c(0x628);
-ClsnFile data_ov060_0211b05c(0x62a);
-ClsnFile data_ov060_0211b064(0x62c);
-ClsnFile data_ov060_0211b07c(0x62e);
-ClsnFile data_ov060_0211b01c(0x630);
-ClsnFile data_ov060_0211b074(0x632);
-ClsnFile data_ov060_0211b084(0x634);
-ClsnFile data_ov060_0211b08c(0x636);
-ClsnFile data_ov060_0211b04c(0x638);
+ModelFile gKb3AModelFile(0x625);
+ModelFile gKb3BModelFile(0x627);
+ModelFile gKb3CModelFile(0x629);
+ModelFile gKb3DModelFile(0x62b);
+ModelFile gKb3EModelFile(0x62d);
+ModelFile gKb3FModelFile(0x62f);
+ModelFile gKb3GModelFile(0x631);
+ModelFile gKb3HModelFile(0x633);
+ModelFile gKb3IModelFile(0x635);
+ModelFile gKb3JModelFile(0x637);
+ClsnFile gKb3ACollisionFile(0x626);
+ClsnFile gKb3BCollisionFile(0x628);
+ClsnFile gKb3CCollisionFile(0x62a);
+ClsnFile gKb3DCollisionFile(0x62c);
+ClsnFile gKb3ECollisionFile(0x62e);
+ClsnFile gKb3FCollisionFile(0x630);
+ClsnFile gKb3GCollisionFile(0x632);
+ClsnFile gKb3HCollisionFile(0x634);
+ClsnFile gKb3ICollisionFile(0x636);
+ClsnFile gKb3JCollisionFile(0x638);
 
 extern SharedFilePtr *const data_ov060_02119514[] = {
-    &data_ov060_0211b06c, &data_ov060_0211b034, &data_ov060_0211b0a4, &data_ov060_0211b03c,
-    &data_ov060_0211b0b4, &data_ov060_0211b044, &data_ov060_0211b094, &data_ov060_0211b09c,
-    &data_ov060_0211b054, &data_ov060_0211b024};
+    &gKb3AModelFile, &gKb3BModelFile, &gKb3CModelFile, &gKb3DModelFile,
+    &gKb3EModelFile, &gKb3FModelFile, &gKb3GModelFile, &gKb3HModelFile,
+    &gKb3IModelFile, &gKb3JModelFile};
 extern SharedFilePtr *const data_ov060_0211953c[] = {
-    &data_ov060_0211b0ac, &data_ov060_0211b02c, &data_ov060_0211b05c, &data_ov060_0211b064,
-    &data_ov060_0211b07c, &data_ov060_0211b01c, &data_ov060_0211b074, &data_ov060_0211b084,
-    &data_ov060_0211b08c, &data_ov060_0211b04c};
+    &gKb3ACollisionFile, &gKb3BCollisionFile, &gKb3CCollisionFile, &gKb3DCollisionFile,
+    &gKb3ECollisionFile, &gKb3FCollisionFile, &gKb3GCollisionFile, &gKb3HCollisionFile,
+    &gKb3ICollisionFile, &gKb3JCollisionFile};
 extern const Kpa3BgPieceSpot data_ov060_02119564[10] = {
     {-770, -1000, -0x5200}, {-1155, 385, -0x4800}, {-1155, 385, -0x1e00}, {0, 1232, -0x1800},
     {0, 1232, 0x1800},      {1155, 385, 0x1e00},   {1155, 385, 0x4800},   {770, -1000, 0x5200},

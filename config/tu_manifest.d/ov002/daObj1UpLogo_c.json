@@ -126,7 +126,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_02110a9c",
+      "symbol": "gBig1upNumberTextureSequenceFile",
       "address": "0x02110a9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -644,7 +644,7 @@
       "source": "0x021072f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110a9c",
+      "symbol": "gBig1upNumberTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110a9c"

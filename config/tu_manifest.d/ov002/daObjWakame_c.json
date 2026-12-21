@@ -126,14 +126,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210e0d4",
+      "symbol": "gObjWakameWaitAnimationFile",
       "address": "0x0210e0d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation SharedFilePtr, file 1174, constructed by _ZN8AnimFileC1Ej"
     },
     {
-      "symbol": "data_ov002_0210e0dc",
+      "symbol": "gObjWakameModelFile",
       "address": "0x0210e0dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -539,7 +539,7 @@
       "source": "0x021018e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210e0dc",
+      "symbol": "gObjWakameModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210e0dc"
@@ -569,7 +569,7 @@
       "source": "0x021018f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210e0d4",
+      "symbol": "gObjWakameWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210e0d4"

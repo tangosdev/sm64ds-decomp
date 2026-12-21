@@ -2,7 +2,7 @@
 /* daBtfly_c -- butterfly (actor 0x150) on ov100. Kind 0 is the spawner:
  * State4 releases three more of actor 0x150, and kind 1 turns into a 1-Up
  * (actor 0x114) in State6. Behavior dispatches State0..State7 through
- * data_ov100_02148628, a pointer-to-member table.
+ * sBtflyStateTable, a pointer-to-member table.
  *
  * `#pragma defer_codegen off` is load-bearing: it emits .text in source
  * order, so this file is ROM-ascending: D1, D0, State7..State0, CleanupResources,
@@ -73,7 +73,7 @@ extern ModelFile gOneUpMushroomModelFile;
 extern AnimFile gButterflyFlyAnimationFile;
 extern ModelFile data_ov100_02148668;
 extern ModelFile gButterflyModelFile;
-extern ButterflyState data_ov100_02148628[];
+extern ButterflyState sBtflyStateTable[];
 
 }
 s16 Vec3_VertAngle(const Vector3 *v1, const Vector3 *v0);
@@ -388,7 +388,7 @@ int daBtfly_c::Render()
 
 int daBtfly_c::Behavior()
 {
-    (this->*data_ov100_02148628[mState])();
+    (this->*sBtflyStateTable[mState])();
 
     if (mKind != 0) {
         int spd = mScale;
@@ -499,7 +499,7 @@ extern "C" SpawnInfo<daBtfly_c> g_profile_BUTTERFLY = {
 ModelFile gButterflyModelFile(ASSET_BUTTERFLY_BMD);
 AnimFile gButterflyFlyAnimationFile(ASSET_BUTTERFLY_FLY_BCA);
 
-ButterflyState data_ov100_02148628[8] = {
+ButterflyState sBtflyStateTable[8] = {
     &daBtfly_c::State0,
     &daBtfly_c::State1,
     &daBtfly_c::State2,

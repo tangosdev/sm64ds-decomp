@@ -8,7 +8,7 @@
  *
  * It waits at one end of a vertical shaft, travels when a rider boards or the
  * player crosses the middle, and stops at the other end. Behavior dispatches
- * mState through data_ov095_02137910, the pointer-to-member table the overlay
+ * mState through sUdliftStateTable, the pointer-to-member table the overlay
  * static initializer fills:
  *
  *   0 StateWait          wait at the current end
@@ -50,7 +50,7 @@
  *   StateMoveUp 0xd0->0xd4, StateMoveDown 0x120->0x12c, and both stops
  *   0x74->0x78.
  * - data_ov095_02136f68, data_ov095_02136f74, data_ov095_021375a4 and
- *   data_ov095_02137910 keep the address names. The profiles are not in
+ *   sUdliftStateTable keep the address names. The profiles are not in
  *   this TU.
  * - OnMeshClsnTouch is a static member: the mesh collider stores its raw
  *   address. LatchRider, the body it forwards to, is an ordinary member.
@@ -109,7 +109,7 @@ extern SharedFilePtr *const data_ov095_02136f74[3] = {
 };
 extern CLPS_Block *data_ov095_021375a4[];
 /* The state table, indexed by mState. */
-extern State data_ov095_02137910[];
+extern State sUdliftStateTable[];
 
 daUdlift_c *daUdlift_c_classInit_UDLIFT_TERESA() {
     return new daUdlift_c();
@@ -188,7 +188,7 @@ int daUdlift_c::Behavior()
 
     mClosestPlayer = ClosestPlayer();
     oldState = mState;
-    (this->*data_ov095_02137910[oldState])();
+    (this->*sUdliftStateTable[oldState])();
     mStateTimer += 1;
     if (oldState != mState)
         mStateTimer = 0;
@@ -387,7 +387,7 @@ ClsnFile gRcRift02CollisionFile(ASSET_RC_RIFT02_KCL);
  * 8 bytes past the fifth entry to the section end at 0x02137940. The
  * initializer never touches the sixth slot; it is zeros. The claim has to
  * span it because dsd sizes the trailing symbol to the section end. */
-State data_ov095_02137910[6] = {
+State sUdliftStateTable[6] = {
     &daUdlift_c::StateWait, &daUdlift_c::StateMoveUp,       &daUdlift_c::StateMoveDown,
     &daUdlift_c::StateStop, &daUdlift_c::StateStopAtBottom,
 };

@@ -601,35 +601,35 @@
       "evidence": "the block resource handle constructed with file ID 0x800d"
     },
     {
-      "symbol": "data_ov102_0214e7d8",
+      "symbol": "gObjCapBoxLModelFile",
       "address": "0x0214e7d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "the block resource handle constructed with file ID 0x466"
     },
     {
-      "symbol": "data_ov102_0214e7e0",
+      "symbol": "gObjCapBoxWModelFile",
       "address": "0x0214e7e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "the block resource handle constructed with file ID 0x468"
     },
     {
-      "symbol": "data_ov102_0214e7e8",
+      "symbol": "gHatenaBoxModelFile",
       "address": "0x0214e7e8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "the block resource handle constructed with file ID 0x463"
     },
     {
-      "symbol": "data_ov102_0214e7f0",
+      "symbol": "gObjCapBoxMModelFile",
       "address": "0x0214e7f0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "the block resource handle constructed with file ID 0x467"
     },
     {
-      "symbol": "data_ov102_0214e7f8",
+      "symbol": "gHatenaKaraboxAnimationFile",
       "address": "0x0214e7f8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -643,7 +643,7 @@
       "evidence": "the block resource handle constructed with file ID 0x800e"
     },
     {
-      "symbol": "data_ov102_0214e808",
+      "symbol": "gHatenaKaraboxModelFile",
       "address": "0x0214e808",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1605,7 +1605,7 @@
       "source": "0x0214dd60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e7e8",
+      "symbol": "gHatenaBoxModelFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e7e8"
@@ -1625,7 +1625,7 @@
       "source": "0x0214dd6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e808",
+      "symbol": "gHatenaKaraboxModelFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e808"
@@ -1645,7 +1645,7 @@
       "source": "0x0214dd78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e7f0",
+      "symbol": "gObjCapBoxMModelFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e7f0"
@@ -1665,7 +1665,7 @@
       "source": "0x0214dd84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e7d8",
+      "symbol": "gObjCapBoxLModelFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e7d8"
@@ -1685,7 +1685,7 @@
       "source": "0x0214dd90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e7e0",
+      "symbol": "gObjCapBoxWModelFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e7e0"
@@ -1705,7 +1705,7 @@
       "source": "0x0214dd9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e7f8",
+      "symbol": "gHatenaKaraboxAnimationFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e7f8"

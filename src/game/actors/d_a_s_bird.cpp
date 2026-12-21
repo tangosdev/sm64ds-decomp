@@ -25,7 +25,7 @@
  *   unsigned: a signed % 400 / % 4000 or >> 16 changes codegen.
  * - Behavior builds the model matrix through MtxStack (math/MtxStack.h)
  *   and copies it out whole.
- * - data_ov009_02113c20 / 02113c28, the model and animation handles: the
+ * - gBirdModelFile / 02113c28, the model and animation handles: the
  *   initializer constructs them as file IDs 1080 / 1081. symbols.txt has
  *   no recovered names, so they are not coined.
  * - data_0209e650 RNG seed; func_0201267c plays
@@ -226,8 +226,8 @@ void daSBird_c::StateSpawnFlock() {
 }
 
 s32 daSBird_c::CleanupResources() {
-    data_ov009_02113c28.Release();
-    data_ov009_02113c20.Release();
+    gBirdFlyAnimationFile.Release();
+    gBirdModelFile.Release();
     return 1;
 }
 
@@ -253,9 +253,9 @@ s32 daSBird_c::Behavior() {
 }
 
 s32 daSBird_c::InitResources() {
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov009_02113c20);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gBirdModelFile);
     mAnmModel.SetFile(modelFile, 1, 1);
-    BCA_File *animFile = dExtFrameCtrl_c::LoadFile(data_ov009_02113c28);
+    BCA_File *animFile = dExtFrameCtrl_c::LoadFile(gBirdFlyAnimationFile);
     mAnmModel.SetAnim((BCA_File *)animFile, 0, 0x1000, 0);
     mShadowModel.InitCylinder();
     mPos.y += 0xa000;
@@ -279,7 +279,7 @@ daSBird_c *daSBird_c_classInit() {
  * model handle (file 1080), the animation handle (file 1081). Their
  * registration nodes are compiler temporaries, like the PMF descriptors
  * the table initializer below materializes. */
-ModelFile data_ov009_02113c20(1080);
-AnimFile data_ov009_02113c28(1081);
+ModelFile gBirdModelFile(1080);
+AnimFile gBirdFlyAnimationFile(1081);
 
 SBirdStateTable data_ov009_02113c48;

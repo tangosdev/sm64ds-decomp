@@ -60,8 +60,8 @@ enum daObjBkKillerdai_c_AssetId {
 /* This TU's statics, in the order the retail initializer (0x02127a10)
  * builds them: the bill's face and body models (d_a_klr.cpp reads both
  * through externs), then the launcher model and mesh. */
-ModelFile data_ov079_021282f0(ASSET_KILLER_FACE_BMD);
-ModelFile data_ov079_02128300(ASSET_KILLER_BODY_BMD);
+ModelFile gKillerFaceModelFile(ASSET_KILLER_FACE_BMD);
+ModelFile gKillerBodyModelFile(ASSET_KILLER_BODY_BMD);
 ModelFile gBkKillerDaiModelFile(ASSET_BK_KILLER_DAI_BMD);
 ClsnFile gBkKillerDaiCollisionFile(ASSET_BK_KILLER_DAI_KCL);
 
@@ -126,8 +126,8 @@ s32 daObjBkKillerdai_c::CleanupResources() {
         mMeshCollider.Disable();
     data_ov079_02127f64.model->Release();
     data_ov079_02127f64.collision->Release();
-    data_ov079_02128300.Release();
-    data_ov079_021282f0.Release();
+    gKillerBodyModelFile.Release();
+    gKillerFaceModelFile.Release();
     return 1;
 }
 
@@ -167,8 +167,8 @@ s32 daObjBkKillerdai_c::InitResources() {
     void *file;
     s8 course;
 
-    dExtSimpleModel_c::LoadFile(data_ov079_02128300);
-    dExtSimpleModel_c::LoadFile(data_ov079_021282f0);
+    dExtSimpleModel_c::LoadFile(gKillerBodyModelFile);
+    dExtSimpleModel_c::LoadFile(gKillerFaceModelFile);
     file = dExtSimpleModel_c::LoadFile(*data_ov079_02127f64.model);
     mModel.SetFile((BMD_File *)file, 1, -1);
     UpdateModelPosAndRotY();

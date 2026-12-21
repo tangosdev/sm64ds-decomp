@@ -9,7 +9,7 @@
     "contiguous linker run: 0x20e6c40..0x20ebe5c, 77 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daStarBase_c, daStar_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "the compiler-generated __sinit_d_a_star.cpp is raw-byte-identical to retail __sinit_ov002_02106e40 (0x2d8, fifty-three relocations): five model-handle constructions and destructor registrations, four animation-handle constructions and destructor registrations, then the fourteen pointer-to-member descriptor copies into the state table data_ov002_021109d8. The ctor word at 0x02108114 points at that initializer.",
+    "the compiler-generated __sinit_d_a_star.cpp is raw-byte-identical to retail __sinit_ov002_02106e40 (0x2d8, fifty-three relocations): five model-handle constructions and destructor registrations, four animation-handle constructions and destructor registrations, then the fourteen pointer-to-member descriptor copies into the state table sStarStateTable. The ctor word at 0x02108114 points at that initializer.",
     "The four actor-profile factories StarCamera_Spawn / daStarBase_c_classInit / daStar_c_classInit_SILVER_STAR / daStar_c_classInit_STAR (0x020ebe5c..0x020ebf8c) fold in: contiguous .text directly after daStar_c::InitResources, no data of their own."
   ],
   "sections": [
@@ -731,7 +731,7 @@
       "evidence": "animation resource handle constructed with file ID 0x8018"
     },
     {
-      "symbol": "data_ov002_0211093c",
+      "symbol": "gStarBaseModelFile",
       "address": "0x0211093c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -798,7 +798,7 @@
       "address": "0x02110990",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_0211093c"
+      "evidence": "compiler-generated destructor-registration node for gStarBaseModelFile"
     },
     {
       "symbol": "@2227",
@@ -836,7 +836,7 @@
       "evidence": "compiler-generated destructor-registration node for data_ov002_02110934"
     },
     {
-      "symbol": "data_ov002_021109d8",
+      "symbol": "sStarStateTable",
       "address": "0x021109d8",
       "size": "0x70",
       "binding": "STB_GLOBAL",
@@ -1697,7 +1697,7 @@
       "source": "0x02107094",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0211093c",
+      "symbol": "gStarBaseModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0211093c"
@@ -1827,7 +1827,7 @@
       "source": "0x021070dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_021109d8",
+      "symbol": "sStarStateTable",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x021109d8"

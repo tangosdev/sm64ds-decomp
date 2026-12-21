@@ -35,7 +35,7 @@
  *
  * What stays: Matrix4x3_FromRotationXYZExt has no shared header; declared
  *   locally like every other caller.
- * What stays: data_ov036_02114020 / 02114028 are this overlay's KCL/BMD
+ * What stays: gRcBurankoCollisionFile / 02114028 are this overlay's KCL/BMD
  *   handles; data_ov036_02112b68 is the CLPS block. This TU consumes them,
  *   overlay .bss/.data owns them.
  * What stays: g_profile_RC_BURANKO lives outside this TU (S14).
@@ -51,8 +51,8 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 #include "math/MtxStack.h"
 
 struct KCL_File;
-extern ClsnFile data_ov036_02114020;  /* the collision KCL  */
-extern ModelFile data_ov036_02114028; /* the platform's BMD */
+extern ClsnFile gRcBurankoCollisionFile;  /* the collision KCL  */
+extern ModelFile gRcBurankoModelFile; /* the platform's BMD */
 extern CLPS_Block data_ov036_02112b68;
 
 /* -------------------------------------------------------------------------- */
@@ -68,7 +68,7 @@ daObjRcBuranko_c *daObjRcBuranko_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov036_02114028), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gRcBurankoModelFile), 1, -1);
 
     /* The pendulum starts a quarter of the way over, not hanging straight
        down, so it is already moving on the frame the player first sees it. */
@@ -76,7 +76,7 @@ int daObjRcBuranko_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov036_02114020);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gRcBurankoCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov036_02112b68);
 
     /* A rider is carried by the collider's whole transform, not by a position
@@ -119,8 +119,8 @@ int daObjRcBuranko_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov036_02114028.Release();
-    data_ov036_02114020.Release();
+    gRcBurankoModelFile.Release();
+    gRcBurankoCollisionFile.Release();
     return 1;
 }
 
@@ -158,5 +158,5 @@ void daObjRcBuranko_c::UpdateModelMatrix() {
 
 /* Source order is construction order: model file 1685, then the collision
  * file 1686. The compiler registers each destructor beside the object. */
-ModelFile data_ov036_02114028(ASSET_RC_BURANKO_BMD);
-ClsnFile data_ov036_02114020(ASSET_RC_BURANKO_KCL);
+ModelFile gRcBurankoModelFile(ASSET_RC_BURANKO_BMD);
+ClsnFile gRcBurankoCollisionFile(ASSET_RC_BURANKO_KCL);

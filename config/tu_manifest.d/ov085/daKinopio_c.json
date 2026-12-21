@@ -169,28 +169,28 @@
       "address": "0x0212fe30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0212fe88; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sKinopioStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212fe38",
       "address": "0x0212fe38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0212fe88; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sKinopioStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212fe40",
       "address": "0x0212fe40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0212fe88; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sKinopioStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212fe48",
       "address": "0x0212fe48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0212fe88; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sKinopioStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "_ZTI11daKinopio_c",
@@ -211,7 +211,7 @@
       "evidence": "typed actor profile; factory relocation to daKinopio_c_classInit, behavior priority 0xb9 and all fields compared to retail"
     },
     {
-      "symbol": "data_ov085_0212fe88",
+      "symbol": "sKinopioStateTable",
       "address": "0x0212fe88",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -885,7 +885,7 @@
       "source": "0x0212f38c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0212fe88",
+      "symbol": "sKinopioStateTable",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0212fe88"

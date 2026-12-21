@@ -44,16 +44,16 @@
 
 extern signed char gCurrentSublevel;
 
-ModelFile data_ov070_021235fc(0x02b1);  // BIRIKYU_BMD
-ModelFile data_ov070_02123604(0x02b3);  // BIRIKYU_ELEC_BMD
-AnimFile data_ov070_021235f4(0x02b2);   // BIRIKYU_ELEC_BCA
+ModelFile gBirikyuModelFile(0x02b1);  // BIRIKYU_BMD
+ModelFile gBirikyuElecModelFile(0x02b3);  // BIRIKYU_ELEC_BMD
+AnimFile gBirikyuElecAnimationFile(0x02b2);   // BIRIKYU_ELEC_BCA
 AnimFile data_ov070_0212360c(0x02b5);   // BIRIKYU_ELEC_STOP_BCA
-TexSeqFile data_ov070_021235ec(0x02b4); // BIRIKYU_ELEC_BTP
+TexSeqFile gBirikyuElecTextureSequenceFile(0x02b4); // BIRIKYU_ELEC_BTP
 
 /* Retail stores the six member-pointer constants in .data.brqPmf.
  * Definition order is the initializer's copy order; the manifest reorders
  * the equal-sized .data sections to address order. */
-daBrq_c::State data_ov070_02123668[3] = {
+daBrq_c::State sBrqStateTable[3] = {
     {&daBrq_c::EnterCooldownState, &daBrq_c::UpdateCooldownState},
     {&daBrq_c::EnterActiveState, &daBrq_c::UpdateActiveState},
     {&daBrq_c::EnterDefeatedState, &daBrq_c::UpdateDefeatedState},
@@ -91,7 +91,7 @@ extern const u16 data_ov070_02122268[60] = {
 };
 
 extern SharedFilePtr *const data_ov070_021222e0[2] = {
-    &data_ov070_021235f4,
+    &gBirikyuElecAnimationFile,
     &data_ov070_0212360c,
 };
 extern char data_ov070_021231e4[16] = "mat_bilikyu2";
@@ -109,9 +109,9 @@ BTA_File data_ov070_021231f4 = {
 
 int daBrq_c::InitResources() {
     BMD_File *bmd;
-    bmd = dExtSimpleModel_c::LoadFile(data_ov070_021235fc);
+    bmd = dExtSimpleModel_c::LoadFile(gBirikyuModelFile);
     mAnmModel.SetFile(bmd, 1, 1);
-    bmd = dExtSimpleModel_c::LoadFile(data_ov070_02123604);
+    bmd = dExtSimpleModel_c::LoadFile(gBirikyuElecModelFile);
     mModel.SetFile(bmd, 1, 1);
 
     int i;
@@ -119,11 +119,11 @@ int daBrq_c::InitResources() {
         dExtFrameCtrl_c::LoadFile(*data_ov070_021222e0[i]);
     }
 
-    BMD_File *bmd2 = (BMD_File *)data_ov070_02123604.filePtr;
-    BTP_File *btp = dExtAnmTexPat_c::LoadFile(data_ov070_021235ec);
+    BMD_File *bmd2 = (BMD_File *)gBirikyuElecModelFile.filePtr;
+    BTP_File *btp = dExtAnmTexPat_c::LoadFile(gBirikyuElecTextureSequenceFile);
     dExtAnmTexPat_c::Prepare(*bmd2, *btp);
 
-    bmd2 = (BMD_File *)data_ov070_02123604.filePtr;
+    bmd2 = (BMD_File *)gBirikyuElecModelFile.filePtr;
     dExtAnmTexSRT_c::Prepare(*bmd2, data_ov070_021231f4);
 
     if (!mShadowModel.InitCylinder())
@@ -173,8 +173,8 @@ int daBrq_c::Render() {
 void daBrq_c::OnPendingDestroy() {}
 
 int daBrq_c::CleanupResources() {
-    data_ov070_021235fc.Release();
-    data_ov070_02123604.Release();
+    gBirikyuModelFile.Release();
+    gBirikyuElecModelFile.Release();
 
     int i = 0;
     do {
@@ -182,12 +182,12 @@ int daBrq_c::CleanupResources() {
         i++;
     } while (i < 2);
 
-    data_ov070_021235ec.Release();
+    gBirikyuElecTextureSequenceFile.Release();
     return 1;
 }
 
 void daBrq_c::SetState(s32 state) {
-    mStateHandlers = &data_ov070_02123668[state];
+    mStateHandlers = &sBrqStateTable[state];
     EnterState();
 }
 
@@ -218,9 +218,9 @@ s32 daBrq_c::UpdateCooldownState() {
 }
 
 s32 daBrq_c::EnterActiveState() {
-    mAnmModel.SetAnim((BCA_File *)data_ov070_021235f4.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)data_ov070_021235ec.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gBirikyuElecTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mTextureSequence.speed = 0x1000;
     mTextureTransformer.SetFile(data_ov070_021231f4, 0, 0x1000, 0);
     mTextureTransformer.speed = 0x2000;

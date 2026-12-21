@@ -34,8 +34,8 @@ void func_02012694(u32 code, const Vector3 *pos);
 /* The overlay's three {init, behavior} pointer-to-member pairs, filled by the
  * static initializer this TU now carries at 0x0211b59c. */
 extern daObjTbox_c::StateFunc data_ov064_0211c98c[][2];
-extern ModelFile data_ov064_0211c96c;
-extern AnimFile data_ov064_0211c964;
+extern ModelFile gTBoxModelFile;
+extern AnimFile gTBoxOpenAnimationFile;
 extern ModelFile data_ov002_0210d9a8;
 extern ModelFile data_ov002_0210da38;
 
@@ -51,8 +51,8 @@ extern "C" SpawnInfo<daObjTbox_c> g_profile_TREASURE_BOX = {
 int daObjTbox_c::InitResources() {
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
     dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov064_0211c96c), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov064_0211c964), 0x40000000, 0x1000, 0);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTBoxModelFile), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), 0x40000000, 0x1000, 0);
     mCylinder.Init(this, 0x96000, 0x96000, 0x200004, 0);
     UpdateModelTransform();
     mOrder = param1;
@@ -79,8 +79,8 @@ int daObjTbox_c::Render() {
  * overlay and two in ov002, borrowed from the always-resident module. The
  * ROM's order is own-first, borrowed-after. */
 int daObjTbox_c::CleanupResources() {
-    data_ov064_0211c96c.Release();
-    data_ov064_0211c964.Release();
+    gTBoxModelFile.Release();
+    gTBoxOpenAnimationFile.Release();
     data_ov002_0210d9a8.Release();
     data_ov002_0210da38.Release();
     return 1;
@@ -249,8 +249,8 @@ void daObjTbox_c::UpdateModelTransform() {
 
 /* The two file-scope resource handles, in retail initializer order: the
    model file, then the animation file. */
-ModelFile data_ov064_0211c96c(ASSET_T_BOX_BMD);
-AnimFile data_ov064_0211c964(ASSET_T_BOX_OPEN_BCA);
+ModelFile gTBoxModelFile(ASSET_T_BOX_BMD);
+AnimFile gTBoxOpenAnimationFile(ASSET_T_BOX_OPEN_BCA);
 
 /* One {init, behavior} pointer-to-member pair per state. mwcc cannot
    link-time-initialize them, so the initializer copies six descriptor

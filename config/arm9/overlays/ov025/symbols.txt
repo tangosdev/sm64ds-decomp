@@ -144,19 +144,19 @@ _ZTV10daDpLift_c kind:data(any) addr:0x021139d4
 data_ov025_021139f4 kind:data(any) addr:0x021139f4 ambiguous
 data_ov025_02113a00 kind:data(any) addr:0x02113a00 ambiguous
 data_ov025_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov025_02113a60 kind:bss addr:0x02113a60
-data_ov025_02113a68 kind:bss addr:0x02113a68
+gDonguruCollisionFile kind:bss addr:0x02113a60
+gDonguruModelFile kind:bss addr:0x02113a68
 @148 kind:bss addr:0x02113a70
 @147 kind:bss addr:0x02113a7c
 gDonkakuModelFile kind:bss addr:0x02113a88
 gDonkakuCollisionFile kind:bss addr:0x02113a90
 @163 kind:bss addr:0x02113a98
 @164 kind:bss addr:0x02113aa4
-data_ov025_02113ab0 kind:bss addr:0x02113ab0
-data_ov025_02113ab8 kind:bss addr:0x02113ab8
+gDpBrockCollisionFile kind:bss addr:0x02113ab0
+gDpBrockModelFile kind:bss addr:0x02113ab8
 @391 kind:bss addr:0x02113ac0
 @388 kind:bss addr:0x02113acc
-data_ov025_02113ad8 kind:bss addr:0x02113ad8
-data_ov025_02113ae0 kind:bss addr:0x02113ae0
+gDpLiftCollisionFile kind:bss addr:0x02113ad8
+gDpLiftModelFile kind:bss addr:0x02113ae0
 @432 kind:bss addr:0x02113ae8
 @431 kind:bss addr:0x02113af4

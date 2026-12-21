@@ -95,14 +95,14 @@
   "production_mode": "intact-object",
   "bss": [
     {
-      "symbol": "data_ov030_02115c80",
+      "symbol": "gHmBasketCollisionFile",
       "address": "0x02115c80",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1561; InitResources loads the KCL it wraps"
     },
     {
-      "symbol": "data_ov030_02115c88",
+      "symbol": "gHmBasketModelFile",
       "address": "0x02115c88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -225,7 +225,7 @@
       "source": "0x02114898",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov030_02115c88",
+      "symbol": "gHmBasketModelFile",
       "addend": 0,
       "target_module": "ov030",
       "target_address": "0x02115c88"
@@ -255,7 +255,7 @@
       "source": "0x021148a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov030_02115c80",
+      "symbol": "gHmBasketCollisionFile",
       "addend": 0,
       "target_module": "ov030",
       "target_address": "0x02115c80"

@@ -372,7 +372,7 @@
       "evidence": "compiler-generated destructor-registration node for the model handle"
     },
     {
-      "symbol": "data_ov070_021236ac",
+      "symbol": "sKrpaStateTable",
       "address": "0x021236ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -991,7 +991,7 @@
       "source": "0x0212302c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021236ac",
+      "symbol": "sKrpaStateTable",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021236ac"

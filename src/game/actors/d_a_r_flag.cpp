@@ -23,8 +23,8 @@ struct BCA_File;
 
 extern Timer gRaceTimer;
 
-extern ModelFile data_ov062_0211e0d4;
-extern AnimFile data_ov062_0211e0dc;
+extern ModelFile gObjRaceFlagModelFile;
+extern AnimFile gObjRaceFlagWaitAnimationFile;
 
 #pragma defer_codegen off
 
@@ -44,8 +44,8 @@ void daRFlag_c::UpdateModelMatrix() {
 }
 
 int daRFlag_c::CleanupResources() {
-    data_ov062_0211e0d4.Release();
-    data_ov062_0211e0dc.Release();
+    gObjRaceFlagModelFile.Release();
+    gObjRaceFlagWaitAnimationFile.Release();
     return 1;
 }
 
@@ -93,8 +93,8 @@ int daRFlag_c::Behavior() {
 }
 
 int daRFlag_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov062_0211e0d4), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov062_0211e0dc), 0, 0x1000, 0);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjRaceFlagModelFile), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjRaceFlagWaitAnimationFile), 0, 0x1000, 0);
     mdCcAc_c.Init(this, 0x35555, 0x294000, 0x280000c, 0);
     mHasTouchedFlag = 0xff;
     mVictoryTimer = 0;
@@ -105,5 +105,5 @@ daRFlag_c *daRFlag_c_classInit(void) {
     return new daRFlag_c();
 }
 
-ModelFile data_ov062_0211e0d4(ASSET_OBJ_RACE_FLAG_BMD);
-AnimFile data_ov062_0211e0dc(ASSET_OBJ_RACE_FLAG_WAIT_BCA);
+ModelFile gObjRaceFlagModelFile(ASSET_OBJ_RACE_FLAG_BMD);
+AnimFile gObjRaceFlagWaitAnimationFile(ASSET_OBJ_RACE_FLAG_WAIT_BCA);

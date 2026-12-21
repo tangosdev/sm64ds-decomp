@@ -559,70 +559,70 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de70",
+      "symbol": "sHolheiSlopeTurnState",
       "address": "0x0211de70",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211de80",
+      "symbol": "sHolheiLiftLoopState",
       "address": "0x0211de80",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211de90",
+      "symbol": "sHolheiChargeState",
       "address": "0x0211de90",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211dea0",
+      "symbol": "sHolheiGrabbedState",
       "address": "0x0211dea0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211deb0",
+      "symbol": "sHolheiThrowState",
       "address": "0x0211deb0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211dec0",
+      "symbol": "sHolheiThrownState",
       "address": "0x0211dec0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211ded0",
+      "symbol": "sHolheiTurnHomeState",
       "address": "0x0211ded0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211dee0",
+      "symbol": "sHolheiWalkState",
       "address": "0x0211dee0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211def0",
+      "symbol": "sHolheiLiftState",
       "address": "0x0211def0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211df00",
+      "symbol": "sHolheiWallTurnState",
       "address": "0x0211df00",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -670,7 +670,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZNK10dBgCh_Actr10IsOnGroundEv' differs between the legacy file that used to hold func_ov062_02115f84 and the one that held func_ov062_02116dbc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j' differs between the legacy file that used to hold func_ov062_02116d28 and the one that held func_ov062_02116dbc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211dde8' differs between the legacy file that used to hold St_Lift_Init and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211dee0' differs between the legacy file that used to hold St_SlopeTurn_Main and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sHolheiWalkState' differs between the legacy file that used to hold St_SlopeTurn_Main and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'daHolhei_c_ChangeState' differs between the legacy file that used to hold func_ov062_02116010 and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold daHolhei_c_ChangeState and the one that held daHolhei_c_ChangeState; kept the first, the other is commented out for review",
     "tubuild reconcile note: the conflict markers the warnings above were frozen against are no longer present in src/game/actors/d_a_holhei.cpp. They were reconciled in place and the notes were not updated at the time, so the entry claimed open conflicts that no longer existed. Marked (RESOLVED) rather than deleted, so the record that two legacy files disagreed about these names survives. Checked by tools/check_tubuild_conflicts.py.",
@@ -1819,7 +1819,7 @@
       "source": "0x0211d260",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211ded0",
+      "symbol": "sHolheiTurnHomeState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211ded0"
@@ -1849,7 +1849,7 @@
       "source": "0x0211d26c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211dee0",
+      "symbol": "sHolheiWalkState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211dee0"
@@ -1879,7 +1879,7 @@
       "source": "0x0211d278",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df00",
+      "symbol": "sHolheiWallTurnState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df00"
@@ -1909,7 +1909,7 @@
       "source": "0x0211d284",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de70",
+      "symbol": "sHolheiSlopeTurnState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de70"
@@ -1939,7 +1939,7 @@
       "source": "0x0211d290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de90",
+      "symbol": "sHolheiChargeState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de90"
@@ -1969,7 +1969,7 @@
       "source": "0x0211d29c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211dea0",
+      "symbol": "sHolheiGrabbedState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211dea0"
@@ -1999,7 +1999,7 @@
       "source": "0x0211d2a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211dec0",
+      "symbol": "sHolheiThrownState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211dec0"
@@ -2029,7 +2029,7 @@
       "source": "0x0211d2b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211def0",
+      "symbol": "sHolheiLiftState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211def0"
@@ -2059,7 +2059,7 @@
       "source": "0x0211d2c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de80",
+      "symbol": "sHolheiLiftLoopState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de80"
@@ -2089,7 +2089,7 @@
       "source": "0x0211d2cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211deb0",
+      "symbol": "sHolheiThrowState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211deb0"

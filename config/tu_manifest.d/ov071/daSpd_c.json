@@ -432,7 +432,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov071_02122f80",
+      "symbol": "gSpiderModelFile",
       "address": "0x02122f80",
       "size": "0x00000008",
       "binding": "STB_GLOBAL",
@@ -928,7 +928,7 @@
       "source": "0x0212285c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122f80",
+      "symbol": "gSpiderModelFile",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122f80"

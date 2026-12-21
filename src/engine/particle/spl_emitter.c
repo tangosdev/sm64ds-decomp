@@ -64,8 +64,8 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->particles2.count = 0;
     o->particles.count = o->particles2.count;
     o->callback = 0;
-    o->m6c = 0;
-    o->m70 = 0;
+    o->userDataPtr = 0;
+    o->userData = 0;
 }
 
 /* SPLEmitter_Update @ 0x0204a730 (arm9, size 0x6fc)   [mwccarm 2004/b56]

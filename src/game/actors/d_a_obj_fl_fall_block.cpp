@@ -19,7 +19,7 @@
  * dBgW::Disable on mMeshCollider, then SharedFilePtr::Release on the
  * model and KCL slots. Those three calls are the body in ov098, not
  * this leaf. data_ov022_0211427c is overlay .data this TU does not own.
- * It points at data_ov022_02114648 (model), data_ov022_02114640 (KCL)
+ * It points at gFlKuzureModelFile (model), gFlKuzureCollisionFile (KCL)
  * and data_ov064_0211ba8c (CLPS). g_profile_FL_KUZURE lives outside
  * this TU.
  */
@@ -50,11 +50,11 @@ int daObjFl_Fall_Block_c::CleanupResources() {
 /* Static-init globals (was the handwritten __sinit_ov022_02112fe4 shard).
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x5f9), then the collision handle (file 0x5fa). */
-ModelFile data_ov022_02114648(0x5f9);
-ClsnFile data_ov022_02114640(0x5fa);
+ModelFile gFlKuzureModelFile(0x5f9);
+ClsnFile gFlKuzureCollisionFile(0x5fa);
 ResourceDescriptor data_ov022_0211427c = {
-    &data_ov022_02114648,
-    &data_ov022_02114640,
+    &gFlKuzureModelFile,
+    &gFlKuzureCollisionFile,
     &data_ov064_0211ba8c,
 };
 

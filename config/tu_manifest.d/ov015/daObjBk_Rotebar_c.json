@@ -87,14 +87,14 @@
   "production_mode": "intact-object",
   "bss": [
     {
-      "symbol": "data_ov015_02114a84",
+      "symbol": "gBkRotebarCollisionFile",
       "address": "0x02114a84",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1436; InitResources loads the KCL it wraps"
     },
     {
-      "symbol": "data_ov015_02114a8c",
+      "symbol": "gBkRotebarModelFile",
       "address": "0x02114a8c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -217,7 +217,7 @@
       "source": "0x0211331c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114a8c",
+      "symbol": "gBkRotebarModelFile",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114a8c"
@@ -247,7 +247,7 @@
       "source": "0x0211332c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114a84",
+      "symbol": "gBkRotebarCollisionFile",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114a84"

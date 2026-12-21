@@ -63,9 +63,9 @@ enum { STATE_SHUT = 0, STATE_LUNGE = 1 };
  * idle animation. InitResources loads all three, CleanupResources releases
  * them, and Behavior swaps between the two animations. Defined at the end
  * of this file so the constructors do not enter .text. */
-extern AnimFile data_ov064_0211c9bc;
-extern ModelFile data_ov064_0211c9c4;
-extern AnimFile data_ov064_0211c9cc;
+extern AnimFile gObjShellCloseAnimationFile;
+extern ModelFile gObjShellModelFile;
+extern AnimFile gObjShellOpenAnimationFile;
 
 /* Reconstructed source-style name: the cartridge proves daObjShell_c through
  * RTTI, allocation size and vtable identity, and the OBJ_SHELL profile at
@@ -94,11 +94,11 @@ daObjShell_c *daObjShell_c_classInit() {
  * animation at 0x0211c9bc. The cylinder is 0x64000 in both radius and height.
  */
 int daObjShell_c::InitResources() {
-    dExtFrameCtrl_c::LoadFile(data_ov064_0211c9cc);
-    dExtFrameCtrl_c::LoadFile(data_ov064_0211c9bc);
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov064_0211c9c4);
+    dExtFrameCtrl_c::LoadFile(gObjShellOpenAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gObjShellCloseAnimationFile);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gObjShellModelFile);
     mAnmModel.SetFile(modelFile, 1, -1);
-    mAnmModel.SetAnim((BCA_File *)data_ov064_0211c9bc.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200004, 0);
     UpdateModelTransform();
     mState = STATE_SHUT;
@@ -144,7 +144,7 @@ int daObjShell_c::Behavior() {
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);
                 mStateTimer = 0;
                 mState = STATE_LUNGE;
-                mAnmModel.SetAnim((BCA_File *)data_ov064_0211c9cc.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             } else {
                 if (mShutTimer != 0)
                     mShutTimer--;
@@ -154,7 +154,7 @@ int daObjShell_c::Behavior() {
     case STATE_LUNGE:
         if (mStateTimer > 150) {
             mState = STATE_SHUT;
-            mAnmModel.SetAnim((BCA_File *)data_ov064_0211c9bc.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mStateTimer = 0;
         } else {
             if (!mAnmModel.WillHitFrame(8)) {
@@ -196,9 +196,9 @@ int daObjShell_c::Render() {
  * is model-first, which is the ROM's and is reproduced verbatim.
  */
 int daObjShell_c::CleanupResources() {
-    data_ov064_0211c9c4.Release();
-    data_ov064_0211c9cc.Release();
-    data_ov064_0211c9bc.Release();
+    gObjShellModelFile.Release();
+    gObjShellOpenAnimationFile.Release();
+    gObjShellCloseAnimationFile.Release();
     return 1;
 }
 
@@ -229,6 +229,6 @@ void daObjShell_c::UpdateModelTransform() {
 
 /* Source order is construction order: model 1164, lunge anim 1166, idle anim
  * 1165. Registration nodes are compiler temps. */
-ModelFile data_ov064_0211c9c4(ASSET_OBJ_SHELL_BMD);
-AnimFile data_ov064_0211c9cc(ASSET_OBJ_SHELL_OPEN_BCA);
-AnimFile data_ov064_0211c9bc(ASSET_OBJ_SHELL_CLOSE_BCA);
+ModelFile gObjShellModelFile(ASSET_OBJ_SHELL_BMD);
+AnimFile gObjShellOpenAnimationFile(ASSET_OBJ_SHELL_OPEN_BCA);
+AnimFile gObjShellCloseAnimationFile(ASSET_OBJ_SHELL_CLOSE_BCA);

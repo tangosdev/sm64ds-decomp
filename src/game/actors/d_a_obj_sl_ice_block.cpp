@@ -31,8 +31,8 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 
 extern CLPS_Block data_ov027_02113108;
 
-extern ModelFile data_ov027_02113be8;
-extern ClsnFile data_ov027_02113be0;
+extern ModelFile gSlIceBrockModelFile;
+extern ClsnFile gSlIceBrockCollisionFile;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -56,8 +56,8 @@ int daObjSlIceBlock_c::CleanupResources() {
     if (ok) {
         mMeshCollider.Disable();
     }
-    data_ov027_02113be8.Release();
-    data_ov027_02113be0.Release();
+    gSlIceBrockModelFile.Release();
+    gSlIceBrockCollisionFile.Release();
     return 1;
 }
 
@@ -107,15 +107,15 @@ int daObjSlIceBlock_c::Behavior() {
 }
 
 int daObjSlIceBlock_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov027_02113be8);
-    dBgW_Kc::LoadFile(data_ov027_02113be0);
+    dExtSimpleModel_c::LoadFile(gSlIceBrockModelFile);
+    dBgW_Kc::LoadFile(gSlIceBrockCollisionFile);
 
     if (IsActorID(this, 0x5d)) {
-        if (mModel.SetFile((BMD_File *)data_ov027_02113be8.filePtr, 1, -1) == 0)
+        if (mModel.SetFile((BMD_File *)gSlIceBrockModelFile.filePtr, 1, -1) == 0)
             return 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mMeshCollider.SetFile((KCL_File *)data_ov027_02113be0.filePtr, mClsnMat, 0x1000, mAngle.y,
+        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
                               data_ov027_02113108);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
         mMeshCollider.edgeContacts = false;
@@ -150,5 +150,5 @@ daObjSlIceBlock_c *daObjSlIceBlock_c_classInit_SL_ICEBLOCK() {
 /* The ice block's shared file handles: the model, then the collision map.
  * Their constructors and the destructor registrations make mwcc emit this
  * TU's __sinit. */
-ModelFile data_ov027_02113be8(ASSET_SL_ICE_BROCK_BMD);
-ClsnFile data_ov027_02113be0(ASSET_SL_ICE_BROCK_KCL);
+ModelFile gSlIceBrockModelFile(ASSET_SL_ICE_BROCK_BMD);
+ClsnFile gSlIceBrockCollisionFile(ASSET_SL_ICE_BROCK_KCL);

@@ -10,7 +10,7 @@
     "HISTORY: contiguous linker run: 0x2121f90..0x2122730, 16 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjEwbIce_c",
     "module sinit corroboration: 2 sinit(s) / 2 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "CLASSINIT TAIL FOLD (2026-10-10): the run 0x02122730..0x02122874 (func_ov073_02122730 0xa0, func_ov073_021227d0 0x14, daObjEwbIce_c_classInit_EWB_ICE_C/B/A 0x30 each) abuts this TU's old .text end (0x02122730) with no gap and is now inside it; it runs to the end of ov073 .text (0x02122874, where .init begins). Membership: the three factories allocate sizeof(daObjEwbIce_c) (0x33c), run dBgActor_c's base constructor and store _ZTV13daObjEwbIce_c (EWB_ICE_C/B/A registry profiles; InitResources dispatches on actor ids 0xac/0xab/0xaa). func_ov073_021227d0 is the mMeshCollider callback whose address only daObjEwbIce_c::InitResources takes; func_ov073_02122730 is referenced only by that callback, compares mState with this TU's initial state record data_ov073_021234b0, reads mSpawnIndex/mVariant and switches state through this TU's func_ov073_021223a4 to the records 021234c0/021234d0. Appended after InitResources (this TU emits .text in source order under #pragma defer_codegen off)."
+    "CLASSINIT TAIL FOLD (2026-10-10): the run 0x02122730..0x02122874 (func_ov073_02122730 0xa0, func_ov073_021227d0 0x14, daObjEwbIce_c_classInit_EWB_ICE_C/B/A 0x30 each) abuts this TU's old .text end (0x02122730) with no gap and is now inside it; it runs to the end of ov073 .text (0x02122874, where .init begins). Membership: the three factories allocate sizeof(daObjEwbIce_c) (0x33c), run dBgActor_c's base constructor and store _ZTV13daObjEwbIce_c (EWB_ICE_C/B/A registry profiles; InitResources dispatches on actor ids 0xac/0xab/0xaa). func_ov073_021227d0 is the mMeshCollider callback whose address only daObjEwbIce_c::InitResources takes; func_ov073_02122730 is referenced only by that callback, compares mState with this TU's initial state record sObjEwbIceReportState, reads mSpawnIndex/mVariant and switches state through this TU's func_ov073_021223a4 to the records 021234c0/021234d0. Appended after InitResources (this TU emits .text in source order under #pragma defer_codegen off)."
   ],
   "sections": [
     {
@@ -350,28 +350,28 @@
       "evidence": "compiler-generated destructor-registration node for the 0x5e7 model handle"
     },
     {
-      "symbol": "data_ov073_021234a0",
+      "symbol": "sObjEwbIceSettledState",
       "address": "0x021234a0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x02123144 and 0x0212313c into it"
     },
     {
-      "symbol": "data_ov073_021234b0",
+      "symbol": "sObjEwbIceReportState",
       "address": "0x021234b0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x02123134 and 0x0212312c into it"
     },
     {
-      "symbol": "data_ov073_021234c0",
+      "symbol": "sObjEwbIceSinkState",
       "address": "0x021234c0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x0212311c and 0x0212310c into it"
     },
     {
-      "symbol": "data_ov073_021234d0",
+      "symbol": "sObjEwbIceArenaState",
       "address": "0x021234d0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -828,7 +828,7 @@
       "source": "0x02122f04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234b0",
+      "symbol": "sObjEwbIceReportState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234b0"
@@ -858,7 +858,7 @@
       "source": "0x02122f10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234c0",
+      "symbol": "sObjEwbIceSinkState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234c0"
@@ -888,7 +888,7 @@
       "source": "0x02122f1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234d0",
+      "symbol": "sObjEwbIceArenaState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234d0"
@@ -918,7 +918,7 @@
       "source": "0x02122f28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234a0",
+      "symbol": "sObjEwbIceSettledState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234a0"

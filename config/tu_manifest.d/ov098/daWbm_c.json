@@ -144,7 +144,7 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov098_0213c91c",
+      "symbol": "gWaterBombModelFile",
       "address": "0x0213c91c",
       "size": "0x00000008",
       "binding": "STB_GLOBAL",
@@ -511,7 +511,7 @@
       "source": "0x0213c31c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c91c",
+      "symbol": "gWaterBombModelFile",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c91c"

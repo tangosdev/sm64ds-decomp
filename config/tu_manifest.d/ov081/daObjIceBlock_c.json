@@ -108,14 +108,14 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov081_02128fd0",
+      "symbol": "gIceBlockLlCollisionFile",
       "address": "0x02128fd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1115"
     },
     {
-      "symbol": "data_ov081_02128fd8",
+      "symbol": "gIceBlockLlModelFile",
       "address": "0x02128fd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -507,7 +507,7 @@
       "source": "0x02128804",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128fd8",
+      "symbol": "gIceBlockLlModelFile",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128fd8"
@@ -537,7 +537,7 @@
       "source": "0x02128814",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128fd0",
+      "symbol": "gIceBlockLlCollisionFile",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128fd0"

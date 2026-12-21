@@ -126,14 +126,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov022_021145a0",
+      "symbol": "gFlShisoCollisionFile",
       "address": "0x021145a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x611"
     },
     {
-      "symbol": "data_ov022_021145a8",
+      "symbol": "gFlShisoModelFile",
       "address": "0x021145a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -556,7 +556,7 @@
       "source": "0x02112ea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov022_021145a8",
+      "symbol": "gFlShisoModelFile",
       "addend": 0,
       "target_module": "ov022",
       "target_address": "0x021145a8"
@@ -586,7 +586,7 @@
       "source": "0x02112eb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov022_021145a0",
+      "symbol": "gFlShisoCollisionFile",
       "addend": 0,
       "target_module": "ov022",
       "target_address": "0x021145a0"

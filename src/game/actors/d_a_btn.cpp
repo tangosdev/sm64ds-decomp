@@ -5,7 +5,7 @@
  * the hit points and most tunings.
  *
  * Behavior runs one handler per mState out of the pointer-to-member table
- * data_ov079_02128280, which the static initializer fills at load:
+ * sBtnStateTable, which the static initializer fills at load:
  *    0 UpdateWaiting  waiting (the king's introduction talk)
  *    1 UpdateWalking  walking
  *    2 UpdateKingWalking  the king walking
@@ -25,7 +25,7 @@
  * The file tables: data_ov079_021275ec holds the plain Whomp's five
  * animation handles and, from data_ov079_02127600 on, the king's six, read
  * as [mIsKing * 5 + n] (slot 3 is the walk, slot 2 the getting-up). The
- * model handles are data_ov079_02128170 (plain) / 02128168 (king), the
+ * model handles are gBattanModelFile (plain) / 02128168 (king), the
  * king's face texture 02128178, the collision meshes data_ov079_02127bf0[2].
  *
  * Known limits:
@@ -123,9 +123,9 @@ extern const int data_ov079_021275dc[2] = {0x00003000, 0x00002000};
 extern const int data_ov079_021275e4[2] = {0x00028000, 0x00046000};
 
 /* File-scope resource handles, constructed by the static initializer. */
-ModelFile data_ov079_02128170(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
-ModelFile data_ov079_02128168(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
-TexSeqFile data_ov079_02128178(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
+ModelFile gBattanModelFile(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
+ModelFile gBattanKingModelFile(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
+TexSeqFile gBattanKingTextureSequenceFile(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
 AnimFile gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA); /* the plain Whomp's BCAs */
 AnimFile gBattanAttack02AnimationFile(ASSET_BATTAN_ATTACK02_BCA);
 AnimFile gBattanRecoverAnimationFile(ASSET_BATTAN_RECOVER_BCA);
@@ -136,7 +136,7 @@ AnimFile gBattanKingAttack02AnimationFile(ASSET_BATTAN_KING_ATTACK02_BCA);
 AnimFile gBattanKingRecoverAnimationFile(ASSET_BATTAN_KING_RECOVER_BCA);
 AnimFile gBattanKingWalkAnimationFile(ASSET_BATTAN_KING_WALK_BCA);
 AnimFile gBattanKingWalkstartAnimationFile(ASSET_BATTAN_KING_WALKSTART_BCA);
-AnimFile data_ov079_021281b0(ASSET_BATTAN_KING_DAMAGE_BCA);
+AnimFile gBattanKingDamageAnimationFile(ASSET_BATTAN_KING_DAMAGE_BCA);
 ClsnFile gBattanCollisionFile(ASSET_BATTAN_KCL);          /* the plain Whomp's KCL */
 ClsnFile gBattanKingCollisionFile(ASSET_BATTAN_KING_KCL); /* the king's KCL */
 
@@ -148,7 +148,7 @@ extern AnimFile *const data_ov079_021275ec[5] = {
 extern AnimFile *const data_ov079_02127600[6] = {
     &gBattanKingAttack01AnimationFile,  &gBattanKingAttack02AnimationFile,
     &gBattanKingRecoverAnimationFile,   &gBattanKingWalkAnimationFile,
-    &gBattanKingWalkstartAnimationFile, &data_ov079_021281b0,
+    &gBattanKingWalkstartAnimationFile, &gBattanKingDamageAnimationFile,
 };
 
 /* CLPS for the moving mesh, then the two collision handles. */
@@ -179,7 +179,7 @@ int data_ov079_02127cfc[96] = {
 };
 
 /* Twelve state handlers. The initializer copies each member pointer into this table. */
-daBtn_c::StateFunc data_ov079_02128280[12] = {
+daBtn_c::StateFunc sBtnStateTable[12] = {
     &daBtn_c::UpdateWaiting,    &daBtn_c::UpdateWalking,       &daBtn_c::UpdateKingWalking,
     &daBtn_c::UpdateLeaningIn,  &daBtn_c::UpdateFallingOnFace, &daBtn_c::UpdateSlammingDown,
     &daBtn_c::UpdateGettingUp,  &daBtn_c::UpdateTurningBack,   &daBtn_c::UpdateDefeated,
@@ -218,17 +218,17 @@ int daBtn_c::InitResources() {
 
     if (IsActorID(this, 0xa5)) {
         mIsKing = 1;
-        bmd = dExtSimpleModel_c::LoadFile(data_ov079_02128168);
+        bmd = dExtSimpleModel_c::LoadFile(gBattanKingModelFile);
         mAnmModel.SetFile((BMD_File *)bmd, 1, -1);
         animIdx = 0;
         do {
             dExtFrameCtrl_c::LoadFile(*data_ov079_02127600[animIdx]);
             animIdx += 1;
         } while (animIdx < 6);
-        dExtAnmTexPat_c::LoadFile(data_ov079_02128178);
+        dExtAnmTexPat_c::LoadFile(gBattanKingTextureSequenceFile);
     } else {
         mIsKing = 0;
-        bmd = dExtSimpleModel_c::LoadFile(data_ov079_02128170);
+        bmd = dExtSimpleModel_c::LoadFile(gBattanModelFile);
         mAnmModel.SetFile((BMD_File *)bmd, 1, -1);
         animIdx = 0;
         do {
@@ -246,9 +246,9 @@ int daBtn_c::InitResources() {
 
     if (mIsKing != 0) {
         mHitPoints = 3;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov079_02128168.filePtr,
-                                 *(BTP_File *)data_ov079_02128178.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov079_02128178.filePtr, 0, 0x1000, 0);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gBattanKingModelFile.filePtr,
+                                 *(BTP_File *)gBattanKingTextureSequenceFile.filePtr);
+        mTextureSequence.SetFile(*(BTP_File *)gBattanKingTextureSequenceFile.filePtr, 0, 0x1000, 0);
         mTextureSequence.SetFlags(0x40000000);
         mTextureSequence.speed = 0x1000;
         mTextureSequence.currFrame = 0;
@@ -388,7 +388,7 @@ int daBtn_c::Behavior() {
 
     {
         int idx = mState;
-        StateFunc *step = &data_ov079_02128280[idx];
+        StateFunc *step = &sBtnStateTable[idx];
         (this->**step)();
 
         {
@@ -427,12 +427,12 @@ int daBtn_c::CleanupResources() {
         mMovingMeshCollider.Disable();
     data_ov079_02127bf0[mIsKing]->Release();
     if (mIsKing) {
-        data_ov079_02128168.Release();
+        gBattanKingModelFile.Release();
         for (i = 0; i < 6; i++)
             data_ov079_02127600[i]->Release();
-        data_ov079_02128178.Release();
+        gBattanKingTextureSequenceFile.Release();
     } else {
-        data_ov079_02128170.Release();
+        gBattanModelFile.Release();
         for (i = 0; i < 5; i++)
             data_ov079_021275ec[i]->Release();
     }
@@ -923,10 +923,10 @@ void daBtn_c::KingOnGround() {
                 Particle::System::NewSimple(kPtclWhompPounded, p[0], p[1], p[2]);
             }
             if (mHitPoints == 0) {
-                mAnmModel.SetAnim((BCA_File *)data_ov079_021281b0.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
                 mState = 8;
             } else {
-                mAnmModel.SetAnim((BCA_File *)data_ov079_021281b0.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
                 mPounder = 0;
                 mTextureSequence.Advance();
                 mSubState++;

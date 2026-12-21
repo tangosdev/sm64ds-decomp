@@ -30,7 +30,7 @@ struct daPiano_c : dBgActor_c {
     dCcAcPos_c mCylinderClsn[2]; /* 0x48c */
     /* Named by _ZN10dBgCh_ActrD1Ev at +0x50c (D0/D1), a ROM-checked relocation. */
     dBgCh_Actr mWithMeshClsn; /* 0x50c */
-    /* PMF dispatch index into data_ov063_0211efbc: SetState writes it on
+    /* PMF dispatch index into sPianoStateTable: SetState writes it on
      * transitions, CallStateBehavior reads it every frame. */
     s32 mStateIdx; /* 0x6c8 */
     s32 mMinPosY;  /* 0x6cc */

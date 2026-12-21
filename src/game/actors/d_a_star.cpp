@@ -81,7 +81,7 @@ enum daStar_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "KuppaScript.h"
 
-/* A state handler: data_ov002_021109d8 holds one pointer-to-member per
+/* A state handler: sStarStateTable holds one pointer-to-member per
    daStar_c::State. */
 typedef void (daStar_c::*StateHandler)();
 
@@ -179,12 +179,12 @@ extern signed char gNumStageStars[];
 extern "C" int NumVsStarsObtained(void);
 extern "C" {
 extern ModelFile data_ov002_0211092c;
-extern ModelFile data_ov002_0211093c;
+extern ModelFile gStarBaseModelFile;
 extern AnimFile data_ov002_02110924;
 extern AnimFile data_ov002_02110964;
 extern ModelFile data_ov002_0210d9a8;
 extern int data_ov002_0210aa0c[3];
-extern StateHandler data_ov002_021109d8[];
+extern StateHandler sStarStateTable[];
 extern u8 gCurrentStarId;
 extern s32 data_0209cef0;
 extern s32 gLevelMinY;
@@ -541,7 +541,7 @@ int daStarBase_c::InitResources()
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18);
+        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18);
         return 0;
     }
 
@@ -575,7 +575,7 @@ int daStarBase_c::InitResources()
             return 0;
         }
     } else {
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18) == 0) {
             return 0;
         }
     }
@@ -612,7 +612,7 @@ int daStarBase_c::InitResources()
 /* Per-frame update. Looks once for an ice block, clears the cached centre, and
  * while a Yoshi has the star in its mouth only rebuilds the matrices.
  * Otherwise it steps the camera cutscene (StepCameraCutscene), runs the
- * handler for mState from data_ov002_021109d8, moves with UpdatePos, rebuilds
+ * handler for mState from sStarStateTable, moves with UpdatePos, rebuilds
  * the model matrix and refreshes the touch volume (not while an ice block
  * holds the star). */
 int daStar_c::Behavior()
@@ -646,7 +646,7 @@ int daStar_c::Behavior()
 
     mEatingPlayer = 0;
     StepCameraCutscene();
-    (this->*data_ov002_021109d8[mState])();
+    (this->*sStarStateTable[mState])();
     UpdatePos(0);
     UpdateModelMatrix();
     mdCc_c.Clear();
@@ -799,7 +799,7 @@ int daStarBase_c::CleanupResources()
         data_ov002_0211092c.Release();
         data_ov002_0210d9a8.Release();
     } else {
-        data_ov002_0211093c.Release();
+        gStarBaseModelFile.Release();
     }
     return 1;
 }
@@ -2977,7 +2977,7 @@ void force_daStarBase_c_dtor_order() {
 ModelFile gPowerStarModelFile(0x8015);
 ModelFile gTransparentStarModelFile(0x8017);
 ModelFile data_ov002_02110954(0x8019);
-ModelFile data_ov002_0211093c(ASSET_STAR_BASE_BMD);
+ModelFile gStarBaseModelFile(ASSET_STAR_BASE_BMD);
 ModelFile data_ov002_0211092c(0x801c);
 AnimFile data_ov002_02110944(0x8016);
 AnimFile data_ov002_02110924(0x801a);
@@ -2986,7 +2986,7 @@ AnimFile data_ov002_02110934(0x8018);
 
 /* One pointer-to-member per State. mwcc cannot link-time-initialize them, so
    the initializer copies fourteen descriptor records in. */
-StateHandler data_ov002_021109d8[14] = {
+StateHandler sStarStateTable[14] = {
     &daStar_c::StateLaunch,       /* STATE_LAUNCH */
     &daStar_c::StateRise,         /* STATE_RISE */
     &daStar_c::StateFlyToMarker,  /* STATE_FLY_TO_MARKER */

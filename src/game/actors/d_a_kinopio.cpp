@@ -43,7 +43,7 @@ struct BMD_File;
 /* The pointer-to-member state table, defined after the profile below.
    mwccarm leaves a file-scope variable's name unmangled in C++, so this
    names the ROM symbol as spelled. */
-extern daKinopio_c::State data_ov085_0212fe88[2];
+extern daKinopio_c::State sKinopioStateTable[2];
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daKinopio_c_AssetId {
@@ -251,13 +251,13 @@ void daKinopio_c::SetState(s32 state)
 {
     mState = state;
     s32 index = mState;
-    (this->*data_ov085_0212fe88[index].init)();
+    (this->*sKinopioStateTable[index].init)();
 }
 
 void daKinopio_c::RunState()
 {
     s32 index = mState;
-    (this->*data_ov085_0212fe88[index].main)();
+    (this->*sKinopioStateTable[index].main)();
 }
 
 /* transforms[5] is the head bone. */
@@ -537,7 +537,7 @@ SpawnInfo<daKinopio_c> g_profile_KINOPIO = {
 };
 
 /* SetState and RunState index this by mState: 0 idles, 1 talks. */
-daKinopio_c::State data_ov085_0212fe88[2] = {
+daKinopio_c::State sKinopioStateTable[2] = {
     {&daKinopio_c::St_Idle_Init, &daKinopio_c::St_Idle_Main, "WAIT"},
     {&daKinopio_c::St_Talk_Init, &daKinopio_c::St_Talk_Main, "TALK"},
 };

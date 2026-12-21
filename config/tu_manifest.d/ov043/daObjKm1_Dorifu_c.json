@@ -111,70 +111,70 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov043_021126a0",
+      "symbol": "gKm1Dorifu0ModelFile",
       "address": "0x021126a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu model SharedFilePtr (file 0x649), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112680",
+      "symbol": "gKm1Dorifu1ModelFile",
       "address": "0x02112680",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu model SharedFilePtr (file 0x64b), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112668",
+      "symbol": "gKm1Dorifu2ModelFile",
       "address": "0x02112668",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu model SharedFilePtr (file 0x64d), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112688",
+      "symbol": "gKm1Dorifu3ModelFile",
       "address": "0x02112688",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu model SharedFilePtr (file 0x64f), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112690",
+      "symbol": "gKm1Dorifu4ModelFile",
       "address": "0x02112690",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu model SharedFilePtr (file 0x651), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112678",
+      "symbol": "gKm1Dorifu0CollisionFile",
       "address": "0x02112678",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu KCL SharedFilePtr (file 0x64a), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112658",
+      "symbol": "gKm1Dorifu1CollisionFile",
       "address": "0x02112658",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu KCL SharedFilePtr (file 0x64c), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112670",
+      "symbol": "gKm1Dorifu2CollisionFile",
       "address": "0x02112670",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu KCL SharedFilePtr (file 0x64e), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112698",
+      "symbol": "gKm1Dorifu3CollisionFile",
       "address": "0x02112698",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "KM1 Dorifu KCL SharedFilePtr (file 0x650), constructed by __sinit_d_a_obj_km1_dorifu.cpp"
     },
     {
-      "symbol": "data_ov043_02112660",
+      "symbol": "gKm1Dorifu4CollisionFile",
       "address": "0x02112660",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -297,7 +297,7 @@
       "source": "0x02112518",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_021126a0",
+      "symbol": "gKm1Dorifu0ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x021126a0"
@@ -307,7 +307,7 @@
       "source": "0x0211251c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112678",
+      "symbol": "gKm1Dorifu0CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112678"
@@ -327,7 +327,7 @@
       "source": "0x02112524",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112680",
+      "symbol": "gKm1Dorifu1ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112680"
@@ -337,7 +337,7 @@
       "source": "0x02112528",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112658",
+      "symbol": "gKm1Dorifu1CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112658"
@@ -357,7 +357,7 @@
       "source": "0x02112530",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112668",
+      "symbol": "gKm1Dorifu2ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112668"
@@ -367,7 +367,7 @@
       "source": "0x02112534",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112670",
+      "symbol": "gKm1Dorifu2CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112670"
@@ -387,7 +387,7 @@
       "source": "0x0211253c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112688",
+      "symbol": "gKm1Dorifu3ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112688"
@@ -397,7 +397,7 @@
       "source": "0x02112540",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112698",
+      "symbol": "gKm1Dorifu3CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112698"
@@ -417,7 +417,7 @@
       "source": "0x02112548",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112690",
+      "symbol": "gKm1Dorifu4ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112690"
@@ -427,7 +427,7 @@
       "source": "0x0211254c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112660",
+      "symbol": "gKm1Dorifu4CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112660"
@@ -977,7 +977,7 @@
       "source": "0x02111a6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_021126a0",
+      "symbol": "gKm1Dorifu0ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x021126a0"
@@ -1007,7 +1007,7 @@
       "source": "0x02111a7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112680",
+      "symbol": "gKm1Dorifu1ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112680"
@@ -1027,7 +1027,7 @@
       "source": "0x02111a88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112668",
+      "symbol": "gKm1Dorifu2ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112668"
@@ -1047,7 +1047,7 @@
       "source": "0x02111a94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112688",
+      "symbol": "gKm1Dorifu3ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112688"
@@ -1067,7 +1067,7 @@
       "source": "0x02111aa0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112690",
+      "symbol": "gKm1Dorifu4ModelFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112690"
@@ -1087,7 +1087,7 @@
       "source": "0x02111aac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112678",
+      "symbol": "gKm1Dorifu0CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112678"
@@ -1117,7 +1117,7 @@
       "source": "0x02111abc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112658",
+      "symbol": "gKm1Dorifu1CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112658"
@@ -1137,7 +1137,7 @@
       "source": "0x02111ac8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112670",
+      "symbol": "gKm1Dorifu2CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112670"
@@ -1157,7 +1157,7 @@
       "source": "0x02111ad4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112698",
+      "symbol": "gKm1Dorifu3CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112698"
@@ -1177,7 +1177,7 @@
       "source": "0x02111adc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02112660",
+      "symbol": "gKm1Dorifu4CollisionFile",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02112660"

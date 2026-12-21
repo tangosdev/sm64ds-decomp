@@ -220,63 +220,63 @@
       "address": "0x02130ba4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bac",
       "address": "0x02130bac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bb4",
       "address": "0x02130bb4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bbc",
       "address": "0x02130bbc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bc4",
       "address": "0x02130bc4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bcc",
       "address": "0x02130bcc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bd4",
       "address": "0x02130bd4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130bdc",
       "address": "0x02130bdc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_02130be4",
       "address": "0x02130be4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "_ZTS7daPkn_c",
@@ -364,7 +364,7 @@
       "evidence": "animation resource handle constructed with id 0x3d1 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "address": "0x02130e0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -441,7 +441,7 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e80",
+      "symbol": "sPknStateTable",
       "address": "0x02130e80",
       "size": "0x48",
       "binding": "STB_GLOBAL",
@@ -1534,7 +1534,7 @@
       "source": "0x0213080c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e0c"
@@ -1614,7 +1614,7 @@
       "source": "0x02130838",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e80",
+      "symbol": "sPknStateTable",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e80"
@@ -2194,7 +2194,7 @@
       "source": "0x021302fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e0c"

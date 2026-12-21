@@ -316,7 +316,7 @@
       "evidence": "compiler-local registration node is a configured relocation destination at 0x02113c40"
     },
     {
-      "symbol": "data_ov018_02113c4c",
+      "symbol": "sPgMthrStateTable",
       "address": "0x02113c4c",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -980,7 +980,7 @@
       "source": "0x02112de4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113c4c",
+      "symbol": "sPgMthrStateTable",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113c4c"

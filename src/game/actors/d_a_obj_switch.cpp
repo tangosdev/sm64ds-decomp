@@ -3,7 +3,7 @@
 //
 // The state handlers and their helpers are daObjSwitch_c members, and the
 // .data records at 0x0210987c.. store {init, exec} pointer-to-member pairs
-// over them (data_ov002_0210e00c). Reverse source order preserves the retail
+// over them (sObjSwitchStateTable). Reverse source order preserves the retail
 // text order.
 //
 // The unit spans ov002 .text 0x020b9e64..0x020bab0c, 24 functions. The run
@@ -36,11 +36,11 @@ extern u32 gNextActorUpdateMask;
 extern signed char gCurrentSublevel;
 extern ModelFile data_ov002_0211092c;
 extern daObjSwitch_c::Resources data_ov002_021098e8[];
-extern daObjSwitch_c::StateEntry data_ov002_0210e00c[];
-extern ModelFile data_ov002_0210dfd4;
-extern ClsnFile data_ov002_0210dfc4;
-extern ModelFile data_ov002_0210dfcc;
-extern ClsnFile data_ov002_0210dfbc;
+extern daObjSwitch_c::StateEntry sObjSwitchStateTable[];
+extern ModelFile gObjBoxSwitchModelFile;
+extern ClsnFile gObjBoxSwitchCollisionFile;
+extern ModelFile gObjStarSwitchModelFile;
+extern ClsnFile gObjStarSwitchCollisionFile;
 // local extern: the actual free definition accepts a scalar scale. The
 // genuine member call changes InitResources under 2004/b56; see the
 // committed experiment.
@@ -258,13 +258,13 @@ int daObjSwitch_c::CleanupResources()
 
 void daObjSwitch_c::CallStateBehavior() {
     int state = mState;
-    (this->*data_ov002_0210e00c[state].exec)();
+    (this->*sObjSwitchStateTable[state].exec)();
 }
 
 void daObjSwitch_c::SetState(int nextState) {
     mState = nextState;
     int state = mState;
-    (this->*data_ov002_0210e00c[state].init)();
+    (this->*sObjSwitchStateTable[state].init)();
 }
 
 void daObjSwitch_c::ResetTimers() {
@@ -429,12 +429,12 @@ int daObjSwitch_c::FindTargetStar() {
  * Their constructors and the destructor registrations make mwcc emit this TU's
  * static initializer; the five-entry state table adds the ten
  * pointer-to-member copies it performs afterwards. */
-ModelFile data_ov002_0210dfd4(ASSET_OBJ_BOX_SWITCH_BMD);
-ClsnFile data_ov002_0210dfc4(ASSET_OBJ_BOX_SWITCH_KCL);
-ModelFile data_ov002_0210dfcc(ASSET_OBJ_STAR_SWITCH_BMD);
-ClsnFile data_ov002_0210dfbc(ASSET_OBJ_STAR_SWITCH_KCL);
+ModelFile gObjBoxSwitchModelFile(ASSET_OBJ_BOX_SWITCH_BMD);
+ClsnFile gObjBoxSwitchCollisionFile(ASSET_OBJ_BOX_SWITCH_KCL);
+ModelFile gObjStarSwitchModelFile(ASSET_OBJ_STAR_SWITCH_BMD);
+ClsnFile gObjStarSwitchCollisionFile(ASSET_OBJ_STAR_SWITCH_KCL);
 
-daObjSwitch_c::StateEntry data_ov002_0210e00c[5] = {
+daObjSwitch_c::StateEntry sObjSwitchStateTable[5] = {
     {&daObjSwitch_c::StateIdleInit, &daObjSwitch_c::StateIdleMain},
     {&daObjSwitch_c::ResetTimers, &daObjSwitch_c::StatePressedMain},
     {&daObjSwitch_c::StateTickingInit, &daObjSwitch_c::StateTickingMain},

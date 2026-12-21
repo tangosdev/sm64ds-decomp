@@ -139,9 +139,9 @@ int daKrpa_c::CleanupResources() {
     gKeronpaModelFile.Release();
     return 1;
 }
-extern daKrpaState data_ov070_021236ac[];
+extern daKrpaState sKrpaStateTable[];
 void daKrpa_c::ChangeState(int state) {
-    this->mStateMethods = &data_ov070_021236ac[state];
+    this->mStateMethods = &sKrpaStateTable[state];
     this->EnterState();
 }
 void daKrpa_c::EnterState() {
@@ -450,7 +450,7 @@ int daKrpa_c::OnYoshiTryEat() {
  * destructor registration, then the eight {init,behavior} state-method
  * records copied in ascending table slot. */
 ModelFile gKeronpaModelFile(ASSET_KERONPA_BMD);
-daKrpaState data_ov070_021236ac[4] = {
+daKrpaState sKrpaStateTable[4] = {
     {(daKrpaStateMethod)&daKrpa_c::EnterIdle, (daKrpaStateMethod)&daKrpa_c::ExecuteIdle},
     {(daKrpaStateMethod)&daKrpa_c::EnterSpit, (daKrpaStateMethod)&daKrpa_c::ExecuteSpit},
     {(daKrpaStateMethod)&daKrpa_c::EnterEaten, (daKrpaStateMethod)&daKrpa_c::ExecuteEaten},

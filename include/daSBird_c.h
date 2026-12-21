@@ -66,8 +66,8 @@ struct daSBird_c : dActor_c {
  * (src/game/actors/d_a_s_bird.cpp): the model, file 1080, and the
  * animation, file 1081. d_a_demo.cpp's cutscene birds load through the same
  * two. */
-extern ModelFile data_ov009_02113c20;
-extern AnimFile data_ov009_02113c28;
+extern ModelFile gBirdModelFile;
+extern AnimFile gBirdFlyAnimationFile;
 
 typedef char daSBird_c_size_must_be_0x184[sizeof(daSBird_c) == 0x184 ? 1 : -1];
 

@@ -193,7 +193,7 @@ Bodies read: `InitResources`, `Behavior`, `Render`, `OnAimedAtWithEgg` and
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x3b0 | `mState` | `Behavior` uses it as the index into [data_ov079_02128280](../config/arm9/overlays/ov079/symbols.txt), a table of pointer-to-member handlers, and calls the one it selects; the king's camera-target update is skipped while it reads 9. |
+| 0x3b0 | `mState` | `Behavior` uses it as the index into [sBtnStateTable](../config/arm9/overlays/ov079/symbols.txt), a table of pointer-to-member handlers, and calls the one it selects; the king's camera-target update is skipped while it reads 9. |
 | 0x3bc | `mSpawnPosX` | `InitResources` copies `mPosX/mPosY/mPosZ` into 0x3bc/0x3c0/0x3c4 once. |
 | 0x3c0 | `mSpawnPosY` | as above. |
 | 0x3c4 | `mSpawnPosZ` | as above. |

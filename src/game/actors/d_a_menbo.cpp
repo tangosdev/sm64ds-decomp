@@ -10,10 +10,10 @@
  * four anims) are constructed and destructor-registered, then the eight
  * pointer-to-member descriptors at 0x021340e0 are copied into the four
  * state nodes. Entry is the first pair, update the second:
- *   data_ov090_021344e4  idle         St_Idle_Init       / _Main  anim 02134498
- *   data_ov090_02134514  patrol       St_Patrol_Init     / _Main  anim 02134480
- *   data_ov090_02134504  water rest   St_WaterRest_Init  / _Main  anim 02134490
- *   data_ov090_021344f4  water chase  St_WaterChase_Init / _Main  anim 02134488
+ *   sMenboIdleState  idle         St_Idle_Init       / _Main  anim 02134498
+ *   sMenboPatrolState  patrol       St_Patrol_Init     / _Main  anim 02134480
+ *   sMenboWaterRestState  water rest   St_WaterRest_Init  / _Main  anim 02134490
+ *   sMenboWaterChaseState  water chase  St_WaterChase_Init / _Main  anim 02134488
  * Idle and patrol hand off to water rest while mOnWater is set (the skeeter
  * is on the water line). Water chase hands back to idle when it clears.
  * Patrol itself speeds up when a player is close; that is not a fifth state.
@@ -75,17 +75,17 @@ struct MenboCylinderOffset {
 };
 extern MenboCylinderOffset data_ov090_0213412c;
 /* 8-byte file handles: filePtr is the loaded file. */
-extern AnimFile data_ov090_02134480;  /* patrol anim, file 0x3a1 */
-extern AnimFile data_ov090_02134488;  /* water-chase anim, file 0x3a0 */
-extern AnimFile data_ov090_02134490;  /* water-rest anim, file 0x3a2 */
-extern AnimFile data_ov090_02134498;  /* idle anim, file 0x3a3 */
-extern ModelFile data_ov090_021344a0; /* model, file 0x39f */
+extern AnimFile gMenboMove2AnimationFile;  /* patrol anim, file 0x3a1 */
+extern AnimFile gMenboMove1AnimationFile;  /* water-chase anim, file 0x3a0 */
+extern AnimFile gMenboWait1AnimationFile;  /* water-rest anim, file 0x3a2 */
+extern AnimFile gMenboWait2AnimationFile;  /* idle anim, file 0x3a3 */
+extern ModelFile gMenboModelFile; /* model, file 0x39f */
 /* Each node is the (entry, update) PMF pair the Behavior installs.
  * e4 idle, f4 water chase, 504 water rest, 514 patrol. */
-extern daMenbo_c::StateFn data_ov090_021344e4[2];
-extern daMenbo_c::StateFn data_ov090_021344f4[2];
-extern daMenbo_c::StateFn data_ov090_02134504[2];
-extern daMenbo_c::StateFn data_ov090_02134514[2];
+extern daMenbo_c::StateFn sMenboIdleState[2];
+extern daMenbo_c::StateFn sMenboWaterChaseState[2];
+extern daMenbo_c::StateFn sMenboWaterRestState[2];
+extern daMenbo_c::StateFn sMenboPatrolState[2];
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
  * off screen. Actor ID 0xbf is PLAYER. gGameMode is the current game
@@ -304,9 +304,9 @@ int daMenbo_c::St_Idle_Main() {
     if (v >= 0x3b)
         mAnimLoops += 1;
     if (mAnimLoops > 2 || this->UpdateChaseTarget() == 1)
-        this->SetState(data_ov090_02134514);
+        this->SetState(sMenboPatrolState);
     if (mOnWater == 1)
-        this->SetState(data_ov090_02134504);
+        this->SetState(sMenboWaterRestState);
     return 1;
 }
 
@@ -314,7 +314,7 @@ int daMenbo_c::St_Idle_Main() {
 int daMenbo_c::St_Idle_Init() {
     mAnimLoops = 0;
     mAnimSpeed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov090_02134498.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboWait2AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -451,11 +451,11 @@ int daMenbo_c::St_Patrol_Main() {
     }
 
     if (mAnimLoops > 0x1e && mFarLatch == 0) {
-        SetState(data_ov090_021344e4);
+        SetState(sMenboIdleState);
     }
 
     if (mOnWater == 1) {
-        SetState(data_ov090_02134504);
+        SetState(sMenboWaterRestState);
     }
 
     return 1;
@@ -467,7 +467,7 @@ int daMenbo_c::St_Patrol_Init() {
     mSpeedHoldTimer = 0;
     mWanderTimer = 50;
     mAnimLoops = 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov090_02134480.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboMove2AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -483,11 +483,11 @@ int daMenbo_c::St_WaterRest_Main() {
         mAnchorPos.y = mPos.y;
         mAnchorPos.z = mPos.z;
         mTargetAngleY = (u16)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) << 0xd);
-        this->SetState(data_ov090_021344e4);
+        this->SetState(sMenboIdleState);
     }
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x100, 0x100);
     if (mStateTimer == 0)
-        this->SetState(data_ov090_021344f4);
+        this->SetState(sMenboWaterChaseState);
     return 1;
 }
 
@@ -505,7 +505,7 @@ int daMenbo_c::St_WaterRest_Init() {
     r = RandomIntInternal(&data_0209e650.value);
     mStateTimer = (short)(((r >> 8) & 0x1f) + 150);
     mAnimSpeed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov090_02134490.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboWait1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -531,7 +531,7 @@ int daMenbo_c::St_WaterChase_Main() {
         if (mAnmModel.Finished()) {
             mAnimLoops++;
             if (mAnimLoops > 0x14)
-                this->SetState(data_ov090_02134504);
+                this->SetState(sMenboWaterRestState);
         }
     }
 
@@ -540,7 +540,7 @@ int daMenbo_c::St_WaterChase_Main() {
         mAnchorPos.y = mPos.y;
         mAnchorPos.z = mPos.z;
         mTargetAngleY = (u16)(((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) << 13);
-        this->SetState(data_ov090_021344e4);
+        this->SetState(sMenboIdleState);
     }
 
     return 1;
@@ -548,7 +548,7 @@ int daMenbo_c::St_WaterChase_Main() {
 
 /* Water-chase entry. The 0x40000000 flag is passed straight through. */
 int daMenbo_c::St_WaterChase_Init() {
-    mAnmModel.SetAnim((BCA_File *)data_ov090_02134488.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mAnimSpeed = 0x1000;
     mAnimLoops = 0;
     return 1;
@@ -579,11 +579,11 @@ void daMenbo_c::UpdateModelMatrix() {
 /* The model and the four anims, released in this order. */
 int daMenbo_c::CleanupResources()
 {
-    data_ov090_021344a0.Release();
-    data_ov090_02134488.Release();
-    data_ov090_02134480.Release();
-    data_ov090_02134490.Release();
-    data_ov090_02134498.Release();
+    gMenboModelFile.Release();
+    gMenboMove1AnimationFile.Release();
+    gMenboMove2AnimationFile.Release();
+    gMenboWait1AnimationFile.Release();
+    gMenboWait2AnimationFile.Release();
     return 1;
 }
 
@@ -715,12 +715,12 @@ int daMenbo_c::InitResources()
     Vector3 pos;
     Vector3 v;
 
-    f = dExtSimpleModel_c::LoadFile(data_ov090_021344a0);
+    f = dExtSimpleModel_c::LoadFile(gMenboModelFile);
     mAnmModel.SetFile(f, 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov090_02134488);
-    dExtFrameCtrl_c::LoadFile(data_ov090_02134480);
-    dExtFrameCtrl_c::LoadFile(data_ov090_02134490);
-    dExtFrameCtrl_c::LoadFile(data_ov090_02134498);
+    dExtFrameCtrl_c::LoadFile(gMenboMove1AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMenboMove2AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMenboWait1AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMenboWait2AnimationFile);
 
     mTerminalVelocity = -0x3c000;
 
@@ -746,7 +746,7 @@ int daMenbo_c::InitResources()
         mAnchorPos.x = mPos.x;
         mAnchorPos.y = mPos.y;
         mAnchorPos.z = mPos.z;
-        this->SetState(data_ov090_021344f4);
+        this->SetState(sMenboWaterChaseState);
         return 1;
     }
 
@@ -781,7 +781,7 @@ int daMenbo_c::InitResources()
         mAnchorPos.z = mPos.z;
 
         if (mOnWater != 0) {
-            this->SetState(data_ov090_021344f4);
+            this->SetState(sMenboWaterChaseState);
             return 1;
         }
 
@@ -792,7 +792,7 @@ int daMenbo_c::InitResources()
             mPrevAngle.y = mTargetAngleY;
             mAngle.y = mPrevAngle.y;
         }
-        this->SetState(data_ov090_021344e4);
+        this->SetState(sMenboIdleState);
     }
 
     return 1;
@@ -818,24 +818,24 @@ s32 daMenbo_c::OnYoshiTryEat()
 /* The five file handles and the four state nodes. mwccarm emits
    __sinit_d_a_menbo.cpp from these definitions: construct+register for each
    handle, then the eight PMF descriptor copies. */
-ModelFile data_ov090_021344a0(0x39f);
-AnimFile data_ov090_02134488(0x3a0);
-AnimFile data_ov090_02134480(0x3a1);
-AnimFile data_ov090_02134490(0x3a2);
-AnimFile data_ov090_02134498(0x3a3);
-daMenbo_c::StateFn data_ov090_021344f4[2] = {
+ModelFile gMenboModelFile(0x39f);
+AnimFile gMenboMove1AnimationFile(0x3a0);
+AnimFile gMenboMove2AnimationFile(0x3a1);
+AnimFile gMenboWait1AnimationFile(0x3a2);
+AnimFile gMenboWait2AnimationFile(0x3a3);
+daMenbo_c::StateFn sMenboWaterChaseState[2] = {
     &daMenbo_c::St_WaterChase_Init,
     &daMenbo_c::St_WaterChase_Main,
 };
-daMenbo_c::StateFn data_ov090_02134504[2] = {
+daMenbo_c::StateFn sMenboWaterRestState[2] = {
     &daMenbo_c::St_WaterRest_Init,
     &daMenbo_c::St_WaterRest_Main,
 };
-daMenbo_c::StateFn data_ov090_02134514[2] = {
+daMenbo_c::StateFn sMenboPatrolState[2] = {
     &daMenbo_c::St_Patrol_Init,
     &daMenbo_c::St_Patrol_Main,
 };
-daMenbo_c::StateFn data_ov090_021344e4[2] = {
+daMenbo_c::StateFn sMenboIdleState[2] = {
     &daMenbo_c::St_Idle_Init,
     &daMenbo_c::St_Idle_Main,
 };

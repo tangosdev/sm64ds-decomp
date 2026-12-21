@@ -210,12 +210,12 @@ static inline int IsActorID(dActor_c *actor, int id) {
    dBgW_Kc::LoadFile. */
 /* -------------------------------------------------------------------------- */
 ModelFile data_ov102_0214e800(0x800e);                   /* ITEM/VS BMD */
-ModelFile data_ov102_0214e7e8(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
-ModelFile data_ov102_0214e808(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
-ModelFile data_ov102_0214e7f0(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
-ModelFile data_ov102_0214e7d8(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
-ModelFile data_ov102_0214e7e0(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
-AnimFile data_ov102_0214e7f8(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
+ModelFile gHatenaBoxModelFile(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
+ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
+ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
+ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
+ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
+AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
 ClsnFile data_ov102_0214e7d0(0x800d);                    /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables
@@ -299,9 +299,9 @@ int daObjHatenaBlock_c::InitResources()
     void *modelFile = 0;
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case 0:   /* HATENA_BLOCK */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7e8);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov102_0214e808), 1, 0x19);
-        mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov102_0214e7f8), 0, 0x1000, 0);
+        modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, 0x19);
+        mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), 0, 0x1000, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 1:   /* ITEM_BLOCK */
@@ -309,17 +309,17 @@ int daObjHatenaBlock_c::InitResources()
         modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e800);
         break;
     case 3:   /* CAP_BLOCK_M */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7f0);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxMModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 5:   /* CAP_BLOCK_L */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7d8);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxLModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 4:   /* CAP_BLOCK_W */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7e0);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxWModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
@@ -499,9 +499,9 @@ int daObjHatenaBlock_c::CleanupResources()
 
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case 0:   /* HATENA_BLOCK */
-        data_ov102_0214e7e8.Release();
-        data_ov102_0214e808.Release();
-        data_ov102_0214e7f8.Release();
+        gHatenaBoxModelFile.Release();
+        gHatenaKaraboxModelFile.Release();
+        gHatenaKaraboxAnimationFile.Release();
         gBombheiModelFile.Release();
         break;
     case 1:   /* ITEM_BLOCK */
@@ -509,17 +509,17 @@ int daObjHatenaBlock_c::CleanupResources()
         data_ov102_0214e800.Release();
         break;
     case 3:   /* CAP_BLOCK_M */
-        data_ov102_0214e7f0.Release();
+        gObjCapBoxMModelFile.Release();
         data_ov002_0210da40.Release();
         gBombheiModelFile.Release();
         break;
     case 5:   /* CAP_BLOCK_L */
-        data_ov102_0214e7d8.Release();
+        gObjCapBoxLModelFile.Release();
         data_ov002_0210d9a0.Release();
         gBombheiModelFile.Release();
         break;
     case 4:   /* CAP_BLOCK_W */
-        data_ov102_0214e7e0.Release();
+        gObjCapBoxWModelFile.Release();
         data_ov002_0210d9c0.Release();
         gBombheiModelFile.Release();
     }

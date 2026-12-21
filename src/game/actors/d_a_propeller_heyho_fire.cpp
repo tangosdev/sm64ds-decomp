@@ -40,7 +40,7 @@ struct BMD_File;
    record both loads (0x020fee10, 0x020fefc0) as `overlays(65,75)`; ov065's
    row there is the one unambiguous `kind:bss`, and CleanupResources already
    named it. It is the fireball's shared model file. */
-extern ModelFile data_ov065_0211d610;
+extern ModelFile gYureiMuchoBallModelFile;
 /* The one state. InitState0 then State0. The initializer copies the two
    member pointers into data_ov002_02111190, which InitResources installs. */
 extern daPropeller_Heyho_Fire_c::State data_ov002_02111190;
@@ -146,7 +146,7 @@ void daPropeller_Heyho_Fire_c::UpdateModelMatrix() {
 
 /* Releases the shared file InitResources claimed. */
 int daPropeller_Heyho_Fire_c::CleanupResources() {
-    data_ov065_0211d610.Release();
+    gYureiMuchoBallModelFile.Release();
     return 1;
 }
 
@@ -187,7 +187,7 @@ int daPropeller_Heyho_Fire_c::Behavior() {
 }
 
 int daPropeller_Heyho_Fire_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov065_0211d610);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
     if (mModel.SetFile(file, 1, -1) == 0)
         return 0;
     unk_358 = param1 & 0xff;

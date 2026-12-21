@@ -20,8 +20,8 @@ enum d_a_obj_wanwan_shutter_AssetId {
 
 /* This overlay's file handles and collision-parameter block. The two handles
    are constructed by this TU's static initializer. */
-extern ModelFile data_ov014_021149c0; /* the BMD model */
-extern ClsnFile data_ov014_021149b8;  /* the KCL collision mesh */
+extern ModelFile gBWanShutterModelFile; /* the BMD model */
+extern ClsnFile gBWanShutterCollisionFile;  /* the KCL collision mesh */
 extern CLPS_Block data_ov014_02114558;
 
 /* Reconstructed source-style name. Historical alias: ChainChompFence_Spawn.
@@ -38,11 +38,11 @@ daObjWanwanShutter_c *daObjWanwanShutter_c_classInit(void) {
 /* Vtable slot 0. Loads the fence's model and collision mesh and plants both at
    the actor's position. Scale 0x1000 is 1.0. */
 int daObjWanwanShutter_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov014_021149c0), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBWanShutterModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov014_021149b8);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gBWanShutterCollisionFile);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov014_02114558);
     }
     return 1;
@@ -65,8 +65,8 @@ int daObjWanwanShutter_c::Render() {
 int daObjWanwanShutter_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov014_021149c0.Release();
-    data_ov014_021149b8.Release();
+    gBWanShutterModelFile.Release();
+    gBWanShutterCollisionFile.Release();
     return 1;
 }
 
@@ -109,5 +109,5 @@ void daObjWanwanShutter_c::Break() {
 
 /* Source order is construction order: model file 1447, then the collision
  * file 1448. The compiler registers each destructor beside the object. */
-ModelFile data_ov014_021149c0(ASSET_B_WAN_SHUTTER_BMD);
-ClsnFile data_ov014_021149b8(ASSET_B_WAN_SHUTTER_KCL);
+ModelFile gBWanShutterModelFile(ASSET_B_WAN_SHUTTER_BMD);
+ClsnFile gBWanShutterCollisionFile(ASSET_B_WAN_SHUTTER_KCL);

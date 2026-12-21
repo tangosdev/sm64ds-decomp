@@ -150,14 +150,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov090_021345a4",
+      "symbol": "gHojiroModelFile",
       "address": "0x021345a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x325; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov090_021345ac",
+      "symbol": "gHojiroSwimAnimationFile",
       "address": "0x021345ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -606,7 +606,7 @@
       "source": "0x02134098",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021345a4",
+      "symbol": "gHojiroModelFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021345a4"
@@ -636,7 +636,7 @@
       "source": "0x021340a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021345ac",
+      "symbol": "gHojiroSwimAnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021345ac"

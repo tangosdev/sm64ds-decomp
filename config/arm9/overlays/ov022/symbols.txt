@@ -261,16 +261,16 @@ gFlKomaDCollisionFile kind:bss addr:0x02114528
 gFlKomaDModelFile kind:bss addr:0x02114530
 @606 kind:bss addr:0x02114538
 @392 kind:bss addr:0x02114544
-data_ov022_02114550 kind:bss addr:0x02114550
-data_ov022_02114558 kind:bss addr:0x02114558
+gFlBlockCollisionFile kind:bss addr:0x02114550
+gFlBlockModelFile kind:bss addr:0x02114558
 @377 kind:bss addr:0x02114560
 @376 kind:bss addr:0x0211456c
-data_ov022_02114578 kind:bss addr:0x02114578
-data_ov022_02114580 kind:bss addr:0x02114580
+gFlLondonCollisionFile kind:bss addr:0x02114578
+gFlLondonModelFile kind:bss addr:0x02114580
 @418 kind:bss addr:0x02114588
 @417 kind:bss addr:0x02114594
-data_ov022_021145a0 kind:bss addr:0x021145a0
-data_ov022_021145a8 kind:bss addr:0x021145a8
+gFlShisoCollisionFile kind:bss addr:0x021145a0
+gFlShisoModelFile kind:bss addr:0x021145a8
 @126 kind:bss addr:0x021145b0
 @125 kind:bss addr:0x021145bc
 gdaObjFl_UkiyukaFlShisoCollisionFile kind:bss addr:0x021145c8
@@ -286,8 +286,8 @@ FloatingFloorLllBig_ModelFile kind:bss addr:0x02114620
 data_ov022_02114628 kind:bss addr:0x02114628
 data_ov022_0211462c kind:bss addr:0x0211462c ambiguous
 data_ov022_02114634 kind:bss addr:0x02114634
-data_ov022_02114640 kind:bss addr:0x02114640
-data_ov022_02114648 kind:bss addr:0x02114648
+gFlKuzureCollisionFile kind:bss addr:0x02114640
+gFlKuzureModelFile kind:bss addr:0x02114648
 @357 kind:bss addr:0x02114650
 @358 kind:bss addr:0x0211465c
 gFlLogModelFile kind:bss addr:0x02114668

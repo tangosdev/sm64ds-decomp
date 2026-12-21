@@ -323,7 +323,7 @@
       "evidence": "compiler-local destructor-registration node for gdaRNkNokonokoWait2AnimationFile"
     },
     {
-      "symbol": "data_ov062_0211e0a4",
+      "symbol": "sRNkStateTable",
       "address": "0x0211e0a4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1170,7 +1170,7 @@
       "source": "0x211d628",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e0a4",
+      "symbol": "sRNkStateTable",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e0a4"

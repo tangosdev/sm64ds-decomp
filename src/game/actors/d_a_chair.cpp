@@ -21,7 +21,7 @@
 //   twins (player copy, diff, normal, hurt pos): a Vector3 local emits its
 //   destructor call. Copying player->mPos.x field by field changes State2's
 //   size.
-// - g_profile_CHAIR is not in this TU. data_ov020_02114af0 is the model
+// - g_profile_CHAIR is not in this TU. gChairModelFile is the model
 //   handle.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -45,7 +45,7 @@ enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 
 /* The chair model's shared file, defined at the end of this file so the
  * constructor does not enter .text. Init loads it, Cleanup releases it. */
-extern ModelFile data_ov020_02114af0;
+extern ModelFile gChairModelFile;
 
 /* Actor IDs from the ROM's actor table. */
 enum ChairActorId {
@@ -72,7 +72,7 @@ daChair_c *daChair_c_classInit(void) {
 }
 
 s32 daChair_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov020_02114af0);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gChairModelFile);
     mModel.SetFile(file, 1, -1);
     mShadowModel.InitCylinder();
     mWithMeshClsn.Init(this, 0x32000, 0x64000, 0, 0);
@@ -117,7 +117,7 @@ s32 daChair_c::Render() {
 }
 
 s32 daChair_c::CleanupResources() {
-    data_ov020_02114af0.Release();
+    gChairModelFile.Release();
     return 1;
 }
 
@@ -372,7 +372,7 @@ void daChair_c::State3() {
     }
 }
 
-ModelFile data_ov020_02114af0(ASSET_CHAIR_BMD);
+ModelFile gChairModelFile(ASSET_CHAIR_BMD);
 
 extern "C" SpawnInfo<daChair_c> g_profile_CHAIR = {
     daChair_c_classInit, 326, 326, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000};

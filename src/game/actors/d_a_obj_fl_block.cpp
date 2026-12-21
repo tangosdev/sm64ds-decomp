@@ -39,8 +39,8 @@ enum daObjFl_Block_c_AssetId { ASSET_FL_BLOCK_BMD = 0x05f1, ASSET_FL_BLOCK_KCL =
 /* This TU's two file handles: the block model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
  * end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov022_02114558;
-extern ClsnFile data_ov022_02114550;
+extern ModelFile gFlBlockModelFile;
+extern ClsnFile gFlBlockCollisionFile;
 extern CLPS_Block data_ov064_0211bb0c;
 
 extern "C" {
@@ -79,11 +79,11 @@ void daObjFl_Block_c::OnStoodOn(dActor_c *other) {
 }
 
 s32 daObjFl_Block_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov022_02114558), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gFlBlockModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov022_02114550);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gFlBlockCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov064_0211bb0c);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
@@ -124,16 +124,16 @@ s32 daObjFl_Block_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov022_02114558.Release();
-    data_ov022_02114550.Release();
+    gFlBlockModelFile.Release();
+    gFlBlockCollisionFile.Release();
     return 1;
 }
 
 /* Source order is construction order: model file 1521, collision file 1522.
  * __sinit_d_a_obj_fl_block.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov022_02114558(ASSET_FL_BLOCK_BMD);
-ClsnFile data_ov022_02114550(ASSET_FL_BLOCK_KCL);
+ModelFile gFlBlockModelFile(ASSET_FL_BLOCK_BMD);
+ClsnFile gFlBlockCollisionFile(ASSET_FL_BLOCK_KCL);
 
 extern "C" SpawnInfo<daObjFl_Block_c> g_profile_FL_BLOCK = {
     daObjFl_Block_c_classInit, 74, 282, 0x00000002, 0x00080000, 0x00150000, 0x02000000, 0x02000000};

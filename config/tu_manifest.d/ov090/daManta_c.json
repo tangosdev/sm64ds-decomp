@@ -210,7 +210,7 @@
       "evidence": "compiler-generated anim resource destructor-registration node"
     },
     {
-      "symbol": "data_ov090_0213454c",
+      "symbol": "sMantaSwimState",
       "address": "0x0213454c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -381,7 +381,7 @@
       "source": "0x02133f48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_0213454c",
+      "symbol": "sMantaSwimState",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x0213454c"

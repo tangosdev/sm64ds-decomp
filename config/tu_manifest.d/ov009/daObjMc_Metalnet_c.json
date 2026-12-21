@@ -126,14 +126,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov009_02113e88",
+      "symbol": "gMcMetalnetCollisionFile",
       "address": "0x02113e88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x692 through _ZN8ClsnFileC1Ej"
     },
     {
-      "symbol": "data_ov009_02113e90",
+      "symbol": "gMcMetalnetModelFile",
       "address": "0x02113e90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -144,14 +144,14 @@
       "address": "0x02113e98",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov009_02113e88"
+      "evidence": "compiler-local destructor-registration node for gMcMetalnetCollisionFile"
     },
     {
       "symbol": "@400",
       "address": "0x02113ea4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov009_02113e90"
+      "evidence": "compiler-local destructor-registration node for gMcMetalnetModelFile"
     }
   ],
   "notes": [
@@ -505,7 +505,7 @@
       "source": "0x02112aa8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e90",
+      "symbol": "gMcMetalnetModelFile",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113e90"
@@ -535,7 +535,7 @@
       "source": "0x02112ab8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e88",
+      "symbol": "gMcMetalnetCollisionFile",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113e88"

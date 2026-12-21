@@ -25,8 +25,8 @@ enum d_a_obj_mc_metalnet_AssetId { ASSET_MC_METALNET_BMD = 0x0691, ASSET_MC_META
 /* The net's collision properties. */
 extern CLPS_Block data_ov009_02112bf8;
 
-extern ModelFile data_ov009_02113e90; /* the net's BMD        */
-extern ClsnFile data_ov009_02113e88;  /* its collision KCL    */
+extern ModelFile gMcMetalnetModelFile; /* the net's BMD        */
+extern ClsnFile gMcMetalnetCollisionFile;  /* its collision KCL    */
 
 /* The global mode byte. Unnamed in config; compared against 1 in fifty-odd
    places across the tree, always to mean "not the ordinary single-player run". */
@@ -62,11 +62,11 @@ daObjMc_Metalnet_c *daObjMc_Metalnet_c_classInit(void) {
  *   otherwise               the net is removed once the player has 150 stars.
  * Either way, mode 1 short-circuits both and the net always stays. */
 s32 daObjMc_Metalnet_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov009_02113e90), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gMcMetalnetModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov009_02113e88);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gMcMetalnetCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov009_02112bf8);
 
     if ((param1 & 0xff) == 0xff) {
@@ -111,8 +111,8 @@ s32 daObjMc_Metalnet_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov009_02113e90.Release();
-    data_ov009_02113e88.Release();
+    gMcMetalnetModelFile.Release();
+    gMcMetalnetCollisionFile.Release();
     return 1;
 }
 
@@ -128,8 +128,8 @@ s32 daObjMc_Metalnet_c::CleanupResources() {
    body -- then dBgActor_c's dExtSimpleModel_c and dBgW_KcMbg, then dActor_c. This class
    adds no member with a destructor of its own. */
 
-ModelFile data_ov009_02113e90(ASSET_MC_METALNET_BMD);
-ClsnFile data_ov009_02113e88(ASSET_MC_METALNET_KCL);
+ModelFile gMcMetalnetModelFile(ASSET_MC_METALNET_BMD);
+ClsnFile gMcMetalnetCollisionFile(ASSET_MC_METALNET_KCL);
 
 extern "C" SpawnInfo<daObjMc_Metalnet_c> g_profile_MC_METALNET = {daObjMc_Metalnet_c_classInit,
                                                                   339,

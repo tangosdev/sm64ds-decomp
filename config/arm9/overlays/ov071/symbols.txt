@@ -147,7 +147,7 @@ g_profile_CASKET kind:data(any) addr:0x02122eb0 ambiguous
 data_ov071_02122ecc kind:data(any) addr:0x02122ecc
 data_ov071_02122ef4 kind:data(any) addr:0x02122ef4
 _ZTV13daObjCasket_c kind:data(any) addr:0x02122efc
-data_ov071_02122f80 kind:bss addr:0x02122f80
+gSpiderModelFile kind:bss addr:0x02122f80
 gSpiderWalkAnimationFile kind:bss addr:0x02122f88
 @503 kind:bss addr:0x02122f90
 @502 kind:bss addr:0x02122f9c
@@ -164,8 +164,8 @@ data_ov071_0212306c kind:bss addr:0x0212306c ambiguous
 gEyknStates kind:bss addr:0x02123088
 data_ov071_021230b8 kind:bss addr:0x021230b8
 @660 kind:bss addr:0x021230c4
-data_ov071_021230d0 kind:bss addr:0x021230d0
-data_ov071_021230d8 kind:bss addr:0x021230d8
+gCasketModelFile kind:bss addr:0x021230d0
+gCasketCollisionFile kind:bss addr:0x021230d8
 @645 kind:bss addr:0x021230e0
 @646 kind:bss addr:0x021230ec
 data_ov071_021230f8 kind:bss addr:0x021230f8

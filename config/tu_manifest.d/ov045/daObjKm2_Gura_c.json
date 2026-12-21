@@ -123,14 +123,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov045_02113220",
+      "symbol": "gKm2GuraModelFile",
       "address": "0x02113220",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 1631"
     },
     {
-      "symbol": "data_ov045_02113228",
+      "symbol": "gKm2GuraCollisionFile",
       "address": "0x02113228",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -207,7 +207,7 @@
       "source": "0x02112fdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02113220",
+      "symbol": "gKm2GuraModelFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02113220"
@@ -217,7 +217,7 @@
       "source": "0x02112fe0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02113228",
+      "symbol": "gKm2GuraCollisionFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02113228"
@@ -617,7 +617,7 @@
       "source": "0x021123a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02113220",
+      "symbol": "gKm2GuraModelFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02113220"
@@ -647,7 +647,7 @@
       "source": "0x021123b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02113228",
+      "symbol": "gKm2GuraCollisionFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02113228"
@@ -775,7 +775,7 @@
   "notes": [
     "The class name daObjKm2_Gura_c and profile ID KM2_GURA survive in the ROM. daObjKm2_Gura_c_classInit, g_profile_KM2_GURA, and d_a_obj_km2_gura.cpp are source-style reconstructions supported by the registry relationship and later EAD conventions.",
     "Historical community class and lifecycle aliases are retained in symbols/actor_renames.tsv.",
-    "The static initializer at 0x02112358 is this TU's compiler __sinit_. data_ov045_02113220 (file 1631) and data_ov045_02113228 (file 1632) are the two objects it constructs. Registration nodes @362 and @363 were renamed to @973 and @975 because ov036 already owns those temps. No new data was added.",
+    "The static initializer at 0x02112358 is this TU's compiler __sinit_. gKm2GuraModelFile (file 1631) and gKm2GuraCollisionFile (file 1632) are the two objects it constructs. Registration nodes @362 and @363 were renamed to @973 and @975 because ov036 already owns those temps. No new data was added.",
     "LOCAL WORKER NOTE: this machine stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to this tree stock build and to the strict control, while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container fields outside every module range. The content proof is the same either way: moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, 106/106 modules, and the five owned ranges identical."
   ],
   "verification": {

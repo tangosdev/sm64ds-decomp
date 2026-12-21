@@ -694,63 +694,63 @@
       "evidence": "compiler-generated destructor-registration node for the 0x444 resource handle"
     },
     {
-      "symbol": "data_ov100_021488a4",
+      "symbol": "sDoorCharIntroState",
       "address": "0x021488a4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488b4",
+      "symbol": "sDoorStayClosedState",
       "address": "0x021488b4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488c4",
+      "symbol": "sDoorTalkingToPlayerState",
       "address": "0x021488c4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488d4",
+      "symbol": "sDoorUnlockingWithStarState",
       "address": "0x021488d4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488e4",
+      "symbol": "sDoorUnlockingWithKeyState",
       "address": "0x021488e4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488f4",
+      "symbol": "sDoorOpenCloseState",
       "address": "0x021488f4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_02148904",
+      "symbol": "sDoorCharChangeState",
       "address": "0x02148904",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_02148914",
+      "symbol": "sDoorOpenCloseNearEndState",
       "address": "0x02148914",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_02148924",
+      "symbol": "sDoorWaitState",
       "address": "0x02148924",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -763,7 +763,7 @@
     "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed (SetState's argument types, the int/void* return of func_ov100_02145370, data_0209caa0 as bytes, words or a three-word struct, data_ov100_02148204 as bytes or a 16-byte entry) the TU keeps one spelling and casts at the call sites; every caller reproduces with it. The nine state tables are declared as the int include/decl_common.h gives two of them, and the helpers' daPly_c calls are member calls through include/daPly_c.h.",
     "Eighteen of the helpers, InitResources and the factory were C sources; they compile as C++ here. Their stack vectors stay a plain three-word struct so they carry no destructor. The six static offsets are function-local Vector3s. InitResources copies the door matrix into both models through a twelve-word array struct (the struct-copy lever of notes/cpp-class-form.md).",
     "InitResources is now the real daDoor_c::InitResources method rather than a C free function taking the object explicitly; the redundant (u32) cast on the param1 shift is still what keeps the offset folded into both accesses.",
-    "Fourteen helpers (the St_* members, 0x02144468..0x02144cf8) are the enter/execute members of the door's nine states: pointer-to-member constants at ov100 0x021480d4..0x02148144, copied by the module's static initializer into the 16-byte tables data_ov100_021488a4..data_ov100_02148924. SetState stores a state at +0x140 and calls its enter half; Behavior calls the execute half.",
+    "Fourteen helpers (the St_* members, 0x02144468..0x02144cf8) are the enter/execute members of the door's nine states: pointer-to-member constants at ov100 0x021480d4..0x02148144, copied by the module's static initializer into the 16-byte tables sDoorCharIntroState..sDoorWaitState. SetState stores a state at +0x140 and calls its enter half; Behavior calls the execute half.",
     "Folded __sinit_ov100_02147698: the eleven model-flavor and one animation SharedFilePtr-flavored resource handles, their twelve compiler-generated registration nodes and the nine {enter, execute} state records now emit from this TU. The six function-local Vector3 statics are declared in the functions that construct them; their guards extend this TU's .bss claim down to 0x0214870c.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way.",
     "Collision property member calls replace local helper declarations. Reconciled 18 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (96 sections, 326 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -2227,7 +2227,7 @@
       "source": "0x02147a10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488b4",
+      "symbol": "sDoorStayClosedState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488b4"
@@ -2247,7 +2247,7 @@
       "source": "0x02147a18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488c4",
+      "symbol": "sDoorTalkingToPlayerState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488c4"
@@ -2277,7 +2277,7 @@
       "source": "0x02147a24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488d4",
+      "symbol": "sDoorUnlockingWithStarState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488d4"
@@ -2307,7 +2307,7 @@
       "source": "0x02147a30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488e4",
+      "symbol": "sDoorUnlockingWithKeyState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488e4"
@@ -2337,7 +2337,7 @@
       "source": "0x02147a3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488f4",
+      "symbol": "sDoorOpenCloseState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488f4"
@@ -2367,7 +2367,7 @@
       "source": "0x02147a48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148904",
+      "symbol": "sDoorCharChangeState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148904"
@@ -2397,7 +2397,7 @@
       "source": "0x02147a54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148914",
+      "symbol": "sDoorOpenCloseNearEndState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148914"
@@ -2427,7 +2427,7 @@
       "source": "0x02147a60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148924",
+      "symbol": "sDoorWaitState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148924"
@@ -2447,7 +2447,7 @@
       "source": "0x02147a68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488a4",
+      "symbol": "sDoorCharIntroState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488a4"

@@ -57,8 +57,8 @@ extern const s16 sTTCPendulumInitialAccels[4] = {
     13,
     0,
 };
-extern ModelFile data_ov065_0211d88c;
-extern ClsnFile data_ov065_0211d894;
+extern ModelFile gCtMechaObj03ModelFile;
+extern ClsnFile gCtMechaObj03CollisionFile;
 extern CLPS_Block data_ov035_02112198;
 
 daObjCtMecha03_c *daObjCtMecha03_c_classInit() {
@@ -80,7 +80,7 @@ int daObjCtMecha03_c::InitResources() {
     void *bmd;
     void *kcl;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov065_0211d88c);
+    bmd = dExtSimpleModel_c::LoadFile(gCtMechaObj03ModelFile);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
     mShadowModel.InitCuboid();
 
@@ -92,7 +92,7 @@ int daObjCtMecha03_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
-    kcl = dBgW_Kc::LoadFile(data_ov065_0211d894);
+    kcl = dBgW_Kc::LoadFile(gCtMechaObj03CollisionFile);
     mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112198);
 
     mMeshCollider.SetClipRadius(0x300000);
@@ -154,8 +154,8 @@ int daObjCtMecha03_c::Render() {
 int daObjCtMecha03_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211d88c.Release();
-    data_ov065_0211d894.Release();
+    gCtMechaObj03ModelFile.Release();
+    gCtMechaObj03CollisionFile.Release();
     return 1;
 }
 
@@ -210,5 +210,5 @@ void daObjCtMecha03_c::UpdateShadow() {
  * the otherwise homeless D2 variant. */
 
 /* Resource handles constructed by this TU's static initializer. */
-ModelFile data_ov065_0211d88c(ASSET_CT_MECHA_OBJ03_BMD);
-ClsnFile data_ov065_0211d894(ASSET_CT_MECHA_OBJ03_KCL);
+ModelFile gCtMechaObj03ModelFile(ASSET_CT_MECHA_OBJ03_BMD);
+ClsnFile gCtMechaObj03CollisionFile(ASSET_CT_MECHA_OBJ03_KCL);

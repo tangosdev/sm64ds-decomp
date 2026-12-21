@@ -7,7 +7,7 @@
  * under defer_codegen off. daFRing_c_classInit is last. Was BowserShockwaves.
  */
 /* Notes:
- * - data_ov060_0211b208 / 0211b1f8 / 0211b200 are the model, animation and
+ * - gKpaShwaveModelFile / 0211b1f8 / 0211b200 are the model, animation and
  *   texture-sequence handles. LoadFile takes the handle and SetAnim /
  *   Prepare read its filePtr.
  * - data_ov048_021115e4 / 021115f4 are the BMA and BTA this TU's
@@ -33,9 +33,9 @@ enum daFRing_c_AssetId {
 
 int data_ov060_0211ab20[] = {0x787, 0x800, 0x0f0f, 0x1000};
 
-extern AnimFile data_ov060_0211b1f8;
-extern TexSeqFile data_ov060_0211b200;
-extern ModelFile data_ov060_0211b208;
+extern AnimFile gKpaShwaveAnimationFile;
+extern TexSeqFile gKpaShwaveTextureSequenceFile;
+extern ModelFile gKpaShwaveModelFile;
 
 extern BMA_File data_ov048_021115e4;
 extern BTA_File data_ov048_021115f4;
@@ -43,9 +43,9 @@ extern BTA_File data_ov048_021115f4;
 daFRing_c::~daFRing_c() {}
 
 s32 daFRing_c::CleanupResources() {
-    data_ov060_0211b208.Release();
-    data_ov060_0211b1f8.Release();
-    data_ov060_0211b200.Release();
+    gKpaShwaveModelFile.Release();
+    gKpaShwaveAnimationFile.Release();
+    gKpaShwaveTextureSequenceFile.Release();
     return 1;
 }
 
@@ -95,32 +95,32 @@ s32 daFRing_c::Behavior() {
 }
 
 s32 daFRing_c::InitResources() {
-    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(data_ov060_0211b208), 1, 0x13);
-    mAnmModel2.SetFile((BMD_File *)data_ov060_0211b208.filePtr, 1, 0x13);
+    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile), 1, 0x13);
+    mAnmModel2.SetFile((BMD_File *)gKpaShwaveModelFile.filePtr, 1, 0x13);
 
-    dExtFrameCtrl_c::LoadFile(data_ov060_0211b1f8);
-    dExtAnmTexPat_c::LoadFile(data_ov060_0211b200);
+    dExtFrameCtrl_c::LoadFile(gKpaShwaveAnimationFile);
+    dExtAnmTexPat_c::LoadFile(gKpaShwaveTextureSequenceFile);
 
     mAnmModel1.SetMaterialFlags(0x4000);
     mAnmModel2.SetMaterialFlags(0x4000);
 
-    mAnmModel1.SetAnim((BCA_File *)data_ov060_0211b1f8.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)data_ov060_0211b1f8.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, 0x40000000, 0x1000, 0);
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov060_0211b208.filePtr,
-                             *(BTP_File *)data_ov060_0211b200.filePtr);
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov060_0211b208.filePtr,
-                             *(BTP_File *)data_ov060_0211b200.filePtr);
-    mTextureSequence1.SetFile(*(BTP_File *)data_ov060_0211b200.filePtr, 0x40000000, 0x1000, 0);
-    mTextureSequence2.SetFile(*(BTP_File *)data_ov060_0211b200.filePtr, 0x40000000, 0x1000, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
+                             *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
+                             *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
+    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
+    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)data_ov060_0211b208.filePtr, data_ov048_021115e4);
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)data_ov060_0211b208.filePtr, data_ov048_021115e4);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115e4);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115e4);
     mMaterialChanger1.SetFile(data_ov048_021115e4, 0x40000000, 0x1000, 0);
     mMaterialChanger2.SetFile(data_ov048_021115e4, 0x40000000, 0x1000, 0);
 
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov060_0211b208.filePtr, data_ov048_021115f4);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov060_0211b208.filePtr, data_ov048_021115f4);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115f4);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115f4);
     mTextureTransformer1.SetFile(data_ov048_021115f4, 0x40000000, 0x1000, 0);
     mTextureTransformer2.SetFile(data_ov048_021115f4, 0x40000000, 0x1000, 0);
 
@@ -130,9 +130,9 @@ s32 daFRing_c::InitResources() {
 
 /* Definition order is the retail initializer's construction order: the model
  * handle, then the animation handle, then the texture-sequence handle. */
-ModelFile data_ov060_0211b208(ASSET_KPA_SHWAVE_BMD);
-AnimFile data_ov060_0211b1f8(ASSET_KPA_SHWAVE_BCA);
-TexSeqFile data_ov060_0211b200(ASSET_KPA_SHWAVE_BTP);
+ModelFile gKpaShwaveModelFile(ASSET_KPA_SHWAVE_BMD);
+AnimFile gKpaShwaveAnimationFile(ASSET_KPA_SHWAVE_BCA);
+TexSeqFile gKpaShwaveTextureSequenceFile(ASSET_KPA_SHWAVE_BTP);
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
 u8 data_ov060_0211b234[0xc];
