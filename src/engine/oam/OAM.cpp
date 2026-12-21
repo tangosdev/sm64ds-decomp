@@ -23,7 +23,7 @@
  *
  * deslop leftovers:
  * - GetObjWidth/GetObjHeight read single bytes out of the stride-4
- *   slots in data_020755a0/data_020755ac, and the double cast is
+ *   slots in OAM::objWidth/OAM::objHeight, and the double cast is
  *   load-bearing.
  */
 
@@ -50,10 +50,10 @@ extern u8 data_0209e660[]; /* sub-OAM suppress flag / single-buffer select */
 extern int data_0209e67c[];
 extern int data_0209e694[];
 /* OBJ width, then height. Each row is stride 4. */
-extern const unsigned char data_020755a0[12] = {
+const unsigned char OAM::objWidth[12] = {
     8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32,
 };
-extern const unsigned char data_020755ac[12] = {
+const unsigned char OAM::objHeight[12] = {
     8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64,
 };
 
@@ -127,7 +127,7 @@ u8 OAM::GetObjHeight(int shape, int sizeBits)
 {
     /* The twin over the height table, 12 bytes past the width table -- one
      * row of four entries further on. */
-    return *(unsigned char *)&((int *)(data_020755ac + sizeBits))[shape];
+    return *(unsigned char *)&((int *)(objHeight + sizeBits))[shape];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -138,7 +138,7 @@ u8 OAM::GetObjWidth(int shape, int sizeBits)
     /* OBJ shape (square / wide / tall) and size bits together pick one of
      * twelve widths. `sizeBits` is a BYTE offset added before the `[shape]`
      * index; the entry is then read as a single byte out of a stride-4 slot. */
-    return *(unsigned char *)&((int *)(data_020755a0 + sizeBits))[shape];
+    return *(unsigned char *)&((int *)(objWidth + sizeBits))[shape];
 }
 
 /* -------------------------------------------------------------------------- */

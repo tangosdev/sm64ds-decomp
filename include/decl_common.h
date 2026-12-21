@@ -473,8 +473,6 @@ extern const u8 data_ov060_02119268[];
 extern u8 sTTCRotatingSolidInitialDelays[];
 extern u8 data_ov074_02122d80[];
 extern u8 data_ov085_0212f27c[];
-extern const unsigned char data_020755a0[];
-extern const unsigned char data_020755ac[];
 extern unsigned char data_0208f668[];
 extern unsigned char data_02092114;
 extern unsigned char data_0209cad2[];

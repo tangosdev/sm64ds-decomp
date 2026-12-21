@@ -78,6 +78,12 @@ struct OAM {
     static GXOamAttr bufferMain[];
     static GXOamAttr bufferSub[];
 
+    /* OBJ width and height in pixels: one row of four sizes per shape
+       (square, wide, tall). GetObjWidth and GetObjHeight read the byte at
+       [shape * 4 + size]. */
+    static const unsigned char objWidth[12];
+    static const unsigned char objHeight[12];
+
     /* The sprite tables. Each name is its symbols.txt row. A single sprite
        is an OamAttr; callers pass its address to Render. A multi-entry list
        is an OamAttr array that Render walks until attr3 is 0xffff. A table

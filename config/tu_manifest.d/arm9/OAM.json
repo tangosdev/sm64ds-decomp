@@ -131,14 +131,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_020755a0",
+      "symbol": "_ZN3OAM8objWidthE",
       "address": "0x020755a0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "OBJ widths, stride 4."
     },
     {
-      "symbol": "data_020755ac",
+      "symbol": "_ZN3OAM9objHeightE",
       "address": "0x020755ac",
       "size": "0xc",
       "binding": "STB_GLOBAL",

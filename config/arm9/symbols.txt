@@ -3104,7 +3104,7 @@ data_02075238 kind:data(any) addr:0x02075238
 data_02075244 kind:data(any) addr:0x02075244
 data_02075250 kind:data(any) addr:0x02075250
 data_02075258 kind:data(any) addr:0x02075258
-data_02075264 kind:data(any) addr:0x02075264
+gLevelPartTable kind:data(any) addr:0x02075264
 SUBLEVEL_LEVEL_TABLE kind:data(any) addr:0x02075298
 data_020752cc kind:data(any) addr:0x020752cc
 data_020752e8 kind:data(any) addr:0x020752e8
@@ -3117,8 +3117,8 @@ data_020753f8 kind:data(any) addr:0x020753f8
 data_0207545c kind:data(any) addr:0x0207545c
 data_020754c4 kind:data(any) addr:0x020754c4
 data_02075530 kind:data(any) addr:0x02075530
-data_020755a0 kind:data(any) addr:0x020755a0
-data_020755ac kind:data(any) addr:0x020755ac
+_ZN3OAM8objWidthE kind:data(any) addr:0x020755a0
+_ZN3OAM9objHeightE kind:data(any) addr:0x020755ac
 data_020755b8 kind:data(any) addr:0x020755b8
 data_020755bc kind:data(any) addr:0x020755bc
 data_020755c0 kind:data(any) addr:0x020755c0
