@@ -44,46 +44,46 @@ extern PMBackLightSwitch data_0209d508;
 extern PMBackLightSwitch data_0209d510;
 
 void func_02019390(void);
-void func_02023498(void);
+void UpdateSoftReset(void);
 void func_02019404(void);
 extern "C" {
 void func_02019ac4(void);
-void func_0203bb60(void);
-void func_0203bc7c(void);
+void UpdateTouchInfo(void);
+void UpdatePadData(void);
 void func_020190b8(void);
 void func_0201ffcc(void);
 int func_02030e4c(void);
 void func_020132d8(void);
 int func_0203da3c(void);
 }
-extern "C" void func_02019e60(void);
+extern "C" void SaveAndTurnOffBacklights(void);
 extern "C" int func_0203d974(void);
 extern "C" unsigned int func_02012790(unsigned int n);
-extern "C" void func_02019dfc(void);
+extern "C" void RestoreBacklights(void);
 extern "C" void func_02011dc0(void);
-extern "C" void func_02019ed0(void);
+extern "C" void SleepWhileLidClosed(void);
 extern "C" void func_02011db4(void);
-extern "C" void func_0201a4d0(void);
+extern "C" void WaitForVBlank(void);
 extern "C" void func_02030838(void);
-extern "C" void func_0201a4bc(void);
-extern "C" int func_02019f10(void);
+extern "C" void WaitForFrame(void);
+extern "C" int OnCardPulledOut(void);
 
 extern "C" {
 
 /* Sleep with the lid closed. data_0209d4e4 is up while it sleeps (the
-   pull-out thread func_02019f64 reads it). It wakes on the lid opening or
+   pull-out thread CardPulledOutThread reads it). It wakes on the lid opening or
    the card being pulled. The lid check func_02019ac4 calls it. */
-void func_02019ed0(void) {
+void SleepWhileLidClosed(void) {
     data_0209d4e4 = 1;
     PM_GoSleepMode(PM_TRIGGER_COVER_OPEN | PM_TRIGGER_CARD, 0, 0);
     data_0209d4e4 = 0;
 }
 
-/* Register func_02019f10 as the card pull-out callback, during boot
-   (NitroStartUp). func_02019f10 starts the thread that shuts the game
+/* Register OnCardPulledOut as the card pull-out callback, during boot
+   (NitroStartUp). OnCardPulledOut starts the thread that shuts the game
    down and returns 0, so the SDK leaves the shutdown to it. */
 void RegisterCardPulledOutCallback(void) {
-    CARD_SetPulledOutCallback(func_02019f10);
+    CARD_SetPulledOutCallback(OnCardPulledOut);
 }
 
 /* Turn both backlights off for a closed lid, once: keep their states
@@ -91,7 +91,7 @@ void RegisterCardPulledOutCallback(void) {
    PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF), as
    TurnBacklightOff does. data_0209d4d4 records it. The lid check
    func_02019ac4 calls it when the lid closes. */
-void func_02019e60(void) {
+void SaveAndTurnOffBacklights(void) {
     if (data_0209d4d4[0])
         return;
     PM_GetBackLight(&data_0209d508, &data_0209d510);
@@ -99,10 +99,10 @@ void func_02019e60(void) {
     data_0209d4d4[0] = 1;
 }
 
-/* Put the backlights back as func_02019e60 kept them: the top from
+/* Put the backlights back as SaveAndTurnOffBacklights kept them: the top from
    data_0209d508, the bottom from data_0209d510. The lid check
    func_02019ac4 calls it when the lid opens again. */
-void func_02019dfc(void) {
+void RestoreBacklights(void) {
     if (data_0209d4d4[0] == 0)
         return;
     PM_SetBackLight(PM_LCD_TOP, data_0209d508);
@@ -132,7 +132,7 @@ void func_02019ac4(void) {
         if (closed != 0) {
             if (gSoundInitialized != 0) {
                 gSoundMuted = 1;
-                func_02019e60();
+                SaveAndTurnOffBacklights();
                 data_0209d4ec = 1;
             }
         }
@@ -160,7 +160,7 @@ void func_02019ac4(void) {
     }
     if (data_0209d4ec == 2) {
         if (closed == 0) {
-            func_02019dfc();
+            RestoreBacklights();
             data_0209d4ec = 6;
         } else {
             short tv = data_0209d504;
@@ -179,7 +179,7 @@ void func_02019ac4(void) {
     }
     if (data_0209d4ec == 3) {
         if (skip == 0) {
-            func_02019ed0();
+            SleepWhileLidClosed();
             data_0209d4ec = 4;
         } else {
             if (closed == 0)
@@ -192,7 +192,7 @@ void func_02019ac4(void) {
                 func_02011db4();
                 data_0209d4f4 = 0;
             }
-            func_02019dfc();
+            RestoreBacklights();
             data_0209d4ec = 5;
             data_0209d504 = 1;
         }
@@ -231,13 +231,13 @@ void func_02019ac4(void) {
 
 void func_02019a58(void) {
     while (PM_GetLCDPower() != PM_LCD_POWER_ON && PM_SetLCDPower(PM_LCD_POWER_ON) != true) {
-        func_0201a4d0();
+        WaitForVBlank();
     }
 
     if (data_0209d4f4 != 0) {
         func_02011db4();
         data_0209d4f4 = 0;
-        func_0201a4d0();
+        WaitForVBlank();
     }
     data_0209d4ec = 7;
 }
@@ -259,7 +259,7 @@ void func_020199a4(void) {
                 func_02019ac4();
         }
         data_0209d4f0 = 1;
-        func_0201a4bc();
+        WaitForFrame();
         data_0209d4f0 = 0;
         data_0209d514 = 0;
         if (gSoundInitialized != 0)
@@ -280,14 +280,14 @@ void func_020197b8(void) {
         data_0209d50c = 2;
         func_02019390();
         data_0209d50c = 0x16;
-        func_0203bb60();
+        UpdateTouchInfo();
         data_0209d50c = 0x17;
-        func_0203bc7c();
+        UpdatePadData();
         v = data_020a0e58[gActivePlayerSlot].held;
         data_0209d534[data_0209d4e8] = v;
         data_0209d51c = v;
         data_0209d4e8 = (data_0209d4e8 + 1) & 0x1f;
-        func_02023498();
+        UpdateSoftReset();
         data_0209d50c = 3;
         dScene_c::SpawnIfNecessary();
         data_0209d50c = 4;
@@ -301,7 +301,7 @@ void func_020197b8(void) {
         data_0209d4f0 = 1;
         OS_EnableIrqMask(OS_IE_V_BLANK);
         data_0209d50c = 7;
-        func_0201a4bc();
+        WaitForFrame();
         data_0209d4f0 = 0;
         data_0209d50c = 0x15;
         func_0201ffcc();

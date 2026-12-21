@@ -52,7 +52,7 @@ struct SharedFilePtr {
     void *Load();
     /* Address-named. */
     void func_02017e0c(unsigned int);
-    void func_02017c24();
+    void Unload();
     int func_020179b4(dExtModel_c *, int);
     void *func_0201787c();
 };

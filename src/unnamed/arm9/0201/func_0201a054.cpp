@@ -28,10 +28,10 @@ extern void func_0203d740(void);
 }
 
 extern void ClearSaveBlock(void);
-extern void func_0201a4e4(void);
+extern void InitVBlankHandler(void);
 extern "C" {
 
-extern void func_0203bbc0(void);
+extern void InitTouchPanel(void);
 }
 
 extern void func_0203bb5c(void);
@@ -50,7 +50,7 @@ extern "C" {
 extern void func_0203b684(void);
 extern void func_020233f0(void);
 extern void func_020196cc(void);
-extern void func_0201a5cc(void);
+extern void InstallSceneOverlayHooks(void);
 }
 
 char data_0208ee50[12] = "ds mario";
@@ -81,12 +81,12 @@ void func_0201a054(void) {
     PXI_Init();
     func_0203d740();
     ClearSaveBlock();
-    func_0201a4e4();
+    InitVBlankHandler();
     OS_EnableIrqMask(OS_IE_V_BLANK);
     OS_EnableIrq();
     OS_EnableInterrupts();
     GX_VBlankIntr(1);
-    func_0203bbc0();
+    InitTouchPanel();
     func_0203bb5c();
     if (!isChild)
         func_0201fec8();
@@ -113,5 +113,5 @@ void func_0201a054(void) {
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     REG_DIF_AMB = GX_RGB(31, 31, 31);
     REG_SPE_EMI = 0;
-    func_0201a5cc();
+    InstallSceneOverlayHooks();
 }

@@ -61,14 +61,14 @@
       "ordinal": 3
     },
     {
-      "symbol": "func_02019dfc",
+      "symbol": "RestoreBacklights",
       "address": "0x02019dfc",
       "size": "0x00000064",
       "legacy_source": "src/unnamed/arm9/0201/func_02019dfc.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_02019e60",
+      "symbol": "SaveAndTurnOffBacklights",
       "address": "0x02019e60",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/arm9/0201/func_02019dfc.c",
@@ -82,7 +82,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "func_02019ed0",
+      "symbol": "SleepWhileLidClosed",
       "address": "0x02019ed0",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/arm9/0201/func_02019ed0.c",

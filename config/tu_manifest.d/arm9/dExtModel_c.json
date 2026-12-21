@@ -919,7 +919,7 @@
       "ordinal": 76
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_020169d8Eij",
+      "symbol": "_ZN17dExtSimpleModel_c19SetMaterialEmissionEij",
       "address": "0x020169d8",
       "size": "0x0000001c",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
@@ -975,7 +975,7 @@
       "ordinal": 84
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_02016aacEii",
+      "symbol": "_ZN17dExtSimpleModel_c20SetMaterialPolygonIDEii",
       "address": "0x02016aac",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",

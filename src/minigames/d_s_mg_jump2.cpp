@@ -357,7 +357,7 @@ void Jump2_SetLights(void) {
     light0.y = 0;
     light0.z = -0xff8;
     func_0203cd80(&light0, 0x2000);
-    func_0203ccd4(&light0, 0);
+    Vec3_RotateY(&light0, 0);
     G3_LightVector(GX_LIGHTID_0, light0.x, light0.y, light0.z);
     light1.z = -0xff8;
     light1.x = 0;
@@ -365,7 +365,7 @@ void Jump2_SetLights(void) {
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_Identity();
     func_0203cd80(&light1, 0x2000);
-    func_0203ccd4(&light1, 0);
+    Vec3_RotateY(&light1, 0);
     G3_LightVector(GX_LIGHTID_1, light1.x, light1.y, light1.z);
 }
 

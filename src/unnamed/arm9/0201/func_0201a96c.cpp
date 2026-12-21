@@ -7,7 +7,7 @@
 extern "C" {
 
 /* Set the suspended flag and return the old one. Clearing it re-arms the
-   alarm for the full limit with func_0201a8b4 as the handler; setting it
+   alarm for the full limit with WatchdogAlarmHandler as the handler; setting it
    cancels the alarm through func_0201aaa4. */
 u8 func_0201a96c(WatchdogAlarm *self, int suspended) {
     OSIntrMode saved = OS_DisableInterrupts();
@@ -15,7 +15,7 @@ u8 func_0201a96c(WatchdogAlarm *self, int suspended) {
     self->suspended = suspended;
 
     if (oldVal != 0 && suspended == 0) {
-        func_0201aa50(&self->alarm, self->limit, func_0201a8b4, self);
+        func_0201aa50(&self->alarm, self->limit, WatchdogAlarmHandler, self);
     } else if (oldVal == 0 && suspended != 0) {
         func_0201aaa4(&self->alarm);
     }

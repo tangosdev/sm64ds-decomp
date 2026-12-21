@@ -140,7 +140,7 @@ void *SharedFilePtr::Load() {
 }
 
 /* Frees the file once the last holder lets go. */
-void SharedFilePtr::func_02017c24() {
+void SharedFilePtr::Unload() {
     gLastUsedFileID = fileID;
     Memory::Deallocate(filePtr);
     filePtr = 0;
@@ -176,7 +176,7 @@ void SharedFilePtr::Release() {
     if (numRefs != 0)
         return;
 
-    func_02017c24();
+    Unload();
 }
 
 ClsnFile::ClsnFile(unsigned int id) : SharedFilePtr(id) {}

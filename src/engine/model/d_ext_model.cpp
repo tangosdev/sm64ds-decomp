@@ -328,7 +328,7 @@ void dExtSimpleModel_c::SetPolygonID(int id) {
     data.SetPolygonID(id);
 }
 
-void dExtSimpleModel_c::func_02016aac(int id, int index) {
+void dExtSimpleModel_c::SetMaterialPolygonID(int id, int index) {
     data.SetMaterialPolygonID(id, index);
 }
 
@@ -366,7 +366,7 @@ void dExtSimpleModel_c::func_020169f4(int color) {
     data.SetEmission(color);
 }
 
-void dExtSimpleModel_c::func_020169d8(int index, unsigned int value) {
+void dExtSimpleModel_c::SetMaterialEmission(int index, unsigned int value) {
     data.SetMaterialEmission(value, index);
 }
 

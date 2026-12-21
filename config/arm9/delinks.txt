@@ -355,7 +355,7 @@ src/unnamed/arm9/0201/func_0201a5cc.c:
     complete
     .text start:0x0201a5cc end:0x0201a8b4
 
-src/unnamed/arm9/0201/func_0201a8b4.cpp:
+src/WatchdogAlarmHandler.cpp:
     complete
     .text start:0x0201a8b4 end:0x0201a96c
 
@@ -707,11 +707,11 @@ src/unnamed/arm9/0203/func_0203b9b4.c:
     complete
     .text start:0x0203b9b4 end:0x0203b9bc
 
-src/unnamed/arm9/0203/func_0203b9bc.c:
+src/ReadTouchPanel.c:
     complete
     .text start:0x0203b9bc end:0x0203bb14
 
-src/unnamed/arm9/0203/func_0203bb14.c:
+src/ClearTouchInfo.c:
     complete
     .text start:0x0203bb14 end:0x0203bb5c
     .bss start:0x020a0dd8 end:0x020a0de8
@@ -723,20 +723,20 @@ src/unnamed/arm9/0203/func_0203bb5c.cpp:
     .ctor start:0x02086ba4 end:0x02086ba8
     .bss start:0x020a0de8 end:0x020a0df8
 
-src/unnamed/arm9/0203/func_0203bb60.c:
+src/UpdateTouchInfo.c:
     complete
     .text start:0x0203bb60 end:0x0203bbc0
 
-src/unnamed/arm9/0203/func_0203bbc0.c:
+src/InitTouchPanel.c:
     complete
     .text start:0x0203bbc0 end:0x0203bc50
     .bss start:0x020a0df8 end:0x020a0e40
 
-src/unnamed/arm9/0203/func_0203bc50.c:
+src/ClearPadData.c:
     complete
     .text start:0x0203bc50 end:0x0203bc7c
 
-src/unnamed/arm9/0203/func_0203bc7c.c:
+src/UpdatePadData.c:
     complete
     .text start:0x0203bc7c end:0x0203bd24
 
@@ -774,7 +774,7 @@ src/Vec3_HorzLen.cpp:
     complete
     .text start:0x0203cf78 end:0x0203cf94
 
-src/unnamed/arm9/0203/func_0203cf94.c:
+src/Vec3_DistSq.c:
     complete
     .text start:0x0203cf94 end:0x0203cfdc
 

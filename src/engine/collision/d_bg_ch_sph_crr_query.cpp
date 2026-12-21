@@ -390,15 +390,15 @@ extern "C" void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *self) {
     self->UpdateDiscreteNoLava();
 }
 
-/* func_02038414 @ 0x2038414 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava_2 (0x2036ee4).
+/* UpdateDiscreteNoLava_2_Veneer @ 0x2038414 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava_2 (0x2036ee4).
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-void dBgCh_Actr::func_02038414() {
+void dBgCh_Actr::UpdateDiscreteNoLava_2_Veneer() {
     UpdateDiscreteNoLava_2();
 }
 
-/* func_02038408 @ 0x2038408 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuousExceptSlot0 (0x2036acc).
+/* dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer @ 0x2038408 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuousExceptSlot0 (0x2036acc).
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-void func_02038408(dBgCh_Actr *self) {
+void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousExceptSlot0();
 }
 
@@ -408,9 +408,9 @@ extern "C" void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuous();
 }
 
-/* func_020383f0 @ 0x20383f0 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuousNoLava (0x2036318).
+/* dBgCh_Actr_UpdateContinuousNoLava_Veneer @ 0x20383f0 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuousNoLava (0x2036318).
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-extern "C" void func_020383f0(dBgCh_Actr *self) {
+extern "C" void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousNoLava();
 }
 

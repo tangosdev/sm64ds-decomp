@@ -882,7 +882,7 @@ void Trmp2Mario_DrawAll(void) {
     v.y = 0;
     v.z = -0xff8;
     func_0203cd80(&v, -0x2000);
-    func_0203ccd4(&v, -0x3000);
+    Vec3_RotateY(&v, -0x3000);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
     w.x = 0;
     w.y = 0;
@@ -1930,7 +1930,7 @@ void Trmp3DMario_DrawAll(void) {
     v.y = 0;
     v.z = -0xff8;
     func_0203cd80(&v, 0x2000);
-    func_0203ccd4(&v, 0);
+    Vec3_RotateY(&v, 0);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
 
     w.x = 0;

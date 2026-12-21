@@ -329,7 +329,7 @@
       "ordinal": 43
     },
     {
-      "symbol": "func_020383f0",
+      "symbol": "dBgCh_Actr_UpdateContinuousNoLava_Veneer",
       "address": "0x020383f0",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0203/func_020383f0.c",
@@ -343,14 +343,14 @@
       "ordinal": 45
     },
     {
-      "symbol": "_Z13func_02038408P10dBgCh_Actr",
+      "symbol": "_Z45dBgCh_Actr_UpdateContinuousExceptSlot0_VeneerP10dBgCh_Actr",
       "address": "0x02038408",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0203/func_02038408.c",
       "ordinal": 46
     },
     {
-      "symbol": "_ZN10dBgCh_Actr13func_02038414Ev",
+      "symbol": "_ZN10dBgCh_Actr29UpdateDiscreteNoLava_2_VeneerEv",
       "address": "0x02038414",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0203/func_02038414.c",

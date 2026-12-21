@@ -111,7 +111,7 @@ through the watcher's command queue.
 - **The graph callbacks, by frame phase.** The arm9 main loop `func_020197b8` steps a phase word, `data_0209d50c`:
   - 2 calls `func_02019390` (callback 0). It returns before the OAM reset and the frame setup when the callback returns 0.
   - 3 calls `SpawnIfNecessary`, and 4 calls `func_02044120`, the scene update that runs `BeforeBehavior`.
-  - 5 calls `func_02019404` (callback 1), 6 submits the frame (`data_0209d4f0 = 1`) and 7 waits for VBlank (`func_0201a4bc`).
+  - 5 calls `func_02019404` (callback 1), 6 submits the frame (`data_0209d4f0 = 1`) and 7 waits for VBlank (`WaitForFrame`).
   - `IRQ::VBlankHandler` calls `func_02019144` (callback 2) only when a frame was submitted and is due. It runs before `OAM::Flush` and the display-register writes, which are skipped when it returns 0. `func_02019100` (callback 3) runs at the end of every VBlank.
   - **Logged order, every frame:** `GraphCallback0` (lr 0x020193b4), `BeforeBehavior`, `GraphCallback1` (lr 0x02019430), `GraphCallback2` (lr 0x02019168), `GraphCallback3` (lr 0x02019124). A scene's first frame ran only callback 3.
   - **Candidate names, not applied:** 0 = frame start, 1 = after the scene update, 2 = VBlank before the OAM flush, 3 = VBlank end.

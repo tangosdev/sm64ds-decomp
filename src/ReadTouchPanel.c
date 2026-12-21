@@ -4,7 +4,7 @@
 extern volatile TPData data_020a0df8[];
 extern TPData data_020a0dd8;
 
-/* Read the touch panel through the auto-sampling ring func_0203bbc0 starts
+/* Read the touch panel through the auto-sampling ring InitTouchPanel starts
    (data_020a0df8, nine samples, four samples a frame). Of the four samples
    before the latest index (TP_GetLatestIndexInAuto), an invalid one counts
    as untouched. The newest run of three touched samples has its middle one
@@ -12,7 +12,7 @@ extern TPData data_020a0dd8;
    all it becomes a release at (0xff, 0xff), and anything in between keeps
    the last point.
    UpdateLinkInput copies the result into the local input record. */
-void func_0203b9bc(TPData *out) {
+void ReadTouchPanel(TPData *out) {
     TPData samples[4];
     int i;
     int flag;

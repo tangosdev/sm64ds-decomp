@@ -182,7 +182,7 @@
       "ordinal": 22
     },
     {
-      "symbol": "_ZN13SharedFilePtr13func_02017c24Ev",
+      "symbol": "_ZN13SharedFilePtr6UnloadEv",
       "address": "0x02017c24",
       "size": "0x00000030",
       "legacy_source": "src/func_02017c24.c",
