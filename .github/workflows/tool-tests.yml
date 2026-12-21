@@ -119,6 +119,9 @@
 # WITH the toolchain the same 29 modules report 519 and three skips.
 # test_profile_reconstruction adds 11 assertions and no skips to that historical
 # baseline; its fixtures are the tracked pilot outputs and need no private inputs.
+# test_asset_catalog's archived-file-id tests add 6, and one of them is a tenth honest
+# skip in the container: it pins real ids against extracted/'s ARCHIVE/*.narc
+# ("needs the extracted ROM's ARCHIVE directory").
 name: tool tests
 
 on:
@@ -276,10 +279,11 @@ jobs:
 #                                      an asm transcription?", and counts_as_matched, the
 #                                      one shared answer to "does this source count?".
 #                                      Guards the VACUOUS match at both.
-#   test_asset_catalog          (15)   asset_catalog.py -- NitroFS catalog build, the
+#   test_asset_catalog          (21)   asset_catalog.py -- NitroFS catalog build, the
 #                                      source references into it, and `resolve`, which
-#                                      must read an integer as a runtime handle and
-#                                      never as a NitroFS file ID.
+#                                      must read an integer as a runtime handle (or, from
+#                                      0x8000 up, an archived NARC member) and never as a
+#                                      NitroFS file ID. One test skips without extracted/.
 #   test_bytegate               (39)   bytegate.py -- the byte-gate-failure half of the
 #                                      matched test, over layout_check/relocs/srcpath,
 #                                      plus is_zero_size_alias, which decides whether a
