@@ -64,7 +64,7 @@ struct daOnms_c : dBgActor_c {
     void NextPathNode();
     void func_ov092_02131a88();
     void StateLand();               /* 0 - coined */
-    void func_ov092_02131578();     /* 1 - wait, address name */
+    void StateWait();               /* 1 - coined */
     void StateRollPosZ();           /* 2 - coined */
     void StateRollNegZ();           /* 3 - coined */
     void StateRollNegX();           /* 4 - coined */

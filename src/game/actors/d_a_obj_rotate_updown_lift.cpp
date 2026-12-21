@@ -26,7 +26,7 @@
  * location.
  *
  * leftovers (member spellings measured and rejected on size):
- * - func_ov091_02131160: a Matrix4x3 * local for mShadowMat is +4
+ * - UpdateShadowAndClip: a Matrix4x3 * local for mShadowMat is +4
  *   (0x1e0 -> 0x1e4); the translation row is stored through `this`.
  * - Behavior: one this+0x3a2 halfword for the arrived pitch is
  *   -0xc (0x488 -> 0x47c); &mPitchBase is a pool add of 0x3a2 and the
@@ -236,7 +236,7 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
 // 0x02131160 (0x1e0)
 /* Aim the cuboid shadow and the clip volume. Called every frame except
    for HS_UPDOWN_LIFT. */
-void daObjRotateUpdownLift_c::func_ov091_02131160() {
+void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
     /* Holding mShadowMat in a Matrix4x3 * local steals r4 from `this` and
        the function grows. The three translation words are stored from
        `this`, not from that pointer. */
@@ -281,7 +281,7 @@ void daObjRotateUpdownLift_c::func_ov091_02131160() {
 
 // 0x02131340 (0x48)
 /* Write the model matrix: full rotation, translation at 1/8 of position. */
-void daObjRotateUpdownLift_c::func_ov091_02131340()
+void daObjRotateUpdownLift_c::UpdateModelMatrix()
 {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -437,13 +437,13 @@ int daObjRotateUpdownLift_c::Behavior()
             mPitchStep = 0;
     }
 
-    func_ov091_02131340();
+    UpdateModelMatrix();
 
     {
         int isHs = actorID;
         isHs = (isHs == 0x1e);
         if (isHs == 0) {
-            func_ov091_02131160();
+            UpdateShadowAndClip();
             mMeshCollider.SetClipRadius(0x150000);
             mMeshCollider.SetClipOffsetY(0x1000);
             if (IsClsnInRange(0x150000, 0x1000) != 0)
@@ -506,7 +506,7 @@ int daObjRotateUpdownLift_c::InitResources()
     bmd = dExtSimpleModel_c::LoadFile(*data_ov091_02134c30[variant].file);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    func_ov091_02131340();
+    UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
     variant = mVariant;

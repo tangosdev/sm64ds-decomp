@@ -78,7 +78,7 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7daWbm_c19func_ov098_0213b6e0Ev",
+      "symbol": "_ZN7daWbm_c12CheckContactEv",
       "address": "0x0213b6e0",
       "size": "0x00000108",
       "legacy_source": "src/func_ov098_0213b6e0.cpp",

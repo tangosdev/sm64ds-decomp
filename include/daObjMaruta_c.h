@@ -27,7 +27,7 @@
  * (Behavior) are all null, so each leaf brings its own rolling logic; this class
  * supplies only 9 (Render), 16 (D1), 17 (D0) and 27 (OnHitByMegaChar). The
  * leaves forward those three null slots into the shared ov080 helpers
- * InitResourcesFrom / func_ov080_0212714c / CleanupResourcesFrom.
+ * InitResourcesFrom / BehaviorFrom / CleanupResourcesFrom.
  *
  * TWO DESCENDANTS: daObjFlMaruta_c (daObjFlMaruta_c, ov022) and daObjHmMaruta_c
  * (daObjHmMaruta_c, ov030). Each one's destructor stores this class's vtable between
@@ -89,7 +89,7 @@ struct daObjMaruta_c : dBgActor_c {
     void HandlePlayerContact(dActor_c *);
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
     int CleanupResourcesFrom(ResourceDescriptor *arg);
-    int func_ov080_0212714c(const int *maxDist);
+    int BehaviorFrom(const int *maxDist);
     int InitResourcesFrom(ResourceDescriptor *arg);
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --

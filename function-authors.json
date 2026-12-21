@@ -12623,7 +12623,7 @@
     },
     "ov002:0x020ad660": {
       "author": "ruspecial",
-      "name": "_ZN12dEnemyBase_c19func_ov002_020ad660EP10dBgCh_ActrP17dExtSimpleModel_ci"
+      "name": "_ZN12dEnemyBase_c26UpdateKillByInvincibleCharEP10dBgCh_ActrP17dExtSimpleModel_ci"
     },
     "ov002:0x020ad838": {
       "author": "ruspecial",
@@ -12659,7 +12659,7 @@
     },
     "ov002:0x020ae4cc": {
       "author": "tangosdev",
-      "name": "_ZN12dEnemyBase_c19func_ov002_020ae4ccER10dBgCh_Actr"
+      "name": "_ZN12dEnemyBase_c15UpdateFireDeathER10dBgCh_Actr"
     },
     "ov002:0x020ae5c8": {
       "author": "tangosdev",
@@ -12691,7 +12691,7 @@
     },
     "ov002:0x020ae87c": {
       "author": "ruspecial",
-      "name": "_ZN12dEnemyBase_c19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr"
+      "name": "_ZN12dEnemyBase_c14StartFireDeathEP8dActor_cP10dBgCh_Actr"
     },
     "ov002:0x020ae890": {
       "author": "tangosdev",
@@ -16919,7 +16919,7 @@
     },
     "ov002:0x020e8244": {
       "author": "ruspecial",
-      "name": "_ZN8daStar_c19func_ov002_020e8244Ev"
+      "name": "_ZN8daStar_c9GetCenterEv"
     },
     "ov002:0x020e8398": {
       "author": "andrewboudreau",
@@ -17323,7 +17323,7 @@
     },
     "ov002:0x020ee5d0": {
       "author": "andrewboudreau",
-      "name": "_ZN10dBgActor_c19func_ov002_020ee5d0Ei"
+      "name": "_ZN10dBgActor_c27UpdateModelMatrixAboutPivotEi"
     },
     "ov002:0x020ee674": {
       "author": "andrewboudreau",
@@ -38031,7 +38031,7 @@
     },
     "ov070:0x0211f0a4": {
       "author": "andrewboudreau",
-      "name": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev"
+      "name": "_ZN19daPropeller_Heyho_c13KillWithCoinsEv"
     },
     "ov070:0x0211f100": {
       "author": "andrewboudreau",
@@ -38319,19 +38319,19 @@
     },
     "ov070:0x02121be4": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121be4Ev"
+      "name": "_ZN8daKpFr_c14RevertOffLedgeEv"
     },
     "ov070:0x02121c8c": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121c8cEv"
+      "name": "_ZN8daKpFr_c4KillEv"
     },
     "ov070:0x02121cbc": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121cbcEv"
+      "name": "_ZN8daKpFr_c14CheckPlayerHitEv"
     },
     "ov070:0x02121d50": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121d50EP10dBgCh_Actr"
+      "name": "_ZN8daKpFr_c15UpdateCollisionEP10dBgCh_Actr"
     },
     "ov070:0x02121e14": {
       "author": "tangosdev",
@@ -38339,19 +38339,19 @@
     },
     "ov070:0x02121eb0": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121eb0Ev"
+      "name": "_ZN8daKpFr_c12ExecuteEatenEv"
     },
     "ov070:0x02121ef8": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121ef8Ev"
+      "name": "_ZN8daKpFr_c10EnterEatenEv"
     },
     "ov070:0x02121f18": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121f18Ev"
+      "name": "_ZN8daKpFr_c12ExecuteChaseEv"
     },
     "ov070:0x02121fb0": {
       "author": "tangosdev",
-      "name": "_ZN8daKpFr_c19func_ov070_02121fb0Ev"
+      "name": "_ZN8daKpFr_c10EnterChaseEv"
     },
     "ov070:0x02121fd0": {
       "author": "tangosdev",
@@ -39035,7 +39035,7 @@
     },
     "ov072:0x02120e50": {
       "author": "andrewboudreau",
-      "name": "_ZN9daPgBby_c19func_ov072_02120e50Ev"
+      "name": "_ZN9daPgBby_c16CheckPlayerTouchEv"
     },
     "ov072:0x02120f14": {
       "author": "tangosdev",
@@ -39051,19 +39051,19 @@
     },
     "ov072:0x021212c0": {
       "author": "tangosdev",
-      "name": "_ZN9daPgBby_c19func_ov072_021212c0Ev"
+      "name": "_ZN9daPgBby_c18StateSpitOutUpdateEv"
     },
     "ov072:0x02121368": {
       "author": "lunavyqo",
-      "name": "_ZN9daPgBby_c19func_ov072_02121368Ev"
+      "name": "_ZN9daPgBby_c17StateSpitOutEnterEv"
     },
     "ov072:0x021214dc": {
       "author": "tangosdev",
-      "name": "_ZN9daPgBby_c19func_ov072_021214dcEv"
+      "name": "_ZN9daPgBby_c16StateEatenUpdateEv"
     },
     "ov072:0x02121640": {
       "author": "tangosdev",
-      "name": "_ZN9daPgBby_c19func_ov072_02121640Ev"
+      "name": "_ZN9daPgBby_c15StateEatenEnterEv"
     },
     "ov072:0x02121670": {
       "author": "tangosdev",
@@ -39479,7 +39479,7 @@
     },
     "ov074:0x0211fc34": {
       "author": "tangosdev",
-      "name": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev"
+      "name": "_ZN12daKuriKing_c18EnterMegaKnockbackEv"
     },
     "ov074:0x0211fc38": {
       "author": "tangosdev",
@@ -39499,7 +39499,7 @@
     },
     "ov074:0x0211ffcc": {
       "author": "tangosdev",
-      "name": "_ZN12daKuriKing_c19func_ov074_0211ffccEv"
+      "name": "_ZN12daKuriKing_c16UpdateSearchWaitEv"
     },
     "ov074:0x0212007c": {
       "author": "tangosdev",
@@ -39559,7 +39559,7 @@
     },
     "ov074:0x0212087c": {
       "author": "ruspecial",
-      "name": "_ZN12daKuriKing_c19func_ov074_0212087cEi"
+      "name": "_ZN12daKuriKing_c16GetMinionSlotPosEi"
     },
     "ov074:0x02120b24": {
       "author": "tangosdev",
@@ -39579,7 +39579,7 @@
     },
     "ov074:0x02121270": {
       "author": "tangosdev",
-      "name": "_Z19func_ov074_02121270P7Vector3P12daKuriKing_ci"
+      "name": "_Z15GetBoneWorldPosP7Vector3P12daKuriKing_ci"
     },
     "ov074:0x02121300": {
       "author": "tangosdev",
@@ -41431,7 +41431,7 @@
     },
     "ov080:0x0212714c": {
       "author": "lunavyqo",
-      "name": "_ZN13daObjMaruta_c19func_ov080_0212714cEPKi"
+      "name": "_ZN13daObjMaruta_c12BehaviorFromEPKi"
     },
     "ov080:0x021274ac": {
       "author": "tangosdev",
@@ -42903,11 +42903,11 @@
     },
     "ov089:0x02131dcc": {
       "author": "tangosdev",
-      "name": "_ZN10daObjKey_c19func_ov089_02131dccER7daPly_c"
+      "name": "_ZN10daObjKey_c15CollectLastStarER7daPly_c"
     },
     "ov089:0x02131df4": {
       "author": "lunavyqo",
-      "name": "_ZN10daObjKey_c19func_ov089_02131df4ER7daPly_c"
+      "name": "_ZN10daObjKey_c7CollectER7daPly_c"
     },
     "ov089:0x02131f04": {
       "author": "tangosdev",
@@ -43251,11 +43251,11 @@
     },
     "ov091:0x02131160": {
       "author": "tangosdev",
-      "name": "_ZN23daObjRotateUpdownLift_c19func_ov091_02131160Ev"
+      "name": "_ZN23daObjRotateUpdownLift_c19UpdateShadowAndClipEv"
     },
     "ov091:0x02131340": {
       "author": "tangosdev",
-      "name": "_ZN23daObjRotateUpdownLift_c19func_ov091_02131340Ev"
+      "name": "_ZN23daObjRotateUpdownLift_c17UpdateModelMatrixEv"
     },
     "ov091:0x02131388": {
       "author": "tangosdev",
@@ -43647,7 +43647,7 @@
     },
     "ov092:0x02131578": {
       "author": "tangosdev",
-      "name": "_ZN8daOnms_c19func_ov092_02131578Ev"
+      "name": "_ZN8daOnms_c9StateWaitEv"
     },
     "ov092:0x021315ac": {
       "author": "tangosdev",
@@ -44499,7 +44499,7 @@
     },
     "ov098:0x0213b6e0": {
       "author": "andrewboudreau",
-      "name": "_ZN7daWbm_c19func_ov098_0213b6e0Ev"
+      "name": "_ZN7daWbm_c12CheckContactEv"
     },
     "ov098:0x0213b7e8": {
       "author": "tangosdev",
@@ -45195,7 +45195,7 @@
     },
     "ov102:0x02149684": {
       "author": "tangosdev",
-      "name": "_Z19func_ov102_02149684P7Vector3P18daObjHatenaBlock_c"
+      "name": "_Z11GetPrizePosP7Vector3P18daObjHatenaBlock_c"
     },
     "ov102:0x021496a4": {
       "author": "tangosdev",

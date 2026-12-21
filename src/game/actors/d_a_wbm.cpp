@@ -176,7 +176,7 @@ int daWbm_c::InitResources()
 
 int daWbm_c::Behavior()
 {
-    if (func_ov098_0213b6e0()) {
+    if (CheckContact()) {
         UpdateModelAndShadow();
         mdCcAc_c.Clear();
         return 1;
@@ -356,7 +356,7 @@ void daWbm_c::StateBounce()
 /* The hit check. Touching a player hurts them, and a bomb
  * bursts with a splash; touching a BOMBHEI (actor 206) bursts a bomb too. Returns 1
  * when the bomb burst. */
-int daWbm_c::func_ov098_0213b6e0()
+int daWbm_c::CheckContact()
 {
     Vector3 pos;
     u32 otherID = mdCcAc_c.otherOwner;

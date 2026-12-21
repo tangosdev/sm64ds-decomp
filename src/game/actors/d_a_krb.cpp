@@ -1255,7 +1255,7 @@ void daKrb_c::UpdateWalk() {
  * (mGoombaType = GOOMBA_NORMAL).
  *
  * The standing animation (data_ov084_02130cc8) plays while mTargetHorzSpeed
- * is 0, the walk animation otherwise. func_ov074_0212087c turns the king and
+ * is 0, the walk animation otherwise. GetMinionSlotPos turns the king and
  * mMinionIndex into the spot (targetPos) this minion should stand at. When
  * ApproachAngle (mPrevAngle.y toward mInitAngleY) returns 0 and the Goomba is
  * on the ground:
@@ -1300,7 +1300,7 @@ void daKrb_c::UpdateMinionWalk() {
         mAnmModel.SetAnim((BCA_File *)data_ov084_02130ce8.filePtr, 0, 0x1000, 0);
     }
 
-    Vector3 targetPos = king->func_ov074_0212087c(mMinionIndex);
+    Vector3 targetPos = king->GetMinionSlotPos(mMinionIndex);
 
     if (ApproachAngle(&mPrevAngle.y, mInitAngleY, 4, 0x1000, 0x400) == 0 &&
         mWithMeshClsn.IsOnGround() != 0) {

@@ -71,15 +71,15 @@ struct daKpFr_c : dActor_c {
     virtual void OnPendingDestroy();    /* slot 12 */
     virtual int  OnYoshiTryEat();       /* slot 18 */
 
-    void func_ov070_02121be4();
-    void func_ov070_02121c8c();
-    void func_ov070_02121cbc();
-    void func_ov070_02121d50(dBgCh_Actr *clsn);
+    void RevertOffLedge();
+    void Kill();
+    void CheckPlayerHit();
+    void UpdateCollision(dBgCh_Actr *clsn);
     void UpdateShadow();
-    int func_ov070_02121eb0();
-    int func_ov070_02121ef8();
-    int func_ov070_02121f18();
-    int func_ov070_02121fb0();
+    int ExecuteEaten();
+    int EnterEaten();
+    int ExecuteChase();
+    int EnterChase();
     void CallStateBehavior();
     void CallStateInit();
     void SetState(int idx);

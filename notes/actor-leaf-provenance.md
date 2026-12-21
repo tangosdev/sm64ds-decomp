@@ -99,12 +99,12 @@ All bodies are in `src/game/actors/d_a_pg_bby.cpp`.
 
 | offset | new name | evidence |
 | --- | --- | --- |
-| 0x0d0 | `mEatingPlayer` | InitResources and the state-4 update clear it; the state-5 enter step (`func_ov072_02121368`) places the penguin 0x50 in front of it and clears it. |
+| 0x0d0 | `mEatingPlayer` | InitResources and the state-4 update clear it; the state-5 enter step (`StateSpitOutEnter`) places the penguin 0x50 in front of it and clears it. |
 | 0x350 | `mSpawnPosX` | InitResources copies `mPosX` in; `func_ov072_02120d04` copies it back to respawn. |
 | 0x354 | `mSpawnPosY` | same, `mPosY`. |
 | 0x358 | `mSpawnPosZ` | same, `mPosZ`. |
 | 0x35c | `mState` | `func_ov072_02121d50` stores `&data_ov072_02122d6c[state]` (16-byte {enter, update} member-pointer pairs); `func_ov072_02121d18` / `func_ov072_02121cdc` call through it. |
-| 0x360 | `mCarrier` | Set to the touching player (actor 0xbf) by `func_ov072_02120e50`; ShowMessage, GetTalkState and DropActor are called on it. |
+| 0x360 | `mCarrier` | Set to the touching player (actor 0xbf) by `CheckPlayerTouch`; ShowMessage, GetTalkState and DropActor are called on it. |
 | 0x364 | `mMother` | Behavior: `if (mMother == 0) mMother = FindWithActorID(0x101, 0)`; `func_ov072_02120ddc` and `func_ov072_02121670` measure the distance to it. Actor 0x101 (257) is PENGUIN_MOTHER (`notes/ead-debug-name-crossref.md`). |
 | 0x368 | `mStateId` | Each enter step stores its own index 0..5; `func_ov072_02120d04` skips the respawn in state 3. |
 | 0x36c | `mRespawnTimer` | Behavior resets it to 0x384 every near frame; `func_ov072_02120d04` counts it down with DecIfAbove0_Short. |

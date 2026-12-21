@@ -128,7 +128,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
    not vanished (mIsVanish), mdCcAc_c.hitFlags decides what happens:
      - the mega-character bit: the ball is lifted by OnAimedAtWithEgg's answer
        (130 units), handed to KillByInvincibleChar (which starts the
-       mDeathState 8 knock-away that func_ov002_020ad660 then steps), and its
+       mDeathState 8 knock-away that UpdateKillByInvincibleChar then steps), and its
        ground flag is cleared;
      - an attack bit (punch, kick, breakdance, slide kick, per dCc_c.h's
        best-effort and unproven bit table): when the daPly_c's
@@ -348,9 +348,9 @@ int daIbl_c::AdvancePath() {
 }
 
 /* Kinds 2 and 4, the path followers. First the knock-away death that
- * KillByInvincibleChar starts: func_ov002_020ad660 (a sibling of
- * dEnemyBase_c's UpdateKillByInvincibleChar at 0x020ad838, same mDeathState 8
- * check) steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
+ * KillByInvincibleChar starts: the dExtSimpleModel_c overload of
+ * UpdateKillByInvincibleChar (the dExtAnmModel_c one is at 0x020ad838, same
+ * mDeathState 8 check) steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
  * the flags 3 passed here it also spawns the coin and calls
  * KillAndTrackInDeathTable itself before returning 2) and, on 2, the ball
  * puffs (a Particle) and plays the break sound. Then the contact check, and with mDeathState 8 the handler
@@ -372,7 +372,7 @@ void daIbl_c::PathBehavior() {
     int vy;
 
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByInvincibleChar(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -447,7 +447,7 @@ void daIbl_c::RollOffBehavior() {
     int r;
 
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByInvincibleChar(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -521,7 +521,7 @@ void daIbl_c::RollOffBehavior() {
 void daIbl_c::FreeRollBehavior() {
     int r;
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByInvincibleChar(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;

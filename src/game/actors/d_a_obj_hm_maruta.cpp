@@ -85,7 +85,7 @@ int daObjHmMaruta_c::InitResources() {
 
 /* Vtable slot 6. The word handed over reads 0x412000 on the cartridge. */
 int daObjHmMaruta_c::Behavior() {
-    return this->func_ov080_0212714c(&data_ov030_021159f4);
+    return this->BehaviorFrom(&data_ov030_021159f4);
 }
 
 /* Vtable slot 3. */

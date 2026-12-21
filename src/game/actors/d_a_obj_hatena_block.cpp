@@ -46,9 +46,9 @@
  *   C++ rejects a valueless return in a non-void function.
  *
  * Known limits:
- *   The helpers carry role names (symbols/actor_renames.tsv records the evidence for each);
- *   func_ov102_02149684 keeps its address. All take the block as arg0 and are declared as members on
- *   daObjHatenaBlock_c except func_ov102_02149684, which takes it as arg1
+ *   The helpers carry role names (symbols/actor_renames.tsv records the evidence for each).
+ *   All take the block as arg0 and are declared as members on
+ *   daObjHatenaBlock_c except GetPrizePos, which takes it as arg1
  *   (the out-param is arg0) and stays free. The state and prize tables use
  *   native daObjHatenaBlock_c member pointers. All observed callers discard
  *   the three corrected handlers' return values.
@@ -83,11 +83,9 @@
  *     data_0209e650, data_020a0edc -- arm9 globals.
  *
  * deslop leftovers:
- * - func_ov102_02149684 stays free: it writes the prize point into a
+ * - GetPrizePos stays free: it writes the prize point into a
  *   caller's buffer in arg0 and takes the block in arg1, so member form
  *   would swap the register operands.
- * - func_ov102_02149684 takes int * (its symbol is mangled with Pi), so
- *   the Vector3 prize points reach it through (int *) casts.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -186,7 +184,7 @@ extern void hold_d_a_obj_hatena_block(void *thiz, void *kcl, void *mtx, int fix,
 /* Free: the block is its second argument (dst, src), so member form would
    swap the register operands. */
 }
-void func_ov102_02149684(Vector3 *dst, daObjHatenaBlock_c *src);
+void GetPrizePos(Vector3 *dst, daObjHatenaBlock_c *src);
 
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. These int-returning
    predicates are what make the ROM materialize 0/1 before testing it. */
@@ -647,7 +645,7 @@ void daObjHatenaBlock_c::EnterBouncing() {
 
 /* STATE_BOUNCING update routine.
  *
- * pos = the block's position, 50 units up (func_ov102_02149684).
+ * pos = the block's position, 50 units up (GetPrizePos).
  *
  * While mBounceTimer is still counting down (DecIfAbove0_Short returns the
  * new value; non-zero means it has not reached 0), squash and stretch, with
@@ -684,7 +682,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     int ch;
     u16 typ;
     dActor_c *held;
-    func_ov102_02149684(&pos, this);
+    GetPrizePos(&pos, this);
     if (DecIfAbove0_Short(&mBounceTimer) != 0) {
 
         mScale.y = FX_MUL(FX_SinIdx((u16)mBounceAng >> 4) + 0x1000, 0x999) + 0x666;
@@ -850,7 +848,7 @@ void daObjHatenaBlock_c::OnHitFromUnderneath(dActor_c &other) {
 
 /* dst = the block's position with Y raised by 0x32000 (50 units): the point
    the prizes spawn at. */
-void func_ov102_02149684(Vector3 *dst, daObjHatenaBlock_c *src) {
+void GetPrizePos(Vector3 *dst, daObjHatenaBlock_c *src) {
     int z = src->mPos.z;
     int liftedY = src->mPos.y + 0x32000;
     dst->x = src->mPos.x;
@@ -883,7 +881,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     int rnd;
     dActor_c* o;
     dCamera_c* g;
-    func_ov102_02149684(&pos, this);
+    GetPrizePos(&pos, this);
     o = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, p2 | (p1 << 8), pos, 0, mAreaId, -1);
     if (o == 0) return;
     g = gCamera;
@@ -906,7 +904,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
    1.5 units, base angle 0), then KillAndTrackInDeathTable. */
 void daObjHatenaBlock_c::SpawnPrizeCoins() {
     Vector3 pos;
-    func_ov102_02149684(&pos, this);
+    GetPrizePos(&pos, this);
     int count = (param1 >> 8) & 0xff;
     if (count == 0xff)
         count = 1;
@@ -919,7 +917,7 @@ void daObjHatenaBlock_c::SpawnPrizeCoins() {
    0x40 (the 0x40 bit is not interpreted here), then MarkForDestruction. */
 void daObjHatenaBlock_c::SpawnPrizeStar() {
     Vector3 pos;
-    func_ov102_02149684(&pos, this);
+    GetPrizePos(&pos, this);
     dActor_c::Spawn(ACTOR_STAR, mStarId | 0x40, pos, 0, mAreaId, -1);
     MarkForDestruction();
 }
@@ -928,7 +926,7 @@ void daObjHatenaBlock_c::SpawnPrizeStar() {
    KillAndTrackInDeathTable. */
 void daObjHatenaBlock_c::SpawnPrize1Up() {
     struct Vector3 pos;
-    func_ov102_02149684(&pos, this);
+    GetPrizePos(&pos, this);
     dActor_c::Spawn(ACTOR_ONEUPKINOKO, 0, pos, 0, mAreaId, -1);
     KillAndTrackInDeathTable();
 }
@@ -937,7 +935,7 @@ void daObjHatenaBlock_c::SpawnPrize1Up() {
    Does not kill the block. */
 void daObjHatenaBlock_c::SpawnPrizeScaleUpKinoko() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizePos(&v, this);
     signed char cc = mAreaId;
     dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v, (const Vector3_16*)0, cc, -1);
 }
@@ -946,7 +944,7 @@ void daObjHatenaBlock_c::SpawnPrizeScaleUpKinoko() {
    sets the new shell's mDespawnTimer to 0xb4 (180). */
 void daObjHatenaBlock_c::SpawnPrizeShell() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizePos(&v, this);
     void *a = dActor_c::Spawn(ACTOR_SHELL, 0, v, 0, mAreaId, -1);
     if (a)
         ((daShl_c *)a)->mDespawnTimer = 180;
@@ -959,7 +957,7 @@ void daObjHatenaBlock_c::SpawnPrizeShell() {
 void daObjHatenaBlock_c::SpawnPrizeFeather() {
     struct Vector3 pos;
     struct Vector3_16 rot;
-    func_ov102_02149684(&pos, this);
+    GetPrizePos(&pos, this);
     /* Raw: as Vector3_16 the three loads become ldrsh where the ROM has ldrh
        (copy and field-wise both, measured 2026-11-14). */
     rot.x = *(u16 *)(data_020a0edc);
@@ -976,7 +974,7 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
 /* POWER_UP_ITEM prize: spawns a POWER_UP_ITEM (param 0) at the prize point. */
 void daObjHatenaBlock_c::SpawnPrizePowerUpItem() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizePos(&v, this);
     dActor_c::Spawn(ACTOR_POWER_UP_ITEM, 0u, v, 0, mAreaId, -1);
 }
 
@@ -986,7 +984,7 @@ void daObjHatenaBlock_c::SpawnPrizePowerUpItem() {
    fuse). Callers discard the result of that helper. */
 void daObjHatenaBlock_c::SpawnPrizeBobOmb() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizePos(&v, this);
     daBmb_c *a = (daBmb_c *)dActor_c::Spawn(ACTOR_BOMBHEI, 4, v, 0, mAreaId, -1);
     if (a == 0)
         return;

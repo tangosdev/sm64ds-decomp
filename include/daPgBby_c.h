@@ -30,8 +30,8 @@ struct daPly_c;
  *   1  StateDiveEnter / StateDiveUpdate
  *   2  StateHeldEnter / StateHeldUpdate
  *   3  StateWalkToMotherEnter / StateWalkToMotherUpdate
- *   4  func_ov072_02121640 / func_ov072_021214dc
- *   5  func_ov072_02121368 / func_ov072_021212c0
+ *   4  StateEatenEnter / StateEatenUpdate
+ *   5  StateSpitOutEnter / StateSpitOutUpdate
  *
  * (pairs read from the ROM member-pointer literals at 0x021229f4..0x02122a54
  * and the static initializer that copies them into the table).
@@ -70,14 +70,14 @@ struct daPgBby_c : dActor_c {
     void CheckRespawn();                    /* respawn check */
     void CheckNearMother();                 /* near the mother: state 3 */
     void CheckDive();                       /* a diving player: state 1 */
-    int  func_ov072_02120e50();             /* touched: state 4 or 2 */
+    int  CheckPlayerTouch();                /* touched: state 4 or 2 */
     int GuardStepHeight();                  /* step-height guard */
     void UpdateFloorAndWalls(dBgCh_Actr *clsn); /* slope/wall pass */
     void UpdateModelAndShadow();                /* place the model, size the shadow */
-    int  func_ov072_021212c0();             /* state 5, update */
-    int  func_ov072_02121368();             /* state 5, enter */
-    int  func_ov072_021214dc();             /* state 4, update */
-    int  func_ov072_02121640();             /* state 4, enter */
+    int  StateSpitOutUpdate();              /* state 5, update */
+    int  StateSpitOutEnter();               /* state 5, enter */
+    int  StateEatenUpdate();                /* state 4, update */
+    int  StateEatenEnter();                 /* state 4, enter */
     int StateWalkToMotherUpdate();          /* state 3, update */
     int StateWalkToMotherEnter();           /* state 3, enter */
     int StateHeldUpdate();                  /* state 2, update */

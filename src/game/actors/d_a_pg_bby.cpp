@@ -1,9 +1,5 @@
 //cpp
-/* leftovers:
- * - The state steps stay func_ov072_*. The cartridge has no names
- *   for them.
- *
- * daPgBby_c, the lost baby penguin (PENGUIN_BABY 256). ov072 .text
+/* daPgBby_c, the lost baby penguin (PENGUIN_BABY 256). ov072 .text
  * 0x02120c58..0x02121ffc. RTTI names daPgBby_c. classInit is
  * reconstructed. Six states, declared on daPgBby_c.h.
  */
@@ -195,7 +191,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     UpdatePos(&mCylClsn);
     UpdateFloorAndWalls(&mWithMeshClsn);
     GuardStepHeight();
-    func_ov072_02120e50();
+    CheckPlayerTouch();
     mCylClsn.Clear();
     mCylClsn.Update();
     if (mAnmModel.file == (BCA_File *)gPenguinBabyWalkAnimationFile.filePtr) {
@@ -246,7 +242,7 @@ int daPgBby_c::StateDiveUpdate() {
     UpdatePos(&mCylClsn);
     UpdateFloorAndWalls(&mWithMeshClsn);
     GuardStepHeight();
-    func_ov072_02120e50();
+    CheckPlayerTouch();
     mCylClsn.Clear();
     mCylClsn.Update();
     return 1;
@@ -319,7 +315,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     UpdatePos(&mCylClsn);
     UpdateFloorAndWalls(&mWithMeshClsn);
     GuardStepHeight();
-    func_ov072_02120e50();
+    CheckPlayerTouch();
     mCylClsn.Clear();
     mCylClsn.Update();
     {
@@ -332,7 +328,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
 }
 
 /* State 4, enter. */
-int daPgBby_c::func_ov072_02121640()
+int daPgBby_c::StateEatenEnter()
 {
     mSubState = 0;
     mHorzSpeed = 0;
@@ -343,7 +339,7 @@ int daPgBby_c::func_ov072_02121640()
 
 /* State 4, update: the carrier's message 0xb2, then wait for the talk to
    close and be put down. */
-int daPgBby_c::func_ov072_021214dc()
+int daPgBby_c::StateEatenUpdate()
 {
     switch (mSubState) {
     case 0:
@@ -394,7 +390,7 @@ int daPgBby_c::func_ov072_021214dc()
 /* State 5, enter: spat out by Yoshi -- appear 0x50 units in front of the
    eating player and raycast down from above it. The statement order below
    is the retail schedule's. */
-int daPgBby_c::func_ov072_02121368()
+int daPgBby_c::StateSpitOutEnter()
 {
     Vector3 from;
     Vector3 *fromp;
@@ -466,7 +462,7 @@ int daPgBby_c::func_ov072_02121368()
 }
 
 /* State 5, update: fall, bounce once at 40% and settle back into state 0. */
-int daPgBby_c::func_ov072_021212c0()
+int daPgBby_c::StateSpitOutUpdate()
 {
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.JustHitGround()) {
@@ -477,7 +473,7 @@ int daPgBby_c::func_ov072_021212c0()
         ChangeState(0);
     }
     UpdatePos(&mCylClsn);
-    func_ov072_02120e50();
+    CheckPlayerTouch();
     mCylClsn.Clear();
     mCylClsn.Update();
     return 1;
@@ -587,7 +583,7 @@ int daPgBby_c::GuardStepHeight() {
 
 /* Touched by the player (actor 0xbf): enter state 4 while talking, or
    state 2 when the player grabs it. */
-int daPgBby_c::func_ov072_02120e50()
+int daPgBby_c::CheckPlayerTouch()
 {
     daPly_c *a;
     int isType;
@@ -679,8 +675,8 @@ daPgBby_c::State gPenguinBabyStates[6] = {
     {&daPgBby_c::StateDiveEnter, &daPgBby_c::StateDiveUpdate},
     {&daPgBby_c::StateHeldEnter, &daPgBby_c::StateHeldUpdate},
     {&daPgBby_c::StateWalkToMotherEnter, &daPgBby_c::StateWalkToMotherUpdate},
-    {&daPgBby_c::func_ov072_02121640, &daPgBby_c::func_ov072_021214dc},
-    {&daPgBby_c::func_ov072_02121368, &daPgBby_c::func_ov072_021212c0},
+    {&daPgBby_c::StateEatenEnter, &daPgBby_c::StateEatenUpdate},
+    {&daPgBby_c::StateSpitOutEnter, &daPgBby_c::StateSpitOutUpdate},
 };
 
 Vector3 gPenguinBabyCarryOffsets[4] = {

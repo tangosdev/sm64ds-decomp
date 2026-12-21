@@ -366,7 +366,7 @@
         "module": "ov004",
         "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
         "owner": "dScMgBase_c",
-        "note": "Address 0x020ad660 is the FIRST byte of ov002, ov004 and ov007 alike (all three share base_address 0x020ad660), and each defines a different function there: func_ov002_020ad660 (0x1d8), _ZN11dScMgBase_c12IsAltVariantEv (0x14) and func_ov007_020ad660 (0x410). ov004 is the applicable resident: the direct base's RTTI lives in ov004 and 21 of the other 22 inherited slots resolve into ov004, whose symbols.txt is the only one naming this target as a dScMgBase_c member."
+        "note": "Address 0x020ad660 is the FIRST byte of ov002, ov004 and ov007 alike (all three share base_address 0x020ad660), and each defines a different function there: UpdateKillByInvincibleChar (0x1d8), _ZN11dScMgBase_c12IsAltVariantEv (0x14) and func_ov007_020ad660 (0x410). ov004 is the applicable resident: the direct base's RTTI lives in ov004 and 21 of the other 22 inherited slots resolve into ov004, whose symbols.txt is the only one naming this target as a dScMgBase_c member."
       }
     ]
   },

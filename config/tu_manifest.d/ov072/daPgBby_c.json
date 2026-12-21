@@ -87,7 +87,7 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN9daPgBby_c19func_ov072_02120e50Ev",
+      "symbol": "_ZN9daPgBby_c16CheckPlayerTouchEv",
       "address": "0x02120e50",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov072_02120e50.cpp",
@@ -115,28 +115,28 @@
       "ordinal": 9
     },
     {
-      "symbol": "_ZN9daPgBby_c19func_ov072_021212c0Ev",
+      "symbol": "_ZN9daPgBby_c18StateSpitOutUpdateEv",
       "address": "0x021212c0",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov072_021212c0.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN9daPgBby_c19func_ov072_02121368Ev",
+      "symbol": "_ZN9daPgBby_c17StateSpitOutEnterEv",
       "address": "0x02121368",
       "size": "0x00000174",
       "legacy_source": "src/func_ov072_02121368.c",
       "ordinal": 11
     },
     {
-      "symbol": "_ZN9daPgBby_c19func_ov072_021214dcEv",
+      "symbol": "_ZN9daPgBby_c16StateEatenUpdateEv",
       "address": "0x021214dc",
       "size": "0x00000164",
       "legacy_source": "src/func_ov072_021214dc.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN9daPgBby_c19func_ov072_02121640Ev",
+      "symbol": "_ZN9daPgBby_c15StateEatenEnterEv",
       "address": "0x02121640",
       "size": "0x00000030",
       "legacy_source": "src/func_ov072_02121640.c",
@@ -1246,7 +1246,7 @@
       "source": "0x02122a24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daPgBby_c19func_ov072_021212c0Ev",
+      "symbol": "_ZN9daPgBby_c18StateSpitOutUpdateEv",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x021212c0"
@@ -1286,7 +1286,7 @@
       "source": "0x021229f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daPgBby_c19func_ov072_02121368Ev",
+      "symbol": "_ZN9daPgBby_c17StateSpitOutEnterEv",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02121368"
@@ -1296,7 +1296,7 @@
       "source": "0x02122a04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daPgBby_c19func_ov072_02121640Ev",
+      "symbol": "_ZN9daPgBby_c15StateEatenEnterEv",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02121640"
@@ -1326,7 +1326,7 @@
       "source": "0x02122a1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN9daPgBby_c19func_ov072_021214dcEv",
+      "symbol": "_ZN9daPgBby_c16StateEatenUpdateEv",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x021214dc"

@@ -36,14 +36,15 @@
  *   - FinishStompDeath keeps an int parameter it never reads: its caller
  *     passes one; the form without it comes out 0x50 against the ROM's
  *     0x5c (measured note in place).
- *   - func_ov002_020ae4cc passes its particle position as
+ *   - UpdateFireDeath passes its particle position as
  *     `*(int *)((char *)v + N)`; indexing v[] directly comes out 0xd4 against
  *     the ROM's 0xfc (measured). SpawnParticlesIfHitOtherObj keeps its
  *     coin tests as nested int compares: neither bool nor a single `&&`
  *     matches (the `&&` form is 0xa0 against 0xb8).
- *   - Death slots 4, 7 and 8 keep address-derived names: no hit that
+ *   - Death slots 7 and 8 keep address-derived names: no hit that
  *     selects them was produced on the cartridge (see the table comment at
- *     the end of this file).
+ *     the end of this file). Slot 4 is the fire slot by the callers'
+ *     hitFlags 0x40000 tests (daKrb_c's DEATH_FIRE).
  */
 #include "dEnemyBase_c.h"
 #include "Particle__System.h"
@@ -268,7 +269,7 @@ void dEnemyBase_c::StartKickDeath(dActor_c *a, dBgCh_Actr *) {
     Sound::PlayBank0(0xa, mCamSpacePos);
 }
 
-void dEnemyBase_c::func_ov002_020ae87c(dActor_c *a, dBgCh_Actr *) {
+void dEnemyBase_c::StartFireDeath(dActor_c *a, dBgCh_Actr *) {
     mPrevAngle.y = a->mAngle.y;
     SetHighKnockback(a);
 }
@@ -361,7 +362,7 @@ int dEnemyBase_c::FinishStompDeath(int x) {
     return 1;
 }
 
-int dEnemyBase_c::func_ov002_020ae4cc(dBgCh_Actr &clsn) {
+int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
     Vector3 v;
     int n = mScale.y;
     if (n == 0) {
@@ -758,14 +759,14 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
    is empty. */
 DeathStartPMF sEnemyDeathStartFuncs[8] = {
     &dEnemyBase_c::StartStompDeath,     &dEnemyBase_c::StartPunchDeath,
-    &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::func_ov002_020ae87c,
+    &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::StartFireDeath,
     &dEnemyBase_c::StartDiveDeath,      &dEnemyBase_c::StartExplosionDeath,
     &dEnemyBase_c::func_ov002_020ae73c, &dEnemyBase_c::func_ov002_020aea2c,
 };
 
 DeathPMF sEnemyDeathFuncs[8] = {
     &dEnemyBase_c::UpdateStompDeath,     &dEnemyBase_c::UpdateKnockbackDeath,
-    &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::func_ov002_020ae4cc,
+    &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateFireDeath,
     &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateKnockbackDeath,
     &dEnemyBase_c::func_ov002_020ae454,  &dEnemyBase_c::func_ov002_020aea24,
 };

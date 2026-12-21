@@ -272,7 +272,7 @@
       "ordinal": 32
     },
     {
-      "symbol": "_ZN8daStar_c19func_ov002_020e8244Ev",
+      "symbol": "_ZN8daStar_c9GetCenterEv",
       "address": "0x020e8244",
       "size": "0x00000154",
       "legacy_source": "src/func_ov002_020e8244.c",

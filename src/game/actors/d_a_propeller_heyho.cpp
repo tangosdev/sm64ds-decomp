@@ -847,7 +847,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
     ApproachAngle(&this->mAngle.x, -0x4000, 0xa, 0x200, 0x100);
     ApproachLinear(this->mAngle.x, -0x4000, 0x200);
     if (this->mStateTimer == 0)
-        this->func_ov070_0211f0a4();
+        this->KillWithCoins();
     return 1;
 }
 
@@ -954,7 +954,7 @@ void daPropeller_Heyho_c::HandleContact() {
 /* Defeat helper: a small puff of dust, then mExtraCoinCount + 1 coins spread
  * 10.0 units from the actor, then the actor is killed and recorded in the
  * death table. */
-void daPropeller_Heyho_c::func_ov070_0211f0a4() {
+void daPropeller_Heyho_c::KillWithCoins() {
     this->SmallPoofDust();
     Vector3 pos;
     pos.x = this->mPos.x;

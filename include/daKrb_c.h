@@ -154,7 +154,7 @@ struct daKrb_c : dCapEnemy_c {
        (KURIBO_S 201 -> 0, KURIBO 200 -> 1, KURIBO_L 202 -> 2). Type 3 is the
        KURIBO spawned by the Goomba King (daKuriKing_c): it is created with
        spawn parameter 0xeeee or 0xeeef, keeps the king's uniqueID in
-       mTargetUniqueID and walks toward a spot func_ov074_0212087c derives from
+       mTargetUniqueID and walks toward a spot GetMinionSlotPos derives from
        the king and mMinionIndex. The per-type tables at
        data_ov084_02130204..02130268 are indexed by this value. */
     enum GoombaType {

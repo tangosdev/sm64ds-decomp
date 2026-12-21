@@ -34,7 +34,7 @@ ModelFile data_ov002_0210d9f0(0x9c0c);
 /* First function in ov002. It lives in this file so the TU has a .text section:
  * the handles' initializer is renamed from .text to .init, and a TU with no
  * ordinary function is refused. Defined after the handles so their @ counter
- * is unchanged. Death-state 8, the sibling of
+ * is unchanged. Death-state 8, the dExtSimpleModel_c overload of
  * dEnemyBase_c::UpdateKillByInvincibleChar: the collision and the model are
  * passed in (either may be null), and the wall test is IsOnWall rather than the
  * ground-and-vertical-speed test. */
@@ -45,7 +45,7 @@ ModelFile data_ov002_0210d9f0(0x9c0c);
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-int dEnemyBase_c::func_ov002_020ad660(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
+int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
     Vector3 v;
 
     if (mDeathState != 8)
