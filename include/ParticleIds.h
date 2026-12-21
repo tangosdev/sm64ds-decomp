@@ -313,8 +313,8 @@ enum ParticleId {
     kPtclDeathB = 0x13b,                /* daEykn_c::CheckAttacks */
     kPtclYoshiFireA = 0x13c,            /* daPly_c::St_YoshiPower_Main */
     kPtclYoshiFireB = 0x13d,            /* daPly_c::St_YoshiPower_Main */
-    kPtclTongueHitA = 0x13e,            /* daPly_c::func_ov002_020d6998 */
-    kPtclTongueHitB = 0x13f             /* daPly_c::func_ov002_020d6998 */
+    kPtclTongueHitA = 0x13e,            /* daPly_c::UpdateTongue */
+    kPtclTongueHitB = 0x13f             /* daPly_c::UpdateTongue */
 };
 
 #endif

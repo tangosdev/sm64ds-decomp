@@ -44,9 +44,7 @@
  *   as a Vector3_16 the compiler loads it with ldrsh, the ROM with ldrh.
  * Leftover: the water bomb's model file handles (data_ov098_0213c91c,
  *   d_a_wbm.cpp's; data_ov002_0210da38, ov002's) and the particle rotation
- *   (data_ov098_0213c63c) are unnamed rows this TU does not own;
- *   func_ov002_020df300 / daPly_c::TryEnterCannonState is an unnamed
- *   daPly_c helper.
+ *   (data_ov098_0213c63c) are unnamed rows this TU does not own.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -82,7 +80,7 @@ extern "C" {
 int AngleDiff(int a, int b);
 short GetAngleToCamera(int playerNo);
 
-int func_ov002_020df300(daPly_c *player);
+int StartCannonAim(daPly_c *player);
 }
 
 /* ------------------------------------------------------------------------
@@ -374,7 +372,7 @@ void daCnn_c::StateWaitForRider() {
    (and turned with it until step 3) while the cannon
      0  rises out of the ground to its spawn height and shakes the camera,
      1  turns to mTargetAngleY,
-     2  tilts its barrel up and hands the rider over to func_ov002_020df300,
+     2  tilts its barrel up and hands the rider over to StartCannonAim,
      3  follows the camera until the rider has been shot out,
      4  sinks back into the ground and returns to waiting. */
 void daCnn_c::StateLoad() {
@@ -440,7 +438,7 @@ void daCnn_c::StateLoad() {
             break;
         if (!ApproachLinear(mAngle.x, 0x2000, 0x200))
             break;
-        if (!func_ov002_020df300(mPlayer))
+        if (!StartCannonAim(mPlayer))
             break;
         Sound::PlayBank3(0x14e, mCamSpacePos);
         mTimer = 0;
