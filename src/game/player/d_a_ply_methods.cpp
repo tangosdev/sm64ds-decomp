@@ -485,7 +485,7 @@ extern AnimFile gCarryStartAnimationFile;
 extern AnimFile gWCarryStartAnimationFile;
 extern AnimFile gCarryThrowAnimationFile;
 extern AnimFile gWCarryThrowAnimationFile;
-extern SharedFilePtr *const data_ov002_020ff2f0[100] = {
+extern SharedFilePtr *const gPlayerTextureSequenceFiles[100] = {
     &gTxEdKissWaitTextureSequenceFile, &gLTxWaitTextureSequenceFile, &gWTxWaitTextureSequenceFile, &gYTxWaitTextureSequenceFile,
     &gTxEdKissToPoseTextureSequenceFile, &gLTxEdAmazedTextureSequenceFile, &gWTxEdAmazedTextureSequenceFile, &gYTxWaitTextureSequenceFile,
     &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
@@ -697,11 +697,11 @@ u8 data_ov002_02109db8[] = {46, 20, 0, 0};
 u16 data_ov002_02109dbc[] = {6, 9, 15, 0};
 u8 data_ov002_02109dc4[] = {24, 24, 9, 10, 46, 18, 0, 0};
 u8 data_ov002_02109dcc[] = {9, 10, 0, 0, 0, 0, 0, 0};
-extern int data_ov002_02109fe4[];
-extern u32 data_ov002_0210a07c[];
-int data_ov002_0210a560[3] = {116, 124, 120};
-u32 data_ov002_0210a578[3] = {117, 123, 121};
-u32 data_ov002_0210a584[3] = {118, 122, 119};
+extern int gHurtWaterAnimIds[];
+extern u32 gDeadHitDieAnimIds[];
+int gStuckInGroundAnimIds[3] = {116, 124, 120};
+u32 gStuckInGroundWaitAnimIds[3] = {117, 123, 121};
+u32 gStuckInGroundEndAnimIds[3] = {118, 122, 119};
 }
 
 static inline int IsHoldingObject(daPly_c *player) {
@@ -802,7 +802,7 @@ extern int SurfaceInfo_TestFlag0x20(int *);
 extern "C" {
 extern signed char gCurrentSublevel;
 extern const unsigned int data_ov002_020ff220[4] = {71, 72, 45, 100};
-extern SharedFilePtr *const data_ov002_020ff480[196] = {
+extern SharedFilePtr *const gPlayerAnimationFiles[196] = {
     &gEdKissWaitAnimationFile,    &gEdKissWaitAnimationFile,   &gEdKissWaitAnimationFile,
     &gEdKissWaitAnimationFile,    &gEdKissToPoseAnimationFile, &gLEdAmazedAnimationFile,
     &gWEdAmazedWairAnimationFile, &gYEdShyWaitAnimationFile,   &gEDownAnimationFile,
@@ -984,8 +984,8 @@ extern void func_02035860(dBgCh_Actr *, const Vector3 *);
 extern "C" {
 extern u8 gMeterShownHealth;
 extern unsigned char gShowRaceTimer;
-extern struct P2 data_ov002_0210a084;
-extern struct P2 data_ov002_0210a34c;
+extern struct P2 gYoshiEatResultHeadAnimationFiles;
+extern struct P2 gYoshiEatResultAnimIds;
 extern daPly_c *gPlayers[];
 }
 
@@ -1178,9 +1178,9 @@ typedef struct {
 
 /* The data records between the state-handler literals: animation steps,
  * two-id tables and the two-word P2 records. */
-int data_ov002_02109fe4[2] = {0xad, 0xad};
+int gHurtWaterAnimIds[2] = {0xad, 0xad};
 AnimScriptStep data_ov002_02109ff4[1] = {{0xb3, 0}};
-u32 data_ov002_0210a07c[2] = {4, 3};
+u32 gDeadHitDieAnimIds[2] = {4, 3};
 }
 
 struct P2 {
@@ -1191,12 +1191,12 @@ extern AnimFile gYHeadEatFailAnimationFile;
 extern AnimFile gYHeadEatSuccessAnimationFile;
 }
 
-struct P2 data_ov002_0210a084 = {{&gYHeadEatFailAnimationFile, &gYHeadEatSuccessAnimationFile}};
+struct P2 gYoshiEatResultHeadAnimationFiles = {{&gYHeadEatFailAnimationFile, &gYHeadEatSuccessAnimationFile}};
 extern "C" {
 AnimScriptStep data_ov002_0210a1d4[1] = {{0xb7, 0}};
 }
 
-struct P2 data_ov002_0210a34c = {{(void *)0x6e, (void *)0x6f}};
+struct P2 gYoshiEatResultAnimIds = {{(void *)0x6e, (void *)0x6f}};
 
 /* A 32-entry RGB555 ramp and the blended copy BlendToonTable builds
  * behind it. */
@@ -1231,7 +1231,7 @@ extern "C" {
 /* Non-PMF records in the descriptor band and the free cleanup handler's PMF
  * record. */
 AnimScriptStep data_ov002_0210a3dc[] = {{1, 0}};
-int data_ov002_0210a424[] = {19, 21};
+int gDeadHitFallAnimIds[] = {19, 21};
 AnimScriptStep data_ov002_0210a434[] = {{188, 0}};
 void func_ov002_020e1e70(daPly_c *);
 PlayerFreePmf data_ov002_0210a47c = {func_ov002_020e1e70};
@@ -1253,10 +1253,10 @@ extern ModelFile gLuigiHeadNocapModelFile;
 extern ModelFile gWarioHeadNocapModelFile;
 extern ModelFile gYoshiHeadFillModelFile;
 
-int data_ov002_0210a59c[3] = {0x2a000, 0x34000, 0x45000};
-int data_ov002_0210a5a8[3] = {83, 79, 75};
-int data_ov002_0210a5b4[3] = {82, 81, 76};
-int data_ov002_0210a5c0[3] = {56, 57, 58};
+int gJumpComboVertSpeeds[3] = {0x2a000, 0x34000, 0x45000};
+int gJumpComboAnimIds[3] = {83, 79, 75};
+int gJumpComboLandAnimIds[3] = {82, 81, 76};
+int gPunchKickAnimIds[3] = {56, 57, 58};
 u16 data_ov002_0210a5cc[8] = {5, 7, 6, 8, 2, 6, 3, 13};
 u16 data_ov002_0210a5dc[8] = {5, 9, 6, 10, 2, 8, 0, 0};
 AnimScriptStep data_ov002_0210a5ec[2] = {
@@ -1267,7 +1267,7 @@ AnimScriptStep data_ov002_0210a5fc[2] = {
     {193, 0x40000000},
     {0, 0},
 };
-u32 data_ov002_0210a60c[4] = {88, 87, 89, 90};
+u32 gCeilingGrateAnimIds[4] = {88, 87, 89, 90};
 AnimScriptStep data_ov002_0210a61c[2] = {
     {178, 0x40000000},
     {0, 0},
@@ -1296,19 +1296,19 @@ AnimScriptStep data_ov002_0210a67c[2] = {
     {1, 0x40000000},
     {0, 0},
 };
-SharedFilePtr *data_ov002_0210a68c[4] = {
+SharedFilePtr *gPlayerBodyModelFiles[4] = {
     &gMarioModelModelFile,
     &gLuigiModelModelFile,
     &gWarioModelModelFile,
     &gYoshiModelModelFile,
 };
-SharedFilePtr *data_ov002_0210a69c[4] = {
+SharedFilePtr *gPlayerHeadCapModelFiles[4] = {
     &gMarioHeadCapModelFile,
     &gLuigiHeadCapModelFile,
     &gWarioHeadCapModelFile,
     &gYoshiHeadModelFile,
 };
-SharedFilePtr *data_ov002_0210a6ac[4] = {
+SharedFilePtr *gPlayerHeadNocapModelFiles[4] = {
     &gMarioHeadNocapModelFile,
     &gLuigiHeadNocapModelFile,
     &gWarioHeadNocapModelFile,
@@ -1319,8 +1319,8 @@ AnimScriptStep data_ov002_0210a6bc[3] = {
     {55, 0x40000000},
     {183, 0},
 };
-u32 data_ov002_0210a6d4[6] = {105, 106, 18, 20, 19, 21};
-int data_ov002_0210a6ec[6] = {18, 20, 0, 0, 0, 0};
+u32 gHurtAnimIds[6] = {105, 106, 18, 20, 19, 21};
+int gHurtFallAnimIds[6] = {18, 20, 0, 0, 0, 0};
 
 /* PLAYER's registry descriptor: the factory and the draw/update priorities
  * the actor framework reads from data_020a4bb8[PLAYER]. */
@@ -1359,7 +1359,7 @@ u16 gRainbowToonTable[32] = {
     0x7df0, 0x7df0, 0x7df8, 0x7df8, 0x7df8, 0x7df8, 0x69ff, 0x69ff, 0x69ff, 0x69ff,
 };
 
-AnimScriptStep *data_ov002_0210a7a0[] = {
+AnimScriptStep *gPlayerAnimScripts[] = {
     data_ov002_02109ff4, data_ov002_0210a61c, data_ov002_0210a720, data_ov002_0210a63c,
     data_ov002_0210a1d4, data_ov002_0210a64c, data_ov002_0210a740, data_ov002_0210a66c,
     data_ov002_0210e7b8, data_ov002_0210a67c, data_ov002_0210a4bc, data_ov002_0210a434,
@@ -1370,7 +1370,7 @@ AnimScriptStep *data_ov002_0210a7a0[] = {
 /* Level-enter SetAnim ids, indexed by mStateStep. St_LevelEnter_Init
  * rewrites 133 to 165 when the cap is lost. The vtable storage begins
  * at the next word. */
-u32 data_ov002_0210a7e8[] = {
+u32 gLevelEnterAnimIds[] = {
     71, 168, 74, 86, 84, 16, 84, 84, 133, 16, 86, 133, 16, 83, 83, 133, 133, 83, 133,
 };
 }
@@ -1384,7 +1384,7 @@ void daPly_c::UpdateAnimScript() {
     if (this->mAnimScriptId == 0)
         return;
 
-    base = data_ov002_0210a7a0[this->mAnimScriptId - 1];
+    base = gPlayerAnimScripts[this->mAnimScriptId - 1];
     cur = base[this->mAnimScriptStep];
 
     this->SetAnim(cur.w[0], cur.w[1], 0x1000, 0);
@@ -1860,7 +1860,7 @@ void daPly_c::EndMetal() {
     mIsMetal = 0;
     unsigned int v = this->param1;
     int id = this->GetBodyModelID(v & 0xff, 0);
-    SharedFilePtr *t = data_ov002_020ff480[mCharFileBase + v];
+    SharedFilePtr *t = gPlayerAnimationFiles[mCharFileBase + v];
     mModels.mBodyModels[id]->Copy(*mModels.mBodyModels[4], (char *)t->filePtr, 0);
     EndPowerupMusic(0x34);
 }
@@ -1886,7 +1886,7 @@ void daPly_c::InitMetalWario() {
     v = param1;
     id = this->GetBodyModelID(v & 0xff, 0);
     mModels.mBodyModels[id]->Copy(*mModels.mBodyModels[v],
-                                  (char *)data_ov002_020ff480[mCharFileBase + v]->filePtr, 0);
+                                  (char *)gPlayerAnimationFiles[mCharFileBase + v]->filePtr, 0);
 
     mPowerupTimer = 600;
     StartPowerupMusic(0x34);
@@ -1987,13 +1987,13 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     u32 base = mCharFileBase;
     u32 m1, m2;
 
-    ((data_ov002_020ff480[base + (cur & 3)]))->Release();
+    ((gPlayerAnimationFiles[base + (cur & 3)]))->Release();
     this->SetNewHatCharacter(chr, 0, 1);
     param1 = chr;
     mCharacter = (u8)chr;
     data_02092128[mPlayerNo] = (u8)param1;
     gSaveBlock.file.mCharacter = (u8)param1;
-    dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[mCharFileBase + (param1 & 3)]);
+    dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[mCharFileBase + (param1 & 3)]);
     LoadCharacterGroup();
     this->Heal(0x880);
     mCapFlags = 0;
@@ -2001,9 +2001,9 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     m1 = this->GetBodyModelID(chr, 0);
     m2 = this->GetBodyModelID(param1 & 0xff, 0);
     mModels.mBodyModels[m1]->Copy(*mModels.mBodyModels[m2],
-                                  (char *)data_ov002_020ff480[mCharFileBase + chr]->filePtr, 0);
+                                  (char *)gPlayerAnimationFiles[mCharFileBase + chr]->filePtr, 0);
     m1 = this->GetBodyModelID(chr, 0);
-    mModels.mBodyModels[m1]->Func_020162C4((BCA_File *)data_ov002_020ff480[chr + 0xc4]->filePtr, 0,
+    mModels.mBodyModels[m1]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[chr + 0xc4]->filePtr, 0,
                                            0x1000, 0);
 }
 
@@ -2098,12 +2098,12 @@ void daPly_c::UpdateCharacterChange() {
             EndFire();
             mFireBreaths = 0;
             mUseAltBodyModel = 0;
-            dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[mCharFileBase + mHatCharacter]);
+            dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[mCharFileBase + mHatCharacter]);
             {
                 u32 mm1 = this->GetBodyModelID(mHatCharacter, 0);
                 mModels.mBodyModels[mm1]->Copy(
                     *mModels.mBodyModels[this->GetBodyModelID(mPrevCharacter, 0)],
-                    (char *)data_ov002_020ff480[mCharFileBase + mHatCharacter]->filePtr, 0);
+                    (char *)gPlayerAnimationFiles[mCharFileBase + mHatCharacter]->filePtr, 0);
             }
             mLoadedResourceFlags |= 0x40;
         }
@@ -2148,7 +2148,7 @@ void daPly_c::UpdateCharacterChange() {
             mm = this->param1;
             mModels.mBodyModels[this->GetBodyModelID((u8)mm, 0)]->Func_020162C4(
                 (BCA_File *)data_ov002_020ff790[mm]->filePtr, 0, 0x1000, 0);
-            data_ov002_020ff480[mCharFileBase + mPrevCharacter]->Release();
+            gPlayerAnimationFiles[mCharFileBase + mPrevCharacter]->Release();
             mLoadedResourceFlags &= ~0x40;
             ReleaseHeldAndMouthObjs(0);
         } else {
@@ -2163,7 +2163,7 @@ void daPly_c::UpdateCharacterChange() {
             }
             idxA = this->GetBodyModelID(a, 0);
             mModels.mBodyModels[idxA]->Copy(*mModels.mBodyModels[this->GetBodyModelID(b, 0)],
-                                            (char *)data_ov002_020ff480[mCharFileBase + a]->filePtr,
+                                            (char *)gPlayerAnimationFiles[mCharFileBase + a]->filePtr,
                                             0);
         }
         break;
@@ -2246,20 +2246,20 @@ int daPly_c::CountMashInputs() {
 void daPly_c::ReleaseVsAnimFiles() {
     int i;
     for (i = 0x44; i < 0x1c8; i += 4) {
-        ((data_ov002_020ff480[i]))->Release();
-        ((data_ov002_020ff480[i + 1]))->Release();
-        ((data_ov002_020ff480[i + 2]))->Release();
-        ((data_ov002_020ff480[i + 3]))->Release();
+        ((gPlayerAnimationFiles[i]))->Release();
+        ((gPlayerAnimationFiles[i + 1]))->Release();
+        ((gPlayerAnimationFiles[i + 2]))->Release();
+        ((gPlayerAnimationFiles[i + 3]))->Release();
     }
 }
 
 void daPly_c::LoadVsAnimFiles() {
     int i;
     for (i = 0x44; i < 0x1c8; i += 4) {
-        dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[i]);
-        dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[i + 1]);
-        dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[i + 2]);
-        dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[i + 3]);
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[i]);
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[i + 1]);
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[i + 2]);
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[i + 3]);
     }
 }
 
@@ -2339,7 +2339,7 @@ void daPly_c::AdvanceAnims() {
 
 int daPly_c::IsAnim(unsigned int a) {
   int ip = param1;
-  SharedFilePtr *p = data_ov002_020ff480[ip + a * 4];
+  SharedFilePtr *p = gPlayerAnimationFiles[ip + a * 4];
   BCA_File *v = (BCA_File *)p->filePtr;
   unsigned int id = this->GetBodyModelID(ip&0xff, 0);
   dExtAnmModel_c *model = mModels.mBodyModels[id];
@@ -2368,8 +2368,8 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
 
     fileBase = animId << 2;
     if (fileBase != mCharFileBase) {
-        data_ov002_020ff480[mCharFileBase + (param1 & 3)]->Release();
-        dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[fileBase + (param1 & 3)]);
+        gPlayerAnimationFiles[mCharFileBase + (param1 & 3)]->Release();
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[fileBase + (param1 & 3)]);
 
         body = mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
         body->file = 0;
@@ -2379,8 +2379,8 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
             if (capChar == param1)
                 capChar = mPrevCharacter;
 
-            data_ov002_020ff480[mCharFileBase + capChar]->Release();
-            capFile = data_ov002_020ff480[fileBase + capChar];
+            gPlayerAnimationFiles[mCharFileBase + capChar]->Release();
+            capFile = gPlayerAnimationFiles[fileBase + capChar];
             dExtFrameCtrl_c::LoadFile(*capFile);
             mModels.mBodyModels[GetBodyModelID(capChar & 0xff, 0)]->SetAnim(
                 (BCA_File *)capFile->filePtr, flags, speed, startFrame);
@@ -2391,7 +2391,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
     character = param1;
     texIdx = animId * 4;
     mModels.mBodyModels[GetBodyModelID(character & 0xff, 0)]->SetAnim(
-        (BCA_File *)data_ov002_020ff480[(character & 3) + animId * 4]->filePtr, flags, speed,
+        (BCA_File *)gPlayerAnimationFiles[(character & 3) + animId * 4]->filePtr, flags, speed,
         startFrame);
 
     character = param1;
@@ -2401,7 +2401,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
     texFlags = 0;
     if ((texIdx >> 2) == 1)
         texFlags = 0x40000000;
-    mModels.mTexSeqBody[character].SetFile(*(BTP_File *)data_ov002_020ff2f0[texIdx]->filePtr,
+    mModels.mTexSeqBody[character].SetFile(*(BTP_File *)gPlayerTextureSequenceFiles[texIdx]->filePtr,
                                            texFlags, 0x1000, 0);
 
     mCharFileBase = fileBase;
@@ -5202,7 +5202,7 @@ int daPly_c::St_StuckInGround_Main() {
     switch (mStateWork) {
     case 0:
         if (this->FinishedAnim()) {
-            this->SetAnim(data_ov002_0210a578[mStateStep], 0x40000000, 0x1000, 0);
+            this->SetAnim(gStuckInGroundWaitAnimIds[mStateStep], 0x40000000, 0x1000, 0);
             mStateWork++;
             return 1;
         }
@@ -5212,7 +5212,7 @@ int daPly_c::St_StuckInGround_Main() {
             if ((data_0209f498[gActivePlayerSlot].pressed & 2) == 0)
                 break;
         }
-        this->SetAnim(data_ov002_0210a584[mStateStep], 0x40000000, 0x1000, 0);
+        this->SetAnim(gStuckInGroundEndAnimIds[mStateStep], 0x40000000, 0x1000, 0);
         mStateWork++;
         break;
     case 2: {
@@ -5259,7 +5259,7 @@ int daPly_c::St_StuckInGround_Init() {
     DisableInteraction();
     ReleaseHeldActor();
     unsigned char idx = mStateStep;
-    this->SetAnim(data_ov002_0210a560[idx], 0x40000000, 0x1000, 0);
+    this->SetAnim(gStuckInGroundAnimIds[idx], 0x40000000, 0x1000, 0);
     Sound::PlayBank0(mGroundSoundType + 0x80, mCamSpacePos);
     SpawnStuckInGroundParticles();
     mSpeed.y = 0;
@@ -5613,7 +5613,7 @@ int daPly_c::St_DeadHit_Main() {
         if (mIsAirborne != 0) break;
         if (mStateArg == 0) break;
         if (mHorzSpeed != 0) break;
-        this->SetAnim(data_ov002_0210a07c[mStateStep & 1], 0x40000000, 0x1000, 0);
+        this->SetAnim(gDeadHitDieAnimIds[mStateStep & 1], 0x40000000, 0x1000, 0);
         Sound::PlayCharVoice(mCharacter, 0xb, mCamSpacePos);
         mStateWork = 2;
         break;
@@ -5638,7 +5638,7 @@ int daPly_c::St_DeadHit_Init() {
     DisableInteraction();
     mIsBodyClsnEnabled = 0;
     int idx = mStateStep & 1;
-    this->SetAnim(data_ov002_0210a424[idx], 0x40000000, 0x1000, 0);
+    this->SetAnim(gDeadHitFallAnimIds[idx], 0x40000000, 0x1000, 0);
     mStateArg = 0;
     mStateWork = 0;
     gCamera->StartRollShake();
@@ -6417,7 +6417,7 @@ void daPly_c::UpdateLevelEnterFall() {
 int daPly_c::St_LevelEnter_Init() {
     extern u8 gPrevReturnState;
 
-    u32 anim = data_ov002_0210a7e8[mStateStep];
+    u32 anim = gLevelEnterAnimIds[mStateStep];
     if (SaveData::HasPlayerLostCap() != 0) {
         if (anim == 0x85) anim = 0xa5;
     }
@@ -6520,7 +6520,7 @@ int daPly_c::St_LevelEnter_Init() {
     case 2:
         if (param1 != 0) {
             mStateStep = 0xa;
-            this->SetAnim(data_ov002_0210a7e8[mStateStep], 0, 0x1000, 0);
+            this->SetAnim(gLevelEnterAnimIds[mStateStep], 0, 0x1000, 0);
         } else {
             this->InitWingFeathers(0);
             mStateWork = 3;
@@ -8847,7 +8847,7 @@ int daPly_c::St_HurtWater_Main() {
 
 int daPly_c::St_HurtWater_Init() {
     extern dCamera_c *gCamera;
-    unsigned a = data_ov002_02109fe4[mStateStep & 1];
+    unsigned a = gHurtWaterAnimIds[mStateStep & 1];
     this->SetAnim(a, 0x40000000, 0x1000, 0);
     mStateWork = 0;
     mStateArg = 0;
@@ -10013,7 +10013,7 @@ int daPly_c::St_CeilingGrate_Main() {
         StopMoving();
         if (this->FinishedAnim() != 0) {
             mStateStep = 1;
-            this->SetAnim(data_ov002_0210a60c[mStateWork & 1], 0, 0x1000, 0);
+            this->SetAnim(gCeilingGrateAnimIds[mStateWork & 1], 0, 0x1000, 0);
         }
         {
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
@@ -10028,7 +10028,7 @@ int daPly_c::St_CeilingGrate_Main() {
             spd = mHorzSpeed >> 3;
             if (spd < 0x800)
                 spd = 0x800;
-            this->SetAnim(data_ov002_0210a60c[(mStateWork & 1) + 2], 0x40000000, spd, 0);
+            this->SetAnim(gCeilingGrateAnimIds[(mStateWork & 1) + 2], 0x40000000, spd, 0);
         }
         break;
     case 2:
@@ -10044,10 +10044,10 @@ int daPly_c::St_CeilingGrate_Main() {
             Sound::PlayBank0(0xb2, mCamSpacePos);
             if (data_0209f498[gActivePlayerSlot].mag != 0) {
                 mStateWork ^= 1;
-                this->SetAnim(data_ov002_0210a60c[(mStateWork & 1) + 2], 0x40000000, 0x1000, 0);
+                this->SetAnim(gCeilingGrateAnimIds[(mStateWork & 1) + 2], 0x40000000, 0x1000, 0);
             } else {
                 mStateStep = 1;
-                this->SetAnim(data_ov002_0210a60c[mStateWork & 1], 0, 0x1000, 0);
+                this->SetAnim(gCeilingGrateAnimIds[mStateWork & 1], 0, 0x1000, 0);
             }
         }
         break;
@@ -13584,8 +13584,8 @@ void daPly_c::RetractTongue(int animIdx) {
     if (animIdx != 2) {
         dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
         shifted = ((u32)anim.currFrame << 4) >> 0x10;
-        slot[0] = data_ov002_0210a34c;
-        slot[1] = data_ov002_0210a084;
+        slot[0] = gYoshiEatResultAnimIds;
+        slot[1] = gYoshiEatResultHeadAnimationFiles;
         SetAnim((int)slot[0].w[animIdx], 0x40000000, 0x1000, 0);
 
         if (mUseAltBodyModel == 0) {
@@ -14797,7 +14797,7 @@ void daPly_c::StartHurtFallAnim() {
         return;
     idx = mStateStep;
     if (idx > 1) return;
-    SetAnim(data_ov002_0210a6ec[idx & 7], 0x40000000, 0x1000, (u16)(data_ov002_02109dcc[idx] + 1));
+    SetAnim(gHurtFallAnimIds[idx & 7], 0x40000000, 0x1000, (u16)(data_ov002_02109dcc[idx] + 1));
     mStateStep += 2;
     mStateWork |= 1;
 }
@@ -14841,7 +14841,7 @@ int daPly_c::St_Hurt_Init() {
     int mid;
     char *m;
     u8 old;
-    this->SetAnim(data_ov002_0210a6d4[mStateStep & 7], 0x40000000, 0x1000, 0);
+    this->SetAnim(gHurtAnimIds[mStateStep & 7], 0x40000000, 0x1000, 0);
     mid = this->GetBodyModelID(param1 & 0xff, 0);
     m = (char *)mModels.mBodyModels[mid];
     /* r19: the ROM forms the dExtFrameCtrl_c base (+0x50) in a register and
@@ -15398,7 +15398,7 @@ int daPly_c::StartHolding(dActor_c *actor) {
             int player_var = param1;
             int model_idx = GetBodyModelID(player_var & 0xff, 0);
             dExtAnm2Model_c *model = mModels.mBodyModels[model_idx];
-            BCA_File *j = (BCA_File *)data_ov002_020ff480[offset + player_var]->filePtr;
+            BCA_File *j = (BCA_File *)gPlayerAnimationFiles[offset + player_var]->filePtr;
             model->Func_020162C4(j, 0, 0x1000, 0);
         }
     }
@@ -16619,7 +16619,7 @@ int daPly_c::St_PunchKick_Main() {
 }
 
 /* St_PunchKick_Main: starts the current step mPunchKickStep (a held 0x2 button forces the kick,
- * step 2): anim data_ov002_0210a5c0[step] from frame 0, the step's cooldown, the kick's hop
+ * step 2): anim gPunchKickAnimIds[step] from frame 0, the step's cooldown, the kick's hop
  * (speed.y 0x20000 airborne or button held, else 0xc000), a voice and a swing sound (0xd5 for
  * Mega, 7 for punches, 8 for the kick). */
 void daPly_c::StartPunchKickStep() {
@@ -16631,7 +16631,7 @@ void daPly_c::StartPunchKickStep() {
     if (data_0209f498[gActivePlayerSlot].held & 2) {
         mPunchKickStep = 2;
     }
-    SetAnim(data_ov002_0210a5c0[mPunchKickStep], 0x40000000, 0x1000, 0);
+    SetAnim(gPunchKickAnimIds[mPunchKickStep], 0x40000000, 0x1000, 0);
     model = GetBodyModelID(param1 & 0xff, 0);
     dExtFrameCtrl_c *ctrl = &(dExtFrameCtrl_c &)*mModels.mBodyModels[model];
     if ((this && this) && this) {
@@ -18040,7 +18040,7 @@ int daPly_c::GetLandingAnim() {
         mJumpComboTimer = 8;
     if (mIsMega != 0)
         return 0x9b;
-    return data_ov002_0210a5b4[mJumpComboStage];
+    return gJumpComboLandAnimIds[mJumpComboStage];
 }
 
 int daPly_c::St_SmallLaunchUp_Main() {
@@ -18773,7 +18773,7 @@ int daPly_c::St_Jump_Init() {
         mStateStep = 0;
         this->ChangeState(data_ov002_02110214);
     } else {
-        int v = data_ov002_0210a59c[mJumpComboStage] + (mHorzSpeed >> 2);
+        int v = gJumpComboVertSpeeds[mJumpComboStage] + (mHorzSpeed >> 2);
         if (mIsMega != 0) {
             SetVertSpeedByCharFactor(FX_MUL(v, 0x1400));
         } else {
@@ -18781,7 +18781,7 @@ int daPly_c::St_Jump_Init() {
         }
         ApplyQuicksandToJump();
         if (mIsMega == 0) {
-            this->SetAnim(data_ov002_0210a5a8[mJumpComboStage], 0x40000000, 0x1000, 0);
+            this->SetAnim(gJumpComboAnimIds[mJumpComboStage], 0x40000000, 0x1000, 0);
         } else {
             this->SetAnim(0x9c, 0x40000000, 0x1000, 0);
         }
@@ -19293,7 +19293,7 @@ int daPly_c::CleanupResources() {
         if (mHeldObjQueue != 0)
             ::operator delete[]((void *)mHeldObjQueue);
     }
-    ((data_ov002_020ff480[mCharFileBase + (param1 & 3)]))->Release();
+    ((gPlayerAnimationFiles[mCharFileBase + (param1 & 3)]))->Release();
     if (IsVsMode())
         ReleaseVsAnimFiles();
     gMarioModelModelFile.Release();
@@ -19415,7 +19415,7 @@ int daPly_c::CleanupResources() {
         u32 idx = mHatCharacter;
         if (idx == param1)
             idx = mPrevCharacter;
-        ((data_ov002_020ff480[mCharFileBase + idx]))->Release();
+        ((gPlayerAnimationFiles[mCharFileBase + idx]))->Release();
     }
     return 1;
 }
@@ -19882,7 +19882,7 @@ void daPly_c::UpdateModels() {
                 id = GetBodyModelID((u8)v, 0);
                 dst = mModels.mBodyModels[id];
                 src = mModels.mBodyModels[4];
-                poolEntry = data_ov002_020ff480[mCharFileBase + v];
+                poolEntry = gPlayerAnimationFiles[mCharFileBase + v];
                 p = (char *)poolEntry->filePtr;
                 dst->Copy(*src, p, 0);
             }
@@ -20417,13 +20417,13 @@ void daPly_c::InitModels() {
         LoadVsAnimFiles();
     }
 
-    dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[mCharFileBase]);
+    dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[mCharFileBase]);
 
     i = 0;
     do {
         mModels.mBodyModels[i] = new dExtAnm2Model_c;
-        mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a68c[i]), 1, 1);
-        mModels.mBodyModels[i]->Func_020162C4((BCA_File *)data_ov002_020ff480[i + 0xC4]->filePtr, 0,
+        mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerBodyModelFiles[i]), 1, 1);
+        mModels.mBodyModels[i]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[i + 0xC4]->filePtr, 0,
                                               0x1000, 0);
         mModels.mBodyTexParams[i] = SaveTexImageParams(mModels.mBodyModels[i]);
         i++;
@@ -20435,13 +20435,13 @@ void daPly_c::InitModels() {
     do {
         if (i == 3) {
             mModels.mHeadModels[i] = new dExtAnmModel_c;
-            mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a69c[i]), 1,
+            mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerHeadCapModelFiles[i]), 1,
                                             1);
             ((dExtAnmModel_c *)mModels.mHeadModels[i])
                 ->SetAnim((BCA_File *)gYHeadEatAnimationFile.filePtr, 0, 0x1000, 0);
         } else {
             mModels.mHeadModels[i] = new dExtSimpleModel_c;
-            mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a69c[i]), 1,
+            mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerHeadCapModelFiles[i]), 1,
                                             1);
         }
         mModels.mHeadTexParams[i] = SaveTexImageParams(mModels.mHeadModels[i]);
@@ -20454,7 +20454,7 @@ void daPly_c::InitModels() {
         {
             s32 idx = j + 4;
             mModels.mHeadModels[idx] = (dExtSimpleModel_c *)p;
-            mModels.mHeadModels[idx]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a6ac[j]),
+            mModels.mHeadModels[idx]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerHeadNocapModelFiles[j]),
                                               1, 1);
             mModels.mHeadTexParams[idx] = SaveTexImageParams(mModels.mHeadModels[idx]);
         }
@@ -20470,7 +20470,7 @@ void daPly_c::InitModels() {
             mModels.mBodyModels[4] = new dExtAnm2Model_c;
             mModels.mBodyModels[4]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelModelFile), 1,
                                             -1);
-            mModels.mBodyModels[4]->Func_020162C4((BCA_File *)data_ov002_020ff480[0xC6]->filePtr, 0,
+            mModels.mBodyModels[4]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[0xC6]->filePtr, 0,
                                                   0x1000, 0);
             mModels.mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gBMarioAllModelFile), 1, 1);
             mModels.mAnmModel1.SetAnim((BCA_File *)gBMarioStartAnimationFile.filePtr, 0, 0x1000, 0);
@@ -20499,8 +20499,8 @@ void daPly_c::InitModels() {
             k = 0;
             texseq = mModels.mTexSeqBody;
             do {
-                entry = data_ov002_020ff2f0[outer + k];
-                dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210a69c[k]->filePtr,
+                entry = gPlayerTextureSequenceFiles[outer + k];
+                dExtAnmTexPat_c::Prepare(*(BMD_File *)gPlayerHeadCapModelFiles[k]->filePtr,
                                          *(BTP_File *)entry->filePtr);
                 if (n == 0x18) {
                     texseq->SetFile(*(BTP_File *)entry->filePtr, 0, 0x1000, 0);

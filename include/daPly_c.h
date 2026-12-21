@@ -159,8 +159,8 @@ struct daPly_c : dActor_c {
            tests `i != 9 && i != 8`, so the ROM itself reads one word past this run in
            those two cases. Kept as written; the read lands in mAnmModel2 below and
            its result is discarded. [0..3] are the per-character head_cap models
-           (Yoshi: yoshi_head) from data_ov002_0210a69c, [4..7] the head_nocap ones
-           (Yoshi: yoshi_head_fill) from data_ov002_0210a6ac; Render pins each to body
+           (Yoshi: yoshi_head) from gPlayerHeadCapModelFiles, [4..7] the head_nocap ones
+           (Yoshi: yoshi_head_fill) from gPlayerHeadNocapModelFiles; Render pins each to body
            bone 15 (face_1). */
         dExtSimpleModel_c *mHeadModels[8]; /* 0x154 */
         /* The other dExtAnmModel_c, destroyed FIRST of the two. 0x174..0x1d8, closing
@@ -658,7 +658,7 @@ struct daPly_c : dActor_c {
        SetAnimScript stores its parameter byte here (1-based, 0 for
        none) and zeroes mAnimScriptStep, after ChangeAnimScript has
        closed the old one; UpdateAnimScript plays entry mAnimScriptStep of
-       data_ov002_0210a7a0[mAnimScriptId - 1] (anim id, parameter) and steps
+       gPlayerAnimScripts[mAnimScriptId - 1] (anim id, parameter) and steps
        to the next when the animation finishes, until an id of 0. */
     u8 mAnimScriptId;   /* 0x727 */
     u8 mAnimScriptStep; /* 0x728 */

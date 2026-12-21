@@ -4920,7 +4920,7 @@
       "evidence": "_ZN7daPly_c11St_Owl_MainEv as a handler; compiler-emitted PMF literal"
     },
     {
-      "symbol": "data_ov002_02109fe4",
+      "symbol": "gHurtWaterAnimIds",
       "address": "0x02109fe4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -5053,14 +5053,14 @@
       "evidence": "_ZN7daPly_c19func_ov002_020c7194Ev as a handler; compiler-emitted PMF literal"
     },
     {
-      "symbol": "data_ov002_0210a07c",
+      "symbol": "gDeadHitDieAnimIds",
       "address": "0x0210a07c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "two-entry animation-id table, 4, 3"
     },
     {
-      "symbol": "data_ov002_0210a084",
+      "symbol": "gYoshiEatResultHeadAnimationFiles",
       "address": "0x0210a084",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -5683,7 +5683,7 @@
       "evidence": "_ZN7daPly_c21St_StuckInGround_InitEv as a handler; compiler-emitted PMF literal"
     },
     {
-      "symbol": "data_ov002_0210a34c",
+      "symbol": "gYoshiEatResultAnimIds",
       "address": "0x0210a34c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -5872,7 +5872,7 @@
       "evidence": "_ZN7daPly_c17St_LedgeHang_InitEv as a state handler; compiler-emitted PMF literal (code word plus zero PMF adjustment)."
     },
     {
-      "symbol": "data_ov002_0210a424",
+      "symbol": "gDeadHitFallAnimIds",
       "address": "0x0210a424",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -6141,10 +6141,10 @@
       "symbol": "_ZTS7daPly_c",
       "address": "0x0210a554",
       "size": "0x9",
-      "evidence": "daPly_c type-name string, emitted with the key-function vtable and owned here at its cartridge address; the three padding bytes close at data_ov002_0210a560."
+      "evidence": "daPly_c type-name string, emitted with the key-function vtable and owned here at its cartridge address; the three padding bytes close at gStuckInGroundAnimIds."
     },
     {
-      "symbol": "data_ov002_0210a560",
+      "symbol": "gStuckInGroundAnimIds",
       "address": "0x0210a560",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -6157,14 +6157,14 @@
       "evidence": "daPly_c single-inheritance typeinfo record; vptr to the cartridge vtable, name pointer to _ZTS7daPly_c, base pointer to _ZTI8dActor_c."
     },
     {
-      "symbol": "data_ov002_0210a578",
+      "symbol": "gStuckInGroundWaitAnimIds",
       "address": "0x0210a578",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three animation ids indexed by mStateStep in the state handler that calls SetAnim; no relocation."
     },
     {
-      "symbol": "data_ov002_0210a584",
+      "symbol": "gStuckInGroundEndAnimIds",
       "address": "0x0210a584",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -6178,28 +6178,28 @@
       "evidence": "position offset added to mPos in func_ov002_020bf40c before the camera update; three signed 20.12 components."
     },
     {
-      "symbol": "data_ov002_0210a59c",
+      "symbol": "gJumpComboVertSpeeds",
       "address": "0x0210a59c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "jump-combo speed ramp: 0x2a000, 0x34000, 0x45000, read by St_Jump_Init."
     },
     {
-      "symbol": "data_ov002_0210a5a8",
+      "symbol": "gJumpComboAnimIds",
       "address": "0x0210a5a8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three jump-combo animation ids read by St_Jump_Init."
     },
     {
-      "symbol": "data_ov002_0210a5b4",
+      "symbol": "gJumpComboLandAnimIds",
       "address": "0x0210a5b4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three jump-combo animation ids indexed by mJumpComboStage."
     },
     {
-      "symbol": "data_ov002_0210a5c0",
+      "symbol": "gPunchKickAnimIds",
       "address": "0x0210a5c0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -6224,17 +6224,17 @@
       "address": "0x0210a5ec",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[13]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[13]."
     },
     {
       "symbol": "data_ov002_0210a5fc",
       "address": "0x0210a5fc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[14]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[14]."
     },
     {
-      "symbol": "data_ov002_0210a60c",
+      "symbol": "gCeilingGrateAnimIds",
       "address": "0x0210a60c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -6245,66 +6245,66 @@
       "address": "0x0210a61c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[1]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[1]."
     },
     {
       "symbol": "data_ov002_0210a62c",
       "address": "0x0210a62c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[15]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[15]."
     },
     {
       "symbol": "data_ov002_0210a63c",
       "address": "0x0210a63c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[3]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[3]."
     },
     {
       "symbol": "data_ov002_0210a64c",
       "address": "0x0210a64c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[5]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[5]."
     },
     {
       "symbol": "data_ov002_0210a65c",
       "address": "0x0210a65c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[17]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[17]."
     },
     {
       "symbol": "data_ov002_0210a66c",
       "address": "0x0210a66c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[7]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[7]."
     },
     {
       "symbol": "data_ov002_0210a67c",
       "address": "0x0210a67c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "two-entry animation script reached through data_ov002_0210a7a0[9]."
+      "evidence": "two-entry animation script reached through gPlayerAnimScripts[9]."
     },
     {
-      "symbol": "data_ov002_0210a68c",
+      "symbol": "gPlayerBodyModelFiles",
       "address": "0x0210a68c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "four body-model SharedFilePtr pointers read by func_ov002_020e5948."
     },
     {
-      "symbol": "data_ov002_0210a69c",
+      "symbol": "gPlayerHeadCapModelFiles",
       "address": "0x0210a69c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "four head-model SharedFilePtr pointers read by the same body-model setup."
     },
     {
-      "symbol": "data_ov002_0210a6ac",
+      "symbol": "gPlayerHeadNocapModelFiles",
       "address": "0x0210a6ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -6315,17 +6315,17 @@
       "address": "0x0210a6bc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
-      "evidence": "three-entry animation script reached through data_ov002_0210a7a0[16]."
+      "evidence": "three-entry animation script reached through gPlayerAnimScripts[16]."
     },
     {
-      "symbol": "data_ov002_0210a6d4",
+      "symbol": "gHurtAnimIds",
       "address": "0x0210a6d4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "six hurt animation ids read by St_Hurt_Init."
     },
     {
-      "symbol": "data_ov002_0210a6ec",
+      "symbol": "gHurtFallAnimIds",
       "address": "0x0210a6ec",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -6343,14 +6343,14 @@
       "address": "0x0210a720",
       "size": "0x20",
       "binding": "STB_GLOBAL",
-      "evidence": "four SetAnim id/value pairs. UpdateAnimScript reaches this list through data_ov002_0210a7a0."
+      "evidence": "four SetAnim id/value pairs. UpdateAnimScript reaches this list through gPlayerAnimScripts."
     },
     {
       "symbol": "data_ov002_0210a740",
       "address": "0x0210a740",
       "size": "0x20",
       "binding": "STB_GLOBAL",
-      "evidence": "four SetAnim id/value pairs. UpdateAnimScript reaches this list through data_ov002_0210a7a0."
+      "evidence": "four SetAnim id/value pairs. UpdateAnimScript reaches this list through gPlayerAnimScripts."
     },
     {
       "symbol": "gRainbowToonTable",
@@ -6360,14 +6360,14 @@
       "evidence": "32-colour RGB555 toon table: func_ov002_020e69c0 rotates it two entries per call and func_ov002_020e6a78 blends the player ramp toward it before func_020555a4 loads the toon table. No relocation."
     },
     {
-      "symbol": "data_ov002_0210a7a0",
+      "symbol": "gPlayerAnimScripts",
       "address": "0x0210a7a0",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "eighteen pointers to the animation lists UpdateAnimScript indexes by unk_727"
     },
     {
-      "symbol": "data_ov002_0210a7e8",
+      "symbol": "gLevelEnterAnimIds",
       "address": "0x0210a7e8",
       "size": "0x4c",
       "binding": "STB_GLOBAL",
@@ -49481,14 +49481,14 @@
       "evidence": "initialized table this TU reads"
     },
     {
-      "symbol": "data_ov002_020ff2f0",
+      "symbol": "gPlayerTextureSequenceFiles",
       "address": "0x020ff2f0",
       "size": "0x190",
       "binding": "STB_GLOBAL",
       "evidence": "initialized table this TU reads"
     },
     {
-      "symbol": "data_ov002_020ff480",
+      "symbol": "gPlayerAnimationFiles",
       "address": "0x020ff480",
       "size": "0x310",
       "binding": "STB_GLOBAL",
