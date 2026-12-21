@@ -3344,7 +3344,7 @@
       "source": "0x0207570c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210e7d8",
+      "symbol": "gYoshiEggModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210e7d8"
@@ -3354,7 +3354,7 @@
       "source": "0x02075710",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210e3a0",
+      "symbol": "gYoshiCubeEggModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210e3a0"

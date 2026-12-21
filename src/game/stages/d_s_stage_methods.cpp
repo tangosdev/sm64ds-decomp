@@ -5136,8 +5136,8 @@ extern ModelFile gCoinRedPoly32ModelFile;
 extern ModelFile data_ov002_0210da40;
 extern ModelFile data_ov002_0210d9a0;
 extern ModelFile data_ov002_0210d9c0;
-extern ModelFile data_ov002_0210e7d8;
-extern ModelFile data_ov002_0210e3a0;
+extern ModelFile gYoshiEggModelFile;
+extern ModelFile gYoshiCubeEggModelFile;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
 extern ModelFile data_ov002_0210d9a8;
@@ -5149,8 +5149,8 @@ extern SharedFilePtr *const data_020756f0[12] = {
     &data_ov002_0210da40,        // 0x8011
     &data_ov002_0210d9a0,        // 0x8010
     &data_ov002_0210d9c0,        // 0x8014
-    &data_ov002_0210e7d8,        // 0x80c1
-    &data_ov002_0210e3a0,        // 0x80c0
+    &gYoshiEggModelFile,         // 0x80c1
+    &gYoshiCubeEggModelFile,     // 0x80c0
     &gPowerStarModelFile,        // 0x8015
     &gTransparentStarModelFile,  // 0x8017
     &data_ov002_0210d9a8,        // 0x8009

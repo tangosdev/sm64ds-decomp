@@ -181,16 +181,16 @@ extern const unsigned short data_ov002_020ff29c[18] = {
 extern const int data_ov002_020ff2c0[12] = {0x800, 0xd00, 0x880, 0xf00, 0x900, 0x1000,
                                             0x400, 0xc00, 0x600, 0xe00, 0x800, 0x1000};
 extern TexSeqFile data_ov002_0210e458;
-extern TexSeqFile data_ov002_0210e9d0;
-extern TexSeqFile data_ov002_0210eba8;
-extern TexSeqFile data_ov002_0210e438;
+extern TexSeqFile gLTxWaitTextureSequenceFile;
+extern TexSeqFile gWTxWaitTextureSequenceFile;
+extern TexSeqFile gYTxWaitTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e270;
 extern TexSeqFile data_ov002_0210e958;
 extern TexSeqFile data_ov002_0210eb10;
-extern TexSeqFile data_ov002_0210e288;
-extern TexSeqFile data_ov002_0210e898;
-extern TexSeqFile data_ov002_0210e670;
-extern TexSeqFile data_ov002_0210e400;
+extern TexSeqFile gTxFirejmpTextureSequenceFile;
+extern TexSeqFile gLTxFirejmpTextureSequenceFile;
+extern TexSeqFile gWTxFirejmpTextureSequenceFile;
+extern TexSeqFile gYTxFirejmpTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e7e8;
 extern TexSeqFile data_ov002_0210ea70;
 extern TexSeqFile data_ov002_0210eb38;
@@ -214,7 +214,7 @@ extern TexSeqFile data_ov002_0210e738;
 extern TexSeqFile data_ov002_0210e1e8;
 extern TexSeqFile data_ov002_0210eca8;
 extern TexSeqFile data_ov002_0210e3e8;
-extern TexSeqFile data_ov002_0210e430;
+extern TexSeqFile gYTxSleepWaitTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e1e0;
 extern TexSeqFile data_ov002_0210ec98;
 extern TexSeqFile data_ov002_0210eb90;
@@ -231,103 +231,103 @@ extern TexSeqFile data_ov002_0210e4b8;
 extern TexSeqFile data_ov002_0210e2f0;
 extern TexSeqFile data_ov002_0210e3e0;
 extern TexSeqFile data_ov002_0210e728;
-extern TexSeqFile data_ov002_0210e1c8;
-extern TexSeqFile data_ov002_0210ea10;
-extern TexSeqFile data_ov002_0210eb70;
-extern TexSeqFile data_ov002_0210e3b0;
-extern TexSeqFile data_ov002_0210e770;
-extern TexSeqFile data_ov002_0210e538;
-extern TexSeqFile data_ov002_0210eaf0;
-extern TexSeqFile data_ov002_0210e3c8;
-extern TexSeqFile data_ov002_0210e230;
-extern TexSeqFile data_ov002_0210eac8;
-extern TexSeqFile data_ov002_0210e640;
-extern TexSeqFile data_ov002_0210e408;
-extern TexSeqFile data_ov002_0210e478;
-extern TexSeqFile data_ov002_0210e9e8;
-extern TexSeqFile data_ov002_0210e680;
-extern TexSeqFile data_ov002_0210ecb8;
-extern TexSeqFile data_ov002_0210e500;
-extern AnimFile data_ov002_0210e798;
-extern AnimFile data_ov002_0210e4f0;
-extern AnimFile data_ov002_0210e248;
-extern AnimFile data_ov002_0210e238;
-extern AnimFile data_ov002_0210e510;
-extern AnimFile data_ov002_0210ea00;
-extern AnimFile data_ov002_0210e368;
-extern AnimFile data_ov002_0210e268;
-extern AnimFile data_ov002_0210e440;
-extern AnimFile data_ov002_0210e740;
-extern AnimFile data_ov002_0210ec48;
-extern AnimFile data_ov002_0210e420;
-extern AnimFile data_ov002_0210e330;
-extern AnimFile data_ov002_0210e328;
-extern AnimFile data_ov002_0210e1a0;
-extern AnimFile data_ov002_0210e960;
-extern AnimFile data_ov002_0210ea28;
-extern AnimFile data_ov002_0210e4b0;
-extern AnimFile data_ov002_0210e668;
-extern AnimFile data_ov002_0210e3f8;
-extern AnimFile data_ov002_0210ea90;
-extern AnimFile data_ov002_0210e168;
-extern AnimFile data_ov002_0210e180;
-extern AnimFile data_ov002_0210e3b8;
-extern AnimFile data_ov002_0210e1b0;
-extern AnimFile data_ov002_0210ec18;
-extern AnimFile data_ov002_0210ec58;
-extern AnimFile data_ov002_0210ed00;
-extern AnimFile data_ov002_0210eaa0;
-extern AnimFile data_ov002_0210eb28;
-extern AnimFile data_ov002_0210ec30;
-extern AnimFile data_ov002_0210ec28;
-extern AnimFile data_ov002_0210ea50;
-extern AnimFile data_ov002_0210e638;
-extern AnimFile data_ov002_0210e418;
-extern AnimFile data_ov002_0210e1f0;
-extern AnimFile data_ov002_0210e928;
-extern AnimFile data_ov002_0210ea18;
-extern AnimFile data_ov002_0210e210;
-extern AnimFile data_ov002_0210ec68;
-extern AnimFile data_ov002_0210e4d8;
-extern AnimFile data_ov002_0210e490;
-extern AnimFile data_ov002_0210e838;
-extern AnimFile data_ov002_0210e848;
-extern AnimFile data_ov002_0210e560;
-extern AnimFile data_ov002_0210e338;
-extern AnimFile data_ov002_0210e340;
-extern AnimFile data_ov002_0210e940;
-extern AnimFile data_ov002_0210e370;
-extern AnimFile data_ov002_0210e978;
-extern AnimFile data_ov002_0210e580;
-extern AnimFile data_ov002_0210e968;
-extern AnimFile data_ov002_0210e578;
-extern AnimFile data_ov002_0210e208;
-extern AnimFile data_ov002_0210e7f8;
-extern AnimFile data_ov002_0210e4a8;
-extern AnimFile data_ov002_0210e7e0;
-extern AnimFile data_ov002_0210ed58;
-extern AnimFile data_ov002_0210ed60;
-extern AnimFile data_ov002_0210e1c0;
-extern AnimFile data_ov002_0210e290;
-extern AnimFile data_ov002_0210e7d0;
-extern AnimFile data_ov002_0210e480;
-extern AnimFile data_ov002_0210e9d8;
-extern AnimFile data_ov002_0210e220;
-extern AnimFile data_ov002_0210e610;
-extern AnimFile data_ov002_0210e5c8;
-extern AnimFile data_ov002_0210e198;
-extern AnimFile data_ov002_0210ea78;
-extern AnimFile data_ov002_0210e358;
-extern AnimFile data_ov002_0210e688;
-extern AnimFile data_ov002_0210eac0;
-extern AnimFile data_ov002_0210e630;
-extern AnimFile data_ov002_0210ead0;
-extern AnimFile data_ov002_0210eb40;
-extern AnimFile data_ov002_0210e9f0;
-extern AnimFile data_ov002_0210e930;
-extern AnimFile data_ov002_0210eab8;
-extern AnimFile data_ov002_0210e6c8;
-extern AnimFile data_ov002_0210ed28;
+extern TexSeqFile gTxSdownTextureSequenceFile;
+extern TexSeqFile gLTxSdownTextureSequenceFile;
+extern TexSeqFile gWTxSdownTextureSequenceFile;
+extern TexSeqFile gYTxSdownTextureSequenceFile;
+extern TexSeqFile gTxBkdwnTextureSequenceFile;
+extern TexSeqFile gLTxBkdwnTextureSequenceFile;
+extern TexSeqFile gWTxBkdwnTextureSequenceFile;
+extern TexSeqFile gYTxBkdwnTextureSequenceFile;
+extern TexSeqFile gTxJfdwnTextureSequenceFile;
+extern TexSeqFile gLTxJfdwnTextureSequenceFile;
+extern TexSeqFile gWTxJfdwnTextureSequenceFile;
+extern TexSeqFile gYTxJfdwnTextureSequenceFile;
+extern TexSeqFile gTxFjpendTextureSequenceFile;
+extern TexSeqFile gLTxFjpendTextureSequenceFile;
+extern TexSeqFile gWTxFjpendTextureSequenceFile;
+extern TexSeqFile gYTxFjpendTextureSequenceFile;
+extern TexSeqFile gTxWaitTextureSequenceFile;
+extern AnimFile gCarryPoseAnimationFile;
+extern AnimFile gWCarryPoseAnimationFile;
+extern AnimFile gCarryWalkAnimationFile;
+extern AnimFile gCarryWaitAnimationFile;
+extern AnimFile gWCarryWaitAnimationFile;
+extern AnimFile gRideAnimationFile;
+extern AnimFile gRideStartAnimationFile;
+extern AnimFile gBrakeAnimationFile;
+extern AnimFile gBrendAnimationFile;
+extern AnimFile gAttack1AnimationFile;
+extern AnimFile gAttack2AnimationFile;
+extern AnimFile gAttack3AnimationFile;
+extern AnimFile gHipsrAnimationFile;
+extern AnimFile gHipatAnimationFile;
+extern AnimFile gHipedAnimationFile;
+extern AnimFile gLostAnimationFile;
+extern AnimFile gRunAnimationFile;
+extern AnimFile gLRunAnimationFile;
+extern AnimFile gWRunAnimationFile;
+extern AnimFile gYRunAnimationFile;
+extern AnimFile gSldctAnimationFile;
+extern AnimFile gSlipAnimationFile;
+extern AnimFile gSlipedAnimationFile;
+extern AnimFile gSlpbkAnimationFile;
+extern AnimFile gSlplaAnimationFile;
+extern AnimFile gTrnedAnimationFile;
+extern AnimFile gTurnAnimationFile;
+extern AnimFile gWaitAnimationFile;
+extern AnimFile gLWaitAnimationFile;
+extern AnimFile gWWaitAnimationFile;
+extern AnimFile gYWaitAnimationFile;
+extern AnimFile gWalkAnimationFile;
+extern AnimFile gLWalkAnimationFile;
+extern AnimFile gWWalkAnimationFile;
+extern AnimFile gYWalkAnimationFile;
+extern AnimFile gFlyPoseAnimationFile;
+extern AnimFile gJumpToFlyAnimationFile;
+extern AnimFile gRollJumpAnimationFile;
+extern AnimFile gRollJumpEndAnimationFile;
+extern AnimFile gTjmp1AnimationFile;
+extern AnimFile gTjmp2AnimationFile;
+extern AnimFile g2jmp1AnimationFile;
+extern AnimFile g2jmp2AnimationFile;
+extern AnimFile g2jmpedAnimationFile;
+extern AnimFile gJmpedAnimationFile;
+extern AnimFile gJumpAnimationFile;
+extern AnimFile gLandAnimationFile;
+extern AnimFile gLaendAnimationFile;
+extern AnimFile gRollAnimationFile;
+extern AnimFile gMonkeyWaitLAnimationFile;
+extern AnimFile gMonkeyWaitRAnimationFile;
+extern AnimFile gMonkeyLToRAnimationFile;
+extern AnimFile gMonkeyRToLAnimationFile;
+extern AnimFile gMonkeyStartAnimationFile;
+extern AnimFile gWallWalkLAnimationFile;
+extern AnimFile gWallWalkRAnimationFile;
+extern AnimFile gWallWaitAnimationFile;
+extern AnimFile gSpinJumpAnimationFile;
+extern AnimFile gSpinJumpEndAnimationFile;
+extern AnimFile gSoftStepAnimationFile;
+extern AnimFile gCrawlEndAnimationFile;
+extern AnimFile gCrawlAnimationFile;
+extern AnimFile gCrawlStartAnimationFile;
+extern AnimFile gPushAnimationFile;
+extern AnimFile gSlidingKickEndAnimationFile;
+extern AnimFile gSlidingKickAnimationFile;
+extern AnimFile gRollKickAnimationFile;
+extern AnimFile gSfbdnAnimationFile;
+extern AnimFile gSffdnAnimationFile;
+extern AnimFile gPutonCapAnimationFile;
+extern AnimFile gYEatAnimationFile;
+extern AnimFile gWGswingStartAnimationFile;
+extern AnimFile gYEatOutAnimationFile;
+extern AnimFile gWGswingPoseAnimationFile;
+extern AnimFile gYEatFailAnimationFile;
+extern AnimFile gWGswingThrowAnimationFile;
+extern AnimFile gYEatSuccessAnimationFile;
+extern AnimFile gWGswingEndAnimationFile;
+extern AnimFile gYLayEggAnimationFile;
+extern AnimFile gStruggleAnimationFile;
 extern AnimFile gShootToFlyAnimationFile;
 extern AnimFile gShootAnimationFile;
 extern AnimFile gSdropLegAnimationFile;
@@ -450,155 +450,155 @@ extern AnimFile gYSleepStartAnimationFile;
 extern AnimFile gDamageStartAnimationFile;
 extern AnimFile gDamageWaitAnimationFile;
 extern AnimFile gReturnDownAnimationFile;
-extern AnimFile data_ov002_0210e810;
-extern AnimFile data_ov002_0210ea38;
-extern AnimFile data_ov002_0210e258;
-extern AnimFile data_ov002_0210e5f8;
-extern AnimFile data_ov002_0210e918;
-extern AnimFile data_ov002_0210e2e0;
-extern AnimFile data_ov002_0210e2e8;
-extern AnimFile data_ov002_0210e448;
-extern AnimFile data_ov002_0210ebe0;
-extern AnimFile data_ov002_0210ed38;
-extern AnimFile data_ov002_0210e9e0;
-extern AnimFile data_ov002_0210e240;
-extern AnimFile data_ov002_0210e1a8;
-extern AnimFile data_ov002_0210e8e0;
-extern AnimFile data_ov002_0210e310;
-extern AnimFile data_ov002_0210e308;
-extern AnimFile data_ov002_0210e318;
-extern AnimFile data_ov002_0210e908;
-extern AnimFile data_ov002_0210e8f8;
-extern AnimFile data_ov002_0210e320;
-extern AnimFile data_ov002_0210e920;
-extern AnimFile data_ov002_0210e7c8;
-extern AnimFile data_ov002_0210eb48;
-extern AnimFile data_ov002_0210ead8;
-extern AnimFile data_ov002_0210e878;
-extern AnimFile data_ov002_0210e830;
-extern AnimFile data_ov002_0210e760;
-extern AnimFile data_ov002_0210e428;
-extern AnimFile data_ov002_0210ed40;
-extern AnimFile data_ov002_0210ed48;
-extern AnimFile data_ov002_0210ed50;
-extern AnimFile data_ov002_0210e7a0;
-extern AnimFile data_ov002_0210e4c8;
-extern AnimFile data_ov002_0210e278;
-extern AnimFile data_ov002_0210eb30;
+extern AnimFile gEShockAnimationFile;
+extern AnimFile gSdownAnimationFile;
+extern AnimFile gBkdwnAnimationFile;
+extern AnimFile gShfdnAnimationFile;
+extern AnimFile gJfdwnAnimationFile;
+extern AnimFile gFirejmpAnimationFile;
+extern AnimFile gFjpendAnimationFile;
+extern AnimFile gCarryLostAnimationFile;
+extern AnimFile gWCarryLostAnimationFile;
+extern AnimFile gStarGetAnimationFile;
+extern AnimFile gBroadJumpAnimationFile;
+extern AnimFile gBroadJumpEndAnimationFile;
+extern AnimFile gHandstandJumpAnimationFile;
+extern AnimFile gHandstandWaitAnimationFile;
+extern AnimFile gHandstandStartAnimationFile;
+extern AnimFile gHandstandEndAnimationFile;
+extern AnimFile gHangJumpUpAnimationFile;
+extern AnimFile gHangWaitAnimationFile;
+extern AnimFile gHangStartAnimationFile;
+extern AnimFile gHangUpAnimationFile;
+extern AnimFile gTreeClimbAnimationFile;
+extern AnimFile gTreePoseAnimationFile;
+extern AnimFile gTreeWaitAnimationFile;
+extern AnimFile gTreeStartAnimationFile;
+extern AnimFile gWjmpAnimationFile;
+extern AnimFile gWsldAnimationFile;
+extern AnimFile gBackJumpAnimationFile;
+extern AnimFile gBackJumpEndAnimationFile;
+extern AnimFile gSquatWaitAnimationFile;
+extern AnimFile gSquatStartAnimationFile;
+extern AnimFile gSquatEndAnimationFile;
+extern AnimFile gCarryStartAnimationFile;
+extern AnimFile gWCarryStartAnimationFile;
+extern AnimFile gCarryThrowAnimationFile;
+extern AnimFile gWCarryThrowAnimationFile;
 extern SharedFilePtr *const data_ov002_020ff2f0[100] = {
-    &data_ov002_0210e458, &data_ov002_0210e9d0, &data_ov002_0210eba8, &data_ov002_0210e438,
-    &data_ov002_0210e270, &data_ov002_0210e958, &data_ov002_0210eb10, &data_ov002_0210e438,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
+    &data_ov002_0210e458, &gLTxWaitTextureSequenceFile, &gWTxWaitTextureSequenceFile, &gYTxWaitTextureSequenceFile,
+    &data_ov002_0210e270, &data_ov002_0210e958, &data_ov002_0210eb10, &gYTxWaitTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
     &data_ov002_0210e7e8, &data_ov002_0210ea70, &data_ov002_0210eb38, &data_ov002_0210e708,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
     &data_ov002_0210e800, &data_ov002_0210e460, &data_ov002_0210eb58, &data_ov002_0210ec00,
     &data_ov002_0210e1d0, &data_ov002_0210e910, &data_ov002_0210e6a0, &data_ov002_0210ec10,
     &data_ov002_0210e4e8, &data_ov002_0210ea88, &data_ov002_0210e620, &data_ov002_0210e250,
     &data_ov002_0210e4d0, &data_ov002_0210e600, &data_ov002_0210e6b8, &data_ov002_0210e738,
-    &data_ov002_0210e1e8, &data_ov002_0210eca8, &data_ov002_0210e3e8, &data_ov002_0210e430,
+    &data_ov002_0210e1e8, &data_ov002_0210eca8, &data_ov002_0210e3e8, &gYTxSleepWaitTextureSequenceFile,
     &data_ov002_0210e1e0, &data_ov002_0210ec98, &data_ov002_0210eb90, &data_ov002_0210ec40,
     &data_ov002_0210e788, &data_ov002_0210e8e8, &data_ov002_0210ea30, &data_ov002_0210e6e0,
     &data_ov002_0210e450, &data_ov002_0210e540, &data_ov002_0210e660, &data_ov002_0210ebc8,
     &data_ov002_0210e4b8, &data_ov002_0210e2f0, &data_ov002_0210e3e0, &data_ov002_0210e728,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
-    &data_ov002_0210e1c8, &data_ov002_0210ea10, &data_ov002_0210eb70, &data_ov002_0210e3b0,
-    &data_ov002_0210e770, &data_ov002_0210e538, &data_ov002_0210eaf0, &data_ov002_0210e3c8,
-    &data_ov002_0210e1c8, &data_ov002_0210ea10, &data_ov002_0210eb70, &data_ov002_0210e3b0,
-    &data_ov002_0210e230, &data_ov002_0210eac8, &data_ov002_0210e640, &data_ov002_0210e408,
-    &data_ov002_0210e288, &data_ov002_0210e898, &data_ov002_0210e670, &data_ov002_0210e400,
-    &data_ov002_0210e478, &data_ov002_0210e9e8, &data_ov002_0210e680, &data_ov002_0210ecb8,
-    &data_ov002_0210e500, &data_ov002_0210e9d0, &data_ov002_0210eba8, &data_ov002_0210e438};
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
+    &gTxSdownTextureSequenceFile, &gLTxSdownTextureSequenceFile, &gWTxSdownTextureSequenceFile, &gYTxSdownTextureSequenceFile,
+    &gTxBkdwnTextureSequenceFile, &gLTxBkdwnTextureSequenceFile, &gWTxBkdwnTextureSequenceFile, &gYTxBkdwnTextureSequenceFile,
+    &gTxSdownTextureSequenceFile, &gLTxSdownTextureSequenceFile, &gWTxSdownTextureSequenceFile, &gYTxSdownTextureSequenceFile,
+    &gTxJfdwnTextureSequenceFile, &gLTxJfdwnTextureSequenceFile, &gWTxJfdwnTextureSequenceFile, &gYTxJfdwnTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
+    &gTxFjpendTextureSequenceFile, &gLTxFjpendTextureSequenceFile, &gWTxFjpendTextureSequenceFile, &gYTxFjpendTextureSequenceFile,
+    &gTxWaitTextureSequenceFile, &gLTxWaitTextureSequenceFile, &gWTxWaitTextureSequenceFile, &gYTxWaitTextureSequenceFile};
 extern AnimFile *const data_ov002_020ff790[540] = {
-    &data_ov002_0210e798,         &data_ov002_0210e798,         &data_ov002_0210e4f0,
-    &data_ov002_0210e798,         &data_ov002_0210e248,         &data_ov002_0210e248,
-    &data_ov002_0210e248,         &data_ov002_0210e248,         &data_ov002_0210e238,
-    &data_ov002_0210e238,         &data_ov002_0210e510,         &data_ov002_0210e238,
-    &data_ov002_0210ea00,         &data_ov002_0210ea00,         &data_ov002_0210ea00,
-    &data_ov002_0210ea00,         &data_ov002_0210e368,         &data_ov002_0210e368,
-    &data_ov002_0210e368,         &data_ov002_0210e368,         &data_ov002_0210e268,
-    &data_ov002_0210e268,         &data_ov002_0210e268,         &data_ov002_0210e268,
-    &data_ov002_0210e440,         &data_ov002_0210e440,         &data_ov002_0210e440,
-    &data_ov002_0210e440,         &data_ov002_0210e740,         &data_ov002_0210e740,
-    &data_ov002_0210e740,         &data_ov002_0210e740,         &data_ov002_0210ec48,
-    &data_ov002_0210ec48,         &data_ov002_0210ec48,         &data_ov002_0210ec48,
-    &data_ov002_0210e420,         &data_ov002_0210e420,         &data_ov002_0210e420,
-    &data_ov002_0210e420,         &data_ov002_0210e330,         &data_ov002_0210e330,
-    &data_ov002_0210e330,         &data_ov002_0210e330,         &data_ov002_0210e328,
-    &data_ov002_0210e328,         &data_ov002_0210e328,         &data_ov002_0210e328,
-    &data_ov002_0210e1a0,         &data_ov002_0210e1a0,         &data_ov002_0210e1a0,
-    &data_ov002_0210e1a0,         &data_ov002_0210e960,         &data_ov002_0210e960,
-    &data_ov002_0210e960,         &data_ov002_0210e960,         &data_ov002_0210ea28,
-    &data_ov002_0210e4b0,         &data_ov002_0210e668,         &data_ov002_0210e3f8,
-    &data_ov002_0210ea90,         &data_ov002_0210ea90,         &data_ov002_0210ea90,
-    &data_ov002_0210ea90,         &data_ov002_0210e168,         &data_ov002_0210e168,
-    &data_ov002_0210e168,         &data_ov002_0210e168,         &data_ov002_0210e180,
-    &data_ov002_0210e180,         &data_ov002_0210e180,         &data_ov002_0210e180,
-    &data_ov002_0210e3b8,         &data_ov002_0210e3b8,         &data_ov002_0210e3b8,
-    &data_ov002_0210e3b8,         &data_ov002_0210e1b0,         &data_ov002_0210e1b0,
-    &data_ov002_0210e1b0,         &data_ov002_0210e1b0,         &data_ov002_0210ec18,
-    &data_ov002_0210ec18,         &data_ov002_0210ec18,         &data_ov002_0210ec18,
-    &data_ov002_0210ec58,         &data_ov002_0210ec58,         &data_ov002_0210ec58,
-    &data_ov002_0210ec58,         &data_ov002_0210ed00,         &data_ov002_0210eaa0,
-    &data_ov002_0210eb28,         &data_ov002_0210ec30,         &data_ov002_0210ec28,
-    &data_ov002_0210ea50,         &data_ov002_0210e638,         &data_ov002_0210e418,
-    &data_ov002_0210e1f0,         &data_ov002_0210e1f0,         &data_ov002_0210e1f0,
-    &data_ov002_0210e1f0,         &data_ov002_0210e928,         &data_ov002_0210e928,
-    &data_ov002_0210e928,         &data_ov002_0210e928,         &data_ov002_0210ea18,
-    &data_ov002_0210ea18,         &data_ov002_0210ea18,         &data_ov002_0210ea18,
-    &data_ov002_0210e210,         &data_ov002_0210e210,         &data_ov002_0210e210,
-    &data_ov002_0210e210,         &data_ov002_0210ec68,         &data_ov002_0210ec68,
-    &data_ov002_0210ec68,         &data_ov002_0210ec68,         &data_ov002_0210e4d8,
-    &data_ov002_0210e4d8,         &data_ov002_0210e4d8,         &data_ov002_0210e4d8,
-    &data_ov002_0210e490,         &data_ov002_0210e490,         &data_ov002_0210e490,
-    &data_ov002_0210e490,         &data_ov002_0210e838,         &data_ov002_0210e838,
-    &data_ov002_0210e838,         &data_ov002_0210e838,         &data_ov002_0210e848,
-    &data_ov002_0210e848,         &data_ov002_0210e848,         &data_ov002_0210e848,
-    &data_ov002_0210e560,         &data_ov002_0210e560,         &data_ov002_0210e560,
-    &data_ov002_0210e560,         &data_ov002_0210e338,         &data_ov002_0210e338,
-    &data_ov002_0210e338,         &data_ov002_0210e338,         &data_ov002_0210e340,
-    &data_ov002_0210e340,         &data_ov002_0210e340,         &data_ov002_0210e340,
-    &data_ov002_0210e940,         &data_ov002_0210e940,         &data_ov002_0210e940,
-    &data_ov002_0210e940,         &data_ov002_0210e370,         &data_ov002_0210e370,
-    &data_ov002_0210e370,         &data_ov002_0210e370,         &data_ov002_0210e978,
-    &data_ov002_0210e978,         &data_ov002_0210e978,         &data_ov002_0210e978,
-    &data_ov002_0210e580,         &data_ov002_0210e580,         &data_ov002_0210e580,
-    &data_ov002_0210e580,         &data_ov002_0210e968,         &data_ov002_0210e968,
-    &data_ov002_0210e968,         &data_ov002_0210e968,         &data_ov002_0210e578,
-    &data_ov002_0210e578,         &data_ov002_0210e578,         &data_ov002_0210e578,
-    &data_ov002_0210e208,         &data_ov002_0210e208,         &data_ov002_0210e208,
-    &data_ov002_0210e208,         &data_ov002_0210e7f8,         &data_ov002_0210e7f8,
-    &data_ov002_0210e7f8,         &data_ov002_0210e7f8,         &data_ov002_0210e4a8,
-    &data_ov002_0210e4a8,         &data_ov002_0210e4a8,         &data_ov002_0210e4a8,
-    &data_ov002_0210e7e0,         &data_ov002_0210e7e0,         &data_ov002_0210e7e0,
-    &data_ov002_0210e7e0,         &data_ov002_0210ed58,         &data_ov002_0210ed58,
-    &data_ov002_0210ed58,         &data_ov002_0210ed58,         &data_ov002_0210ed60,
-    &data_ov002_0210ed60,         &data_ov002_0210ed60,         &data_ov002_0210ed60,
-    &data_ov002_0210e1c0,         &data_ov002_0210e1c0,         &data_ov002_0210e1c0,
-    &data_ov002_0210e1c0,         &data_ov002_0210e290,         &data_ov002_0210e290,
-    &data_ov002_0210e290,         &data_ov002_0210e290,         &data_ov002_0210e7d0,
-    &data_ov002_0210e7d0,         &data_ov002_0210e7d0,         &data_ov002_0210e7d0,
-    &data_ov002_0210e480,         &data_ov002_0210e480,         &data_ov002_0210e480,
-    &data_ov002_0210e480,         &data_ov002_0210e9d8,         &data_ov002_0210e9d8,
-    &data_ov002_0210e9d8,         &data_ov002_0210e9d8,         &data_ov002_0210e220,
-    &data_ov002_0210e220,         &data_ov002_0210e220,         &data_ov002_0210e220,
-    &data_ov002_0210e610,         &data_ov002_0210e610,         &data_ov002_0210e610,
-    &data_ov002_0210e610,         &data_ov002_0210e5c8,         &data_ov002_0210e5c8,
-    &data_ov002_0210e5c8,         &data_ov002_0210e5c8,         &data_ov002_0210e198,
-    &data_ov002_0210e198,         &data_ov002_0210e198,         &data_ov002_0210e198,
-    &data_ov002_0210ea78,         &data_ov002_0210ea78,         &data_ov002_0210ea78,
-    &data_ov002_0210ea78,         &data_ov002_0210e358,         &data_ov002_0210e358,
-    &data_ov002_0210e358,         &data_ov002_0210e358,         &data_ov002_0210e688,
-    &data_ov002_0210e688,         &data_ov002_0210eac0,         &data_ov002_0210e688,
-    &data_ov002_0210e630,         &data_ov002_0210e630,         &data_ov002_0210ead0,
-    &data_ov002_0210e630,         &data_ov002_0210eb40,         &data_ov002_0210eb40,
-    &data_ov002_0210e9f0,         &data_ov002_0210eb40,         &data_ov002_0210e930,
-    &data_ov002_0210e930,         &data_ov002_0210eab8,         &data_ov002_0210e930,
-    &data_ov002_0210e6c8,         &data_ov002_0210e6c8,         &data_ov002_0210e6c8,
-    &data_ov002_0210e6c8,         &data_ov002_0210ed28,         &data_ov002_0210ed28,
-    &data_ov002_0210ed28,         &data_ov002_0210ed28,         &gShootToFlyAnimationFile,
+    &gCarryPoseAnimationFile,         &gCarryPoseAnimationFile,         &gWCarryPoseAnimationFile,
+    &gCarryPoseAnimationFile,         &gCarryWalkAnimationFile,         &gCarryWalkAnimationFile,
+    &gCarryWalkAnimationFile,         &gCarryWalkAnimationFile,         &gCarryWaitAnimationFile,
+    &gCarryWaitAnimationFile,         &gWCarryWaitAnimationFile,         &gCarryWaitAnimationFile,
+    &gRideAnimationFile,         &gRideAnimationFile,         &gRideAnimationFile,
+    &gRideAnimationFile,         &gRideStartAnimationFile,         &gRideStartAnimationFile,
+    &gRideStartAnimationFile,         &gRideStartAnimationFile,         &gBrakeAnimationFile,
+    &gBrakeAnimationFile,         &gBrakeAnimationFile,         &gBrakeAnimationFile,
+    &gBrendAnimationFile,         &gBrendAnimationFile,         &gBrendAnimationFile,
+    &gBrendAnimationFile,         &gAttack1AnimationFile,         &gAttack1AnimationFile,
+    &gAttack1AnimationFile,         &gAttack1AnimationFile,         &gAttack2AnimationFile,
+    &gAttack2AnimationFile,         &gAttack2AnimationFile,         &gAttack2AnimationFile,
+    &gAttack3AnimationFile,         &gAttack3AnimationFile,         &gAttack3AnimationFile,
+    &gAttack3AnimationFile,         &gHipsrAnimationFile,         &gHipsrAnimationFile,
+    &gHipsrAnimationFile,         &gHipsrAnimationFile,         &gHipatAnimationFile,
+    &gHipatAnimationFile,         &gHipatAnimationFile,         &gHipatAnimationFile,
+    &gHipedAnimationFile,         &gHipedAnimationFile,         &gHipedAnimationFile,
+    &gHipedAnimationFile,         &gLostAnimationFile,         &gLostAnimationFile,
+    &gLostAnimationFile,         &gLostAnimationFile,         &gRunAnimationFile,
+    &gLRunAnimationFile,         &gWRunAnimationFile,         &gYRunAnimationFile,
+    &gSldctAnimationFile,         &gSldctAnimationFile,         &gSldctAnimationFile,
+    &gSldctAnimationFile,         &gSlipAnimationFile,         &gSlipAnimationFile,
+    &gSlipAnimationFile,         &gSlipAnimationFile,         &gSlipedAnimationFile,
+    &gSlipedAnimationFile,         &gSlipedAnimationFile,         &gSlipedAnimationFile,
+    &gSlpbkAnimationFile,         &gSlpbkAnimationFile,         &gSlpbkAnimationFile,
+    &gSlpbkAnimationFile,         &gSlplaAnimationFile,         &gSlplaAnimationFile,
+    &gSlplaAnimationFile,         &gSlplaAnimationFile,         &gTrnedAnimationFile,
+    &gTrnedAnimationFile,         &gTrnedAnimationFile,         &gTrnedAnimationFile,
+    &gTurnAnimationFile,         &gTurnAnimationFile,         &gTurnAnimationFile,
+    &gTurnAnimationFile,         &gWaitAnimationFile,         &gLWaitAnimationFile,
+    &gWWaitAnimationFile,         &gYWaitAnimationFile,         &gWalkAnimationFile,
+    &gLWalkAnimationFile,         &gWWalkAnimationFile,         &gYWalkAnimationFile,
+    &gFlyPoseAnimationFile,         &gFlyPoseAnimationFile,         &gFlyPoseAnimationFile,
+    &gFlyPoseAnimationFile,         &gJumpToFlyAnimationFile,         &gJumpToFlyAnimationFile,
+    &gJumpToFlyAnimationFile,         &gJumpToFlyAnimationFile,         &gRollJumpAnimationFile,
+    &gRollJumpAnimationFile,         &gRollJumpAnimationFile,         &gRollJumpAnimationFile,
+    &gRollJumpEndAnimationFile,         &gRollJumpEndAnimationFile,         &gRollJumpEndAnimationFile,
+    &gRollJumpEndAnimationFile,         &gTjmp1AnimationFile,         &gTjmp1AnimationFile,
+    &gTjmp1AnimationFile,         &gTjmp1AnimationFile,         &gTjmp2AnimationFile,
+    &gTjmp2AnimationFile,         &gTjmp2AnimationFile,         &gTjmp2AnimationFile,
+    &g2jmp1AnimationFile,         &g2jmp1AnimationFile,         &g2jmp1AnimationFile,
+    &g2jmp1AnimationFile,         &g2jmp2AnimationFile,         &g2jmp2AnimationFile,
+    &g2jmp2AnimationFile,         &g2jmp2AnimationFile,         &g2jmpedAnimationFile,
+    &g2jmpedAnimationFile,         &g2jmpedAnimationFile,         &g2jmpedAnimationFile,
+    &gJmpedAnimationFile,         &gJmpedAnimationFile,         &gJmpedAnimationFile,
+    &gJmpedAnimationFile,         &gJumpAnimationFile,         &gJumpAnimationFile,
+    &gJumpAnimationFile,         &gJumpAnimationFile,         &gLandAnimationFile,
+    &gLandAnimationFile,         &gLandAnimationFile,         &gLandAnimationFile,
+    &gLaendAnimationFile,         &gLaendAnimationFile,         &gLaendAnimationFile,
+    &gLaendAnimationFile,         &gRollAnimationFile,         &gRollAnimationFile,
+    &gRollAnimationFile,         &gRollAnimationFile,         &gMonkeyWaitLAnimationFile,
+    &gMonkeyWaitLAnimationFile,         &gMonkeyWaitLAnimationFile,         &gMonkeyWaitLAnimationFile,
+    &gMonkeyWaitRAnimationFile,         &gMonkeyWaitRAnimationFile,         &gMonkeyWaitRAnimationFile,
+    &gMonkeyWaitRAnimationFile,         &gMonkeyLToRAnimationFile,         &gMonkeyLToRAnimationFile,
+    &gMonkeyLToRAnimationFile,         &gMonkeyLToRAnimationFile,         &gMonkeyRToLAnimationFile,
+    &gMonkeyRToLAnimationFile,         &gMonkeyRToLAnimationFile,         &gMonkeyRToLAnimationFile,
+    &gMonkeyStartAnimationFile,         &gMonkeyStartAnimationFile,         &gMonkeyStartAnimationFile,
+    &gMonkeyStartAnimationFile,         &gWallWalkLAnimationFile,         &gWallWalkLAnimationFile,
+    &gWallWalkLAnimationFile,         &gWallWalkLAnimationFile,         &gWallWalkRAnimationFile,
+    &gWallWalkRAnimationFile,         &gWallWalkRAnimationFile,         &gWallWalkRAnimationFile,
+    &gWallWaitAnimationFile,         &gWallWaitAnimationFile,         &gWallWaitAnimationFile,
+    &gWallWaitAnimationFile,         &gSpinJumpAnimationFile,         &gSpinJumpAnimationFile,
+    &gSpinJumpAnimationFile,         &gSpinJumpAnimationFile,         &gSpinJumpEndAnimationFile,
+    &gSpinJumpEndAnimationFile,         &gSpinJumpEndAnimationFile,         &gSpinJumpEndAnimationFile,
+    &gSoftStepAnimationFile,         &gSoftStepAnimationFile,         &gSoftStepAnimationFile,
+    &gSoftStepAnimationFile,         &gCrawlEndAnimationFile,         &gCrawlEndAnimationFile,
+    &gCrawlEndAnimationFile,         &gCrawlEndAnimationFile,         &gCrawlAnimationFile,
+    &gCrawlAnimationFile,         &gCrawlAnimationFile,         &gCrawlAnimationFile,
+    &gCrawlStartAnimationFile,         &gCrawlStartAnimationFile,         &gCrawlStartAnimationFile,
+    &gCrawlStartAnimationFile,         &gPushAnimationFile,         &gPushAnimationFile,
+    &gPushAnimationFile,         &gPushAnimationFile,         &gSlidingKickEndAnimationFile,
+    &gSlidingKickEndAnimationFile,         &gSlidingKickEndAnimationFile,         &gSlidingKickEndAnimationFile,
+    &gSlidingKickAnimationFile,         &gSlidingKickAnimationFile,         &gSlidingKickAnimationFile,
+    &gSlidingKickAnimationFile,         &gRollKickAnimationFile,         &gRollKickAnimationFile,
+    &gRollKickAnimationFile,         &gRollKickAnimationFile,         &gSfbdnAnimationFile,
+    &gSfbdnAnimationFile,         &gSfbdnAnimationFile,         &gSfbdnAnimationFile,
+    &gSffdnAnimationFile,         &gSffdnAnimationFile,         &gSffdnAnimationFile,
+    &gSffdnAnimationFile,         &gPutonCapAnimationFile,         &gPutonCapAnimationFile,
+    &gPutonCapAnimationFile,         &gPutonCapAnimationFile,         &gYEatAnimationFile,
+    &gYEatAnimationFile,         &gWGswingStartAnimationFile,         &gYEatAnimationFile,
+    &gYEatOutAnimationFile,         &gYEatOutAnimationFile,         &gWGswingPoseAnimationFile,
+    &gYEatOutAnimationFile,         &gYEatFailAnimationFile,         &gYEatFailAnimationFile,
+    &gWGswingThrowAnimationFile,         &gYEatFailAnimationFile,         &gYEatSuccessAnimationFile,
+    &gYEatSuccessAnimationFile,         &gWGswingEndAnimationFile,         &gYEatSuccessAnimationFile,
+    &gYLayEggAnimationFile,         &gYLayEggAnimationFile,         &gYLayEggAnimationFile,
+    &gYLayEggAnimationFile,         &gStruggleAnimationFile,         &gStruggleAnimationFile,
+    &gStruggleAnimationFile,         &gStruggleAnimationFile,         &gShootToFlyAnimationFile,
     &gShootToFlyAnimationFile,    &gShootToFlyAnimationFile,    &gShootToFlyAnimationFile,
     &gShootAnimationFile,         &gShootAnimationFile,         &gShootAnimationFile,
     &gShootAnimationFile,         &gSdropLegAnimationFile,      &gSdropLegAnimationFile,
@@ -825,130 +825,130 @@ extern SharedFilePtr *const data_ov002_020ff480[196] = {
     &gDamageStartAnimationFile,   &gDamageStartAnimationFile,  &gDamageStartAnimationFile,
     &gDamageWaitAnimationFile,    &gDamageWaitAnimationFile,   &gDamageWaitAnimationFile,
     &gDamageWaitAnimationFile,    &gReturnDownAnimationFile,   &gReturnDownAnimationFile,
-    &gReturnDownAnimationFile,    &gReturnDownAnimationFile,   &data_ov002_0210e810,
-    &data_ov002_0210e810,         &data_ov002_0210e810,        &data_ov002_0210e810,
-    &data_ov002_0210ea38,         &data_ov002_0210ea38,        &data_ov002_0210ea38,
-    &data_ov002_0210ea38,         &data_ov002_0210e258,        &data_ov002_0210e258,
-    &data_ov002_0210e258,         &data_ov002_0210e258,        &data_ov002_0210e5f8,
-    &data_ov002_0210e5f8,         &data_ov002_0210e5f8,        &data_ov002_0210e5f8,
-    &data_ov002_0210e918,         &data_ov002_0210e918,        &data_ov002_0210e918,
-    &data_ov002_0210e918,         &data_ov002_0210e2e0,        &data_ov002_0210e2e0,
-    &data_ov002_0210e2e0,         &data_ov002_0210e2e0,        &data_ov002_0210e2e8,
-    &data_ov002_0210e2e8,         &data_ov002_0210e2e8,        &data_ov002_0210e2e8,
-    &data_ov002_0210e448,         &data_ov002_0210e448,        &data_ov002_0210ebe0,
-    &data_ov002_0210e448,         &data_ov002_0210ed38,        &data_ov002_0210ed38,
-    &data_ov002_0210ed38,         &data_ov002_0210ed38,        &data_ov002_0210e9e0,
-    &data_ov002_0210e9e0,         &data_ov002_0210e9e0,        &data_ov002_0210e9e0,
-    &data_ov002_0210e240,         &data_ov002_0210e240,        &data_ov002_0210e240,
-    &data_ov002_0210e240,         &data_ov002_0210e1a8,        &data_ov002_0210e1a8,
-    &data_ov002_0210e1a8,         &data_ov002_0210e1a8,        &data_ov002_0210e8e0,
-    &data_ov002_0210e8e0,         &data_ov002_0210e8e0,        &data_ov002_0210e8e0,
-    &data_ov002_0210e310,         &data_ov002_0210e310,        &data_ov002_0210e310,
-    &data_ov002_0210e310,         &data_ov002_0210e308,        &data_ov002_0210e308,
-    &data_ov002_0210e308,         &data_ov002_0210e308,        &data_ov002_0210e318,
-    &data_ov002_0210e318,         &data_ov002_0210e318,        &data_ov002_0210e318,
-    &data_ov002_0210e908,         &data_ov002_0210e908,        &data_ov002_0210e908,
-    &data_ov002_0210e908,         &data_ov002_0210e8f8,        &data_ov002_0210e8f8,
-    &data_ov002_0210e8f8,         &data_ov002_0210e8f8,        &data_ov002_0210e320,
-    &data_ov002_0210e320,         &data_ov002_0210e320,        &data_ov002_0210e320,
-    &data_ov002_0210e920,         &data_ov002_0210e920,        &data_ov002_0210e920,
-    &data_ov002_0210e920,         &data_ov002_0210e7c8,        &data_ov002_0210e7c8,
-    &data_ov002_0210e7c8,         &data_ov002_0210e7c8,        &data_ov002_0210eb48,
-    &data_ov002_0210eb48,         &data_ov002_0210eb48,        &data_ov002_0210eb48,
-    &data_ov002_0210ead8,         &data_ov002_0210ead8,        &data_ov002_0210ead8,
-    &data_ov002_0210ead8,         &data_ov002_0210e878,        &data_ov002_0210e878,
-    &data_ov002_0210e878,         &data_ov002_0210e878,        &data_ov002_0210e830,
-    &data_ov002_0210e830,         &data_ov002_0210e830,        &data_ov002_0210e830,
-    &data_ov002_0210e760,         &data_ov002_0210e760,        &data_ov002_0210e760,
-    &data_ov002_0210e760,         &data_ov002_0210e428,        &data_ov002_0210e428,
-    &data_ov002_0210e428,         &data_ov002_0210e428,        &data_ov002_0210ed40,
-    &data_ov002_0210ed40,         &data_ov002_0210ed40,        &data_ov002_0210ed40,
-    &data_ov002_0210ed48,         &data_ov002_0210ed48,        &data_ov002_0210ed48,
-    &data_ov002_0210ed48,         &data_ov002_0210ed50,        &data_ov002_0210ed50,
-    &data_ov002_0210ed50,         &data_ov002_0210ed50,        &data_ov002_0210e7a0,
-    &data_ov002_0210e7a0,         &data_ov002_0210e4c8,        &data_ov002_0210e7a0,
-    &data_ov002_0210e278,         &data_ov002_0210e278,        &data_ov002_0210eb30,
-    &data_ov002_0210e278};
+    &gReturnDownAnimationFile,    &gReturnDownAnimationFile,   &gEShockAnimationFile,
+    &gEShockAnimationFile,         &gEShockAnimationFile,        &gEShockAnimationFile,
+    &gSdownAnimationFile,         &gSdownAnimationFile,        &gSdownAnimationFile,
+    &gSdownAnimationFile,         &gBkdwnAnimationFile,        &gBkdwnAnimationFile,
+    &gBkdwnAnimationFile,         &gBkdwnAnimationFile,        &gShfdnAnimationFile,
+    &gShfdnAnimationFile,         &gShfdnAnimationFile,        &gShfdnAnimationFile,
+    &gJfdwnAnimationFile,         &gJfdwnAnimationFile,        &gJfdwnAnimationFile,
+    &gJfdwnAnimationFile,         &gFirejmpAnimationFile,        &gFirejmpAnimationFile,
+    &gFirejmpAnimationFile,         &gFirejmpAnimationFile,        &gFjpendAnimationFile,
+    &gFjpendAnimationFile,         &gFjpendAnimationFile,        &gFjpendAnimationFile,
+    &gCarryLostAnimationFile,         &gCarryLostAnimationFile,        &gWCarryLostAnimationFile,
+    &gCarryLostAnimationFile,         &gStarGetAnimationFile,        &gStarGetAnimationFile,
+    &gStarGetAnimationFile,         &gStarGetAnimationFile,        &gBroadJumpAnimationFile,
+    &gBroadJumpAnimationFile,         &gBroadJumpAnimationFile,        &gBroadJumpAnimationFile,
+    &gBroadJumpEndAnimationFile,         &gBroadJumpEndAnimationFile,        &gBroadJumpEndAnimationFile,
+    &gBroadJumpEndAnimationFile,         &gHandstandJumpAnimationFile,        &gHandstandJumpAnimationFile,
+    &gHandstandJumpAnimationFile,         &gHandstandJumpAnimationFile,        &gHandstandWaitAnimationFile,
+    &gHandstandWaitAnimationFile,         &gHandstandWaitAnimationFile,        &gHandstandWaitAnimationFile,
+    &gHandstandStartAnimationFile,         &gHandstandStartAnimationFile,        &gHandstandStartAnimationFile,
+    &gHandstandStartAnimationFile,         &gHandstandEndAnimationFile,        &gHandstandEndAnimationFile,
+    &gHandstandEndAnimationFile,         &gHandstandEndAnimationFile,        &gHangJumpUpAnimationFile,
+    &gHangJumpUpAnimationFile,         &gHangJumpUpAnimationFile,        &gHangJumpUpAnimationFile,
+    &gHangWaitAnimationFile,         &gHangWaitAnimationFile,        &gHangWaitAnimationFile,
+    &gHangWaitAnimationFile,         &gHangStartAnimationFile,        &gHangStartAnimationFile,
+    &gHangStartAnimationFile,         &gHangStartAnimationFile,        &gHangUpAnimationFile,
+    &gHangUpAnimationFile,         &gHangUpAnimationFile,        &gHangUpAnimationFile,
+    &gTreeClimbAnimationFile,         &gTreeClimbAnimationFile,        &gTreeClimbAnimationFile,
+    &gTreeClimbAnimationFile,         &gTreePoseAnimationFile,        &gTreePoseAnimationFile,
+    &gTreePoseAnimationFile,         &gTreePoseAnimationFile,        &gTreeWaitAnimationFile,
+    &gTreeWaitAnimationFile,         &gTreeWaitAnimationFile,        &gTreeWaitAnimationFile,
+    &gTreeStartAnimationFile,         &gTreeStartAnimationFile,        &gTreeStartAnimationFile,
+    &gTreeStartAnimationFile,         &gWjmpAnimationFile,        &gWjmpAnimationFile,
+    &gWjmpAnimationFile,         &gWjmpAnimationFile,        &gWsldAnimationFile,
+    &gWsldAnimationFile,         &gWsldAnimationFile,        &gWsldAnimationFile,
+    &gBackJumpAnimationFile,         &gBackJumpAnimationFile,        &gBackJumpAnimationFile,
+    &gBackJumpAnimationFile,         &gBackJumpEndAnimationFile,        &gBackJumpEndAnimationFile,
+    &gBackJumpEndAnimationFile,         &gBackJumpEndAnimationFile,        &gSquatWaitAnimationFile,
+    &gSquatWaitAnimationFile,         &gSquatWaitAnimationFile,        &gSquatWaitAnimationFile,
+    &gSquatStartAnimationFile,         &gSquatStartAnimationFile,        &gSquatStartAnimationFile,
+    &gSquatStartAnimationFile,         &gSquatEndAnimationFile,        &gSquatEndAnimationFile,
+    &gSquatEndAnimationFile,         &gSquatEndAnimationFile,        &gCarryStartAnimationFile,
+    &gCarryStartAnimationFile,         &gWCarryStartAnimationFile,        &gCarryStartAnimationFile,
+    &gCarryThrowAnimationFile,         &gCarryThrowAnimationFile,        &gWCarryThrowAnimationFile,
+    &gCarryThrowAnimationFile};
 extern unsigned int data_ov002_0210e158;
-extern TexSeqFile data_ov002_0210e1c8;
+extern TexSeqFile gTxSdownTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e1d0;
 extern TexSeqFile data_ov002_0210e1e0;
 extern TexSeqFile data_ov002_0210e1e8;
-extern TexSeqFile data_ov002_0210e230;
+extern TexSeqFile gTxJfdwnTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e250;
 extern TexSeqFile data_ov002_0210e270;
-extern TexSeqFile data_ov002_0210e288;
+extern TexSeqFile gTxFirejmpTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e2f0;
-extern TexSeqFile data_ov002_0210e3b0;
-extern TexSeqFile data_ov002_0210e3c8;
+extern TexSeqFile gYTxSdownTextureSequenceFile;
+extern TexSeqFile gYTxBkdwnTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e3e0;
 extern TexSeqFile data_ov002_0210e3e8;
-extern TexSeqFile data_ov002_0210e400;
-extern TexSeqFile data_ov002_0210e408;
-extern TexSeqFile data_ov002_0210e430;
-extern TexSeqFile data_ov002_0210e438;
+extern TexSeqFile gYTxFirejmpTextureSequenceFile;
+extern TexSeqFile gYTxJfdwnTextureSequenceFile;
+extern TexSeqFile gYTxSleepWaitTextureSequenceFile;
+extern TexSeqFile gYTxWaitTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e450;
 extern TexSeqFile data_ov002_0210e458;
 extern TexSeqFile data_ov002_0210e460;
-extern TexSeqFile data_ov002_0210e478;
+extern TexSeqFile gTxFjpendTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e4b8;
-extern AnimFile data_ov002_0210e4c0;
+extern AnimFile gWingFlutterAnimationFile;
 extern TexSeqFile data_ov002_0210e4d0;
 extern TexSeqFile data_ov002_0210e4e8;
-extern AnimFile data_ov002_0210e4f0;
-extern TexSeqFile data_ov002_0210e500;
-extern TexSeqFile data_ov002_0210e538;
+extern AnimFile gWCarryPoseAnimationFile;
+extern TexSeqFile gTxWaitTextureSequenceFile;
+extern TexSeqFile gLTxBkdwnTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e540;
 extern AnimFile gNCarryPoseAnimationFile;
 extern TexSeqFile data_ov002_0210e600;
 extern TexSeqFile data_ov002_0210e620;
-extern TexSeqFile data_ov002_0210e640;
+extern TexSeqFile gWTxJfdwnTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e660;
-extern TexSeqFile data_ov002_0210e670;
-extern TexSeqFile data_ov002_0210e680;
+extern TexSeqFile gWTxFirejmpTextureSequenceFile;
+extern TexSeqFile gWTxFjpendTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e6a0;
 extern TexSeqFile data_ov002_0210e6b8;
-extern AnimFile data_ov002_0210e6c0;
+extern AnimFile gYHeadEatFailAnimationFile;
 extern TexSeqFile data_ov002_0210e6e0;
 extern ModelFile data_ov002_0210e6f8;
 extern TexSeqFile data_ov002_0210e708;
 extern TexSeqFile data_ov002_0210e728;
 extern TexSeqFile data_ov002_0210e738;
-extern TexSeqFile data_ov002_0210e770;
+extern TexSeqFile gTxBkdwnTextureSequenceFile;
 extern ModelFile data_ov002_0210e780;
 extern TexSeqFile data_ov002_0210e788;
-extern AnimFile data_ov002_0210e798;
-extern ModelFile data_ov002_0210e7b0;
+extern AnimFile gCarryPoseAnimationFile;
+extern ModelFile gWingModelModelFile;
 extern TexSeqFile data_ov002_0210e7e8;
 extern TexSeqFile data_ov002_0210e800;
-extern TexSeqFile data_ov002_0210e898;
-extern TexSeqFile data_ov002_0210e8d0;
+extern TexSeqFile gLTxFirejmpTextureSequenceFile;
+extern TexSeqFile gLTxBodytransTextureSequenceFile;
 extern TexSeqFile data_ov002_0210e8e8;
 extern TexSeqFile data_ov002_0210e910;
 extern TexSeqFile data_ov002_0210e958;
-extern TexSeqFile data_ov002_0210e9d0;
-extern TexSeqFile data_ov002_0210e9e8;
-extern TexSeqFile data_ov002_0210ea10;
+extern TexSeqFile gLTxWaitTextureSequenceFile;
+extern TexSeqFile gLTxFjpendTextureSequenceFile;
+extern TexSeqFile gLTxSdownTextureSequenceFile;
 extern TexSeqFile data_ov002_0210ea30;
 extern TexSeqFile data_ov002_0210ea70;
 extern TexSeqFile data_ov002_0210ea88;
-extern TexSeqFile data_ov002_0210eac8;
-extern TexSeqFile data_ov002_0210eaf0;
+extern TexSeqFile gLTxJfdwnTextureSequenceFile;
+extern TexSeqFile gWTxBkdwnTextureSequenceFile;
 extern TexSeqFile data_ov002_0210eb10;
 extern TexSeqFile data_ov002_0210eb38;
 extern TexSeqFile data_ov002_0210eb58;
-extern TexSeqFile data_ov002_0210eb70;
+extern TexSeqFile gWTxSdownTextureSequenceFile;
 extern TexSeqFile data_ov002_0210eb90;
-extern AnimFile data_ov002_0210eb98;
-extern TexSeqFile data_ov002_0210eba8;
+extern AnimFile gYHeadEatSuccessAnimationFile;
+extern TexSeqFile gWTxWaitTextureSequenceFile;
 extern TexSeqFile data_ov002_0210ebc8;
-extern TexSeqFile data_ov002_0210ebd8;
+extern TexSeqFile gLTxHeadtransTextureSequenceFile;
 extern TexSeqFile data_ov002_0210ec00;
 extern TexSeqFile data_ov002_0210ec10;
 extern TexSeqFile data_ov002_0210ec40;
 extern TexSeqFile data_ov002_0210ec98;
 extern TexSeqFile data_ov002_0210eca8;
-extern TexSeqFile data_ov002_0210ecb8;
+extern TexSeqFile gYTxFjpendTextureSequenceFile;
 }
 
 extern int GetSlideLossFactor(int sel);
@@ -1187,11 +1187,11 @@ struct P2 {
     void *w[2];
 };
 extern "C" {
-extern AnimFile data_ov002_0210e6c0;
-extern AnimFile data_ov002_0210eb98;
+extern AnimFile gYHeadEatFailAnimationFile;
+extern AnimFile gYHeadEatSuccessAnimationFile;
 }
 
-struct P2 data_ov002_0210a084 = {{&data_ov002_0210e6c0, &data_ov002_0210eb98}};
+struct P2 data_ov002_0210a084 = {{&gYHeadEatFailAnimationFile, &gYHeadEatSuccessAnimationFile}};
 extern "C" {
 AnimScriptStep data_ov002_0210a1d4[1] = {{0xb7, 0}};
 }
@@ -1240,18 +1240,18 @@ AnimScriptStep data_ov002_0210a4bc[] = {{191, 0}};
 /* Player animation scripts, frame windows, hurt tables, and body-model
  * pointer tables. All values and pointer targets are read by the state
  * handlers below; the three SharedFilePtr* arrays feed InitModels. */
-extern ModelFile data_ov002_0210ec50;
-extern ModelFile data_ov002_0210ebb8;
-extern ModelFile data_ov002_0210ec60;
-extern ModelFile data_ov002_0210e818;
-extern ModelFile data_ov002_0210e690;
-extern ModelFile data_ov002_0210eb20;
-extern ModelFile data_ov002_0210e758;
-extern ModelFile data_ov002_0210e7a8;
-extern ModelFile data_ov002_0210ec38;
-extern ModelFile data_ov002_0210eb00;
-extern ModelFile data_ov002_0210e790;
-extern ModelFile data_ov002_0210e7f0;
+extern ModelFile gMarioModelModelFile;
+extern ModelFile gLuigiModelModelFile;
+extern ModelFile gWarioModelModelFile;
+extern ModelFile gYoshiModelModelFile;
+extern ModelFile gMarioHeadCapModelFile;
+extern ModelFile gLuigiHeadCapModelFile;
+extern ModelFile gWarioHeadCapModelFile;
+extern ModelFile gYoshiHeadModelFile;
+extern ModelFile gMarioHeadNocapModelFile;
+extern ModelFile gLuigiHeadNocapModelFile;
+extern ModelFile gWarioHeadNocapModelFile;
+extern ModelFile gYoshiHeadFillModelFile;
 
 int data_ov002_0210a59c[3] = {0x2a000, 0x34000, 0x45000};
 int data_ov002_0210a5a8[3] = {83, 79, 75};
@@ -1297,22 +1297,22 @@ AnimScriptStep data_ov002_0210a67c[2] = {
     {0, 0},
 };
 SharedFilePtr *data_ov002_0210a68c[4] = {
-    &data_ov002_0210ec50,
-    &data_ov002_0210ebb8,
-    &data_ov002_0210ec60,
-    &data_ov002_0210e818,
+    &gMarioModelModelFile,
+    &gLuigiModelModelFile,
+    &gWarioModelModelFile,
+    &gYoshiModelModelFile,
 };
 SharedFilePtr *data_ov002_0210a69c[4] = {
-    &data_ov002_0210e690,
-    &data_ov002_0210eb20,
-    &data_ov002_0210e758,
-    &data_ov002_0210e7a8,
+    &gMarioHeadCapModelFile,
+    &gLuigiHeadCapModelFile,
+    &gWarioHeadCapModelFile,
+    &gYoshiHeadModelFile,
 };
 SharedFilePtr *data_ov002_0210a6ac[4] = {
-    &data_ov002_0210ec38,
-    &data_ov002_0210eb00,
-    &data_ov002_0210e790,
-    &data_ov002_0210e7f0,
+    &gMarioHeadNocapModelFile,
+    &gLuigiHeadNocapModelFile,
+    &gWarioHeadNocapModelFile,
+    &gYoshiHeadFillModelFile,
 };
 AnimScriptStep data_ov002_0210a6bc[3] = {
     {54, 0x40000000},
@@ -13556,16 +13556,16 @@ void daPly_c::ClearMouthObject() {
 }
 
 /* Puts Yoshi's mouth back to rest: clears mUseAltBodyModel and restarts head model 3's animation
- * from data_ov002_0210eb88 at frame 0. Callers: ClearMouthObject, St_Swallow_Main,
+ * from gYHeadEatAnimationFile at frame 0. Callers: ClearMouthObject, St_Swallow_Main,
  * St_YoshiPower_Init and Cleanup, ReleaseHeldAndMouthObjs. */
 void daPly_c::ResetYoshiMouthAnim() {
     struct G {
         int w[2];
     };
-    extern struct G data_ov002_0210eb88;
+    extern struct G gYHeadEatAnimationFile;
     this->mUseAltBodyModel = 0;
     ((dExtAnmModel_c *)mModels.mHeadModels[3])
-        ->SetAnim((BCA_File *)((void *)data_ov002_0210eb88.w[1]), 0x40000000, 0x1000, 0);
+        ->SetAnim((BCA_File *)((void *)gYHeadEatAnimationFile.w[1]), 0x40000000, 0x1000, 0);
     ((dExtAnmModel_c *)mModels.mHeadModels[3])->currFrame = 0;
 }
 
@@ -13576,7 +13576,7 @@ void daPly_c::ResetYoshiMouthAnim() {
  * made it. */
 
 void daPly_c::RetractTongue(int animIdx) {
-    extern struct P2 data_ov002_0210eb88;
+    extern struct P2 gYHeadEatAnimationFile;
     P2 slot[2];
     u32 shifted;
     u32 val;
@@ -13608,7 +13608,7 @@ void daPly_c::RetractTongue(int animIdx) {
 
     SetAnim(0x6c, 0x40000000, -0x1000, 0);
     ((dExtAnmModel_c *)mModels.mHeadModels[3])
-        ->SetAnim((BCA_File *)data_ov002_0210eb88.w[1], 0x40000000, -0x1000, 0);
+        ->SetAnim((BCA_File *)gYHeadEatAnimationFile.w[1], 0x40000000, -0x1000, 0);
     mStateStep = 2;
     mStateTimer = 10;
 }
@@ -13668,7 +13668,7 @@ void EatMouthObject(daPly_c &player) {
 /* local extern: the call passes an untyped this, so it cannot use the header method. */
 
 int daPly_c::St_YoshiPower_Main() {
-    extern int data_ov002_0210e3d8[];
+    extern int gYHeadEatOutAnimationFile[];
     Vector3_16f dir;
     Vector3 jointPos;
     Vector3 pos;
@@ -13829,7 +13829,7 @@ int daPly_c::St_YoshiPower_Main() {
                 /* The u16 startFrame takes the whole frame, currFrame >> 12;
                    its narrowing folds into the ROM's lsl #4 / lsr #16. */
                 ((dExtAnmModel_c *)mModels.mHeadModels[3])
-                    ->SetAnim((BCA_File *)data_ov002_0210e3d8[1], 0x40000000, 0x1000,
+                    ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], 0x40000000, 0x1000,
                               anim6.currFrame >> 12);
             }
         }
@@ -13881,7 +13881,7 @@ int daPly_c::St_YoshiPower_Main() {
                     dExtFrameCtrl_c &anim9 =
                         *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, 0)];
                     ((dExtAnmModel_c *)mModels.mHeadModels[3])
-                        ->SetAnim((BCA_File *)data_ov002_0210e3d8[1], 0x40000000, 0x1000,
+                        ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], 0x40000000, 0x1000,
                                   anim9.currFrame >> 12);
                 }
                 return 1;
@@ -19251,9 +19251,9 @@ int daPly_c::ChangeState(daPly_c::State &state) {
 int daPly_c::CleanupResources() {
     void UnloadSilverStarAndNumber(void);
     void UnloadKeyModels(int n);
-    extern AnimFile data_ov002_0210e3d8;
+    extern AnimFile gYHeadEatOutAnimationFile;
     extern AnimFile gBMarioStartAnimationFile;
-    extern AnimFile data_ov002_0210eb88;
+    extern AnimFile gYHeadEatAnimationFile;
     int i;
 
     EndMega();
@@ -19296,51 +19296,51 @@ int daPly_c::CleanupResources() {
     ((data_ov002_020ff480[mCharFileBase + (param1 & 3)]))->Release();
     if (IsVsMode())
         ReleaseVsAnimFiles();
-    data_ov002_0210ec50.Release();
-    data_ov002_0210ebb8.Release();
-    data_ov002_0210ec60.Release();
-    data_ov002_0210e818.Release();
-    data_ov002_0210e690.Release();
-    data_ov002_0210eb20.Release();
-    data_ov002_0210e758.Release();
-    data_ov002_0210ec38.Release();
-    data_ov002_0210eb00.Release();
-    data_ov002_0210e790.Release();
-    data_ov002_0210e7a8.Release();
-    data_ov002_0210e7f0.Release();
-    data_ov002_0210e798.Release();
-    data_ov002_0210e4f0.Release();
-    data_ov002_0210e3d8.Release();
-    data_ov002_0210eb88.Release();
-    data_ov002_0210e6c0.Release();
-    data_ov002_0210eb98.Release();
-    data_ov002_0210e4c0.Release();
-    data_ov002_0210e500.Release();
-    data_ov002_0210e1c8.Release();
-    data_ov002_0210e770.Release();
-    data_ov002_0210e230.Release();
-    data_ov002_0210e288.Release();
-    data_ov002_0210e478.Release();
-    data_ov002_0210e9d0.Release();
-    data_ov002_0210ea10.Release();
-    data_ov002_0210e538.Release();
-    data_ov002_0210eac8.Release();
-    data_ov002_0210e898.Release();
-    data_ov002_0210e9e8.Release();
-    data_ov002_0210eba8.Release();
-    data_ov002_0210eb70.Release();
-    data_ov002_0210eaf0.Release();
-    data_ov002_0210e640.Release();
-    data_ov002_0210e670.Release();
-    data_ov002_0210e680.Release();
-    data_ov002_0210e438.Release();
-    data_ov002_0210e3b0.Release();
-    data_ov002_0210e3c8.Release();
-    data_ov002_0210e408.Release();
-    data_ov002_0210e400.Release();
-    data_ov002_0210ecb8.Release();
-    data_ov002_0210e8d0.Release();
-    data_ov002_0210ebd8.Release();
+    gMarioModelModelFile.Release();
+    gLuigiModelModelFile.Release();
+    gWarioModelModelFile.Release();
+    gYoshiModelModelFile.Release();
+    gMarioHeadCapModelFile.Release();
+    gLuigiHeadCapModelFile.Release();
+    gWarioHeadCapModelFile.Release();
+    gMarioHeadNocapModelFile.Release();
+    gLuigiHeadNocapModelFile.Release();
+    gWarioHeadNocapModelFile.Release();
+    gYoshiHeadModelFile.Release();
+    gYoshiHeadFillModelFile.Release();
+    gCarryPoseAnimationFile.Release();
+    gWCarryPoseAnimationFile.Release();
+    gYHeadEatOutAnimationFile.Release();
+    gYHeadEatAnimationFile.Release();
+    gYHeadEatFailAnimationFile.Release();
+    gYHeadEatSuccessAnimationFile.Release();
+    gWingFlutterAnimationFile.Release();
+    gTxWaitTextureSequenceFile.Release();
+    gTxSdownTextureSequenceFile.Release();
+    gTxBkdwnTextureSequenceFile.Release();
+    gTxJfdwnTextureSequenceFile.Release();
+    gTxFirejmpTextureSequenceFile.Release();
+    gTxFjpendTextureSequenceFile.Release();
+    gLTxWaitTextureSequenceFile.Release();
+    gLTxSdownTextureSequenceFile.Release();
+    gLTxBkdwnTextureSequenceFile.Release();
+    gLTxJfdwnTextureSequenceFile.Release();
+    gLTxFirejmpTextureSequenceFile.Release();
+    gLTxFjpendTextureSequenceFile.Release();
+    gWTxWaitTextureSequenceFile.Release();
+    gWTxSdownTextureSequenceFile.Release();
+    gWTxBkdwnTextureSequenceFile.Release();
+    gWTxJfdwnTextureSequenceFile.Release();
+    gWTxFirejmpTextureSequenceFile.Release();
+    gWTxFjpendTextureSequenceFile.Release();
+    gYTxWaitTextureSequenceFile.Release();
+    gYTxSdownTextureSequenceFile.Release();
+    gYTxBkdwnTextureSequenceFile.Release();
+    gYTxJfdwnTextureSequenceFile.Release();
+    gYTxFirejmpTextureSequenceFile.Release();
+    gYTxFjpendTextureSequenceFile.Release();
+    gLTxBodytransTextureSequenceFile.Release();
+    gLTxHeadtransTextureSequenceFile.Release();
     if (!IsVsMode()) {
         data_ov002_0210d9a8.Release();
         data_ov002_02110aa4.Release();
@@ -19384,7 +19384,7 @@ int daPly_c::CleanupResources() {
         data_ov002_0210e708.Release();
         data_ov002_0210ebc8.Release();
         data_ov002_0210e6e0.Release();
-        data_ov002_0210e430.Release();
+        gYTxSleepWaitTextureSequenceFile.Release();
         data_ov002_0210ec40.Release();
         data_ov002_0210e738.Release();
         data_ov002_0210e250.Release();
@@ -19405,11 +19405,11 @@ int daPly_c::CleanupResources() {
     if (!IsVsMode()) {
         if (mLoadedResourceFlags & 0x20) {
             data_ov002_0210e6f8.Release();
-            data_ov002_0210e7b0.Release();
+            gWingModelModelFile.Release();
             data_ov002_0210e780.Release();
         }
     } else {
-        data_ov002_0210e7b0.Release();
+        gWingModelModelFile.Release();
     }
     if (mLoadedResourceFlags & 0x40) {
         u32 idx = mHatCharacter;
@@ -20284,8 +20284,8 @@ s32 daPly_c::InitResources() {
 
 void daPly_c::InitModels() {
     extern s8 gNumStageStars[];
-    extern AnimFile data_ov002_0210e3d8;
-    extern AnimFile data_ov002_0210eb88;
+    extern AnimFile gYHeadEatOutAnimationFile;
+    extern AnimFile gYHeadEatAnimationFile;
     extern AnimFile gBMarioStartAnimationFile;
     s32 i;
     s32 j;
@@ -20298,13 +20298,13 @@ void daPly_c::InitModels() {
     dExtAnmTexPat_c *texseq;
     SharedFilePtr *entry;
 
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210e798);
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210e4f0);
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210e3d8);
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210e6c0);
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210eb98);
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210eb88);
-    dExtFrameCtrl_c::LoadFile(data_ov002_0210e4c0);
+    dExtFrameCtrl_c::LoadFile(gCarryPoseAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gWCarryPoseAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gYHeadEatOutAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gYHeadEatFailAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gYHeadEatSuccessAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gYHeadEatAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gWingFlutterAnimationFile);
 
     if (gNumStageStars[mPlayerNo] != 0) {
         LoadSilverStarAndNumber();
@@ -20332,32 +20332,32 @@ void daPly_c::InitModels() {
     }
     }
 
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e500);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e1c8);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e770);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e230);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e288);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e478);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e9d0);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210ea10);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e538);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210eac8);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e898);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e9e8);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210eba8);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210eb70);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210eaf0);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e640);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e670);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e680);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e438);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e3b0);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e3c8);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e408);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e400);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210ecb8);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210e8d0);
-    dExtAnmTexPat_c::LoadFile(data_ov002_0210ebd8);
+    dExtAnmTexPat_c::LoadFile(gTxWaitTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gTxSdownTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gTxBkdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gTxJfdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gTxFirejmpTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gTxFjpendTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxWaitTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxSdownTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxBkdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxJfdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxFirejmpTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxFjpendTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gWTxWaitTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gWTxSdownTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gWTxBkdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gWTxJfdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gWTxFirejmpTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gWTxFjpendTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gYTxWaitTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gYTxSdownTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gYTxBkdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gYTxJfdwnTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gYTxFirejmpTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gYTxFjpendTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxBodytransTextureSequenceFile);
+    dExtAnmTexPat_c::LoadFile(gLTxHeadtransTextureSequenceFile);
 
     if (!IsVsMode()) {
         dExtFrameCtrl_c::LoadFile(gBMarioStartAnimationFile);
@@ -20401,7 +20401,7 @@ void daPly_c::InitModels() {
         dExtAnmTexPat_c::LoadFile(data_ov002_0210e708);
         dExtAnmTexPat_c::LoadFile(data_ov002_0210ebc8);
         dExtAnmTexPat_c::LoadFile(data_ov002_0210e6e0);
-        dExtAnmTexPat_c::LoadFile(data_ov002_0210e430);
+        dExtAnmTexPat_c::LoadFile(gYTxSleepWaitTextureSequenceFile);
         dExtAnmTexPat_c::LoadFile(data_ov002_0210ec40);
         dExtAnmTexPat_c::LoadFile(data_ov002_0210e738);
         dExtAnmTexPat_c::LoadFile(data_ov002_0210e250);
@@ -20438,7 +20438,7 @@ void daPly_c::InitModels() {
             mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a69c[i]), 1,
                                             1);
             ((dExtAnmModel_c *)mModels.mHeadModels[i])
-                ->SetAnim((BCA_File *)data_ov002_0210eb88.filePtr, 0, 0x1000, 0);
+                ->SetAnim((BCA_File *)gYHeadEatAnimationFile.filePtr, 0, 0x1000, 0);
         } else {
             mModels.mHeadModels[i] = new dExtSimpleModel_c;
             mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a69c[i]), 1,
@@ -20474,12 +20474,12 @@ void daPly_c::InitModels() {
                                                   0x1000, 0);
             mModels.mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e6f8), 1, 1);
             mModels.mAnmModel1.SetAnim((BCA_File *)gBMarioStartAnimationFile.filePtr, 0, 0x1000, 0);
-            mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e7b0), 1, 1);
-            mModels.mAnmModel2.SetAnim((BCA_File *)data_ov002_0210e4c0.filePtr, 0, 0x1000, 0);
+            mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gWingModelModelFile), 1, 1);
+            mModels.mAnmModel2.SetAnim((BCA_File *)gWingFlutterAnimationFile.filePtr, 0, 0x1000, 0);
         }
     } else {
-        mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e7b0), 1, 1);
-        mModels.mAnmModel2.SetAnim((BCA_File *)data_ov002_0210e4c0.filePtr, 0, 0x1000, 0);
+        mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gWingModelModelFile), 1, 1);
+        mModels.mAnmModel2.SetAnim((BCA_File *)gWingFlutterAnimationFile.filePtr, 0, 0x1000, 0);
     }
 
     mShadowModel.InitCylinder();
@@ -20513,12 +20513,12 @@ void daPly_c::InitModels() {
         } while (n < 0x19);
     }
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210ebb8.filePtr,
-                             *(BTP_File *)data_ov002_0210e8d0.filePtr);
-    mModels.mTexSeqPlayer[0].SetFile(*(BTP_File *)data_ov002_0210e8d0.filePtr, 0, 0x1000, 0);
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210eb20.filePtr,
-                             *(BTP_File *)data_ov002_0210ebd8.filePtr);
-    mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)data_ov002_0210ebd8.filePtr, 0, 0x1000, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelModelFile.filePtr,
+                             *(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr);
+    mModels.mTexSeqPlayer[0].SetFile(*(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
+                             *(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr);
+    mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr, 0, 0x1000, 0);
 }
 
 void daPly_c::LoadCharacterGroup() {
@@ -21036,25 +21036,25 @@ LevelRng data_ov002_0210e160(1234);
 ModelFile data_ov002_0210e6f8(ASSET_B_MARIO_ALL_BMD);
 ModelFile data_ov002_0210e648(ASSET_B_MARIO_BODY_BMD);
 ModelFile data_ov002_0210eae8(ASSET_B_MARIO_HEAD_CAP_BMD);
-ModelFile data_ov002_0210eb20(0x807e);
-ModelFile data_ov002_0210eb00(0x807f);
-ModelFile data_ov002_0210ebb8(0x8080);
-ModelFile data_ov002_0210e690(0x8081);
-ModelFile data_ov002_0210ec38(0x8082);
-ModelFile data_ov002_0210ec50(0x8083);
-ModelFile data_ov002_0210e758(0x80b8);
-ModelFile data_ov002_0210e790(0x80b9);
+ModelFile gLuigiHeadCapModelFile(0x807e);
+ModelFile gLuigiHeadNocapModelFile(0x807f);
+ModelFile gLuigiModelModelFile(0x8080);
+ModelFile gMarioHeadCapModelFile(0x8081);
+ModelFile gMarioHeadNocapModelFile(0x8082);
+ModelFile gMarioModelModelFile(0x8083);
+ModelFile gWarioHeadCapModelFile(0x80b8);
+ModelFile gWarioHeadNocapModelFile(0x80b9);
 ModelFile data_ov002_0210e780(ASSET_WARIO_METAL_MODEL_BMD);
-ModelFile data_ov002_0210ec60(0x80ba);
-ModelFile data_ov002_0210e7b0(0x80bd);
-ModelFile data_ov002_0210e3a0(0x80c0);
-ModelFile data_ov002_0210e7d8(0x80c1);
-ModelFile data_ov002_0210e7a8(0x80c2);
-ModelFile data_ov002_0210e7f0(0x80c3);
-ModelFile data_ov002_0210e818(0x80c4);
-AnimFile data_ov002_0210e490(0x801d);
-AnimFile data_ov002_0210e838(0x801e);
-AnimFile data_ov002_0210e848(0x801f);
+ModelFile gWarioModelModelFile(0x80ba);
+ModelFile gWingModelModelFile(0x80bd);
+ModelFile gYoshiCubeEggModelFile(0x80c0);
+ModelFile gYoshiEggModelFile(0x80c1);
+ModelFile gYoshiHeadModelFile(0x80c2);
+ModelFile gYoshiHeadFillModelFile(0x80c3);
+ModelFile gYoshiModelModelFile(0x80c4);
+AnimFile g2jmp1AnimationFile(0x801d);
+AnimFile g2jmp2AnimationFile(0x801e);
+AnimFile g2jmpedAnimationFile(0x801f);
 AnimFile gLEdAmazedAnimationFile(ASSET_L_ED_AMAZED_BCA);
 AnimFile gLEdCapOffAnimationFile(ASSET_L_ED_CAP_OFF_BCA);
 AnimFile gLEdCapOffWaitAnimationFile(ASSET_L_ED_CAP_OFF_WAIT_BCA);
@@ -21070,20 +21070,20 @@ AnimFile gLLieWaitAnimationFile(ASSET_L_LIE_WAIT_BCA);
 AnimFile gLOpLookWarioAnimationFile(ASSET_L_OP_LOOK_WARIO_BCA);
 AnimFile gLOpNodAnimationFile(ASSET_L_OP_NOD_BCA);
 AnimFile gLOpTurnAnimationFile(ASSET_L_OP_TURN_BCA);
-AnimFile data_ov002_0210e4b0(0x8020);
+AnimFile gLRunAnimationFile(0x8020);
 AnimFile gLSleepEndAnimationFile(ASSET_L_SLEEP_END_BCA);
 AnimFile gLSleepStartAnimationFile(ASSET_L_SLEEP_START_BCA);
 AnimFile gLSleepToLieAnimationFile(ASSET_L_SLEEP_TO_LIE_BCA);
 AnimFile gLSleepWaitAnimationFile(ASSET_L_SLEEP_WAIT_BCA);
-AnimFile data_ov002_0210eaa0(0x8029);
-AnimFile data_ov002_0210ea50(0x802a);
+AnimFile gLWaitAnimationFile(0x8029);
+AnimFile gLWalkAnimationFile(0x802a);
 AnimFile gMEntryWaitAnimationFile(ASSET_M_ENTRY_WAIT_BCA);
 AnimFile gMEntryWaitEndAnimationFile(ASSET_M_ENTRY_WAIT_END_BCA);
-AnimFile data_ov002_0210ebe0(0x802b);
-AnimFile data_ov002_0210e4f0(0x802c);
-AnimFile data_ov002_0210e4c8(0x802d);
-AnimFile data_ov002_0210eb30(0x802e);
-AnimFile data_ov002_0210e510(0x802f);
+AnimFile gWCarryLostAnimationFile(0x802b);
+AnimFile gWCarryPoseAnimationFile(0x802c);
+AnimFile gWCarryStartAnimationFile(0x802d);
+AnimFile gWCarryThrowAnimationFile(0x802e);
+AnimFile gWCarryWaitAnimationFile(0x802f);
 AnimFile gWEdAmazedWairAnimationFile(ASSET_W_ED_AMAZED_WAIR_BCA);
 AnimFile gWEdCapOffAnimationFile(ASSET_W_ED_CAP_OFF_BCA);
 AnimFile gWEdCapOffWaitAnimationFile(ASSET_W_ED_CAP_OFF_WAIT_BCA);
@@ -21093,10 +21093,10 @@ AnimFile gWEdWaveAnimationFile(ASSET_W_ED_WAVE_BCA);
 AnimFile gWEntryWaitAnimationFile(ASSET_W_ENTRY_WAIT_BCA);
 AnimFile gWEntryWaitEndAnimationFile(ASSET_W_ENTRY_WAIT_END_BCA);
 AnimFile gWFirstChangeAnimationFile(ASSET_W_FIRST_CHANGE_BCA);
-AnimFile data_ov002_0210eab8(0x8030);
-AnimFile data_ov002_0210ead0(0x8031);
-AnimFile data_ov002_0210eac0(0x8032);
-AnimFile data_ov002_0210e9f0(0x8033);
+AnimFile gWGswingEndAnimationFile(0x8030);
+AnimFile gWGswingPoseAnimationFile(0x8031);
+AnimFile gWGswingStartAnimationFile(0x8032);
+AnimFile gWGswingThrowAnimationFile(0x8033);
 AnimFile gWKeyGetAnimationFile(ASSET_W_KEY_GET_BCA);
 AnimFile gWLieEndAnimationFile(ASSET_W_LIE_END_BCA);
 AnimFile gWLieWaitAnimationFile(ASSET_W_LIE_WAIT_BCA);
@@ -21104,17 +21104,17 @@ AnimFile gWOpLookLuigiAnimationFile(ASSET_W_OP_LOOK_LUIGI_BCA);
 AnimFile gWOpNodAnimationFile(ASSET_W_OP_NOD_BCA);
 AnimFile gWOpPointAnimationFile(ASSET_W_OP_POINT_BCA);
 AnimFile gWOpTurnAnimationFile(ASSET_W_OP_TURN_BCA);
-AnimFile data_ov002_0210e668(0x8034);
+AnimFile gWRunAnimationFile(0x8034);
 AnimFile gWSleepEndAnimationFile(ASSET_W_SLEEP_END_BCA);
 AnimFile gWSleepStartAnimationFile(ASSET_W_SLEEP_START_BCA);
 AnimFile gWSleepToLieAnimationFile(ASSET_W_SLEEP_TO_LIE_BCA);
 AnimFile gWSleepWaitAnimationFile(ASSET_W_SLEEP_WAIT_BCA);
-AnimFile data_ov002_0210eb28(0x803b);
-AnimFile data_ov002_0210e638(0x803c);
-AnimFile data_ov002_0210e688(0x803d);
-AnimFile data_ov002_0210eb40(0x803e);
-AnimFile data_ov002_0210e630(0x803f);
-AnimFile data_ov002_0210e930(0x8040);
+AnimFile gWWaitAnimationFile(0x803b);
+AnimFile gWWalkAnimationFile(0x803c);
+AnimFile gYEatAnimationFile(0x803d);
+AnimFile gYEatFailAnimationFile(0x803e);
+AnimFile gYEatOutAnimationFile(0x803f);
+AnimFile gYEatSuccessAnimationFile(0x8040);
 AnimFile gYEdLookCamAnimationFile(ASSET_Y_ED_LOOK_CAM_BCA);
 AnimFile gYEdLookupWaitAnimationFile(ASSET_Y_ED_LOOKUP_WAIT_BCA);
 AnimFile gYEdShyToWaitAnimationFile(ASSET_Y_ED_SHY_TO_WAIT_BCA);
@@ -21123,70 +21123,70 @@ AnimFile gYEdTurnAnimationFile(ASSET_Y_ED_TURN_BCA);
 AnimFile gYEdWaitAnimationFile(ASSET_Y_ED_WAIT_BCA);
 AnimFile gYEggRunAnimationFile(ASSET_Y_EGG_RUN_BCA);
 AnimFile gYEggWaitAnimationFile(ASSET_Y_EGG_WAIT_BCA);
-AnimFile data_ov002_0210e3d0(0x8041);
-AnimFile data_ov002_0210eb80(0x8042);
-AnimFile data_ov002_0210eb88(0x8043);
-AnimFile data_ov002_0210e6c0(0x8044);
-AnimFile data_ov002_0210e3d8(0x8045);
-AnimFile data_ov002_0210eb98(0x8046);
-AnimFile data_ov002_0210e6c8(0x8047);
+AnimFile gYEntryWaitAnimationFile(0x8041);
+AnimFile gYEntryWaitEndAnimationFile(0x8042);
+AnimFile gYHeadEatAnimationFile(0x8043);
+AnimFile gYHeadEatFailAnimationFile(0x8044);
+AnimFile gYHeadEatOutAnimationFile(0x8045);
+AnimFile gYHeadEatSuccessAnimationFile(0x8046);
+AnimFile gYLayEggAnimationFile(0x8047);
 AnimFile gYLieEndAnimationFile(ASSET_Y_LIE_END_BCA);
 AnimFile gYLieWaitAnimationFile(ASSET_Y_LIE_WAIT_BCA);
 AnimFile gYOpLieToSitAnimationFile(ASSET_Y_OP_LIE_TO_SIT_BCA);
 AnimFile gYOpSitToStandAnimationFile(ASSET_Y_OP_SIT_TO_STAND_BCA);
 AnimFile gYOpSitWaitAnimationFile(ASSET_Y_OP_SIT_WAIT_BCA);
 AnimFile gYOpStandWaitAnimationFile(ASSET_Y_OP_STAND_WAIT_BCA);
-AnimFile data_ov002_0210e3f8(0x8048);
+AnimFile gYRunAnimationFile(0x8048);
 AnimFile gYSleepEndAnimationFile(ASSET_Y_SLEEP_END_BCA);
 AnimFile gYSleepStartAnimationFile(ASSET_Y_SLEEP_START_BCA);
 AnimFile gYSleepToLieAnimationFile(ASSET_Y_SLEEP_TO_LIE_BCA);
 AnimFile gYSleepWaitAnimationFile(ASSET_Y_SLEEP_WAIT_BCA);
-AnimFile data_ov002_0210e628(0x8419);
-AnimFile data_ov002_0210e700(0x841a);
-AnimFile data_ov002_0210ebe8(0x841b);
-AnimFile data_ov002_0210ebf0(0x841c);
-AnimFile data_ov002_0210e710(0x841d);
-AnimFile data_ov002_0210e3a8(0x841e);
-AnimFile data_ov002_0210ebf8(0x841f);
-AnimFile data_ov002_0210e718(0x8420);
-AnimFile data_ov002_0210ec08(0x8421);
-AnimFile data_ov002_0210e720(0x8422);
-AnimFile data_ov002_0210ec20(0x8423);
-AnimFile data_ov002_0210e410(0x8424);
-AnimFile data_ov002_0210e260(0x8425);
-AnimFile data_ov002_0210e730(0x8426);
-AnimFile data_ov002_0210ec30(0x8050);
-AnimFile data_ov002_0210e418(0x8051);
-AnimFile data_ov002_0210e740(0x8052);
-AnimFile data_ov002_0210ec48(0x8053);
-AnimFile data_ov002_0210e420(0x8054);
+AnimFile gYVsHandUpAnimationFile(0x8419);
+AnimFile gYVsHandupWaitAnimationFile(0x841a);
+AnimFile gYVsLoseAAnimationFile(0x841b);
+AnimFile gYVsLoseBAnimationFile(0x841c);
+AnimFile gYVsLoseCAnimationFile(0x841d);
+AnimFile gYVsWait1PAnimationFile(0x841e);
+AnimFile gYVsWait1PEndAnimationFile(0x841f);
+AnimFile gYVsWait2PAnimationFile(0x8420);
+AnimFile gYVsWait2PEndAnimationFile(0x8421);
+AnimFile gYVsWait3PAnimationFile(0x8422);
+AnimFile gYVsWait3PEndAnimationFile(0x8423);
+AnimFile gYVsWait4PAnimationFile(0x8424);
+AnimFile gYVsWait4PEndAnimationFile(0x8425);
+AnimFile gYVsWinWaitAnimationFile(0x8426);
+AnimFile gYWaitAnimationFile(0x8050);
+AnimFile gYWalkAnimationFile(0x8051);
+AnimFile gAttack1AnimationFile(0x8052);
+AnimFile gAttack2AnimationFile(0x8053);
+AnimFile gAttack3AnimationFile(0x8054);
 AnimFile gBMarioStartAnimationFile(ASSET_B_MARIO_START_BCA);
-AnimFile data_ov002_0210e760(0x8055);
-AnimFile data_ov002_0210e428(0x8056);
-AnimFile data_ov002_0210e258(0x8057);
-AnimFile data_ov002_0210e268(0x8058);
-AnimFile data_ov002_0210e440(0x8059);
-AnimFile data_ov002_0210e9e0(0x805a);
-AnimFile data_ov002_0210e240(0x805b);
-AnimFile data_ov002_0210e448(0x805c);
-AnimFile data_ov002_0210e798(0x805d);
-AnimFile data_ov002_0210e7a0(0x805e);
-AnimFile data_ov002_0210e278(0x805f);
-AnimFile data_ov002_0210e238(0x8060);
-AnimFile data_ov002_0210e248(0x8061);
+AnimFile gBackJumpAnimationFile(0x8055);
+AnimFile gBackJumpEndAnimationFile(0x8056);
+AnimFile gBkdwnAnimationFile(0x8057);
+AnimFile gBrakeAnimationFile(0x8058);
+AnimFile gBrendAnimationFile(0x8059);
+AnimFile gBroadJumpAnimationFile(0x805a);
+AnimFile gBroadJumpEndAnimationFile(0x805b);
+AnimFile gCarryLostAnimationFile(0x805c);
+AnimFile gCarryPoseAnimationFile(0x805d);
+AnimFile gCarryStartAnimationFile(0x805e);
+AnimFile gCarryThrowAnimationFile(0x805f);
+AnimFile gCarryWaitAnimationFile(0x8060);
+AnimFile gCarryWalkAnimationFile(0x8061);
 AnimFile gColdWaitAnimationFile(ASSET_COLD_WAIT_BCA);
 AnimFile gColdWaitEndAnimationFile(ASSET_COLD_WAIT_END_BCA);
 AnimFile gColdWaitStartAnimationFile(ASSET_COLD_WAIT_START_BCA);
-AnimFile data_ov002_0210e7d0(0x8062);
-AnimFile data_ov002_0210e290(0x8063);
-AnimFile data_ov002_0210e480(0x8064);
+AnimFile gCrawlAnimationFile(0x8062);
+AnimFile gCrawlEndAnimationFile(0x8063);
+AnimFile gCrawlStartAnimationFile(0x8064);
 AnimFile gDamageStartAnimationFile(ASSET_DAMAGE_START_BCA);
 AnimFile gDamageWaitAnimationFile(ASSET_DAMAGE_WAIT_BCA);
 AnimFile gDoorPullAnimationFile(ASSET_DOOR_PULL_BCA);
 AnimFile gDoorPushAnimationFile(ASSET_DOOR_PUSH_BCA);
 AnimFile gDrownDieAnimationFile(ASSET_DROWN_DIE_BCA);
 AnimFile gEDownAnimationFile(ASSET_E_DOWN_BCA);
-AnimFile data_ov002_0210e810(0x8065);
+AnimFile gEShockAnimationFile(0x8065);
 AnimFile gEdCapOffAnimationFile(ASSET_ED_CAP_OFF_BCA);
 AnimFile gEdCapOffWaitAnimationFile(ASSET_ED_CAP_OFF_WAIT_BCA);
 AnimFile gEdFlyAnimationFile(ASSET_ED_FLY_BCA);
@@ -21200,48 +21200,48 @@ AnimFile gEdNodAnimationFile(ASSET_ED_NOD_BCA);
 AnimFile gEdPutupWaitAnimationFile(ASSET_ED_PUTUP_WAIT_BCA);
 AnimFile gEdWaitAnimationFile(ASSET_ED_WAIT_BCA);
 AnimFile gEdWaveAnimationFile(ASSET_ED_WAVE_BCA);
-AnimFile data_ov002_0210e870(0x8066);
-AnimFile data_ov002_0210e2d8(0x8067);
+AnimFile gEntryReplyAnimationFile(0x8066);
+AnimFile gEntryReplyEndAnimationFile(0x8067);
 AnimFile gFallDieAnimationFile(ASSET_FALL_DIE_BCA);
 AnimFile gFallSandAnimationFile(ASSET_FALL_SAND_BCA);
-AnimFile data_ov002_0210e2e0(0x8068);
+AnimFile gFirejmpAnimationFile(0x8068);
 AnimFile gFirstChangeAnimationFile(ASSET_FIRST_CHANGE_BCA);
-AnimFile data_ov002_0210e2e8(0x8069);
-AnimFile data_ov002_0210e1f0(0x806a);
+AnimFile gFjpendAnimationFile(0x8069);
+AnimFile gFlyPoseAnimationFile(0x806a);
 AnimFile gGasDieAnimationFile(ASSET_GAS_DIE_BCA);
 AnimFile gGasWaitAnimationFile(ASSET_GAS_WAIT_BCA);
 AnimFile gHCarryStartAnimationFile(ASSET_H_CARRY_START_BCA);
 AnimFile gHCarryThrowAnimationFile(ASSET_H_CARRY_THROW_BCA);
 AnimFile gHCarryWaitAnimationFile(ASSET_H_CARRY_WAIT_BCA);
 AnimFile gHCarryWalkAnimationFile(ASSET_H_CARRY_WALK_BCA);
-AnimFile data_ov002_0210e308(0x806b);
-AnimFile data_ov002_0210e1a8(0x806c);
-AnimFile data_ov002_0210e310(0x806d);
-AnimFile data_ov002_0210e8e0(0x806e);
-AnimFile data_ov002_0210e318(0x806f);
-AnimFile data_ov002_0210e8f8(0x8070);
-AnimFile data_ov002_0210e320(0x8071);
-AnimFile data_ov002_0210e908(0x8072);
-AnimFile data_ov002_0210e328(0x8073);
-AnimFile data_ov002_0210e1a0(0x8074);
-AnimFile data_ov002_0210e330(0x8075);
-AnimFile data_ov002_0210e918(0x8076);
-AnimFile data_ov002_0210e560(0x8077);
-AnimFile data_ov002_0210e338(0x8078);
-AnimFile data_ov002_0210e928(0x8079);
+AnimFile gHandstandEndAnimationFile(0x806b);
+AnimFile gHandstandJumpAnimationFile(0x806c);
+AnimFile gHandstandStartAnimationFile(0x806d);
+AnimFile gHandstandWaitAnimationFile(0x806e);
+AnimFile gHangJumpUpAnimationFile(0x806f);
+AnimFile gHangStartAnimationFile(0x8070);
+AnimFile gHangUpAnimationFile(0x8071);
+AnimFile gHangWaitAnimationFile(0x8072);
+AnimFile gHipatAnimationFile(0x8073);
+AnimFile gHipedAnimationFile(0x8074);
+AnimFile gHipsrAnimationFile(0x8075);
+AnimFile gJfdwnAnimationFile(0x8076);
+AnimFile gJmpedAnimationFile(0x8077);
+AnimFile gJumpAnimationFile(0x8078);
+AnimFile gJumpToFlyAnimationFile(0x8079);
 AnimFile gKeyGetAnimationFile(ASSET_KEY_GET_BCA);
 AnimFile gKeyOpenAnimationFile(ASSET_KEY_OPEN_BCA);
-AnimFile data_ov002_0210e940(0x807a);
-AnimFile data_ov002_0210e340(0x807b);
+AnimFile gLaendAnimationFile(0x807a);
+AnimFile gLandAnimationFile(0x807b);
 AnimFile gLieEndAnimationFile(ASSET_LIE_END_BCA);
 AnimFile gLieWaitAnimationFile(ASSET_LIE_WAIT_BCA);
-AnimFile data_ov002_0210e570(0x807c);
-AnimFile data_ov002_0210e960(0x807d);
-AnimFile data_ov002_0210e968(0x8084);
-AnimFile data_ov002_0210e578(0x8085);
-AnimFile data_ov002_0210e208(0x8086);
-AnimFile data_ov002_0210e978(0x8087);
-AnimFile data_ov002_0210e580(0x8088);
+AnimFile gLoseAnimationFile(0x807c);
+AnimFile gLostAnimationFile(0x807d);
+AnimFile gMonkeyLToRAnimationFile(0x8084);
+AnimFile gMonkeyRToLAnimationFile(0x8085);
+AnimFile gMonkeyStartAnimationFile(0x8086);
+AnimFile gMonkeyWaitLAnimationFile(0x8087);
+AnimFile gMonkeyWaitRAnimationFile(0x8088);
 AnimFile gNCarryLostAnimationFile(ASSET_N_CARRY_LOST_BCA);
 AnimFile gNCarryPoseAnimationFile(ASSET_N_CARRY_POSE_BCA);
 AnimFile gNCarryPutAnimationFile(ASSET_N_CARRY_PUT_BCA);
@@ -21257,22 +21257,22 @@ AnimFile gPaddle1AnimationFile(ASSET_PADDLE_1_BCA);
 AnimFile gPaddle2AnimationFile(ASSET_PADDLE_2_BCA);
 AnimFile gPaddleCarryAnimationFile(ASSET_PADDLE_CARRY_BCA);
 AnimFile gPaddleEndAnimationFile(ASSET_PADDLE_END_BCA);
-AnimFile data_ov002_0210e9d8(0x8089);
-AnimFile data_ov002_0210e358(0x808a);
+AnimFile gPushAnimationFile(0x8089);
+AnimFile gPutonCapAnimationFile(0x808a);
 AnimFile gPutonTCapAnimationFile(ASSET_PUTON_T_CAP_BCA);
 AnimFile gReturnDownAnimationFile(ASSET_RETURN_DOWN_BCA);
 AnimFile gReturnNocapAnimationFile(ASSET_RETURN_NOCAP_BCA);
 AnimFile gReturnStarAnimationFile(ASSET_RETURN_STAR_BCA);
-AnimFile data_ov002_0210ea00(0x808b);
-AnimFile data_ov002_0210e368(0x808c);
-AnimFile data_ov002_0210e370(0x808d);
-AnimFile data_ov002_0210ea18(0x808e);
-AnimFile data_ov002_0210e210(0x808f);
-AnimFile data_ov002_0210e5c8(0x8090);
-AnimFile data_ov002_0210ea28(0x8091);
+AnimFile gRideAnimationFile(0x808b);
+AnimFile gRideStartAnimationFile(0x808c);
+AnimFile gRollAnimationFile(0x808d);
+AnimFile gRollJumpAnimationFile(0x808e);
+AnimFile gRollJumpEndAnimationFile(0x808f);
+AnimFile gRollKickAnimationFile(0x8090);
+AnimFile gRunAnimationFile(0x8091);
 AnimFile gSDieAnimationFile(ASSET_S_DIE_BCA);
 AnimFile gScaleUpAnimationFile(ASSET_SCALE_UP_BCA);
-AnimFile data_ov002_0210ea38(0x8092);
+AnimFile gSdownAnimationFile(0x8092);
 AnimFile gSdropHeadAnimationFile(ASSET_SDROP_HEAD_BCA);
 AnimFile gSdropHeadEndAnimationFile(ASSET_SDROP_HEAD_END_BCA);
 AnimFile gSdropHeadWaitAnimationFile(ASSET_SDROP_HEAD_WAIT_BCA);
@@ -21284,32 +21284,32 @@ AnimFile gSdropLegEndAnimationFile(ASSET_SDROP_LEG_END_BCA);
 AnimFile gSdropLegWaitAnimationFile(ASSET_SDROP_LEG_WAIT_BCA);
 AnimFile gSdropWaitAnimationFile(ASSET_SDROP_WAIT_BCA);
 AnimFile gSdropWalkAnimationFile(ASSET_SDROP_WALK_BCA);
-AnimFile data_ov002_0210e198(0x8093);
-AnimFile data_ov002_0210ea78(0x8094);
+AnimFile gSfbdnAnimationFile(0x8093);
+AnimFile gSffdnAnimationFile(0x8094);
 AnimFile gShfDieAnimationFile(ASSET_SHF_DIE_BCA);
-AnimFile data_ov002_0210e5f8(0x8095);
+AnimFile gShfdnAnimationFile(0x8095);
 AnimFile gShootAnimationFile(ASSET_SHOOT_BCA);
 AnimFile gShootToFlyAnimationFile(ASSET_SHOOT_TO_FLY_BCA);
-AnimFile data_ov002_0210ea90(0x8096);
+AnimFile gSldctAnimationFile(0x8096);
 AnimFile gSleepEndAnimationFile(ASSET_SLEEP_END_BCA);
 AnimFile gSleepStartAnimationFile(ASSET_SLEEP_START_BCA);
 AnimFile gSleepToLieAnimationFile(ASSET_SLEEP_TO_LIE_BCA);
 AnimFile gSleepWaitAnimationFile(ASSET_SLEEP_WAIT_BCA);
-AnimFile data_ov002_0210e610(0x8097);
-AnimFile data_ov002_0210e220(0x8098);
-AnimFile data_ov002_0210e168(0x8099);
-AnimFile data_ov002_0210e180(0x809a);
-AnimFile data_ov002_0210e3b8(0x809b);
-AnimFile data_ov002_0210e1b0(0x809c);
-AnimFile data_ov002_0210e1c0(0x809d);
-AnimFile data_ov002_0210ed58(0x809e);
-AnimFile data_ov002_0210ed60(0x809f);
-AnimFile data_ov002_0210ed50(0x80a0);
-AnimFile data_ov002_0210ed48(0x80a1);
-AnimFile data_ov002_0210ed40(0x80a2);
-AnimFile data_ov002_0210ed38(0x80a3);
+AnimFile gSlidingKickAnimationFile(0x8097);
+AnimFile gSlidingKickEndAnimationFile(0x8098);
+AnimFile gSlipAnimationFile(0x8099);
+AnimFile gSlipedAnimationFile(0x809a);
+AnimFile gSlpbkAnimationFile(0x809b);
+AnimFile gSlplaAnimationFile(0x809c);
+AnimFile gSoftStepAnimationFile(0x809d);
+AnimFile gSpinJumpAnimationFile(0x809e);
+AnimFile gSpinJumpEndAnimationFile(0x809f);
+AnimFile gSquatEndAnimationFile(0x80a0);
+AnimFile gSquatStartAnimationFile(0x80a1);
+AnimFile gSquatWaitAnimationFile(0x80a2);
+AnimFile gStarGetAnimationFile(0x80a3);
 AnimFile gStarOpenAnimationFile(ASSET_STAR_OPEN_BCA);
-AnimFile data_ov002_0210ed28(0x80a4);
+AnimFile gStruggleAnimationFile(0x80a4);
 AnimFile gSuHipatAnimationFile(ASSET_SU_HIPAT_BCA);
 AnimFile gSuHipedAnimationFile(ASSET_SU_HIPED_BCA);
 AnimFile gSuHipsrAnimationFile(ASSET_SU_HIPSR_BCA);
@@ -21329,93 +21329,93 @@ AnimFile gSwimInAnimationFile(ASSET_SWIM_IN_BCA);
 AnimFile gSwimStarGetAnimationFile(ASSET_SWIM_STAR_GET_BCA);
 AnimFile gSwimThrowAnimationFile(ASSET_SWIM_THROW_BCA);
 AnimFile gSwimWaitAnimationFile(ASSET_SWIM_WAIT_BCA);
-AnimFile data_ov002_0210ec68(0x80a5);
-AnimFile data_ov002_0210e4d8(0x80a6);
-AnimFile data_ov002_0210e920(0x80a7);
-AnimFile data_ov002_0210e7c8(0x80a8);
-AnimFile data_ov002_0210ead8(0x80a9);
-AnimFile data_ov002_0210eb48(0x80aa);
-AnimFile data_ov002_0210ec18(0x80ab);
-AnimFile data_ov002_0210ec58(0x80ac);
-AnimFile data_ov002_0210ed00(0x80b3);
-AnimFile data_ov002_0210ec28(0x80b4);
-AnimFile data_ov002_0210e7e0(0x80b5);
-AnimFile data_ov002_0210e7f8(0x80b6);
-AnimFile data_ov002_0210e4a8(0x80b7);
-AnimFile data_ov002_0210e828(0x80bb);
-AnimFile data_ov002_0210e4c0(0x80bc);
-AnimFile data_ov002_0210e878(0x80be);
-AnimFile data_ov002_0210e830(0x80bf);
-TexSeqFile data_ov002_0210e538(0x8021);
-TexSeqFile data_ov002_0210e8d0(0x8022);
+AnimFile gTjmp1AnimationFile(0x80a5);
+AnimFile gTjmp2AnimationFile(0x80a6);
+AnimFile gTreeClimbAnimationFile(0x80a7);
+AnimFile gTreePoseAnimationFile(0x80a8);
+AnimFile gTreeStartAnimationFile(0x80a9);
+AnimFile gTreeWaitAnimationFile(0x80aa);
+AnimFile gTrnedAnimationFile(0x80ab);
+AnimFile gTurnAnimationFile(0x80ac);
+AnimFile gWaitAnimationFile(0x80b3);
+AnimFile gWalkAnimationFile(0x80b4);
+AnimFile gWallWaitAnimationFile(0x80b5);
+AnimFile gWallWalkLAnimationFile(0x80b6);
+AnimFile gWallWalkRAnimationFile(0x80b7);
+AnimFile gWinAnimationFile(0x80bb);
+AnimFile gWingFlutterAnimationFile(0x80bc);
+AnimFile gWjmpAnimationFile(0x80be);
+AnimFile gWsldAnimationFile(0x80bf);
+TexSeqFile gLTxBkdwnTextureSequenceFile(0x8021);
+TexSeqFile gLTxBodytransTextureSequenceFile(0x8022);
 TexSeqFile data_ov002_0210e8e8(ASSET_L_TX_DAMAGE_START_BTP);
 TexSeqFile data_ov002_0210e540(ASSET_L_TX_DAMAGE_WAIT_BTP);
 TexSeqFile data_ov002_0210e958(ASSET_L_TX_ED_AMAZED_BTP);
-TexSeqFile data_ov002_0210e898(0x8023);
-TexSeqFile data_ov002_0210e9e8(0x8024);
+TexSeqFile gLTxFirejmpTextureSequenceFile(0x8023);
+TexSeqFile gLTxFjpendTextureSequenceFile(0x8024);
 TexSeqFile data_ov002_0210ea70(ASSET_L_TX_GAS_WAIT_BTP);
-TexSeqFile data_ov002_0210ebd8(0x8025);
-TexSeqFile data_ov002_0210eac8(0x8026);
+TexSeqFile gLTxHeadtransTextureSequenceFile(0x8025);
+TexSeqFile gLTxJfdwnTextureSequenceFile(0x8026);
 TexSeqFile data_ov002_0210e460(ASSET_L_TX_LIE_END_BTP);
 TexSeqFile data_ov002_0210e910(ASSET_L_TX_LIE_WAIT_BTP);
 TexSeqFile data_ov002_0210e2f0(ASSET_L_TX_RETURN_DOWN_BTP);
-TexSeqFile data_ov002_0210ea10(0x8027);
+TexSeqFile gLTxSdownTextureSequenceFile(0x8027);
 TexSeqFile data_ov002_0210e600(ASSET_L_TX_SLEEP_END_BTP);
 TexSeqFile data_ov002_0210ec98(ASSET_L_TX_SLEEP_START_BTP);
 TexSeqFile data_ov002_0210ea88(ASSET_L_TX_SLEEP_TO_LIE_BTP);
 TexSeqFile data_ov002_0210eca8(ASSET_L_TX_SLEEP_WAIT_BTP);
-TexSeqFile data_ov002_0210e9d0(0x8028);
-TexSeqFile data_ov002_0210eaf0(0x8035);
+TexSeqFile gLTxWaitTextureSequenceFile(0x8028);
+TexSeqFile gWTxBkdwnTextureSequenceFile(0x8035);
 TexSeqFile data_ov002_0210ea30(ASSET_W_TX_DAMAGE_START_BTP);
 TexSeqFile data_ov002_0210e660(ASSET_W_TX_DAMAGE_WAIT_BTP);
 TexSeqFile data_ov002_0210eb10(ASSET_W_TX_ED_AMAZED_BTP);
-TexSeqFile data_ov002_0210e670(0x8036);
-TexSeqFile data_ov002_0210e680(0x8037);
+TexSeqFile gWTxFirejmpTextureSequenceFile(0x8036);
+TexSeqFile gWTxFjpendTextureSequenceFile(0x8037);
 TexSeqFile data_ov002_0210eb38(ASSET_W_TX_GAS_WAIT_BTP);
-TexSeqFile data_ov002_0210e640(0x8038);
+TexSeqFile gWTxJfdwnTextureSequenceFile(0x8038);
 TexSeqFile data_ov002_0210eb58(ASSET_W_TX_LIE_END_BTP);
 TexSeqFile data_ov002_0210e6a0(ASSET_W_TX_LIE_WAIT_BTP);
 TexSeqFile data_ov002_0210e3e0(ASSET_W_TX_RETURN_DOWN_BTP);
-TexSeqFile data_ov002_0210eb70(0x8039);
+TexSeqFile gWTxSdownTextureSequenceFile(0x8039);
 TexSeqFile data_ov002_0210e6b8(ASSET_W_TX_SLEEP_END_BTP);
 TexSeqFile data_ov002_0210eb90(ASSET_W_TX_SLEEP_START_BTP);
 TexSeqFile data_ov002_0210e620(ASSET_W_TX_SLEEP_TO_LIE_BTP);
 TexSeqFile data_ov002_0210e3e8(ASSET_W_TX_SLEEP_WAIT_BTP);
-TexSeqFile data_ov002_0210eba8(0x803a);
-TexSeqFile data_ov002_0210e3c8(0x8049);
+TexSeqFile gWTxWaitTextureSequenceFile(0x803a);
+TexSeqFile gYTxBkdwnTextureSequenceFile(0x8049);
 TexSeqFile data_ov002_0210e6e0(ASSET_Y_TX_DAMAGE_START_BTP);
 TexSeqFile data_ov002_0210ebc8(ASSET_Y_TX_DAMAGE_WAIT_BTP);
-TexSeqFile data_ov002_0210e400(0x804a);
-TexSeqFile data_ov002_0210ecb8(0x804b);
+TexSeqFile gYTxFirejmpTextureSequenceFile(0x804a);
+TexSeqFile gYTxFjpendTextureSequenceFile(0x804b);
 TexSeqFile data_ov002_0210e708(ASSET_Y_TX_GAS_WAIT_BTP);
-TexSeqFile data_ov002_0210e408(0x804c);
+TexSeqFile gYTxJfdwnTextureSequenceFile(0x804c);
 TexSeqFile data_ov002_0210ec00(ASSET_Y_TX_LIE_END_BTP);
 TexSeqFile data_ov002_0210ec10(ASSET_Y_TX_LIE_WAIT_BTP);
 TexSeqFile data_ov002_0210e728(ASSET_Y_TX_RETURN_DOWN_BTP);
-TexSeqFile data_ov002_0210e3b0(0x804d);
+TexSeqFile gYTxSdownTextureSequenceFile(0x804d);
 TexSeqFile data_ov002_0210e738(ASSET_Y_TX_SLEEP_END_BTP);
 TexSeqFile data_ov002_0210ec40(ASSET_Y_TX_SLEEP_START_BTP);
 TexSeqFile data_ov002_0210e250(ASSET_Y_TX_SLEEP_TO_LIE_BTP);
-TexSeqFile data_ov002_0210e430(0x804e);
-TexSeqFile data_ov002_0210e438(0x804f);
-TexSeqFile data_ov002_0210e770(0x80ad);
+TexSeqFile gYTxSleepWaitTextureSequenceFile(0x804e);
+TexSeqFile gYTxWaitTextureSequenceFile(0x804f);
+TexSeqFile gTxBkdwnTextureSequenceFile(0x80ad);
 TexSeqFile data_ov002_0210e788(ASSET_TX_DAMAGE_START_BTP);
 TexSeqFile data_ov002_0210e450(ASSET_TX_DAMAGE_WAIT_BTP);
 TexSeqFile data_ov002_0210e270(ASSET_TX_ED_KISS_TO_POSE_BTP);
 TexSeqFile data_ov002_0210e458(ASSET_TX_ED_KISS_WAIT_BTP);
-TexSeqFile data_ov002_0210e288(0x80ae);
-TexSeqFile data_ov002_0210e478(0x80af);
+TexSeqFile gTxFirejmpTextureSequenceFile(0x80ae);
+TexSeqFile gTxFjpendTextureSequenceFile(0x80af);
 TexSeqFile data_ov002_0210e7e8(ASSET_TX_GAS_WAIT_BTP);
-TexSeqFile data_ov002_0210e230(0x80b0);
+TexSeqFile gTxJfdwnTextureSequenceFile(0x80b0);
 TexSeqFile data_ov002_0210e800(ASSET_TX_LIE_END_BTP);
 TexSeqFile data_ov002_0210e1d0(ASSET_TX_LIE_WAIT_BTP);
 TexSeqFile data_ov002_0210e4b8(ASSET_TX_RETURN_DOWN_BTP);
-TexSeqFile data_ov002_0210e1c8(0x80b1);
+TexSeqFile gTxSdownTextureSequenceFile(0x80b1);
 TexSeqFile data_ov002_0210e4d0(ASSET_TX_SLEEP_END_BTP);
 TexSeqFile data_ov002_0210e1e0(ASSET_TX_SLEEP_START_BTP);
 TexSeqFile data_ov002_0210e4e8(ASSET_TX_SLEEP_TO_LIE_BTP);
 TexSeqFile data_ov002_0210e1e8(ASSET_TX_SLEEP_WAIT_BTP);
-TexSeqFile data_ov002_0210e500(0x80b2);
+TexSeqFile gTxWaitTextureSequenceFile(0x80b2);
 
 /* The states, each its Init, Main and Cleanup handlers. The initializer
  * copies every pointer to member from its .data constant. */
